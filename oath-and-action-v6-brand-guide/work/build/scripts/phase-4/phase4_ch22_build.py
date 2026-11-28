@@ -628,7 +628,7 @@ EXTRA_FILES = {
 
 # the line above each row of frames: what each frame shows, and its scale at a 1440 px window (CR-22, chapter 20's)
 VIEW_WORDS = {'1080': '1,080 px, the file', 'substack-sizes': 'the sizes Substack may draw it',
-              '2688': '2,688 by 512 px, the file', 'header-1440': '1440 px, the header', 'header-390': '390 px, the header',
+              '3180': '3,180 by 288 px, the file', 'header-1440': '1440 px, the header', 'header-390': '390 px, the header',
               '1100': '1,100 by 220 px, the file', 'email-600': 'at the head of an email, 600 px',
               'email-375': 'at the head of an email, 375 px',
               '1440-screen': '1440 px, first screen', '390-screen': '390 px, first screen',
@@ -869,7 +869,7 @@ def s22_1_failure():
 
 def s22_2_correct():
     return kit_correct('s-22-2-correct', '22.2',
-                       [('A22', [['1080'], ['substack-sizes']]), ('A23', [['2688']]),
+                       [('A22', [['1080'], ['substack-sizes']]), ('A23', [['3180']]),
                         ('A25', [['1100'], ['email-600'], ['email-375']])],
                        'Drawn by the application kit (A22, A23 and A25).')
 
