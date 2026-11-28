@@ -1,0 +1,306 @@
+{
+ "s-22-1-correct": {
+  "chapter": "22",
+  "rule": "22.1",
+  "width_px": null,
+  "alt": "Two Substack headers, desktop and phone, each a Charcoal band with the Oath & Action wordmark in Newsprint at the left and Substack’s navigation and buttons drawn as outlined boxes.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A23, the header views).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a23.json": "3c77380651d60142035f544b99173eb4479053ddcd1c08305e768f9cc4d82b64"
+  }
+ },
+ "s-22-1-failure": {
+  "chapter": "22",
+  "rule": "22.1",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Three buttons in red on Newsprint, labeled Subscribe, Share and Leave a comment.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: Substack’s accent in Pillar Red; each label at 2.96 to 1, three reds in a view.",
+  "readable": true
+ },
+ "s-22-10-correct": {
+  "chapter": "22",
+  "rule": "22.10",
+  "width_px": null,
+  "alt": "The end of the email at 375 px: the fact panel, the hinge divider, the step and the red Comment button, then a Charcoal footer with the lockmark, the tagline, a labeled postal address and two links.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A29, from the step to the footer’s last line).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a29.json": "73f1a94b1264170b603a2c7e9a17914b929f3a8591d5eb20a2ecbad5306632c8"
+  }
+ },
+ "s-22-10-failure": {
+  "chapter": "22",
+  "rule": "22.10",
+  "width_px": null,
+  "alt": "Failure case: do not publish. An email footer reading Unsubscribe and a bracketed merge token, with no address.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a raw merge token and no postal address in the footer.",
+  "surface": "charcoal",
+  "readable": true
+ },
+ "s-22-11-correct": {
+  "chapter": "22",
+  "rule": "22.11",
+  "width_px": null,
+  "alt": "The email’s words as plain text: headings on their own lines, paragraphs, links written out and the chart given as its title, finding and source.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A29, the plain-text part).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a29.json": "73f1a94b1264170b603a2c7e9a17914b929f3a8591d5eb20a2ecbad5306632c8"
+  }
+ },
+ "s-22-11-failure": {
+  "chapter": "22",
+  "rule": "22.11",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Plain text broken into short lines, with a row of equals signs and the words Read more.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: plain text broken by hand mid-sentence, a line of symbols and a link with no address.",
+  "surface": "white",
+  "readable": true
+ },
+ "s-22-2-correct": {
+  "chapter": "22",
+  "rule": "22.2",
+  "width_px": null,
+  "alt": "Ampersand B on a Charcoal square at four sizes; the Oath & Action wordmark on Charcoal; and a Charcoal banner with L3 at the top of an email at 600 and 375 px.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A22, A23 and A25).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a22.json": "76b89010a79b15ed48dc1222a6aec2ea7faa3f00601dd0c20edccda4c095bd41",
+   "work/build/app-kit/plates/a23.json": "3c77380651d60142035f544b99173eb4479053ddcd1c08305e768f9cc4d82b64",
+   "work/build/app-kit/plates/a25.json": "5d674d3ba7b3a72792a0e20afbbb36ac115761971b552196b63376702cfc278a"
+  }
+ },
+ "s-22-2-failure": {
+  "chapter": "22",
+  "rule": "22.2",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A dark band where only a red ampersand is visible; the letters of Oath & Action are lost in the dark.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: the wordmark’s letters in Charcoal on a Charcoal ground; the ampersand alone keeps its red.",
+  "surface": "charcoal",
+  "readable": true
+ },
+ "s-22-3-correct": {
+  "chapter": "22",
+  "rule": "22.3",
+  "width_px": null,
+  "alt": "A welcome page with S1 in Newsprint on a Charcoal square over the reader promise, at 1440 and 390 px, and two welcome emails under the Charcoal banner.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A28: the welcome page and the two welcome emails).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a28.json": "85e1b0de096332bec7edffc990c452677fefa686b1ef348210b8ff38eb746d96"
+  }
+ },
+ "s-22-3-failure": {
+  "chapter": "22",
+  "rule": "22.3",
+  "width_px": null,
+  "alt": "Failure case: do not publish. S1 on a Charcoal square, and under it the name Oath & Action typed in a plain font.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: the name typed in the reading face under S1, its ampersand the font’s; it follows the kit’s square welcome image until the kit draws DD-3’s 1,360 by 630 image.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "431b713bbe131e5edf9f635c3ce69bfd91a5b26e470d56eb32efe03f6c4835a4"
+  }
+ },
+ "s-22-4-correct": {
+  "chapter": "22",
+  "rule": "22.4",
+  "width_px": null,
+  "alt": "The first screen of a Substack post at 1440 and 390 px, under the Charcoal header: a title, a subtitle, a byline drawn as an outlined box, a bold kicker line and the first paragraph.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A26, the first screens).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a26.json": "66d122e7cc0b5091adbb9187935df60f2ccef7f9d020a70deca6f5bf6d232b72"
+  }
+ },
+ "s-22-4-failure": {
+  "chapter": "22",
+  "rule": "22.4",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A phone column with a picture of a headline whose small kicker is too small to read.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a 728 px title card drawn at a 358 px phone column’s scale (cqi), so its kicker sits off the type scale at about 7 px.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-22-5-correct": {
+  "chapter": "22",
+  "rule": "22.5",
+  "width_px": null,
+  "alt": "The end of a Substack post at 390 px: a thin divider, a bold step with its date, a Charcoal button and the line A country that answers to its people.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A26, the end).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a26.json": "66d122e7cc0b5091adbb9187935df60f2ccef7f9d020a70deca6f5bf6d232b72"
+  }
+ },
+ "s-22-5-failure": {
+  "chapter": "22",
+  "rule": "22.5",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A bold line where a heading belongs, and four buttons stacked at the end of a post.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a bold paragraph where a heading belongs, and four buttons with no date.",
+  "readable": true
+ },
+ "s-22-6-correct": {
+  "chapter": "22",
+  "rule": "22.6",
+  "width_px": null,
+  "alt": "A Substack chart block at 1440 and 390 px: a bold Finding line, the chart’s title as a heading, a sparkline of civic organizations from 1998 to 2023, and the source line under it.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A26, the chart block); the still is the chart kit’s S28.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a26.json": "66d122e7cc0b5091adbb9187935df60f2ccef7f9d020a70deca6f5bf6d232b72"
+  }
+ },
+ "s-22-6-failure": {
+  "chapter": "22",
+  "rule": "22.6",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A small chart in a phone column, its labels too small to read.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a still made for the 728 px column drawn at a phone’s 358 px, so its source line sits off the type scale at about 6.4 px (cqi).",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-22-7-correct": {
+  "chapter": "22",
+  "rule": "22.7",
+  "width_px": null,
+  "alt": "A Newsprint card with a kicker and a two-line headline centered over a Charcoal band holding the wordmark and the lockmark, with dashed boxes for four crops.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A27); the plate opens with the crops overlay on, and a reader can switch it off.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a27.json": "0b8a2acd492293c1f8db3d4b84d33f3eb42f9c532c3d455d12d3b94a1184d8d9"
+  }
+ },
+ "s-22-7-failure": {
+  "chapter": "22",
+  "rule": "22.7",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A card whose headline is sliced at both edges by a square crop box.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: chapter 20’s card drawn to its frame’s scale (cqi), with the square crop’s box over it; the headline runs past both sides of the square.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-22-8-correct": {
+  "chapter": "22",
+  "rule": "22.8",
+  "width_px": null,
+  "alt": "The working email at 600 and 375 px: a Charcoal masthead, a story on newspaper jobs with a chart, a story on an FDA rule ending in a red Comment button, and a Charcoal footer.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A29, the whole email at both widths).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a29.json": "73f1a94b1264170b603a2c7e9a17914b929f3a8591d5eb20a2ecbad5306632c8"
+  }
+ },
+ "s-22-8-failure": {
+  "chapter": "22",
+  "rule": "22.8",
+  "width_px": null,
+  "alt": "Failure case: do not publish. An email shrunk on a phone screen, its words too small to read.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a fixed 600 px email drawn at a 375 px phone’s scale (cqi), its 17 px body at about 10 px and its 13 px kicker at about 8 px, off the type scale.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-22-9-correct": {
+  "chapter": "22",
+  "rule": "22.9",
+  "width_px": null,
+  "alt": "The email with each picture replaced by its alt text, every word still in place; and the email on Charcoal with Newsprint words and the red Comment button.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A29, images off and the dark treatment).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a29.json": "73f1a94b1264170b603a2c7e9a17914b929f3a8591d5eb20a2ecbad5306632c8"
+  }
+ },
+ "s-22-9-failure": {
+  "chapter": "22",
+  "rule": "22.9",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A dark masthead band with only a red ampersand and a red dot visible.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: L3 drawn in Charcoal on a Charcoal band, as a repainted dark mode leaves a transparent picture; the ampersand and the lever alone keep their red.",
+  "surface": "charcoal",
+  "readable": true
+ },
+ "s-22-cover": {
+  "chapter": "22",
+  "rule": null,
+  "width_px": null,
+  "alt": "A placeholder frame with corner crop marks, the word Placeholder, and the photograph it waits for.",
+  "illustrative": false,
+  "notes": "Chapter 16’s placeholder (Rule 16.8) in the shape of the photograph the Cover takes, 1,920 by 640 px (DD-3, from R-1: a band the window’s width and 320 px tall, served up to 1,920 px wide), drawn from the tokens; it holds 3 to 1 wherever its words fit and grows taller where they do not.",
+  "readable": true
+ },
+ "s-22-files": {
+  "chapter": "22",
+  "rule": null,
+  "width_px": null,
+  "alt": "A table of the chapter’s export files: each application, its file name and its pixel size.",
+  "illustrative": false,
+  "notes": "Read from the kit’s exports manifest; each size read from its file.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "431b713bbe131e5edf9f635c3ce69bfd91a5b26e470d56eb32efe03f6c4835a4",
+   "work/build/exports/phase-4/20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png": "da03d1f7cef6b0005bb0d8e87b4b71358165d5bf430c04437560ad0f21b519d2",
+   "work/build/exports/phase-4/20261128_Substack-Wordmark-2688x512.png": "1836170c9a1a06f7bdbf826e708d3576b78b9124a23fc005b4534555485a5123",
+   "work/build/exports/phase-4/20261128_Substack-Email-Banner-1100x220.png": "37ff851c319e687e6f205f852e1e638bee741beb8f56f1f8b75dbbf1e6cac1d6",
+   "work/build/exports/phase-4/20261128_Substack-Post-Chart-S28-1456x1309.png": "a2f94b4f63912b12d17a5ce39c39234bc7210a7f97a68f488f553e8ca6a5c0c7",
+   "work/build/exports/phase-4/20261128_Substack-Share-Image-1200x630.png": "daafe7ef8443f1c0f4d0d8a37790d7e5dd88e0eb7c23b18684b85042321588cb",
+   "work/build/exports/phase-4/20261128_Substack-Welcome-Image-1200x1200.png": "0ea897e565cc614d5f5ed5c46511daf534de7a4d9905b2fe7d7f97ee87b54506",
+   "work/build/exports/phase-4/20261128_Email-Chart-S29-1104x1624.png": "25cde4f72536801d7d20828c4dd83c251bda2cb02f6b48e14d4d87a08709d679",
+   "work/build/exports/phase-4/20261128_Email-Chart-S29-Charcoal-1104x1624.png": "aac47e42c392c23eedaf607aa35ec73f0f87f62124b4c8102cf1ea985d83c6c0",
+   "work/build/exports/phase-4/20261128_Email-Footer-Lockmark-48x48.png": "4ba3260c86da2b78f3a780a359b02c61bf0743ae1c4d4cde857b9d5cfb4bed16",
+   "work/build/exports/phase-4/20261128_Email-Hinge-Divider-B-96x48.png": "13d6d60579694a062c772aed5d16b332cd6076e1cbb8874bf9f9d9a953eac00f",
+   "work/build/exports/phase-4/20261128_Email-Hinge-Divider-B-Charcoal-96x48.png": "a8d308a26457aafae7b1f89961b732f11d7f6d295e34d697d41ef947d4a59776",
+   "work/build/exports/phase-4/20261128_Email-Masthead-L3-564x96.png": "1ff6e35e465eb6ecf395a59077d2c516431df7ab607c68521fada0552c180cf0",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Dark.png": "f24277a0a5bd187207700c8bed0cc1d05c135278b130cda5d55f357435c4548b",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Images-Off.png": "1c1de9018074895aa8871e633c4f672b68b88d5411f7c311f3377b068c8a2d92",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-375-Light.png": "9adb6ba1fafd4f05df40b0b73d8841be4d8a76d12890282a5e0f752268135c5d",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Dark.png": "c7bf8675d202f1814964577ddbcc356c3e1d9da4aff0b010bc9c4af1a4991b7e",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Images-Off.png": "177bd1e737319aef978e31b877d1c6cf84f92a2b969e2b0117a0a38fa8e13997",
+   "work/build/exports/phase-4/20261128_Email-Working-Issue-600-Light.png": "abf28f2afb9dda93b94d7dc6c714b573272c829dd4f06bc9eb495af72201a17b"
+  }
+ },
+ "s-22-opener": {
+  "chapter": "22",
+  "rule": null,
+  "width_px": null,
+  "alt": "Two first screens: a Substack post on a 1440 px desktop, under a Charcoal header with the wordmark, and the working email on a 375 px phone, under its Charcoal masthead.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit: A26’s first screen at 1440 px and A29’s at 375 px.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a26.json": "66d122e7cc0b5091adbb9187935df60f2ccef7f9d020a70deca6f5bf6d232b72",
+   "work/build/app-kit/plates/a29.json": "73f1a94b1264170b603a2c7e9a17914b929f3a8591d5eb20a2ecbad5306632c8"
+  }
+ }
+}

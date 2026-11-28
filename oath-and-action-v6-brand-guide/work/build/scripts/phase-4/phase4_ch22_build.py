@@ -12,7 +12,8 @@ Writes:
     work/build/guide/specimens/manifest-newsletter.json      this chapter's manifest, written whole
 
 Reads, never writes: the Act page's docket file (work/research/20261121_Act-Page-Docket.md) for the email's last story;
-the chart kit's specs for S28 and S29 (work/build/chart-kit/specs/) and their sidecars (work/build/data/) for the words
+research lead 2's R-3 in work/handoffs/phase-4/20261125_Chat-13b-Research-Lead-Notes.md for the post's step; S29's data
+(work/build/data/census-cbp-newspaper-publishers.csv) for the figures the email's words print; the chart kit's specs for S28 and S29 (work/build/chart-kit/specs/) and their sidecars (work/build/data/) for the words
 around each chart; the application kit's plates and the exports manifest once the kit has drawn them; and tokens.json and
 tokens.css (through the stage A helpers).
 
@@ -114,6 +115,29 @@ def chart(sid):
 
 POST_CHART = chart('s28')       # the still in the Substack post (D10)
 EMAIL_CHART = chart('s29')      # the email's lead chart (D01)
+
+# S29's two figures the email's words print, read from its data (DL13b-11, SO-2), never typed: a count that moves stops the
+# build, since the words around it were written for these
+_PAPERS = {r['year']: int(r['employees'])
+           for r in __import__('csv').DictReader(open(ROOT / 'work/build/data/census-cbp-newspaper-publishers.csv'))}
+PAPERS_1998, PAPERS_2023 = f'{_PAPERS["1998"]:,}', f'{_PAPERS["2023"]:,}'
+if (PAPERS_1998, PAPERS_2023) != ('401,373', '91,350'):
+    raise SystemExit('census-cbp-newspaper-publishers.csv: the 1998 and 2023 counts moved; reread the email’s words')
+
+# The post's step (R-3, research lead 2, November 28, 2026): AmeriCorps' comment request on its application questions, read
+# from the research lead's notes, the step's one source here; a fact that moves stops the build (DD-3, section 3.3)
+STEP_FILE = 'work/handoffs/phase-4/20261125_Chat-13b-Research-Lead-Notes.md'
+_ST = _read(STEP_FILE)
+STEP = {
+    'agency': 'AmeriCorps',
+    'closes': 'December 29, 2026',
+    'docket': 'CNCS-2026-0364',
+    'comment_url': 'https://www.regulations.gov/commenton/CNCS-2026-0364-0001',
+    'mail': 'AmeriCorps, Attention: Katie Kane, AmeriCorps, 250 E Street SW, Washington, DC 20525',
+    'notice': 'Agency Information Collection Activities; Comment Request; AmeriCorps Application Questions',
+    'fr_doc': '2026-22216',
+}
+_need(_ST, *STEP.values(), where=STEP_FILE)
 
 # The locked lines (Master Brief section 3; H01), quoted exactly
 TAGLINE = 'A country that answers to its people.'
@@ -252,14 +276,15 @@ PAGES = {
     },
     'A29': {
         'subject': 'Newspaper jobs, and a rule open for comment until ' + DOCKET['closes'],
-        'preview': 'Newspaper publishers employed 91,350 people in 2023, and you can comment on an FDA rule until '
+        'preview': 'Newspaper publishers employed ' + PAPERS_2023 + ' people in 2023, and you can comment on an FDA rule until '
                    + DOCKET['closes'] + '.',
         'date': 'November 25, 2026',
         'web_link': 'Read this email on the web',
         'lead': {
             'kicker': ['Explainer', 'Local news'],
             'headline': 'Newspapers employ fewer than a quarter of the people they did in 1998',
-            'dek': 'Paid jobs at newspaper publishers, print and online, fell from 401,373 in 1998 to 91,350 in 2023.',
+            'dek': 'Paid jobs at newspaper publishers, print and online, fell from ' + PAPERS_1998 + ' in 1998 to '
+                   + PAPERS_2023 + ' in 2023.',
             'evidence': [EMAIL_CHART['label'], EMAIL_CHART['grade']],
             'chart_title': EMAIL_CHART['title'],
             'measure': EMAIL_CHART['measure'],
@@ -735,6 +760,7 @@ def master(path, w, h, style, red='signature', alt=''):
 
 
 WM_DISPLAY = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
+WM_24 = 'work/build/assets/identity/wordmark/20261028_Wordmark-24px-Master.svg'   # 221 by 24: A23 and A28's L1 (DD-3)
 S1 = 'work/build/assets/identity/lockups/20261107_S1-Stacked-Master.svg'
 L3_PRINT = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg'
 # Charcoal letters on a dark ground: the fault Rule 22.2's and 22.9's plates draw (the letters take the ground's own ink)
@@ -766,11 +792,13 @@ def kit_plate(aid):
     return json.loads(f.read_text())
 
 
-def app(aid, views=None):
-    """The kit's placeholder (contract C4), placed only once the kit has drawn the application."""
+def app(aid, views=None, switch=None):
+    """The kit's placeholder (contract C4), placed only once the kit has drawn the application. switch "on" opens the
+    plate with its overlay showing (DD12b-Q3), for a rule the overlay teaches"""
     kit_plate(aid)
     v = f' data-oa-app-views="{views}"' if views else ''
-    return f'<div data-oa-app="{aid}"{v}></div>'
+    sw = f' data-oa-app-switch="{switch}"' if switch else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}></div>'
 
 
 ROWS_CSS = '.rw2+.rw2{margin-top:32px}'
@@ -797,16 +825,18 @@ def scale_words(aid, keys):
     return ', ' + VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
 
 
-def rows(aid, layout):
-    """One placeholder a row, each under a line naming its views and its scale."""
+def rows(aid, layout, switch_on=()):
+    """One placeholder a row, each under a line naming its views and its scale. A view that shows a size a reader meets
+    (sizes, crops, phones, the email at 600 and 375 px) takes a row of its own or a row of views its own width, so the row's
+    one scale (contract C4) leaves it at true size (DD-3). A row whose first view is in switch_on opens with its overlay on."""
     return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
-                   f'{app(aid, " ".join(r))}</div>' for r in layout)
+                   f'{app(aid, " ".join(r), "on" if r[0] in switch_on else None)}</div>' for r in layout)
 
 
-def kit_correct(sid, rid, parts, notes):
+def kit_correct(sid, rid, parts, notes, switch_on=()):
     """A correct plate: the kit's frames, row by row, for one or more applications."""
     r = R[rid]
-    html = css(ROWS_CSS) + '<div class="w">' + ''.join(rows(aid, layout) for aid, layout in parts) + '</div>'
+    html = css(ROWS_CSS) + '<div class="w">' + ''.join(rows(aid, layout, switch_on) for aid, layout in parts) + '</div>'
     return spec(sid, html, rid, r['correct_alt'], kit_inputs=[KIT_PLATES / f'{a.lower()}.json' for a, _ in parts],
                 notes=notes)
 
@@ -839,8 +869,8 @@ def s22_1_failure():
 
 def s22_2_correct():
     return kit_correct('s-22-2-correct', '22.2',
-                       [('A22', [['1080', 'substack-sizes']]), ('A23', [['2688']]),
-                        ('A25', [['1100'], ['email-600', 'email-375']])],
+                       [('A22', [['1080'], ['substack-sizes']]), ('A23', [['2688']]),
+                        ('A25', [['1100'], ['email-600'], ['email-375']])],
                        'Drawn by the application kit (A22, A23 and A25).')
 
 
@@ -856,7 +886,7 @@ def s22_2_failure():
                       'alone keeps its red.')
 
 
-PH = ('.ph{position:relative;max-width:100%;aspect-ratio:1600/600;padding:24px;'
+PH = ('.ph{position:relative;max-width:100%;aspect-ratio:1920/640;padding:24px;'
       'border:1px solid var(--oa-color-border-strong-on-newsprint);background:var(--oa-color-surface-newsprint);'
       'color:var(--oa-color-text-primary-on-newsprint)}'
       '.ph i{position:absolute;width:12px;height:12px;border-color:var(--oa-color-border-strong-on-newsprint);'
@@ -874,8 +904,9 @@ def s22_cover():
     html = (css(PH) + '<div class="w"><div class="ph"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>'
             f'<p class="t">{ws[0]}</p>' + ''.join(f'<p class="sm">{t}</p>' for t in ws[1:]) + '</div></div>')
     return spec('s-22-cover', html, None, x['alt'],
-                notes='Chapter 16’s placeholder (Rule 16.8) at Substack’s cover size, drawn from the tokens; the frame '
-                      'holds its 1,600 by 600 ratio at any width.')
+                notes='Chapter 16’s placeholder (Rule 16.8) in the shape of the photograph the Cover takes, 1,920 by 640 px '
+                      '(DD-3, from R-1: a band the window’s width and 320 px tall, served up to 1,920 px wide), drawn from '
+                      'the tokens; it holds 3 to 1 wherever its words fit and grows taller where they do not.')
 
 
 def s22_3_correct():
@@ -885,18 +916,36 @@ def s22_3_correct():
 
 WEL = ('.wl{display:grid;justify-items:center;gap:16px;padding:32px;max-width:24rem;'
        'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
-       '.wl .sq{display:flex;align-items:center;justify-content:center;width:12rem;aspect-ratio:1;'
-       'background:var(--oa-color-surface-charcoal)}.wl .sq .mk{width:7.2rem}.wl .sq img{width:100%;height:auto}'
+       '.wl .sq{display:flex;align-items:center;justify-content:center;width:20rem;max-width:100%;aspect-ratio:1360/630;'
+       'background:var(--oa-color-surface-charcoal)}.wl .sq .mk{width:52%}.wl .sq img{width:100%;height:auto}'
+       '.wl .sq1{width:12rem;aspect-ratio:1}.wl .sq1 .mk{width:60%}'
        f'.wl .nm{{{ty("h4")};font-family:var(--oa-font-family-reading)}}')
+
+
+def wide_welcome():
+    """True once the kit has drawn DD-3's 1,360 by 630 px welcome image (its export in the manifest)."""
+    man = sorted(EXPORTS.glob('*_Phase-4-Exports-Manifest.json'))
+    return bool(man) and any('Substack-Welcome-Image-1360x630' in f.get('file', '')
+                             for f in json.loads(man[-1].read_text()).get('files', []))
 
 
 def s22_3_failure():
     r = R['22.3']
-    html = (css(WEL) + f'<div class="w"><div class="wl"><div class="sq">{master(S1, 115.2, 49.56, INK_CHAR)}</div>'
+    # DD-3: the welcome image is 1,360 by 630 px with L1 from the 24 px master at 52 percent of its width (707 of 1,360);
+    # until the kit draws it, the fault follows the kit's square with S1, so the rule's two plates show one design
+    if wide_welcome():
+        img = f'<div class="sq">{master(WM_24, 166.4, 18.07, INK_CHAR)}</div>'
+    else:
+        img = f'<div class="sq sq1">{master(S1, 115.2, 49.56, INK_CHAR)}</div>'
+    html = (css(WEL) + f'<div class="w"><div class="wl">{img}'
             '<p class="nm">Oath &amp; Action</p>'
             f'<p class="sm">{PAGES["A28"]["description"]}</p></div></div>')
-    return spec('s-22-3-failure', html, '22.3', r['failure_alt'],
-                notes='A drawing of a fault: the name typed in the reading face under S1, its ampersand the font’s.')
+    return spec('s-22-3-failure', html, '22.3', r['failure_alt'], kit_inputs=sorted(EXPORTS.glob('*_Phase-4-Exports-Manifest.json'))[-1:],
+                notes=('A drawing of a fault: the name typed in the reading face under the welcome image, its ampersand '
+                       'the font’s, beside the one the image draws (DD-3: L1 on a 1,360 by 630 Charcoal image).'
+                       if wide_welcome() else
+                       'A drawing of a fault: the name typed in the reading face under S1, its ampersand the font’s; it '
+                       'follows the kit’s square welcome image until the kit draws DD-3’s 1,360 by 630 image.'))
 
 
 def s22_4_correct():
@@ -968,7 +1017,8 @@ def s22_6_failure():
 
 def s22_7_correct():
     return kit_correct('s-22-7-correct', '22.7', [('A27', [['1200'], ['crops']])],
-                       'Drawn by the application kit (A27, with its crops overlay switched on in the frame).')
+                       'Drawn by the application kit (A27); the plate opens with the crops overlay on, and a reader can '
+                       'switch it off.', switch_on=('1200',))
 
 
 CROP = ('.cr{position:relative;container-type:inline-size;max-width:600px;aspect-ratio:1200/630;'

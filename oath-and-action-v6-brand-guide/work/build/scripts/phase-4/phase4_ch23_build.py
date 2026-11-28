@@ -145,6 +145,14 @@ LAW_NO = _LAW.group(1)
 if 'Unanimous Consent' not in _act('14500')['action'] or 'Unanimous Consent' not in _act('17000')['action']:
     stop('congress-gov-take-it-down-act-actions.csv', 'the Senate’s discharge and passage are no longer by unanimous consent')
 
+# S95: the story's two figures (DL13b-8, SO-6), read from the data with a stop: Mississippi the highest of the 50 states at
+# the end of 2023 and Massachusetts the lowest, as the words say
+_PRISON = [r for r in csv.DictReader(open(DATA / 'bjs-imprisonment-rate-by-state.csv')) if r['code'] not in ('US', 'FED', 'STATE')]
+_RATE = {r['name']: int(r['rate_2023']) for r in _PRISON}
+if (len(_PRISON) != 50 or max(_RATE, key=_RATE.get) != 'Mississippi' or min(_RATE, key=_RATE.get) != 'Massachusetts'):
+    stop('bjs-imprisonment-rate-by-state.csv', 'Mississippi and Massachusetts are no longer the highest and lowest of 50 states')
+RATE_MS, RATE_MA = str(_RATE['Mississippi']), str(_RATE['Massachusetts'])
+
 TAGLINE = 'A country that answers to its people.'
 HANDLE = '@oathandaction'          # DR-302: a stand-in, labeled Illustrative
 ADDRESS = 'oathandaction.org'      # DR-308: a stand-in, labeled Illustrative
@@ -248,12 +256,13 @@ PAGES = {
         'threads': {
             'kicker': ['Explainer', ' · Wages'],
             'headline': ['The federal floor', 'the state rates.'],
-            'figure': '30',
+            'figure': str(ABOVE_2024[0]),
             'counts': 'states and DC with a minimum wage above the federal $7.25 on January 1, 2024',
-            'context': 'Up from 14 states and DC on January 1, 2010.',
+            'context': 'Up from ' + str(ABOVE_2010[0]) + ' states and DC on January 1, 2010.',
             'source': short_source(S84, 'January 1 rates, 2010 and 2024')
                       + ' Some rates apply only to larger employers.',
-            'alt_short': 'The federal floor and the state rates: 30 states and DC set a minimum wage above $7.25 in 2024.',
+            'alt_short': 'The federal floor and the state rates: ' + str(ABOVE_2024[0]) + ' states and DC set a minimum wage '
+                         'above $7.25 in 2024.',
             'post': S84['title'] + ' Source: U.S. Department of Labor, Wage and Hour Division, state minimum wages, '
                                    'January 1 of 2010 and 2024.',
         },
@@ -281,8 +290,8 @@ PAGES = {
     'A36': {
         'kicker': ['Explainer', ' · Prisons'],
         'headline': ['State prisons', 'their rates.'],
-        'figures': [['652', 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023'],
-                    ['96', 'in Massachusetts, the lowest of the 50 states']],
+        'figures': [[RATE_MS, 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023'],
+                    [RATE_MA, 'in Massachusetts, the lowest of the 50 states']],
     },
     'A37': {'post': S24['title'] + ' Source: U.S. Census Bureau, Business Formation Statistics, 2019 and 2025.',
             'link_words': 'Read the explainer'},
@@ -740,7 +749,8 @@ def s23_1_failure():
 
 
 def s23_2_correct():
-    return kit_correct('s-23-2-correct', '23.2', [('A33', [['x', 'x-feed'], ['threads', 'threads-feed']])],
+    # DD-3: each feed view in a row of its own, so it draws at true size beside nothing wider (one scale a row, contract C4)
+    return kit_correct('s-23-2-correct', '23.2', [('A33', [['x'], ['x-feed'], ['threads'], ['threads-feed']])],
                        'Drawn by the application kit (A33, A01’s layout with chapter 23’s words).')
 
 
@@ -763,12 +773,18 @@ TABLE = (f'.tb{{border-collapse:collapse;width:100%;{ty("bodySmall")}}}'
 def s23_3_correct():
     r = R['23.3']
     h = r['table_head']
-    items = [('X', PAGES['A33']['x']['alt_short'], PAGES['A33']['x']['post']),
-             ('Threads', PAGES['A33']['threads']['alt_short'], PAGES['A33']['threads']['post']),
-             ('Instagram', S95['alt'], PAGES['A34']['post']),
-             ('The carousel', PAGES['A35']['finding'], PAGES['A35']['post'])]
-    body = ''.join(f'<tr><td data-k="{h[0]}">{a}</td><td data-k="{h[1]}">{b}</td><td data-k="{h[2]}">{c}</td></tr>'
-                   for a, b, c in items)
+    # each post's short alt, its full alt where the editor has written one and the table's head names a fourth column
+    # (AL-45: 'Post', 'Short alt', 'Full alt', 'Post words'), and its words
+    a33, a34, a35 = PAGES['A33'], PAGES['A34'], PAGES['A35']
+    items = [('X', a33['x']['alt_short'], a33['x'].get('alt'), a33['x']['post']),
+             ('Threads', a33['threads']['alt_short'], a33['threads'].get('alt'), a33['threads']['post']),
+             ('Instagram', a34.get('alt_short', S95['alt']), a34.get('alt'), a34['post']),
+             ('The carousel', a35.get('alt_short', a35['finding']), a35.get('alt'), a35['post'])]
+    full = len(h) == 4
+    if full and not all(f for _, _, f, _ in items):
+        stop('PAGES', 'Rule 23.3’s table names a full alt column, and a post has no full alt (alt) yet')
+    cols = (lambda a, b, f, c: (a, b, f, c)) if full else (lambda a, b, f, c: (a, b, c))
+    body = ''.join('<tr>' + ''.join(f'<td data-k="{k}">{v}</td>' for k, v in zip(h, cols(*it))) + '</tr>' for it in items)
     html = (css(TABLE) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{body}</tbody></table></div>')
     return spec('s-23-3-correct', html, '23.3', r['correct_alt'],
@@ -854,7 +870,7 @@ def s23_6_failure():
 
 def s23_7_correct():
     return kit_correct('s-23-7-correct', '23.7',
-                       [('A35', [['slide-1', 'slide-2', 'slide-3'], ['slide-4', 'slide-5', 'slide-6']])],
+                       [('A35', [['slide-1', 'slide-2'], ['slide-3', 'slide-4'], ['slide-5', 'slide-6']])],
                        'Drawn by the application kit (A35, the six slides).')
 
 
@@ -1000,6 +1016,34 @@ def check_words():
     walk(FRAME, 'FRAME')
     walk(PROFILE, 'PROFILE')
     walk(PAGES, 'PAGES')
+    check_limits()
+
+
+# R-6 (research lead 2, November 28, 2026) and F4 to F6: the lengths a platform takes, so the editor's words always fit
+LIMITS = {'bio': 150, 'bio_x': 160, 'name': 50, 'handle': 15, 'x_post': 280, 'x_link': 23, 'threads_post': 500,
+          'instagram_post': 2200, 'alt': 1000}
+
+
+def check_limits():
+    L, bad = LIMITS, []
+    for k, v in PROFILE['bio'].items():
+        if len(v) > L['bio']:
+            bad.append(f'PROFILE bio {k}: {len(v)} characters, over the 150 every bio keeps (R-6)')
+    if len(PROFILE['bio']['x']) > L['bio_x'] or len(PROFILE['name']) > L['name'] or len(PROFILE['handle'].lstrip('@')) > L['handle']:
+        bad.append('PROFILE: X’s bio, the name or the handle is over X’s limit (R-6)')
+    if TAGLINE not in PROFILE['bio']['x']:
+        bad.append('PROFILE bio x: the header’s tagline repeats in X’s bio, word for word (AL-49)')
+    # an X post carries its link last, on its own line, counted at 23 (AL-46)
+    posts = [('A33 x', PAGES['A33']['x']['post'], L['x_post'] - L['x_link'] - 1),
+             ('A33 threads', PAGES['A33']['threads']['post'], L['threads_post']),
+             ('A34', PAGES['A34']['post'], L['instagram_post']), ('A35', PAGES['A35']['post'], L['threads_post']),
+             ('A37', PAGES['A37']['post'], L['x_post'] - L['x_link'] - 1)]
+    bad += [f'{w}: post words {len(t)} characters, over {n}' for w, t, n in posts if len(t) > n]
+    alts = [('A33 x', PAGES['A33']['x'].get('alt')), ('A33 threads', PAGES['A33']['threads'].get('alt')),
+            ('A34', PAGES['A34'].get('alt')), ('A35', PAGES['A35'].get('alt'))]
+    bad += [f'{w}: alt {len(t)} characters, over 1,000 (AL-45)' for w, t in alts if t and len(t) > L['alt']]
+    if bad:
+        raise SystemExit('; '.join(bad))
 
 
 def main():
