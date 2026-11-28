@@ -4,7 +4,7 @@ Data visualization lead (oa-dataviz-systems-lead), chat 13b, started November 28
 
 ## Where I am
 
-22:10 UTC. Rulings done. Read the role file, CLAUDE.md, the brief (sections 1, 2, 3.8, 4), the design director's notes (R-4, R-8), the specifications file (sections 0, 1, 2.5 to 2.8, 3, 6, 8 to 14), the research lead's F2 to F8, the accessibility lead's AL-38 to AL-52, DR-52 to DR-61, DR-64, DR-255, DR-211, DR-268, DR-291, DR-308, D3-489, Rules 01.9, 06.2, 06.3, 08.2, 11.2, 13.1, 13.6, 13.8 and 14.141, the specs of S17, S19, S20, S24, S28, S29, S62, S84 and S95 and their data files. Measured the kit's own drawings in Node and the stills' source block in one Chromium (Tested). Rulings below; turn 2 waits for Engineer S's "Chapter 22 drawn" or "Chapter 23 drawn".
+22:41 UTC. Turn 2 done: sign-off SO-1 to SO-7 (below), every chart and figure signed off on the exports and the plates, the word faults listed under Requests for the editor's turn. Turn 1, 22:10 UTC: rulings done. Read the role file, CLAUDE.md, the brief (sections 1, 2, 3.8, 4), the design director's notes (R-4, R-8), the specifications file (sections 0, 1, 2.5 to 2.8, 3, 6, 8 to 14), the research lead's F2 to F8, the accessibility lead's AL-38 to AL-52, DR-52 to DR-61, DR-64, DR-255, DR-211, DR-268, DR-291, DR-308, D3-489, Rules 01.9, 06.2, 06.3, 08.2, 11.2, 13.1, 13.6, 13.8 and 14.141, the specs of S17, S19, S20, S24, S28, S29, S62, S84 and S95 and their data files. Measured the kit's own drawings in Node and the stills' source block in one Chromium (Tested). Rulings below; turn 2 waits for Engineer S's "Chapter 22 drawn" or "Chapter 23 drawn".
 
 ## Rulings
 
@@ -71,6 +71,63 @@ Every measure here is the chart kit's own drawing, made in Node with no browser:
 
 Rulings done, 22:10 UTC (written 21:58 to 22:07, the Chromium measure added to DL13b-1 and DL13b-2 at 22:09).
 
+## Sign-off
+
+Turn 2, from 22:35 UTC, after Engineer S's "Chapter 22 drawn, 22:23 UTC" and "Chapter 23 drawn, 22:23 UTC". Each batch is read on the export's pixels (`work/build/exports/phase-4/`, dated 20261128), on the build's export pages and frames (Engineer S's scratch, `r22/out/` and `r23/out/`, built 22:30:52 to 22:32:00 UTC) and on the plates (`work/build/app-kit/plates/a22.json` to `a37.json`), against each chart's spec and DL13b-1 to DL13b-11. The generators have not placed chapters 22 and 23 in the page yet, so "as placed" means the plate's frames. Words in the frames are stand-ins until the editor's turn: I sign off figures, labels, measures, source lines and marks, and list each word fault under Requests. "Signed off" means the drawing and every figure may ship; a batch's word faults must clear in the editor's turn before its exports ship.
+
+**SO-1. A26, S28's still in the Substack post: signed off.**
+- The drawing is the chart kit's own: the export page's SVG equals `K.draw` of S28 at 327 px on Newsprint, element for element once the browser's closing tags are normalized, and its foot equals `K.figure`'s `div.oac-src` byte for byte. A fresh capture of that page at a scale of 4.4526 equals `20261128_Substack-Post-Chart-S28-1456x1309.png` byte for byte (22:39 UTC).
+- 1,456 by 1,309 px, 0.90 of its width, under the 1:1 limit. Every figure matches the data: 32,054 and 24,698 locations, 314,723 and 201,423 employees, the low of 166,962 in 2021. Source line and credit as the sidecar and spec print them, contrast 5.49 to 1 on the pixels' own inks.
+- Measure: the sentences read 66.8 px and the source line 57.9 px in the file; in the frames, 33.4 and 28.9 px at 728 and 16.4 and 14.2 px at 358, and by arithmetic 13.6 at 343 and 13.0 at 328 px.
+- The frames `1440-chart` and `390-chart` carry the live parts in the kit's order: evidence line, title, measure line, reading guide, the still, the caption (the sidecar's line word for word, then the table link), then note 2 word for word. Both frames hold the same drawing.
+- Word faults (Requests): the post's title, "Civic groups with paid staff and the towns that lost them", claims towns, and S28 counts the United States only; the lead's examples ("a neighborhood association") must come from NAICS 813410's own definition.
+
+**SO-2. A29, S29 in the working email, light and dark: signed off.**
+- Both stills are the kit's own: each export page's SVG equals `K.draw` of S29 at 327 px on its ground, and the foot equals `K.figure`'s block. A fresh capture equals the light PNG byte for byte. The Charcoal PNG differs only in its last row of pixels (1,104 pixels, at most 14 levels), the box's edge, and not in the drawing.
+- 1,104 by 1,624 px each. Ticks 0 to 500,000, the years 1998 and 2023, labels "401,373 in 1998" and "91,350 in 2023", the area's label; the source line reads 5.49 to 1 on Newsprint and 7.26 to 1 on Charcoal.
+- Measure: 13 px words read 43.9 px in the file, 21.9 at 552, 13.6 at 343 and 13.0 at 327.
+- The HTML carries S29's grade line, title, measure line and reading guide before the image and the sidecar's source line after it, word for word. Both images take S29's alt; the dark view shows the Charcoal twin. The plain-text part carries the title, the measure line, the reading guide, the alt as the finding, the source line and the table's address.
+- Word faults (Requests): the headline's present tense "employ" for a 2023 count; the dek's "Paid jobs" for a count of paid employees; the kicker's topic "Local news" for a count of every newspaper publisher, national ones included; the qualification paragraph leaves out online-only news sites by name. The preview and the dek type 91,350 and 401,373 instead of reading them.
+
+**SO-3. A33, the one-figure cards on X (S17) and Threads (S84), with A31's and A33's feed frames: signed off.**
+- The X card prints 274, the 118th Congress, 2023 and 2024, "The fewest of the ten Congresses from 2005 to 2024." and the ruled short source line (three lines, the qualification "A count of laws, short or long." kept).
+- The Threads card prints 30, "states and DC", January 1, 2024, "Up from 14 states and DC on January 1, 2010." and the ruled short source line ("Some state rates cover only larger employers.").
+- Each figure is in the text's ink, with B the one red (D3-489), every word inside A01's 3:4 box, the band whole in the X feed, the Threads feed and A31's frame at 254.4 px.
+- The generator reads 274 from the data with a stop if it changes. It types "30" but stops if the data reads anything other than 30 and 14 with DC.
+- Word faults (Requests): the generator still holds "charted" and the long source lines, which print only because the renderer substitutes the ruled stand-ins; the X post words say "the fewest of the ten Congresses charted" and leave out the count's qualification; the Threads post words leave out "some rates apply only to larger employers". The counts line breaks "2023 and / 2024", leaving the second year alone on its line.
+
+**SO-4. A34, S95's card at both crops, and A32's grid: signed off.**
+- Both exports equal the chart kit's own build PNGs byte for byte (SHA-256, `20261128_S95-Social-Data-Card-1080x1350-Newsprint.png` and `-1080x1080-`), with every figure and label of the spec: 652, 96, 318, the axis 0 to 600, the open dots' key, the note and the card source line.
+- The grid shows S95 once, as the portrait, its words whole inside the 3:4 cut, with no band added. The square frame stays in the guide only.
+- For the design director (Requests): the grid draws the carousel twice, slide 1 and slide 6 in cells of their own, where a carousel takes one cell.
+
+**SO-5. A35, S62's record as six slides and X's four squares: signed off, the drawing and every fact.**
+- Every tracker shows the record's end: 1, 4, 5 and 6 done, 2 and 3 struck, no red, no "now".
+- Each step keeps its own number ("Step 4 of 6") and its date from the record: January 16, February 13, April 28 and May 19, 2025.
+- Slide 4 prints 409 to 2 with the suspension and two-thirds, and slide 5 prints Public Law 119-12.
+- Slide 6 carries the evidence label, the grade line, the title word for word and the ruled short source line. The bands read "Slide n of 6" and "n of 4", and slides 2 to 5 and the squares carry the record line.
+- The `x-grid` cut keeps every tracker and word.
+- Word faults (Requests), required before the exports ship:
+  - Slide 1's tracker strikes two steps with no words to say so (Rule 11.2), and its headline names two dates from the record with no record line in its band.
+  - Slide 3 does not say the committee held no hearing and no vote.
+  - Slide 2's "Senators introduced" names sponsors the record file does not hold.
+  - Slide 4 should keep S62's "two-thirds of those voting".
+  - Slide 5 should say the bill became Public Law 119-12.
+  - The post words leave out "with no recorded vote".
+  - The generator's headline is still "A Senate vote & four months.", which the renderer replaces with the ruled stand-in "Filed in January & law by May.".
+
+**SO-6. A36, the Instagram story: signed off.**
+- Two figures in the title's order, 96 for Massachusetts and 652 for Mississippi, each with "sentenced prisoners per 100,000 residents" and "at the end of 2023". One ink, one size, one weight; no chart; B the one red.
+- The source line "Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7." sits inside the safe box with the sign-off.
+- Word faults (Requests): the generator types 652 and 96 with no check against the data (the renderer's ruled stand-in types them too), and still holds the draft figure lines.
+
+**SO-7. Everything else that could carry a figure.**
+- A27's share card, A22, A23, A25, A28 and A30 carry no chart and no figure (DL13b-3). A28 uses no S20 figure.
+- A37 draws A09 with no post words, so DL13b-NF2 stays open; the generator's S24 post words still leave out the qualification (Requests).
+- The FDA docket's dates in A29 are read from the docket file (DR-309) and are not a chart.
+
+Sign-off done, 22:41 UTC: seven batches, every chart and figure signed off. The word faults go to the editor and the design director (Requests).
+
 ## Routine calls
 
 - D4-xxx | S28's and S29's stills are drawn at 327 px, not 343 | 327 keeps the kit's 13 px words at 13 px or more at a 360 px window's 328 px Substack column and in a mail app that strips the email's phone query (327 px at 375); at 343 both read 12.4 px. The kit draws both at 327 with 0 faults
@@ -85,8 +142,45 @@ Rulings done, 22:10 UTC (written 21:58 to 22:07, the Chromium measure added to D
 
 - **Rulings on R-4 and R-8** (21:58 to 22:10 UTC): DL13b-1 to DL13b-11 above, with the Chromium measure of the stills' height (22:09).
 - `work/handoffs/phase-4/20261125_Chat-13b-Dataviz-Lead-Notes.md`: this file, created 22:07 UTC.
+- **Sign-off, turn 2** (22:35 to 22:41 UTC): SO-1 to SO-7 above, every chart and figure chapters 22 and 23 draw.
 
 ## Requests
+
+Turn 2 (22:41 UTC), word faults found in the sign-off. Each must clear before its batch's exports ship:
+- **Editor** (`phase4_ch22_build.py`, `phase4_ch23_build.py`, your turn):
+  - **A26:**
+    - The title names towns, and S28 counts the United States only.
+    - The lead's examples must come from NAICS 813410's definition. The research lead checks "neighborhood association" against it.
+  - **A29:**
+    - The headline in the past tense with its year ("employed ... in 2023").
+    - "Paid employees" in place of "Paid jobs".
+    - A topic word other than "Local news", since the count covers every newspaper publisher.
+    - Name the online-only news sites the count leaves out.
+  - **A33:**
+    - Write the ruled context and short source lines into the generator.
+    - The X post: name the set in years in place of "charted", and add "A count of laws, short or long." (fits 280 with the link).
+    - The Threads post: add "Some state rates cover only larger employers."
+  - **A35:**
+    - The headline without "vote".
+    - "Slide {n} of {total}" in the generator.
+    - Slide 2: "introduced in the Senate".
+    - Slide 3: says the Senate's Committee on Commerce, Science, and Transportation held no hearing and no vote.
+    - Slide 4: "two-thirds of those voting".
+    - Slide 5: "and it became Public Law 119-12".
+    - The post words add "with no recorded vote".
+  - **A36:** the ruled figure lines.
+  - **A37:** S24's post words add "an application is a filing for a tax ID; many never hire".
+  - **A34:** the full alt per AL-45 names the card's own words (the key, the note, the source line), with figures as the card prints them.
+- **Generator holders** (DL13b-11), for both generators:
+  - Read 91,350 and 401,373 (A29's preview and dek), 30 and 14 (A33) and 652 and 96 (A36) from their data files, with a stop, as 274 is read.
+  - Typed figures in Engineer S's ruled stand-ins go when the editor's words land.
+- **Design director:**
+  - A32's grid shows the carousel in two cells (slides 1 and 6); a carousel takes one.
+  - A35 slide 1 needs a line under its tracker that says steps 2 and 3 never happened (Rule 11.2), and the record line in its band, since its headline names two dates from the record.
+  - The A33 counts line leaves "2024" alone on its line.
+- **Accessibility lead** (information, not a data fault): in A29's images-off views the S29 image keeps its full box, so about 400 px of empty ground falls between the alt text and the live source line at 375 px.
+
+Turn 1 (22:10 UTC):
 
 - **Design director** (`work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md`, your file): 3.4 and 6.4, the drawn width 327 px, the picture's foot as DL13b-1 sets it, and the export heights (about 1,309 and 1,624 px); 3.4 and 6.4, the reading guide and note 2 as live text; 12.1, the grid shows S95 once, as the portrait, and its band line does not hold for S95; 12.2, Instagram posts the portrait; 12.3, slide 1 takes the slashes, slides 2 to 5 keep the end states, the place words name the slide and X's squares keep the steps' own numbers, slide 6 takes the evidence label and grade line, each band its record line; 12.4, the story's measure words and source line; 13, S17's context names its set in years; 10.3 and A37, the link card for S24's words (DL13b-9).
 - **Editor** (the generators' word fields, in your turn): S17's context (DL13b-6); the slides' headline in place of "A Senate vote & four months." and their place words (DL13b-7); the story's figure lines (DL13b-8); the post's and the email's paragraphs that carry note 2 (DL13b-1, DL13b-2); S24's post words (DL13b-9). The figures, the source lines and the chart's own words stay as the specs hold them.
@@ -110,9 +204,18 @@ Rulings done, 22:10 UTC (written 21:58 to 22:07, the Chromium measure added to D
 - Alt and title lengths of S17, S28, S29, S62, S84 and S95 counted.
 - One Chromium, one tab, after the gate's "OK to open one" (22:08:28 UTC), closed at 22:09:01 (`still.mjs`, Playwright, device scale 1, the guide's fonts, `tokens.css` and `kit.css`): `K.draw`'s drawing and `K.figure`'s `div.oac-src` in an `.oac-fig` at 327 and 343 px, on Newsprint and Charcoal. S28: five source lines, 298 px at both widths (ratio 0.911 at 327, 0.869 at 343). S29: five lines, 485 px (1.483 and 1.414; the email has no 1:1 limit). The credit sits 4 px under the source line; the source line is 13 px in the secondary ink on each ground.
 
+- **Turn 2** (22:35 to 22:41 UTC):
+  - `parity.mjs`, Node: each still's SVG on Engineer S's export pages against `K.draw` at 327 px on its ground, equal once closing tags are normalized; the foot against `K.figure`'s `div.oac-src`, byte for byte; the plates A26 and A29 hold the same drawing in their chart frames.
+  - `pixels.mjs`, one Chromium, one tab, after "OK to open one" (22:39:36 UTC), closed 22:39:51: each export page captured again at its scale. The S28 still and the light S29 still are byte for byte their exports. The Charcoal still differs in its last pixel row only, measured with PIL.
+  - SHA-256 of S95's two exports against the chart kit's own build PNGs: equal.
+  - Looked at every chart and figure export at full size: the S28 still, both S29 stills, both S95 crops, both one-figure cards, slides 1 to 6, square 2 and the story. Also the frames: A26 `390-chart`, A29 375 dark and images off (cropped), A32 `profile-1440`, A33 `threads-feed`, A31 `profile-390`, A35 `x-grid`, A27 `1200`.
+  - The build's facts (`facts.json`) read for every word, its size and each alt in A26, A33, A34, A35 and A36. The email's HTML and plain text read for every chart word against S29's spec and sidecar. Both generators' `--page-words all` read for every figure.
+  - Contrast of the stills' source line from its computed colors: 5.49 to 1 on Newsprint, 7.26 on Charcoal.
+
 ## Not tested
 
-- The source block's wrap was measured in Chromium at 327 and 343 px only, with the drawing inline; Engineer S's page decides the export's own height, and `check-dimensions.py` checks the ratio.
-- No export exists yet: nothing measured on pixels, no contrast read, no PNG of S95's card built (the kit's build opens a browser; Engineer S runs it).
-- Chapter 11's tracker on the slides was not drawn by me; its states are ruled from Rule 11.2 and S62's record, and the sign-off in turn 2 reads the drawing.
+- The frames as the page places them: the generators have not written chapters 22 and 23, so I read the plates' frames, not the built page.
+- Squares 1, 3 and 4 were read from the build's facts and the `x-grid` frame, not looked at one by one at full size.
+- No live platform: Substack's recompression of the still, Threads' and Instagram's crops, and real mail apps with images off and in dark mode.
+- The editor's final words: every word fault above is checked again when they land, and the exports are not signed for shipping until then.
 - How Substack's image server recompresses a PNG, how Threads' feed cuts a tall picture and whether Instagram's grid cuts a square to 3:4: not measured (F2, F5, F6).
