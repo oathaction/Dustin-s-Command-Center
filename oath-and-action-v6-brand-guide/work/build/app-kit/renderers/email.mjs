@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { esc, mark, token_value } from '../lib.mjs';
-import { GEN22, KF_CSS, STILL_CSS, STILL_PX, build_views, chart_still, chip, composed, page_words, still_html } from './kit-frame.mjs';
+import { GEN22, KF_CSS, STILL_CSS, STILL_PX, build_views, self_close, chart_still, chip, composed, page_words, still_html } from './kit-frame.mjs';
 
 export const type = 'email';
 const L3M = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg';            // 282 by 48, the masthead's
@@ -37,7 +37,7 @@ const STY = {
   box: 'display:inline-block;padding:10px 0;line-height:24px',
   hr: 'border-top:1px solid {c:--oa-color-palette-stone};font-size:0;line-height:0',
   hl: 'border-bottom:1px solid {c:--oa-color-identity-hinge-divider-on-newsprint};font-size:0;line-height:0',
-  ask: 'display:inline-block;padding:12px 20px;font-size:19px;line-height:24px;font-weight:700;text-decoration:none;background-color:{c:--oa-color-action-ask-fill-on-newsprint};color:{c:--oa-color-action-ask-label-on-newsprint};border:1px solid {c:--oa-color-border-strong-on-newsprint}',
+  ask: 'display:inline-block;padding:12px 16px;font-size:19px;line-height:24px;font-weight:700;text-decoration:none;background-color:{c:--oa-color-action-ask-fill-on-newsprint};color:{c:--oa-color-action-ask-label-on-newsprint};border:1px solid {c:--oa-color-border-strong-on-newsprint}',
   ill: 'font-size:13px;line-height:18px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:0 4px;border:1px solid {c:--oa-color-text-secondary-on-newsprint};color:{c:--oa-color-text-secondary-on-newsprint}',
   illd: 'font-size:13px;line-height:18px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:0 4px;border:1px solid {c:--oa-color-text-secondary-on-charcoal};color:{c:--oa-color-text-secondary-on-charcoal}',
   img: 'display:block;border:0;height:auto',
@@ -47,7 +47,7 @@ const STY = {
 const DARK = {
   np: 'background-color:{c:--oa-color-surface-charcoal}', t1: 'color:{c:--oa-color-text-primary-on-charcoal}', t2: 'color:{c:--oa-color-text-secondary-on-charcoal}',
   a: 'color:{c:--oa-color-text-primary-on-charcoal}', hl: 'border-bottom-color:{c:--oa-color-identity-hinge-divider-on-charcoal}',
-  mh: 'border-bottom:1px solid {c:--oa-color-palette-stone}', ft: 'border-top:1px solid {c:--oa-color-palette-stone}', pn: 'border:1px solid {c:--oa-color-palette-stone}',
+  mh: 'border-bottom:1px solid {c:--oa-color-palette-stone}', pn: 'border:1px solid {c:--oa-color-palette-stone}',
   ask: 'border-color:{c:--oa-color-action-ask-fill-on-charcoal}', ill: 'border-color:{c:--oa-color-text-secondary-on-charcoal};color:{c:--oa-color-text-secondary-on-charcoal}',
   'oa-l': 'display:none', 'oa-d': 'display:block;max-height:none;overflow:visible',
 };
@@ -115,7 +115,7 @@ function email(W, mode, o) {
     + `<div style="padding-top:8px">${linkp(L.link, U.piece_url, 'piece_url')}</div>`
     + `</td></tr>`);
   // the divider: Rule 12.1's hairline, 24 px above and below
-  rows.push(`<tr><td${at('np pad', pad(24, 24))}>${T(' width="100%"')}<tr><td${at('hr')}>&nbsp;</td></tr></table></td></tr>`);
+  rows.push(`<tr${F ? '' : ' data-oa-section="last story"'}><td${at('np pad', pad(24, 24))}>${T(' width="100%"')}<tr><td${at('hr')}>&nbsp;</td></tr></table></td></tr>`);
   // the last story: the record, the panel, the hinge divider, the step and the ask
   const [k1, ...k2] = String(X.kicker).split(' · ');
   rows.push(`<tr><td${at('np pad', pad(0, 40))}>`
@@ -132,14 +132,16 @@ function email(W, mode, o) {
     + P(esc(X.step), 'f body t1 b m0', 'padding-top:24px').replace('<p ', '<p data-part="step" ')
     + `<div style="padding-top:16px">${T('')}<tr><td><!-- slot: step_url; the record's own page --><a href="${esc(D.comment_url)}"${at('f ask')}>${esc(X.ask)}</a></td></tr></table></div>`
     + `</td></tr>`);
-  // the footer: Rule 08.2's row, the tagline, then the lines the law and the reader need
-  const why = esc(FT.why).replace(/\{\{signup_place\}\}/, () => slot('signup_place', FT.signup_place, true, true));
-  const flink = (words, url, name) => `<p${at('f cap td m0')}><!-- slot: ${name}; replace with your sending service's merge tag --><a href="${esc(url)}"${at('f cap tn a box')}>${esc(words)}</a></p>`;
-  rows.push(`<tr><td${at('chb pad ft', pad(32, 32))}>`
-    + `${T('')}<tr><td style="width:24px;vertical-align:middle">${img('lockmark', IM.lockmark || '', 'f tn')}</td>`
-    + `<td style="width:12px;font-size:0;line-height:0">&nbsp;</td><td${at('f small tn', 'vertical-align:middle;max-width:260px')}>${esc(FT.tagline)}</td></tr></table>`
-    + `<p${at('f cap td m0', 'padding-top:24px')}>${why}</p>`
-    + `<p${at('f cap td m0', 'padding-top:8px')}>${slot('sender_name', FT.sender, false)}, ${slot('postal_address', FT.postal_address, true, true)}</p>`
+  // the footer (DD-3 6.2): on Newsprint under a 1 px Stone hairline, 32 px above and below; Rule 08.2's row with the lockmark
+  // on Newsprint (its Charcoal twin in the dark treatment), the tagline in the primary ink, the lines in the secondary ink,
+  // the links in the primary ink, underlined, each its own 44 px row
+  const why = esc(FT.why).replace(/\{\{signup_place\}\}/, () => slot('signup_place', FT.signup_place, true));
+  const flink = (words, url, name) => `<p${at('f cap t2 m0')}><!-- slot: ${name}; replace with your sending service's merge tag --><a href="${esc(url)}"${at('f cap t1 a box')}>${esc(words)}</a></p>`;
+  rows.push(`<tr${F ? '' : ' data-oa-section="footer"'}><td${at('np pad', pad(0, 32))}>${T(' width="100%"')}<tr><td${at('hr')}>&nbsp;</td></tr></table>`
+    + `<div style="padding-top:32px">${T('')}<tr><td style="width:24px;vertical-align:middle">${img('lockmark', IM.lockmark || '', 'f t1', 'oa-l')}${img('lockmark_dark', IM.lockmark || '', 'f t1', 'oa-d', ';display:none;max-height:0;overflow:hidden;mso-hide:all')}</td>`
+    + `<td style="width:12px;font-size:0;line-height:0">&nbsp;</td><td${at('f small t1', 'vertical-align:middle;max-width:260px')}>${esc(FT.tagline)}</td></tr></table></div>`
+    + `<p${at('f cap t2 m0', 'padding-top:24px')}>${why}</p>`
+    + `<p${at('f cap t2 m0', 'padding-top:8px')}>${slot('sender_name', FT.sender, false)}, ${slot('postal_address', FT.postal_address, true)}</p>`
     + `<div style="padding-top:8px">${flink(FT.unsubscribe, U.unsubscribe_url, 'unsubscribe_url')}${flink(FT.preferences, U.preferences_url, 'preferences_url')}${flink(W.web_link, U.web_version_url, 'web_version_url')}</div>`
     + `</td></tr>`);
   const body = `<div lang="en" dir="ltr"${at('np', 'margin:0;padding:0')}>`
@@ -207,10 +209,12 @@ export async function render(spec) {
     export: { name, platform: null, expect: null, note: 'an image of the working email; no row of the specifications table covers it yet (Request R-S1)' } });
   const l3 = mark(L3M, { cls: 'em-mk', width: 282, height: 48, red: 'signature' });
   const lk = mark(LOCK24, { cls: 'em-mk', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' });
+  const lkN = mark(LOCK24, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' });
   const bN = mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' });
   const views = [
     imgv('img-masthead', 282, 48, 2, l3, W.images.masthead, 'Email-Masthead-L3-564x96'),
-    imgv('img-lockmark', 24, 24, 2, lk, '', 'Email-Footer-Lockmark-48x48'),
+    imgv('img-lockmark', 24, 24, 2, lkN, '', 'Email-Footer-Lockmark-48x48', 'newsprint'),
+    imgv('img-lockmark-dark', 24, 24, 2, lk, '', 'Email-Footer-Lockmark-Charcoal-48x48'),
     imgv('img-divider', 48, 24, 2, `<span style="position:absolute;left:13.5px;top:0">${bN}</span>`, '', 'Email-Hinge-Divider-B-96x48', 'newsprint'),
     imgv('img-divider-dark', 48, 24, 2, `<span style="position:absolute;left:13.5px;top:0">${bN}</span>`, '', 'Email-Hinge-Divider-B-Charcoal-96x48', 'charcoal'),
     { ...imgv('img-chart', STILL_PX, 0, 1104 / STILL_PX, `<div data-measure="block">${still(light, 'newsprint')}</div>`, W.lead.alt, 'Email-Chart-S29-1104xHEIGHT', 'newsprint'), floor_px: +(13 * 1104 / STILL_PX).toFixed(2) },
@@ -225,6 +229,7 @@ const CSS = KF_CSS + STILL_CSS + `
 .em table{border-collapse:separate}
 .em-pic{position:relative;overflow:hidden}
 .em-mk{display:block;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal)}
+.em-mk-np{display:block;color:var(--oa-color-text-primary-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-text-primary-on-newsprint)}
 .em-b{display:block;color:var(--oa-color-identity-hinge-divider)}
 .em-pt{box-sizing:border-box;margin:0;padding:24px;white-space:pre-wrap;overflow-wrap:anywhere;font:var(--oa-font-weight-regular) 15px/24px var(--oa-font-family-reading);color:var(--oa-color-text-primary-on-white);background:var(--oa-color-surface-white)}
 ` + rules(STY, 'frame', '.em ', false) + rules(DARK, 'frame', '.em--dark ', true) + rules(PHONE, 'frame', '.em--phone ', true);
@@ -258,7 +263,8 @@ export async function build(args) {
   // 2. the file and its plain-text part
   const images = {
     masthead: { file: file_of('masthead'), w: 282, h: 48, draw: () => mark(L3M, { cls: 'em-mk', width: 282, height: 48, red: 'signature' }) },
-    lockmark: { file: file_of('lockmark'), w: 24, h: 24, draw: () => mark(LOCK24, { cls: 'em-mk', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' }) },
+    lockmark: { file: file_of('lockmark'), w: 24, h: 24, draw: () => `<span class="oa-surface-newsprint" style="display:block;width:24px;height:24px">${mark(LOCK24, { cls: 'em-mk-np', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' })}</span>` },
+    lockmark_dark: { file: file_of('lockmark-dark'), w: 24, h: 24, draw: () => `<span class="oa-surface-charcoal" style="display:block;width:24px;height:24px">${mark(LOCK24, { cls: 'em-mk', width: 24, height: 24, red: 'signature', attrs: 'shape-rendering="crispEdges"' })}</span>` },
     divider: { file: file_of('divider'), w: 48, h: 24, draw: () => `<span class="oa-surface-newsprint" style="position:relative;display:block;width:48px;height:24px"><span style="position:absolute;left:13.5px;top:0">${mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' })}</span></span>` },
     divider_dark: { file: file_of('divider-dark'), w: 48, h: 24, draw: () => `<span class="oa-surface-charcoal" style="position:relative;display:block;width:48px;height:24px"><span style="position:absolute;left:13.5px;top:0">${mark(AMP24, { cls: 'em-b', width: 21, height: 24, attrs: 'shape-rendering="crispEdges"' })}</span></span>` },
     chart: { file: file_of('chart'), w: 552, h: Math.round(chart_css_h * 552 / STILL_PX), draw: (oo) => scaled(S.still(S.light, 'newsprint'), oo.cw) },
@@ -321,7 +327,7 @@ export async function build(args) {
     if (screen) out.push({ kind: 'solid', x: 0, y: 0, w, h: 667, sw, ls, label: composed('A29 overlay', 'First screen on a 375 by 667 phone'), lx: 20, ly: 667 - Math.round(ls * 1.6) - 6 });
     return out;
   };
-  const fv = (w, mode) => ({ key: `${w}-${mode}`, w, h: 0, theme: mode === 'dark' ? 'dark' : 'light', html: frame_html(w, mode), measure: true, pad_bottom: 0, judge: false,
+  const fv = (w, mode) => ({ key: `${w}-${mode}`, w, h: 0, theme: mode === 'dark' ? 'dark' : 'light', html: frame_html(w, mode), measure: true, pad_bottom: 0, judge: mode !== 'dark',
     screen_vh: w < 480 ? 667 : 800, alt: alt(w, mode), layers_fn: (H) => lay(w, H) });
   const views = [];
   for (const w of [600, 375]) for (const mode of ['light', 'dark', 'images-off']) views.push(fv(w, mode));
@@ -374,6 +380,7 @@ async function settle(browser, args, views, S) {
       return { html: root.outerHTML, H: Math.ceil(root.getBoundingClientRect().height), step: step ? Math.floor(step.getBoundingClientRect().top) - 16 : 0 };
     });
     await p.close();
+    m.html = self_close(m.html);
     if (v.prepare) v.html = m.html.replace(/height:\s*auto;?/, 'height:667px;');
     if (v.end_crop) {
       v.h = m.H - m.step;

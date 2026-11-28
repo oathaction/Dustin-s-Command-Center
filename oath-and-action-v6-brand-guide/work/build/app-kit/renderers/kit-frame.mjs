@@ -131,6 +131,7 @@ function view_facts() {
     out.reds.push(e.getAttribute('data-red'));
     out.red_marks.push({ red: e.getAttribute('data-red'), job: e.getAttribute('data-red-job') || '', rect: [b.left, b.top, b.width, b.height] });
   });
+  out.sections = [...root.querySelectorAll('[data-oa-section]')].map((e) => ({ name: e.getAttribute('data-oa-section'), top: Math.round(e.getBoundingClientRect().top) }));
   const DARK = { 'rgb(18, 18, 18)': 'charcoal', 'rgb(31, 45, 90)': 'prussian' };
   const darkOf = (e) => DARK[getComputedStyle(e).backgroundColor];
   root.querySelectorAll('*').forEach((e) => {
@@ -145,6 +146,9 @@ function view_facts() {
 const lum = (c) => { const m = String(c).match(/[\d.]+/g); if (!m) return null; return m.slice(0, 3).map((x) => +x / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0); };
 export const ratio = (a, b) => { const x = lum(a), y = lum(b); if (x == null || y == null) return null; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const inside = (r, b, tol = 0.75) => r[0] >= b[0] - tol && r[1] >= b[1] - tol && r[0] + r[2] <= b[0] + b[2] + tol && r[1] + r[3] <= b[1] + b[3] + tol;
+
+// SVG elements the browser serializes with a closing tag, written self-closed as the masters and lib.mark() write them
+export const self_close = (html) => html.replace(/<(path|rect|circle|ellipse|line|polyline|polygon|use|stop)\b([^<>]*?)><\/\1>/g, '<$1$2/>');
 
 // Every id in a frame takes the view's suffix, with every reference to it, so two frames that draw the same chart or the
 // same keyline on one page never share an id
@@ -204,7 +208,9 @@ ${r.css}</style>
         return { H, img_top: img ? +img.getBoundingClientRect().top.toFixed(2) : null, html: root.outerHTML };
       }, v.pad_bottom ?? 32);
       await pm.close();
-      v.html = m.html; v.h = m.H;
+      // DD2-NF2: the browser writes an SVG element it read as <path .../> back as <path ...></path>; written self-closed
+      // again, so a master's symbol is the same string in every plate and the guide carries it once
+      v.html = self_close(m.html); v.h = m.H;
       if (v.layers_fn) v.layers = v.layers_fn(m.H, m.img_top);
     }
     const H_ = Math.round(v.h), PH_ = Math.round(H_ * k);
@@ -239,13 +245,16 @@ ${r.css}</style>
       sizes: [...new Set(ours.map((x) => x.size))].sort((a, b) => a - b) };
     const bi = path.join(dir, `shares-${v.key}.in.json`), bo = path.join(dir, `shares-${v.key}.out.json`);
     const vh = v.screen_vh ? Math.min(v.screen_vh, H_) : H_;
-    fs.writeFileSync(bi, JSON.stringify([{ png: shot, vh, width: W, theme: v.theme || 'light', dark: f.dark.map((d) => ({ ...d, rect: d.rect.map(Math.round) })) }]));
+    fs.writeFileSync(bi, JSON.stringify([{ png: shot, vh, width: W, theme: v.theme || 'light', sections: v.sections === false ? [] : (f.sections || []), dark: f.dark.map((d) => ({ ...d, rect: d.rect.map(Math.round) })) }]));
     const sr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/screen_shares.py'), '--batch', bi, bo], { encoding: 'utf8' });
     if (sr.status !== 0) vf.push('the Rule 05.1 measure did not run: ' + (sr.stderr || sr.stdout).trim().slice(0, 200));
     else {
-      const scr = JSON.parse(fs.readFileSync(bo, 'utf8'))[0][0];
+      const all = JSON.parse(fs.readFileSync(bo, 'utf8'))[0];
+      const scr = all[0];
       rec.rule_05_1 = { screen: v.screen_vh ? `first ${vh} px` : 'the whole view', newsprint: scr.newsprint, dark: scr.dark, red: scr.red, panels: scr.panels, faults: scr.faults };
-      if (v.judge) vf.push(...scr.faults.map((x) => `Rule 05.1: ${x}`));
+      // DD-3 6.7: a view with sections is judged on its first screen and on each section's opening screen
+      if (all.length > 1) rec.screens = all.map((x) => ({ screen: x.screen, newsprint: x.newsprint, dark: x.dark, red: Math.round(x.red * 100) / 100, panels: x.panels, faults: x.faults }));
+      if (v.judge) for (const x of all) vf.push(...x.faults.map((y) => `Rule 05.1, ${x.screen}: ${y}`));
     }
     // the export, at the view's pixels, with its manifest entry (and one entry for each further row it meets)
     if (v.export && o.export) {
@@ -281,9 +290,10 @@ ${r.css}</style>
     frames.push(fr);
     const r5 = rec.rule_05_1 || {};
     views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr,
-      ...(rec.rule_05_1 ? { screens: [{ screen: r5.screen, newsprint: r5.newsprint, dark: r5.dark, red: r5.red, panels: r5.panels }] } : {}) });
+      ...(rec.screens ? { screens: rec.screens.map(({ faults, ...x }) => x) } : rec.rule_05_1 ? { screens: [{ screen: r5.screen, newsprint: r5.newsprint, dark: r5.dark, red: r5.red, panels: r5.panels }] } : {}) });
     console.log(`  ${spec.id} ${v.key}: ${W} by ${H_} px${k !== 1 ? ` at ${+k.toFixed(4)} (${PW} by ${PH_})` : ''}; words ${rec.sizes.length ? `${rec.sizes[0]} to ${rec.sizes[rec.sizes.length - 1]} px` : 'none'}; `
-      + `Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s)${r5.faults && r5.faults.length && !v.judge ? ' (not judged here)' : ''}; ${rec.png ? rec.png + '; ' : ''}${vf.length} fault(s)`);
+      + `Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s)${r5.faults && r5.faults.length && !v.judge ? ' (not judged here)' : ''}`
+      + `${rec.screens ? '; ' + rec.screens.slice(1).map((x) => `${x.screen}: Newsprint ${x.newsprint}, red ${x.red}${x.faults.length ? ' (' + x.faults.join('; ') + ')' : ''}`).join('; ') : ''}; ${rec.png ? rec.png + '; ' : ''}${vf.length} fault(s)`);
   }
   facts.faults = faults;
   const sprite = identity_sprite(symbols);
