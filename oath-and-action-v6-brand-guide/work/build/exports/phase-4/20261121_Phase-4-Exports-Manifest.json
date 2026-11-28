@@ -1,5 +1,5 @@
 {
- "written": "2026-11-28T22:23:38.678Z",
+ "written": "2026-11-28T23:03:07.282Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -673,14 +673,13 @@
    "view": "1080"
   },
   {
-   "file": "20261128_Substack-Wordmark-2688x512.png",
+   "file": "20261128_Substack-Wordmark-3180x288.png",
    "spec": "A23",
    "platform": "substack.wordmark",
    "format": "png",
    "theme": "light",
-   "size": "2,688 by 512 px",
-   "view": "2688",
-   "note": "drawn as DD-1 section 2.2 sets it; not final: research lead 2 measured Substack’s 20 px cap on a phone, where these capitals draw at 9.7 px (R-1), for the design director"
+   "size": "3,180 by 288 px",
+   "view": "3180"
   },
   {
    "file": "20261128_Substack-Email-Banner-1100x220.png",
@@ -711,12 +710,12 @@
    "view": "1200"
   },
   {
-   "file": "20261128_Substack-Welcome-Image-1200x1200.png",
+   "file": "20261128_Substack-Welcome-Image-1360x630.png",
    "spec": "A28",
    "platform": "substack.welcome_image",
    "format": "png",
    "theme": "light",
-   "size": "1,200 by 1,200 px",
+   "size": "1,360 by 630 px",
    "view": "welcome-image"
   },
   {
@@ -742,6 +741,21 @@
    "theme": "light",
    "size": "48 by 48 px",
    "view": "img-lockmark",
+   "device_scale": 2,
+   "expect": {
+    "width": 48,
+    "height": 48
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Footer-Lockmark-Charcoal-48x48.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "48 by 48 px",
+   "view": "img-lockmark-dark",
    "device_scale": 2,
    "expect": {
     "width": 48,
@@ -815,7 +829,7 @@
    "platform": "email.body_width",
    "format": "html",
    "width": 600,
-   "size": "the working email, 600 px wide and fluid to 375; 17,237 bytes",
+   "size": "the working email, 600 px wide and fluid to 375; 17,656 bytes",
    "view": "file"
   },
   {
@@ -823,7 +837,7 @@
    "spec": "A29",
    "platform": "email.gmail_clip",
    "format": "html",
-   "size": "17,237 bytes, under Gmail's reported clip",
+   "size": "17,656 bytes, under Gmail's reported clip",
    "view": "file"
   },
   {
@@ -840,7 +854,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "light",
-   "size": "600 by 2,668 px",
+   "size": "600 by 2,669 px",
    "view": "file-600-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -860,7 +874,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "light",
-   "size": "600 by 2,668 px",
+   "size": "600 by 2,669 px",
    "view": "file-600-images-off",
    "note": "a capture of the working file in Chromium"
   },
@@ -870,7 +884,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 2,774 px",
+   "size": "375 by 2,775 px",
    "view": "file-375-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -890,7 +904,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 2,774 px",
+   "size": "375 by 2,775 px",
    "view": "file-375-images-off",
    "note": "a capture of the working file in Chromium"
   },

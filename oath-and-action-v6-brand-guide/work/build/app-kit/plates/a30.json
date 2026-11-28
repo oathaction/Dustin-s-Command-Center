@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-11-28T22:31:43.190Z",
+ "written": "2026-11-28T23:06:07.091Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -14,7 +14,7 @@
   }
  ],
  "symbols": {
-  "oa-app-id-20261028-amp-b-display-master": "<symbol id=\"oa-app-id-20261028-amp-b-display-master\" viewBox=\"0 -1.34 93.29 102.69\"><path fill=\"currentColor\" d=\"M40.14 -1.34C26.43 -1.34 15 8 15 23.43C15 33.43 19 41.71 27.29 49.71C15.86 56.86 0 65.43 0 76.29C0 90.86 16.43 101.34 35.57 101.34C48.14 101.34 58.14 98.29 66.71 92C71.86 97.43 78.43 100 86.43 100H93.29V88C87.57 87.71 82 83.71 79.14 76.29C81.43 70 84.14 63.14 84.14 54.57V44.57H64.71V54H69C70.29 54 71 55.43 71 58C71 59.74 71.04 60.71 71.08 61.55C71.13 62.92 71.18 63.92 71 67.29L50.14 50.14C56.43 42.43 63.86 36.29 63.86 23.14C63.86 8.86 53.29 -1.34 40.14 -1.34ZM57.29 85.86C51.57 87.86 47.57 88.49 41 88.49C30.71 88.49 21.71 83.43 21.71 73.43C21.71 67.14 26.86 62.86 33.43 59.71ZM38.71 11.23C43.86 11.23 46.14 15.43 46.14 20.86C46.14 28.57 44.43 37 41 43.29C36.14 37.57 32.57 26.57 32.57 20.29C32.57 15.14 34.43 11.23 38.71 11.23Z\"></path></symbol>"
+  "oa-app-id-20261028-amp-b-display-master": "<symbol id=\"oa-app-id-20261028-amp-b-display-master\" viewBox=\"0 -1.34 93.29 102.69\"><path fill=\"currentColor\" d=\"M40.14 -1.34C26.43 -1.34 15 8 15 23.43C15 33.43 19 41.71 27.29 49.71C15.86 56.86 0 65.43 0 76.29C0 90.86 16.43 101.34 35.57 101.34C48.14 101.34 58.14 98.29 66.71 92C71.86 97.43 78.43 100 86.43 100H93.29V88C87.57 87.71 82 83.71 79.14 76.29C81.43 70 84.14 63.14 84.14 54.57V44.57H64.71V54H69C70.29 54 71 55.43 71 58C71 59.74 71.04 60.71 71.08 61.55C71.13 62.92 71.18 63.92 71 67.29L50.14 50.14C56.43 42.43 63.86 36.29 63.86 23.14C63.86 8.86 53.29 -1.34 40.14 -1.34ZM57.29 85.86C51.57 87.86 47.57 88.49 41 88.49C30.71 88.49 21.71 83.43 21.71 73.43C21.71 67.14 26.86 62.86 33.43 59.71ZM38.71 11.23C43.86 11.23 46.14 15.43 46.14 20.86C46.14 28.57 44.43 37 41 43.29C36.14 37.57 32.57 26.57 32.57 20.29C32.57 15.14 34.43 11.23 38.71 11.23Z\"/></symbol>"
  },
  "views": [
   {
@@ -73,11 +73,11 @@
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
   "work/build/app-kit/oa-app.mjs": "8806714283bf5acfe3ba8e5469eb9915127413305a82c6e4742eca9d9ac20d98",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "7ec93be3a892e22be13a86f75d1a8f152650e0581c4582a114fe11314b52a183",
+  "work/build/app-kit/renderers/kit-frame.mjs": "79d92775b7509bec4def8d4f173634a9c10266e63082c310ec2d2cb3c2eeebc3",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
-  "work/build/app-kit/renderers/social.mjs": "766c0988e41485e582e7f758f5ce0594a67641051781a451fd1c0be8654cb84a",
+  "work/build/app-kit/renderers/social.mjs": "eac567de400c15508a1332d5fcbd2a191903b615c1434e996adde8905fc79fc3",
   "work/build/app-kit/renderers/video-frame.mjs": "256a867e8cadd92dd90c55043a060f08edd54f2739375289110cfa643bf66b6f",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
@@ -87,6 +87,6 @@
   "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg": "9a7d811650a0952e09e713ab68836a0901edd780c04f796c385278015cff423a",
   "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
-  "work/research/20261121_Platform-Specifications.json": "4ff39367cbcc1e2d3775cf831d6bbcb6dc0d0e83ba3b926d9e4cba2bb87ef046"
+  "work/research/20261121_Platform-Specifications.json": "ac1517617ed8122892f1a13af9a0ce9f7b041ce95e8d640cd7433c830b2ea1cf"
  }
 }

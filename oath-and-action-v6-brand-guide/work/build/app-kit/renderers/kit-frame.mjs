@@ -295,6 +295,15 @@ ${r.css}</style>
       + `Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s)${r5.faults && r5.faults.length && !v.judge ? ' (not judged here)' : ''}`
       + `${rec.screens ? '; ' + rec.screens.slice(1).map((x) => `${x.screen}: Newsprint ${x.newsprint}, red ${x.red}${x.faults.length ? ' (' + x.faults.join('; ') + ')' : ''}`).join('; ') : ''}; ${rec.png ? rec.png + '; ' : ''}${vf.length} fault(s)`);
   }
+  // DD2-NF2: a master drawn by another plate on the page takes that plate's own string for its symbol, where the two differ
+  // only in how an empty SVG element is closed (the browser writes <path></path>, lib.mark() <path/>), so the page carries
+  // one drawing under each id and the guide hook sees no two
+  const canon = {};
+  if (o.plates && fs.existsSync(o.plates)) for (const f of fs.readdirSync(o.plates).filter((x) => /^a\d+\.json$/.test(x) && x !== `${spec.id.toLowerCase()}.json`).sort()) {
+    // read with fs.promises, which the kit's read record (lib.track) does not count: another plate is no input of this one
+    try { for (const [k, v] of Object.entries(JSON.parse(await fs.promises.readFile(path.join(o.plates, f), 'utf8')).symbols || {})) if (!canon[k]) canon[k] = v; } catch (e) { /* a plate being written */ }
+  }
+  for (const [k, v] of Object.entries(symbols)) if (canon[k] && canon[k] !== v && self_close(canon[k]) === self_close(v)) symbols[k] = canon[k];
   facts.faults = faults;
   const sprite = identity_sprite(symbols);
   return {

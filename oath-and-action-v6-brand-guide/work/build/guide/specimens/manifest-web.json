@@ -218,7 +218,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "431b713bbe131e5edf9f635c3ce69bfd91a5b26e470d56eb32efe03f6c4835a4",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b53762de1a62e649474723189a98d025db26c62340c74ee607671687c94805c7",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-360-Light.png": "8e9a6e42e04b0566e6819b85199e7a1bb982bad0fac13c0ed5f507a5930ad5be",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Dark.png": "45cf78e09fc2736de8952af346a9d0a0d8144b84c0a26817dedcb9343f5d2d74",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Light.png": "03ec01f78113ef040e55769e7822676dbcae49cb64a27545c194c8651359889f",

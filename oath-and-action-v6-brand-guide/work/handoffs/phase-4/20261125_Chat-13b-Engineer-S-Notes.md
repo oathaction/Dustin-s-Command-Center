@@ -190,3 +190,30 @@ Words a reader meets that are my stand-ins until the editor writes them (D4-469'
 - The accessibility lead's axe and keyboard walk of the email and its contrast script on every export (it can read each word's box from `OUT/<id>/facts.json`, in my scratch under `r22/out/` and `r23/out/`).
 - The data lead's sign-off on the drawn charts (S28, S29, S95) and figures in their final words: the slides' headline, the story's figure lines and the one-figure cards' context and source lines print ruled stand-ins until the editor's turn.
 - A screen reader on the email.
+
+## November 28, turn 2: DD-3 and DD2-NF2 (23:00 to 23:09 UTC)
+
+From design director 2's Requests (its notes, "November 28, design director 2"; DD-3 at the top of the specs file) and the main session's messages of 23:00 and 23:02 UTC.
+
+### Done
+
+- **DD2-NF2, `kit-frame.mjs`:** a view measured in the browser comes back with its SVG elements self-closed (`self_close()`), and each new plate's identity symbols take the string another plate already places under the same id where the two differ only in how an empty element closes (read with `fs.promises`, so another plate never counts as an input). Every plate's 30 symbols now match across all 36 plates (checked by script, 23:06 UTC), and the strict build no longer warns about them.
+- **`substack.mjs` (DD-3 2.2, 2.4, 2.7):** A23's file is 3,180 by 288 px, the 24 px master drawn 12 times (2,652 by 288 at x 264) on Charcoal, overlay the 264 px capitals box and the 1.0x side bands, export `20261128_Substack-Wordmark-3180x288.png` with no "not final" note (ES13b-1 closed). The header bar is 76 px with the image 24 px tall on a desktop and 56 px with the image 20 px tall at x 12 on a phone; a post page's header is the bar alone. The welcome image is 1,360 by 630 px, L1 from the 24 px master drawn 3.2 times, drawn 680 by 315 at 1440 and 358 by 165.8 at 390; export `20261128_Substack-Welcome-Image-1360x630.png`. `plate_head` updated in `specs/a23-substack-wordmark.json` and `specs/a28-substack-welcome.json`. The two superseded files (`..._Substack-Wordmark-2688x512.png`, `..._Substack-Welcome-Image-1200x1200.png`, which no manifest entry names any more) are deleted from `work/build/exports/phase-4/`.
+- **`email.mjs` (DD-3 6.2, 6.3, 6.7):** the footer on Newsprint under a 1 px Stone hairline, 32 px above and below; the lockmark PNG on Newsprint with its Charcoal twin (`.oa-l`, `.oa-d`), exports `Email-Footer-Lockmark-48x48` and `Email-Footer-Lockmark-Charcoal-48x48`; the tagline and links in the primary ink, the lines in the secondary ink; the dark treatment turns the footer Charcoal with its Stone line on top; the ask's padding 12 by 16 px. The frames mark the last story and the footer as sections, and the light and images-off frames are judged by Rule 05.1 on each section's opening screen.
+- **`social.mjs` (DD-3 12.1, 12.3, 13, 10.3):** the grid holds four posts (the carousel's first slide, S95's portrait, the laws card, the minimum wage card); slide 1 carries a line 24 px under its tracker (`PAGES['A35']['never']`, a composed stand-in until written) and the record line in its band; A33's counts and context lines set balanced by a wrapper class (`.so-a33`), so `social-post.mjs` and A01 stay byte for byte; A37 draws S24's own page card, A09's layout through `share-image.mjs`'s `render()` with `PAGES['A37']['card_kicker']` and `['card_headline']` (composed stand-ins until written: "Explainer · Business", "Applications rose / in every state."), with the post's words beside it. A09's plate is unchanged.
+- **Builds:** A22 to A37 with `--date 20261128` (23:05:40 to 23:06:25 UTC, every view 0 faults); chapters 20 and 16's run orders (23:06:31 to 23:07:33 UTC) for A09, A10 and A21, stale from the specifications file's write at 23:01:52; then `phase4_ch22_build.py` and `phase4_ch23_build.py` (23:07:52 UTC), which wrote chapters 22 and 23. Chapter 21's plates read nothing that changed since its run at 22:26 (no stale plate), so it was not rerun.
+
+### Composed (added)
+
+A35 slide 1 "Steps 2 and 3, a hearing and a committee vote, never happened." (ask: `PAGES['A35']['never']`); A37's card "Explainer · Business" and "Applications rose / in every state." with its alt (ask: `card_kicker`, `card_headline`, `card_alt`); A23's tags "Our Wordmark size, 24 px, in a 76 px bar, the size plus 52 px: the rule measured on a live Classic publication, November 28, 2026" and the phone's 20 px line; A23's overlay "Capitals, 264 px" and "Clear space, 1.0x"; A28's "The image in Substack’s box, 680 by 315 px: ..." (358 by 165.8).
+
+### Tested
+
+- Every new view 0 faults. The email's sections by Rule 05.1 (screen_shares.py on the frames): 600 light, first screen 79.1 percent Newsprint, last story 75.2, footer 77.2; 375 light 76.0, 73.4, 76.3 (red 4.94 in the footer's window); images off the same within 0.2. Every word of the 600 and 375 px frames, light and dark, within 0.25 px of the file. A27's sign-off at 795 confirmed by DD-3.
+- Chapters 16 and 20's exports before and after their reruns: 62 of 62 PNGs with 0 pixels differing, 12 other files byte for byte; every view's markup in plates A04 to A19 and A21 the same.
+- Strict build with chapters 22 and 23 placed (23:07:58 to 23:08:22 UTC): exit 1 with one warning, "[Rule 22.2] s-22-2-correct: A23 has no view 2688; it draws 3180, header-1440, header-390", and no other: chapter 22's generator still places A23's old key (line 872) and its words "2,688 by 512 px, the file" (line 631). 14,210,452 bytes; chapter 22 329,380 (allocation 386,000), chapter 23 340,391 (875,000); chapters 16, 20 and 21 at 282,279, 786,173 and 1,258,000.
+
+### Requests (added)
+
+- **Editor, holding `phase4_ch22_build.py`:** A23's view key `'2688'` becomes `'3180'` in Rule 22.2's placement (line 872), and `VIEW_WORDS['2688']` becomes `'3180'` with the file's size in words (line 631). That clears the strict build's one warning.
+- **Design director and accessibility lead:** in the dark treatment at 375 px the footer's window holds 5.21 percent Pillar Red (the ask without its keyline on Charcoal); the light frames stay inside Rule 05.1 at every section.

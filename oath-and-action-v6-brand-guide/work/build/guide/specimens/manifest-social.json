@@ -1,0 +1,248 @@
+{
+ "s-23-1-correct": {
+  "chapter": "23",
+  "rule": "23.1",
+  "width_px": null,
+  "alt": "Ampersand B on a Charcoal circle at nine sizes, three for each of Threads, X and Instagram.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A22, chapter 23’s views).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a22.json": "bc67489d157ae2dc853f1a87066c9ccf47647cf419df54cd19db675e0d4e225a"
+  }
+ },
+ "s-23-1-failure": {
+  "chapter": "23",
+  "rule": "23.1",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A Charcoal circle with the monogram O and A cut off at both sides.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: L8 set across a circle, which cuts its O and A.",
+  "surface": "charcoal",
+  "readable": true
+ },
+ "s-23-10-correct": {
+  "chapter": "23",
+  "rule": "23.10",
+  "width_px": null,
+  "alt": "A tall Newsprint story with a kicker, a hinge headline and two figures in its middle, over a Charcoal band at its foot.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A36), with Meta’s safe zones in its overlay.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a36.json": "9b462f4e2901561d24cec061cfc9718d0d2172b0ef7b5b53f7d6c5c2052ea06f"
+  }
+ },
+ "s-23-10-failure": {
+  "chapter": "23",
+  "rule": "23.10",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A tall story whose figures sit low, under an outlined box marked as the reply bar.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a story drawn to its frame’s scale (cqi), its figures in the bottom zone under the reply bar.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-2-correct": {
+  "chapter": "23",
+  "rule": "23.2",
+  "width_px": null,
+  "alt": "Two Newsprint cards, each with a kicker, a hinge headline with a red ampersand, a large figure and a Charcoal foot band with the source and the lockmark, shown large and at phone size.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A33, A01’s layout with chapter 23’s words).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a33.json": "a5363ea1f4d45212115a0da3cb4e028b0668d407ed73e7639cf82e47b3c3f748"
+  }
+ },
+ "s-23-2-failure": {
+  "chapter": "23",
+  "rule": "23.2",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A card whose small source line runs past the dashed edge of the grid’s crop.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a card drawn to its frame’s scale (cqi), its source line at 24 px of 1,080 and past the dashed 3:4 box, off the type scale.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-3-correct": {
+  "chapter": "23",
+  "rule": "23.3",
+  "width_px": null,
+  "alt": "A table of each post’s short alt, full alt and post words.",
+  "illustrative": false,
+  "notes": "Written by this generator from each post’s words; the full alts are the kit’s, in each plate.",
+  "readable": true
+ },
+ "s-23-3-failure": {
+  "chapter": "23",
+  "rule": "23.3",
+  "width_px": null,
+  "alt": "Failure case: do not publish. An alt reading Image of a chart, beside post words with no source.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: an alt that names the kind of picture, and post words with no source.",
+  "readable": true
+ },
+ "s-23-4-correct": {
+  "chapter": "23",
+  "rule": "23.4",
+  "width_px": null,
+  "alt": "A Newsprint header with the tagline at the right over a thin Charcoal strip, and two X profiles with the B avatar at the header’s lower left.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A30); every position on X’s page is the studio’s estimate.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a30.json": "15059e87679b3172736e3933dc09839a25dffb9d9bca80fc05c4bb26b2b66544"
+  }
+ },
+ "s-23-4-failure": {
+  "chapter": "23",
+  "rule": "23.4",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A header whose tagline is covered by a Charcoal avatar circle at the lower left.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: the header drawn to its frame’s scale (cqi), the tagline at its lower left under the avatar’s circle.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-5-correct": {
+  "chapter": "23",
+  "rule": "23.5",
+  "width_px": null,
+  "alt": "Four Newsprint squares in a two by two grid, each with a step name and its date in a middle band, and the website’s share card under a post.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A35’s four squares in X’s grid, and A37).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a35.json": "97478000d9f55271dc8902fd8e55d882831e80903b11e9d815ad663fc34d3f0b",
+   "work/build/app-kit/plates/a37.json": "6ca2a4b9c53bcf1af7a5bc4213c1fe302e3106672f3be146e1708547a5f554f8"
+  }
+ },
+ "s-23-5-failure": {
+  "chapter": "23",
+  "rule": "23.5",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A two by two grid of squares whose words are cut at the cells’ edges.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: four squares drawn to their cells’ scale (cqi), their words set to the squares’ edges and cut by the grid’s 2:1 cells.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-6-correct": {
+  "chapter": "23",
+  "rule": "23.6",
+  "width_px": null,
+  "alt": "A Threads profile with the name and handle at the left and the B avatar at the right, and under it a post with the minimum wage card.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A31) from the research lead’s measures of a Threads profile.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a31.json": "36998d5254c9a70fcfd1bd36bf52bf30543f80b9f85f688c5d1d98ef98d776ed"
+  }
+ },
+ "s-23-6-failure": {
+  "chapter": "23",
+  "rule": "23.6",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A wide card shown small, its words too small to read.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a 1,600 by 900 card drawn at 318 px (cqi), its words at about 10 px, off the type scale.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-7-correct": {
+  "chapter": "23",
+  "rule": "23.7",
+  "width_px": null,
+  "alt": "Six Newsprint slides: a headline with the bill’s tracker, four slides each marking one step with its date, and a last slide with the finding and source.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A35, the six slides).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a35.json": "97478000d9f55271dc8902fd8e55d882831e80903b11e9d815ad663fc34d3f0b"
+  }
+ },
+ "s-23-7-failure": {
+  "chapter": "23",
+  "rule": "23.7",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two slides side by side, a sentence broken across them.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: two slides drawn to their frames’ scale (cqi), one sentence split between them.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-8-correct": {
+  "chapter": "23",
+  "rule": "23.8",
+  "width_px": null,
+  "alt": "An Instagram profile with the B avatar and a grid of six of our posts, each cut to 3:4, their Charcoal foot bands in line.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A32); every position on Instagram’s page is the studio’s estimate.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a32.json": "995312cde1f5696fdd7064ecf0507ee31bd749cb2045adb882ea0f09e5222146"
+  }
+ },
+ "s-23-8-failure": {
+  "chapter": "23",
+  "rule": "23.8",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A card with a dashed 3:4 box inside it, its headline cut at both sides.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a card drawn to its frame’s scale (cqi) whose headline runs past the dashed 3:4 box at both sides.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-9-correct": {
+  "chapter": "23",
+  "rule": "23.9",
+  "width_px": null,
+  "alt": "Two Newsprint cards, portrait and square, each with a dot chart of state imprisonment rates and a Charcoal foot band, and the portrait card at phone size.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a34.json": "a1c27a51c64c0e1b2c9120a36c610e753eb44e39b1748cb21b61ef24941d4f6d"
+  }
+ },
+ "s-23-9-failure": {
+  "chapter": "23",
+  "rule": "23.9",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A small chart in a feed, its labels too small to read.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a page chart drawn at a feed’s scale (cqi), its words at about 5 px, off the type scale.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-opener": {
+  "chapter": "23",
+  "rule": null,
+  "width_px": null,
+  "alt": "An Instagram profile on a desktop with a row of our posts in its grid, each with a Charcoal foot band, and an X profile on a phone with our header and the Charcoal avatar.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a32.json": "995312cde1f5696fdd7064ecf0507ee31bd749cb2045adb882ea0f09e5222146",
+   "work/build/app-kit/plates/a30.json": "15059e87679b3172736e3933dc09839a25dffb9d9bca80fc05c4bb26b2b66544"
+  }
+ }
+}

@@ -333,8 +333,8 @@ export async function build(args) {
   for (const w of [600, 375]) for (const mode of ['light', 'dark', 'images-off']) views.push(fv(w, mode));
   // the first window at 375 by 667 (Rule 05.1's measure), and the last story's step to the footer's last line (Rule 22.10)
   views.push({ key: '375-light-screen', w: 375, h: 667, theme: 'light', html: frame_html(375, 'light').replace('height:HEIGHTpx', 'height:667px'), judge: true, screen_vh: 667,
-    alt: alt(375, 'light', ', its first screen of 667 px'), layers: lay(375, 667, true), prepare: true });
-  views.push({ key: '375-end', w: 375, h: 0, theme: 'light', html: frame_html(375, 'light'), end_crop: true, judge: false,
+    alt: alt(375, 'light', ', its first screen of 667 px'), layers: lay(375, 667, true), prepare: true, sections: false });
+  views.push({ key: '375-end', w: 375, h: 0, theme: 'light', html: frame_html(375, 'light'), end_crop: true, judge: false, sections: false,
     alt: composed('A29 375-end alt', `The end of the working email at 375 px: the step “${W.last.step}”, the ask “${W.last.ask}” in red, then the Charcoal footer with the lockmark and the tagline, why the reader gets the email, the sender’s name and postal address labeled Illustrative, and the links to unsubscribe, to choose which emails come, and to read the email on the web.`) });
   views.push({ key: 'plain-text', w: 600, h: 0, theme: 'light', measure: true, pad_bottom: 0, judge: false,
     html: `<div class="em" style="width:600px;height:HEIGHTpx"><p class="em-pt" data-measure="block">${esc(txt)}</p></div>`,

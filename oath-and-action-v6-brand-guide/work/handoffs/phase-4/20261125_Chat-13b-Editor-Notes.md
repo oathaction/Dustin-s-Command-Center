@@ -77,3 +77,11 @@ phase3_ch15_build.py: done, Engineer A's now, 00:49 UTC (items 6, 7 and 8 have a
 - How Rule 04.3's new words sit on the built plate: Engineer A places them; I did not run chapter 03's chain.
 - The line words for item 4 in place: Engineer A's layout lands after Engineer M's C1.
 - No browser was opened for these items.
+
+## November 28, editor 2
+
+Editor 2 (oa-editor), chat 13b, November 28, 2026, started 23:00 UTC (read with `date -u`), after the first editor's run ended in the container restart. Work: every word a reader meets in chapters 22 and 23, in the word fields of `phase4_ch22_build.py` and `phase4_ch23_build.py` (both mine from the design director's 22:59 UTC hand-over), the data lead's word faults, the accessibility lead's AL-26, AL-31, AL-32, AL-45 and AL-46, and Engineer S's "Composed" list. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/editor-2/`.
+
+### Where I am
+
+23:04 UTC. Read the role file, CLAUDE.md, chapter 02's writing rules, the brief (1, 2, 3.3, 4), the Master Brief's sections 3, 15, 18 and 23, my predecessor's notes, design director 2's "Words for", the specifications file (DD-3, sections 0 to 14), the data lead's rulings, sign-off and Requests, the accessibility lead's rulings AL-25 to AL-52, the research lead's F7, F8, R-3 and R-6, Engineer S's notes and "Composed" list, both generators whole, and the renderers' reads of each key (`substack.mjs`, `email.mjs`, `social.mjs`; Engineer S's new run is editing them now, so I touch none). Copies of both generators and their `--page-words all` from before my turn are in my scratch (`before/`).

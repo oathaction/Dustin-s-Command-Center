@@ -106,6 +106,7 @@ function css() {
 .so-cell{position:relative;overflow:hidden;flex:none;background:var(--oa-color-surface-newsprint)}
 .so-cell>div{position:absolute;transform-origin:0 0}
 .so-cell .oac-svg{display:block}
+.so-a33 .sp-what,.so-a33 .sp-ctx{text-wrap:balance}
 .so-row{display:flex;align-items:center;gap:12px}
 .so-col{display:grid;gap:4px}
 `;
@@ -130,7 +131,9 @@ function figure_card(which) {
   const alt = W.alt || composed(`A33 ${which} full alt`, `A Newsprint card headed ${k[0]} ${String(k[1]).trim()}. Headline: ${head[0]} and ${head[1]} The figure ${W.figure}: ${W.counts}. ${context} A dark band at the foot gives the source, “${source}”, and the lockmark.`);
   const r = post_render({ id: `a33-${which}`, platform: 'instagram.portrait', kicker: k, headline: head, hinge_job: 'the one point the headline names',
     figure: W.figure, counts: W.counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
-  const html = r.html.replace(/sp-b-keyline/g, `a33-${which}-b`).replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"');
+  // SO-3: the counts and context lines set balanced, by a class on a wrapper the card's own markup never carries, so
+  // social-post.mjs and A01 stay byte for byte
+  const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, `a33-${which}-b`).replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
   return { W, r, html, alt, post: W.post, context, source };
 }
 // a card in a phone's feed at 390 px: the platform's own parts as labeled boxes, the post's words, the card at the column
@@ -192,7 +195,8 @@ function steps_words() {
   const source = ruled('A35 slide 6 source line (DL13b-7)', W.source, 'Source: Library of Congress, Congress.gov, S. 146, TAKE IT DOWN Act, 119th Congress, actions (Library of Congress summary actions), January 16 to May 19, 2025.',
     'Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote.');
   const record = W.record || composed('A35 record line (DL13b-7)', 'Record: Congress.gov, S. 146, 2025');
-  return { W, headline: JSON.parse(headline), place, source, record };
+  const never = W.never || composed('A35 slide 1 line (SO-5)', 'Steps 2 and 3, a hearing and a committee vote, never happened.');
+  return { W, headline: JSON.parse(headline), place, source, record, never };
 }
 const fmt = (s, n, total) => String(s).replace('{n}', n).replace('{total}', total);
 function trk() {
@@ -205,7 +209,8 @@ function slide(n, S, s62) {
   let top = '', band_h = 224, band = '';
   const trow = `<div style="height:${r2(32 * ROW_K)}px">${trk()}</div>`;
   if (n === 1) {
-    top = kicker(W.kicker) + `<div style="margin-top:40px">${hinge(S.headline, 110, `${id}-b`)}</div><div style="margin-top:80px">${trow}</div>`;
+    top = kicker(W.kicker) + `<div style="margin-top:40px">${hinge(S.headline, 110, `${id}-b`)}</div><div style="margin-top:80px">${trow}</div>`
+      + `<p class="so-t" style="margin-top:24px">${esc(S.never)}</p>`;
   } else if (n <= 5) {
     const st = W.slides[n - 2];
     top = trow + `<p class="so-h3" style="margin-top:64px;font-size:72px">${esc(st.name)}</p>`
@@ -219,7 +224,7 @@ function slide(n, S, s62) {
   const place = fmt(S.place, n, 6);
   band = `<div class="so-band" style="top:${H - band_h}px;height:${band_h}px">`
     + (n === 6 ? `<p class="so-t" style="position:absolute;left:${M}px;top:${M}px;width:${1080 - 2 * M}px">${esc(S.source)}</p>` : '')
-    + `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px">${n > 1 && n < 6 ? `<p class="so-t">${esc(S.record)}</p>` : ''}<p class="so-t">${esc(place)}</p></div></div>`;
+    + `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px">${n < 6 ? `<p class="so-t">${esc(S.record)}</p>` : ''}<p class="so-t">${esc(place)}</p></div></div>`;
   return `<div class="so" style="width:1080px;height:${H}px"><div style="position:absolute;left:${M}px;top:${M}px;width:${1080 - 2 * M}px">${top}</div>${band}${sign_off(920, 1190)}</div>`;
 }
 function square(i, S) {
@@ -239,9 +244,9 @@ async function app_a35() {
   const say = (x) => String(x).replace(/\{B\}/g, 'and');
   for (let n = 1; n <= 6; n++) {
     const st = W.slides[n - 2];
-    const words = n === 1 ? `${W.kicker[0]}${W.kicker[1]}. ${S.headline[0]} and ${S.headline[1]}` : n <= 5 ? `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what}` : `${s62.evidence_label} · ${s62.grade_line}. ${W.finding}`;
+    const words = n === 1 ? `${W.kicker[0]}${W.kicker[1]}. ${S.headline[0]} and ${S.headline[1]} ${S.never}` : n <= 5 ? `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what}` : `${s62.evidence_label} · ${s62.grade_line}. ${W.finding}`;
     const trk_words = n < 6 ? ' Under it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through as steps that never happened.' : '';
-    const alt = composed(`A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n > 1 && n < 6 ? `${S.record}, ` : n === 6 ? `${S.source} ` : ''}${fmt(S.place, n, 6)}, beside the lockmark.`);
+    const alt = composed(`A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}, beside the lockmark.`);
     views.push({ key: `slide-${n}`, w: 1080, h: 1350, theme: 'light', html: slide(n, S, s62), alt, alt_words: true, floor_px: FLOOR, judge: true,
       live: [34, 0, 1012, 1350], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: composed('A35 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 8 }, { x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: composed('A35 overlay', 'Margin, 64 px'), lx: M, ly: 48 }],
@@ -362,12 +367,13 @@ async function app_a32() {
   const card = await chart_card('s95');
   const S = steps_words();
   const s62 = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs/s62.json'), 'utf8'));
+  // DD-3 12.1 (SO-4): four posts, newest first, one cell each: the carousel (its first slide), S95's portrait, the laws card,
+  // the minimum wage card
   const posts = [
-    { html: `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, h: 1350 },
     { html: slide(1, S, s62), h: 1350 },
+    { html: `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, h: 1350 },
     { html: figure_card('x').html, h: 1350 },
     { html: figure_card('threads').html, h: 1350 },
-    { html: slide(6, S, s62), h: 1350 },
   ];
   const prof = (w) => {
     const narrow = w < 600, colw = narrow ? 390 : 935, cell = narrow ? 128 : 307, gap = narrow ? 2 : 4, av = narrow ? 77 : 150;
@@ -380,15 +386,18 @@ async function app_a32() {
       + `<div style="display:grid;grid-template-columns:repeat(3,${cell}px);gap:${gap}px;padding:0 ${narrow ? 0 : 0}px">${cells}</div>`
       + `<div style="padding:12px 16px">${est_tag(composed('A32 profile', `The grid’s 3:4 cut and every size here: ${F.estimate}`), { ground: 'white' })}</div></div></div>`;
     return { key: `profile-${w}`, w: colw, h: 0, measure: true, pad_bottom: 0, theme: 'light', html, judge: false, same_card: true,
-      alt: composed(`A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, the studio’s drawing: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of posts, each cut to its centered 3:4: the prison rates card, the carousel’s first slide, the laws card, the minimum wage card and the carousel’s last slide.`) };
+      alt: composed(`A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, the studio’s drawing: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of four posts, each cut to its centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.`) };
   };
   return { views: [prof(1440), prof(390)], kit_css: card.css, words_records: [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A35' }] };
 }
-// A37: the website's share image (A09) as X's and Threads' link cards; S24's words wait (DL13b-9, DL13b-NF2)
+// A37 (DD-3 10.3, 11; DL13b-9): the link card for S24's own chart page, A09's layout drawn by share-image.mjs's render()
+// with S24's words (A09's own plate does not change), as X's large card and Threads' preview draw it, the post's words beside it
 function app_a37() {
   const W = page_words(GEN23).A37, g = page_words(GEN23).A30, F = g.frame, P = g.profile;
-  const c = share_render({ id: 'A09', platform: 'website.share_preview', band: 200 });
-  const wait = composed('A37 post words', 'The post’s words wait on the data lead’s DL13b-9: the page this card opens holds neither S24 nor its table.');
+  const kick = W.card_kicker || JSON.parse(composed('A37 card kicker (DD-3)', JSON.stringify(['Explainer', 'Business'])));
+  const head = W.card_headline || JSON.parse(composed('A37 card headline (DD-3)', JSON.stringify(['Applications rose', 'in every state.'])));
+  const card_alt = W.card_alt || composed('A37 card alt', `The share image of the chart page on business applications: ${kick.join(', ')}. ${head.join(' ')}`);
+  const c = share_render({ id: 'A37', platform: 'website.share_preview', band: 200, kicker: kick, headline: head, alt: card_alt });
   const card = (cw, cut) => {
     const k = cw / 1200, h = cut ? 600 : 630;
     return `<div class="so-pic" style="width:${cw}px;height:${r2(h * k)}px;outline:1px solid var(--oa-color-border-hairline-on-white)"><div style="top:${cut ? r2(-15 * k) : 0}px;width:1200px;height:630px;transform:scale(${r2(k * 100000) / 100000})">${c.html.replace(/sh-b-keyline/g, `a37-${cut ? 'x' : 't'}-b`)}</div></div>`;
@@ -396,13 +405,13 @@ function app_a37() {
   const view = (key, plat, cw, cut, av) => ({ key, w: cw + 32, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
     html: `<div class="so so--white" style="width:${cw + 32}px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:${cw}px;display:grid;gap:10px">`
       + `<div class="so-row">${avatar(av)}<div class="so-col so-ui" style="font-size:15px;line-height:20px"><span class="nm">${esc(P.name)}</span><span class="hd">${esc(P.handle)} ${illus(F)}</span></div></div>`
-      + est_tag(wait, { ground: 'white' }) + card(cw, cut)
+      + `<p class="so-ui" style="font-size:15px;line-height:22px">${esc(W.post)}</p>` + card(cw, cut)
       + `<p class="so-ui hd" style="font-size:13px;line-height:18px">${esc(P.address)} ${illus(F)}</p>`
       + est_tag(composed(`A37 ${key}`, plat === 'x' ? `The card cut to 2:1 at X’s column, 506 px: ${F.estimate}` : `The card whole at 537.5 px, the landscape width ${F.measured}; that Threads draws a link card so: ${F.estimate}`), { ground: 'white' })
       + part_box(F[`${plat}_buttons`], { ground: 'white', style: `width:${cw}px;height:36px` }) + `</div></div>`,
-    alt: composed(`A37 ${key} alt`, `A link to the website as ${plat === 'x' ? 'X’s large card draws it, cut to 2:1' : 'Threads draws its link preview, whole'}: the special districts article’s share image, with the address labeled Illustrative under it and the platform’s buttons as a labeled box.`) });
-  return { views: [view('x-card', 'x', 506, true, 40), view('threads-card', 'threads', 537.5, false, 36)], extra_css: c.css,
-    words_records: [{ generator: GEN23, id: 'A37' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN20, id: 'A09' }] };
+    alt: composed(`A37 ${key} alt`, `A post linking to the chart page on business applications, as ${plat === 'x' ? 'X’s large card draws it, cut to 2:1' : 'Threads draws its link preview, whole'}: the post’s words, then the page’s share image (“${kick.join(' · ')}”, “${head.join(' ')}”), the address labeled Illustrative and the platform’s buttons as a labeled box.`) });
+  return { views: [view('x-card', 'x', 506, true, 40), view('threads-card', 'threads', 537.5, false, 36)],
+    words_records: [{ generator: GEN23, id: 'A37' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
 }
 
 const APPS = { a30: app_a30, a31: app_a31, a32: app_a32, a33: app_a33, a34: app_a34, a35: app_a35, a36: app_a36, a37: app_a37 };

@@ -35,6 +35,7 @@
 .so-cell{position:relative;overflow:hidden;flex:none;background:var(--oa-color-surface-newsprint)}
 .so-cell>div{position:absolute;transform-origin:0 0}
 .so-cell .oac-svg{display:block}
+.so-a33 .sp-what,.so-a33 .sp-ctx{text-wrap:balance}
 .so-row{display:flex;align-items:center;gap:12px}
 .so-col{display:grid;gap:4px}
 
