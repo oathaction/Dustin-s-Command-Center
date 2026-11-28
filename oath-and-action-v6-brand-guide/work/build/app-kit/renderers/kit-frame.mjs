@@ -41,6 +41,11 @@ export const GEN23 = 'work/build/scripts/phase-4/phase4_ch23_build.py';
 
 // The words a renderer prints that no key holds yet: each is listed in the notes' "Composed" and in the plate's facts
 export const COMPOSED = [];
+// DL13b-1, DL13b-2 (the data lead's rulings, which govern where they differ from DD-1): the stills draw at 327 px
+export const STILL_PX = 327;
+// a still: the kit's drawing as a block and the kit's source block under it, on its ground; nothing redrawn
+export const still_html = (d, ground = 'newsprint', cls = 'ks-still') => `<div class="${cls} oa-surface-${ground}" style="width:${STILL_PX}px">${d.svg}${d.block}</div>`;
+export const STILL_CSS = '.ks-still .oac-svg{display:block;max-width:none}.ks-still .oac-src{flex-direction:column}.ks-still .oac-source,.ks-still .oac-credit{max-width:none}';
 export function composed(where, words) { COMPOSED.push({ where, words }); return words; }
 
 // ------------------------------------------------------------------------------------------------------------- chart
@@ -54,6 +59,15 @@ async function kit() {
     KITMOD = { m, K: m.load_kit(), C: require(path.join(CK, 'checks.js')) };
   }
   return KITMOD;
+}
+// a card form's own drawings (Rule 14.141, DR-268): the kit's Node drawing of each crop, which its PNGs match (the kit's
+// parity check), for a frame; the PNGs themselves come from the kit's build (DL13b-5)
+export async function chart_card(id) {
+  const { m } = await kit();
+  const sp = path.join(CK, 'specs', `${id}.json`);
+  const spec = JSON.parse(fs.readFileSync(sp, 'utf8'));
+  const res = m.run_spec(spec, { grounds: ['newsprint'], widths: [1440, 390], spec_path: sp, sweep: false, no_narrow: true });
+  return { spec, faults: res.faults, crops: Object.fromEntries(res.drawings.filter((d) => d.crop).map((d) => [d.crop, d.svg])), css: m.kit_parts().css };
 }
 export async function chart_still(id, px, ground = 'newsprint') {
   const { m, K, C } = await kit();
@@ -69,7 +83,11 @@ export async function chart_still(id, px, ground = 'newsprint') {
   const fig = K.figure(spec, res.rows, { id: `ks-${id}`, svg: '<!--ks-->', guide: true });
   const src = (fig.match(/<p class="oac-source"[^>]*>[\s\S]*?<\/p>/) || [null])[0];
   if (!src) faults.push('the chart kit wrote no source line (p.oac-source)');
-  return { spec, svg: d.svg, w: vb ? +vb[1] : px, h: vb ? +vb[2] : d.height, faults, src, css: m.kit_parts().css };
+  // DL13b-1 and DL13b-2: the picture's foot is the kit's own source block whole (its hairline, the source line with its
+  // label, and the credit), as K.figure writes it
+  const block = (fig.match(/<div class="oac-src">[\s\S]*?<\/div>/) || [null])[0];
+  if (!block) faults.push('the chart kit wrote no source block (div.oac-src)');
+  return { spec, svg: d.svg, w: vb ? +vb[1] : px, h: vb ? +vb[2] : d.height, faults, src, block, css: m.kit_parts().css };
 }
 
 // ------------------------------------------------------------------------------------------------------------- facts
@@ -206,13 +224,15 @@ ${r.css}</style>
     // contrast of each live word on its ground, the alt, one working red
     const ours = words.filter((x) => !x.label);
     if (v.floor_px) for (const x of ours) if (x.size < v.floor_px - 0.01) { vf.push(`"${x.text.slice(0, 40)}" at ${x.size} px, under the ${v.floor_px} px floor`); }
-    if (v.live) for (const x of ours) for (const rr of x.rects) if (!inside(rr, v.live)) { vf.push(`"${x.text.slice(0, 40)}" leaves the live box at [${rr.map(Math.round)}]`); break; }
+    // a word's line box may reach past the live box where its letters do not (export_checks.py reads the ink); a line box
+    // is allowed 12 percent of its size over the edge
+    if (v.live) for (const x of ours) for (const rr of x.rects) if (!inside(rr, v.live, Math.max(0.75, 0.12 * x.size))) { vf.push(`"${x.text.slice(0, 40)}" leaves the live box at [${rr.map(Math.round)}]`); break; }
     if (v.live) for (const mk of f.marks) { const rr = X(mk.rect); if (!/oac-svg/.test(mk.cls) && !inside(rr, v.live, 1)) vf.push(`a mark (${mk.cls || 'svg'}) leaves the live box at [${rr.map(Math.round)}]`); }
     for (const x of words) { if (x.svg) continue; const cr = ratio(x.color, x.bg); if (cr !== null && cr < (x.size >= 24 || (x.size >= 18.66 && +x.weight >= 700) ? 3 : 4.5)) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1 (${x.color} on ${x.bg})`); }
     const working = f.red_marks.filter((x) => x.red === 'working');
     if (working.length > 1 && !v.same_card) vf.push(`${working.length} working reds in one view (${working.map((x) => x.job).join('; ')})`);
     if (v.alt_words) { const am = alt_misses(ours, v.alt); if (am.length) vf.push(`the alt lacks ${am.length} of the view's words: ${am.slice(0, 6).map((x) => `"${x.slice(0, 40)}"`).join(', ')}`); }
-    if (!v.alt || String(v.alt).trim().length < 15) vf.push('no alt of 15 characters or more');
+    if (v.frame !== false && (!v.alt || String(v.alt).trim().length < 15)) vf.push('no alt of 15 characters or more');
     // Rule 05.1 on the view's pixels (its first screen where it names one), by tools/screen_shares.py
     const rec = { key: v.key, w: W, h: H_, scale: k, px: [PW, PH_], theme: v.theme || 'light', words, marks: f.marks.map((m) => ({ ...m, rect: X(m.rect) })),
       reds: f.reds, red_marks: f.red_marks.map((m) => ({ ...m, rect: X(m.rect) })), live: v.live || null, floor_px: v.floor_px || null, sign_off: v.sign_off || null,
@@ -233,7 +253,9 @@ ${r.css}</style>
       const ext = ex.ext || 'png';
       const file = stem(ex.name) + '.' + ext;
       if (ext === 'png') {
-        if (k === 1) fs.copyFileSync(shot, path.join(o.exports, file));
+        // DL13b-5: a file another kit drew is copied byte for byte, never captured again
+        if (ex.copy_from) fs.copyFileSync(ex.copy_from, path.join(o.exports, file));
+        else if (k === 1) fs.copyFileSync(shot, path.join(o.exports, file));
         else {
           const p2 = await browser.newPage({ viewport: { width: W, height: H_ }, deviceScaleFactor: k });
           await p2.goto('file://' + pf, { waitUntil: 'load' });
@@ -244,7 +266,7 @@ ${r.css}</style>
       }
       for (const plat of [ex.platform, ...(ex.also || [])]) {
         manifest.files.push({ file, spec: spec.id, platform: plat, format: ext, theme: v.theme || 'light', size: `${PW.toLocaleString('en-US')} by ${PH_.toLocaleString('en-US')} px`,
-          view: v.key, ...(k !== 1 ? { device_scale: +k.toFixed(4) } : {}), ...(ex.expect ? { expect: ex.expect } : {}), ...(ex.note ? { note: ex.note } : {}) });
+          view: v.key, ...(k !== 1 ? { device_scale: +k.toFixed(4) } : {}), ...(ex.expect || !plat ? { expect: ex.expect || { width: PW, height: PH_ } } : {}), ...(ex.note ? { note: ex.note } : {}) });
       }
       rec.png = file;
     }

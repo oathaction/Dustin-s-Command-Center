@@ -1,0 +1,10 @@
+{
+ "id": "A29",
+ "export_date": "20261128",
+ "type": "email",
+ "guide": true,
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-1 section 6; the data lead’s DL13b-2",
+ "words_generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
+ "plate_head": "The working email, 600 px wide and fluid to 375 px, with its plain-text part",
+ "plate_line": "Drawn by the application kit at build from the working file’s own structure; the file and its plain-text part are exports."
+}

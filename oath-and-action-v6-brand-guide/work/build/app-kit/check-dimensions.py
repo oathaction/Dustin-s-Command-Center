@@ -21,6 +21,12 @@ Checks, per file:
   SVG     (chat 11) a square viewBox for a 1:1 row, and a title and a desc, as every standalone SVG export carries
   HTML    (chat 11) a working page: a doctype, <html lang>, a <title>, the viewport meta, and, for a row with a width, the
           entry's "width" equal to it; the page's own pixels are checked through its PNG captures
+  TXT     (chat 13b, Engineer S) an email's plain-text part (AL-31): UTF-8; no line that is a run of symbols; no
+          paragraph wrapped by hand (a line that ends mid-sentence and runs into the next); and, where the HTML part sits
+          beside it under the same name, every address the HTML links appears in it
+  PNG     (chat 13b) a row whose "match" is "max" and whose sides are equal reads as "no taller than wide" too
+          (substack.post_chart: Substack crops a taller full-width image to 1:1); an entry with no row names its studio
+          size in "expect" (the report page's proof, and since chat 13b the working email's images, until a row exists)
 A file the manifest names that is missing, a row id the table lacks, or a format the row does not list, fails.
 Exit 0 when every file passes, 1 otherwise.
 """
@@ -75,10 +81,38 @@ def check_png(path, row):
         if not side_ok(got, want, m):
             word = {"min": "at least", "max": "at most"}.get(m, "exactly")
             faults.append(f"{side} is {got} px; the row wants {word} {want} px")
+    if m == "max" and row.get("width") and row.get("width") == row.get("height") and h > w:
+        faults.append(f"{w} by {h} px is taller than wide; the row keeps a picture no taller than wide")
     r = ratio(row.get("aspect"))
     if r and (m == "ratio" or row.get("width") is None or row.get("height") is None):
         if abs(w / h - r) > 0.01 * r:
             faults.append(f"the ratio is {w}:{h} ({w / h:.3f}); the row wants {row.get('aspect')} ({r:.3f})")
+    return faults, facts
+
+
+def check_txt(path):
+    faults, facts = [], {}
+    raw = Path(path).read_bytes()
+    try:
+        t = raw.decode("utf-8")
+    except UnicodeDecodeError as e:
+        return [f"not UTF-8 ({e})"], facts
+    lines = t.split("\n")
+    facts.update(lines=len(lines), bytes=len(raw))
+    sym = [x for x in lines if len(x.strip()) >= 3 and re.fullmatch(r"[\W_]+", x.strip())]
+    if sym:
+        faults.append(f"{len(sym)} line(s) of symbols, which a screen reader reads one by one: {sym[0][:20]!r}")
+    # a hand-wrapped paragraph: a line that ends with no stop, colon or address and is followed by a line in lower case
+    wrapped = [a for a, b in zip(lines, lines[1:]) if a.strip() and b.strip() and not re.search(r"[.:!?)\]”’\"]$|https?://\S+$|\d$", a.strip()) and re.match(r"[a-z]", b.strip())]
+    if wrapped:
+        faults.append(f"{len(wrapped)} paragraph(s) wrapped by hand, first {wrapped[0][-30:]!r}")
+    html = Path(path).with_suffix(".html")
+    if html.exists():
+        hrefs = sorted(set(re.findall(r'<a\b[^>]*\shref="([^"]+)"', html.read_text())))
+        missing = [h for h in hrefs if h.replace("&amp;", "&") not in t]
+        facts["links"] = len(hrefs)
+        if missing:
+            faults.append(f"{len(missing)} address(es) the HTML links are missing: {missing[:2]}")
     return faults, facts
 
 
@@ -232,6 +266,8 @@ def run(exports, specs_path, out=None):
                 fa, facts = check_svg(f, row)
             elif fmt == "html":
                 fa, facts = check_html(f, row, ent)
+            elif fmt == "txt":
+                fa, facts = check_txt(f)
             else:
                 fa = [f"no check for {fmt}"]
             faults += fa
@@ -249,6 +285,7 @@ def run(exports, specs_path, out=None):
                    + (f", bleed {row.get('bleed')} in" if row.get("bleed") else "")
         got = (f"sizes {facts['sizes']} px" if "sizes" in facts else f"viewBox {facts['viewBox']}" if "viewBox" in facts else
                f"page, lang {facts['lang']}, width {facts.get('width')}" if "lang" in facts else
+               f"text, {facts['lines']} lines" if "lines" in facts else
                f"{facts.get('width')} x {facts.get('height')} px" if "width" in facts else
                (f"trim {facts['page 1']['trim_in'][0]} x {facts['page 1']['trim_in'][1]} in, media {facts['page 1']['media_in'][0]} x {facts['page 1']['media_in'][1]} in"
                 if "page 1" in facts else ""))
@@ -295,24 +332,31 @@ def self_test():
         ico.write(d / "k.ico", [d / "i16.png", d / "i48.png"])
         (d / "m.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><title>t</title><desc>d</desc></svg>')
         (d / "n.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 16"></svg>')
-        (d / "p.html").write_text('<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"><title>A page</title></head></html>')
+        (d / "p.html").write_text('<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"><title>A page</title></head><body><a href="https://example.org/a">A</a></body></html>')
+        (d / "p.txt").write_text("A heading\n\nOne paragraph, one line.\nA: https://example.org/a\n")
+        (d / "q.txt").write_text("A heading\n=========\n\nOne paragraph wrapped\nby hand.\n")
+        Image.new("RGB", (1456, 1500), "white").save(d / "r.png")
         specs["rows"] += [{"id": "ico", "width": 32, "height": 32, "unit": "px", "match": "exact", "formats": ["ico"]},
                           {"id": "svg", "width": None, "height": None, "unit": "px", "aspect": "1:1", "match": "ratio", "formats": ["svg"]},
-                          {"id": "page", "width": 1440, "height": None, "unit": "px", "match": "exact", "basis": "studio-choice"}]
+                          {"id": "page", "width": 1440, "height": None, "unit": "px", "match": "exact", "basis": "studio-choice"},
+                          {"id": "chart", "width": 1456, "height": 1456, "unit": "px", "match": "max"}]
         (d / "specs.json").write_text(json.dumps(specs))
         man = {"files": [{"file": "a.png", "platform": "ig.p"}, {"file": "b.png", "platform": "ig.p"}, {"file": "c.png", "platform": "web"},
                          {"file": "e.png", "platform": "og"}, {"file": "f.pdf", "platform": "letter"}, {"file": "g.pdf", "platform": "letter"},
                          {"file": "h.png", "platform": "ig.p"}, {"file": "a.png", "platform": "nowhere"},
                          {"file": "h.ico", "platform": "ico", "format": "ico", "sizes": [16, 32, 48]}, {"file": "k.ico", "platform": "ico", "format": "ico", "sizes": [16, 48]},
                          {"file": "m.svg", "platform": "svg", "format": "svg"}, {"file": "n.svg", "platform": "svg", "format": "svg"},
-                         {"file": "p.html", "platform": "page", "format": "html", "width": 1440}]}
+                         {"file": "p.html", "platform": "page", "format": "html", "width": 1440},
+                         {"file": "p.txt", "platform": "page", "format": "txt"}, {"file": "q.txt", "platform": "page", "format": "txt"},
+                         {"file": "r.png", "platform": "chart"}]}
         (d / "20260101_Phase-4-Exports-Manifest.json").write_text(json.dumps(man))
         code, res = run(d, d / "specs.json")
-        want = [True, False, True, True, True, False, False, False, True, False, True, False, True]
+        want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False]
         got = [r["pass"] for r in res]
         ok = got == want and code == 1
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
-              f"an ICO of 16, 32 and 48, one without 32, a square SVG with title and desc, one not square and bare, and a working page: {got}")
+              f"an ICO of 16, 32 and 48, one without 32, a square SVG with title and desc, one not square and bare, a working page, "
+              f"a plain-text part, one with a line of symbols and a wrapped paragraph, and a chart taller than wide: {got}")
         bad += not ok
     return bad
 

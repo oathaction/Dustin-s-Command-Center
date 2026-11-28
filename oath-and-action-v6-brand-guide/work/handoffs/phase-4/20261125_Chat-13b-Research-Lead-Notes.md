@@ -1,6 +1,6 @@
 # Chat 13b, research lead's notes
 
-**Specifications JSON, last write by research lead 2 (November 28, 2026): none yet (checked 21:56 UTC; the file is as November 25 left it, SHA-256 beginning 51d4ea0d0db543cf).** Main session: kit plates that read the JSON (A09, A10, A21 and any placed since) go stale from this time; rebuild them after it.
+**Specifications JSON, last write by research lead 2: 22:18:58 UTC, November 28, 2026 (file time from `stat`; SHA-256 begins 4ff39367cbcc1e2d; 77 rows; an earlier write at 22:16:21 UTC).** Main session: every kit plate that reads `work/research/20261121_Platform-Specifications.json` (A09, A10, A21 and any placed since) is stale from this time; run their rebuilds after it. I will not write the JSON again unless a reader of these notes asks; if I do, this line changes.
 
 Research lead, chat 13b, November 25, 2026 (started 00:15 UTC). Brief section 3.4: facts first, then the specifications file, the law on a commercial email's postal address, and content. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/research-lead/`.
 
@@ -176,47 +176,166 @@ Chapter 23 (X, Threads, Instagram), five examples, five domains, three states na
 
 ## November 28, research lead 2
 
-Research lead 2, chat 13b, November 28, 2026, started 21:53 UTC (read with `date -u`), after the container restart. Task from the main session: (1) reread today every Substack, X, Threads and Instagram page the specifications file cites (DR-292: the applications are built today) and mark each row "checked again November 28, 2026" with its time; (2) answer the design director's R-1, R-2, R-3, R-6 and R-7, each under its own heading below, in that order. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/research-lead-2/` (downloads in `dl/`, with `dl/times.log` holding each download's `date -u` time). The time of my last write to the specifications JSON is at the top of this file.
+Research lead 2, chat 13b, November 28, 2026, started 21:53 UTC (read with `date -u`), after the container restart. Task from the main session: (1) reread today every Substack, X, Threads and Instagram page the specifications file cites (DR-292: the applications are built today) and mark each row "checked again November 28, 2026" with its time; (2) answer the design director's R-1, R-2, R-3, R-6 and R-7, each under its own heading below, in that order. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/research-lead-2/` (downloads in `dl/`; `dl/times.log` holds each download's `date -u` time, each search window and each capture window; captures in `shots/`, with their measures in `shots/substack/substack_parts.json`, `shots/social/social.json` and `shots/help2/social.json`). The time of my last write to the specifications JSON is at the top of this file.
 
 ### Where I am
 
-22:09 UTC: rereads done for Substack (18 help articles, 21:56:43 to 21:56:49 UTC), X (docs.x.com read; help.x.com refused, searched 21:59 to 22:00), Threads and Instagram (Meta's developer pages read 21:57:54 to 21:59:14; Instagram's help pages answer with a script shell). R-1's Substack captures ran 22:05:21 to 22:06:32 UTC; R-2 answered from Substack's own web code and live pages. Still to do: the profile captures (Threads, X, Instagram), R-3, R-6, R-7, then the specifications file and JSON.
+22:21 UTC: done. Every item below ends in Done or Not fixed.
 
 ### Rereads, November 28, 2026
 
-(Written as the pages are read.)
+How read: "read" means the page's own text came from the official domain today; "search result" means the official page refused an automated reader and the words come from a web search limited to that domain; "measured" means a capture in one Chromium (Playwright's default user agent, unchanged), one tab at a time, device scale 1, no login.
+
+| Platform | Pages | Time read (UTC) | How | Result |
+|---|---|---|---|---|
+| Substack | 18 help articles through support.substack.com's public article interface: 4408381685268, 360056142311, 360039016992, 55331495866772, 360037832971, 360038866571, 24034796625428, 360037829711, 360055169471, 360037833231, 4414829453204, 48404618511508, 7999279240212, 360051505352, 360039015892, 20512194655892, 360037832371, 360037829931 (each at https://support.substack.com/hc/en-us/articles/ID) | 21:56:43 to 21:56:49 | read | Every body matches November 25's copy word for word (compared line by line); no edit date moved. Every Substack row holds |
+| Substack | https://on.substack.com/p/your-substack-now-with-more-ways (the body width row's own post) and two more Classic posts | 22:06:26, 22:06:32 (and 22:05:32 to 22:06:20) | measured | Column 728 px at 1440, 358 px at 390, as on November 25 |
+| X | help.x.com: how-to-customize-your-profile, common-issues-when-uploading-profile-photo, posting-gifs-and-pictures, picture-descriptions, add-image-descriptions | 21:57:06 to 21:57:07 | refused (HTTP 403, Cloudflare challenge "Just a moment...") | Not worked around |
+| X | The same addresses, plus glossary, x-username-rules and change-x-handle | 21:59:23 to 22:00:19 | search result | 1500x500 header, 400x400 photo, JPG, GIF or PNG under 2 MB, no animated GIFs, about 60 px top and bottom may crop, descriptions up to 1,000 characters, a single photo between 2:1 and 3:4 displays in full. Unchanged |
+| X | https://docs.x.com/x-api/media/quickstart/best-practices, https://docs.x.com/x-api/media/create-media-metadata, https://docs.x.com/fundamentals/counting-characters | 21:57:07 | read | 4 photos a post; images 5 MB for default and Premium accounts; `alt_text` `maxLength` 1000; 280 characters, a link at 23. Unchanged |
+| X | https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image | 21:57:08 | read (redirect) | Still redirects to https://docs.x.com/overview |
+| X | https://x.com/X at 1440 and 390 | 22:10:08, 22:10:14 | refused (HTTP 403, empty page) | Not measured, not worked around |
+| Threads | https://developers.facebook.com/documentation/threads/overview.md, posts.md, reference/publishing.md, posts/accessibility.md, llms.txt; and the HTML address https://developers.facebook.com/docs/threads/overview | 21:57:54 to 21:57:56 | read | Byte for byte November 25's copies. Change in access only: the HTML address now answers a plain download with the same markdown (HTTP 200; it answered 400 on November 25) |
+| Threads | https://www.threads.com/@threads at 1440 and 390 | 22:09:54, 22:10:01 | measured | No banner; profile photo a circle of 84 px (1440) and 64 px (390); feed avatars 36 px; a landscape post image 537.5 x 430 px at 1440. Unchanged |
+| Instagram | https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media.md (and its HTML address, which now serves the same markdown), llms.txt | 21:57:56 to 21:57:57 | read | Byte for byte November 25's copy: 4:5 to 1.91:1, width 320 to 1440, 8 MB, alt text 1,000, captions 2,200, carousels 20 |
+| Instagram | help.instagram.com 1631821640426723, 117838865078314, 1038071743007909, iphone-app/503708446705527 by plain download | 21:57:57 to 21:57:58 | HTTP 200 with a shell titled "Help Center"; the text is drawn by script | Read in Chromium instead (next row). This is a script-drawn page, not a refusal |
+| Instagram | help.instagram.com 1631821640426723 (22:10:33), 728994388226960 (22:10:48), 936495066470190 (22:10:40), 583107688369069 (22:11:32), 117838865078314 (22:11:40), 1038071743007909 (22:11:47) | as listed | read in Chromium | **Change:** the resolution page reads "between 1.91:1 and 3:4 (a width of 1080 pixels with a height between 566 and 1440 pixels)" and "up to a width of 1080 pixels"; November 25's search showed only 4:5. The crop page no longer states the one-orientation rule. Reels: 1.91:1 to 9:16, 30 FPS, 720 px, covers 420 x 654. Bio: 150 characters |
+| Instagram | https://www.facebook.com/business/ads-guide/update/image/instagram-feed, instagram-story, instagram-reels | 21:57:59 to 21:58:01 | read (they refused on November 25) | Safe zones unchanged ("roughly 14% of the top, 35% of the bottom, and 6% on each side"); for ads, 1440 x 1800 (4:5) and 1440 x 2560 (9:16). RL13b-6 closes |
+| Instagram | https://www.facebook.com/help/125379114252045 | 21:57:58 | HTTP 200, text drawn by script (title only) | Facebook's page, not Instagram's; not rendered |
+| Instagram | https://www.instagram.com/instagram/ at 1440 and 390 | 22:10:21, 22:10:27 | refused (HTTP 429, sent to the login page) | Not measured, not worked around |
+| Instagram | Web search of Instagram's domains for the grid's crop | 22:14:20 | search | No current official statement; unconfirmed, as before |
+
+Rows marked: 31 rows in the JSON and the Markdown (10 Substack, 6 X with the website's X card, 5 Threads, 10 Instagram) carry "checked again November 28, 2026" and their times (`read_at_utc` in the JSON; the time in each Markdown Checked cell), and `email.gmail_clip` too, since it cites Substack's page 360038866571 (read 21:56:45, unchanged). Six Instagram rows move from search-result to read (square, portrait, 3:4 portrait, landscape, reel, reel cover), because their help pages were read on the page itself today.
 
 ### R-1. Substack's drawn sizes on a live Classic publication
 
-(Pending.)
+Where measured: Substack's own publication The Substack Post (https://post.substack.com; its old address read.substack.com redirects there), which is on the Classic theme: its page data names no design template (`design_template` null) and its homepage type is "newspaper", one of the old hero layouts the help page puts on Classic (360055169471). For the comparison, a publication on the Cinema theme (https://1234kyle5678.substack.com, The Trend Report, the help page's own example) carries `design_template` "cinematic". The Substack Post has a wordmark and a logo but no Cover header, so two Classic publications that use the Cover header were measured for it (https://www.itsfound.com, FOUND, and https://nerdyaboutnature.substack.com, Nerdy About Nature), and one Classic publication that sets its titles in Inter Tight (https://refactoring.fm). They were found through Substack's public category lists (https://substack.com/api/v1/category/public/ID/all, 22:03 UTC, 800 publications) and picked for the parts they use; none is a political publication. Captures: 22:05:21 to 22:06:32 UTC, one Chromium, one tab at a time, 1440 x 900 and 390 x 844, device scale 1, default user agent.
+
+The limit on all of it: Substack's image server answered every browser image request with HTTP 404 again (as on November 25), though it answers a plain download. So no drawn image was seen. Every box below comes from Substack's own markup (inline sizes) and stylesheet, laid out by the browser; where a size depends on the image itself, it is computed and labeled so. I did not work around the 404.
+
+| Part | 1440 x 900 | 390 x 844 | Basis | The design director's stand-in |
+|---|---|---|---|---|
+| Logo in the header | 40 x 40 px, top left (x 25, y 30), corners rounded 8 px (the wrapper's radius, overflow hidden) | Not shown when a wordmark takes the header; 32 x 32 px, 8 px corners, where there is no wordmark (On Substack) | Measured boxes from Substack's inline sizes, on The Substack Post, Refactoring and On Substack | Smallest 40 px: confirmed at 1440; 32 px is the smallest seen |
+| Logo over a Cover header | 48 x 48 px, 8 px corners, on a white tile (Nerdy About Nature) | Not shown | Measured box | |
+| Wordmark | Height capped inline at the publisher's Wordmark size: 48 px on The Substack Post, 37 on Refactoring, 99 on FOUND; width follows the image's ratio up to the slot's width; centered over the navigation on The Substack Post's stacked header | Capped at 20 px on all three, at the left (x 12) | Substack's inline `max-height` and its stylesheet (`object-fit: contain; max-width: 100%; height: auto; min-height: 20px`); the image did not load, so the drawn width is not seen | 40 px at 1440 and 32 px at 390. **The phone cap is 20 px** |
+| Wordmark file handling | Substack's image address asks for twice the drawn height (`h_96` at 1440, `h_40` at 390) and trims the file's edges first: `e_trim:10:white/e_trim:10:transparent` | same | Read in Substack's markup | |
+| Header bar | 100 px tall on The Substack Post's post page (Wordmark size 48), 89 on Refactoring (37), 109 on On Substack (logo only); 150 on The Substack Post's homepage, with its navigation row | 56 to 57 px | Measured | |
+| Header buttons | Subscribe and the others 40 px tall, 8 px corners | 32 px tall | Measured | For the frames' labeled boxes |
+| Post title | 32 px on 36 px lines, in Lora 600 (The Substack Post, On Substack) and in Inter Tight 700 (Refactoring); column 728 px from x 356 | 32 px on 36 px lines, both faces; column 358 px from x 16 | Measured computed styles on three posts | 40 px at 1440 and 32 at 390: **32 at both** |
+| Subtitle | 18 px on 24 px lines | same | Measured | |
+| A Heading 2 in a post | Inter Tight 30.9 px on 35.8 px lines | 27.6 px on 32.0 px lines | Measured (Refactoring) | |
+| Body text | Lora 20 px on 32 px; the system "Sans" 19 px on 30.4 px | Lora 18 on 28.8; Sans 17 on 27.2 | Measured; Substack sets the size by face ("Font size is set automatically") | |
+| Cover header ("photo" in Substack's markup) | A band the window's width and 320 px tall (Substack's inline `height:320px` on both publications), `object-fit: cover`, centered across and placed down by the publisher's position setting (center 50% on FOUND, center 69% on Nerdy About Nature), with an optional dark overlay (opacity 0.4 on FOUND); the publisher's masthead height (240, 271 px) sets where the page's card starts over it; the photo is served up to 1,920 px wide (`w_1920`) | **Not drawn**: the phone header is a 56 px bar | Measured box and Substack's markup; the crop is computed, since the photo did not load | 1,600 x 600 px |
+| Cover crop, computed | A 1,600 px wide photo shows a band 356 px of its own height tall at a 1,440 px window (4.5 to 1), 400 px at 1,280 and 267 px at 1,920 (6 to 1); at 1,600 x 600 the centered band at 1440 runs from y 122 to 478 | | Studio's arithmetic from the 320 px band | |
+| Welcome image | Box 680 x 315 px: Substack's welcome stylesheet sets 35 percent of the window's height, at least 268 and at most 680 px wide, at most 680 px tall, `object-fit: contain`. **A square image draws about 315 x 315 px** at a 900 px tall window | Box 202.55 px tall: on windows 650 px wide or narrower, `max-height: 24vh`, `max-width: 100%`. **A square image draws about 203 x 203 px** at an 844 px tall window | Measured boxes on https://post.substack.com/welcome (a new visitor to the homepage is sent there); the square's size is computed from the box | 300 at 1440 and 240 at 390 |
+| Email banner in a Substack email | Not measured | Not measured | A Substack test email cannot be sent from this session: no Substack account, no mail account. Substack's API lists three of the Classic publications' email banners as files named `..._1100x220.png`, which only says what they uploaded | Stays the studio's guess |
+
+What this means for DD-1, for the design director to rule (I set no sizes):
+
+- The wordmark draws no taller than 20 px on a phone, whatever Wordmark size the publisher sets. DD-1's file keeps half a cap height inside the image (capitals 124.6 of 256 px), so at 20 px its capitals would draw at 9.7 px, under Rule 03.4's 14 px. Capitals reach 14 px in a 20 px tall image only if they fill 70 percent of its height, which leaves 3 px above and below. On a desktop the publisher picks the height; at 48 px DD-1's capitals draw at 23.4 px.
+- Substack trims white and transparent edges off a wordmark, so clear space survives only on an opaque ground of another color; DD-1's Charcoal ground keeps it.
+- The logo's 8 px corners on 40 px leave B whole, as DD-1 section 2.1 planned (B inside the inscribed circle).
+- The Cover header is a 4.5 to 1 band at 1440 and is not shown on a phone, so a placeholder sized 1,600 x 600 overstates what a reader sees.
 
 ### R-2. Substack's Classic font list
 
-(Pending.)
+No Substack help page lists the faces: 360037833231 says only that on Classic "you can set fonts for Wordmark, Post titles, Body, and Section titles" from the editor's lists (read 21:56:46 UTC). The website editor needs a login. So this answer comes from Substack's own web code, the script every reader's browser loads, and from live publications. It is not a help page statement, and I mark it so.
+
+- Where: `https://substackcdn.com/bundle/static/js/41161.b8372939.js`, one of the 214 scripts and stylesheets The Substack Post's homepage loads (downloaded 22:01:58 to 22:02:14 UTC). It holds two lists. Each publication's page data stores its choices under the same four keys (`font_options`: `heading`, `section_heading`, `wordmark`, `body`), as keys such as `lora_600`, `inter_400` or `inter_tight_700`, built from the lists' names and weights.
+- The titles list (Wordmark, Post titles, Section titles): Serif: Alegreya, Alfa Slab One, Caprasimo, DM Serif Display, Gloock, Instrument Serif, Libre Baskerville, Lora, Playfair Display, Roboto Slab, Scope One, and, marked `deprecated`, Andada Pro, Besley, Bitter, IBM Plex Serif, STIX Two Text and Yrsa. Sans Serif: "SF Pro" (the "Sans" preset at 700 and "Heavy Sans" at 900, a system stack: 'SF Pro Display', -apple-system, system-ui, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif), Anton, BBH Hegarty, Special Gothic Expanded One, and, marked `deprecated`, Fira Sans, **Inter Tight (600, 700, 800, 900)**, Lato, Nunito Sans, PT Sans, Raleway, Roboto and Source Sans 3. Monospace: Courier Prime, Roboto Mono. Blackletter: Manufacturing Consent, UnifrakturMaguntia.
+- The Body list: Sans Serif: SF Pro (the "Sans" preset), **Inter (400 only)**, Lexend, Roboto, Roboto Mono, Source Sans 3. Slab: Roboto Slab, Zilla Slab. Serif: EB Garamond, Libre Baskerville, Lora, Merriweather, Spectral.
+- What `deprecated` does: the same code builds its list of font keys from both lists and leaves out every face marked `deprecated`. I read that as Inter Tight no longer offered to a new choice. Publications that chose it before keep it: Refactoring (Classic) sets `heading` `inter_tight_700`, and its post title drew in "Inter Tight" 700 at 32 px today. Not confirmed in the editor itself (no account).
+- Inter as Body is live: among the 800 publications in Substack's category lists (22:03 UTC), five set `body` `inter_400`, three of them on Classic (GUAP, On the House, Better Brain).
+- So: **Inter, yes, for Body, at 400 only. Inter Tight: in Substack's code but marked deprecated, so expect the editor not to offer it; there is no Inter on the titles list.** The nearest grotesque on the titles list that is not deprecated is "Sans", the system stack (SF Pro on Apple devices, Segoe UI on Windows, Roboto on Android), which Substack's own code gives the same character widths as Inter Tight (0.56 of the size for mixed case, 0.66 for capitals). If the editor does show Inter Tight when the publication is set up, picking it keeps the guide's face. The design director rules.
 
 ### R-3. A real, dated step for the end of the Substack post on S28
 
-(Pending.)
+The step: **comment to AmeriCorps on the questions it asks organizations that apply for national service funds, by December 29, 2026.**
+
+- Source: Corporation for National and Community Service (operating as AmeriCorps), "Agency Information Collection Activities; Comment Request; AmeriCorps Application Questions", Federal Register, volume 91, page 68497, FR Doc. 2026-22216, published October 30, 2026. Read today in the Government Publishing Office's official edition, https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22216.htm (22:13:28 UTC), and in the Federal Register's own record, https://www.federalregister.gov/api/v1/documents/2026-22216.json (22:13:06 UTC; `comments_close_on` 2026-12-29). federalregister.gov's full-text address sent the reader to its bot check (22:13:11 UTC), so I read the GPO edition and did not work around it.
+- The date, quoted: "Written comments must be submitted to the individual and office listed in the ADDRESSES section by December 29, 2026."
+- The place: "(1) Electronically through www.regulations.gov (preferred method)", docket CNCS-2026-0364, comment form https://www.regulations.gov/commenton/CNCS-2026-0364-0001 (the Federal Register's record names both); "(2) By mail sent to: AmeriCorps, Attention: Katie Kane, AmeriCorps, 250 E Street SW, Washington, DC 20525"; comments are "identified by the title of the information collection activity".
+- What it is: "generic application questions to which applicants for AmeriCorps funding respond"; respondents are "Organizations, and State, local, or Tribal governments", about 13,200 responses a year. The revision adds, among other things, "options under the narratives section for types of need, project management, and volunteer management" and "a field to enter or revise projected totals of other revenue funds, number of volunteers generated by AmeriCorps members".
+- What a reader does: reads the notice and writes to AmeriCorps, by December 29, 2026, on any of the four points it invites: whether the questions are needed and useful, whether AmeriCorps' estimate of the time they take is right, how to make them clearer, and how to make them less work for the groups that answer them. Comments are public on regulations.gov.
+- Rule 01.9's count: the step sits in D10 Taking part, trust and shared norms, the post's own domain. The atlas files AmeriCorps' volunteering series under D10 (issue I145, "Work and care leave some people little time for civic life", source Q394, AmeriCorps and the Census Bureau's Volunteering and Civic Life in America). The step is national and names no state (the mailing address is the agency's). So the post stays one D10 example and chapter 22 keeps four examples from four domains, no state named. No party is involved.
+- A second choice, if the post publishes after December 18 is ruled out: AmeriCorps' "NCCC Service Project Application" (91 FR 66111, FR Doc. 2026-21303, October 19, 2026; comments "by December 18, 2026"; docket CNCS-2026-0331), the form organizations fill in to host an AmeriCorps National Civilian Community Corps team (read at govinfo.gov, 22:13:16 UTC). It closes eleven days sooner.
+- The step expires on December 29, 2026. A post published later needs a new step; the editor's words should carry the date.
+- Not checked: the regulations.gov comment form itself (I did not open regulations.gov).
 
 ### R-6. Display name and bio limits on X, Threads and Instagram
 
-(Pending.)
+| Platform | Display name | Bio | Handle (for the Illustrative "@oathandaction", 13 characters) | Source and how read |
+|---|---|---|---|---|
+| X | Up to 50 characters | Up to 160 characters | At most 15 characters | Search result (help.x.com refused a plain download, HTTP 403, 21:57:06 UTC): the name on https://help.x.com/en/managing-your-account/change-x-handle; the bio on https://help.x.com/en/managing-your-account/how-to-customize-your-profile and https://help.x.com/en/resources/glossary (a bio over 160 characters will not save: https://help.x.com/en/managing-your-account/cant-save-changes-to-my-account); the handle on https://help.x.com/en/managing-your-account/x-username-rules (searches 21:59:23 to 22:00:19 UTC). The X API's User object (https://docs.x.com/openapi.json, read 21:57:45 UTC) states no limits |
+| Instagram | Not stated on any page found | **150 characters**: "You can write a bio of up to 150 characters on your Instagram profile." | Not stated on any page found | Read in Chromium, https://help.instagram.com/728994388226960 (22:10:48 UTC; its description line says the same in a plain download at 22:00:40). The name pages (https://help.instagram.com/583107688369069, 22:11:32 UTC; https://help.instagram.com/936495066470190, 22:10:40 UTC) and the IG User reference (ig-user.md, 21:59:14 UTC) state no length |
+| Threads | Not stated | Not stated | Not stated | Read in Chromium, https://help.instagram.com/759628745637994/ (22:10:55 UTC): name, username, bio, links and picture can be edited on Threads, with no lengths. The profile API (https://developers.facebook.com/documentation/threads/threads-profiles.md, 21:59:13 UTC) names `name` and `threads_biography` with no limits. Third-party pages give 150 for the bio; none is a source |
+
+For the editor (a studio choice, labeled): write every bio to 150 characters or fewer, the smallest limit a platform states (Instagram's, read), and X's to 160 at most; "Oath & Action" (13 characters) fits every name field. The tagline X's bio repeats (AL-49), "A country that answers to its people.", runs 38 characters.
 
 ### R-7. Rows for X's 1,080 by 1,350 post and X's four squares
 
-(Pending.)
+Both added to the specifications JSON and Markdown (section 5), because the sources hold what each rests on:
+
+- `x.post_portrait`: 1,080 x 1,350, 4:5, jpg, png, gif or webp, 5,000,000 bytes, alt text 1,000, post text 280; match exact; basis studio-choice; status search-result. X's help page, by search result today, says a single photo with a ratio between 2:1 and 3:4 displays in full, and 4:5 (0.8) lies between 3:4 (0.75) and 2:1 (2). The size is the studio's, so one card posts on X, Threads and Instagram. No safe area: X shows it whole.
+- `x.post_four_square`: 1,080 x 1,080, 1:1, the same formats and limits; safe area a centered 1,080 x 540 box (the 2:1 band); match exact; basis studio-choice; status not-found. docs.x.com (read) holds the four photos a post and their limits; no X page holds how a grid crops them, so the square and the band are the studio's, as DD-2 section 10.3 proposed, and the row's note says so. I agree with the band: a crop to 2:1 or to a square keeps it whole.
+- `check-dimensions.py` passes 74 of 74 exports with the new table, and the kit's `platform()` in `lib.mjs` reads both rows (22:16 to 22:19 UTC). No export names them yet; Engineer S maps A33's X card and A35's squares to them.
+- The old `x.post_image` (1,600 x 900, studio choice) stays as it was; DD-2 no longer builds to it.
 
 ### Routine calls
 
+- D4-xxx | The Classic theme is identified by Substack's own page data: no design template set (`design_template` null), with a hero layout the help page puts on Classic; a Cinema-theme publication carries "cinematic" | No help page says how a reader can tell a publication's theme
+- D4-xxx | R-1 measured on Substack's own The Substack Post, with FOUND and Nerdy About Nature for the Cover header and Refactoring for an Inter Tight title, found through Substack's public category lists | One publication has not every part; each was picked for the part it uses, none political
+- D4-xxx | Every capture used Playwright's default user agent and no login; refusals (Substack's image server, X, Instagram's profile, one publication, federalregister.gov's text page) were recorded and left alone | The brief and the role: say so, never work around
+- D4-xxx | Instagram's help pages are read in Chromium and marked read | A plain download gets HTTP 200 with a shell and the article drawn by script; a browser is how any reader reads it, so this is not a refused page
+- D4-xxx | Six Instagram rows move from search-result to read (square, portrait, 3:4 portrait, landscape, reel, reel cover); the carousel row stays search-result | Their help pages were read on the page itself today; the carousel's one-orientation line no longer appears on its page
+- D4-xxx | R-2 is answered from Substack's web code and live publications, labeled as not a help page | No help page lists the faces, and the editor needs a login
+- D4-xxx | R-3's step is AmeriCorps' application questions comment request (D10, closes December 29, 2026), with the NCCC project application (closes December 18) as the second choice | A national D10 step keeps chapter 22 at four examples in four domains with no state (Rule 01.9); the atlas files AmeriCorps' volunteering series under D10
+- D4-xxx | R-6: write each bio to 150 characters or fewer | The smallest limit a platform states (Instagram's, read); Threads states none
+- D4-xxx | R-7: `x.post_portrait` (search-result) and `x.post_four_square` (not-found, studio choice, centered 2:1 band) added | The display range and the upload limits are X's; the size and the band are the studio's
+- D4-xxx | `email.gmail_clip` is marked checked again too | It cites a Substack page I read today
+- D4-xxx | The JSON contract's `checked`, `first_checked` and `shown_measured` texts name November 28 and allow place keys such as `cover_1440`; `substack.logo` gains `shown_measured` | Records today's measures without changing any key's meaning
+
 ### Done
 
+- **Rereads (task 1):** every Substack, X, Threads and Instagram page the specifications file cites, read, searched or captured between 21:56:43 and 22:14:20 UTC (table above); 32 rows marked "checked again November 28, 2026" with times; the one change in text (Instagram's 3:4) and the changes in access recorded.
+- **R-1, R-2, R-3, R-6, R-7:** answered above.
+- **RL13b-6 closed:** Meta's ads guides answered today and the safe zones read on November 21 hold.
+- `work/research/20261121_Platform-Specifications.json`: modified in place at 22:16:21 UTC (31 rows marked, 2 rows added, contract texts) and 22:18:58 UTC (`email.gmail_clip`). SHA-256 begins 4ff39367cbcc1e2d; 77 rows. Every row in the four channels carries `checked` 2026-11-28 and `read_at_utc`.
+- `work/research/20261121_Platform-Specifications.md`: modified in place at 22:18:10 and 22:19 UTC: a paragraph under the title, "What changed on November 28, 2026", 32 Checked cells, six statuses, two new rows in section 5, a "Checked again November 28, 2026" block in sections 2, 3, 4, 5 and 12, "Could not verify" updated, and a new list "Could not read on November 28, 2026".
+- This file: the line at the top and this section.
+
 ### Requests
+
+- **Main session:** the JSON was written at 22:16:21 and 22:18:58 UTC (line at the top). Plates that hash it (A09, A10, A21, and any chapter 22 or 23 plate placed since) read as stale until rebuilt after 22:18:58 UTC. `check-dimensions.py` passes 74 of 74 with the new table.
+- **Design director (relay):** R-1's numbers replace DD-1's stand-ins in sections 2.1, 2.2, 2.3, 2.7 and 3.5; the 20 px phone cap on the wordmark and the 4.5 to 1 Cover band need your ruling (R-1, "What this means for DD-1"). R-2's answer decides section 2.4's fonts.
+- **Editor (relay):** R-3's step and its date for `PAGES['A26']` `step` and `ask`; R-6's limits for `PROFILE`.
+- **Engineer S (relay):** two new rows, `x.post_portrait` and `x.post_four_square`, for A33's X card and A35's four squares in the exports manifest.
 
 ### Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| RL13b-1 | Research lead | `x.header`, `x.avatar` | X's profile as a reader meets it is still not measured | A screenshot Dustin takes of a public profile, or a capture he approves | X answered the browser with HTTP 403 again (22:10 UTC) | Open |
+| RL13b-2 | Research lead | `instagram.avatar`, `instagram.grid` | Instagram's profile and grid crop still not measured or stated | A screenshot Dustin takes | Sent to the login page with HTTP 429 again (22:10 UTC); no official page states the grid | Open |
+| RL13b-3 | Research lead | Substack's drawn images | No drawn image seen: the wordmark's width, the Cover photo's crop and the welcome image are computed from Substack's markup and stylesheet | One test post and the site settings on Oath & Action's own Substack, captured at 1440 and 390 | Substack's image server answered the browser with HTTP 404 again | Open, widened to the header parts |
+| RL13b-4 | Research lead | Substack's emails | The email banner's drawn width, and whether Accent and the logo reach Substack's emails | "Send test emails" from Oath & Action's Substack | No Substack or mail account in this session | Open |
+| RL13b2-1 | Research lead 2 | R-2, Substack's fonts | Whether the editor still offers Inter Tight for titles is read from Substack's code, not seen | Look in the website editor's Fonts tab when the publication is set up | No Substack account | Open |
+| RL13b2-2 | Research lead 2 | R-6 | Threads' name and bio limits and Instagram's name limit are stated on no official page found | Write to 150 characters (studio choice); check in each app when the profiles are made | No official page found | Open |
+| RL13b2-3 | Research lead 2 | R-3 | The step closes December 29, 2026 | Replace it if the post publishes later | A dated step expires by design | Open |
 
 ### Tested
 
+- Every download above with its `date -u` time in `dl/times.log`; refusals recorded with their HTTP status.
+- Substack's 18 article bodies compared with November 25's copies line by line (0 changed lines each); the Meta markdown pages compared byte for byte (0 changed lines).
+- Captures, each opened only after the browser gate read "OK to open one": the Substack batch 22:05:21 to 22:06:38 UTC (gate at 22:05:12), the social batch 22:09:54 to 22:11:02 (gate at 22:09:47) and the help batch 22:11:32 to 22:11:55 (gate at 22:11:32). One browser each, one tab at a time, closed after each batch.
+- The JSON parses, round-trips byte for byte before my edit, and holds no em or en dash; `check-dimensions.py --self-test` passes; a full run passes 74 of 74 exports before (22:14 UTC) and after both writes (22:16 and 22:19 UTC); `lib.mjs`'s `platform()` reads `x.post_portrait`, `x.post_four_square`, `substack.logo` and `instagram.portrait`.
+- No em dash in the specifications Markdown or in this section (counted with grep).
+
 ### Not tested
+
+- No drawn Substack image (logo, wordmark, Cover photo, welcome image, post image): HTTP 404 to the browser.
+- No Substack test email; no Substack account; the website editor's font list not seen.
+- X's and Instagram's profiles: refused.
+- The regulations.gov comment form for docket CNCS-2026-0364: not opened.
+- Not read again today: sections 6 to 11, the other rows of sections 1 and 12 (Mailchimp's pages and Google's), and Gmail's figure on any Google page.
+- The strict build: not run; I changed no generator, and the main session orders the plate rebuilds.

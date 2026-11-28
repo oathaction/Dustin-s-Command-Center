@@ -1,0 +1,10 @@
+{
+ "id": "A32",
+ "export_date": "20261128",
+ "type": "social",
+ "guide": true,
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-2 section 12.1; DL13b-5",
+ "words_generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
+ "plate_head": "Instagram’s profile and grid",
+ "plate_line": "Drawn by the application kit at build. Each platform’s own parts are labeled boxes; positions not measured are labeled as the studio’s estimate."
+}

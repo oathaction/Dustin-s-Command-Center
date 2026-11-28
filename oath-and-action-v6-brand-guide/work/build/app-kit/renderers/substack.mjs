@@ -14,7 +14,7 @@
 // Content keys: id, type "substack", app (logo | wordmark | banner | post | share | welcome), guide, export_date,
 // words_generator, plate_head, plate_line; the geometry is DD-1's, set below.
 import { esc, mark, platform, type_css } from '../lib.mjs';
-import { GEN22, GEN23, KF_CSS, build_views, chart_still, chip, composed, est_tag, page_words, part_box } from './kit-frame.mjs';
+import { GEN22, GEN23, KF_CSS, STILL_CSS, STILL_PX, build_views, chart_still, chip, composed, est_tag, page_words, part_box, still_html } from './kit-frame.mjs';
 import { substack_card } from './share-image.mjs';
 
 export const type = 'substack';
@@ -68,7 +68,7 @@ function header(w, W) {
 
 // ------------------------------------------------------------------------------------------------------------- style
 // One style for every Substack application (the guide's head takes one file a type); geometry sits inline
-const CSS = KF_CSS + `
+const CSS = KF_CSS + STILL_CSS + `
 .sb{position:relative;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
 .sb p{margin:0}
 .sb--white{background:var(--oa-color-surface-white);color:var(--oa-color-text-primary-on-white)}
@@ -91,9 +91,6 @@ const CSS = KF_CSS + `
 .sb-body hr{margin:0;border:0;border-top:1px solid var(--oa-color-border-hairline-on-newsprint)}
 .sb-body a.sb-btn,.sb-btn{display:inline-block;font-family:var(--oa-font-family-reading);font-weight:var(--oa-font-weight-semibold);background:var(--oa-color-action-primary-fill-on-newsprint);color:var(--oa-color-action-primary-label-on-newsprint);text-decoration:none}
 .sb-img{position:relative;overflow:hidden}
-.sb-still{width:343px;transform-origin:0 0;background:var(--oa-color-surface-newsprint)}
-.sb-still .oac-svg{display:block;max-width:none}
-.sb-still .oac-source{max-width:none}
 .sb-capt{font-family:var(--oa-font-family-reading);font-weight:var(--oa-font-weight-regular);color:var(--oa-color-text-secondary-on-newsprint);text-align:center}
 .sb-capt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px}
 .sb-illus{${type_css('label')};font-size:13px;padding:1px 6px;border:1px solid var(--oa-color-border-strong-on-newsprint);color:var(--oa-color-text-secondary-on-newsprint);white-space:nowrap}
@@ -178,11 +175,11 @@ function banner(spec) {
 
 async function post(spec) {
   const W = page_words(GEN22).A26;
-  const ch = await chart_still('s28', 343, 'newsprint');
+  const ch = await chart_still('s28', STILL_PX, 'newsprint');
   const faults = ch.faults.map((x) => `S28: ${x}`);
-  // the still: the kit's drawing at 343 px and its source line 16 px under it, nothing redrawn; a frame scales it to the
+  // the still: the kit's drawing at 327 px and the kit's source block under it (DL13b-1), nothing redrawn; a frame scales it to the
   // column (data-scale-wrap: the build sets the box's height to the still's times the scale)
-  const still = (id) => `<div class="sb-still" data-still="${id}">${ch.svg}<div style="margin-top:16px">${ch.src}</div></div>`;
+  const still = () => still_html(ch, 'newsprint');
   const sizes = (w) => w < 600 ? { col: 358, x: 16, body: 18, lh: 28.8, title: 32, tl: 1.2, sub: 18, h2: 26, h3: 21 } : { col: 728, x: 356, body: 20, lh: 32, title: 40, tl: 1.2, sub: 20, h2: 30, h3: 24 };
   const opener = (w) => {
     const s = sizes(w), vh = w < 600 ? 844 : 900;
@@ -202,13 +199,15 @@ async function post(spec) {
       layers: [{ x: s.x, y: 0, w: s.col, h: vh, sw, ls, label: composed('A26 overlay', `Substack’s column, ${s.col} px`), lx: s.x + 8, ly: vh - Math.round(ls * 1.6) - 16 }] };
   };
   const chart_block = (w) => {
-    const s = sizes(w), k = s.col / 343, pad = w < 600 ? 16 : 40, fw = w < 600 ? w : s.col + 2 * pad;
+    const s = sizes(w), k = s.col / STILL_PX, pad = w < 600 ? 16 : 40, fw = w < 600 ? w : s.col + 2 * pad;
     const html = `<div class="sb" style="width:${fw}px;height:HEIGHTpx"><div class="sb-col sb-body" data-measure="block" style="left:${pad}px;top:32px;width:${s.col}px">`
       + `<p style="font-size:${s.body}px;line-height:${s.lh}px"><span class="b">${esc(W.evidence[0])}</span> · ${esc(W.evidence[1])}</p>`
       + `<h3 style="margin-top:12px;font-size:${s.h3}px;line-height:1.25">${esc(W.chart_title)}</h3>`
       + `<p style="margin-top:12px;font-size:${s.body}px;line-height:${s.lh}px">${esc(W.measure)}</p>`
-      + `<div class="sb-img" data-measure="img" data-scale-wrap="${k}" style="margin-top:${w < 600 ? 20 : 28}px;width:${s.col}px"><div class="sb-still-wrap" style="width:343px;transform:scale(${k});transform-origin:0 0">${still('frame')}</div></div>`
+      + (ch.spec.reading_guide ? `<p style="margin-top:12px;font-size:${s.body}px;line-height:${s.lh}px">${esc(ch.spec.reading_guide)}</p>` : '')
+      + `<div class="sb-img" data-measure="img" data-scale-wrap="${k}" style="margin-top:${w < 600 ? 20 : 28}px;width:${s.col}px"><div style="width:${STILL_PX}px;transform:scale(${k});transform-origin:0 0">${still()}</div></div>`
       + `<p class="sb-capt" style="margin-top:12px;font-size:${w < 600 ? 14 : 15}px;line-height:1.5">${esc(W.caption)} <a>${esc(W.table_link)}</a></p>`
+      + ((ch.spec.notes || [])[1] ? `<p style="margin-top:${r2(s.lh * 0.8)}px;font-size:${s.body}px;line-height:${s.lh}px">${esc(ch.spec.notes[1])}</p>` : '')
       + `</div></div>`;
     const { ls, sw } = chip(fw);
     return { key: `${w}-chart`, w: fw, h: 0, theme: 'light', html, measure: true, judge: false,
@@ -232,9 +231,9 @@ async function post(spec) {
       alt: composed(`A26 ${w}-end alt`, `The end of a Substack post at ${w} px: a section head, a paragraph, Substack’s divider, the step in bold, one Charcoal button with the ask, the tagline “${W.signoff}”, and Substack’s buttons as a labeled box.`),
       layers_fn: (H) => [{ x: s.x, y: 0, w: s.col, h: H, sw, ls, label: composed('A26 overlay', `Substack’s column, ${s.col} px`), lx: s.x + 8, ly: 4 }] };
   };
-  // the still itself, for the export: 343 px wide, drawn at 1,456 px (Substack serves up to w_1456, F2)
-  const sv = { key: 'still', w: 343, h: 0, scale: 1456 / 343, theme: 'light', frame: false, measure: true, floor_px: 13 * 1456 / 358,
-    pad_bottom: 0, html: `<div class="sb" style="width:343px;height:HEIGHTpx"><div data-measure="block">${still('export')}</div></div>`, alt: W.alt,
+  // the still itself, for the export: 327 px wide, drawn at 1,456 px (Substack serves up to w_1456, F2; DL13b-1)
+  const sv = { key: 'still', w: STILL_PX, h: 0, scale: 1456 / STILL_PX, theme: 'light', frame: false, measure: true, floor_px: +(13 * 1456 / 358).toFixed(2),
+    pad_bottom: 0, html: `<div class="sb" style="width:${STILL_PX}px;height:HEIGHTpx"><div data-measure="block">${still()}</div></div>`, alt: ch.spec.alt,
     export: { name: 'Substack-Post-Chart-S28-1456xHEIGHT', platform: 'substack.post_chart' } };
   return { views: [opener(1440), opener(390), chart_block(1440), chart_block(390), end(390), sv], kit_css: ch.css, faults, words_records: [{ generator: GEN22, id: 'A26' }] };
 }
