@@ -47,6 +47,15 @@ export const STILL_PX = 327;
 export const still_html = (d, ground = 'newsprint', cls = 'ks-still') => `<div class="${cls} oa-surface-${ground}" style="width:${STILL_PX}px">${d.svg}${d.block}</div>`;
 export const STILL_CSS = '.ks-still .oac-svg{display:block;max-width:none}.ks-still .oac-src{flex-direction:column}.ks-still .oac-source,.ks-still .oac-credit{max-width:none}';
 export function composed(where, words) { COMPOSED.push({ where, words }); return words; }
+// the generator's word where it prints one (editor 2's keys: view_alts, tags, FRAME['overlay']), else my stand-in, listed;
+// {w}, {h} and {col} in a word take the number the renderer draws
+export function pick(v, where, fallback, vars = {}) {
+  const s = v != null && v !== '' ? v : composed(where, fallback);
+  return typeof s === 'string' ? s.replace(/\{(w|h|col)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m)) : s;
+}
+export const VA = (W, k) => (W.view_alts || {})[k];
+export const OV = (W, id, k) => (((W.frame || {}).overlay || {})[id] || {})[k];
+export const TG = (W, k) => (W.tags || {})[k];
 
 // ------------------------------------------------------------------------------------------------------------- chart
 // The chart kit's own drawing of a spec at px wide on a ground, with the kit's own source-line element, as the video

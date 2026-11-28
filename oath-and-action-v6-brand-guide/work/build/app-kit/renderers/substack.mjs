@@ -14,7 +14,7 @@
 // Content keys: id, type "substack", app (logo | wordmark | banner | post | share | welcome), guide, export_date,
 // words_generator, plate_head, plate_line; the geometry is DD-1's, set below.
 import { esc, mark, platform, type_css } from '../lib.mjs';
-import { GEN22, GEN23, KF_CSS, STILL_CSS, STILL_PX, build_views, chart_still, chip, composed, est_tag, page_words, part_box, still_html } from './kit-frame.mjs';
+import { GEN22, GEN23, KF_CSS, OV, STILL_CSS, STILL_PX, TG, VA, build_views, chart_still, chip, composed, est_tag, page_words, part_box, pick, still_html } from './kit-frame.mjs';
 import { substack_card } from './share-image.mjs';
 
 export const type = 'substack';
@@ -113,13 +113,16 @@ const CSS = KF_CSS + STILL_CSS + `
 
 // ------------------------------------------------------------------------------------------------------------- views
 function sizes_view(spec, W, key, list, est) {
-  // the tile at the sizes a platform shows it, each with its words: square for Substack, the circle for the others
+  // the tile at the sizes a platform shows it, each with its words (the generator's tags, largest first): square for
+  // Substack, the circle for the others
   const round = key !== 'substack-sizes';
+  const tg = TG(W, key);
+  if (Array.isArray(tg) && tg.length === list.length) list = list.map(([px, , r], i) => [px, tg[i], r]);
   const items = list.map(([px, words, radius]) => `<div class="sb-size" style="width:${Math.max(px, 150)}px">${tile(px, { round, radius })}<p class="sb-cap" data-kit-label="size">${esc(words)}</p></div>`).join('');
   const w = 32 + list.reduce((a, [px]) => a + Math.max(px, 150), 0) + 32 * (list.length - 1) + 32;
   const h = 32 + Math.max(...list.map(([px]) => px)) + 12 + 54 + 32;
   return { key, w: Math.max(w, 560), h, html: `<div class="sb" style="width:${Math.max(w, 560)}px;height:${h}px"><div class="sb-sizes">${items}</div></div>`,
-    alt: `${String(W.alt).replace(/\.?$/, '.')} ${est}`, theme: 'light', layers: [] };
+    alt: VA(W, key) || `${String(W.alt).replace(/\.?$/, '.')} ${est}`, theme: 'light', layers: [] };
 }
 
 function logo(spec) {
@@ -127,10 +130,10 @@ function logo(spec) {
   const F23 = W23.frame || {};
   const est = W.frame.estimate, mea = F23.measured || 'measured';
   const { ls, sw } = chip(1080);
-  const v1080 = { key: '1080', w: 1080, h: 1080, theme: 'light', html: tile(1080), alt: composed('A22 1080 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 1,080 by 1,080 px.`),
+  const v1080 = { key: '1080', w: 1080, h: 1080, theme: 'light', html: tile(1080), alt: pick(VA(W, '1080'), 'A22 1080 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 1,080 by 1,080 px.`),
     layers: [{ kind: 'circle', cx: 540, cy: 540, r: 540, sw, ls, x: 0, y: 0, w: 0, h: 0 },
-      { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, lx: 24, ly: 24, label: composed('A22 overlay', 'The circle each app cuts') },
-      { kind: 'solid', x: r2(540 - 569.05 / 2), y: r2(540 - 626.4 / 2), w: 569.05, h: 626.4, sw, ls, label: composed('A22 overlay', 'B, 58 percent of the tile'), lx: r2(540 - 569.05 / 2), ly: r2(540 + 626.4 / 2 + 8) }],
+      { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, lx: 24, ly: 24, label: pick(OV(W, 'A22', 'circle'), 'A22 overlay', 'The circle each app cuts') },
+      { kind: 'solid', x: r2(540 - 569.05 / 2), y: r2(540 - 626.4 / 2), w: 569.05, h: 626.4, sw, ls, label: pick(OV(W, 'A22', 'b'), 'A22 overlay', 'B, 58 percent of the tile'), lx: r2(540 - 569.05 / 2), ly: r2(540 + 626.4 / 2 + 8) }],
     export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-1080x1080', platform: 'substack.logo', also: ['x.avatar', 'threads.avatar', 'instagram.avatar'] } };
   const S = (a, b) => composed('A22 sizes', `${a} px: ${b}`);
   const views = [v1080,
@@ -147,16 +150,16 @@ function wordmark(spec) {
   const { ls, sw } = chip(WMF.w);
   const capy = 1 * WMF.h / 24, caph = 22 * WMF.h / 24;   // the 24 px master's capitals run from y 1 to 23
   const v = { key: String(WMF.w), w: WMF.w, h: WMF.h, theme: 'light', html: `<div class="sb" style="width:${WMF.w}px;height:${WMF.h}px">${wordmark_image(WMF.h)}</div>`,
-    alt: composed(`A23 ${WMF.w} alt`, `${String(W.alt).replace(/\.?$/, '.')} The file, 3,180 by 288 px.`),
-    layers: [{ kind: 'solid', x: WMF.x, y: capy, w: WMF.mw, h: caph, sw, ls, label: composed('A23 overlay', 'Capitals, 264 px'), lx: WMF.x + 16, ly: capy + 8 },
-      { x: 0, y: 0, w: WMF.x, h: WMF.h, sw, ls, label: composed('A23 overlay', 'Clear space, 1.0x'), lx: 8, ly: WMF.h - Math.round(ls * 1.6) - 8 },
+    alt: pick(VA(W, String(WMF.w)), `A23 ${WMF.w} alt`, `${String(W.alt).replace(/\.?$/, '.')} The file, 3,180 by 288 px.`),
+    layers: [{ kind: 'solid', x: WMF.x, y: capy, w: WMF.mw, h: caph, sw, ls, label: pick(OV(W, 'A23', 'capitals'), 'A23 overlay', 'Capitals, 264 px'), lx: WMF.x + 16, ly: capy + 8 },
+      { x: 0, y: 0, w: WMF.x, h: WMF.h, sw, ls, label: pick(OV(W, 'A23', 'sides'), 'A23 overlay', 'Clear space, 1.0x'), lx: 8, ly: WMF.h - Math.round(ls * 1.6) - 8 },
       { x: WMF.x + WMF.mw, y: 0, w: WMF.x, h: WMF.h, sw, ls }],
     export: { name: 'Substack-Wordmark-3180x288', platform: 'substack.wordmark' } };
   const hv = (w) => {
     const narrow = w < 600, h = narrow ? 56 + 44 + 68 : 76 + 48 + 48;
     const html = `<div class="sb" style="width:${w}px;height:${h}px">${header(w, W)}`
-      + est_tag(composed('A23 header', narrow ? `The wordmark at Substack’s 20 px cap on a phone, in a 56 px bar: ${MEASURED}` : `Our Wordmark size, 24 px, in a 76 px bar, the size plus 52 px: the rule ${MEASURED}`), { style: `position:absolute;left:${narrow ? 16 : 24}px;bottom:16px` }) + `</div>`;
-    return { key: `header-${w}`, w, h, theme: 'light', html, alt: composed(`A23 header-${w} alt`, `Substack’s header at a ${w} px window, in Charcoal, with the Oath & Action wordmark at its left and Substack’s buttons and navigation as labeled boxes.`), layers: [] };
+      + est_tag(pick(TG(W, `header-${w}`), 'A23 header', narrow ? `The wordmark at Substack’s 20 px cap on a phone, in a 56 px bar: ${MEASURED}` : `Our Wordmark size, 24 px, in a 76 px bar, the size plus 52 px: the rule ${MEASURED}`), { style: `position:absolute;left:${narrow ? 16 : 24}px;bottom:16px` }) + `</div>`;
+    return { key: `header-${w}`, w, h, theme: 'light', html, alt: pick(VA(W, `header-${w}`), `A23 header-${w} alt`, `Substack’s header at a ${w} px window, in Charcoal, with the Oath & Action wordmark at its left and Substack’s buttons and navigation as labeled boxes.`), layers: [] };
   };
   return { views: [v, hv(1440), hv(390)], words_records: [{ generator: GEN22, id: 'A23' }] };
 }
@@ -166,18 +169,18 @@ function banner(spec) {
   const { ls, sw } = chip(1100);
   const mw = 660, mh = r2(218.18 * 660 / 1256.49), cap = 52.5, minw = r2(196 * 1100 / 343);
   const v = { key: '1100', w: 1100, h: 220, theme: 'light', html: `<div class="sb" style="width:1100px;height:220px">${banner_image(1100)}</div>`,
-    alt: composed('A25 1100 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 1,100 by 220 px.`),
-    layers: [{ x: r2(56 - cap), y: r2(53 - cap), w: r2(mw + 2 * cap), h: r2(mh + 2 * cap), sw, ls, label: composed('A25 overlay', 'Clear space, 1.0x'), lx: r2(56 + mw + cap + 16), ly: 16 },
-      { kind: 'solid', x: 56, y: 53, w: minw, h: mh, sw, ls, label: composed('A25 overlay', 'L3’s minimum at a 343 px column'), lx: r2(56 + mw + cap + 16), ly: 60 }],
+    alt: pick(VA(W, '1100'), 'A25 1100 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 1,100 by 220 px.`),
+    layers: [{ x: r2(56 - cap), y: r2(53 - cap), w: r2(mw + 2 * cap), h: r2(mh + 2 * cap), sw, ls, label: pick(OV(W, 'A25', 'clear'), 'A25 overlay', 'Clear space, 1.0x'), lx: r2(56 + mw + cap + 16), ly: 16 },
+      { kind: 'solid', x: 56, y: 53, w: minw, h: mh, sw, ls, label: pick(OV(W, 'A25', 'minimum'), 'A25 overlay', 'L3’s minimum at a 343 px column'), lx: r2(56 + mw + cap + 16), ly: 60 }],
     export: { name: 'Substack-Email-Banner-1100x220', platform: 'substack.email_banner' } };
   const ev = (w) => {
     const bw = w < 480 ? w - 32 : w, x = w < 480 ? 16 : 0, bh = r2(220 * bw / 1100), h = r2(bh + 24 + 18 + 16 + 48 + 16 + 18 + 24);
     const html = `<div class="sb sb--white" style="width:${w}px;height:${h}px">`
       + `<div style="position:absolute;left:${x}px;top:0">${banner_image(bw)}</div>`
-      + est_tag(composed('A25 email', `The banner drawn at the email’s width: ${W.frame.estimate}`), { ground: 'white', style: `position:absolute;left:${w < 480 ? 16 : 24}px;top:${r2(bh + 16)}px` })
+      + est_tag(pick(TG(W, 'email'), 'A25 email', `The banner drawn at the email’s width: ${W.frame.estimate}`), { ground: 'white', style: `position:absolute;left:${w < 480 ? 16 : 24}px;top:${r2(bh + 16)}px` })
       + part_box(W.frame.substack_byline, { ground: 'white', style: `position:absolute;left:${w < 480 ? 16 : 24}px;top:${r2(bh + 58)}px;width:${w - (w < 480 ? 32 : 48)}px;height:48px` })
       + est_tag(W.frame.substack_ground, { ground: 'white', style: `position:absolute;left:${w < 480 ? 16 : 24}px;bottom:16px` }) + `</div>`;
-    return { key: `email-${w}`, w, h, theme: 'light', html, alt: composed(`A25 email-${w} alt`, `The top of a Substack email at ${w} px, on Substack’s standard White ground: the banner across the email, then Substack’s byline as a labeled box.`), layers: [] };
+    return { key: `email-${w}`, w, h, theme: 'light', html, alt: pick(VA(W, `email-${w}`), `A25 email-${w} alt`, `The top of a Substack email at ${w} px, on Substack’s standard White ground: the banner across the email, then Substack’s byline as a labeled box.`), layers: [] };
   };
   return { views: [v, ev(600), ev(375)], words_records: [{ generator: GEN22, id: 'A25' }] };
 }
@@ -197,7 +200,7 @@ async function post(spec) {
     const top = (w < 600 ? 56 : 76) + (w < 600 ? 24 : 48);
     const html = `<div class="sb" style="width:${w}px;height:${vh}px">${header(w, W, false)}`
       + `<div class="sb-col sb-body" style="left:${s.x}px;top:${top}px;width:${s.col}px">`
-      + est_tag(composed('A26 screen', `The bar, the wordmark and the title’s size: ${MEASURED}; the title’s face Substack’s nearest to ours (R-2)`), { style: 'margin-bottom:8px' })
+      + est_tag(pick(TG(W, 'screen'), 'A26 screen', `The bar, the wordmark and the title’s size: ${MEASURED}; the title’s face Substack’s nearest to ours (R-2)`), { style: 'margin-bottom:8px' })
       + `<p class="sb-title" style="font-size:${s.title}px;line-height:${s.tl}">${esc(W.title)}</p>`
       + `<p class="sb-sub" style="margin-top:12px;font-size:${s.sub}px;line-height:${s.sl}px">${esc(W.subtitle)}</p>`
       + part_box(W.frame.substack_byline, { style: `margin-top:20px;width:${s.col}px;height:56px` })
@@ -206,8 +209,8 @@ async function post(spec) {
       + `</div></div>`;
     const { ls, sw } = chip(w);
     return { key: `${w}-screen`, w, h: vh, theme: 'light', html, screen_vh: vh, judge: false,
-      alt: composed(`A26 ${w}-screen alt`, `A Substack post’s first window at ${w} px: the Charcoal header with the wordmark, the typed title “${W.title}”, the subtitle, Substack’s byline as a labeled box, the kicker “${W.kicker}” in bold, and the lead.`),
-      layers: [{ x: s.x, y: 0, w: s.col, h: vh, sw, ls, label: composed('A26 overlay', `Substack’s column, ${s.col} px`), lx: s.x + 8, ly: vh - Math.round(ls * 1.6) - 16 }] };
+      alt: pick(VA(W, `${w}-screen`), `A26 ${w}-screen alt`, `A Substack post’s first window at ${w} px: the Charcoal header with the wordmark, the typed title “${W.title}”, the subtitle, Substack’s byline as a labeled box, the kicker “${W.kicker}” in bold, and the lead.`),
+      layers: [{ x: s.x, y: 0, w: s.col, h: vh, sw, ls, label: pick(OV(W, 'A26', 'column'), 'A26 overlay', `Substack’s column, ${s.col} px`, { col: s.col }), lx: s.x + 8, ly: vh - Math.round(ls * 1.6) - 16 }] };
   };
   const chart_block = (w) => {
     const s = sizes(w), k = s.col / STILL_PX, pad = w < 600 ? 16 : 40, fw = w < 600 ? w : s.col + 2 * pad;
@@ -222,9 +225,9 @@ async function post(spec) {
       + `</div></div>`;
     const { ls, sw } = chip(fw);
     return { key: `${w}-chart`, w: fw, h: 0, theme: 'light', html, measure: true, judge: false,
-      alt: composed(`A26 ${w}-chart alt`, `The chart block of a Substack post at ${w} px: the evidence line, the chart’s title as a heading, its measure line, S28’s still at the column’s width, and the caption with the source line and a link to the chart’s table.`),
-      layers_fn: (H, img_top) => [{ x: pad, y: 0, w: s.col, h: H, sw, ls, label: composed('A26 overlay', `Substack’s column, ${s.col} px`), lx: pad + 8, ly: 4 },
-        { kind: 'solid', x: pad, y: img_top, w: s.col, h: s.col, sw, ls, label: composed('A26 overlay', 'Substack’s 1:1 limit'), lx: pad + 8, ly: img_top + 8 }] };
+      alt: pick(VA(W, `${w}-chart`), `A26 ${w}-chart alt`, `The chart block of a Substack post at ${w} px: the evidence line, the chart’s title as a heading, its measure line, S28’s still at the column’s width, and the caption with the source line and a link to the chart’s table.`),
+      layers_fn: (H, img_top) => [{ x: pad, y: 0, w: s.col, h: H, sw, ls, label: pick(OV(W, 'A26', 'column'), 'A26 overlay', `Substack’s column, ${s.col} px`, { col: s.col }), lx: pad + 8, ly: 4 },
+        { kind: 'solid', x: pad, y: img_top, w: s.col, h: s.col, sw, ls, label: pick(OV(W, 'A26', 'square'), 'A26 overlay', 'Substack’s 1:1 limit'), lx: pad + 8, ly: img_top + 8 }] };
   };
   const end = (w) => {
     const s = sizes(w);
@@ -239,8 +242,8 @@ async function post(spec) {
       + `</div></div>`;
     const { ls, sw } = chip(w);
     return { key: `${w}-end`, w, h: 0, theme: 'light', html, measure: true, judge: false,
-      alt: composed(`A26 ${w}-end alt`, `The end of a Substack post at ${w} px: a section head, a paragraph, Substack’s divider, the step in bold, one Charcoal button with the ask, the tagline “${W.signoff}”, and Substack’s buttons as a labeled box.`),
-      layers_fn: (H) => [{ x: s.x, y: 0, w: s.col, h: H, sw, ls, label: composed('A26 overlay', `Substack’s column, ${s.col} px`), lx: s.x + 8, ly: 4 }] };
+      alt: pick(VA(W, `${w}-end`), `A26 ${w}-end alt`, `The end of a Substack post at ${w} px: a section head, a paragraph, Substack’s divider, the step in bold, one Charcoal button with the ask, the tagline “${W.signoff}”, and Substack’s buttons as a labeled box.`),
+      layers_fn: (H) => [{ x: s.x, y: 0, w: s.col, h: H, sw, ls, label: pick(OV(W, 'A26', 'column'), 'A26 overlay', `Substack’s column, ${s.col} px`, { col: s.col }), lx: s.x + 8, ly: 4 }] };
   };
   // the still itself, for the export: 327 px wide, drawn at 1,456 px (Substack serves up to w_1456, F2; DL13b-1)
   const sv = { key: 'still', w: STILL_PX, h: 0, scale: 1456 / STILL_PX, theme: 'light', frame: false, measure: true, floor_px: +(13 * 1456 / 358).toFixed(2),
@@ -253,10 +256,10 @@ function share(spec) {
   const W = page_words(GEN22).A27;
   const c = substack_card({ kicker: W.kicker, headline: W.headline }, { id: 'a27' });
   const { ls, sw } = chip(1200);
-  const L = (k, lab, ly, lx, kind = 'edge') => ({ kind, x: c.crops[k][0], y: c.crops[k][1], w: c.crops[k][2], h: c.crops[k][3], sw: 2, ls, label: composed('A27 overlay', lab), lx, ly });
+  const L = (k, lab, ly, lx, kind = 'edge') => ({ kind, x: c.crops[k][0], y: c.crops[k][1], w: c.crops[k][2], h: c.crops[k][3], sw: 2, ls, label: pick(OV(W, 'A27', k), 'A27 overlay', lab), lx, ly });
   const layers = [L('landscape', 'Landscape, 16:9', 8, 48), L('square', 'Square, 630 by 630, Top Posts', 8, 293, 'solid'), L('thumbnail', 'Thumbnail, 3:2', 400, 136), L('portrait', 'Portrait, 9:16, the Share Center only', 590, 431)];
   const v = { key: '1200', w: 1200, h: 630, theme: 'light', html: c.html, layers, live: [c.live[0], 0, c.live[2], 630], floor_px: c.floor_px, sign_off: c.sign_off, judge: true,
-    alt: composed('A27 1200 alt', `Substack’s share image, 1,200 by 630 px, on Newsprint: the kicker “${W.kicker.join(' · ')},” the headline “${W.headline.join(' ').replace('{B}', 'and')},” and a Charcoal band with the Oath & Action wordmark and the lockmark, all inside the centered square every crop keeps.`),
+    alt: pick(VA(W, '1200'), 'A27 1200 alt', `Substack’s share image, 1,200 by 630 px, on Newsprint: the kicker “${W.kicker.join(' · ')},” the headline “${W.headline.join(' ').replace('{B}', 'and')},” and a Charcoal band with the Oath & Action wordmark and the lockmark, all inside the centered square every crop keeps.`),
     alt_words: false, export: { name: 'Substack-Share-Image-1200x630', platform: 'substack.social_preview' } };
   // the crops at the sizes a reader meets them in Substack's lists (the studio's guesses): the square at 160 px, the
   // landscape at 360 px, each the card drawn whole and cut by its box
@@ -266,8 +269,8 @@ function share(spec) {
       + `<p class="sb-cap" data-kit-label="size">${esc(words)}</p></div>`;
   };
   const crops = { key: 'crops', w: 640, h: 330, theme: 'light', same_card: true,
-    html: `<div class="sb" style="width:640px;height:330px"><div class="sb-sizes">${crop('square', 160, composed('A27 crops', `The square crop at 160 px: ${page_words(GEN22).A27.frame.estimate}`))}${crop('landscape', 360, composed('A27 crops', `The landscape crop at 360 px: ${page_words(GEN22).A27.frame.estimate}`))}</div></div>`,
-    alt: composed('A27 crops alt', 'Substack’s share image cut to its square crop at 160 px and its landscape crop at 360 px, the sizes the studio estimates for Substack’s lists; every word and mark stays whole in both.'), layers: [] };
+    html: `<div class="sb" style="width:640px;height:330px"><div class="sb-sizes">${crop('square', 160, pick(TG(W, 'square'), 'A27 crops', `The square crop at 160 px: ${page_words(GEN22).A27.frame.estimate}`))}${crop('landscape', 360, pick(TG(W, 'landscape'), 'A27 crops', `The landscape crop at 360 px: ${page_words(GEN22).A27.frame.estimate}`))}</div></div>`,
+    alt: pick(VA(W, 'crops'), 'A27 crops alt', 'Substack’s share image cut to its square crop at 160 px and its landscape crop at 360 px, the sizes the studio estimates for Substack’s lists; every word and mark stays whole in both.'), layers: [] };
   return { views: [v, crops], words_records: [{ generator: GEN22, id: 'A27' }] };
 }
 
@@ -281,13 +284,13 @@ function welcome(spec) {
     const vh = w < 600 ? 844 : 900, img = w < 600 ? w - 32 : 680, col = w < 600 ? w - 32 : 680;
     const html = `<div class="sb" style="width:${w}px;height:${vh}px"><div class="sb-wl" style="position:absolute;left:${(w - col) / 2}px;top:${w < 600 ? 56 : 96}px;width:${col}px;gap:24px">`
       + welcome_image(img)
-      + est_tag(composed('A28 page', `The image in Substack’s box, ${img} by ${r2(WLF.h * img / WLF.w)} px: ${MEASURED}`))
+      + est_tag(pick(TG(W, 'page'), 'A28 page', `The image in Substack’s box, ${img} by ${r2(WLF.h * img / WLF.w)} px: ${MEASURED}`, { w: img, h: r2(WLF.h * img / WLF.w) }))
       + `<p class="d" style="font-size:${w < 600 ? 18 : 20}px;line-height:1.5">${esc(W.description)}</p>`
       + part_box(W.frame.substack_form, { style: `width:${col}px;height:56px` })
       + `<a style="font-size:15px;line-height:24px">${esc(W.skip)}</a>`
       + `</div></div>`;
     return { key: String(w), w, h: vh, theme: 'light', html, judge: false,
-      alt: composed(`A28 ${w} alt`, `Substack’s welcome page at ${w} px, on Newsprint: the welcome image with the wordmark on Charcoal, the reader promise “${W.description}”, Substack’s subscribe form as a labeled box, and the skip link “${W.skip}”.`), layers: [] };
+      alt: pick(VA(W, String(w)), `A28 ${w} alt`, `Substack’s welcome page at ${w} px, on Newsprint: the welcome image with the wordmark on Charcoal, the reader promise “${W.description}”, Substack’s subscribe form as a labeled box, and the skip link “${W.skip}”.`), layers: [] };
   };
   const email = (kind, w) => {
     const E = W[kind], x = w < 480 ? 16 : 24, vh = w < 480 ? 667 : 760, bw = w < 480 ? w - 32 : w;
@@ -301,7 +304,7 @@ function welcome(spec) {
       + part_box(W.frame.substack_footer, { ground: 'white', style: `margin-top:28px;width:${w - 2 * x}px;height:56px` })
       + `</div>` + est_tag(W.frame.substack_ground, { ground: 'white', style: `position:absolute;right:${x}px;bottom:12px` }) + `</div>`;
     return { key: `${kind}-${w}`, w, h: vh, theme: 'light', html, judge: false,
-      alt: composed(`A28 ${kind}-${w} alt`, `The ${kind === 'free' ? 'free' : 'imported'} welcome email’s first window at ${w} px, in Substack’s template on its standard White ground: the banner, the heading “${E.heading}”, ${E.body.length} paragraphs and the tagline, then Substack’s footer as a labeled box.`), layers: [] };
+      alt: pick(VA(W, `${kind}-${w}`), `A28 ${kind}-${w} alt`, `The ${kind === 'free' ? 'free' : 'imported'} welcome email’s first window at ${w} px, in Substack’s template on its standard White ground: the banner, the heading “${E.heading}”, ${E.body.length} paragraphs and the tagline, then Substack’s footer as a labeled box.`), layers: [] };
   };
   return { views: [page(1440), page(390), email('free', 600), email('free', 375), email('imported', 600), email('imported', 375), v],
     words_records: [{ generator: GEN22, id: 'A28' }] };
