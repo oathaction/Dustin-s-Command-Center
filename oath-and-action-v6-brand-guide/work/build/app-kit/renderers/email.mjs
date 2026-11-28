@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { esc, mark, token_value } from '../lib.mjs';
-import { GEN22, KF_CSS, STILL_CSS, STILL_PX, build_views, self_close, chart_still, chip, composed, page_words, still_html } from './kit-frame.mjs';
+import { GEN22, KF_CSS, OV, STILL_CSS, STILL_PX, VA, build_views, self_close, chart_still, chip, composed, page_words, pick, still_html } from './kit-frame.mjs';
 
 export const type = 'email';
 const L3M = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg';            // 282 by 48, the masthead's
@@ -48,7 +48,7 @@ const DARK = {
   np: 'background-color:{c:--oa-color-surface-charcoal}', t1: 'color:{c:--oa-color-text-primary-on-charcoal}', t2: 'color:{c:--oa-color-text-secondary-on-charcoal}',
   a: 'color:{c:--oa-color-text-primary-on-charcoal}', hl: 'border-bottom-color:{c:--oa-color-identity-hinge-divider-on-charcoal}',
   mh: 'border-bottom:1px solid {c:--oa-color-palette-stone}', pn: 'border:1px solid {c:--oa-color-palette-stone}',
-  ask: 'border-color:{c:--oa-color-action-ask-fill-on-charcoal}', ill: 'border-color:{c:--oa-color-text-secondary-on-charcoal};color:{c:--oa-color-text-secondary-on-charcoal}',
+  ask: 'border-color:{c:--oa-color-surface-charcoal}', ill: 'border-color:{c:--oa-color-text-secondary-on-charcoal};color:{c:--oa-color-text-secondary-on-charcoal}',
   'oa-l': 'display:none', 'oa-d': 'display:block;max-height:none;overflow:visible',
 };
 // under 480 px (DD-1 6.1): 16 px of padding, the top line's two cells stacked, the lead's 32 px top, the panel's 20 px
@@ -179,6 +179,8 @@ ${body}
 // colon and its address, the chart as its title, its finding, its source line and its table's address
 function plain(W, U, guide = null) {
   const L = W.lead, X = W.last, FT = W.footer, D = W.docket, ILL = `(${W.illustrative})`;
+  // ED2-NF1 (DR-308, AL-31): an address on the stand-in domain carries the Illustrative label, as the HTML's worded slots do
+  U = Object.fromEntries(Object.entries(U).map(([k, u]) => [k, String(u).startsWith(`https://${W.address}`) ? `${u} ${ILL}` : u]));
   const k = (x) => (Array.isArray(x) ? x.join(' · ').replace(/ · ·/, ' ·') : x);
   const out = [W.date, `${W.web_link}: ${U.web_version_url}`, '',
     k(L.kicker), L.headline, '', L.dek, '',
@@ -199,8 +201,10 @@ export async function render(spec) {
   const faults = [...light.faults.map((x) => `S29 on Newsprint: ${x}`), ...dark.faults.map((x) => `S29 on Charcoal: ${x}`)];
   // the address slots' sample addresses (DD-1 6.6): the Illustrative stand-in domain (DR-308); the step's page is real
   const base = `https://${W.address}`;
-  const urls = { web_version_url: composed('A29 slot', `${base}/email/2026-11-25`), piece_url: composed('A29 slot', `${base}/explainers/newspaper-jobs`),
-    table_url: composed('A29 slot', `${base}/charts/s29#table`), unsubscribe_url: composed('A29 slot', `${base}/email/unsubscribe`), preferences_url: composed('A29 slot', `${base}/email/preferences`) };
+  // the address slots (DD-1 6.6): the generator's `slots` (editor 2), on the Illustrative stand-in domain (DR-308)
+  const SL = W.slots || {};
+  const urls = { web_version_url: pick(SL.web_version_url, 'A29 slot', `${base}/email/2026-11-25`), piece_url: pick(SL.piece_url, 'A29 slot', `${base}/explainers/newspaper-jobs`),
+    table_url: pick(SL.table_url, 'A29 slot', `${base}/charts/s29#table`), unsubscribe_url: pick(SL.unsubscribe_url, 'A29 slot', `${base}/email/unsubscribe`), preferences_url: pick(SL.preferences_url, 'A29 slot', `${base}/email/preferences`) };
   const still = (d, ground) => still_html(d, ground);
   STATE = { W, urls, light, dark, still, faults, spec };
   // the image exports first (each a view with no frame): their pixel sizes set the file's attributes
@@ -319,12 +323,12 @@ export async function build(args) {
     return `<div class="em${mode === 'dark' ? ' em--dark' : ''}${phone ? ' em--phone' : ''}" style="width:${w}px;height:HEIGHTpx"><div data-measure="block">`
       + email(W, 'frame', { images, urls: S.urls, cw, off: mode === 'images-off', guide: S.light.spec.reading_guide }) + `</div></div>`;
   };
-  const alt = (w, mode, extra = '') => composed(`A29 ${w}-${mode} alt`, `The working email at ${w} px, ${mode === 'dark' ? 'in its dark treatment' : mode === 'images-off' ? 'with every image refused, each alt where its image stood' : 'in the light'}${extra}: the date and a link to the web version, the Charcoal masthead with Oath & Action, the lead story “${W.lead.headline}” with S29’s chart, a hairline, the last story with the docket’s deadline in a Charcoal panel, the hinge divider and the ask “${W.last.ask}” in red, then the Charcoal footer with the tagline and the lines the law asks for.`);
+  const alt = (w, mode, extra = '', key = `${w}-${mode}`) => pick(VA(W, key), `A29 ${key} alt`, `The working email at ${w} px, ${mode === 'dark' ? 'in its dark treatment' : mode === 'images-off' ? 'with every image refused, each alt where its image stood' : 'in the light'}${extra}: the date and a link to the web version, the Charcoal masthead with Oath & Action, the lead story “${W.lead.headline}” with S29’s chart, a hairline, the last story with the docket’s deadline in a Charcoal panel, the hinge divider and the ask “${W.last.ask}” in red, then the Charcoal footer with the tagline and the lines the law asks for.`);
   const lay = (w, H, screen = false) => {
     const { ls, sw } = chip(w);
-    const out = w < 480 ? [{ x: 16, y: 0, w: w - 32, h: H, sw, ls, label: composed('A29 overlay', `Content, ${w - 32} px`), lx: 20, ly: 4 }]
-      : [{ kind: 'solid', x: 0, y: 0, w, h: H, sw, ls, label: composed('A29 overlay', 'Email body, 600 px'), lx: 4, ly: 4 }, { x: 24, y: 0, w: 552, h: H, sw, ls, label: composed('A29 overlay', 'Content, 552 px'), lx: 28, ly: 44 }];
-    if (screen) out.push({ kind: 'solid', x: 0, y: 0, w, h: 667, sw, ls, label: composed('A29 overlay', 'First screen on a 375 by 667 phone'), lx: 20, ly: 667 - Math.round(ls * 1.6) - 6 });
+    const out = w < 480 ? [{ x: 16, y: 0, w: w - 32, h: H, sw, ls, label: pick(OV(W, 'A29', 'content'), 'A29 overlay', `Content, ${w - 32} px`, { w: w - 32 }), lx: 20, ly: 4 }]
+      : [{ kind: 'solid', x: 0, y: 0, w, h: H, sw, ls, label: pick(OV(W, 'A29', 'body'), 'A29 overlay', 'Email body, 600 px'), lx: 4, ly: 4 }, { x: 24, y: 0, w: 552, h: H, sw, ls, label: pick(OV(W, 'A29', 'content'), 'A29 overlay', 'Content, 552 px', { w: 552 }), lx: 28, ly: 44 }];
+    if (screen) out.push({ kind: 'solid', x: 0, y: 0, w, h: 667, sw, ls, label: pick(OV(W, 'A29', 'screen'), 'A29 overlay', 'First screen on a 375 by 667 phone'), lx: 20, ly: 667 - Math.round(ls * 1.6) - 6 });
     return out;
   };
   const fv = (w, mode) => ({ key: `${w}-${mode}`, w, h: 0, theme: mode === 'dark' ? 'dark' : 'light', html: frame_html(w, mode), measure: true, pad_bottom: 0, judge: mode !== 'dark',
@@ -333,12 +337,12 @@ export async function build(args) {
   for (const w of [600, 375]) for (const mode of ['light', 'dark', 'images-off']) views.push(fv(w, mode));
   // the first window at 375 by 667 (Rule 05.1's measure), and the last story's step to the footer's last line (Rule 22.10)
   views.push({ key: '375-light-screen', w: 375, h: 667, theme: 'light', html: frame_html(375, 'light').replace('height:HEIGHTpx', 'height:667px'), judge: true, screen_vh: 667,
-    alt: alt(375, 'light', ', its first screen of 667 px'), layers: lay(375, 667, true), prepare: true, sections: false });
+    alt: alt(375, 'light', ', its first screen of 667 px', '375-light-screen'), layers: lay(375, 667, true), prepare: true, sections: false });
   views.push({ key: '375-end', w: 375, h: 0, theme: 'light', html: frame_html(375, 'light'), end_crop: true, judge: false, sections: false,
-    alt: composed('A29 375-end alt', `The end of the working email at 375 px: the step “${W.last.step}”, the ask “${W.last.ask}” in red, then the Charcoal footer with the lockmark and the tagline, why the reader gets the email, the sender’s name and postal address labeled Illustrative, and the links to unsubscribe, to choose which emails come, and to read the email on the web.`) });
+    alt: pick(VA(W, '375-end'), 'A29 375-end alt', `The end of the working email at 375 px: the step “${W.last.step}”, the ask “${W.last.ask}” in red, then the Charcoal footer with the lockmark and the tagline, why the reader gets the email, the sender’s name and postal address labeled Illustrative, and the links to unsubscribe, to choose which emails come, and to read the email on the web.`) });
   views.push({ key: 'plain-text', w: 600, h: 0, theme: 'light', measure: true, pad_bottom: 0, judge: false,
     html: `<div class="em" style="width:600px;height:HEIGHTpx"><p class="em-pt" data-measure="block">${esc(txt)}</p></div>`,
-    alt: composed('A29 plain-text alt', 'The working email’s plain-text part as a mail app shows it, every word of the HTML in the same order, each heading on its own line, each link written out after its words.') });
+    alt: pick(VA(W, 'plain-text'), 'A29 plain-text alt', 'The working email’s plain-text part as a mail app shows it, every word of the HTML in the same order, each heading on its own line, each link written out after its words.') });
   // the scaled stills' boxes and the end's crop are set in the page before the frames are drawn
   await settle(browser, args, views, S);
   const second = await build_views({ ...args, r: { ...args.r, views } });
@@ -386,7 +390,7 @@ async function settle(browser, args, views, S) {
       v.h = m.H - m.step;
       v.html = `<div class="em" style="width:${v.w}px;height:${v.h}px">${m.html.replace(/^<div class="em([^"]*)" style="[^"]*"/, `<div class="em$1" style="width:${v.w}px;margin-top:-${m.step}px"`)}</div>`;
       const { ls, sw } = chip(v.w);
-      v.layers = [{ x: 16, y: 0, w: v.w - 32, h: v.h, sw, ls, label: composed('A29 overlay', `Content, ${v.w - 32} px`), lx: 20, ly: 4 }];
+      v.layers = [{ x: 16, y: 0, w: v.w - 32, h: v.h, sw, ls, label: pick(OV(S.W, 'A29', 'content'), 'A29 overlay', `Content, ${v.w - 32} px`, { w: v.w - 32 }), lx: 20, ly: 4 }];
     }
   }
 }

@@ -118,6 +118,8 @@ function sizes_view(spec, W, key, list, est) {
   const round = key !== 'substack-sizes';
   const tg = TG(W, key);
   if (Array.isArray(tg) && tg.length === list.length) list = list.map(([px, , r], i) => [px, tg[i], r]);
+  else list.forEach(([, words]) => composed('A22 sizes', words));
+  if (!VA(W, key)) composed(`A22 ${key} alt`, `${String(W.alt).replace(/\.?$/, '.')} ${est}`);
   const items = list.map(([px, words, radius]) => `<div class="sb-size" style="width:${Math.max(px, 150)}px">${tile(px, { round, radius })}<p class="sb-cap" data-kit-label="size">${esc(words)}</p></div>`).join('');
   const w = 32 + list.reduce((a, [px]) => a + Math.max(px, 150), 0) + 32 * (list.length - 1) + 32;
   const h = 32 + Math.max(...list.map(([px]) => px)) + 12 + 54 + 32;
@@ -135,12 +137,12 @@ function logo(spec) {
       { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, lx: 24, ly: 24, label: pick(OV(W, 'A22', 'circle'), 'A22 overlay', 'The circle each app cuts') },
       { kind: 'solid', x: r2(540 - 569.05 / 2), y: r2(540 - 626.4 / 2), w: 569.05, h: 626.4, sw, ls, label: pick(OV(W, 'A22', 'b'), 'A22 overlay', 'B, 58 percent of the tile'), lx: r2(540 - 569.05 / 2), ly: r2(540 + 626.4 / 2 + 8) }],
     export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-1080x1080', platform: 'substack.logo', also: ['x.avatar', 'threads.avatar', 'instagram.avatar'] } };
-  const S = (a, b) => composed('A22 sizes', `${a} px: ${b}`);
+  const S = (a, b) => `${a} px: ${b}`;
   const views = [v1080,
-    sizes_view(spec, W, 'substack-sizes', [[256, S(256, 'the size Substack asks for, at least')], [40, composed('A22 sizes', `40 px with 8 px corners: Substack’s header, ${MEASURED}`), 8], [32, composed('A22 sizes', `32 px with 8 px corners: the smallest Substack draws it, ${MEASURED}`), 8]], composed('A22 alt', 'At 256 px, and at 40 and 32 px with the 8 px corners Substack draws.')),
-    sizes_view(spec, W, 'x-sizes', [[134, S(134, `X’s profile at 1440, ${est}`)], [80, S(80, `X’s profile on a phone, ${est}`)], [40, S(40, `beside a post, ${est}`)]], composed('A22 alt', 'Cut to a circle at 134, 80 and 40 px, the sizes the studio estimates for X.')),
-    sizes_view(spec, W, 'threads-sizes', [[84, S(84, `Threads’ profile at 1440, ${mea}`)], [64, S(64, `Threads’ profile at 390, ${mea}`)], [36, S(36, `beside each post, ${mea}`)]], composed('A22 alt', 'Cut to a circle at 84, 64 and 36 px, the sizes measured on Threads.')),
-    sizes_view(spec, W, 'instagram-sizes', [[150, S(150, `Instagram’s profile at 1440, ${est}`)], [77, S(77, `Instagram’s profile on a phone, ${est}`)], [32, S(32, `beside a post, ${est}`)]], composed('A22 alt', 'Cut to a circle at 150, 77 and 32 px, the sizes the studio estimates for Instagram.')),
+    sizes_view(spec, W, 'substack-sizes', [[256, S(256, 'the size Substack asks for, at least')], [40, (`40 px with 8 px corners: Substack’s header, ${MEASURED}`), 8], [32, (`32 px with 8 px corners: the smallest Substack draws it, ${MEASURED}`), 8]], ('At 256 px, and at 40 and 32 px with the 8 px corners Substack draws.')),
+    sizes_view(spec, W, 'x-sizes', [[134, S(134, `X’s profile at 1440, ${est}`)], [80, S(80, `X’s profile on a phone, ${est}`)], [40, S(40, `beside a post, ${est}`)]], ('Cut to a circle at 134, 80 and 40 px, the sizes the studio estimates for X.')),
+    sizes_view(spec, W, 'threads-sizes', [[84, S(84, `Threads’ profile at 1440, ${mea}`)], [64, S(64, `Threads’ profile at 390, ${mea}`)], [36, S(36, `beside each post, ${mea}`)]], ('Cut to a circle at 84, 64 and 36 px, the sizes measured on Threads.')),
+    sizes_view(spec, W, 'instagram-sizes', [[150, S(150, `Instagram’s profile at 1440, ${est}`)], [77, S(77, `Instagram’s profile on a phone, ${est}`)], [32, S(32, `beside a post, ${est}`)]], ('Cut to a circle at 150, 77 and 32 px, the sizes the studio estimates for Instagram.')),
   ];
   return { views, words_records: [{ generator: GEN22, id: 'A22' }, { generator: GEN23, id: 'A30:frame' }] };
 }

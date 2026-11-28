@@ -1,10 +1,10 @@
 November 25, 2026
-Read this email on the web: https://oathandaction.org/email/2026-11-25
+Read this email on the web: https://oathandaction.org/email/2026-11-25 (Illustrative)
 
-Explainer · Local news
-Newspapers employ fewer than a quarter of the people they did in 1998
+Explainer · Newspapers
+Newspaper publishers employed fewer than a quarter as many people in 2023 as in 1998
 
-Paid jobs at newspaper publishers, print and online, fell from 401,373 in 1998 to 91,350 in 2023.
+The Census Bureau counted 401,373 paid employees at newspaper publishers, print and online, in March 1998, and 91,350 in March 2023.
 
 Finding · Documented: Census Bureau counts of employers and their payrolls
 Chart: Newspaper publishers employed 91,350 people in 2023, less than a quarter of the 401,373 they employed in 1998.
@@ -12,27 +12,31 @@ Paid employees of newspaper publishers, print and online, each March, United Sta
 The shaded area is the count itself: its height in any year is the number of people on newspaper publishers’ payrolls that March.
 Area chart of paid employees at newspaper publishers each March from 1998 to 2023. The count rose to 413,951 in 2001, then fell in every year to 91,350 in 2023, less than a quarter of the 401,373 in 1998.
 Source: U.S. Census Bureau, County Business Patterns, newspaper publishers (NAICS 511110), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March.
-The chart’s table on our site: https://oathandaction.org/charts/s29#table
+The table behind this chart, on our site: https://oathandaction.org/charts/s29#table (Illustrative)
 
-The count covers employers with paid staff, counted each March. Freelancers, the self-employed and newsrooms classed in other industries are left out.
+The count takes in everyone on a newspaper publisher’s payroll in the pay period that includes March 12. It leaves out freelancers, the self-employed and newsrooms in other industries, among them news sites that publish only online, which the Census Bureau classes in another industry.
 
-Read the whole explainer on newspaper jobs: https://oathandaction.org/explainers/newspaper-jobs
+Read the explainer on newspaper publishers’ staff: https://oathandaction.org/explainers/newspaper-publishers-staff (Illustrative)
 
 Act · How to take part
-The FDA asks for comments on N-acetyl-L-cysteine in dietary supplements
+How to comment on the FDA’s proposed rule on NAC
 
-The rule would keep N-acetyl-L-cysteine, a compound sold as a supplement and approved as a drug, inside the legal definition of a dietary supplement. The FDA says it has received no comment showing that supplement sales hurt drug development, and it asks whether they have.
+The Food and Drug Administration proposes to let products containing N-acetyl-L-cysteine (NAC), which it approved as a drug in 1963, be sold as dietary supplements. Anyone may comment until January 19, 2027, and the agency then decides whether to make the rule final.
+
+In 2021, two citizen petitions asked the FDA to conclude that NAC is not excluded from the definition of a dietary supplement. The law keeps some drug ingredients out of that definition, the rule says, “to prevent manufacturers from escaping appropriate safety and efficacy review and FDA oversight for drugs” and “to protect the incentives for new drug development” (page 73720).
+
+The rule finds “a reasonable expectation of safety for the use of NAC in or as a dietary supplement” (page 73722), and it asks commenters whether selling NAC as a supplement “has negatively impacted NAC drug development or is anticipated to in the future” (page 73723).
 
 Docket FDA-2025-N-2699
 Comments close January 19, 2027, at 11:59 p.m. Eastern Time.
 
-Send your comment to the FDA through Regulations.gov by January 19, 2027.
+Send your comment to the FDA through Regulations.gov by January 19, 2027, and include the docket number, FDA-2025-N-2699.
 Comment at Regulations.gov: https://www.regulations.gov/commenton/FDA-2025-N-2699-0001
 
 A country that answers to its people.
 
 You get this email because you signed up at oathandaction.org (Illustrative).
 Oath & Action, 100 Example Street, Alder County, ST 00000 (Illustrative)
-Unsubscribe: https://oathandaction.org/email/unsubscribe
-Choose which emails you get: https://oathandaction.org/email/preferences
-Read this email on the web: https://oathandaction.org/email/2026-11-25
+Unsubscribe from these emails: https://oathandaction.org/email/unsubscribe (Illustrative)
+Choose which emails you get: https://oathandaction.org/email/preferences (Illustrative)
+Read this email on the web: https://oathandaction.org/email/2026-11-25 (Illustrative)

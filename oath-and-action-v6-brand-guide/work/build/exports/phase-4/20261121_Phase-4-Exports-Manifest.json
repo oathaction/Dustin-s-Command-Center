@@ -1,5 +1,5 @@
 {
- "written": "2026-11-28T23:03:07.282Z",
+ "written": "2026-11-28T23:28:42.381Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -829,7 +829,7 @@
    "platform": "email.body_width",
    "format": "html",
    "width": 600,
-   "size": "the working email, 600 px wide and fluid to 375; 17,656 bytes",
+   "size": "the working email, 600 px wide and fluid to 375; 18,923 bytes",
    "view": "file"
   },
   {
@@ -837,7 +837,7 @@
    "spec": "A29",
    "platform": "email.gmail_clip",
    "format": "html",
-   "size": "17,656 bytes, under Gmail's reported clip",
+   "size": "18,923 bytes, under Gmail's reported clip",
    "view": "file"
   },
   {
@@ -845,7 +845,7 @@
    "spec": "A29",
    "platform": "email.body_width",
    "format": "txt",
-   "size": "2,610 bytes, the plain-text part",
+   "size": "3,625 bytes, the plain-text part",
    "view": "plain-text"
   },
   {
@@ -854,7 +854,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "light",
-   "size": "600 by 2,669 px",
+   "size": "600 by 2,998 px",
    "view": "file-600-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -864,7 +864,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "dark",
-   "size": "600 by 2,672 px",
+   "size": "600 by 3,001 px",
    "view": "file-600-dark",
    "note": "a capture of the working file in Chromium"
   },
@@ -874,7 +874,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "light",
-   "size": "600 by 2,669 px",
+   "size": "600 by 2,998 px",
    "view": "file-600-images-off",
    "note": "a capture of the working file in Chromium"
   },
@@ -884,7 +884,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 2,775 px",
+   "size": "375 by 3,425 px",
    "view": "file-375-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -894,7 +894,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "dark",
-   "size": "375 by 2,778 px",
+   "size": "375 by 3,428 px",
    "view": "file-375-dark",
    "note": "a capture of the working file in Chromium"
   },
@@ -904,7 +904,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 2,775 px",
+   "size": "375 by 3,425 px",
    "view": "file-375-images-off",
    "note": "a capture of the working file in Chromium"
   },
@@ -924,7 +924,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "x"
+   "view": "x",
+   "alt": "Explainer · Congress. Ten Congresses and their laws. 274: public laws the 118th Congress enacted in 2023 and 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. The lockmark signs off at the lower right.",
+   "alt_short": "Ten Congresses and their laws: the 118th enacted 274 public laws in 2023 and 2024, the fewest of the ten from 2005 to 2024."
   },
   {
    "file": "20261128_Threads-Post-Minimum-Wage-1080x1350.png",
@@ -933,7 +935,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "threads"
+   "view": "threads",
+   "alt": "Explainer · Wages. The federal floor and the state rates. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. In the dark band at the foot, the source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. The lockmark signs off at the lower right.",
+   "alt_short": "The federal floor and the state rates: 30 states and DC had a minimum wage above the federal $7.25 on January 1, 2024, up from 14 states and DC in 2010."
   },
   {
    "file": "20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
@@ -943,6 +947,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "portrait",
+   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action. The lockmark signs off at the lower right.",
+   "alt_short": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
    "note": "the chart kit’s own PNG, copied byte for byte (DL13b-5)"
   },
   {
@@ -962,7 +968,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-1"
+   "view": "slide-1",
+   "alt": "Tracker · Congress. A bill in January and a law by May. Under the headline, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6, beside the lockmark.",
+   "alt_short": "A bill in January and a law by May: the record of S. 146, the TAKE IT DOWN Act, in six slides."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
@@ -971,7 +979,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-1"
+   "view": "slide-1",
+   "alt": "Tracker · Congress. A bill in January and a law by May. Under the headline, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6, beside the lockmark.",
+   "alt_short": "A bill in January and a law by May: the record of S. 146, the TAKE IT DOWN Act, in six slides."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
@@ -980,7 +990,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-2"
+   "view": "slide-2",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Filed. Step 1 of 6 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6, beside the lockmark.",
+   "alt_short": "Step 1 of 6, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
@@ -989,7 +1001,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-2"
+   "view": "slide-2",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Filed. Step 1 of 6 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6, beside the lockmark.",
+   "alt_short": "Step 1 of 6, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -998,7 +1012,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-3"
+   "view": "slide-3",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. First chamber. Step 4 of 6 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6, beside the lockmark.",
+   "alt_short": "Step 4 of 6, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -1007,7 +1023,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-3"
+   "view": "slide-3",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. First chamber. Step 4 of 6 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6, beside the lockmark.",
+   "alt_short": "Step 4 of 6, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1016,7 +1034,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-4"
+   "view": "slide-4",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Second chamber. Step 5 of 6 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6, beside the lockmark.",
+   "alt_short": "Step 5 of 6, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1025,7 +1045,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-4"
+   "view": "slide-4",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Second chamber. Step 5 of 6 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6, beside the lockmark.",
+   "alt_short": "Step 5 of 6, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
@@ -1034,7 +1056,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-5"
+   "view": "slide-5",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. President. Step 6 of 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6, beside the lockmark.",
+   "alt_short": "Step 6 of 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
@@ -1043,7 +1067,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-5"
+   "view": "slide-5",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. President. Step 6 of 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6, beside the lockmark.",
+   "alt_short": "Step 6 of 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
@@ -1052,7 +1078,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-6"
+   "view": "slide-6",
+   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6, beside the lockmark.",
+   "alt_short": "The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
@@ -1061,7 +1089,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,350 px",
-   "view": "slide-6"
+   "view": "slide-6",
+   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6, beside the lockmark.",
+   "alt_short": "The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
@@ -1070,7 +1100,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "x-1"
+   "view": "x-1",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Filed. Step 1 of 6 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 1 of 4, beside the lockmark.",
+   "alt_short": "Step 1 of 6, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
@@ -1079,7 +1111,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "x-2"
+   "view": "x-2",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. First chamber. Step 4 of 6 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 2 of 4, beside the lockmark.",
+   "alt_short": "Step 4 of 6, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
@@ -1088,7 +1122,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "x-3"
+   "view": "x-3",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. Second chamber. Step 5 of 6 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 3 of 4, beside the lockmark.",
+   "alt_short": "Step 5 of 6, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
@@ -1097,7 +1133,9 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "x-4"
+   "view": "x-4",
+   "alt": "At the top, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through. President. Step 6 of 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 4 of 4, beside the lockmark.",
+   "alt_short": "Step 6 of 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",

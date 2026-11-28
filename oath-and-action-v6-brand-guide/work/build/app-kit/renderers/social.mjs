@@ -19,7 +19,7 @@ import { ROOT, esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
 import { render as post_render } from './social-post.mjs';
 import { render as share_render } from './share-image.mjs';
 import { keyline } from './hinge-keyline.mjs';
-import { GEN23, KF_CSS, build_views, chart_card, chip, composed, est_tag, page_words, part_box } from './kit-frame.mjs';
+import { GEN23, KF_CSS, OV, TG, VA, build_views, chart_card, chip, composed, est_tag, page_words, part_box, pick } from './kit-frame.mjs';
 
 export const type = 'social';
 const GEN20 = 'work/build/scripts/phase-4/phase4_ch20_build.py';
@@ -157,10 +157,10 @@ function app_a33() {
     const live = c.r.live;
     views.push({ key: which, w: 1080, h: 1350, theme: 'light', html: c.html, alt: c.alt, alt_words: true, floor_px: FLOOR, live, sign_off: c.r.sign_off, judge: true,
       layers: c.r.layers.map((L) => ({ ...L, sw, ls })),
-      export: which === 'x' ? { name: file, platform: 'x.post_portrait' } : { name: file, platform: also } });
+      export: which === 'x' ? { name: file, platform: 'x.post_portrait', alt_short: c.W.alt_short } : { name: file, platform: also, alt_short: c.W.alt_short } });
     views.push({ key: `${which}-feed`, w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
       html: feed(F, P, which, c.html.replace(new RegExp(`a33-${which}-b`, 'g'), `a33-${which}-feed-b`), 1080, 1350, c.post, which === 'x' ? 40 : 36),
-      alt: composed(`A33 ${which}-feed alt`, `${c.alt} Shown in ${which === 'x' ? 'X’s' : 'Threads’'} feed at a 390 px phone width, under the post’s words, with the platform’s own parts as labeled boxes.`) });
+      alt: pick(VA(page_words(GEN23).A33, `${which}-feed`), `A33 ${which}-feed alt`, `${c.alt} Shown in ${which === 'x' ? 'X’s' : 'Threads’'} feed at a 390 px phone width, under the post’s words, with the platform’s own parts as labeled boxes.`) });
   }
   return { views, words_records: [{ generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
 }
@@ -176,14 +176,14 @@ async function app_a34() {
   if (!P1350 || !P1080) faults.push(`S95's card PNGs are not in ${dir}: run node work/build/chart-kit/oa-chart.mjs build s95 --grounds newsprint --no-sweep --out ${path.dirname(dir)} first (the run order, DL13b-5)`);
   const { ls, sw } = chip(1080);
   const pv = { key: 'portrait', w: 1080, h: 1350, theme: 'light', html: `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, alt: W.alt, judge: false,
-    layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: composed('A34 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 1350 - 60 }],
-    export: { name: 'Instagram-Post-Imprisonment-Rates-S95-1080x1350', platform: 'instagram.portrait', copy_from: P1350, note: 'the chart kit’s own PNG, copied byte for byte (DL13b-5)' } };
+    layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: pick(OV(g, 'A34', 'grid'), 'A34 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 1350 - 60 }],
+    export: { name: 'Instagram-Post-Imprisonment-Rates-S95-1080x1350', platform: 'instagram.portrait', copy_from: P1350, alt_short: W.alt_short, note: 'the chart kit’s own PNG, copied byte for byte (DL13b-5)' } };
   const sv = { key: 'square', w: 1080, h: 1080, theme: 'light', html: `<div class="so" style="width:1080px;height:1080px">${card.crops['1080x1080']}</div>`, alt: W.alt, judge: false,
-    layers: [{ kind: 'shade', x: 135, y: 0, w: 810, h: 1080, sw, ls, label: composed('A34 overlay', 'A 3:4 grid cell would keep this much'), lx: 149, ly: 1080 - 60 }],
+    layers: [{ kind: 'shade', x: 135, y: 0, w: 810, h: 1080, sw, ls, label: pick(OV(g, 'A34', 'cell'), 'A34 overlay', 'A 3:4 grid cell would keep this much'), lx: 149, ly: 1080 - 60 }],
     export: { name: 'Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080', platform: 'instagram.square', copy_from: P1080, note: 'the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)' } };
   const fv = { key: 'feed', w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
     html: feed(F, P, 'instagram', `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, 1080, 1350, W.post, 32),
-    alt: composed('A34 feed alt', `${W.alt} The card in Instagram’s feed at a 390 px phone width, with the post’s words and Instagram’s own parts as labeled boxes.`) };
+    alt: pick(VA(W, 'feed'), 'A34 feed alt', `${W.alt} The card in Instagram’s feed at a 390 px phone width, with the post’s words and Instagram’s own parts as labeled boxes.`) };
   return { views: [pv, sv, fv], faults, kit_css: card.css, words_records: [{ generator: GEN23, id: 'A34' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
 }
 
@@ -233,7 +233,7 @@ function square(i, S) {
     + `<p class="so-h3" style="margin-top:32px;font-size:72px">${esc(st.name)}</p>`
     + `<p class="so-t b" style="margin-top:12px">${esc(fmt(W.step_place, STEP_N[st.name] || i, 6))} · ${esc(st.date)}</p>`
     + `<p class="so-t" style="margin-top:16px">${esc(st.what)}</p>`;
-  const band = `<div class="so-band" style="top:856px;height:224px"><div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p><p class="so-t">${esc(fmt(W.place, i, 4))}</p></div></div>`;
+  const band = `<div class="so-band" style="top:856px;height:224px"><div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p><p class="so-t">${esc(fmt(W.square_place || W.place, i, 4))}</p></div></div>`;
   return `<div class="so" style="width:1080px;height:1080px"><div style="position:absolute;left:${M}px;top:270px;width:${1080 - 2 * M}px">${top}</div>${band}${sign_off(920, 920)}</div>`;
 }
 async function app_a35() {
@@ -246,19 +246,19 @@ async function app_a35() {
     const st = W.slides[n - 2];
     const words = n === 1 ? `${W.kicker[0]}${W.kicker[1]}. ${S.headline[0]} and ${S.headline[1]} ${S.never}` : n <= 5 ? `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what}` : `${s62.evidence_label} · ${s62.grade_line}. ${W.finding}`;
     const trk_words = n < 6 ? ' Under it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through as steps that never happened.' : '';
-    const alt = composed(`A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}, beside the lockmark.`);
+    const alt = pick(VA(W, `slide-${n}`), `A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}, beside the lockmark.`);
     views.push({ key: `slide-${n}`, w: 1080, h: 1350, theme: 'light', html: slide(n, S, s62), alt, alt_words: true, floor_px: FLOOR, judge: true,
       live: [34, 0, 1012, 1350], sign_off: { x: 920, y: 1190, size: SIGN },
-      layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: composed('A35 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 8 }, { x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: composed('A35 overlay', 'Margin, 64 px'), lx: M, ly: 48 }],
-      export: { name: `Carousel-Take-It-Down-Act-Slide-${n}-1080x1350`, platform: 'instagram.carousel', also: ['threads.carousel'] } });
+      layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: pick(OV(W, 'A35', 'grid'), 'A35 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 8 }, { x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(OV(W, 'A35', 'margin'), 'A35 overlay', 'Margin, 64 px'), lx: M, ly: 48 }],
+      export: { name: `Carousel-Take-It-Down-Act-Slide-${n}-1080x1350`, platform: 'instagram.carousel', also: ['threads.carousel'], alt_short: (W.view_alts_short || {})[`slide-${n}`] } });
   }
   for (let i = 1; i <= 4; i++) {
     const st = W.slides[i - 1];
-    const alt = composed(`A35 x-${i} alt`, `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what} Above it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3 struck through as steps that never happened. The band at the foot reads ${S.record}, ${fmt(W.place, i, 4)}, beside the lockmark.`);
+    const alt = pick(VA(W, `x-${i}`), `A35 x-${i} alt`, `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what} Above it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3 struck through as steps that never happened. The band at the foot reads ${S.record}, ${fmt(W.square_place || W.place, i, 4)}, beside the lockmark.`);
     views.push({ key: `x-${i}`, w: 1080, h: 1080, theme: 'light', html: square(i, S), alt, alt_words: true, floor_px: FLOOR, judge: true, live: [M, 270, 1080 - 2 * M, 540 + 270],
       sign_off: { x: 920, y: 920, size: SIGN },
-      layers: [{ kind: 'shade', x: 0, y: 270, w: 1080, h: 540, sw, ls, label: composed('A35 overlay', 'The centered 2:1 band a grid may keep'), lx: M, ly: 278 }],
-      export: { name: `X-Post-Take-It-Down-Act-${i}-Of-4-1080x1080`, platform: 'x.post_four_square' } });
+      layers: [{ kind: 'shade', x: 0, y: 270, w: 1080, h: 540, sw, ls, label: pick(OV(W, 'A35', 'band'), 'A35 overlay', 'The centered 2:1 band a grid may keep'), lx: M, ly: 278 }],
+      export: { name: `X-Post-Take-It-Down-Act-${i}-Of-4-1080x1080`, platform: 'x.post_four_square', alt_short: (W.view_alts_short || {})[`x-${i}`] } });
   }
   // X's grid of four, each cell cut to 2:1 (the studio's assumption, labeled), at X's column as the studio estimates it
   const cw = 251, chh = r2(cw / 2), k = cw / 1080;
@@ -267,8 +267,8 @@ async function app_a35() {
   views.push({ key: 'x-grid', w: 538, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
     html: `<div class="so so--white" style="width:538px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:506px;display:grid;gap:8px">`
       + `<div style="display:grid;grid-template-columns:${cw}px ${cw}px;gap:4px">${cells}</div>`
-      + est_tag(composed('A35 x-grid', `Each square cut to 2:1 in X’s grid: ${F.estimate}`), { ground: 'white' }) + `</div></div>`,
-    alt: composed('A35 x-grid alt', 'X’s four-image post as a two-by-two grid, each square cut to its centered 2:1 band, the studio’s assumption: each cell keeps the tracker row, the step’s name, its number and date, and what happened.') });
+      + est_tag(pick(TG(W, 'x-grid'), 'A35 x-grid', `Each square cut to 2:1 in X’s grid: ${F.estimate}`), { ground: 'white' }) + `</div></div>`,
+    alt: pick(VA(W, 'x-grid'), 'A35 x-grid alt', 'X’s four-image post as a two-by-two grid, each square cut to its centered 2:1 band, the studio’s assumption: each cell keeps the tracker row, the step’s name, its number and date, and what happened.') });
   return { views, words_records: [{ generator: GEN23, id: 'A35' }, { generator: GEN23, id: 'A30:frame' }] };
 }
 
@@ -292,12 +292,12 @@ async function app_a36() {
     + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1248}px;width:822px">${esc(source)}</p>`
     + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
   const { ls, sw } = chip(1080);
-  const alt = composed('A36 story alt', `${W.kicker[0]}${W.kicker[1]}. ${W.headline[0]} and ${W.headline[1]} ${figs.map(([f, w]) => `${f}: ${w}.`).join(' ')} ${source} The lockmark at the foot of the words, over a dark band where Instagram draws its reply bar.`);
+  const alt = pick(VA(W, 'story'), 'A36 story alt', `${W.kicker[0]}${W.kicker[1]}. ${W.headline[0]} and ${W.headline[1]} ${figs.map(([f, w]) => `${f}: ${w}.`).join(' ')} ${source} The lockmark at the foot of the words, over a dark band where Instagram draws its reply bar.`);
   return { views: [{ key: 'story', w: 1080, h: 1920, theme: 'light', html, alt, alt_words: true, floor_px: FLOOR, live: [65, 269, 950, 979], judge: true, sign_off: { x: 919, y: 1152, size: SIGN, ground: 'newsprint' },
-    layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1080, h: 269, sw, ls, label: composed('A36 overlay', 'Kept clear: top 269 px'), lx: 16, ly: 16 },
-      { kind: 'hatch-in', x: 0, y: 1248, w: 1080, h: 672, sw, ls, label: composed('A36 overlay', 'Kept clear: bottom 672 px'), lx: 16, ly: 1264 },
+    layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1080, h: 269, sw, ls, label: pick(OV(W, 'A36', 'top'), 'A36 overlay', 'Kept clear: top 269 px'), lx: 16, ly: 16 },
+      { kind: 'hatch-in', x: 0, y: 1248, w: 1080, h: 672, sw, ls, label: pick(OV(W, 'A36', 'bottom'), 'A36 overlay', 'Kept clear: bottom 672 px'), lx: 16, ly: 1264 },
       { kind: 'hatch-in', x: 0, y: 269, w: 65, h: 979, sw, ls }, { kind: 'hatch-in', x: 1015, y: 269, w: 65, h: 979, sw, ls },
-      { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, label: composed('A36 overlay', 'Kept clear: sides 65 px'), lx: 16, ly: 60 }],
+      { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, label: pick(OV(W, 'A36', 'sides'), 'A36 overlay', 'Kept clear: sides 65 px'), lx: 16, ly: 60 }],
     export: { name: 'Instagram-Story-Imprisonment-Rates-1080x1920', platform: 'instagram.story' } }],
     kit_css: card.css, faults, words_records: [{ generator: GEN23, id: 'A36' }] };
 }
@@ -313,10 +313,10 @@ function app_a30() {
   const W = page_words(GEN23).A30, F = W.frame, P = W.profile;
   const { ls, sw } = chip(1500);
   const hv = { key: 'header', w: 1500, h: 500, theme: 'light', html: x_header(W, F), floor_px: 50, live: [0, 60, 1500, 380], judge: true,
-    alt: composed('A30 header alt', `X’s header, 1,500 by 500 px, on Newsprint: the tagline “${W.tagline.join(' ')}” at the right, over a Charcoal strip at the foot.`),
-    layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1500, h: 60, sw, ls, label: composed('A30 overlay', 'X may crop 60 px'), lx: 16, ly: 72 },
+    alt: pick(VA(W, 'header'), 'A30 header alt', `X’s header, 1,500 by 500 px, on Newsprint: the tagline “${W.tagline.join(' ')}” at the right, over a Charcoal strip at the foot.`),
+    layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1500, h: 60, sw, ls, label: pick(OV(W, 'A30', 'crop'), 'A30 overlay', 'X may crop 60 px'), lx: 16, ly: 72 },
       { kind: 'hatch-in', x: 0, y: 440, w: 1500, h: 60, sw, ls },
-      { kind: 'hatch-in', x: 0, y: 300, w: 400, h: 200, sw, ls, label: composed('A30 overlay', `The avatar’s footprint, ${F.estimate}`), lx: 16, ly: 252 }],
+      { kind: 'hatch-in', x: 0, y: 300, w: 400, h: 200, sw, ls, label: pick(OV(W, 'A30', 'footprint'), 'A30 overlay', `The avatar’s footprint, ${F.estimate}`), lx: 16, ly: 252 }],
     export: { name: 'X-Header-1500x500', platform: 'x.header' } };
   const prof = (w) => {
     const narrow = w < 600, cw = narrow ? 390 : 600, hh = cw / 3, av = narrow ? 80 : 134, k = cw / 1500;
@@ -330,18 +330,18 @@ function app_a30() {
       + `<p style="font-size:15px;line-height:20px">${esc(P.bio.x)}</p>`
       + `<p class="hd" style="font-size:15px;line-height:20px">${esc(P.address)} ${illus(F)}</p>`
       + part_box(F.x_buttons, { ground: 'white', style: `width:${cw - 32}px;height:36px` })
-      + est_tag(composed('A30 profile', `Every place and size here: ${F.estimate}`), { ground: 'white' }) + `</div></div></div>`;
+      + est_tag(pick(TG(W, 'profile'), 'A30 profile', `Every place and size here: ${F.estimate}`), { ground: 'white' }) + `</div></div></div>`;
     const { ls: l2, sw: s2 } = chip(cw);
     return { key: `profile-${w}`, w: cw, h: 0, measure: true, pad_bottom: 0, theme: 'light', html, judge: false,
-      alt: composed(`A30 profile-${w} alt`, `Oath & Action’s profile on X at a ${w} px window, the studio’s drawing: the header across X’s column, the avatar, ampersand B on the Charcoal tile, in a ${av} px circle over its lower left, the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats the tagline, and X’s buttons as labeled boxes.`),
+      alt: pick(VA(W, `profile-${w}`), `A30 profile-${w} alt`, `Oath & Action’s profile on X at a ${w} px window, the studio’s drawing: the header across X’s column, the avatar, ampersand B on the Charcoal tile, in a ${av} px circle over its lower left, the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats the tagline, and X’s buttons as labeled boxes.`),
       layers_fn: () => [{ kind: 'hatch-in', x: 0, y: 0, w: cw, h: r2(60 * k), sw: s2, ls: l2 }, { kind: 'hatch-in', x: 0, y: r2(hh - 60 * k), w: cw, h: r2(60 * k), sw: s2, ls: l2 },
-        { x: 0, y: r2(300 * k), w: r2(400 * k), h: r2(200 * k), sw: s2, ls: l2, label: composed('A30 overlay', 'The footprint box'), lx: r2(400 * k) + 8, ly: r2(300 * k) }] };
+        { x: 0, y: r2(300 * k), w: r2(400 * k), h: r2(200 * k), sw: s2, ls: l2, label: pick(OV(W, 'A30', 'box'), 'A30 overlay', 'The footprint box'), lx: r2(400 * k) + 8, ly: r2(300 * k) }] };
   };
   return { views: [hv, prof(1440), prof(390)], words_records: [{ generator: GEN23, id: 'A30' }] };
 }
 // A31: Threads' profile (measured, F5), with one post carrying the S84 card at the size the studio estimates
 function app_a31() {
-  const g = page_words(GEN23).A30, F = g.frame, P = g.profile;
+  const g = page_words(GEN23).A30, F = g.frame, P = g.profile, W31 = page_words(GEN23).A31;
   const c = figure_card('threads');
   const prof = (w) => {
     const narrow = w < 600, cw = narrow ? 358 : 638, av = narrow ? 64 : 84, ch = narrow ? 254.4 : 430, cwid = r2(ch * 1080 / 1350);
@@ -354,16 +354,16 @@ function app_a31() {
       + `<div style="border-top:1px solid var(--oa-color-border-hairline-on-white);padding-top:12px;display:grid;grid-template-columns:36px 1fr;gap:12px">${avatar(36)}<div style="display:grid;gap:8px">`
       + `<p class="so-ui nm" style="font-size:15px;line-height:20px">${esc(P.handle)} ${illus(F)}</p><p class="so-ui" style="font-size:15px;line-height:21px">${esc(c.post)}</p>`
       + `<div class="so-pic" style="width:${cwid}px;height:${ch}px;outline:1px solid var(--oa-color-border-hairline-on-white)"><div style="width:1080px;height:1350px;transform:scale(${r2(ch / 1350 * 100000) / 100000})">${c.html.replace(/a33-threads-b/g, `a31-${w}-b`)}</div></div>`
-      + est_tag(composed('A31 profile', `A portrait card ${ch} px tall: ${F.estimate}`), { ground: 'white' }) + `</div></div>`
-      + est_tag(composed('A31 profile', `The column, the avatar and the landscape image: ${F.measured}`), { ground: 'white' }) + `</div></div>`;
+      + est_tag(pick(TG(W31, 'card'), 'A31 profile', `A portrait card ${ch} px tall: ${F.estimate}`, { h: ch }), { ground: 'white' }) + `</div></div>`
+      + est_tag(pick(TG(W31, 'measured'), 'A31 profile', `The column, the avatar and the landscape image: ${F.measured}`), { ground: 'white' }) + `</div></div>`;
     return { key: `profile-${w}`, w: narrow ? 390 : 670, h: 0, measure: true, pad_bottom: 24, theme: 'light', html, judge: false,
-      alt: composed(`A31 profile-${w} alt`, `Oath & Action’s profile on Threads at a ${w} px window, with no banner: the name typed by Threads and the handle labeled Illustrative at the left, the avatar in a ${av} px circle at the right, the bio, the address labeled Illustrative, Threads’ buttons as a labeled box, then one post with the minimum wage card.`) };
+      alt: pick(VA(W31, `profile-${w}`), `A31 profile-${w} alt`, `Oath & Action’s profile on Threads at a ${w} px window, with no banner: the name typed by Threads and the handle labeled Illustrative at the left, the avatar in a ${av} px circle at the right, the bio, the address labeled Illustrative, Threads’ buttons as a labeled box, then one post with the minimum wage card.`) };
   };
   return { views: [prof(1440), prof(390)], words_records: [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }] };
 }
 // A32: Instagram's profile and grid (estimates, F6): six cells at 3:4, S95 once as the portrait (DL13b-5)
 async function app_a32() {
-  const g = page_words(GEN23).A30, F = g.frame, P = g.profile;
+  const g = page_words(GEN23).A30, F = g.frame, P = g.profile, W32 = page_words(GEN23).A32;
   const card = await chart_card('s95');
   const S = steps_words();
   const s62 = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs/s62.json'), 'utf8'));
@@ -384,9 +384,9 @@ async function app_a32() {
       : `<div style="display:flex;gap:64px;align-items:center;padding:32px 64px">${avatar(av)}<div class="so-ui" style="display:grid;gap:8px"><p class="hd" style="font-size:20px;line-height:26px">${esc(P.handle)} ${illus(F)}</p>${part_box(F.instagram_buttons, { ground: 'white', style: 'width:420px;height:36px' })}<p class="nm" style="font-size:14px;line-height:19px">${esc(P.name)}</p>${est_tag(F.instagram_name, { ground: 'white' })}<p style="font-size:14px;line-height:19px">${esc(P.bio.instagram)}</p><p class="hd" style="font-size:14px;line-height:19px">${esc(P.address)} ${illus(F)}</p></div></div>`;
     const html = `<div class="so so--white" style="width:${colw}px;height:HEIGHTpx"><div data-measure="block">${head}`
       + `<div style="display:grid;grid-template-columns:repeat(3,${cell}px);gap:${gap}px;padding:0 ${narrow ? 0 : 0}px">${cells}</div>`
-      + `<div style="padding:12px 16px">${est_tag(composed('A32 profile', `The grid’s 3:4 cut and every size here: ${F.estimate}`), { ground: 'white' })}</div></div></div>`;
+      + `<div style="padding:12px 16px">${est_tag(pick(TG(W32, 'profile'), 'A32 profile', `The grid’s 3:4 cut and every size here: ${F.estimate}`), { ground: 'white' })}</div></div></div>`;
     return { key: `profile-${w}`, w: colw, h: 0, measure: true, pad_bottom: 0, theme: 'light', html, judge: false, same_card: true,
-      alt: composed(`A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, the studio’s drawing: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of four posts, each cut to its centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.`) };
+      alt: pick(VA(W32, `profile-${w}`), `A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, the studio’s drawing: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of four posts, each cut to its centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.`) };
   };
   return { views: [prof(1440), prof(390)], kit_css: card.css, words_records: [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A35' }] };
 }
@@ -407,9 +407,9 @@ function app_a37() {
       + `<div class="so-row">${avatar(av)}<div class="so-col so-ui" style="font-size:15px;line-height:20px"><span class="nm">${esc(P.name)}</span><span class="hd">${esc(P.handle)} ${illus(F)}</span></div></div>`
       + `<p class="so-ui" style="font-size:15px;line-height:22px">${esc(W.post)}</p>` + card(cw, cut)
       + `<p class="so-ui hd" style="font-size:13px;line-height:18px">${esc(P.address)} ${illus(F)}</p>`
-      + est_tag(composed(`A37 ${key}`, plat === 'x' ? `The card cut to 2:1 at X’s column, 506 px: ${F.estimate}` : `The card whole at 537.5 px, the landscape width ${F.measured}; that Threads draws a link card so: ${F.estimate}`), { ground: 'white' })
+      + est_tag(pick(TG(W, key), `A37 ${key}`, plat === 'x' ? `The card cut to 2:1 at X’s column, 506 px: ${F.estimate}` : `The card whole at 537.5 px, the landscape width ${F.measured}; that Threads draws a link card so: ${F.estimate}`), { ground: 'white' })
       + part_box(F[`${plat}_buttons`], { ground: 'white', style: `width:${cw}px;height:36px` }) + `</div></div>`,
-    alt: composed(`A37 ${key} alt`, `A post linking to the chart page on business applications, as ${plat === 'x' ? 'X’s large card draws it, cut to 2:1' : 'Threads draws its link preview, whole'}: the post’s words, then the page’s share image (“${kick.join(' · ')}”, “${head.join(' ')}”), the address labeled Illustrative and the platform’s buttons as a labeled box.`) });
+    alt: pick(VA(W, key), `A37 ${key} alt`, `A post linking to the chart page on business applications, as ${plat === 'x' ? 'X’s large card draws it, cut to 2:1' : 'Threads draws its link preview, whole'}: the post’s words, then the page’s share image (“${kick.join(' · ')}”, “${head.join(' ')}”), the address labeled Illustrative and the platform’s buttons as a labeled box.`) });
   return { views: [view('x-card', 'x', 506, true, 40), view('threads-card', 'threads', 537.5, false, 36)],
     words_records: [{ generator: GEN23, id: 'A37' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
 }

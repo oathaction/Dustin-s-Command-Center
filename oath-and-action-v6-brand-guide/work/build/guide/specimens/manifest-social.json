@@ -8,7 +8,7 @@
   "notes": "Drawn by the application kit (A22, chapter 23’s views).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a22.json": "bc67489d157ae2dc853f1a87066c9ccf47647cf419df54cd19db675e0d4e225a"
+   "work/build/app-kit/plates/a22.json": "6227f8357e8cfd330822697b9ec1eff723a370ccd0081c6ea43e1c954757fbd6"
   }
  },
  "s-23-1-failure": {
@@ -30,7 +30,7 @@
   "notes": "Drawn by the application kit (A36), with Meta’s safe zones in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a36.json": "9b462f4e2901561d24cec061cfc9718d0d2172b0ef7b5b53f7d6c5c2052ea06f"
+   "work/build/app-kit/plates/a36.json": "1da2c8b1a56ee7f99c85528aea793025e76570029463d601b5de4bf9a9d4b162"
   }
  },
  "s-23-10-failure": {
@@ -54,7 +54,7 @@
   "notes": "Drawn by the application kit (A33, A01’s layout with chapter 23’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "a5363ea1f4d45212115a0da3cb4e028b0668d407ed73e7639cf82e47b3c3f748"
+   "work/build/app-kit/plates/a33.json": "93a2604ab125956f46699284e7c566ebdb940dee37ee1a686b0efbd219ab8008"
   }
  },
  "s-23-2-failure": {
@@ -96,7 +96,7 @@
   "notes": "Drawn by the application kit (A30); every position on X’s page is the studio’s estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a30.json": "15059e87679b3172736e3933dc09839a25dffb9d9bca80fc05c4bb26b2b66544"
+   "work/build/app-kit/plates/a30.json": "0ce0f9dac1501a283071f33329980afafc529b01cda86e943c4408603aa988d2"
   }
  },
  "s-23-4-failure": {
@@ -120,8 +120,8 @@
   "notes": "Drawn by the application kit (A35’s four squares in X’s grid, and A37).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "97478000d9f55271dc8902fd8e55d882831e80903b11e9d815ad663fc34d3f0b",
-   "work/build/app-kit/plates/a37.json": "6ca2a4b9c53bcf1af7a5bc4213c1fe302e3106672f3be146e1708547a5f554f8"
+   "work/build/app-kit/plates/a35.json": "0a321c6a02c0f0bc427b34fae31b0c1d0bf76bd928a72e73ecf72258201205b6",
+   "work/build/app-kit/plates/a37.json": "75204b5456b7cf1ab7ba32985a5cff29eb69eed992d1f0e1e23f7f7b7b362770"
   }
  },
  "s-23-5-failure": {
@@ -145,7 +145,7 @@
   "notes": "Drawn by the application kit (A31) from the research lead’s measures of a Threads profile.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a31.json": "36998d5254c9a70fcfd1bd36bf52bf30543f80b9f85f688c5d1d98ef98d776ed"
+   "work/build/app-kit/plates/a31.json": "5ea28de64b97c4dbcdd2861bb07cce71d90d4232608dbdb4a7f7333a7678e889"
   }
  },
  "s-23-6-failure": {
@@ -169,7 +169,7 @@
   "notes": "Drawn by the application kit (A35, the six slides).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "97478000d9f55271dc8902fd8e55d882831e80903b11e9d815ad663fc34d3f0b"
+   "work/build/app-kit/plates/a35.json": "0a321c6a02c0f0bc427b34fae31b0c1d0bf76bd928a72e73ecf72258201205b6"
   }
  },
  "s-23-7-failure": {
@@ -193,7 +193,7 @@
   "notes": "Drawn by the application kit (A32); every position on Instagram’s page is the studio’s estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "995312cde1f5696fdd7064ecf0507ee31bd749cb2045adb882ea0f09e5222146"
+   "work/build/app-kit/plates/a32.json": "f1fab7c8965ab52cf75c5edb8f19972f1d0b115756ff1d96024e9c38d5b53514"
   }
  },
  "s-23-8-failure": {
@@ -217,7 +217,7 @@
   "notes": "Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a34.json": "a1c27a51c64c0e1b2c9120a36c610e753eb44e39b1748cb21b61ef24941d4f6d"
+   "work/build/app-kit/plates/a34.json": "5859063ae90738f04b5752ec46f69410738c8fb0da3d7f2b7204f8c6f690959a"
   }
  },
  "s-23-9-failure": {
@@ -241,8 +241,8 @@
   "notes": "Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "995312cde1f5696fdd7064ecf0507ee31bd749cb2045adb882ea0f09e5222146",
-   "work/build/app-kit/plates/a30.json": "15059e87679b3172736e3933dc09839a25dffb9d9bca80fc05c4bb26b2b66544"
+   "work/build/app-kit/plates/a32.json": "f1fab7c8965ab52cf75c5edb8f19972f1d0b115756ff1d96024e9c38d5b53514",
+   "work/build/app-kit/plates/a30.json": "0ce0f9dac1501a283071f33329980afafc529b01cda86e943c4408603aa988d2"
   }
  }
 }

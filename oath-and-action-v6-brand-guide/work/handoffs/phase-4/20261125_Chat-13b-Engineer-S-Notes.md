@@ -217,3 +217,17 @@ A35 slide 1 "Steps 2 and 3, a hearing and a committee vote, never happened." (as
 
 - **Editor, holding `phase4_ch22_build.py`:** A23's view key `'2688'` becomes `'3180'` in Rule 22.2's placement (line 872), and `VIEW_WORDS['2688']` becomes `'3180'` with the file's size in words (line 631). That clears the strict build's one warning.
 - **Design director and accessibility lead:** in the dark treatment at 375 px the footer's window holds 5.21 percent Pillar Red (the ask without its keyline on Charcoal); the light frames stay inside Rule 05.1 at every section.
+
+## November 28, turn 3: the editor's words wired (23:25 to 23:30 UTC)
+
+From the main session's message (23:25 UTC), editor 2's Requests ("## November 28, editor 2" in the editor's notes) and design director 2's ruling on the dark ask.
+
+### Done
+
+- **Every renderer reads editor 2's keys** through one helper, `pick()` in `kit-frame.mjs` (the generator's word where it prints one, else a stand-in, listed; `{w}`, `{h}` and `{col}` take the drawn number): `view_alts` for every view of A22 to A37; `tags` (A22's four size lists, A23, A25, A26, A27, A28 with `{w}` and `{h}`, A30, A31 with `{h}`, A32, A35's `x-grid`, A37's two); `FRAME['overlay']` for A22, A23, A25, A26 (with `{col}`), A27, A29 (with `{w}`), A30, A34, A35 and A36; A29's `slots`; A35's `never`, `record` and `square_place` (X's squares now read "1 of 4" to "4 of 4"); A37's `card_kicker`, `card_headline`, `card_alt` and its post words. Each export of a card, slide or square carries its alt pair in the manifest (`alt`, `alt_short`, from `alt_short` and A35's `view_alts_short`). The build's facts list no stand-in: nothing composed ships (checked by script over every `facts.json`, 23:29 UTC).
+- **ED2-NF1:** the `.txt` part writes "(Illustrative)" after each address on the stand-in domain (five addresses, eight labels in all with the slots' worded samples).
+- **The dark ask (design director 2, DD-3 6.5):** `DARK.ask` is `border-color:{c:--oa-color-surface-charcoal}` under the query, under `[data-ogsc]` and on the frames' dark class alike; A29's `spec_source` names it. The dark last windows now hold 2.57 percent red at 600 px and 4.94 at 375 (5.21 before).
+- **ED2-NF3:** `s-22-10-failure` is drawn by chapter 22's generator (its `FOOT` style and `s22_10_failure`), not by the kit, so I left it; the layout's owner draws its footer on Newsprint.
+- **Run order:** A22 to A37 (23:28:19 to 23:29:00 UTC, every view 0 faults; the email's frames within 0.25 px of the file, 37 word runs each); `phase4_ch22_build.py` and `phase4_ch23_build.py` (23:29 UTC, 0 waiting); `phase4_ch20_build.py` again, since its files table reads the exports manifest; `check-dimensions.py` 121 of 121; `export_checks.py` 13 of 13 and 16 of 16.
+- **Strict build** (23:29:53 to 23:30:14 UTC): exit 0, 0 warnings, 14,237,256 bytes, 24 chapters, 430 rules; chapter 22 348,738 bytes (allocation 386,000), chapter 23 347,837 (875,000), chapter 20 786,173.
+

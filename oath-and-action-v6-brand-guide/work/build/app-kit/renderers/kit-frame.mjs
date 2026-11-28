@@ -284,7 +284,7 @@ ${r.css}</style>
       }
       for (const plat of [ex.platform, ...(ex.also || [])]) {
         manifest.files.push({ file, spec: spec.id, platform: plat, format: ext, theme: v.theme || 'light', size: `${PW.toLocaleString('en-US')} by ${PH_.toLocaleString('en-US')} px`,
-          view: v.key, ...(k !== 1 ? { device_scale: +k.toFixed(4) } : {}), ...(ex.expect || !plat ? { expect: ex.expect || { width: PW, height: PH_ } } : {}), ...(ex.note ? { note: ex.note } : {}) });
+          view: v.key, ...(ex.alt_short ? { alt: v.alt, alt_short: ex.alt_short } : {}), ...(k !== 1 ? { device_scale: +k.toFixed(4) } : {}), ...(ex.expect || !plat ? { expect: ex.expect || { width: PW, height: PH_ } } : {}), ...(ex.note ? { note: ex.note } : {}) });
       }
       rec.png = file;
     }
