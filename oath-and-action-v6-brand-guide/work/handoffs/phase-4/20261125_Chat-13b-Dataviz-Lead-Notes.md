@@ -4,7 +4,7 @@ Data visualization lead (oa-dataviz-systems-lead), chat 13b, started November 28
 
 ## Where I am
 
-22:41 UTC. Turn 2 done: sign-off SO-1 to SO-7 (below), every chart and figure signed off on the exports and the plates, the word faults listed under Requests for the editor's turn. Turn 1, 22:10 UTC: rulings done. Read the role file, CLAUDE.md, the brief (sections 1, 2, 3.8, 4), the design director's notes (R-4, R-8), the specifications file (sections 0, 1, 2.5 to 2.8, 3, 6, 8 to 14), the research lead's F2 to F8, the accessibility lead's AL-38 to AL-52, DR-52 to DR-61, DR-64, DR-255, DR-211, DR-268, DR-291, DR-308, D3-489, Rules 01.9, 06.2, 06.3, 08.2, 11.2, 13.1, 13.6, 13.8 and 14.141, the specs of S17, S19, S20, S24, S28, S29, S62, S84 and S95 and their data files. Measured the kit's own drawings in Node and the stills' source block in one Chromium (Tested). Rulings below; turn 2 waits for Engineer S's "Chapter 22 drawn" or "Chapter 23 drawn".
+22:41 UTC. Turn 3 done (23:31 UTC): every batch ships on the editor's words. Turn 2 done: sign-off SO-1 to SO-7 (below), every chart and figure signed off on the exports and the plates, the word faults listed under Requests for the editor's turn. Turn 1, 22:10 UTC: rulings done. Read the role file, CLAUDE.md, the brief (sections 1, 2, 3.8, 4), the design director's notes (R-4, R-8), the specifications file (sections 0, 1, 2.5 to 2.8, 3, 6, 8 to 14), the research lead's F2 to F8, the accessibility lead's AL-38 to AL-52, DR-52 to DR-61, DR-64, DR-255, DR-211, DR-268, DR-291, DR-308, D3-489, Rules 01.9, 06.2, 06.3, 08.2, 11.2, 13.1, 13.6, 13.8 and 14.141, the specs of S17, S19, S20, S24, S28, S29, S62, S84 and S95 and their data files. Measured the kit's own drawings in Node and the stills' source block in one Chromium (Tested). Rulings below; turn 2 waits for Engineer S's "Chapter 22 drawn" or "Chapter 23 drawn".
 
 ## Rulings
 
@@ -128,6 +128,18 @@ Turn 2, from 22:35 UTC, after Engineer S's "Chapter 22 drawn, 22:23 UTC" and "Ch
 
 Sign-off done, 22:41 UTC: seven batches, every chart and figure signed off. The word faults go to the editor and the design director (Requests).
 
+### Turn 3: the editor's words, rebuilt (23:28 UTC), read 23:31 UTC
+
+Read on the rebuilt exports and frames (23:28 UTC) and both generators' `--page-words all`:
+- **The charts did not move.** The S28 still and the light S29 still are byte for byte my 22:39 captures. The Charcoal S29 differs from that capture in its last pixel row only, as before. S95's two PNGs keep their SHA-256 (0078a088a35e..., 5e0a47b1219d...). Every figure, source line and mark reads as signed off.
+- **SO-1 ships.** The title reads "Civic groups and their payrolls". The lead quotes NAICS's own definition and names alumni associations, parent-teacher associations, fraternal lodges and veterans' membership organizations.
+- **SO-2 ships.** The headline is in the past tense with both years. The dek reads "paid employees" with March 1998 and March 2023, the kicker's topic "Newspapers", and the qualification names news sites that publish only online. The generator reads 401,373 and 91,350, with a stop.
+- **SO-3 ships.** The ruled context and short source lines now sit in the generator. The X post (219 characters, 243 with its link) carries "A count of laws, short or long.", and the Threads post carries "Some state rates cover only larger employers.". The counts line keeps "2023 and 2024" together.
+- **SO-4 ships.** The full alt names the card's own words and figures. The grid shows the carousel in one cell.
+- **SO-5 ships.** Slide 1 says steps 2 and 3 never happened and carries the record line, under the headline "A bill in January & a law by May.". Slide 2 reads "was introduced in the Senate". Slide 3 names the committee, which held no hearing and no vote. Slide 4 keeps "two-thirds of those voting", slide 5 "it became Public Law 119-12", and the post says the Senate recorded no vote.
+- **SO-6 ships.** The figure lines read in the title's order, and the generator reads 652 and 96 with a stop.
+- **SO-7 ships, and DL13b-NF2 closes.** A37 now links to S24's own chart page (address Illustrative), whose card carries no figure. Its post words (253 characters, 277 with the link) carry the finding, the qualification, the publisher and the period.
+
 ## Routine calls
 
 - D4-xxx | S28's and S29's stills are drawn at 327 px, not 343 | 327 keeps the kit's 13 px words at 13 px or more at a 360 px window's 328 px Substack column and in a mail app that strips the email's phone query (327 px at 375); at 343 both read 12.4 px. The kit draws both at 327 with 0 faults
@@ -192,7 +204,7 @@ Turn 1 (22:10 UTC):
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | DL13b-NF1 | Data lead | S95's spec, `card.crops`; DR-268 | DR-268 held a 1,080 by 1,920 frame of S95's card for chapter 23; the kit draws only two crops, and the story (A36) carries S95's figures without its chart | A third crop, `[1080, 1920]`, in S95's spec with the story's safe zones, approved by name, then the story places the kit's card | The chart kit is called and never edited this chat (brief section 2); a new crop changes an approved chart | Open, for the main session to put to Dustin if wanted |
-| DL13b-NF2 | Data lead | A37 (X's and Threads' link cards) | S24's words would ride beside A09, the special districts article's card, which holds neither S24 nor its table | DL13b-9's two choices | The specification and the words are the design director's and the editor's | Open |
+| DL13b-NF2 | Data lead | A37 (X's and Threads' link cards) | S24's words would ride beside A09, the special districts article's card, which holds neither S24 nor its table | DL13b-9's two choices | The specification and the words are the design director's and the editor's | Closed 23:31 UTC: A37 links to S24's own chart page |
 
 ## Tested
 

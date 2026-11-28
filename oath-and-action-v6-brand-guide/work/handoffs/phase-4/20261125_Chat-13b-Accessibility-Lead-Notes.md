@@ -174,3 +174,11 @@ Read at 00:25 UTC (F1 to F7; F8, the content, still being written). Amended at 0
 
 - Nothing built for chapters 22 and 23 had landed when the rulings were written, so no ruling has been checked on an export yet; the checks follow when I am resumed.
 - Real mail apps, Substack's live pages and the three platforms' apps cannot be reached or signed in to from here (Requests).
+
+## November 28, accessibility lead 2
+
+Started November 28, 2026, 23:31 UTC (read with `date -u`), after the container's restart; the first accessibility lead cannot be resumed. Work: the checks turn of brief 3.5 on what is built now (Engineer S's run of 23:28 to 23:29 UTC, strict build exit 0 at 23:29). Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/accessibility-lead-2/`. Files held: these notes, and `work/build/scripts/phase-2/stage_c_ch19_build.py` for chapter 19's map rows only.
+
+### Where I am
+
+23:31 UTC. Read the role file, CLAUDE.md, the brief (2, 3.5, 4), AL-25 to AL-52, the specs (DD-3) and Engineer S's notes. Checks starting.

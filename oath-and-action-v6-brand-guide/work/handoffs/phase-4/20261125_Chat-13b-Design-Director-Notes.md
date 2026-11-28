@@ -249,3 +249,8 @@ Each call below is a routine call inside approved rules; none bends Rules 03.1 t
 
 - `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the editor's now, 22:59 UTC.
 - `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 22:59 UTC.
+
+### ED2-NF3, 23:31 UTC
+
+- D4-xxx | Rule 22.10's failure plate draws the email's footer on Newsprint under a 1 px Stone hairline, as the kit's A29 now draws it, so the plate shows its one fault, the raw merge token with no postal address | The correct email's footer moved to Newsprint in DD-3 (6.2), and a Charcoal footer in the failure made a second difference (ED2-NF3)
+- Done: `phase4_ch22_build.py`'s `FOOT` style and `s22_10_failure()`'s note and surface (outside the word fields). The generator ran under the lock at 23:31:29 UTC (25 specimens, 0 waiting); `git diff --stat` moved `s-22-10-failure.html`, its entry in `manifest-newsletter.json` (notes; `surface` "charcoal" dropped) and the generator, nothing else. Strict build 23:31:35 to 23:31:56 UTC: exit 0, 0 warnings, 14,237,313 bytes, 24 chapters, 430 rules, 812 specimens; chapter 22 at 348,795 bytes against 386,000 (90 percent), chapter 23 at 347,837 against 875,000 (40 percent).

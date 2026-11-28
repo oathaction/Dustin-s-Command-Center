@@ -38,8 +38,7 @@
   "width_px": null,
   "alt": "Failure case: do not publish. An email footer whose unsubscribe line ends in a raw merge token in braces, with no postal address.",
   "illustrative": false,
-  "notes": "A drawing of a fault: a raw merge token and no postal address in the footer.",
-  "surface": "charcoal",
+  "notes": "A drawing of a fault: a raw merge token and no postal address in the footer, on Newsprint under its Stone hairline as the working email’s footer sits (DD-3).",
   "readable": true
  },
  "s-22-11-correct": {

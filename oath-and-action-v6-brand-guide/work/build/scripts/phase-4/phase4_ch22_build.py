@@ -1323,9 +1323,10 @@ def s22_10_correct():
                        'Drawn by the application kit (A29, from the step to the footer’s last line).')
 
 
-FOOT = ('.ft{display:grid;gap:8px;max-width:23.4375rem;padding:32px 16px;background:var(--oa-color-surface-charcoal);'
-        'color:var(--oa-color-text-primary-on-charcoal)}'
-        f'.ft p{{{ty("caption")};color:var(--oa-color-text-secondary-on-charcoal)}}.ft u{{color:var(--oa-color-text-primary-on-charcoal)}}')
+# DD-3 6.2: the email's footer on Newsprint under a 1 px Stone hairline, as the kit's A29 draws it, so the fault is the token alone
+FOOT = ('.ft{display:grid;gap:8px;max-width:23.4375rem;padding:32px 16px;background:var(--oa-color-surface-newsprint);'
+        'border-top:1px solid var(--oa-color-palette-stone);color:var(--oa-color-text-primary-on-newsprint)}'
+        f'.ft p{{{ty("caption")};color:var(--oa-color-text-secondary-on-newsprint)}}.ft u{{color:var(--oa-color-text-primary-on-newsprint)}}')
 
 
 def s22_10_failure():
@@ -1333,8 +1334,9 @@ def s22_10_failure():
     f = PAGES['A29']['footer']
     html = (css(FOOT) + f'<div class="w"><div class="ft"><p class="sm">{f["tagline"]}</p><p>{f["sender"]}</p>'
             f'<p><u>{f["unsubscribe"]}</u> {r["fail_token"]}</p></div></div>')
-    return spec('s-22-10-failure', html, '22.10', r['failure_alt'], surface='charcoal',
-                notes='A drawing of a fault: a raw merge token and no postal address in the footer.')
+    return spec('s-22-10-failure', html, '22.10', r['failure_alt'],
+                notes='A drawing of a fault: a raw merge token and no postal address in the footer, on Newsprint under its '
+                      'Stone hairline as the working email’s footer sits (DD-3).')
 
 
 def s22_11_correct():
