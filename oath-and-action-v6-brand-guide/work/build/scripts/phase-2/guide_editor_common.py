@@ -192,11 +192,39 @@ def hinge():
             f'width="21" height="24"></div>')
 
 
+# DR-347 (chat 13b, November 28, 2026, locked identity applied to approved plates by name): on Newsprint, B in a hinge
+# headline takes Rule 05.3's keyline, the 1 px Charcoal edge DR-330 set, drawn as Rule 04.3's correct plate draws it
+# (stage_a_identity_s04.keyline_b): the master's own outline stroked 2 px wide at any scale and clipped to the mark, so
+# its inner pixel shows. These plates take the surface they sit on, so the edge reads the short name that holds Rule
+# 05.3's keyline on red: Charcoal (oa.color.border.strong.onNewsprint) on Newsprint, and unset on White, Charcoal and
+# Prussian and in the dark theme, where the fallback draws no edge.
+HAMP_KEYLINE = "var(--oa-component-button-ask-keyline, none)"
+_HAMP_KL = [0]
+
+
+def _hamp_keyline(src, k, label):
+    """B's master as the guide build inlines an <img data-inline> of it (guide_build.svg_inline: the same attributes in
+    the same order, the same size, data-red carried over), with the outline placed once and drawn by <use> for the fill,
+    the clip and the edge. Its ids are local; the build prefixes them per plate."""
+    s = (ROOT / src).read_text()
+    vb = re.search(r'viewBox="([^"]+)"', s).group(1)
+    d = re.findall(r'<path\b[^>]*\sd="([^"]+)"', s)
+    assert len(d) == 1, f"{src}: one outline expected"
+    vbw, vbh = (float(x) for x in vb.split()[2:4])
+    _HAMP_KL[0] += 1
+    i = f"hamp-kl{_HAMP_KL[0]}"
+    return (f'<svg data-red="working" role="img" aria-label="{e(label)}" focusable="false" class="hamp-h {k}" width="{vbw:g}" '
+            f'height="{vbh:g}" xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><defs><path id="{i}" d="{d[0]}" '
+            f'vector-effect="non-scaling-stroke"/><clipPath id="{i}c"><use href="#{i}"/></clipPath></defs>'
+            f'<use href="#{i}" fill="currentColor"/><use href="#{i}" fill="none" clip-path="url(#{i}c)" stroke-width="2" '
+            f'style="stroke:{HAMP_KEYLINE}"/></svg>')
+
+
 def amp_h(label="and"):
     """Ampersand B set at a hinge headline's cap height in the view's working red, from the master Rule 04.3 names for
-    each cap height HL sets: the 16 px master on a phone and the 24 px master from 48em. Only one shows at a time."""
-    return "".join(f'<img data-inline src="{src}" alt="{e(label)}" class="hamp-h {k}" data-red="working" data-red-job="headline">'
-                   for k, src in (("s", AMP16), ("l", AMP24)))
+    each cap height HL sets: the 16 px master on a phone and the 24 px master from 48em. Only one shows at a time. On
+    Newsprint it carries Rule 05.3's keyline (DR-347, _hamp_keyline)."""
+    return "".join(_hamp_keyline(src, k, label) for k, src in (("s", AMP16), ("l", AMP24)))
 
 
 def ill():

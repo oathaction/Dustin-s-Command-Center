@@ -1,0 +1,11 @@
+{
+ "id": "A26",
+ "export_date": "20261128",
+ "type": "substack",
+ "app": "post",
+ "guide": true,
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-1 section 3",
+ "words_generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
+ "plate_head": "A Substack post, with S28’s still at 1456 px wide",
+ "plate_line": "Drawn by the application kit at build. Substack’s own parts are labeled boxes; sizes the research lead has not measured are labeled as the studio’s estimate."
+}

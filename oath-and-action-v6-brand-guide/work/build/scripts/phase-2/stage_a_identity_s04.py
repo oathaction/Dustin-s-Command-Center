@@ -19,7 +19,12 @@ and the 16 px master at the cap height on every other screen, switched by screen
 Chat 13b, November 25, 2026 (DR-330, board 1's item 2, locked identity approved by name): on Newsprint, ampersand B in a
 hinge headline takes Rule 05.3's keyline, a 1 px Charcoal edge drawn inside the mark (keyline_b). B keeps its Pillar Red,
 its shape and its size; on White and Charcoal it takes none. Rule 04.3's correct plate and the identity proofs' link
-card ask for it (keyline=True); every other plate draws as before."""
+card ask for it (keyline=True); every other plate draws as before.
+
+Chat 13b, November 28, 2026 (DR-347, locked identity applied to approved plates by name): the same keyline reaches the
+hinge headlines chapter 04 drew before DR-330, in the opener, Rule 04.2's two cards and Rule 04.3's failure card
+(keyline=KL_DR347). Each failure keeps the one fault it teaches, and Rule 04.3's corrective card keeps its Charcoal B.
+Their ids come from their own series, so the plates drawn before keep their bytes."""
 import re
 
 from stage_a_identity_lib import (E, ID_DIR, AMP, AMP_END, BADGE, HINGE, LORA, WM, fragment, mark, wordmark, amp, illus, head_label,
@@ -45,23 +50,28 @@ PHONE = 358    # a 390 px phone's column after 16 px margins: the width a phone 
 
 
 KEYLINE = "var(--oa-color-border-strong-on-newsprint)"   # Rule 05.3: Charcoal, the control edge that keylines red
-_KL = [0]
+_KL = {}
+# DR-347: the plates drawn before DR-330 number their keyline ids in a series of their own. keyline_b counts its ids
+# across the whole run, and the opener and Rule 04.2 come before Rule 04.3's correct plate, so one shared series would
+# renumber the ids of s-04-3-correct and s-proofs-social and rewrite both files with no pixel changed.
+KL_DR347 = "oai-klb"
 
 
-def keyline_b(path, h, style):
+def keyline_b(path, h, style, stem="oai-kl"):
     """DR-330: ampersand B with Rule 05.3's keyline, a 1 px Charcoal edge drawn inside the mark. The master's own outline
     is stroked 2 px wide at any scale and clipped to the mark, so its inner pixel shows and B keeps its Pillar Red, its
     shape and its size: the method of board 1's pictures (DD10-NF1). The SVG is the one the guide build makes of a master
     placed by reference (guide_build.svg_inline: the same attributes, size and style), with the outline placed once and
-    drawn by <use> for the fill, the clip and the edge; its ids are local, and the build prefixes them per plate."""
+    drawn by <use> for the fill, the clip and the edge; its ids are local, and the build prefixes them per plate. stem names
+    the id series (DR-347: KL_DR347)."""
     s = path.read_text()
     vb = re.search(r'viewBox="([^"]+)"', s).group(1)
     d = re.findall(r'<path\b[^>]*\sd="([^"]+)"', s)
     assert len(d) == 1, f"{path.name}: one outline expected"
     vbw, vbh = (float(x) for x in vb.replace(",", " ").split()[2:4])
     w, h = float(f"{h * vbw / vbh:.2f}"), float(f"{h:.2f}")      # as svg_file writes them and svg_inline reads them
-    _KL[0] += 1
-    k = f"oai-kl{_KL[0]}"
+    _KL[stem] = _KL.get(stem, 0) + 1
+    k = f"{stem}{_KL[stem]}"
     return (f'<svg aria-hidden="true" focusable="false" class="oai-svg " width="{w:g}" height="{h:g}" style="{style}" '
             f'xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><defs><path id="{k}" d="{d[0]}" vector-effect="non-scaling-stroke"/>'
             f'<clipPath id="{k}c"><use href="#{k}"/></clipPath></defs><use href="#{k}" fill="currentColor"/>'
@@ -72,7 +82,7 @@ def hinge_amp(font_px, surface="newsprint", red=True, job="the one point the hea
     """B set inside a line of Inter Tight 800 at a font size: its cap band on the text's cap band, its baseline on the
     baseline. The 16 and 24 px masters fill their box with 1 px of overshoot top and bottom (14 and 22 px capitals);
     the display master's box runs 1.34 units above the cap line and 1.35 below the baseline (cap height 100). With
-    keyline, a red B on Newsprint takes Rule 05.3's keyline (DR-330)."""
+    keyline, a red B on Newsprint takes Rule 05.3's keyline (DR-330); a string names its id series (DR-347)."""
     cap = font_px * CAP
     if cap < 24:                 # Rule 04.1's ranges: 16 px master to 23 px, 24 px master to 47 px, display from 48 px
         f, h, below = AMP[16], cap * 16 / 14, cap / 14
@@ -83,7 +93,7 @@ def hinge_amp(font_px, surface="newsprint", red=True, job="the one point the hea
     color = (tv("color-palette-pillar-red") if red else ink(surface))
     style = f"color:{color};display:inline-block;vertical-align:{-below:.2f}px"
     if keyline and red and surface == "newsprint":
-        svg = keyline_b(ID_DIR / f, h, style)
+        svg = keyline_b(ID_DIR / f, h, style, **({"stem": keyline} if isinstance(keyline, str) else {}))
     else:
         svg = svg_file(ID_DIR / f, h=h, decorative=True, style=style)
     if red:
@@ -147,9 +157,9 @@ OPENER_CSS = (".oai-op4{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch
 @spec
 def s_04_opener():
     b = mark(AMP["display"], h=160, decorative=True)
-    wide = (f'<div class="oai-op4-w">{headline("The zoning code", "the rent.", "title")}'
+    wide = (f'<div class="oai-op4-w">{headline("The zoning code", "the rent.", "title", keyline=KL_DR347)}'
             f'<p class="oai-tag" style="margin-top:12px">A hinge headline, title style, 56 px</p></div>')
-    narrow = (f'<div class="oai-op4-n">{headline("The zoning code", "the rent.", "h3")}'
+    narrow = (f'<div class="oai-op4-n">{headline("The zoning code", "the rent.", "h3", keyline=KL_DR347)}'
               f'<p class="oai-tag" style="margin-top:12px">A hinge headline, H3, 26 px</p></div>')
     body = ('<div class="oai-op4">'
             f'<div class="oai-panel oai-s-newsprint">{b}<p class="oai-tag">B, display master, 160 px</p></div>'
@@ -227,7 +237,7 @@ def _card(extra_crop=False, extra_free=False):
     free = f'<span style="margin-left:10px">{mark(AMP[16], h=16, decorative=True)}</span>' if extra_free else ""
     return (f'<div class="oai-s-newsprint" style="position:relative;overflow:hidden;width:{W}px;height:{H}px;padding:20px 20px;'
             f'border:1px solid {hair("newsprint")}">'
-            f'{headline("The zoning code", "the rent.", "h3")}'
+            f'{headline("The zoning code", "the rent.", "h3", keyline=KL_DR347)}'
             f'<p style="margin-top:8px;{ty("body")};max-width:30ch">Who decides what can be built near you.</p>'
             f'<div style="position:absolute;left:20px;bottom:18px;display:flex;align-items:center">{wordmark(16, label="Oath & Action")}{free}</div>'
             f'{crop}</div>')
@@ -273,7 +283,7 @@ def s_04_3_correct():
 def _act_card(red_amp):
     return (f'<div class="oai-s-newsprint" style="width:{PHONE}px;padding:20px;border:1px solid {hair("newsprint")}">'
             f'{kicker("Act · How to take part")}'
-            f'{headline("The route plan", "your commute.", "h3", red=red_amp, extra_style="margin-top:8px")}'
+            f'{headline("The route plan", "your commute.", "h3", red=red_amp, extra_style="margin-top:8px", keyline=KL_DR347)}'
             f'<p style="margin-top:10px;{ty("body")}">The transit board votes on the new bus routes March 12. Comments close March 9.</p>'
             f'<div style="margin-top:18px">{ask("Send a comment")}</div></div>')
 

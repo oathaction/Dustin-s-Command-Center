@@ -1,0 +1,292 @@
+// Chat 13b (Engineer S, contract ES-C1): the build loop the chapter 22 and 23 renderers share (substack.mjs, email.mjs,
+// social.mjs). Not a renderer type of its own. It follows the video frame's pattern (chat 12b, renderers/video-frame.mjs):
+// oa-app.mjs hands a renderer with build() its browser, manifest and output folder, and the renderer captures its exports,
+// runs its checks and returns its plate, so oa-app.mjs, lib.mjs and tools/app_plates.py need no edit.
+//
+// A renderer's render(spec) returns { css, kit_css, views, words_records, switch_words, plate } where each view is
+//   { key, w, h (the layout page, CSS px), scale (the export's device scale, default 1), html (the drawing, one root),
+//     alt, layers (lib.overlay layers, in layout px), theme ('light' | 'dark'),
+//     export: { name, platform, expect: {width, height}, note, also: [platform, ...] } | null,
+//     floor_px (every word at this size or more, in export px), live ([x, y, w, h] every word and mark stays inside),
+//     alt_words (true: every word the view prints must be in its alt, AL-45), sign_off ({x, y, size}, export px),
+//     screen_vh (Rule 05.1 judged on the first screen of this height, in layout px; 0 judges the whole view),
+//     judge (true: Rule 05.1's limits are faults), frame (false: an export with no guide frame) }
+// and build() writes, per view: the export page, a capture at the view's pixels (and the export, with its manifest entry),
+// the view's facts (every word's box, size, weight and inks; the marks; the reds; the dark panels), Rule 05.1's shares by
+// tools/screen_shares.py, the checks, and the guide's frame with its overlay (lib.frame, lib.symbolize, and the video
+// frame's overlay_two_inks, so an overlay line shows on Charcoal too).
+import fs from 'fs';
+import path from 'path';
+import { spawnSync } from 'child_process';
+import { createRequire } from 'module';
+import { ROOT, esc, frame, identity_sprite, plate, symbolize } from '../lib.mjs';
+import { overlay_two_inks, alt_misses } from './video-frame.mjs';
+
+const require = createRequire(import.meta.url);
+const CK = path.join(ROOT, 'work/build/chart-kit');
+
+// ------------------------------------------------------------------------------------------------------------- words
+// A generator's page words (--page-words all, read-only), once a build per generator
+const GEN = {};
+export function page_words(generator) {
+  if (!GEN[generator]) {
+    const r = spawnSync('python3', ['-I', path.join(ROOT, generator), '--page-words', 'all'], { encoding: 'utf8', cwd: ROOT, maxBuffer: 16 * 1024 * 1024 });
+    if (r.status !== 0 || !r.stdout.trim()) throw new Error(`${generator} --page-words all: ${(r.stderr || r.stdout).trim().slice(0, 400)}`);
+    GEN[generator] = JSON.parse(r.stdout);
+  }
+  return GEN[generator];
+}
+export const GEN22 = 'work/build/scripts/phase-4/phase4_ch22_build.py';
+export const GEN23 = 'work/build/scripts/phase-4/phase4_ch23_build.py';
+
+// The words a renderer prints that no key holds yet: each is listed in the notes' "Composed" and in the plate's facts
+export const COMPOSED = [];
+export function composed(where, words) { COMPOSED.push({ where, words }); return words; }
+
+// ------------------------------------------------------------------------------------------------------------- chart
+// The chart kit's own drawing of a spec at px wide on a ground, with the kit's own source-line element, as the video
+// frame's chart_parts() calls it; nothing redrawn
+let KITMOD = null;
+const RUNS = {};
+async function kit() {
+  if (!KITMOD) {
+    const m = await import(path.join(CK, 'oa-chart.mjs'));
+    KITMOD = { m, K: m.load_kit(), C: require(path.join(CK, 'checks.js')) };
+  }
+  return KITMOD;
+}
+export async function chart_still(id, px, ground = 'newsprint') {
+  const { m, K, C } = await kit();
+  if (!RUNS[id]) {
+    const sp = path.join(CK, 'specs', `${id}.json`);
+    const spec = JSON.parse(fs.readFileSync(sp, 'utf8'));
+    RUNS[id] = { spec, res: m.run_spec(spec, { grounds: ['newsprint', 'charcoal'], widths: [1440, 390], spec_path: sp, sweep: false, no_narrow: true }) };
+  }
+  const { spec, res } = RUNS[id];
+  const d = K.draw(spec, res.rows, { width: px, ground, tokens: m.TOK[ground], extra: m.extra_rows({ datasets: res.datasets }) });
+  const faults = [...res.faults, ...C.check_drawing(spec, d, m.TOK[ground], `${px} px on ${ground}`)];
+  const vb = d.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const fig = K.figure(spec, res.rows, { id: `ks-${id}`, svg: '<!--ks-->', guide: true });
+  const src = (fig.match(/<p class="oac-source"[^>]*>[\s\S]*?<\/p>/) || [null])[0];
+  if (!src) faults.push('the chart kit wrote no source line (p.oac-source)');
+  return { spec, svg: d.svg, w: vb ? +vb[1] : px, h: vb ? +vb[2] : d.height, faults, src, css: m.kit_parts().css };
+}
+
+// ------------------------------------------------------------------------------------------------------------- facts
+// What a view tells the checks, in the page: every word with its text, boxes, size (an SVG word scaled to its drawn size),
+// weight and inks; every mark's box; the reds with their jobs; the dark panels (the outermost element painted Charcoal or
+// Prussian), as the kit gathers them
+function view_facts() {
+  const root = document.querySelector('.oa-app-art');
+  const out = { words: [], marks: [], reds: [], red_marks: [], dark: [] };
+  const bg = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    const t = n.textContent.replace(/\s+/g, ' ').trim();
+    if (!t) continue;
+    const el = n.parentElement;
+    if (el.closest('title, desc, defs, style, script')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    const r = document.createRange(); r.selectNodeContents(n);
+    const rects = [...r.getClientRects()].filter((x) => x.width > 0.5 && x.height > 0.5).map((x) => [x.left, x.top, x.width, x.height]);
+    if (!rects.length) continue;
+    const svg = el.closest('svg');
+    let size = parseFloat(cs.fontSize);
+    let scale = 1;
+    for (let e = el; e && e !== root; e = e.parentElement) { const tf = getComputedStyle(e).transform; if (tf && tf !== 'none') { const mm = tf.match(/matrix\(([-\d.e]+)/); if (mm) scale *= +mm[1]; } }
+    if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / scale / svg.viewBox.baseVal.width;
+    size *= scale;
+    const lab = el.closest('[data-kit-label]');
+    out.words.push({ text: t.slice(0, 200), size: +size.toFixed(2), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg,
+      tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''), label: lab ? lab.getAttribute('data-kit-label') : null, rects });
+  }
+  root.querySelectorAll('svg').forEach((s) => {
+    if (s.closest('defs, symbol')) return;
+    const b = s.getBoundingClientRect();
+    if (b.width < 1 || b.height < 1 || getComputedStyle(s).display === 'none') return;
+    out.marks.push({ cls: String(s.getAttribute('class') || ''), red: s.getAttribute('data-red'), rect: [b.left, b.top, b.width, b.height] });
+  });
+  root.querySelectorAll('[data-red]').forEach((e) => {
+    const b = e.getBoundingClientRect();
+    if (!b.width || getComputedStyle(e).display === 'none') return;
+    out.reds.push(e.getAttribute('data-red'));
+    out.red_marks.push({ red: e.getAttribute('data-red'), job: e.getAttribute('data-red-job') || '', rect: [b.left, b.top, b.width, b.height] });
+  });
+  const DARK = { 'rgb(18, 18, 18)': 'charcoal', 'rgb(31, 45, 90)': 'prussian' };
+  const darkOf = (e) => DARK[getComputedStyle(e).backgroundColor];
+  root.querySelectorAll('*').forEach((e) => {
+    const k = darkOf(e); if (!k) return;
+    for (let q = e.parentElement; q && q !== root.parentElement; q = q.parentElement) if (darkOf(q)) return;
+    const b = e.getBoundingClientRect(); if (b.width < 1 || b.height < 1) return;
+    out.dark.push({ color: k, tag: e.tagName.toLowerCase(), cls: String(e.getAttribute('class') || '').slice(0, 40), rect: [b.left, b.top, b.width, b.height] });
+  });
+  return out;
+}
+
+const lum = (c) => { const m = String(c).match(/[\d.]+/g); if (!m) return null; return m.slice(0, 3).map((x) => +x / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0); };
+export const ratio = (a, b) => { const x = lum(a), y = lum(b); if (x == null || y == null) return null; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const inside = (r, b, tol = 0.75) => r[0] >= b[0] - tol && r[1] >= b[1] - tol && r[0] + r[2] <= b[0] + b[2] + tol && r[1] + r[3] <= b[1] + b[3] + tol;
+
+// Every id in a frame takes the view's suffix, with every reference to it, so two frames that draw the same chart or the
+// same keyline on one page never share an id
+export function uniq_ids(html, suffix) {
+  const ids = [...new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))];
+  let out = html;
+  for (const id of ids) {
+    const e = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out.replace(new RegExp(`(\\sid=")${e}(")`, 'g'), `$1${id}-${suffix}$2`)
+      .replace(new RegExp(`(href="#|url\\(#|aria-labelledby="|aria-describedby=")${e}([")\\s])`, 'g'), `$1${id}-${suffix}$2`);
+  }
+  return out;
+}
+
+// The overlay's label size and line width for a frame w px wide, so a chip reads at 13 px or more where the guide's 722 px
+// stage shows the frame (one frame a row), and a line at about 1 px
+export const chip = (w) => ({ ls: Math.max(13, Math.ceil(13 * w / Math.min(w, 720))), sw: Math.max(1, +(w / 720).toFixed(2)) });
+
+// ------------------------------------------------------------------------------------------------------------- build
+export async function build_views({ r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens }) {
+  const faults = [...(r.faults || [])];
+  const views = [], frames = [], symbols = {};
+  facts.views = facts.views || [];
+  facts.composed = COMPOSED.filter((c) => c.where.startsWith(spec.id));
+  for (const v of r.views) {
+    const vf = [];
+    const W = Math.round(v.w), H = Math.round(v.h || 0), k = v.scale || 1;
+    const PW = Math.round(W * k);
+    const head = `<!doctype html>
+<html lang="en" data-oa-theme="${v.theme || 'light'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(`${spec.id} ${v.key}`)}</title>
+<style>${fonts}</style>
+<style>${tokens}</style>
+<style>${r.kit_css || ''}</style>
+<style>html,body{margin:0;padding:0}body{background:var(--oa-color-surface-newsprint)}.oa-app-art{position:relative;overflow:hidden;width:${W}px;height:${H}px}
+${r.css}</style>
+</head>
+`;
+    const pf = path.join(dir, `export-${v.key}.html`);
+    if (v.measure) {
+      // a view whose height follows its words: laid out in a tall window, each scaled still's box set to its drawing's
+      // height times its scale, the block measured, and the markup taken back from the page with those heights written in
+      fs.writeFileSync(pf, head.replace(`height:${H}px}`, 'height:auto}') + `<body><div class="oa-app-art">${v.html}</div></body>\n</html>\n`);
+      const pm = await browser.newPage({ viewport: { width: W, height: 4000 }, deviceScaleFactor: 1 });
+      await pm.goto('file://' + pf, { waitUntil: 'load' });
+      await pm.evaluate(() => document.fonts.ready);
+      const m = await pm.evaluate((pad) => {
+        document.querySelectorAll('[data-scale-wrap]').forEach((w) => { const k = +w.getAttribute('data-scale-wrap'); const c = w.firstElementChild; w.style.height = `${+(c.offsetHeight * k).toFixed(3)}px`; });
+        const b = document.querySelector('[data-measure="block"]').getBoundingClientRect();
+        const img = document.querySelector('[data-measure="img"]');
+        const H = Math.ceil(b.bottom + pad - 0.001);
+        const root = document.querySelector('.oa-app-art').firstElementChild;
+        root.style.height = `${H}px`;
+        return { H, img_top: img ? +img.getBoundingClientRect().top.toFixed(2) : null, html: root.outerHTML };
+      }, v.pad_bottom ?? 32);
+      await pm.close();
+      v.html = m.html; v.h = m.H;
+      if (v.layers_fn) v.layers = v.layers_fn(m.H, m.img_top);
+    }
+    const H_ = Math.round(v.h), PH_ = Math.round(H_ * k);
+    if (v.export && v.export.name) v.export.name = v.export.name.replace('HEIGHT', String(PH_));
+    const head2 = head.replace(`height:${H}px}`, `height:${H_}px}`);
+    fs.writeFileSync(pf, head2 + `<body><div class="oa-app-art">${v.html}</div></body>\n</html>\n`);
+    const p = await browser.newPage({ viewport: { width: W, height: H_ }, deviceScaleFactor: k });
+    await p.goto('file://' + pf, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    const f = await p.evaluate(view_facts);
+    const X = (b) => b.map((x) => +(x * k).toFixed(2));
+    const words = f.words.map((x) => ({ ...x, size: +(x.size * k).toFixed(2), rects: x.rects.map(X) }));
+    const shot = path.join(dir, `frame-${v.key}.png`);
+    await p.screenshot({ path: shot, clip: { x: 0, y: 0, width: W, height: H_ } });
+    await p.close();
+    // the checks: the floor and the live box (our words only: a label on a platform's own part is the frame's, not ours),
+    // contrast of each live word on its ground, the alt, one working red
+    const ours = words.filter((x) => !x.label);
+    if (v.floor_px) for (const x of ours) if (x.size < v.floor_px - 0.01) { vf.push(`"${x.text.slice(0, 40)}" at ${x.size} px, under the ${v.floor_px} px floor`); }
+    if (v.live) for (const x of ours) for (const rr of x.rects) if (!inside(rr, v.live)) { vf.push(`"${x.text.slice(0, 40)}" leaves the live box at [${rr.map(Math.round)}]`); break; }
+    if (v.live) for (const mk of f.marks) { const rr = X(mk.rect); if (!/oac-svg/.test(mk.cls) && !inside(rr, v.live, 1)) vf.push(`a mark (${mk.cls || 'svg'}) leaves the live box at [${rr.map(Math.round)}]`); }
+    for (const x of words) { if (x.svg) continue; const cr = ratio(x.color, x.bg); if (cr !== null && cr < (x.size >= 24 || (x.size >= 18.66 && +x.weight >= 700) ? 3 : 4.5)) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1 (${x.color} on ${x.bg})`); }
+    const working = f.red_marks.filter((x) => x.red === 'working');
+    if (working.length > 1 && !v.same_card) vf.push(`${working.length} working reds in one view (${working.map((x) => x.job).join('; ')})`);
+    if (v.alt_words) { const am = alt_misses(ours, v.alt); if (am.length) vf.push(`the alt lacks ${am.length} of the view's words: ${am.slice(0, 6).map((x) => `"${x.slice(0, 40)}"`).join(', ')}`); }
+    if (!v.alt || String(v.alt).trim().length < 15) vf.push('no alt of 15 characters or more');
+    // Rule 05.1 on the view's pixels (its first screen where it names one), by tools/screen_shares.py
+    const rec = { key: v.key, w: W, h: H_, scale: k, px: [PW, PH_], theme: v.theme || 'light', words, marks: f.marks.map((m) => ({ ...m, rect: X(m.rect) })),
+      reds: f.reds, red_marks: f.red_marks.map((m) => ({ ...m, rect: X(m.rect) })), live: v.live || null, floor_px: v.floor_px || null, sign_off: v.sign_off || null,
+      sizes: [...new Set(ours.map((x) => x.size))].sort((a, b) => a - b) };
+    const bi = path.join(dir, `shares-${v.key}.in.json`), bo = path.join(dir, `shares-${v.key}.out.json`);
+    const vh = v.screen_vh ? Math.min(v.screen_vh, H_) : H_;
+    fs.writeFileSync(bi, JSON.stringify([{ png: shot, vh, width: W, theme: v.theme || 'light', dark: f.dark.map((d) => ({ ...d, rect: d.rect.map(Math.round) })) }]));
+    const sr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/screen_shares.py'), '--batch', bi, bo], { encoding: 'utf8' });
+    if (sr.status !== 0) vf.push('the Rule 05.1 measure did not run: ' + (sr.stderr || sr.stdout).trim().slice(0, 200));
+    else {
+      const scr = JSON.parse(fs.readFileSync(bo, 'utf8'))[0][0];
+      rec.rule_05_1 = { screen: v.screen_vh ? `first ${vh} px` : 'the whole view', newsprint: scr.newsprint, dark: scr.dark, red: scr.red, panels: scr.panels, faults: scr.faults };
+      if (v.judge) vf.push(...scr.faults.map((x) => `Rule 05.1: ${x}`));
+    }
+    // the export, at the view's pixels, with its manifest entry (and one entry for each further row it meets)
+    if (v.export && o.export) {
+      const ex = v.export;
+      const ext = ex.ext || 'png';
+      const file = stem(ex.name) + '.' + ext;
+      if (ext === 'png') {
+        if (k === 1) fs.copyFileSync(shot, path.join(o.exports, file));
+        else {
+          const p2 = await browser.newPage({ viewport: { width: W, height: H_ }, deviceScaleFactor: k });
+          await p2.goto('file://' + pf, { waitUntil: 'load' });
+          await p2.evaluate(() => document.fonts.ready);
+          await p2.screenshot({ path: path.join(o.exports, file), clip: { x: 0, y: 0, width: W, height: H_ } });
+          await p2.close();
+        }
+      }
+      for (const plat of [ex.platform, ...(ex.also || [])]) {
+        manifest.files.push({ file, spec: spec.id, platform: plat, format: ext, theme: v.theme || 'light', size: `${PW.toLocaleString('en-US')} by ${PH_.toLocaleString('en-US')} px`,
+          view: v.key, ...(k !== 1 ? { device_scale: +k.toFixed(4) } : {}), ...(ex.expect ? { expect: ex.expect } : {}), ...(ex.note ? { note: ex.note } : {}) });
+      }
+      rec.png = file;
+    }
+    facts.views.push(rec);
+    faults.push(...vf.map((x) => `${v.key}: ${x}`));
+    if (v.frame === false) { console.log(`  ${spec.id} ${v.key}: ${W} by ${H_} px${k !== 1 ? ` at ${+k.toFixed(4)} (${PW} by ${PH_})` : ''}, no frame; ${rec.png || ''}; ${vf.length} fault(s)`); continue; }
+    // the guide's frame: each identity master by <use> of one symbol (step 4), the overlay in two inks
+    const sym = symbolize(uniq_ids(v.html, `${spec.id.toLowerCase()}-${v.key}`));
+    Object.assign(symbols, sym.symbols);
+    const fr = overlay_two_inks(frame({ w: W, h: H_, html: sym.html, alt: v.alt, layers: v.layers || [], page: { id: spec.id, key: v.key, type: spec.type } })
+      .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
+    frames.push(fr);
+    const r5 = rec.rule_05_1 || {};
+    views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr,
+      ...(rec.rule_05_1 ? { screens: [{ screen: r5.screen, newsprint: r5.newsprint, dark: r5.dark, red: r5.red, panels: r5.panels }] } : {}) });
+    console.log(`  ${spec.id} ${v.key}: ${W} by ${H_} px${k !== 1 ? ` at ${+k.toFixed(4)} (${PW} by ${PH_})` : ''}; words ${rec.sizes.length ? `${rec.sizes[0]} to ${rec.sizes[rec.sizes.length - 1]} px` : 'none'}; `
+      + `Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s)${r5.faults && r5.faults.length && !v.judge ? ' (not judged here)' : ''}; ${rec.png ? rec.png + '; ' : ''}${vf.length} fault(s)`);
+  }
+  facts.faults = faults;
+  const sprite = identity_sprite(symbols);
+  return {
+    faults, kit_css: r.kit_css || '', sprite,
+    plates: [{ id: spec.id, html: plate({ id: spec.id.toLowerCase(), head: r.plate.head || spec.id, line: r.plate.line, css: r.css, frames, switch_words: r.switch_words }) }],
+    guide: { type: spec.type, css: r.css + (r.kit_css && r.place_kit_css ? r.kit_css : ''), views, words_from: r.words_from, symbols, switch_words: r.switch_words,
+      ...(r.words_records ? { words_records: r.words_records } : {}) },
+  };
+}
+
+// A platform's own part in a frame: a plain box with a 1 px hairline edge and its name in words, in the caption style and
+// the secondary ink (DD-1 section 0); data-kit-label keeps its words out of the checks that hold our own words
+export function part_box(words, { cls = '', style = '', ground = 'newsprint' } = {}) {
+  return `<div class="kf-part kf-part--${ground}${cls ? ' ' + cls : ''}" data-kit-label="platform"${style ? ` style="${style}"` : ''}><span>${esc(words)}</span></div>`;
+}
+// The studio's estimate, a tag beside the part it names
+export function est_tag(words, { style = '', ground = 'newsprint' } = {}) {
+  return `<p class="kf-est kf-est--${ground}" data-kit-label="estimate"${style ? ` style="${style}"` : ''}>${esc(words)}</p>`;
+}
+export const KF_CSS = `
+.kf-part{box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:4px 8px;border:1px solid var(--oa-color-border-hairline-on-newsprint);font:var(--oa-type-caption-font-weight) 13px/1.3 var(--oa-type-caption-font-family);color:var(--oa-color-text-secondary-on-newsprint);text-align:center;overflow:hidden}
+.kf-part--white{border-color:var(--oa-color-border-hairline-on-white);color:var(--oa-color-text-secondary-on-white)}
+.kf-part--charcoal{border-color:var(--oa-color-border-hairline-on-charcoal);color:var(--oa-color-text-secondary-on-charcoal)}
+.kf-est{margin:0;font:var(--oa-type-caption-font-weight) 13px/1.3 var(--oa-type-caption-font-family);font-style:italic;color:var(--oa-color-text-secondary-on-newsprint)}
+.kf-est--white{color:var(--oa-color-text-secondary-on-white)}
+.kf-est--charcoal{color:var(--oa-color-text-secondary-on-charcoal)}
+`;

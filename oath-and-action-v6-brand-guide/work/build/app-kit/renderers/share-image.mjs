@@ -64,3 +64,45 @@ export function render(spec) {
     meta: { 'og:image:width': String(W), 'og:image:height': String(H), 'og:image:alt': w.alt },
   };
 }
+
+// Chat 13b (Engineer S, R-5; DD-1 section 2.6): Substack's share image, a second layout beside A09's, drawn by the same
+// parts (the H3 kicker, a section-style headline whose {B} takes the card's one working red with DR-330's keyline, the
+// Charcoal foot band, the wordmark's display master and Rule 08.2's 96 px sign-off). Every word and mark sits inside the
+// centered 630 by 630 square that Substack's square, landscape and thumbnail crops all keep (the row's safe area). Its
+// classes take the prefix ss-, so A09's rules (sh-) never meet them on the guide's page. A09's render() is unchanged.
+// w: { kicker: [lead, tail], headline: [line, ...] }; opts: { id (for the keyline's ids), hinge_job }
+export function substack_card(w, { id = 'ss', hinge_job = 'the one point the headline names' } = {}) {
+  const row = platform('substack.social_preview');
+  const W = row.width, H = row.height;
+  const sq = (W - row.safe_area.width) / 2;            // the safe square's left edge, 285
+  const IN = 24, X = sq + IN, TW = row.safe_area.width - 2 * IN;   // words from 309, 582 px wide
+  const KS = 40, HS = 80, BAND_Y = 444, SIGN_X = sq + row.safe_area.width - IN - SIGN, SIGN_Y = 462;
+  const cap = 0.7275 * HS;
+  const bw = +(93.29 * cap / 100).toFixed(2), bh = +(102.69 * cap / 100).toFixed(2);
+  const B = keyline(mark(AMP_DISPLAY, { cls: 'ss-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="${esc(hinge_job)}"` }), `${id}-b-keyline`)
+    .replace(' data-oa-master=', ' data-oa-master-keyline=');
+  const wm_w = +(398.57 * WM_H / 44).toFixed(2), wm_y = Math.round(SIGN_Y + SIGN / 2 - WM_H / 2);
+  const wm = mark(WORDMARK, { cls: 'ss-wm', width: wm_w, height: WM_H, label: 'Oath & Action', red: 'signature' });
+  const sign = mark(LOCK48, { cls: 'ss-sign', width: SIGN, height: SIGN, red: 'signature', attrs: 'data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges"' });
+  const line = (s) => `<span class="ln">${s.split('{B}').map((x) => esc(x).replace(/ /g, '&nbsp;')).join(B)}</span>`;
+  const css = `
+.ss{position:relative;width:${W}px;height:${H}px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
+.ss p{margin:0}
+.ss-k{position:absolute;left:${X}px;top:48px;${type_css('h3', { size: `${KS}px`, lh: '1.08' })};color:var(--oa-color-text-primary-on-newsprint);white-space:nowrap}
+.ss-k .t{color:var(--oa-color-text-secondary-on-newsprint)}
+.ss-hl{position:absolute;left:${X}px;top:115px;width:${TW}px;${type_css('section', { size: `${HS}px`, lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)}
+.ss-hl .ln{display:block;white-space:nowrap}
+.ss-b{display:inline-block;vertical-align:${+(-1.08 * HS / 110).toFixed(3)}px;color:var(--oa-color-palette-pillar-red)}
+.ss-band{position:absolute;left:0;top:${BAND_Y}px;width:${W}px;height:${H - BAND_Y}px}
+.ss-wm{position:absolute;left:${X}px;top:${wm_y}px;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+.ss-sign{position:absolute;left:${SIGN_X}px;top:${SIGN_Y}px;color:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--line:var(--oa-color-text-primary-on-charcoal)}
+`;
+  const html = `<div class="ss" data-oa-application="${esc(id)}">`
+    + `<p class="ss-k">${esc(w.kicker[0])}${w.kicker[1] ? `<span class="t"> · ${esc(String(w.kicker[1]).replace(/^\s*·\s*/, ''))}</span>` : ''}</p>`
+    + `<p class="ss-hl">${w.headline.map(line).join('')}</p>`
+    + `<div class="ss-band oa-surface-charcoal"></div>`
+    + wm + sign + `</div>`;
+  // Substack's crops on a 1,200 by 630 card, centered on the focal point (DD-1 section 2.6, the row substack.social_preview)
+  const crops = { square: [sq, 0, row.safe_area.width, H], landscape: [(W - 1120) / 2, 0, 1120, H], thumbnail: [(W - 945) / 2, 0, 945, H], portrait: [(W - 354) / 2, 0, 354, H] };
+  return { id, w: W, h: H, css, html, crops, live: [X, 0, TW, H], safe: crops.square, floor_px: KS, sign_off: { x: SIGN_X, y: SIGN_Y, size: SIGN, ground: 'charcoal' }, platform: row.id };
+}

@@ -1,5 +1,7 @@
 # Chat 13b, research lead's notes
 
+**Specifications JSON, last write by research lead 2 (November 28, 2026): none yet (checked 21:56 UTC; the file is as November 25 left it, SHA-256 beginning 51d4ea0d0db543cf).** Main session: kit plates that read the JSON (A09, A10, A21 and any placed since) go stale from this time; rebuild them after it.
+
 Research lead, chat 13b, November 25, 2026 (started 00:15 UTC). Brief section 3.4: facts first, then the specifications file, the law on a commercial email's postal address, and content. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/research-lead/`.
 
 ## Facts
@@ -171,3 +173,50 @@ Chapter 23 (X, Threads, Instagram), five examples, five domains, three states na
 - Not reread today: sections 6 to 11 (YouTube, TikTok, LinkedIn, print, slides, video frames), section 1's rows other than X's card, `email.phone_check` (the studio's width), and help.x.com's photo display range (2:1 to 3:4), which stays November 21's search result.
 - Rule 01.9's tally for chapters 22 and 23 was counted by hand from the picks in F8, not by the guide's rotation check.
 - I did not rebuild A09, A10 or A21; that belongs to the kit's owners (Requests).
+
+## November 28, research lead 2
+
+Research lead 2, chat 13b, November 28, 2026, started 21:53 UTC (read with `date -u`), after the container restart. Task from the main session: (1) reread today every Substack, X, Threads and Instagram page the specifications file cites (DR-292: the applications are built today) and mark each row "checked again November 28, 2026" with its time; (2) answer the design director's R-1, R-2, R-3, R-6 and R-7, each under its own heading below, in that order. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b/research-lead-2/` (downloads in `dl/`, with `dl/times.log` holding each download's `date -u` time). The time of my last write to the specifications JSON is at the top of this file.
+
+### Where I am
+
+22:09 UTC: rereads done for Substack (18 help articles, 21:56:43 to 21:56:49 UTC), X (docs.x.com read; help.x.com refused, searched 21:59 to 22:00), Threads and Instagram (Meta's developer pages read 21:57:54 to 21:59:14; Instagram's help pages answer with a script shell). R-1's Substack captures ran 22:05:21 to 22:06:32 UTC; R-2 answered from Substack's own web code and live pages. Still to do: the profile captures (Threads, X, Instagram), R-3, R-6, R-7, then the specifications file and JSON.
+
+### Rereads, November 28, 2026
+
+(Written as the pages are read.)
+
+### R-1. Substack's drawn sizes on a live Classic publication
+
+(Pending.)
+
+### R-2. Substack's Classic font list
+
+(Pending.)
+
+### R-3. A real, dated step for the end of the Substack post on S28
+
+(Pending.)
+
+### R-6. Display name and bio limits on X, Threads and Instagram
+
+(Pending.)
+
+### R-7. Rows for X's 1,080 by 1,350 post and X's four squares
+
+(Pending.)
+
+### Routine calls
+
+### Done
+
+### Requests
+
+### Not fixed
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+
+### Tested
+
+### Not tested
