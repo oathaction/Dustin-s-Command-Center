@@ -872,7 +872,7 @@
 .sv .rt .lo{display:none}
 .sv .rt .hi{display:inline}
 .sv .rt .ak-mark{stroke:var(--oa-color-data-emphasis-red);stroke-width:4px}
-.sv .rt .ak-case{fill:none;stroke:var(--oa-color-graphic-essential);stroke-width:6px}
+.sv .rt .ak-case{fill:none;stroke:var(--oa-color-graphic-essential-on-newsprint);stroke-width:6px}
 .sv .rt .hd{fill:var(--oa-color-data-emphasis-red)}
 .sv .pl.rp{stroke:var(--oa-color-data-emphasis-red);stroke-width:3px}
 .pp{display:block;flex:none;fill:var(--oa-color-graphic-essential)}

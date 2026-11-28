@@ -57,6 +57,7 @@ export const switch_head_js = () => read('c-18-theme-switch.head.js');
 // home link when no part is current, since Menu is then hidden. bp_em is the masthead's breakpoint in em.
 // DR-317 (AL11-2): W1's scroll padding (2.4.11) is chapter 18's own now, in c-18-masthead.css and c-18-masthead.js, which
 // masthead_css() and masthead_js() read; the site's copies of it (D4-161) went, so one rule holds it.
+// DR-333 (chat 13b): the current part is [aria-current]:not([aria-current="false"]), as chapter 18's code set reads it.
 export function close_on_widen_js(bp_em) {
   return `(function () {
   var mq = window.matchMedia('(min-width: ${bp_em}em)');
@@ -66,7 +67,7 @@ export function close_on_widen_js(bp_em) {
       var menu = head.querySelector('.oa-masthead-menu');
       var dialog = menu && document.getElementById(menu.getAttribute('aria-controls'));
       if (!dialog || !dialog.open) return;
-      var to = head.querySelector('.oa-masthead-part[aria-current]') || head.querySelector('.oa-masthead-home');
+      var to = head.querySelector('.oa-masthead-part[aria-current]:not([aria-current="false"])') || head.querySelector('.oa-masthead-home');
       dialog.addEventListener('close', function () { if (to) to.focus(); }, { once: true });
       dialog.close();
     });

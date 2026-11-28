@@ -830,6 +830,9 @@ WIDE = 680                  # the wide true width, where the frame's content box
 GAP_A, GAP_PR, GAP_TRI = 32, 40, 16       # the column gaps of the wide compositions, inside 24 px gutters
 TRI = (WIDE - 48 - 2 * GAP_TRI) // 3      # 200 px: a column of a three-across plate
 INK = "var(--oa-color-graphic-essential)"
+# chat 13b (DR-334, board 1's item 6, approved chapter 15 by name): the 6 px case under a red target takes the
+# on-Newsprint ink token, as chapter 21 draws it (atlas-page.mjs): on Newsprint no pixel changes, on Charcoal the light rim goes
+CASE = "var(--oa-color-graphic-essential-on-newsprint)"
 BASE = (":scope{color:var(--oa-color-text-primary)}.p{box-sizing:border-box;padding:16px;font:var(--oa-type-body);max-width:100%}"
         ".p *{box-sizing:border-box}:where(.p) :where(p){margin:0}"
         ".p :is(.gr,.nt,.ra,.q,.src,li){text-wrap:pretty}")      # no word left alone at the end of a line (BC S16)
@@ -878,7 +881,7 @@ CSS.update({
     # case with the 6 px tag, ticks and arrowhead; a target variable's outline in red at 3 px
     "rt": (".sv .hi{display:none}.sv .rt .lo{display:none}.sv .rt .hi{display:inline}"
            ".sv .rt .ak-mark{stroke:var(--oa-color-data-emphasis-red);stroke-width:4px}"
-           f".sv .rt .ak-case{{fill:none;stroke:{INK};stroke-width:6px}}.sv .rt .hd{{fill:var(--oa-color-data-emphasis-red)}}"),
+           f".sv .rt .ak-case{{fill:none;stroke:{CASE};stroke-width:6px}}.sv .rt .hd{{fill:var(--oa-color-data-emphasis-red)}}"),
     "rp": ".sv .pl.rp{stroke:var(--oa-color-data-emphasis-red);stroke-width:3px}",
     # Rule 15.15's shared variable: the pill filled in ink and its name in the surface color
     "sh": f".sv .pl.sh{{fill:{INK}}}.sv .ts{{fill:var(--oa-color-surface)}}",
@@ -2685,7 +2688,9 @@ def rule_15_16(book):
             f"Reform R-01, “{r['title']}”, targets two connections and one variable on Loop R10, and sits on Loops R10, B4 "
             "and R11. Draw it where it acts (Rule 15.11), then print its effects one outcome family to a row. An outcome "
             "family is one of the four groups of results the atlas judges reforms by. Give each row the atlas’s code, its "
-            "words and the pips of Rule 13.5, and print no row that adds them. Its routes follow, each with who "
+            # DR-335 (board 1, item 7): the confidence sentence, after the effects and before the routes, as approved.
+            "words and the pips of Rule 13.5, and print no row that adds them. Print the atlas’s confidence in these "
+            "effects, quoted as stored, once under the four rows. Its routes follow, each with who "
             "acts there, its feasibility and its own check date, or “Not checked” where the atlas gives none (Rule 13.10).",
             f"As of {SNAP}, the atlas codes its effect on the quality of democracy {EFFECT_WORDS['+M']}, on government "
             f"efficacy {EFFECT_WORDS['+S']}, and on the other two families {EFFECT_WORDS['0']}. It checked the state ballot "
@@ -3331,7 +3336,7 @@ def chooser_css(rids):
                    f'{no} .pl{{stroke:{INK};stroke-width:2px}}{no} .ak-mark{{stroke:{INK};stroke-width:2px}}'
                    f'{no} .hd{{fill:{INK}}}'
                    f'{yes} .ak-mark{{stroke:var(--oa-color-data-emphasis-red);stroke-width:4px}}'
-                   f'{yes} .ak-case{{fill:none;stroke:{INK};stroke-width:6px}}'
+                   f'{yes} .ak-case{{fill:none;stroke:{CASE};stroke-width:6px}}'
                    f'{yes} .hd{{fill:var(--oa-color-data-emphasis-red)}}'
                    f'{yes} .pl{{stroke:var(--oa-color-data-emphasis-red);stroke-width:3px}}')
     # the chosen panel alone shows, with no rule or space above it where another panel stood before it

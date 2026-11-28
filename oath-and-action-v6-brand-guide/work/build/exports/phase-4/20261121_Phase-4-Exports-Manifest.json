@@ -1,5 +1,5 @@
 {
- "written": "2026-11-25T00:35:38.151Z",
+ "written": "2026-11-25T00:47:18.909Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -266,7 +266,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 9,561 px"
+   "size": "390 by 9,579 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png",
@@ -274,7 +274,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 9,561 px"
+   "size": "390 by 9,579 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png",

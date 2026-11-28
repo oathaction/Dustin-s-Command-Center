@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loop R18, “Weakening watchdogs lowers the cost of further unilateral action” | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-11-24T01:29:20.407Z",
+ "written": "2026-11-25T00:51:44.789Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -50,7 +50,7 @@
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
   "work/build/app-kit/oa-app.mjs": "8806714283bf5acfe3ba8e5469eb9915127413305a82c6e4742eca9d9ac20d98",
   "work/build/app-kit/renderers/atlas-page.mjs": "7f3513f92c80c405790086b81287295cb7d710f8d00ab32d50a6c9fc87aa688f",
-  "work/build/app-kit/renderers/site-parts.mjs": "5912e7b18f0c358f225ff2c2eb38b34c62744c848c4160138dc7235e10f85104",
+  "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a19-atlas-loop-step-2.json": "e90adf20f954ec17c527ddf7dcb78881bed73f1ba95c9bb9b0cb0eddffc16065",
@@ -73,9 +73,9 @@
   "work/build/guide/code/c-18-loop-stepper.css": "30b60a8fb013a550a2a38f3e0bbf335557226826395e6ee1d88871167ef263a1",
   "work/build/guide/code/c-18-loop-stepper.html": "d8314bf4e05c1bf663ad12f092a3ecf82224a1d7035fd9b1d8fd9296c349c024",
   "work/build/guide/code/c-18-loop-stepper.js": "d08d8c8be1af2410fdf461f57c53b9f30efb6bdcb38b146c6700e6dd2d1e54b6",
-  "work/build/guide/code/c-18-masthead.css": "1ce1e53e541b721d7496f046c3487de06434b3852bc865e79d460149328ab78a",
+  "work/build/guide/code/c-18-masthead.css": "b2e2e49e15cf1b7610f212d4b75c0ec59e88aeb8447b973397ecb50e6569ab6b",
   "work/build/guide/code/c-18-masthead.html": "a2b06ac48304b01f2dba3519a6751408934fa61bd17a1be45f43b05816a072c1",
-  "work/build/guide/code/c-18-masthead.js": "fd53b7016c7e39e5d30bc94865f1219e125eab15dbab0d77e280c924b86b0764",
+  "work/build/guide/code/c-18-masthead.js": "d5e2f6b76b9f004b6c3b5eb1dad6dd08e5a6bc52aa3e09b9e1394ffbad2e0314",
   "work/build/guide/code/c-18-table.css": "218ef8f6e197908d78668d02330216d26afdc47c47a0d96361f2b8e3de5a7197",
   "work/build/guide/code/c-18-theme-switch.css": "9ae16d833a4adb10873b8c6813b69954fd68eba8a66c0e4197ab32c6542142a1",
   "work/build/guide/code/c-18-theme-switch.head.js": "756b380e1dc93146673ee58ee671636a1f00958a80a879c1c1e577d702eda61a",
@@ -84,8 +84,8 @@
   "work/build/guide/code/c-18-toggle.css": "be593c8d244766953191d432d1d4df28b957b69e4aee2f67993c831421a06e9c",
   "work/build/guide/shell/guide-shell.css": "2c702c3b2c11ef3d79c29d2b9e392e6e12b4c04b888b342b044fca665cd74080",
   "work/build/scripts/phase-2/atlas_concepts_common.py": "6eadcd3bc942f562f36acd06963894427cff31354b852ca5caf7ec3a96b02da5",
-  "work/build/scripts/phase-3/phase3_ch13_build.py": "cb4c017868286bd038004b7d333ecfdfd7da4f2258bc5fe37f3c78197e44bc46",
-  "work/build/scripts/phase-3/phase3_ch15_build.py": "7a07b5bbf6b21447c915bc2c1cea8e319cfbd990a8f846e7a3bce88f99e09033",
+  "work/build/scripts/phase-3/phase3_ch13_build.py": "aa06cabadaf134cc570cd6592b7dcefae9926fc7a1f2982f5d3beb666f5ebeab",
+  "work/build/scripts/phase-3/phase3_ch15_build.py": "daae0b33106c5ccb547482caacbb16e539f2e9861ccfec19a6b7e7118627701c",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/build/tokens/tokens.json": "6aae678ab91231d60eb912b2ddf8f6632f72d9bd5971586c72cf3805bad3a4bc",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
@@ -93,14 +93,14 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 79105,
-  "placed": 59136,
+  "full": 79118,
+  "placed": 59149,
   "rules_kept": 459,
   "rules_dropped": 105,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-11-24T01:30:02.867Z",
+  "ran": "2026-11-25T00:52:26.473Z",
   "pass": 64,
   "fail": 0,
   "first_fail": null,

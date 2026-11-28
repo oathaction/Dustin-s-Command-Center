@@ -1,0 +1,1044 @@
+"""Chapter 23, Social and video (design director), Phase 4, chat 13b, November 25, 2026: X, Threads and Instagram.
+
+Chapter 23 stays open (it stays in IN_PROGRESS): YouTube, TikTok, LinkedIn and the video frames come in chat 14 as Rules
+23.11 on, in groups after the four this file writes.
+
+Usage:
+    python3 -I work/build/scripts/phase-4/phase4_ch23_build.py                  write the chapter, specimens and manifest
+    python3 -I work/build/scripts/phase-4/phase4_ch23_build.py --check          build everything in memory and report
+    python3 -I work/build/scripts/phase-4/phase4_ch23_build.py --page-words A35 print one application's words as JSON
+                                                                                 (A30 to A37, or "all"); writes nothing
+
+Writes:
+    work/build/guide/chapters/23-social-and-video.json   the chapter, in the content contract chapters 16, 20 and 21 follow
+    work/build/guide/specimens/s-23-*.html               one fragment per specimen this generator owns
+    work/build/guide/specimens/manifest-social.json      this chapter's manifest, written whole
+
+Reads, never writes: the chart kit's specs for S95, S62, S17, S84 and S24 (work/build/chart-kit/specs/) and their data
+files and sidecars (work/build/data/), for every figure, step and source line the posts carry; the application kit's
+plates once the kit has drawn them; and tokens.json and tokens.css (through the stage A helpers).
+
+The layout of every application is work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, sections 8 to 14 (DD-2), and
+the rule plan is its section 15. The applications are drawn by the application kit (A22 and A30 to A37, Engineer S's
+contract): a correct plate holds only its words around a placeholder, <div data-oa-app="A35" data-oa-app-views="...">, and
+the guide build sets the kit's frames in its place. Rule 23.3's plate is a table this file writes from the words below.
+Failure plates are small drawings this file makes from the tokens, each showing one fault.
+
+Words. Every word a reader sees sits in the WORDS section near the top of this file, so the editor writes them there:
+    W            the chapter's title, instruction, intro, group lines, opener caption and alt, related chapters, sources
+    FRAME        the words the kit draws on a platform's own parts in every frame ("X's buttons" and the rest)
+    PROFILE      the name, handle, bio and address each profile prints
+    PAGES        each application's words: A30 X's header, A33 the one-figure cards, A34 the chart card's post, A35 the
+                 slides and squares, A36 the story, A37 the text post with the link card; each with its two alts and its
+                 post words
+    R['23.1'] to R['23.10']   each rule's title, rule, why, basis, specs, builders, captions and alts, then the words drawn
+                 inside its failure plate
+The kit reads FRAME, PROFILE and PAGES by running this file with --page-words. Every figure, date and source line is read
+from its chart's files below and checked, never typed twice; a fact that moves stops the build.
+"""
+import argparse
+import csv
+import hashlib
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+
+sys.dont_write_bytecode = True
+HERE = pathlib.Path(__file__).resolve().parent
+P2 = HERE.parent / 'phase-2'
+
+
+def _load(name, folder):
+    spec = importlib.util.spec_from_file_location(name, folder / f'{name}.py')
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+B = _load('stage_a_systems_build', P2)
+C = sys.modules['stage_a_systems_core']
+ROOT = C.ROOT
+OUT_CH = ROOT / 'work/build/guide/chapters/23-social-and-video.json'
+OUT_SP = ROOT / 'work/build/guide/specimens'
+MANIFEST = OUT_SP / 'manifest-social.json'
+KIT_PLATES = ROOT / 'work/build/app-kit/plates'
+CK_SPECS = ROOT / 'work/build/chart-kit/specs'
+DATA = ROOT / 'work/build/data'
+CH = '23'
+NB = C.NBSP
+T = C.Tokens(C.TOKENS_JSON, C.TOKENS_CSS)
+ctx = B.Ctx(T, {}, 'final')
+
+
+# ================================================================================================ FACTS, read from files
+def chart(sid):
+    spec = json.loads((CK_SPECS / f'{sid}.json').read_text())
+    ds = spec['dataset'] if isinstance(spec['dataset'], str) else spec['dataset'][0]
+    meta = json.loads((DATA / f'{ds}.meta.json').read_text())
+    return {'id': spec['id'], 'label': spec['evidence_label'], 'grade': spec['grade_line'], 'title': spec['title'],
+            'measure': spec['measure_line'], 'alt': spec['alt'], 'domain': spec.get('domain'),
+            'source': spec.get('source_line') or meta['printed_source_line'], 'spec': spec, 'meta': meta}
+
+
+def stop(where, what):
+    raise SystemExit(f'{where}: {what}; reread the chart’s files and the words that quote them')
+
+
+S95 = chart('s95')      # Instagram's chart card (D05)
+S62 = chart('s62')      # the carousel and X's four squares (D01)
+S17 = chart('s17')      # X's one-figure card (D04)
+S84 = chart('s84')      # Threads' one-figure card (D07)
+S24 = chart('s24')      # the text post beside the link card (D06)
+
+# S17: the 118th Congress's public laws, and that no other of the ten charted enacted fewer
+_LAWS = {int(r['congress']): r for r in csv.DictReader(open(DATA / 'congress-gov-laws-by-congress.csv'))}
+LAWS_118 = int(_LAWS[118]['public_laws'])
+if LAWS_118 != min(int(_LAWS[c]['public_laws']) for c in range(109, 119)):
+    stop('congress-gov-laws-by-congress.csv', 'the 118th Congress is no longer the fewest of the ten charted')
+
+# S84: states and DC above the federal $7.25 on January 1 of 2010 and 2024
+_WAGE = list(csv.DictReader(open(DATA / 'dol-state-minimum-wage-classes.csv')))
+
+
+def _above(year):
+    rows = [r for r in _WAGE if r['year'] == str(year) and r['class'] == 'above $7.25']
+    return len([r for r in rows if r['code'] != 'DC']), any(r['code'] == 'DC' for r in rows)
+
+
+ABOVE_2024, ABOVE_2010 = _above(2024), _above(2010)
+if ABOVE_2024 != (30, True) or ABOVE_2010 != (14, True):
+    stop('dol-state-minimum-wage-classes.csv', f'the counts read {ABOVE_2024} and {ABOVE_2010}, not 30 and 14 with DC')
+
+# S62: the bill's record, step by step, from Congress.gov's actions (DD-2, section 12.3)
+_ACTS = list(csv.DictReader(open(DATA / 'congress-gov-take-it-down-act-actions.csv')))
+
+
+def _act(code):
+    rows = [r for r in _ACTS if r['action_code'] == code]
+    if not rows:
+        stop('congress-gov-take-it-down-act-actions.csv', f'no action {code}')
+    return rows[0]
+
+
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November',
+          'December']
+
+
+def in_words(iso):
+    y, m, d = iso.split('-')
+    return f'{MONTHS[int(m) - 1]} {int(d)}, {y}'
+
+
+STEPS = {
+    'filed': in_words(_act('10000')['date']),
+    'senate': in_words(_act('17000')['date']),
+    'house': in_words(_act('8000')['date']),
+    'signed': in_words(_act('36000')['date']),
+}
+_HOUSE = re.search(r'(\d+) - (\d+)', _act('8000')['action'])
+HOUSE_VOTE = (int(_HOUSE.group(1)), int(_HOUSE.group(2)))
+_LAW = re.search(r'Public Law No: (\d+-\d+)', ' '.join(r['action'] for r in _ACTS))
+LAW_NO = _LAW.group(1)
+if 'Unanimous Consent' not in _act('14500')['action'] or 'Unanimous Consent' not in _act('17000')['action']:
+    stop('congress-gov-take-it-down-act-actions.csv', 'the Senate’s discharge and passage are no longer by unanimous consent')
+
+TAGLINE = 'A country that answers to its people.'
+HANDLE = '@oathandaction'          # DR-302: a stand-in, labeled Illustrative
+ADDRESS = 'oathandaction.org'      # DR-308: a stand-in, labeled Illustrative
+
+
+def short_source(c, period):
+    """A card's short source line (Rule 14.141): the publisher and the title or table from the sidecar, and the period."""
+    m = c['meta']
+    return f'Source: {m["publisher"]}, {m["title_or_table"]}, {period}.'
+
+
+# ================================================================================================ WORDS
+# Everything a reader sees. The editor's fields. Turn 1 (design director): drafts under chapter 02's rules.
+W = {
+    'title': 'Social and video',
+    'instruction': 'Size each post and video frame for its platform, with text clear of the app’s buttons.',
+    'intro': [
+        'This chapter sets how Oath & Action posts on social platforms. This edition covers X, Threads and Instagram; '
+        'YouTube, TikTok, LinkedIn and the video frames follow. Each platform shows a post inside its own buttons and '
+        'crops, so every rule here starts from where a platform cuts or covers a picture, measured where a page would '
+        'open to us and estimated, and labeled so, where it would not.',
+        'One card at 1,080 by 1,350 px posts whole on all three platforms, so most posts are drawn once. Every figure and '
+        'date in this chapter is real and carries its source. Our handle and our web address are stand-ins, labeled '
+        'Illustrative beside them.'],
+    'groups': [
+        ('23.1', 'What the three share', 'One avatar, one card size and two alts for every picture, with its words '
+                                          'carried again in the post.'),
+        ('23.4', 'X', 'A header clear of the crops and the avatar, and posts X shows whole.'),
+        ('23.6', 'Threads', 'A profile without a banner, posts at Instagram’s sizes and a carousel a slide at a time.'),
+        ('23.8', 'Instagram', 'The grid’s cut, the chart card and the story.'),
+    ],
+    'opener_alt': 'An Instagram profile on a desktop with a row of our posts in its grid, each with a Charcoal foot band, '
+                  'and an X profile on a phone with our header and the Charcoal avatar.',
+    'opener_caption': 'A row of our posts in Instagram’s grid and our X profile on a phone: the same avatar, the same '
+                      'Charcoal foot band, and every word clear of the crops.',
+    'related_chapters': [
+        ('01', 'Content labels, hinge headlines and the spread of examples across issues and places.'),
+        ('03', 'L8, which never serves as an avatar (Rule 03.7).'),
+        ('04', 'Ampersand B on the Charcoal tile (Rule 04.7).'),
+        ('05', 'Newsprint, one dark panel and one working red in each card.'),
+        ('08', 'The 96 px sign-off on every card (Rule 08.2).'),
+        ('11', 'The step tracker the carousel carries.'),
+        ('14', 'The social data card (Rule 14.141) and the charts the posts quote.'),
+        ('16', 'Captions, transcripts and the generated-image labels each platform takes.'),
+        ('19', 'The WCAG map this chapter adds to.'),
+        ('20', 'The share preview a link card shows.'),
+        ('22', 'The same avatar as Substack’s logo.'),
+    ],
+    'sources': [
+        'Source: X’s developer documentation (docs.x.com), media upload and character counting, read November 25, 2026; '
+        'X’s help center pages on profiles, pictures and image descriptions, from a search, since the pages refused an '
+        'automated reader. Behind Rules 23.3 to 23.5.',
+        'Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the '
+        'Instagram Graph API’s media reference, read November 25, 2026; Meta’s ads guide for the story’s safe zones; '
+        'the studio’s measure of a public Threads profile, November 25, 2026. Behind Rules 23.6 to 23.10.',
+        'Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.2 and 1.4.3, retrieved November 25, 2026. '
+        'Behind Rules 23.2, 23.3 and 23.7.',
+        S95['source'] + ' Instagram’s chart card and the story.',
+        S62['source'] + ' The carousel and X’s four squares.',
+        S17['source'] + ' X’s card.',
+        S84['source'] + ' Threads’ card.',
+        S24['source'] + ' The text post.',
+    ],
+}
+
+FRAME = {
+    'x_buttons': 'X’s buttons and counts',
+    'x_name': 'Typed by X',
+    'threads_buttons': 'Threads’ buttons',
+    'threads_name': 'Typed by Threads',
+    'instagram_buttons': 'Instagram’s buttons and counts',
+    'instagram_name': 'Typed by Instagram',
+    'reply_bar': 'Instagram’s reply bar',
+    'estimate': 'the studio’s estimate, not measured',
+    'measured': 'measured November 25, 2026',
+    'illustrative': 'Illustrative',
+}
+
+PROFILE = {
+    'name': 'Oath & Action',
+    'handle': HANDLE,
+    'bio': {'x': TAGLINE + ' We explain how a decision is made and give you a practical way to take part.',
+            'threads': 'We explain how a decision is made and give you a practical way to take part.',
+            'instagram': 'We explain how a decision is made and give you a practical way to take part.'},
+    'address': ADDRESS,
+}
+
+PAGES = {
+    'A30': {'tagline': [TAGLINE.split(' to ')[0], 'to ' + TAGLINE.split(' to ')[1]]},
+    'A33': {
+        'x': {
+            'kicker': ['Explainer', ' · Congress'],
+            'headline': ['Ten Congresses', 'their laws.'],
+            'figure': str(LAWS_118),
+            'counts': 'public laws the 118th Congress enacted in 2023 and 2024',
+            'context': 'The fewest of the ten Congresses charted, from 2005.',
+            'source': short_source(S17, '109th to 118th Congress (2005 to 2024)') + ' A count of laws, short or long.',
+            'alt_short': f'Ten Congresses and their laws: the 118th enacted {LAWS_118}, the fewest of the ten.',
+            'post': S17['title'] + ' Source: Congress.gov, laws by Congress, 2005 to 2024.',
+        },
+        'threads': {
+            'kicker': ['Explainer', ' · Wages'],
+            'headline': ['The federal floor', 'the state rates.'],
+            'figure': '30',
+            'counts': 'states and DC with a minimum wage above the federal $7.25 on January 1, 2024',
+            'context': 'Up from 14 states and DC on January 1, 2010.',
+            'source': short_source(S84, 'January 1 rates, 2010 and 2024')
+                      + ' Some rates apply only to larger employers.',
+            'alt_short': 'The federal floor and the state rates: 30 states and DC set a minimum wage above $7.25 in 2024.',
+            'post': S84['title'] + ' Source: U.S. Department of Labor, Wage and Hour Division, state minimum wages, '
+                                   'January 1 of 2010 and 2024.',
+        },
+    },
+    'A34': {'post': S95['spec']['card']['post'], 'alt': S95['alt']},
+    'A35': {
+        'kicker': ['Tracker', ' · Congress'],
+        'headline': ['A Senate vote', 'four months.'],
+        'slides': [
+            {'name': 'Filed', 'date': STEPS['filed'], 'what': 'Senators introduced S. 146, the TAKE IT DOWN Act.'},
+            {'name': 'First chamber', 'date': STEPS['senate'],
+             'what': 'The Senate committee was discharged, and the Senate passed the bill by unanimous consent, with no '
+                     'recorded vote.'},
+            {'name': 'Second chamber', 'date': STEPS['house'],
+             'what': f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a suspension of the rules, which '
+                     'needs two-thirds.'},
+            {'name': 'President', 'date': STEPS['signed'], 'what': f'The President signed it, as Public Law {LAW_NO}.'},
+        ],
+        'finding': S62['title'],
+        'source': short_source(S62, 'January 16 to May 19, 2025'),
+        'place': '{n} of {total}',
+        'step_place': 'Step {n} of {total}',
+        'post': S62['title'] + ' Source: Congress.gov, S. 146, actions, January 16 to May 19, 2025.',
+    },
+    'A36': {
+        'kicker': ['Explainer', ' · Prisons'],
+        'headline': ['State prisons', 'their rates.'],
+        'figures': [['652', 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023'],
+                    ['96', 'in Massachusetts, the lowest of the 50 states']],
+    },
+    'A37': {'post': S24['title'] + ' Source: U.S. Census Bureau, Business Formation Statistics, 2019 and 2025.',
+            'link_words': 'Read the explainer'},
+}
+
+R = {}
+
+# ---- Group 1, what the three share
+R['23.1'] = {
+    'title': 'Use one avatar on every platform: B on the Charcoal tile, whole inside each app’s circle.',
+    'rule': ['Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads and Instagram. Each '
+             'app cuts its own circle, and B stays inside it, so the same file reads at 36 px beside a post and at 150 px '
+             'on a profile.'],
+    'why': 'A reader who meets us on three platforms sees one mark. B alone stays readable at the small sizes a feed draws '
+           'an avatar, where a lockup’s words would not.',
+    'basis': 'Rules 03.7 and 04.7; DR-116; the studio’s measure of Threads’ avatar sizes, November 25, 2026',
+    'specs': [('File', '1,080 by 1,080 px, B 58 percent of the tile’s height'),
+              ('Circle', 'B’s corners 423 px from the center, inside the 540 px circle'),
+              ('Threads', '84 px on a desktop profile, 64 px on a phone, 36 px beside a post (measured)'),
+              ('X and Instagram', 'Estimated, since neither page opened to a capture'),
+              ('Smallest', 'At 32 px, B stands 18.6 px tall, over its 16 px minimum')],
+    'builders': ['Upload the one file everywhere, and check it beside a post at the smallest size the app draws it.'],
+    'correct_caption': 'The avatar cut to each app’s circle, at the sizes Threads draws it and the sizes we estimate for '
+                       'X and Instagram.',
+    'correct_alt': 'Ampersand B on a Charcoal circle at nine sizes, three for each of Threads, X and Instagram.',
+    'failure_caption': '<strong>Fails Rule 23.1.</strong> L8, the monogram, as an avatar: the circle cuts its O and its A, '
+                       'and Rule 03.7 keeps L8 for squares where the name must show.',
+    'failure_alt': 'A Charcoal circle with the monogram O and A cut off at both sides.',
+}
+R['23.2'] = {
+    'title': 'Draw a post at 1,080 by 1,350 px, its words inside the 3:4 box and over the 36 px floor, signed off at 96 px.',
+    'rule': ['Draw every card at 1,080 by 1,350 px, the size X, Threads and Instagram all show whole. Keep every word and '
+             'mark inside the centered 3:4 box, 1,012 px wide, which Instagram’s grid may cut to. Set no word under 36 px, '
+             'since a feed shows the card at about a third of its size, and sign off with the lockmark at 96 px on the '
+             'Charcoal foot band.'],
+    'why': 'One card posted whole on three platforms is one file to check. A feed draws it about 390 px wide, where 36 px '
+           'words read at 13 px.',
+    'basis': 'Rules 06.3, 08.2 and 14.141; DR-211 and DR-330; the platforms’ pages, read or searched November 25, 2026',
+    'specs': [('Size', '1,080 by 1,350 px, 4:5'),
+              ('Safe box', 'The centered 1,012 by 1,350 px'),
+              ('Floor', '36 px; a hinge headline 56 px bold or more, so B passes as large text'),
+              ('Margin', '64 px'),
+              ('Foot band', 'Charcoal, with a short source line and the 96 px sign-off'),
+              ('B on Newsprint', 'A 1 px Charcoal keyline inside the mark')],
+    'builders': ['Check the card at 390 px wide, the size a phone’s feed draws it, before you post it.'],
+    'correct_caption': 'The one-figure cards for X and Threads, each at true size beside the 390 px width a phone’s feed '
+                       'draws it.',
+    'correct_alt': 'Two Newsprint cards, each with a kicker, a hinge headline with a red ampersand, a large figure and a '
+                   'Charcoal foot band with the source and the lockmark, shown large and at phone size.',
+    'failure_caption': '<strong>Fails Rule 23.2.</strong> The source line sets at 24 px and runs to the card’s edge, '
+                       'where the grid cuts it and a phone draws it at 9 px.',
+    'failure_alt': 'A card whose small source line runs past the dashed edge of the grid’s crop.',
+}
+R['23.3'] = {
+    'title': 'Give every picture two alts, and carry its words again in the post.',
+    'rule': ['Write a full alt that gives every word on the picture in reading order and what the drawing shows, in 1,000 '
+             'characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its '
+             'source’s publisher, title and period in the post’s own words, inside each platform’s limit.'],
+    'why': 'A screen reader meets a picture only through its alt, and a reader who cannot see the card still needs the '
+           'finding and where it came from.',
+    'basis': 'Rules 14.141, 16.7 and 19.4; WCAG 2.2 success criterion 1.1.1',
+    'specs': [('Full alt', 'Every word in reading order, then what the drawing shows; 1,000 characters or fewer'),
+              ('Short alt', 'The headline and the finding in one sentence'),
+              ('B', 'Written “and”'),
+              ('X', '280 characters a post; a link counts as 23'),
+              ('Threads', '500 characters and five links'),
+              ('Instagram', '2,200 characters, 30 hashtags and 20 tags; a carousel’s words sit on the carousel'),
+              ('Hashtags', 'In capitalized words, as #PublicRecords')],
+    'builders': ['Paste the full alt into each platform’s alt field before you post, and read the post’s words without '
+                 'the picture.'],
+    'correct_caption': 'Each post’s two alts and its words, from the cards in this chapter.',
+    'correct_alt': 'A table of each post’s short alt, full alt and post words.',
+    'failure_caption': '<strong>Fails Rule 23.3.</strong> The alt names the kind of picture and nothing on it, and the '
+                       'post’s words leave out the source.',
+    'failure_alt': 'An alt reading Image of a chart, beside post words with no source.',
+    'table_head': ['Post', 'Short alt', 'Post words'],
+    'fail_alt': 'Image of a chart',
+    'fail_post': 'Big news on prisons. Read our new post.',
+}
+
+# ---- Group 2, X
+R['23.4'] = {
+    'title': 'Set the header’s words clear of the crop bands and the avatar, and repeat them in the bio.',
+    'rule': ['Set the tagline at the header’s right, inside the 60 px X may cut from its top and its foot, and keep the '
+             'lower left clear for the avatar. Repeat the tagline word for word in the bio, since the header takes no '
+             'alt text.'],
+    'why': 'X cuts the header differently by screen and sets the avatar over its lower left. A line a reader cannot reach '
+           'any other way belongs in the bio, where it is text.',
+    'basis': 'Rules 02.23 and 04.7; X’s help center, from a search, November 25, 2026',
+    'specs': [('Size', '1,500 by 500 px'),
+              ('Crop bands', '60 px at the top and the foot'),
+              ('Avatar’s box', 'The lower left, 400 by 200 px, the studio’s estimate'),
+              ('Tagline', 'The section style at 80 px, right-aligned, two lines broken after “answers”'),
+              ('Foot strip', 'Charcoal, 60 px, inside the bottom crop band')],
+    'builders': ['Look at the profile on a phone and a desktop after you upload the header.'],
+    'correct_caption': 'The X header at true size, and the profile on a desktop and a phone, every position estimated.',
+    'correct_alt': 'A Newsprint header with the tagline at the right over a thin Charcoal strip, and two X profiles with '
+                   'the B avatar at the header’s lower left.',
+    'failure_caption': '<strong>Fails Rule 23.4.</strong> The tagline sits at the header’s lower left, under the avatar.',
+    'failure_alt': 'A header whose tagline is covered by a Charcoal avatar circle at the lower left.',
+}
+R['23.5'] = {
+    'title': 'On X, post one card whole, four steps inside their 2:1 bands, and a link with the website’s card.',
+    'rule': ['Post a single card at 1,080 by 1,350 px, which X shows whole. For four pictures, keep each square’s words '
+             'and marks inside its centered 2:1 band, since X does not say how its grid crops four. A link to our site '
+             'shows the website’s share image, cut to 2:1.'],
+    'why': 'X shows one picture whole between 2:1 and 3:4, and crops four to fit its grid. Words kept in the band survive '
+           'any cut from 2:1 to a square.',
+    'basis': 'X’s developer documentation, read November 25, 2026; Rule 20.10',
+    'specs': [('One picture', '1,080 by 1,350 px, shown whole'),
+              ('Four pictures', '1,080 by 1,080 px each, every word inside y 270 to 810'),
+              ('Link card', 'The website’s 1,200 by 630 px share image, cut to 1,200 by 600'),
+              ('Words', '280 characters a post')],
+    'builders': ['Open the four-picture post on a phone and check each square’s words in the grid.'],
+    'correct_caption': 'The four squares of S. 146’s record as X’s grid may cut them, and a link card.',
+    'correct_alt': 'Four Newsprint squares in a two by two grid, each with a step name and its date in a middle band, and '
+                   'the website’s share card under a post.',
+    'failure_caption': '<strong>Fails Rule 23.5.</strong> Each square’s words run to its edges, and the grid cuts them.',
+    'failure_alt': 'A two by two grid of squares whose words are cut at the cells’ edges.',
+}
+
+# ---- Group 3, Threads
+R['23.6'] = {
+    'title': 'Set the Threads profile without a banner, and post at Instagram’s sizes.',
+    'rule': ['Threads shows a profile without a banner: the name, the handle, the bio and the avatar at the right. Post '
+             'the same 1,080 by 1,350 px card as Instagram, since Threads takes any picture up to 10:1 and shows a '
+             'portrait card about 430 px tall on a desktop.'],
+    'why': 'With no banner, the avatar and the bio carry the profile. One card size for two platforms of the same company '
+           'keeps one file to check.',
+    'basis': 'Meta for Developers, the Threads API pages, read November 25, 2026; the studio’s measure of a public Threads '
+             'profile, November 25, 2026',
+    'specs': [('Avatar', '84 px on a desktop, 64 px on a phone, 36 px beside a post (measured)'),
+              ('Column', '638 px wide on a desktop (measured)'),
+              ('Post', '1,080 by 1,350 px; up to 8 MB'),
+              ('Words', '500 characters and five links'),
+              ('Alt', '1,000 characters')],
+    'builders': ['Post the card you made for Instagram, with its own alt.'],
+    'correct_caption': 'The Threads profile on a desktop and a phone, with the minimum wage card in the first post.',
+    'correct_alt': 'A Threads profile with the name and handle at the left and the B avatar at the right, and under it a '
+                   'post with the minimum wage card.',
+    'failure_caption': '<strong>Fails Rule 23.6.</strong> A 1,600 by 900 px card drawn at Threads’ 318 px on a phone: '
+                       'its words land at 10 px.',
+    'failure_alt': 'A wide card shown small, its words too small to read.',
+}
+R['23.7'] = {
+    'title': 'Carry a sequence in a carousel, one whole step a slide.',
+    'rule': ['Give each slide one whole step: its name, its date and what happened, with the tracker marking where the '
+             'step falls. Say on every slide where it sits in the set. Begin with the headline and end with the finding '
+             'and its source, and never run a sentence from one slide to the next.'],
+    'why': 'A reader may stop on any slide, and a screen reader reads each picture by its own alt. A slide that holds a '
+           'whole thought makes sense alone.',
+    'basis': 'Rules 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2',
+    'specs': [('Slides', 'Six at 1,080 by 1,350 px; Threads and Instagram take up to 20'),
+              ('Each slide', 'One step, its date, what happened, and its place in the set'),
+              ('Tracker', 'The guide’s six-step bill tracker, drawn at 2.769 times its 390 px layout'),
+              ('Foot band', 'Charcoal, 224 px, with the slide’s place and the 96 px sign-off'),
+              ('Last slide', 'The finding and the short source line')],
+    'builders': ['Read each slide alone, then read its alt alone.'],
+    'correct_caption': 'The six slides of S. 146’s path to law, from the headline to the finding.',
+    'correct_alt': 'Six Newsprint slides: a headline with the bill’s tracker, four slides each marking one step with its '
+                   'date, and a last slide with the finding and source.',
+    'failure_caption': '<strong>Fails Rule 23.7.</strong> A sentence starts on one slide and ends on the next.',
+    'failure_alt': 'Two slides side by side, a sentence broken across them.',
+    'fail_words': ['The House passed it 409 to 2 under a', 'suspension of the rules, which needs two-thirds.'],
+}
+
+# ---- Group 4, Instagram
+R['23.8'] = {
+    'title': 'Keep a row of posts readable in the grid’s 3:4 cut.',
+    'rule': ['Keep every word and mark of a 1,080 by 1,350 px post inside its centered 3:4 box, so the profile’s grid, '
+             'reported to cut posts to 3:4, leaves them whole. Every card’s Charcoal foot band lines up across a row.'],
+    'why': 'The grid is where a new reader decides whether to follow. Words cut at a card’s sides read as a mistake.',
+    'basis': 'Rule 14.141; Instagram’s grid as press reports of January 2025 give it, unconfirmed by Instagram',
+    'specs': [('Grid cell', '3:4, reported; the studio keeps to it either way'),
+              ('Safe box', 'The centered 1,012 by 1,350 px of each post'),
+              ('Profile', 'Avatar, name, handle and bio as Instagram sets them; positions estimated')],
+    'builders': ['Look at the profile’s grid on a phone after each post.'],
+    'correct_caption': 'The Instagram profile on a desktop and a phone, a row of our posts in its grid.',
+    'correct_alt': 'An Instagram profile with the B avatar and a grid of six of our posts, each cut to 3:4, their Charcoal '
+                   'foot bands in line.',
+    'failure_caption': '<strong>Fails Rule 23.8.</strong> A card’s words reach its sides, and the grid’s 3:4 cut takes '
+                       'their ends.',
+    'failure_alt': 'A card with a dashed 3:4 box inside it, its headline cut at both sides.',
+}
+R['23.9'] = {
+    'title': 'Post a chart as the kit’s social card, in both crops.',
+    'rule': ['Post a chart as the chart kit’s social card at 1,080 by 1,350 px or 1,080 by 1,080 px, never the chart’s '
+             'page drawing. The card redraws the chart at card scale, with its evidence word, its title, a short source '
+             'line and the sign-off.'],
+    'why': 'A chart drawn for a page holds 13 px words, which a feed draws at about 5 px. The card sets every word at 36 px '
+           'or more.',
+    'basis': 'Rule 14.141; DR-268',
+    'specs': [('Crops', '1,080 by 1,350 px and 1,080 by 1,080 px'),
+              ('Words', 'The card’s own post words, from its spec'),
+              ('Alt', 'The chart’s alt, from its spec')],
+    'builders': ['Export the card with the chart kit, never a screenshot of the page.'],
+    'correct_caption': 'The kit’s social card for state imprisonment rates in both crops, and as a phone’s feed draws it.',
+    'correct_alt': 'Two Newsprint cards, portrait and square, each with a dot chart of state imprisonment rates and a '
+                   'Charcoal foot band, and the portrait card at phone size.',
+    'failure_caption': '<strong>Fails Rule 23.9.</strong> The chart’s page drawing posted as it is: its words land at about '
+                       '5 px in a feed.',
+    'failure_alt': 'A small chart in a feed, its labels too small to read.',
+}
+R['23.10'] = {
+    'title': 'Keep a story’s words inside Meta’s safe zones, and put nothing in it the post does not carry.',
+    'rule': ['Keep every word and mark of a 1,080 by 1,920 px story out of the top 269 px, the bottom 672 px and 65 px at '
+             'each side, where Instagram sets its own parts. A story takes no alt text, so it carries only words its post '
+             'already holds.'],
+    'why': 'Instagram covers a story’s top and foot with its own controls, and a reader who cannot see the story reaches '
+           'its words only in the post it points to.',
+    'basis': 'Meta’s ads guide for the story placement, which the studio uses for organic posts; the Instagram Graph '
+             'API’s media reference, read November 25, 2026; DR-268',
+    'specs': [('Size', '1,080 by 1,920 px'),
+              ('Kept clear', 'Top 269 px, bottom 672 px, 65 px each side'),
+              ('Safe box', 'x 65 to 1,015, y 269 to 1,248'),
+              ('Foot band', 'Charcoal, 540 px, inside the bottom zone, carrying nothing'),
+              ('Words', 'Only those its post carries')],
+    'builders': ['Hold the story up on a phone with Instagram’s reply bar showing, and check that nothing hides.'],
+    'correct_caption': 'The story at true size with its safe zones, pointing to the imprisonment rates post.',
+    'correct_alt': 'A tall Newsprint story with a kicker, a hinge headline and two figures in its middle, over a Charcoal '
+                   'band at its foot.',
+    'failure_caption': '<strong>Fails Rule 23.10.</strong> The figures sit in the bottom 672 px, under Instagram’s reply '
+                       'bar.',
+    'failure_alt': 'A tall story whose figures sit low, under an outlined box marked as the reply bar.',
+}
+
+VIEW_WORDS = {'x-sizes': 'X, estimated', 'threads-sizes': 'Threads, measured', 'instagram-sizes': 'Instagram, estimated',
+              'header': '1,500 by 500 px, the file', 'profile-1440': '1440 px, the profile', 'profile-390': '390 px, the profile',
+              'x': 'X, 1,080 by 1,350 px', 'x-feed': 'X, in a 390 px feed', 'threads': 'Threads, 1,080 by 1,350 px',
+              'threads-feed': 'Threads, in a 390 px feed', 'portrait': '1,080 by 1,350 px', 'square': '1,080 by 1,080 px',
+              'feed': 'in a 390 px feed', 'x-grid': 'X’s grid of four', 'x-card': 'a link on X',
+              'slide-1': 'slide 1', 'slide-2': 'slide 2', 'slide-3': 'slide 3', 'slide-4': 'slide 4', 'slide-5': 'slide 5',
+              'slide-6': 'slide 6', 'story': '1,080 by 1,920 px',
+              'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen'}
+
+WCAG = {'23.2': ['1.4.3'], '23.3': ['1.1.1'], '23.7': ['1.3.2'], '23.10': ['1.1.1']}
+TOKENS = {
+    '23.1': ['oa.component.appIcon.tile', 'oa.component.appIcon.accent'],
+    '23.2': ['oa.type.title', 'oa.type.figure', 'oa.color.surface.charcoal', 'oa.color.text.secondary.onCharcoal'],
+    '23.3': ['oa.type.bodySmall'],
+    '23.4': ['oa.type.section', 'oa.color.surface.newsprint', 'oa.color.surface.charcoal'],
+    '23.5': ['oa.color.surface.newsprint', 'oa.color.surface.charcoal'],
+    '23.6': ['oa.component.appIcon.tile'],
+    '23.7': ['oa.type.h3', 'oa.color.surface.charcoal'],
+    '23.8': ['oa.color.surface.charcoal'],
+    '23.9': ['oa.color.surface.newsprint'],
+    '23.10': ['oa.type.title', 'oa.type.figure', 'oa.color.surface.charcoal'],
+}
+RELATED = {
+    '23.1': (['03', '04', '22'], ['03.7', '04.7', '22.2']),
+    '23.2': (['06', '08', '14'], ['06.3', '08.2', '14.141']),
+    '23.3': (['16', '19'], ['16.7', '19.4']),
+    '23.4': (['02', '04'], ['02.23', '04.7']),
+    '23.5': (['20'], ['20.10', '23.2']),
+    '23.6': (['22'], ['23.1', '23.2']),
+    '23.7': (['11', '14'], ['11.4', '14.141']),
+    '23.8': (['14'], ['14.141', '23.2']),
+    '23.9': (['14'], ['14.141']),
+    '23.10': (['14', '16'], ['14.141', '16.7']),
+}
+
+
+# ================================================================================================ LAYOUT
+def ty(name):
+    return ctx.ty(name)
+
+
+BASE = (
+    f'.w{{{ty("body")};color:var(--oa-color-text-primary);max-width:100%}}:where(.w) :where(p){{margin:0}}.w *{{box-sizing:border-box}}'
+    f'.lab{{{ty("label")};margin:0 0 12px}}.sec{{color:var(--oa-color-text-secondary)}}'
+    f'.sm{{{ty("bodySmall")}}}.cap{{{ty("caption")};color:var(--oa-color-text-secondary)}}'
+    '.row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start}'
+    '.mk{display:inline-block;line-height:0;flex:none}'
+)
+
+
+def css(extra=''):
+    return f'<style>{BASE}{extra}</style>'
+
+
+def _split_top(sel):
+    parts, depth, cur = [], 0, ''
+    for c in sel:
+        depth += {'(': 1, '[': 1, ')': -1, ']': -1}.get(c, 0)
+        if c == ',' and depth == 0:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += c
+    return parts + [cur]
+
+
+def prune_css(css_, used):
+    out, i = [], 0
+    while i < len(css_):
+        j = css_.find('{', i)
+        if j < 0:
+            out.append(css_[i:])
+            break
+        sel = css_[i:j].strip()
+        depth, k = 0, j
+        while True:
+            if css_[k] == '{':
+                depth += 1
+            elif css_[k] == '}':
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        body = css_[j + 1:k]
+        if sel.startswith(('@media', '@container', '@supports')):
+            inner = prune_css(body, used)
+            if inner.strip():
+                out.append(f'{sel}{{{inner}}}')
+        elif sel.startswith('@'):
+            out.append(f'{sel}{{{body}}}')
+        else:
+            keep = [p for p in _split_top(sel) if all(c in used for c in re.findall(r'\.([A-Za-z][\w-]*)', p))]
+            if keep:
+                out.append(','.join(keep) + '{' + body + '}')
+        i = k + 1
+    return ''.join(out)
+
+
+def prune(html):
+    bare = re.sub(r'<style\b[^>]*>.*?</style>', '', html, flags=re.S)
+    used = {c for v in re.findall(r'class="([^"]*)"', bare) for c in v.split()}
+    out = re.sub(r'(<style\b[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + prune_css(m.group(2), used) + m.group(3),
+                 html, flags=re.S)
+    return out.replace('<style></style>', '')
+
+
+def master(path, w, h, style, red='signature', alt=''):
+    dr = f' data-red="{red}"' if red else ''
+    return (f'<span class="mk"{dr}><img data-inline src="{path}" alt="{alt}" width="{w}" height="{h}" '
+            f'style="{style}"></span>')
+
+
+L8 = 'work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg'
+INK_CHAR = ('color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal);'
+            '--lever:var(--oa-color-identity-signature-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);'
+            '--line:var(--oa-color-text-primary-on-charcoal)')
+
+
+def spec(sid, html, rule, alt, kit_inputs=(), **kw):
+    kw.setdefault('readable', True)
+    ctx.spec(sid, prune(html), CH, rule, alt, **kw)
+    if kit_inputs:
+        ctx.specs[sid]['meta']['kit_inputs'] = {str(f.relative_to(ROOT)): hashlib.sha256(f.read_bytes()).hexdigest()
+                                                for f in kit_inputs}
+    return sid
+
+
+class Waiting(Exception):
+    """A plate whose frames come from the kit's output, which does not exist yet."""
+
+
+def kit_plate(aid):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    if not f.exists():
+        raise Waiting(f'the kit has not drawn {aid} yet (work/build/app-kit/plates/{aid.lower()}.json)')
+    return json.loads(f.read_text())
+
+
+def app(aid, views=None):
+    kit_plate(aid)
+    v = f' data-oa-app-views="{views}"' if views else ''
+    return f'<div data-oa-app="{aid}"{v}></div>'
+
+
+ROWS_CSS = '.rw2+.rw2{margin-top:32px}'
+STAGE_1440 = 722
+
+
+def row_scale(aid, keys):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    if not f.exists():
+        return None
+    by = {v['key']: v for v in json.loads(f.read_text()).get('views', [])}
+    if any(k not in by for k in keys):
+        return None
+    room = STAGE_1440 - 16 * (len(keys) - 1) - 2 * len(keys)
+    return min(1.0, room / sum(by[k]['w'] for k in keys))
+
+
+def scale_words(aid, keys):
+    sc = row_scale(aid, keys)
+    if sc is None or 'scale' not in VIEW_WORDS:
+        return ''
+    if sc >= 0.995:
+        return ', ' + VIEW_WORDS['true']
+    return ', ' + VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
+
+
+def rows(aid, layout):
+    return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
+                   f'{app(aid, " ".join(r))}</div>' for r in layout)
+
+
+def kit_correct(sid, rid, parts, notes):
+    r = R[rid]
+    html = css(ROWS_CSS) + '<div class="w">' + ''.join(rows(aid, layout) for aid, layout in parts) + '</div>'
+    return spec(sid, html, rid, r['correct_alt'], kit_inputs=[KIT_PLATES / f'{a.lower()}.json' for a, _ in parts],
+                notes=notes)
+
+
+# A card drawn to its frame's scale (cqi), for the failure plates: 1,080 px wide is 100cqi, so 36 px is 3.333cqi
+CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);aspect-ratio:1080/1350;overflow:hidden;'
+        'background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);'
+        'border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+        '.cd .k{position:absolute;left:5.93cqi;top:5.93cqi;font-family:var(--oa-type-h3-font-family);'
+        'font-weight:var(--oa-type-h3-font-weight);font-size:3.333cqi}'
+        '.cd .h{position:absolute;left:5.93cqi;top:13.2cqi;width:88cqi;font-family:var(--oa-type-title-font-family);'
+        'font-weight:var(--oa-type-title-font-weight);font-size:10.19cqi;line-height:var(--oa-type-title-line-height);'
+        'letter-spacing:var(--oa-type-title-letter-spacing)}'
+        '.cd .f{position:absolute;left:5.93cqi;top:40cqi;font-family:var(--oa-type-figure-font-family);'
+        'font-weight:var(--oa-type-figure-font-weight);font-size:9.63cqi}'
+        '.cd .bd{position:absolute;left:0;right:0;bottom:0;height:33.6cqi;background:var(--oa-color-surface-charcoal)}'
+        '.cd .src{position:absolute;left:0.6cqi;right:0.6cqi;bottom:3cqi;font-family:var(--oa-font-family-reading);'
+        'font-size:2.22cqi;color:var(--oa-color-text-secondary-on-charcoal)}'
+        '.cd .box{position:absolute;left:3.125cqi;top:0;width:93.75cqi;height:100%;'
+        'outline:2px dashed var(--oa-color-text-primary-on-newsprint);outline-offset:-2px}')
+
+
+def card_html(c, src=True, box=True, extra=''):
+    a = PAGES['A33'][c]
+    return (f'<div class="cd"><p class="k">{a["kicker"][0]}</p><p class="h">{a["headline"][0]}<br>and {a["headline"][1]}</p>'
+            f'<p class="f">{a["figure"]}</p><div class="bd"></div>'
+            + (f'<p class="src">{a["source"]}</p>' if src else '') + ('<div class="box"></div>' if box else '')
+            + extra + '</div>')
+
+
+# ------------------------------------------------------------------------------------------------ the plates
+def s_opener():
+    html = css(ROWS_CSS) + f'<div class="w">{rows("A32", [["profile-1440"]])}{rows("A30", [["profile-390"]])}</div>'
+    return spec('s-23-opener', html, None, W['opener_alt'], kit_inputs=[KIT_PLATES / 'a32.json', KIT_PLATES / 'a30.json'],
+                notes='Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.')
+
+
+def s23_1_correct():
+    return kit_correct('s-23-1-correct', '23.1', [('A22', [['threads-sizes'], ['x-sizes'], ['instagram-sizes']])],
+                       'Drawn by the application kit (A22, chapter 23’s views).')
+
+
+CIRC = ('.ci{display:flex;align-items:center;justify-content:center;width:12rem;aspect-ratio:1;border-radius:50%;'
+        'overflow:hidden;background:var(--oa-color-surface-charcoal)}.ci .mk{width:15rem;flex:none}'
+        '.ci img{width:100%;height:auto}')
+
+
+def s23_1_failure():
+    r = R['23.1']
+    html = css(CIRC) + f'<div class="w"><div class="ci">{master(L8, 240, 86.5, INK_CHAR)}</div></div>'
+    return spec('s-23-1-failure', html, '23.1', r['failure_alt'], surface='charcoal',
+                notes='A drawing of a fault: L8 set across a circle, which cuts its O and A.')
+
+
+def s23_2_correct():
+    return kit_correct('s-23-2-correct', '23.2', [('A33', [['x', 'x-feed'], ['threads', 'threads-feed']])],
+                       'Drawn by the application kit (A33, A01’s layout with chapter 23’s words).')
+
+
+def s23_2_failure():
+    r = R['23.2']
+    html = css(CARD) + f'<div class="w">{card_html("x")}</div>'
+    return spec('s-23-2-failure', html, '23.2', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: a card drawn to its frame’s scale (cqi), its source line at 24 px of 1,080 '
+                      'and past the dashed 3:4 box, off the type scale.')
+
+
+TABLE = (f'.tb{{border-collapse:collapse;width:100%;{ty("bodySmall")}}}'
+         '.tb th,.tb td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;'
+         'border-bottom:1px solid var(--oa-color-border-hairline)}'
+         f'.tb th{{{ty("label")}}}'
+         '@container (max-width:30em){.tb thead{display:none}.tb tr{display:block;padding:8px 0;'
+         'border-bottom:1px solid var(--oa-color-border-hairline)}.tb td{display:block;border:0;padding:2px 0}}')
+
+
+def s23_3_correct():
+    r = R['23.3']
+    h = r['table_head']
+    items = [('X', PAGES['A33']['x']['alt_short'], PAGES['A33']['x']['post']),
+             ('Threads', PAGES['A33']['threads']['alt_short'], PAGES['A33']['threads']['post']),
+             ('Instagram', S95['alt'], PAGES['A34']['post']),
+             ('The carousel', PAGES['A35']['finding'], PAGES['A35']['post'])]
+    body = ''.join(f'<tr><td data-k="{h[0]}">{a}</td><td data-k="{h[1]}">{b}</td><td data-k="{h[2]}">{c}</td></tr>'
+                   for a, b, c in items)
+    html = (css(TABLE) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
+            + f'</tr></thead><tbody>{body}</tbody></table></div>')
+    return spec('s-23-3-correct', html, '23.3', r['correct_alt'],
+                notes='Written by this generator from each post’s words; the full alts are the kit’s, in each plate.')
+
+
+PAIR = ('.pr{display:grid;gap:12px;max-width:36rem;padding:20px;background:var(--oa-color-surface-newsprint);'
+        'border:1px solid var(--oa-color-border-hairline-on-newsprint)}')
+
+
+def s23_3_failure():
+    r = R['23.3']
+    html = (css(PAIR) + f'<div class="w"><div class="pr"><p class="lab sec">Alt</p><p class="sm">{r["fail_alt"]}</p>'
+            f'<p class="lab sec">Post</p><p class="sm">{r["fail_post"]}</p></div></div>')
+    return spec('s-23-3-failure', html, '23.3', r['failure_alt'],
+                notes='A drawing of a fault: an alt that names the kind of picture, and post words with no source.')
+
+
+def s23_4_correct():
+    return kit_correct('s-23-4-correct', '23.4', [('A30', [['header'], ['profile-1440'], ['profile-390']])],
+                       'Drawn by the application kit (A30); every position on X’s page is the studio’s estimate.')
+
+
+HEAD = ('.hd{position:relative;container-type:inline-size;width:min(100%,37.5rem);aspect-ratio:3/1;overflow:hidden;'
+        'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+        '.hd .t{position:absolute;left:4cqi;bottom:6cqi;font-family:var(--oa-type-section-font-family);'
+        'font-weight:var(--oa-type-section-font-weight);font-size:5.33cqi;line-height:var(--oa-type-section-line-height)}'
+        '.hd .av{position:absolute;left:2cqi;bottom:-8cqi;width:22cqi;aspect-ratio:1;border-radius:50%;'
+        'background:var(--oa-color-surface-charcoal);border:0.6cqi solid var(--oa-color-surface-white)}')
+
+
+def s23_4_failure():
+    r = R['23.4']
+    a = PAGES['A30']['tagline']
+    html = css(HEAD) + f'<div class="w"><div class="hd"><p class="t">{a[0]}<br>{a[1]}</p><div class="av"></div></div></div>'
+    return spec('s-23-4-failure', html, '23.4', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: the header drawn to its frame’s scale (cqi), the tagline at its lower left '
+                      'under the avatar’s circle.')
+
+
+def s23_5_correct():
+    return kit_correct('s-23-5-correct', '23.5', [('A35', [['x-grid']]), ('A37', [['x-card']])],
+                       'Drawn by the application kit (A35’s four squares in X’s grid, and A37).')
+
+
+GRID = ('.gd{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,24rem)}'
+        '.gd div{container-type:inline-size;aspect-ratio:2/1;overflow:hidden;position:relative;'
+        'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+        '.gd p{position:absolute;left:-6cqi;top:-14cqi;width:120cqi;font-family:var(--oa-type-h3-font-family);'
+        'font-weight:var(--oa-type-h3-font-weight);font-size:12cqi;line-height:1.05}')
+
+
+def s23_5_failure():
+    r = R['23.5']
+    sl = PAGES['A35']['slides']
+    html = css(GRID) + '<div class="w"><div class="gd">' + ''.join(
+        f'<div><p>{s["name"]} {s["date"]}</p></div>' for s in sl) + '</div></div>'
+    return spec('s-23-5-failure', html, '23.5', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: four squares drawn to their cells’ scale (cqi), their words set to the '
+                      'squares’ edges and cut by the grid’s 2:1 cells.')
+
+
+def s23_6_correct():
+    return kit_correct('s-23-6-correct', '23.6', [('A31', [['profile-1440'], ['profile-390']])],
+                       'Drawn by the application kit (A31) from the research lead’s measures of a Threads profile.')
+
+
+WIDE = ('.wd{container-type:inline-size;width:min(100%,19.875rem);aspect-ratio:16/9;position:relative;overflow:hidden;'
+        'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+        '.wd p{position:absolute;left:5cqi;top:6cqi;width:60cqi;font-family:var(--oa-font-family-reading);'
+        'font-size:3.15cqi;line-height:1.4}'
+        '.wd .bd{position:absolute;left:0;right:0;bottom:0;height:22cqi;background:var(--oa-color-surface-charcoal)}')
+
+
+def s23_6_failure():
+    r = R['23.6']
+    a = PAGES['A33']['threads']
+    html = css(WIDE) + f'<div class="w"><div class="wd"><p>{a["counts"]}. {a["context"]}</p><div class="bd"></div></div></div>'
+    return spec('s-23-6-failure', html, '23.6', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: a 1,600 by 900 card drawn at 318 px (cqi), its words at about 10 px, off '
+                      'the type scale.')
+
+
+def s23_7_correct():
+    return kit_correct('s-23-7-correct', '23.7',
+                       [('A35', [['slide-1', 'slide-2', 'slide-3'], ['slide-4', 'slide-5', 'slide-6']])],
+                       'Drawn by the application kit (A35, the six slides).')
+
+
+SLIDES = ('.sl{display:flex;gap:12px;flex-wrap:wrap}'
+          '.sl div{container-type:inline-size;width:min(100%,14rem);aspect-ratio:1080/1350;position:relative;'
+          'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+          '.sl p{position:absolute;left:5.93cqi;top:30cqi;width:88cqi;font-family:var(--oa-font-family-reading);'
+          'font-size:5.5cqi;line-height:1.3}'
+          '.sl i{position:absolute;left:0;right:0;bottom:0;height:16.6%;background:var(--oa-color-surface-charcoal)}')
+
+
+def s23_7_failure():
+    r = R['23.7']
+    a, b = r['fail_words']
+    html = css(SLIDES) + f'<div class="w"><div class="sl"><div><p>{a}</p><i></i></div><div><p>{b}</p><i></i></div></div></div>'
+    return spec('s-23-7-failure', html, '23.7', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: two slides drawn to their frames’ scale (cqi), one sentence split between '
+                      'them.')
+
+
+def s23_8_correct():
+    return kit_correct('s-23-8-correct', '23.8', [('A32', [['profile-1440'], ['profile-390']])],
+                       'Drawn by the application kit (A32); every position on Instagram’s page is the studio’s estimate.')
+
+
+def s23_8_failure():
+    r = R['23.8']
+    wide = '<style>.cd .h{left:1cqi;width:110cqi;white-space:nowrap}</style>'
+    html = css(CARD) + wide + f'<div class="w">{card_html("threads", src=False)}</div>'
+    return spec('s-23-8-failure', html, '23.8', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: a card drawn to its frame’s scale (cqi) whose headline runs past the dashed '
+                      '3:4 box at both sides.')
+
+
+def s23_9_correct():
+    return kit_correct('s-23-9-correct', '23.9', [('A34', [['portrait', 'square'], ['feed']])],
+                       'Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.')
+
+
+TINY = ('.ti{container-type:inline-size;width:min(100%,22.375rem);padding:8px;background:var(--oa-color-surface-newsprint);'
+        'border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+        '.ti svg{display:block;width:100%;height:auto}'
+        '.ti .l{font-family:var(--oa-font-family-reading);font-size:1.45cqi;color:var(--oa-color-text-secondary-on-newsprint)}')
+
+
+def s23_9_failure():
+    r = R['23.9']
+    dots = ''.join(f'<circle cx="{14 + i * 6.8}" cy="{20 + (i * 13 % 37)}" r="2" '
+                   'fill="var(--oa-color-graphic-essential-on-newsprint)"/>' for i in range(50))
+    html = (css(TINY) + f'<div class="w"><div class="ti"><svg viewBox="0 0 364 64" aria-hidden="true">{dots}</svg>'
+            f'<p class="l">{S95["title"]}</p></div></div>')
+    return spec('s-23-9-failure', html, '23.9', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: a page chart drawn at a feed’s scale (cqi), its words at about 5 px, off '
+                      'the type scale.')
+
+
+def s23_10_correct():
+    return kit_correct('s-23-10-correct', '23.10', [('A36', [['story']])],
+                       'Drawn by the application kit (A36), with Meta’s safe zones in its overlay.')
+
+
+STORY = ('.st{container-type:inline-size;width:min(100%,13.5rem);aspect-ratio:1080/1920;position:relative;overflow:hidden;'
+         'background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+         '.st .f{position:absolute;left:6cqi;top:132cqi;font-family:var(--oa-type-figure-font-family);'
+         'font-weight:var(--oa-type-figure-font-weight);font-size:9.63cqi}'
+         '.st .bar{position:absolute;left:6cqi;right:6cqi;top:150cqi;height:14cqi;border:1px solid var(--oa-color-border-strong-on-newsprint)}'
+         '.st .bar span{display:block;padding:2cqi;font-family:var(--oa-font-family-reading);font-size:3.333cqi}')
+
+
+def s23_10_failure():
+    r = R['23.10']
+    fs = PAGES['A36']['figures']
+    html = (css(STORY) + f'<div class="w"><div class="st"><p class="f">{fs[0][0]} and {fs[1][0]}</p>'
+            f'<div class="bar"><span>{FRAME["reply_bar"]}</span></div></div></div>')
+    return spec('s-23-10-failure', html, '23.10', r['failure_alt'], exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: a story drawn to its frame’s scale (cqi), its figures in the bottom zone '
+                      'under the reply bar.')
+
+
+PLATES = [s_opener, s23_1_correct, s23_1_failure, s23_2_correct, s23_2_failure, s23_3_correct, s23_3_failure,
+          s23_4_correct, s23_4_failure, s23_5_correct, s23_5_failure, s23_6_correct, s23_6_failure, s23_7_correct,
+          s23_7_failure, s23_8_correct, s23_8_failure, s23_9_correct, s23_9_failure, s23_10_correct, s23_10_failure]
+
+
+# ------------------------------------------------------------------------------------------------ the chapter
+def build_chapter():
+    waiting = []
+    for f in PLATES:
+        try:
+            f()
+        except Waiting as e:
+            waiting.append(f'{f.__name__}: {e}')
+    rules = []
+    for rid in sorted(R, key=lambda k: int(k.split('.')[1])):
+        r = R[rid]
+        sid = 's-23-' + rid.split('.')[1]
+        specs = [{'label': a, 'value': b} for a, b in r['specs']]
+        if WCAG.get(rid):
+            specs.append({'label': 'WCAG 2.2', 'value': ', '.join(WCAG[rid])})
+        rel, rr = RELATED[rid]
+        rules.append({
+            'id': rid, 'title': r['title'], 'rule': r['rule'], 'tokens': TOKENS[rid],
+            'why': {'text': [r['why']], 'basis': r['basis']},
+            'correct': {'specimen': sid + '-correct', 'caption': r['correct_caption']},
+            'failure': {'specimen': sid + '-failure', 'caption': r['failure_caption']},
+            'specs': specs, 'related': rel, 'related_rules': rr, 'builders': r['builders'],
+        })
+    ch = {
+        'number': CH, 'anchor': 'social-and-video', 'title': W['title'], 'part': 'applications',
+        'opener': {'specimen': 's-23-opener', 'caption': W['opener_caption']},
+        'instruction': W['instruction'], 'intro': W['intro'],
+        'groups': [{'before_rule': b, 'number': i, 'title': t, 'line': l} for i, (b, t, l) in enumerate(W['groups'], 1)],
+        'rules': rules,
+        'extras': [],
+        'related_chapters': [{'chapter': c, 'reason': t} for c, t in W['related_chapters']],
+        'sources': W['sources'],
+    }
+    return ch, waiting
+
+
+APPS = ('A30', 'A31', 'A32', 'A33', 'A34', 'A35', 'A36', 'A37')
+
+
+def page_words(aid):
+    if aid == 'all':
+        return {k: page_words(k) for k in APPS}
+    if aid in APPS:
+        return {'frame': FRAME, 'profile': PROFILE, 'tagline': TAGLINE, **PAGES.get(aid, {})}
+    raise SystemExit(f'no application {aid}; use one of {", ".join(APPS)} or all')
+
+
+def check_words():
+    def walk(x, where):
+        if isinstance(x, str):
+            if not x.startswith(('/', 'http', '--oa-', '@')):
+                C.check_copy(x, where)
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                walk(v, f'{where}.{k}')
+        elif isinstance(x, (list, tuple)):
+            for i, v in enumerate(x):
+                walk(v, f'{where}[{i}]')
+    walk(FRAME, 'FRAME')
+    walk(PROFILE, 'PROFILE')
+    walk(PAGES, 'PAGES')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true', help='build in memory and report; write nothing')
+    ap.add_argument('--page-words', metavar='ID', help='print one application’s words as JSON (A30 to A37, or all)')
+    a = ap.parse_args()
+    if a.page_words:
+        print(json.dumps(page_words(a.page_words), ensure_ascii=False, indent=1))
+        return
+    check_words()
+    ch, waiting = build_chapter()
+    B.check_chapter(ch)
+    for w in waiting:
+        print(f'  waiting: {w}')
+    used = {ch['opener']['specimen']} | {x['specimen'] for x in ch['extras']}
+    for rr in ch['rules']:
+        used |= {rr['correct']['specimen'], rr['failure']['specimen']}
+    ours = set(ctx.specs)
+    total = sum(len(s['html'].encode()) for s in ctx.specs.values())
+    print(f'chapter 23: {len(ch["rules"])} rules, {len(ctx.specs)} specimens built ({total:,} bytes before the kit’s frames),'
+          f' {len(waiting)} waiting')
+    if a.check:
+        missing = sorted(used - ours)
+        if missing:
+            print(f'  not built yet: {", ".join(missing)}')
+        return
+    if waiting or used - ours or ours - used:
+        raise SystemExit('not written: plates wait for the kit')
+    OUT_CH.write_text(json.dumps(ch, indent=2, ensure_ascii=False) + '\n')
+    for p in OUT_SP.glob('s-23-*.html'):
+        if p.stem not in ours:
+            p.unlink()
+    for sid, s in ctx.specs.items():
+        (OUT_SP / f'{sid}.html').write_text(s['html'])
+    MANIFEST.write_text(json.dumps(dict(sorted((k, v['meta']) for k, v in ctx.specs.items())), indent=1,
+                                   ensure_ascii=False) + '\n')
+    print(f'wrote {OUT_CH.relative_to(ROOT)}, {len(ctx.specs)} specimens, {MANIFEST.relative_to(ROOT)}')
+
+
+if __name__ == '__main__':
+    main()

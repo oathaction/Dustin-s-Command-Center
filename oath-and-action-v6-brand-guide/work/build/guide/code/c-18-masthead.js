@@ -15,7 +15,7 @@
       // the title row, measured now it shows, then 9 px: the 2 px focus ring set 2 px out, and 5 px of air
       var title = dialog.querySelector('.oa-masthead-dialog-head');
       if (title) dialog.style.scrollPaddingTop = (Math.ceil(title.getBoundingClientRect().height) + 9) + 'px';
-      var here = dialog.querySelector('[aria-current]') || close;
+      var here = dialog.querySelector('[aria-current]:not([aria-current="false"])') || close;
       here.focus();
     });
     close.addEventListener('click', function () { dialog.close(); });

@@ -1719,6 +1719,7 @@ SORT1, SORT2 = '.oa-table-th:nth-child(1) .oa-table-sort', '.oa-table-th:nth-chi
 TLINE = '.oa-table-status'
 COPY1 = '.oa-copy-row:nth-child(1) .oa-copy-button'
 COPY2 = '.oa-copy-row:nth-child(2) .oa-copy-button'
+NOT_CUR = ':not([aria-current]:not([aria-current="false"]))'    # DR-333: not the current part
 KEYS = {
     1: [path('Tab through every button; the unavailable ones keep focus, and a press does nothing', [
         step('Tab', '.oa-button--primary:not([aria-disabled]):not(.oa-button--icon-end)'),
@@ -1784,11 +1785,12 @@ KEYS = {
             step('Tab', '.oa-link-text a[href^="#"]'),
             step('Enter', '[id$="oa-link-steps"]')])],
     # DR-316 (AL11-1): the code set's page sits inside Explainers, so its current part carries aria-current="true"
-    # ("page" only on the part's own front page); every path finds that link by its value
+    # ("page" only on the part's own front page); every path finds that link by its value. DR-333 (chat 13b): a part
+    # that is not current is one without a current value, so aria-current="false" counts as not current (NOT_CUR)
     6: [path('Wide: Tab through the home link and the parts; the current part says so', [
         step('Tab', '.oa-masthead-home'),
         step('Tab', '.oa-masthead-part[aria-current="true"]', [st('.oa-masthead-menu', visible=False)]),
-        step('Tab', '.oa-masthead-part:not([aria-current])'),
+        step('Tab', '.oa-masthead-part' + NOT_CUR),
         step('Enter', '[id$="oa-masthead-page"]')], widths=[1440]),
         path('Narrow: Menu opens a modal menu at the current part; Tab moves through it; Escape and Close the menu return to Menu', [
             step('Tab', '.oa-masthead-home'),
@@ -1801,9 +1803,9 @@ KEYS = {
             step('Space', '.oa-masthead-row-link[aria-current="true"]', [st('.oa-masthead-dialog', prop='open', **{'is': True})]),
             step('Shift+Tab', '.oa-masthead-close'),
             step('Tab', '.oa-masthead-row-link[aria-current="true"]'),
-            step('Tab', '.oa-masthead-dialog .oa-masthead-row-link:not([aria-current])'),
-            step('Tab', '.oa-masthead-dialog .oa-masthead-row-link:not([aria-current])'),
-            step('Tab', '.oa-masthead-dialog .oa-masthead-row-link:not([aria-current])'),
+            step('Tab', '.oa-masthead-dialog .oa-masthead-row-link' + NOT_CUR),
+            step('Tab', '.oa-masthead-dialog .oa-masthead-row-link' + NOT_CUR),
+            step('Tab', '.oa-masthead-dialog .oa-masthead-row-link' + NOT_CUR),
             step('Tab', '.oa-masthead-dialog .oa-masthead-row'),
             step('Enter', '.oa-masthead-dialog .oa-masthead-row', [st('.oa-masthead-dialog .oa-masthead-row', attr='aria-expanded', **{'is': 'true'}),
                                                                    st('[id$="oa-masthead-topics"]', visible=True)]),

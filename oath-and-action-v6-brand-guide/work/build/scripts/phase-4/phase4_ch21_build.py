@@ -1200,6 +1200,8 @@ VIEW_WORDS = {
     # CR-22: after a row's views, its scale at a 1440 px window, or true size (as chapter 20's); each says where it
     # holds, since a phone shows the same frames smaller (editor, chat 12b)
     'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen',
+    # DR-332 (chat 13b): under 48em, the line that opens a wide frame's page export (the editor's words)
+    'wide_line': 'Open the {w} px page in the {theme} theme at true size',
 }
 
 WCAG = {
@@ -1532,7 +1534,59 @@ def view_words(key, aid=None):
     return ', '.join(x for x in out if x)
 
 
-ROWS_CSS = '.rw2+.rw2{margin-top:32px}'
+# chat 13b (DR-332, board 1's item 4): under 48em a page plate shows its 390 and 360 px frames first, and each wide frame
+# of a whole page or its first screen, 1440 or 1024 px, becomes a line that opens that page's export at true size (the
+# editor's words, VIEW_WORDS['wide_line']), and its phone frames stand one under another; from 48em the plate stays
+# as approved, its lines hidden. A wide frame with no
+# export of its own page (a part of a page, a page in a state no export shows) stays a frame. The link is relative: the
+# exports go up beside the published page as its supporting files, under exports/
+EXPORT_HREF = 'exports/{file}'
+NARROW_CSS = ('.wl{display:none}'     # one class a selector step: the chapter's sx- prefix reaches no chained class
+              '@media (max-width:47.99em){.w:has(>.wln){display:flex;flex-direction:column;row-gap:8px}'
+              '.w:has(>.wln)>.rw2{margin-top:0}.w:has(>.wln)>.wph{margin-bottom:24px}.w>.wln{order:1}'
+              # the phone frames one under another, each as wide as the column allows up to its own width (board 1's sketch)
+              '.w>.wph>[data-oa-app]{display:block}.w>.wph>[data-oa-app]>*+*{margin-top:16px}'
+              '.w>.wln>:not(.wl){display:none}.w>.wln>.wl{display:block;margin:0;font:var(--oa-type-body-small)}'
+              '.wl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}}')
+_MANIFEST = []
+
+
+def export_png(aid, key):
+    """The page export a wide view opens (DR-332): the PNG the kit wrote of this application's own page at the view's
+    width and theme, for a view of the whole page or its first screen; None for a narrow view, a part or a state."""
+    bits = key.split('-')
+    if not bits[0].isdigit() or int(bits[0]) < 1024 or any(b != 'screen' for b in bits[2:]):
+        return None
+    if not _MANIFEST:
+        man = sorted(EXPORTS.glob('*_Phase-4-Exports-Manifest.json'))
+        _MANIFEST.extend(json.loads(man[-1].read_text())['files'] if man else [])
+    for f in _MANIFEST:
+        if (f.get('spec') == aid and f.get('format') == 'png' and f.get('platform') == f'website.page_{bits[0]}'
+                and f.get('theme') == bits[1] and not f.get('note') and (EXPORTS / f['file']).exists()):
+            return f['file']
+    return None
+
+
+def wide_lines(aid, keys):
+    """The row's lines, or '' when any frame in it has no page export to open (it then stays a frame)."""
+    files = [export_png(aid, k) for k in keys]
+    if not keys or not all(files):
+        return ''
+    return ''.join(f'<p class="wl"><a href="{EXPORT_HREF.format(file=f)}">'
+                   f'{_esc(VIEW_WORDS["wide_line"].format(w=k.split("-")[0], theme=k.split("-")[1]))}</a></p>'
+                   for k, f in zip(keys, files))
+
+
+def row_class(aid, r, layout):
+    """'rw2', with wln on a row whose frames become lines under 48em and wph on a phone row of a plate that has one."""
+    if not any(wide_lines(aid, x) for x in layout):
+        return 'rw2'
+    if wide_lines(aid, r):
+        return 'rw2 wln'
+    return 'rw2 wph' if all(k.split('-')[0].isdigit() and int(k.split('-')[0]) <= 390 for k in r) else 'rw2'
+
+
+ROWS_CSS = '.rw2+.rw2{margin-top:32px}' + NARROW_CSS     # DR-332's rules, pruned from a plate with no line
 PAGE_ROWS = [['1440-light'], ['390-light', '390-dark'], ['1440-dark']]
 # CR-22 (chat 12): the guide's plate stage gives a flowing plate 722 px at a 1440 px window (measured in the strict build);
 # the frames of a row share it at one scale (app_plates.py: 16 px apart, a 1 px edge each side). 680 px is the wide true
@@ -1566,8 +1620,9 @@ def scale_words(aid, keys):
 
 
 def rows(aid, layout):
-    return ''.join(f'<div class="rw2"><p class="lab">{" · ".join(view_words(v, aid) for v in r)}{scale_words(aid, r)}</p>'
-                   f'{app(aid, " ".join(r))}</div>' for r in layout)
+    """Under 48em a wide page view's row gives way to its lines (DR-332)."""
+    return ''.join(f'<div class="{row_class(aid, r, layout)}"><p class="lab">{" · ".join(view_words(v, aid) for v in r)}'
+                   f'{scale_words(aid, r)}</p>{app(aid, " ".join(r))}{wide_lines(aid, r)}</div>' for r in layout)
 
 
 def chip(kind, rid, link=False):

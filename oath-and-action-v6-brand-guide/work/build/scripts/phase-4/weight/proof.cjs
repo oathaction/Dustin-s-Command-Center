@@ -49,14 +49,16 @@ const stamp = () => new Date().toISOString().slice(11, 19) + ' UTC';
             if (!box || box.h < 1 || box.w < 1) { run.missing.push(sid); continue; }
             run.boxes[sid] = box;
             const x0 = Math.max(0, box.left), x1 = Math.min(w, box.left + box.w);
-            const n = Math.ceil(box.h / VH);
+            // tiles of STEP px, each scrolled to its whole-pixel top, so no row falls between two tiles
+            const STEP = VH - 2;
+            const n = Math.ceil(box.h / STEP);
             for (let k = 0; k < n; k++) {
-              const want = Math.floor(box.top) + k * VH;
-              await page.evaluate((y) => window.scrollTo(0, y), want);
+              const start = box.top + k * STEP;
+              await page.evaluate((y) => window.scrollTo(0, y), Math.floor(start));
               await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
               const sy = await page.evaluate(() => window.scrollY);
-              const top = box.top + k * VH - sy;
-              const h = Math.min(VH, box.h - k * VH, VH - top);
+              const top = start - sy;
+              const h = Math.min(STEP, box.h - k * STEP, VH - top);
               if (h < 1 || x1 - x0 < 1) continue;
               const buf = await page.screenshot({ clip: { x: x0, y: top, width: x1 - x0, height: h } });
               fs.writeFileSync(path.join(dir, `${sid}--${k}.png`), buf);

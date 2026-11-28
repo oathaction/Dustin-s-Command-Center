@@ -3,7 +3,7 @@
  "type": "video-frame",
  "title": null,
  "css": "video-frame.css",
- "written": "2026-11-24T04:32:00.336Z",
+ "written": "2026-11-25T00:52:32.301Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -206,6 +206,6 @@
   "work/build/data/census-cps-voting-age-gap-moe.meta.json": "a701ab98862c16393dea008c4b69ada789809f48c29a6a8bf649c0e0b4700101",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
-  "work/research/20261121_Platform-Specifications.json": "9f6110c07a395f54d642c8da3bb630901b97ceaf0067f02b207f208d28a899ec"
+  "work/research/20261121_Platform-Specifications.json": "51d4ea0d0db543cfcda052285fa7250dcaae899f06fb6b87f307405318a95ebe"
  }
 }
