@@ -5,11 +5,11 @@
   "part": "applications",
   "opener": {
     "specimen": "s-23-opener",
-    "caption": "A row of our posts in Instagram’s grid and our X profile on a phone: the same avatar, the same Charcoal foot band, and every word clear of the crops."
+    "caption": "Four of our posts in Instagram’s grid and our X profile on a phone: one avatar on both, and every word clear of the crops."
   },
   "instruction": "Size each post and video frame for its platform, with text clear of the app’s buttons.",
   "intro": [
-    "This chapter sets how Oath & Action posts on social platforms. This edition covers X, Threads and Instagram; YouTube, TikTok, LinkedIn and the video frames follow. Each platform shows a post inside its own buttons and crops, so every rule here starts from where a platform cuts or covers a picture, measured where a page would open to us and estimated, and labeled so, where it would not.",
+    "This chapter sets how Oath & Action posts on X, Threads and Instagram, and YouTube, TikTok, LinkedIn and the video frames join it later. Each platform shows a post inside its own buttons and crops, so every rule here starts from where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere the guide gives the studio’s estimate and labels it so.",
     "One card at 1,080 by 1,350 px posts whole on all three platforms, so most posts are drawn once. Every figure and date in this chapter is real and carries its source. Our handle and our web address are stand-ins, labeled Illustrative beside them."
   ],
   "groups": [
@@ -17,7 +17,7 @@
       "before_rule": "23.1",
       "number": 1,
       "title": "What the three share",
-      "line": "One avatar, one card size and two alts for every picture, with its words carried again in the post."
+      "line": "One avatar, one card size and two alts for every picture, with the picture’s words carried again in the post."
     },
     {
       "before_rule": "23.4",
@@ -29,7 +29,7 @@
       "before_rule": "23.6",
       "number": 3,
       "title": "Threads",
-      "line": "A profile without a banner, posts at Instagram’s sizes and a carousel a slide at a time."
+      "line": "A profile with no banner, posts at Instagram’s sizes and a carousel a step at a time."
     },
     {
       "before_rule": "23.8",
@@ -43,7 +43,7 @@
       "id": "23.1",
       "title": "Use one avatar on every platform: B on the Charcoal tile, whole inside each app’s circle.",
       "rule": [
-        "Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads and Instagram. Each app cuts its own circle, and B stays inside it, so the same file reads at 36 px beside a post and at 150 px on a profile."
+        "Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads and Instagram, the same file Substack takes as our logo. Each app cuts its own circle, and B stays inside it, so the one file reads at 32 px beside a post and at 150 px on a profile."
       ],
       "tokens": [
         "oa.component.appIcon.tile",
@@ -51,9 +51,9 @@
       ],
       "why": {
         "text": [
-          "A reader who meets us on three platforms sees one mark. B alone stays readable at the small sizes a feed draws an avatar, where a lockup’s words would not."
+          "A reader who meets us on four platforms sees one mark. B alone stays readable at the small sizes a feed draws an avatar, where a lockup’s words would not."
         ],
-        "basis": "Rules 03.7 and 04.7; DR-116; the studio’s measure of Threads’ avatar sizes, November 25, 2026"
+        "basis": "Rules 03.7 and 04.7; the avatar our founder and editor approved on November 7, 2026; the studio’s measures of Threads’ avatar, November 25 and 28, 2026, and of Substack’s logo, November 28, 2026"
       },
       "correct": {
         "specimen": "s-23-1-correct",
@@ -77,8 +77,12 @@
           "value": "84 px on a desktop profile, 64 px on a phone, 36 px beside a post (measured)"
         },
         {
+          "label": "Substack",
+          "value": "40 px with 8 px corners in a desktop header, 32 px on a phone (measured)"
+        },
+        {
           "label": "X and Instagram",
-          "value": "Estimated, since neither page opened to a capture"
+          "value": "Estimated, since neither profile page opened to a capture"
         },
         {
           "label": "Smallest",
@@ -115,11 +119,11 @@
         "text": [
           "One card posted whole on three platforms is one file to check. A feed draws it about 390 px wide, where 36 px words read at 13 px."
         ],
-        "basis": "Rules 06.3, 08.2 and 14.141; DR-211 and DR-330; the platforms’ pages, read or searched November 25, 2026"
+        "basis": "Rules 04.3, 06.3, 08.2 and 14.141; the platforms’ pages, read or searched November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-23-2-correct",
-        "caption": "The one-figure cards for X and Threads, each at true size beside the 390 px width a phone’s feed draws it."
+        "caption": "The one-figure cards for X and Threads, each at true size and in the 390 px feed a phone draws."
       },
       "failure": {
         "specimen": "s-23-2-failure",
@@ -145,6 +149,10 @@
         {
           "label": "Foot band",
           "value": "Charcoal, with a short source line and the 96 px sign-off"
+        },
+        {
+          "label": "Short source line",
+          "value": "The publisher, the record, the period and the one qualification that matters, in three lines or fewer"
         },
         {
           "label": "B on Newsprint",
@@ -173,7 +181,7 @@
       "id": "23.3",
       "title": "Give every picture two alts, and carry its words again in the post.",
       "rule": [
-        "Write a full alt that gives every word on the picture in reading order and what the drawing shows, in 1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its source’s publisher, title and period in the post’s own words, inside each platform’s limit."
+        "Write a full alt that gives every word on the picture in reading order and then what the drawing shows, in 1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the link last on its own line."
       ],
       "tokens": [
         "oa.type.bodySmall"
@@ -182,7 +190,7 @@
         "text": [
           "A screen reader meets a picture only through its alt, and a reader who cannot see the card still needs the finding and where it came from."
         ],
-        "basis": "Rules 14.141, 16.7 and 19.4; WCAG 2.2 success criterion 1.1.1"
+        "basis": "Rules 14.141, 16.7 and 19.4; WCAG 2.2 success criterion 1.1.1; each platform’s pages, read or searched November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-23-3-correct",
@@ -216,6 +224,10 @@
         {
           "label": "Instagram",
           "value": "2,200 characters, 30 hashtags and 20 tags; a carousel’s words sit on the carousel"
+        },
+        {
+          "label": "A story",
+          "value": "No alt field, so it holds only words its post carries"
         },
         {
           "label": "Hashtags",
@@ -253,7 +265,7 @@
         "text": [
           "X cuts the header differently by screen and sets the avatar over its lower left. A line a reader cannot reach any other way belongs in the bio, where it is text."
         ],
-        "basis": "Rules 02.23 and 04.7; X’s help center, from a search, November 25, 2026"
+        "basis": "Rules 02.23 and 04.7; X’s help center, from a search, November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-23-4-correct",
@@ -283,6 +295,10 @@
         {
           "label": "Foot strip",
           "value": "Charcoal, 60 px, inside the bottom crop band"
+        },
+        {
+          "label": "Bio",
+          "value": "160 characters at most on X, and 150 on every platform we use; ours repeats the tagline"
         }
       ],
       "related": [
@@ -299,9 +315,9 @@
     },
     {
       "id": "23.5",
-      "title": "On X, post one card whole, four steps inside their 2:1 bands, and a link with the website’s card.",
+      "title": "On X, post one card whole, four steps inside their 2:1 bands, and a link with its page’s card.",
       "rule": [
-        "Post a single card at 1,080 by 1,350 px, which X shows whole. For four pictures, keep each square’s words and marks inside its centered 2:1 band, since X does not say how its grid crops four. A link to our site shows the website’s share image, cut to 2:1."
+        "Post a single card at 1,080 by 1,350 px, which X shows whole. For four pictures, keep each square’s words and marks inside its centered 2:1 band, since X does not say how its grid crops four, and number each square among the four. A link to a page on our site shows that page’s share image, cut to 2:1."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -311,11 +327,11 @@
         "text": [
           "X shows one picture whole between 2:1 and 3:4, and crops four to fit its grid. Words kept in the band survive any cut from 2:1 to a square."
         ],
-        "basis": "X’s developer documentation, read November 25, 2026; Rule 20.10"
+        "basis": "X’s developer documentation, read November 25 and 28, 2026; X’s help center, from a search; Rule 20.10"
       },
       "correct": {
         "specimen": "s-23-5-correct",
-        "caption": "The four squares of S. 146’s record as X’s grid may cut them, and a link card."
+        "caption": "The four squares of S. 146’s record as X’s grid may cut them, and a link to our chart page on business applications."
       },
       "failure": {
         "specimen": "s-23-5-failure",
@@ -331,8 +347,12 @@
           "value": "1,080 by 1,080 px each, every word inside y 270 to 810"
         },
         {
+          "label": "Place",
+          "value": "On a square, “2 of 4”, its place among the pictures; each step keeps its own number"
+        },
+        {
           "label": "Link card",
-          "value": "The website’s 1,200 by 630 px share image, cut to 1,200 by 600"
+          "value": "The page’s 1,200 by 630 px share image, cut to 1,200 by 600"
         },
         {
           "label": "Words",
@@ -354,7 +374,7 @@
       "id": "23.6",
       "title": "Set the Threads profile without a banner, and post at Instagram’s sizes.",
       "rule": [
-        "Threads shows a profile without a banner: the name, the handle, the bio and the avatar at the right. Post the same 1,080 by 1,350 px card as Instagram, since Threads takes any picture up to 10:1 and shows a portrait card about 430 px tall on a desktop."
+        "Threads shows a profile without a banner: the name, the handle, the bio and the avatar at the right. Post the same 1,080 by 1,350 px card as Instagram, since Threads takes any picture up to 10:1."
       ],
       "tokens": [
         "oa.component.appIcon.tile"
@@ -363,7 +383,7 @@
         "text": [
           "With no banner, the avatar and the bio carry the profile. One card size for two platforms of the same company keeps one file to check."
         ],
-        "basis": "Meta for Developers, the Threads API pages, read November 25, 2026; the studio’s measure of a public Threads profile, November 25, 2026"
+        "basis": "Meta for Developers, the Threads API pages, read November 25 and 28, 2026; the studio’s measure of a public Threads profile, November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-23-6-correct",
@@ -384,7 +404,7 @@
         },
         {
           "label": "Post",
-          "value": "1,080 by 1,350 px; up to 8 MB"
+          "value": "1,080 by 1,350 px; up to 8 MB; drawn about 430 px tall on a desktop, the studio’s estimate"
         },
         {
           "label": "Words",
@@ -410,7 +430,7 @@
       "id": "23.7",
       "title": "Carry a sequence in a carousel, one whole step a slide.",
       "rule": [
-        "Give each slide one whole step: its name, its date and what happened, with the tracker marking where the step falls. Say on every slide where it sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence from one slide to the next."
+        "Give each slide one whole step: its name, its number, its date and what happened, under the tracker as the record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence from one slide to the next."
       ],
       "tokens": [
         "oa.type.h3",
@@ -420,7 +440,7 @@
         "text": [
           "A reader may stop on any slide, and a screen reader reads each picture by its own alt. A slide that holds a whole thought makes sense alone."
         ],
-        "basis": "Rules 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2"
+        "basis": "Rules 11.2, 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2"
       },
       "correct": {
         "specimen": "s-23-7-correct",
@@ -437,15 +457,19 @@
         },
         {
           "label": "Each slide",
-          "value": "One step, its date, what happened, and its place in the set"
+          "value": "One step, its number, its date, what happened, and its place in the set"
         },
         {
           "label": "Tracker",
-          "value": "The guide’s six-step bill tracker, drawn at 2.769 times its 390 px layout"
+          "value": "The guide’s six-step bill tracker at the record’s end, steps that never happened struck through and none marked now, drawn at 2.769 times its 390 px layout"
+        },
+        {
+          "label": "First slide",
+          "value": "The headline, the tracker and a line saying which steps never happened"
         },
         {
           "label": "Foot band",
-          "value": "Charcoal, 224 px, with the slide’s place and the 96 px sign-off"
+          "value": "Charcoal, 224 px, with the record line, the slide’s place and the 96 px sign-off"
         },
         {
           "label": "Last slide",
@@ -472,7 +496,7 @@
       "id": "23.8",
       "title": "Keep a row of posts readable in the grid’s 3:4 cut.",
       "rule": [
-        "Keep every word and mark of a 1,080 by 1,350 px post inside its centered 3:4 box, so the profile’s grid, reported to cut posts to 3:4, leaves them whole. Every card’s Charcoal foot band lines up across a row."
+        "Keep every word and mark of a 1,080 by 1,350 px post inside its centered 3:4 box, so the profile’s grid, reported to cut posts to 3:4, leaves them whole. A carousel takes one cell, shown by its first slide."
       ],
       "tokens": [
         "oa.color.surface.charcoal"
@@ -485,7 +509,7 @@
       },
       "correct": {
         "specimen": "s-23-8-correct",
-        "caption": "The Instagram profile on a desktop and a phone, a row of our posts in its grid."
+        "caption": "The Instagram profile on a desktop and a phone, with four of our posts in its grid."
       },
       "failure": {
         "specimen": "s-23-8-failure",
@@ -501,8 +525,12 @@
           "value": "The centered 1,012 by 1,350 px of each post"
         },
         {
+          "label": "A carousel",
+          "value": "One cell, its first slide"
+        },
+        {
           "label": "Profile",
-          "value": "Avatar, name, handle and bio as Instagram sets them; positions estimated"
+          "value": "Avatar, name, handle and bio as Instagram sets them; the bio 150 characters at most; positions estimated"
         }
       ],
       "related": [
@@ -518,22 +546,22 @@
     },
     {
       "id": "23.9",
-      "title": "Post a chart as the kit’s social card, in both crops.",
+      "title": "Post a chart as the kit’s social card, the portrait on Instagram.",
       "rule": [
-        "Post a chart as the chart kit’s social card at 1,080 by 1,350 px or 1,080 by 1,080 px, never the chart’s page drawing. The card redraws the chart at card scale, with its evidence word, its title, a short source line and the sign-off."
+        "Post a chart as the chart kit’s social card, which redraws it at card scale. On Instagram post the 1,080 by 1,350 px portrait, whose words all sit inside the grid’s 3:4 cut. The 1,080 by 1,080 px square is the kit’s second crop, for a feed that shows a square whole. Each crop carries the chart’s evidence word, its title, a short source line and the sign-off."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
       ],
       "why": {
         "text": [
-          "A chart drawn for a page holds 13 px words, which a feed draws at about 5 px. The card sets every word at 36 px or more."
+          "A chart drawn for a page holds 13 px words, which a feed draws at about 5 px. The card sets every word at 36 px or more, and a 3:4 cell would cut the square’s words at both sides."
         ],
-        "basis": "Rule 14.141; DR-268"
+        "basis": "Rule 14.141; the social data card our founder and editor approved in two crops on November 13, 2026"
       },
       "correct": {
         "specimen": "s-23-9-correct",
-        "caption": "The kit’s social card for state imprisonment rates in both crops, and as a phone’s feed draws it."
+        "caption": "The kit’s social card for state imprisonment rates in both crops, with the grid’s cut over each, and the portrait as a phone’s feed draws it."
       },
       "failure": {
         "specimen": "s-23-9-failure",
@@ -542,7 +570,11 @@
       "specs": [
         {
           "label": "Crops",
-          "value": "1,080 by 1,350 px and 1,080 by 1,080 px"
+          "value": "Portrait 1,080 by 1,350 px, posted; square 1,080 by 1,080 px, the second crop"
+        },
+        {
+          "label": "Files",
+          "value": "The chart kit’s own, copied as they are"
         },
         {
           "label": "Words",
@@ -550,7 +582,7 @@
         },
         {
           "label": "Alt",
-          "value": "The chart’s alt, from its spec"
+          "value": "A full alt with every word on the card, and a short one"
         }
       ],
       "related": [
@@ -560,14 +592,14 @@
         "14.141"
       ],
       "builders": [
-        "Export the card with the chart kit, never a screenshot of the page."
+        "Export the card with the chart kit, and post the file it writes."
       ]
     },
     {
       "id": "23.10",
       "title": "Keep a story’s words inside Meta’s safe zones, and put nothing in it the post does not carry.",
       "rule": [
-        "Keep every word and mark of a 1,080 by 1,920 px story out of the top 269 px, the bottom 672 px and 65 px at each side, where Instagram sets its own parts. A story takes no alt text, so it carries only words its post already holds."
+        "Keep every word and mark of a 1,080 by 1,920 px story out of the top 269 px, the bottom 672 px and 65 px at each side, where Instagram sets its own parts. A story takes no alt text, so it carries only words its post already holds, with the card’s source line in the picture."
       ],
       "tokens": [
         "oa.type.title",
@@ -578,7 +610,7 @@
         "text": [
           "Instagram covers a story’s top and foot with its own controls, and a reader who cannot see the story reaches its words only in the post it points to."
         ],
-        "basis": "Meta’s ads guide for the story placement, which the studio uses for organic posts; the Instagram Graph API’s media reference, read November 25, 2026; DR-268"
+        "basis": "Meta’s ads guide for the story placement, read November 28, 2026, which the studio uses for organic posts; the Instagram Graph API’s media reference, read November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-23-10-correct",
@@ -600,6 +632,14 @@
         {
           "label": "Safe box",
           "value": "x 65 to 1,015, y 269 to 1,248"
+        },
+        {
+          "label": "Figures",
+          "value": "Each with what it counts, its place and its date, in one ink, size and weight"
+        },
+        {
+          "label": "Source",
+          "value": "The card’s source line, in two lines at 36 px, inside the safe box"
         },
         {
           "label": "Foot band",
@@ -675,13 +715,13 @@
     }
   ],
   "sources": [
-    "Source: X’s developer documentation (docs.x.com), media upload and character counting, read November 25, 2026; X’s help center pages on profiles, pictures and image descriptions, from a search, since the pages refused an automated reader. Behind Rules 23.3 to 23.5.",
-    "Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the Instagram Graph API’s media reference, read November 25, 2026; Meta’s ads guide for the story’s safe zones; the studio’s measure of a public Threads profile, November 25, 2026. Behind Rules 23.6 to 23.10.",
+    "Source: X’s developer documentation (docs.x.com), media upload and character counting, read November 25 and 28, 2026; X’s help center pages on profiles, pictures, names and image descriptions, from a search on both days, since the pages refused an automated reader. Behind Rules 23.1 to 23.5.",
+    "Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the Instagram Graph API’s media reference, read November 25 and 28, 2026; Instagram’s help center pages on photo sizes, bios and names, read November 28, 2026; Meta’s ads guide for the story’s safe zones, read November 28, 2026; the studio’s measure of a public Threads profile, November 25 and 28, 2026. Behind Rules 23.1, 23.3 and 23.6 to 23.10.",
     "Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.2 and 1.4.3, retrieved November 25, 2026. Behind Rules 23.2, 23.3 and 23.7.",
     "Source: Bureau of Justice Statistics, Prisoners in 2023, Table 7, imprisonment rates of sentenced prisoners, year-end 2023, 50 states. Retrieved November 11, 2026. Sentences of more than one year; six states with combined prison and jail systems include jail populations. Instagram’s chart card and the story.",
     "Source: Library of Congress, Congress.gov, S. 146, TAKE IT DOWN Act, actions, January 16 to May 19, 2025, United States Congress. Retrieved November 11, 2026. Passed the Senate by unanimous consent with no recorded vote; became Public Law 119-12. The carousel and X’s four squares.",
     "Source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024), United States. Retrieved November 11, 2026. A count of laws, short or long; the 119th Congress is still in session. X’s card.",
     "Source: U.S. Department of Labor, Wage and Hour Division, Changes in Basic Minimum Wages in Non-Farm Employment Under State Law, January 1 rates in 2010, 2014, 2019 and 2024, 50 states and DC; U.S. Census Bureau, Cartographic Boundary Files, 2024, states. Retrieved November 12 and 13, 2026. Classes by Oath & Action from each state’s highest listed rate; some rates apply only to larger employers, and where a state is below $7.25 or has none, covered employers pay the federal rate. Threads’ card.",
-    "Source: U.S. Census Bureau, Business Formation Statistics, September 2026 monthly release (October 14, 2026), business applications, 2019 and 2025, 50 states and DC. Retrieved November 11, 2026. Applications for a tax ID that signal a new business; many never hire; annual totals summed by Oath & Action. The text post."
+    "Source: U.S. Census Bureau, Business Formation Statistics, September 2026 monthly release (October 14, 2026), business applications, 2019 and 2025, 50 states and DC. Retrieved November 11, 2026. Applications for a tax ID that signal a new business; many never hire; annual totals summed by Oath & Action. The text post and its link card."
   ]
 }

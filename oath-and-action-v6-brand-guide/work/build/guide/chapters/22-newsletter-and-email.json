@@ -5,12 +5,12 @@
   "part": "applications",
   "opener": {
     "specimen": "s-22-opener",
-    "caption": "A post on Substack and the email we send ourselves open the same way: a Charcoal band with our name drawn from its master, then the story on Newsprint."
+    "caption": "A Substack post and our working email open the same way, under a Charcoal band with our name drawn from its master, and the story follows on Newsprint."
   },
   "instruction": "Build an email that reads well with images off and web fonts unavailable.",
   "intro": [
-    "This chapter sets how Oath & Action looks on Substack and in an email we send ourselves. Substack draws its own pages and emails, so the first two groups cover what Substack lets a publisher set: the colors, the pictures that carry our name, the welcome a new reader meets, and a post from its title to its last step. The third group is one working email that any sending service can send, built for mail apps that block images, drop web fonts and repaint colors for a dark mode.",
-    "The charts and the step in this chapter are real. The post carries a Census Bureau count of civic and social organizations, and the email carries one of newspaper jobs and a federal rule open for comment until January 19, 2027. The postal address, the email’s merge fields and our Substack address are stand-ins, each labeled Illustrative beside it."
+    "This chapter sets how Oath & Action appears on Substack, the platform that publishes our newsletter, and in a working email that any other sending service can send. Substack draws its own pages and emails, so the first two groups cover the parts it lets a publisher set: the colors and fonts, the pictures that carry our name, the welcome a new reader meets, and a post from its title to its last step. The third group is the working email, built for mail apps that block images, drop web fonts or repaint colors for a dark mode, with a plain-text part beside it.",
+    "The charts and the steps here are real. The post carries a Census Bureau count of civic and social organizations with paid staff and ends on AmeriCorps’ request for comments, open until December 29, 2026. The email carries a count of newspaper publishers’ paid employees and ends on the FDA’s proposed rule on NAC, open for comment until January 19, 2027. Our Substack address, the postal address and the email’s merge fields, the slots a sending service fills in for each reader, are stand-ins, each labeled Illustrative beside it."
   ],
   "groups": [
     {
@@ -23,7 +23,7 @@
       "before_rule": "22.4",
       "number": 2,
       "title": "A post",
-      "line": "How a post opens, divides, carries a chart and ends, in the fields Substack’s editor gives, and the picture a share of it shows."
+      "line": "How a post opens, divides, carries a chart and ends in the fields Substack’s editor gives, and the picture a share of it shows."
     },
     {
       "before_rule": "22.8",
@@ -37,8 +37,8 @@
       "id": "22.1",
       "title": "Set Substack’s colors, fonts and links from our tokens, with Charcoal for every button.",
       "rule": [
-        "On Substack’s Classic theme, set the background, the welcome page and the footer in Newsprint, and the header, the secondary footer, the accent and the subscribe color in Charcoal. Underline links in posts. Set post titles and section titles in Inter Tight and the body in Inter where Substack’s list holds them.",
-        "Substack paints every button in the accent color, so a Charcoal accent keeps the one working red of a view free. A post’s header is its first dark panel, and the wordmark sits on it."
+        "On Substack’s Classic theme, set the background, the welcome page and the footer in Newsprint, and the header, the secondary footer, the accent and the subscribe color in Charcoal. Underline links in posts. Set the body in Inter. Set post titles and section titles in Inter Tight 800 if Substack still offers it when you set up the publication, and otherwise in Sans, Substack’s system face, at 700.",
+        "Substack paints every button in the accent color, so a Charcoal accent puts no red on a button. A post’s header is its first dark panel, and the wordmark sits on it."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -47,13 +47,13 @@
       ],
       "why": {
         "text": [
-          "Substack lets a publisher set seven colors and three fonts, and draws everything else itself. Set from our tokens, its pages keep our Newsprint, our dark panel and our red discipline, and a reader who knows our site knows the page."
+          "Substack lets a publisher set seven colors and four fonts, and draws everything else itself. Set from our tokens, its pages keep our Newsprint, our dark panel and our one working red, and a reader who knows our site knows the page."
         ],
-        "basis": "Rules 05.1, 05.3 and 18.5; Substack’s help center, retrieved November 25, 2026"
+        "basis": "Rules 05.1, 05.3 and 18.5; Substack’s help center, retrieved November 25, 2026 and read again November 28, 2026; Substack’s web code, read November 28, 2026, for its font lists"
       },
       "correct": {
         "specimen": "s-22-1-correct",
-        "caption": "Substack’s header on a 1440 px desktop and a 390 px phone: the Charcoal band with our wordmark, and Substack’s own parts in outline."
+        "caption": "Substack’s header on a 1440 px desktop and a 390 px phone: the Charcoal bar with our wordmark, and Substack’s own parts in outline."
       },
       "failure": {
         "specimen": "s-22-1-failure",
@@ -78,15 +78,19 @@
         },
         {
           "label": "Post images",
-          "value": "Square corners; cropping Center, never Smart"
+          "value": "Square corners; cropping set to Center, so Substack never guesses at a crop"
         },
         {
           "label": "Drop caps",
           "value": "Off"
         },
         {
-          "label": "Fonts",
-          "value": "Inter Tight for post and section titles, Inter for the body, where Substack’s list holds them"
+          "label": "Body font",
+          "value": "Inter, at 400, the one weight Substack offers"
+        },
+        {
+          "label": "Title fonts",
+          "value": "Post titles and section titles in Inter Tight 800 if Substack’s list still offers it; its code marks the face as retired, so otherwise Sans, the system face, at 700"
         },
         {
           "label": "Footer",
@@ -109,14 +113,14 @@
         "20.1"
       ],
       "builders": [
-        "Set the colors before the first post. Then send a test email, since Substack’s emails keep their own fonts and ground."
+        "Set the colors and fonts before the first post. Then send yourself a test email, since Substack’s emails keep their own fonts and ground."
       ]
     },
     {
       "id": "22.2",
       "title": "Draw our name from the masters in every picture Substack sets, and give each picture its own ground.",
       "rule": [
-        "Upload ampersand B on the Charcoal tile as the logo, the wordmark on Charcoal for the header, and L3 on a Charcoal band as the email banner. Each picture carries its own opaque ground, so no page or mail app can set a dark ground behind letters drawn to read on light.",
+        "Upload ampersand B on the Charcoal tile as the logo, the wordmark on Charcoal for the header, and L3 on a Charcoal band as the email banner. Set Substack’s wordmark size to 24 px. Each picture carries its own opaque ground, so no page or mail app can set a dark ground behind letters drawn to read on light.",
         "Substack types our name in a font wherever a publisher leaves it a text field. Where Substack takes a picture in the field’s place, the picture is drawn from our masters."
       ],
       "tokens": [
@@ -126,26 +130,30 @@
       ],
       "why": {
         "text": [
-          "Our name is drawn artwork, and a typed name takes a font’s ampersand. A transparent picture drawn for one ground vanishes on another: Charcoal letters measure 1.12 to 1 against black."
+          "Our name is drawn artwork, and a typed name takes a font’s ampersand. A transparent picture drawn for one ground vanishes on another, since Charcoal letters measure 1.12 to 1 against black. Substack also trims a wordmark file’s white and transparent edges, so only an opaque ground keeps its clear space."
         ],
-        "basis": "Rules 03.1, 03.3, 03.4, 03.6 and 04.7; DR-116 and DR-210; Substack’s help center, retrieved November 25, 2026"
+        "basis": "Rules 03.1, 03.3, 03.4, 03.6 and 04.7; the avatar our founder and editor approved on November 7, 2026, and the print L3 he approved on November 10, 2026; Substack’s help center, read again November 28, 2026; the studio’s measure of live Classic publications, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-2-correct",
-        "caption": "The logo at true size and at the sizes Substack may draw it, the wordmark, and the email banner at the head of an email on a desktop and a phone."
+        "caption": "The logo at true size and at the sizes Substack draws it, the wordmark’s file, and the email banner at the head of an email on a desktop and a phone."
       },
       "failure": {
         "specimen": "s-22-2-failure",
-        "caption": "<strong>Fails Rule 22.2.</strong> The wordmark on a transparent ground in Charcoal letters, set on a dark header: only the red ampersand still shows."
+        "caption": "<strong>Fails Rule 22.2.</strong> The wordmark drawn in Charcoal letters on a transparent ground, set on a dark header: only the red ampersand still shows."
       },
       "specs": [
         {
           "label": "Logo",
-          "value": "1,080 by 1,080 px: B on the Charcoal tile, 58 percent of its height; Substack asks for 256 px or larger"
+          "value": "1,080 by 1,080 px: B on the Charcoal tile, 58 percent of its height. Substack asks for 256 px or larger and draws it 40 px with 8 px corners in a desktop header and 32 px on a phone"
         },
         {
           "label": "Wordmark",
-          "value": "2,688 by 512 px on Charcoal; capitals half a cap height from each edge, so a 40 px header slot draws them at 19.5 px"
+          "value": "3,180 by 288 px on Charcoal: the 24 px master filling the file’s height, with Charcoal at each side as wide as the capitals are tall"
+        },
+        {
+          "label": "Wordmark size",
+          "value": "24 px, and at most 29, since a taller one leaves a desktop bar less than 1.0x of clear space. Substack draws it 24 px tall on a desktop, capitals 22 px, and caps it at 20 px on a phone, capitals 18.3 px, inside the 24 px master’s range"
         },
         {
           "label": "Email banner",
@@ -173,15 +181,15 @@
         "04.7"
       ],
       "builders": [
-        "Export each picture at the size in the specifications and check it on a light and a dark ground before you upload it."
+        "Export each picture at the size in the specifications and check it on a light and a dark ground before you upload it. After the upload, look at the header on a phone."
       ]
     },
     {
       "id": "22.3",
-      "title": "Welcome a new reader with S1 and the reader promise, in the free and the imported emails.",
+      "title": "Welcome a new reader with our wordmark and the reader promise, in the free and the imported emails.",
       "rule": [
-        "Set S1, the stacked lockup, on a Charcoal square as the welcome page’s image, hide the name Substack would type, and show the reader promise as the description, word for word. Write the free welcome email for readers who subscribe and the imported one for readers we bring from a list. We take free subscriptions only, so the paid and the founding emails are not used.",
-        "The imported email first says where the reader signed up and how to leave the list. Both end on the tagline."
+        "Set L1, the wordmark, on a Charcoal image 1,360 by 630 px as the welcome page’s image, hide the name Substack would type, and show the reader promise as the description, word for word. Write the free welcome email for readers who subscribe and the imported one for readers we bring from a list. We take free subscriptions only, so the paid and the founding emails are not used.",
+        "The imported email first says where the reader signed up and how to leave the list. Both name our four pillars in order, give one step with its date and place, and end on the tagline."
       ],
       "tokens": [
         "oa.color.surface.charcoal",
@@ -192,24 +200,28 @@
         "text": [
           "The welcome is the first promise a reader hears from us, so it quotes the promise exactly. A reader we imported never subscribed on Substack, and needs to know why we are writing and how to stop us."
         ],
-        "basis": "Rules 02.23 and 03.2; DR-342; Substack’s help center, retrieved November 25, 2026"
+        "basis": "Rules 02.23, 02.24 and 03.2; Substack’s help center, read again November 28, 2026; the studio’s measure of Substack’s welcome page, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-3-correct",
-        "caption": "The welcome page on a desktop and a phone, and the first screen of the free and the imported welcome emails."
+        "caption": "The welcome page on a desktop and a phone, and the free and the imported welcome emails."
       },
       "failure": {
         "specimen": "s-22-3-failure",
-        "caption": "<strong>Fails Rule 22.3.</strong> Substack’s typed name sits under the image, its ampersand set in a font beside the one S1 draws."
+        "caption": "<strong>Fails Rule 22.3.</strong> Substack’s typed name sits under the image, its ampersand set in a font beside the one the image draws."
       },
       "specs": [
         {
           "label": "Welcome image",
-          "value": "1,200 by 1,200 px: S1 720 px wide on Charcoal, capitals 141.6 px"
+          "value": "1,360 by 630 px on Charcoal, twice the 680 by 315 px box Substack draws at a 1440 by 900 window: L1 from the 24 px master, 707 px wide, capitals 70 px"
+        },
+        {
+          "label": "As drawn",
+          "value": "38 px tall at 1440 and 20 px tall in a phone’s 358 px column, inside the 24 px master’s range"
         },
         {
           "label": "Name",
-          "value": "Hidden; S1 draws it from the masters"
+          "value": "Hidden; the image draws it from the masters"
         },
         {
           "label": "Description",
@@ -228,6 +240,10 @@
           "value": "To every reader we import, first saying where they signed up and how to leave"
         },
         {
+          "label": "Step",
+          "value": "One, with its date and place; change it when its date passes"
+        },
+        {
           "label": "Paid and founding emails",
           "value": "Not used"
         }
@@ -241,7 +257,7 @@
         "03.2"
       ],
       "builders": [
-        "Edit both welcome email templates before the first import: Substack adds its new-reader survey to a template no one has edited."
+        "Edit both welcome email templates before the first import, since Substack adds its new-reader survey to a template no one has edited. Check the step’s date each month."
       ]
     },
     {
@@ -256,9 +272,9 @@
       ],
       "why": {
         "text": [
-          "Substack sets the title, subtitle and byline itself and offers no field above the title. Live text reaches a screen reader, a search and a phone’s text size; words drawn into a picture reach none of them."
+          "Substack sets the title, subtitle and byline itself and offers no field above the title. Live text reaches a screen reader, a search and a phone’s text size, and words drawn into a picture reach none of them."
         ],
-        "basis": "Rules 01.21 and 03.1; WCAG 2.2 success criterion 1.4.5"
+        "basis": "Rules 01.21, 03.1 and 04.3; WCAG 2.2 success criterion 1.4.5; the studio’s measure of live Classic publications, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-4-correct",
@@ -266,16 +282,16 @@
       },
       "failure": {
         "specimen": "s-22-4-failure",
-        "caption": "<strong>Fails Rule 22.4.</strong> A title card carries the headline and kicker as a picture: on a phone its kicker draws at 7 px, and a screen reader hears only its alt."
+        "caption": "<strong>Fails Rule 22.4.</strong> A title card carries the headline and kicker as a picture, so on a phone its kicker draws at about 7 px and a screen reader hears only its alt."
       },
       "specs": [
         {
           "label": "Title",
-          "value": "The headline, typed; “and” in place of B"
+          "value": "The headline, typed, which Substack sets at 32 px on 36 px lines; “and” in place of B"
         },
         {
           "label": "Subtitle",
-          "value": "The dek, one sentence"
+          "value": "The dek, one sentence, at 18 px on 24 px lines"
         },
         {
           "label": "Kicker",
@@ -308,7 +324,8 @@
       "id": "22.5",
       "title": "Divide a post with Substack’s headings and divider, and end it on one step and the tagline.",
       "rule": [
-        "Start each section with Substack’s Heading 2 and set a chart’s title in Heading 3. Divide sections with Substack’s own divider, which also marks the turn to the step, since a hinge divider would need a picture. End on one step with its date and place and one button, then the tagline as the last line."
+        "Start each section with Substack’s Heading 2 and set a chart’s title in Heading 3. Divide sections with Substack’s own divider, which also marks the turn to the step, since a hinge divider would need a picture. End on one step with its date and place and one button, then the tagline as the last line.",
+        "The button takes the Charcoal accent, so a post spends no working red."
       ],
       "tokens": [
         "oa.color.action.primary.fill.onNewsprint"
@@ -317,11 +334,11 @@
         "text": [
           "Headings let a reader and a screen reader jump through a post. One step with its date is a step a reader can take before the date passes."
         ],
-        "basis": "Rules 02.24 and 04.4; WCAG 2.2 success criteria 1.3.1 and 2.4.6"
+        "basis": "Rules 02.24, 04.4 and 05.3; WCAG 2.2 success criteria 1.3.1 and 2.4.6; the studio’s measure of live Classic publications, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-5-correct",
-        "caption": "A post’s end on a phone: the divider, the step with its date, one button and the tagline."
+        "caption": "A post’s end on a phone: the section head, the divider, the step with its date, one button and the tagline."
       },
       "failure": {
         "specimen": "s-22-5-failure",
@@ -330,7 +347,7 @@
       "specs": [
         {
           "label": "Section head",
-          "value": "Heading 2, typed"
+          "value": "Heading 2, typed; Substack sets it at 30.9 px on a desktop and 27.6 px on a phone"
         },
         {
           "label": "Chart title",
@@ -368,14 +385,15 @@
         "12.1"
       ],
       "builders": [
-        "Count the buttons at the end of a post. One is right."
+        "Count the buttons at the end of a post, and check that the step’s date has not passed before the post goes out."
       ]
     },
     {
       "id": "22.6",
       "title": "Put a chart in a post as a still no taller than wide, drawn at a phone’s width, with its source in the image and the caption.",
       "rule": [
-        "Draw the chart at 343 px, its phone form, and export it 1,456 px wide, so a desktop’s 728 px column and a phone’s 358 px column both draw its words at 13 px or more. Keep it no taller than wide. Type the evidence label, the title and the measure line above it, and repeat the source line in the caption with a link to the chart’s table on our site."
+        "Draw the chart at 327 px, its phone form, and export it 1,456 px wide, so its smallest words read 13 px or more in every column Substack draws: 28.9 px in a desktop’s 728 px column, 14.2 px in a 390 px phone’s and 13.04 px in a 360 px phone’s. Keep the picture no taller than wide, with the chart kit’s source line and credit inside it.",
+        "Type the evidence line, the title as Heading 3, the measure line and the reading guide above the picture. Put the source line in the caption, word for word, with a link to the chart’s table on our site, and the chart’s note on what the count leaves out in the paragraph after it."
       ],
       "tokens": [
         "oa.type.caption",
@@ -385,11 +403,11 @@
         "text": [
           "Substack shows one picture at every width, so words drawn for the desktop column land at half their size on a phone. It crops a full-width picture taller than square, which would cut the source line away."
         ],
-        "basis": "Rules 13.1, 13.6 and 14.13; the studio’s measure of Substack’s column, November 25, 2026"
+        "basis": "Rules 13.1, 13.6 and 14.13; the studio’s measure of Substack’s column, November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-22-6-correct",
-        "caption": "The chart block on a desktop and a phone: the evidence line, the title, the measure line, the still and its caption."
+        "caption": "The chart block on a desktop and a phone: the evidence line, the title, the measure line, the reading guide, the still, its caption and the note on what the count leaves out."
       },
       "failure": {
         "specimen": "s-22-6-failure",
@@ -398,27 +416,35 @@
       "specs": [
         {
           "label": "Drawing",
-          "value": "The chart kit’s own, at 343 px, with its source line under it"
+          "value": "The chart kit’s own, at 327 px, with its source line and credit under it"
         },
         {
           "label": "Export",
-          "value": "1,456 px wide, no taller than wide"
+          "value": "1,456 px wide and no taller than wide; this chart’s still is 1,456 by 1,309 px"
         },
         {
           "label": "Smallest word",
-          "value": "13.6 px at 358 px; 27.6 px at 728 px"
+          "value": "57.9 px in the file; 28.9 px at 728 px, 14.2 px at 358 and 13.04 px at 328"
         },
         {
           "label": "Above it, typed",
-          "value": "The evidence label and grade, the title as Heading 3, the measure line"
+          "value": "The evidence label and grade, the title as Heading 3, the measure line, the reading guide"
         },
         {
           "label": "Caption",
           "value": "The source line, word for word, and a link to the table"
         },
         {
+          "label": "After it",
+          "value": "The chart’s note on what the count leaves out, word for word"
+        },
+        {
           "label": "Alt text",
-          "value": "The finding, with the values it names"
+          "value": "The chart’s own alt, with the values it names"
+        },
+        {
+          "label": "Never",
+          "value": "Large or full width, cropped in Substack’s editor, or set as the post’s share image"
         },
         {
           "label": "WCAG 2.2",
@@ -443,7 +469,8 @@
       "id": "22.7",
       "title": "Keep the share image’s words inside the centered square that every crop keeps.",
       "rule": [
-        "Set the kicker and the headline inside the centered 630 by 630 px square of the 1,200 by 630 px share image, with the wordmark and the 96 px sign-off on a Charcoal foot band. Leave the focal point at the center. Substack cuts the picture to a square, a 16:9 and a 3:2 for its own lists, and each keeps that square whole."
+        "Set the kicker and the post’s title inside the centered 630 by 630 px square of the 1,200 by 630 px share image, with the wordmark and the 96 px sign-off on a Charcoal foot band. Leave the focal point at the center. Substack cuts the picture to a square, a 16:9 and a 3:2 for its own lists, and each keeps that square whole.",
+        "Set this card as every post’s share image. A chart never takes its place, since no crop would keep the chart with its source line."
       ],
       "tokens": [
         "oa.type.section",
@@ -455,7 +482,7 @@
         "text": [
           "Substack shows a post’s picture cut to the shape each list needs, and a crop that slices a headline leaves a reader with half a sentence."
         ],
-        "basis": "Rules 01.21, 04.3 and 08.2; DR-330; Substack’s help center, retrieved November 25, 2026"
+        "basis": "Rules 01.21, 04.3, 05.3 and 08.2; Substack’s help center, read again November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-7-correct",
@@ -480,11 +507,15 @@
         },
         {
           "label": "Headline",
-          "value": "The section style at 80 px, three lines at most; B with its keyline on Newsprint"
+          "value": "The post’s title in the section style at 80 px, three lines at most; a hinge headline breaks at B, each phrase whole, B with its keyline on Newsprint"
         },
         {
           "label": "Foot band",
-          "value": "Charcoal, 186 px, with the wordmark and the 96 px sign-off"
+          "value": "Charcoal, 186 px, with the wordmark at the left and the 96 px sign-off 24 px inside the square’s right side"
+        },
+        {
+          "label": "Figures",
+          "value": "None, since the card has no room for a source line"
         },
         {
           "label": "Crops",
@@ -509,7 +540,7 @@
       "id": "22.8",
       "title": "Build the email from layout tables in the system fonts, 600 px wide and fluid to 375.",
       "rule": [
-        "Lay the email out in tables marked as presentation, with every style inline, in Helvetica, Arial or a sans-serif the reader’s system holds. Let the body run to 600 px and narrow with the screen, so a phone draws it at true size, and keep its HTML under 40,000 bytes."
+        "Lay the email out in tables marked as presentation, with every style inline, in Helvetica, Arial or a sans-serif the reader’s system holds. Let the body run to 600 px and narrow with the screen, so a phone draws it at true size, and keep its HTML under 40,000 bytes. Give it a title that repeats the subject line word for word."
       ],
       "tokens": [
         "oa.font.family.emailSans",
@@ -517,9 +548,9 @@
       ],
       "why": {
         "text": [
-          "Mail apps strip styles and fonts they do not trust and shrink a fixed 600 px layout to fit a phone, where 13 px words land at about 8 px. Gmail cuts a message whose HTML passes about 102 KB."
+          "Mail apps strip styles and fonts they do not trust and shrink a fixed 600 px layout to fit a phone, where 13 px words land at about 8 px. Gmail cuts a message whose HTML passes about 102 KB, by Substack’s account."
         ],
-        "basis": "Rule 06.9; WCAG 2.2 success criteria 1.3.1, 1.3.2, 1.4.4 and 1.4.10 through WCAG2ICT"
+        "basis": "Rule 06.9; WCAG 2.2 success criteria 1.3.1, 1.3.2, 1.4.4, 1.4.10 and 3.1.1 through WCAG2ICT, the W3C’s guidance for documents outside the web"
       },
       "correct": {
         "specimen": "s-22-8-correct",
@@ -549,6 +580,10 @@
         {
           "label": "Bytes",
           "value": "Under 40,000; Gmail cuts at about 102,000"
+        },
+        {
+          "label": "Title",
+          "value": "The subject line, word for word"
         },
         {
           "label": "Language",
@@ -613,7 +648,11 @@
         },
         {
           "label": "Dark treatment",
-          "value": "Newsprint grounds to Charcoal, words to Newsprint, a Stone line inside each panel"
+          "value": "Newsprint grounds to Charcoal and words to Newsprint; the masthead, the fact panel and the footer keep Charcoal with a 1 px Stone line, the footer’s on its top edge"
+        },
+        {
+          "label": "Twins",
+          "value": "The lockmark, the divider’s B and the chart each have a Charcoal twin with the same alt"
         },
         {
           "label": "Ask",
@@ -642,7 +681,7 @@
       "id": "22.10",
       "title": "End on the step and the tagline, then the footer the law asks for, with every slot labeled.",
       "rule": [
-        "End the last story on one step with its date and place and one red ask. Sign off with the lockmark and the tagline, then give the reader why they get the email, the sender’s postal address, a link to unsubscribe and a link to choose which emails they get. Mark every merge field and the address as a slot with the Illustrative label until a sender fills it."
+        "End the last story on one step with its date and place and one red ask. Sign off with the lockmark and the tagline. Then tell the reader why they get the email, and give the sender’s postal address, a link to unsubscribe and a link to choose which emails they get. Mark every merge field and the address as a slot with the Illustrative label until a sender fills it."
       ],
       "tokens": [
         "oa.color.action.ask.fill.onNewsprint",
@@ -667,7 +706,11 @@
       "specs": [
         {
           "label": "Ask",
-          "value": "Pillar Red, White words at 19 px bold, 48 px tall, a 1 px Charcoal keyline on Newsprint"
+          "value": "Pillar Red, White words at 19 px bold, 12 by 16 px of padding, 48 px tall, a 1 px Charcoal keyline on Newsprint"
+        },
+        {
+          "label": "Footer",
+          "value": "Newsprint, under a 1 px Stone hairline, 32 px above and below"
         },
         {
           "label": "Sign-off",
@@ -676,6 +719,10 @@
         {
           "label": "Postal address",
           "value": "“the sender’s current street address, a Post Office box the sender has accurately registered with the United States Postal Service, or a private mailbox the sender has accurately registered with a commercial mail receiving agency” (16 CFR 316.2(p))"
+        },
+        {
+          "label": "Whether it is commercial",
+          "value": "The guide does not rule on it; every email we send carries the address"
         },
         {
           "label": "Links",
@@ -718,7 +765,7 @@
         "text": [
           "Some readers set their mail app to plain text, and some apps show it when the HTML fails. A screen reader reads a line of symbols one symbol at a time."
         ],
-        "basis": "The studio’s standard (the accessibility lead’s AL-31)"
+        "basis": "The studio’s standard, set by our accessibility lead"
       },
       "correct": {
         "specimen": "s-22-11-correct",
@@ -753,7 +800,7 @@
         "19.4"
       ],
       "builders": [
-        "Build the plain-text part from the same words as the HTML, never by copying from a render."
+        "Build the plain-text part from the same word fields as the HTML, and read it once without the HTML."
       ]
     }
   ],
@@ -762,7 +809,7 @@
       "after_rule": "22.2",
       "specimen": "s-22-cover",
       "label": "The cover’s place",
-      "caption": "The Classic theme’s cover takes a photograph 1,600 px wide or wider. Until one is commissioned the publication runs without it, and this placeholder keeps its place in the guide."
+      "caption": "The Classic theme’s Cover layout draws a photograph as a band the window’s width and 320 px tall, and none on a phone. Until a photograph is commissioned, the publication runs without one, and this placeholder keeps its place in the guide."
     },
     {
       "after_rule": "22.11",
@@ -782,11 +829,11 @@
     },
     {
       "chapter": "03",
-      "reason": "L3 in the email’s masthead and S1 on the welcome page (Rules 03.2 and 03.6)."
+      "reason": "L3 in the email’s masthead and banner, and L1 on the welcome page (Rules 03.2 and 03.6)."
     },
     {
       "chapter": "04",
-      "reason": "Ampersand B on the Charcoal tile and the hinge divider (Rules 04.4 and 04.7)."
+      "reason": "Ampersand B on the Charcoal tile, the hinge headline and the hinge divider (Rules 04.3, 04.4 and 04.7)."
     },
     {
       "chapter": "05",
@@ -818,7 +865,7 @@
     },
     {
       "chapter": "20",
-      "reason": "The share preview and the Act page whose step the email carries."
+      "reason": "The share preview, and the Act page whose step the email carries."
     },
     {
       "chapter": "23",
@@ -826,12 +873,14 @@
     }
   ],
   "sources": [
-    "Source: Substack, help center articles 4408381685268, 360055169471, 360056142311, 360037832971, 360037833231, 360037832371, 24034796625428 and 55331495866772, retrieved November 25, 2026. Behind every Substack size, setting and welcome email in this chapter.",
-    "Source: the studio’s measure of a published Substack post (on.substack.com), November 25, 2026: the text column 728 px wide in a 1440 px window and 358 px in a 390 px window. Behind Rule 22.6.",
-    "Source: CAN-SPAM Act of 2003, 15 U.S.C. 7704(a)(5)(A)(iii), and the Federal Trade Commission’s rule, 16 CFR 316.2(p), read at govinfo.gov, the eCFR and Cornell’s Legal Information Institute, November 25, 2026. Behind Rule 22.10. The guide gives the law’s text, not legal advice.",
+    "Source: Substack, help center articles 4408381685268, 360055169471, 360056142311, 360037832971, 360037833231, 360037832371, 24034796625428 and 55331495866772, retrieved November 25, 2026 and read again November 28, 2026, unchanged. Behind every Substack size, setting and welcome email in this chapter.",
+    "Source: the studio’s measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window and 358 px in a 390 px window, November 25 and 28, 2026; the header, logo, title, cover and welcome image on live Classic publications, November 28, 2026, from Substack’s own markup and stylesheet, since its image server refused the browser. Behind Rules 22.1 to 22.6.",
+    "Source: Substack’s own web code, the script its pages load, read November 28, 2026, for the fonts its Classic theme offers; no help page lists them. Behind Rule 22.1.",
+    "Source: CAN-SPAM Act of 2003, 15 U.S.C. 7704(a)(5)(A)(iii), and the Federal Trade Commission’s rule, 16 CFR 316.2(p), read at govinfo.gov, the eCFR and Cornell’s Legal Information Institute, November 25, 2026. Behind Rule 22.10. The guide quotes the law’s text and gives no legal advice.",
     "Source: W3C, WCAG2ICT, “Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies”, December 11, 2025, and the Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.1, 1.3.2, 1.4.5 and 2.4.4, retrieved November 25, 2026. Behind Rules 22.8 to 22.11.",
     "Source: U.S. Census Bureau, County Business Patterns, civic and social organizations (NAICS 813410), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March. The post’s chart.",
     "Source: U.S. Census Bureau, County Business Patterns, newspaper publishers (NAICS 511110), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March. The email’s chart.",
+    "Source: Federal Register, document 2026-22216, AmeriCorps, “Agency Information Collection Activities; Comment Request; AmeriCorps Application Questions”, 91 FR 68497, October 30, 2026, docket CNCS-2026-0364, read in the Government Publishing Office’s edition, November 28, 2026. The post’s step; comments close December 29, 2026.",
     "Source: Federal Register, document 2026-23351, docket FDA-2025-N-2699, November 17, 2026, retrieved November 21, 2026. The email’s last story."
   ]
 }

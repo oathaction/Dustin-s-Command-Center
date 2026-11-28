@@ -165,29 +165,34 @@ def short_source(c, period):
 
 
 # ================================================================================================ WORDS
-# Everything a reader sees. The editor's fields. Turn 1 (design director): drafts under chapter 02's rules.
+# Everything a reader sees. The editor's fields: turn 1 by the design director, rewritten by editor 2, November 28, 2026,
+# under chapter 02's rules. Every figure, date and source line stays as read above; the words around them are the
+# editor's. Keys the renderers will read once Engineer S wires them (contract ES-C3, Engineer S's "Composed" list):
+# FRAME['overlay'], and in PAGES each application's 'view_alts' (one full alt a view key), 'view_alts_short' where a view
+# is an export a platform posts (AL-45's short alt), and 'tags' (the size and measure lines a frame prints); A35's
+# 'square_place' for X's four squares. A tag that holds {h} takes the number the renderer draws.
 W = {
     'title': 'Social and video',
     'instruction': 'Size each post and video frame for its platform, with text clear of the app’s buttons.',
     'intro': [
-        'This chapter sets how Oath & Action posts on social platforms. This edition covers X, Threads and Instagram; '
-        'YouTube, TikTok, LinkedIn and the video frames follow. Each platform shows a post inside its own buttons and '
-        'crops, so every rule here starts from where a platform cuts or covers a picture, measured where a page would '
-        'open to us and estimated, and labeled so, where it would not.',
+        'This chapter sets how Oath & Action posts on X, Threads and Instagram, and YouTube, TikTok, LinkedIn and the video '
+        'frames join it later. Each platform shows a post inside its own buttons and crops, so every rule here starts from '
+        'where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere the '
+        'guide gives the studio’s estimate and labels it so.',
         'One card at 1,080 by 1,350 px posts whole on all three platforms, so most posts are drawn once. Every figure and '
         'date in this chapter is real and carries its source. Our handle and our web address are stand-ins, labeled '
         'Illustrative beside them.'],
     'groups': [
-        ('23.1', 'What the three share', 'One avatar, one card size and two alts for every picture, with its words '
-                                          'carried again in the post.'),
+        ('23.1', 'What the three share', 'One avatar, one card size and two alts for every picture, with the picture’s '
+                                          'words carried again in the post.'),
         ('23.4', 'X', 'A header clear of the crops and the avatar, and posts X shows whole.'),
-        ('23.6', 'Threads', 'A profile without a banner, posts at Instagram’s sizes and a carousel a slide at a time.'),
+        ('23.6', 'Threads', 'A profile with no banner, posts at Instagram’s sizes and a carousel a step at a time.'),
         ('23.8', 'Instagram', 'The grid’s cut, the chart card and the story.'),
     ],
-    'opener_alt': 'An Instagram profile on a desktop with a row of our posts in its grid, each with a Charcoal foot band, '
-                  'and an X profile on a phone with our header and the Charcoal avatar.',
-    'opener_caption': 'A row of our posts in Instagram’s grid and our X profile on a phone: the same avatar, the same '
-                      'Charcoal foot band, and every word clear of the crops.',
+    'opener_alt': 'An Instagram profile on a desktop with four of our posts in its grid, and an X profile on a phone with '
+                  'our header and the Charcoal avatar.',
+    'opener_caption': 'Four of our posts in Instagram’s grid and our X profile on a phone: one avatar on both, and every '
+                      'word clear of the crops.',
     'related_chapters': [
         ('01', 'Content labels, hinge headlines and the spread of examples across issues and places.'),
         ('03', 'L8, which never serves as an avatar (Rule 03.7).'),
@@ -202,19 +207,21 @@ W = {
         ('22', 'The same avatar as Substack’s logo.'),
     ],
     'sources': [
-        'Source: X’s developer documentation (docs.x.com), media upload and character counting, read November 25, 2026; '
-        'X’s help center pages on profiles, pictures and image descriptions, from a search, since the pages refused an '
-        'automated reader. Behind Rules 23.3 to 23.5.',
+        'Source: X’s developer documentation (docs.x.com), media upload and character counting, read November 25 and 28, '
+        '2026; X’s help center pages on profiles, pictures, names and image descriptions, from a search on both days, since '
+        'the pages refused an automated reader. Behind Rules 23.1 to 23.5.',
         'Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the '
-        'Instagram Graph API’s media reference, read November 25, 2026; Meta’s ads guide for the story’s safe zones; '
-        'the studio’s measure of a public Threads profile, November 25, 2026. Behind Rules 23.6 to 23.10.',
+        'Instagram Graph API’s media reference, read November 25 and 28, 2026; Instagram’s help center pages on photo '
+        'sizes, bios and names, read November 28, 2026; Meta’s ads guide for the story’s safe zones, read November 28, '
+        '2026; the studio’s measure of a public Threads profile, November 25 and 28, 2026. Behind Rules 23.1, 23.3 and '
+        '23.6 to 23.10.',
         'Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.2 and 1.4.3, retrieved November 25, 2026. '
         'Behind Rules 23.2, 23.3 and 23.7.',
         S95['source'] + ' Instagram’s chart card and the story.',
         S62['source'] + ' The carousel and X’s four squares.',
         S17['source'] + ' X’s card.',
         S84['source'] + ' Threads’ card.',
-        S24['source'] + ' The text post.',
+        S24['source'] + ' The text post and its link card.',
     ],
 }
 
@@ -227,9 +234,18 @@ FRAME = {
     'instagram_name': 'Typed by Instagram',
     'reply_bar': 'Instagram’s reply bar',
     'estimate': 'the studio’s estimate, not measured',
-    'measured': 'measured November 25, 2026',
+    'measured': 'measured on a public Threads profile, November 25 and 28, 2026',
     'illustrative': 'Illustrative',
+    'overlay': {
+        'A30': {'crop': 'X may crop 60 px', 'footprint': 'The avatar’s footprint, the studio’s estimate, not measured',
+                'box': 'The footprint box'},
+        'A34': {'grid': 'Profile grid crop, 3:4, centered', 'cell': 'What a 3:4 grid cell would keep'},
+        'A35': {'grid': 'Profile grid crop, 3:4, centered', 'margin': 'Margin, 64 px',
+                'band': 'The centered 2:1 band a grid may keep'},
+        'A36': {'top': 'Kept clear: top 269 px', 'bottom': 'Kept clear: bottom 672 px', 'sides': 'Kept clear: sides 65 px'},
+    },
 }
+_EST = FRAME['estimate']
 
 PROFILE = {
     'name': 'Oath & Action',
@@ -240,61 +256,239 @@ PROFILE = {
     'address': ADDRESS,
 }
 
+# The one-figure cards (A33): every word the card prints, then what it draws (AL-45)
+_X_SRC = ('Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, '
+          'short or long.')
+_X_CONTEXT = 'The fewest of the ten Congresses from 2005 to 2024.'
+_X_COUNTS = 'public laws the 118th Congress enacted in 2023 and 2024'
+_T_SRC = ('U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger '
+          'employers.')
+_T_COUNTS = 'states and DC with a minimum wage above the federal $7.25 on January 1, 2024'
+_T_CONTEXT = 'Up from ' + str(ABOVE_2010[0]) + ' states and DC on January 1, 2010.'
+
+
+def _card_alt(kicker, head, figure, counts, context, source):
+    return (f'{kicker[0]}{kicker[1]}. {head[0]} and {head[1]} {figure}: {counts}. {context} In the dark band at the foot, '
+            f'the source: {source} The lockmark signs off at the lower right.')
+
+
+# S62's record (A35): the slides' and squares' words, every date, vote and number read above
+_A35_KICKER = ['Tracker', ' · Congress']
+_A35_HEAD = ['A bill in January', 'a law by May.']
+_A35_NEVER = 'Steps 2 and 3, the hearing and the committee vote, never happened.'
+_A35_RECORD = 'Record: Congress.gov, S. 146, 2025'
+_A35_SOURCE = ('Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no '
+               'recorded vote.')
+_A35_STEPS = [
+    {'name': 'Filed', 'n': 1, 'date': STEPS['filed'], 'what': 'S. 146, the TAKE IT DOWN Act, was introduced in the Senate.'},
+    {'name': 'First chamber', 'n': 4, 'date': STEPS['senate'],
+     'what': 'The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing '
+             'and no vote, and passed it by unanimous consent, with no recorded vote.'},
+    {'name': 'Second chamber', 'n': 5, 'date': STEPS['house'],
+     'what': f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a suspension of the rules, which needs '
+             'two-thirds of those voting.'},
+    {'name': 'President', 'n': 6, 'date': STEPS['signed'],
+     'what': f'The President signed it, and it became Public Law {LAW_NO}.'},
+]
+_TRACKER = 'the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck ' \
+           'through'
+
+
+def _slide_alts():
+    full, short = {}, {}
+    h = f'{_A35_HEAD[0]} and {_A35_HEAD[1]}'
+    full['slide-1'] = (f'{_A35_KICKER[0]}{_A35_KICKER[1]}. {h} Under the headline, {_TRACKER}. {_A35_NEVER} The band at '
+                       f'the foot reads {_A35_RECORD}, and Slide 1 of 6, beside the lockmark.')
+    short['slide-1'] = f'{h[:-1]}: the record of S. 146, the TAKE IT DOWN Act, in six slides.'
+    for i, st in enumerate(_A35_STEPS):
+        step = f'{st["name"]}. Step {st["n"]} of 6 · {st["date"]}. {st["what"]}'
+        full[f'slide-{i + 2}'] = (f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and Slide '
+                                  f'{i + 2} of 6, beside the lockmark.')
+        full[f'x-{i + 1}'] = (f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and {i + 1} of 4, '
+                              'beside the lockmark.')
+        short[f'slide-{i + 2}'] = short[f'x-{i + 1}'] = f'Step {st["n"]} of 6, {st["date"]}: {st["what"]}'
+    full['slide-6'] = (f'{S62["label"]} · {S62["grade"]}. {S62["title"]} The band at the foot reads {_A35_SOURCE} Slide 6 '
+                       'of 6, beside the lockmark.')
+    short['slide-6'] = S62['title']
+    return full, short
+
+
+_A35_FULL, _A35_SHORT = _slide_alts()
+
+# S95's card (A34), its own words as the chart kit prints them on both crops, then what it draws (AL-45, DL13b-5)
+_S95_SIGN = 'Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action'
+# the all-states line the card labels, read with the two figures (DL13b-11), and checked against the card's post words
+RATE_STATES = [r['rate_2023'] for r in csv.DictReader(open(DATA / 'bjs-imprisonment-rate-by-state.csv'))
+               if r['code'] == 'STATE'][0]
+if f'{RATE_STATES} per 100,000' not in S95['spec']['card']['post']:
+    stop('bjs-imprisonment-rate-by-state.csv', 'the all-states rate no longer matches S95’s card')
+_A34_ALT = (f'{S95["label"]} · {S95["grade"]}. {S95["title"]} A dot for each of the 50 states on a scale of '
+            'sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi '
+            f'{RATE_MS} and Massachusetts {RATE_MA} are labeled, and a dashed line marks All states together: '
+            f'{RATE_STATES}. Open dots mark states where prisons and jails form one system, so the rate includes jail '
+            f'populations. Each dot is a state, highest at the left. {_S95_SIGN}. The lockmark signs off at the lower '
+            'right.')
+_A34_SHORT = S95['title']
+
+# S24 (A37): the post's words carry the finding, its qualification and its publisher (DL13b-9, AL-46); its figures are the
+# chart's own title's
+if not S24['title'].startswith('Applications to start a business rose in every state and DC from 2019 to 2025'):
+    stop('S24’s spec', 'its title no longer opens with the finding the post words quote')
+_A37_POST = (S24['title'].replace('Applications to start a business', 'Business applications', 1)
+             + ' An application is a filing for a tax ID; many never hire. Source: U.S. Census Bureau, Business Formation '
+             'Statistics.')
+_A37_KICKER = ['Explainer', 'Business applications']
+_A37_HEAD = ['Applications rose', 'in every state.']
+
+_STORY_LINES = [[RATE_MA, 'sentenced prisoners per 100,000 residents in Massachusetts at the end of 2023'],
+                [RATE_MS, 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023']]
+
 PAGES = {
-    'A30': {'tagline': [TAGLINE.split(' to ')[0], 'to ' + TAGLINE.split(' to ')[1]]},
+    'A30': {
+        'tagline': [TAGLINE.split(' to ')[0], 'to ' + TAGLINE.split(' to ')[1]],
+        'view_alts': {
+            'header': 'X’s header, 1,500 by 500 px, on Newsprint: the tagline “' + TAGLINE + '” at the right in two lines, '
+                      'over a thin Charcoal strip at the foot, and the lower left kept clear for the avatar.',
+            'profile-1440': 'Oath & Action’s profile on X at a 1440 px window, the studio’s drawing: the header across X’s '
+                            'column, the avatar, ampersand B on the Charcoal tile, in a 134 px circle over its lower left, '
+                            'the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats '
+                            'the tagline, and X’s buttons as labeled boxes.',
+            'profile-390': 'Oath & Action’s profile on X at a 390 px window, the studio’s drawing: the header across the '
+                           'screen, the avatar, ampersand B on the Charcoal tile, in an 80 px circle over its lower left, '
+                           'the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats '
+                           'the tagline, and X’s buttons as labeled boxes.',
+        },
+        'tags': {'profile': 'Every place and size here: ' + _EST},
+    },
+    'A31': {
+        'view_alts': {
+            'profile-1440': 'Oath & Action’s profile on Threads at a 1440 px window, with no banner: the name typed by '
+                            'Threads and the handle labeled Illustrative at the left, the avatar in an 84 px circle at the '
+                            'right, the bio, the address labeled Illustrative, Threads’ buttons as a labeled box, then one '
+                            'post with the minimum wage card.',
+            'profile-390': 'Oath & Action’s profile on Threads at a 390 px window, with no banner: the name typed by '
+                           'Threads and the handle labeled Illustrative at the left, the avatar in a 64 px circle at the '
+                           'right, the bio, the address labeled Illustrative, Threads’ buttons as a labeled box, then one '
+                           'post with the minimum wage card.',
+        },
+        'tags': {'card': 'A portrait card {h} px tall: ' + _EST,
+                 'measured': 'The column, the avatar and the landscape image: ' + FRAME['measured']},
+    },
+    'A32': {
+        'view_alts': {
+            'profile-1440': 'Oath & Action’s profile on Instagram at a 1440 px window, the studio’s drawing: the avatar in '
+                            'a 150 px circle, the handle and the address labeled Illustrative, the name typed by Instagram, '
+                            'the bio, Instagram’s buttons as a labeled box, then a grid of four posts, each cut to its '
+                            'centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum '
+                            'wage card.',
+            'profile-390': 'Oath & Action’s profile on Instagram at a 390 px window, the studio’s drawing: the avatar in a '
+                           '77 px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the '
+                           'bio, Instagram’s buttons as a labeled box, then a grid of four posts, each cut to its centered '
+                           '3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage '
+                           'card.',
+        },
+        'tags': {'profile': 'The grid’s 3:4 cut and every size here: ' + _EST},
+    },
     'A33': {
         'x': {
             'kicker': ['Explainer', ' · Congress'],
             'headline': ['Ten Congresses', 'their laws.'],
             'figure': str(LAWS_118),
-            'counts': 'public laws the 118th Congress enacted in 2023 and 2024',
-            'context': 'The fewest of the ten Congresses charted, from 2005.',
-            'source': short_source(S17, '109th to 118th Congress (2005 to 2024)') + ' A count of laws, short or long.',
-            'alt_short': f'Ten Congresses and their laws: the 118th enacted {LAWS_118}, the fewest of the ten.',
-            'post': S17['title'] + ' Source: Congress.gov, laws by Congress, 2005 to 2024.',
+            'counts': _X_COUNTS,
+            'context': _X_CONTEXT,
+            'source': _X_SRC,
+            'alt': _card_alt(['Explainer', ' · Congress'], ['Ten Congresses', 'their laws.'], str(LAWS_118), _X_COUNTS,
+                             _X_CONTEXT, _X_SRC),
+            'alt_short': f'Ten Congresses and their laws: the 118th enacted {LAWS_118} public laws in 2023 and 2024, the '
+                         'fewest of the ten from 2005 to 2024.',
+            'post': (f'The 118th Congress enacted {LAWS_118} public laws in 2023 and 2024, the fewest of the ten '
+                     'Congresses from 2005 to 2024. A count of laws, short or long. Source: Library of Congress, '
+                     'Congress.gov, laws by Congress, 2005 to 2024.'),
         },
         'threads': {
             'kicker': ['Explainer', ' · Wages'],
             'headline': ['The federal floor', 'the state rates.'],
             'figure': str(ABOVE_2024[0]),
-            'counts': 'states and DC with a minimum wage above the federal $7.25 on January 1, 2024',
-            'context': 'Up from ' + str(ABOVE_2010[0]) + ' states and DC on January 1, 2010.',
-            'source': short_source(S84, 'January 1 rates, 2010 and 2024')
-                      + ' Some rates apply only to larger employers.',
-            'alt_short': 'The federal floor and the state rates: ' + str(ABOVE_2024[0]) + ' states and DC set a minimum wage '
-                         'above $7.25 in 2024.',
-            'post': S84['title'] + ' Source: U.S. Department of Labor, Wage and Hour Division, state minimum wages, '
-                                   'January 1 of 2010 and 2024.',
+            'counts': _T_COUNTS,
+            'context': _T_CONTEXT,
+            'source': _T_SRC,
+            'alt': _card_alt(['Explainer', ' · Wages'], ['The federal floor', 'the state rates.'], str(ABOVE_2024[0]),
+                             _T_COUNTS, _T_CONTEXT, _T_SRC),
+            'alt_short': f'The federal floor and the state rates: {ABOVE_2024[0]} states and DC had a minimum wage above '
+                         f'the federal $7.25 on January 1, 2024, up from {ABOVE_2010[0]} states and DC in 2010.',
+            'post': (S84['title'] + ' Some state rates cover only larger employers. Source: U.S. Department of Labor, '
+                     'Wage and Hour Division, Changes in Basic Minimum Wages in Non-Farm Employment Under State Law, '
+                     'January 1 of 2010 and 2024.'),
+        },
+        'view_alts': {
+            'x-feed': 'The laws card in X’s feed at a 390 px phone width, under the post’s words, with X’s own parts as '
+                      'labeled boxes: ' + _card_alt(['Explainer', ' · Congress'], ['Ten Congresses', 'their laws.'],
+                                                    str(LAWS_118), _X_COUNTS, _X_CONTEXT, _X_SRC),
+            'threads-feed': 'The minimum wage card in Threads’ feed at a 390 px phone width, under the post’s words, with '
+                            'Threads’ own parts as labeled boxes: ' + _card_alt(
+                                ['Explainer', ' · Wages'], ['The federal floor', 'the state rates.'], str(ABOVE_2024[0]),
+                                _T_COUNTS, _T_CONTEXT, _T_SRC),
         },
     },
-    'A34': {'post': S95['spec']['card']['post'], 'alt': S95['alt']},
+    'A34': {
+        'post': S95['spec']['card']['post'],
+        'alt': _A34_ALT,
+        'alt_short': _A34_SHORT,
+        'view_alts': {'feed': 'The prison rates card in Instagram’s feed at a 390 px phone width, with the post’s words and '
+                              'Instagram’s own parts as labeled boxes: ' + _A34_ALT},
+    },
     'A35': {
-        'kicker': ['Tracker', ' · Congress'],
-        'headline': ['A Senate vote', 'four months.'],
-        'slides': [
-            {'name': 'Filed', 'date': STEPS['filed'], 'what': 'Senators introduced S. 146, the TAKE IT DOWN Act.'},
-            {'name': 'First chamber', 'date': STEPS['senate'],
-             'what': 'The Senate committee was discharged, and the Senate passed the bill by unanimous consent, with no '
-                     'recorded vote.'},
-            {'name': 'Second chamber', 'date': STEPS['house'],
-             'what': f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a suspension of the rules, which '
-                     'needs two-thirds.'},
-            {'name': 'President', 'date': STEPS['signed'], 'what': f'The President signed it, as Public Law {LAW_NO}.'},
-        ],
+        'kicker': _A35_KICKER,
+        'headline': _A35_HEAD,
+        'slides': [{'name': s['name'], 'date': s['date'], 'what': s['what']} for s in _A35_STEPS],
         'finding': S62['title'],
-        'source': short_source(S62, 'January 16 to May 19, 2025'),
-        'place': '{n} of {total}',
+        'source': _A35_SOURCE,
+        'record': _A35_RECORD,
+        'never': _A35_NEVER,
+        'place': 'Slide {n} of {total}',
+        'square_place': '{n} of {total}',
         'step_place': 'Step {n} of {total}',
-        'post': S62['title'] + ' Source: Congress.gov, S. 146, actions, January 16 to May 19, 2025.',
+        'alt': _A35_FULL['slide-1'],
+        'alt_short': _A35_SHORT['slide-1'],
+        'view_alts': {**_A35_FULL,
+                      'x-grid': 'X’s four-picture post as a two by two grid, each square cut to its centered 2:1 band, '
+                                'the studio’s assumption: each cell keeps the tracker row, the step’s name, its number and '
+                                'date, and what happened.'},
+        'view_alts_short': _A35_SHORT,
+        'tags': {'x-grid': 'Each square cut to 2:1 in X’s grid: ' + _EST},
+        'post': (S62['title'] + f' The Senate recorded no vote, and the House passed it {HOUSE_VOTE[0]} to '
+                 f'{HOUSE_VOTE[1]}. ' + S62['spec']['notes'][0] + ' Source: Library of Congress, Congress.gov, S. 146, '
+                 'actions, January 16 to May 19, 2025.'),
     },
     'A36': {
         'kicker': ['Explainer', ' · Prisons'],
         'headline': ['State prisons', 'their rates.'],
-        'figures': [[RATE_MS, 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023'],
-                    [RATE_MA, 'in Massachusetts, the lowest of the 50 states']],
+        'figures': _STORY_LINES,
+        'view_alts': {'story': f'Explainer · Prisons. State prisons and their rates. {_STORY_LINES[0][0]}: '
+                               f'{_STORY_LINES[0][1]}. {_STORY_LINES[1][0]}: {_STORY_LINES[1][1]}. Every state’s rate: '
+                               'Bureau of Justice Statistics, Prisoners in 2023, Table 7. The lockmark at the foot of the '
+                               'words, over a Charcoal band where Instagram draws its reply bar.'},
     },
-    'A37': {'post': S24['title'] + ' Source: U.S. Census Bureau, Business Formation Statistics, 2019 and 2025.',
-            'link_words': 'Read the explainer'},
+    'A37': {
+        'post': _A37_POST,
+        'link_words': 'Our chart page on business applications',
+        'card_kicker': _A37_KICKER,
+        'card_headline': _A37_HEAD,
+        'card_alt': f'{_A37_KICKER[0]}, {_A37_KICKER[1]}: {_A37_HEAD[0]} {_A37_HEAD[1]} Oath & Action.',
+        'view_alts': {
+            'x-card': 'A post linking to our chart page on business applications, as X’s large card draws it, cut to '
+                      f'2:1: the post’s words, then the page’s share image, “{_A37_KICKER[0]} · {_A37_KICKER[1]}” over '
+                      f'“{_A37_HEAD[0]} {_A37_HEAD[1]}”, the address labeled Illustrative and X’s buttons as a labeled '
+                      'box.',
+            'threads-card': 'A post linking to our chart page on business applications, as Threads draws its link '
+                            f'preview, whole: the post’s words, then the page’s share image, “{_A37_KICKER[0]} · '
+                            f'{_A37_KICKER[1]}” over “{_A37_HEAD[0]} {_A37_HEAD[1]}”, the address labeled Illustrative '
+                            'and Threads’ buttons as a labeled box.',
+        },
+        'tags': {'x-card': 'The card cut to 2:1 at X’s column, 506 px: ' + _EST,
+                 'threads-card': 'The card whole at 537.5 px, the landscape width ' + FRAME['measured'] + '; that Threads '
+                                 'draws a link card so: ' + _EST},
+    },
 }
 
 R = {}
@@ -302,16 +496,18 @@ R = {}
 # ---- Group 1, what the three share
 R['23.1'] = {
     'title': 'Use one avatar on every platform: B on the Charcoal tile, whole inside each app’s circle.',
-    'rule': ['Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads and Instagram. Each '
-             'app cuts its own circle, and B stays inside it, so the same file reads at 36 px beside a post and at 150 px '
-             'on a profile.'],
-    'why': 'A reader who meets us on three platforms sees one mark. B alone stays readable at the small sizes a feed draws '
+    'rule': ['Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads and Instagram, the '
+             'same file Substack takes as our logo. Each app cuts its own circle, and B stays inside it, so the one file '
+             'reads at 32 px beside a post and at 150 px on a profile.'],
+    'why': 'A reader who meets us on four platforms sees one mark. B alone stays readable at the small sizes a feed draws '
            'an avatar, where a lockup’s words would not.',
-    'basis': 'Rules 03.7 and 04.7; DR-116; the studio’s measure of Threads’ avatar sizes, November 25, 2026',
+    'basis': 'Rules 03.7 and 04.7; the avatar our founder and editor approved on November 7, 2026; the studio’s measures '
+             'of Threads’ avatar, November 25 and 28, 2026, and of Substack’s logo, November 28, 2026',
     'specs': [('File', '1,080 by 1,080 px, B 58 percent of the tile’s height'),
               ('Circle', 'B’s corners 423 px from the center, inside the 540 px circle'),
               ('Threads', '84 px on a desktop profile, 64 px on a phone, 36 px beside a post (measured)'),
-              ('X and Instagram', 'Estimated, since neither page opened to a capture'),
+              ('Substack', '40 px with 8 px corners in a desktop header, 32 px on a phone (measured)'),
+              ('X and Instagram', 'Estimated, since neither profile page opened to a capture'),
               ('Smallest', 'At 32 px, B stands 18.6 px tall, over its 16 px minimum')],
     'builders': ['Upload the one file everywhere, and check it beside a post at the smallest size the app draws it.'],
     'correct_caption': 'The avatar cut to each app’s circle, at the sizes Threads draws it and the sizes we estimate for '
@@ -329,36 +525,40 @@ R['23.2'] = {
              'Charcoal foot band.'],
     'why': 'One card posted whole on three platforms is one file to check. A feed draws it about 390 px wide, where 36 px '
            'words read at 13 px.',
-    'basis': 'Rules 06.3, 08.2 and 14.141; DR-211 and DR-330; the platforms’ pages, read or searched November 25, 2026',
+    'basis': 'Rules 04.3, 06.3, 08.2 and 14.141; the platforms’ pages, read or searched November 25 and 28, 2026',
     'specs': [('Size', '1,080 by 1,350 px, 4:5'),
               ('Safe box', 'The centered 1,012 by 1,350 px'),
               ('Floor', '36 px; a hinge headline 56 px bold or more, so B passes as large text'),
               ('Margin', '64 px'),
               ('Foot band', 'Charcoal, with a short source line and the 96 px sign-off'),
+              ('Short source line', 'The publisher, the record, the period and the one qualification that matters, in '
+                                    'three lines or fewer'),
               ('B on Newsprint', 'A 1 px Charcoal keyline inside the mark')],
     'builders': ['Check the card at 390 px wide, the size a phone’s feed draws it, before you post it.'],
-    'correct_caption': 'The one-figure cards for X and Threads, each at true size beside the 390 px width a phone’s feed '
-                       'draws it.',
+    'correct_caption': 'The one-figure cards for X and Threads, each at true size and in the 390 px feed a phone draws.',
     'correct_alt': 'Two Newsprint cards, each with a kicker, a hinge headline with a red ampersand, a large figure and a '
-                   'Charcoal foot band with the source and the lockmark, shown large and at phone size.',
+                   'Charcoal foot band with the source and the lockmark, shown large and in a phone’s feed.',
     'failure_caption': '<strong>Fails Rule 23.2.</strong> The source line sets at 24 px and runs to the card’s edge, '
                        'where the grid cuts it and a phone draws it at 9 px.',
     'failure_alt': 'A card whose small source line runs past the dashed edge of the grid’s crop.',
 }
 R['23.3'] = {
     'title': 'Give every picture two alts, and carry its words again in the post.',
-    'rule': ['Write a full alt that gives every word on the picture in reading order and what the drawing shows, in 1,000 '
-             'characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its '
-             'source’s publisher, title and period in the post’s own words, inside each platform’s limit.'],
+    'rule': ['Write a full alt that gives every word on the picture in reading order and then what the drawing shows, in '
+             '1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and '
+             'its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the '
+             'link last on its own line.'],
     'why': 'A screen reader meets a picture only through its alt, and a reader who cannot see the card still needs the '
            'finding and where it came from.',
-    'basis': 'Rules 14.141, 16.7 and 19.4; WCAG 2.2 success criterion 1.1.1',
+    'basis': 'Rules 14.141, 16.7 and 19.4; WCAG 2.2 success criterion 1.1.1; each platform’s pages, read or searched '
+             'November 25 and 28, 2026',
     'specs': [('Full alt', 'Every word in reading order, then what the drawing shows; 1,000 characters or fewer'),
               ('Short alt', 'The headline and the finding in one sentence'),
               ('B', 'Written “and”'),
               ('X', '280 characters a post; a link counts as 23'),
               ('Threads', '500 characters and five links'),
               ('Instagram', '2,200 characters, 30 hashtags and 20 tags; a carousel’s words sit on the carousel'),
+              ('A story', 'No alt field, so it holds only words its post carries'),
               ('Hashtags', 'In capitalized words, as #PublicRecords')],
     'builders': ['Paste the full alt into each platform’s alt field before you post, and read the post’s words without '
                  'the picture.'],
@@ -367,7 +567,7 @@ R['23.3'] = {
     'failure_caption': '<strong>Fails Rule 23.3.</strong> The alt names the kind of picture and nothing on it, and the '
                        'post’s words leave out the source.',
     'failure_alt': 'An alt reading Image of a chart, beside post words with no source.',
-    'table_head': ['Post', 'Short alt', 'Post words'],
+    'table_head': ['Post', 'Short alt', 'Full alt', 'Post words'],
     'fail_alt': 'Image of a chart',
     'fail_post': 'Big news on prisons. Read our new post.',
 }
@@ -380,12 +580,13 @@ R['23.4'] = {
              'alt text.'],
     'why': 'X cuts the header differently by screen and sets the avatar over its lower left. A line a reader cannot reach '
            'any other way belongs in the bio, where it is text.',
-    'basis': 'Rules 02.23 and 04.7; X’s help center, from a search, November 25, 2026',
+    'basis': 'Rules 02.23 and 04.7; X’s help center, from a search, November 25 and 28, 2026',
     'specs': [('Size', '1,500 by 500 px'),
               ('Crop bands', '60 px at the top and the foot'),
               ('Avatar’s box', 'The lower left, 400 by 200 px, the studio’s estimate'),
               ('Tagline', 'The section style at 80 px, right-aligned, two lines broken after “answers”'),
-              ('Foot strip', 'Charcoal, 60 px, inside the bottom crop band')],
+              ('Foot strip', 'Charcoal, 60 px, inside the bottom crop band'),
+              ('Bio', '160 characters at most on X, and 150 on every platform we use; ours repeats the tagline')],
     'builders': ['Look at the profile on a phone and a desktop after you upload the header.'],
     'correct_caption': 'The X header at true size, and the profile on a desktop and a phone, every position estimated.',
     'correct_alt': 'A Newsprint header with the tagline at the right over a thin Charcoal strip, and two X profiles with '
@@ -394,21 +595,23 @@ R['23.4'] = {
     'failure_alt': 'A header whose tagline is covered by a Charcoal avatar circle at the lower left.',
 }
 R['23.5'] = {
-    'title': 'On X, post one card whole, four steps inside their 2:1 bands, and a link with the website’s card.',
+    'title': 'On X, post one card whole, four steps inside their 2:1 bands, and a link with its page’s card.',
     'rule': ['Post a single card at 1,080 by 1,350 px, which X shows whole. For four pictures, keep each square’s words '
-             'and marks inside its centered 2:1 band, since X does not say how its grid crops four. A link to our site '
-             'shows the website’s share image, cut to 2:1.'],
+             'and marks inside its centered 2:1 band, since X does not say how its grid crops four, and number each '
+             'square among the four. A link to a page on our site shows that page’s share image, cut to 2:1.'],
     'why': 'X shows one picture whole between 2:1 and 3:4, and crops four to fit its grid. Words kept in the band survive '
            'any cut from 2:1 to a square.',
-    'basis': 'X’s developer documentation, read November 25, 2026; Rule 20.10',
+    'basis': 'X’s developer documentation, read November 25 and 28, 2026; X’s help center, from a search; Rule 20.10',
     'specs': [('One picture', '1,080 by 1,350 px, shown whole'),
               ('Four pictures', '1,080 by 1,080 px each, every word inside y 270 to 810'),
-              ('Link card', 'The website’s 1,200 by 630 px share image, cut to 1,200 by 600'),
+              ('Place', 'On a square, “2 of 4”, its place among the pictures; each step keeps its own number'),
+              ('Link card', 'The page’s 1,200 by 630 px share image, cut to 1,200 by 600'),
               ('Words', '280 characters a post')],
     'builders': ['Open the four-picture post on a phone and check each square’s words in the grid.'],
-    'correct_caption': 'The four squares of S. 146’s record as X’s grid may cut them, and a link card.',
-    'correct_alt': 'Four Newsprint squares in a two by two grid, each with a step name and its date in a middle band, and '
-                   'the website’s share card under a post.',
+    'correct_caption': 'The four squares of S. 146’s record as X’s grid may cut them, and a link to our chart page on '
+                       'business applications.',
+    'correct_alt': 'Four Newsprint squares in a two by two grid, each with a step’s name and date in its middle band, and '
+                   'a post linking to our chart page on business applications with the page’s share card.',
     'failure_caption': '<strong>Fails Rule 23.5.</strong> Each square’s words run to its edges, and the grid cuts them.',
     'failure_alt': 'A two by two grid of squares whose words are cut at the cells’ edges.',
 }
@@ -417,15 +620,14 @@ R['23.5'] = {
 R['23.6'] = {
     'title': 'Set the Threads profile without a banner, and post at Instagram’s sizes.',
     'rule': ['Threads shows a profile without a banner: the name, the handle, the bio and the avatar at the right. Post '
-             'the same 1,080 by 1,350 px card as Instagram, since Threads takes any picture up to 10:1 and shows a '
-             'portrait card about 430 px tall on a desktop.'],
+             'the same 1,080 by 1,350 px card as Instagram, since Threads takes any picture up to 10:1.'],
     'why': 'With no banner, the avatar and the bio carry the profile. One card size for two platforms of the same company '
            'keeps one file to check.',
-    'basis': 'Meta for Developers, the Threads API pages, read November 25, 2026; the studio’s measure of a public Threads '
-             'profile, November 25, 2026',
+    'basis': 'Meta for Developers, the Threads API pages, read November 25 and 28, 2026; the studio’s measure of a public '
+             'Threads profile, November 25 and 28, 2026',
     'specs': [('Avatar', '84 px on a desktop, 64 px on a phone, 36 px beside a post (measured)'),
               ('Column', '638 px wide on a desktop (measured)'),
-              ('Post', '1,080 by 1,350 px; up to 8 MB'),
+              ('Post', '1,080 by 1,350 px; up to 8 MB; drawn about 430 px tall on a desktop, the studio’s estimate'),
               ('Words', '500 characters and five links'),
               ('Alt', '1,000 characters')],
     'builders': ['Post the card you made for Instagram, with its own alt.'],
@@ -438,59 +640,69 @@ R['23.6'] = {
 }
 R['23.7'] = {
     'title': 'Carry a sequence in a carousel, one whole step a slide.',
-    'rule': ['Give each slide one whole step: its name, its date and what happened, with the tracker marking where the '
-             'step falls. Say on every slide where it sits in the set. Begin with the headline and end with the finding '
-             'and its source, and never run a sentence from one slide to the next.'],
+    'rule': ['Give each slide one whole step: its name, its number, its date and what happened, under the tracker as the '
+             'record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it '
+             'sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence '
+             'from one slide to the next.'],
     'why': 'A reader may stop on any slide, and a screen reader reads each picture by its own alt. A slide that holds a '
            'whole thought makes sense alone.',
-    'basis': 'Rules 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2',
+    'basis': 'Rules 11.2, 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2',
     'specs': [('Slides', 'Six at 1,080 by 1,350 px; Threads and Instagram take up to 20'),
-              ('Each slide', 'One step, its date, what happened, and its place in the set'),
-              ('Tracker', 'The guide’s six-step bill tracker, drawn at 2.769 times its 390 px layout'),
-              ('Foot band', 'Charcoal, 224 px, with the slide’s place and the 96 px sign-off'),
+              ('Each slide', 'One step, its number, its date, what happened, and its place in the set'),
+              ('Tracker', 'The guide’s six-step bill tracker at the record’s end, steps that never happened struck '
+                          'through and none marked now, drawn at 2.769 times its 390 px layout'),
+              ('First slide', 'The headline, the tracker and a line saying which steps never happened'),
+              ('Foot band', 'Charcoal, 224 px, with the record line, the slide’s place and the 96 px sign-off'),
               ('Last slide', 'The finding and the short source line')],
     'builders': ['Read each slide alone, then read its alt alone.'],
     'correct_caption': 'The six slides of S. 146’s path to law, from the headline to the finding.',
-    'correct_alt': 'Six Newsprint slides: a headline with the bill’s tracker, four slides each marking one step with its '
-                   'date, and a last slide with the finding and source.',
+    'correct_alt': 'Six Newsprint slides: a headline with the bill’s tracker and a line on the two steps that never '
+                   'happened, four slides each naming one step with its date, and a last slide with the finding and '
+                   'source.',
     'failure_caption': '<strong>Fails Rule 23.7.</strong> A sentence starts on one slide and ends on the next.',
     'failure_alt': 'Two slides side by side, a sentence broken across them.',
-    'fail_words': ['The House passed it 409 to 2 under a', 'suspension of the rules, which needs two-thirds.'],
+    'fail_words': [f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a',
+                   'suspension of the rules, which needs two-thirds of those voting.'],
 }
 
 # ---- Group 4, Instagram
 R['23.8'] = {
     'title': 'Keep a row of posts readable in the grid’s 3:4 cut.',
     'rule': ['Keep every word and mark of a 1,080 by 1,350 px post inside its centered 3:4 box, so the profile’s grid, '
-             'reported to cut posts to 3:4, leaves them whole. Every card’s Charcoal foot band lines up across a row.'],
+             'reported to cut posts to 3:4, leaves them whole. A carousel takes one cell, shown by its first slide.'],
     'why': 'The grid is where a new reader decides whether to follow. Words cut at a card’s sides read as a mistake.',
     'basis': 'Rule 14.141; Instagram’s grid as press reports of January 2025 give it, unconfirmed by Instagram',
     'specs': [('Grid cell', '3:4, reported; the studio keeps to it either way'),
               ('Safe box', 'The centered 1,012 by 1,350 px of each post'),
-              ('Profile', 'Avatar, name, handle and bio as Instagram sets them; positions estimated')],
+              ('A carousel', 'One cell, its first slide'),
+              ('Profile', 'Avatar, name, handle and bio as Instagram sets them; the bio 150 characters at most; positions '
+                          'estimated')],
     'builders': ['Look at the profile’s grid on a phone after each post.'],
-    'correct_caption': 'The Instagram profile on a desktop and a phone, a row of our posts in its grid.',
-    'correct_alt': 'An Instagram profile with the B avatar and a grid of six of our posts, each cut to 3:4, their Charcoal '
-                   'foot bands in line.',
+    'correct_caption': 'The Instagram profile on a desktop and a phone, with four of our posts in its grid.',
+    'correct_alt': 'An Instagram profile with the B avatar and a grid of four of our posts, each cut to 3:4: the '
+                   'carousel’s first slide, the prison rates card, the laws card and the minimum wage card.',
     'failure_caption': '<strong>Fails Rule 23.8.</strong> A card’s words reach its sides, and the grid’s 3:4 cut takes '
                        'their ends.',
     'failure_alt': 'A card with a dashed 3:4 box inside it, its headline cut at both sides.',
 }
 R['23.9'] = {
-    'title': 'Post a chart as the kit’s social card, in both crops.',
-    'rule': ['Post a chart as the chart kit’s social card at 1,080 by 1,350 px or 1,080 by 1,080 px, never the chart’s '
-             'page drawing. The card redraws the chart at card scale, with its evidence word, its title, a short source '
-             'line and the sign-off.'],
+    'title': 'Post a chart as the kit’s social card, the portrait on Instagram.',
+    'rule': ['Post a chart as the chart kit’s social card, which redraws it at card scale. On Instagram post the 1,080 by '
+             '1,350 px portrait, whose words all sit inside the grid’s 3:4 cut. The 1,080 by 1,080 px square is the kit’s '
+             'second crop, for a feed that shows a square whole. Each crop carries the chart’s evidence word, its title, a '
+             'short source line and the sign-off.'],
     'why': 'A chart drawn for a page holds 13 px words, which a feed draws at about 5 px. The card sets every word at 36 px '
-           'or more.',
-    'basis': 'Rule 14.141; DR-268',
-    'specs': [('Crops', '1,080 by 1,350 px and 1,080 by 1,080 px'),
+           'or more, and a 3:4 cell would cut the square’s words at both sides.',
+    'basis': 'Rule 14.141; the social data card our founder and editor approved in two crops on November 13, 2026',
+    'specs': [('Crops', 'Portrait 1,080 by 1,350 px, posted; square 1,080 by 1,080 px, the second crop'),
+              ('Files', 'The chart kit’s own, copied as they are'),
               ('Words', 'The card’s own post words, from its spec'),
-              ('Alt', 'The chart’s alt, from its spec')],
-    'builders': ['Export the card with the chart kit, never a screenshot of the page.'],
-    'correct_caption': 'The kit’s social card for state imprisonment rates in both crops, and as a phone’s feed draws it.',
-    'correct_alt': 'Two Newsprint cards, portrait and square, each with a dot chart of state imprisonment rates and a '
-                   'Charcoal foot band, and the portrait card at phone size.',
+              ('Alt', 'A full alt with every word on the card, and a short one')],
+    'builders': ['Export the card with the chart kit, and post the file it writes.'],
+    'correct_caption': 'The kit’s social card for state imprisonment rates in both crops, with the grid’s cut over each, '
+                       'and the portrait as a phone’s feed draws it.',
+    'correct_alt': 'Two Newsprint cards, portrait and square, each with a dot chart of state imprisonment rates and its '
+                   'source line, and the portrait card in a phone’s feed.',
     'failure_caption': '<strong>Fails Rule 23.9.</strong> The chart’s page drawing posted as it is: its words land at about '
                        '5 px in a feed.',
     'failure_alt': 'A small chart in a feed, its labels too small to read.',
@@ -499,20 +711,22 @@ R['23.10'] = {
     'title': 'Keep a story’s words inside Meta’s safe zones, and put nothing in it the post does not carry.',
     'rule': ['Keep every word and mark of a 1,080 by 1,920 px story out of the top 269 px, the bottom 672 px and 65 px at '
              'each side, where Instagram sets its own parts. A story takes no alt text, so it carries only words its post '
-             'already holds.'],
+             'already holds, with the card’s source line in the picture.'],
     'why': 'Instagram covers a story’s top and foot with its own controls, and a reader who cannot see the story reaches '
            'its words only in the post it points to.',
-    'basis': 'Meta’s ads guide for the story placement, which the studio uses for organic posts; the Instagram Graph '
-             'API’s media reference, read November 25, 2026; DR-268',
+    'basis': 'Meta’s ads guide for the story placement, read November 28, 2026, which the studio uses for organic posts; '
+             'the Instagram Graph API’s media reference, read November 25 and 28, 2026',
     'specs': [('Size', '1,080 by 1,920 px'),
               ('Kept clear', 'Top 269 px, bottom 672 px, 65 px each side'),
               ('Safe box', 'x 65 to 1,015, y 269 to 1,248'),
+              ('Figures', 'Each with what it counts, its place and its date, in one ink, size and weight'),
+              ('Source', 'The card’s source line, in two lines at 36 px, inside the safe box'),
               ('Foot band', 'Charcoal, 540 px, inside the bottom zone, carrying nothing'),
               ('Words', 'Only those its post carries')],
     'builders': ['Hold the story up on a phone with Instagram’s reply bar showing, and check that nothing hides.'],
     'correct_caption': 'The story at true size with its safe zones, pointing to the imprisonment rates post.',
-    'correct_alt': 'A tall Newsprint story with a kicker, a hinge headline and two figures in its middle, over a Charcoal '
-                   'band at its foot.',
+    'correct_alt': 'A tall Newsprint story with a kicker, a hinge headline, two figures with what they count and the '
+                   'source line in its middle, over a Charcoal band at its foot.',
     'failure_caption': '<strong>Fails Rule 23.10.</strong> The figures sit in the bottom 672 px, under Instagram’s reply '
                        'bar.',
     'failure_alt': 'A tall story whose figures sit low, under an outlined box marked as the reply bar.',
@@ -521,8 +735,9 @@ R['23.10'] = {
 VIEW_WORDS = {'x-sizes': 'X, estimated', 'threads-sizes': 'Threads, measured', 'instagram-sizes': 'Instagram, estimated',
               'header': '1,500 by 500 px, the file', 'profile-1440': '1440 px, the profile', 'profile-390': '390 px, the profile',
               'x': 'X, 1,080 by 1,350 px', 'x-feed': 'X, in a 390 px feed', 'threads': 'Threads, 1,080 by 1,350 px',
-              'threads-feed': 'Threads, in a 390 px feed', 'portrait': '1,080 by 1,350 px', 'square': '1,080 by 1,080 px',
-              'feed': 'in a 390 px feed', 'x-grid': 'X’s grid of four', 'x-card': 'a link on X',
+              'threads-feed': 'Threads, in a 390 px feed', 'portrait': '1,080 by 1,350 px, the one Instagram posts',
+              'square': '1,080 by 1,080 px, the second crop', 'feed': 'in a 390 px feed', 'x-grid': 'X’s grid of four',
+              'x-card': 'a link on X', 'threads-card': 'a link on Threads',
               'slide-1': 'slide 1', 'slide-2': 'slide 2', 'slide-3': 'slide 3', 'slide-4': 'slide 4', 'slide-5': 'slide 5',
               'slide-6': 'slide 6', 'story': '1,080 by 1,920 px',
               'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen'}
