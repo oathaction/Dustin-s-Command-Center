@@ -127,7 +127,7 @@ function figure_card(which) {
   const source = ruled(`A33 ${which} source line (DL13b-6)`, W.source, DRAFT_SRC, D.source[1]);
   const head = W.headline;
   const k = [W.kicker[0], W.kicker[1]];
-  const alt = W.alt || composed(`A33 ${which} full alt`, `A Newsprint card headed ${k[0]} ${String(k[1]).trim()}. Headline: ${head[0]} and ${head[1]} The figure ${W.figure}: ${W.counts}. ${context} A dark band at the foot gives the source, ${source.replace(/^Source:\s*/, '')} and the lockmark.`);
+  const alt = W.alt || composed(`A33 ${which} full alt`, `A Newsprint card headed ${k[0]} ${String(k[1]).trim()}. Headline: ${head[0]} and ${head[1]} The figure ${W.figure}: ${W.counts}. ${context} A dark band at the foot gives the source, “${source}”, and the lockmark.`);
   const r = post_render({ id: `a33-${which}`, platform: 'instagram.portrait', kicker: k, headline: head, hinge_job: 'the one point the headline names',
     figure: W.figure, counts: W.counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
   const html = r.html.replace(/sp-b-keyline/g, `a33-${which}-b`).replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"');
@@ -154,7 +154,7 @@ function app_a33() {
     const live = c.r.live;
     views.push({ key: which, w: 1080, h: 1350, theme: 'light', html: c.html, alt: c.alt, alt_words: true, floor_px: FLOOR, live, sign_off: c.r.sign_off, judge: true,
       layers: c.r.layers.map((L) => ({ ...L, sw, ls })),
-      export: which === 'x' ? { name: file, platform: null, expect: { width: 1080, height: 1350 }, note: 'X’s single image at 4:5; the row x.post_portrait waits on the research lead (R-7)' } : { name: file, platform: also } });
+      export: which === 'x' ? { name: file, platform: 'x.post_portrait' } : { name: file, platform: also } });
     views.push({ key: `${which}-feed`, w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
       html: feed(F, P, which, c.html.replace(new RegExp(`a33-${which}-b`, 'g'), `a33-${which}-feed-b`), 1080, 1350, c.post, which === 'x' ? 40 : 36),
       alt: composed(`A33 ${which}-feed alt`, `${c.alt} Shown in ${which === 'x' ? 'X’s' : 'Threads’'} feed at a 390 px phone width, under the post’s words, with the platform’s own parts as labeled boxes.`) });
@@ -253,7 +253,7 @@ async function app_a35() {
     views.push({ key: `x-${i}`, w: 1080, h: 1080, theme: 'light', html: square(i, S), alt, alt_words: true, floor_px: FLOOR, judge: true, live: [M, 270, 1080 - 2 * M, 540 + 270],
       sign_off: { x: 920, y: 920, size: SIGN },
       layers: [{ kind: 'shade', x: 0, y: 270, w: 1080, h: 540, sw, ls, label: composed('A35 overlay', 'The centered 2:1 band a grid may keep'), lx: M, ly: 278 }],
-      export: { name: `X-Post-Take-It-Down-Act-${i}-Of-4-1080x1080`, platform: 'instagram.square', note: 'X’s four-image post; checked against instagram.square’s size until a row of X’s own exists (R-7)' } });
+      export: { name: `X-Post-Take-It-Down-Act-${i}-Of-4-1080x1080`, platform: 'x.post_four_square' } });
   }
   // X's grid of four, each cell cut to 2:1 (the studio's assumption, labeled), at X's column as the studio estimates it
   const cw = 251, chh = r2(cw / 2), k = cw / 1080;
@@ -273,8 +273,10 @@ async function app_a36() {
   const s95 = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs/s95.json'), 'utf8'));
   // S95's card source line less its credit (DL13b-8): the card's own words, read from its figure
   const card = await chart_card('s95');
-  const src_m = card.crops['1080x1350'].match(/Every state[^<]*?Table 7\./);
-  const source = src_m ? src_m[0].replace(/&#x27;|&#39;/g, '’') : composed('A36 source', 'Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7.');
+  const card_text = card.crops['1080x1350'].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  const src_m = card_text.match(/Every state’s rate:.*?Table 7\./);
+  const faults = src_m ? [] : ['S95’s card prints no source line beginning “Every state’s rate:” to carry onto the story (DL13b-8)'];
+  const source = src_m ? src_m[0] : '';
   // the title's order, each figure with its measure, state and date (DL13b-8), where the draft lines lack them
   const draft = JSON.stringify([['652', 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023'], ['96', 'in Massachusetts, the lowest of the 50 states']]);
   const figs = JSON.parse(ruled('A36 figure lines (DL13b-8)', JSON.stringify(W.figures), draft, JSON.stringify([
@@ -286,13 +288,13 @@ async function app_a36() {
     + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
   const { ls, sw } = chip(1080);
   const alt = composed('A36 story alt', `${W.kicker[0]}${W.kicker[1]}. ${W.headline[0]} and ${W.headline[1]} ${figs.map(([f, w]) => `${f}: ${w}.`).join(' ')} ${source} The lockmark at the foot of the words, over a dark band where Instagram draws its reply bar.`);
-  return { views: [{ key: 'story', w: 1080, h: 1920, theme: 'light', html, alt, alt_words: true, floor_px: FLOOR, live: [65, 269, 950, 979], judge: true, sign_off: { x: 919, y: 1152, size: SIGN },
+  return { views: [{ key: 'story', w: 1080, h: 1920, theme: 'light', html, alt, alt_words: true, floor_px: FLOOR, live: [65, 269, 950, 979], judge: true, sign_off: { x: 919, y: 1152, size: SIGN, ground: 'newsprint' },
     layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1080, h: 269, sw, ls, label: composed('A36 overlay', 'Kept clear: top 269 px'), lx: 16, ly: 16 },
       { kind: 'hatch-in', x: 0, y: 1248, w: 1080, h: 672, sw, ls, label: composed('A36 overlay', 'Kept clear: bottom 672 px'), lx: 16, ly: 1264 },
       { kind: 'hatch-in', x: 0, y: 269, w: 65, h: 979, sw, ls }, { kind: 'hatch-in', x: 1015, y: 269, w: 65, h: 979, sw, ls },
       { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, label: composed('A36 overlay', 'Kept clear: sides 65 px'), lx: 16, ly: 60 }],
     export: { name: 'Instagram-Story-Imprisonment-Rates-1080x1920', platform: 'instagram.story' } }],
-    kit_css: card.css, words_records: [{ generator: GEN23, id: 'A36' }] };
+    kit_css: card.css, faults, words_records: [{ generator: GEN23, id: 'A36' }] };
 }
 
 // ------------------------------------------------------------------------------------------------------------- profiles
@@ -396,7 +398,7 @@ function app_a37() {
       + `<div class="so-row">${avatar(av)}<div class="so-col so-ui" style="font-size:15px;line-height:20px"><span class="nm">${esc(P.name)}</span><span class="hd">${esc(P.handle)} ${illus(F)}</span></div></div>`
       + est_tag(wait, { ground: 'white' }) + card(cw, cut)
       + `<p class="so-ui hd" style="font-size:13px;line-height:18px">${esc(P.address)} ${illus(F)}</p>`
-      + est_tag(composed(`A37 ${key}`, `${plat === 'x' ? 'The card cut to 2:1 at X’s column, 506 px' : 'The card whole at Threads’ measured landscape width, 537.5 px'}: ${F.estimate}`), { ground: 'white' })
+      + est_tag(composed(`A37 ${key}`, plat === 'x' ? `The card cut to 2:1 at X’s column, 506 px: ${F.estimate}` : `The card whole at 537.5 px, the landscape width ${F.measured}; that Threads draws a link card so: ${F.estimate}`), { ground: 'white' })
       + part_box(F[`${plat}_buttons`], { ground: 'white', style: `width:${cw}px;height:36px` }) + `</div></div>`,
     alt: composed(`A37 ${key} alt`, `A link to the website as ${plat === 'x' ? 'X’s large card draws it, cut to 2:1' : 'Threads draws its link preview, whole'}: the special districts article’s share image, with the address labeled Illustrative under it and the platform’s buttons as a labeled box.`) });
   return { views: [view('x-card', 'x', 506, true, 40), view('threads-card', 'threads', 537.5, false, 36)], extra_css: c.css,

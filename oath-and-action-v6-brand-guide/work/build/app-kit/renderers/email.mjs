@@ -202,7 +202,7 @@ export async function render(spec) {
   const still = (d, ground) => still_html(d, ground);
   STATE = { W, urls, light, dark, still, faults, spec };
   // the image exports first (each a view with no frame): their pixel sizes set the file's attributes
-  const imgv = (key, w, h, scale, html, alt, name, ground = 'charcoal') => ({ key, w, h, scale, theme: 'light', frame: false, alt: alt || composed('A29 image', `The email's ${key} image.`),
+  const imgv = (key, w, h, scale, html, alt, name, ground = 'charcoal') => ({ key, w, h, scale, theme: 'light', frame: false, alt: alt || '',
     html: `<div class="em-pic oa-surface-${ground}" style="width:${w}px;height:${h}px">${html}</div>`, measure: h === 0, pad_bottom: 0,
     export: { name, platform: null, expect: null, note: 'an image of the working email; no row of the specifications table covers it yet (Request R-S1)' } });
   const l3 = mark(L3M, { cls: 'em-mk', width: 282, height: 48, red: 'signature' });

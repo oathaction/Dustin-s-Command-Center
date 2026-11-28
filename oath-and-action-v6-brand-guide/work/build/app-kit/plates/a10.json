@@ -3,7 +3,7 @@
  "type": "favicon-set",
  "title": null,
  "css": "favicon-set.css",
- "written": "2026-11-25T00:48:05.209Z",
+ "written": "2026-11-28T22:26:33.802Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": {
@@ -72,6 +72,6 @@
   "work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg": "f8a2aedcea4e135009cc75e50db6b55c5fc1246a77502d8ef6edca3072a0617d",
   "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
-  "work/research/20261121_Platform-Specifications.json": "51d4ea0d0db543cfcda052285fa7250dcaae899f06fb6b87f307405318a95ebe"
+  "work/research/20261121_Platform-Specifications.json": "4ff39367cbcc1e2d3775cf831d6bbcb6dc0d0e83ba3b926d9e4cba2bb87ef046"
  }
 }

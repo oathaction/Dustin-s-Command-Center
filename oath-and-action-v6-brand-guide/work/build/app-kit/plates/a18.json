@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "The sheet for Domain D10, Taking part, trust and shared norms | The Register | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-11-25T00:51:41.256Z",
+ "written": "2026-11-28T22:28:50.934Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -112,7 +112,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-11-25T00:52:26.473Z",
+  "ran": "2026-11-28T22:29:42.957Z",
   "pass": 80,
   "fail": 0,
   "first_fail": null,

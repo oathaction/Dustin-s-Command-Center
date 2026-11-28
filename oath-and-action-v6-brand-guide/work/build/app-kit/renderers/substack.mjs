@@ -27,9 +27,9 @@ const r2 = (x) => +(+x).toFixed(2);
 // ------------------------------------------------------------------------------------------------------------- parts
 // B on the Charcoal tile at px, 58 percent of its height (Rule 04.7), as favicon-set.mjs's app icon draws it; round: the
 // circle an app cuts
-function tile(px, { round = false } = {}) {
+function tile(px, { round = false, radius = 0 } = {}) {
   const bh = r2(0.58 * px), bw = r2(93.29 * bh / 102.69);
-  return `<div class="sb-tile" style="width:${px}px;height:${px}px${round ? ';border-radius:50%' : ''}">`
+  return `<div class="sb-tile" style="width:${px}px;height:${px}px${round ? ';border-radius:50%' : radius ? `;border-radius:${radius}px` : ''}">`
     + mark(AMP, { cls: 'sb-tile-b', width: bw, height: bh, red: 'signature' }) + `</div>`;
 }
 // the wordmark image as Substack shows it: the 2,688 by 512 file drawn h px tall
@@ -50,6 +50,8 @@ function welcome_image(w) {
   return `<div class="sb-wli" style="width:${r2(w)}px;height:${r2(w)}px">`
     + mark(S1, { cls: 'sb-on-ch', width: mw, height: mh, red: 'signature', style: `position:absolute;left:${r2((1200 * k - mw) / 2)}px;top:${r2((1200 * k - mh) / 2)}px` }) + `</div>`;
 }
+// research lead 2's R-1 (November 28, 2026): Substack's drawn sizes measured on live Classic publications
+const MEASURED = 'measured on a live Classic publication, November 28, 2026';
 const illus = (W) => `<span class="sb-illus">${esc(W.illustrative)}</span>`;
 // a slot's sample words with the Illustrative label beside them (DR-302, DR-343): {{name}} in a word field
 const slots = (s, W, vals) => esc(s).replace(/\{\{(\w+)\}\}/g, (m, k) => `<span data-slot="${k}">${esc(vals[k] || k)}</span> ${illus(W)}`);
@@ -58,10 +60,11 @@ const slots = (s, W, vals) => esc(s).replace(/\{\{(\w+)\}\}/g, (m, k) => `<span 
 // its right, Substack's navigation as a box on Newsprint under it (the studio's drawing; sizes the studio's estimate)
 function header(w, W) {
   const narrow = w < 600;
-  const bh = narrow ? 56 : 72, wh = narrow ? 32 : 40, pad = narrow ? 16 : 24, nh = narrow ? 44 : 48;
+  // R-1: a 100 px bar at 1440 with the wordmark at the publisher's 48 px, a 56 px bar on a phone with Substack's 20 px cap
+  const bh = narrow ? 56 : 100, wh = narrow ? 20 : 48, pad = narrow ? 12 : 25, nh = narrow ? 44 : 48;
   return `<div class="sb-head oa-surface-charcoal" style="height:${bh}px;padding:0 ${pad}px">`
     + `<div style="position:absolute;left:${pad}px;top:${(bh - wh) / 2}px">${wordmark_image(wh)}</div>`
-    + part_box(W.frame.substack_buttons, { ground: 'charcoal', style: `position:absolute;right:${pad}px;top:${(bh - (narrow ? 32 : 40)) / 2}px;width:${narrow ? 150 : 220}px;height:${narrow ? 32 : 40}px` })
+    + part_box(W.frame.substack_buttons, { ground: 'charcoal', style: `position:absolute;right:${pad}px;top:${(bh - (narrow ? 32 : 40)) / 2}px;width:${narrow ? 150 : 220}px;height:${narrow ? 32 : 40}px;border-radius:8px` })
     + `</div>`
     + `<div class="sb-nav" style="height:${nh}px">` + part_box(W.frame.substack_nav, { style: `width:${narrow ? w - 32 : 480}px;height:${nh - 16}px` }) + `</div>`;
 }
@@ -107,7 +110,7 @@ const CSS = KF_CSS + STILL_CSS + `
 function sizes_view(spec, W, key, list, est) {
   // the tile at the sizes a platform shows it, each with its words: square for Substack, the circle for the others
   const round = key !== 'substack-sizes';
-  const items = list.map(([px, words]) => `<div class="sb-size" style="width:${Math.max(px, 150)}px">${tile(px, { round })}<p class="sb-cap" data-kit-label="size">${esc(words)}</p></div>`).join('');
+  const items = list.map(([px, words, radius]) => `<div class="sb-size" style="width:${Math.max(px, 150)}px">${tile(px, { round, radius })}<p class="sb-cap" data-kit-label="size">${esc(words)}</p></div>`).join('');
   const w = 32 + list.reduce((a, [px]) => a + Math.max(px, 150), 0) + 32 * (list.length - 1) + 32;
   const h = 32 + Math.max(...list.map(([px]) => px)) + 12 + 54 + 32;
   return { key, w: Math.max(w, 560), h, html: `<div class="sb" style="width:${Math.max(w, 560)}px;height:${h}px"><div class="sb-sizes">${items}</div></div>`,
@@ -126,7 +129,7 @@ function logo(spec) {
     export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-1080x1080', platform: 'substack.logo', also: ['x.avatar', 'threads.avatar', 'instagram.avatar'] } };
   const S = (a, b) => composed('A22 sizes', `${a} px: ${b}`);
   const views = [v1080,
-    sizes_view(spec, W, 'substack-sizes', [[256, S(256, 'the size Substack asks for, at least')], [64, S(64, `Substack’s header, ${est}`)], [40, S(40, `Substack’s lists, ${est}`)]], composed('A22 alt', 'Square, at 256, 64 and 40 px.')),
+    sizes_view(spec, W, 'substack-sizes', [[256, S(256, 'the size Substack asks for, at least')], [40, composed('A22 sizes', `40 px with 8 px corners: Substack’s header, ${MEASURED}`), 8], [32, composed('A22 sizes', `32 px with 8 px corners: the smallest Substack draws it, ${MEASURED}`), 8]], composed('A22 alt', 'At 256 px, and at 40 and 32 px with the 8 px corners Substack draws.')),
     sizes_view(spec, W, 'x-sizes', [[134, S(134, `X’s profile at 1440, ${est}`)], [80, S(80, `X’s profile on a phone, ${est}`)], [40, S(40, `beside a post, ${est}`)]], composed('A22 alt', 'Cut to a circle at 134, 80 and 40 px, the sizes the studio estimates for X.')),
     sizes_view(spec, W, 'threads-sizes', [[84, S(84, `Threads’ profile at 1440, ${mea}`)], [64, S(64, `Threads’ profile at 390, ${mea}`)], [36, S(36, `beside each post, ${mea}`)]], composed('A22 alt', 'Cut to a circle at 84, 64 and 36 px, the sizes measured on Threads.')),
     sizes_view(spec, W, 'instagram-sizes', [[150, S(150, `Instagram’s profile at 1440, ${est}`)], [77, S(77, `Instagram’s profile on a phone, ${est}`)], [32, S(32, `beside a post, ${est}`)]], composed('A22 alt', 'Cut to a circle at 150, 77 and 32 px, the sizes the studio estimates for Instagram.')),
@@ -142,11 +145,11 @@ function wordmark(spec) {
     alt: composed('A23 2688 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 2,688 by 512 px.`),
     layers: [{ kind: 'solid', x: mx, y: my, w: mw, h: mh, sw, ls, label: composed('A23 overlay', 'The wordmark, capitals 249.2 px'), lx: mx, ly: r2(my + mh + 12) },
       { x: r2(mx - cap / 2), y: r2(my - cap / 2), w: r2(mw + cap), h: r2(mh + cap), sw, ls, label: composed('A23 overlay', 'Half a cap height of clear space, inside the file'), lx: 16, ly: 16 }],
-    export: { name: 'Substack-Wordmark-2688x512', platform: 'substack.wordmark' } };
+    export: { name: 'Substack-Wordmark-2688x512', platform: 'substack.wordmark', note: 'drawn as DD-1 section 2.2 sets it; not final: research lead 2 measured Substack’s 20 px cap on a phone, where these capitals draw at 9.7 px (R-1), for the design director' } };
   const hv = (w) => {
-    const h = w < 600 ? 56 + 44 + 68 : 72 + 48 + 48;
+    const h = w < 600 ? 56 + 44 + 68 : 100 + 48 + 48;
     const html = `<div class="sb" style="width:${w}px;height:${h}px">${header(w, W)}`
-      + est_tag(composed('A23 header', `The header and the wordmark at ${w < 600 ? 32 : 40} px tall: ${W.frame.estimate}`), { style: `position:absolute;left:${w < 600 ? 16 : 24}px;bottom:16px` }) + `</div>`;
+      + est_tag(composed('A23 header', `The header bar and the wordmark at ${w < 600 ? '20 px, Substack’s cap on a phone' : '48 px'}: ${MEASURED}`), { style: `position:absolute;left:${w < 600 ? 16 : 24}px;bottom:16px` }) + `</div>`;
     return { key: `header-${w}`, w, h, theme: 'light', html, alt: composed(`A23 header-${w} alt`, `Substack’s header at a ${w} px window, in Charcoal, with the Oath & Action wordmark at its left and Substack’s buttons and navigation as labeled boxes.`), layers: [] };
   };
   return { views: [v, hv(1440), hv(390)], words_records: [{ generator: GEN22, id: 'A23' }] };
@@ -180,15 +183,17 @@ async function post(spec) {
   // the still: the kit's drawing at 327 px and the kit's source block under it (DL13b-1), nothing redrawn; a frame scales it to the
   // column (data-scale-wrap: the build sets the box's height to the still's times the scale)
   const still = () => still_html(ch, 'newsprint');
-  const sizes = (w) => w < 600 ? { col: 358, x: 16, body: 18, lh: 28.8, title: 32, tl: 1.2, sub: 18, h2: 26, h3: 21 } : { col: 728, x: 356, body: 20, lh: 32, title: 40, tl: 1.2, sub: 20, h2: 30, h3: 24 };
+  // F2 and R-1: the column and body measured on November 25; the title 32 px on 36 at both widths, the subtitle 18 on 24
+  // and a Heading 2 30.9 px (27.6 on a phone), measured on November 28
+  const sizes = (w) => w < 600 ? { col: 358, x: 16, body: 18, lh: 28.8, title: 32, tl: 1.125, sub: 18, sl: 24, h2: 27.6, h3: 21 } : { col: 728, x: 356, body: 20, lh: 32, title: 32, tl: 1.125, sub: 18, sl: 24, h2: 30.9, h3: 24 };
   const opener = (w) => {
     const s = sizes(w), vh = w < 600 ? 844 : 900;
-    const top = (w < 600 ? 56 + 44 : 72 + 48) + (w < 600 ? 24 : 48);
+    const top = (w < 600 ? 56 + 44 : 100 + 48) + (w < 600 ? 24 : 48);
     const html = `<div class="sb" style="width:${w}px;height:${vh}px">${header(w, W)}`
       + `<div class="sb-col sb-body" style="left:${s.x}px;top:${top}px;width:${s.col}px">`
-      + est_tag(composed('A26 screen', `The header, the wordmark and the title’s size: ${W.frame.estimate}`), { style: 'margin-bottom:8px' })
+      + est_tag(composed('A26 screen', `The header, the wordmark and the title’s size: ${MEASURED}; the title’s face Substack’s nearest to ours (R-2)`), { style: 'margin-bottom:8px' })
       + `<p class="sb-title" style="font-size:${s.title}px;line-height:${s.tl}">${esc(W.title)}</p>`
-      + `<p class="sb-sub" style="margin-top:12px;font-size:${s.sub}px;line-height:1.5">${esc(W.subtitle)}</p>`
+      + `<p class="sb-sub" style="margin-top:12px;font-size:${s.sub}px;line-height:${s.sl}px">${esc(W.subtitle)}</p>`
       + part_box(W.frame.substack_byline, { style: `margin-top:20px;width:${s.col}px;height:56px` })
       + `<p class="b" style="margin-top:28px;font-size:${s.body}px;line-height:${s.lh}px">${esc(W.kicker)}</p>`
       + W.lead.map((x) => `<p style="margin-top:${r2(s.lh * 0.6)}px;font-size:${s.body}px;line-height:${s.lh}px">${esc(x)}</p>`).join('')
@@ -267,10 +272,10 @@ function welcome(spec) {
   const v = { key: 'welcome-image', w: 1200, h: 1200, theme: 'light', frame: false, html: `<div class="sb" style="width:1200px;height:1200px">${welcome_image(1200)}</div>`,
     alt: W.alt, export: { name: 'Substack-Welcome-Image-1200x1200', platform: 'substack.welcome_image' } };
   const page = (w) => {
-    const vh = w < 600 ? 844 : 800, img = w < 600 ? 240 : 300, col = w < 600 ? w - 32 : 560;
+    const vh = w < 600 ? 844 : 900, img = w < 600 ? 203 : 315, col = w < 600 ? w - 32 : 560;
     const html = `<div class="sb" style="width:${w}px;height:${vh}px"><div class="sb-wl" style="position:absolute;left:${(w - col) / 2}px;top:${w < 600 ? 56 : 96}px;width:${col}px;gap:24px">`
       + welcome_image(img)
-      + est_tag(composed('A28 page', `The image at ${img} px: ${W.frame.estimate}`))
+      + est_tag(composed('A28 page', `The image at ${img} px: ${MEASURED}`))
       + `<p class="d" style="font-size:${w < 600 ? 18 : 20}px;line-height:1.5">${esc(W.description)}</p>`
       + part_box(W.frame.substack_form, { style: `width:${col}px;height:56px` })
       + `<a style="font-size:15px;line-height:24px">${esc(W.skip)}</a>`

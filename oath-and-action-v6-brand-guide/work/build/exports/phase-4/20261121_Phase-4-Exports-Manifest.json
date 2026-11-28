@@ -1,5 +1,5 @@
 {
- "written": "2026-11-25T00:47:18.909Z",
+ "written": "2026-11-28T22:23:38.678Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -635,6 +635,464 @@
    "device_scale": 2,
    "overlay": "safe areas",
    "safe_basis": "studio"
+  },
+  {
+   "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+   "spec": "A22",
+   "platform": "substack.logo",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "1080"
+  },
+  {
+   "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+   "spec": "A22",
+   "platform": "x.avatar",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "1080"
+  },
+  {
+   "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+   "spec": "A22",
+   "platform": "threads.avatar",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "1080"
+  },
+  {
+   "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+   "spec": "A22",
+   "platform": "instagram.avatar",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "1080"
+  },
+  {
+   "file": "20261128_Substack-Wordmark-2688x512.png",
+   "spec": "A23",
+   "platform": "substack.wordmark",
+   "format": "png",
+   "theme": "light",
+   "size": "2,688 by 512 px",
+   "view": "2688",
+   "note": "drawn as DD-1 section 2.2 sets it; not final: research lead 2 measured Substack’s 20 px cap on a phone, where these capitals draw at 9.7 px (R-1), for the design director"
+  },
+  {
+   "file": "20261128_Substack-Email-Banner-1100x220.png",
+   "spec": "A25",
+   "platform": "substack.email_banner",
+   "format": "png",
+   "theme": "light",
+   "size": "1,100 by 220 px",
+   "view": "1100"
+  },
+  {
+   "file": "20261128_Substack-Post-Chart-S28-1456x1309.png",
+   "spec": "A26",
+   "platform": "substack.post_chart",
+   "format": "png",
+   "theme": "light",
+   "size": "1,456 by 1,309 px",
+   "view": "still",
+   "device_scale": 4.4526
+  },
+  {
+   "file": "20261128_Substack-Share-Image-1200x630.png",
+   "spec": "A27",
+   "platform": "substack.social_preview",
+   "format": "png",
+   "theme": "light",
+   "size": "1,200 by 630 px",
+   "view": "1200"
+  },
+  {
+   "file": "20261128_Substack-Welcome-Image-1200x1200.png",
+   "spec": "A28",
+   "platform": "substack.welcome_image",
+   "format": "png",
+   "theme": "light",
+   "size": "1,200 by 1,200 px",
+   "view": "welcome-image"
+  },
+  {
+   "file": "20261128_Email-Masthead-L3-564x96.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "564 by 96 px",
+   "view": "img-masthead",
+   "device_scale": 2,
+   "expect": {
+    "width": 564,
+    "height": 96
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Footer-Lockmark-48x48.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "48 by 48 px",
+   "view": "img-lockmark",
+   "device_scale": 2,
+   "expect": {
+    "width": 48,
+    "height": 48
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Hinge-Divider-B-96x48.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "96 by 48 px",
+   "view": "img-divider",
+   "device_scale": 2,
+   "expect": {
+    "width": 96,
+    "height": 48
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Hinge-Divider-B-Charcoal-96x48.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "96 by 48 px",
+   "view": "img-divider-dark",
+   "device_scale": 2,
+   "expect": {
+    "width": 96,
+    "height": 48
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Chart-S29-1104x1624.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,104 by 1,624 px",
+   "view": "img-chart",
+   "device_scale": 3.3761,
+   "expect": {
+    "width": 1104,
+    "height": 1624
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Chart-S29-Charcoal-1104x1624.png",
+   "spec": "A29",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,104 by 1,624 px",
+   "view": "img-chart-dark",
+   "device_scale": 3.3761,
+   "expect": {
+    "width": 1104,
+    "height": 1624
+   },
+   "note": "an image of the working email; no row of the specifications table covers it yet (Request R-S1)"
+  },
+  {
+   "file": "20261128_Email-Working-Issue.html",
+   "spec": "A29",
+   "platform": "email.body_width",
+   "format": "html",
+   "width": 600,
+   "size": "the working email, 600 px wide and fluid to 375; 17,237 bytes",
+   "view": "file"
+  },
+  {
+   "file": "20261128_Email-Working-Issue.html",
+   "spec": "A29",
+   "platform": "email.gmail_clip",
+   "format": "html",
+   "size": "17,237 bytes, under Gmail's reported clip",
+   "view": "file"
+  },
+  {
+   "file": "20261128_Email-Working-Issue.txt",
+   "spec": "A29",
+   "platform": "email.body_width",
+   "format": "txt",
+   "size": "2,610 bytes, the plain-text part",
+   "view": "plain-text"
+  },
+  {
+   "file": "20261128_Email-Working-Issue-600-Light.png",
+   "spec": "A29",
+   "platform": "email.body_width",
+   "format": "png",
+   "theme": "light",
+   "size": "600 by 2,668 px",
+   "view": "file-600-light",
+   "note": "a capture of the working file in Chromium"
+  },
+  {
+   "file": "20261128_Email-Working-Issue-600-Dark.png",
+   "spec": "A29",
+   "platform": "email.body_width",
+   "format": "png",
+   "theme": "dark",
+   "size": "600 by 2,672 px",
+   "view": "file-600-dark",
+   "note": "a capture of the working file in Chromium"
+  },
+  {
+   "file": "20261128_Email-Working-Issue-600-Images-Off.png",
+   "spec": "A29",
+   "platform": "email.body_width",
+   "format": "png",
+   "theme": "light",
+   "size": "600 by 2,668 px",
+   "view": "file-600-images-off",
+   "note": "a capture of the working file in Chromium"
+  },
+  {
+   "file": "20261128_Email-Working-Issue-375-Light.png",
+   "spec": "A29",
+   "platform": "email.phone_check",
+   "format": "png",
+   "theme": "light",
+   "size": "375 by 2,774 px",
+   "view": "file-375-light",
+   "note": "a capture of the working file in Chromium"
+  },
+  {
+   "file": "20261128_Email-Working-Issue-375-Dark.png",
+   "spec": "A29",
+   "platform": "email.phone_check",
+   "format": "png",
+   "theme": "dark",
+   "size": "375 by 2,778 px",
+   "view": "file-375-dark",
+   "note": "a capture of the working file in Chromium"
+  },
+  {
+   "file": "20261128_Email-Working-Issue-375-Images-Off.png",
+   "spec": "A29",
+   "platform": "email.phone_check",
+   "format": "png",
+   "theme": "light",
+   "size": "375 by 2,774 px",
+   "view": "file-375-images-off",
+   "note": "a capture of the working file in Chromium"
+  },
+  {
+   "file": "20261128_X-Header-1500x500.png",
+   "spec": "A30",
+   "platform": "x.header",
+   "format": "png",
+   "theme": "light",
+   "size": "1,500 by 500 px",
+   "view": "header"
+  },
+  {
+   "file": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+   "spec": "A33",
+   "platform": "x.post_portrait",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "x"
+  },
+  {
+   "file": "20261128_Threads-Post-Minimum-Wage-1080x1350.png",
+   "spec": "A33",
+   "platform": "threads.image",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "threads"
+  },
+  {
+   "file": "20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
+   "spec": "A34",
+   "platform": "instagram.portrait",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "portrait",
+   "note": "the chart kit’s own PNG, copied byte for byte (DL13b-5)"
+  },
+  {
+   "file": "20261128_Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080.png",
+   "spec": "A34",
+   "platform": "instagram.square",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "square",
+   "note": "the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
+   "spec": "A35",
+   "platform": "instagram.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-1"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
+   "spec": "A35",
+   "platform": "threads.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-1"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
+   "spec": "A35",
+   "platform": "instagram.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-2"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
+   "spec": "A35",
+   "platform": "threads.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-2"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
+   "spec": "A35",
+   "platform": "instagram.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-3"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
+   "spec": "A35",
+   "platform": "threads.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-3"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
+   "spec": "A35",
+   "platform": "instagram.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-4"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
+   "spec": "A35",
+   "platform": "threads.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-4"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
+   "spec": "A35",
+   "platform": "instagram.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-5"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
+   "spec": "A35",
+   "platform": "threads.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-5"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
+   "spec": "A35",
+   "platform": "instagram.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-6"
+  },
+  {
+   "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
+   "spec": "A35",
+   "platform": "threads.carousel",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,350 px",
+   "view": "slide-6"
+  },
+  {
+   "file": "20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
+   "spec": "A35",
+   "platform": "x.post_four_square",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "x-1"
+  },
+  {
+   "file": "20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
+   "spec": "A35",
+   "platform": "x.post_four_square",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "x-2"
+  },
+  {
+   "file": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
+   "spec": "A35",
+   "platform": "x.post_four_square",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "x-3"
+  },
+  {
+   "file": "20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
+   "spec": "A35",
+   "platform": "x.post_four_square",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "x-4"
+  },
+  {
+   "file": "20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
+   "spec": "A36",
+   "platform": "instagram.story",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,920 px",
+   "view": "story"
   }
  ]
 }

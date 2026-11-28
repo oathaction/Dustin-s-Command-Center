@@ -260,8 +260,10 @@ def main(out_dir, exports, report=None):
                 print(f"{'PASS' if (v.get('menu') or {}).get('open') else 'FAIL'} {v['png']}: menu {v.get('menu')}")
                 continue
             r = check_view(v, exports, facts["type"])
-            if facts["type"] in ("social-post", "share-image") and v.get("sign_off"):
-                r["feed"] = feed_test(exports / v["png"], v["sign_off"], (500, 360) if facts["type"] == "share-image" else (432, 360))
+            # chat 13b (Engineer S): the Substack card (A27), the social cards, slides, squares and story (A33, A35, A36) take
+            # the same feed test, the 1,200 px card at 500 and 360 px and a 1,080 px export at 432 and 360
+            if facts["type"] in ("social-post", "share-image", "substack", "social") and v.get("sign_off"):
+                r["feed"] = feed_test(exports / v["png"], v["sign_off"], (500, 360) if facts["type"] == "share-image" or v.get("w") == 1200 else (432, 360))
                 if not all(x["pass"] for x in r["feed"].values()):
                     r["faults"].append("the feed test fails")
                 nsh = r["shares"]["newsprint"]
