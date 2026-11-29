@@ -1,6 +1,6 @@
 # Handoff for the next session: Oath & Action Edition 06 (thirty-seventh handoff, November 29)
 
-Written November 29, 2026, at the close of chat 13b. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261124_Next-Session-Handoff_V36.md`. V5's sections 3 to 5, section 3 of V8 to V36, and section 3 below hold together. This chat logged DR-346 and DR-347 and the calls D4-538 to D4-727; the change ledger runs to C-214 (C-215 is next, D4-728 is next). The next chat is chat 14 (work tracker row `c13`).
+Written November 29, 2026, at the close of chat 13b. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261124_Next-Session-Handoff_V36.md`. V5's sections 3 to 5, section 3 of V8 to V36, and section 3 below hold together. This chat logged DR-346 and DR-347 and the calls D4-538 to D4-729; the change ledger runs to C-215 (C-216 is next, D4-730 is next). The next chat is chat 14 (work tracker row `c13`).
 
 ## 1. Where things stand
 
@@ -15,7 +15,7 @@ Phase 4 is active (Gate 3, G3-01 to G3-09). Chat 13b ran from November 25 to 29 
 
 **The page of record:** the strict build of commit `885dde09`, 14,237,935 bytes, 24 chapters, 430 rules, 812 specimens, exit 0, 0 warnings. Chapter 22 348,717 against 386,000; chapter 23 347,837 against 875,000. The projection is 15.75 MB, 245,619 bytes under 16 MB; the forecast's mid is about 15.73 MB.
 
-**The closing check:** QUICK_CHECK_LINE
+**The closing check failed.** The quick check without screenshots on the page of record (00:08:26 to 00:59:12 UTC, November 29) gives 430 rules, 868 specimens, 5,252 same-page links and 14 failures, 7 at each of 1440 and 390 px, every one in chapters 22 and 23; every other test passes (key paths, fonts, motion, red and Prussian, the start page, the selection guide, the token table, the palette plate). Its file is `work/boards/phase-4/chat-13b/20261129_Quick-Check-Results.json`. The register holds the failures as QC13b-1 to QC13b-6 (D4-728). Chapters 22 and 23 are not ready for review until they pass.
 
 **Published:** this chat's progress board at https://claude.ai/artifact/4GJYSGSsV64ZpKyfJ92FDF (asks nothing; 134 pictures). Unchanged: board 1 at https://claude.ai/artifact/51DCjuwjxqj4RNisSFuFfd, the chapters page as version 16 at https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF. The work tracker is at https://claude.ai/artifact/57na3V5WrhNayPNYxXLaHA (row `c12` done; `c13` is chat 14).
 
@@ -25,6 +25,9 @@ As the Gate 3 report's section 9 sets it: chapter 23's YouTube, TikTok and Linke
 
 ### A. Opening
 On "Oath & Action Brand Polish - Round 2", chosen in the environment menu before the first message (DR-300, DR-328): `get_environment` first, then fetch the branch, V11's three setup steps, the three key tests, and a strict build matching section 1's figures. Write the chat's brief from `work/handoffs/phase-4/20261125_Chat-13b-Brief.md`'s form with this chat's scratch path, lock and browser gate (V35's: free memory as well as browsers). Recreate `browsers.sh` from the brief's words; the chat 13b scratch is gone.
+
+### A2. First: the closing check's failures (QC13b-1 to QC13b-6)
+Before any new channel, since chapter 23's next channels use the same renderers. Most share one cause: chapters 22 and 23's kit drawings place as live guide text, where chapter 20's place as C4 page frames, pictures the check reads as pictures (D4-136, D4-209). Engineer S's successor places them as C4 frames (`renderers/kit-frame.mjs` and the two generators), with W12b-1's hatch fix for the duplicate id; the design director rules any drawing that must stay live and puts each fault drawing as a picture (D4-299); the editor recasts the 46 "the studio" phrases in the guide's own voice (H11). Then the quick check again on a quiet machine (about 50 minutes on this page).
 
 ### B. Chapter 23's last three channels and the video frames
 The research lead rereads YouTube's, TikTok's and LinkedIn's pages on the build day (DR-292); P4-1's both LinkedIn banners; the design director's DD-4 in the same specs file; Engineer S's `social.mjs` and `video-frame.mjs` (A21) extended, never copied; the data lead's rulings and sign-offs; the editor's words. Register rows that land here: CL12b-1 with CD12b-S2 (Rule 16.11's overlay), CD12b-S4 (S04 across the title-safe width once the landscape safe area is set), "S04's words on a phone" (Dustin's choice at chapter 23), and DL13b-NF1 (DR-268's 1,080 by 1,920 frame of S95 needs a third crop in S95's approved spec: Dustin's word by name).
@@ -89,12 +92,12 @@ How to work with me:
 - `work/build/scripts/phase-4/phase4_ch22_build.py`, `phase4_ch23_build.py`, `chat_13b_progress_build.py`
 - `work/build/app-kit/renderers/substack.mjs`, `email.mjs`, `social.mjs`, `kit-frame.mjs`, `hinge-keyline.mjs`; specs `a22` to `a37`; their plates; the exports dated 20261128 in `work/build/exports/phase-4/`
 - Chapters 22 and 23's chapter files, manifests and specimens in `work/build/guide/`
-- `work/boards/phase-4/chat-13b/` (the progress board and its pictures)
+- `work/boards/phase-4/chat-13b/` (the progress board, its pictures, the closing check's results and the build report)
 
 **Modified**
 - `work/build/scripts/phase-2/guide_build.py`, `work/build/scripts/phase-3/guide_charts.py`; the identity, chapter 01, 02, 13, 15, 18, 19, 20 and 21 generators named in C-198 to C-214; chapter 18's masthead code; S66's data sidecar; `share-image.mjs`, `social-post.mjs`, `site-parts.mjs`; `check-dimensions.py`; the kit plates A01 to A21 and the exports manifest; the chapter files and specimens those generators write
 - `work/research/20261121_Platform-Specifications.md` and `.json`
-- `work/ledger/20261020_Decision-Log.md` (DR-346, DR-347, D4-538 to D4-727), `20261020_Change-Ledger.md` (C-198 to C-214), `20261116_Deferred-Fixes-Register.md` (the chat 13b section)
+- `work/ledger/20261020_Decision-Log.md` (DR-346, DR-347, D4-538 to D4-729), `20261020_Change-Ledger.md` (C-198 to C-215), `20261116_Deferred-Fixes-Register.md` (the chat 13b section)
 - Outside the repository: the work tracker's row `c12`
 
 All commits are on `claude/friendly-brahmagupta-tonmfa`, pushed. `source/` and `deliverables/` are unchanged.
