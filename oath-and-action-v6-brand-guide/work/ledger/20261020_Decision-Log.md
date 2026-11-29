@@ -8364,3 +8364,19 @@ The board builder was still running when the clerk read its notes (00:10 UTC, No
 | D4-719 | Of accessibility lead 2's ten faults, AL13b-1 (Rule 22.1's failure plate with live red buttons, 3 axe contrast violations) is fixed before the closing check, as a picture (D4-211, D4-299); AL13b-2, -3, -5 to -10 go to the register for chat 14's review and fix pass of chapters 22 and 23 | A guide check failure blocks the close; the rest are review-level faults in plates the chat 14 review reads anyway, and this chat's context is near its end |
 | D4-720 | AL13b-4: chapters 22 and 23's plates follow DR-332's treatment (under 48em, phone frames first and each wide frame a line that opens its export) where they show a wide frame, made in chat 14's fix pass | One rule for every page plate in the guide; DR-332 set it for chapters 20 and 21, and the new chapters are not yet approved |
 | D4-721 | Accessibility lead 2's two slips are recorded: a short debug browser opened at 23:48 UTC while the gate read WAIT, and a stray file made in the project root by a malformed sed command, deleted before the commit | A slip is recorded (D4-427, D4-429) |
+
+### Board builder, after the clerk's pass
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-722 | Section 2 reads a second strict build (00:10:49 to 00:11:10 UTC, November 29; 14,237,935 bytes), made after accessibility lead 2's chapter 19 map and the main session's Rule 22.1 fix landed; the "after" pictures stay from the 23:35 build | Split chapter by chapter (each `section.chapter` hashed, build dates set aside), the two builds differ only in chapters 19 and 22 and the build date, and no picture on the board comes from either chapter; section 2 then reads the latest tree |
+| D4-723 | Accessibility lead 2's checks, landed at 00:04 UTC, print in section 5 in plain words (`A11Y` in the script) in place of the slot the brief allowed | The brief: include them if they have landed by the time the board is written |
+| D4-724 | The page carries no doctype, `html`, `head` or `body` of its own, opens with its `<title>`, and keeps its side gutter in `max(16px, env(safe-area-inset-*))` with `claude:viewport-fit-sides` | The Artifact quickstart's page contract: the publish wraps the file in its own skeleton (D4-501's whole document was for chat 12b's board under the earlier contract) |
+| D4-725 | On a phone the weight tables stack, each cell labeled, and each figure is at least 240 px wide so a 24 px picture's caption has room | At 390 px two tables and two caption chips pushed the page to 447 and 403 px wide; after the change, 390 of 390 |
+
+### Main session, the close
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-726 | The board builder's one slip is recorded: an 8-second page check started at 00:18 UTC while the gate read "WAIT: 2 browsers"; its later checks ran on the gate | A slip is recorded (D4-427, D4-429, D4-721) |
+| D4-727 | The board builder's BB13b-1 to BB13b-4 (A28's welcome-email frames with a label over the email's last words, "Public Law 119-12" broken at its hyphen on A35, A29's divider PNG to check for a clipped ampersand, A22's Threads labels on the frame's edge) go to the register for chat 14's fix pass, unfixed | Found after the last kit build, in the board's pictures; craft faults the chat 14 review reads in the same frames |

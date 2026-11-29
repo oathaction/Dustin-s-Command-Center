@@ -1,10 +1,10 @@
 # Handoff for the next session: Oath & Action Edition 06 (thirty-seventh handoff, November 29)
 
-Written November 29, 2026, at the close of chat 13b. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261124_Next-Session-Handoff_V36.md`. V5's sections 3 to 5, section 3 of V8 to V36, and section 3 below hold together. This chat logged DR-346 and DR-347 and the calls D4-538 to D4-721; the change ledger runs to C-214 (C-215 is next, D4-722 is next). The next chat is chat 14 (work tracker row `c13`).
+Written November 29, 2026, at the close of chat 13b. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261124_Next-Session-Handoff_V36.md`. V5's sections 3 to 5, section 3 of V8 to V36, and section 3 below hold together. This chat logged DR-346 and DR-347 and the calls D4-538 to D4-727; the change ledger runs to C-214 (C-215 is next, D4-728 is next). The next chat is chat 14 (work tracker row `c13`).
 
 ## 1. Where things stand
 
-Phase 4 is active (Gate 3, G3-01 to G3-09). Chat 13b ran from November 25 to 29 on "Oath & Action" with no data key, at Dustin's word (DR-346); the work read none. The container restarted between November 25 at about 01:15 UTC and November 28 at 21:49 UTC; every file on disk survived, three owners' runs ended mid-task with their work already finished, and the main session reran their closing checks (D4-701 to D4-721 hold the record).
+Phase 4 is active (Gate 3, G3-01 to G3-09). Chat 13b ran from November 25 to 29 on "Oath & Action" with no data key, at Dustin's word (DR-346); the work read none. The container restarted between November 25 at about 01:15 UTC and November 28 at 21:49 UTC; every file on disk survived, three owners' runs ended mid-task with their work already finished, and the main session reran their closing checks (D4-701 to D4-721 and D4-726 to D4-727 hold the record).
 
 **Board 1's answers, applied (DR-329 to DR-340), and DR-347.** Each through its generator, each proved to change only what it names:
 - Item 1 and item 3 (Engineer M): chapters 14, 15, 16, 20 and 21 left `IN_PROGRESS`; C1 (3a, 3b, 3c, 3d) is a build step with a `--no-c1` switch, proved pixel for pixel; 3b reads a committed cache (`work/build/cache/png/`) so the build needs no new tool; the proof and forecast scripts live in `work/build/scripts/phase-4/weight/` (`c1.py`, `run.sh --proof`, `forecast.py`). 1b's forecast prints beside the projection on every build; chapters 22 and 23 re-allocated from its mid (386,000 and 875,000).
@@ -17,7 +17,7 @@ Phase 4 is active (Gate 3, G3-01 to G3-09). Chat 13b ran from November 25 to 29 
 
 **The closing check:** QUICK_CHECK_LINE
 
-**Published:** this chat's progress board at BOARD_URL (asks nothing). Unchanged: board 1 at https://claude.ai/artifact/51DCjuwjxqj4RNisSFuFfd, the chapters page as version 16 at https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF. The work tracker is at https://claude.ai/artifact/57na3V5WrhNayPNYxXLaHA (row `c12` done; `c13` is chat 14).
+**Published:** this chat's progress board at https://claude.ai/artifact/4GJYSGSsV64ZpKyfJ92FDF (asks nothing; 134 pictures). Unchanged: board 1 at https://claude.ai/artifact/51DCjuwjxqj4RNisSFuFfd, the chapters page as version 16 at https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF. The work tracker is at https://claude.ai/artifact/57na3V5WrhNayPNYxXLaHA (row `c12` done; `c13` is chat 14).
 
 ## 2. Next, in order: chat 14
 
@@ -30,7 +30,7 @@ On "Oath & Action Brand Polish - Round 2", chosen in the environment menu before
 The research lead rereads YouTube's, TikTok's and LinkedIn's pages on the build day (DR-292); P4-1's both LinkedIn banners; the design director's DD-4 in the same specs file; Engineer S's `social.mjs` and `video-frame.mjs` (A21) extended, never copied; the data lead's rulings and sign-offs; the editor's words. Register rows that land here: CL12b-1 with CD12b-S2 (Rule 16.11's overlay), CD12b-S4 (S04 across the title-safe width once the landscape safe area is set), "S04's words on a phone" (Dustin's choice at chapter 23), and DL13b-NF1 (DR-268's 1,080 by 1,920 frame of S95 needs a third crop in S95's approved spec: Dustin's word by name).
 
 ### C. The review of chapters 22 and 23, the fix pass, the rescore
-The six readings with the simulated panel, one fix pass, DR-191's short second pass and the creative director's scores (an item ships at 4 or more on all six criteria). The fix pass takes the register's chat 13b rows marked "For chat 14's fix pass", among them AL13b-2, -3, -5 to -10 and AL13b-4 (chapters 22 and 23 follow DR-332's phone treatment, D4-720; design director 2's D4-660 said otherwise and D4-720 governs). The four-width guide check on the final page.
+The six readings with the simulated panel, one fix pass, DR-191's short second pass and the creative director's scores (an item ships at 4 or more on all six criteria). The fix pass takes the register's chat 13b rows marked "For chat 14's fix pass", among them AL13b-2, -3, -5 to -10, BB13b-1 to BB13b-4 and AL13b-4 (chapters 22 and 23 follow DR-332's phone treatment, D4-720; design director 2's D4-660 said otherwise and D4-720 governs). The four-width guide check on the final page.
 
 ### D. Phase 4 board 2
 Every channel's applications at true size with their overlays and export sizes; the working email at 600 and 375 px with images off; and, for Dustin's answer: the handles once he names them (DR-302); the Substack wordmark upload test (RL13b2-4: A23 at 3,180 by 288 px, which Substack's uploader may limit to 21:4); the publishing cadence for the welcome emails (ED2-NF4); the Substack post's 1440 px Newsprint share under Substack's own layout (DD2-NF1); Instagram's 3:4 posts beside our 4:5 (DD2-NF4); RL13b-1 and RL13b-2; DL13b-NF1. When the chapters page is next published, item 4's 18 exports go up beside it as supporting files (`exports/<file>`), or its 21 lines open nothing.
@@ -94,7 +94,7 @@ How to work with me:
 **Modified**
 - `work/build/scripts/phase-2/guide_build.py`, `work/build/scripts/phase-3/guide_charts.py`; the identity, chapter 01, 02, 13, 15, 18, 19, 20 and 21 generators named in C-198 to C-214; chapter 18's masthead code; S66's data sidecar; `share-image.mjs`, `social-post.mjs`, `site-parts.mjs`; `check-dimensions.py`; the kit plates A01 to A21 and the exports manifest; the chapter files and specimens those generators write
 - `work/research/20261121_Platform-Specifications.md` and `.json`
-- `work/ledger/20261020_Decision-Log.md` (DR-346, DR-347, D4-538 to D4-721), `20261020_Change-Ledger.md` (C-198 to C-214), `20261116_Deferred-Fixes-Register.md` (the chat 13b section)
+- `work/ledger/20261020_Decision-Log.md` (DR-346, DR-347, D4-538 to D4-727), `20261020_Change-Ledger.md` (C-198 to C-214), `20261116_Deferred-Fixes-Register.md` (the chat 13b section)
 - Outside the repository: the work tracker's row `c12`
 
 All commits are on `claude/friendly-brahmagupta-tonmfa`, pushed. `source/` and `deliverables/` are unchanged.
