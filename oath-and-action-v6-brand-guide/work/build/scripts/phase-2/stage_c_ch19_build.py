@@ -209,24 +209,24 @@ def check_printed(printed):
 # yet; the chapter that owes it), none (no product does the thing today; the chapter that would add it). Rules are
 # listed with the one that states the criterion most fully first.
 MAP = {
-    '1.1.1': ('met', ['19.2', '10.6', '11.13', '18.23'], 'Charts and atlas drawings add their table and reading guide in chapters 14 and 15.'),
+    '1.1.1': ('met', ['19.2', '10.6', '11.13', '18.23', '22.9', '22.6', '23.3', '23.10'], 'Charts and atlas drawings add their table and reading guide in chapters 14 and 15.'),  # chat 13b: Rules 22.9, 22.6, 23.3 and 23.10
     '1.2.1': ('met', ['16.12'], 'Every video publishes a transcript that also says what the screen shows. No product publishes sound alone today.'),  # chat 11: chapter 16's own WCAG rows
     '1.2.2': ('met', ['16.11'], ''),  # chat 11: chapter 16's own WCAG rows
     '1.2.3': ('met', ['16.12'], ''),  # chat 11
     '1.2.4': ('none', [], 'No product streams live today; chapter 23 if one does.'),
     '1.2.5': ('met', ['16.12'], ''),  # chat 11
-    '1.3.1': ('met', ['20.1', '21.1', '18.10', '18.3', '18.17', '18.6', '18.7', '20.3', '11.5'], 'Tables, forms, lists, landmarks and the current place keep their structure in markup, and every page sets its landmarks and its headings in order (Rules 20.1 and 21.1).'),  # chat 12, AX named place 13: Rule 20.1's Order and Headings rows
-    '1.3.2': ('met', ['20.1', '21.1', '18.22', '18.6'], 'A page’s markup runs in the order a reader sees it at every width, and each component keeps its own order.'),  # chat 12
+    '1.3.1': ('met', ['20.1', '21.1', '18.10', '18.3', '18.17', '18.6', '18.7', '20.3', '11.5', '22.8', '22.4', '22.5'], 'Tables, forms, lists, landmarks and the current place keep their structure in markup, and every page sets its landmarks and its headings in order (Rules 20.1 and 21.1).'),  # chat 12, AX named place 13: Rule 20.1's Order and Headings rows; chat 13b: Rules 22.8, 22.4 and 22.5
+    '1.3.2': ('met', ['20.1', '21.1', '18.22', '18.6', '22.8', '23.7'], 'A page’s markup runs in the order a reader sees it at every width, and each component keeps its own order.'),  # chat 12; chat 13b: Rules 22.8 and 23.7
     '1.3.3': ('met', ['19.3'], ''),
     '1.3.4': ('met', ['19.6'], ''),
     '1.3.5': ('met', ['18.17'], ''),
-    '1.4.1': ('met', ['05.4', '17.8', '17.10', '18.2', '18.5', '18.7', '19.3', '11.2', '11.17', '12.6'], ''),
+    '1.4.1': ('met', ['05.4', '17.8', '17.10', '18.2', '18.5', '18.7', '19.3', '11.2', '11.17', '12.6', '22.1'], ''),  # chat 13b: Rule 22.1, links underlined in a post
     '1.4.2': ('none', ['17.3'], 'No product plays sound; chapter 23 if a page ever does.'),
-    '1.4.3': ('met', ['05.2', '26.7'], ''),
-    '1.4.4': ('met', ['19.6', '07.5', '06.2'], ''),
-    '1.4.5': ('met', ['19.4'], ''),
-    '1.4.10': ('met', ['07.6', '19.6', '18.11'], ''),
-    '1.4.11': ('met', ['05.5', '17.8', '17.9', '11.2'], ''),
+    '1.4.3': ('met', ['05.2', '26.7', '22.9', '23.2'], ''),  # chat 13b: Rules 22.9 and 23.2
+    '1.4.4': ('met', ['19.6', '07.5', '06.2', '22.8'], ''),  # chat 13b: Rule 22.8
+    '1.4.5': ('met', ['19.4', '22.4'], ''),  # chat 13b: Rule 22.4
+    '1.4.10': ('met', ['07.6', '19.6', '18.11', '22.8'], ''),  # chat 13b: Rule 22.8
+    '1.4.11': ('met', ['05.5', '17.8', '17.9', '11.2', '22.9'], ''),  # chat 13b: Rule 22.9
     '1.4.12': ('met', ['19.6'], ''),
     '1.4.13': ('part', ['18.23', '18.6', '11.13'], 'A drawing’s readout stays in its own line and covers nothing, and menus open on a press; no rule yet sets the three conditions for words that show on hover or focus, such as a tooltip, which chapter 18 owes if a product adds one.'),
     '2.1.1': ('met', ['18.1', '18.9', '18.23', '19.5'], 'Every rule of chapter 18 gives its keyboard path.'),
@@ -236,11 +236,11 @@ MAP = {
     '2.2.2': ('met', ['17.3', '17.4', '18.22'], ''),
     '2.3.1': ('part', ['17.1', '17.3'], 'Motion plays only on request; chapter 23 owes the flash test for video.'),
     '2.4.1': ('met', ['18.5', '18.6'], ''),
-    '2.4.2': ('met', ['20.4'], ''),  # chat 11: Rule 20.4
+    '2.4.2': ('met', ['20.4', '22.8'], ''),  # chat 11: Rule 20.4; chat 13b: Rule 22.8, the email’s title (WCAG2ICT)
     '2.4.3': ('met', ['20.1', '21.1', '20.2', '18.6', '18.16', '18.17', '18.21', '18.22', '18.23', '21.13'], 'Focus follows the page from the skip link to the footer, and each component says where focus goes.'),  # chat 12
-    '2.4.4': ('met', ['18.5', '18.14', '11.15'], ''),
+    '2.4.4': ('met', ['18.5', '18.14', '11.15', '22.10'], ''),  # chat 13b: Rule 22.10
     '2.4.5': ('part', ['21.1', '21.14', '21.8', '21.6', '18.15', '18.7', '20.1', '20.3'], 'Every atlas page has two ways in: the atlas’s views with the breadcrumb, and the indexes and chips that link each record. Chapter 20 owes a second way to an article, such as a search or its part’s list of pieces.'),  # chat 12
-    '2.4.6': ('met', ['18.17', '20.7', '21.12', '21.10', '18.3', '11.13'], 'Each label names its control and each heading its topic: an article’s headline answers its question, and a record’s page heads with its chip and its stored title.'),  # chat 12
+    '2.4.6': ('met', ['18.17', '20.7', '21.12', '21.10', '18.3', '11.13', '22.4', '22.5'], 'Each label names its control and each heading its topic: an article’s headline answers its question, and a record’s page heads with its chip and its stored title.'),  # chat 12; chat 13b: Rules 22.4 and 22.5
     '2.4.7': ('met', ['17.9', '05.4'], 'Every rule of chapter 18 draws the ring in its states.'),
     '2.4.11': ('met', ['18.6', '18.11'], ''),
     '2.5.1': ('met', ['19.5', '18.23'], ''),
@@ -248,8 +248,8 @@ MAP = {
     '2.5.3': ('met', ['11.13', '18.1', '18.13'], ''),
     '2.5.4': ('met', ['19.5'], ''),
     '2.5.7': ('met', ['19.5'], ''),
-    '2.5.8': ('met', ['11.7', '18.1'], 'Every rule of chapter 18 gives its target size.'),
-    '3.1.1': ('met', ['20.4'], ''),  # chat 11: Rule 20.4
+    '2.5.8': ('met', ['11.7', '18.1', '22.10'], 'Every rule of chapter 18 gives its target size.'),  # chat 13b: Rule 22.10
+    '3.1.1': ('met', ['20.4', '22.8'], ''),  # chat 11: Rule 20.4; chat 13b: Rule 22.8
     '3.1.2': ('gap', [], 'Chapter 02 owes the writer’s rule for a passage in another language. Rule 20.4 already gives its markup.'),  # chat 11
     '3.2.1': ('met', ['18.3', '18.9', '20.2', '21.3', '21.13'], 'Every control acts on a press and never on focus, the website’s menu and the atlas’s questions and stepper included.'),  # chat 12
     '3.2.2': ('met', ['18.3', '18.4', '18.16'], ''),
