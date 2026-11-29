@@ -4,7 +4,21 @@ Board builder, chat 13b, November 28, 2026, started 23:32 UTC (read with `date -
 
 ## Where I am
 
-00:06 UTC, November 29. Script written; strict build of today's tree done (23:35 UTC); captures done; the board builds and its text checks pass. Next: look at every picture, the 390 and 1440 px check, publication.
+00:23 UTC, November 29. Done. The board is published privately at https://claude.ai/artifact/4GJYSGSsV64ZpKyfJ92FDF (version 1, version id 1795911774-35bf, 00:22 UTC), from `work/boards/phase-4/chat-13b/20261128_Chat-13b-Progress.html` (130,750 bytes) with its 134 pictures in `img/` (6,123,990 bytes with the page). It is private: whoever should see it needs it shared from the page's Share menu.
+
+### How to rebuild it
+
+```
+S=/tmp/claude-0/-home-user-Dustin-s-Command-Center/8ef25629-e16e-52f8-8c11-3387b872b013/scratchpad/c13b
+flock $S/build.lock python3 -I work/build/scripts/phase-2/guide_build.py --strict --out $S/board-builder/guide.html
+mkdir -p $S/board-builder/review/chapters && cp work/build/guide/chapters/{14-data-visualization,22-newsletter-and-email,23-social-and-video}.json $S/board-builder/review/chapters/
+flock $S/build.lock python3 -I work/build/scripts/phase-2/guide_build.py --chapters $S/board-builder/review/chapters --out $S/board-builder/review/review.html
+bash $S/browsers.sh    # its own command; go on only on "OK to open one"
+python3 -I work/build/scripts/phase-4/chat_13b_progress_build.py --capture        # [--only kl,kl347,e11b,texts,same,r207,frames,cover]
+flock $S/build.lock python3 -I work/build/scripts/phase-2/guide_build.py --strict --out $S/board-builder/build2/guide.html   # the report section 2 reads
+python3 -I work/build/scripts/phase-4/chat_13b_progress_build.py                  # [--report JSON] [--after-report JSON]
+```
+The build exits 1, and names each fault, on an em or en dash, a filler or corporate word, a gendered pronoun, a straight apostrophe, an unfilled placeholder, an image without real alt text, a missing picture, or a code (DR, D4, AL, register codes, application and chart ids) whose words do not sit beside its first use.
 
 ## Routine calls
 

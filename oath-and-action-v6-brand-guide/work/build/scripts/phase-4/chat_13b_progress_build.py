@@ -7,15 +7,16 @@ same way; what the studio checked and did not; and what comes to Phase 4 board 2
 
 Usage, from the project folder:
   python3 -I work/build/scripts/phase-4/chat_13b_progress_build.py --capture --now PAGE --review PAGE [--only a,b]
-  python3 -I work/build/scripts/phase-4/chat_13b_progress_build.py --report JSON [--caps DIR] [--a11y FILE]
+  python3 -I work/build/scripts/phase-4/chat_13b_progress_build.py [--report JSON] [--after-report JSON] [--caps DIR] [--a11y FILE]
 
 The second form writes work/boards/phase-4/chat-13b/20261128_Chat-13b-Progress.html and its img/ folder (lossless
 WebP). It reads the captures in --caps (made by the first form), the strict build's report (--report) for every byte
 figure, version 16's report (work/boards/phase-4/chat-12b/20261124_Guide-Preview-V16-Build-Report.json), the exports
 in work/build/exports/phase-4/ dated 20261128 and their manifest, and the kit's plates (work/build/app-kit/plates/a22.json
-to a37.json) for each view's size and alt. --a11y names a short text file of the accessibility lead's checks, one per
-line, once they land; until then the board prints a marked slot. It never runs a generator and never writes outside the
-board folder.
+to a37.json) for each view's size and alt. --after-report is the report of the build the after pictures were captured
+from, for its time. The accessibility lead's checks print from A11Y (they landed at 00:04 UTC, November 29); --a11y
+names a text file to print instead, one check per line. It never runs a generator and never writes outside the board
+folder.
 
 The first form captures pictures in one browser, one tab at a time, and runs only when the chat's browser gate prints
 "OK to open one". --now is the board builder's strict build of today's tree; the before pictures come from the
@@ -340,7 +341,7 @@ async function pagePass(browser, which, file) {
       for (const [k, js] of Object.entries(TEXTS)) {
         const box = await unionBox(page, js);
         if (!box) { meta[`${k}-${tag}`] = { missing: true }; save(); continue; }
-        await shotClip(page, box, `${k}-${tag}`, 24);
+        await shotClip(page, box, `${k}-${tag}`, { s66: 12, t0116: 8, t132: 8, t1516: 24 }[k]);
       }
     }
     if (want('e11b')) {
@@ -530,8 +531,8 @@ ANSWERS = [
     ('DR-337', 'The fix that scoped each kit style to its own frames stays, with Rule 15.15’s plate as built.', 'No file changed.', 'Nothing to apply'),
     ('DR-338', 'Chapter 18’s selected look, the current step filled with Prussian, stays.', 'No file changed.', 'Nothing to apply'),
     ('DR-339', 'Both meanings of a dashed line stay.', 'Rule 13.4 gains its sentence at Phase 5, in the editor’s words then.', 'Held for Phase 5'),
-    ('DR-340', 'S66’s source line, chart S66 of the steps a federal rule goes through.',
-     'It now ends “Steps as the law sets them; how long an agency takes is its own practice.”, under S66 in chapter 14 and on the website’s Act page (A08).',
+    ('DR-340', 'The source line of chart S66, the steps a federal rule goes through.',
+     'It now ends “Steps as the law sets them; how long an agency takes is its own practice.” It prints under S66 in chapter 14 and on the website’s Act page (A08).',
      'Chapters 14 and 20'),
     ('DR-347', 'Your answer of November 28: the keyline reaches the twelve hinge headlines on Newsprint built before DR-330.',
      'Eight plates in chapters 01 and 02 and four in chapter 04 now draw it. Each failure plate keeps its one fault, and Rule 04.3’s corrective card keeps its Charcoal B.',
@@ -551,7 +552,8 @@ def pair_row(caps, meta, key, name, alt, cap, results):
     px = key == 'kl-zoom'
     sw = 1 if px else dpr   # the zoom is shown at its own pixels, eight times the mark
     moved = ('the same pixels' if st.get('changed') == 0 else
-             f'{n(st["changed"])} device pixels differ' if st.get('same_size') else 'a different height')
+             f'{n(st["changed"])} device pixels differ' if st.get('same_size') else
+             f'{n(round((hb - ha) / sw))} px taller, the added words' if hb > ha else 'a different size')
     return ('<div class="cmp">'
             + fig(fa, round(wa / sw), round(ha / sw), f'Before, version 16: {alt}.', labels('Before', 'Version 16') + e(cap), pixel=px)
             + fig(fb, round(wb / sw), round(hb / sw), f'After, today: {alt}.', labels('After', 'Today') + e(cap) + f' Against the before: {moved}.', pixel=px)
@@ -565,7 +567,7 @@ def a01_row(caps, results):
     st = diff_stats(a, b)
     results['a01'] = st
     x0, y0, x1, y1 = st['box'] or (0, 0, 1080, 1350)
-    crop = (0, max(0, y0 - 90), 1080, min(1350, y1 + 90))
+    crop = (0, max(0, y0 - 125), 1080, min(1350, y1 + 50))   # the two-line headline, under the kicker
     fa, wa, ha = save_webp(a, 'A01-Headline-Before', crop)
     fb, wb, hb = save_webp(b, 'A01-Headline-After', crop)
     fa2, _, _ = save_webp(a, 'A01-Whole-Before')
@@ -575,17 +577,18 @@ def a01_row(caps, results):
             + fig(fa, wa, ha, f'Before, as committed with version 16: {alt}, B in Pillar Red with no edge.',
                   labels('Before', 'Version 16') + f'A01’s headline band at the file’s own pixels. <a href="img/{fa2}" target="_blank" rel="noopener">Open the whole card</a>.', link=False)
             + fig(fb, wb, hb, f'After, today: {alt}, B with its 1 px Charcoal keyline.',
-                  labels('After', 'Today') + f'{n(st["changed"])} pixels differ, every one between x {x0} and {x1}, y {y0} and {y1}. '
+                  labels('After', 'Today') + f'{n(st["changed"])} pixels differ, all within B’s box, x {x0} to {x1} and y {y0} to {y1}. '
                   f'<a href="img/{fb2}" target="_blank" rel="noopener">Open the whole card</a>.', link=False)
             + '</div>')
 
 
 def sec_answers(caps, meta, results):
     S = ['<section id="answers"><h2>Board 1’s answers, applied</h2>',
-         '<p>Each answer went through the generator that writes its chapter, never into a built file. Every “before” below '
-         'comes from version 16, the page you answered board 1 from; every “after” comes from the board builder’s strict '
-         'build of today’s tree. Both are captured at twice their size and shown at true size, so on a phone they shrink to '
-         'the column. Open any picture to see it alone.</p>',
+         '<p>Each answer went in through the generator that writes its chapter. The “before” pictures come from version 16, '
+         'the page you answered board 1 from, and the “after” ones from the board builder’s strict build of today’s tree, '
+         f'made {AFTER_BUILT}. The later build that section 2 reads differs from it only in chapters 19 and 22, which no '
+         'picture here shows. Both are captured at twice their size and shown at true size, so on a phone they shrink to the '
+         'column. Open any picture to see it alone.</p>',
          '<div class="tablewrap"><table class="stack"><thead><tr><th>Answer</th><th>What it set</th><th>What changed</th><th>Where</th></tr></thead><tbody>']
     for code, what, changed, where in ANSWERS:
         S.append(f'<tr><th scope="row">{code}</th><td data-k="What it set">{e(what)}</td><td data-k="What changed">{changed if "<code>" in changed else e(changed)}</td><td data-k="Where">{e(where)}</td></tr>')
@@ -643,7 +646,9 @@ def sec_same(caps, results):
         (all15 if sid in SAME_15 else allc1).append(st.get('changed') == 0)
     out = ['<h3 id="a-same">Where no pixel moved</h3>',
            '<p>Chapter 15’s case (DR-334) and C1 were to leave every pixel on Newsprint as it was. The board builder captured '
-           'these plates from version 16 and from today’s build at twice their size and compared them by script.</p>',
+           'these plates from version 16 and from today’s build at twice their size and compared them by script. The two pages '
+           'place a plate at different fractions of a pixel, which changes how edges blend, so each plate was first lifted to '
+           'the same whole pixel in both pages, keeping its place in the document.</p>',
            '<div class="tablewrap"><table class="narrow"><thead><tr><th>Plate</th><th>Why it is here</th><th class="num">Pixels that differ</th></tr></thead><tbody>']
     for sid, st in rows:
         why = 'A case under a red target (DR-334)' if sid in SAME_15 else 'Rewritten by C1’s steps, touched by no answer'
@@ -651,8 +656,9 @@ def sec_same(caps, results):
         out.append(f'<tr><td><code>{sid}</code></td><td>{why}</td><td class="num">{val}</td></tr>')
     out.append('</tbody></table></div>')
     n15, nc1 = sum(all15), sum(allc1)
-    out.append(f'<p>{num(n15).capitalize()} of chapter 15’s {num(len(SAME_15))} drawings and {num(nc1)} of the {num(len(SAME_C1))} '
-               'C1 plates match pixel for pixel. Engineer M’s own proof for C1 compared 2,368 captures of the 381 plates its '
+    lead = ('All seven of chapter 15’s drawings and all eight C1 plates match' if (n15, nc1) == (len(SAME_15), len(SAME_C1))
+            else f'{num(n15).capitalize()} of chapter 15’s {num(len(SAME_15))} drawings and {num(nc1)} of the {num(len(SAME_C1))} C1 plates match')
+    out.append(f'<p>{lead} pixel for pixel. Engineer M’s own proof for C1 compared 2,368 captures of the 381 plates its '
                'steps touch, at 1440 and 390 px, and found every one identical.</p>')
     return ''.join(out)
 
@@ -675,8 +681,9 @@ def sec_weight(rep, v16):
          f'<div class="fact"><b>{proj["projected_bytes"] / 1e6:.2f} MB</b><span>the page projected with every chapter still to come; the limit is 16 MB</span></div>',
          '</div>',
          f'<p>Today’s page holds {num(len(rep["chapters"]))} chapters, {n(rep["rules"])} rules and {n(rep["specimens_placed"])} '
-         f'specimens. Chapters 22 and 23 add {n(added)} bytes, and C1 takes off more than that, so the page weighs '
-         f'{n(page16 - page)} bytes less than version 16. Every figure on this section is read from the strict build’s report.</p>',
+         f'specimens. Chapters 22 and 23 add {n(added)} bytes and C1 takes off {n(c1["bytes_saved"])}, so with this chat’s '
+         f'other changes the page weighs {n(page16 - page)} bytes less than version 16. Every figure in this section is read '
+         'from the strict build’s report.</p>',
          '<h3>C1, step by step</h3><div class="tablewrap"><table class="narrow"><thead><tr><th>Step</th><th class="num">Bytes saved today</th></tr></thead><tbody>']
     steps = [('3a', 'Each plate style drawn once, its first block carrying the list of plates it serves'),
              ('3b', 'The page’s PNGs packed again without loss, from a cache the build reads'),
@@ -688,7 +695,7 @@ def sec_weight(rep, v16):
     S.append('<p class="note">A switch builds the same tree without C1, the proof’s other page. Engineer M’s proof found the '
              'two pages the same pixel for pixel at 1440 and 390 px, the PNGs the same when decoded, and the document the '
              'same in Chromium with scripts off.</p>')
-    S.append('<h3>The chapters built in Phase 4, against their allocations</h3><div class="tablewrap"><table class="narrow">'
+    S.append('<h3>The chapters built in Phase 4, against their allocations</h3><div class="tablewrap"><table class="narrow stack">'
              '<thead><tr><th>Chapter</th><th class="num">Version 16</th><th class="num">Today</th><th class="num">Allocation</th><th class="num">Room</th></tr></thead><tbody>')
     names = {'16': 'Photography, illustration and video', '20': 'Web', '21': 'The atlas', '22': 'Newsletter and email',
              '23': 'Social and video (X, Threads and Instagram so far)'}
@@ -696,8 +703,9 @@ def sec_weight(rep, v16):
     for k in ('16', '20', '21', '22', '23'):
         b = built[k]
         old = ch16.get(k, {}).get('bytes')
-        S.append(f'<tr><td>{k}, {e(names[k])}</td><td class="num">{n(old) if old else "Not built"}</td><td class="num">{n(b["bytes"])}</td>'
-                 f'<td class="num">{n(b["allocation"])}</td><td class="num">{signed(b["room"])}</td></tr>')
+        S.append(f'<tr><th scope="row">{k}, {e(names[k])}</th><td class="num" data-k="Version 16">{n(old) if old else "Not built"}</td>'
+                 f'<td class="num" data-k="Today">{n(b["bytes"])}</td><td class="num" data-k="Allocation">{n(b["allocation"])}</td>'
+                 f'<td class="num" data-k="Room">{signed(b["room"])}</td></tr>')
     S.append('</tbody></table></div>')
     S.append('<p>Chapters 20 and 21 run over their allocations, as they did at board 1. Only the page’s 16 MB is fixed, and '
              'an allocation moves as content needs it (DR-271, your rule on weight), so nothing is cut to meet a figure. '
@@ -712,10 +720,13 @@ def sec_weight(rep, v16):
     S.append('<p>The forecast measures units on today’s page (a rule’s words and frames, a failure plate, a page frame, a '
              'renderer’s style, a detail plate) and prices chapters 22 to 25, 27 and 28 with them. Put in place of the '
              'allocations, it gives three pages:</p>')
-    S.append('<div class="tablewrap"><table class="narrow"><thead><tr><th>Forecast</th><th class="num">Six chapters</th><th class="num">The page</th><th class="num">Against 16 MB</th></tr></thead><tbody>')
+    S.append('<div class="tablewrap"><table class="narrow stack"><thead><tr><th>Forecast</th><th class="num">Six chapters</th><th class="num">The page</th><th class="num">Room under 16 MB</th></tr></thead><tbody>')
     for word, k, v in (('Low', 'low', lo), ('Middle', 'mid', mid), ('High', 'high', hi)):
-        S.append(f'<tr><td>{word}</td><td class="num">{n(t[k])}</td><td class="num">{n(v)}</td><td class="num">{signed(16000000 - v) if v <= 16000000 else signed(16000000 - v)}</td></tr>')
-    S.append(f'<tr><td>The allocations</td><td class="num">{n(fc["allocated"])}</td><td class="num">{n(proj["projected_bytes"])}</td><td class="num">{signed(16000000 - proj["projected_bytes"])}</td></tr>')
+        S.append(f'<tr><th scope="row">{word}</th><td class="num" data-k="Six chapters">{n(t[k])}</td><td class="num" data-k="The page">{n(v)}</td>'
+                 f'<td class="num" data-k="Room under 16 MB">{signed(16000000 - v)}</td></tr>')
+    S.append(f'<tr><th scope="row">The allocations</th><td class="num" data-k="Six chapters">{n(fc["allocated"])}</td>'
+             f'<td class="num" data-k="The page">{n(proj["projected_bytes"])}</td>'
+             f'<td class="num" data-k="Room under 16 MB">{signed(16000000 - proj["projected_bytes"])}</td></tr>')
     S.append('</tbody></table></div>')
     S.append(f'<p>In the high case the page passes 16 MB by {n(hi - 16000000)} bytes. The two reserves your board 1 answer held '
              '(the latin-ext faces, held until chapters 22 to 25 are written, and the compressed frames) would answer it then.</p>')
@@ -806,10 +817,11 @@ def row(*figs, cls='cmp'):
 
 def sec_ch22(k, caps):
     S = ['<section id="ch22"><h2>Chapter 22, Substack and the working email, at true size</h2>',
-         '<p>Every picture here is the application kit’s export dated November 28, 2026, at its own pixels, or a frame of the '
+         '<p>Every picture here is the application kit’s export dated November 28, 2026, at its own pixels (the chart stills at half, their size in the column), the guide’s plate for A24, the header cover, or a frame of the '
          'kit’s plate drawn alone at true size where a platform shows our file inside its own page. Where a frame has safe '
          'areas, the switch under the picture lays them over it, as the guide’s plates do. A platform’s own parts are drawn '
-         'as labeled boxes, and a measure the studio could not take is labeled as its estimate.</p>']
+         'as labeled boxes, and a measure the studio could not take is labeled as its estimate. A picture wider than this page’s '
+         'column, such as a 1440 px window or the 3,180 px wordmark, shrinks to the column; open it to see it at true size.</p>']
     S.append('<h3>A22, the logo and the avatar</h3><p>One file serves as Substack’s logo and as the avatar on X, Threads and '
              'Instagram: ampersand B on the Charcoal tile.</p>')
     S.append(row(k.export('A22', '1080', 'The file. The safe areas show the circle each app cuts and B’s box.')))
@@ -849,8 +861,8 @@ def sec_ch22(k, caps):
              'Substack’s crops keeps.</p>')
     S.append(row(k.export('A27', '1200', 'The file. The safe areas show the landscape, square, thumbnail and portrait crops.')))
     S.append(row(k.frame('A27', 'crops', 'The square and landscape crops at the sizes the studio estimates for Substack’s lists.')))
-    S.append('<h3>A28, the welcome page and the two welcome emails</h3><p>The publication takes free subscriptions only '
-             '(DR-342, the free and imported welcome emails), so the paid and founding emails are named as not used.</p>')
+    S.append('<h3>A28, the welcome page and the two welcome emails</h3><p>Your answer DR-342 set free subscriptions only, so '
+             'chapter 22 writes the free and imported welcome emails and names the paid and founding emails as not used.</p>')
     fn = '20261128_Substack-Welcome-Image-1360x630.png'
     S.append(row(k.still(fn, 'Substack’s welcome image: the Oath & Action wordmark, L1, centered on a wide Charcoal band.',
                          'The welcome image, drawn 680 by 315 px at 1440.')))
@@ -866,8 +878,8 @@ def sec_ch22(k, caps):
              f'<p>One HTML file built for mail apps, {n(html_b)} bytes, well under the 102 KB at which Substack reports Gmail '
              f'clips a message, with a plain-text part of {n(txt_b)} bytes beside it. Its lead story carries chart S29, '
              'newspaper publishers’ paid employees from 1998 to 2023; its last story is the FDA comment step that closes '
-             'January 19, 2027. The sender’s name, postal address and merge fields print as labeled Illustrative slots '
-             '(DR-343, the sender-neutral email). The safe areas mark the 600 px body, the content column and a phone’s '
+             'January 19, 2027. The sender’s name, postal address and merge fields print as labeled Illustrative slots, as your '
+             'answer DR-343 set for a sender-neutral email. The safe areas mark the 600 px body, the content column and a phone’s '
              'first screen.</p>')
     S.append(row(k.export('A29', '600-light', 'At 600 px, light.', label=['Export', '600 px', 'Light']),
                  k.export('A29', '600-dark', 'At 600 px in its dark treatment.', label=['Export', '600 px', 'Dark'])))
@@ -948,12 +960,12 @@ TESTED = [
       'C1 proved on one copy of the tree, built with it and without it: 2,368 of 2,368 captures identical at 1440 and 390 px; 14 of 14 PNGs the same when decoded; the document the same, character for character, with scripts off.',
       'The build’s self-tests: 42 of 42 scenarios and 421 of 421 expectations; C1’s own six cases.']),
     ('Engineer A, board 1’s items',
-     ['The keyline against board 1’s own sketch: 0 pixels differ at once and twice the size, on Rule 04.3’s plate and the link card; A01’s changed pixels all inside B.',
-      'Chapter 15’s seven drawings on Newsprint before and after the case change: 0 pixels differ, at once and twice the size.',
+     ['The keyline against board 1’s own sketch: 0 pixels differ at device scales 1 and 2, on Rule 04.3’s plate and the link card; A01’s changed pixels all inside B.',
+      'Chapter 15’s seven drawings on Newsprint before and after the case change: 0 pixels differ at device scales 1 and 2.',
       'The masthead: the open menu’s gap measured 0 px before and 4 px after, and the capture equals board 1’s proposal pixel for pixel; focus lands on the current part.',
-      'Every export of chapters 16, 20 and 21 before and after the rebuilds: 0 pixels differ, but the Act page’s new source line; the ten page plates at 1440 and 1024 px, 0 pixels differ after the phone layout.']),
+      'Every export of chapters 16, 20 and 21 before and after the rebuilds: 0 pixels differ except at the Act page’s new source line; the ten page plates at 1440 and 1024 px, 0 pixels differ after the phone layout.']),
     ('Engineer A2, the twelve headlines',
-     ['240 comparisons of the twelve plates at 1440 and 390 px, at once and twice the size: every changed pixel inside B; in the dark theme the editor’s eight plates show no edge and no change.',
+     ['240 comparisons of the twelve plates at 1440 and 390 px, at device scales 1 and 2: every changed pixel inside B; in the dark theme the editor’s eight plates show no edge and no change.',
       'Against board 1’s sketch applied to the same 31 headline B’s: 0 pixels differ in all 48 captures.']),
     ('The editor and editor 2, the words',
      ['Every word of chapters 22 and 23 checked by script: no em or en dash, filler, corporate verb, hedge, decision code, straight quote or exclamation mark in 15,837 words; the locked lines exact.',
@@ -977,7 +989,8 @@ NOT_TESTED = [
     'Real mail apps, a mail app’s own dark mode and image blocking, and Outlook: simulated in Chromium only, with no mail account here.',
     'Substack, X, Threads and Instagram with our files on them: every frame is the studio’s drawing from measures and estimates; no Substack account, so no test email and no upload.',
     'X’s and Instagram’s profiles as a reader meets them: both refused a capture without a login.',
-    'Screen readers and a keyboard walk of the new plates, the overlay switch and the 48em layout.',
+    'A screen reader on the email, the plates, the frames’ alts and the switches; Windows forced colors; touch on a real phone.',
+    'The guide at 360 and 320 px and at 200 percent zoom: the accessibility lead walked 1440 and 390 px.',
     'How Substack’s image server packs a PNG again, how Threads’ feed cuts a tall picture and whether Instagram’s grid cuts a square to 3:4.',
     'The guide check: the main session runs it.',
     'How the words read aloud to real readers; triplets and parallel runs were checked by reading, which no script can rule out.',
@@ -988,7 +1001,7 @@ def sec_tested(caps, meta, kit, results, a11y):
     S = ['<section id="tested"><h2>What the studio checked, and what it did not</h2><div class="twocol"><div><h4>Checked</h4>']
     for who, items in TESTED:
         S.append(f'<p class="who">{e(who)}</p><ul class="plain">' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>')
-    S.append('<p class="who">The accessibility lead, the checks on what is built</p>')
+    S.append('<p class="who">Accessibility lead 2, the checks on what is built</p>')
     if a11y:
         S.append('<ul class="plain">' + ''.join(f'<li>{e(x)}</li>' for x in a11y) + '</ul>')
     else:
@@ -996,23 +1009,48 @@ def sec_tested(caps, meta, kit, results, a11y):
                       '375 px with images off, contrast on every new export, and chapter 19’s map. They began at 23:31 UTC; '
                       'the main session fills this list when they land.'))
     S.append('<p class="who">The board builder, this board</p><ul class="plain">' + ''.join(f'<li>{x}</li>' for x in board_tested(meta, kit, results)) + '</ul>')
+    S.append('<p class="who">Found while building this board, passed to the main session</p><ul class="plain">' + ''.join(f'<li>{e(x)}</li>' for x in FOUND) + '</ul>')
     S.append('</div><div><h4>Not checked</h4><ul class="plain">' + ''.join(f'<li>{e(x)}</li>' for x in NOT_TESTED) + '</ul></div></div></section>')
     return ''.join(S)
 
 
 def board_tested(meta, kit, results):
-    out = [e(f'The strict build of today’s tree, {BUILT}: exit 0, 0 warnings, the figures in section 2.')]
-    near = [st for st in kit.checks.values() if st.get('same_size')]
-    exact = sum(1 for st in near if st['changed'] == 0)
+    out = [e(f'Two strict builds of today’s tree, {AFTER_BUILT} for the pictures and {BUILT} for section 2: each exit 0, 0 '
+             'warnings; split chapter by chapter, they differ only in chapters 19 and 22 and the build date.')]
+    near = {f: st for f, st in kit.checks.items() if st.get('same_size')}
+    exact = [f for f, st in near.items() if st['changed'] == 0]
+    mail = [st for f, st in near.items() if 'Email-Working' in f]
+    small = [st for f, st in near.items() if st['changed'] and 'Email-Working' not in f]
     if near:
-        worst = max((st.get('mean', 0) for st in near), default=0)
-        out.append(e(f'Each export beside its frame drawn alone with the safe areas off: {exact} of {len(near)} the same pixel for '
-                     f'pixel; the rest differ by a mean of {worst:.3f} levels in 255 at most, the edges of type, so the switch '
-                     'lays its view in place.'))
+        out.append(e(f'Each export beside its frame drawn alone with the safe areas off: {num(len(exact))} of {num(len(near))} match '
+                     f'pixel for pixel; {num(len(small))} more differ in {n(max((st["changed"] for st in small), default=0))} pixels '
+                     f'or fewer; the email’s {num(len(mail))} differ at the edges of words, a mean of '
+                     f'{max((st.get("mean", 0) for st in mail), default=0):.1f} levels in 255 at most, since its frames redraw the '
+                     'file’s own structure. So the switch lays each safe-area view over its export in place.'))
+    same = [k for k, st in results.items() if k.startswith('same-') and st.get('changed') == 0]
+    out.append(e(f'The fifteen plates where no pixel should move, captured from version 16 and today’s build at twice their '
+                 f'size, each lifted to the same whole pixel in both pages: {num(len(same))} of 15 match pixel for pixel.'))
     out.append(e('Every picture looked at before it was placed; the page’s words checked by script for em and en dashes, '
                  'filler words, gendered pronouns and codes printed without their words; the page at 390 and 1440 px in one '
                  'browser for sideways scroll and broken pictures.'))
     return out
+
+
+FOUND = [
+    'In A28’s welcome-email frames at 375 px, and in the imported one at 600 px, the label “Substack’s standard ground” prints over the email’s last words.',
+    'Slide 5 of the carousel and X’s square 4 of 4 break “Public Law 119-12” after its hyphen.',
+    'The ampersand in the email’s divider PNG, and in its Charcoal twin, touches the file’s top and bottom edges, where its bowls look cut flat; worth a check at eight times.',
+    'In A22’s Threads sizes frame, the last line of each label sits on the frame’s bottom edge.',
+]
+A11Y = [
+    'The working email in 24 cases: 600, 375 and 320 px, light and dark, images on and off, a 300 px window, two fallback faces with wider spacing, its style block stripped, and a mail app’s repaint simulated. axe found 0 violations in every case; nothing ran wider than its window; the smallest word was 13 px and every link 44 px tall or more.',
+    'With every image refused, the email’s visible text equals its text with images on, 2,990 characters; the plain-text part holds 502 of the HTML’s 503 words, in the same order.',
+    'Contrast on the pixels of 26 new export views: 0 failures. The lowest pair is the ask’s white on Pillar Red, 4.17 to 1, at 19 px bold.',
+    'Ampersand B’s keyline on Newsprint in five exports: no red pixel touches Newsprint, and the edge reads 13.29 to 1.',
+    'Chapters 22 and 23 in the guide at 1440 and 390 px: axe found 0 faults in chapter 23 and three color-contrast faults in chapter 22, all in Rule 22.1’s failure plate. A keyboard walk reached every control with its focus ring showing, and the switch, tried on two plates, lit only its own row.',
+    'Chapter 19’s map of the accessibility criteria gained chapters 22 and 23’s rules in fourteen rows.',
+    'Ten findings in other owners’ files, ranked. The main session has since drawn Rule 22.1’s failure plate as a picture, the first of them.',
+]
 
 
 # ================================================================ section 6: board 2
@@ -1025,11 +1063,11 @@ BOARD2 = [
      'The welcome emails print no publishing cadence, since none is set. The line goes after the pillars once you name one.'),
     ('DD2-NF1, the Substack post’s share of Newsprint',
      'Substack lays a post in a 728 px column on its own ground, so at 1440 px the first screen runs past Rule 05.1’s 85 percent '
-     'Newsprint, and Substack offers no dark part to add above the first image. A commissioned photograph at the top, or a '
-     'reading of Rule 05.1 that measures a platform’s own layout as information.'),
+     'Newsprint, and Substack offers no dark part to add above the first image. Two ways come to board 2: a commissioned '
+     'photograph at the top of the post, or a reading of Rule 05.1 that counts a platform’s own layout as information.'),
     ('DD2-NF4, Instagram’s 3:4 posts beside our 4:5',
      'Instagram now takes 1,080 by 1,440 px posts, which its grid’s 3:4 cell would show whole. Our cards are 4:5, as A01’s '
-     'layout and S95’s crops were approved. A 3:4 card is weighed for chat 14.'),
+     'layout and S95’s crops were approved. The studio weighs a 3:4 card in chat 14.'),
     ('DL13b-NF1, DR-268’s vertical frame of S95',
      'DR-268 held a 1,080 by 1,920 px frame of S95’s card for chapter 23. The chart kit draws two crops, and the story '
      'carries S95’s figures without its chart. A third crop changes an approved chart, so it waits for your word by name.'),
@@ -1063,17 +1101,26 @@ def tokens():
 
 
 BUILT = ''
+AFTER_BUILT = ''
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+
+def when(stamp):
+    """H05: a build time with its date in words, as 'November 28, 2026, 23:35 UTC'."""
+    y, m, d = stamp[:10].split('-')
+    return f'{MONTHS[int(m) - 1]} {int(d)}, {y}, {stamp[11:16]} UTC'
 
 
 def page(body, rep):
     css = CSS
     for k, v in tokens().items():
         css = css.replace('{' + k + '}', v)
-    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Chat 13b Progress</title>\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    # The Artifact publish wraps the file in its own document skeleton (doctype, charset, viewport), so the file starts
+    # with its title, the viewport-fit promise its max() side gutters keep, the font link and the style
+    return ('<title>Chat 13b Progress</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap">\n'
-            f'<style>{css}</style>\n</head>\n<body>\n<div class="wrap">'
+            f'<style>{css}</style>\n<div class="wrap" lang="en">'
             '<header class="mast"><span class="word" role="img" aria-label="Oath &amp; Action">OATH<span class="amp">&amp;</span>ACTION</span>'
             '<span class="kick">Edition 06 · Phase 4 · Chat 13b · November 28, 2026</span></header><main>'
             '<h1>Chat 13b: board 1’s answers in the guide, and chapters 22 and 23 drawn</h1>'
@@ -1088,7 +1135,7 @@ def page(body, rep):
             f'</main><footer class="foot"><p>Built by <code>work/build/scripts/phase-4/chat_13b_progress_build.py</code> from the '
             f'kit’s exports, version 16, the board builder’s strict build of today’s tree ({n(rep["bytes"])} bytes, {e(BUILT)}) '
             'and the studio’s notes. Board builder’s notes: <code>work/handoffs/phase-4/20261128_Chat-13b-Board-Builder-Notes.md</code>.</p>'
-            '</footer></div>\n</body>\n</html>\n')
+            '</footer></div>\n')
 
 
 # ================================================================ checks on the written page
@@ -1188,7 +1235,7 @@ CSS = r'''
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100% }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--text); overflow-wrap: break-word }
-.wrap { max-width: 1504px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)) }
+.wrap { max-width: 1504px; margin: 0 auto; padding-block: 32px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 a { color: inherit; text-underline-offset: 3px }
 a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
 .mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-bottom: 1px solid var(--rule); padding-bottom: 12px }
@@ -1205,8 +1252,9 @@ p { margin: 0 0 12px; max-width: 46rem }
 code { font: 400 0.9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere }
 nav.toc ol { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px }
 figure { margin: 0; min-width: 0 }
-.pic { flex: 0 1 auto; width: var(--w); max-width: 100% }
+.pic { flex: 0 1 auto; width: max(var(--w), min(240px, 100%)); max-width: 100% }
 .pic img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #DCD9D2 }
+.pic .imglink, .pic .swbox, .pic > img { width: var(--w); max-width: 100% }
 .pic img.px { image-rendering: pixelated }
 .pic .imglink { display: block }
 .swbox { position: relative }
@@ -1238,9 +1286,11 @@ tbody th { font-weight: 700; white-space: nowrap }
   table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--rule) }
   table.stack th, table.stack td { border: 0; padding: 2px 0 }
   table.stack td[data-k]::before { content: attr(data-k) ": "; font-weight: 700 }
+  table.stack td.num { text-align: left; white-space: normal }
+  table.stack th { white-space: normal }
 }
-@media (max-width: 480px) { table { font-size: 14px } th, td { padding-right: 8px } td.num { white-space: normal } }
-.tablewrap { max-width: 100% }
+@media (max-width: 480px) { table { font-size: 14px } th, td { padding-right: 8px } td.num, th.num { white-space: normal } }
+.tablewrap { max-width: 100%; overflow-x: auto }
 ul.plain { padding-left: 20px; margin: 0 0 12px } ul.plain li { margin-bottom: 6px; max-width: 44rem }
 details.more { margin: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule) }
 details.more summary { cursor: pointer; padding: 12px 0; font-weight: 700; min-height: 24px }
@@ -1253,15 +1303,16 @@ ul.b2 li p:last-child { margin: 0 }
 
 
 def main():
-    global BUILT
+    global BUILT, AFTER_BUILT
     ap = argparse.ArgumentParser()
     ap.add_argument('--caps', default=str(SCRATCH / 'board-builder/caps'))
-    ap.add_argument('--report', default=str(SCRATCH / 'board-builder/guide-Build-Report.json'))
+    ap.add_argument('--report', default=str(SCRATCH / 'board-builder/build2/guide-Build-Report.json'))
     ap.add_argument('--capture', action='store_true')
     ap.add_argument('--now', default=str(SCRATCH / 'board-builder/guide.html'))
     ap.add_argument('--review', default=str(SCRATCH / 'board-builder/review/review.html'))
     ap.add_argument('--only', default='')
     ap.add_argument('--a11y', default='')
+    ap.add_argument('--after-report', default=str(SCRATCH / 'board-builder/guide-Build-Report.json'))
     args = ap.parse_args()
     if args.capture:
         return capture(args)
@@ -1269,11 +1320,11 @@ def main():
     v16 = json.loads(V16_REPORT.read_text())
     if rep.get('warnings'):
         sys.exit('the report holds warnings: the board reads only a strict build that passed')
-    BUILT = rep['built'][:10] + ', ' + rep['built'][11:16] + ' UTC'
-    BUILT = 'November 28, 2026, ' + rep['built'][11:16] + ' UTC' if rep['built'].startswith('2026-11-28') else BUILT
+    BUILT = when(rep['built'])
+    AFTER_BUILT = when(json.loads(Path(args.after_report).read_text())['built'])
     caps = Path(args.caps)
     meta = json.loads((caps / 'caps.json').read_text()) if (caps / 'caps.json').exists() else {}
-    a11y = [x.strip() for x in Path(args.a11y).read_text().splitlines() if x.strip()] if args.a11y else []
+    a11y = [x.strip() for x in Path(args.a11y).read_text().splitlines() if x.strip()] if args.a11y else A11Y
     if OUT.exists():
         shutil.rmtree(OUT)
     IMG.mkdir(parents=True)
