@@ -1100,8 +1100,11 @@ def s22_1_failure():
     r = R['22.1']
     html = css(BTNS) + '<div class="w"><div class="bt">' + ''.join(
         f'<span data-red="working">{b}</span>' for b in r['fail_buttons']) + '</div></div>'
-    return spec('s-22-1-failure', html, '22.1', r['failure_alt'],
-                notes='A drawing of a fault: Substack’s accent in Pillar Red; each label at 2.96 to 1, three reds in a view.')
+    # AL13b-1 (D4-211, D4-299): a drawing of a fault is a picture, heard once by its alt, which names every word it shows
+    return spec('s-22-1-failure', html, '22.1', r['failure_alt'], readable=False, exempt=['red', 'contrast'],
+                notes='A drawing of a fault, set as a picture: Substack’s accent in Pillar Red; each label at 2.96 to 1 and '
+                      'three reds in a view are the fault it teaches, so the red and contrast checks are exempt, and its alt '
+                      'carries the three labels.')
 
 
 def s22_2_correct():
