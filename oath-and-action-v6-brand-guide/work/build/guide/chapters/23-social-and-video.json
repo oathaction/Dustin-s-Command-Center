@@ -36,6 +36,18 @@
       "number": 4,
       "title": "Instagram",
       "line": "The grid’s cut, the chart card and the story."
+    },
+    {
+      "before_rule": "23.11",
+      "number": 5,
+      "title": "Video frames",
+      "line": "Title, chart, host and end frames at 1,920 by 1,080 and 1,080 by 1,920 px, every word clear of each app’s buttons and the captions."
+    },
+    {
+      "before_rule": "23.15",
+      "number": 6,
+      "title": "YouTube",
+      "line": "A banner in the band every screen shows, and a thumbnail and a Shorts cover that say only the video’s question."
     }
   ],
   "rules": [
@@ -665,9 +677,385 @@
       "builders": [
         "Hold the story up on a phone with Instagram’s reply bar showing, and check that nothing hides."
       ]
+    },
+    {
+      "id": "23.11",
+      "title": "Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.",
+      "rule": [
+        "Set every word of a 1,080 by 1,920 px frame between 288 and 1,248 px from its top and 120 px from its left, and below 840 px keep it left of 780 px, where TikTok’s buttons sit. On a 1,920 by 1,080 px frame keep words inside the title-safe box, 96 px from the sides and 54 px from the top and foot. Leave the caption zone at the foot of that area to the captions alone."
+      ],
+      "tokens": [
+        "oa.color.surface.newsprint",
+        "oa.color.surface.charcoal"
+      ],
+      "why": {
+        "text": [
+          "YouTube Shorts, TikTok, Instagram’s Reels and LinkedIn each cover a different edge of the frame, and a player’s captions cover whatever sits under them. A viewer who reads captions needs the frame’s words too."
+        ],
+        "basis": "Rule 16.11; EBU R 95 and the platforms’ safe zones, read December 1, 2026"
+      },
+      "correct": {
+        "specimen": "s-23-11-correct",
+        "caption": "The title and end frames with their safe areas showing: every word above the caption zone and clear of the apps’ buttons."
+      },
+      "failure": {
+        "specimen": "s-23-11-failure",
+        "caption": "<strong>Fails Rule 23.11.</strong> The question runs down into the caption zone and under TikTok’s buttons."
+      },
+      "specs": [
+        {
+          "label": "Vertical",
+          "value": "x 120 to 888, y 288 to 1,248; below y 840, x 120 to 780"
+        },
+        {
+          "label": "Landscape",
+          "value": "x 96 to 1,824, y 54 to 824"
+        },
+        {
+          "label": "Caption zone",
+          "value": "x 120 to 780, y 1,128 to 1,248 upright; x 96 to 1,824, y 848 to 972 wide"
+        },
+        {
+          "label": "Band",
+          "value": "Charcoal, full bleed, under the caption zone"
+        },
+        {
+          "label": "WCAG 2.2",
+          "value": "1.2.2"
+        }
+      ],
+      "related": [
+        "16"
+      ],
+      "related_rules": [
+        "16.10",
+        "16.11"
+      ],
+      "builders": [
+        "Turn on the safe areas over each frame before you export it, and check the last line of every word."
+      ]
+    },
+    {
+      "id": "23.12",
+      "title": "End on the step in large words the voice reads aloud, clear of YouTube’s end screen.",
+      "rule": [
+        "Close every video on an end frame that holds the step in one sentence with its date and place, and the tagline under it. Say every word on the frame aloud and hold it three seconds or more. On a wide frame leave the right part, x 1,152 to 1,824, empty for YouTube’s end screen."
+      ],
+      "tokens": [
+        "oa.type.title",
+        "oa.type.h3"
+      ],
+      "why": {
+        "text": [
+          "YouTube’s end screen covers what lies under its elements, and a viewer can hide it, so the step has to stand whole in the frame’s words and the voice."
+        ],
+        "basis": "Rules 02.24 and 16.10; YouTube Help, read December 1, 2026"
+      },
+      "correct": {
+        "specimen": "s-23-12-correct",
+        "caption": "The wide end frame, its right part left to YouTube’s end screen."
+      },
+      "failure": {
+        "specimen": "s-23-12-failure",
+        "caption": "<strong>Fails Rule 23.12.</strong> The step sits in the right part, where a video from YouTube’s end screen covers its date."
+      },
+      "specs": [
+        {
+          "label": "Step",
+          "value": "The title style at 112 px wide, 82.5 px upright"
+        },
+        {
+          "label": "Tagline",
+          "value": "The H3 face at 64 px wide, 48.75 px upright"
+        },
+        {
+          "label": "End screen",
+          "value": "x 1,152 to 1,824, y 54 to 824, empty"
+        },
+        {
+          "label": "On screen",
+          "value": "Three seconds or more, a second for every three words"
+        },
+        {
+          "label": "WCAG 2.2",
+          "value": "1.2.5, 2.3.1"
+        }
+      ],
+      "related": [
+        "02",
+        "16"
+      ],
+      "related_rules": [
+        "02.24",
+        "16.10"
+      ],
+      "builders": [
+        "Read the end frame aloud against a clock before you export it."
+      ]
+    },
+    {
+      "id": "23.13",
+      "title": "Show a chart with its whole source line on screen, across the width the frame allows.",
+      "rule": [
+        "Draw the chart with the chart kit across the title-safe width of a wide frame, and set its whole source line under it for as long as it shows. On an upright frame keep the whole line until our founder and editor chooses a shorter one."
+      ],
+      "tokens": [
+        "oa.color.surface.charcoal"
+      ],
+      "why": {
+        "text": [
+          "A viewer who pauses on a chart needs to know where its figures come from, and the kit’s drawing keeps every label at its tested size."
+        ],
+        "basis": "Rules 13.6 and 16.10; DR-350"
+      },
+      "correct": {
+        "specimen": "s-23-13-correct",
+        "caption": "S04 across the title-safe width, and upright with its whole source line."
+      },
+      "failure": {
+        "specimen": "s-23-13-failure",
+        "caption": "<strong>Fails Rule 23.13.</strong> The chart shows with no source line on screen."
+      },
+      "specs": [
+        {
+          "label": "Wide",
+          "value": "S04 at 1,728 px, scale 2.4, its smallest word 31.2 px"
+        },
+        {
+          "label": "Upright",
+          "value": "S04 at 765 px, scale 1.875, its smallest word 24.4 px"
+        },
+        {
+          "label": "Source line",
+          "value": "Whole, 24 px under the chart’s ink"
+        },
+        {
+          "label": "WCAG 2.2",
+          "value": "1.1.1, 1.4.3"
+        }
+      ],
+      "related": [
+        "13",
+        "16"
+      ],
+      "related_rules": [
+        "13.6",
+        "16.10"
+      ],
+      "builders": [
+        "Pause the video on every chart and read its source line in full."
+      ]
+    },
+    {
+      "id": "23.14",
+      "title": "Name the host once, on a plate of its own, clear of the captions.",
+      "rule": [
+        "The first time Dustin appears, set “Dustin Cathcart, Founder and Editor” on an opaque Newsprint plate in the lower third, its foot 48 px above the caption zone. Show it once."
+      ],
+      "tokens": [
+        "oa.color.surface.newsprint"
+      ],
+      "why": {
+        "text": [
+          "A plate in the caption zone would sit under the player’s captions, and a viewer would lose both."
+        ],
+        "basis": "Rules 16.10 and 16.11"
+      },
+      "correct": {
+        "specimen": "s-23-14-correct",
+        "caption": "The host frames with the name plate above the caption zone."
+      },
+      "failure": {
+        "specimen": "s-23-14-failure",
+        "caption": "<strong>Fails Rule 23.14.</strong> The name plate sits in the caption zone, under the captions."
+      },
+      "specs": [
+        {
+          "label": "Plate",
+          "value": "Newsprint, 1 px edge, padding 24 by 32 px"
+        },
+        {
+          "label": "Words",
+          "value": "Inter 600 and 400, 48 px wide, 37.5 px upright"
+        },
+        {
+          "label": "WCAG 2.2",
+          "value": "1.2.2"
+        }
+      ],
+      "related": [
+        "16"
+      ],
+      "related_rules": [
+        "16.10",
+        "16.11"
+      ],
+      "builders": [
+        "Watch the host’s first seconds with captions on."
+      ]
+    },
+    {
+      "id": "23.15",
+      "title": "Set the banner’s words in the band every screen shows, inside YouTube’s safe area.",
+      "rule": [
+        "Set the tagline right-aligned in two lines inside the centered 1,544 by 413 px band of the 2,560 by 1,440 banner, the band YouTube shows on every computer and phone. Keep the rest of the file free of words."
+      ],
+      "tokens": [
+        "oa.type.section",
+        "oa.color.surface.charcoal"
+      ],
+      "why": {
+        "text": [
+          "YouTube shows the same thin band at every window width, so a word outside it never reaches most readers."
+        ],
+        "basis": "Rule 02.23; YouTube Help, read December 1, 2026; our measure of a channel page"
+      },
+      "correct": {
+        "specimen": "s-23-15-correct",
+        "caption": "The banner with the band each screen shows, and the channel on a phone and a computer."
+      },
+      "failure": {
+        "specimen": "s-23-15-failure",
+        "caption": "<strong>Fails Rule 23.15.</strong> The tagline sits at the banner’s top left, outside the band every screen shows."
+      },
+      "specs": [
+        {
+          "label": "File",
+          "value": "2,560 by 1,440 px"
+        },
+        {
+          "label": "Band",
+          "value": "y 514 to 926, measured"
+        },
+        {
+          "label": "Tagline",
+          "value": "131.3 px, right-aligned to x 2,028"
+        },
+        {
+          "label": "Strip",
+          "value": "Charcoal, y 870 to 926"
+        }
+      ],
+      "related": [
+        "02"
+      ],
+      "related_rules": [
+        "02.23",
+        "23.4"
+      ],
+      "builders": [
+        "Look at the channel on a phone and a computer after you upload the banner."
+      ]
+    },
+    {
+      "id": "23.16",
+      "title": "Make the thumbnail the video’s question in large words, and put nothing on it the title does not say.",
+      "rule": [
+        "Set the video’s question on the thumbnail and nothing else, at 216.6 px on its 1,920 px layout, clear of YouTube’s length badge at the lower right."
+      ],
+      "tokens": [
+        "oa.type.section",
+        "oa.color.surface.charcoal"
+      ],
+      "why": {
+        "text": [
+          "YouTube prints the title beside the thumbnail and gives it no alt, so the picture can carry only words the title carries, and a list draws it small."
+        ],
+        "basis": "Rule 16.10; YouTube Help, read December 1, 2026"
+      },
+      "correct": {
+        "specimen": "s-23-16-correct",
+        "caption": "The thumbnail, and the same in a 360 px phone feed."
+      },
+      "failure": {
+        "specimen": "s-23-16-failure",
+        "caption": "<strong>Fails Rule 23.16.</strong> A figure with its source line, which a phone’s feed draws at about 2 px."
+      },
+      "specs": [
+        {
+          "label": "File",
+          "value": "3,840 by 2,160 px, a 1,920 px layout drawn twice"
+        },
+        {
+          "label": "Question",
+          "value": "216.6 px, three lines at most"
+        },
+        {
+          "label": "Kept clear",
+          "value": "The lower right 384 by 216 px"
+        },
+        {
+          "label": "WCAG 2.2",
+          "value": "1.1.1"
+        }
+      ],
+      "related": [
+        "16"
+      ],
+      "related_rules": [
+        "16.10",
+        "23.3"
+      ],
+      "builders": [
+        "Check the thumbnail at 360 px wide, a phone’s feed."
+      ]
+    },
+    {
+      "id": "23.17",
+      "title": "Keep a Short’s cover inside the 4:5 box YouTube may cut it to.",
+      "rule": [
+        "Set every word of the 2,160 by 3,840 px cover inside its centered 4:5 box, y 285 to 1,635 on its 1,080 px layout, with 64 px at each side."
+      ],
+      "tokens": [
+        "oa.type.section"
+      ],
+      "why": {
+        "text": [
+          "YouTube puts a 4:5 thumbnail on a vertical video in some lists, and a word outside the box is cut there."
+        ],
+        "basis": "YouTube Help, read December 1, 2026"
+      },
+      "correct": {
+        "specimen": "s-23-17-correct",
+        "caption": "The Shorts cover with its 4:5 box, and the cut YouTube may make."
+      },
+      "failure": {
+        "specimen": "s-23-17-failure",
+        "caption": "<strong>Fails Rule 23.17.</strong> The question sits at the cover’s top, cut by the 4:5 box."
+      },
+      "specs": [
+        {
+          "label": "File",
+          "value": "2,160 by 3,840 px"
+        },
+        {
+          "label": "Box",
+          "value": "1,080 by 1,350 px on the layout, centered"
+        },
+        {
+          "label": "Question",
+          "value": "121.8 px, four lines at most"
+        }
+      ],
+      "related": [
+        "16"
+      ],
+      "related_rules": [
+        "23.16"
+      ],
+      "builders": [
+        "Crop the cover to 4:5 yourself and read every word."
+      ]
     }
   ],
-  "extras": [],
+  "extras": [
+    {
+      "after_rule": "23.14",
+      "specimen": "s-23-captions",
+      "label": "The caption files",
+      "caption": "The video’s captions as its files set them, each cue with its times, and a line that opens each file."
+    }
+  ],
   "related_chapters": [
     {
       "chapter": "01",

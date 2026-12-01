@@ -4,7 +4,7 @@ Design director (oa-design-director), chat 14, December 1, 2026, started 20:03 U
 
 ## Where I am
 
-20:33 UTC. Step 1 done: rulings for Engineer Q (DQ-1 to DQ-6, QC13b-4, QC13b-5, which drawings stay live), 20:20 UTC. Step 2 done: DD-4a to DD-4d ready (20:23 to 20:30 UTC) in the specs file's new section "DD-4". Step 3 done: DD-4e, the rule plan, 20:32 UTC. Waiting for the main session's word before my layout turn in `phase4_ch23_build.py`; I hold no generator now.
+21:28 UTC. Turn 2 done (section "Turn 2" at the end): Rules 23.11 to 23.17 placed with the caption files' extra and Rule 23.1's new rows; 23.18 to 23.24 built and waiting for the editor's A40 words; rulings on ED14-1, S76's link, the end frames' step and EV14-2; DD-4f in the specs. `phase4_ch23_build.py` is the editor's now. Before that: step 1's rulings (20:20 UTC), DD-4a to DD-4e (20:23 to 20:32 UTC).
 
 ## Routine calls
 
@@ -104,3 +104,74 @@ The hand-overs live in `work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md`, 
 - No browser opened and no build, generator or kit run: no DD-4 drawing exists yet, so every "shares to expect" and every drawn size is my estimate by area and arithmetic, and every text width is scaled from one measured line without kerning.
 - Whether DQ-4's numeral keys find a clear corner in every existing chapter 22 and 23 frame, and whether the legend's switch works with the plate's `:has()` rule without a shared kit file: Engineer Q's step 2.
 - The live platforms: YouTube's player and watermark, TikTok's app, LinkedIn's signed-in pages and personal profile, a TV.
+
+## Turn 2, the layout of Rules 23.11 to 23.24 (December 1, from 21:12 UTC)
+
+The main session's word at 21:12 UTC. Read: Engineer Q's "Done" (the markers `data-oa-type="platform"`, `data-feed-w`, `data-oa-image`, the overlay's numerals and live legend), Engineer V's notes and contract EV-C1 to EV-C5 (its view keys), the editor's ED14-1 and its calls on S76's link and the end frame's step, the research lead's FU1 and RL14-11, and the generator as committed.
+
+### Rulings
+
+- **ED14-1: confirmed.** Chapter 23's title frame holds three seconds with its question spoken (AL-60), so A38's opening differs from chapter 16's storyboard at 0:00 to 0:03. Chapter 16 does not change in this chat (D4-734), so the editor's row goes to board 2 by name, as written.
+- **S76's LinkedIn post: reversed.** The post keeps its link, last on its own line (AL-70, AL-46, DD-4d), so a reader reaches the chart's page and its table. The clash the editor found is settled on Rule 23.24's side: its failure becomes a link post to a page with no share image in its tags, which LinkedIn draws as a card with no picture (DD-4f). An image post may end on its link as words; a post that exists to send readers to our page carries the link alone.
+- **The end frames' step: FU1 serves.** Comment to the Census Bureau on the American Community Survey's questions by January 4, 2027 (FR Doc. 2026-22322, docket USBC-2026-0760). It has the date Rule 02.24 asks, any reader in any state can take it past this month, and it comes from the agency whose survey the video's figures rest on. Its tie is the agency and the act of answering its questions, not the voting supplement (RL14-11), so the frame names the American Community Survey by name. AmeriCorps' step is chapter 22's already and closes December 29; chapter 16's registration step has no date. The generator reads FU1's facts with a stop (`STEP`); the sentence is the editor's.
+- **EV14-2, for Engineer V: the guard gives.** Photo 2's record line takes a 590 px measure (x 120 to 710) and stays two lines, its ink ending at x 670. For every photo the guard is now on the ink: no word's ink within 14 px of the sign-off's box (x 684 to 780, y 1,164 to 1,260); please check it on the ink and fail below 14 px. Reason: the words are DL14-6's, word for word, so shortening them reopens the data lead's ruling; at DD-4c's 540 px the line runs to three lines and over "2 of 5", a word on a word; Rule 08.2's masthead row already sets the lockmark 13 px from words, and the sign-off keeps Rule 08.2's place. DD-4f records it.
+
+### Routine calls
+
+- D4-xxx | A new group of chapter 23 joins the chapter only when every plate it needs builds, after the groups before it; an unplaced group's plates are built and checked by `--check` and left out of the write | The generator writes nothing while a plate waits; a group placed out of order would leave a gap in the rule numbers
+- D4-xxx | Each upright frame, photo and page sits in its own 280 px item (`vp`, `vi`), two or more a line from 48em and one a line on a phone | The overlay's keys read 13 px at 270 px (DQ-4); frames sharing one row shrink to about 160 px on a phone
+- D4-xxx | Wide frames that are not pages carry a line under 48em that opens their PNG (`fl`, AL-71); a wide page frame gives way to its line only once the kit exports that page; A43's PDF has its line at every width | DR-332 and AL-71; a line opens only a file that exists
+- D4-xxx | The caption files' extra (`s-23-captions`, after 23.14) prints the cues from the wide cut's WebVTT export | The guide prints what the file holds, and the group waits on no word of its own
+- D4-xxx | The rows' line for an upright item names its drawn width, "drawn 278 px wide", in place of a percent | A frame's layout width and its exported width differ by its device scale, so a percent would mislead
+- D4-xxx | A short or record line in a failure plate is checked phrase by phrase against its chart's whole source line (`phrases_in`, DL14-10, Engineer V's reading) | DL14-7's band line shortens "current campaigns for House and Senate file" to "current campaigns file"
+
+### Done
+
+- `work/build/scripts/phase-4/phase4_ch23_build.py` (my layout turn; no word field of chat 13b's rules changed): the facts S04, S20, S18 and S76 read with stops (the gap's 27, S76's "$1,384.1 million" with its no-break space, S20's five groups) and FU1's step (`STEP`); drafts of every key for Rules 23.11 to 23.24 and the four group lines; `VIEW_WORDS` for every new view and the three lines; WCAG, token and related rows; `app()` with a switch; the layout helpers (`views_of`, `appv`, `frows`, `prows`, `vrows`, `frame_line`, `wide_line`, `pdf_line`, `NARROW`); 14 correct plates on Engineer V's view keys, the safe areas showing at load on 23.11, 23.15 and 23.17; 14 failure plates drawn from the tokens, each a picture with an alt that carries its words; the two extras; Rule 23.1's three new rows once A22 holds them; the groups' staging in `build_chapter()`; A38 to A43 in `APPS`, with A38's `step_record`.
+- Runs under the lock: `--check` at 21:22:53 (stopped: S76's no-break space, fixed), 21:23 (exit 0); written at 21:23:34 (it moved `s-23-6-failure.html`: my set of wide views had taken the name `WIDE` of that plate's style; renamed `WIDE_KEYS`, rerun, the file back byte for byte); `--check` and the write at 21:26:00 with the captions extra reading the export: 17 rules, 36 specimens, 2 groups not placed yet.
+- What moved, by hash against my record of every guide file taken at 21:22:53 before any run: `chapters/23-social-and-video.json`, `specimens/manifest-social.json`, `specimens/s-23-1-correct.html` (A22's three new rows), and 15 new specimens, `s-23-11-correct` to `s-23-17-failure` and `s-23-captions`. No file of another chapter moved; `manifest-web.json` was already changed by another owner before my first run.
+- **Placed:** groups 5 (video frames, 23.11 to 23.14, with the caption files' extra) and 6 (YouTube, 23.15 to 23.17), and Rule 23.1's YouTube, TikTok and LinkedIn rows. **Waiting:** group 7 (TikTok) for the editor's `PAGES['A40']['photos']` and `['post_description']`, which Rule 23.20's table prints, and group 8 (LinkedIn) behind it; every plate of both builds and passes `--check` today.
+- `work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md`: DD-4f and its hand-over line.
+- Bytes: chapter 23 at 519,309 of 875,000 in my strict build of 21:26 (356,187 before the new groups were placed, in my strict build of 21:23:56 to 21:24:15; 347,837 in D4-732's record); chapter 22 at 354,011 of 386,000.
+
+### Requests
+
+- **Engineer V (through the main session):** EV14-2 above (photo 2's measure; the ink guard on every photo). PNG exports of the three wide page views, `channel-1440` (A39), `company-1440` and `personal-1440` (A41), each with its `view` in the manifest, so their DR-332 lines can open them (AL-71). Until then they stay frames.
+- **Main session:** my strict build of 21:26 UTC exits 1 on 90 warnings: every kit plate from A22 to A39 reads as older than `work/build/app-kit/renderers/kit-frame.mjs` (and A22 than `substack.mjs`), which changed after the kit's 21:18 build; chapter 22's six plates were printed before that build (PR-S5); chapter 20's `s-20-files` reads the exports manifest as it was. None is my layout: the kit's run orders after the last `kit-frame.mjs` edit, then chapters 20, 22 and 23's generators, clear them. Chapter 23's generator must run again after the editor's turn (groups 7 and 8) and after any kit rebuild.
+- **Editor:** "Words for" below.
+- **Accessibility lead:** the WCAG rows I suggested for 23.11 to 23.23 (`WCAG`), for chapter 19's map; the 14 px ink guard by the sign-off (EV14-2).
+
+### Not fixed
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| DD14-NF4 | Design director, turn 2 | `s-23-15-correct`, `s-23-21-correct` | The three wide page frames have no page export, so under 48em they stay frames instead of giving way to lines (DR-332, AL-71) | Engineer V exports the three pages as PNGs; the generator then writes their lines with no change | The kit's file | Open, for the kit's next build |
+
+### Tested
+
+- `--check` and the writes above, each under the lock, exit 0; every new plate passes `Ctx.spec()`'s checks (no heading or landmark, no dash, no literal color, no px font size) and its alt passes `check_copy()`; `B.check_chapter()` passes with 17 rules.
+- The specimens dumped to scratch (`dump/`): each wide frame's line opens its file (`20261201_Video-Title-Frame-1920x1080.png` and the rest), A43's PDF line reads "a tagged PDF of 6 pages", the files extra lists 42 files.
+- My record of every guide file's SHA-256 before the first run and after each write (`guide-before.sha`, `guide-after.sha`), and `git diff --stat` and `git status` on `work/build/guide/`.
+- Strict builds to scratch under the lock: 21:23:56 to 21:24:15 (before placing; exit 1, 17 warnings, all chapter 22's) and 21:26:13 to 21:26:32 (exit 1, 90 warnings, the stale kit plates above; 14,418,461 bytes, 437 rules, 827 specimens).
+- Rule 08.2's specification rows read for the sign-off's clear space (none stated; the masthead row sets 13 px).
+
+### Not tested
+
+- No browser: the plates at 1,440, 390 and 360 px, the items' wrap, the keys' drawn size in a 278 px frame, the legends and the lines under 48em are not seen.
+- The failure plates' pixels: drawn in cqi to their frames' scale, not looked at.
+- The guide check on chapter 23's new plates (the main session's).
+
+### Words for
+
+Every field below is in `work/build/scripts/phase-4/phase4_ch23_build.py`. My drafts sit in each, under chapter 02's rules, for the editor to rewrite in place. Facts read with a stop stay as read: `STEP` (FU1), `GAP_2024`, `S76_FIGURE`, `S20_GROUPS`, S18's title, S24's title, `TAGLINE`, `ADDRESS`.
+
+- **`R['23.11']` to `R['23.24']`:** `title`, `rule`, `why`, `basis`, `specs`, `builders`, `correct_caption`, `correct_alt`, `failure_caption`, `failure_alt` for each; and the words the failure plates draw: 23.11 `fail_question`, `fail_caption`, `fail_buttons`; 23.12 `fail_step` (keep FU1's date from `STEP`), `fail_element`; 23.13 `fail_caption`, `fail_chart`; 23.14 `fail_name` (Rule 16.10's words, exact), `fail_caption`, `fail_placeholder`; 23.15 `fail_band`; 23.16 `fail_counts` and `fail_source` (each phrase checked against S04's whole line; `fail_figure` is read); 23.17 `fail_box`; 23.18 `fail_box`; 23.20 `table_head`, `fail_label`, `fail_desc`; 23.22 `fail_cut` and `fail_source` (DL14-7's band line, phrase checked); 23.24 `fail_box`. 23.19, 23.21 and 23.23 draw only read words. 23.24's failure is now the page with no share image (DD-4f).
+- **`R['23.1']`:** `rule`, `specs`, `correct_caption` and `correct_alt` for seven platforms, since its plate now shows YouTube's, TikTok's and LinkedIn's rows; the 800 and 400 px copies of the one drawing.
+- **`W`:** `intro` (the four new channels are in), the four new `groups` lines (drafts in place), `related_chapters` (02, 12 and 16's lines, as your draft has them), `sources` (YouTube's, TikTok's and LinkedIn's pages, EBU R 95, the Federal Register notice FR Doc. 2026-22322, and the S04, S20, S18 and S76 lines read from their specs).
+- **`VIEW_WORDS`:** every new key (`youtube-sizes` to `linkedin-card`), `drawn`, `frame_line`, `wide_line`, `pdf_line`.
+- **`EXTRA_CAPTIONS`:** `label`, `caption`, `alt`, `head`, `file_line`, `cuts`. **`EXTRA_FILES`:** `label`, `caption`, `head`, `alt`, `apps`, `formats`.
+- **`PAGES`, the kit's words** (Engineer V's R-V4 and EV-C3 name each key): `A38` (`question`, `step` built on `STEP`, `name_plate`, `placeholder`, `source_short`, `frames.<key>`, `cues`, `transcript`, `legend`, `view_alts`, `switch`), `A39`, `A40` (`photos` and `post_description` place groups 7 and 8), `A41`, `A43`, `A33['linkedin']`, `A37['linkedin']` (its post); S76's post keeps its link last (ruling above). After the editor's turn: the kit's builds for the applications whose words moved, then this generator, then the strict build.
+
+Turn 2 done, 21:28 UTC.
+
+- `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 21:28 UTC.

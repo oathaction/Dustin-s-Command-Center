@@ -1971,26 +1971,43 @@ EXTRA_CAPTIONS = {
 }
 
 
+def _vtt_cues(path):
+    """The cues of a WebVTT file as it is written: each cue's start, end and words, its voice tag taken off (the file
+    names the speaker in its words too, AL-57)"""
+    blocks = path.read_text(encoding='utf-8').replace('\r', '').split('\n\n')
+    out = []
+    for b in blocks:
+        lines = [x for x in b.strip().split('\n') if x.strip()]
+        t = next((i for i, x in enumerate(lines) if '-->' in x), None)
+        if t is None:
+            continue
+        start, end = [x.strip().split(' ')[0] for x in lines[t].split('-->')]
+        out.append({'start': start, 'end': end, 'text': re.sub(r'<[^>]+>', '', ' '.join(lines[t + 1:])).strip()})
+    return out
+
+
 def s23_captions():
+    """The cue list as the wide cut's WebVTT file sets it, read from the kit's export, so the guide prints what the file
+    holds; then a line that opens each of the four files (AL-57, AL-63)"""
     e = EXTRA_CAPTIONS
-    cues = PAGES.get('A38', {}).get('cues')
-    if not cues:
-        raise Waiting('the editor has not written A38’s cues yet (PAGES[\'A38\'][\'cues\'])')
-    lst = cues.get('landscape') if isinstance(cues, dict) else cues
     files = sorted((f for f in _manifest() if f.get('spec') == 'A38' and f.get('format') in e['formats']
                     and (EXPORTS / f['file']).exists()), key=lambda f: f['file'])
-    if not files:
+    wide = next((f for f in files if f['format'] == 'vtt' and 'Landscape' in f['file']), None)
+    if not wide:
         raise Waiting('the kit has not exported A38’s caption files yet')
+    lst = _vtt_cues(EXPORTS / wide['file'])
+    if not lst:
+        stop(wide['file'], 'the WebVTT file holds no cue')
     h = e['head']
-    who = lambda c: (c.get('speaker') + ': ' if c.get('speaker') else '')
-    body = ''.join(f'<tr><td class="n" data-k="{h[0]}">{c["start"]}</td><td class="n" data-k="{h[1]}">{c["end"]}</td>'
-                   f'<td data-k="{h[2]}">{_esc(who(c) + c["text"])}</td></tr>' for c in lst)
+    body = ''.join(f'<tr><td data-k="{h[0]}">{c["start"]}</td><td data-k="{h[1]}">{c["end"]}</td>'
+                   f'<td data-k="{h[2]}">{_esc(c["text"])}</td></tr>' for c in lst)
     cut = lambda f: next((v for k, v in e['cuts'].items() if k in f['file']), '')
     links = ''.join(_line('pl', f, e['file_line'].format(cut=cut(f), fmt=e['formats'][f['format']])) for f in files)
     html = (css(TABLE + NARROW) + '<div class="w"><table class="tb"><thead><tr>'
             + ''.join(f'<th scope="col">{x}</th>' for x in h) + f'</tr></thead><tbody>{body}</tbody></table>{links}</div>')
-    return spec('s-23-captions', html, None, e['alt'], kit_inputs=_MAN_FILE,
-                notes='Written by this generator from A38’s cues; the files are the kit’s exports (AL-57, AL-63).')
+    return spec('s-23-captions', html, None, e['alt'], kit_inputs=_MAN_FILE + [EXPORTS / wide['file']],
+                notes='Written by this generator from the wide cut’s WebVTT export, as the file sets each cue; the four '
+                      'files are the kit’s exports (AL-57, AL-63).')
 
 
 EXTRA_FILES = {

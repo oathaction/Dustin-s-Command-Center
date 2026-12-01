@@ -3,7 +3,7 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-01T21:18:01.484Z",
+ "written": "2026-12-01T21:26:37.387Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -45,9 +45,13 @@
     {
      "n": 2,
      "words": "B, 58 percent of the tile’s height"
+    },
+    {
+     "n": 3,
+     "words": "TikTok’s ads circle, 66/98 of the width: an ads margin; the profile draws the full circle"
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A22 1080\" data-oa-app-type=\"substack\" data-w=\"1080\" data-h=\"1080\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1080\" role=\"img\" aria-label=\"The logo file, 1,080 by 1,080 px: ampersand B in red, centered on a Charcoal square that fills the file.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1080\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1080px\"><div class=\"sb-tile\" style=\"width:1080px;height:1080px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"569.06\" height=\"626.4\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><circle class=\"edge\" cx=\"540\" cy=\"540\" r=\"540.75\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><circle cx=\"540\" cy=\"540\" r=\"540.75\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"24\" y=\"24\" width=\"81\" height=\"88\"/><text x=\"46\" y=\"85.60000000000001\" font-size=\"55\">1</text><rect class=\"solid\" x=\"254.73\" y=\"226.05\" width=\"570.55\" height=\"627.9\" stroke-width=\"1.5\"/><rect x=\"253.23\" y=\"224.55\" width=\"573.55\" height=\"630.9\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"255.48\" y=\"861.2\" width=\"81\" height=\"88\"/><text x=\"277.48\" y=\"922.8000000000001\" font-size=\"55\">2</text></g></g></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A22 1080\" data-oa-app-type=\"substack\" data-w=\"1080\" data-h=\"1080\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1080\" role=\"img\" aria-label=\"The logo file, 1,080 by 1,080 px: ampersand B in red, centered on a Charcoal square that fills the file.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1080\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1080px\"><div class=\"sb-tile\" style=\"width:1080px;height:1080px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"569.06\" height=\"626.4\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><circle class=\"edge\" cx=\"540\" cy=\"540\" r=\"540.75\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><circle cx=\"540\" cy=\"540\" r=\"540.75\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"24\" y=\"24\" width=\"81\" height=\"88\"/><text x=\"46\" y=\"85.60000000000001\" font-size=\"55\">1</text><rect class=\"solid\" x=\"254.73\" y=\"226.05\" width=\"570.55\" height=\"627.9\" stroke-width=\"1.5\"/><rect x=\"253.23\" y=\"224.55\" width=\"573.55\" height=\"630.9\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"255.48\" y=\"861.2\" width=\"81\" height=\"88\"/><text x=\"277.48\" y=\"922.8000000000001\" font-size=\"55\">2</text><circle class=\"edge\" cx=\"540\" cy=\"540\" r=\"364.42\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><circle cx=\"540\" cy=\"540\" r=\"364.42\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"190.33\" y=\"190.33\" width=\"81\" height=\"88\"/><text x=\"212.33\" y=\"251.93\" font-size=\"55\">3</text></g></g></svg></div>"
   },
   {
    "key": "substack-sizes",
@@ -101,6 +105,57 @@
    "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A22 threads-sizes\" data-oa-app-type=\"substack\" data-w=\"578\" data-h=\"214\"><svg class=\"oa-app-scale\" viewBox=\"0 0 578 214\" role=\"img\" aria-label=\"The logo cut to a circle at 84, 64 and 36 px, the sizes measured on Threads on a desktop profile, a phone profile and beside a post.\"><foreignObject x=\"0\" y=\"0\" width=\"578\" height=\"214\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:578px;height:214px\"><div class=\"sb\" style=\"width:578px;height:214px\"><div class=\"sb-sizes\"><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:84px;height:84px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"44.26\" height=\"48.72\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">84 px: Threads’ profile at 1440, measured on a public Threads profile, November 25 and 28, 2026</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:64px;height:64px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"33.72\" height=\"37.12\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">64 px: Threads’ profile at 390, measured on a public Threads profile, November 25 and 28, 2026</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:36px;height:36px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"18.97\" height=\"20.88\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">36 px: beside each post, measured on a public Threads profile, November 25 and 28, 2026</p></div></div></div></div></foreignObject></svg></div>"
   },
   {
+   "key": "youtube-sizes",
+   "w": 588,
+   "h": 290,
+   "theme": "light",
+   "alt": "Ampersand B in red on a Charcoal square, the logo of Oath & Action. Cut to YouTube’s circle at 160, 98 and 72 px.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 77.7,
+     "dark": 14.3,
+     "red": 3.42,
+     "panels": 3
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A22 youtube-sizes\" data-oa-app-type=\"substack\" data-w=\"588\" data-h=\"290\"><svg class=\"oa-app-scale\" viewBox=\"0 0 588 290\" role=\"img\" aria-label=\"Ampersand B in red on a Charcoal square, the logo of Oath &amp; Action. Cut to YouTube’s circle at 160, 98 and 72 px.\"><foreignObject x=\"0\" y=\"0\" width=\"588\" height=\"290\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:588px;height:290px\"><div class=\"sb\" style=\"width:588px;height:290px\"><div class=\"sb-sizes\"><div class=\"sb-size\" style=\"width:160px\"><div class=\"sb-tile\" style=\"width:160px;height:160px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"84.31\" height=\"92.8\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">160 px: the channel page at 1,440 and 1,024, measured December 1, 2026; B 92.8 px</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:98px;height:98px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"51.64\" height=\"56.84\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">98 px: the size YouTube states; B 56.8 px</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:72px;height:72px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"37.94\" height=\"41.76\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">72 px: the channel page at 390, measured December 1, 2026; B 41.8 px</p></div></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "tiktok-sizes",
+   "w": 560,
+   "h": 302,
+   "theme": "light",
+   "alt": "Ampersand B in red on a Charcoal square, the logo of Oath & Action. Cut to TikTok’s circle at 172 and 140 px.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 74.4,
+     "dark": 17.7,
+     "red": 4.27,
+     "panels": 2
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A22 tiktok-sizes\" data-oa-app-type=\"substack\" data-w=\"560\" data-h=\"302\"><svg class=\"oa-app-scale\" viewBox=\"0 0 560 302\" role=\"img\" aria-label=\"Ampersand B in red on a Charcoal square, the logo of Oath &amp; Action. Cut to TikTok’s circle at 172 and 140 px.\"><foreignObject x=\"0\" y=\"0\" width=\"560\" height=\"302\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:560px;height:302px\"><div class=\"sb\" style=\"width:560px;height:302px\"><div class=\"sb-sizes\"><div class=\"sb-size\" style=\"width:172px\"><div class=\"sb-tile\" style=\"width:172px;height:172px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"90.63\" height=\"99.76\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">172 px: the web profile at 1,440, measured December 1, 2026; B 99.8 px</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:140px;height:140px;border-radius:50%\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"73.77\" height=\"81.2\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">140 px: the web profile at 390, measured December 1, 2026; B 81.2 px</p></div></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "linkedin-sizes",
+   "w": 578,
+   "h": 258,
+   "theme": "light",
+   "alt": "Ampersand B in red on a Charcoal square, the logo of Oath & Action. A square tile at 128, 64 and 48 px, as LinkedIn draws a company logo.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 80.4,
+     "dark": 12.7,
+     "red": 2.16,
+     "panels": 3
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A22 linkedin-sizes\" data-oa-app-type=\"substack\" data-w=\"578\" data-h=\"258\"><svg class=\"oa-app-scale\" viewBox=\"0 0 578 258\" role=\"img\" aria-label=\"Ampersand B in red on a Charcoal square, the logo of Oath &amp; Action. A square tile at 128, 64 and 48 px, as LinkedIn draws a company logo.\"><foreignObject x=\"0\" y=\"0\" width=\"578\" height=\"258\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:578px;height:258px\"><div class=\"sb\" style=\"width:578px;height:258px\"><div class=\"sb-sizes\"><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:128px;height:128px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"67.44\" height=\"74.24\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">128 px: the company page at 1,440 and 390, measured December 1, 2026; B 74.2 px</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:64px;height:64px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"33.72\" height=\"37.12\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">64 px: the sign-in prompt, measured December 1, 2026; B 37.1 px</p></div><div class=\"sb-size\" style=\"width:150px\"><div class=\"sb-tile\" style=\"width:48px;height:48px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"sb-tile-b\" width=\"25.29\" height=\"27.84\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></div><p class=\"sb-cap\" data-kit-label=\"size\">48 px: the Affiliated pages list, measured December 1, 2026; B 27.8 px</p></div></div></div></div></foreignObject></svg></div>"
+  },
+  {
    "key": "instagram-sizes",
    "w": 578,
    "h": 280,
@@ -122,10 +177,10 @@
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
   "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "e6952eed4899bf42ec5c3a850320b02c9ce73b617b9d47c9defd9f0bae849a67",
+  "work/build/app-kit/renderers/kit-frame.mjs": "9c654382653e1a4f5836fb448b794750c6941cec9b44cbdf81c012a48bbf63aa",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
-  "work/build/app-kit/renderers/substack.mjs": "c5c35666dd4c3e5a1157771c394d4fa4a71dbc896d6071f82334d2eafb710943",
+  "work/build/app-kit/renderers/substack.mjs": "0a8233a2cc446cc2a9822111bda4c87ea15f906181cec66bf68dbb98e953a972",
   "work/build/app-kit/renderers/video-frame.mjs": "f7f3804d4190426251dbbbe074493f81891679ae0654cdd48136d1b5daf8cb6d",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",

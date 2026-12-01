@@ -125,7 +125,8 @@ function view_facts() {
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / scale / svg.viewBox.baseVal.width;
     size *= scale;
     const lab = el.closest('[data-kit-label]');
-    out.words.push({ text: t.slice(0, 200), size: +size.toFixed(2), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg,
+    // EV14-5 (chat 14): the run's whole text, so a run past 200 characters still matches its alt word for word
+    out.words.push({ text: t, size: +size.toFixed(2), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg,
       tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''), label: lab ? lab.getAttribute('data-kit-label') : null, rects });
   }
   root.querySelectorAll('svg').forEach((s) => {
@@ -331,7 +332,11 @@ ${r.css}</style>
       sizes: [...new Set(ours.map((x) => x.size))].sort((a, b) => a - b) };
     const bi = path.join(dir, `shares-${v.key}.in.json`), bo = path.join(dir, `shares-${v.key}.out.json`);
     const vh = v.screen_vh ? Math.min(v.screen_vh, H_) : H_;
-    fs.writeFileSync(bi, JSON.stringify([{ png: shot, vh, width: W, theme: v.theme || 'light', sections: v.sections === false ? [] : (f.sections || []), dark: f.dark.map((d) => ({ ...d, rect: d.rect.map(Math.round) })) }]));
+    // EV14-6 (chat 14): the capture is at the view's device scale k, so the screen, the width, the panels and the sections
+    // are given in the capture's pixels (at k = 1, exactly as before)
+    fs.writeFileSync(bi, JSON.stringify([{ png: shot, vh: Math.round(vh * k), width: PW, theme: v.theme || 'light',
+      sections: v.sections === false ? [] : (f.sections || []).map((x) => ({ ...x, top: Math.round(x.top * k) })),
+      dark: f.dark.map((d) => ({ ...d, rect: d.rect.map((x) => Math.round(x * k)) })) }]));
     const sr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/screen_shares.py'), '--batch', bi, bo], { encoding: 'utf8' });
     if (sr.status !== 0) vf.push('the Rule 05.1 measure did not run: ' + (sr.stderr || sr.stdout).trim().slice(0, 200));
     else {
@@ -346,7 +351,8 @@ ${r.css}</style>
     if (v.export && o.export) {
       const ex = v.export;
       const ext = ex.ext || 'png';
-      const file = stem(ex.name) + '.' + ext;
+      // chat 14: a new export in an older application names its own date stem (ex.date, DD-4's 20261201)
+      const file = (ex.date ? `${ex.date}_${ex.name}` : stem(ex.name)) + '.' + ext;
       if (ext === 'png') {
         // DL13b-5: a file another kit drew is copied byte for byte, never captured again
         if (ex.copy_from) fs.copyFileSync(ex.copy_from, path.join(o.exports, file));

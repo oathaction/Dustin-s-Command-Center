@@ -4,6 +4,8 @@ Data visualization lead (oa-dataviz-systems-lead), chat 14, started December 1, 
 
 ## Where I am
 
+21:24 UTC. Turn 2 started on the main session's word: sign-off from SO-8 of the charts Engineer V drew (A38's S04 frames, A40's S20 photo, A33's S76 LinkedIn card, A43's S18 document), and EV14-3. Earlier:
+
 20:22 UTC. Parts 1 and 2 done; waiting for the main session's word to start sign-off from SO-8. Part 1: rulings DL14-1 to DL14-12 (written 20:10 to 20:11, amended at 20:20 after the research lead's F5 and F7 and the accessibility lead's AL-53 to AL-71). Part 2: DR-351's proposal (section "DR-351"), drawn 20:13 to 20:16. Read for this: the role file, CLAUDE.md, the chat 14 brief (all, 3.8 most closely), chat 13b's data lead notes (DL13b-1 to DL13b-11, SO-1 to SO-7, DL13b-NF1), A21's spec and `video-frame.mjs`, the specs of S04, S95, S18, S20, S58, S01, S07, S90, S76 and S44, the register rows (CD12b-S2, CD12b-S4, CL12b-1, "S04's words on a phone"), DR-268, DR-292, DR-296, DR-348 to DR-351, D4-573, D4-596, D4-600, D4-733, D4-734, DD12b-R1 and DD12b-R1a, the specs file's sections 8 to 14, Rules 01.9, 01.10, 13.6 and 14.141, the specifications JSON's rows as rewritten today, the research lead's F5 to F7 and the accessibility lead's AL-53 to AL-71.
 
 ## Rulings

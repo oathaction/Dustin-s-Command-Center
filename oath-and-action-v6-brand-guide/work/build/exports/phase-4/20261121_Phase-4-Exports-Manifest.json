@@ -1,5 +1,5 @@
 {
- "written": "2026-12-01T21:19:12.700Z",
+ "written": "2026-12-01T21:26:32.500Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -671,6 +671,42 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "1080"
+  },
+  {
+   "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+   "spec": "A22",
+   "platform": "youtube.watermark",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "1080"
+  },
+  {
+   "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
+   "spec": "A22",
+   "platform": "tiktok.avatar",
+   "format": "png",
+   "theme": "light",
+   "size": "1,080 by 1,080 px",
+   "view": "1080"
+  },
+  {
+   "file": "20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png",
+   "spec": "A22",
+   "platform": "youtube.avatar",
+   "format": "png",
+   "theme": "light",
+   "size": "800 by 800 px",
+   "view": "800"
+  },
+  {
+   "file": "20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png",
+   "spec": "A22",
+   "platform": "linkedin.page_logo",
+   "format": "png",
+   "theme": "light",
+   "size": "400 by 400 px",
+   "view": "400"
   },
   {
    "file": "20261128_Substack-Wordmark-3180x288.png",

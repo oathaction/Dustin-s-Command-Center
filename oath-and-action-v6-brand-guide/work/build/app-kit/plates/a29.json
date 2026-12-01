@@ -3,7 +3,7 @@
  "type": "email",
  "title": null,
  "css": "email.css",
- "written": "2026-12-01T21:18:23.176Z",
+ "written": "2026-12-01T21:26:59.422Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -325,7 +325,7 @@
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
   "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/email.mjs": "4985063cb3dcf7385927f00a7d1382dd27f5a897c2350ecf720ee2755ceee479",
-  "work/build/app-kit/renderers/kit-frame.mjs": "e6952eed4899bf42ec5c3a850320b02c9ce73b617b9d47c9defd9f0bae849a67",
+  "work/build/app-kit/renderers/kit-frame.mjs": "9c654382653e1a4f5836fb448b794750c6941cec9b44cbdf81c012a48bbf63aa",
   "work/build/app-kit/renderers/video-frame.mjs": "f7f3804d4190426251dbbbe074493f81891679ae0654cdd48136d1b5daf8cb6d",
   "work/build/app-kit/specs/a29-email-working.json": "2d82201f27204e8a271edc75d2507bfefd9a8ddb7c8b85cea38cb1557c3fca29",
   "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg": "78e237c09788d3c7ffdbedebb4b282d91850134c230b1eba39725cb87885b938",
