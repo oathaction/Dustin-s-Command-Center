@@ -6,7 +6,7 @@ Research lead, chat 14, December 1, 2026, started 19:59:25 UTC (read with `date 
 
 ## Where I am
 
-20:20 UTC: done. Facts F1 to F7 written by 20:13 UTC; the specifications Markdown updated 20:14 to 20:16 UTC; the JSON written once at 20:18:05 UTC (top line). Every item below ends in Done or Not fixed.
+20:58 UTC: the main session's follow-up done ("Facts, follow-up": FU1 the dated step, FU2 the four word limits, and the JSON rows held, unwritten). 20:20 UTC: the first run done. Facts F1 to F7 written by 20:13 UTC; the specifications Markdown updated 20:14 to 20:16 UTC; the JSON written once at 20:18:05 UTC (top line). Every item below ends in Done or Not fixed.
 
 ## Facts
 
@@ -129,6 +129,47 @@ Every pick is an approved chart in `work/build/chart-kit/specs/`, so its words, 
 - If S04's phone version needs a shorter on-screen line (DR-350), the whole source line goes in the captions and the description; YouTube's description holds 5,000 characters and LinkedIn's post words are not read today.
 - The counts above are for the design director's and the editor's planning; Rule 01.9's tally is mine, by hand, not the guide's rotation check.
 
+## Facts, follow-up
+
+Written 20:57 to 20:58 UTC, December 1, 2026, at the main session's request (the editor's ED14-2 and its four unread word limits). Every page below was read today, with the time from `date -u` in the same command (`dl/times.log`). The specifications JSON is **not** written: its rows are under "JSON rows held".
+
+### FU1. A dated step for A38's end frames (ED14-2; Rule 02.24, Rule 01.22, DR-309)
+
+**The step: comment to the Census Bureau on the American Community Survey's questions, by January 4, 2027.** A reader in any state can take it, it takes no side, and it is open past any day a post goes out this month.
+
+- Source: Department of Commerce, Census Bureau, "Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; American Community Survey and Puerto Rico Community Survey", Federal Register, volume 91, page 68928, FR Doc. 2026-22322, published November 2, 2026. Read in the Federal Register's own record, https://www.federalregister.gov/api/v1/documents/2026-22322.json (20:55:35 UTC; `comments_close_on` 2027-01-04), and in the Government Publishing Office's official edition, https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22322.htm (20:55:42 UTC) and its PDF, https://www.govinfo.gov/content/pkg/FR-2026-11-02/pdf/2026-22322.pdf (20:55:51 UTC). A Federal Register search for "American Community Survey" since November 1 (20:56:16 UTC) shows no correction or withdrawal.
+- The date, quoted: "To ensure consideration, comments regarding this proposed information collection must be received on or before January 4, 2027."
+- The place and the way, quoted: "Interested persons are invited to submit written comments by email to acso.pra@census.gov. Please reference the American Community Survey and the Puerto Rico Community Survey in the subject line of your comments. You may also submit comments, identified by Docket Number USBC-2026-0760 to the Federal e-Rulemaking Portal: https://www.regulations.gov. Click the ``Comment'' icon, complete the required fields, and enter or attach your comments." (The email address is read in the PDF; the HTML edition masks it.)
+- What it asks: comments on "(a) ... whether the proposed information collection is necessary ...; (b) ... the accuracy of our estimate of the time and cost burden ...; (c) ... ways to enhance the quality, utility, and clarity of the information to be collected; and (d) Minimize the reporting burden on those who are to respond". "Comments you submit in response to this notice are a matter of public record." The survey goes to about 3.54 million addresses a year; "Respondent's Obligation: Mandatory"; about 40 minutes for a household.
+- How it ties to the video, honestly: the video charts a different Census Bureau survey, the Current Population Survey's Voting and Registration Supplement. The notice names no voting question (the word "vot" does not appear in its text). The tie is the agency and the act: a viewer can tell the Census Bureau, in its own process, what they think of the questions it asks households. The abstract says the notice allows "60 days of public comment ... prior to the submission ... to OMB", though the title reads "Submission to the Office of Management and Budget"; the date above is the one the notice states.
+- Rule 01.9: a step is not a chart example, so chapter 23's tally (F7) does not change. No party is involved; nothing is added for balance (DR-93).
+- Not read: the docket page itself. https://www.regulations.gov/docket/USBC-2026-0760 answered a plain download with HTTP 403 (20:55:51 UTC); not worked around. The Federal Register record and the GPO edition both name the docket.
+- What I searched and did not find (Federal Register API, comment periods open on or after December 10, 2026, 20:55:09 to 20:55:22 UTC): nothing open on "Current Population Survey" from the Census Bureau (one FDIC banking supplement only), "voter registration" (0), "Federal Voting Assistance" (0), and no voting or election item among the results for "voting" (15) and "election" (20). The Election Assistance Commission's open items are those the editor found (a progress report form closing December 9, a meeting on December 15).
+- Second choice, already in chapter 22: AmeriCorps' "Application Questions" comment request (FR Doc. 2026-22216, closes December 29, 2026, docket CNCS-2026-0364; chat 13b's R-3). It sits in D10, the video's own domain, and closes six days sooner.
+- Expires: January 4, 2027. A post after that needs a new step; the words should carry the date.
+
+### FU2. The four word limits the editor could not read
+
+| Field | Limit | Source and how read |
+|---|---|---|
+| YouTube channel description | **1,000 characters** | YouTube's help page "Manage your channel's basic info" (https://support.google.com/youtube/answer/2657964, read 20:56:24 UTC) gives none. Google's YouTube Data API reference for channels (https://developers.google.com/youtube/v3/docs/channels, now at https://developers.google.com/youtube/data/reference/rest/v3/channels, "Last updated 2026-11-16 UTC", read 20:56:35 UTC): `brandingSettings.channel.description`, "The channel description, which appears in the channel information box on your channel page. The property's value has a maximum length of 1000 characters." Read, on Google's developer page |
+| TikTok bio | **80 characters** | TikTok's help center, "Changing account bio" (https://www.tiktok.com/support/faq_detail?id=7096681482017692162): a plain download gives a page shell (20:56:57 UTC); read in Chromium (20:57:09 UTC, gate "OK to open one" at 20:57:04): "Bios cannot exceed 80 characters." and "This feature is not available for TikTok Mobile Web." Read. (TikTok's developer page for user info, read 20:56:35 UTC, names `bio_description` with no limit.) The bio drafted as "A country that answers to its people." (37 characters) fits; the reader promise after it must keep the total at 80 or fewer |
+| LinkedIn post (the words of a post) | **3,000 characters** | "Post and share updates" (https://www.linkedin.com/help/linkedin/answer/a528176, "Last updated: 2 months ago", read 20:56:57 UTC): "Posts can contain up to 3,000 characters." "Differences between posting updates and publishing articles" (a522483, "Last updated: 4 years ago"): "The character limit for a post is 3000 characters." Read |
+| LinkedIn company page tagline | **120 characters** | No LinkedIn help page read states it ("Edit your LinkedIn Page", a564346, "Last updated: 7 months ago", read 20:56:24 UTC, gives none). LinkedIn Learning's lesson "Creating your tagline", course "Growing Your Business with LinkedIn Pages" (https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/creating-your-tagline, published 2023-09-29, read 20:56:57 UTC), on LinkedIn's own domain, in its instructor's words: "Keep in mind that your tagline cannot be more than 120 characters." A LinkedIn course, not a help page or LinkedIn's interface; label it so, and check the field's counter when the Page is made |
+
+Not read: TikTok's related articles on the same help page ("Changing profile photo", "Adding a profile photo", "Updating account name"); the browser gate read "WAIT: 2 browsers open" at 20:57:23 UTC, so I opened none. They may give TikTok's organic avatar size (RL14-4).
+
+### JSON rows held
+
+For one write when the main session gives the word. Each is an addition to a row's note or an optional key; no figure a plate draws changes.
+
+| Row | Change |
+|---|---|
+| `linkedin.image_landscape`, `linkedin.image_square`, `linkedin.image_portrait`, `linkedin.document`, `linkedin.video`, `linkedin.link_card` | `post_text_max_chars`: 3000; note: "Checked again December 1, 2026 (20:56:57 UTC): \"Posts can contain up to 3,000 characters.\" (https://www.linkedin.com/help/linkedin/answer/a528176)"; `read_at_utc` gains "20:56:57" |
+| `linkedin.page_cover`, `linkedin.page_logo` | note: "The Page's tagline: 120 characters, from LinkedIn Learning's lesson \"Creating your tagline\" (2023), not a help page (read 20:56:57 UTC)." |
+| `youtube.banner`, `youtube.avatar` | note: "The channel description: 1,000 characters (YouTube Data API reference, `brandingSettings.channel.description`, read 20:56:35 UTC)." |
+| `tiktok.avatar` | note: "The bio: \"Bios cannot exceed 80 characters.\" (https://www.tiktok.com/support/faq_detail?id=7096681482017692162, read in Chromium 20:57:09 UTC)." |
+
 ## Routine calls
 
 - D4-xxx | For 1920 x 1080 the guide's title-safe and action-safe areas are the broadcast standard's, EBU R 95 (graphics 5 percent: 96 px and 54 px; action 3.5 percent: 67 px and 38 px), recorded as two new rows | No platform page read states one for organic 16:9 video; YouTube's overlays are for ads; EBU R 95 and ITU-R BT.1848-1 are the published standard
@@ -164,6 +205,7 @@ Every pick is an approved chart in `work/build/chart-kit/specs/`, so its words, 
 - **Editor (relay):** word limits for Part B: YouTube title 100 and description 5,000; TikTok video caption 2,200, photo title 90 and description 4,000 (UTF-16); LinkedIn alt text under 120 recommended (4,086 at most); a LinkedIn document needs a title.
 - **Accessibility lead (relay):** F6's caption files (YouTube .srt and .vtt; LinkedIn SRT on desktop; Instagram reels auto captions only; TikTok none found); LinkedIn lets members download a document post as a PDF; YouTube gives no alt text field, so the title and description carry the words.
 - **Data lead (relay):** F7's five picks and S36 as S76's fallback, for your rulings.
+- **Main session (follow-up):** the word for one JSON write with the rows under "JSON rows held", before the final kit build. Editor (relay): FU1's step for A38's end frames and FU2's four limits for `PROFILE` and `LIMITS`.
 
 ## Not fixed
 
@@ -178,9 +220,15 @@ Every pick is an approved chart in `work/build/chart-kit/specs/`, so its words, 
 | RL14-7 | Research lead | `linkedin.page_cover`, `linkedin.page_logo` | Measured on the logged-out public page only; the members' view and the app may place the logo differently | Dustin's screenshot of the Oath & Action page once it exists | No login in this session | Open |
 | RL14-8 | Research lead | Process | At 20:06:23 UTC the browser gate said "WAIT: 2 browsers open" and my capture batch, run in the same command, opened a third browser for about 40 seconds (closed by 20:07:05) | Run the gate alone and read it first | A lapse; every later batch waited for "OK to open one" (20:11:43) | Closed, recorded |
 
+| RL14-9 | Research lead | FU1, docket USBC-2026-0760 | The regulations.gov docket page was not read | Rely on the Federal Register record and the GPO edition, which name it; open the comment page by hand before the post goes out | regulations.gov answered a plain download with HTTP 403 (20:55:51 UTC) | Open |
+| RL14-10 | Research lead | FU2, LinkedIn's tagline | The 120 characters come from a LinkedIn Learning lesson (2023), not a help page or the field itself | Check the field's counter when the Page is made | No help page read states it | Open |
+| RL14-11 | Research lead | FU1 | The step's subject is the Census Bureau's American Community Survey, not the voting supplement the video charts; no voting step open nationally was found | The main session and the editor choose between FU1, AmeriCorps' step (December 29) and chapter 16's undated registration step | Nothing dated on voting is open in the Federal Register on or after December 10, 2026 | Open, a choice |
+
 Still open from chat 13b and not read today: RL13b-1 (X's footprint), RL13b-2 (Instagram's profile), RL13b-3 and RL13b-4 (Substack's drawn images and emails).
 
 ## Tested
+
+- Follow-up (20:55:09 to 20:57:18 UTC): nine Federal Register API searches, the notice's record, its GPO HTML and PDF; YouTube's help page and Google's API reference; LinkedIn's three help pages and the Learning lesson; TikTok's developer page by download and its bio page in one Chromium tab after "OK to open one" (20:57:04), closed at 20:57:18. `git status` shows only these notes changed by me in the follow-up; the JSON's SHA-256 still begins dcaf0f937f787ab0.
 
 - Every download with its `date -u` time in `dl/times.log` (20:00:18 to 20:18:49 UTC); refusals recorded with their status. The first seven YouTube downloads (20:00:18 UTC) sent a browser-like agent string; I switched to curl's own agent at 20:00:48 and read all seven pages again with it (20:00:48 and 20:18:49 UTC): every page's text matched word for word. No site had refused.
 - Captures, one Chromium (Playwright's default agent, no login), one tab at a time, device scale 1: batch 1, 20:04:16 to 20:05:23 UTC (gate "OK to open one" at 20:04:16); batch 2, 20:06:24 to 20:07:05 UTC (gate said WAIT, RL14-8); batch 3, 20:11:48 to 20:12:06 UTC (gate OK at 20:11:43). Each browser closed after its batch.
@@ -193,6 +241,8 @@ Still open from chat 13b and not read today: RL13b-1 (X's footprint), RL13b-2 (I
 - No em dash in the specifications Markdown, the JSON or these notes (grep).
 
 ## Not tested
+
+- Follow-up: TikTok's other profile help pages (the gate read WAIT at 20:57:23 UTC); the regulations.gov docket (HTTP 403); the specifications JSON was not written for the follow-up, as asked.
 
 - The kit's plates and exports rebuilt from the new table: not run (the main session orders the run orders).
 - The strict build: not run; I changed no generator.
