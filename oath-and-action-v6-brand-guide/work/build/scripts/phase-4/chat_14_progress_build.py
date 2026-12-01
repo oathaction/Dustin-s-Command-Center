@@ -69,6 +69,9 @@ DAY = '20261201'
 # The guide check's self-test after Engineer Q's step 2 (Engineer Q's notes, "Tested": selftest2.json, 20:51 to 21:09 UTC)
 SELF_TEST = {'caught': 176, 'planted': 176, 'left': 72, 'allowed': 72, 'new': 26}
 
+# Each approved Phase 4 chapter's section on the page, from its anchor to the next section's
+CHAPTER_SPAN = {'16': ('photography', 'part-behavior'), '20': ('web', 'atlas'), '21': ('atlas', 'newsletter-and-email')}
+
 OUT = OUT_DEFAULT
 IMG = OUT / 'img'
 PAGE = OUT / PAGE_NAME
@@ -191,6 +194,18 @@ def frames_wanted():
 
 # ================================================================ capture
 
+def stages_1620(page_path):
+    """Every plate placed in chapters 16 and 20 of a built page, in page order."""
+    t = Path(page_path).read_text(encoding='utf-8')
+    out = []
+    for c in ('16', '20'):
+        a, b = CHAPTER_SPAN[c]
+        i = re.search(r'<section[^>]*id="' + a + r'"', t).start()
+        j = re.search(r'<section[^>]*id="' + b + r'"', t).start()
+        out += re.findall(r'<div class="plate-stage[^"]*" data-specimen="([^"]+)"', t[i:j])
+    return out
+
+
 def gate_ok():
     words = subprocess.run(['bash', str(GATE)], capture_output=True, text=True).stdout.strip()
     print('browsers.sh:', words)
@@ -216,7 +231,10 @@ def capture(args):
     review.write_text(head2 + '</head>' + rest, encoding='utf-8')
     js = caps / 'c14_capture.js'
     js.write_text(CAPTURE_JS)
-    cfg = {'out': str(caps), 'before': args.before, 'after': args.now, 'review': str(review), 'frames': frames_wanted()}
+    cfg = {'out': str(caps), 'before': args.before, 'after': args.now, 'review': str(review), 'frames': frames_wanted(),
+           'same1620': stages_1620(args.now)}
+    if stages_1620(args.before) != cfg['same1620']:
+        sys.exit('chapters 16 and 20 place different plates in the two pages')
     if args.only:
         cfg['only'] = args.only.split(',')
     cf = caps / 'c14_capture.json'
@@ -463,10 +481,23 @@ async function reviewPass(browser, dpr) {
   await ctx.close();
 }
 
+// Chapters 16 and 20, every plate in both pages at 1440 and 390 px, device scale 1, each lifted to the same whole pixel
+async function samePass(browser, tag, file) {
+  for (const width of [1440, 390]) {
+    const { ctx, page } = await open(browser, file, width, width === 1440 ? 900 : 844, 1);
+    for (const sid of cfg.same1620) await isoShot(page, STAGE(sid), `s1620-${width}-${sid}-${tag}`, '', 0);
+    await ctx.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
   const t0 = Date.now();
   try {
+    if (want('same1620')) {
+      await samePass(browser, 'before', cfg.before);
+      await samePass(browser, 'after', cfg.after);
+    }
     if (want('qc')) {
       await pagePass(browser, 'before', cfg.before);
       await pagePass(browser, 'after', cfg.after);
@@ -1058,7 +1089,11 @@ def styles(rep):
     return out
 
 
-CHAPTER_SPAN = {'16': ('photography', 'part-behavior'), '20': ('web', 'atlas'), '21': ('atlas', 'newsletter-and-email')}
+def chapter_markup(t, c):
+    a, b = CHAPTER_SPAN[c]
+    i = re.search(r'<section[^>]*id="' + a + r'"', t).start()
+    j = re.search(r'<section[^>]*id="' + b + r'"', t).start()
+    return t[i:j]
 
 
 def scope_lists(page_path, c):
@@ -1070,7 +1105,21 @@ def scope_lists(page_path, c):
     return re.findall(r'<style>@scope \(([^)]*)\)\{', t[i:j])
 
 
-def sec_weight(rep, before, pages):
+def compare_1620(caps):
+    """Each plate of chapters 16 and 20, before against after, at 1440 and 390 px: None when not captured."""
+    cfgp = caps / 'c14_capture.json'
+    if not cfgp.exists():
+        return None
+    sids = json.loads(cfgp.read_text()).get('same1620') or []
+    out = {}
+    for w in (1440, 390):
+        for sid in sids:
+            a, b = caps / f's1620-{w}-{sid}-before.png', caps / f's1620-{w}-{sid}-after.png'
+            out[f'{w} {sid}'] = diff_stats(a, b) if a.exists() and b.exists() else None
+    return out
+
+
+def sec_weight(rep, before, pages, same1620=None):
     w = rep['weight']
     proj = w['projection']
     built, built0 = proj['phase_4_built'], before['weight']['projection']['phase_4_built']
@@ -1133,6 +1182,29 @@ def sec_weight(rep, before, pages):
         txt.append(f'Chapters {", ".join(same[:-1])} and {same[-1]} weigh what they did at chat 13b’s close, to the byte.')
     for c, dv, why in moved:
         txt.append(f'Chapter {c} {grew(dv)}{why}.')
+    if moved:
+        txt.append('Both are build attributions: the build counts a shared style in the first chapter that draws it, so '
+                   'chapters 16 and 20 now carry bytes that serve chapter 23’s new plates.')
+        eq = [c for c in ('16', '20') if c in [m[0] for m in moved]]
+        same_markup = []
+        for c in eq:
+            ta, tb = (Path(p).read_text(encoding='utf-8') for p in pages)
+            sa, sb = (chapter_markup(t, c) for t in (ta, tb))
+            if sa == sb:
+                same_markup.append(f'chapter {c}’s markup on the page is the same byte for byte')
+            elif re.sub(r'<style>@scope \([^)]*\)\{', '', sa) == re.sub(r'<style>@scope \([^)]*\)\{', '', sb):
+                same_markup.append(f'chapter {c}’s differs only in that list')
+        if same_markup:
+            txt.append(same_markup[0][0].upper() + same_markup[0][1:] + (', and ' + ', and '.join(same_markup[1:]) if same_markup[1:] else '') + '.')
+        if same1620:
+            got = [v for v in same1620.values() if v is not None]
+            ok = [v for v in got if v.get('changed') == 0]
+            plates = len(same1620) // 2
+            if got and len(got) == len(same1620):
+                txt.append(f'The board builder captured all {n(plates)} plates of chapters 16 and 20 from chat 13b’s page and '
+                           f'today’s at 1440 and 390 px, each lifted to the same whole pixel in both pages: '
+                           + ('every one matches pixel for pixel, so no pixel in either approved chapter moved.' if len(ok) == len(got)
+                              else f'{n(len(ok))} of {n(len(got))} captures match pixel for pixel.'))
     S.append('<p>' + ' '.join(txt) + '</p>')
     fc = w['forecast']
     lo, mid, hi = (fc['projection_with_forecast'][x] for x in ('low', 'mid', 'high'))
@@ -1525,7 +1597,10 @@ def main():
     results = {}
     kit = Kit(caps)
     kit.pdf = render_pdf(caps)
-    body = sec_qc(caps, meta, results) + sec_ch23(kit) + sec_board2(kit) + sec_weight(rep, before, (args.before, args.now))
+    same1620 = compare_1620(caps)
+    results['same1620'] = same1620
+    body = (sec_qc(caps, meta, results) + sec_ch23(kit) + sec_board2(kit)
+            + sec_weight(rep, before, (args.before, args.now), same1620))
     out = page(body, rep, faces(args.now), len(SAVED))
     PAGE.write_text(out, encoding='utf-8')
     problems, notes = check(out)

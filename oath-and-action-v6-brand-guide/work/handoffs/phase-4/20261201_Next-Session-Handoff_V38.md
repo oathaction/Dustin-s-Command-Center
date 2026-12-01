@@ -16,7 +16,7 @@ Phase 4 is active (Gate 3, G3-01 to G3-09). Chat 14 ran on December 1 on "Oath &
 
 **The closing check:** CLOSING_CHECK
 
-**Published:** this chat's progress board at BOARD_LINK (asks nothing). Unchanged: board 1 at https://claude.ai/artifact/51DCjuwjxqj4RNisSFuFfd, the chapters page as version 16 at https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF, chat 13b's progress board at https://claude.ai/artifact/4GJYSGSsV64ZpKyfJ92FDF. The work tracker is at https://claude.ai/artifact/57na3V5WrhNayPNYxXLaHA (row `c13` done; `c13b` is chat 14b).
+**Published:** this chat’s progress board at https://claude.ai/artifact/1noKUhXZ9RP17P6nWkgbGu (asks nothing; 86 pictures). Unchanged: board 1 at https://claude.ai/artifact/51DCjuwjxqj4RNisSFuFfd, the chapters page as version 16 at https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF, chat 13b's progress board at https://claude.ai/artifact/4GJYSGSsV64ZpKyfJ92FDF. The work tracker is at https://claude.ai/artifact/57na3V5WrhNayPNYxXLaHA (row `c13` done; `c13b` is chat 14b).
 
 **Chat 15a, running beside this chat (DR-352).** A second session on "Oath & Action Brand Polish - Round 2" writes chapters 24 and 25's facts, content and specifications on its own branch, `claude/oa-chat-15a`, new files only, its calls numbered 15a-1 on. At 22:08 UTC its tip was 8cf13c27 (the report's figure check, the print and slide specifications, the editor's words, DD15a-1 to DD15a-7 with ten comps, a creative director's review, its fix pass started). It had not closed when chat 14 did, so its notes are not in the ledgers (D4-746).
 
