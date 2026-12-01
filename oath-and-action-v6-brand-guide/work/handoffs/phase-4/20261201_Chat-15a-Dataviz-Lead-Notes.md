@@ -2,7 +2,7 @@
 
 Started December 1, 2026 at 20:38:25 UTC by the data visualization lead (oa-dataviz-systems-lead), brief section 5.4, with section 7's quality bar. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/dataviz-lead/` (called `$DV` below).
 
-Status: Rulings DV15a-1 to DV15a-14 posted at 20:52 UTC for the design director. DV15a-11 (the explainer's chart) is written for both outcomes of the research lead's state count and will name the outcome once their count lands. The print token list for Q15a-4 is under "Contracts".
+Status: Rulings DV15a-1 to DV15a-14 posted at 20:52 UTC for the design director. DV15a-11 (the explainer's chart) took the research lead's count at 20:55 UTC: real counts from the Election Assistance Commission. The print token list for Q15a-4 is under "Contracts".
 
 ## Routine calls
 
@@ -132,16 +132,22 @@ Two arrangements, for the design director to choose in the twelve and to offer a
 
 ### DV15a-10. One data file for the worked example
 
-Chat 15 writes one illustrative dataset with its sidecar (for example `illustrative-research-brief-01`, kind illustrative, printed source line in the editor's words with Illustrative after each invented source). It holds the allocation (page 07), the route's steps for the earlier and revised routes with owners (pages 06 and 08), the household period (page 09) and the rail's four figures (page 03). Every report spec reads it, so the kit's table check fails any page whose figures differ from the file. The editor settles the route's count first (F6).
+Chat 15 writes one illustrative dataset with its sidecar (for example `illustrative-research-brief-01`, kind illustrative, printed source line in the editor's words with Illustrative after each invented source). It holds the allocation (page 07), the route's steps for the earlier and revised routes with owners (pages 06 and 08), the household period (page 09) and the rail's four figures (page 03). Every report spec reads it, so the kit's table check fails any page whose figures differ from the file. The editor has settled the route's count (their routine call, read 20:53 UTC): four steps on the route the town uses now and five on the route it replaced, so page 08's "3" becomes 4 and page 03 counts steps. The file carries those two counts.
 
 ### DV15a-11. The explainer's chart: recommendation
 
 V5's chart cannot stand as drawn: its heading contradicts its bars (F2), its bar takes a red the step holds (F3), and its invented counts of real states sit beside real claims about real states ("Massachusetts lets unenrolled voters choose a party ballot. Fifteen states do not.").
 
-- **Recommended: real counts from the research lead's check, drawn as a ranked bar** (Rule 14.15, S03's form `ranked-bar`), a new spec. One bar for each primary type, longest first, the count at each bar's end, with the grouping into four types stated in the measure line (DR-234 holds the groups to four, and every group is named on the chart). Evidence label Finding, grade line "Documented:" with the compilation named, and a source line in its six parts (Rule 13.6), "a secondary source" after a compiler's name where the counts come from one. The title states what the counts show, with H08's record verbs. The bar for Massachusetts's type takes the text's ink at the subject weight (the step holds the red, Rule 14.6) and the others the light fill. At k = 0.625 a four-bar chart takes about 105 pt of height plus its words, which suits the one page.
-- **If the research lead finds no source that classifies every state by one rule for one office,** keep V5's four bars as an illustration: "Illustrative data" beside the top edge, the evidence label Illustration, the bars sorted longest first, and the heading rewritten to agree with the bars ("In this invented count, open primaries are the largest group, 18 of 50 states" is the kind of sentence). The explainer's real-state sentence then either carries its own source or leaves the page, since an invented count must not sit beside a real count of the same thing.
-- The tile map (Rule 14.114, S07's form) would show where each state falls, at more than twice the height; I hold it for a two-page explainer.
-- The research lead's count lands in `work/research/20261201_Report-Figure-Check.md`; I add the outcome here when it does.
+**Outcome (posted 20:55 UTC).** The research lead found an official compilation (their F7, posted 20:54 UTC): the U.S. Election Assistance Commission's spreadsheet "Primary Types and Laws by State", dated April 2024 by its path, linked from https://www.eac.gov/voters/primary-election-types. I counted their downloaded copy myself (`$DV/eac_count.py`, run 20:54:14 UTC): 50 rows, one a state, each with its statute; Closed 10, Partially Closed 9, Partially Open 4, Open to Unaffiliated 7 (Massachusetts among them), Open 15, Multi-Party 5. The file holds no row for the District of Columbia.
+
+- **Recommended: the real counts, drawn as a bar chart of the six types** (Rule 14.15, S03's form `ranked-bar`), a new spec with a derived data file (the six counts, `derived_from` the EAC file, kind derived), not V5's invented bars.
+  - **Order:** the types keep an order of their own, so the bars run from the most closed to the most open in the EAC's words, with Multi-Party last as a separate system (Rule 14.15: "longest first unless the categories keep an order of their own"): Closed 10, Partially Closed 9, Partially Open 4, Open to Unaffiliated 7, Open 15, Multi-Party 5. Six bars carry one ink and their names, so DR-234's four-group limit, which governs colors by group, does not split them.
+  - **Inks:** the explainer's step holds the red (Rule 05.3), so the bar for Massachusetts's type, Open to Unaffiliated, takes the text's ink at the subject weight with its label, and the other five the light fill (Rule 14.6). No red on the chart.
+  - **Words** (the editor's): evidence label Finding; grade line "Documented: an Election Assistance Commission compilation of state laws"; a title with a record verb that names Massachusetts's group and its count and agrees with the bars; a measure line naming states counted by primary type, 50 states, as of the file's date; a reading guide that glosses each type in a few words from the EAC's own definitions; a source line in its six parts (Rule 13.6), with "a secondary source" after the EAC's name since it compiles the states' laws, and the qualification that parties can set some rules and types change between elections. The explainer's "Fifteen states do not" matches no count in the file (research lead); the chart's figures let the editor write a sentence that does, such as the ten states the file lists as Closed.
+  - **Size:** six bars at 26.25 pt pitch take about 158 pt of height at k = 0.625, plus the anatomy's words; the design director fits it to the one page.
+  - **Date:** the explainer is dated October 2026 and the file April 2024. The measure line prints the file's date (Rule 13.7), and I ask the research lead to check whether any state changed its type after April 2024 before the explainer prints. From my own knowledge, not checked: Louisiana passed a law in 2024 moving some offices to party primaries from 2026.
+- The illustrative fallback is withdrawn, since a dated official count exists.
+- The tile map (Rule 14.114, S07's form) would show where each state falls, at more than twice the height; I hold it for a two-page explainer or the web, where the 50 states and their statutes can sit in its table.
 
 ### DV15a-12. The data slide: recommendation
 
@@ -168,7 +174,7 @@ The design director converts; these are the conditions the converted values and 
 
 ### DV15a-14. The explainer's tracker line
 
-V5's "H.4212 · Stage 3 of 9" with its grid uses retired words and a retired grid (DR-110, D2-397). It becomes the step tracker (Rule 14.88, S62's form `step-tracker`) with DR-108's six steps (Filed, Hearing, Committee vote, First chamber, Second chamber, Governor), for an invented bill numbered from Rule 11.1's range (DR-151; the editor's words) with Illustrative beside it, and the date it was checked in place of "Updated weekly" (Rule 13.10). The step the reader can take holds the red, so the tracker takes the text's ink.
+V5's "H.4212 · Stage 3 of 9" with its grid uses retired words and a retired grid (DR-110, D2-397). It becomes the step tracker (Rule 14.88, S62's form `step-tracker`) with DR-108's six steps (Filed, Hearing, Committee vote, First chamber, Second chamber, Governor), for the invented bill the editor numbers H.99011 (their routine call; Rule 13.8's one count from H.99001) with Illustrative beside it, and the date it was checked in place of "Updated weekly" (Rule 13.10). The step the reader can take holds the red, so the tracker takes the text's ink.
 
 ## Contracts
 
@@ -221,21 +227,24 @@ Each chart the two chapters draw, to be signed off by name against its spec and 
 | SO-15a-5 | R06 and R07, the evidence spread | the two charts above, as a spread | DV15a-7 | No drawing crosses the gutter; one red on the spread; rows aligned across the gutter where the bars face the table |
 | SO-15a-6 | R08, the two routes | `comparison-cards`, from S91 | Rule 14.137; DV15a-8 | Same fields in the same order; the never-held hearing named in words; no red, no ink by option; no grid |
 | SO-15a-7 | R09, what remains after the bills | `big-number`, from S01, with its table | Rules 14.85, 14.133; DV15a-9 | 20 set large in the text's ink; the three shares on the 0 to 100 track; table's remainder under a hairline; no red |
-| SO-15a-8 | The worked example's data file | a dataset and sidecar of kind illustrative | DV15a-10, Q15a-1 | Every report chart reads it; the arithmetic holds (100 = 40 + 35 + 25; 100 = 35 + 45 + 20); the route's count is one number |
-| SO-15a-9 | P01, the explainer's chart | `ranked-bar`, from S03 (or V5's four bars as an illustration) | Rules 13.6, 14.6, 14.15; DV15a-11 | Title agrees with the bars; Finding with a six-part source line, or Illustration with its label; no red while the step holds it |
+| SO-15a-8 | The worked example's data file | a dataset and sidecar of kind illustrative | DV15a-10, Q15a-1 | Every report chart reads it; the arithmetic holds (100 = 40 + 35 + 25; 100 = 35 + 45 + 20); the routes count 5 and 4 steps on every page |
+| SO-15a-9 | P01, the explainer's chart | `ranked-bar`, from S03, on a derived file of the EAC's six counts | Rules 13.6, 13.7, 14.6, 14.15; DV15a-11 | Six bars in the types' own order; counts match the EAC file; title agrees with the bars; Finding with a six-part source line and the file's date; Massachusetts's bar in the text's ink, no red |
 | SO-15a-10 | P01, the explainer's tracker | `step-tracker`, from S62 | Rule 14.88, DR-108, DV15a-14 | Six steps; an invented bill number from Rule 11.1's range with Illustrative; a check date; no grid, no "Stage" words |
 | SO-15a-11 | The data slide | S04 (`dumbbell`), or S58, or V5's chart redrawn | DV15a-3, DV15a-12 | Drawn at the area's width ÷ 2.8; ticks 36 px or more; source line and notes placed; no red and blue together |
 | SO-15a-12 | Print color for every printed chart | the design director's CMYK values | DV15a-13 | `chart_cmyk_check.py` passes items 3 to 6 on the final values; items 7 to 10 confirmed on the press proof |
 
 ## Done
 
-- Rulings DV15a-1 to DV15a-14 (items 1, 2 and 3 of section 5.4), posted before 21:18 UTC.
-- The print token list and the CMYK conditions (item 3), with my preview check run and pasted.
+- **Item 1, rulings on every chart, number and diagram:** DV15a-1 (shared rules), DV15a-2 and DV15a-3 (print and slide scales), DV15a-4 to DV15a-9 (pages 03, 06, 07, the evidence spread, 08 and 09), DV15a-10 (one data file), DV15a-14 (the explainer's tracker). Posted 20:52 UTC, inside the 40 minutes.
+- **Item 2, the two recommendations:** the explainer's chart takes the EAC's real counts as six bars (DV15a-11, outcome 20:55 UTC); the data slide takes S04, or S58 if Rule 01.9's count needs it (DV15a-12).
+- **Item 3, print color:** every chart token print can use, with source values and a preview conversion, under "Contracts"; the conditions that must hold in CMYK in DV15a-13; the check script for the design director's final values.
+- **Item 4, the sign-off list:** SO-15a-1 to SO-15a-12 under "Contracts".
+- **Section 7's quality bar for charts:** direct labels, the annotation layer, numbers on the grid and the source line's fixed place (DV15a-1 items 4 to 7), strokes and type in points tied to the baseline grid (DV15a-2), and the evidence spread (DV15a-7).
 
 ## Requests
 
-- **Editor:** (1) settle the route's count once across pages 03, 06 and 08 (F6) before chat 15 writes the data file; (2) a fourth figure for page 03's rail (DV15a-4); (3) the explainer's "H.4212" takes a number from Rule 11.1's range with Illustrative beside it (DR-151) and its "Stage 3 of 9" leaves (D2-397); (4) Rule 01.9 counts states within chapter 25: the explainer, the poster's library and the letterhead all name Massachusetts, three examples in one state, against one in five at most.
-- **Research lead:** for the explainer, a classification of every state's primary for one office (congressional, say) from one dated compilation or the states' own laws, grouped into four types, with what each group holds; and whether "Fifteen states do not" counts the same thing.
+- **Editor:** (1) the route's count is settled in your notes (5 and 4); (2) a fourth figure for page 03's rail (DV15a-4); (3) H.99011 and the six steps in your notes cover the tracker line (DV15a-14); (4) Rule 01.9 counts states within chapter 25: the explainer, the poster's library and the letterhead all name Massachusetts, three examples in one state, against one in five at most.
+- **Research lead:** your EAC count answers the explainer (DV15a-11). Two checks before it prints: whether any state changed its primary type after the file's April 2024 date (I name Louisiana from memory only), and where the District of Columbia's "plus D.C." in your F7 comes from, since the file I counted has no D.C. row.
 - **Design director:** a baseline unit from 13 to 14 pt (DV15a-2); the choice between arrangements A and B of the evidence spread (DV15a-7); your CMYK values through `chart_cmyk_check.py` once converted.
 - **Accessibility lead:** confirm DV15a-13 item 7 (chart words in print take Charcoal) on the design director's values, and that ticks at 8.1 pt meet your floor for chart labels.
 - **Chat 15:** draw each new spec with `--widths` at the print width (DV15a-2) and read the check at that width; where a form faults there, the chart takes the next narrower column.
@@ -245,7 +254,7 @@ Each chart the two chapters draw, to be signed off by name against its spec and 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | 15a-DV-1 | V5 data slide | chapter 25, data layout | Title says twelve years over a ten-year axis; red with Prussian on an election graphic | DV15a-12: S04, or V5's chart labeled and redrawn | This chat writes no spec or slide | For the design director and chat 15 |
-| 15a-DV-2 | V5 explainer | chapter 25, explainer chart | Heading contradicts the bars; red on the bar while the step holds red; invented counts of real states | DV15a-11 | Waits on the research lead's count; this chat writes no spec | For the design director and chat 15 |
+| 15a-DV-2 | V5 explainer | chapter 25, explainer chart | Heading contradicts the bars; red on the bar while the step holds red; invented counts of real states | DV15a-11: the EAC's six counts as a bar chart | This chat writes no spec or data file | For the design director and chat 15 |
 | 15a-DV-3 | Preview check | print, all charts | Secondary ink 3.95 to 1 and Verdigris group 2.79 to 1 on uncoated Newsprint in the preview | DV15a-13 items 7 and 8 | Preview only; the proof and the accessibility lead decide | Open |
 
 ## Tested
@@ -270,6 +279,7 @@ FAILS: secondary below 4.5 to 1 on Newsprint; categorical group 2 below 3 to 1 o
 
   The perceptual intent gave the same two failures, with the gridline 10.1 L* and the track 3.6 L* from the ground, and the Verdigris group at 2.62 to 1, which is why I rule the relative intent. Full outputs: `$DV/chart_cmyk_check_srgb.txt`, `$DV/chart_cmyk_check_crpc3_relative.txt`, `$DV/chart_cmyk_check_crpc3_perceptual.txt`.
 - `$DV/k_only_match.py` (run 20:48:29 UTC): the black-plate values under "Contracts".
+- `$DV/eac_count.py` (run 20:54:14 UTC, `python3 -I` over the research lead's downloaded `Primary_Types_and_Laws_by_State.xlsx`): 50 rows; Closed 10, Partially Closed 9, Partially Open 4, Open to Unaffiliated 7, Open 15, Multi-Party 5; Massachusetts under Open to Unaffiliated; no D.C. row.
 
 ## Not tested
 

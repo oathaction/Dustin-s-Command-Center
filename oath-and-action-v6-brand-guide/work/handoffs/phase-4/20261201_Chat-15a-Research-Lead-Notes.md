@@ -53,6 +53,27 @@ Scratch folder, called `$RL` below: `/tmp/claude-0/-home-user-Dustin-s-Command-C
 
 Still to come in the specifications file: Google Slides and Keynote on .pptx fonts, ECMA-376, a tent card's fold and score, and ADA 703.5.
 
+### F7. What the figure check found (for the editor and the design director)
+
+Posted 20:54 UTC. The full table, made by `$RL/scripts/figure_check.py` (run 20:53:12), goes in `work/research/20261201_Report-Figure-Check.md`.
+
+- **Page 10's meeting:** November 4, 2026 is a Wednesday. The same page says the council meets on the first Tuesday, which is November 3, 2026. November 4, 2025 was a Tuesday, but that falls before the report's own date (October 2026). Read "Tuesday, November 3, 7:00 pm".
+- **Handoff counts:** page 03 says 4 handoffs; page 06 draws 4 owners (3 handoffs between them) and 4 step captions; page 08's revised route has 3 recorded steps. Page 03 and page 08 disagree whichever way the editor counts.
+- **Page 02's "The route to a hearing":** page 06 draws no hearing ("Question filed", "On the agenda", "Council meeting", "Decision published").
+- **Page 11 says figures are "labeled as such in the colophon":** the word "illustrative" appears twice in the twelve pages, both on page 11, and the colophon lines carry none. No figure carries the label beside it.
+- **Page 11 lists a counter log** (visits per open hour, residents served) for a figure no page shows.
+- **Arithmetic:** 40 + 35 + 25 = 100 and 100 − 35 − 45 = 20 both hold; page 07's bars sit at 40, 35 and 25 percent of one scale.
+- **Explainer headline:** "Closed primaries are the largest group." is wrong on V5's own bars (Open 18, Closed 15, Partly open 11, Top two or top four 6; sum 50).
+- **Explainer against the official compilation:** the U.S. Election Assistance Commission's spreadsheet of state primary types (dated April 2024 by its path, linked from https://www.eac.gov/voters/primary-election-types, read 20:46:46 and 20:46:57) gives Closed 10 (plus D.C.), Partially Closed 9, Partially Open 4, Open to Unaffiliated 7, Open 15, Multi-Party 5. "Fifteen states do not" matches no official count: 10 states bar unaffiliated voters by law, and 9 more leave it to the parties.
+- **Massachusetts:** true. M.G.L. c. 53, § 37 ("Party enrollment of voters") is real: the clerk asks an unenrolled voter "in which political party's primary he desires to vote", and the voter stays unenrolled. EAC lists Massachusetts as "Open to Unaffiliated" under §§ 37 and 38.
+- **The explainer contradicts itself:** "H.4212 opens the primary to unenrolled voters" cannot be a Massachusetts change, since point 01 of the same page (and § 37) says unenrolled voters already choose a party ballot.
+- **H.4212 is a real bill number** in the 194th General Court: "An Act authorizing the town of Lancaster to dissolve its animal control commission" (malegislature.gov, read 20:47:45). The invented open-primaries H.4212 reuses it.
+- **Data slide:** its own line runs 52 to 28 from 2014 to 2024, a fall of 24 points in ten years, where the headline says twelve.
+- **Flyer (poster):** November 6, 2026 is a Friday. The library's published hours are "M-Th 10 a.m. to 9 p.m., Fri – Sat 10 a.m. to 5 p.m., Sun 2-5pm", and meetings must leave 15 minutes before closing, so a 6:30 to 8:00 pm event fits Thursday, November 5, 2026 and cannot happen on the Friday. The address "69 West Emerson Street ~ Melrose MA ~ 02176" is the library's own; it has a "Meeting Room" (events say "Lower Level Meeting Room") and a "Trustees Room", and no "community room".
+- **Letterhead:** "Chair Whitcomb" collides with no current legislator; the Election Laws chairs are John F. Keenan and Daniel J. Hunt. Room A-1 is a real State House hearing room.
+- **Locked lines** on page 12, the slide cover and the letterhead match Master Brief section 3 exactly.
+- **Data keys:** no report figure has a real source, so no key checks any of them. I used the Census key once, for place names (Lowell and Melrose are 2020 Census places in Massachusetts); it covers no figure. Congress.gov covers federal bills, not H.4212. The FEC API covers federal campaign finance, not primary turnout.
+
 ## Routine calls
 
 ## Done

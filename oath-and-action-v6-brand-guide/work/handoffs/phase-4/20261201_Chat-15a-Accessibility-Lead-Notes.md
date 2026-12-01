@@ -99,7 +99,7 @@ All sizes in points at printed size. 1 CSS px at 96 px to the inch is 0.75 pt, s
 | Chart labels | the data lead's rulings | 7 pt as an outer floor | The data lead rules chart labels |
 
 - **Contrast on paper:** every text pair keeps WCAG's ratios as computed from the sRGB tokens (4.5 to 1 under 18 pt, or under 14 pt bold; 3 to 1 above), and again after the CMYK conversion's press simulation (AL15a-12 and the table below), since uncoated stock prints darks lighter than a screen shows them. Charcoal on Newsprint printed as a light ink is checked there.
-- **The poster and the tent:** measured against ADA 2010 section 703.5 as a benchmark once the research lead's facts land (see "Print legibility, refined" below).
+- **The poster and the tent:** measured against ADA section 703.5 as a benchmark under "Print legibility, refined" below.
 
 ### AL15a-10. Slides and the .pptx
 
@@ -140,7 +140,28 @@ The press simulation (`GRACoL2013UNC_CRPC3.icc`, sRGB to CMYK by relative colori
 
 So on printed Newsprint, Charcoal and Prussian, captions, source lines, notes, the Illustrative label and the folio set in the primary ink (Charcoal on Newsprint prints at 6.09; Newsprint on Charcoal at 6.09; White, that is bare paper, on Prussian at 6.74), and the design director shows hierarchy by size, weight and space instead. On bare White paper, Deep Stone prints at 5.24 and may stay. If the design director's own print values (Q15a-4) give Deep Stone or Dim Newsprint a darker or lighter build, the main session reruns the script on those values (usage below), and a pair that reaches 4.5 to 1 may carry secondary text again. Primary text keeps its pairs: Charcoal on Newsprint falls from 13.29 to 6.09 and still passes. A simulation is a profile's prediction; the printer's proof, measured, settles it.
 
-**The poster and the tent** wait for the research lead's ADA 703.5 facts (still to come at 20:52 UTC); see "Print legibility, refined" when they land.
+**Print legibility, refined: the poster and the tent against ADA 703.5 as a benchmark (written 20:54 UTC).**
+
+I read section 703.5 myself at 20:53:23 UTC on the U.S. Access Board's page of the ADA Accessibility Standards (https://www.access-board.gov/ada/, HTTP 200, saved to `$AL/downloads-ada/access-board-ada.html`), while the research lead's official row was still to come; their row in `work/research/20261201_Print-And-Slide-Specifications.md` governs where the two differ. 703.5 governs signs, and an event poster or a table tent is neither a permanent room sign nor mounted where 703.5.6 puts visual characters (40 in above the floor at least; a tent's words sit about 30 to 38 in up on a table). So the table below is a benchmark, as the brief asks.
+
+Table 703.5.5 for characters 40 to 70 in above the floor: 5/8 in at a viewing distance under 72 in, plus 1/8 in for each foot beyond 72 in. Character height is the uppercase I. Inter's cap height is 1,490 of 2,048 units, 0.7275 em (read from the OS/2 table of `/usr/share/fonts/opentype/inter/Inter-Regular.otf` and `Inter-ExtraBold.otf` by `$AL/cap_height.py`, 20:54 UTC), so a cap height of h inches needs about h times 99 pt in Inter.
+
+| Viewing distance | Cap height (703.5.5) | Inter size |
+|---|---|---|
+| 6 ft or less | 5/8 in (15.9 mm) | 62 pt |
+| 10 ft | 1 1/8 in (28.6 mm) | 111 pt |
+| 15 ft | 1 3/4 in (44.4 mm) | 173 pt |
+| 20 ft | 2 3/8 in (60.3 mm) | 235 pt |
+
+Rulings for the design director (studio choices that use the benchmark):
+
+- **Poster, 24 by 36 in:** the headline reads at 15 ft (cap height 1 3/4 in or more, about 173 pt); the when and where at 10 ft (1 1/8 in, about 111 pt); every line a reader needs to act (the address, how to join) at 6 ft (5/8 in, about 62 pt). Smaller lines (a source line, a partner's credit) read close, at 24 pt or more, outside the benchmark.
+- **Tent, each 11 by 8.5 in face:** the table's purpose reads at 10 ft (1 1/8 in cap height, about 111 pt); what to do at the table reads at 6 ft (5/8 in, about 62 pt). Each face stands upright to the reader on its side (Q15a-3).
+- **The Illustrative label on both** sits on its item's line, at the item's size or one step under it, so anyone who reads an invented date or place from across the room reads its label too (Rule 13.8).
+- **Line spacing** for those lines: 703.5.9 asks 135 to 170 percent of the cap height between baselines, which for Inter is 0.98 to 1.24 times the font size. A sign line set solid at 0.95, as V5's display lines are, falls under it; set 1.0 to 1.2.
+- **Style:** 703.5.3 rules out italic, so Lora Italic stays off the poster's and the tent's working lines; roman Inter and Inter Tight carry them.
+- **Spacing and stroke:** 703.5.8 asks 10 to 35 percent of the character height between adjacent characters, and 703.5.7 an I stroke of 10 to 30 percent of its height. V5 tracks its display lines at −0.05 em, which narrows the gaps. I did not measure either: it needs the glyph outlines (fontTools is not installed) or a rendered comp. The design director measures both on the comps at the sizes above.
+- **Finish and contrast:** 703.5.1 asks a non-glare finish and light on dark or dark on light, with no ratio. White uncoated stock (Q15a-4) is matte, and AL15a-13's printed ratios apply.
 
 
 ## Routine calls
@@ -428,13 +449,50 @@ The same run with `--proof relative` (paper shown as white, `/tmp/claude-0/-home
 
 ## Done
 
+- **5.3 item 1, the report reader:** AL15a-1 to AL15a-7 (pictures with words beside them; inline reader with spreads from 48em; keys; the status line; the size choice and the Full size frame; phones; disclosure, targets, focus, reduced motion, forced colors and print). V5's script read and walked: kept and changed under AL15a-3 to AL15a-5 and "Facts".
+- **5.3 item 2, the print PDFs:** AL15a-8 and its refinement (two files, what the reading file needs, what Chromium makes and misses), with Chromium's tagged output tested on V5's words and my partial check script `$AL/pdf_tag_check.py` written for chat 15 to run on the real files.
+- **5.3 item 3, print legibility:** AL15a-9 (floors in points), AL15a-13 (secondary text in print, from the press simulation), and the poster and tent against ADA 703.5 as a benchmark.
+- **5.3 item 4, slides and the .pptx:** AL15a-10.
+- **5.3 item 5, the contrast script:** `$AL/contrast_pairs.py`, run on the tokens and through the uncoated press profile; tables pasted under "Contrast table", with usage for the main session's rerun on the design director's final pairs.
+- The words the reader and files need are listed for the editor under "Contracts".
+
 ## Requests
+
+1. **Main session (a 15a call):** record AL15a-1's reading of Rule 19.4's line "An image that must hold words: the same words in the text beside it, and as alt text": for a whole report page, the words sit beside the picture as structured text and the alt names the page. If Dustin or chat 15 wants Rule 19.4 or chapter 24 to say so, that is a chapter edit for chat 15; this chat edits no chapter file.
+2. **Chat 15's engineer:** extend `work/build/guide/code/c-18-report-reader.js` for chapter 24: spreads from 48em (seven views) and single pages under it, the spread status form, the lowest page kept across the break, the words disclosure swapped with each view, the true-size line under 48em, and the Full size view grown to the page's height. The report-page renderer sets `alt_words` off and writes each page's words block (AL15a-1); the guide check reads that block as live guide text.
+3. **Main session, tools for the PDFs:** veraPDF (PDF/UA-1's machine checks) is not installed, and PAC runs only on Windows. I installed nothing. Chat 15 needs a decision on (a) installing veraPDF to validate the reading files, and (b) a step after Chromium that adds the XMP `dc:title` and `pdfuaid:part`, gives each link its `/Contents` (pypdf 6.17.0, installed, can write both), and marks the running foot, folio and decoration as artifacts (which needs a content-stream rewrite or an engine that writes artifacts); and (c) a tool that writes PDF/X-4 with the output intent for the press files. Each install waits for the main session.
+4. **Research lead:** Microsoft's own pages on a slide title placed off the slide and on the reading order of shapes, to confirm two lines of AL15a-10; and the official ADA 703.5 row, which governs where my reading of the Access Board page differs.
+5. **Design director:** your final print values for Deep Stone and Dim Newsprint and every pair your specs use, as a JSON list for the main session's rerun (AL15a-12, AL15a-13); and 703.5.7 and 703.5.8 measured on the poster and tent comps.
 
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| 15a-AL-1 | V5 reader script | `#report-prev`, `#report-next` | The native `disabled` attribute drops focus to the body at either end (walked 20:50 UTC) | `aria-disabled` with the reason line (Rule 18.21, AL15a-3) | No build in this chat | Ruled; chat 15 builds |
+| 15a-AL-2 | V5 reader script | The dialog's keydown handler | ArrowLeft and ArrowRight turn pages from any focus, Close included | Drop the handler (AL15a-3) | No build in this chat | Ruled; chat 15 builds |
+| 15a-AL-3 | V5 reader styles and script | `#report-body` at Full size | A height capped at 78 percent of the window makes an unnamed vertical scroller with no Tab stop | Rule 18.11's frame at the page's full height (AL15a-5) | No build in this chat | Ruled; chat 15 builds |
+| 15a-AL-4 | V5 reader | `#report-counter` | "3 / 12" in a live region names no page | The status line of AL15a-4 | No build in this chat | Ruled; chat 15 builds |
+| 15a-AL-5 | Chromium 158 tagged PDF | Every reading PDF | No XMP or PDF/UA identifier, no artifacts, links without `/Contents`, and `aria-hidden` content left neither tagged nor marked | A step after Chromium and a validator (Requests, item 3) | Needs a tool decision and an install | Open, for the main session |
+| 15a-AL-6 | Press simulation, `GRACoL2013UNC_CRPC3.icc` | Secondary text on printed Newsprint, Charcoal and Prussian | Prints at 3.83, 3.58 and 2.90 to 1 | Primary ink in print (AL15a-13), or print values that measure 4.5 to 1 | The design director's print values are not set yet | Ruled; rerun on the final values |
+| 15a-AL-7 | ADA 703.5.4, 703.5.7, 703.5.8 | Poster and tent lines | Letter proportion, stroke and spacing not measured | Measure on the comps | fontTools is not installed and no comp exists yet | Open, for the design director |
 
 ## Tested
 
+- `contrast_pairs.py` on the tokens (20:51:29 UTC, 126 rows, 1 fail, the approved keyline case), through `GRACoL2013UNC_CRPC3.icc` with the paper's white kept and with it shown as white (20:51:29 UTC, 3 printed fails each), and on six CMYK test pairs (20:48 UTC, 0 fails).
+- V5's reader walked by keyboard in Chromium 158 at 1440 by 900 (20:50:56 UTC): open, Next to the end, Tab, Full size, ArrowLeft, Escape, the first page button's name and contents.
+- Chromium 158's tagged PDF (Playwright 1.63.0, `tagged` and `outline` on) of a two-page test set from V5's words, read by `pdf_tag_check.py` (pypdf 6.17.0), `pdfinfo`, `pdffonts` and `pdftotext` (20:49 to 20:51 UTC), and a second print with Chromium's footer template.
+- Words on each of V5's twelve pages, counted from the structured extract (23 to 133).
+- Inter's cap height read from two static Inter files' OS/2 tables (0.7275 em).
+- Pages read: WCAG technique G74's title on w3.org; WCAG 2.2's relative luminance note on w3.org/TR/WCAG22; section 703.5 on access-board.gov/ada.
+
 ## Not tested
+
+- **PDF/UA-1 validation:** veraPDF is not installed and PAC runs on Windows only; nothing was installed. `pdf_tag_check.py` covers the items it lists and no more; it is no validator and makes no conformance claim.
+- **PDF/X-4 conformance:** no preflight tool is here (veraPDF does not cover PDF/X either).
+- **Any real report, explainer, letterhead, poster, tent or slide PDF:** none exists; chat 15 makes them. My PDF test set its words in the browser's fallback sans (Liberation Sans), so Chromium's embedding of Inter, Inter Tight and Lora was not tested.
+- **Screen readers** (NVDA, JAWS, VoiceOver, TalkBack) on the reader or on any PDF, and opening a PDF in Acrobat or Preview: none is here.
+- **The V6 reader:** not built in this chat, so its keyboard walk at 1440, 1024, 390 and 360 px, focus not obscured (2.4.11), target sizes, 320 px reflow, 200 percent zoom, reduced motion and forced colors all wait for chat 15's build.
+- **The .pptx:** no PowerPoint, Keynote or Google Slides is here; titles, reading order, alt text and the decorative flag in a real file are untested.
+- **Print:** the press simulation is a profile's prediction; no printer's proof was measured.
+- **ADA 703.5.4, 703.5.7 and 703.5.8:** not measured (fontTools not installed, no comps). Inter Tight's cap height was not read (its WOFF2 needs brotli, not installed); the size table uses Inter's.
+- **The design director's final pairs:** not yet run; the main session reruns the script on them.
