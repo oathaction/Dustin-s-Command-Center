@@ -1065,8 +1065,10 @@ def legend(aid, keys):
         return ''
     return '<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0])) + '</ul>'
 
-
-ROWS_CSS = ROWS_CSS_0 + LG_CSS
+# the legend's style in a block of its own, so the rows' block stays the one chapters 20 and 21 share (C1's step 3a draws
+# it once for every plate that carries it), and the generator's pruning drops it where a plate has no legend
+LG_STYLE = f'<style>{LG_CSS}</style>'
+ROWS_CSS = ROWS_CSS_0
 STAGE_1440 = 722     # the guide's flowing plate at a 1440 px window (chapter 20's CR-22 measure)
 
 
@@ -1101,14 +1103,14 @@ def rows(aid, layout, switch_on=()):
 def kit_correct(sid, rid, parts, notes, switch_on=()):
     """A correct plate: the kit's frames, row by row, for one or more applications."""
     r = R[rid]
-    html = css(ROWS_CSS) + '<div class="w">' + ''.join(rows(aid, layout, switch_on) for aid, layout in parts) + '</div>'
+    html = css(ROWS_CSS) + LG_STYLE + '<div class="w">' + ''.join(rows(aid, layout, switch_on) for aid, layout in parts) + '</div>'
     return spec(sid, html, rid, r['correct_alt'], kit_inputs=[KIT_PLATES / f'{a.lower()}.json' for a, _ in parts],
                 notes=notes)
 
 
 # ------------------------------------------------------------------------------------------------ the plates
 def s_opener():
-    html = css(ROWS_CSS) + f'<div class="w">{rows("A26", [["1440-screen"]])}{rows("A29", [["375-light-screen"]])}</div>'
+    html = css(ROWS_CSS) + LG_STYLE + f'<div class="w">{rows("A26", [["1440-screen"]])}{rows("A29", [["375-light-screen"]])}</div>'
     return spec('s-22-opener', html, None, W['opener_alt'], kit_inputs=[KIT_PLATES / 'a26.json', KIT_PLATES / 'a29.json'],
                 notes='Drawn by the application kit: A26’s first screen at 1440 px and A29’s at 375 px.')
 

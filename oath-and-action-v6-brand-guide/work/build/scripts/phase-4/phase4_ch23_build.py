@@ -906,8 +906,10 @@ def legend(aid, keys):
         return ''
     return '<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0])) + '</ul>'
 
-
-ROWS_CSS = ROWS_CSS_0 + LG_CSS
+# the legend's style in a block of its own, so the rows' block stays the one chapters 20 and 21 share (C1's step 3a draws
+# it once for every plate that carries it), and the generator's pruning drops it where a plate has no legend
+LG_STYLE = f'<style>{LG_CSS}</style>'
+ROWS_CSS = ROWS_CSS_0
 STAGE_1440 = 722
 
 
@@ -938,7 +940,7 @@ def rows(aid, layout):
 
 def kit_correct(sid, rid, parts, notes):
     r = R[rid]
-    html = css(ROWS_CSS) + '<div class="w">' + ''.join(rows(aid, layout) for aid, layout in parts) + '</div>'
+    html = css(ROWS_CSS) + LG_STYLE + '<div class="w">' + ''.join(rows(aid, layout) for aid, layout in parts) + '</div>'
     return spec(sid, html, rid, r['correct_alt'], kit_inputs=[KIT_PLATES / f'{a.lower()}.json' for a, _ in parts],
                 notes=notes)
 
@@ -973,7 +975,7 @@ def card_html(c, src=True, box=True, extra=''):
 
 # ------------------------------------------------------------------------------------------------ the plates
 def s_opener():
-    html = css(ROWS_CSS) + f'<div class="w">{rows("A32", [["profile-1440"]])}{rows("A30", [["profile-390"]])}</div>'
+    html = css(ROWS_CSS) + LG_STYLE + f'<div class="w">{rows("A32", [["profile-1440"]])}{rows("A30", [["profile-390"]])}</div>'
     return spec('s-23-opener', html, None, W['opener_alt'], kit_inputs=[KIT_PLATES / 'a32.json', KIT_PLATES / 'a30.json'],
                 notes='Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.')
 
