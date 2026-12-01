@@ -6,14 +6,14 @@ Status: Rulings DV15a-1 to DV15a-14 posted at 20:52 UTC for the design director.
 
 ## Routine calls
 
-- 15a-__ | Every chart in chapters 24 and 25 is a chart-kit form drawn from its own spec, numbered from S99 (the kit's README keeps S97 and S98), and placed as the kit exports it | Rule 14.14; G3-02 makes the kit the one source of chart files
-- 15a-__ | Page 06's drawing is chapter 14's process explainer (Rule 14.135, Rule 12.9); chapter 15's systems grammar stays for causal and authority figures | The page shows who acts and in what order and claims no causal link
-- 15a-__ | The lockmark grid leaves pages 06 and 08 and the explainer's tracker line | DR-110 keeps the grid to four fixed places; D2-397's check fails "Signal Grid" and "Stage n of 9"
-- 15a-__ | One print chart scale per report: k = b ÷ 21 points for each kit pixel, where b is the baseline unit | A bar's pitch (42 px) then equals two baseline units, so bars and table rows share the grid
-- 15a-__ | A slide draws its chart at the chart area's width ÷ 2.8 | The kit's smallest text, 13 px, then meets the accessibility lead's 36 px floor for chart labels on slides (AL15a-10)
-- 15a-__ | Chart tokens convert through `GRACoL2013UNC_CRPC3.icc` by relative colorimetric intent with black point compensation | My preview holds the light tints apart from the ground better than the perceptual intent does (DV15a-13)
-- 15a-__ | Printed charts sit on the page's Newsprint ink, with no panel behind them, and never on Charcoal, Prussian or bare paper | Chart tokens exist on Newsprint and Charcoal only (D2-136); on uncoated stock the Charcoal set's steps close up (DV15a-13)
-- 15a-__ | The worked example's figures come from one illustrative data file that every report chart reads | Pages 03, 06 and 08 disagree on the route's count today; one file makes the kit's table check catch it
+- 15a-75 | Every chart in chapters 24 and 25 is a chart-kit form drawn from its own spec, numbered from S99 (the kit's README keeps S97 and S98), and placed as the kit exports it | Rule 14.14; G3-02 makes the kit the one source of chart files
+- 15a-76 | Page 06's drawing is chapter 14's process explainer (Rule 14.135, Rule 12.9); chapter 15's systems grammar stays for causal and authority figures | The page shows who acts and in what order and claims no causal link
+- 15a-77 | The lockmark grid leaves pages 06 and 08 and the explainer's tracker line | DR-110 keeps the grid to four fixed places; D2-397's check fails "Signal Grid" and "Stage n of 9"
+- 15a-78 | One print chart scale per report: k = b ÷ 21 points for each kit pixel, where b is the baseline unit | A bar's pitch (42 px) then equals two baseline units, so bars and table rows share the grid
+- 15a-79 | A slide draws its chart at the chart area's width ÷ 2.8 | The kit's smallest text, 13 px, then meets the accessibility lead's 36 px floor for chart labels on slides (AL15a-10)
+- 15a-80 | Chart tokens convert through `GRACoL2013UNC_CRPC3.icc` by relative colorimetric intent with black point compensation | My preview holds the light tints apart from the ground better than the perceptual intent does (DV15a-13)
+- 15a-81 | Printed charts sit on the page's Newsprint ink, with no panel behind them, and never on Charcoal, Prussian or bare paper | Chart tokens exist on Newsprint and Charcoal only (D2-136); on uncoated stock the Charcoal set's steps close up (DV15a-13)
+- 15a-82 | The worked example's figures come from one illustrative data file that every report chart reads | Pages 03, 06 and 08 disagree on the route's count today; one file makes the kit's table check catch it
 
 ## Facts
 

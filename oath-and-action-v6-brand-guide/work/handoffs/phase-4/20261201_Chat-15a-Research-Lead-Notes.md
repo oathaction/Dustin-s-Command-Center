@@ -84,13 +84,13 @@ Posted 20:54 UTC. The full table, made by `$RL/scripts/figure_check.py` (run 20:
 
 ## Routine calls
 
-- 15a-__ | The print profile for white uncoated stock is `GRACoL2013UNC_CRPC3.icc` (CGATS21-2-CRPC3), and no "coated only" flag is needed | The ICC registry publishes an uncoated GRACoL 2013 profile beside the coated CRPC6, for "matte uncoated type paper"
-- 15a-__ | The 0.125 in bleed now rests on GPO Pub 300.6 instead of studio choice | GPO: "As a general rule, allow 1/8 inch minimum for any bleed."
-- 15a-__ | Plan two PDFs for each printed piece: PDF/X-4 for press and a tagged PDF/UA file for screen | No source I read lets a PDF/X-4 file also claim PDF/UA; the PDF 2.0 route (PDF/X-6 with PDF/UA-2) came only through a search
-- 15a-__ | State primary types checked against the EAC's official compilation and Massachusetts's own statute | NCSL refused my reader; the EAC spreadsheet cites each state's statute
-- 15a-__ | The Census key used once, for Massachusetts place names | Place names fall in its scope; it covers no figure, and no report figure has a real source
-- 15a-__ | Paper grades from GPO's Government Paper Specification Standards No. 13; printers' offerings marked practice | The U.S. government's own paper standard; no other official page gives grades
-- 15a-__ | ADA 703.5 stated as a benchmark only, from ada.gov's official text | 216.1 exempts temporary signs, and the poster and tent are not permanent room or facility signs
+- 15a-35 | The print profile for white uncoated stock is `GRACoL2013UNC_CRPC3.icc` (CGATS21-2-CRPC3), and no "coated only" flag is needed | The ICC registry publishes an uncoated GRACoL 2013 profile beside the coated CRPC6, for "matte uncoated type paper"
+- 15a-36 | The 0.125 in bleed now rests on GPO Pub 300.6 instead of studio choice | GPO: "As a general rule, allow 1/8 inch minimum for any bleed."
+- 15a-37 | Plan two PDFs for each printed piece: PDF/X-4 for press and a tagged PDF/UA file for screen | No source I read lets a PDF/X-4 file also claim PDF/UA; the PDF 2.0 route (PDF/X-6 with PDF/UA-2) came only through a search
+- 15a-38 | State primary types checked against the EAC's official compilation and Massachusetts's own statute | NCSL refused my reader; the EAC spreadsheet cites each state's statute
+- 15a-39 | The Census key used once, for Massachusetts place names | Place names fall in its scope; it covers no figure, and no report figure has a real source
+- 15a-40 | Paper grades from GPO's Government Paper Specification Standards No. 13; printers' offerings marked practice | The U.S. government's own paper standard; no other official page gives grades
+- 15a-41 | ADA 703.5 stated as a benchmark only, from ada.gov's official text | 216.1 exempts temporary signs, and the poster and tent are not permanent room or facility signs
 
 ## Done
 

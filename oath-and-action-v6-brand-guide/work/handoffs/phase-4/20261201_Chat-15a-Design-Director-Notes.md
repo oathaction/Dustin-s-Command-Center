@@ -29,28 +29,28 @@ Script: `$DD/measure/measure.js` and `$DD/measure/onum.js`, where `$DD` is `/tmp
 
 ## Routine calls
 
-- 15a-__ | The baseline unit is 16.5 pt (22 px), so the Letter page is 48 units and the data lead's k = b ÷ 21 prints the kit's 13 px ticks at 10.2 pt | Rule 06.2 sets print text at 10 pt or more; at the data lead's 13.125 pt the ticks print at 8.1 pt
-- 15a-__ | Body 11/16.5, captions and labels 10/13.75 (six lines in five units), intro 14/22 (three in four), quote 21/27.5 (three in five); every block's first baseline on a unit | One grid every line and rule sits on, with leading suited to each size
-- 15a-__ | Margins mirror (inside 48 pt, outside 60 pt) and content keeps one left-to-right order on both pages | Two inside margins read as one 96 pt gutter; one order keeps the tagged reading order equal to what the eye sees on every page
-- 15a-__ | Running text, headlines and intros span 8, 10 and 10 columns (59.5, 26.3 and 59.5 characters a line) | Measured in Chromium with the guide's fonts; every editor headline line fits 418 pt (longest 412.3)
-- 15a-__ | The lockmark signs the recto's page head only, and page 11's L6 strip carries it on that spread | Rule 08.2: once in a view; a printed spread is one view
-- 15a-__ | The running foot is "Oath & Action / Research brief 01" and the folio, the folio at the outside corner | The editor's words; a thumb finds the outside corner
-- 15a-__ | A cover holds one focal element: a photograph, a lead figure or the crop of B, never two; a report carries the crop once at most; a published issue with no commissioned photograph runs the crop-of-B form | The register's Rule 12.4 row asked chapter 24 for the "when"; placeholders never publish (Rule 16.8)
-- 15a-__ | The crop of B on Research brief 01's cover: 480 pt cap height, drawing at x 320, baseline at y 840, 34.6 percent of ink outside | Found by script on B's master against Rule 04.8's three measures; 528 pt left a piece alone at the trim
-- 15a-__ | Pages 4 and 12 are the two dark beats; the evidence spread is the booklet's centre spread, 6 and 7 | D4-143 judges a dark page on red alone; the centre spread is the only one printed whole on one sheet side
-- 15a-__ | The twelve pages use the data lead's arrangement B for the evidence spread; arrangement A is the template for longer reports | DV15a-7; it keeps V5's sequence and the editor's words
-- 15a-__ | Printed secondary text takes the primary ink | AL15a-13: Deep Stone on Newsprint prints at 3.86 and Dim Newsprint on Charcoal at 3.57 with my values
-- 15a-__ | The action page's red is a wordless band across the top of the dated meeting card, which sits level with move 3 | Rule 05.3's second claim; no label or word has to sit on red; the card belongs with the moves that take part
-- 15a-__ | The back cover's freestanding B is 198 pt | B at 264 pt covered 7.0 percent of the page in red, over Rule 05.1's 5 percent; 198 pt covers about 3.9
-- 15a-__ | The section opener's icon is the all-Newsprint pillar master | An opener spends no red
-- 15a-__ | Text stock 80 lb uncoated (JCP A60, opacity 94 percent), cover 65 lb uncoated cover (JCP L23), both white | Page 4's full Charcoal flood backs page 3; 94 percent opacity holds show-through down better than 70 lb's 92
-- 15a-__ | CMYK by relative colorimetric intent with black point compensation through GRACoL2013UNC_CRPC3; type and fine lines in K100 | Newsprint becomes a light ink on white stock and the paper stands in for White; the data and accessibility leads previewed with the same intent
-- 15a-__ | The one-page explainer is one sheet printed on both sides | Its words, with the chart's notes and six-part source, need about 1.6 pages at the 10 pt floor
-- 15a-__ | The letterhead prints on bare white stock with no flood | An office printer and a pen must work on it
-- 15a-__ | On signs, the date, time and place set in Inter 700 at +0.03 em; headlines keep Inter Tight 800 at chapter 06's tracking | Measured: tracked Inter 700 meets ADA 703.5.8's 10 percent spacing; changing headline type would change Rules 06.1 and 06.4
-- 15a-__ | The tent's top face is set upside down on the flat sheet | Both faces' tops meet at the fold when the tent stands
-- 15a-__ | Slides: 120 px side margins, 12 columns of 118 px, a 24 px baseline; titles 80 px, body 48 | Above AL15a-10's floors; the data lead's 1,680 px chart area
-- 15a-__ | Byte allocations: chapter 24 to 500,000 and chapter 25 to 300,000, from chapter 23's unspent 527,163 | Estimates 501,966 and 276,679 against 338,000 and 214,000 (DR-271)
+- 15a-83 | The baseline unit is 16.5 pt (22 px), so the Letter page is 48 units and the data lead's k = b ÷ 21 prints the kit's 13 px ticks at 10.2 pt | Rule 06.2 sets print text at 10 pt or more; at the data lead's 13.125 pt the ticks print at 8.1 pt
+- 15a-84 | Body 11/16.5, captions and labels 10/13.75 (six lines in five units), intro 14/22 (three in four), quote 21/27.5 (three in five); every block's first baseline on a unit | One grid every line and rule sits on, with leading suited to each size
+- 15a-85 | Margins mirror (inside 48 pt, outside 60 pt) and content keeps one left-to-right order on both pages | Two inside margins read as one 96 pt gutter; one order keeps the tagged reading order equal to what the eye sees on every page
+- 15a-86 | Running text, headlines and intros span 8, 10 and 10 columns (59.5, 26.3 and 59.5 characters a line) | Measured in Chromium with the guide's fonts; every editor headline line fits 418 pt (longest 412.3)
+- 15a-87 | The lockmark signs the recto's page head only, and page 11's L6 strip carries it on that spread | Rule 08.2: once in a view; a printed spread is one view
+- 15a-88 | The running foot is "Oath & Action / Research brief 01" and the folio, the folio at the outside corner | The editor's words; a thumb finds the outside corner
+- 15a-89 | A cover holds one focal element: a photograph, a lead figure or the crop of B, never two; a report carries the crop once at most; a published issue with no commissioned photograph runs the crop-of-B form | The register's Rule 12.4 row asked chapter 24 for the "when"; placeholders never publish (Rule 16.8)
+- 15a-90 | The crop of B on Research brief 01's cover: 480 pt cap height, drawing at x 320, baseline at y 840, 34.6 percent of ink outside | Found by script on B's master against Rule 04.8's three measures; 528 pt left a piece alone at the trim
+- 15a-91 | Pages 4 and 12 are the two dark beats; the evidence spread is the booklet's centre spread, 6 and 7 | D4-143 judges a dark page on red alone; the centre spread is the only one printed whole on one sheet side
+- 15a-92 | The twelve pages use the data lead's arrangement B for the evidence spread; arrangement A is the template for longer reports | DV15a-7; it keeps V5's sequence and the editor's words
+- 15a-93 | Printed secondary text takes the primary ink | AL15a-13: Deep Stone on Newsprint prints at 3.86 and Dim Newsprint on Charcoal at 3.57 with my values
+- 15a-94 | The action page's red is a wordless band across the top of the dated meeting card, which sits level with move 3 | Rule 05.3's second claim; no label or word has to sit on red; the card belongs with the moves that take part
+- 15a-95 | The back cover's freestanding B is 198 pt | B at 264 pt covered 7.0 percent of the page in red, over Rule 05.1's 5 percent; 198 pt covers about 3.9
+- 15a-96 | The section opener's icon is the all-Newsprint pillar master | An opener spends no red
+- 15a-97 | Text stock 80 lb uncoated (JCP A60, opacity 94 percent), cover 65 lb uncoated cover (JCP L23), both white | Page 4's full Charcoal flood backs page 3; 94 percent opacity holds show-through down better than 70 lb's 92
+- 15a-98 | CMYK by relative colorimetric intent with black point compensation through GRACoL2013UNC_CRPC3; type and fine lines in K100 | Newsprint becomes a light ink on white stock and the paper stands in for White; the data and accessibility leads previewed with the same intent
+- 15a-99 | The one-page explainer is one sheet printed on both sides | Its words, with the chart's notes and six-part source, need about 1.6 pages at the 10 pt floor
+- 15a-100 | The letterhead prints on bare white stock with no flood | An office printer and a pen must work on it
+- 15a-101 | On signs, the date, time and place set in Inter 700 at +0.03 em; headlines keep Inter Tight 800 at chapter 06's tracking | Measured: tracked Inter 700 meets ADA 703.5.8's 10 percent spacing; changing headline type would change Rules 06.1 and 06.4
+- 15a-102 | The tent's top face is set upside down on the flat sheet | Both faces' tops meet at the fold when the tent stands
+- 15a-103 | Slides: 120 px side margins, 12 columns of 118 px, a 24 px baseline; titles 80 px, body 48 | Above AL15a-10's floors; the data lead's 1,680 px chart area
+- 15a-104 | Byte allocations: chapter 24 to 500,000 and chapter 25 to 300,000, from chapter 23's unspent 527,163 | Estimates 501,966 and 276,679 against 338,000 and 214,000 (DR-271)
 
 ## Words for (the editor)
 
@@ -130,16 +130,16 @@ From the creative director's 18 faults and the main session's provisional answer
 
 ### Routine calls, fix pass
 
-- 15a-__ | One Illustrative label at the end of each report page's kicker line (pages 1 to 11, as the editor placed them) and "Illustrative data" on each chart; nothing else on a report page takes a chip | Provisional Q15a-8, DR-97, Rule 13.8; the brief drops from 34 chips to 16
-- 15a-__ | One ask form for every piece: a keylined card under a wordless red band with a Charcoal foot rule | Rule 05.5's keyline on all four sides of the red; the review's fault 3
-- 15a-__ | The evidence spread shares its chart labels (280.5) and drawings (297), and the first line under each headline (181.5) | The review's datums, except page 6's reading guide, which at 231 left a two-unit hole
-- 15a-__ | Back cover tagline at display 69/66 in V5's three lines; B at 198 pt on 346.5 | Rule 06.2's scale; fault 5
-- 15a-__ | Spread 8 and 9 is the figure spread: page 8's two counts in Figure L | A scale beat beside the two dark beats; fault 15
-- 15a-__ | Sign scales for the poster (48 pt grid) and the tent (18 pt grid), each style with its cap height and benchmark distance | Fault 11
-- 15a-__ | The tent's face sets line 1 at 90 pt, line 2 at 36 pt, L1 at the foot and the lockmark at the sign-off place | Fault 6; Rules 03.2, 08.1 and 08.2
-- 15a-__ | The poster's frame is 1536 by 672 pt, the venue runs full width with its label, and the pillars move to the masthead's row | The editor's venue line with its label needs 1,180 pt; the comp showed the review's 720 pt frame left no room
-- 15a-__ | The explainer's full sources stay on its back face under the chart, in a two-column block; the back's title is H4 and its bars and table are one drawing | The editor's DD-5 request; Rule 14.2 keeps the anatomy on one face
-- 15a-__ | The reader and the contact sheet show the report as it prints today: the crop-of-B cover and page 5's short form | Fault 9; placeholders never publish (Rule 16.8)
+- 15a-105 | One Illustrative label at the end of each report page's kicker line (pages 1 to 11, as the editor placed them) and "Illustrative data" on each chart; nothing else on a report page takes a chip | Provisional Q15a-8, DR-97, Rule 13.8; the brief drops from 34 chips to 16
+- 15a-106 | One ask form for every piece: a keylined card under a wordless red band with a Charcoal foot rule | Rule 05.5's keyline on all four sides of the red; the review's fault 3
+- 15a-107 | The evidence spread shares its chart labels (280.5) and drawings (297), and the first line under each headline (181.5) | The review's datums, except page 6's reading guide, which at 231 left a two-unit hole
+- 15a-108 | Back cover tagline at display 69/66 in V5's three lines; B at 198 pt on 346.5 | Rule 06.2's scale; fault 5
+- 15a-109 | Spread 8 and 9 is the figure spread: page 8's two counts in Figure L | A scale beat beside the two dark beats; fault 15
+- 15a-110 | Sign scales for the poster (48 pt grid) and the tent (18 pt grid), each style with its cap height and benchmark distance | Fault 11
+- 15a-111 | The tent's face sets line 1 at 90 pt, line 2 at 36 pt, L1 at the foot and the lockmark at the sign-off place | Fault 6; Rules 03.2, 08.1 and 08.2
+- 15a-112 | The poster's frame is 1536 by 672 pt, the venue runs full width with its label, and the pillars move to the masthead's row | The editor's venue line with its label needs 1,180 pt; the comp showed the review's 720 pt frame left no room
+- 15a-113 | The explainer's full sources stay on its back face under the chart, in a two-column block; the back's title is H4 and its bars and table are one drawing | The editor's DD-5 request; Rule 14.2 keeps the anatomy on one face
+- 15a-114 | The reader and the contact sheet show the report as it prints today: the crop-of-B cover and page 5's short form | Fault 9; placeholders never publish (Rule 16.8)
 
 ### Done, fix pass
 
