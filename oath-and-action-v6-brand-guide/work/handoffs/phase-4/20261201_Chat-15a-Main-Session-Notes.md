@@ -36,6 +36,9 @@ Chat 14's close logs these four as DR rows.
 - 15a-17 | No PDF tool is installed in this chat. Chat 15 decides, with Dustin's word where an install is needed, on veraPDF for the reading files, a step after Chromium that writes XMP, link descriptions and artifacts, and a tool that writes PDF/X-4 with its output intent | The accessibility lead's Requests item 3; CLAUDE.md and the brief keep installs to the main session, and this chat builds nothing
 - 15a-18 | The accessibility lead's request for two facts (Microsoft's pages on off-slide titles and reading order; ADA 703.5's official text) goes to the research lead, and its request for the final print pairs and the 703.5.7 and 703.5.8 measures goes to the design director, by message at about 21:00 UTC | One writer per file; both are still running
 
+- 15a-19 | H.4212 appears in no guide chapter or kit spec (only in `work/build/scripts/phase-2/board6_tracker_build.py`, an old board's script), so the collision with the real Massachusetts bill touches chapter 25's V5 material alone | Searched at about 21:05 UTC after the research lead's finding 16
+- 15a-20 | Q15a-5 (the explainer's premise and its bill) goes to Dustin. The editor and the design director work to the recommended option meanwhile, each affected line and comp marked "provisional, Q15a-5" | The research lead's findings 14 to 16: a real, unrelated bill number, and a "move" that restates current Massachusetts law; the work goes on while he answers
+
 ## Done
 
 - The brief, 20:36 UTC; section 7 (the quality bar), item 5.5.7 (comps) and section 5.7 (the creative director) added at 20:40 UTC.

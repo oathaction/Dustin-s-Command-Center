@@ -53,6 +53,14 @@ Scratch folder, called `$RL` below: `/tmp/claude-0/-home-user-Dustin-s-Command-C
 
 Still to come in the specifications file: Google Slides and Keynote on .pptx fonts, ECMA-376, a tent card's fold and score, and ADA 703.5.
 
+### F8. Answers to the accessibility lead's Requests item 4 (posted 20:59 UTC)
+
+Both sit in `work/research/20261201_Print-And-Slide-Specifications.md`, section 7 (rows "A slide title placed off the slide" and "Reading order of shapes on a slide", JSON ids `slides.title_off_slide` and `slides.reading_order`) and section 9 (JSON ids `print.ada_703_5` and `print.ada_216_1`).
+
+- **Slide title off the slide:** Microsoft, "Make your PowerPoint presentations accessible to people with disabilities", read 20:57:58 at https://support.microsoft.com/en-us/office/make-your-powerpoint-presentations-accessible-to-people-with-disabilities-6f7772b2-2f33-4bd2-8ca7-dae3b2b3ef25: "having a unique, descriptive title on each slide, even if it isn't visible", and "You can position a title off the slide. That way, the slide has a title for accessibility". AL15a-10's first line holds.
+- **Reading order of shapes:** the same page: "a screen reader reads the elements on a slide in the order they were added to the slide" and "Screen readers read the objects in the reverse of the order they are listed in the Selection Pane." Microsoft's Reading Order pane page (read 20:58:09, https://support.microsoft.com/en-us/office/863b5c1c-4f19-45ec-96e6-93a6457f5e1c): "Objects are listed in the order that the screen reader will read them in," and decorative objects are skipped in Slide Show. The order shapes were added is the shape tree's order, so AL15a-10's second line holds.
+- **ADA 703.5, official text:** the Department of Justice's 2010 ADA Standards on ada.gov, read 20:57:59 at https://www.ada.gov/law-and-regs/design-standards/2010-stds/. My script `$RL/scripts/compare_703_5.py` (run 20:58:29) compared 703.5 there with the Access Board's copy word by word: the rules are the same. The only differences are one capital letter in a table heading and ada.gov repeating each height band's label on its second row. So the accessibility lead's reading of the Access Board page stands. 216.1's exception for temporary signs ("Temporary, 7 days or less, signs shall not be required to comply with 216.") reads the same on ada.gov.
+
 ### F7. What the figure check found (for the editor and the design director)
 
 Posted 20:54 UTC. The full table, made by `$RL/scripts/figure_check.py` (run 20:53:12), goes in `work/research/20261201_Report-Figure-Check.md`.
@@ -76,15 +84,66 @@ Posted 20:54 UTC. The full table, made by `$RL/scripts/figure_check.py` (run 20:
 
 ## Routine calls
 
+- 15a-__ | The print profile for white uncoated stock is `GRACoL2013UNC_CRPC3.icc` (CGATS21-2-CRPC3), and no "coated only" flag is needed | The ICC registry publishes an uncoated GRACoL 2013 profile beside the coated CRPC6, for "matte uncoated type paper"
+- 15a-__ | The 0.125 in bleed now rests on GPO Pub 300.6 instead of studio choice | GPO: "As a general rule, allow 1/8 inch minimum for any bleed."
+- 15a-__ | Plan two PDFs for each printed piece: PDF/X-4 for press and a tagged PDF/UA file for screen | No source I read lets a PDF/X-4 file also claim PDF/UA; the PDF 2.0 route (PDF/X-6 with PDF/UA-2) came only through a search
+- 15a-__ | State primary types checked against the EAC's official compilation and Massachusetts's own statute | NCSL refused my reader; the EAC spreadsheet cites each state's statute
+- 15a-__ | The Census key used once, for Massachusetts place names | Place names fall in its scope; it covers no figure, and no report figure has a real source
+- 15a-__ | Paper grades from GPO's Government Paper Specification Standards No. 13; printers' offerings marked practice | The U.S. government's own paper standard; no other official page gives grades
+- 15a-__ | ADA 703.5 stated as a benchmark only, from ada.gov's official text | 216.1 exempts temporary signs, and the poster and tent are not permanent room or facility signs
+
 ## Done
 
+- **5.1 item 1, the figure check:** `work/research/20261201_Report-Figure-Check.md`, 81 rows from `$RL/scripts/figure_check.py` (run 20:53:12 UTC), pasted in full, with 22 findings, the sources read, the data keys and a "Could not check" list. Summary in F7.
+- **5.1 item 1, chapter 25's real-world claims:** the EAC compilation and M.G.L. c. 53, § 37 (true, real section); "Fifteen states" not supported; the explainer's headline wrong; H.4212 a real bill number this session; the library's address true, its hours rule out the Friday, no "community room"; the data slide's "twelve years" is ten. Kept apart: the "Could not check" list.
+- **5.1 item 1, data keys:** recorded in the report, and per row in its "Data key" column.
+- **5.1 item 2, print and slide specifications:** `work/research/20261201_Print-And-Slide-Specifications.md` and `.json`, 36 rows from one script (`$RL/scripts/build_specs.py`), with addresses, times read, status words and practice or studio choice marks. Paper sizes, bleed, margins, resolution, the booklet (added at the coordinator's request: page count, stitching, creep, imposition, paper weights), the tent, PDF standards, the profile, slides, fonts and the ADA benchmark. Summary in F1 to F6.
+- **5.1 item 2, GRACoL profile:** downloaded into its own new folder, `$RL/downloads/gracol2013unc-crpc3/`, under terms that allow it. Path in F1.
+- **5.1 item 2, fonts:** fsType read by script for 6 guide files and 36 static Inter files, all 0x0000. F6.
+- **5.1 item 3, refusals:** iso.org, pdfa.org, helpx.adobe.com and ncsl.org refused my reader; each is recorded with its time, and I tried no other route.
+- **Coordinator's request, section 7:** saddle stitching, creep, imposition and paper weights in F5 and section 3 of the specifications.
+- **Accessibility lead's Requests item 4:** answered in F8, rows in sections 7 and 9 of the specifications.
+
 ## Requests
+
+1. **Editor (Q15a-1 and Q15a-2):** the findings in F7 need words. Page 10's date reads "Tuesday, November 3" in 2026. The handoff count needs one number on pages 03, 06 and 08. Page 02's "The route to a hearing" names a step page 06 does not draw. Page 11's claim about the colophon is not true of V5. The counter-log source has no figure. The explainer's headline, its "Fifteen states" and its H.4212 move disagree with its own bars or with Massachusetts law. The data slide's "twelve years" is ten. The poster's date is a Friday the library closes at 5 p.m. (Thursday, November 5, 2026 fits), and the library has no "community room".
+2. **Main session, for Dustin:** Q-01's invented bill H.4212 shares its number with a real Massachusetts bill this session (the Lancaster animal control commission). An Illustrative label beside it may not be enough for a reader who looks the number up. A number that is not live, or a bill placed in no named state, would avoid it. This is Dustin's call, since Q-01 named the bill.
+3. **Main session:** if chat 15 wants the explainer to carry real counts in place of illustrative ones, the EAC spreadsheet dates from April 2024 and each state's law since then needs a check. That is a research task for chat 15.
+4. **Main session, tools:** I installed nothing. fontTools and Python's brotli are absent; I read the WOFF2 files with Node's built-in Brotli. veraPDF is absent, so no PDF/X or PDF/UA claim can be validated here.
 
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| 15a-RL-1 | V5 report page 10 | "Tuesday, November 4, 7:00 pm" | A Wednesday in 2026; the page's own first Tuesday is November 3 | "Tuesday, November 3, 7:00 pm" | Words are the editor's | Reported to the editor |
+| 15a-RL-2 | V5 report pages 03, 06, 08 | Handoff and step counts | 4 handoffs (03), 3 handoffs between 4 owners (06), 3 steps (08) | One count on all three pages | Words are the editor's | Reported to the editor |
+| 15a-RL-3 | V5 report page 02 | "The route to a hearing" | Page 06 draws no hearing | Name page 06's route as drawn | Words are the editor's | Reported to the editor |
+| 15a-RL-4 | V5 report page 11 | "labeled as such in the colophon" | No figure or colophon line carries the label | Labels beside each item (Q15a-1) and words that say so | Words are the editor's | Reported to the editor |
+| 15a-RL-5 | V5 report page 11 | Counter-log source row | Listed for a figure no page shows | Drop the row or add the figure | Words are the editor's | Reported to the editor |
+| 15a-RL-6 | V5 explainer | "Closed primaries are the largest group." | Open (18) is largest on its own bars, and on the EAC's counts | A headline from the bars it sits over | Words are the editor's; chart is the data lead's | Reported |
+| 15a-RL-7 | V5 explainer | "Fifteen states do not." | No official count gives fifteen (EAC: 10, or 19 with party-decided states) | The EAC count with its source line, or a labeled illustrative figure | Words are the editor's | Reported to the editor |
+| 15a-RL-8 | V5 explainer and letterhead | H.4212 | Contradicts point 01 (Massachusetts already lets unenrolled voters choose), and the number is a real 194th General Court bill | Dustin's call (Request 2) | Q-01 is Dustin's | Reported to the main session |
+| 15a-RL-9 | V5 data slide | "fell 24 points in twelve years" | The line spans 2014 to 2024, ten years | "in ten years", or a series that spans twelve | Words are the editor's | Reported to the editor |
+| 15a-RL-10 | V5 flyer (poster) | "Thursday, November 6" | A Friday in 2026; the library closes at 5 p.m. on Fridays | "Thursday, November 5" | Words are the editor's | Reported to the editor |
+| 15a-RL-11 | V5 flyer (poster) | "community room" | The library has a "Meeting Room" (events: "Lower Level Meeting Room") and a "Trustees Room" | The library's own room name, labeled with the invented event | Words are the editor's | Reported to the editor |
+| 15a-RL-12 | Specifications | One PDF for press and screen | Unverified: pdfa.org refused, and no validator is installed | Two files, or validate PDF/X-6 with PDF/UA-2 once a tool is approved | Installing needs the main session | Open |
+| 15a-RL-13 | Specifications | Inter Tight in Google Slides | Unverified: needs a signed-in Google account | Check in Slides, or embed the fonts and test | No account here | Open |
 
 ## Tested
 
+- `$RL/scripts/font_fstype.py` over 42 font files, 20:40:28 UTC: all fsType 0x0000.
+- `$RL/scripts/icc_info.py` and `icc_white_and_transform.py` on the downloaded profile, 20:41:07 and 20:45:34 UTC: ICC v4.2 CMYK output profile, four intents, paper white L* 95.04, a* 0.99, b* −4.03; sRGB to profile transforms build.
+- `$RL/scripts/figure_check.py`, 20:53:12 UTC: 81 rows, every verdict computed; the Census API call inside it returned HTTP 200 at 20:52:09.
+- `$RL/scripts/ada_benchmark.py`, 20:55:36 UTC: Table 703.5.5 against Inter's cap height.
+- `$RL/scripts/compare_703_5.py`, 20:58:29 UTC: ada.gov and Access Board texts of 703.5 match in their rules.
+- `$RL/scripts/build_specs.py`, 20:58:47 UTC (rebuilt after the id fix): 36 rows to the JSON and the Markdown tables; the JSON parses.
+- A scan of my three files for em dashes and the listed intensifiers and corporate verbs, 21:00 UTC: no hits.
+
 ## Not tested
+
+- The FEC and Congress.gov keys (the main session's 20:19:14 test stands); no source in scope for them.
+- Any state primary statute other than Massachusetts's.
+- PDF/X-4 or PDF/UA conformance of any file (no validator; none built in this chat).
+- PowerPoint, Keynote or Google Slides with our fonts (none available here).
+- Whether oathandaction.org is registered (the proxy returned 502 at 20:52:31).
+- Any color conversion of brand values (the design director's step).
