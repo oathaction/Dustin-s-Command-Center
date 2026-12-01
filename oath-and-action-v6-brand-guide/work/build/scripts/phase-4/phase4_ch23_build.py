@@ -470,6 +470,12 @@ _ROWW = S04['spec']['labels']['row_words']
 if (f'Down {_D24} points' != _ROWW['18_to_24'] or f'Down {_D44} points' != _ROWW['25_to_44']
         or f'({chr(0x2212)}{_D64})' not in _ROWW['45_to_64'] or 'Too close to call' not in _ROWW['45_to_64']):
     stop('census-cps-reported-voting.csv', 'the rates no longer give S04’s row words (Down 3.7, Down 2.4, too close to call)')
+_S04_SCALE = re.search(r'the scale runs from \d+ to \d+ percent', S04['measure'])
+if not _S04_SCALE:
+    stop('s04.json', 'the measure line no longer names the scale')
+_S04_SCALE = _S04_SCALE.group(0)
+_S04_LABELS = '; '.join(f'{S04["spec"]["labels"]["categories"][a]}, {_f1(_S04_RATES_2020[a])} in 2020 and '
+                        f'{_f1(_S04_RATES[a])} in 2024, {_ROWW[a]}' for a in S04['spec']['where']['age_group'])
 # S20's ten rates (census-hvs-homeownership-by-age.csv through S20's filter), in the chart's order
 _S20_W = S20['spec']['where']
 _S20_RATES = {}
@@ -685,9 +691,9 @@ PAGES = {
         'cues': [
             {'start': 0.0, 'end': 1.7, 'text': 'Dustin Cathcart: Which age groups', 'speaker': 'Dustin Cathcart', 'frame': 'title'},
             {'start': 1.7, 'end': 3.0, 'text': 'reported voting in 2024?', 'frame': 'title'},
-            {'start': 3.0, 'end': 4.7, 'text': 'Citizens told the Census Bureau', 'frame': 'host'},
-            {'start': 4.7, 'end': 6.2, 'text': 'whether they voted in 2020', 'frame': 'host'},
-            {'start': 6.2, 'end': 8.0, 'text': 'and again in 2024.', 'frame': 'host'},
+            {'start': 3.0, 'end': 4.6, 'text': 'The Census Bureau asks a sample', 'frame': 'host'},
+            {'start': 4.6, 'end': 6.2, 'text': 'of citizens whether they voted', 'frame': 'host'},
+            {'start': 6.2, 'end': 8.0, 'text': 'after each federal election.', 'frame': 'host'},
             {'start': 8.0, 'end': 9.8, 'text': 'Citizens 18 to 24 reported voting', 'frame': 'chart'},
             {'start': 9.8, 'end': 11.5, 'text': f'at {_Y24} percent, down {_D24} points', 'frame': 'chart'},
             {'start': 11.5, 'end': 13.2, 'text': 'from 2020. Those 65 and over', 'frame': 'chart'},
@@ -734,19 +740,19 @@ PAGES = {
             '1920-s04': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
             '1080-s04-whole': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
             '1080-s04-short': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
-            '1920-host': {'time': '0:03', 'caption': ['Citizens told the Census Bureau'],
+            '1920-host': {'time': '0:03', 'caption': ['The Census Bureau asks a sample'],
                           'alt': ('A still from the video at 0:03, 1,920 by 1,080 px. A placeholder with corner crop marks '
                                   'fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” '
                                   'and “16:9, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate '
                                   'reads “Dustin Cathcart, Founder and Editor”, and a Charcoal band fitted to its line holds '
-                                  'the player’s closed captions: “Citizens told the Census Bureau”.')},
-            '1080-host': {'time': '0:03', 'caption': ['Citizens told the Census Bureau'],
+                                  'the player’s closed captions: “The Census Bureau asks a sample”.')},
+            '1080-host': {'time': '0:03', 'caption': ['The Census Bureau asks a sample'],
                           'alt': ('A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with '
                                   'corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, '
                                   'from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A '
                                   'Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a '
-                                  'Charcoal band fitted to its line holds the app’s closed captions: “Citizens told the '
-                                  'Census Bureau”.')},
+                                  'Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau '
+                                  'asks a sample”.')},
             '1920-end': {'time': '1:00', 'caption': [STEP['survey']],
                          'alt': ('The video’s end frame at 1:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
                                  f'right; at the left the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” in large '
@@ -765,6 +771,17 @@ PAGES = {
             'finding': (f'Citizens 18 to 24 reported voting at {_Y24} percent in 2024, down {_D24} points from 2020, in '
                         'the Census Bureau’s survey.'),
             'table_link': f'https://{ADDRESS}/charts/reported-voting-by-age#table',
+            'table_words': 'The table behind chart S04, reported voting by age, 2020 and 2024',
+            # AL-59 and AL-73: an "On screen" line for every word a frame shows that nobody says, at its time, with S04's
+            # whole source line word for word from s04.json at 0:08 and the table's link beside it (the data lead, SO-8)
+            'on_screen': [
+                {'at': '0:00', 'words': 'The Oath & Action monogram, L8, at the top right of every frame.'},
+                {'at': '0:03', 'words': 'The name plate: Dustin Cathcart, Founder and Editor.'},
+                {'at': '0:08', 'words': ('Chart S04, reported voting by age, 2020 and 2024, as the chart kit draws it '
+                                         + _S04_SCALE.replace('the scale runs from', 'on a scale from') + ': '
+                                         + _S04_LABELS + '. Under it, its source line: “' + S04['source'] + '”'),
+                 'link': 'table'},
+            ],
         },
         # DQ-4: each overlay layer's words in the live legend, with its figures and basis
         'legend': {
@@ -1330,7 +1347,7 @@ R['23.14'] = {
                         'captions cover the host’s title.'),
     'failure_alt': 'A host frame whose name plate sits at the foot, half covered by a line of captions.',
     'fail_name': 'Dustin Cathcart, Founder and Editor',
-    'fail_caption': 'Citizens told the Census Bureau',
+    'fail_caption': 'The Census Bureau asks a sample',
     'fail_placeholder': 'Placeholder: Dustin Cathcart on camera',
 }
 
