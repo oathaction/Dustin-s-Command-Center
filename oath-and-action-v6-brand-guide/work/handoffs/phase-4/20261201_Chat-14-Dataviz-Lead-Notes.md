@@ -4,6 +4,8 @@ Data visualization lead (oa-dataviz-systems-lead), chat 14, started December 1, 
 
 ## Where I am
 
+21:29 UTC. Turn 2 done: SO-8 to SO-12 signed off on Engineer V's exports, EV14-3 and EV14-2 ruled; each batch to be read again after the editor's words. Before that:
+
 21:24 UTC. Turn 2 started on the main session's word: sign-off from SO-8 of the charts Engineer V drew (A38's S04 frames, A40's S20 photo, A33's S76 LinkedIn card, A43's S18 document), and EV14-3. Earlier:
 
 20:22 UTC. Parts 1 and 2 done; waiting for the main session's word to start sign-off from SO-8. Part 1: rulings DL14-1 to DL14-12 (written 20:10 to 20:11, amended at 20:20 after the research lead's F5 and F7 and the accessibility lead's AL-53 to AL-71). Part 2: DR-351's proposal (section "DR-351"), drawn 20:13 to 20:16. Read for this: the role file, CLAUDE.md, the chat 14 brief (all, 3.8 most closely), chat 13b's data lead notes (DL13b-1 to DL13b-11, SO-1 to SO-7, DL13b-NF1), A21's spec and `video-frame.mjs`, the specs of S04, S95, S18, S20, S58, S01, S07, S90, S76 and S44, the register rows (CD12b-S2, CD12b-S4, CL12b-1, "S04's words on a phone"), DR-268, DR-292, DR-296, DR-348 to DR-351, D4-573, D4-596, D4-600, D4-733, D4-734, DD12b-R1 and DD12b-R1a, the specs file's sections 8 to 14, Rules 01.9, 01.10, 13.6 and 14.141, the specifications JSON's rows as rewritten today, the research lead's F5 to F7 and the accessibility lead's AL-53 to AL-71.
@@ -51,7 +53,7 @@ Two facts drive the sizes. The kit draws S04 in its phone arrangement from 224 t
 - **Must not:** "young people", "young Americans" or "millennials" (the measure is householders under 35); "homeownership rose" without the group; any rise for the three older groups; a figure typed in a renderer.
 
 **DL14-7. LinkedIn's single-image post: S76's one-figure card; S95's portrait may post too.** Amended 20:20 (DL14-12).
-- **S76 as a one-figure card,** A01's layout as A33 draws it (1,080 by 1,350, which LinkedIn shows whole: 4:5 is its tallest ratio, `linkedin.image_portrait`), since the Sankey itself cannot go on a single image: the kit draws it 902 layout px tall at 390 (2,497 px at 1,080) and 1,010 tall at 480. Figure "$1,384.1 million" (read from `fec-house-campaigns-2024-money-in-out.csv`, contributions from individuals, $1,384,115,131.69); counts "given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024" (two lines at 36 px in 824 px); context "61 percent of all they took in, more than any other source" (60.9 percent of $2,271.2 million in receipts, cash on hand left out, as note 3 counts it; two lines). The band's short line, in the spec's own words: "Federal Election Commission, current campaigns file, 2023 to 2024 cycle, all House candidates. Summed by Oath & Action." (three lines at 36 px: 636, 779 and 664 px). Every word 36 px or more: 13.0 px on a 390 px phone, 18.4 px in a 552 px desktop column. The figure takes the text's ink; B in the hinge headline is the one red. The alt and the linked page carry S76's whole line.
+- **S76 as a one-figure card,** A01's layout as A33 draws it (1,080 by 1,350, which LinkedIn shows whole: 4:5 is its tallest ratio, `linkedin.image_portrait`), since the Sankey itself cannot go on a single image: the kit draws it 902 layout px tall at 390 (2,497 px at 1,080) and 1,010 tall at 480. Figure "$1,384.1 million" (read from `fec-house-campaigns-2024-money-in-out.csv`, contributions from individuals, $1,384,115,131.69); counts "given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024" (two lines at 36 px in 824 px); context "61 percent of all they took in, more than any other source" (60.9 percent of $2,271.2 million in receipts, cash on hand left out, as note 3 counts it; two lines). The band's short line, in the spec's own words (amended 21:29 UTC by EV14-3, below; it was "current campaigns file, ..., all House candidates"): "Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action." (three lines at 36 px: 636, 781 and 668 px). Every word 36 px or more: 13.0 px on a 390 px phone, 18.4 px in a 552 px desktop column. The figure takes the text's ink; B in the hinge headline is the one red. The alt and the linked page carry S76's whole line.
 - **Must not:** "donors" as a count (it is dollars), "small donors" or "grassroots" (the line holds every individual contribution, itemized or not); a party split or any party word; "Congress" for the House; a dollar of receipts tied to a dollar spent (note 1); a figure adjusted for inflation.
 - **S95's portrait** may also post to LinkedIn unchanged: the kit's 1,080 by 1,350 PNG byte for byte, the file SO-4 signed off (SHA-256 beginning 0078a088a35e), never re-rendered, scaled, cropped, composited or overlaid (Rule 14.141, DR-268, DL13b-5); its post words S95's `card.post` (267 characters) and A34's alt pair. Never the square on LinkedIn.
 
@@ -97,6 +99,60 @@ Dustin, December 1 (DR-351): "S95's third crop, 1,080 by 1,920 px with the story
 
 **What Dustin's yes would change, each by name.** S95's spec: `card.crops` gains `[1072, 1107]` (the two approved crops and the 64 px margin unchanged). Rule 14.141's first sentence names a third crop for a story's safe box. A36's renderer places the kit's crop at x 4, y 205 at true size in place of today's figure story, and the story's words stay inside the S95 post's (AL-45a: the card's words are the portrait's, which A34's alt carries). If he prefers a card that fills the whole frame (exhibit B's look inside the zones), the kit's card form must take four margins, a change to the approved kit (G3-02) that needs its own approval; I do not propose it.
 
+## Sign-off
+
+Turn 2, from 21:24 UTC, on the main session's word. Read on Engineer V's exports in `work/build/exports/phase-4/` (dated 20261201, written 21:18 to 21:19 UTC), the builds' export pages and facts in Engineer V's scratch (`c14/engineer-v/run/new/` and `run/all/`, 21:19 to 21:20 UTC), and Engineer V's notes, against each chart's spec in `work/build/chart-kit/specs/` and DL14-1 to DL14-12. Every word around the charts is a stand-in until the editor's turn (EV14-4). "Signed off" means the drawing, every figure and label, the source line and the measure may ship. Each batch below names what I read again once the editor's words land, and the word and layout faults go under Requests.
+
+**SO-8. A38's S04 frames: signed off, landscape, version A for the chapter and version B for board 2.**
+- **The drawings are the kit's own.** The SVG in each export page equals `K.draw` of S04 at the ruled width once ids are normalized: 720 layout px in `1920-s04`, 408 in `1080-s04-whole`, 286 in `1080-s04-short`. The kit finds 0 faults at each width. Each export PNG is the build's capture byte for byte (SHA-256 12f108d501a9f97d, 3e347551d4a2ceaf, 403a6345edae96a2).
+- **Labels, in all three:** ticks 40, 50, 60, 70 and 80%; the four age groups; 51.4 and 47.7, 62.6 and 60.2, 71.0 and 70.0, 74.5 and 74.7; "Down 3.7 points", "Down 2.4 points", "Too close to call (−1.0)", "No clear change (+0.2)"; 2020 and 2024. Each matches `census-cps-reported-voting.csv` and the margins file.
+- **Source lines.** The landscape frame and version A print `s04.json`'s `source_line` word for word (401 characters, through the kit's `p.oac-source`), in four lines and eight lines. Version B prints DL14-4's short line word for word (155 characters, four lines), and every phrase in it is a contiguous run of the whole line.
+- **Where things sit, as ruled.**
+  - Landscape: the chart spans x 96 to 1,824 and y 54 to 536; the source line ends at y 715, so the caption zone (y 848) and the watermark box (y 780) stay clear.
+  - Version A: the chart at x 120 to 885 (ink to 885.6, inside Shorts' 888) and y 288 to 800; the source line runs from 821 to 1,091.
+  - Version B: the chart at x 120 to 780 (ink to 780.7, a dot's stroke) and y 288 to 918; the source line runs from 935 to 1,098.
+  - In all three the caption zone holds the captions alone. The renderer finds 0 faults. Rule 05.1 reads 74.0, 75.4 and 81.0 percent Newsprint, one panel each.
+- **The measure.**
+  - Landscape: the smallest word is 31.2 px in the file and the row labels 36 px. That is 13.7 px on a phone at 844 and 15.6 at AL-55's 960 px reading.
+  - Version A: 24.38 px, 8.8 at 390.
+  - Version B: 30.0 px, 10.8 at 390.
+- **The caption files and the transcript** carry S04's whole line after "Source:" in order, with none dropped (both `.vtt` files, both `.srt` files and the transcript, by script). The cues' figures are the chart's: 47.7, 3.7, 75, 23 and 27.
+- **Read again when the words land:** the captions on the frames, every cue, the transcript, each frame's alt, and `source_short` once it comes from the generator.
+
+**SO-9. A40's S20 photos: signed off, the drawing and every figure.**
+- **The chart's photo (`photo-2`).** The SVG equals `K.draw` of S20 at 236 layout px (0 faults), shown at 658.6 by 781.4 px (scale 2.7907).
+  - Labels: 2015 and 2025, the five groups, and 35.0 to 37.0, 58.5 to 60.8, 70.0 to 69.8, 75.4 to 75.9, 78.9 to 78.6, each as `census-hvs-homeownership-by-age.csv` holds it.
+  - Words at 36.28 and 39.07 px: 13.1 px at 390 and 12.1 at 360. Every word sits inside x 120 to 780 below y 840, "65 and over" ending at x 766 above it.
+  - The kit's red line is the photo's one working red; the sign-off's lever is the signature red.
+  - The record line is DL14-6's, word for word.
+- **The other photos.** Photo 1 prints the title word for word and the grade line. Photo 3 prints note 1 and photo 4 note 3, each word for word. Photo 5 prints DL14-6's short line word for word, every phrase a contiguous run of S20's whole line.
+- **The files.** Each WebP equals its browser capture pixel for pixel (lossless).
+- **Read again when the words land:** the kicker, the place words, the record and short lines if the editor rewrites them, the alts, and the post's description, which must carry S20's whole line read from the spec.
+
+**SO-10. A33's `linkedin` card on S76: signed off, figures and source.**
+- **Figures.** "$1,384.1 million" at 104 px; "given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024"; "61 percent of all they took in, more than any other source". Each matches the FEC files: $1,384,115,131.69 from individuals, 60.9 percent of $2,271.2 million, 1,926 campaigns.
+- **Ink and size.** The figure takes the text's ink; B in the headline is the one working red. Every word is 36 px or more: 13.0 px at 390, 18.4 at 552. Rule 05.1 reads 71.2 percent Newsprint, one panel.
+- **The band line** prints DL14-7's words, which EV14-3 now changes (below).
+- **Read again when the words land:** the headline, the counts and context lines if rewritten, the band line after EV14-3, the post words and the alts.
+
+**SO-11. A43's LinkedIn document on S18: signed off, the drawing, every figure, the table and the source line.**
+- **Page 2's drawing.** Its marks and words equal `K.draw` of S18 at 338 layout px (0 faults), shown at 950.6 by 883.1 px. The kit's `<title>` and `<desc>` give way to an `aria-label` holding S18's spec alt, for the PDF's Figure. Labels: "20% of households in each fifth", the five fifths, and 3.0%, 8.5%, 14.4%, 22.6% and 51.6%.
+- **Page 1** carries the title word for word with its evidence word and grade line. **Page 3** carries the measure line and notes 1 to 3 word for word.
+- **Page 4's table.** The spec's own columns and formats (`percent:0`, `percent:2`, `number:2`): 2.96, 8.53, 14.36, 22.57, 51.58 and the top 5 percent's 23.11, with margins 0.01 to 0.08. Every value is as the data file holds it.
+- **Page 5** carries `K.figure`'s S18 line word for word (by `pdftotext` on the PDF).
+- **Page 6** prints no figure, and the address carries its Illustrative label (DR-308).
+- **The measure.** Words at 36.56 and 39.38 px on 1,080 px pages: 13.2 px at 390 and 18.7 at 552.
+- **The file.** The PDF holds six pages of 810 by 1,012.5 pt, is tagged and carries its title (`pdfinfo`). Its pages, rendered by poppler, match the browser's captures except for anti-aliasing.
+- **Read again when the words land:** the title, kicker, headline, page headings, the record line, the site line, the post and the page alts.
+
+**SO-12. Everything else in A38 to A41 that could carry a figure: no figure, as DL14-9 rules.** The title, host and end frames, the YouTube banner, thumbnail and Shorts cover, and both LinkedIn covers print no figure. Their only numerals are the question's year ("Which age groups reported voting in 2024?"), the placeholders' ratios and measuring notes on the frames' own labels. Read again when the question and the step are written.
+
+**EV14-3, ruled.** The band line changes to the record's whole name. A source line names a record so a reader can find it (Rule 13.6), and "current campaigns file" is not the name of any FEC file. The band reads, word for word: "Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action." That is 118 characters in three lines at 36 px (636, 781 and 668 px, inside the band's 824). It drops "all House candidates", which the counts line above it already prints as "all 1,926 House candidates". The whole source line stays in the alt and on the linked page, since quoted whole on the card it runs four lines (DL14-7, amended). With this line, every short and record line in A38 to A43 passes a stricter test: each phrase between commas, periods and semicolons, after a "Source:" or "Record:" label, is a contiguous run of its chart's whole line. I ask the engineer to tighten DL14-10's check to that test.
+
+**EV14-2, ruled for the data side.** A40's record line keeps its words. "Housing Vacancy Survey" is the record's name, and a shorter line would drop it. Whether to move the guard to x 670 or to move the sign-off is the design director's call.
+
+Sign-off done, 21:29 UTC: five batches, every chart signed off. SO-8 to SO-12 each name what I read again after the editor's words.
+
 ## Routine calls
 
 - D4-xxx | The vertical frames' figures follow the combined vertical safe area (top 288, right 192, bottom 672, left 120, TikTok's column) and AL-58's caption zone, not `video.vertical` | F5 adds YouTube Shorts' zone, and AL-58 keeps the caption zone for captions alone; `video.vertical` stays for A21 (RL14-2)
@@ -119,6 +175,10 @@ Turn 1 (rulings, 20:11 UTC):
 - **Engineer of the new renderers** (3.7): read every figure from the data with a stop; read each whole source line from the spec or `K.figure`, never typed; a build check that every phrase of a short line or record line occurs in its chart's whole line (DL14-10); place S95's portrait PNG byte for byte (DL14-7).
 - **Accessibility lead:** AL-57 covers the whole line's cues in version B's captions file (DL14-5); the document's tags for S18's table page (DL14-8, AL-67).
 - **Research lead:** LinkedIn's post limit, still unread (S04's whole line runs 401 characters, DL14-5; YouTube's 5,000 and TikTok's 2,200 and 4,000 hold it); the smallest sizes thumbnails and covers show at (DL14-9); any player widths you can read, since DL14-3's 844 px phone is the studio's estimate. F7's picks are ruled in DL14-12.
+Turn 2 (sign-off, 21:29 UTC):
+- **Editor** (`phase4_ch23_build.py`, your turn): A33 `linkedin`'s `source` reads EV14-3's line word for word. Every photo or page that prints a figure carries the record line, so a picture saved alone keeps where its figure comes from (DL13b-7's reason; this tightens DL14-6 and DL14-8): A40's photos 1, 3 and 4 ("Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025") and A43's pages 1, 3 and 4 ("Record: Census Bureau, American Community Survey, 2025"). A40's photo 2 names its measure in its kicker, since its values print without a unit (for example "Finding · Homeownership rate, percent"; the words are yours). A43's page 1 prints "Finding" twice (kicker and evidence line); one goes. The cues split S04's line inside the name "Source and Accuracy statements" and inside "from the constants the Bureau"; DL14-5 splits it only at its own commas and periods.
+- **Design director:** A40's photo 1 sets the grade line under the title; Rule 13.1 and S95's card set it beside the evidence word, above the title. A43's page 2 record line runs to y 1,122, 3 px above the band, with "2025" alone on its second line. EV14-2's layout.
+- **Engineer V:** after the editor's words, rebuild A33 and A38 to A43 (R-V5) and tell me, and I read SO-8 to SO-12 again; tighten DL14-10's phrase check to contiguous runs (EV14-3).
 - **Main session:** DR-351's two PNGs in `work/build/exports/phase-4/` sit outside the exports manifest on purpose; they are a proposal for board 2.
 
 ## Not fixed
@@ -130,6 +190,17 @@ Turn 1 (rulings, 20:11 UTC):
 
 ## Tested
 
+Turn 2 (21:24 to 21:29 UTC), no browser opened:
+- `parity38.mjs`, Node: A38's three S04 drawings against `K.draw` at 720, 408 and 286 px, equal with ids normalized; the source line's text against `s04.json` and DL14-4, equal. `parity40.mjs`: A40's S20 at 236 px and A43's S18 at 338 px against `K.draw`, equal in marks and words (A43's tag carries an `aria-label` for the kit's title and desc).
+- The builds' facts (`facts.json`) read for every word, box, size, part, zone, red and share in A38's nine views, A40's seven, A33's `linkedin` and A43's six pages; the words with digits scanned in A38's title, host and end frames, A39 and A41.
+- SHA-256 of A38's three S04 exports against the build's captures, equal; A40's five WebP files against their captures by PIL, equal pixel for pixel.
+- The caption files and the transcript searched by script for S04's whole line; the PDF read by `pdfinfo` and `pdftotext` (page 5 against `K.figure`'s S18 line, equal); its poppler renders compared with the captures by PIL.
+- Every short and record line tested by contiguous phrases against its chart's whole line.
+- Looked at, full size or in contact sheets: the three S04 exports, A40's five photos, A33's LinkedIn card and the PDF's six pages as rendered.
+- Figures read again from data: S04's rates, S20's ten values, S18's shares and margins, S76's $1,384,115,131.69, $2,271.2 million and 1,926 campaigns.
+
+Turn 1:
+
 - The chart kit's own drawings in Node, no browser (20:02 to 20:21 UTC; `s04.mjs`, `src.mjs`, `lines.mjs` in my scratch): S04 at 264 to 864 px (phone arrangement to 479 px, 273 tall; desk from 480, 201 tall; 0 faults at every width named in the rulings); S20 at 224 to 720 (0 faults from 236; at 224 the kit faults the slope); S18 at 224 to 720 (0 faults); S07 at 236 to 480 (0 faults, but its own note drops the state codes at every width to 390); S76 and S44 at 236 to 480; S95's card drawn without a crop (faults, as expected: it draws only at a crop). Every text size the drawings print. Source lines from `K.figure` for S04, S18 and S20, and every short line, record line and card line wrapped and measured with `K.wrap` and `K.measure`.
 - Every figure the rulings name, read again by script from its data file (DL14-10 and DL14-12 list them): S04, S20, S18, S76, S90 and S07's counts (17 all, 2 some, 32 none).
 - The kit's own `check` on both DR-351 copies (PASS, 0 faults), then its `build` with PNGs, one Chromium each after the gate's "OK to open one" (20:13:45 and 20:14:44 UTC), under the build lock: PASS, 0 faults, 0 warnings, each PNG at its crop's size.
@@ -139,6 +210,14 @@ Turn 1 (rulings, 20:11 UTC):
 - A script proved each spec copy equal to `s95.json` in every key but `card.crops` and `notes_internal`.
 
 ## Not tested
+
+Turn 2:
+- The editor's words: every A38 to A43 word but the charts' own is a stand-in, so SO-8 to SO-12 are read again when they land.
+- The plates as the page places them: no generator places A38 to A43 yet.
+- The PDF in LinkedIn's viewer, a screen reader on it, and veraPDF; the WebP photos in TikTok's app; S04's frames in any player.
+- A33's `linkedin-feed` frame: its facts report Newsprint 43.5 percent and two dark panels, a frame of LinkedIn's own page, which I did not judge.
+
+Turn 1:
 
 - Any new application's export: the renderers for YouTube, TikTok and LinkedIn and the new video frames do not exist yet, so every budget in DL14-3 to DL14-8 is the kit's drawing plus arithmetic with the kit's metrics; Chromium may set a source line a line longer, which DL14-3 and DL14-8 allow for and DL14-4's band form does not (4 px to spare in version B).
 - The S76 one-figure card and S20's photos as drawn: no renderer has drawn them.
