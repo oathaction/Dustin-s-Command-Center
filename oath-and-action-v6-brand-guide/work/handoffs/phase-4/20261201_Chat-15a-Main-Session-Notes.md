@@ -27,9 +27,14 @@ Chat 14's close logs these four as DR rows.
 - 15a-10 | The data visualization lead starts in wave 1 beside the research lead, the editor and the accessibility lead, ahead of the design director, in place of the plan's start beside the design director | V37's lesson: the data lead's rulings changed the specs before drawing; the design director reads them first
 - 15a-11 | The research lead's own new files carry the print and slide rows; the shared platform specifications file stays chat 14's to write, and chat 15 merges the rows | DR-352: new files alone; one writer per file
 
+- 15a-12 | Dustin's quality bar (20:39 UTC: "best in class and beautifully designed, like a product from a globally renowned branding and design firm") becomes the brief's section 7, eight craft standards a builder can follow: a template system with slots and fitted lengths, spreads with mirrored margins, saddle-stitched production, book-level typography on a baseline grid, pacing, integrated charts, art direction for placeholders, and no borrowed look | His words name the bar; the specs must show it in numbers
+- 15a-13 | The design director renders comps of six report templates, the evidence spread and the explainer in scratch from the specs, and the main session copies the PNGs to `work/handoffs/phase-4/chat-15a-comps/` | A design firm's bar is judged on pictures as well as tables; a comp finds a wrong spec before chat 15 builds it. Comps are proofs of the specs, never the guide (DR-352's "no build" holds)
+- 15a-14 | A creative director run (wave 3) reviews the specs and comps against section 7 and Master Brief section 6's six criteria, and the design director makes one fix pass from its list | V37's standing method (red team reviews and the creative director's scores) applied to the specs before chat 15 builds; one added run
+- 15a-15 | The research lead, the editor and the data lead get the bar by message at 20:40 UTC while running; the research lead adds saddle-stitch, imposition and paper-weight facts | Their outputs feed the design director's specs
+
 ## Done
 
-- The brief, 20:36 UTC.
+- The brief, 20:36 UTC; section 7 (the quality bar), item 5.5.7 (comps) and section 5.7 (the creative director) added at 20:40 UTC.
 
 ## Not tested
 
