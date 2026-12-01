@@ -175,10 +175,12 @@ async function app_a34() {
   const P1350 = png('1080x1350'), P1080 = png('1080x1080');
   if (!P1350 || !P1080) faults.push(`S95's card PNGs are not in ${dir}: run node work/build/chart-kit/oa-chart.mjs build s95 --grounds newsprint --no-sweep --out ${path.dirname(dir)} first (the run order, DL13b-5)`);
   const { ls, sw } = chip(1080);
-  const pv = { key: 'portrait', w: 1080, h: 1350, theme: 'light', html: `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, alt: W.alt, judge: false,
+  // DQ-3 and DQ-4 (chat 14): each crop is the chart kit's own card, read as its file (image), and the chapter places the two
+  // in one row, so a frame draws 122 px wide at a 360 px window (min_draw)
+  const pv = { key: 'portrait', w: 1080, h: 1350, theme: 'light', html: `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, alt: W.alt, judge: false, image: true, min_draw: 122,
     layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: pick(OV(g, 'A34', 'grid'), 'A34 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 1350 - 60 }],
     export: { name: 'Instagram-Post-Imprisonment-Rates-S95-1080x1350', platform: 'instagram.portrait', copy_from: P1350, alt_short: W.alt_short, note: 'the chart kit’s own PNG, copied byte for byte (DL13b-5)' } };
-  const sv = { key: 'square', w: 1080, h: 1080, theme: 'light', html: `<div class="so" style="width:1080px;height:1080px">${card.crops['1080x1080']}</div>`, alt: W.alt, judge: false,
+  const sv = { key: 'square', w: 1080, h: 1080, theme: 'light', html: `<div class="so" style="width:1080px;height:1080px">${card.crops['1080x1080']}</div>`, alt: W.alt, judge: false, image: true, min_draw: 122,
     layers: [{ kind: 'shade', x: 135, y: 0, w: 810, h: 1080, sw, ls, label: pick(OV(g, 'A34', 'cell'), 'A34 overlay', 'A 3:4 grid cell would keep this much'), lx: 149, ly: 1080 - 60 }],
     export: { name: 'Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080', platform: 'instagram.square', copy_from: P1080, note: 'the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)' } };
   const fv = { key: 'feed', w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
@@ -247,7 +249,8 @@ async function app_a35() {
     const words = n === 1 ? `${W.kicker[0]}${W.kicker[1]}. ${S.headline[0]} and ${S.headline[1]} ${S.never}` : n <= 5 ? `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what}` : `${s62.evidence_label} · ${s62.grade_line}. ${W.finding}`;
     const trk_words = n < 6 ? ' Under it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through as steps that never happened.' : '';
     const alt = pick(VA(W, `slide-${n}`), `A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}, beside the lockmark.`);
-    views.push({ key: `slide-${n}`, w: 1080, h: 1350, theme: 'light', html: slide(n, S, s62), alt, alt_words: true, floor_px: FLOOR, judge: true,
+    // DQ-4 (chat 14): the chapter places the slides two to a row, 122 px wide at a 360 px window
+    views.push({ key: `slide-${n}`, w: 1080, h: 1350, theme: 'light', html: slide(n, S, s62), alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: 122,
       live: [34, 0, 1012, 1350], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ kind: 'shade', x: 34, y: 0, w: 1012, h: 1350, sw, ls, label: pick(OV(W, 'A35', 'grid'), 'A35 overlay', 'Profile grid crop, 3:4, centered'), lx: 48, ly: 8 }, { x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(OV(W, 'A35', 'margin'), 'A35 overlay', 'Margin, 64 px'), lx: M, ly: 48 }],
       export: { name: `Carousel-Take-It-Down-Act-Slide-${n}-1080x1350`, platform: 'instagram.carousel', also: ['threads.carousel'], alt_short: (W.view_alts_short || {})[`slide-${n}`] } });

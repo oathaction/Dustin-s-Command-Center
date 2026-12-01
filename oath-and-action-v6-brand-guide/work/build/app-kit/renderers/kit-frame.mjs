@@ -176,10 +176,87 @@ export function uniq_ids(html, suffix) {
 // stage shows the frame (one frame a row), and a line at about 1 px
 export const chip = (w) => ({ ls: Math.max(13, Math.ceil(13 * w / Math.min(w, 720))), sw: Math.max(1, +(w / 720).toFixed(2)) });
 
+// ------------------------------------------------------------------------------------------------------------- chat 14
+const r2 = (x) => Math.round(x * 100) / 100;
+const NC = 'var(--oa-color-surface-newsprint)';
+// The narrowest a frame alone in its row draws: the guide's plate at a 360 px window (measured on the page, chat 14). A view
+// the chapter places two to a row says its own narrowest width (min_draw)
+export const ROW_MIN = 262;
+const meets = (a, b, pad = 2) => a[0] < b[0] + b[2] + pad && b[0] < a[0] + a[2] + pad && a[1] < b[1] + b[3] + pad && b[1] < a[1] + a[3] + pad;
+
+// DQ-4 (the design director's ruling, chat 14): each overlay layer keeps its line and takes a numeral in the label face on a
+// chip of the frame's ground, sized to read 13 px or more at the narrowest width the plate draws the frame, in the layer's
+// corner and never over a word or a small mark of the frame; the layer's words go to the legend the chapter prints under
+// the frame as live text. A box's line sits just outside the box it marks (CD12b-S2), held inside the drawing; a crop's
+// shade or hatch keeps its edge on the crop itself
+export function key_layers(layers, o) {
+  const ls = Math.max(13, Math.ceil(13.2 * o.W / o.min_draw));
+  const avoid = [...o.words.flatMap((x) => x.rects), ...o.marks.filter((m) => m.rect[2] * m.rect[3] < 0.25 * o.W * o.H && !/oac-svg/.test(m.cls)).map((m) => m.rect)];
+  const chips = [];
+  return layers.map((L0) => {
+    const L = { ...L0 };
+    const sw = L.sw || 2, hw = sw / 2;
+    if (!L.kind || L.kind === 'edge' || L.kind === 'solid') {
+      const x0 = Math.max(hw, L.x - hw), y0 = Math.max(hw, L.y - hw), x1 = Math.min(o.W - hw, L.x + L.w + hw), y1 = Math.min(o.H - hw, L.y + L.h + hw);
+      Object.assign(L, { x: r2(x0), y: r2(y0), w: r2(x1 - x0), h: r2(y1 - y0) });
+    }
+    if (L.kind === 'circle') L.r = r2(L.r + hw);
+    if (!L.label) return L;
+    const kw = String(L.label).replace(/\d[\d.,]*/g, '#');
+    if (!o.nums.has(kw)) o.nums.set(kw, o.nums.size + 1);
+    const n = o.nums.get(kw);
+    if (!o.legend.some((e) => e.n === n && e.words === L.label)) o.legend.push({ n, words: L.label });
+    const cw = Math.round(String(n).length * ls * 0.68 + ls * 0.8), ch = Math.round(ls * 1.6), m = Math.max(4, Math.round(ls / 4));
+    const b = L0.kind === 'circle' ? { x: L0.cx - L0.r, y: L0.cy - L0.r, w: 2 * L0.r, h: 2 * L0.r } : L0;
+    const cands = [];
+    if (L0.lx !== undefined || L0.ly !== undefined) cands.push([L0.lx ?? b.x + m, L0.ly ?? b.y + m]);
+    if (b.w > 0 && b.h > 0) cands.push([b.x + m, b.y + m], [b.x + b.w - cw - m, b.y + m], [b.x + m, b.y + b.h - ch - m], [b.x + b.w - cw - m, b.y + b.h - ch - m],
+      [b.x, b.y - ch - m], [b.x + b.w - cw, b.y - ch - m], [b.x, b.y + b.h + m], [b.x + b.w - cw, b.y + b.h + m],
+      [b.x - cw - m, b.y], [b.x + b.w + m, b.y], [b.x - cw - m, b.y + b.h - ch], [b.x + b.w + m, b.y + b.h - ch]);
+    const ok = ([x, y]) => x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r)) && !chips.some((c) => meets([x, y, cw, ch], c, m));
+    let at = cands.find(ok);
+    if (!at) {
+      // else the free place nearest the layer's corner, on a grid a quarter of the chip apart
+      const [ax, ay] = cands[0] || [b.x, b.y], st = m;
+      let best = null;
+      for (let y = 0; y + ch <= o.H; y += st) for (let x = 0; x + cw <= o.W; x += st) { if (!ok([x, y])) continue; const d = (x - ax) ** 2 + (y - ay) ** 2; if (!best || d < best[2]) best = [x, y, d]; }
+      if (best) at = [best[0], best[1]];
+    }
+    if (!at) { o.faults.push(`the overlay's key ${n} ("${String(L.label).slice(0, 40)}") finds no place clear of the frame's words`); at = cands[0] || [Math.max(0, b.x), Math.max(0, b.y)]; }
+    chips.push([at[0], at[1], cw, ch]);
+    return { ...L, label: String(n), ls, lx: r2(at[0]), ly: r2(at[1]) };
+  });
+}
+
+// AL-63 with DQ-4: a solid box's line and a circle take their Newsprint twin, as overlay_two_inks() gives an edge and a
+// hatched box theirs: the solid box's twin just outside it, the circle's in the gaps of its dashes
+export function twin_lines(svg) {
+  return svg
+    .replace(/(<rect class="hatch"[^>]*\/>)?<rect class="solid" x="([\d.-]+)" y="([\d.-]+)" width="([\d.-]+)" height="([\d.-]+)" stroke-width="([\d.]+)"\/>/g,
+      (m, hatch, x, y, w, h, sw) => (hatch ? m : m + `<rect x="${r2(+x - +sw)}" y="${r2(+y - +sw)}" width="${r2(+w + 2 * sw)}" height="${r2(+h + 2 * sw)}" style="fill:none;stroke:${NC};stroke-width:${sw}"/>`))
+    .replace(/<circle class="edge" cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)" stroke-width="([\d.]+)" stroke-dasharray="([\d.]+) ([\d.]+)"\/>/g,
+      (m, cx, cy, r, sw, on, off) => m + `<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:${NC};stroke-width:${sw};stroke-dasharray:${off} ${on};stroke-dashoffset:${off}"/>`);
+}
+
+// DQ-1 and DQ-3 (the design director's rulings, chat 14), in the guide's frame alone (an export never carries them): the
+// platform's own text, set in the platform's sizes, takes data-oa-type="platform" (Substack's column and welcome page); a
+// box that draws a file the kit exports and checks takes data-oa-image (a card in a feed, a grid's cells, the chart still in
+// Substack's column, the email's images; a view that is the chart kit's own card, v.image). The guide check reads a
+// platform's words against the floor and contrast only, and an image's words not at all, since the kit checks the file
+export function frame_marks(html, v = {}) {
+  let out = html.replace(/ class="(so-pic|so-cell|sb-img)"/g, ' class="$1" data-oa-image')
+    .replace(/ data-img="/g, ' data-oa-image data-img="')
+    .replace(/ class="(sb-col sb-body|sb-wl)"/g, ' class="$1" data-oa-type="platform"');
+  if (v.image) out = out.replace('<div class="so"', '<div class="so" data-oa-image');
+  return out;
+}
+
 // ------------------------------------------------------------------------------------------------------------- build
 export async function build_views({ r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens }) {
   const faults = [...(r.faults || [])];
   const views = [], frames = [], symbols = {};
+  // DQ-4 (chat 14): one numeral a layer's words across the application's views, so a row of views keys alike
+  const nums = new Map(), kf = [];
   facts.views = facts.views || [];
   facts.composed = COMPOSED.filter((c) => c.where.startsWith(spec.id));
   for (const v of r.views) {
@@ -298,12 +375,22 @@ ${r.css}</style>
     // page's own ids, so a plate that places two or three views of one application never repeats a pattern id; the fills
     // stay named inline (W12b-1), and a view placed alone still carries its own pattern
     const hsfx = `${spec.id.toLowerCase()}-${v.key}`;
-    const fr = overlay_two_inks(frame({ w: W, h: H_, html: sym.html, alt: v.alt, layers: v.layers || [], page: { id: spec.id, key: v.key, type: spec.type } })
-      .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '))
-      .replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${hsfx}$3`);
+    // DQ-4 (chat 14): each overlay label becomes a numeral keyed to a live legend the chapter prints under the frame
+    const legend = [];
+    const layers = key_layers(v.layers || [], { W, H: H_, words: f.words, marks: f.marks, min_draw: v.min_draw || Math.min(W, ROW_MIN), nums, legend, faults: kf });
+    faults.push(...kf.splice(0).map((x) => `${v.key}: ${x}`));
+    const feed = v.feed_w || (v.floor_px ? Math.round(13 * W / v.floor_px) : null);
+    const fr = twin_lines(overlay_two_inks(frame({ w: W, h: H_, html: frame_marks(sym.html, v), alt: v.alt, layers, page: { id: spec.id, key: v.key, type: spec.type } })
+      .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" ')))
+      .replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${hsfx}$3`)
+      // DQ-4: the overlay's numerals are keys to the chapter's legend; the guide check holds a keyed overlay to the floor
+      .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>')
+      // DQ-2 (chat 14): a card made for a phone's feed states the width the feed draws it at, so the guide check reads its
+      // words at that width against D2-254's phone floor as well as at the frame's own width
+      .replace(` data-w="${W}" data-h="${H_}"`, ` data-w="${W}" data-h="${H_}"${feed ? ` data-feed-w="${feed}"` : ''}`);
     frames.push(fr);
     const r5 = rec.rule_05_1 || {};
-    views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr,
+    views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr, ...(legend.length ? { legend } : {}),
       ...(rec.screens ? { screens: rec.screens.map(({ faults, ...x }) => x) } : rec.rule_05_1 ? { screens: [{ screen: r5.screen, newsprint: r5.newsprint, dark: r5.dark, red: r5.red, panels: r5.panels }] } : {}) });
     console.log(`  ${spec.id} ${v.key}: ${W} by ${H_} px${k !== 1 ? ` at ${+k.toFixed(4)} (${PW} by ${PH_})` : ''}; words ${rec.sizes.length ? `${rec.sizes[0]} to ${rec.sizes[rec.sizes.length - 1]} px` : 'none'}; `
       + `Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s)${r5.faults && r5.faults.length && !v.judge ? ' (not judged here)' : ''}`

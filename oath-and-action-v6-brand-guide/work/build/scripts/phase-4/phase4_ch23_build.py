@@ -877,7 +877,35 @@ def app(aid, views=None):
     return f'<div data-oa-app="{aid}"{v}></div>'
 
 
-ROWS_CSS = '.rw2+.rw2{margin-top:32px}'
+ROWS_CSS_0 = '.rw2+.rw2{margin-top:32px}'
+
+# DQ-4 (the design director's ruling, chat 14): the overlay's key for one row of views, from the kit's plate: live text in
+# the caption style under the frames, each numeral in the label style, shown and hidden with the plate's switch
+LG_CSS = (f'.lg{{display:none;margin:8px 0 0;padding:0;list-style:none;{ty("caption")};color:var(--oa-color-text-secondary)}}'
+          '.lg li{margin:4px 0 0}.rw2:has(input:checked) .lg{display:block}'
+          f'.lgn{{display:inline-block;min-width:1.5em;{ty("label")};color:var(--oa-color-text-primary)}}')
+
+
+def _esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def legend(aid, keys):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    if not f.exists():
+        return ''
+    by = {v['key']: v for v in json.loads(f.read_text()).get('views', [])}
+    seen = []
+    for k in keys:
+        for e in by.get(k, {}).get('legend', []):
+            if (e['n'], e['words']) not in seen:
+                seen.append((e['n'], e['words']))
+    if not seen:
+        return ''
+    return '<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0])) + '</ul>'
+
+
+ROWS_CSS = ROWS_CSS_0 + LG_CSS
 STAGE_1440 = 722
 
 
@@ -903,7 +931,7 @@ def scale_words(aid, keys):
 
 def rows(aid, layout):
     return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
-                   f'{app(aid, " ".join(r))}</div>' for r in layout)
+                   f'{app(aid, " ".join(r))}{legend(aid, r)}</div>' for r in layout)
 
 
 def kit_correct(sid, rid, parts, notes):
@@ -934,8 +962,10 @@ CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);
 def card_html(c, src=True, box=True, extra=''):
     a = PAGES['A33'][c]
     return (f'<div class="cd"><p class="k">{a["kicker"][0]}</p><p class="h">{a["headline"][0]}<br>and {a["headline"][1]}</p>'
-            f'<p class="f">{a["figure"]}</p><div class="bd"></div>'
-            + (f'<p class="src">{a["source"]}</p>' if src else '') + ('<div class="box"></div>' if box else '')
+            # DQ-5 (chat 14): the source line sits inside the band it is drawn on, so its ground is the band's Charcoal; the
+            # band spans the card's padding box at left, right and bottom, so the line's place and size do not move
+            f'<p class="f">{a["figure"]}</p><div class="bd">'
+            + (f'<p class="src">{a["source"]}</p>' if src else '') + '</div>' + ('<div class="box"></div>' if box else '')
             + extra + '</div>')
 
 

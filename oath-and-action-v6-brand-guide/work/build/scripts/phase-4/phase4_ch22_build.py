@@ -1038,7 +1038,35 @@ def app(aid, views=None, switch=None):
     return f'<div data-oa-app="{aid}"{v}{sw}></div>'
 
 
-ROWS_CSS = '.rw2+.rw2{margin-top:32px}'
+ROWS_CSS_0 = '.rw2+.rw2{margin-top:32px}'
+
+# DQ-4 (the design director's ruling, chat 14): the overlay's key for one row of views, from the kit's plate: live text in
+# the caption style under the frames, each numeral in the label style, shown and hidden with the plate's switch
+LG_CSS = (f'.lg{{display:none;margin:8px 0 0;padding:0;list-style:none;{ty("caption")};color:var(--oa-color-text-secondary)}}'
+          '.lg li{margin:4px 0 0}.rw2:has(input:checked) .lg{display:block}'
+          f'.lgn{{display:inline-block;min-width:1.5em;{ty("label")};color:var(--oa-color-text-primary)}}')
+
+
+def _esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def legend(aid, keys):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    if not f.exists():
+        return ''
+    by = {v['key']: v for v in json.loads(f.read_text()).get('views', [])}
+    seen = []
+    for k in keys:
+        for e in by.get(k, {}).get('legend', []):
+            if (e['n'], e['words']) not in seen:
+                seen.append((e['n'], e['words']))
+    if not seen:
+        return ''
+    return '<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0])) + '</ul>'
+
+
+ROWS_CSS = ROWS_CSS_0 + LG_CSS
 STAGE_1440 = 722     # the guide's flowing plate at a 1440 px window (chapter 20's CR-22 measure)
 
 
@@ -1067,7 +1095,7 @@ def rows(aid, layout, switch_on=()):
     (sizes, crops, phones, the email at 600 and 375 px) takes a row of its own or a row of views its own width, so the row's
     one scale (contract C4) leaves it at true size (DD-3). A row whose first view is in switch_on opens with its overlay on."""
     return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
-                   f'{app(aid, " ".join(r), "on" if r[0] in switch_on else None)}</div>' for r in layout)
+                   f'{app(aid, " ".join(r), "on" if r[0] in switch_on else None)}{legend(aid, r)}</div>' for r in layout)
 
 
 def kit_correct(sid, rid, parts, notes, switch_on=()):

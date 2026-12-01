@@ -244,6 +244,12 @@ function audit(page) {
     const pageArt = (el) => { const art = el.closest('.oa-app-art'); const f = art && art.closest('[data-oa-page-frame]');
       return f && art.hasAttribute('inert') && art.getAttribute('aria-hidden') === 'true' && !!art.closest('svg[role="img"]') && f.contains(art) ? art : null; };
     const inPageFrame = (el) => !!pageArt(el);
+    // chat 14 (DQ-3): inside a frame's page, a box marked data-oa-image draws a file the kit exports and checks at true size
+    // (a card in a feed, a grid's cells, a chart still), so its words are the file's, not the guide's; (DQ-1) words under
+    // data-oa-type="platform" are set in the platform's own sizes, read against the floor and contrast but not D2-254,
+    // except the kit's own labels there (data-kit-label), which are ours. Neither mark counts outside a well-formed page
+    const inImage = (el, art) => { const b = el.closest('[data-oa-image]'); return !!b && !!art && art.contains(b); };
+    const platformType = (el, art) => { const b = el.closest('[data-oa-type="platform"]'); return !!b && !!art && art.contains(b) && !el.closest('[data-kit-label]'); };
     const frameScale = new Map();
     const scaleOf = (art) => {
       if (!frameScale.has(art)) { const s = art.closest('svg'); const vb = s && s.viewBox && s.viewBox.baseVal; frameScale.set(art, vb && vb.width ? s.getBoundingClientRect().width / vb.width || 1 : 1); }
@@ -494,7 +500,12 @@ function audit(page) {
           const host = art.firstElementChild || art;
           const pr = document.createElement('span'); pr.textContent = 'x'; pr.style.position = 'absolute'; pr.style.visibility = 'hidden';
           (host.firstElementChild || host).append(pr);
-          frameSizes.set(art, TYPE_STYLES.map((st) => { pr.style.fontSize = `var(--oa-type-${st}-font-size)`; return parseFloat(getComputedStyle(pr).fontSize); })
+          // chat 14: a fluid token (one that follows the window, in vw) counts inside a page only where the page restates it in
+          // cqi (lib.fluid_cqi(), the web renderers); elsewhere it computes at the guide's window, not the frame's width
+          const rootTok = getComputedStyle(document.documentElement), prTok = getComputedStyle(pr);
+          frameSizes.set(art, TYPE_STYLES.map((st) => { const v = `--oa-type-${st}-font-size`;
+            if (/vw/.test(rootTok.getPropertyValue(v)) && !/cqi/.test(prTok.getPropertyValue(v))) return 0;
+            pr.style.fontSize = `var(${v})`; return parseFloat(getComputedStyle(pr).fontSize); })
             .concat(CHART_SIZES.map((v) => { pr.style.fontSize = `var(${v})`; return parseFloat(getComputedStyle(pr).fontSize); })).filter((x) => x > 0));
           pr.remove();
         }
@@ -502,10 +513,14 @@ function audit(page) {
       };
       // 22:07 call: a frame's words read at the frame's own width against D2-254 for that width (the phone floor up to
       // 600 px, the desktop ceiling from 1,200, either between), its tokens and the chart sizes as they compute inside it
+      // chat 14 (DQ-2): a card made for a phone's feed (data-feed-w) also passes where its word, drawn at the feed's width,
+      // is one of D2-254's phone floor sizes (36 px on a 1,080 px card is 13 px at a 390 px feed)
       const frameOk = (art, size) => {
-        const fw = parseFloat(art.closest('[data-oa-page-frame]').getAttribute('data-w')) || null;
+        const fr = art.closest('[data-oa-page-frame]');
+        const fw = parseFloat(fr.getAttribute('data-w')) || null, feed = parseFloat(fr.getAttribute('data-feed-w')) || null;
         const base = fw === null || (fw > 600 && fw < 1200) ? [...SCALE_FLOOR, ...SCALE_CEIL] : fw <= 600 ? SCALE_FLOOR : SCALE_CEIL;
-        return base.concat(chart, sizesIn(art)).some((a) => Math.abs(size - a) <= 0.3);
+        return base.concat(chart, sizesIn(art)).some((a) => Math.abs(size - a) <= 0.3)
+          || (!!feed && !!fw && SCALE_FLOOR.some((a) => Math.abs(size * feed / fw - a) <= 0.3));
       };
       const offHere = new Map();
       stage.querySelectorAll('*').forEach((el) => {
@@ -514,6 +529,7 @@ function audit(page) {
         if (!own || !visible(el)) return;
         const r = el.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) return;
         const fart = pageArt(el);
+        if (fart && (inImage(el, fart) || platformType(el, fart))) return;   // chat 14, DQ-1 and DQ-3
         const size = drawnSize(el, fart);
         if (fart ? !frameOk(fart, size) : !ok(size)) { const k = +size.toFixed(2); if (!offHere.has(k)) offHere.set(k, own.slice(0, 40)); }
       });
@@ -648,6 +664,7 @@ function audit(page) {
       if (!own || !visible(el) || (el.closest('[aria-hidden="true"]:not([data-oa-picture])') && !(el instanceof SVGElement))) continue;
       // 22:07 call: a word inside a frame's page is read at the frame's own width, as its page sets it
       const cs = getComputedStyle(el); const art = pageArt(el); const size = drawnSize(el, art);
+      if (art && inImage(el, art)) { tx.skipped++; continue; }   // chat 14 (DQ-3): an image's words are the file's
       const isSvg = el instanceof SVGElement;
       const fg = parse(isSvg ? cs.fill : cs.color); if (!fg) continue;
       tx.texts++; if (el.closest('[data-oa-picture]')) tx.inPictures++; if (art) tx.inFrames++;
@@ -659,6 +676,27 @@ function audit(page) {
     }
     tx.under13 = tx.under13.slice(0, 20); tx.lowContrast = tx.lowContrast.slice(0, 20);
     out.text = tx;
+
+    // ---------------- overlay keys with every switch on (chat 14, DQ-4)
+    // A plate's overlay shows only when a reader turns its switch on, so the text check above meets it only where the switch
+    // starts on. Here every switch is turned on, each overlay word is read where it is drawn, and the switches go back. A
+    // keyed overlay (data-oa-keyed: numerals on the drawing, the words in a live legend) must draw each numeral at 13 px or
+    // more; the words of an overlay drawn before the keys are listed, not failed (CL12b-1 stays open for chapter 16)
+    {
+      const ov = { switches: 0, labels: 0, under13: [], unkeyed: 0, unkeyedUnder13: 0 };
+      const sws = [...document.querySelectorAll('.oa-app-switch input[type="checkbox"]')];
+      const was = sws.map((i) => i.checked); sws.forEach((i) => { i.checked = true; }); ov.switches = sws.length;
+      for (const t of document.querySelectorAll('.oa-app-safe text')) {
+        if (!norm(t.textContent) || !visible(t) || exempt(t, 'size')) continue;
+        const sv = t.closest('svg'); const vb = sv && sv.viewBox && sv.viewBox.baseVal; if (!vb || !vb.width) continue;
+        const size = +(parseFloat(getComputedStyle(t).fontSize) * sv.getBoundingClientRect().width / vb.width).toFixed(2);
+        if (t.closest('[data-oa-keyed]')) { ov.labels++; if (size < 12.95) ov.under13.push({ text: norm(t.textContent).slice(0, 40), size, where: where(t) }); }
+        else { ov.unkeyed++; if (size < 12.95) ov.unkeyedUnder13++; }
+      }
+      sws.forEach((i, n) => { i.checked = was[n]; });
+      ov.count = ov.under13.length; ov.under13 = ov.under13.slice(0, 20);
+      out.overlayKeys = ov;
+    }
 
     // ---------------- overflow
     const vw = document.documentElement.clientWidth;
@@ -797,6 +835,7 @@ function failuresFrom(a, width) {
   if (a.illusTwice.length) add('illusOnce', `${a.illusTwice.length} plate(s) with the Illustrative label in both the piece and its caption: ${a.illusTwice.slice(0, 12).join(', ')}`);
   if (a.codes.count) add('codes', `${a.codes.count} decision code(s) or studio word(s) in reader text, in ${a.codes.where.slice(0, 25).join(', ')}${a.codes.where.length > 25 ? ' and more' : ''}; first: ${JSON.stringify(a.codes.hits[0])}`);
   if (a.text.under13.length) add('under13', `${a.text.under13.length} text item(s) under 13 px, first: ${JSON.stringify(a.text.under13[0])}`);
+  if (a.overlayKeys && a.overlayKeys.count) add('overlayKeys', `${a.overlayKeys.count} overlay key(s) drawn under 13 px with the plate's switch on (DQ-4), first: ${JSON.stringify(a.overlayKeys.under13[0])}`);
   if (a.text.lowContrast.length) add('contrast', `${a.text.lowContrast.length} text item(s) under contrast, first: ${JSON.stringify(a.text.lowContrast[0])}`);
   if (a.overflow.scrollWidth > a.overflow.clientWidth + 1) add('overflow', `sideways scroll (${a.overflow.scrollWidth} > ${a.overflow.clientWidth}), first: ${JSON.stringify(a.overflow.overflowing[0] || null)}`);
   const r = a.red;
@@ -2951,6 +2990,22 @@ const PLANTS = [
     verify: (r) => r.runs[0].stageB.stateStages >= 1 },
   { key: 'stateWords', expect: false, fault: 'a page frame whose page draws a three-step tracker with no state in words: the frame is a picture its alt describes (chat 14, QC13b-6; allowed: must not be flagged)', js: pageFramePlant('tracker') },
   { key: 'stateWords', fault: 'the same three-step tracker with no state in words, live in the stage beside a page frame (chat 14, QC13b-6)', js: pageFramePlant('trackerBeside') },
+  { key: 'typeScale', expect: false, fault: 'a page frame whose page sets the platform\'s own words at 18 px under data-oa-type="platform" (chat 14, DQ-1; allowed: must not be flagged)', js: pageFramePlant('platform') },
+  { key: 'typeScale', fault: 'our own 18 px label (data-kit-label) inside the platform\'s marked box in a page frame (chat 14, DQ-1)', js: pageFramePlant('platformOurs') },
+  { key: 'typeScale', fault: 'the platform mark on 18 px words live in the stage, outside any page frame (chat 14, DQ-1)', js: pageFramePlant('platformLive') },
+  { key: 'under13', expect: false, fault: 'a box marked data-oa-image in a page frame drawing a file at a quarter of its size, its words about 9 px (chat 14, DQ-3; allowed: must not be flagged)', js: pageFramePlant('image') },
+  { key: 'typeScale', expect: false, fault: 'the same marked image box: its 36 px words are the file\'s, not the page\'s (chat 14, DQ-3; allowed: must not be flagged)', js: pageFramePlant('image') },
+  { key: 'under13', fault: 'the same box drawing a file at a quarter, unmarked, in a page frame (chat 14, DQ-3)', js: pageFramePlant('imageUnmarked') },
+  { key: 'under13', fault: 'the image mark on a box live in the stage, outside any page frame (chat 14, DQ-3)', js: pageFramePlant('imageLive') },
+  { key: 'typeScale', expect: false, fault: 'a 1,080 px card frame with data-feed-w="390" and 36 px words, 13 px at the feed\'s width (chat 14, DQ-2; allowed: must not be flagged)', js: pageFramePlant('feed') },
+  { key: 'typeScale', fault: 'the same 1,080 px card frame with 36 px words and no feed width (chat 14, DQ-2)', js: pageFramePlant('feedNone') },
+  { key: 'typeScale', fault: 'a 390 px page frame whose word takes the title token as the guide\'s window computes it, 110 px at 1440, off the phone floor (chat 14)', js: tokenPlant('noCqi') },
+  { key: 'typeScale', expect: false, fault: 'the same word where the page restates the title token in cqi, 56 px at the frame\'s width (chat 14; allowed: must not be flagged)', js: tokenPlant('cqi') },
+  { key: 'overlayKeys', fault: 'a keyed overlay numeral at 13 px of a 1,080 px frame drawn at the column\'s width, about 8 px, its switch off at load (chat 14, DQ-4)', js: overlayPlant('keyed') },
+  { key: 'overlayKeys', expect: false, fault: 'the same small word in an overlay drawn before the keys: listed, not failed (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('unkeyed'),
+    verify: (r) => r.runs[0].overlayKeys && r.runs[0].overlayKeys.unkeyedUnder13 >= 1 },
+  { key: 'overlayKeys', expect: false, fault: 'a keyed numeral at 26 px of a 300 px frame drawn at the column\'s width, about 17 px (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('keyedBig'),
+    verify: (r) => r.runs[0].overlayKeys && r.runs[0].overlayKeys.labels >= 1 },
   { key: 'stateWords', fault: 'a picture of a tracker whose alt describes shapes only: listed for its owner, not failed (allowed: must not be flagged)', expect: false, js: () => {
     const st = document.querySelector('.plate--correct [data-specimen][role="img"]'); st.setAttribute('aria-label', 'A bill at true size, on a line of three steps: a filled circle, a heavy ring and a fine ring.');
     st.insertAdjacentHTML('beforeend', '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>'); },
@@ -3208,7 +3263,7 @@ function pageFramePlant(variant) {
   // 22:07 call: 'small' sets 12 px words in a 300 px frame drawn at the column's width, so the frame's scale draws them
   // larger than 13 px on screen and only a reading at the frame's own width catches them; 'smallOutside' sets the same
   // words in the stage beside a 1,024 px frame; 'notInert' keeps the page hidden but not inert; 'noAlt' empties the alt
-  const W = variant === 'small' ? 300 : 1024;
+  const W = variant === 'small' ? 300 : /^feed/.test(variant) ? 1080 : 1024;
   const hidden = variant === 'open' ? '' : variant === 'notInert' ? ' aria-hidden="true" data-oa-picture' : ' inert aria-hidden="true" data-oa-picture';
   const role = variant === 'imageStage' ? 'role="img" aria-label="A web page fixture at 1,024 px, a picture."' : 'role="group" aria-label="A web page fixture, specimen"';
   const alt = variant === 'noAlt' ? '' : 'A fixture web page at 1,024 px, on Newsprint.';
@@ -3217,15 +3272,26 @@ function pageFramePlant(variant) {
   const glyph = '<button type="button" aria-label="Settings" style="min-width:44px;min-height:44px"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg></button>';
   // chat 14 (QC13b-6): 'tracker' a three-step tracker with no state in words in the page, 'trackerBeside' the same in the stage
   const tracker = '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>';
+  // chat 14: 'platform' 18 px words under data-oa-type="platform" in the page, 'platformOurs' the kit's own label there,
+  // 'platformLive' the platform's words in the stage; 'image' a box marked data-oa-image that draws a file at a quarter of
+  // its size (36 px words, HTML and SVG), 'imageUnmarked' the same box unmarked, 'imageLive' the marked box in the stage;
+  // 'feed' a 1,080 px card's 36 px words with data-feed-w="390", 'feedNone' the same with no feed width
+  const plat = '<div data-oa-type="platform"><p style="font-size:18px;margin:0">The platform sets these words at 18 px.</p></div>';
+  const platOurs = '<div data-oa-type="platform"><p data-kit-label="estimate" style="font-size:18px;margin:0">Our own label at 18 px.</p></div>';
+  const img = (mark) => `<div${mark ? ' data-oa-image' : ''} style="width:270px;height:40px;overflow:hidden"><div style="width:1080px;transform:scale(.25);transform-origin:0 0">`
+    + '<p style="font-size:36px;margin:0;line-height:1">A file drawn at a quarter.</p><svg viewBox="0 0 1080 60" width="1080" height="60" style="display:block"><text x="0" y="40" style="font-size:36px;fill:currentColor">The file\'s chart label</text></svg></div></div>';
   const off = variant === 'offScale' ? '<p style="font-size:21.3px;margin:0">A line at a size no token takes.</p>'
+    : variant === 'platform' ? plat : variant === 'platformOurs' ? platOurs
+    : variant === 'image' ? img(true) : variant === 'imageUnmarked' ? img(false)
+    : /^feed/.test(variant) ? '<p style="font-size:36px;margin:0">A card\'s words at 36 px.</p>'
     : variant === 'small' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>'
     : variant === 'lowContrast' ? '<p style="font-size:17px;margin:0;color:#C9C6BF">Faint words of the page.</p>'
     : variant === 'glyphInside' ? glyph : variant === 'tracker' ? tracker : '';
-  const beside = variant === 'smallOutside' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>' : variant === 'glyphBeside' ? glyph : variant === 'trackerBeside' ? tracker : '';
+  const beside = variant === 'smallOutside' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>' : variant === 'glyphBeside' ? glyph : variant === 'trackerBeside' ? tracker : variant === 'platformLive' ? plat : variant === 'imageLive' ? img(true) : '';
   const second = variant === 'twoArts' ? `<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" aria-hidden="true" hidden style="width:${W}px;height:600px"><p style="font-size:17px;margin:0">A second page.</p></div>` : '';
   const type = variant === 'atlas' ? 'atlas-page' : 'web-page';
   const html = `<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-app" ${role}>`
-    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="${W === 1024 ? 'flex:1024 1 0;max-width:1024px' : 'max-width:none'}" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="${type}" data-w="${W}" data-h="600">`
+    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="${W === 1024 ? 'flex:1024 1 0;max-width:1024px' : 'max-width:none'}" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="${type}" data-w="${W}" data-h="600"${variant === 'feed' ? ' data-feed-w="390"' : ''}>`
     + `<svg class="oa-app-scale" viewBox="0 0 ${W} 600" role="img" aria-label="${alt}" style="display:block;width:100%;height:auto">`
     + `<foreignObject x="0" y="0" width="${W}" height="600"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"${hidden} style="width:${W}px;height:600px">`
     + '<div class="wa" style="container:wa/inline-size;--oa-type-title-font-size:clamp(3.5rem, 2.2464rem + 5.1429cqi, 6.875rem);background:var(--oa-color-surface);color:var(--oa-color-text-primary)">'
@@ -3241,6 +3307,34 @@ function pageFramePlant(variant) {
 // board 3, reply 8 (A3): chapter 14's "Choose a chart" as the heading plate at the end of the first chapter's head, with
 // its h3 label over h4 question lines, and a group head h3 in a group block before the first rule. 'skip' sets an h5 for
 // the first question line; 'looseGroupHead' puts the group head h3 in a rule's text, outside any group block.
+// chat 14: a 390 px page frame whose one word takes the title token; 'noCqi' leaves the token as the guide's window computes
+// it (110 px at 1440, off the phone floor), 'cqi' restates it in cqi as the web renderers do (56 px at the frame's width)
+function tokenPlant(variant) {
+  const restate = variant === 'cqi' ? '--oa-type-title-font-size:clamp(3.5rem, 2.2464rem + 5.1429cqi, 6.875rem);' : '';
+  const html = '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-tok" role="group" aria-label="A page frame fixture, specimen">'
+    + '<div class="oa-app-row" data-oa-app="A91"><div class="oa-app-frame" style="flex:390 1 0;max-width:390px" data-oa-page-frame="A91 390-light" data-oa-app-type="social" data-w="390" data-h="200">'
+    + '<svg class="oa-app-scale" viewBox="0 0 390 200" role="img" aria-label="A fixture page at 390 px with one title." style="display:block;width:100%;height:auto">'
+    + '<foreignObject x="0" y="0" width="390" height="200"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:390px;height:200px">'
+    + `<div class="so" style="container:so/inline-size;${restate}background:var(--oa-color-surface);color:var(--oa-color-text-primary)"><p style="font-size:var(--oa-type-title-font-size);line-height:1;margin:0">Title</p><p style="font-size:17px;margin:0">Words.</p></div>`
+    + '</div></foreignObject></svg></div></div></div>';
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
+// chat 14 (DQ-4): a plate whose switch starts off, over a 1,080 px frame drawn at the column's width with one overlay word at
+// 13 px of 1,080 (about 8 px on screen); 'keyed' marks the overlay as keyed, 'unkeyed' leaves it as overlays were drawn
+// before the keys, 'keyedBig' sets the keyed numeral at 26 px of 1,080 inside a 300 px frame (about 17 px on screen)
+function overlayPlant(variant) {
+  const W = variant === 'keyedBig' ? 300 : 1080, ls = variant === 'keyedBig' ? 26 : 13;
+  const keyed = variant === 'unkeyed' ? '' : ' data-oa-keyed';
+  const html = '<style>.oa-app-safe{display:none}.oa-app-plate:has(.oa-app-switch input:checked) .oa-app-safe{display:inline}</style>'
+    + '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-ov" role="group" aria-label="A plate with an overlay, a fixture, specimen">'
+    + '<div class="oa-app-plate" data-oa-app-switch="A92"><label class="oa-app-switch"><input type="checkbox" name="s-demo-ov-safe">Show the safe areas</label>'
+    + `<div class="oa-app-row" data-oa-app="A92"><div class="oa-app-frame" style="max-width:none" data-oa-page-frame="A92 ${W}-light" data-oa-app-type="social" data-w="${W}" data-h="300">`
+    + `<svg class="oa-app-scale" viewBox="0 0 ${W} 300" role="img" aria-label="A fixture card with an overlay key." style="display:block;width:100%;height:auto">`
+    + `<foreignObject x="0" y="0" width="${W}" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:${W}px;height:300px"><div style="background:var(--oa-color-surface);height:300px"></div></div></foreignObject>`
+    + `<g class="oa-app-safe" aria-hidden="true"><g class="oa-surface-newsprint" data-oa-theme="light"${keyed}><rect class="chip" x="16" y="16" width="${Math.round(ls * 1.48)}" height="${Math.round(ls * 1.6)}"/><text x="${16 + ls * 0.4}" y="${16 + ls * 1.12}" font-size="${ls}">1</text></g></g>`
+    + '</svg></div></div></div></div>';
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
 function headingPlant(variant) {
   const q = variant === 'skip' ? 'h5' : 'h4';
   const plate = '<figure class="plate plate--extra" id="fig-s-14-selection-guide"><div class="plate-head"><h3 class="plate-label"><span class="plate-label-t">Choose a chart</span></h3></div>'
