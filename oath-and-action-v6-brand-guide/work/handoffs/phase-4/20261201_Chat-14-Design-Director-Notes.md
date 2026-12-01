@@ -4,7 +4,7 @@ Design director (oa-design-director), chat 14, December 1, 2026, started 20:03 U
 
 ## Where I am
 
-20:04 UTC. Reading. Engineer Q's "Diagnosis", the research lead's "Facts", the accessibility lead's and the data lead's "Rulings" are not yet written.
+20:20 UTC. Rulings for Engineer Q done (DQ-1 to DQ-6, QC13b-4, QC13b-5, which drawings stay live). Read the research lead's F1 to F7, the accessibility lead's AL-53 to AL-71 and the data lead's DL14-1 to DL14-11 (20:13 to 20:17 UTC). Writing DD-4a, the video frames, next.
 
 ## Routine calls
 
@@ -28,9 +28,15 @@ Rulings for Engineer Q: done, 20:20 UTC.
 
 ## Words for
 
+**From the rulings for Engineer Q (20:20 UTC), for the editor:**
+- `phase4_ch23_build.py`, `PAGES['A35']['view_alts']` for `slide-1` to `slide-5`, and `alt` and `alt_short` where they name the tracker: each step's state in chapter 11's words, "steps 1, 4, 5 and 6 done; steps 2 and 3 never happened", never "struck through" (DQ-6).
+- Both generators, `FRAME['overlay']`: the legend's words, one entry a layer, each with its figure and its basis, since the drawing now carries only a numeral (DQ-4). Engineer Q's step 2 names the keys it reads.
+
 ## Done
 
 ## Requests
+
+- **Main session, for the clerk at the close:** the register's QC13b-5 row reads "overlay words run into the tagline"; the cause is the missing space between the tagline's two line spans (Engineer Q's diagnosis), so its "What is wrong" and "Suggested fix" cells should say so when the row is closed.
 
 ## Not fixed
 
