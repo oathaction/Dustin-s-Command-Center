@@ -1,0 +1,10 @@
+{
+ "id": "A41",
+ "export_date": "20261201",
+ "type": "social",
+ "guide": true,
+ "words_generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4d (ready December 1, 2026, 20:30 UTC); AL-66; P4-1",
+ "plate_head": "LinkedIn: the company page's cover, 1512 by 256 px, and the founder's profile cover, 1584 by 396 px, with both pages",
+ "plate_line": "Drawn by the application kit at build. LinkedIn's own parts are labeled boxes; the company page's places were measured December 1, 2026, and the personal profile's are our estimate."
+}

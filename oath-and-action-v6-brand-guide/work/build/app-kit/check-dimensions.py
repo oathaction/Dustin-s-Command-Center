@@ -34,7 +34,8 @@ Checks, per file:
   PDF     (chat 14) a row in px (linkedin.document): every page the row's size at 96 px to the inch (0.75 pt a px), one
           page size; with "tagged" in the entry, AL-67's points pypdf can read: /MarkInfo /Marked true, a structure tree
           with a Figure that carries /Alt, /Lang en, /Title equal to the entry's "title", /DisplayDocTitle true, no
-          encryption, the entry's page count, and each of the entry's "words" found in the text in order
+          encryption, the entry's page count, and each of the entry's "words" found in the text in order, in any case and
+          with any apostrophe (a label's capitals are a style, and their apostrophe extracts as U+02BC)
   STILL   (chat 14) an entry marked "still" is a frame of a video: its size is checked against the video's row, and the
           row's formats (mp4, mov) name the video file, not the still; a "max" row whose aspect names two shapes
           ("16:9 or 9:16", linkedin.video) takes either orientation
@@ -323,10 +324,11 @@ def check_pdf_px(path, row, ent):
         if ent.get("title") and title != ent["title"]:
             faults.append(f"/Title is {title!r}, not the entry's {ent['title']!r}")
         if ent.get("words"):
-            text = " ".join(" ".join((pg.extract_text() or "").split()) for pg in rd.pages)
+            fold = lambda x: re.sub(r"[\u2018\u2019\u02bc']", "'", " ".join(str(x).split()).lower())
+            text = fold(" ".join((pg.extract_text() or "") for pg in rd.pages))
             at, miss = 0, []
             for w in ent["words"]:
-                j = text.find(w, at)
+                j = text.find(fold(w), at)
                 if j < 0:
                     miss.append(w)
                 else:

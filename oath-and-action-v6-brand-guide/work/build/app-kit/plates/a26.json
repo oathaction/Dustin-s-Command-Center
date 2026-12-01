@@ -3,7 +3,7 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-01T20:47:13.791Z",
+ "written": "2026-12-01T21:18:07.884Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -149,7 +149,7 @@
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/substack.mjs": "c5c35666dd4c3e5a1157771c394d4fa4a71dbc896d6071f82334d2eafb710943",
-  "work/build/app-kit/renderers/video-frame.mjs": "256a867e8cadd92dd90c55043a060f08edd54f2739375289110cfa643bf66b6f",
+  "work/build/app-kit/renderers/video-frame.mjs": "f7f3804d4190426251dbbbe074493f81891679ae0654cdd48136d1b5daf8cb6d",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a26-substack-post.json": "44bf36e1d1a77975a546e25492c8c0acfdb17b4b54239fedf71198f4a539d84b",

@@ -19,7 +19,8 @@ import { ROOT, esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
 import { render as post_render } from './social-post.mjs';
 import { render as share_render } from './share-image.mjs';
 import { keyline } from './hinge-keyline.mjs';
-import { GEN23, KF_CSS, OV, TG, VA, build_views, chart_card, chip, composed, est_tag, page_words, part_box, pick } from './kit-frame.mjs';
+import { GEN23, KF_CSS, OV, TG, VA, build_views, chart_card, chart_still, chip, composed, est_tag, page_words, part_box, pick } from './kit-frame.mjs';
+import { VIDEO_CSS } from './video-frame.mjs';
 
 export const type = 'social';
 const GEN20 = 'work/build/scripts/phase-4/phase4_ch20_build.py';
@@ -32,17 +33,18 @@ const M = 64, SIGN = 96, FLOOR = 36;
 function ruled(where, gen, draft, form) { if (gen === draft) { composed(where, form); return form; } return gen; }
 
 // ------------------------------------------------------------------------------------------------------------- parts
-function sign_off(x, y, ground = 'charcoal') {
+// chat 14 (Engineer V): the sign-off, the hinge headline's B and the kicker are exported for A43's pages (document.mjs)
+export function sign_off(x, y, ground = 'charcoal') {
   return mark(LOCK48, { cls: `so-sign${ground === 'newsprint' ? ' so-sign--np' : ''}`, width: SIGN, height: SIGN, red: 'signature', attrs: `data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges" style="position:absolute;left:${x}px;top:${y}px"` });
 }
 // a hinge headline's B in the view's one working red with DR-330's keyline (the card is Newsprint)
-function hinge_b(size, id) {
+export function hinge_b(size, id) {
   const cap = 0.7275 * size, bw = r2(93.29 * cap / 100), bh = r2(102.69 * cap / 100);
   return keyline(mark(AMP, { cls: 'so-b', width: bw, height: bh, label: 'and', red: 'working', attrs: `data-red-job="the one point the headline names" style="vertical-align:${r2(-1.08 * size / 110)}px"` }), id)
     .replace(' data-oa-master=', ' data-oa-master-keyline=');
 }
 const hinge = (lines, size, id) => `<p class="so-hl" style="font-size:${size}px"><span class="ln">${esc(lines[0])}</span><span class="ln">${hinge_b(size, id)}&nbsp;${esc(lines[1]).replace(/ /g, '&nbsp;')}</span></p>`;
-const kicker = (k) => `<p class="so-k">${esc(k[0])}<span class="s">${esc(k[1])}</span></p>`;
+export const kicker = (k) => `<p class="so-k">${esc(k[0])}<span class="s">${esc(k[1])}</span></p>`;
 // the avatar: B on the Charcoal tile, cut to a circle, at px (DD-1 section 0; DD-2 section 9)
 function avatar(px) {
   const bh = r2(0.58 * px), bw = r2(93.29 * bh / 102.69);
@@ -109,7 +111,12 @@ function css() {
 .so-a33 .sp-what,.so-a33 .sp-ctx{text-wrap:balance}
 .so-row{display:flex;align-items:center;gap:12px}
 .so-col{display:grid;gap:4px}
-`;
+.so-av--sq{border-radius:0}
+.so-logo{display:block;line-height:0;padding:4px;background:var(--oa-color-surface-white);box-shadow:0 1px 3px rgb(0 0 0 / 0.25)}
+.so-lab{${type_css('label')};color:var(--oa-color-text-primary-on-newsprint)}
+.so-phc{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;box-sizing:border-box;padding:16px;border:1px solid var(--oa-color-border-strong-on-white);border-radius:50%;background:var(--oa-color-surface-white);font-family:var(--oa-type-body-font-family);font-size:13px;line-height:1.3;text-align:center;color:var(--oa-color-text-primary-on-white)}
+.so-phc .b{font-weight:700}
+` + VIDEO_CSS;
 }
 
 // ------------------------------------------------------------------------------------------------------------- the cards
@@ -162,7 +169,10 @@ function app_a33() {
       html: feed(F, P, which, c.html.replace(new RegExp(`a33-${which}-b`, 'g'), `a33-${which}-feed-b`), 1080, 1350, c.post, which === 'x' ? 40 : 36),
       alt: pick(VA(page_words(GEN23).A33, `${which}-feed`), `A33 ${which}-feed alt`, `${c.alt} Shown in ${which === 'x' ? 'X’s' : 'Threads’'} feed at a 390 px phone width, under the post’s words, with the platform’s own parts as labeled boxes.`) });
   }
-  return { views, words_records: [{ generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
+  // chat 14 (DD-4d, DL14-7): S76's card on LinkedIn, and the card in LinkedIn's feed at 552 and 390 px
+  const li = a33_linkedin();
+  views.push(...li.views);
+  return { views, faults: li.faults, words_records: [{ generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
 }
 
 // A34: S95's card, the kit's drawing placed (frames) and its PNGs copied byte for byte (exports)
@@ -415,11 +425,12 @@ function app_a37() {
       + est_tag(pick(TG(W, key), `A37 ${key}`, plat === 'x' ? `The card cut to 2:1 at X’s column, 506 px: ${F.estimate}` : `The card whole at 537.5 px, the landscape width ${F.measured}; that Threads draws a link card so: ${F.estimate}`), { ground: 'white' })
       + part_box(F[`${plat}_buttons`], { ground: 'white', style: `width:${cw}px;height:36px` }) + `</div></div>`,
     alt: pick(VA(W, key), `A37 ${key} alt`, `A post linking to the chart page on business applications, as ${plat === 'x' ? 'X’s large card draws it, cut to 2:1' : 'Threads draws its link preview, whole'}: the post’s words, then the page’s share image (“${kick.join(' · ')}”, “${head.join(' ')}”), the address labeled Illustrative and the platform’s buttons as a labeled box.`) });
-  return { views: [view('x-card', 'x', 506, true, 40), view('threads-card', 'threads', 537.5, false, 36)],
+  // chat 14 (DD-4d): the same card as LinkedIn draws a link preview, whole at 1.91:1
+  return { views: [view('x-card', 'x', 506, true, 40), view('threads-card', 'threads', 537.5, false, 36), a37_linkedin(c.html, kick, head, W)],
     words_records: [{ generator: GEN23, id: 'A37' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }] };
 }
 
-const APPS = { a30: app_a30, a31: app_a31, a32: app_a32, a33: app_a33, a34: app_a34, a35: app_a35, a36: app_a36, a37: app_a37 };
+const APPS = { a30: app_a30, a31: app_a31, a32: app_a32, a33: app_a33, a34: app_a34, a35: app_a35, a36: app_a36, a37: app_a37, a39: app_a39, a40: app_a40, a41: app_a41 };
 
 export async function render(spec) {
   const f = APPS[spec.id.toLowerCase()];
@@ -431,4 +442,368 @@ export async function render(spec) {
   return { id: spec.id, type, css: css() + post_css + share_css, kit_css: out.kit_css || '', views: out.views, faults: out.faults || [],
     words_records: out.words_records, words_from: GEN23, switch_words: spec.switch_words || 'Show the safe areas', plate: { head: spec.plate_head, line: spec.plate_line } };
 }
-export async function build(args) { return build_views(args); }
+// two runs of words whose boxes meet, which no other check reads (a part that overflows its budget onto the next)
+export function word_overlaps(rec, tol = 1) {
+  const ws = (rec.words || []).filter((w) => !w.label), out = [];
+  for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++) {
+    for (const a of ws[i].rects) for (const b of ws[j].rects) {
+      // each box trimmed to its line's core, 18 percent off its top and foot, since a font's box runs past a tight line height
+      const ta = a[3] * 0.18, tb = b[3] * 0.18;
+      if (a[0] < b[0] + b[2] - tol && b[0] < a[0] + a[2] - tol && a[1] + ta < b[1] + b[3] - tb - tol && b[1] + tb < a[1] + a[3] - ta - tol) { out.push(`"${ws[i].text.slice(0, 30)}" meets "${ws[j].text.slice(0, 30)}"`); break; }
+    }
+  }
+  return [...new Set(out)];
+}
+export async function build(args) {
+  const out = await build_views(args);
+  const { r, spec, o, manifest, facts } = args;
+  // chat 14: the new applications' exports and cards, whose words sit in fixed budgets
+  if (['A39', 'A40', 'A41'].includes(spec.id) || spec.id === 'A33') for (const rec of facts.views || []) {
+    if (!rec.png || (spec.id === 'A33' && rec.key !== 'linkedin')) continue;
+    out.faults.push(...word_overlaps(rec).map((x) => `${rec.key}: ${x}`));
+  }
+  for (const v of r.views) {
+    if (!v.export || !o.export) continue;
+    const ents = manifest.files.filter((e) => e.spec === spec.id && e.view === v.key);
+    for (const e of ents) if (v.export.carried_by) e.carried_by = v.export.carried_by;
+    if (v.export.date && ents.length && !ents[0].file.startsWith(v.export.date + '_')) {
+      const was = ents[0].file, now = was.replace(/^\d{8}_/, `${v.export.date}_`);
+      fs.renameSync(path.join(o.exports, was), path.join(o.exports, now));
+      for (const e of ents) e.file = now;
+      const rec = (facts.views || []).find((x) => x.key === v.key);
+      if (rec) rec.png = now;
+    }
+    if (v.export.webp && ents.length) {
+      const png = path.join(o.exports, ents[0].file), webp = png.replace(/\.png$/, '.webp');
+      const cv = spawnSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").save(sys.argv[2], "WEBP", lossless=True, quality=100, method=6)', png, webp], { encoding: 'utf8' });
+      if (cv.status !== 0) { out.faults.push(`${v.key}: the WebP did not write: ${(cv.stderr || '').trim().slice(0, 200)}`); continue; }
+      fs.unlinkSync(png);
+      for (const e of ents) { e.file = path.basename(webp); e.format = 'webp'; e.bytes = fs.statSync(webp).size; }
+      const rec = (facts.views || []).find((x) => x.key === v.key);
+      if (rec) rec.png = path.basename(webp);
+    }
+  }
+  return out;
+}
+
+// ============================================================================================================= chat 14
+// DD-4b to DD-4d (the design director, chat 14, December 1, 2026; AL-54, AL-64 to AL-71; DL14-6, DL14-7, DL14-9; DQ-1 to
+// DQ-4), Engineer V: YouTube (A39), TikTok (A40), LinkedIn's two pages (A41), S76's card on LinkedIn (A33 `linkedin`,
+// `linkedin-feed`) and S24's link card as LinkedIn draws it (A37 `linkedin-card`). The words are phase4_ch23_build.py's
+// (PAGES['A39'] and on) once the editor writes them; until then each prints a stand-in from DD-4's drafts, listed.
+// Every channel header takes one form (DD-4d): the tagline alone, right-aligned in two lines broken after "answers", in the
+// section style's face, over a Charcoal foot strip that carries nothing, under the platform's avatar or logo.
+const PW23 = (id) => page_words(GEN23)[id] || {};
+// the chart kit's drawing drawn at a size on the page: its root's width and height replaced, its viewBox kept
+export const sized = (svg, w, h) => svg.replace(/<svg\b[^>]*>/, (t) => t.replace(/\s(width|height)="[\d.]+"/g, '').replace('<svg', `<svg width="${w}" height="${h}"`));
+const TAG2 = (g) => (Array.isArray(g.tagline) ? g.tagline : ['A country that answers', 'to its people.']);
+const QUESTION = () => PW23('A38').question || composed('A39 the video’s question (A38’s key)', 'Which age groups reported voting in 2024?');
+const PLAT = (F, key, fallback) => (F[key] != null ? F[key] : composed(`FRAME['${key}']`, fallback));
+function channel_header(w, h, tag, size, right, strip, center = null) {
+  const top = r2((center != null ? center : strip[0] / 2) - 1.03 * size);
+  return `<div class="so" style="width:${w}px;height:${h}px"><p class="so-hl" style="position:absolute;right:${r2(w - right)}px;top:${top}px;text-align:right;${type_css('section', { size: `${size}px`, lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${esc(tag[0])}</span> <span class="ln">${esc(tag[1])}</span></p>`
+    + `<div class="so-band" style="top:${strip[0]}px;height:${strip[1]}px"></div></div>`;
+}
+// a picture of one of our files inside a platform's page (DQ-3: kit-frame marks .so-pic data-oa-image)
+const pic = (html, fw, fh, w, { top = 0, left = 0, h = null, radius = 0, outline = true } = {}) => {
+  const k = w / fw, hh = h != null ? h : r2(fh * k);
+  return `<div class="so-pic" style="width:${w}px;height:${hh}px${radius ? `;border-radius:${radius}px` : ''}${outline ? ';outline:1px solid var(--oa-color-border-hairline-on-white)' : ''}"><div style="left:${r2(left * k)}px;top:${r2(top * k)}px;width:${fw}px;height:${fh}px;transform:scale(${r2(k * 100000) / 100000})">${html}</div></div>`;
+};
+// a platform's own typed words, at sizes we estimate where none is measured (DQ-1: marked as the platform's)
+const typed = (t, size, lh, { cls = '', style = '' } = {}) => `<p class="so-ui${cls ? ' ' + cls : ''}" data-oa-type="platform" style="font-size:${size}px;line-height:${lh}px${style ? ';' + style : ''}">${t}</p>`;
+// a still's words: the question laid out in the section style, balanced
+const q_html = (q, { left, width, bottom, size }) => `<p class="so-q" style="position:absolute;left:${left}px;bottom:${bottom}px;width:${width}px;${type_css('section', { size: `${size}px`, lh: '1.03' })};text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)">${esc(q)}</p>`;
+
+// ------------------------------------------------------------------------------------------------------------- A39
+function a39_parts() {
+  const g = PW23('A30'), F = g.frame, P = g.profile, W = PW23('A39');
+  const tag = TAG2(g), q = QUESTION();
+  const banner = channel_header(2560, 1440, tag, 131.3, 2028, [870, 56], 720);
+  // DD-4b lays each out on a page half the file's size, exported at device scale 2; here at the file's pixels with every size
+  // doubled, the same pixels, so the words, the boxes and Rule 05.1's measure share one scale
+  const thumb = `<div class="so" style="width:3840px;height:2160px">${q_html(q, { left: 192, width: 3456, bottom: 2 * (1080 - 776), size: 433.2 })}<div class="so-band" style="top:1728px;height:432px"></div></div>`;
+  const shorts = `<div class="so" style="width:2160px;height:3840px">${q_html(q, { left: 128, width: 1904, bottom: 2 * (1920 - 1316), size: 243.6 })}<div class="so-band" style="top:2760px;height:1080px"></div></div>`;
+  return { g, F, P, W, tag, q, banner, thumb, shorts };
+}
+function app_a39() {
+  const { F, P, W, tag, q, banner, thumb, shorts } = a39_parts();
+  const est = F.estimate;
+  const mea = W.measured || composed('A39 measured', 'measured December 1, 2026');
+  const L = (W.legend || {});
+  const lg = (k, d) => pick(L[k], `A39 legend.${k}`, d);
+  const views = [];
+  const c25 = chip(2560);
+  views.push({ key: 'banner', w: 2560, h: 1440, theme: 'light', html: banner, floor_px: 85.3, live: [508, 514, 1544, 412], judge: false, min_draw: 320,
+    alt: pick(VA(W, 'banner'), 'A39 banner alt', `YouTube’s channel banner, 2,560 by 1,440 px, on Newsprint: the tagline “${tag.join(' ')}” right-aligned in two lines in the middle band, over a Charcoal strip, the rest of the file empty.`),
+    layers: [{ x: 508, y: 508.5, w: 1544, h: 423, sw: c25.sw, label: lg('safe', 'YouTube’s stated safe area, 1,544 by 423 px at the file’s center') },
+      { kind: 'solid', x: 0, y: 514, w: 2560, h: 412, sw: c25.sw, label: lg('band', `The band every computer, tablet and phone shows, 2,560 by 412 px: ${mea}`) },
+      { kind: 'solid', x: 508, y: 514, w: 1544, h: 412, sw: c25.sw, label: lg('words', 'The word box: the safe area cut to that band') }],
+    export: { name: 'YouTube-Banner-2560x1440', platform: 'youtube.banner', alt_short: `The banner: ${tag.join(' ')}`, carried_by: 'The channel’s description, which opens with the tagline (AL-66)' } });
+  // Rule 05.1 on the band every web reader meets (DD-4b), the whole file not judged (RL14-5)
+  views.push({ key: 'banner-web', w: 2560, h: 412, theme: 'light', frame: false, judge: true, html: `<div class="so" style="width:2560px;height:412px">${banner.replace('<div class="so" style="width:2560px;height:1440px">', '<div style="position:absolute;left:0;top:-514px;width:2560px;height:1440px">')}</div>`, alt: 'The banner’s web band.' });
+  const dev = [[1070, '1,440 and above', '1,070 by 172.5'], [856, '1,024', '856 by 138'], [374, '390', '374 by 60.3']];
+  views.push({ key: 'banner-devices', w: 1102, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
+    html: `<div class="so so--white" style="width:1102px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:1070px;display:grid;gap:12px">`
+      + dev.map(([w, at, s]) => pic(banner, 2560, 1440, w, { top: -514, h: r2(w * 412 / 2560), radius: w > 400 ? 16 : 8 }) + est_tag(pick(TG(W, `devices-${w}`), 'A39 banner-devices', `At a ${at} px window, drawn ${s} px: ${mea}`), { ground: 'white' })).join('')
+      + `</div></div>`,
+    alt: pick(VA(W, 'banner-devices'), 'A39 banner-devices alt', `The banner’s middle band as YouTube’s web pages draw it at true size: 1,070 by 172.5 px at a 1,440 px window, 856 by 138 at 1,024 and 374 by 60.3 at 390, the tagline “${tag.join(' ')}” whole in each.`) });
+  const chan = (w) => {
+    const narrow = w < 600;
+    const bw = narrow ? 374 : 1070, bx = narrow ? 8 : 305, by = narrow ? 76 : 56, av = narrow ? 72 : 160, avy = narrow ? 152.3 : 262.5;
+    const head = pic(banner, 2560, 1440, bw, { top: -514, h: r2(bw * 412 / 2560), radius: narrow ? 8 : 16, outline: false });
+    const words = `<div style="display:grid;gap:6px">${typed(`<span class="nm">${esc(P.name)}</span>`, narrow ? 20 : 36, narrow ? 26 : 44)}`
+      + est_tag(PLAT(F, 'youtube_name', 'Typed by YouTube'), { ground: 'white' })
+      + typed(`<span class="hd">${esc(P.handle)}</span> ${illus(F)}`, 14, 20)
+      + typed(esc(tag.join(' ')), 14, 20) + part_box(PLAT(F, 'youtube_buttons', 'YouTube’s buttons'), { ground: 'white', style: `width:${narrow ? 358 : 300}px;height:36px` }) + `</div>`;
+    const cell = narrow ? 358 : 246, th = r2(cell * 1080 / 1920);
+    const grid = `<div style="display:grid;gap:8px;width:${cell}px">${pic(thumb, 3840, 2160, cell, { radius: 8 })}${typed(esc(q), 14, 20, { cls: 'nm' })}${est_tag(pick(TG(W, 'grid'), 'A39 grid', `Each thumbnail at ${cell} px: ${est}`), { ground: 'white' })}</div>`;
+    const html = narrow
+      ? `<div class="so so--white" style="width:390px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:390px">`
+        + part_box(PLAT(F, 'youtube_top', 'YouTube’s top bar'), { ground: 'white', style: `position:absolute;left:8px;top:16px;width:374px;height:44px` })
+        + `<div style="position:absolute;left:${bx}px;top:${by}px">${head}</div><div style="position:absolute;left:${bx}px;top:${avy}px">${avatar(av)}</div>`
+        + `<div style="padding:${r2(avy + av + 12)}px 16px 16px;display:grid;gap:12px">${words}${part_box(PLAT(F, 'youtube_tabs', 'YouTube’s tabs'), { ground: 'white', style: 'width:358px;height:40px' })}${grid}</div></div></div>`
+      : `<div class="so so--white" style="width:1440px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:1440px">`
+        + part_box(PLAT(F, 'youtube_top', 'YouTube’s top bar'), { ground: 'white', style: 'position:absolute;left:0;top:0;width:1440px;height:48px' })
+        + part_box(PLAT(F, 'youtube_menu', 'YouTube’s menu'), { ground: 'white', style: 'position:absolute;left:16px;top:64px;width:240px;height:320px' })
+        + `<div style="position:absolute;left:${bx}px;top:${by}px">${head}</div><div style="position:absolute;left:${bx}px;top:${avy}px">${avatar(av)}</div>`
+        + `<div style="position:absolute;left:${bx + av + 24}px;top:${avy}px;width:${1070 - av - 24}px">${words}</div>`
+        + `<div style="padding:${r2(avy + av + 24)}px 0 16px ${bx}px;display:grid;gap:16px">${part_box(PLAT(F, 'youtube_tabs', 'YouTube’s tabs'), { ground: 'white', style: 'width:1070px;height:40px' })}${grid}</div></div></div>`;
+    return { key: `channel-${w}`, w: narrow ? 390 : 1440, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: narrow ? 360 : 320, html,
+      alt: pick(VA(W, `channel-${w}`), `A39 channel-${w} alt`, `Oath & Action’s YouTube channel at a ${w} px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, ${bw} px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a ${av} px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “${q}”.`) };
+  };
+  views.push(chan(1440), chan(390));
+  const c19 = chip(3840);
+  views.push({ key: 'thumbnail', w: 3840, h: 2160, theme: 'light', html: thumb, floor_px: 256, feed_w: 390, live: [192, 108, 3456, 1944], judge: true, alt_words: true, min_draw: 320,
+    alt: pick(VA(W, 'thumbnail'), 'A39 thumbnail alt', `The video’s thumbnail, 3,840 by 2,160 px, on Newsprint: the question “${q}” in large type, over a Charcoal band along the foot, where YouTube draws the video’s length.`),
+    layers: [{ x: 192, y: 108, w: 3456, h: 1944, sw: c19.sw, label: lg('title_safe', 'The title-safe insets, 192 px at the sides and 108 px at the top and foot of the 3,840 px file') },
+      { kind: 'solid', x: 0, y: 1728, w: 3840, h: 432, sw: c19.sw, label: lg('thumb_band', 'The Charcoal band, 432 px, under YouTube’s length badge and progress bar') },
+      { kind: 'hatch-in', x: 3072, y: 1728, w: 768, h: 432, sw: c19.sw, label: lg('kept_clear', 'Kept clear of words: the lower right fifth, where YouTube draws over a thumbnail, our estimate') }],
+    export: { name: 'YouTube-Thumbnail-Which-Age-Groups-3840x2160', platform: 'youtube.thumbnail', alt_short: q, carried_by: 'The video’s title and description (AL-64)' } });
+  views.push({ key: 'thumbnail-feed-360', w: 360, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: 360,
+    html: `<div class="so so--white" style="width:360px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:360px;display:grid;gap:8px">`
+      + pic(thumb, 3840, 2160, 360, { outline: false })
+      + `<div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:0 12px">${avatar(36)}<div style="display:grid;gap:4px">${typed(esc(q), 16, 22, { cls: 'nm' })}${typed(`${esc(P.name)}`, 13, 18, { cls: 'hd' })}</div></div>`
+      + `<div style="padding:0 12px;display:grid;gap:6px">${est_tag(pick(TG(W, 'feed'), 'A39 thumbnail-feed-360', `YouTube’s title and channel line at the sizes we estimate; the question draws ${r2(433.2 * 360 / 3840)} px a line`), { ground: 'white' })}</div></div></div>`,
+    alt: pick(VA(W, 'thumbnail-feed-360'), 'A39 thumbnail-feed-360 alt', `The thumbnail in a 360 px phone feed, under it the avatar, the video’s title, “${q}”, and the channel’s name, as YouTube types them.`) });
+  views.push({ key: 'shorts-cover', w: 2160, h: 3840, theme: 'light', html: shorts, floor_px: 112, feed_w: 390, live: [128, 570, 1904, 2700], judge: true, alt_words: true, min_draw: 270,
+    alt: pick(VA(W, 'shorts-cover'), 'A39 shorts-cover alt', `The Short’s cover, 2,160 by 3,840 px, on Newsprint: the question “${q}” in large type, inside the centered 4:5 box, over a Charcoal band at the foot.`),
+    layers: [{ x: 0, y: 570, w: 2160, h: 2700, sw: chip(2160).sw, label: lg('box_4x5', 'The centered 4:5 box YouTube may cut a vertical video’s thumbnail to, our reading of its help page') },
+      { kind: 'solid', x: 0, y: 2760, w: 2160, h: 1080, sw: chip(2160).sw, label: lg('shorts_band', 'The Charcoal band, 1,080 px of the 3,840 px file') }],
+    export: { name: 'YouTube-Shorts-Cover-Which-Age-Groups-2160x3840', platform: 'youtube.shorts_thumbnail', alt_short: q, carried_by: 'The Short’s title and description (AL-64)' } });
+  views.push({ key: 'shorts-cover-4x5', w: 1080, h: 1350, theme: 'light', judge: true, min_draw: 270, alt_words: true,
+    html: `<div class="so" style="width:1080px;height:1350px">${pic(shorts, 2160, 3840, 1080, { top: -570, h: 1350, outline: false })}</div>`,
+    alt: pick(VA(W, 'shorts-cover-4x5'), 'A39 shorts-cover-4x5 alt', `The Short’s cover cut to 4:5, as we read YouTube’s help page on vertical videos: the question “${q}” whole, and the top of the Charcoal band.`) });
+  return { views, words_records: [{ generator: GEN23, id: 'A30' }] };
+}
+
+// ------------------------------------------------------------------------------------------------------------- A41
+function app_a41() {
+  const g = PW23('A30'), F = g.frame, W = PW23('A41');
+  const tag = TAG2(g);
+  const L = (W.legend || {});
+  const lg = (k, d) => pick(L[k], `A41 legend.${k}`, d);
+  const co = W.company || {}, pe = W.personal || {};
+  const cname = co.name || g.profile.name, ctag = pick(co.tagline_field, 'A41 company.tagline_field', tag.join(' '));
+  const pname = pick(pe.name, 'A41 personal.name', 'Dustin Cathcart'), phead = pick(pe.headline, 'A41 personal.headline', 'Founder and Editor, Oath & Action');
+  const ph = pe.placeholder || JSON.parse(composed('A41 personal.placeholder', JSON.stringify(['Placeholder', 'Dustin Cathcart’s photograph'])));
+  const company = channel_header(1512, 256, tag, 77.5, 1440, [216, 40]);
+  const personal = channel_header(1584, 396, tag, 81.2, 1512, [340, 56]);
+  const views = [];
+  const c15 = chip(1512);
+  views.push({ key: 'company-cover', w: 1512, h: 256, theme: 'light', html: company, floor_px: 50.4, live: [572, 9, 931, 207], judge: true, alt_words: true, min_draw: 320,
+    alt: pick(VA(W, 'company-cover'), 'A41 company-cover alt', `The company page’s cover, 1,512 by 256 px, on Newsprint: the tagline “${tag.join(' ')}” right-aligned in two lines, over a Charcoal strip at the foot, under the logo.`),
+    layers: [{ kind: 'hatch-in', x: 55, y: 111, w: 509, h: 145, sw: c15.sw, label: lg('footprint', 'The logo’s footprint at 1,440 and 390 px, measured December 1, 2026') },
+      { kind: 'hatch-in', x: 0, y: 0, w: 9, h: 256, sw: c15.sw, label: lg('trim', 'About 9 px LinkedIn trims at each side, measured') }, { kind: 'hatch-in', x: 1503, y: 0, w: 9, h: 256, sw: c15.sw, label: lg('trim', 'About 9 px LinkedIn trims at each side, measured') },
+      { x: 1134, y: 192, w: 369, h: 64, sw: c15.sw, label: lg('lower_right', 'The lower right, which LinkedIn asks to keep free of key details') }],
+    export: { name: 'LinkedIn-Company-Cover-1512x256', platform: 'linkedin.page_cover', alt_short: `The company cover: ${tag.join(' ')}`, carried_by: 'The page’s name, its tagline field and its About text (AL-66, AL-69)' } });
+  views.push({ key: 'personal-cover', w: 1584, h: 396, theme: 'light', html: personal, floor_px: 52.8, live: [608, 0, 976, 340], judge: true, alt_words: true, min_draw: 320,
+    alt: pick(VA(W, 'personal-cover'), 'A41 personal-cover alt', `The founder’s profile cover, 1,584 by 396 px, on Newsprint: the tagline “${tag.join(' ')}” right-aligned in two lines, over a Charcoal strip at the foot, under the photograph.`),
+    layers: [{ kind: 'hatch-in', x: 0, y: 180, w: 600, h: 216, sw: chip(1584).sw, label: lg('photo', `The profile photograph’s box: ${F.estimate}`) }],
+    export: { name: 'LinkedIn-Personal-Cover-1584x396', platform: 'linkedin.banner_personal', alt_short: `The founder’s cover: ${tag.join(' ')}`, carried_by: 'The profile’s name, headline and About text (AL-66, AL-69)' } });
+  const logo = (px) => `<span class="so-logo">${avatar(px).replace('class="so-av"', 'class="so-av so-av--sq"')}</span>`;
+  const phbox = (px) => `<span class="so-phc" style="width:${px}px;height:${px}px">${ph.map((x, i) => `<span${i ? '' : ' class="b"'}>${esc(x)}</span>`).join('')}</span>`;
+  const page = (kind, w) => {
+    const narrow = w < 600, comp = kind === 'company';
+    const cw = narrow ? (comp ? 388 : 390) : 782, cx = narrow ? (comp ? 1 : 0) : 157, cy = narrow ? 137 : 97;
+    const ch = comp ? r2(cw * 256 / 1512 * (narrow ? 66.5 / 65.66 : 134 / 132.4)) : r2(cw / 4);
+    const head = comp ? pic(company, 1512, 256, cw, { h: ch, outline: false, left: -9 * 0 }) : pic(personal, 1584, 396, cw, { h: ch, outline: false });
+    const mark = comp ? `<div style="position:absolute;left:${narrow ? 17 : 181}px;top:${narrow ? 170 : 155}px">${logo(narrow ? 120 : 120)}</div>`
+      : `<div style="position:absolute;left:${narrow ? 16 : 181}px;top:${r2(cy + ch - (narrow ? 56 : 92))}px">${phbox(narrow ? 112 : 152)}</div>`;
+    const below = comp ? (narrow ? 170 + 128 + 16 : 155 + 128 + 16) : r2(cy + ch + (narrow ? 72 : 76));
+    const lines = comp
+      ? typed(`<span class="nm">${esc(cname)}</span>`, narrow ? 20 : 24, narrow ? 26 : 32) + est_tag(PLAT(F, 'linkedin_name', 'Typed by LinkedIn'), { ground: 'white' })
+        + typed(esc(ctag), 14, 20) + part_box(PLAT(F, 'linkedin_buttons', 'LinkedIn’s buttons and counts'), { ground: 'white', style: `width:${narrow ? 358 : 400}px;height:36px` })
+      : typed(`<span class="nm">${esc(pname)}</span>`, narrow ? 20 : 24, narrow ? 26 : 32) + est_tag(PLAT(F, 'linkedin_name', 'Typed by LinkedIn'), { ground: 'white' })
+        + typed(esc(phead), 14, 20) + part_box(PLAT(F, 'linkedin_buttons', 'LinkedIn’s buttons and counts'), { ground: 'white', style: `width:${narrow ? 358 : 400}px;height:36px` });
+    const tagline = est_tag(pick(TG(W, `${kind}-${w}`), `A41 ${kind}-${w}`, comp ? 'The cover, the logo and their places: measured December 1, 2026; the column’s parts: our estimate' : `Every place and size here: ${F.estimate}`), { ground: 'white' });
+    const fw = narrow ? 390 : 1440;
+    return { key: `${kind}-${w}`, w: fw, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: narrow ? 360 : 320,
+      html: `<div class="so so--white" style="width:${fw}px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:${fw}px">`
+        + part_box(PLAT(F, 'linkedin_top', 'LinkedIn’s top bar'), { ground: 'white', style: `position:absolute;left:0;top:0;width:${fw}px;height:${narrow ? 56 : 52}px` })
+        + `<div style="position:absolute;left:${cx}px;top:${cy}px">${head}</div>${mark}`
+        + (narrow ? '' : part_box(PLAT(F, 'linkedin_rail', 'LinkedIn’s right column'), { ground: 'white', style: 'position:absolute;left:955px;top:97px;width:328px;height:320px' }))
+        + `<div style="padding:${below}px ${narrow ? 16 : 0}px 16px ${narrow ? 16 : cx + 24}px;display:grid;gap:8px;width:${narrow ? 358 : 734}px">${lines}${tagline}</div></div></div>`,
+      alt: pick(VA(W, `${kind}-${w}`), `A41 ${kind}-${w} alt`, comp
+        ? `Oath & Action’s company page on LinkedIn at a ${w} px window: the cover, ${cw} px wide, with the tagline at its right; the logo, ampersand B on the Charcoal tile, a square tile over the cover’s lower left; the page’s name typed by LinkedIn; its tagline field, “${ctag}”; LinkedIn’s buttons and counts as a labeled box.`
+        : `Dustin Cathcart’s profile on LinkedIn at a ${w} px window, as we drew it: the cover with the tagline at its right; over its lower left, a placeholder in LinkedIn’s circle for his photograph, “${ph.join(', ')}”; his name and headline, “${phead}”, typed by LinkedIn; LinkedIn’s buttons as a labeled box.`) };
+  };
+  views.push(page('company', 390), page('personal', 390), page('company', 1440), page('personal', 1440));
+  return { views, words_records: [{ generator: GEN23, id: 'A30' }] };
+}
+
+// ------------------------------------------------------------------------------------------------------------- A40
+// TikTok (DD-4c; DL14-6): the profile at 390 px, and S20 in five photos at 1,080 by 1,920, each laid out at 387 by 688 and
+// drawn 2.7907 times (DL14-6), set here at 1,080 px with every size the layout's times 2.7907, as A43's pages are, so the
+// chart kit's 13 px words land at 36.3 px (a 387 px feed, which kit-frame states from the floor)
+const K40 = 1080 / 387, k40 = (n) => +(n * K40).toFixed(3);
+const S20_SHORT = 'Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action.';
+// DL14-10: each phrase of a short or record line is the whole line's own: its words, in order, in the chart's source line
+export function phrases_faults(short, whole, where) {
+  const n = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  const W = n(whole).split(/[\s,;:.()/]+/).filter(Boolean);
+  return n(short).replace(/^(source|record):\s*/, '').split(/(?:,\s|;\s|\.\s)/).map((p) => p.replace(/\.$/, '').trim()).filter(Boolean).filter((p) => {
+    const ws = p.split(/[\s,;:.()/]+/).filter(Boolean); let at = 0;
+    for (const w of ws) { const i = W.indexOf(w, at); if (i < 0) return true; at = i + 1; }
+    return false;
+  }).map((p) => `${where}: the phrase "${p}" is not the chart's source line's own, its words in order (DL14-10)`);
+}
+async function a40_photos() {
+  const g = PW23('A30'), F = g.frame, W = PW23('A40');
+  const d = await chart_still('s20', 236);
+  const s = d.spec, faults = d.faults.map((x) => `S20 at 236 px: ${x}`);
+  const place = pick(W.place, 'A40 place', '{n} of {total}');
+  const kick = W.kicker || JSON.parse(composed('A40 kicker', JSON.stringify(['Finding', ' · Homeownership'])));
+  const record = pick(W.record, 'A40 record line (DL14-6)', 'Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025');
+  const short = pick(W.source_short, 'A40 short source line (DL14-6)', S20_SHORT);
+  faults.push(...phrases_faults(short, s.source_line, 'A40 short line'), ...phrases_faults(record, s.source_line, 'A40 record line'));
+  const notes = W.notes || JSON.parse(composed('A40 photos 3 and 4 (S20’s notes 1 and 3)', JSON.stringify([s.notes[0], s.notes[2]])));
+  const svg = sized(d.svg, k40(236), k40(d.h));
+  const T = (t, size, lh, extra = '') => `<p class="so-t" style="font-size:${k40(size)}px;line-height:${lh}px${extra}">${t}</p>`;
+  const body = [
+    kicker(kick).replace('<p class="so-k">', `<p class="so-k" style="font-size:${k40(13)}px">`)
+      + `<p class="so-h3" style="margin-top:16px;font-size:${k40(26)}px;width:660px;text-wrap:balance">${esc(s.title)}</p>`
+      + T(esc(s.grade_line), 15, 52, ';margin-top:16px;width:660px;color:var(--oa-color-text-secondary-on-newsprint)'),
+    `<p class="so-lab" style="font-size:${k40(13)}px">${esc(s.evidence_label)}</p><div style="margin-top:12px;width:${k40(236)}px">${svg}</div>`
+      // DL14-6: two lines at about the chart's width; DD-4c's x 660 holds three, which meet the place line (Not fixed EV14-2)
+      + T(esc(record), 13, 47, ';margin-top:16px;width:590px'),
+    T(esc(notes[0]), 17, 64, ';width:660px'),
+    T(esc(notes[1]), 17, 64, ';width:660px'),
+    T(short.split(/(?<=\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),
+  ];
+  const html = body.map((b, i) => `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:120px;top:240px;width:840px">${b}</div>`
+    + `<p class="so-t" style="position:absolute;left:120px;bottom:660px;font-size:${k40(13)}px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)">${esc(place.replace('{n}', i + 1).replace('{total}', body.length))}</p>`
+    + sign_off(684, 1164, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`);
+  return { g, F, W, d, s, html, faults, place, short, record, notes, kick };
+}
+async function app_a40() {
+  const A = await a40_photos(), { F, W, s } = A, P = A.g.profile;
+  const L = (W.legend || {});
+  const lg = (k, d) => pick(L[k], `A40 legend.${k}`, d);
+  const views = [];
+  const c = chip(1080);
+  const strip = (t) => t.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  A.html.forEach((h, i) => {
+    const n = i + 1, key = `photo-${n}`;
+    const words = strip(h);
+    const alt = pick(VA(W, key), `A40 ${key} alt`, `Photo ${n} of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: ${words.replace(/ B /, ' and ')}.${n === 2 ? ` The chart: ${s.alt}` : ''} The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.`);
+    views.push({ key, w: 1080, h: 1920, theme: 'light', html: h, alt, alt_words: true, floor_px: k40(13), live: [120, 240, 840, 1020], judge: true, min_draw: 270,
+      sign_off: { x: 684, y: 1164, size: SIGN, ground: 'newsprint' },
+      layers: [{ x: 120, y: 240, w: 840, h: 1020, sw: c.sw, label: lg('safe', 'TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side') },
+        { kind: 'hatch-in', x: 780, y: 840, w: 180, h: 420, sw: c.sw, label: lg('buttons', 'TikTok’s buttons, x 780 to 960 from y 840') },
+        { kind: 'solid', x: 0, y: 1260, w: 1080, h: 660, sw: c.sw, label: lg('bottom', 'The bottom zone under TikTok’s caption, holding the Charcoal band') }],
+      export: { name: `TikTok-Photo-${n}-Of-5-Homeownership-Under-35-1080x1920`, platform: 'tiktok.photo', alt_short: (W.alt_short || {})[key] || `Photo ${n} of 5: ${s.title}`, webp: true, carried_by: 'The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)' } });
+  });
+  // the chart's photo as a 390 px phone shows it full screen, TikTok's own parts as labeled boxes over the bottom zone
+  const k = 390 / 1080;
+  views.push({ key: 'photo-2-app-390', w: 390, h: 693, theme: 'light', judge: false, min_draw: 270,
+    html: `<div class="so so--white" style="width:390px;height:693px">${pic(A.html[1], 1080, 1920, 390, { outline: false })}`
+      + part_box(PLAT(F, 'tiktok_buttons', 'TikTok’s buttons'), { ground: 'white', style: `position:absolute;left:${r2(780 * k)}px;top:${r2(840 * k)}px;width:${r2(180 * k)}px;height:${r2(420 * k)}px` })
+      + part_box(PLAT(F, 'tiktok_caption', 'TikTok’s caption and the post’s name'), { ground: 'white', style: `position:absolute;left:${r2(120 * k)}px;top:${r2(1290 * k)}px;width:${r2(660 * k)}px;height:${r2(200 * k)}px` }) + `</div>`,
+    alt: pick(VA(W, 'photo-2-app-390'), 'A40 photo-2-app-390 alt', `The chart’s photo as a 390 px phone shows it full screen in TikTok, with TikTok’s buttons and caption as labeled boxes over the Charcoal band: the chart and its record line stay clear of both.`) });
+  // the profile at 390 px (F1's measure of the web profile at a 390 px window), three cells of the grid at 3:4 (our estimate)
+  const VF = await import('./video-frame.mjs');
+  const cover = await VF.a38_view('1080-title');
+  const cell = 128, ch = r2(cell * 4 / 3);
+  const cut = (html, fw, fh, top) => pic(html, fw, fh, cell, { top: -top, h: ch, outline: false });
+  const bio = pick((W.profile || {}).bio, 'A40 profile.bio', P.bio.threads);
+  views.push({ key: 'profile-390', w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: 360,
+    html: `<div class="so so--white" style="width:390px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:390px">`
+      + `<div style="position:absolute;left:161px;top:24px">${avatar(140)}</div>`
+      + `<div style="padding:180px 16px 16px;display:grid;gap:8px;justify-items:start">${typed(`<span class="nm">${esc(P.name)}</span>`, 20, 26)}${est_tag(PLAT(F, 'tiktok_name', 'Typed by TikTok'), { ground: 'white' })}`
+      + typed(`<span class="hd">${esc(P.handle)}</span> ${illus(F)}`, 15, 20) + part_box(PLAT(F, 'tiktok_buttons', 'TikTok’s buttons and counts'), { ground: 'white', style: 'width:358px;height:40px' })
+      + typed(esc(bio), 15, 21) + `<div style="display:grid;grid-template-columns:repeat(3,${cell}px);gap:3px;margin-left:-15px">`
+      + `<div class="so-cell" style="width:${cell}px;height:${ch}px">${cut(cover.html, cover.w, cover.h, r2(240 / cover.scale))}</div>`
+      + `<div class="so-cell" style="width:${cell}px;height:${ch}px">${cut(A.html[0], 1080, 1920, 240)}</div>`
+      + part_box(PLAT(F, 'tiktok_earlier', 'Earlier posts'), { ground: 'white', style: `width:${cell}px;height:${ch}px` }) + `</div>`
+      + est_tag(pick(TG(W, 'profile'), 'A40 profile', `The avatar’s circle and place: measured December 1, 2026 on TikTok’s web page at 390 px; the grid’s 3:4 cut: ${F.estimate}`), { ground: 'white' }) + `</div></div></div>`,
+    kit_css_extra: cover.css,
+    alt: pick(VA(W, 'profile-390'), 'A40 profile-390 alt', `Oath & Action’s profile on TikTok at a 390 px window: the avatar, ampersand B on the Charcoal tile, in a 140 px circle; the name typed by TikTok; the handle labeled Illustrative; TikTok’s buttons and counts as a labeled box; the bio, “${bio}”; then the grid, each cell cut to 3:4: the video’s cover, its title frame with the question “${QUESTION()}”, and the carousel’s first photo.`) });
+  return { views, faults: A.faults, kit_css: A.d.css, extra_css: cover.css, words_records: [{ generator: GEN23, id: 'A30' }] };
+}
+
+// ------------------------------------------------------------------------------------------------------------- A33, A37 on LinkedIn
+// S76's one-figure card (DL14-7), A01's layout through social-post.mjs unchanged; its figures read from the data files
+function s76_card() {
+  const W = (PW23('A33').linkedin) || {};
+  const rows = fs.readFileSync(path.join(ROOT, 'work/build/data/fec-house-campaigns-2024-money-in-out.csv'), 'utf8').trim().split('\n').slice(1)
+    .map((l) => { const m = l.match(/^(\d+),(in|out),([a-z_]+),(?:"[^"]*"|[^,]*),([\d.]+)$/); return m ? { side: m[2], id: m[3], v: +m[4] } : null; }).filter(Boolean);
+  const ind = rows.find((x) => x.id === 'individuals');
+  const recv = rows.filter((x) => x.side === 'in' && x.id !== 'cash_start').reduce((a, x) => a + x.v, 0);
+  const n = fs.readFileSync(path.join(ROOT, 'work/build/data/fec-house-campaigns-2024-by-candidate.csv'), 'utf8').trim().split('\n').length - 1;
+  const faults = [];
+  const fig = `$${(ind.v / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} million`;
+  const pct = Math.round(ind.v / recv * 100);
+  const s76 = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs/s76.json'), 'utf8'));
+  // DL14-7's figures, with a stop if the data moves
+  if (fig !== '$1,384.1 million') faults.push(`S76's individuals line reads ${fig}, not DL14-7's $1,384.1 million`);
+  if (n !== 1926) faults.push(`S76's candidates file holds ${n} campaigns, not DL14-7's 1,926`);
+  if (pct !== 61) faults.push(`individuals' share of receipts is ${pct} percent, not DL14-7's 61`);
+  const kick = W.kicker || JSON.parse(composed('A33 linkedin kicker', JSON.stringify(['Finding', ' · Campaign money'])));
+  const head = W.headline || JSON.parse(composed('A33 linkedin headline', JSON.stringify(['House campaigns', 'their money.'])));
+  const counts = pick(W.counts, 'A33 linkedin counts (DL14-7)', `given by individuals to the campaigns of all ${n.toLocaleString('en-US')} House candidates, 2023 to 2024`);
+  const context = pick(W.context, 'A33 linkedin context (DL14-7)', `${pct} percent of all they took in, more than any other source`);
+  const source = pick(W.source, 'A33 linkedin source (DL14-7)', 'Federal Election Commission, current campaigns file, 2023 to 2024 cycle, all House candidates. Summed by Oath & Action.');
+  faults.push(...phrases_faults(source, s76.source_line, 'A33 linkedin source line'));
+  const alt = pick(W.alt, 'A33 linkedin full alt', `A Newsprint card headed ${kick[0]}${kick[1]}. Headline: ${head[0]} and ${head[1]} The figure ${fig}: ${counts}. ${context}. A dark band at the foot gives the source, “${source}”, and the lockmark.`);
+  const r = post_render({ id: 'a33-linkedin', platform: 'linkedin.image_portrait', kicker: kick, headline: head, hinge_job: 'the one point the headline names',
+    figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
+  const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, 'a33-linkedin-b').replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
+  const post = pick(W.post, 'A33 linkedin post (AL-70)', `Individuals gave the campaigns of all ${n.toLocaleString('en-US')} House candidates ${fig} in the 2023 to 2024 cycle, ${pct} percent of all the campaigns took in. Source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.`);
+  return { W, r, html, alt, post, faults, alt_short: W.alt_short || `${head[0]} and ${head[1]} ${fig}, ${counts}.` };
+}
+function linkedin_column(F, P, card_html, cw, ch, words, col) {
+  return `<div style="width:${col}px;display:grid;gap:10px">`
+    + `<div class="so-row">${avatar(48).replace('class="so-av"', 'class="so-av so-av--sq"')}<div class="so-col so-ui" style="font-size:14px;line-height:20px"><span class="nm">${esc(P.name)}</span>${est_tag(PLAT(F, 'linkedin_name', 'Typed by LinkedIn'), { ground: 'white' })}</div></div>`
+    + (words ? `<p class="so-ui" style="font-size:14px;line-height:20px">${esc(words)}</p>` : '')
+    + pic(card_html, cw, ch, col)
+    + part_box(PLAT(F, 'linkedin_buttons', 'LinkedIn’s buttons and counts'), { ground: 'white', style: `width:${col}px;height:36px` }) + `</div>`;
+}
+function a33_linkedin() {
+  const g = PW23('A30'), F = g.frame, P = g.profile;
+  const c = s76_card();
+  const views = [{ key: 'linkedin', w: 1080, h: 1350, theme: 'light', html: c.html, alt: c.alt, alt_words: true, floor_px: FLOOR, live: c.r.live, sign_off: c.r.sign_off, judge: true,
+    layers: c.r.layers.map((L) => ({ ...L, sw: chip(1080).sw })),
+    export: { name: 'LinkedIn-Post-House-Campaign-Money-1080x1350', platform: 'linkedin.image_portrait', alt_short: c.alt_short, date: '20261201', carried_by: 'LinkedIn’s ALT field takes the full alt (AL-69); the post’s words carry the finding and its source' } }];
+  const W33 = PW23('A33');
+  views.push({ key: 'linkedin-feed', w: 1006, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: 320, same_card: true,
+    html: `<div class="so so--white" style="width:1006px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:974px;display:flex;gap:32px;align-items:flex-start">`
+      + linkedin_column(F, P, c.html.replace(/a33-linkedin-b/g, 'a33-linkedin-f1-b'), 1080, 1350, c.post, 552)
+      + linkedin_column(F, P, c.html.replace(/a33-linkedin-b/g, 'a33-linkedin-f2-b'), 1080, 1350, c.post, 390) + `</div></div>`,
+    alt: pick(VA(W33, 'linkedin-feed'), 'A33 linkedin-feed alt', `${c.alt} Shown whole at 4:5 in LinkedIn’s feed, at our estimate of the desktop column, 552 px, and at a 390 px phone width, each under the post’s words, with LinkedIn’s own parts as labeled boxes.`) });
+  return { views, faults: c.faults };
+}
+function a37_linkedin(c_html, kick, head, W) {
+  const g = PW23('A30'), F = g.frame, P = g.profile;
+  const words = pick((W.linkedin || {}).post, 'A37 linkedin post', W.post);
+  const col = (w) => `<div style="width:${w}px;display:grid;gap:10px">`
+    + `<div class="so-row">${avatar(48).replace('class="so-av"', 'class="so-av so-av--sq"')}<div class="so-col so-ui" style="font-size:14px;line-height:20px"><span class="nm">${esc(P.name)}</span>${est_tag(PLAT(F, 'linkedin_name', 'Typed by LinkedIn'), { ground: 'white' })}</div></div>`
+    + `<p class="so-ui" style="font-size:14px;line-height:20px">${esc(words)}</p>`
+    + pic(c_html.replace(/sh-b-keyline/g, `a37-l${w}-b`), 1200, 630, w)
+    + part_box(PLAT(F, 'linkedin_card_title', 'LinkedIn’s title line and domain, typed from the page'), { ground: 'white', style: `width:${w}px;height:52px` })
+    + part_box(PLAT(F, 'linkedin_buttons', 'LinkedIn’s buttons and counts'), { ground: 'white', style: `width:${w}px;height:36px` }) + `</div>`;
+  return { key: 'linkedin-card', w: 1006, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: 320, same_card: true,
+    html: `<div class="so so--white" style="width:1006px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:974px;display:grid;gap:12px">`
+      + `<div style="display:flex;gap:32px;align-items:flex-start">${col(552)}${col(390)}</div>`
+      + est_tag(pick(TG(W, 'linkedin-card'), 'A37 linkedin-card', `The card whole at 1.91:1, at 552 px and 390 px: ${F.estimate}`), { ground: 'white' }) + `</div></div>`,
+    alt: pick(VA(W, 'linkedin-card'), 'A37 linkedin-card alt', `A LinkedIn post linking to the chart page on business applications, as LinkedIn draws its link preview, whole at 1.91:1, at our estimate of the desktop column, 552 px, and at 390 px: the post’s words, then the page’s share image (“${kick.join(' · ')}”, “${head.join(' ')}”), LinkedIn’s title line and domain and its buttons as labeled boxes.`) };
+}

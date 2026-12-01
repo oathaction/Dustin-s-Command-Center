@@ -1,0 +1,15 @@
+{
+ "id": "A40",
+ "export_date": "20261201",
+ "type": "social",
+ "guide": true,
+ "words_generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
+ "charts": {
+  "s20": [
+   236
+  ]
+ },
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4c (ready December 1, 2026, 20:29 UTC); DL14-6; AL-50, AL-54, AL-69",
+ "plate_head": "TikTok: the profile at 390 px and a photo post on chart S20 in five photos, 1080 by 1920 px",
+ "plate_line": "Drawn by the application kit at build: each photo laid out at 387 by 688 px and drawn 2.7907 times. TikTok's own parts are labeled boxes; the grid's cut is our estimate."
+}

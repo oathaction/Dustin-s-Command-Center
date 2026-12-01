@@ -1,7 +1,10 @@
 """Chapter 23, Social and video (design director), Phase 4, chat 13b, November 25, 2026: X, Threads and Instagram.
 
-Chapter 23 stays open (it stays in IN_PROGRESS): YouTube, TikTok, LinkedIn and the video frames come in chat 14 as Rules
-23.11 on, in groups after the four this file writes.
+Chat 14 (December 1, 2026), the design director's layout turn: YouTube, TikTok, LinkedIn and the video frames as Rules
+23.11 to 23.24 in groups 5 to 8 (DD-4a to DD-4e of the specs file), from the kit's A38 to A43 and A22's, A33's and A37's
+new views (Engineer V's contract EV-C2). A new group joins the chapter only when the kit has drawn every plate it needs,
+after the groups before it; until then the chapter writes as before and the build lists what waits. Chapter 23 stays in
+IN_PROGRESS until the main session says otherwise.
 
 Usage:
     python3 -I work/build/scripts/phase-4/phase4_ch23_build.py                  write the chapter, specimens and manifest
@@ -14,7 +17,7 @@ Writes:
     work/build/guide/specimens/s-23-*.html               one fragment per specimen this generator owns
     work/build/guide/specimens/manifest-social.json      this chapter's manifest, written whole
 
-Reads, never writes: the chart kit's specs for S95, S62, S17, S84 and S24 (work/build/chart-kit/specs/) and their data
+Reads, never writes: the chart kit's specs for S95, S62, S17, S84 and S24 (and from chat 14, S04, S20, S18 and S76) (work/build/chart-kit/specs/) and their data
 files and sidecars (work/build/data/), for every figure, step and source line the posts carry; the application kit's
 plates once the kit has drawn them; and tokens.json and tokens.css (through the stage A helpers).
 
@@ -153,6 +156,52 @@ if (len(_PRISON) != 50 or max(_RATE, key=_RATE.get) != 'Mississippi' or min(_RAT
     stop('bjs-imprisonment-rate-by-state.csv', 'Mississippi and Massachusetts are no longer the highest and lowest of 50 states')
 RATE_MS, RATE_MA = str(_RATE['Mississippi']), str(_RATE['Massachusetts'])
 
+# chat 14 (DD-4, the design director's layout turn, December 1, 2026): the charts chapter 23's new channels quote, read from
+# their files with a stop, and the end frames' step (DD-4a; the research lead's FU1, chat 14), read from its notes
+S04 = chart('s04')      # the video (D10): its frames, the thumbnail and both covers (DL14-3 to DL14-5)
+S20 = chart('s20')      # TikTok's carousel (D09, DL14-6)
+S18 = chart('s18')      # LinkedIn's document (D08, DL14-8)
+S76 = chart('s76')      # LinkedIn's one-figure card (D03, DL14-7)
+_GAP = re.search(r'grew from (\d+) points in 2020 to (\d+) in 2024', S04['title'])
+if not _GAP:
+    stop('s04.json', 'the title no longer names the gap in 2020 and 2024')
+GAP_2024 = _GAP.group(2)
+_S76_FIG = re.search(r'(\$[\d,]+\.\d\smillion)', S76['title'])   # the title keeps a no-break space
+if not _S76_FIG:
+    stop('s76.json', 'the title no longer names the individuals’ dollars in millions')
+S76_FIGURE = _S76_FIG.group(1)
+S20_GROUPS = list(S20['spec']['labels']['categories'].values())
+if len(S20_GROUPS) != 5:
+    stop('s20.json', 'the chart no longer draws five age groups')
+
+
+def _words(s):
+    return re.findall(r'[\w$.,−+%]+', s.replace('’', '\'').lower())
+
+
+def phrases_in(line, whole, where):
+    """DL14-10: every phrase of a short or record line (cut at its periods, commas and semicolons) has its words, in
+    order, in the chart's whole source line (Engineer V's reading of DL14-7's band line)."""
+    w = _words(whole)
+    for ph in re.split(r'[.;,:]\s+', line.replace('Source: ', '').replace('Record: ', '')):
+        it = iter(w)
+        if ph.strip() and not all(x.strip('.,') in (y.strip('.,') for y in it) for x in _words(ph)):
+            stop(where, f'the phrase “{ph}” is not in the chart’s whole source line (DL14-10)')
+    return line
+
+
+def _read(rel):
+    return (ROOT / rel).read_text(encoding='utf-8')
+
+
+STEP_FILE = 'work/handoffs/phase-4/20261201_Chat-14-Research-Lead-Notes.md'
+_STEP_TEXT = _read(STEP_FILE)
+STEP = {'agency': 'Census Bureau', 'survey': 'American Community Survey', 'closes': 'January 4, 2027',
+        'fr_doc': '2026-22322', 'docket': 'USBC-2026-0760', 'email': 'acso.pra@census.gov', 'portal': 'regulations.gov'}
+for _k, _v in STEP.items():
+    if _v.lower() not in _STEP_TEXT.lower():
+        stop(STEP_FILE, f'the step’s {_k} ({_v}) is no longer in the research lead’s notes (FU1)')
+
 TAGLINE = 'A country that answers to its people.'
 HANDLE = '@oathandaction'          # DR-302: a stand-in, labeled Illustrative
 ADDRESS = 'oathandaction.org'      # DR-308: a stand-in, labeled Illustrative
@@ -188,6 +237,14 @@ W = {
         ('23.4', 'X', 'A header clear of the crops and the avatar, and posts X shows whole.'),
         ('23.6', 'Threads', 'A profile with no banner, posts at Instagram’s sizes and a carousel a step at a time.'),
         ('23.8', 'Instagram', 'The grid’s cut, the chart card and the story.'),
+        # chat 14 (DD-4e), drafts for the editor; a group's line prints only once its group is placed
+        ('23.11', 'Video frames', 'Title, chart, host and end frames at 1,920 by 1,080 and 1,080 by 1,920 px, every word '
+                                  'clear of each app’s buttons and the captions.'),
+        ('23.15', 'YouTube', 'A banner in the band every screen shows, and a thumbnail and a Shorts cover that say only '
+                             'the video’s question.'),
+        ('23.18', 'TikTok', 'The title frame as the cover, and a carousel a photo at a time with its words in the '
+                            'description.'),
+        ('23.21', 'LinkedIn', 'Two covers, one card at 4:5, a tagged document and a link card.'),
     ],
     'opener_alt': 'An Instagram profile on a desktop with four of our posts in its grid, and an X profile on a phone with '
                   'our header and the Charcoal avatar.',
@@ -734,6 +791,260 @@ R['23.10'] = {
     'failure_alt': 'A tall story whose figures sit low, under an outlined box marked as the reply bar.',
 }
 
+# ---- Group 5, the video frames (chat 14; DD-4a and DD-4e). Drafts by the design director for the editor's turn: every
+# key below is the editor's to rewrite; facts read above (the step, the figures, S04's line) stay as read.
+_Q = 'Which age groups reported voting in 2024?'      # Rule 16.10's own example question; A38's key once the editor writes it
+R['23.11'] = {
+    'title': 'Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.',
+    'rule': ['Set every word of a 1,080 by 1,920 px frame between 288 and 1,248 px from its top and 120 px from its left, '
+             'and below 840 px keep it left of 780 px, where TikTok’s buttons sit. On a 1,920 by 1,080 px frame keep '
+             'words inside the title-safe box, 96 px from the sides and 54 px from the top and foot. Leave the caption '
+             'zone at the foot of that area to the captions alone.'],
+    'why': 'YouTube Shorts, TikTok, Instagram’s Reels and LinkedIn each cover a different edge of the frame, and a '
+           'player’s captions cover whatever sits under them. A viewer who reads captions needs the frame’s words too.',
+    'basis': 'Rule 16.11; EBU R 95 and the platforms’ safe zones, read December 1, 2026',
+    'specs': [('Vertical', 'x 120 to 888, y 288 to 1,248; below y 840, x 120 to 780'),
+              ('Landscape', 'x 96 to 1,824, y 54 to 824'),
+              ('Caption zone', 'x 120 to 780, y 1,128 to 1,248 upright; x 96 to 1,824, y 848 to 972 wide'),
+              ('Band', 'Charcoal, full bleed, under the caption zone')],
+    'builders': ['Turn on the safe areas over each frame before you export it, and check the last line of every word.'],
+    'correct_caption': 'The title and end frames with their safe areas showing: every word above the caption zone and '
+                       'clear of the apps’ buttons.',
+    'correct_alt': 'Two upright video frames and one wide one, each on Newsprint with a Charcoal band at its foot, the '
+                   'safe areas drawn over them.',
+    'failure_caption': '<strong>Fails Rule 23.11.</strong> The question runs down into the caption zone and under '
+                       'TikTok’s buttons.',
+    'failure_alt': 'An upright frame whose question runs into the caption band and under a box marked TikTok’s buttons.',
+    'fail_question': _Q,
+    'fail_caption': 'Citizens 18 to 24 reported voting less',
+    'fail_buttons': 'TikTok’s buttons',
+}
+R['23.12'] = {
+    'title': 'End on the step in large words the voice reads aloud, clear of YouTube’s end screen.',
+    'rule': ['Close every video on an end frame that holds the step in one sentence with its date and place, and the '
+             'tagline under it. Say every word on the frame aloud and hold it three seconds or more. On a wide frame '
+             'leave the right part, x 1,152 to 1,824, empty for YouTube’s end screen.'],
+    'why': 'YouTube’s end screen covers what lies under its elements, and a viewer can hide it, so the step has to stand '
+           'whole in the frame’s words and the voice.',
+    'basis': 'Rules 02.24 and 16.10; YouTube Help, read December 1, 2026',
+    'specs': [('Step', 'The title style at 112 px wide, 82.5 px upright'),
+              ('Tagline', 'The H3 face at 64 px wide, 48.75 px upright'),
+              ('End screen', 'x 1,152 to 1,824, y 54 to 824, empty'),
+              ('On screen', 'Three seconds or more, a second for every three words')],
+    'builders': ['Read the end frame aloud against a clock before you export it.'],
+    'correct_caption': 'The wide end frame, its right part left to YouTube’s end screen.',
+    'correct_alt': 'A wide end frame on Newsprint with the step and the tagline at the left and the right part empty.',
+    'failure_caption': '<strong>Fails Rule 23.12.</strong> The step sits in the right part, where a video from YouTube’s '
+                       'end screen covers its date.',
+    'failure_alt': 'A wide end frame whose step sits at the right, half under a box marked A video YouTube suggests.',
+    'fail_step': f'Comment to the Census Bureau on its survey questions by {STEP["closes"]}.',
+    'fail_element': 'A video YouTube suggests',
+}
+R['23.13'] = {
+    'title': 'Show a chart with its whole source line on screen, across the width the frame allows.',
+    'rule': ['Draw the chart with the chart kit across the title-safe width of a wide frame, and set its whole source '
+             'line under it for as long as it shows. On an upright frame keep the whole line until our founder and '
+             'editor chooses a shorter one.'],
+    'why': 'A viewer who pauses on a chart needs to know where its figures come from, and the kit’s drawing keeps every '
+           'label at its tested size.',
+    'basis': 'Rules 13.6 and 16.10; DR-350',
+    'specs': [('Wide', 'S04 at 1,728 px, scale 2.4, its smallest word 31.2 px'),
+              ('Upright', 'S04 at 765 px, scale 1.875, its smallest word 24.4 px'),
+              ('Source line', 'Whole, 24 px under the chart’s ink')],
+    'builders': ['Pause the video on every chart and read its source line in full.'],
+    'correct_caption': 'S04 across the title-safe width, and upright with its whole source line.',
+    'correct_alt': 'A wide and an upright video frame, each with chart S04 and its source line above a Charcoal band.',
+    'failure_caption': '<strong>Fails Rule 23.13.</strong> The chart shows with no source line on screen.',
+    'failure_alt': 'A wide frame with a chart of paired dots and a caption band, and no source line.',
+    'fail_caption': 'The gap grew from 23 points to 27',
+    'fail_chart': 'Chart S04, drawn by the chart kit',
+}
+R['23.14'] = {
+    'title': 'Name the host once, on a plate of its own, clear of the captions.',
+    'rule': ['The first time Dustin appears, set “Dustin Cathcart, Founder and Editor” on an opaque Newsprint plate in '
+             'the lower third, its foot 48 px above the caption zone. Show it once.'],
+    'why': 'A plate in the caption zone would sit under the player’s captions, and a viewer would lose both.',
+    'basis': 'Rules 16.10 and 16.11',
+    'specs': [('Plate', 'Newsprint, 1 px edge, padding 24 by 32 px'),
+              ('Words', 'Inter 600 and 400, 48 px wide, 37.5 px upright')],
+    'builders': ['Watch the host’s first seconds with captions on.'],
+    'correct_caption': 'The host frames with the name plate above the caption zone.',
+    'correct_alt': 'A wide and an upright frame holding a placeholder for the camera, with the name plate above the '
+                   'captions.',
+    'failure_caption': '<strong>Fails Rule 23.14.</strong> The name plate sits in the caption zone, under the captions.',
+    'failure_alt': 'A wide frame whose name plate is half covered by a caption band.',
+    'fail_name': 'Dustin Cathcart, Founder and Editor',
+    'fail_caption': 'Which age groups told the Census Bureau they voted',
+    'fail_placeholder': 'Placeholder: Dustin Cathcart on camera',
+}
+
+# ---- Group 6, YouTube
+R['23.15'] = {
+    'title': 'Set the banner’s words in the band every screen shows, inside YouTube’s safe area.',
+    'rule': ['Set the tagline right-aligned in two lines inside the centered 1,544 by 413 px band of the 2,560 by 1,440 '
+             'banner, the band YouTube shows on every computer and phone. Keep the rest of the file free of words.'],
+    'why': 'YouTube shows the same thin band at every window width, so a word outside it never reaches most readers.',
+    'basis': 'Rule 02.23; YouTube Help, read December 1, 2026; our measure of a channel page',
+    'specs': [('File', '2,560 by 1,440 px'), ('Band', 'y 514 to 926, measured'),
+              ('Tagline', '131.3 px, right-aligned to x 2,028'), ('Strip', 'Charcoal, y 870 to 926')],
+    'builders': ['Look at the channel on a phone and a computer after you upload the banner.'],
+    'correct_caption': 'The banner with the band each screen shows, and the channel on a phone and a computer.',
+    'correct_alt': 'A Newsprint banner with the tagline over a Charcoal strip, and the channel page at two widths.',
+    'failure_caption': '<strong>Fails Rule 23.15.</strong> The tagline sits at the banner’s top left, outside the band '
+                       'every screen shows.',
+    'failure_alt': 'A banner whose tagline sits above a dashed band marked What a computer or phone shows.',
+    'fail_band': 'What a computer or phone shows',
+}
+R['23.16'] = {
+    'title': 'Make the thumbnail the video’s question in large words, and put nothing on it the title does not say.',
+    'rule': ['Set the video’s question on the thumbnail and nothing else, at 216.6 px on its 1,920 px layout, clear of '
+             'YouTube’s length badge at the lower right.'],
+    'why': 'YouTube prints the title beside the thumbnail and gives it no alt, so the picture can carry only words the '
+           'title carries, and a list draws it small.',
+    'basis': 'Rule 16.10; YouTube Help, read December 1, 2026',
+    'specs': [('File', '3,840 by 2,160 px, a 1,920 px layout drawn twice'), ('Question', '216.6 px, three lines at most'),
+              ('Kept clear', 'The lower right 384 by 216 px')],
+    'builders': ['Check the thumbnail at 360 px wide, a phone’s feed.'],
+    'correct_caption': 'The thumbnail, and the same in a 360 px phone feed.',
+    'correct_alt': 'A Newsprint thumbnail with the question in large type over a Charcoal band, at full size and in a '
+                   'phone feed.',
+    'failure_caption': '<strong>Fails Rule 23.16.</strong> A figure with its source line, which a phone’s feed draws '
+                       'at about 2 px.',
+    'failure_alt': 'A small thumbnail with a large figure and a source line too small to read.',
+    'fail_figure': f'{GAP_2024} points',
+    'fail_counts': 'the gap in reported voting between citizens 18 to 24 and 65 and over, 2024',
+    'fail_source': phrases_in('Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. '
+                              'Self-reported voting; margins of error computed by Oath & Action.', S04['source'],
+                              'R 23.16 fail_source'),
+}
+R['23.17'] = {
+    'title': 'Keep a Short’s cover inside the 4:5 box YouTube may cut it to.',
+    'rule': ['Set every word of the 2,160 by 3,840 px cover inside its centered 4:5 box, y 285 to 1,635 on its 1,080 px '
+             'layout, with 64 px at each side.'],
+    'why': 'YouTube puts a 4:5 thumbnail on a vertical video in some lists, and a word outside the box is cut there.',
+    'basis': 'YouTube Help, read December 1, 2026',
+    'specs': [('File', '2,160 by 3,840 px'), ('Box', '1,080 by 1,350 px on the layout, centered'),
+              ('Question', '121.8 px, four lines at most')],
+    'builders': ['Crop the cover to 4:5 yourself and read every word.'],
+    'correct_caption': 'The Shorts cover with its 4:5 box, and the cut YouTube may make.',
+    'correct_alt': 'An upright Newsprint cover with the question inside a centered box, and the same cut to 4:5.',
+    'failure_caption': '<strong>Fails Rule 23.17.</strong> The question sits at the cover’s top, cut by the 4:5 box.',
+    'failure_alt': 'An upright cover whose question starts above a dashed box marked YouTube’s 4:5 cut.',
+    'fail_box': 'YouTube’s 4:5 cut',
+}
+
+# ---- Group 7, TikTok
+R['23.18'] = {
+    'title': 'Take the title frame as the video’s cover, its words clear of TikTok’s buttons and caption.',
+    'rule': ['Choose the title frame’s moment as the cover, so its question sits inside TikTok’s safe zone and inside '
+             'the centered 3:4 a profile grid may keep.'],
+    'why': 'TikTok draws the cover from a moment of the video, under its own buttons and caption.',
+    'basis': 'TikTok’s ads and developer pages, read December 1, 2026',
+    'specs': [('Cover', 'The title frame, 1,080 by 1,920 px'), ('Zone', 'x 120 to 960, y 240 to 1,260')],
+    'builders': ['Pick the cover in TikTok and look at the profile grid.'],
+    'correct_caption': 'The profile on a phone, the title frame as the cover in its grid.',
+    'correct_alt': 'A TikTok profile at 390 px with the B avatar and three covers in its grid.',
+    'failure_caption': '<strong>Fails Rule 23.18.</strong> A cover taken mid-video, its words under TikTok’s caption.',
+    'failure_alt': 'An upright cover whose words sit under a box marked TikTok’s caption and buttons.',
+    'fail_box': 'TikTok’s caption and buttons',
+}
+R['23.19'] = {
+    'title': 'Carry a chart in a photo carousel, one whole thought a photo, the chart drawn at the 36 px floor.',
+    'rule': ['Lay each 1,080 by 1,920 px photo out at 387 px and draw it 2.79 times, so the chart kit’s 13 px words land '
+             'at 36 px. Give each photo one thought, its place in words and the 96 px sign-off.'],
+    'why': 'A phone shows a photo full width, where 36 px words read at 13 px.',
+    'basis': 'Rules 14.141 and 23.7; DL14-6',
+    'specs': [('Photo', '1,080 by 1,920 px, WebP'), ('Chart', 'S20 at 236 px, scale 2.79'),
+              ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing')],
+    'builders': ['Swipe the carousel on a phone before you post it.'],
+    'correct_caption': 'The five photos, and the chart’s photo as a phone shows it.',
+    'correct_alt': 'Five upright photos on Newsprint, the second with chart S20, and that photo on a phone with TikTok’s '
+                   'buttons.',
+    'failure_caption': '<strong>Fails Rule 23.19.</strong> The guide’s drawing pasted on a photo: its words at about '
+                       '5 px on a phone.',
+    'failure_alt': 'An upright photo with a small chart whose labels are too small to read.',
+}
+R['23.20'] = {
+    'title': 'Write the description to carry every photo’s words and the whole source line, since TikTok takes no alt.',
+    'rule': ['Put every photo’s words in order in the description, then the chart’s whole source line, and say in words '
+             'where the transcript and the chart’s page are.'],
+    'why': 'TikTok gives a photo no alt field, so a reader who cannot see the photos meets them in the description.',
+    'basis': 'Rule 19.4; TikTok’s developer pages, read December 1, 2026',
+    'specs': [('Title', '90 characters'), ('Description', '4,000 characters')],
+    'builders': ['Read the description without the photos.'],
+    'correct_caption': 'Each photo’s words beside the description that carries them.',
+    'correct_alt': 'A table of each photo’s words and the description.',
+    'failure_caption': '<strong>Fails Rule 23.20.</strong> A description with no finding, no source and no route to the '
+                       'transcript.',
+    'failure_alt': 'A description reading Swipe to see.',
+    'table_head': ['Photo', 'Its words'],
+    'fail_label': 'Description',
+    'fail_desc': 'Swipe to see.',
+}
+
+# ---- Group 8, LinkedIn
+R['23.21'] = {
+    'title': 'Give the company page and the founder’s profile each its own cover, the tagline clear of the logo and the '
+             'photo.',
+    'rule': ['Set the tagline right-aligned in two lines at each cover’s right, over a Charcoal foot strip, and keep the '
+             'lower left clear: x 55 to 564 of the company cover, measured, and our estimate of the profile photo’s box.'],
+    'why': 'LinkedIn sets the logo and the photo over each cover’s lower left and trims its edges by screen.',
+    'basis': 'LinkedIn Help, read December 1, 2026; our measure of a public company page',
+    'specs': [('Company cover', '1,512 by 256 px, the tagline at 77.5 px'),
+              ('Personal cover', '1,584 by 396 px, the tagline at 81.2 px'),
+              ('Logo', 'B on the Charcoal tile, 400 by 400 px')],
+    'builders': ['Look at both pages on a phone after you upload.'],
+    'correct_caption': 'Both covers, and both pages on a phone and a computer.',
+    'correct_alt': 'Two Newsprint covers with the tagline at the right over a Charcoal strip, and the pages at two widths.',
+    'failure_caption': '<strong>Fails Rule 23.21.</strong> The tagline sits at the cover’s lower left, under the logo.',
+    'failure_alt': 'A company cover whose tagline is covered by a Charcoal logo tile.',
+}
+R['23.22'] = {
+    'title': 'Post one card whole at 4:5, with its full alt in LinkedIn’s ALT field.',
+    'rule': ['Post a 1,080 by 1,350 px card, which LinkedIn shows whole, and paste the full alt into its ALT field.'],
+    'why': 'LinkedIn cuts anything taller than 4:5, and a reader needs every word on the card in its alt.',
+    'basis': 'Rule 23.2; LinkedIn Help, read December 1, 2026',
+    'specs': [('Card', '1,080 by 1,350 px, A01’s layout'), ('Alt', 'Up to 4,086 characters')],
+    'builders': ['Paste the full alt before you post, and read the post on a phone.'],
+    'correct_caption': 'The card at true size and in LinkedIn’s feed.',
+    'correct_alt': 'A Newsprint card with a figure and a Charcoal band, and the same card in a feed.',
+    'failure_caption': '<strong>Fails Rule 23.22.</strong> A taller card that LinkedIn cuts to 4:5: its source line and '
+                       'sign-off are gone.',
+    'failure_alt': 'A tall card whose foot band lies below a dashed line marked LinkedIn’s 4:5 cut.',
+    'fail_cut': 'LinkedIn’s 4:5 cut',
+    # DL14-7's band line, word for word; the build checks each phrase against S76's whole source line (DL14-10)
+    'fail_source': 'Federal Election Commission, current campaigns file, 2023 to 2024 cycle, all House candidates. '
+                   'Summed by Oath & Action.',
+}
+R['23.23'] = {
+    'title': 'Post a document as a tagged PDF, one whole thought a page, and carry its reading in the post.',
+    'rule': ['Export the document as a tagged PDF with a title, its language and real text, one thought a page and its '
+             'place in words, and give its finding and source in the post’s words.'],
+    'why': 'LinkedIn shows each page as a picture, so the post and the tagged file carry the reading.',
+    'basis': 'LinkedIn Help, read December 1, 2026; WCAG 2.2 through WCAG2ICT',
+    'specs': [('Pages', 'Six at 1,080 by 1,350 px'), ('PDF', 'Tagged, titled, en-US, under 100 MB')],
+    'builders': ['Open the PDF with a screen reader before you post it.'],
+    'correct_caption': 'The six pages, and a line that opens the PDF.',
+    'correct_alt': 'Six Newsprint pages with Charcoal foot bands, the second holding chart S18.',
+    'failure_caption': '<strong>Fails Rule 23.23.</strong> A sentence runs from one page onto the next.',
+    'failure_alt': 'Two pages side by side, one sentence cut between them.',
+}
+R['23.24'] = {
+    'title': 'Link to our page in a post of its own, and let LinkedIn draw the page’s card.',
+    'rule': ['Post the link alone when a post exists to send readers to our page, so LinkedIn draws the page’s share '
+             'image as its card. The page must carry its share image in its tags.'],
+    'why': 'LinkedIn draws a card from the page’s own tags, and with no share image it draws none.',
+    'basis': 'Rule 20.10; LinkedIn Help, read December 1, 2026',
+    'specs': [('Card', '1,200 by 627 px or larger, 1.91:1'), ('Tags', 'Open Graph, the image 5 MB at most')],
+    'builders': ['Paste the address into LinkedIn’s post box and wait for the card before you post.'],
+    'correct_caption': 'The page’s card as LinkedIn draws it.',
+    'correct_alt': 'A link card with the page’s share image, its title and our address.',
+    'failure_caption': '<strong>Fails Rule 23.24.</strong> The page carries no share image in its tags, so LinkedIn draws '
+                       'no picture.',
+    'failure_alt': 'A link card with no picture, only a gray box, the page’s title and our address.',
+    'fail_box': 'No picture',
+}
+
 VIEW_WORDS = {'x-sizes': 'X, estimated', 'threads-sizes': 'Threads, measured', 'instagram-sizes': 'Instagram, estimated',
               'header': '1,500 by 500 px, the file', 'profile-1440': '1440 px, the profile', 'profile-390': '390 px, the profile',
               'x': 'X, 1,080 by 1,350 px', 'x-feed': 'X, in a 390 px feed', 'threads': 'Threads, 1,080 by 1,350 px',
@@ -743,6 +1054,30 @@ VIEW_WORDS = {'x-sizes': 'X, estimated', 'threads-sizes': 'Threads, measured', '
               'slide-1': 'slide 1', 'slide-2': 'slide 2', 'slide-3': 'slide 3', 'slide-4': 'slide 4', 'slide-5': 'slide 5',
               'slide-6': 'slide 6', 'story': '1,080 by 1,920 px',
               'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen'}
+# chat 14 (DD-4e): the line over each new row of frames, the lines that open a frame's export on a phone (AL-71, DR-332)
+# and the PDF's line; drafts for the editor
+VIEW_WORDS.update({
+    'youtube-sizes': 'YouTube, measured and stated', 'tiktok-sizes': 'TikTok, measured', 'linkedin-sizes': 'LinkedIn, measured',
+    '1920-title': 'The title frame, 1,920 by 1,080 px', '1080-title': 'The title frame, 1,080 by 1,920 px',
+    '1920-end': 'The end frame, 1,920 by 1,080 px', '1080-end': 'The end frame, 1,080 by 1,920 px',
+    '1920-s04': 'S04, 1,920 by 1,080 px', '1080-s04-whole': 'S04 with its whole source line, 1,080 by 1,920 px',
+    '1920-host': 'The host frame, 1,920 by 1,080 px', '1080-host': 'The host frame, 1,080 by 1,920 px',
+    'banner': 'The banner, 2,560 by 1,440 px', 'banner-devices': 'The band a computer, a tablet and a phone show',
+    'channel-1440': '1440 px, the channel', 'channel-390': '390 px, the channel',
+    'thumbnail': 'The thumbnail, 3,840 by 2,160 px', 'thumbnail-feed-360': 'In a 360 px phone feed',
+    'shorts-cover': 'The Shorts cover, 2,160 by 3,840 px', 'shorts-cover-4x5': 'Cut to 4:5',
+    'photo-1': 'Photo 1', 'photo-2': 'Photo 2', 'photo-3': 'Photo 3', 'photo-4': 'Photo 4', 'photo-5': 'Photo 5',
+    'photo-2-app-390': 'Photo 2 in TikTok on a 390 px phone',
+    'company-cover': 'The company cover, 1,512 by 256 px', 'personal-cover': 'The personal cover, 1,584 by 396 px',
+    'company-1440': '1440 px, the company page', 'company-390': '390 px, the company page',
+    'personal-1440': '1440 px, the profile, our estimate', 'personal-390': '390 px, the profile, our estimate',
+    'page-1': 'Page 1', 'page-2': 'Page 2', 'page-3': 'Page 3', 'page-4': 'Page 4', 'page-5': 'Page 5', 'page-6': 'Page 6',
+    'linkedin': 'LinkedIn, 1,080 by 1,350 px', 'linkedin-feed': 'In LinkedIn’s feed', 'linkedin-card': 'A link on LinkedIn',
+    'drawn': 'drawn 278 px wide on a 1440 px screen',
+    'frame_line': 'Open the {size} frame at true size',
+    'wide_line': 'Open the {w} px page in the {theme} theme at true size',
+    'pdf_line': 'Open the LinkedIn document, a tagged PDF of {n} pages',
+})
 
 WCAG = {'23.2': ['1.4.3'], '23.3': ['1.1.1'], '23.7': ['1.3.2'], '23.10': ['1.1.1']}
 TOKENS = {
@@ -769,6 +1104,27 @@ RELATED = {
     '23.9': (['14'], ['14.141']),
     '23.10': (['14', '16'], ['14.141', '16.7']),
 }
+# chat 14 (DD-4e); the WCAG rows are the design director's suggestion, for the accessibility lead's word
+WCAG.update({'23.11': ['1.2.2'], '23.12': ['1.2.5', '2.3.1'], '23.13': ['1.1.1', '1.4.3'], '23.14': ['1.2.2'],
+             '23.16': ['1.1.1'], '23.19': ['1.4.3'], '23.20': ['1.1.1'], '23.21': ['1.1.1'], '23.22': ['1.1.1'],
+             '23.23': ['1.1.1', '1.3.1', '1.3.2', '2.4.2', '3.1.1']})
+TOKENS.update({
+    '23.11': ['oa.color.surface.newsprint', 'oa.color.surface.charcoal'], '23.12': ['oa.type.title', 'oa.type.h3'],
+    '23.13': ['oa.color.surface.charcoal'], '23.14': ['oa.color.surface.newsprint'],
+    '23.15': ['oa.type.section', 'oa.color.surface.charcoal'], '23.16': ['oa.type.section', 'oa.color.surface.charcoal'],
+    '23.17': ['oa.type.section'], '23.18': ['oa.color.surface.newsprint'], '23.19': ['oa.color.surface.charcoal'],
+    '23.20': ['oa.type.bodySmall'], '23.21': ['oa.type.section', 'oa.color.surface.charcoal', 'oa.component.appIcon.tile'],
+    '23.22': ['oa.type.title', 'oa.type.figure'], '23.23': ['oa.type.h3', 'oa.color.surface.charcoal'],
+    '23.24': ['oa.color.surface.newsprint'],
+})
+RELATED.update({
+    '23.11': (['16'], ['16.10', '16.11']), '23.12': (['02', '16'], ['02.24', '16.10']),
+    '23.13': (['13', '16'], ['13.6', '16.10']), '23.14': (['16'], ['16.10', '16.11']),
+    '23.15': (['02'], ['02.23', '23.4']), '23.16': (['16'], ['16.10', '23.3']), '23.17': (['16'], ['23.16']),
+    '23.18': (['16'], ['16.10', '23.11']), '23.19': (['11', '14'], ['14.141', '23.7']), '23.20': (['19'], ['19.4', '23.3']),
+    '23.21': (['04'], ['04.7', '23.4']), '23.22': (['14'], ['14.141', '23.2']), '23.23': (['14', '19'], ['14.141', '19.4']),
+    '23.24': (['20'], ['20.10', '23.5']),
+})
 
 
 # ================================================================================================ LAYOUT
@@ -873,10 +1229,13 @@ def kit_plate(aid):
     return json.loads(f.read_text())
 
 
-def app(aid, views=None):
+def app(aid, views=None, switch=None):
+    """The kit's placeholder (contract C4). switch "on" opens the plate with its overlay showing, for a rule the overlay
+    teaches (DQ-4), as chapter 22's Rule 22.7 does"""
     kit_plate(aid)
     v = f' data-oa-app-views="{views}"' if views else ''
-    return f'<div data-oa-app="{aid}"{v}></div>'
+    sw = f' data-oa-app-switch="{switch}"' if switch else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}></div>'
 
 
 ROWS_CSS_0 = '.rw2+.rw2{margin-top:32px}'
@@ -981,7 +1340,12 @@ def s_opener():
 
 
 def s23_1_correct():
-    return kit_correct('s-23-1-correct', '23.1', [('A22', [['threads-sizes'], ['x-sizes'], ['instagram-sizes']])],
+    # chat 14 (DD-4b to DD-4d): YouTube's, TikTok's and LinkedIn's rows join once the kit draws them in A22
+    layout = [['threads-sizes'], ['x-sizes'], ['instagram-sizes']]
+    more = [['youtube-sizes'], ['tiktok-sizes'], ['linkedin-sizes']]
+    if all(k[0] in views_of('A22') for k in more):
+        layout += more
+    return kit_correct('s-23-1-correct', '23.1', [('A22', layout)],
                        'Drawn by the application kit (A22, chapter 23’s views).')
 
 
@@ -1199,21 +1563,521 @@ def s23_10_failure():
                       'under the reply bar.')
 
 
+
+# ================================================================================================ chat 14 LAYOUT (DD-4)
+# The design director's layout turn, chat 14 (December 1, 2026): Rules 23.11 to 23.24 in groups 5 to 8, from DD-4a to
+# DD-4e of work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md and Engineer V's contract EV-C2 (its view keys). A new
+# group joins the chapter only when every plate it needs is built, and only after the groups before it; until then the
+# chapter writes as before and the build lists what waits. Rule 23.1 gains A22's YouTube, TikTok and LinkedIn rows once the
+# kit draws them.
+EXPORTS = ROOT / 'work/build/exports/phase-4'
+EXPORT_HREF = 'exports/{file}'      # DR-332: the exports go up beside the published page, as chapter 20's lines open them
+_MAN = []
+_MAN_FILE = []
+
+
+def _manifest():
+    if not _MAN and not _MAN_FILE:
+        man = sorted(EXPORTS.glob('*_Phase-4-Exports-Manifest.json'))
+        _MAN_FILE.extend(man[-1:])
+        _MAN.extend(json.loads(man[-1].read_text())['files'] if man else [])
+    return _MAN
+
+
+def export_of(aid, key, fmt='png'):
+    """The export a view stands for, from the kit's manifest: its own file at its row's pixels, never an overlay twin."""
+    for f in _manifest():
+        if (f.get('spec') == aid and f.get('view') == key and f.get('format') == fmt and not f.get('overlay')
+                and (EXPORTS / f['file']).exists()):
+            return f
+    return None
+
+
+def views_of(aid):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    return {v['key']: v for v in json.loads(f.read_text()).get('views', [])} if f.exists() else {}
+
+
+def appv(aid, keys, switch=None):
+    """The kit's placeholder for views the kit has drawn; Waiting until every one is in its plate (a plate may exist
+    with chat 13b's views only, as A22's, A33's and A37's do)."""
+    by = views_of(aid)
+    miss = [k for k in keys if k not in by]
+    if not by or miss:
+        raise Waiting(f'the kit has not drawn {aid} {", ".join(miss or keys)} yet')
+    return app(aid, ' '.join(keys), switch)
+
+
+# Wide frames that are not pages keep their frame and gain a line under 48em that opens their PNG at true size (AL-71);
+# a wide page frame gives way to its line under 48em, its phone frames first (DR-332, chapter 20's form); A43's PDF has
+# its line at every width (AL-71). Vertical frames sit in items 280 px wide, so a frame draws 278 px at every width, over
+# the 270 px its overlay keys are sized for (DD-4a, DQ-4), and the items wrap to one a line on a phone.
+WIDE_KEYS = {'1920-title', '1920-s04', '1920-host', '1920-end', 'banner', 'thumbnail', 'company-cover', 'personal-cover'}
+NARROW = ('.fl{display:none}.wl{display:none}'
+          '.pl{margin:8px 0 0;font:var(--oa-type-body-small)}'
+          '.pl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
+          '.vp{display:flex;flex-wrap:wrap;gap:32px 24px;align-items:flex-start}.vi{flex:0 0 280px;max-width:100%}'
+          '.vp .rw2+.rw2{margin-top:0}.vp+.rw2,.rw2+.vp,.vp+.vp{margin-top:32px}'
+          '@media (max-width:47.99em){.fl{display:block;margin:8px 0 0;font:var(--oa-type-body-small)}'
+          '.fl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
+          '.w:has(>.wln){display:flex;flex-direction:column;row-gap:8px}.w:has(>.wln)>.rw2{margin-top:0}'
+          '.w:has(>.wln)>.wph{margin-bottom:24px}.w>.wln{order:1}'
+          '.w>.wln>:not(.wl){display:none}.w>.wln>.wl{display:block;margin:0;font:var(--oa-type-body-small)}'
+          '.wl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}}')
+
+
+def _line(cls, f, words):
+    return f'<p class="{cls}"><a href="{EXPORT_HREF.format(file=f["file"])}">{_esc(words)}</a></p>'
+
+
+def frame_line(aid, key):
+    f = export_of(aid, key) if key in WIDE_KEYS else None
+    return _line('fl', f, VIEW_WORDS['frame_line'].format(size=f['size'])) if f else ''
+
+
+def _page_w(key):
+    m = re.search(r'-(\d{3,4})$', key)
+    return int(m.group(1)) if m else None
+
+
+def wide_line(aid, key):
+    f = export_of(aid, key) if (_page_w(key) or 0) >= 1024 else None
+    return _line('wl', f, VIEW_WORDS['wide_line'].format(w=_page_w(key), theme='light')) if f else ''
+
+
+def frows(aid, layout, switch=None):
+    """Rows of frames, one placeholder a row, each wide frame with its line for phones (AL-71)."""
+    return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
+                   f'{appv(aid, r, switch)}{legend(aid, r)}{"".join(frame_line(aid, k) for k in r)}</div>' for r in layout)
+
+
+def prows(aid, layout):
+    """Rows of a platform's pages (DR-332): under 48em the phone frames first, and a wide page's row gives way to the
+    line that opens its export, once the kit exports one; until then it stays a frame, as chapter 20's do."""
+    lines = any(wide_line(aid, k) for r in layout for k in r)
+    out = ''
+    for r in layout:
+        each = [wide_line(aid, k) for k in r]
+        wl = ''.join(each) if all(each) else ''
+        cls = 'rw2 wln' if wl else 'rw2 wph' if lines and all((_page_w(k) or 9999) <= 390 for k in r) else 'rw2'
+        out += (f'<div class="{cls}"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
+                f'{appv(aid, r)}{legend(aid, r)}{wl}</div>')
+    return out
+
+
+def vrows(aid, keys, switch=None):
+    """Upright frames, each in its own 280 px item, two or more a line from 48em and one a line on a phone."""
+    sw = switch if isinstance(switch, dict) else {k: switch for k in keys}
+    items = ''.join(f'<div class="rw2 vi"><p class="lab sec">{VIEW_WORDS[k]}, {VIEW_WORDS["drawn"]}</p>'
+                    f'{appv(aid, [k], sw.get(k))}{legend(aid, [k])}</div>' for k in keys)
+    return f'<div class="vp">{items}</div>'
+
+
+def pdf_line(aid):
+    f = next((x for x in _manifest() if x.get('spec') == aid and x.get('format') == 'pdf'
+              and (EXPORTS / x['file']).exists()), None)
+    if not f:
+        raise Waiting(f'the kit has not exported {aid}’s PDF yet')
+    n = len([k for k in views_of(aid) if k.startswith('page-')])
+    return _line('pl', f, VIEW_WORDS['pdf_line'].format(n=n))
+
+
+def kit_correct2(sid, rid, body, apps, notes, manifest=False):
+    r = R[rid]
+    html = css(ROWS_CSS + NARROW) + LG_STYLE + '<div class="w">' + body + '</div>'
+    inputs = [KIT_PLATES / f'{a.lower()}.json' for a in apps] + (_MAN_FILE if manifest or 'href="exports/' in body else [])
+    return spec(sid, html, rid, r['correct_alt'], kit_inputs=inputs, notes=notes)
+
+
+# ---- the correct plates (DD-4e)
+def s23_11_correct():
+    body = vrows('A38', ['1080-title', '1080-end'], 'on') + frows('A38', [['1920-title']], 'on')
+    return kit_correct2('s-23-11-correct', '23.11', body, ['A38'],
+                        'Drawn by the application kit (A38); the safe areas show at load, since the rule teaches them.')
+
+
+def s23_12_correct():
+    return kit_correct2('s-23-12-correct', '23.12', frows('A38', [['1920-end']]), ['A38'],
+                        'Drawn by the application kit (A38), with YouTube’s end screen box in its overlay.')
+
+
+def s23_13_correct():
+    body = frows('A38', [['1920-s04']]) + vrows('A38', ['1080-s04-whole'])
+    return kit_correct2('s-23-13-correct', '23.13', body, ['A38'],
+                        'Drawn by the application kit (A38): S04 by the chart kit; version B of the upright frame waits '
+                        'for board 2 (DR-350).')
+
+
+def s23_14_correct():
+    body = frows('A38', [['1920-host']]) + vrows('A38', ['1080-host'])
+    return kit_correct2('s-23-14-correct', '23.14', body, ['A38'], 'Drawn by the application kit (A38).')
+
+
+def s23_15_correct():
+    body = (frows('A39', [['banner']], 'on') + frows('A39', [['banner-devices']])
+            + prows('A39', [['channel-390'], ['channel-1440']]))
+    return kit_correct2('s-23-15-correct', '23.15', body, ['A39'],
+                        'Drawn by the application kit (A39); the banner’s band shows at load, since the rule teaches it.')
+
+
+def s23_16_correct():
+    return kit_correct2('s-23-16-correct', '23.16', frows('A39', [['thumbnail'], ['thumbnail-feed-360']]), ['A39'],
+                        'Drawn by the application kit (A39).')
+
+
+def s23_17_correct():
+    return kit_correct2('s-23-17-correct', '23.17', vrows('A39', ['shorts-cover', 'shorts-cover-4x5'],
+                                                          {'shorts-cover': 'on'}), ['A39'],
+                        'Drawn by the application kit (A39); the 4:5 box shows at load, since the rule teaches it.')
+
+
+def s23_18_correct():
+    return kit_correct2('s-23-18-correct', '23.18', prows('A40', [['profile-390']]), ['A40'],
+                        'Drawn by the application kit (A40), the cover A38’s title frame.')
+
+
+def s23_19_correct():
+    body = vrows('A40', [f'photo-{i}' for i in range(1, 6)]) + frows('A40', [['photo-2-app-390']])
+    return kit_correct2('s-23-19-correct', '23.19', body, ['A40'], 'Drawn by the application kit (A40), S20 by the chart kit.')
+
+
+def s23_20_correct():
+    r = R['23.20']
+    a = PAGES.get('A40', {})
+    photos, desc = a.get('photos'), a.get('post_description')
+    if not photos or not desc:
+        raise Waiting('the editor has not written A40’s photo words and description yet (PAGES[\'A40\'])')
+    h = r['table_head']
+    words = lambda p: ' '.join(p) if isinstance(p, (list, tuple)) else str(p)
+    body = ''.join(f'<tr><td data-k="{h[0]}">{i}</td><td data-k="{h[1]}">{_esc(words(p))}</td></tr>'
+                   for i, p in enumerate(photos, 1))
+    body += f'<tr><td data-k="{h[0]}">{_esc(r["fail_label"])}</td><td data-k="{h[1]}">{_esc(desc)}</td></tr>'
+    html = (css(TABLE) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
+            + f'</tr></thead><tbody>{body}</tbody></table></div>')
+    return spec('s-23-20-correct', html, '23.20', r['correct_alt'],
+                notes='Written by this generator from A40’s words; the photos are the kit’s, in Rule 23.19’s plate.')
+
+
+def s23_21_correct():
+    body = (frows('A41', [['company-cover'], ['personal-cover']])
+            + prows('A41', [['company-390'], ['personal-390'], ['company-1440'], ['personal-1440']]))
+    return kit_correct2('s-23-21-correct', '23.21', body, ['A41'],
+                        'Drawn by the application kit (A41); the personal page is our estimate throughout.')
+
+
+def s23_22_correct():
+    return kit_correct2('s-23-22-correct', '23.22', frows('A33', [['linkedin'], ['linkedin-feed']]), ['A33'],
+                        'Drawn by the application kit (A33, A01’s layout with S76’s words).')
+
+
+def s23_23_correct():
+    body = vrows('A43', [f'page-{i}' for i in range(1, 7)]) + pdf_line('A43')
+    return kit_correct2('s-23-23-correct', '23.23', body, ['A43'],
+                        'Drawn by the application kit (A43) from the HTML its tagged PDF is written from.', manifest=True)
+
+
+def s23_24_correct():
+    return kit_correct2('s-23-24-correct', '23.24', frows('A37', [['linkedin-card']]), ['A37'],
+                        'Drawn by the application kit (A37), A09’s layout with S24’s words.')
+
+
+# ---- the failure plates: each draws one fault from the tokens, to its frame's scale in cqi (a 1,080 px frame is 100cqi),
+# a picture whose alt carries every word it shows (D4-211, D4-299)
+FV = ('.fv,.fh,.ft,.fc,.pg{position:relative;container-type:inline-size;overflow:hidden;'
+      'background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);'
+      'border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+      '.fv{width:min(100%,15rem);aspect-ratio:1080/1920}.fh{width:min(100%,30rem);aspect-ratio:16/9}'
+      '.ft{width:min(100%,22.5rem);aspect-ratio:16/9}.fc{width:min(100%,37.5rem);aspect-ratio:1512/256}'
+      '.pg{width:min(46%,11rem);aspect-ratio:1080/1350}'
+      '.ab{position:absolute;margin:0}'
+      '.bd2{position:absolute;left:0;right:0;margin:0;background:var(--oa-color-surface-charcoal);'
+      'color:var(--oa-color-text-primary-on-charcoal)}'
+      '.q{font-family:var(--oa-type-section-font-family);font-weight:var(--oa-type-section-font-weight);line-height:1.03;'
+      'letter-spacing:-0.025em}'
+      '.fg{font-family:var(--oa-type-figure-font-family);font-weight:var(--oa-type-figure-font-weight);line-height:1}'
+      '.cp{font-family:var(--oa-type-body-font-family);font-weight:600;line-height:1.15}'
+      '.pb{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;'
+      'margin:0;border:1px solid var(--oa-color-border-strong-on-newsprint);background:var(--oa-color-surface-newsprint);'
+      'color:var(--oa-color-text-secondary-on-newsprint);font-family:var(--oa-type-caption-font-family)}'
+      '.dsh{position:absolute;box-sizing:border-box;border:2px dashed var(--oa-color-text-primary-on-newsprint)}'
+      '.tile{position:absolute;background:var(--oa-color-surface-charcoal)}'
+      '.dim{color:var(--oa-color-text-secondary-on-newsprint)}')
+_CQI = 'A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: '
+
+
+def _fail(sid, rid, body, words, note, exempt=('scale', 'size'), extra_css=''):
+    r = R[rid]
+    alt = f'{r["failure_alt"]} Its words: ' + '; '.join(f'“{w}”' for w in words) + '.'
+    return spec(sid, css(FV + extra_css) + f'<div class="w">{body}</div>', rid, alt, exempt=list(exempt), readable=False,
+                notes=_CQI + note)
+
+
+def _st(**k):
+    return ';'.join(f'{a.replace("_", "-")}:{b}cqi' for a, b in k.items())
+
+
+def s23_11_failure():
+    r = R['23.11']
+    body = (f'<div class="fv"><p class="ab q" style="{_st(left=11.11, top=92, width=61.11, font_size=7.64)}">{r["fail_question"]}</p>'
+            f'<div class="bd2" style="{_st(top=104.44, height=11.11)}"><p class="ab cp" style="{_st(left=11.11, top=3.6, font_size=3.47)}">'
+            f'{r["fail_caption"]}</p></div>'
+            f'<p class="pb" style="{_st(left=72.22, top=77.78, width=10, height=37.78, font_size=2)}">{r["fail_buttons"]}</p></div>')
+    return _fail('s-23-11-failure', '23.11', body, [r['fail_question'], r['fail_caption'], r['fail_buttons']],
+                 'the question set low on an upright frame, its last lines under the caption band and TikTok’s buttons.')
+
+
+def s23_12_failure():
+    r = R['23.12']
+    body = (f'<div class="fh"><p class="ab q" style="{_st(left=57.5, top=2.81, width=37.5, font_size=5.83)}">{r["fail_step"]}</p>'
+            f'<p class="pb" style="{_st(left=60, top=25, width=33.33, height=18.75, font_size=2.5)}">{r["fail_element"]}</p>'
+            f'<div class="bd2" style="{_st(top=44.17, height=12.08)}"></div></div>')
+    return _fail('s-23-12-failure', '23.12', body, [r['fail_step'], r['fail_element']],
+                 'a wide end frame whose step sits in the right part, under a box for a YouTube end screen element.')
+
+
+def s23_13_failure():
+    r = R['23.13']
+    body = (f'<div class="fh"><p class="pb" style="{_st(left=5, top=2.81, width=60, height=26, font_size=2.5)}">'
+            f'{R["23.13"]["fail_chart"]}</p>'
+            f'<div class="bd2" style="{_st(top=44.17, height=12.08)}"><p class="ab cp" style="{_st(left=5, top=2.4, font_size=2.08)}">'
+            f'{r["fail_caption"]}</p></div></div>')
+    return _fail('s-23-13-failure', '23.13', body, [r['fail_chart'], r['fail_caption']],
+                 'a wide chart frame with the chart and its captions and no source line under the chart.')
+
+
+def s23_14_failure():
+    r = R['23.14']
+    body = (f'<div class="fh"><div class="dsh" style="{_st(left=1.25, top=1.25, width=97.5, height=53.75)}"></div>'
+            f'<p class="ab dim" style="{_st(left=5, top=2.81, font_size=2.08)}">{r["fail_placeholder"]}</p>'
+            f'<p class="pb" style="{_st(left=5, top=44.5, width=48, height=5.2, font_size=2.5)}">{r["fail_name"]}</p>'
+            f'<div class="bd2" style="{_st(top=46.6, height=5)}"><p class="ab cp" style="{_st(left=20, top=0.9, font_size=2.08)}">'
+            f'{r["fail_caption"]}</p></div></div>')
+    return _fail('s-23-14-failure', '23.14', body, [r['fail_placeholder'], r['fail_name'], r['fail_caption']],
+                 'a wide host frame whose name plate sits in the caption zone, half under the captions.')
+
+
+def s23_15_failure():
+    r = R['23.15']
+    body = (f'<div class="fh"><p class="ab q" style="{_st(left=4, top=3, width=60, font_size=5.13)}">{TAGLINE}</p>'
+            f'<div class="dsh" style="{_st(left=0.5, top=20.08, width=99, height=16.1)}"></div>'
+            f'<p class="ab dim" style="{_st(left=2, top=21, font_size=1.6)}">{r["fail_band"]}</p>'
+            f'<div class="bd2" style="{_st(top=33.98, height=2.19)}"></div></div>')
+    return _fail('s-23-15-failure', '23.15', body, [TAGLINE, r['fail_band']],
+                 'a 2,560 by 1,440 banner whose tagline sits above the band every computer and phone shows.')
+
+
+def s23_16_failure():
+    r = R['23.16']
+    body = (f'<div class="ft"><p class="ab fg" style="{_st(left=5, top=4, font_size=16)}">{r["fail_figure"]}</p>'
+            f'<p class="ab dim" style="{_st(left=5, top=24, width=80, font_size=2.2)}">{r["fail_counts"]}</p>'
+            f'<div class="bd2" style="{_st(top=45, height=11.25)}"><p class="ab" style="{_st(left=5, top=2, width=85, font_size=0.55)}">'
+            f'{r["fail_source"]}</p></div></div>')
+    return _fail('s-23-16-failure', '23.16', body, [r['fail_figure'], r['fail_counts'], r['fail_source']],
+                 'a thumbnail drawn 360 px wide, as a phone’s feed shows it, its source line at about 2 px.')
+
+
+def s23_17_failure():
+    r = R['23.17']
+    body = (f'<div class="fv"><p class="ab q" style="{_st(left=5.93, top=4, width=88, font_size=11.28)}">{_Q}</p>'
+            f'<div class="dsh" style="{_st(left=0.5, top=26.39, width=99, height=125)}"></div>'
+            f'<p class="ab dim" style="{_st(left=3, top=120, font_size=3)}">{r["fail_box"]}</p>'
+            f'<div class="bd2" style="{_st(top=127.78, height=50)}"></div></div>')
+    return _fail('s-23-17-failure', '23.17', body, [_Q, r['fail_box']],
+                 'an upright cover whose question starts above the centered 4:5 box YouTube may cut it to.')
+
+
+def s23_18_failure():
+    r = R['23.18']
+    body = (f'<div class="fv"><p class="ab q" style="{_st(left=11.11, top=122, width=61.11, font_size=7.64)}">{_Q}</p>'
+            f'<div class="dsh" style="{_st(left=0.5, top=116.67, width=99, height=60.6)}"></div>'
+            f'<p class="ab dim" style="{_st(left=3, top=112, font_size=3)}">{r["fail_box"]}</p></div>')
+    return _fail('s-23-18-failure', '23.18', body, [_Q, r['fail_box']],
+                 'an upright cover whose question sits in the bottom 660 px, under TikTok’s caption and buttons.')
+
+
+def s23_19_failure():
+    rows_ = ''.join(f'<p class="ab" style="{_st(left=30, top=60 + 4 * i, font_size=1.3)}">{g}</p>'
+                    f'<p class="tile" style="{_st(left=48, top=60.6 + 4 * i, width=20 + 4 * i, height=0.4)}"></p>'
+                    for i, g in enumerate(S20_GROUPS))
+    yrs = (f'<p class="ab dim" style="{_st(left=48, top=56, font_size=1.3)}">{S20["spec"]["labels"]["from"]}</p>'
+           f'<p class="ab dim" style="{_st(left=80, top=56, font_size=1.3)}">{S20["spec"]["labels"]["to"]}</p>')
+    body = (f'<div class="fv">{yrs}{rows_}<div class="bd2" style="{_st(top=127.78, height=50)}"></div></div>')
+    words = [S20['spec']['labels']['from'], S20['spec']['labels']['to']] + S20_GROUPS
+    return _fail('s-23-19-failure', '23.19', body, words,
+                 'a photo holding a chart drawn for the guide’s wide column, its labels at about 5 px on a phone.')
+
+
+def s23_20_failure():
+    r = R['23.20']
+    html = (css(PAIR) + f'<div class="w"><div class="pr"><p class="lab sec">{r["fail_label"]}</p>'
+            f'<p class="sm">{r["fail_desc"]}</p></div></div>')
+    return spec('s-23-20-failure', html, '23.20', r['failure_alt'],
+                notes='A drawing of a fault: a description with no finding, no source and no route to the transcript.')
+
+
+def s23_21_failure():
+    body = (f'<div class="fc"><p class="ab q" style="{_st(left=3.64, top=6.5, width=60, font_size=5.13)}">{TAGLINE}</p>'
+            f'<div class="bd2" style="{_st(top=14.29, height=2.65)}"></div>'
+            f'<div class="tile" style="{_st(left=3.64, top=7.34, width=16.2, height=16.2)}"></div></div>')
+    return _fail('s-23-21-failure', '23.21', body, [TAGLINE],
+                 'a 1,512 by 256 cover whose tagline sits at the lower left, under the logo’s Charcoal tile.')
+
+
+def s23_22_failure():
+    r = R['23.22']
+    band = phrases_in(R['23.22']['fail_source'], S76['source'], 'R 23.22 fail_source')
+    body = (f'<div class="fv"><p class="ab fg" style="{_st(left=5.93, top=60, font_size=9.63)}">{S76_FIGURE}</p>'
+            f'<div class="dsh" style="{_st(left=0.5, top=26.39, width=99, height=125)}"></div>'
+            f'<p class="ab dim" style="{_st(left=3, top=28, font_size=3)}">{r["fail_cut"]}</p>'
+            f'<div class="bd2" style="{_st(top=157.4, height=20.4)}"><p class="ab" style="{_st(left=5.93, top=3, width=70, font_size=3.33)}">'
+            f'{band}</p></div></div>')
+    return _fail('s-23-22-failure', '23.22', body, [S76_FIGURE, r['fail_cut'], band],
+                 'a 1,080 by 1,920 card with the dashed 4:5 cut LinkedIn makes, its band and source line below the cut.')
+
+
+def s23_23_failure():
+    words = S18['title'].split(' ')
+    half = len(words) // 2
+    a, b = ' '.join(words[:half]), ' '.join(words[half:])
+    page = lambda t, n: (f'<div class="pg"><p class="ab q" style="{_st(left=5.93, top=5.93, width=88, font_size=6.67)}">{t}</p>'
+                         f'<div class="bd2" style="{_st(top=104.26, height=20.74)}"></div></div>')
+    body = f'<div class="row">{page(a, 1)}{page(b, 2)}</div>'
+    return _fail('s-23-23-failure', '23.23', body, [a, b],
+                 'two pages of a document side by side, one sentence cut between them.')
+
+
+def s23_24_failure():
+    r = R['23.24']
+    body = (f'<div class="pr" style="max-width:34.5rem"><p class="pb" style="position:static;aspect-ratio:1.91;'
+            f'{ty("caption")}">{r["fail_box"]}</p><p class="sm">{S24["title"]}</p>'
+            f'<p class="cap">{ADDRESS} <span class="sec">{FRAME["illustrative"]}</span></p></div>')
+    alt = (f'{r["failure_alt"]} Its words: “{r["fail_box"]}”; “{S24["title"]}”; “{ADDRESS}”, labeled '
+           f'“{FRAME["illustrative"]}”.')
+    return spec('s-23-24-failure', css(FV + PAIR) + f'<div class="w">{body}</div>', '23.24', alt, readable=False,
+                notes='A drawing of a fault: LinkedIn’s link preview of a page that carries no share image, a box with '
+                      'no picture over the page’s title and our address.')
+
+
+# ---- the two extras
+EXTRA_CAPTIONS = {
+    'label': 'The caption files',
+    'caption': 'The video’s captions as its files set them, each cue with its times, and a line that opens each file.',
+    'alt': 'A table of the video’s caption cues, each with its start, its end and its words, and four links to the '
+           'caption files.',
+    'head': ['From', 'To', 'Words'],
+    'file_line': 'Open the {cut} cut’s caption file, {fmt}',
+    'cuts': {'Landscape': 'wide', 'Vertical': 'upright'},
+    'formats': {'vtt': 'WebVTT', 'srt': 'SubRip'},
+}
+
+
+def s23_captions():
+    e = EXTRA_CAPTIONS
+    cues = PAGES.get('A38', {}).get('cues')
+    if not cues:
+        raise Waiting('the editor has not written A38’s cues yet (PAGES[\'A38\'][\'cues\'])')
+    lst = cues.get('landscape') if isinstance(cues, dict) else cues
+    files = sorted((f for f in _manifest() if f.get('spec') == 'A38' and f.get('format') in e['formats']
+                    and (EXPORTS / f['file']).exists()), key=lambda f: f['file'])
+    if not files:
+        raise Waiting('the kit has not exported A38’s caption files yet')
+    h = e['head']
+    who = lambda c: (c.get('speaker') + ': ' if c.get('speaker') else '')
+    body = ''.join(f'<tr><td class="n" data-k="{h[0]}">{c["start"]}</td><td class="n" data-k="{h[1]}">{c["end"]}</td>'
+                   f'<td data-k="{h[2]}">{_esc(who(c) + c["text"])}</td></tr>' for c in lst)
+    cut = lambda f: next((v for k, v in e['cuts'].items() if k in f['file']), '')
+    links = ''.join(_line('pl', f, e['file_line'].format(cut=cut(f), fmt=e['formats'][f['format']])) for f in files)
+    html = (css(TABLE + NARROW) + '<div class="w"><table class="tb"><thead><tr>'
+            + ''.join(f'<th scope="col">{x}</th>' for x in h) + f'</tr></thead><tbody>{body}</tbody></table>{links}</div>')
+    return spec('s-23-captions', html, None, e['alt'], kit_inputs=_MAN_FILE,
+                notes='Written by this generator from A38’s cues; the files are the kit’s exports (AL-57, AL-63).')
+
+
+EXTRA_FILES = {
+    'label': 'The pictures and files',
+    'caption': 'Each picture and file this chapter shows, as a file in our exports, with its size.',
+    'head': ['Application', 'File', 'Size'],
+    'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
+    'apps': {'A30': 'X', 'A31': 'Threads', 'A32': 'Instagram', 'A33': 'One-figure cards', 'A34': 'Chart card',
+             'A35': 'A sequence of steps', 'A36': 'Story', 'A37': 'Link cards', 'A38': 'Video frames', 'A39': 'YouTube',
+             'A40': 'TikTok', 'A41': 'LinkedIn pages', 'A43': 'LinkedIn document'},
+    'formats': {'vtt': 'WebVTT captions', 'srt': 'SubRip captions', 'pdf': 'A tagged PDF', 'html': 'A transcript page'},
+}
+
+
+def s23_files():
+    e = EXTRA_FILES
+    files = [f for f in _manifest() if f.get('spec') in e['apps'] and not f.get('overlay')]
+    if not files:
+        raise Waiting('the exports manifest lists no chapter 23 file yet')
+    seen, rows_ = set(), []
+    for f in sorted(files, key=lambda f: (int(f['spec'][1:]), f['file'])):
+        if f['file'] in seen:
+            continue
+        seen.add(f['file'])
+        rows_.append(f)
+    h = e['head']
+    body = ''.join(f'<tr><td data-k="{h[0]}">{e["apps"][f["spec"]]}</td><td data-k="{h[1]}">{f["file"]}</td>'
+                   f'<td data-k="{h[2]}">{f.get("size") or e["formats"].get(f["format"], f["format"])}</td></tr>'
+                   for f in rows_)
+    html = (css(TABLE) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
+            + f'</tr></thead><tbody>{body}</tbody></table></div>')
+    return spec('s-23-files', html, None, e['alt'], kit_inputs=_MAN_FILE,
+                notes='Read from the kit’s exports manifest, as chapter 22’s list of files is.')
+
+
+# A new group joins the chapter when every plate of it builds, after the groups before it (rules, plates, extras)
+NEW_GROUPS = [
+    (['23.11', '23.12', '23.13', '23.14'],
+     [s23_11_correct, s23_11_failure, s23_12_correct, s23_12_failure, s23_13_correct, s23_13_failure, s23_14_correct,
+      s23_14_failure, s23_captions], [('23.14', 's-23-captions', EXTRA_CAPTIONS)]),
+    (['23.15', '23.16', '23.17'],
+     [s23_15_correct, s23_15_failure, s23_16_correct, s23_16_failure, s23_17_correct, s23_17_failure], []),
+    (['23.18', '23.19', '23.20'],
+     [s23_18_correct, s23_18_failure, s23_19_correct, s23_19_failure, s23_20_correct, s23_20_failure], []),
+    (['23.21', '23.22', '23.23', '23.24'],
+     [s23_21_correct, s23_21_failure, s23_22_correct, s23_22_failure, s23_23_correct, s23_23_failure, s23_24_correct,
+      s23_24_failure, s23_files], [('23.24', 's-23-files', EXTRA_FILES)]),
+]
+
+
 PLATES = [s_opener, s23_1_correct, s23_1_failure, s23_2_correct, s23_2_failure, s23_3_correct, s23_3_failure,
           s23_4_correct, s23_4_failure, s23_5_correct, s23_5_failure, s23_6_correct, s23_6_failure, s23_7_correct,
           s23_7_failure, s23_8_correct, s23_8_failure, s23_9_correct, s23_9_failure, s23_10_correct, s23_10_failure]
 
 
 # ------------------------------------------------------------------------------------------------ the chapter
-def build_chapter():
-    waiting = []
+def build_chapter(keep_staged=False):
+    """waiting: chat 13b's plates the kit has not drawn, which stop the write. staged: chat 14's groups not yet placed,
+    which wait without stopping it; each placed group's plates and extras join the chapter (keep_staged keeps an unplaced
+    group's built specimens, for --check, so their markup is checked too)."""
+    waiting, staged, extras = [], [], []
     for f in PLATES:
         try:
             f()
         except Waiting as e:
             waiting.append(f'{f.__name__}: {e}')
+    placed = {k for k in R if int(k.split('.')[1]) <= 10}
+    blocked = False
+    for rids, fns, ex in NEW_GROUPS:
+        before = set(ctx.specs)
+        miss = []
+        for f in fns:
+            try:
+                f()
+            except Waiting as e:
+                miss.append(f'{f.__name__}: {e}')
+        if blocked or miss:
+            staged += miss or [f'Rules {rids[0]} to {rids[-1]}: wait for the group before them']
+            blocked = True
+            if not keep_staged:
+                for sid in set(ctx.specs) - before:
+                    del ctx.specs[sid]
+            continue
+        placed |= set(rids)
+        extras += [{'after_rule': a, 'specimen': sid, 'label': e['label'], 'caption': e['caption']} for a, sid, e in ex]
     rules = []
-    for rid in sorted(R, key=lambda k: int(k.split('.')[1])):
+    for rid in sorted(placed, key=lambda k: int(k.split('.')[1])):
         r = R[rid]
         sid = 's-23-' + rid.split('.')[1]
         specs = [{'label': a, 'value': b} for a, b in r['specs']]
@@ -1231,23 +2095,25 @@ def build_chapter():
         'number': CH, 'anchor': 'social-and-video', 'title': W['title'], 'part': 'applications',
         'opener': {'specimen': 's-23-opener', 'caption': W['opener_caption']},
         'instruction': W['instruction'], 'intro': W['intro'],
-        'groups': [{'before_rule': b, 'number': i, 'title': t, 'line': l} for i, (b, t, l) in enumerate(W['groups'], 1)],
+        'groups': [{'before_rule': b, 'number': i, 'title': t, 'line': l}
+                   for i, (b, t, l) in enumerate([g for g in W['groups'] if g[0] in placed], 1)],
         'rules': rules,
-        'extras': [],
+        'extras': extras,
         'related_chapters': [{'chapter': c, 'reason': t} for c, t in W['related_chapters']],
         'sources': W['sources'],
     }
-    return ch, waiting
+    return ch, waiting, staged
 
 
-APPS = ('A30', 'A31', 'A32', 'A33', 'A34', 'A35', 'A36', 'A37')
+APPS = ('A30', 'A31', 'A32', 'A33', 'A34', 'A35', 'A36', 'A37', 'A38', 'A39', 'A40', 'A41', 'A43')
 
 
 def page_words(aid):
     if aid == 'all':
         return {k: page_words(k) for k in APPS}
     if aid in APPS:
-        return {'frame': FRAME, 'profile': PROFILE, 'tagline': TAGLINE, **PAGES.get(aid, {})}
+        extra = {'step_record': STEP} if aid == 'A38' else {}
+        return {'frame': FRAME, 'profile': PROFILE, 'tagline': TAGLINE, **extra, **PAGES.get(aid, {})}
     raise SystemExit(f'no application {aid}; use one of {", ".join(APPS)} or all')
 
 
@@ -1298,27 +2164,32 @@ def check_limits():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='build in memory and report; write nothing')
-    ap.add_argument('--page-words', metavar='ID', help='print one application’s words as JSON (A30 to A37, or all)')
+    ap.add_argument('--page-words', metavar='ID', help='print one application’s words as JSON (A30 to A43, or all)')
     a = ap.parse_args()
     if a.page_words:
         print(json.dumps(page_words(a.page_words), ensure_ascii=False, indent=1))
         return
     check_words()
-    ch, waiting = build_chapter()
+    ch, waiting, staged = build_chapter(keep_staged=a.check)
     B.check_chapter(ch)
     for w in waiting:
         print(f'  waiting: {w}')
+    for w in staged:
+        print(f'  not placed yet (chat 14): {w}')
     used = {ch['opener']['specimen']} | {x['specimen'] for x in ch['extras']}
     for rr in ch['rules']:
         used |= {rr['correct']['specimen'], rr['failure']['specimen']}
     ours = set(ctx.specs)
     total = sum(len(s['html'].encode()) for s in ctx.specs.values())
     print(f'chapter 23: {len(ch["rules"])} rules, {len(ctx.specs)} specimens built ({total:,} bytes before the kit’s frames),'
-          f' {len(waiting)} waiting')
+          f' {len(waiting)} waiting, {len(staged)} not placed yet')
     if a.check:
         missing = sorted(used - ours)
         if missing:
             print(f'  not built yet: {", ".join(missing)}')
+        extra = sorted(ours - used)
+        if extra:
+            print(f'  built and checked, waiting for their group: {", ".join(extra)}')
         return
     if waiting or used - ours or ours - used:
         raise SystemExit('not written: plates wait for the kit')

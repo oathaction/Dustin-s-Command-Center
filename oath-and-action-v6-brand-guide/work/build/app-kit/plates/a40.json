@@ -1,0 +1,341 @@
+{
+ "id": "A40",
+ "type": "social",
+ "title": null,
+ "css": "social.css",
+ "written": "2026-12-01T21:19:48.515Z",
+ "by": "work/build/app-kit/oa-app.mjs",
+ "switch_words": "Show the safe areas",
+ "words": [
+  {
+   "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
+   "id": "A30",
+   "sha256": "b65f72868079bc79aa3e7a9341c7e439683160811a068124ff21f103c2733402"
+  }
+ ],
+ "symbols": {
+  "oa-app-id-20261109-lockmark-48px-master-outline": "<symbol id=\"oa-app-id-20261109-lockmark-48px-master-outline\" viewBox=\"0 0 48 48\"><g fill=\"var(--link,#5D636D)\"><rect x=\"4.5\" y=\"4\" width=\"38\" height=\"1\"/><rect x=\"4\" y=\"4.5\" width=\"1\" height=\"38\"/><rect x=\"4.5\" y=\"23\" width=\"38\" height=\"1\"/><rect x=\"23\" y=\"4.5\" width=\"1\" height=\"38\"/><rect x=\"4.5\" y=\"42\" width=\"38\" height=\"1\"/><rect x=\"42\" y=\"4.5\" width=\"1\" height=\"38\"/></g><g fill=\"currentColor\"><path d=\"M3 1H6V2H7V3H8V6H7V7H6V8H3V7H2V6H1V3H2V2H3Z\"/><path d=\"M22 1H25V2H26V3H27V6H26V7H25V8H22V7H21V6H20V3H21V2H22Z\"/><path d=\"M41 1H44V2H45V3H46V6H45V7H44V8H41V7H40V6H39V3H40V2H41Z\"/><path d=\"M3 20H6V21H7V22H8V25H7V26H6V27H3V26H2V25H1V22H2V21H3Z\"/><path d=\"M22 20H25V21H26V22H27V25H26V26H25V27H22V26H21V25H20V22H21V21H22Z\"/><path d=\"M41 20H44V21H45V22H46V25H45V26H44V27H41V26H40V25H39V22H40V21H41Z\"/><path d=\"M3 39H6V40H7V41H8V44H7V45H6V46H3V45H2V44H1V41H2V40H3Z\"/><path d=\"M22 39H25V40H26V41H27V44H26V45H25V46H22V45H21V44H20V41H21V40H22Z\"/></g><path fill=\"var(--lever,#E63946)\" d=\"M40 38H45V39H46V40H47V45H46V46H45V47H40V46H39V45H38V40H39V39H40Z\"/></symbol>",
+  "oa-app-id-20261028-amp-b-display-master": "<symbol id=\"oa-app-id-20261028-amp-b-display-master\" viewBox=\"0 -1.34 93.29 102.69\"><path fill=\"currentColor\" d=\"M40.14 -1.34C26.43 -1.34 15 8 15 23.43C15 33.43 19 41.71 27.29 49.71C15.86 56.86 0 65.43 0 76.29C0 90.86 16.43 101.34 35.57 101.34C48.14 101.34 58.14 98.29 66.71 92C71.86 97.43 78.43 100 86.43 100H93.29V88C87.57 87.71 82 83.71 79.14 76.29C81.43 70 84.14 63.14 84.14 54.57V44.57H64.71V54H69C70.29 54 71 55.43 71 58C71 59.74 71.04 60.71 71.08 61.55C71.13 62.92 71.18 63.92 71 67.29L50.14 50.14C56.43 42.43 63.86 36.29 63.86 23.14C63.86 8.86 53.29 -1.34 40.14 -1.34ZM57.29 85.86C51.57 87.86 47.57 88.49 41 88.49C30.71 88.49 21.71 83.43 21.71 73.43C21.71 67.14 26.86 62.86 33.43 59.71ZM38.71 11.23C43.86 11.23 46.14 15.43 46.14 20.86C46.14 28.57 44.43 37 41 43.29C36.14 37.57 32.57 26.57 32.57 20.29C32.57 15.14 34.43 11.23 38.71 11.23Z\"/></symbol>",
+  "oa-app-id-20261028-l8-monogram-master": "<symbol id=\"oa-app-id-20261028-l8-monogram-master\" viewBox=\"0 0 299.67 108\"><path fill=\"currentColor\" d=\"M47.72 105.34Q34.23 105.34 23.39 99.37Q12.55 93.4 6.28 81.95Q0 70.51 0 54.07Q0 37.56 6.28 26.05Q12.55 14.54 23.39 8.6Q34.23 2.66 47.72 2.66Q61.14 2.66 71.95 8.6Q82.76 14.54 89.06 26.05Q95.37 37.56 95.37 54.07Q95.37 70.51 89.06 81.99Q82.76 93.46 71.95 99.4Q61.14 105.34 47.72 105.34ZM225.97 104H200L233.83 4H265.91L299.67 104H273.76L267.17 82.99H232.57ZM47.72 84.2Q54.9 84.2 60.07 80.71Q65.24 77.22 67.99 70.51Q70.74 63.8 70.74 54.07Q70.74 44.27 67.99 37.52Q65.24 30.78 60.07 27.29Q54.9 23.8 47.72 23.8Q40.54 23.8 35.37 27.29Q30.21 30.78 27.42 37.52Q24.63 44.27 24.63 54.07Q24.63 63.8 27.42 70.51Q30.21 77.22 35.37 80.71Q40.54 84.2 47.72 84.2ZM261.39 64.6 250.27 29.17H249.46L238.34 64.6H261.39Z\"/><path fill=\"var(--amp,#E63946)\" d=\"M139.87 2.66C126.16 2.66 114.73 12 114.73 27.43C114.73 37.43 118.73 45.71 127.01 53.71C115.59 60.86 99.73 69.43 99.73 80.29C99.73 94.86 116.16 105.34 135.3 105.34C147.87 105.34 157.87 102.29 166.44 96C171.59 101.43 178.16 104 186.16 104H193.01V92C187.3 91.71 181.73 87.71 178.87 80.29C181.16 74 183.87 67.14 183.87 58.57V48.57H164.44V58H168.73C170.01 58 170.73 59.43 170.73 62C170.73 63.74 170.77 64.71 170.81 65.55C170.86 66.92 170.91 67.92 170.73 71.29L149.87 54.14C156.16 46.43 163.59 40.29 163.59 27.14C163.59 12.86 153.01 2.66 139.87 2.66ZM157.01 89.86C151.3 91.86 147.3 92.49 140.73 92.49C130.44 92.49 121.44 87.43 121.44 77.43C121.44 71.14 126.59 66.86 133.16 63.71ZM138.44 15.23C143.59 15.23 145.87 19.43 145.87 24.86C145.87 32.57 144.16 41 140.73 47.29C135.87 41.57 132.3 30.57 132.3 24.29C132.3 19.14 134.16 15.23 138.44 15.23Z\"/></symbol>"
+ },
+ "views": [
+  {
+   "key": "photo-1",
+   "w": 1080,
+   "h": 1920,
+   "theme": "light",
+   "alt": "Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Documented: a Census Bureau survey 1 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 64.6,
+     "dark": 33.6,
+     "red": 0.01,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 1,
+     "words": "TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side"
+    },
+    {
+     "n": 2,
+     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+    },
+    {
+     "n": 3,
+     "words": "The bottom zone under TikTok’s caption, holding the Charcoal band"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 photo-1\" data-oa-app-type=\"social\" data-w=\"1080\" data-h=\"1920\" data-feed-w=\"387\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1920\" role=\"img\" aria-label=\"Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Documented: a Census Bureau survey 1 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1920px\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-k\" style=\"font-size:36.279px\">Finding<span class=\"s\"> · Homeownership</span></p><p class=\"so-h3\" style=\"margin-top:16px;font-size:72.558px;width:660px;text-wrap:balance\">The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.</p><p class=\"so-t\" style=\"font-size:41.86px;line-height:52px;margin-top:16px;width:660px;color:var(--oa-color-text-secondary-on-newsprint)\">Documented: a Census Bureau survey</p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">1 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><defs><pattern id=\"oa-app-hatch-a40-photo-1\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"3\" height=\"8\" style=\"fill:var(--oa-color-text-primary);fill-opacity:.45\"/></pattern><pattern id=\"oa-app-hatch-nc-a40-photo-1\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect x=\"4\" width=\"3\" height=\"8\" style=\"fill:var(--oa-color-surface-newsprint);fill-opacity:.6\"/></pattern></defs><rect class=\"edge\" x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"869\" y=\"253\" width=\"78\" height=\"85\"/><text x=\"890.2\" y=\"312.36\" font-size=\"53\">1</text><rect class=\"hatch\" style=\"fill:url(#oa-app-hatch-a40-photo-1)\" x=\"780\" y=\"840\" width=\"180\" height=\"420\"/><rect class=\"solid\" x=\"780\" y=\"840\" width=\"180\" height=\"420\" stroke-width=\"1.5\"/><rect x=\"780\" y=\"840\" width=\"180\" height=\"420\" style=\"fill:url(#oa-app-hatch-nc-a40-photo-1)\"/><rect x=\"783\" y=\"843\" width=\"174\" height=\"414\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"793\" y=\"853\" width=\"78\" height=\"85\"/><text x=\"814.2\" y=\"912.36\" font-size=\"53\">2</text><rect class=\"solid\" x=\"0.75\" y=\"1259.25\" width=\"1078.5\" height=\"660\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1257.75\" width=\"1081.5\" height=\"663\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"13\" y=\"1273\" width=\"78\" height=\"85\"/><text x=\"34.2\" y=\"1332.36\" font-size=\"53\">3</text></g></g></svg></div>"
+  },
+  {
+   "key": "photo-2",
+   "w": 1080,
+   "h": 1920,
+   "theme": "light",
+   "alt": "Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding 2015 2025 35.0 58.5 70.0 75.4 78.9 37.0 Under 35 60.8 35 to 44 69.8 45 to 54 75.9 55 to 64 78.6 65 and over Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 69.5,
+     "dark": 29,
+     "red": 0.12,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 1,
+     "words": "TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side"
+    },
+    {
+     "n": 2,
+     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+    },
+    {
+     "n": 3,
+     "words": "The bottom zone under TikTok’s caption, holding the Charcoal band"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 photo-2\" data-oa-app-type=\"social\" data-w=\"1080\" data-h=\"1920\" data-feed-w=\"387\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1920\" role=\"img\" aria-label=\"Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding 2015 2025 35.0 58.5 70.0 75.4 78.9 37.0 Under 35 60.8 35 to 44 69.8 45 to 54 75.9 55 to 64 78.6 65 and over Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1920px\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-lab\" style=\"font-size:36.279px\">Finding</p><div style=\"margin-top:12px;width:658.605px\"><svg width=\"658.605\" height=\"781.395\" xmlns=\"http://www.w3.org/2000/svg\" class=\"oac-svg\" viewBox=\"0 0 236 280\" role=\"img\" data-oa-form=\"slope\" data-oa-width=\"236\"><title>The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.</title><desc>Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6.</desc><text x=\"41\" y=\"13\" class=\"oac-t oac-t-tick oac-w6 oac-f-label\" font-size=\"13\" text-anchor=\"middle\">2015</text><text x=\"103\" y=\"13\" class=\"oac-t oac-t-tick oac-w6 oac-f-label\" font-size=\"13\" text-anchor=\"middle\">2025</text><line x1=\"41.5\" y1=\"23\" x2=\"41.5\" y2=\"275.5\" class=\"oac-s-baseline\" stroke-width=\"1\"/><line x1=\"103.5\" y1=\"23\" x2=\"103.5\" y2=\"275.5\" class=\"oac-s-baseline\" stroke-width=\"1\"/><line x1=\"41\" y1=\"135\" x2=\"103\" y2=\"123.7\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"35 to 44 years\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"135\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"35 to 44 years|2015\" data-field=\"rate_pct\" data-value=\"58.5\"/><circle cx=\"103\" cy=\"123.7\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"35 to 44 years|2025\" data-field=\"rate_pct\" data-value=\"60.8\"/><line x1=\"41\" y1=\"78.3\" x2=\"103\" y2=\"79.3\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"45 to 54 years\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"78.3\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"45 to 54 years|2015\" data-field=\"rate_pct\" data-value=\"70\"/><circle cx=\"103\" cy=\"79.3\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"45 to 54 years|2025\" data-field=\"rate_pct\" data-value=\"69.8\"/><line x1=\"41\" y1=\"51.7\" x2=\"103\" y2=\"49.2\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"55 to 64 years\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"51.7\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"55 to 64 years|2015\" data-field=\"rate_pct\" data-value=\"75.4\"/><circle cx=\"103\" cy=\"49.2\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"55 to 64 years|2025\" data-field=\"rate_pct\" data-value=\"75.9\"/><line x1=\"41\" y1=\"34.4\" x2=\"103\" y2=\"35.9\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"65 years and over\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"34.4\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"65 years and over|2015\" data-field=\"rate_pct\" data-value=\"78.9\"/><circle cx=\"103\" cy=\"35.9\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"65 years and over|2025\" data-field=\"rate_pct\" data-value=\"78.6\"/><path d=\"M44.7 252.3L99.9 243.5A4 4 0 1 0 99.3 239.6L44.1 248.3A4 4 0 1 0 44.7 252.3Z\" class=\"oac-f-point oac-s-point-keyline\" stroke-width=\"1\" data-key=\"Less than 35 years\" data-field=\"rate_pct\"/><text x=\"33\" y=\"255.8\" class=\"oac-t oac-t-label oac-w7 oac-f-label oac-tnum\" font-size=\"14\" text-anchor=\"end\">35.0</text><text x=\"33\" y=\"139.9\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">58.5</text><text x=\"33\" y=\"83.2\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">70.0</text><text x=\"33\" y=\"57.3\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">75.4</text><text x=\"33\" y=\"39.3\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">78.9</text><text x=\"111\" y=\"245.9\" class=\"oac-t oac-t-label oac-w7 oac-f-label oac-tnum\" font-size=\"14\">37.0</text><text x=\"151.9\" y=\"245.9\" class=\"oac-t oac-t-label oac-w7 oac-f-label\" font-size=\"14\">Under 35</text><text x=\"111\" y=\"128.6\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">60.8</text><text x=\"151.9\" y=\"128.6\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">35 to 44</text><text x=\"111\" y=\"84.2\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">69.8</text><text x=\"151.9\" y=\"84.2\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">45 to 54</text><text x=\"111\" y=\"58.8\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">75.9</text><text x=\"151.9\" y=\"58.8\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">55 to 64</text><text x=\"111\" y=\"40.8\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">78.6</text><text x=\"151.9\" y=\"40.8\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">65 and over</text></svg></div><p class=\"so-t\" style=\"font-size:36.279px;line-height:47px;margin-top:16px;width:590px\">Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025</p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">2 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><defs><pattern id=\"oa-app-hatch-a40-photo-2\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"3\" height=\"8\" style=\"fill:var(--oa-color-text-primary);fill-opacity:.45\"/></pattern><pattern id=\"oa-app-hatch-nc-a40-photo-2\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect x=\"4\" width=\"3\" height=\"8\" style=\"fill:var(--oa-color-surface-newsprint);fill-opacity:.6\"/></pattern></defs><rect class=\"edge\" x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"869\" y=\"253\" width=\"78\" height=\"85\"/><text x=\"890.2\" y=\"312.36\" font-size=\"53\">1</text><rect class=\"hatch\" style=\"fill:url(#oa-app-hatch-a40-photo-2)\" x=\"780\" y=\"840\" width=\"180\" height=\"420\"/><rect class=\"solid\" x=\"780\" y=\"840\" width=\"180\" height=\"420\" stroke-width=\"1.5\"/><rect x=\"780\" y=\"840\" width=\"180\" height=\"420\" style=\"fill:url(#oa-app-hatch-nc-a40-photo-2)\"/><rect x=\"783\" y=\"843\" width=\"174\" height=\"414\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"793\" y=\"853\" width=\"78\" height=\"85\"/><text x=\"814.2\" y=\"912.36\" font-size=\"53\">2</text><rect class=\"solid\" x=\"0.75\" y=\"1259.25\" width=\"1078.5\" height=\"660\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1257.75\" width=\"1081.5\" height=\"663\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"13\" y=\"1273\" width=\"78\" height=\"85\"/><text x=\"34.2\" y=\"1332.36\" font-size=\"53\">3</text></g></g></svg></div>"
+  },
+  {
+   "key": "photo-3",
+   "w": 1080,
+   "h": 1920,
+   "theme": "light",
+   "alt": "Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. 3 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 67.8,
+     "dark": 30.5,
+     "red": 0.01,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 1,
+     "words": "TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side"
+    },
+    {
+     "n": 2,
+     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+    },
+    {
+     "n": 3,
+     "words": "The bottom zone under TikTok’s caption, holding the Charcoal band"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 photo-3\" data-oa-app-type=\"social\" data-w=\"1080\" data-h=\"1920\" data-feed-w=\"387\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1920\" role=\"img\" aria-label=\"Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. 3 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1920px\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-t\" style=\"font-size:47.442px;line-height:64px;width:660px\">The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.</p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">3 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><defs><pattern id=\"oa-app-hatch-a40-photo-3\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"3\" height=\"8\" style=\"fill:var(--oa-color-text-primary);fill-opacity:.45\"/></pattern><pattern id=\"oa-app-hatch-nc-a40-photo-3\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect x=\"4\" width=\"3\" height=\"8\" style=\"fill:var(--oa-color-surface-newsprint);fill-opacity:.6\"/></pattern></defs><rect class=\"edge\" x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"869\" y=\"253\" width=\"78\" height=\"85\"/><text x=\"890.2\" y=\"312.36\" font-size=\"53\">1</text><rect class=\"hatch\" style=\"fill:url(#oa-app-hatch-a40-photo-3)\" x=\"780\" y=\"840\" width=\"180\" height=\"420\"/><rect class=\"solid\" x=\"780\" y=\"840\" width=\"180\" height=\"420\" stroke-width=\"1.5\"/><rect x=\"780\" y=\"840\" width=\"180\" height=\"420\" style=\"fill:url(#oa-app-hatch-nc-a40-photo-3)\"/><rect x=\"783\" y=\"843\" width=\"174\" height=\"414\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"793\" y=\"853\" width=\"78\" height=\"85\"/><text x=\"814.2\" y=\"912.36\" font-size=\"53\">2</text><rect class=\"solid\" x=\"0.75\" y=\"1259.25\" width=\"1078.5\" height=\"660\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1257.75\" width=\"1081.5\" height=\"663\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"13\" y=\"1273\" width=\"78\" height=\"85\"/><text x=\"34.2\" y=\"1332.36\" font-size=\"53\">3</text></g></g></svg></div>"
+  },
+  {
+   "key": "photo-4",
+   "w": 1080,
+   "h": 1920,
+   "theme": "light",
+   "alt": "Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. 4 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 70.3,
+     "dark": 29.1,
+     "red": 0.01,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 1,
+     "words": "TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side"
+    },
+    {
+     "n": 2,
+     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+    },
+    {
+     "n": 3,
+     "words": "The bottom zone under TikTok’s caption, holding the Charcoal band"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 photo-4\" data-oa-app-type=\"social\" data-w=\"1080\" data-h=\"1920\" data-feed-w=\"387\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1920\" role=\"img\" aria-label=\"Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. 4 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1920px\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-t\" style=\"font-size:47.442px;line-height:64px;width:660px\">The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.</p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">4 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><defs><pattern id=\"oa-app-hatch-a40-photo-4\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"3\" height=\"8\" style=\"fill:var(--oa-color-text-primary);fill-opacity:.45\"/></pattern><pattern id=\"oa-app-hatch-nc-a40-photo-4\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect x=\"4\" width=\"3\" height=\"8\" style=\"fill:var(--oa-color-surface-newsprint);fill-opacity:.6\"/></pattern></defs><rect class=\"edge\" x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"869\" y=\"253\" width=\"78\" height=\"85\"/><text x=\"890.2\" y=\"312.36\" font-size=\"53\">1</text><rect class=\"hatch\" style=\"fill:url(#oa-app-hatch-a40-photo-4)\" x=\"780\" y=\"840\" width=\"180\" height=\"420\"/><rect class=\"solid\" x=\"780\" y=\"840\" width=\"180\" height=\"420\" stroke-width=\"1.5\"/><rect x=\"780\" y=\"840\" width=\"180\" height=\"420\" style=\"fill:url(#oa-app-hatch-nc-a40-photo-4)\"/><rect x=\"783\" y=\"843\" width=\"174\" height=\"414\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"793\" y=\"853\" width=\"78\" height=\"85\"/><text x=\"814.2\" y=\"912.36\" font-size=\"53\">2</text><rect class=\"solid\" x=\"0.75\" y=\"1259.25\" width=\"1078.5\" height=\"660\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1257.75\" width=\"1081.5\" height=\"663\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"13\" y=\"1273\" width=\"78\" height=\"85\"/><text x=\"34.2\" y=\"1332.36\" font-size=\"53\">3</text></g></g></svg></div>"
+  },
+  {
+   "key": "photo-5",
+   "w": 1080,
+   "h": 1920,
+   "theme": "light",
+   "alt": "Photo 5 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action. 5 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 69.3,
+     "dark": 29.5,
+     "red": 0.01,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 1,
+     "words": "TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side"
+    },
+    {
+     "n": 2,
+     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+    },
+    {
+     "n": 3,
+     "words": "The bottom zone under TikTok’s caption, holding the Charcoal band"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 photo-5\" data-oa-app-type=\"social\" data-w=\"1080\" data-h=\"1920\" data-feed-w=\"387\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1920\" role=\"img\" aria-label=\"Photo 5 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath &amp; Action. 5 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1920\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1920px\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-t\" style=\"font-size:41.86px;line-height:56px;width:840px\"><span>Source: U.S.</span> <span>Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States.</span> <span>Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath &amp; Action.</span></p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">5 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><defs><pattern id=\"oa-app-hatch-a40-photo-5\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"3\" height=\"8\" style=\"fill:var(--oa-color-text-primary);fill-opacity:.45\"/></pattern><pattern id=\"oa-app-hatch-nc-a40-photo-5\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect x=\"4\" width=\"3\" height=\"8\" style=\"fill:var(--oa-color-surface-newsprint);fill-opacity:.6\"/></pattern></defs><rect class=\"edge\" x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"119.25\" y=\"239.25\" width=\"841.5\" height=\"1021.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"chip\" x=\"869\" y=\"253\" width=\"78\" height=\"85\"/><text x=\"890.2\" y=\"312.36\" font-size=\"53\">1</text><rect class=\"hatch\" style=\"fill:url(#oa-app-hatch-a40-photo-5)\" x=\"780\" y=\"840\" width=\"180\" height=\"420\"/><rect class=\"solid\" x=\"780\" y=\"840\" width=\"180\" height=\"420\" stroke-width=\"1.5\"/><rect x=\"780\" y=\"840\" width=\"180\" height=\"420\" style=\"fill:url(#oa-app-hatch-nc-a40-photo-5)\"/><rect x=\"783\" y=\"843\" width=\"174\" height=\"414\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"793\" y=\"853\" width=\"78\" height=\"85\"/><text x=\"814.2\" y=\"912.36\" font-size=\"53\">2</text><rect class=\"solid\" x=\"0.75\" y=\"1259.25\" width=\"1078.5\" height=\"660\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1257.75\" width=\"1081.5\" height=\"663\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"13\" y=\"1273\" width=\"78\" height=\"85\"/><text x=\"34.2\" y=\"1332.36\" font-size=\"53\">3</text></g></g></svg></div>"
+  },
+  {
+   "key": "photo-2-app-390",
+   "w": 390,
+   "h": 693,
+   "theme": "light",
+   "alt": "The chart’s photo as a 390 px phone shows it full screen in TikTok, with TikTok’s buttons and caption as labeled boxes over the Charcoal band: the chart and its record line stay clear of both.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 67.7,
+     "dark": 28.2,
+     "red": 0.1,
+     "panels": 1
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 photo-2-app-390\" data-oa-app-type=\"social\" data-w=\"390\" data-h=\"693\"><svg class=\"oa-app-scale\" viewBox=\"0 0 390 693\" role=\"img\" aria-label=\"The chart’s photo as a 390 px phone shows it full screen in TikTok, with TikTok’s buttons and caption as labeled boxes over the Charcoal band: the chart and its record line stay clear of both.\"><foreignObject x=\"0\" y=\"0\" width=\"390\" height=\"693\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:390px;height:693px\"><div class=\"so so--white\" style=\"width:390px;height:693px\"><div class=\"so-pic\" data-oa-image style=\"width:390px;height:693.33px\"><div style=\"left:0px;top:0px;width:1080px;height:1920px;transform:scale(0.3611111)\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-lab\" style=\"font-size:36.279px\">Finding</p><div style=\"margin-top:12px;width:658.605px\"><svg width=\"658.605\" height=\"781.395\" xmlns=\"http://www.w3.org/2000/svg\" class=\"oac-svg\" viewBox=\"0 0 236 280\" role=\"img\" data-oa-form=\"slope\" data-oa-width=\"236\"><title>The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.</title><desc>Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6.</desc><text x=\"41\" y=\"13\" class=\"oac-t oac-t-tick oac-w6 oac-f-label\" font-size=\"13\" text-anchor=\"middle\">2015</text><text x=\"103\" y=\"13\" class=\"oac-t oac-t-tick oac-w6 oac-f-label\" font-size=\"13\" text-anchor=\"middle\">2025</text><line x1=\"41.5\" y1=\"23\" x2=\"41.5\" y2=\"275.5\" class=\"oac-s-baseline\" stroke-width=\"1\"/><line x1=\"103.5\" y1=\"23\" x2=\"103.5\" y2=\"275.5\" class=\"oac-s-baseline\" stroke-width=\"1\"/><line x1=\"41\" y1=\"135\" x2=\"103\" y2=\"123.7\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"35 to 44 years\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"135\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"35 to 44 years|2015\" data-field=\"rate_pct\" data-value=\"58.5\"/><circle cx=\"103\" cy=\"123.7\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"35 to 44 years|2025\" data-field=\"rate_pct\" data-value=\"60.8\"/><line x1=\"41\" y1=\"78.3\" x2=\"103\" y2=\"79.3\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"45 to 54 years\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"78.3\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"45 to 54 years|2015\" data-field=\"rate_pct\" data-value=\"70\"/><circle cx=\"103\" cy=\"79.3\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"45 to 54 years|2025\" data-field=\"rate_pct\" data-value=\"69.8\"/><line x1=\"41\" y1=\"51.7\" x2=\"103\" y2=\"49.2\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"55 to 64 years\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"51.7\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"55 to 64 years|2015\" data-field=\"rate_pct\" data-value=\"75.4\"/><circle cx=\"103\" cy=\"49.2\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"55 to 64 years|2025\" data-field=\"rate_pct\" data-value=\"75.9\"/><line x1=\"41\" y1=\"34.4\" x2=\"103\" y2=\"35.9\" class=\"oac-s-light-fill\" stroke-width=\"2\" data-key=\"65 years and over\" data-field=\"rate_pct\"/><circle cx=\"41\" cy=\"34.4\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"65 years and over|2015\" data-field=\"rate_pct\" data-value=\"78.9\"/><circle cx=\"103\" cy=\"35.9\" r=\"3\" class=\"oac-f-light-fill\" data-key=\"65 years and over|2025\" data-field=\"rate_pct\" data-value=\"78.6\"/><path d=\"M44.7 252.3L99.9 243.5A4 4 0 1 0 99.3 239.6L44.1 248.3A4 4 0 1 0 44.7 252.3Z\" class=\"oac-f-point oac-s-point-keyline\" stroke-width=\"1\" data-key=\"Less than 35 years\" data-field=\"rate_pct\"/><text x=\"33\" y=\"255.8\" class=\"oac-t oac-t-label oac-w7 oac-f-label oac-tnum\" font-size=\"14\" text-anchor=\"end\">35.0</text><text x=\"33\" y=\"139.9\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">58.5</text><text x=\"33\" y=\"83.2\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">70.0</text><text x=\"33\" y=\"57.3\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">75.4</text><text x=\"33\" y=\"39.3\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\" text-anchor=\"end\">78.9</text><text x=\"111\" y=\"245.9\" class=\"oac-t oac-t-label oac-w7 oac-f-label oac-tnum\" font-size=\"14\">37.0</text><text x=\"151.9\" y=\"245.9\" class=\"oac-t oac-t-label oac-w7 oac-f-label\" font-size=\"14\">Under 35</text><text x=\"111\" y=\"128.6\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">60.8</text><text x=\"151.9\" y=\"128.6\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">35 to 44</text><text x=\"111\" y=\"84.2\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">69.8</text><text x=\"151.9\" y=\"84.2\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">45 to 54</text><text x=\"111\" y=\"58.8\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">75.9</text><text x=\"151.9\" y=\"58.8\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">55 to 64</text><text x=\"111\" y=\"40.8\" class=\"oac-t oac-t-label oac-w4 oac-f-secondary oac-tnum\" font-size=\"14\">78.6</text><text x=\"151.9\" y=\"40.8\" class=\"oac-t oac-t-label oac-w6 oac-f-label\" font-size=\"14\">65 and over</text></svg></div><p class=\"so-t\" style=\"font-size:36.279px;line-height:47px;margin-top:16px;width:590px\">Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025</p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">2 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></div><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:281.67px;top:303.33px;width:65px;height:151.67px\"><span>TikTok’s buttons</span></div><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:43.33px;top:465.83px;width:238.33px;height:72.22px\"><span>TikTok’s caption and the post’s name</span></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "profile-390",
+   "w": 390,
+   "h": 627,
+   "theme": "light",
+   "alt": "Oath & Action’s profile on TikTok at a 390 px window: the avatar, ampersand B on the Charcoal tile, in a 140 px circle; the name typed by TikTok; the handle labeled Illustrative; TikTok’s buttons and counts as a labeled box; the bio, “We explain how a decision is made and give you a practical way to take part.”; then the grid, each cell cut to 3:4: the video’s cover, its title frame with the question “Which age groups reported voting in 2024?”, and the carousel’s first photo.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 12.3,
+     "dark": 9.1,
+     "red": 1.17,
+     "panels": 3
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A40 profile-390\" data-oa-app-type=\"social\" data-w=\"390\" data-h=\"627\"><svg class=\"oa-app-scale\" viewBox=\"0 0 390 627\" role=\"img\" aria-label=\"Oath &amp; Action’s profile on TikTok at a 390 px window: the avatar, ampersand B on the Charcoal tile, in a 140 px circle; the name typed by TikTok; the handle labeled Illustrative; TikTok’s buttons and counts as a labeled box; the bio, “We explain how a decision is made and give you a practical way to take part.”; then the grid, each cell cut to 3:4: the video’s cover, its title frame with the question “Which age groups reported voting in 2024?”, and the carousel’s first photo.\"><foreignObject x=\"0\" y=\"0\" width=\"390\" height=\"627\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:390px;height:627px\"><div class=\"so so--white\" style=\"width: 390px; height: 627px;\"><div data-measure=\"block\" style=\"position:absolute;left:0;top:0;width:390px\"><div style=\"position:absolute;left:161px;top:24px\"><span class=\"so-av\" style=\"width:140px;height:140px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"so-av-b\" width=\"73.77\" height=\"81.2\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></span></div><div style=\"padding:180px 16px 16px;display:grid;gap:8px;justify-items:start\"><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:20px;line-height:26px\"><span class=\"nm\">Oath &amp; Action</span></p><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">Typed by TikTok</p><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:15px;line-height:20px\"><span class=\"hd\">@oathandaction</span> <span class=\"so-illus\">Illustrative</span></p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"width:358px;height:40px\"><span>TikTok’s buttons and counts</span></div><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:15px;line-height:21px\">We explain how a decision is made and give you a practical way to take part.</p><div style=\"display:grid;grid-template-columns:repeat(3,128px);gap:3px;margin-left:-15px\"><div class=\"so-cell\" data-oa-image style=\"width:128px;height:170.67px\"><div class=\"so-pic\" data-oa-image style=\"width:128px;height:170.67px\"><div style=\"left:0px;top:-28.44px;width:576px;height:1024px;transform:scale(0.2222222)\"><div class=\"vf21 vf38 oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-application=\"A38\" data-oa-view=\"1080-title\" style=\"width:576px;height:1024px\"><p class=\"vf38-q section\" data-vf21-part=\"question\" style=\"left:64px;bottom:537.6px;width:352px;font-size:44px\">Which age groups reported voting in 2024?</p><div class=\"vf38-band oa-surface-charcoal\" data-vf21-part=\"band\" style=\"left:0;top:512px;width:576px;height:153.6px\"><p class=\"vf38-cap\" data-vf21-part=\"captions\" data-oa-type=\"platform\" style=\"position:absolute;left:64px;width:352px;text-align:left;bottom:8.533px;font-size:20px;line-height:23px\"><span class=\"ln\">Dustin Cathcart: Which age groups</span><span class=\"ln\">reported voting in 2024?</span></p></div><svg role=\"img\" aria-label=\"Oath &amp; Action\" focusable=\"false\" data-oa-master=\"20261028_L8-Monogram-Master\" class=\"vf21-sign\" width=\"51.2\" height=\"18.452\" data-red=\"signature\" data-vf21-part=\"sign\" style=\"right:12.8px;top:12.8px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 299.67 108\"><use href=\"#oa-app-id-20261028-l8-monogram-master\" x=\"0\" y=\"0\" width=\"299.67\" height=\"108\"/></svg></div></div></div></div><div class=\"so-cell\" data-oa-image style=\"width:128px;height:170.67px\"><div class=\"so-pic\" data-oa-image style=\"width:128px;height:170.67px\"><div style=\"left:0px;top:-28.44px;width:1080px;height:1920px;transform:scale(0.1185185)\"><div class=\"so\" style=\"width:1080px;height:1920px\"><div style=\"position:absolute;left:120px;top:240px;width:840px\"><p class=\"so-k\" style=\"font-size:36.279px\">Finding<span class=\"s\"> · Homeownership</span></p><p class=\"so-h3\" style=\"margin-top:16px;font-size:72.558px;width:660px;text-wrap:balance\">The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.</p><p class=\"so-t\" style=\"font-size:41.86px;line-height:52px;margin-top:16px;width:660px;color:var(--oa-color-text-secondary-on-newsprint)\">Documented: a Census Bureau survey</p></div><p class=\"so-t\" style=\"position:absolute;left:120px;bottom:660px;font-size:36.279px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)\">1 of 5</p><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign so-sign--np\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"crispEdges\" style=\"position:absolute;left:684px;top:1164px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg><div class=\"so-band\" style=\"top:1380px;height:540px\"></div></div></div></div></div><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"width:128px;height:170.67px\"><span>Earlier posts</span></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">The avatar’s circle and place: measured December 1, 2026 on TikTok’s web page at 390 px; the grid’s 3:4 cut: our estimate, not measured</p></div></div></div></div></foreignObject></svg></div>"
+  }
+ ],
+ "inputs": {
+  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
+  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
+  "work/build/app-kit/renderers/kit-frame.mjs": "e6952eed4899bf42ec5c3a850320b02c9ce73b617b9d47c9defd9f0bae849a67",
+  "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
+  "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
+  "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
+  "work/build/app-kit/renderers/social.mjs": "5880b6b650b71ca50a394e18d015c792e01d337ba610ebce336e3551e3083426",
+  "work/build/app-kit/renderers/video-frame.mjs": "f7f3804d4190426251dbbbe074493f81891679ae0654cdd48136d1b5daf8cb6d",
+  "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
+  "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
+  "work/build/app-kit/specs/a38-video-frames.json": "b923e6d15649e92354bdc7a925f71b92946e459d0d5a9fea11d7c4e7014d5998",
+  "work/build/app-kit/specs/a40-tiktok.json": "2f2fbd9ccaafa2b875a0266805afb85f901333e28e649bba4b0021a92f6d98f9",
+  "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
+  "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
+  "work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg": "a0ace766bef9f75fdaf20c33271a33b75a1562802bd0753e4fa6bf3e0780bb6e",
+  "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg": "9a7d811650a0952e09e713ab68836a0901edd780c04f796c385278015cff423a",
+  "work/build/chart-kit/checks.js": "2bf2ea7127e6d41a8f2e3319e172b14174723433b3a340376abf38bace2fa9b3",
+  "work/build/chart-kit/forms/adjacency-matrix.js": "d0baaf6d0c38fcba6e7104bb7f2b3cc6b3fe4d9c1b9c92fb5f9cff86c1cd8665",
+  "work/build/chart-kit/forms/annotated-illustration.js": "ec5ca2eb746c6958af0cdf1e0b5b0fb11b2f01b14c1988bf363cd99d83ed2dd7",
+  "work/build/chart-kit/forms/arc-diagram.js": "11ab04f7f1d2f7429e50d8988bb36467db5cba1545fce5b772ca7f0c7d45ebaf",
+  "work/build/chart-kit/forms/area-sparklines.js": "e0f1425b615ebb815e1c31670e9fcbb468d689a71aa8a847dbb7d58c63dbe7b9",
+  "work/build/chart-kit/forms/area.js": "f58ed4eef99f447ceefbed427e80f40a78637ad5643c8a1a2fedba057c0f83a5",
+  "work/build/chart-kit/forms/bar-benchmark-tick.js": "f92be66f3741d6bd5716565ce0324282c9d005369b4f3371612bb572f6820756",
+  "work/build/chart-kit/forms/beeswarm.js": "bb1ec85fcaa5cc4e0eb589573b8cb6d134201507febb56e1dc97b43956d7043d",
+  "work/build/chart-kit/forms/benefit-cliff.js": "33bbc0a5070450bbfcded0582d59e825a9ba67ad84d632e31d22eae96af4376d",
+  "work/build/chart-kit/forms/big-number.js": "83edaa1d9fa269b0daaeecd75323e28cbe9c436d017c4878f0f133e99c01d0bc",
+  "work/build/chart-kit/forms/box-plot.js": "d161d97def1e006f8bb6acf9b6fdbf6181d604a9b872d06faf40366c269b519b",
+  "work/build/chart-kit/forms/bubble-map.js": "3ca86a9445b9b67525d7c2b1e785814755d9f5f4704697359493ca05c7d8703a",
+  "work/build/chart-kit/forms/bubble-scatter.js": "6342a4e934073a69abd7bfc4086c3f12d3f128da21e28543a6ea771b2f2ba646",
+  "work/build/chart-kit/forms/bubble-timeline.js": "e1f686a8b1b694d957edf79b31a5ffa58e1f6fc3d46829c61dc79ba7eb3526e0",
+  "work/build/chart-kit/forms/bullet-graph.js": "254d3c5779a32a01cd700f85f5770bed1d31419278a7ab42cddf89a273ca3bff",
+  "work/build/chart-kit/forms/by-the-numbers.js": "f819e5a24aa8b2bdd03eed9dbd0837a99651dada5352a69283d2f14307ceb705",
+  "work/build/chart-kit/forms/calendar.js": "0d25554e8afcec792befff393408bf9402c55afed6dcd6ca169da1dbf3e4404c",
+  "work/build/chart-kit/forms/change-lollipop.js": "d9dfc73bd6f1066daac3e5c93fc79b9b2f8b2f916de6a7e0f9c91afd3b54b02e",
+  "work/build/chart-kit/forms/choropleth.js": "cf499baaec0fb294479f5f5738dbe78e12faa75e454b575a62cadbee81af774f",
+  "work/build/chart-kit/forms/column.js": "91734f76f5a4482bfe529a640cf448e8e15f5dedef7835ccef1a498050102920",
+  "work/build/chart-kit/forms/columns-moving-average.js": "2057ea94664086577abfdfbe5bbb03bb78a12becdd7f66ad3442a31f4aefffc4",
+  "work/build/chart-kit/forms/comparison-cards.js": "d1bbc7c0aea83c7b5f4c543f771dfc9df442f9592eac758b70771fe7293ac82d",
+  "work/build/chart-kit/forms/comparison-grid.js": "a47d93d006d7c16afc229b6520ec92fe83916d42fdb6a3eedbdd8327cf6a4cf6",
+  "work/build/chart-kit/forms/connected-scatter.js": "ff68939114178d19d0e23d69afa487df97f1d10397d4e35642219ff3727d4f50",
+  "work/build/chart-kit/forms/county-choropleth.js": "5875a84efda7026b7ecbdfaf46c503b6344f6d4aeaac5058cc90bf4c3671eb48",
+  "work/build/chart-kit/forms/decision-tree.js": "35123b96035fabe2571e4daab116af9996708e9de20524a26eb86aa21209a1b1",
+  "work/build/chart-kit/forms/district-map.js": "ce6158fbd040a626eafebb7a645999a943beaf2a84921ebd6bf3f5de5c7c54b1",
+  "work/build/chart-kit/forms/district-tile-map.js": "66cc40aa22b4831bf6e803ac6d4f2db6f992630c819f58a825395078b0803540",
+  "work/build/chart-kit/forms/diverging-bar-arrows.js": "0657f54cd469cdc8ff5b013abb3aa606697553b0719bd5abe64cb88d1054fe23",
+  "work/build/chart-kit/forms/diverging-bar.js": "7119c4893cfec2d30ad16c1fbcbbafebb61824b5904687030886608425af65e9",
+  "work/build/chart-kit/forms/dot-density-map.js": "f97fd13a81e550fda9028465fe7c1c0eb30598cddbd0d3393054365eed062503",
+  "work/build/chart-kit/forms/dot-plot.js": "000df4055bc65de631d823e4cb83852ee966a15296f1379e7477387f9ee5e264",
+  "work/build/chart-kit/forms/dumbbell.js": "243821b16f6b4e7bfa980377e48d1d3000e244e19dbab9afe04b2bd9c645632b",
+  "work/build/chart-kit/forms/euler-diagram.js": "9c5968662f5488bec68d1a0c30b4ca2034d3dc050cb82b7d5aaf804d7ce7fb02",
+  "work/build/chart-kit/forms/evidence-table.js": "922e0ec816fed439d6fe9ba2eff5c3fa4227f3670286e2e0eeb087e262b27f12",
+  "work/build/chart-kit/forms/fan-chart.js": "1dee5b9ee35f2b2e4fcaea883d80b02201470839457d1ce667233d2e2da091f8",
+  "work/build/chart-kit/forms/filterable-lookup-table.js": "18f566dba438ba9665594139f7c8dcbb7bc2ecafef6c241c57fb94952eabb866",
+  "work/build/chart-kit/forms/funnel.js": "70b916bb2ff0c37fb71ebf11a15a11cc5b4c296587a481f93cc8248701fc1098",
+  "work/build/chart-kit/forms/grouped-bar.js": "8447c29b2a6283e332d15b270567169df546083c244c37c514fdfe5d52eb7145",
+  "work/build/chart-kit/forms/heat-table.js": "36c0e5c39e827e58a248ddf1750eb202912c4389138475ca3ed88715d235b218",
+  "work/build/chart-kit/forms/hierarchy-tree.js": "4f41856c5a66fb328460d99f9ef579ea7ab3774e0370ed7c60783b5dd86f6510",
+  "work/build/chart-kit/forms/histogram.js": "527a15c8452e94263002e28b50f254fc7f31b9ce217c947d3c50ad83bca522bd",
+  "work/build/chart-kit/forms/icon-array.js": "2b3041ce463ed95ce2fa0458ba686d9840490f13ebcbddf1e0c904e4acb49f05",
+  "work/build/chart-kit/forms/implementation-timeline.js": "d808df9d7f3296edac37fc9a2075e08714e33ba9dd82bb1f3989c73b8ad5e8fd",
+  "work/build/chart-kit/forms/indexed-line.js": "e323e61e6e59aed8159500879e0a10d01a54959fb25f9b1fe8f328e3f6a05219",
+  "work/build/chart-kit/forms/indicator-row.js": "3a53cb4ddd24ac5e09f9e3f22d59a76ee0947b7b13679745b24a1291fc628d34",
+  "work/build/chart-kit/forms/journey-map.js": "7550e6016b4d4137a1e744838cd203b7cd22294ada610777c014ff4f504fdc7f",
+  "work/build/chart-kit/forms/line-confidence-band.js": "ef2b3d8a913ddd8f0f2aa857772bb50ca05f8a0c31437bc80342bd7c3ddb38db",
+  "work/build/chart-kit/forms/line-data-gap.js": "8cab6cf7cc7d061cb60690952c5128ec51233bcd424e0af8b8e49a970a6a63ef",
+  "work/build/chart-kit/forms/line-event-notes.js": "0b95b1ff3e660c80521d70a80e9625c146ae4a7ec9c056c678e3b9f05152327b",
+  "work/build/chart-kit/forms/line-field.js": "ea65db127ee07de2bd01ac3797acf4679726f85f323c2f530b718011db4bd0be",
+  "work/build/chart-kit/forms/line-histogram.js": "c1d601ad1b6c6d3deafa79bba0757d77106b6bb3196cf21642d714f1da27f992",
+  "work/build/chart-kit/forms/locator-map.js": "e4f40f99a0382b0e37b3783eb3d77c01ba8d8a1afed24699e35747419863e9c2",
+  "work/build/chart-kit/forms/lollipop.js": "22b009bb47e155c7e1be4ed2d0c366f234a32dddbc4c6f38f98b7aff4dc3d565",
+  "work/build/chart-kit/forms/multi-line-highlight.js": "0320c8213c14a13be93dffc72953d2480c01255c29ad53b2d87d20f7aba16946",
+  "work/build/chart-kit/forms/network-diagram.js": "daa0a8c4d69dcb363046fffd9585328e39da06cec919f5ff220bd083721a9bfd",
+  "work/build/chart-kit/forms/one-sentence.js": "cae9a16270cd9daabd32b7ec55294d7800205a6d22a421f4fb72d884d42adbc6",
+  "work/build/chart-kit/forms/org-chart.js": "b944570722456f6a53d96206abacd1341fbd77e9e5b52475429a92b81c16865e",
+  "work/build/chart-kit/forms/parliament.js": "1f19c21321c22cf7f9b86e205bb9ba74ba8a177457c04fd54cbcc9102e1c2bbc",
+  "work/build/chart-kit/forms/percent-bar.js": "d1af8cbd347670a298cb8233107832fc73b7e976904062ccdd194624ee2fd269",
+  "work/build/chart-kit/forms/plain-table.js": "531e043246efcdb2c345bd018cb0dbc91735f6761498ed31d3fc8a3a578cf4d2",
+  "work/build/chart-kit/forms/population-pyramid.js": "7ac4a2e8cc042de59f1885581203a429cb04c8fe25e2fad53084e3770b562578",
+  "work/build/chart-kit/forms/process-diagram.js": "33b3d978fa2d474053cedf71ece0d8b3b50d472c4f83fb1159afe07218a31344",
+  "work/build/chart-kit/forms/process-explainer.js": "f9d4c832cf96817e2f376c8b202381de329dbe96bd884cfac111c6497584937d",
+  "work/build/chart-kit/forms/progress-bar.js": "2e28bfd3f10bc8af33cbb334d4bb3e3082a6ef5c5d63b6a56b2c35c47044bdfd",
+  "work/build/chart-kit/forms/proportional-symbols.js": "a6152eb3aade40cc39d92c32b5be6ad12fa592883ecf7808cf5fe655308f8554",
+  "work/build/chart-kit/forms/range-bar.js": "9d206bbaa334b0db2e18833600f24acbee5bec74994fdcb87b7faf1f9cda5d17",
+  "work/build/chart-kit/forms/ranked-bar.js": "558d11222de8635f2e986bf43159076f87a1f89ba384b9b42d0d29bca4431478",
+  "work/build/chart-kit/forms/ranked-register.js": "b3171e794dd0207d5f482464516ea6377b2d12a24f4101b8d690532d7e02ad53",
+  "work/build/chart-kit/forms/results-table.js": "3c81255e0df7eee4126020e600ee47a6e9f66058a9a5c1ec0dd6faacaa400496",
+  "work/build/chart-kit/forms/roll-call-grid.js": "c726a4b138eb4608fe03cb4493fd307364601ceeed94103480e66c67b2101b80",
+  "work/build/chart-kit/forms/sankey.js": "f68d31adc3d946979798498ed1be5f3cd4247542d16ecd7ad1334d71be58b6bc",
+  "work/build/chart-kit/forms/scatter-named.js": "98cc0f5d0734841291c14c8afdb7efb600b4e857a265510a13aa46fb6806a1e8",
+  "work/build/chart-kit/forms/scenario-directions.js": "2031c7280c9e713eea7e42f7b17751dca917b2f9e528a22f54585665965509ad",
+  "work/build/chart-kit/forms/shift-arrows.js": "54798bfe89f28d4e4dbcbb663b7b749880a0b448e59982bcde724b5f71f07c9d",
+  "work/build/chart-kit/forms/slope.js": "112766d2c2c68adfd6352b22dcd3d0c59a8f83d76eeb01d0902b1eb92cc56567",
+  "work/build/chart-kit/forms/small-multiple-bars.js": "edee5d25d633b00977471f9b1e03b9518fc7afd2a81c12329b832d1993fb31bc",
+  "work/build/chart-kit/forms/small-multiple-maps.js": "609febdfd729757f2f9fe41acb22a301cb9685ad5e867429e946163a7908a12d",
+  "work/build/chart-kit/forms/social-data-card.js": "616f6177ac79ab8bacd9ca0bc61fecde716163b687154f922997afbd1481384d",
+  "work/build/chart-kit/forms/sparkline.js": "e02da645666a6049c5a4ddef4e1f8c737f903907aa0b9446123da4a9bee6fa03",
+  "work/build/chart-kit/forms/stacked-area.js": "ca2060bb13acdd38cf0c581dd0ac8eed81139c5de6ac5cd90da7550e4d0e8352",
+  "work/build/chart-kit/forms/stacked-column.js": "42e0e580e6df8c4c76906a6354a15bcdac0879cb8d130b8febc442e651d59f24",
+  "work/build/chart-kit/forms/stacked-share-bar.js": "fe574100c384d50eb40487ab2a6fded3841498a605f9ca8640f9a46eb2545125",
+  "work/build/chart-kit/forms/status-chips.js": "b648a5277b5792e041ef42c2590d41b221c1e8e1e6906b5b6d1769e866ccc095",
+  "work/build/chart-kit/forms/step-by-step.js": "10fb9c796f57fe85f02b49ea28040b7b3978fa2a742bbcc7ae7faacb00d3806b",
+  "work/build/chart-kit/forms/step-line.js": "f3a4479c78b0d8a1ed7a5557669f18a55739fe2dc549937538a2a91d26405622",
+  "work/build/chart-kit/forms/step-tracker.js": "c337c476019e564cff8bbd706a3f338670f20cac65141afb77023bebad5e662a",
+  "work/build/chart-kit/forms/tile-map-categorical.js": "c30333994d5535ee66816be2d56eedfe2b5ea09c14da6220e981b1f4ca072d6e",
+  "work/build/chart-kit/forms/tile-map-shift-arrows.js": "fd4e0c959992baa1bdb516b985fc62c92f90f34367b58133c9b620a56f352ffd",
+  "work/build/chart-kit/forms/timeline.js": "4fd0d7d92722f14886968d948f12a4e66943f2fd98836ea675d289e1ec13af20",
+  "work/build/chart-kit/forms/tracker-list.js": "1ae69c5ac49634854afe44ce2da812f7148bc622af844b629cae0e152b6dc742",
+  "work/build/chart-kit/forms/treemap.js": "6f348ea74c7c4864965e0068516a8fb6134e2678f84484f7f196bd654e4a9036",
+  "work/build/chart-kit/forms/unit-chart.js": "f90bf514ac8a8d745dbbf01f88e0dc5721909756f9257ebfee492d60b46f4790",
+  "work/build/chart-kit/forms/venn-diagram.js": "af973bede1b673c577e4fb80fd9c8b11f29c695b9fa6760722c7bd080cdd6213",
+  "work/build/chart-kit/forms/waterfall.js": "3df888067c704e87ff6c3260f3302693a4f95b48baa39dd8640ba52813203915",
+  "work/build/chart-kit/forms/who-decides.js": "fb240284b4c7fe0fc929f5774b91cf225d6c70cd3ca396b7382645cd93fb417b",
+  "work/build/chart-kit/geo.js": "7e2dafc432134b445591cdab8fc08174a19a2b4f6b04fb702312e8a6f2aaef74",
+  "work/build/chart-kit/kit-build.js": "8071a63a89b70c96c0bbcab0f0c4a265cde7202fd655bd3e6e893f26f1e7f2f1",
+  "work/build/chart-kit/kit.css": "d9b3f04cf1f4448ce400b5d5bae48c0a52968b0241396101eee90f0c993958ab",
+  "work/build/chart-kit/kit.js": "40cddf3c48d9e1b4450b41e0b48906c69820f652a6563c4c7a7ce6589be2e266",
+  "work/build/chart-kit/metrics.js": "a7d02c1599de24e5ac1ad24b667b4ce9bea20f5737b2f47eaaabb2159636ae35",
+  "work/build/chart-kit/oa-chart.mjs": "67afd6b8c670be25f4ceadf8f9afe9865644c698a3ac851b79dfe6aa0aa93444",
+  "work/build/chart-kit/parts.js": "040f6f7fcd81051218f813eb6e4810538ebd8b6ab1c19c218141da5e96dfb50c",
+  "work/build/chart-kit/specs/s20.json": "36ae9722d6f7f3afb17a449c215163bf7a7e1fcd7fa29e1c98aaeb2aa4feb039",
+  "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
+  "work/build/data/census-hvs-homeownership-by-age-moe.csv": "860c4deda689f7d3d047c0d8edf1a55264c76700bca1f9feb3cb2f0069db13c0",
+  "work/build/data/census-hvs-homeownership-by-age-moe.meta.json": "0509ff6d634df50e3b0534872d198fce35bd97d33572e46492c5a9fbfed67d55",
+  "work/build/data/census-hvs-homeownership-by-age.csv": "dd9dc5a31d048fe55b19772bcfe235449a6c36c0c6c51acfef073fe20939d4b5",
+  "work/build/data/census-hvs-homeownership-by-age.meta.json": "8c631d2eb5ca6e8e02d26777e6f57db1bca5ea123aaca65a5fe51d5efdc8de5b",
+  "work/research/20261121_Platform-Specifications.json": "dcaf0f937f787ab056e86ed00f28dd145e6397b57eab19057f97172dccf82326"
+ }
+}

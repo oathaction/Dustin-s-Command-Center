@@ -96,13 +96,9 @@ export async function chart_parts(id, px) {
 
 // ------------------------------------------------------------------------------------------------------------- render
 const r2 = (x) => +x.toFixed(3);
-
-export async function render(spec) {
-  const W = video_words(spec.id, spec.words_generator || GEN16);
-  const views = [];
-  let kit_css = '';
-  const chart_faults = [], symbols = {};
-  const css = `
+// A21's style (chat 12b), lifted from render() unchanged in chat 14 so A21 and A38 write the one video-frame.css the guide
+// places once a type (the union of both; A38's rules are scoped to .vf38 and match nothing in A21's frames)
+const VF21_CSS = `
 .vf21{position:relative;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
 .vf21 p{margin:0}
 .vf21-stack{position:absolute}
@@ -116,6 +112,14 @@ export async function render(spec) {
 .vf21-np{position:absolute;box-sizing:border-box;background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal);font-family:var(--oa-type-body-font-family);font-weight:600}
 .vf21-sign{position:absolute;display:block;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint)}
 `;
+
+export async function render(spec) {
+  if (spec.dd4) return render_dd4(spec);   // chat 14, DD-4a: A38 (below); A21 never sets dd4
+  const css = VF21_CSS + VF38_CSS;
+  const W = video_words(spec.id, spec.words_generator || GEN16);
+  const views = [];
+  let kit_css = '';
+  const chart_faults = [], symbols = {};
   for (const v of spec.views) {
     const fw = W.frames && W.frames[v.key];
     if (!fw) throw new Error(`${spec.id}: the words print no frame ${v.key} (frames.${v.key})`);
@@ -264,7 +268,7 @@ function frame_facts() {
     let size = parseFloat(cs.fontSize);
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     const part = el.closest('[data-vf21-part]');
-    out.words.push({ text: t, size: +size.toFixed(2), color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''),
+    out.words.push({ text: t, size: +size.toFixed(2), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''),
       part: part ? part.getAttribute('data-vf21-part') : null, rects });
   }
   root.querySelectorAll('[data-vf21-part]').forEach((e) => {
@@ -346,6 +350,9 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
   const sprite = L.identity_sprite(r.symbols);
   const views = [], frames = [];
   facts.views = facts.views || [];
+  // chat 14 (DD-4a, DQ-4): A38's keys and twins come from kit-frame.mjs; one numbering for each shape's views
+  const KF = r.dd4 ? await kitframe() : null;
+  const NUMS = { landscape: new Map(), vertical: new Map() };
   for (const v of r.views) {
     const vf = [];
     const W = Math.round(v.w), H = Math.round(v.h);
@@ -399,6 +406,22 @@ ${r.css}${extra}</style>
         f = await p.evaluate(frame_facts);
       }
     }
+    if (v.dd4 && v.anchor) {
+      const A = v.anchor, rs = f.words.filter((x) => x.part === A.part).flatMap((x) => x.rects);
+      if (rs.length) {
+        const cur = A.edge === 'top' ? Math.min(...rs.map((rr) => rr[1])) : Math.max(...rs.map((rr) => rr[1] + rr[3]));
+        const d = +(A.at / v.scale - cur).toFixed(3);
+        const re = new RegExp(`(data-vf21-part="${A.el}" style="[^"]*?${A.edge}:)(-?[\\d.]+)(px)`);
+        if (Math.abs(d) > 0.01 && re.test(v.html)) {
+          const fix = (hh) => hh.replace(re, (m0, a, n, b) => `${a}${+(+n + (A.edge === 'top' ? d : -d)).toFixed(3)}${b}`);
+          v.html = fix(v.html); v.raw = fix(v.raw);
+          fs.writeFileSync(pf, head() + `<body>${sprite}<div class="oa-app-art">${v.html}</div></body>\n</html>\n`);
+          await p.goto('file://' + pf, { waitUntil: 'load' });
+          await p.evaluate(() => document.fonts.ready);
+          f = await p.evaluate(frame_facts);
+        }
+      }
+    }
     const X = (b) => b.map((x) => +(x * v.scale).toFixed(2));          // layout px to the exported frame's px
     const live = v.live;
     const words = f.words.map((x) => ({ ...x, rects: x.rects.map(X) }));
@@ -407,6 +430,7 @@ ${r.css}${extra}</style>
     // clear of each other; each HTML word 4.5 to 1 or more on its ground; the floor, where the view names one; the alt
     for (const x of words) {
       if (x.part === 'sign') continue;
+      if (v.dd4) { vf.push(...dd4_word_faults(v, x)); if (!x.svg) { const cr = ratio(x.color, x.bg); if (cr !== null && cr < 4.5) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1`); } continue; }
       for (const rr of x.rects) {
         if (!inside(rr, live)) { vf.push(`"${x.text.slice(0, 40)}" leaves the safe area at [${rr.map(Math.round)}]`); break; }
         if (v.exclude.some((e) => hits(rr, e))) { vf.push(`"${x.text.slice(0, 40)}" sits in an excluded box at [${rr.map(Math.round)}]`); break; }
@@ -416,11 +440,12 @@ ${r.css}${extra}</style>
     }
     // the parts that hold words (the chart's ink, the source line, the captions, a name plate) keep clear of each other; the
     // band is a ground, so it may run to the frame's edges and under the app's buttons (DD12b-R1a), and is judged by its gaps
-    const pnames = ['ink', 'source', 'captions', 'name-plate'].filter((k) => parts[k]);
+    const pnames = ['ink', 'source', 'captions', 'name-plate', ...(v.dd4 ? ['question', 'end-words', 'placeholder'] : [])].filter((k) => parts[k]);
     for (let i = 0; i < pnames.length; i++) for (let j = i + 1; j < pnames.length; j++) {
       if (hits(parts[pnames[i]], parts[pnames[j]])) vf.push(`the ${pnames[i]} and the ${pnames[j]} overlap`);
     }
-    for (const k of pnames.filter((x) => x !== 'ink')) {
+    if (v.dd4) vf.push(...dd4_part_faults(v, parts));
+    for (const k of pnames.filter((x) => x !== 'ink' && !v.dd4)) {
       if (!inside(parts[k], live)) vf.push(`the ${k} leaves the safe area`);
       if (v.exclude.some((e) => hits(parts[k], e))) vf.push(`the ${k} meets an excluded box`);
     }
@@ -428,6 +453,7 @@ ${r.css}${extra}</style>
     if (parts.band && parts.ink && parts.band[1] < parts.ink[1] + parts.ink[3] + from_ink - 0.5) vf.push(`the band starts ${(parts.band[1] - parts.ink[1] - parts.ink[3]).toFixed(1)} px under the chart's ink, under ${from_ink}`);
     if (parts.captions && parts.source && parts.source[1] < parts.captions[1] && parts.captions[1] - (parts.source[1] + parts.source[3]) < (v.gap_src_cap ?? 24) - 0.5)
       vf.push(`the source line ends ${(parts.captions[1] - parts.source[1] - parts.source[3]).toFixed(1)} px above the captions, under ${v.gap_src_cap ?? 24}: the stack overflows; take the next scale (DD12b-R1a)`);
+    if (v.dd4 && !v.alt) v.alt = dd4_alt(v, words, r);
     const am = alt_misses(words, v.alt);
     if (am.length) vf.push(`the alt lacks ${am.length} of the frame's words: ${am.slice(0, 8).map((x) => `"${x.slice(0, 50)}"`).join(', ')}`);
     if (!v.alt || norm(v.alt).length < 15) vf.push('no alt of 15 characters or more');
@@ -450,23 +476,38 @@ ${r.css}${extra}</style>
     else {
       const scr = JSON.parse(fs.readFileSync(bo, 'utf8'))[0][0];
       rec.rule_05_1 = { newsprint: scr.newsprint, dark: scr.dark, red: scr.red, panels: scr.panels };
-      vf.push(...scr.faults.map((x) => `Rule 05.1: ${x}`));
+      if (!(v.dd4 && v.kind === 'host')) vf.push(...scr.faults.map((x) => `Rule 05.1: ${x}`));
+    }
+    let legend = null;
+    if (v.dd4) {
+      // chat 14: A38's words for tools/export_checks.py, which measures each word's contrast on the export's pixels
+      rec.words = words.map((x) => ({ text: x.text, size: +(x.size * v.scale).toFixed(2), weight: x.weight, part: x.part, svg: x.svg, rects: x.rects }));
+      rec.marks = [];
+      rec.zones = v.zones; delete rec.live;   // the renderer checks each word against its zones above (AL-58)
+      rec.reds = await p.evaluate(() => [...document.querySelectorAll('.vf21 [data-red]')].map((e) => e.getAttribute('data-red')));
+      const kf = []; legend = [];
+      const marks = await p.evaluate(dd4_marks);
+      v.layers = KF.key_layers(v.layers, { W, H, words: f.words, marks, min_draw: v.min_draw, nums: NUMS[v.ori], legend, faults: kf });
+      vf.push(...kf);
+      rec.keys = v.layers.map((x) => ({ n: x.label, at: [x.lx, x.ly], size_px: +(x.ls * v.scale).toFixed(1), drawn_px: +(x.ls * v.min_draw / W).toFixed(1) }));
+      rec.legend = legend;
     }
     // the exports: the frame at the row's pixels, and the same with the safe areas drawn on
     if (o.export && v.export_name) {
       const file = stem(v.export_name) + '.png';
       fs.copyFileSync(shot, path.join(o.exports, file));
-      manifest.files.push({ file, spec: spec.id, platform: v.platform, format: 'png', theme: 'light', size: `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`,
-        view: v.key, device_scale: v.scale, ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}) });
+      for (const plat of [v.platform, ...(v.dd4 ? v.also : [])]) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size: `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`,
+        view: v.key, device_scale: v.scale, ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}), ...(v.dd4 ? dd4_manifest(v, r) : {}) });
       rec.png = file;
       if (v.overlay_name) {
         await p.addStyleTag({ content: L.PLATE_CSS + '.oa-app-safe{display:inline}' });
-        const ov = overlay_two_inks(L.overlay(W, H, v.layers).replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
+        let ov = overlay_two_inks(L.overlay(W, H, v.layers).replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
+        if (v.dd4) ov = KF.twin_lines(ov);
         await p.evaluate(({ svg }) => { document.querySelector('.oa-app-art').insertAdjacentHTML('beforeend', svg); }, { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="position:absolute;left:0;top:0" aria-hidden="true">${ov}</svg>` });
         const of = stem(v.overlay_name) + '.png';
         await p.screenshot({ path: path.join(o.exports, of), clip: { x: 0, y: 0, width: W, height: H } });
         manifest.files.push({ file: of, spec: spec.id, platform: v.platform, format: 'png', theme: 'light', size: `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`,
-          view: v.key, device_scale: v.scale, overlay: 'safe areas', ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}) });
+          view: v.key, device_scale: v.scale, overlay: 'safe areas', ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}), ...(v.dd4 ? { still: true, legend } : {}) });
         rec.overlay_png = of;
       }
     }
@@ -475,13 +516,16 @@ ${r.css}${extra}</style>
     faults.push(...vf.map((x) => `${v.key}: ${x}`));
     // the guide build gives every id in a specimen its specimen's prefix and rewrites url(#...) in the fragment, but not the
     // plate style's .hatch rule in the head, so a hatched box names its pattern inline (an inline style beats that rule)
-    const fr = overlay_two_inks(L.frame({ w: W, h: H, html: v.html, alt: v.alt, layers: v.layers, page: { id: spec.id, key: v.key, type: spec.type } })
+    let fr = overlay_two_inks(L.frame({ w: W, h: H, html: v.html, alt: v.alt, layers: v.layers, page: { id: spec.id, key: v.key, type: spec.type } })
       .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
+    if (v.dd4) fr = KF.twin_lines(fr).replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${spec.id.toLowerCase()}-${v.key}$3`)
+      .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>');
     frames.push(fr);
-    views.push({ key: v.key, w: W, h: H, theme: 'light', alt: v.alt, html: fr, ...(rec.rule_05_1 ? { screens: [{ screen: 'the whole frame', ...rec.rule_05_1 }] } : {}) });
+    views.push({ key: v.key, w: W, h: H, theme: 'light', alt: v.alt, html: fr, ...(legend && legend.length ? { legend } : {}), ...(rec.rule_05_1 ? { screens: [{ screen: 'the whole frame', ...rec.rule_05_1 }] } : {}) });
     const r5 = rec.rule_05_1 || {};
     console.log(`  ${spec.id} ${v.key}: ${W} by ${H} px at ${v.scale} (${v.px.join(' by ')}); ink to ${rec.chart_ink_bottom}, band ${parts.band ? parts.band.map(Math.round).join(',') : '-'}, source ${parts.source ? Math.round(parts.source[1]) + ' to ' + src_end : '-'} (${rec.source_lines} lines), captions ${parts.captions ? Math.round(parts.captions[1]) + ' to ' + Math.round(parts.captions[1] + parts.captions[3]) : '-'}; Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s); ${vf.length} fault(s)`);
   }
+  if (r.dd4) faults.push(...(await dd4_files({ r, spec, o, manifest, stem, facts, tokens })));
   facts.faults = faults;
   return {
     faults, kit_css: r.kit_css, sprite,
@@ -489,4 +533,424 @@ ${r.css}${extra}</style>
     guide: { type: spec.type, css: r.css, views, words_from: r.words_from, symbols: r.symbols, switch_words: r.switch_words,
       ...(r.words_records ? { words_records: r.words_records } : {}) },
   };
+}
+
+// ============================================================================================================= chat 14
+// DD-4a (the design director, chat 14, December 1, 2026; AL-55 to AL-63; DL14-3 to DL14-5; DQ-1 and DQ-4), Engineer V:
+// A38, the video frames YouTube, TikTok, Instagram's Reels and LinkedIn share. Every line below is read only when the
+// content file sets dd4, which A21's never does, so A21 draws, exports and places as it did (its run order proves 0 pixels
+// differing). A38 takes:
+//   views with no chart (kind "title", "host", "end") beside the chart frames (kind "chart", A21's own structure with A38's
+//     figures); the parts question, step, tagline, name plate (a Newsprint plate), placeholder (Rule 16.8's frame over the
+//     whole picture) and a caption band fitted to its lines;
+//   a per-view safe area from a row (video.landscape_graphics_safe, video.vertical_shared) and zones no frame word may
+//     meet (the caption zone, the control band, YouTube's watermark box, the end screen's box, TikTok's column);
+//   DQ-4's numeral keys (kit-frame.mjs's key_layers, read by a dynamic import, so A21's inputs stay as they were) with a
+//     live legend each view hands the plate; captions marked data-oa-type="platform" (DQ-1);
+//   the caption files (AL-57: WebVTT and SubRip from one cue list) and the transcript (AL-59).
+const GEN23 = 'work/build/scripts/phase-4/phase4_ch23_build.py';
+const VF38_CSS = `
+.vf38-q{position:absolute;margin:0;color:var(--oa-color-text-primary-on-newsprint);text-wrap:balance}
+.vf38-q.title{font-family:var(--oa-type-title-font-family);font-weight:var(--oa-type-title-font-weight);line-height:var(--oa-type-title-line-height);letter-spacing:var(--oa-type-title-letter-spacing)}
+.vf38-q.section{font-family:var(--oa-type-section-font-family);font-weight:var(--oa-type-section-font-weight);line-height:var(--oa-type-section-line-height);letter-spacing:var(--oa-type-section-letter-spacing)}
+.vf38-tag{margin:0;font-family:var(--oa-type-h3-font-family);font-weight:var(--oa-type-h3-font-weight);line-height:var(--oa-type-h3-line-height);letter-spacing:var(--oa-type-h3-letter-spacing);color:var(--oa-color-text-primary-on-newsprint)}
+.vf38-tag .ln,.vf38-np .ln{display:block}
+.vf38-band{position:absolute;box-sizing:border-box;background:var(--oa-color-surface-charcoal)}
+.vf38-cap{position:absolute;margin:0;font-family:var(--oa-type-body-font-family);font-weight:600;color:var(--oa-color-text-primary-on-charcoal)}
+.vf38-cap .ln{display:block;white-space:nowrap}
+.vf38-ph{position:absolute;box-sizing:border-box;border:1px solid var(--oa-color-border-strong)}
+.vf38-ph .cm{position:absolute;background:var(--oa-color-border-strong)}
+.vf38-ph .cmh{width:12px;height:1px}.vf38-ph .cmv{width:1px;height:12px}
+.vf38-ph .tlh{top:-1px;left:-19px}.vf38-ph .tlv{top:-19px;left:-1px}.vf38-ph .trh{top:-1px;right:-19px}.vf38-ph .trv{top:-19px;right:-1px}
+.vf38-ph .blh{bottom:-1px;left:-19px}.vf38-ph .blv{bottom:-19px;left:-1px}.vf38-ph .brh{bottom:-1px;right:-19px}.vf38-ph .brv{bottom:-19px;right:-1px}
+.vf38-phw{position:absolute;margin:0;font-family:var(--oa-type-body-font-family);font-weight:var(--oa-type-body-font-weight);line-height:1.35;color:var(--oa-color-text-primary-on-newsprint)}
+.vf38-phw .ln{display:block}.vf38-phw .ln:first-child{font-weight:600}
+.vf38-np{position:absolute;margin:0;box-sizing:border-box;background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-strong);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family);font-weight:400;line-height:1.25;white-space:nowrap}
+.vf38-np b{font-weight:600}
+.vf38.host .vf21-sign{background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 8px var(--oa-color-surface-newsprint)}
+`;
+
+// The words: chapter 23's generator prints A38 (--page-words all, read-only); until it does, each word a frame shows is a
+// stand-in from DD-4a's drafts and chapter 16's approved captions, listed (composed) and named in the notes' "Composed"
+const SAID = {
+  question: 'Which age groups reported voting in 2024?',
+  step: 'Our step, with its date and place, waits on the research lead.',
+  name: 'Dustin Cathcart', role: 'Founder and Editor',
+  placeholder: { landscape: ['Placeholder', 'Dustin Cathcart on camera, from the chest up', '16:9, the whole frame'],
+    vertical: ['Placeholder', 'Dustin Cathcart on camera, from the chest up', '9:16, the whole frame'] },
+  host: 'Here is what the Census Bureau’s survey shows.',
+  chart: 'Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points.',
+  older: 'Those 65 and over stayed near 75 percent.',
+  gap: 'So the gap between the youngest and the oldest grew from 23 points to 27.',
+  source_short: 'Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.',
+  legend: {
+    title_safe: 'The title-safe area, EBU R 95’s graphics-safe box: 96 px in at each side, 54 px at the top and the foot',
+    caption_zone_landscape: 'The caption zone, x 96 to 1,824 and y 848 to 972, where the player’s captions land: captions and nothing else',
+    controls: 'The player’s controls, the bottom 108 px: our estimate, not measured',
+    watermark: 'YouTube’s watermark, 192 by 192 px at the lower right of the title-safe area: our estimate, not measured',
+    end_screen: 'YouTube’s end screen, x 1,152 to 1,824 and y 54 to 824, left empty for the elements a creator places in YouTube Studio',
+    shared_safe: 'The area every app leaves clear: 288 px in at the top, 192 at the right, 672 at the foot and 120 at the left, the larger of YouTube Shorts’, TikTok’s, Reels’ and LinkedIn’s on each side',
+    tiktok_buttons: 'TikTok’s buttons, x 780 to 960 from y 840',
+    caption_zone_vertical: 'The caption zone, x 120 to 780 and y 1,128 to 1,248, where the app’s captions land: captions and nothing else',
+  },
+};
+const COMPOSED38 = [];
+const said = (W, where, v, fallback) => { if (v != null && v !== '') return v; COMPOSED38.push({ where, words: fallback }); return fallback; };
+
+// one line of words, broken into lines of at most n characters at word boundaries
+export function wrap_chars(text, n) {
+  const out = [];
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    const last = out[out.length - 1];
+    if (last != null && (last + ' ' + w).length <= n) out[out.length - 1] = last + ' ' + w; else out.push(w);
+  }
+  return out;
+}
+// AL-57: a spoken text cut at its own phrases into cues of one or two lines of n characters at most
+export function cues_of(text, n) {
+  const words = String(text).split(/\s+/).filter(Boolean), cues = [];
+  let cur = [];
+  const fits = (ws) => wrap_chars(ws.join(' '), n).length <= 2;
+  for (let i = 0; i < words.length; i++) {
+    const next = [...cur, words[i]];
+    if (cur.length && !fits(next)) {
+      // back up to the last phrase end (a comma, semicolon, colon or stop) inside the cue, where one exists
+      let cut = -1;
+      for (let j = cur.length - 1; j > 0; j--) if (/[,;:.?!]$/.test(cur[j - 1]) && j >= Math.ceil(cur.length / 2)) { cut = j; break; }
+      if (cut > 0) { cues.push(cur.slice(0, cut).join(' ')); cur = [...cur.slice(cut), words[i]]; } else { cues.push(cur.join(' ')); cur = [words[i]]; }
+    } else cur = next;
+  }
+  if (cur.length) cues.push(cur.join(' '));
+  return cues;
+}
+const ts = (s, sep) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, x = Math.floor(ms / 1000) % 60, r = ms % 1000;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}${sep}${String(r).padStart(3, '0')}`; };
+// AL-57's timing: each cue on screen 1 to 7 seconds at 20 characters a second or fewer; here 15, with a floor of 1.5 s
+const dur = (t) => Math.min(7, Math.max(1.5, +(t.length / 15).toFixed(1)));
+export function write_cues(cues, n) {
+  const vtt = ['WEBVTT', ''], srt = [];
+  cues.forEach((c, i) => {
+    const lines = wrap_chars(c.text, n);
+    vtt.push(`${ts(c.start, '.')} --> ${ts(c.end, '.')}`, ...(c.speaker ? [`<v ${c.speaker}>${lines[0]}`, ...lines.slice(1)] : lines), '');
+    srt.push(String(i + 1), `${ts(c.start, ',')} --> ${ts(c.end, ',')}`, ...lines, '');
+  });
+  return { vtt: vtt.join('\n'), srt: srt.join('\n') };
+}
+// the stand-in cue list, one for both cuts (each file breaks the lines at its own width): the question, the host, the
+// chart's words as chapter 16 captions them and the whole source line as spoken (Rule 16.12, DL14-5), then the step
+export function stand_in_cues(W38, src_line, step) {
+  // every text cut into cues of two lines at the vertical cut's 34 characters, so each fits two lines in both files
+  const said = [
+    { text: `Dustin Cathcart: ${W38.question}`, speaker: 'Dustin Cathcart', frame: 'title', at: 0 },
+    { text: SAID.host, frame: 'host' },
+    { text: SAID.chart, frame: 'chart', at: 8 },
+    { text: SAID.older, frame: 'chart' },
+    { text: SAID.gap, frame: 'chart' },
+    { text: src_line.replace(/^Source:\s*/, 'Our source: '), frame: 'chart', source: true },
+    { text: step, frame: 'end' },
+  ];
+  const seq = said.flatMap((c) => cues_of(c.text, 34).map((t, i) => ({ ...c, text: t, ...(i ? { at: undefined, speaker: undefined } : {}) })));
+  let t = 0;
+  return seq.map((c) => { if (c.at != null && c.at > t) t = c.at; const d = dur(c.text); const { at, ...x } = c; const out = { ...x, start: +t.toFixed(3), end: +(t + d).toFixed(3) }; t += d; return out; });
+}
+
+async function kitframe() { return import('./kit-frame.mjs'); }
+export function code_inputs(spec) { return spec.dd4 ? ['work/build/app-kit/renderers/kit-frame.mjs'] : []; }
+
+const box_in = (b, k) => b.map((x) => r2(x / k));
+async function render_dd4(spec) {
+  const KF = await kitframe();
+  let all = {};
+  try { all = KF.page_words(spec.words_generator || GEN23); } catch (e) { all = {}; }
+  const W = all.A38 || {};
+  const shared = all.A30 || {};
+  const from_gen = !!all.A38;
+  const Z = spec.zones;
+  const question = said(W, 'A38 question', W.question, SAID.question);
+  const step = said(W, 'A38 step', W.step, SAID.step);
+  // the locked line exactly (H01), in two lines broken after "answers" as X's header breaks it (A30's two lines)
+  const tl0 = W.tagline || shared.tagline || ['A country that answers', 'to its people.'];
+  const tag_lines = Array.isArray(tl0) ? tl0 : [tl0.replace(/\s+to its people\.$/, ''), 'to its people.'];
+  const tagline = tag_lines.join(' ');
+  if (tagline !== 'A country that answers to its people.') throw new Error(`A38: the tagline reads "${tagline}", not the locked line (H01)`);
+  const np = W.name_plate || {};
+  const np_name = said(W, 'A38 name_plate.name', np.name, SAID.name), np_role = said(W, 'A38 name_plate.role', np.role, SAID.role);
+  const views = [], symbols = {};
+  let kit_css = '';
+  const chart_faults = [];
+  const { spec: cs } = await run_of(spec.chart);
+  const src_line = cs.source_line;
+  const short = said(W, 'A38 source_short', W.source_short, SAID.source_short);
+  // DL14-10: each phrase of the short line is the whole line's own
+  const phrases = short.replace(/^Source:\s*/, '').split(/(?:,\s|;\s|\.\s)/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean);
+  const short_faults = phrases.filter((p) => !norm(src_line).includes(norm(p))).map((p) => `the short source line's phrase "${p}" is not in s04.json's source_line (DL14-10)`);
+  // the cue list: the editor's (W.cues), else the stand-in; each frame shows the cue spoken at its moment
+  const cues = (W.cues && W.cues.length) ? W.cues : (COMPOSED38.push({ where: 'A38 cues', words: '(the stand-in cue list, below)' }), stand_in_cues({ question }, src_line, step));
+  const cue_for = (kind) => cues.find((c) => c.frame === kind) || null;
+  const leg = (key) => said(W, `A38 legend.${key}`, (W.legend || {})[key], SAID.legend[key]);
+  for (const v of spec.views) {
+    const fw = (W.frames || {})[v.key] || {};
+    const row = platform(v.platform);
+    const PW = row.width, PH = row.height;
+    const k = v.layout ? PW / v.layout[0] : v.scale;
+    const w = r2(PW / k), h = r2(PH / k);
+    const q = (x) => r2(x / k);
+    const ori = v.zones, z = Z[ori];
+    const parts = [];
+    const cap_n = spec.captions[ori].chars;
+    const cue = fw.caption ? null : cue_for(v.kind);
+    const cap = fw.caption || (cue ? wrap_chars(cue.text, cap_n) : []);
+    if (!fw.caption) COMPOSED38.push({ where: `A38 frames.${v.key}.caption`, words: cap.join(' / ') });
+    if (cap.length > 2) throw new Error(`A38 ${v.key}: ${cap.length} caption lines; Rule 16.11 allows two`);
+    const csz = ori === 'landscape' ? 40 : 37.5, clh = ori === 'landscape' ? 46 : 43.125;
+    const capp = (style) => `<p class="vf38-cap" data-vf21-part="captions" data-oa-type="platform" style="${style};font-size:${q(csz)}px;line-height:${q(clh)}px">${cap.map((l) => `<span class="ln">${esc(l)}</span>`).join('')}</p>`;
+    const full_band = (top) => {
+      // one full-bleed Charcoal band from top to the frame's foot (landscape) or the safe foot (vertical), the captions at
+      // its foot: centered in the title-safe width, the last line's box ending at y 956; flush left at x 120, ending 1,232
+      const foot = ori === 'landscape' ? PH : z.band_foot;
+      const cstyle = ori === 'landscape'
+        ? `left:${q(96 - 0)}px;width:${q(1728)}px;text-align:center;bottom:${q(foot - z.lines_foot)}px`
+        : `left:${q(120)}px;width:${q(660)}px;text-align:left;bottom:${q(foot - z.lines_foot)}px`;
+      return `<div class="vf38-band oa-surface-charcoal" data-vf21-part="band" style="left:0;top:${q(top)}px;width:${w}px;height:${r2(q(foot) - q(top))}px">${cap.length ? capp('position:absolute;' + cstyle.replace(/left:([\d.]+)px/, (m0, x) => `left:${x}px`)) : ''}</div>`;
+    };
+    let alt_lead = '', src_html = null, chart = null, anchor = null;
+    if (v.kind === 'title' || v.kind === 'end') {
+      const Q = v.kind === 'title' ? v.question : v.step, text = v.kind === 'title' ? question : step;
+      const pos = v.kind === 'title' ? `bottom:${r2(h - q(Q.foot))}px` : `top:${q(Q.top)}px`;
+      anchor = v.kind === 'title' ? { part: 'question', el: 'question', edge: 'bottom', at: Q.foot } : { part: 'step', el: 'end-words', edge: 'top', at: Q.top };
+      if (v.kind === 'title') parts.push(`<p class="vf38-q ${Q.style}" data-vf21-part="question" style="left:${q(Q.x)}px;${pos};width:${q(Q.w)}px;font-size:${Q.size}px">${esc(text)}</p>`);
+      else {
+        const T = v.tagline;
+        parts.push(`<div data-vf21-part="end-words" style="position:absolute;left:${q(Q.x)}px;${pos};width:${q(Q.w)}px">`
+          + `<p class="vf38-q ${Q.style}" data-vf21-part="step" style="position:static;font-size:${Q.size}px">${esc(text)}</p>`
+          + `<p class="vf38-tag" data-vf21-part="tagline" style="margin-top:${q(T.gap)}px;font-size:${T.size}px"><span class="ln">${esc(tag_lines[0])}</span> <span class="ln">${esc(tag_lines[1])}</span></p></div>`);
+      }
+      parts.push(full_band(v.band_top || z.band_top));
+      alt_lead = v.kind === 'title' ? `The video’s title frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint, with the L8 monogram at its top right.`
+        : `The video’s end frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint, with the L8 monogram at its top right.`;
+    } else if (v.kind === 'host') {
+      // Rule 16.8's placeholder over the whole picture: a 1 px keyline 24 px in from each edge, its crop marks, live words
+      const ph = SAID.placeholder[ori].map((x, i) => (W.placeholder && W.placeholder[ori] && W.placeholder[ori][i]) || x);
+      if (!(W.placeholder && W.placeholder[ori])) COMPOSED38.push({ where: `A38 placeholder.${ori}`, words: ph.join(' / ') });
+      const marks = ['tlh', 'tlv', 'trh', 'trv', 'blh', 'blv', 'brh', 'brv'].map((d) => `<span class="cm cm${d[2]} ${d}"></span>`).join('');
+      parts.push(`<div class="vf38-ph" data-vf21-part="placeholder-frame" style="left:24px;top:24px;width:${r2(w - 48)}px;height:${r2(h - 48)}px">${marks}</div>`);
+      const sx = ori === 'landscape' ? 96 : 120, sy = ori === 'landscape' ? Math.max(54, (24 + 24) * k) : 288;
+      parts.push(`<p class="vf38-phw" data-vf21-part="placeholder" style="left:${q(sx)}px;top:${q(sy)}px;width:${q(ori === 'landscape' ? 1200 : 660)}px;font-size:20px">${ph.map((x) => `<span class="ln">${esc(x)}</span>`).join('')}</p>`);
+      const N = v.name_plate;
+      const npl = N.lines === 2 ? `<span class="ln"><b>${esc(np_name)}</b>,</span><span class="ln">${esc(np_role)}</span>` : `<b>${esc(np_name)}</b>, ${esc(np_role)}`;
+      parts.push(`<p class="vf38-np" data-vf21-part="name-plate" style="left:${q(N.x)}px;bottom:${r2(h - q(N.foot))}px;font-size:${N.size}px;padding:12px 16px">${npl}</p>`);
+      const B = v.band;
+      if (cap.length) {
+        const place = B.center ? `left:0;right:0;margin:0 auto;width:fit-content;bottom:${q(PH - B.lines_foot - B.pad_y)}px`
+          : `left:${q(B.x - B.pad_x)}px;width:fit-content;bottom:${q(PH - B.lines_foot - B.pad_y)}px`;
+        parts.push(`<div class="vf38-band oa-surface-charcoal" data-vf21-part="band" style="${place};padding:${q(B.pad_y)}px ${q(B.pad_x)}px">`
+          + capp(`position:static;text-align:${B.center ? 'center' : 'left'}`) + `</div>`);
+      }
+      alt_lead = `A host frame from the video, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, with the L8 monogram at its top right. The camera picture is a placeholder frame with corner crop marks and no fill.`;
+    } else {
+      // the chart frames: A21's structure (DD12b-R1, DD12b-R1a) with A38's figures (DL14-3, DL14-4)
+      const c = v.chart, s = v.source || {}, b = v.band || {};
+      const dr = await chart_parts(spec.chart, c.px);
+      chart_faults.push(...dr.faults.map((f) => `${v.key}: ${f}`));
+      kit_css = dr.css;
+      let src = (dr.src || '').replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>');
+      if (v.source_short) src = `<p class="oac-source" data-role="source"><span class="oac-src-k">Source:</span> ${esc(short.replace(/^Source:\s*/, '')).replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>')}</p>`;
+      src_html = src;
+      if (s.in_band) {
+        parts.push(`<div class="vf21-stack" data-vf21-part="stack" style="left:${q(c.x)}px;top:${q(c.y)}px">`
+          + `<div data-vf21-part="chart" style="width:${dr.w}px;height:${dr.h}px">${dr.svg}</div></div>`);
+        const top = r2(q(c.y) + dr.h + q(b.from_ink ?? 16));
+        const foot = q(b.foot);
+        parts.push(`<div class="vf21-band oa-surface-charcoal" data-vf21-part="band" style="left:0;top:${top}px;width:${w}px;height:${r2(foot - top)}px">`
+          + `<div data-vf21-part="source" style="position:absolute;left:${q(b.x)}px;top:${q(b.src_top ?? 24)}px;width:${q(b.w)}px">${src}</div>`
+          + capp(`position:absolute;left:${q(b.x)}px;width:${q(b.w)}px;bottom:${q(b.pad_foot ?? 16)}px;text-align:left`) + `</div>`);
+      } else {
+        parts.push(`<div class="vf21-stack" data-vf21-part="stack" style="left:${q(c.x)}px;top:${q(c.y)}px;width:${q(s.w)}px">`
+          + `<div data-vf21-part="chart" style="width:${dr.w}px;height:${dr.h}px">${dr.svg}</div>`
+          + `<div data-vf21-part="source" style="margin-top:${q(s.gap ?? 24)}px;width:${q(s.w)}px">${src}</div></div>`);
+        parts.push(full_band(b.top));
+      }
+      chart = { w: dr.w, h: dr.h, in_band: !!s.in_band, from_ink: s.in_band ? q(b.from_ink ?? 16) : null, gap: q(s.gap ?? 24) };
+      alt_lead = `A still from the video at ${fw.time || v.moment}, a ${ori} frame ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, with the L8 monogram at its top right.`;
+    }
+    const sw = 96, edge = 24, sh = r2(sw * L8_RATIO);
+    parts.push(mark(L8, { cls: 'vf21-sign', width: q(sw), height: q(sh), label: 'Oath & Action', red: 'signature', attrs: `data-vf21-part="sign" style="right:${q(edge)}px;top:${q(edge)}px"` }));
+    const raw = `<div class="vf21 vf38${v.kind === 'host' ? ' host' : ''} oa-surface-newsprint" data-oa-theme="light" data-oa-application="${esc(spec.id)}" data-oa-view="${esc(v.key)}" style="width:${w}px;height:${h}px">`
+      + parts.join('') + `</div>`;
+    const sym = symbolize(raw);
+    Object.assign(symbols, sym.symbols);
+    // the zones, in exported px: the words box, the boxes no frame word may meet, and the caption zone (captions alone)
+    const zones = ori === 'landscape'
+      ? { words: z.words, caption: z.caption_zone, clear: [['the control band', z.controls], ...(v.kind === 'end' ? [['YouTube’s end screen box', z.end_screen]] : [['YouTube’s watermark box', z.watermark]])] }
+      : { words: z.words, caption: z.caption_zone, clear: [['TikTok’s buttons', z.tiktok_buttons]], below: z.below, below_right: z.below_right };
+    // the overlay's layers (DQ-4), each with its legend words; the build keys them once the frame's words are measured
+    const L = (key, b, kind) => ({ x: q(b[0]), y: q(b[1]), w: q(b[2]), h: q(b[3]), kind, sw: q(2), label: leg(key), key });
+    const layers = ori === 'landscape'
+      ? [L('title_safe', z.title_safe, 'edge'), L('caption_zone_landscape', z.caption_zone, 'solid'), L('controls', z.controls, 'hatch-in'),
+        ...(v.kind === 'end' ? [L('end_screen', z.end_screen, 'edge')] : [L('watermark', z.watermark, 'solid')])]
+      : [L('shared_safe', z.shared_safe, 'edge'), L('tiktok_buttons', z.tiktok_buttons, 'hatch-in'), L('caption_zone_vertical', z.caption_zone, 'solid')];
+    const sign = [PW - edge - sw, edge, sw, sh];
+    views.push({ key: v.key, w, h, px: [PW, PH], scale: k, theme: 'light', platform: row.id, also: v.also || [], moment: fw.time || (cue ? ts(cue.start, '.').slice(3, 8).replace(/^0/, '') : v.moment),
+      html: sym.html, raw, alt: fw.alt || null, alt_lead, layers, live: zones.words, exclude: [], zones, sign, floor_px: null, dd4: true, kind: v.kind, ori, board2: !!v.board2,
+      chart_px: chart ? chart.w : null, chart_h: chart ? chart.h : null, export_name: v.export_name, overlay_name: v.overlay_name || null, caption: cap,
+      safe_basis: 'platform', source_gap: chart ? chart.gap : q(24), min_gap_band: 16, band_from_ink: chart && chart.in_band ? chart.from_ink : null, gap_src_cap: 24,
+      min_draw: v.min_draw, source_html: src_html, anchor });
+  }
+  return {
+    id: spec.id, type, dd4: true, css: VF21_CSS + VF38_CSS, kit_css, views, symbols, chart_faults: [...chart_faults, ...short_faults], source: src_line, chart_source: src_line,
+    switch_words: W.switch || 'Show the safe areas', words_from: GEN23,
+    words_records: from_gen ? [{ generator: GEN23, id: 'A38' }] : [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:tagline' }],
+    composed: COMPOSED38.splice(0), cues, question, step, tagline, tag_lines, short, frame_words: W, shared,
+    plate: { head: spec.plate_head, line: spec.plate_line },
+  };
+}
+
+// A38's checks on one word (DD-4a "Checks"; AL-55's tiers; AL-58's caption zone), every box in exported px
+function dd4_word_faults(v, x) {
+  const out = [], Z = v.zones, px = +(x.size * v.scale).toFixed(2), t = `"${x.text.slice(0, 40)}"`;
+  const land = v.ori === 'landscape';
+  for (const rr of x.rects) {
+    if (x.part === 'captions') { if (!inside(rr, Z.caption)) { out.push(`${t} (captions) leaves the caption zone at [${rr.map(Math.round)}]`); break; } continue; }
+    if (!inside(rr, Z.words)) { out.push(`${t} leaves the words' safe area at [${rr.map(Math.round)}]`); break; }
+    if (Z.below != null && rr[1] + rr[3] > Z.below + 0.5 && rr[0] + rr[2] > Z.below_right + 0.75) { out.push(`${t} runs right of x ${Z.below_right} below y ${Z.below}, under TikTok's buttons`); break; }
+    if (hits(rr, Z.caption)) { out.push(`${t} sits in the caption zone at [${rr.map(Math.round)}] (AL-58)`); break; }
+    const c = Z.clear.find(([, b]) => hits(rr, b));
+    if (c) { out.push(`${t} meets ${c[0]} at [${rr.map(Math.round)}]`); break; }
+  }
+  // AL-55's tiers for each part
+  let need = null, why = '';
+  if (x.part === 'captions') { need = land ? 40 : 37.5; why = 'Rule 16.11’s caption size'; }
+  else if (x.svg || x.part === 'source') { need = 13 * v.scale; why = 'the chart kit’s 13 px at the frame’s scale'; }
+  else if (x.part === 'question' || x.part === 'step') { need = land ? 100 : 56; why = 'the large size, bold (AL-55)'; }
+  else if (v.kind === 'title' || v.kind === 'end') { need = land ? 64 : 36; why = 'a title or end frame’s floor (AL-55)'; }
+  else { need = land ? 40 : 36; why = 'the floor for other words (AL-55)'; }
+  if (px < need - 0.05) out.push(`${t} at ${px} px, under ${+need.toFixed(2)} px, ${why}`);
+  return out;
+}
+// the parts that hold words, against the zones (the chart's ink may run to x 888 above y 840, DD-4a)
+function dd4_part_faults(v, parts) {
+  const out = [], Z = v.zones;
+  for (const k of ['ink', 'source', 'question', 'end-words', 'placeholder', 'name-plate']) {
+    const b = parts[k]; if (!b) continue;
+    const tol = k === 'ink' ? 1 : 0.5;
+    if (!inside(b, Z.words, 1)) out.push(`the ${k} [${b.map(Math.round)}] leaves the words' safe area`);
+    if (hits(b, Z.caption, tol)) out.push(`the ${k} meets the caption zone`);
+    for (const [n, c] of Z.clear) if (hits(b, c, tol)) out.push(`the ${k} meets ${n}`);
+  }
+  if (parts.captions && !inside(parts.captions, Z.caption, 1)) out.push(`the captions [${parts.captions.map(Math.round)}] leave the caption zone`);
+  return out;
+}
+// the frame's marks a key's chip keeps clear of, in layout px: the chart's dots and lines, L8, the name plate's edge
+function dd4_marks() {
+  const out = [];
+  document.querySelectorAll('.vf21 [data-vf21-part="chart"] svg circle, .vf21 [data-vf21-part="chart"] svg line, .vf21 [data-vf21-part="chart"] svg path, .vf21 [data-vf21-part="sign"], .vf21 [data-vf21-part="name-plate"], .vf21 .cm').forEach((e) => {
+    const b = e.getBoundingClientRect(); if (b.width || b.height) out.push({ cls: '', rect: [b.left, b.top, Math.max(1, b.width), Math.max(1, b.height)] });
+  });
+  return out;
+}
+// a stand-in alt (the editor's frames.<key>.alt replaces it): the lead, then every word the frame shows, part by part
+function dd4_alt(v, words, r) {
+  const by = (p) => words.filter((x) => x.part === p).map((x) => x.text).join(' ').replace(/\s+/g, ' ').trim();
+  const cap = v.caption.join(' ');
+  const capw = v.kind === 'host' || v.kind === 'chart' || v.kind === 'title' || v.kind === 'end'
+    ? ` A Charcoal band holds the player’s closed captions, drawn to show where they land: “${cap}”` : '';
+  let body = '';
+  if (v.kind === 'title') body = ` The question, in large type: “${by('question')}”`;
+  else if (v.kind === 'end') body = ` The step, in large type: “${by('step')}” Under it, the tagline: “${by('tagline')}”`;
+  else if (v.kind === 'host') body = ` Its words: “${by('placeholder')}”. A name plate on Newsprint reads “${by('name-plate')}”.`;
+  else {
+    const chart = words.filter((x) => x.svg).map((x) => x.text).join(', ');
+    body = ` Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read ${chart}. Under it, the source line: “${by('source')}”`;
+  }
+  const alt = `${v.alt_lead}${body}${/[.”]$/.test(body) ? '' : '.'}${capw ? capw + '.' : ''}`.replace(/”\./g, '.”').replace(/\?”\./g, '?”');
+  r.composed.push({ where: `A38 frames.${v.key}.alt`, words: alt });
+  return alt;
+}
+function dd4_manifest(v, r) {
+  return { still: true, alt: v.alt, alt_short: v.kind === 'chart' ? `A still from the video: ${r.question.replace(/\?$/, '')}, chart S04 with its source line.` : `The video’s ${v.kind} frame: ${v.kind === 'end' ? r.step : r.question}`,
+    carried_by: 'The video’s captions file, its description and its transcript', ...(v.board2 ? { board2: 'DR-350 version B, for board 2 only' } : {}) };
+}
+// AL-57 and AL-59: the caption files, one cue list written as WebVTT and SubRip for each cut's line width, and the
+// transcript as live HTML; each enters the manifest and is checked by check-dimensions.py
+async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
+  const faults = [];
+  const cues = r.cues;
+  // AL-57's checks on the list itself
+  cues.forEach((c, i) => {
+    const d = c.end - c.start;
+    if (d < 1 - 1e-6 || d > 7 + 1e-6) faults.push(`cue ${i + 1} lasts ${d.toFixed(2)} s, outside 1 to 7 (AL-57)`);
+    if (c.text.length / d > 20 + 1e-6) faults.push(`cue ${i + 1} runs ${(c.text.length / d).toFixed(1)} characters a second, over 20 (AL-57)`);
+    if (i && c.start < cues[i - 1].end - 1e-6) faults.push(`cue ${i + 1} overlaps cue ${i}`);
+  });
+  facts.cues = cues;
+  facts.composed = r.composed;
+  if (!o.export) return faults;
+  const row = { landscape: 'video.landscape', vertical: 'video.vertical_shared' };
+  for (const [ori, c] of Object.entries(spec.captions)) {
+    const { vtt, srt } = write_cues(cues, c.chars);
+    for (const [ext, text] of [['vtt', vtt], ['srt', srt]]) {
+      const file = stem(c.name) + '.' + ext;
+      fs.writeFileSync(path.join(o.exports, file), text);
+      manifest.files.push({ file, spec: spec.id, platform: row[ori], format: ext, chars: c.chars, cues: cues.length, pair: stem(c.name) + (ext === 'vtt' ? '.srt' : '.vtt'),
+        note: ori === 'landscape' ? 'closed captions for the landscape cut (YouTube, LinkedIn)' : 'closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)' });
+    }
+  }
+  // the transcript (AL-59): the title, the length and date, the finding, every cue with its speaker, an "On screen" line
+  // for the words a frame shows that nobody says, the chart's table, the step
+  const W = r.frame_words || {}, T = W.transcript || {};
+  const len = cues.length ? cues[cues.length - 1].end : 0;
+  const mmss = `${Math.floor(len / 60)} minute${Math.floor(len / 60) === 1 ? '' : 's'} ${Math.round(len % 60)} seconds`;
+  const { spec: cs } = await run_of(spec.chart);
+  const finding = T.finding || cs.title;
+  if (!T.finding) r.composed.push({ where: 'A38 transcript.finding', words: finding });
+  const table = T.table_link || 'https://oathandaction.org/charts/s04#table';
+  let speaker = null;
+  const lines = cues.map((c) => {
+    const who = c.speaker || speaker || 'Dustin Cathcart'; speaker = who;
+    const t = c.text.replace(new RegExp(`^${who}:\\s*`), '');
+    return `<li><span class="tc">${ts(c.start, '.').slice(3, 8)}</span> <b>${esc(who)}:</b> ${esc(t)}</li>`;
+  });
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(T.title || r.question)} Transcript</title>
+<style>${tokens}
+body{margin:0;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font:var(--oa-type-body)}
+main{max-width:40rem;margin:0 auto;padding:24px 16px}h1{font:var(--oa-type-h3)}ol{padding-left:0;list-style:none}li{margin:0 0 12px}
+.tc{font-variant-numeric:tabular-nums;color:var(--oa-color-text-secondary-on-newsprint)}a{color:inherit}</style>
+</head>
+<body>
+<main>
+<h1>${esc(T.title || r.question)}</h1>
+<p>A video of ${esc(mmss)}, published ${esc(T.date || 'December 2026')}. ${esc(finding)}</p>
+<h2>Transcript</h2>
+<ol>
+${lines.join('\n')}
+</ol>
+<h2>On screen</h2>
+<p>On screen: the Oath &amp; Action monogram at the top right of every frame; on the chart frames, chart S04 with its labels, as the chart kit draws it, and its source line, which the voice reads.</p>
+<p><a href="${esc(table)}">The table behind chart S04, reported voting by age, 2020 and 2024</a> (Illustrative address).</p>
+<p>The step: ${esc(r.step)}</p>
+</main>
+</body>
+</html>
+`;
+  if (!T.title) r.composed.push({ where: 'A38 transcript (title, date, table_link)', words: 'the question as the title; "December 2026"; the Illustrative table address' });
+  const tf = stem(spec.transcript.name) + '.html';
+  fs.writeFileSync(path.join(o.exports, tf), html);
+  manifest.files.push({ file: tf, spec: spec.id, platform: 'website.page_1440', format: 'html', width: 1440, size: 'the transcript, at any width', note: 'the video’s transcript (AL-59), live HTML for the video’s page on our site' });
+  return faults;
+}
+
+// chat 14: the one style both video frame applications write (video-frame.css), and A38's views for other renderers that
+// show one of its frames inside a platform's page (A40's profile grid shows the vertical title frame as TikTok's cover)
+export const VIDEO_CSS = VF21_CSS + VF38_CSS;
+export async function a38_view(key) {
+  const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/app-kit/specs/a38-video-frames.json'), 'utf8'));
+  const r = await render_dd4({ ...spec, views: spec.views.filter((v) => v.key === key) });
+  const v = r.views[0];
+  if (!v) throw new Error(`A38 has no view ${key}`);
+  return { html: v.raw, w: v.w, h: v.h, scale: v.scale, css: r.css };
 }

@@ -1,0 +1,214 @@
+{
+ "id": "A39",
+ "type": "social",
+ "title": null,
+ "css": "social.css",
+ "written": "2026-12-01T21:19:31.035Z",
+ "by": "work/build/app-kit/oa-app.mjs",
+ "switch_words": "Show the safe areas",
+ "words": [
+  {
+   "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
+   "id": "A30",
+   "sha256": "b65f72868079bc79aa3e7a9341c7e439683160811a068124ff21f103c2733402"
+  }
+ ],
+ "symbols": {
+  "oa-app-id-20261028-amp-b-display-master": "<symbol id=\"oa-app-id-20261028-amp-b-display-master\" viewBox=\"0 -1.34 93.29 102.69\"><path fill=\"currentColor\" d=\"M40.14 -1.34C26.43 -1.34 15 8 15 23.43C15 33.43 19 41.71 27.29 49.71C15.86 56.86 0 65.43 0 76.29C0 90.86 16.43 101.34 35.57 101.34C48.14 101.34 58.14 98.29 66.71 92C71.86 97.43 78.43 100 86.43 100H93.29V88C87.57 87.71 82 83.71 79.14 76.29C81.43 70 84.14 63.14 84.14 54.57V44.57H64.71V54H69C70.29 54 71 55.43 71 58C71 59.74 71.04 60.71 71.08 61.55C71.13 62.92 71.18 63.92 71 67.29L50.14 50.14C56.43 42.43 63.86 36.29 63.86 23.14C63.86 8.86 53.29 -1.34 40.14 -1.34ZM57.29 85.86C51.57 87.86 47.57 88.49 41 88.49C30.71 88.49 21.71 83.43 21.71 73.43C21.71 67.14 26.86 62.86 33.43 59.71ZM38.71 11.23C43.86 11.23 46.14 15.43 46.14 20.86C46.14 28.57 44.43 37 41 43.29C36.14 37.57 32.57 26.57 32.57 20.29C32.57 15.14 34.43 11.23 38.71 11.23Z\"/></symbol>"
+ },
+ "views": [
+  {
+   "key": "banner",
+   "w": 2560,
+   "h": 1440,
+   "theme": "light",
+   "alt": "YouTube’s channel banner, 2,560 by 1,440 px, on Newsprint: the tagline “A country that answers to its people.” right-aligned in two lines in the middle band, over a Charcoal strip, the rest of the file empty.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 93.3,
+     "dark": 6.5,
+     "red": 0,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 1,
+     "words": "YouTube’s stated safe area, 1,544 by 423 px at the file’s center"
+    },
+    {
+     "n": 2,
+     "words": "The band every computer, tablet and phone shows, 2,560 by 412 px: measured December 1, 2026"
+    },
+    {
+     "n": 3,
+     "words": "The word box: the safe area cut to that band"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 banner\" data-oa-app-type=\"social\" data-w=\"2560\" data-h=\"1440\" data-feed-w=\"390\"><svg class=\"oa-app-scale\" viewBox=\"0 0 2560 1440\" role=\"img\" aria-label=\"YouTube’s channel banner, 2,560 by 1,440 px, on Newsprint: the tagline “A country that answers to its people.” right-aligned in two lines in the middle band, over a Charcoal strip, the rest of the file empty.\"><foreignObject x=\"0\" y=\"0\" width=\"2560\" height=\"1440\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:2560px;height:1440px\"><div class=\"so\" style=\"width:2560px;height:1440px\"><p class=\"so-hl\" style=\"position:absolute;right:532px;top:584.76px;text-align:right;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:131.3px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint)\"><span class=\"ln\">A country that answers</span> <span class=\"ln\">to its people.</span></p><div class=\"so-band\" style=\"top:870px;height:56px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"506.22\" y=\"506.72\" width=\"1547.56\" height=\"426.56\" stroke-width=\"3.56\" stroke-dasharray=\"21.36 14.24\"/><rect x=\"506.22\" y=\"506.72\" width=\"1547.56\" height=\"426.56\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:3.56;stroke-dasharray:14.24 21.36;stroke-dashoffset:14.24\"/><rect class=\"chip\" x=\"535\" y=\"734.5\" width=\"157\" height=\"170\"/><text x=\"577.4\" y=\"853.22\" font-size=\"106\">1</text><rect class=\"solid\" x=\"1.78\" y=\"512.22\" width=\"2556.44\" height=\"415.56\" stroke-width=\"3.56\"/><rect x=\"-1.78\" y=\"508.66\" width=\"2563.56\" height=\"422.68\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:3.56\"/><rect class=\"chip\" x=\"27\" y=\"541\" width=\"157\" height=\"170\"/><text x=\"69.4\" y=\"659.72\" font-size=\"106\">2</text><rect class=\"solid\" x=\"506.22\" y=\"512.22\" width=\"1547.56\" height=\"415.56\" stroke-width=\"3.56\"/><rect x=\"502.66\" y=\"508.66\" width=\"1554.68\" height=\"422.68\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:3.56\"/><rect class=\"chip\" x=\"508\" y=\"317\" width=\"157\" height=\"170\"/><text x=\"550.4\" y=\"435.72\" font-size=\"106\">3</text></g></g></svg></div>"
+  },
+  {
+   "key": "banner-devices",
+   "w": 1102,
+   "h": 513,
+   "theme": "light",
+   "alt": "The banner’s middle band as YouTube’s web pages draw it at true size: 1,070 by 172.5 px at a 1,440 px window, 856 by 138 at 1,024 and 374 by 60.3 at 390, the tagline “A country that answers to its people.” whole in each.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 43,
+     "dark": 12.1,
+     "red": 0,
+     "panels": 2
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 banner-devices\" data-oa-app-type=\"social\" data-w=\"1102\" data-h=\"513\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1102 513\" role=\"img\" aria-label=\"The banner’s middle band as YouTube’s web pages draw it at true size: 1,070 by 172.5 px at a 1,440 px window, 856 by 138 at 1,024 and 374 by 60.3 at 390, the tagline “A country that answers to its people.” whole in each.\"><foreignObject x=\"0\" y=\"0\" width=\"1102\" height=\"513\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1102px;height:513px\"><div class=\"so so--white\" style=\"width: 1102px; height: 513px;\"><div data-measure=\"block\" style=\"position:absolute;left:16px;top:16px;width:1070px;display:grid;gap:12px\"><div class=\"so-pic\" data-oa-image style=\"width:1070px;height:172.2px;border-radius:16px;outline:1px solid var(--oa-color-border-hairline-on-white)\"><div style=\"left:0px;top:-214.84px;width:2560px;height:1440px;transform:scale(0.4179688)\"><div class=\"so\" style=\"width:2560px;height:1440px\"><p class=\"so-hl\" style=\"position:absolute;right:532px;top:584.76px;text-align:right;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:131.3px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint)\"><span class=\"ln\">A country that answers</span> <span class=\"ln\">to its people.</span></p><div class=\"so-band\" style=\"top:870px;height:56px\"></div></div></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">At a 1,440 and above px window, drawn 1,070 by 172.5 px: measured December 1, 2026</p><div class=\"so-pic\" data-oa-image style=\"width:856px;height:137.76px;border-radius:16px;outline:1px solid var(--oa-color-border-hairline-on-white)\"><div style=\"left:0px;top:-171.87px;width:2560px;height:1440px;transform:scale(0.334375)\"><div class=\"so\" style=\"width:2560px;height:1440px\"><p class=\"so-hl\" style=\"position:absolute;right:532px;top:584.76px;text-align:right;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:131.3px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint)\"><span class=\"ln\">A country that answers</span> <span class=\"ln\">to its people.</span></p><div class=\"so-band\" style=\"top:870px;height:56px\"></div></div></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">At a 1,024 px window, drawn 856 by 138 px: measured December 1, 2026</p><div class=\"so-pic\" data-oa-image style=\"width:374px;height:60.19px;border-radius:8px;outline:1px solid var(--oa-color-border-hairline-on-white)\"><div style=\"left:0px;top:-75.09px;width:2560px;height:1440px;transform:scale(0.1460938)\"><div class=\"so\" style=\"width:2560px;height:1440px\"><p class=\"so-hl\" style=\"position:absolute;right:532px;top:584.76px;text-align:right;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:131.3px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint)\"><span class=\"ln\">A country that answers</span> <span class=\"ln\">to its people.</span></p><div class=\"so-band\" style=\"top:870px;height:56px\"></div></div></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">At a 390 px window, drawn 374 by 60.3 px: measured December 1, 2026</p></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "channel-1440",
+   "w": 1440,
+   "h": 763,
+   "theme": "light",
+   "alt": "Oath & Action’s YouTube channel at a 1440 px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, 1070 px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a 160 px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “Which age groups reported voting in 2024?”.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 14.4,
+     "dark": 6.3,
+     "red": 0.34,
+     "panels": 2
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 channel-1440\" data-oa-app-type=\"social\" data-w=\"1440\" data-h=\"763\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1440 763\" role=\"img\" aria-label=\"Oath &amp; Action’s YouTube channel at a 1440 px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, 1070 px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a 160 px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “Which age groups reported voting in 2024?”.\"><foreignObject x=\"0\" y=\"0\" width=\"1440\" height=\"763\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1440px;height:763px\"><div class=\"so so--white\" style=\"width: 1440px; height: 763px;\"><div data-measure=\"block\" style=\"position:absolute;left:0;top:0;width:1440px\"><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:0;top:0;width:1440px;height:48px\"><span>YouTube’s top bar</span></div><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:16px;top:64px;width:240px;height:320px\"><span>YouTube’s menu</span></div><div style=\"position:absolute;left:305px;top:56px\"><div class=\"so-pic\" data-oa-image style=\"width:1070px;height:172.2px;border-radius:16px\"><div style=\"left:0px;top:-214.84px;width:2560px;height:1440px;transform:scale(0.4179688)\"><div class=\"so\" style=\"width:2560px;height:1440px\"><p class=\"so-hl\" style=\"position:absolute;right:532px;top:584.76px;text-align:right;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:131.3px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint)\"><span class=\"ln\">A country that answers</span> <span class=\"ln\">to its people.</span></p><div class=\"so-band\" style=\"top:870px;height:56px\"></div></div></div></div></div><div style=\"position:absolute;left:305px;top:262.5px\"><span class=\"so-av\" style=\"width:160px;height:160px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"so-av-b\" width=\"84.31\" height=\"92.8\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></span></div><div style=\"position:absolute;left:489px;top:262.5px;width:886px\"><div style=\"display:grid;gap:6px\"><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:36px;line-height:44px\"><span class=\"nm\">Oath &amp; Action</span></p><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">Typed by YouTube</p><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:14px;line-height:20px\"><span class=\"hd\">@oathandaction</span> <span class=\"so-illus\">Illustrative</span></p><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:14px;line-height:20px\">A country that answers to its people.</p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"width:300px;height:36px\"><span>YouTube’s buttons</span></div></div></div><div style=\"padding:446.5px 0 16px 305px;display:grid;gap:16px\"><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"width:1070px;height:40px\"><span>YouTube’s tabs</span></div><div style=\"display:grid;gap:8px;width:246px\"><div class=\"so-pic\" data-oa-image style=\"width:246px;height:138.38px;border-radius:8px;outline:1px solid var(--oa-color-border-hairline-on-white)\"><div style=\"left:0px;top:0px;width:3840px;height:2160px;transform:scale(0.0640625)\"><div class=\"so\" style=\"width:3840px;height:2160px\"><p class=\"so-q\" style=\"position:absolute;left:192px;bottom:608px;width:3456px;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:433.2px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)\">Which age groups reported voting in 2024?</p><div class=\"so-band\" style=\"top:1728px;height:432px\"></div></div></div></div><p class=\"so-ui nm\" data-oa-type=\"platform\" style=\"font-size:14px;line-height:20px\">Which age groups reported voting in 2024?</p><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">Each thumbnail at 246 px: our estimate, not measured</p></div></div></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "channel-390",
+   "w": 390,
+   "h": 730,
+   "theme": "light",
+   "alt": "Oath & Action’s YouTube channel at a 390 px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, 374 px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a 72 px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “Which age groups reported voting in 2024?”.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 21.2,
+     "dark": 11.2,
+     "red": 0.25,
+     "panels": 3
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 channel-390\" data-oa-app-type=\"social\" data-w=\"390\" data-h=\"730\"><svg class=\"oa-app-scale\" viewBox=\"0 0 390 730\" role=\"img\" aria-label=\"Oath &amp; Action’s YouTube channel at a 390 px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, 374 px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a 72 px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “Which age groups reported voting in 2024?”.\"><foreignObject x=\"0\" y=\"0\" width=\"390\" height=\"730\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:390px;height:730px\"><div class=\"so so--white\" style=\"width: 390px; height: 730px;\"><div data-measure=\"block\" style=\"position:absolute;left:0;top:0;width:390px\"><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:8px;top:16px;width:374px;height:44px\"><span>YouTube’s top bar</span></div><div style=\"position:absolute;left:8px;top:76px\"><div class=\"so-pic\" data-oa-image style=\"width:374px;height:60.19px;border-radius:8px\"><div style=\"left:0px;top:-75.09px;width:2560px;height:1440px;transform:scale(0.1460938)\"><div class=\"so\" style=\"width:2560px;height:1440px\"><p class=\"so-hl\" style=\"position:absolute;right:532px;top:584.76px;text-align:right;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:131.3px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint)\"><span class=\"ln\">A country that answers</span> <span class=\"ln\">to its people.</span></p><div class=\"so-band\" style=\"top:870px;height:56px\"></div></div></div></div></div><div style=\"position:absolute;left:8px;top:152.3px\"><span class=\"so-av\" style=\"width:72px;height:72px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"so-av-b\" width=\"37.94\" height=\"41.76\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></span></div><div style=\"padding:236.3px 16px 16px;display:grid;gap:12px\"><div style=\"display:grid;gap:6px\"><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:20px;line-height:26px\"><span class=\"nm\">Oath &amp; Action</span></p><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">Typed by YouTube</p><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:14px;line-height:20px\"><span class=\"hd\">@oathandaction</span> <span class=\"so-illus\">Illustrative</span></p><p class=\"so-ui\" data-oa-type=\"platform\" style=\"font-size:14px;line-height:20px\">A country that answers to its people.</p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"width:358px;height:36px\"><span>YouTube’s buttons</span></div></div><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"width:358px;height:40px\"><span>YouTube’s tabs</span></div><div style=\"display:grid;gap:8px;width:358px\"><div class=\"so-pic\" data-oa-image style=\"width:358px;height:201.38px;border-radius:8px;outline:1px solid var(--oa-color-border-hairline-on-white)\"><div style=\"left:0px;top:0px;width:3840px;height:2160px;transform:scale(0.0932292)\"><div class=\"so\" style=\"width:3840px;height:2160px\"><p class=\"so-q\" style=\"position:absolute;left:192px;bottom:608px;width:3456px;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:433.2px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)\">Which age groups reported voting in 2024?</p><div class=\"so-band\" style=\"top:1728px;height:432px\"></div></div></div></div><p class=\"so-ui nm\" data-oa-type=\"platform\" style=\"font-size:14px;line-height:20px\">Which age groups reported voting in 2024?</p><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">Each thumbnail at 358 px: our estimate, not measured</p></div></div></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "thumbnail",
+   "w": 3840,
+   "h": 2160,
+   "theme": "light",
+   "alt": "The video’s thumbnail, 3,840 by 2,160 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type, over a Charcoal band along the foot, where YouTube draws the video’s length.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 63.2,
+     "dark": 36.3,
+     "red": 0,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 4,
+     "words": "The title-safe insets, 192 px at the sides and 108 px at the top and foot of the 3,840 px file"
+    },
+    {
+     "n": 5,
+     "words": "The Charcoal band, 432 px, under YouTube’s length badge and progress bar"
+    },
+    {
+     "n": 6,
+     "words": "Kept clear of words: the lower right fifth, where YouTube draws over a thumbnail, our estimate"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 thumbnail\" data-oa-app-type=\"social\" data-w=\"3840\" data-h=\"2160\" data-feed-w=\"390\"><svg class=\"oa-app-scale\" viewBox=\"0 0 3840 2160\" role=\"img\" aria-label=\"The video’s thumbnail, 3,840 by 2,160 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type, over a Charcoal band along the foot, where YouTube draws the video’s length.\"><foreignObject x=\"0\" y=\"0\" width=\"3840\" height=\"2160\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:3840px;height:2160px\"><div class=\"so\" style=\"width:3840px;height:2160px\"><p class=\"so-q\" style=\"position:absolute;left:192px;bottom:608px;width:3456px;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:433.2px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)\">Which age groups reported voting in 2024?</p><div class=\"so-band\" style=\"top:1728px;height:432px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><defs><pattern id=\"oa-app-hatch-a39-thumbnail\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect width=\"3\" height=\"8\" style=\"fill:var(--oa-color-text-primary);fill-opacity:.45\"/></pattern><pattern id=\"oa-app-hatch-nc-a39-thumbnail\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><rect x=\"4\" width=\"3\" height=\"8\" style=\"fill:var(--oa-color-surface-newsprint);fill-opacity:.6\"/></pattern></defs><rect class=\"edge\" x=\"189.34\" y=\"105.34\" width=\"3461.33\" height=\"1949.33\" stroke-width=\"5.33\" stroke-dasharray=\"31.98 21.32\"/><rect x=\"189.34\" y=\"105.34\" width=\"3461.33\" height=\"1949.33\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:5.33;stroke-dasharray:21.32 31.98;stroke-dashoffset:21.32\"/><rect class=\"chip\" x=\"3373\" y=\"148\" width=\"235\" height=\"254\"/><text x=\"3436.6\" y=\"326.08000000000004\" font-size=\"159\">4</text><rect class=\"solid\" x=\"2.67\" y=\"1725.34\" width=\"3834.67\" height=\"432\" stroke-width=\"5.33\"/><rect x=\"-2.66\" y=\"1720.01\" width=\"3845.33\" height=\"442.66\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:5.33\"/><rect class=\"chip\" x=\"40\" y=\"1768\" width=\"235\" height=\"254\"/><text x=\"103.6\" y=\"1946.08\" font-size=\"159\">5</text><rect class=\"hatch\" style=\"fill:url(#oa-app-hatch-a39-thumbnail)\" x=\"3072\" y=\"1728\" width=\"768\" height=\"432\"/><rect class=\"solid\" x=\"3072\" y=\"1728\" width=\"768\" height=\"432\" stroke-width=\"5.33\"/><rect x=\"3072\" y=\"1728\" width=\"768\" height=\"432\" style=\"fill:url(#oa-app-hatch-nc-a39-thumbnail)\"/><rect x=\"3082.66\" y=\"1738.66\" width=\"746.68\" height=\"410.68\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:5.33\"/><rect class=\"chip\" x=\"3112\" y=\"1768\" width=\"235\" height=\"254\"/><text x=\"3175.6\" y=\"1946.08\" font-size=\"159\">6</text></g></g></svg></div>"
+  },
+  {
+   "key": "thumbnail-feed-360",
+   "w": 360,
+   "h": 335,
+   "theme": "light",
+   "alt": "The thumbnail in a 360 px phone feed, under it the avatar, the video’s title, “Which age groups reported voting in 2024?”, and the channel’s name, as YouTube types them.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 36.7,
+     "dark": 21.1,
+     "red": 0.12,
+     "panels": 2
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 thumbnail-feed-360\" data-oa-app-type=\"social\" data-w=\"360\" data-h=\"335\"><svg class=\"oa-app-scale\" viewBox=\"0 0 360 335\" role=\"img\" aria-label=\"The thumbnail in a 360 px phone feed, under it the avatar, the video’s title, “Which age groups reported voting in 2024?”, and the channel’s name, as YouTube types them.\"><foreignObject x=\"0\" y=\"0\" width=\"360\" height=\"335\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:360px;height:335px\"><div class=\"so so--white\" style=\"width: 360px; height: 335px;\"><div data-measure=\"block\" style=\"position:absolute;left:0;top:0;width:360px;display:grid;gap:8px\"><div class=\"so-pic\" data-oa-image style=\"width:360px;height:202.5px\"><div style=\"left:0px;top:0px;width:3840px;height:2160px;transform:scale(0.09375)\"><div class=\"so\" style=\"width:3840px;height:2160px\"><p class=\"so-q\" style=\"position:absolute;left:192px;bottom:608px;width:3456px;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:433.2px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)\">Which age groups reported voting in 2024?</p><div class=\"so-band\" style=\"top:1728px;height:432px\"></div></div></div></div><div style=\"display:grid;grid-template-columns:36px 1fr;gap:12px;padding:0 12px\"><span class=\"so-av\" style=\"width:36px;height:36px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-Display-Master\" class=\"so-av-b\" width=\"18.97\" height=\"20.88\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -1.34 93.29 102.69\"><use href=\"#oa-app-id-20261028-amp-b-display-master\" x=\"0\" y=\"-1.34\" width=\"93.29\" height=\"102.69\"/></svg></span><div style=\"display:grid;gap:4px\"><p class=\"so-ui nm\" data-oa-type=\"platform\" style=\"font-size:16px;line-height:22px\">Which age groups reported voting in 2024?</p><p class=\"so-ui hd\" data-oa-type=\"platform\" style=\"font-size:13px;line-height:18px\">Oath &amp; Action</p></div></div><div style=\"padding:0 12px;display:grid;gap:6px\"><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\">YouTube’s title and channel line at the sizes we estimate; the question draws 40.61 px a line</p></div></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "shorts-cover",
+   "w": 2160,
+   "h": 3840,
+   "theme": "light",
+   "alt": "The Short’s cover, 2,160 by 3,840 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type, inside the centered 4:5 box, over a Charcoal band at the foot.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 66.5,
+     "dark": 33.2,
+     "red": 0,
+     "panels": 1
+    }
+   ],
+   "legend": [
+    {
+     "n": 7,
+     "words": "The centered 4:5 box YouTube may cut a vertical video’s thumbnail to, our reading of its help page"
+    },
+    {
+     "n": 8,
+     "words": "The Charcoal band, 1,080 px of the 3,840 px file"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 shorts-cover\" data-oa-app-type=\"social\" data-w=\"2160\" data-h=\"3840\" data-feed-w=\"390\"><svg class=\"oa-app-scale\" viewBox=\"0 0 2160 3840\" role=\"img\" aria-label=\"The Short’s cover, 2,160 by 3,840 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type, inside the centered 4:5 box, over a Charcoal band at the foot.\"><foreignObject x=\"0\" y=\"0\" width=\"2160\" height=\"3840\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:2160px;height:3840px\"><div class=\"so\" style=\"width:2160px;height:3840px\"><p class=\"so-q\" style=\"position:absolute;left:128px;bottom:1208px;width:1904px;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:243.6px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)\">Which age groups reported voting in 2024?</p><div class=\"so-band\" style=\"top:2760px;height:1080px\"></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"1.5\" y=\"568.5\" width=\"2157\" height=\"2703\" stroke-width=\"3\" stroke-dasharray=\"18 12\"/><rect x=\"1.5\" y=\"568.5\" width=\"2157\" height=\"2703\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:3;stroke-dasharray:12 18;stroke-dashoffset:12\"/><rect class=\"chip\" x=\"27\" y=\"597\" width=\"157\" height=\"170\"/><text x=\"69.4\" y=\"715.72\" font-size=\"106\">7</text><rect class=\"solid\" x=\"1.5\" y=\"2758.5\" width=\"2157\" height=\"1080\" stroke-width=\"3\"/><rect x=\"-1.5\" y=\"2755.5\" width=\"2163\" height=\"1086\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:3\"/><rect class=\"chip\" x=\"27\" y=\"2787\" width=\"157\" height=\"170\"/><text x=\"69.4\" y=\"2905.72\" font-size=\"106\">8</text></g></g></svg></div>"
+  },
+  {
+   "key": "shorts-cover-4x5",
+   "w": 1080,
+   "h": 1350,
+   "theme": "light",
+   "alt": "The Short’s cover cut to 4:5, as we read YouTube’s help page on vertical videos: the question “Which age groups reported voting in 2024?” whole, and the top of the Charcoal band.",
+   "screens": [
+    {
+     "screen": "the whole view",
+     "newsprint": 73.3,
+     "dark": 25.9,
+     "red": 0,
+     "panels": 1
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A39 shorts-cover-4x5\" data-oa-app-type=\"social\" data-w=\"1080\" data-h=\"1350\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1350\" role=\"img\" aria-label=\"The Short’s cover cut to 4:5, as we read YouTube’s help page on vertical videos: the question “Which age groups reported voting in 2024?” whole, and the top of the Charcoal band.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1350\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1350px\"><div class=\"so\" style=\"width:1080px;height:1350px\"><div class=\"so-pic\" data-oa-image style=\"width:1080px;height:1350px\"><div style=\"left:0px;top:-285px;width:2160px;height:3840px;transform:scale(0.5)\"><div class=\"so\" style=\"width:2160px;height:3840px\"><p class=\"so-q\" style=\"position:absolute;left:128px;bottom:1208px;width:1904px;font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:243.6px;line-height:1.03;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)\">Which age groups reported voting in 2024?</p><div class=\"so-band\" style=\"top:2760px;height:1080px\"></div></div></div></div></div></div></foreignObject></svg></div>"
+  }
+ ],
+ "inputs": {
+  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
+  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
+  "work/build/app-kit/renderers/kit-frame.mjs": "e6952eed4899bf42ec5c3a850320b02c9ce73b617b9d47c9defd9f0bae849a67",
+  "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
+  "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
+  "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
+  "work/build/app-kit/renderers/social.mjs": "5880b6b650b71ca50a394e18d015c792e01d337ba610ebce336e3551e3083426",
+  "work/build/app-kit/renderers/video-frame.mjs": "f7f3804d4190426251dbbbe074493f81891679ae0654cdd48136d1b5daf8cb6d",
+  "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
+  "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
+  "work/build/app-kit/specs/a39-youtube-channel.json": "942ece6760f6f9c5d6262de93e3792c1b530f1cbc909b3d1a4620d33ecbce061",
+  "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
+  "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
+  "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg": "9a7d811650a0952e09e713ab68836a0901edd780c04f796c385278015cff423a",
+  "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
+  "work/research/20261121_Platform-Specifications.json": "dcaf0f937f787ab056e86ed00f28dd145e6397b57eab19057f97172dccf82326"
+ }
+}
