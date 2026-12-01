@@ -51,6 +51,9 @@ Chat 14's close logs these four as DR rows.
 - 15a-28 | The research lead's fix-pass check (22:18 UTC) goes into the explainer: two definitions reworded; New Mexico (2025) and Louisiana (2026) changed type since April 2024; no primary ballot measure passed, Massachusetts's 2026 Question 3 (a single all-party primary for state offices) among them, with 1,036,345 yes votes, 39.1 percent, on the Commonwealth's own results page. The data lead rules on current counts and Louisiana's category (DV15a-15), then the editor writes the words | P4-4's "superseded figures flagged" applies to chapter 25's real figures too; one writer per file
 - 15a-29 | Question 3's result goes to Dustin beside Q15a-5, since the explainer argues a Massachusetts primary bill one month after the Commonwealth voted on its primaries | A reader in Massachusetts would expect it; the choice of what the explainer argues is his
 
+- 15a-30 | The explainer's counts are dated October 1, 2026, the piece's own month, in place of DV15a-15's "December 1, 2026"; the research lead's check on December 1 shows no state changed type between the two dates | A piece dated October 2026 cannot cite a December fact; the counts are the same on both days
+- 15a-31 | Louisiana's chart note is cut to one printed line (its offices alone) | The editor's 225 characters ran past the slot; the creative director's fault list asks for one-line notes
+
 ## Tested (main session)
 
 - **The numbers check, rerun** (`$C15A/design-director/check/numbers_check.py`, `python3 -I`, 21:42:26 UTC): exit 0, "0 failed", 69 checks passed; its output matches the design director's pasted run line for line but for the time stamp (`diff`). Output kept at `$C15A/main/checks/numbers-check-rerun.txt`.

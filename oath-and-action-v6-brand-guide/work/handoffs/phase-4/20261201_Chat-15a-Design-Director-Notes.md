@@ -56,17 +56,21 @@ Script: `$DD/measure/measure.js` and `$DD/measure/onum.js`, where `$DD` is `/tmp
 
 | Slot | Where | What it needs |
 |---|---|---|
-| Issue numeral | R01, top right | "01", taken from R01.3; confirm it may print alone as the series device |
-| Pointer to the back | P01 face A, columns 1 to 8, one line of 64 characters at most | A line that sends the reader to the chart on the back |
+| Issue numeral | R01, top right | "01": the editor's R01.3 now drops the number from the kicker, so it prints once, here |
+| Pointer to the back | P01 face A, columns 1 to 8, on 429, one line of 64 characters at most | A line that sends the reader to the chart on the back (still unwritten at 22:22 UTC; the comp leaves the slot empty) |
 | The back's kicker | P01 face B, page head | The back face's name (the comp borrowed P01.1) |
 | L6 read aloud | R11.18 | The strip's name for a screen reader, in place of V5's "L4 box and tagline" |
 | Footer read aloud | P01.27, P02.10, P06.23 | The footer place (lockmark and tagline) replaces V5's L4 |
 | Colophon additions | R11.19 | The contact as "the editor" (DR-102), the web address with its label (DR-308), and a "Cover:" caption slot for the cover photograph once commissioned |
 | Pacing strip alt | Chapter 24's opener | One alt naming the pages in order and the two dark beats (AL15a-2) |
 | Rule titles and rule words | 24.1 to 24.13, 25.1 to 25.9 | DD15a-6 gives working titles and one line each |
-| Back cover tagline break | R12.3 | Kept as written ("A country / that answers to its people."); it sets at 43 pt to fit 504 pt. At the display size, 69 pt, the clause needs three lines |
+| Back cover tagline break | R12.3 | Done: the editor restored V5's three-line break, set at 69 pt |
+| Data slide | P05.3 or a new slide | A two-line title, or the words of a notes-and-source slide (15a-DD-6) |
+| R03 rail order | R03.11 to R03.13 | The rail's "Illustrative data" label reads after the grade line, at the line's end, as the review placed it; the words file lists it before |
 
 ## Requests
+
+0. **Fix pass (22:05 to 22:40 UTC):** the explainer's chart counts change again (DV15a-15); the explainer comp renders after the editor's "Explainer words done" line. The explainer's pointer to the back and the back face's kicker still wait for words (Words for).
 
 1. **Main session:** rerun the accessibility lead's contrast script on my final pairs: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/design-director/cmyk/final-print-pairs.json` (16 pairs; my run's output is `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/design-director/cmyk/pairs-run-output.txt`, 6 rows under their level, each explained in DD15a-5, section 5.4).
 2. **Main session and chat 15:** move the allocations as DD15a-6 recommends (chapter 24 to 500,000, chapter 25 to 300,000, chapter 23 to 627,000) in `work/build/scripts/phase-3/guide_charts.py`; not mine to edit.
@@ -83,7 +87,9 @@ Script: `$DD/measure/measure.js` and `$DD/measure/onum.js`, where `$DD` is `/tmp
 | 15a-DD-2 | Press simulation | Page 7's light-fill bars | The light fill prints at 1.68 to 1 on the Newsprint ink | Keep: each bar carries its value and the table repeats it (Rule 14.6 sets the light fill) | A chart-system rule, not mine | Open |
 | 15a-DD-3 | Press simulation | Page 12's B | Signature red on the Charcoal flood prints at 2.46 to 1 (4.49 on screen) | Proof it; an identity mark has no minimum | Only a press proof settles it | Open |
 | 15a-DD-4 | Brief section 5.5, item 7 | Every comp chart | Drawn by hand to the kit's sizes; the kit draws them in chat 15 | Chat 15 signs each off (the data lead's SO list) | No generator runs in this chat (DR-352) | Open |
-| 15a-DD-5 | Scope | Pages 2, 5, 8, 9, 11; P02 to P05 | Not comped; positions checked by script only | Chat 15 renders them | The brief's comp list | Open |
+| 15a-DD-5 | Scope | Pages 2, 5, 8, 9, 11; P02 to P05 | Not comped; positions checked by script only | Render them | | Fixed in the fix pass: all drawn |
+| 15a-DD-6 | Fix pass comp | P05, the data slide | Its 117-character title, measure line, S04 and 401-character six-part source line need about 1,190 px of an 888 px column at AL15a-10's floors; the comp sets the source at 28 px, under the 36 px floor | The editor writes a two-line title, or the slide is followed by a notes-and-source slide that carries the full source line at 36 px | A change to words or to the deck's slide count, which are the editor's and Dustin's | Open |
+| 15a-DD-7 | Creative director, fault 18 | Rule 07.1 in print | The 16.5 pt vertical unit is no step of Rule 07.1 | Keep, as DD15a-1 records; or an 18 pt unit (refits every template, ticks at 11.1 pt) | A reading of an approved rule, for the main session | Open |
 
 ## Tested
 

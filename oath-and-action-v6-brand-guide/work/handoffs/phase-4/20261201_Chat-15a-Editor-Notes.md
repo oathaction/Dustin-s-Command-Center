@@ -68,6 +68,18 @@ Added 21:07 UTC, from the other owners' files.
 6. **The scan (item 6).** Run four times; the last run, made after the rest of these notes were written, is pasted under "Scan output". No run found a listed word or mark in our words. Its hand-read lists led to five fixes: the grade line's "compilation" (W15), two sentences of one length on page 10 (W03), three short sentences in a row on page 3 (W03), the poster's third agenda line repeating the standfirst (W12), and digits under ten in page 8's alt (H06). My own sentence that quoted the banned phrase was reworded so no check trips on it.
 7. **The quality bar (brief section 7).** Every headline is broken by sense, with each line counted; the report's page names, kickers and contents agree; section 2 of the words file gives the argument as one line from cover to back cover.
 
+## Explainer pass
+
+Explainer words done, 22:22 UTC.
+
+From the data lead's DV15a-15 and its contract (22:21 UTC) and the research lead's "Added at the fix pass" (22:11 to 22:18 UTC). P01 only; each changed row says "Explainer pass" in its reason.
+
+1. **Counts as of December 1, 2026.** The bars read Closed 9, Partially closed 9, Partially open 4, Open to unaffiliated voters 8, Open 15, Multi-party 5 (P01.17), and the alt says the same (P01.14). The measure line dates them "as of December 1, 2026" (P01.15). The chart's table under P01 changes with them.
+2. **Lines that count states.** Block 1 now says eight states ran their primaries this way on December 1, 2026 (P01.6). The title reads "On December 1, 2026, Massachusetts was one of eight states whose primaries were open to unaffiliated voters." (P01.13). Block 3 keeps "the 15 states with open primaries", since Open stays 15, and drops "in April 2024" (P01.10).
+3. **Louisiana's note.** A new row above the source line: "Louisiana counts as multi-party: since 2026 it holds closed party primaries only for Congress, its Supreme Court, its Public Service Commission and its Board of Elementary and Secondary Education. Counted by those, open to unaffiliated voters would be 9." It runs past one printed line at the note size, so the design director fits it or I shorten it to the offices alone.
+4. **Sources.** The source line names the commission's spreadsheet, New Mexico's Senate Bill 16 (Laws 2025, chapter 54) and Louisiana's Act 1 of the 2024 First Extraordinary Session, each in Rule 13.6's order, then one qualification and Massachusetts's statute (P01.21). The grade line names both kinds: "Documented: state laws, from the Election Assistance Commission's table and two newer laws".
+5. **The type definitions.** "Partially open" and "Multi-party" take the research lead's corrected wording; the other four stand as checked. 15a-ED-3 and 15a-ED-4 are settled.
+
 ## Fix pass
 
 Words done, 22:10 UTC.
@@ -110,8 +122,8 @@ Design-only faults (3, 6's sizes, 8, 10, 11, 16, 17, 18) and the design parts of
 |---|---|---|---|---|---|---|
 | 15a-ED-1 | My calendar check, confirmed by the research lead's | R10, the meeting date | November 3, 2026, the first Tuesday, is also the general election day, the Tuesday after the first Monday. A civic brief that sends readers to a council meeting on election night may read as careless | Keep V5's rule and the date (our words), or change the rule to the second Tuesday, November 10, 2026 | V5's "first Tuesday" is the report's own fact, and Q15a-1 keeps the worked example; it is Dustin's call | Provisional answer Q15a-6 applied (second Tuesday, November 10, 2026); waits on Dustin's word |
 | 15a-ED-2 | Q-01's accepted default, Rule 13.8 | P06, the venue | The real Melrose Public Library hosts an invented workshop | Keep the library with its checked address and label the workshop (our words, Q-01's default), or move it to Alder County Library, a place name we keep for examples | Q-01's answer settles it as written; I raise the other choice because a poster's picture travels | Provisional answer Q15a-7 applied (Wrenfield Public Library); waits on Dustin's word |
-| 15a-ED-3 | DV15a-11 | P01, notes | The six type glosses are mine, unchecked against the commission's definitions | RL-1 | The spreadsheet holds no definitions | Waits on the research lead |
-| 15a-ED-4 | DV15a-11 | P01, block 1, chart and source line | The counts are dated April 2024 for an explainer dated October 2026 | RL-2 | Needs a check of each state's law since April 2024 | Waits on the research lead |
+| 15a-ED-3 | DV15a-11 | P01, notes | The six type glosses are mine, unchecked against the commission's definitions | RL-1 | The spreadsheet holds no definitions | Settled at the explainer pass: checked by the research lead, two lines reworded |
+| 15a-ED-4 | DV15a-11 | P01, block 1, chart and source line | The counts are dated April 2024 for an explainer dated October 2026 | RL-2 | Needs a check of each state's law since April 2024 | Settled at the explainer pass: counts as of December 1, 2026 (DV15a-15) |
 | 15a-ED-5 | Coordinator, about 21:00 UTC | P01 to P04, eleven rows | What the explainer's bill does rests on a provisional default | Dustin's answer to Q15a-5 | Dustin is being asked | Waits on Dustin |
 | 15a-ED-6 | AL15a-1 | Words file, 6.3 | The alts describe V5's layouts, and the specs may move parts | DD-3 | The specs were not written when I wrote the alts | Waits on the design director |
 
@@ -125,6 +137,7 @@ All scripts are in `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-03
 - `verify_quotes.py`, output in `verify_quotes_out.txt`: 26 of 26 quoted phrases found word for word in their sources (chapter 02's W01, W08, W12 and W15; S04's title, grade line, measure line, source line and alt; chapter 16's shot list rows 3, 5 and 11 and the placeholder words; the atlas's guided story sentence and part name; the glossary's flow and stock; Rule 18.11's hint; Rule 18.21's end line; the three locked lines in Master Brief section 3), and each phrase we print appears in our words.
 - `check_dr100_locked.py`, output in `check_dr100_locked_out.txt`: no disclosure, affiliation, campaign or founder wording on V5's twelve pages or ours; no reform named on either; page 12's tagline, reader promise and pillars, the letterhead's commitment and the slide cover's tagline exact.
 - `read_eac.py` over the research lead's download of the commission's spreadsheet: 50 states; Closed 10, Partially Closed 9, Partially Open 4, Open to Unaffiliated 7 (Massachusetts among them), Open 15, Multi-Party 5, as the research lead and the data lead counted.
+- `read_eac.py` again at the explainer pass, with New Mexico moved to Open to Unaffiliated (Louisiana kept as Multi-Party): Closed 9, Partially Closed 9, Partially Open 4, Open to Unaffiliated 8, Open 15, Multi-Party 5, matching the data lead's contract; output in `eac_count_dec1.txt`.
 - Python's `calendar`: the weekdays in "Facts", and November 10, 2026, a Tuesday.
 - `fix_pieces.py` and the Q15a-8 transform at the end of `words_data.py`, applied once and read back: one label on each of pages 1 to 11, none on page 12, "Illustrative data" on the five charts; counted by script.
 - After the fix pass: `verify_quotes.py` again, 26 of 26 sources and every phrase present in our words (row 4's shot replacing row 11's); `check_dr100_locked.py` again, all clear; R03.6 at 186 characters, R06's grade line at 51, R07's at 38, P01's block 3 label at 11, each counted by script.
@@ -141,11 +154,11 @@ All scripts are in `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-03
 
 ## Scan output
 
-`scan_words.py` after the fix pass, over the 300 elements of our words (Part A) and over this file and the words file whole (Part B). Part A's listed checks must read 0; its "read by hand" lists are what I read for W15, W12, W03 and H06. Earlier runs' fixes are under "Done", item 6; this run found nothing to fix.
+`scan_words.py` after the explainer pass, over the 301 elements of our words (Part A) and over this file and the words file whole (Part B). Part A's listed checks must read 0; its "read by hand" lists are what I read for W15, W12, W03 and H06. This run found nothing to fix.
 
 ```
-Run 22:10:28 UTC
-=== Part A: our words, 300 elements
+Run 22:22:46 UTC
+=== Part A: our words, 301 elements
 -- em dash: 0
 -- en dash: 0
 -- hyphen as minus: 0
@@ -161,7 +174,7 @@ Run 22:10:28 UTC
 -- numeric date (H05): 0
 -- studio wording (H11): 0
 -- party color words (H10): 0
--- nominalization, read by hand (W15): 40
+-- nominalization, read by hand (W15): 41
    R02 Headline: "question"
    R02 Entry, page 5: "question"
    R02 Note under the table: "question"
@@ -183,6 +196,7 @@ Run 22:10:28 UTC
    R10 Subhead: "question"
    R11 Paragraph: "quantity"
    P01 Block 2: "election"
+   P01 Notes, what each type means: "election"
    P01 Source line: "elections"
    P01 Your move: "oathandaction"
    P01 Foot address: "oathandaction"
@@ -202,7 +216,7 @@ Run 22:10:28 UTC
    7 A03: "question"
    7 A03: "completions"
    P05 fallback: "election"
--- three-item list, read by hand (W12): 35
+-- three-item list, read by hand (W12): 37
    R01 Photograph placeholder: "meeting in a school cafeteria, with folding tables and paper"
    R01 Photograph placeholder: "agendas, and the board and the"
    R01 Photograph placeholder: "what, where and when"
@@ -217,7 +231,9 @@ Run 22:10:28 UTC
    P01 Standfirst: "What the rule says, who it leaves out and how"
    P01 Chart, read aloud: "Massachusetts among them, open 15 and multi"
    P01 Notes, what each type means: "whom Massachusetts calls unenrolled, choose one party's primary, and members"
+   P01 Note on Louisiana: "its Supreme Court, its Public Service Commission and its"
    P01 Source line: "secondary source compiling state laws, Primary Types and Laws"
+   P01 Source line: "count from the commission's table, with New Mexico and Louisiana"
    P05 Chart, read aloud: "by age group, in 2020 and 2024"
    P05 Measure line: "by age group, 2020 and 2024"
    P05 Source line: "Census Bureau, Current Population Survey Voting and Registration"
@@ -238,7 +254,7 @@ Run 22:10:28 UTC
    6.3 alts: "our tagline set large, our reader promise and the"
    7 A03: "headed Where the money goes, Who decides and Why"
    7 A03: "100 units for the service, 40 units for public hours and 4"
--- digit under ten in a sentence, read by hand (H06): 111
+-- digit under ten in a sentence, read by hand (H06): 113
    R01 Page name, read aloud: "1"
    R01 Photograph placeholder: "3"
    R02 Page name, read aloud: "2"
@@ -294,9 +310,11 @@ Run 22:10:28 UTC
    R09 Running foot and folio: "9"
    R10 Meeting date: "7"
    P01 Bar labels and values: "9"
+   P01 Bar labels and values: "9"
    P01 Bar labels and values: "4"
-   P01 Bar labels and values: "7"
+   P01 Bar labels and values: "8"
    P01 Bar labels and values: "5"
+   P01 Source line: "1"
    P01 Tracker: "2"
    P05 Source line: "1"
    P05 Source line: "6"
@@ -372,12 +390,13 @@ Run 22:10:28 UTC
    R11 Source 4: [13, 10]
    R11 Paragraph: [13, 18]
    R11 Paragraph: [29, 16]
-   P01 Block 1: [27, 10]
+   P01 Block 1: [27, 11]
    P01 Block 2: [13, 12]
-   P01 Block 3: [25, 15]
+   P01 Block 3: [22, 15]
    P01 Reading guide: [22, 6, 12]
-   P01 Notes, what each type means: [9, 13, 20, 22, 7, 10]
-   P01 Source line: [2, 19, 4, 19, 1, 5]
+   P01 Notes, what each type means: [9, 13, 22, 22, 7, 31]
+   P01 Note on Louisiana: [29, 10]
+   P01 Source line: [2, 19, 4, 18, 4, 26, 4, 34, 4, 1, 5]
    P01 Tracker: [16, 3, 7]
    P01 Your move: [14, 5]
    P02 Paragraph: [10, 13, 22]
