@@ -28,6 +28,9 @@ Written December 1, 2026 by the editor (oa-editor) for chat 15a, section 5.2 of 
 - 15a-__ | The poster keeps the real Melrose Public Library at 69 West Emerson Street, in its "Meeting Room", on Thursday, November 5, 2026, with the workshop labeled, and no longer sends readers to the front desk | Q-01's accepted default; research lead items 19 and 20; the coordinator's instruction. The other choice goes to Dustin as 15a-ED-2
 - 15a-__ | The reader's words follow AL15a-1 to AL15a-11, and each page has one name used by its kicker, the contents, the status line and the PDF bookmark | AL15a-4 leaves the names to the editor
 
+- 15a-__ | Fix pass: the workshop's invented place is Wrenfield Public Library, used on the poster and both faces of the tent | Q15a-7 offers Alder County or Wrenfield; Wrenfield, Massachusetts is our invented town (D2-300) and suits a Massachusetts hearing, and Alder County is a county
+- 15a-__ | Fix pass: the poster's date keeps its own label under Q15a-8, since the poster is one of the mixed pieces the coordinator names | The coordinator lists the poster among the pieces whose invented items keep their labels; fault 2's fix keeps the date's label and drops the year
+
 ## Facts
 
 Read by script from V5 (`v5-src/v5.html`, with `python3 -I`) by my own extractor, `editor/extract_words.py`, which keeps the text after a bold lead-in and each line break that the main session's structured extract dropped. Its output is `editor/v5-words.txt` and `v5-words.json`. Written 20:49 UTC.
@@ -57,7 +60,7 @@ Added 21:07 UTC, from the other owners' files.
 
 ## Done
 
-1. **The twelve report pages (5.2, item 1).** One table a page, 202 rows in reading order, each with V5's words, ours, a character count and the reason by rule code. The photograph labels become Rule 16.8's placeholders, in black and white (Rule 16.2), with chapter 16's shot list rows 3 and 5. The design director's notes did not exist when I wrote them, so I took the form from chapter 16's own specimen and flag it there.
+1. **The twelve report pages (5.2, item 1).** One table a page, 202 rows in reading order (208 after the fix pass), each with V5's words, ours, a character count and the reason by rule code. The photograph labels become Rule 16.8's placeholders, in black and white (Rule 16.2), with chapter 16's shot list rows 3 and 5. The design director's notes did not exist when I wrote them, so I took the form from chapter 16's own specimen and flag it there.
 2. **Q15a-1 in words (item 2).** Pages 3, 6 and 8 now count four steps on the route in use and five on the one it replaced; page 2's "The route to a hearing" is "The route to an answer", and every contents entry is its page's kicker; page 10 reads "Tuesday, November 3, 2026, 7 p.m."; page 5's quote speaks of the council meeting, and its speaker loses "Lowell, MA"; page 11 says each item carries its label. Section 4 of the words file maps where each Illustrative label sits. The twelve pages carry no disclosure, and our words add none (checked by script). The report names no reform, so no example moved (DR-223). Page 12's locked lines print word for word.
 3. **The A03 row (item 3).** Section 7 of the words file, and "Words for" above.
 4. **The reader's words (item 4).** Section 6 of the words file, written to AL15a-1 to AL15a-11: "Previous page" and "Next page", the status line ("Page 3 of 12: Summary"; "Pages 2 and 3 of 12: Contents, and Summary"), the end lines, the "Page size" group, the full-size frame's name and Rule 18.11's hint, the words disclosure, the phone line, the PDF title, one name a page, and twelve alts.
@@ -65,10 +68,36 @@ Added 21:07 UTC, from the other owners' files.
 6. **The scan (item 6).** Run four times; the last run, made after the rest of these notes were written, is pasted under "Scan output". No run found a listed word or mark in our words. Its hand-read lists led to five fixes: the grade line's "compilation" (W15), two sentences of one length on page 10 (W03), three short sentences in a row on page 3 (W03), the poster's third agenda line repeating the standfirst (W12), and digits under ten in page 8's alt (H06). My own sentence that quoted the banned phrase was reworded so no check trips on it.
 7. **The quality bar (brief section 7).** Every headline is broken by sense, with each line counted; the report's page names, kickers and contents agree; section 2 of the words file gives the argument as one line from cover to back cover.
 
+## Fix pass
+
+Words done, 22:10 UTC.
+
+From the creative director's "Faults, ranked" (`work/handoffs/phase-4/20261201_Chat-15a-Creative-Director-Notes.md`), every item tagged "Editor", and the coordinator's three provisional answers. Each changed row says "Fix pass, fault n" or "Provisional, Q15a-n" first in its reason, in the words file.
+
+1. **Fault 1, the label load.** R03's four figure labels go, and one "Illustrative data" ends the rail's evidence line (R03, "Figure rail, label"). R03.21's source line, which points to the brief's own pages, carries none. R06's grade line is one line of 51 characters, and its source line no longer repeats the date.
+2. **Fault 2, the poster.** The date drops ", 2026" so its label fits ("Thursday, November 5"). The red band carries no words, and the line beside it carries the ask, so "Save a seat" prints once. The placeholder takes shot list row 4, a resident testifying at a microphone in a hearing room, the act the workshop teaches, framed "About 2:1, cropped from a 3:2 original", with its focal point and light.
+3. **Fault 4, the spread.** R07 gains a one-line grade line of R06's form ("From the town's budget for fiscal 2026", 38 characters), so both heads run one row deep, and its source line prints the year once. "The public can take part:" becomes "You can take part:" (18 characters) in both of R06's step notes and its reading guide.
+4. **Fault 5, the back cover.** R12.3 takes V5's three-line break, "A country / that answers / to its people.", confirmed; the words are the locked tagline's.
+5. **Fault 7, R03.6.** Cut from 261 characters to 186: "Of the 100 units, 40 pay for public hours, the time the service is open. Facilities take 35 and access 25. The amounts show what the town meant to buy, and page 8 asks whether it worked."
+6. **Fault 9, placeholders.** R01 and R05 gain "Focal point:" and "Light:" lines from the specs' section 2.3; P06's two lines are mine, for the column the design director adds.
+7. **Fault 12, the explainer.** P01.3 reads "Open primaries, explained.", since the piece prints on both sides; block 3's label is "03 The bill" (11 characters); the tracker breaks after "Room A-1.", so the deadline keeps its own line.
+8. **Fault 13, the cover.** R01.3 returns to V5's "The Public Record / Research brief", and the cover's numeral prints the issue.
+9. **Fault 14, the letterhead.** A foot row adds the tagline beside the lockmark, as V5's L4 lockup carried it, and the editorial commitment stays right-aligned on the same baseline, confirmed.
+10. **Fault 15, page 8.** Two big figures, 5 and 4, with their words ("steps on the earlier route", "steps on the route now"), above the cards.
+11. **Fault 6, the tent (design, with words).** Both faces carry the poster's place (Q15a-7), and face B speaks to the workshop: "Testifying for the first time?" over "Sign in here / before the workshop starts."
+12. **Q15a-8, provisional, the labels.** Pages 1 to 11 carry one label at the kicker line and nothing else; each chart carries "Illustrative data" (pages 3, 6, 7, 8 and 9); page 12 carries none. R11's "What is invented" paragraph now says the label at the head of each page marks the brief as invented. Chapter 25's mixed pieces keep a label beside each invented item. Section 4 of the words file restates the rule, and the A03 row follows it.
+13. **Q15a-6, provisional, page 10.** "The council meets on the second Tuesday of each month", and the meeting is "Tuesday, November 10, 2026, 7 p.m.", a Tuesday by my calendar check. 15a-ED-1 closes under this answer.
+14. **Q15a-7, provisional, the workshop's place.** Wrenfield Public Library, in our invented town of Wrenfield, Massachusetts (D2-300), with no street address, on the poster and both faces of the tent. 15a-ED-2 closes under this answer.
+15. **Rule 13.8 and H.99011.** The number sits in Rule 11.1's range, as the coordinator confirms; no change.
+
+Design-only faults (3, 6's sizes, 8, 10, 11, 16, 17, 18) and the design parts of 1, 2, 4, 5, 9, 12, 13 and 15 are the design director's.
+
 ## Requests
 
 - **DD-1, to the design director and the data lead:** draw the public's two chances to take part as notes inside steps 2 and 3 of page 6's process explainer, so the route keeps the four numbered steps pages 3 and 8 count (DV15a-5 places the public "as steps of their own", which would make six). The icon named "Committee hearing" leaves with the other icons.
-- **DD-2, to the design director:** the poster's photograph ratio at 24 by 36 in; my words say 2:1.
+- **DD-2, to the design director:** settled by the creative director's fault 2 (1,536 by 720 pt, cropped from a 3:2 original).
+- **DD-4, to the design director:** a column for P06's photograph in the specs' section 2.3 (fault 2, item 5); the placeholder's focal point and light lines are mine until it exists.
+- **To chat 15:** this file writes apostrophes and quotation marks straight; the pages set them typographic (D3-1595).
 - **DD-3, to the design director:** confirm each page's alt (words file, 6.3) against the final layouts, and whether the cover and back cover drop the running foot and folio, as our words do.
 - **RL-1, to the research lead:** check my six one-line glosses of the primary types (P01, notes) against the Election Assistance Commission's own definitions page; the spreadsheet holds none.
 - **RL-2, to the research lead:** whether any state changed its primary type after April 2024 (DV15a-11 names Louisiana), before the explainer prints in October 2026.
@@ -79,8 +108,8 @@ Added 21:07 UTC, from the other owners' files.
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| 15a-ED-1 | My calendar check, confirmed by the research lead's | R10, the meeting date | November 3, 2026, the first Tuesday, is also the general election day, the Tuesday after the first Monday. A civic brief that sends readers to a council meeting on election night may read as careless | Keep V5's rule and the date (our words), or change the rule to the second Tuesday, November 10, 2026 | V5's "first Tuesday" is the report's own fact, and Q15a-1 keeps the worked example; it is Dustin's call | Open, for Dustin |
-| 15a-ED-2 | Q-01's accepted default, Rule 13.8 | P06, the venue | The real Melrose Public Library hosts an invented workshop | Keep the library with its checked address and label the workshop (our words, Q-01's default), or move it to Alder County Library, a place name we keep for examples | Q-01's answer settles it as written; I raise the other choice because a poster's picture travels | Open, for Dustin |
+| 15a-ED-1 | My calendar check, confirmed by the research lead's | R10, the meeting date | November 3, 2026, the first Tuesday, is also the general election day, the Tuesday after the first Monday. A civic brief that sends readers to a council meeting on election night may read as careless | Keep V5's rule and the date (our words), or change the rule to the second Tuesday, November 10, 2026 | V5's "first Tuesday" is the report's own fact, and Q15a-1 keeps the worked example; it is Dustin's call | Provisional answer Q15a-6 applied (second Tuesday, November 10, 2026); waits on Dustin's word |
+| 15a-ED-2 | Q-01's accepted default, Rule 13.8 | P06, the venue | The real Melrose Public Library hosts an invented workshop | Keep the library with its checked address and label the workshop (our words, Q-01's default), or move it to Alder County Library, a place name we keep for examples | Q-01's answer settles it as written; I raise the other choice because a poster's picture travels | Provisional answer Q15a-7 applied (Wrenfield Public Library); waits on Dustin's word |
 | 15a-ED-3 | DV15a-11 | P01, notes | The six type glosses are mine, unchecked against the commission's definitions | RL-1 | The spreadsheet holds no definitions | Waits on the research lead |
 | 15a-ED-4 | DV15a-11 | P01, block 1, chart and source line | The counts are dated April 2024 for an explainer dated October 2026 | RL-2 | Needs a check of each state's law since April 2024 | Waits on the research lead |
 | 15a-ED-5 | Coordinator, about 21:00 UTC | P01 to P04, eleven rows | What the explainer's bill does rests on a provisional default | Dustin's answer to Q15a-5 | Dustin is being asked | Waits on Dustin |
@@ -91,13 +120,15 @@ Added 21:07 UTC, from the other owners' files.
 All scripts are in `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/editor/` and ran with `python3 -I`.
 
 - `extract_words.py` over V5's copy: 12 pages, 16 print and merchandise figures, the dialog and the twelve page buttons. It found the four captions and the tracker line the shared extract missed.
-- `build_words.py`: the V5 column of every table is copied from that extract; 202 report rows, 91 rows for chapter 25, 233 edited elements.
+- `build_words.py`: the V5 column of every table is copied from that extract; after the fix pass, 208 report rows, 94 rows for chapter 25, 244 edited elements.
 - `fill_counts.py`: every character count in the reader's words, the page names and the alts recomputed from the words in the same row (the counts in the page and piece tables are computed by `build_words.py`).
 - `verify_quotes.py`, output in `verify_quotes_out.txt`: 26 of 26 quoted phrases found word for word in their sources (chapter 02's W01, W08, W12 and W15; S04's title, grade line, measure line, source line and alt; chapter 16's shot list rows 3, 5 and 11 and the placeholder words; the atlas's guided story sentence and part name; the glossary's flow and stock; Rule 18.11's hint; Rule 18.21's end line; the three locked lines in Master Brief section 3), and each phrase we print appears in our words.
 - `check_dr100_locked.py`, output in `check_dr100_locked_out.txt`: no disclosure, affiliation, campaign or founder wording on V5's twelve pages or ours; no reform named on either; page 12's tagline, reader promise and pillars, the letterhead's commitment and the slide cover's tagline exact.
 - `read_eac.py` over the research lead's download of the commission's spreadsheet: 50 states; Closed 10, Partially Closed 9, Partially Open 4, Open to Unaffiliated 7 (Massachusetts among them), Open 15, Multi-Party 5, as the research lead and the data lead counted.
-- Python's `calendar`: the weekdays in "Facts".
-- `scan_words.py`, four times; the last output is pasted below.
+- Python's `calendar`: the weekdays in "Facts", and November 10, 2026, a Tuesday.
+- `fix_pieces.py` and the Q15a-8 transform at the end of `words_data.py`, applied once and read back: one label on each of pages 1 to 11, none on page 12, "Illustrative data" on the five charts; counted by script.
+- After the fix pass: `verify_quotes.py` again, 26 of 26 sources and every phrase present in our words (row 4's shot replacing row 11's); `check_dr100_locked.py` again, all clear; R03.6 at 186 characters, R06's grade line at 51, R07's at 38, P01's block 3 label at 11, each counted by script.
+- `scan_words.py`, four times before the fix pass and once after it; the last output is pasted below.
 - A full read of every table in the words file against V5's pictures for pages 08 and 10, and of every row I wrote.
 
 ## Not tested
@@ -110,11 +141,11 @@ All scripts are in `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-03
 
 ## Scan output
 
-`scan_words.py` over the 290 elements of our words (Part A) and over this file and the words file whole (Part B). Part A's listed checks must read 0; its "read by hand" lists are what I read for W15, W12, W03 and H06, and the fixes they led to are under "Done", item 6.
+`scan_words.py` after the fix pass, over the 300 elements of our words (Part A) and over this file and the words file whole (Part B). Part A's listed checks must read 0; its "read by hand" lists are what I read for W15, W12, W03 and H06. Earlier runs' fixes are under "Done", item 6; this run found nothing to fix.
 
 ```
-Run 21:08:19 UTC
-=== Part A: our words, 290 elements
+Run 22:10:28 UTC
+=== Part A: our words, 300 elements
 -- em dash: 0
 -- en dash: 0
 -- hyphen as minus: 0
@@ -130,12 +161,11 @@ Run 21:08:19 UTC
 -- numeric date (H05): 0
 -- studio wording (H11): 0
 -- party color words (H10): 0
--- nominalization, read by hand (W15): 42
+-- nominalization, read by hand (W15): 40
    R02 Headline: "question"
    R02 Entry, page 5: "question"
    R02 Note under the table: "question"
    R03 Headline: "question"
-   R03 Paragraph: "evidence"
    R03 Paragraph: "question"
    R03 Paragraph: "question"
    R03 Figure 3 words: "question"
@@ -165,7 +195,6 @@ Run 21:08:19 UTC
    6.2 names: "question"
    6.3 alts: "evidence"
    7 A03: "question"
-   7 A03: "evidence"
    7 A03: "question"
    7 A03: "question"
    7 A03: "question"
@@ -173,7 +202,7 @@ Run 21:08:19 UTC
    7 A03: "question"
    7 A03: "completions"
    P05 fallback: "election"
--- three-item list, read by hand (W12): 36
+-- three-item list, read by hand (W12): 35
    R01 Photograph placeholder: "meeting in a school cafeteria, with folding tables and paper"
    R01 Photograph placeholder: "agendas, and the board and the"
    R01 Photograph placeholder: "what, where and when"
@@ -195,12 +224,11 @@ Run 21:08:19 UTC
    P05 Source line: "1, reported voting by age, and Table"
    P05 Source line: "the Source and Accuracy statements, November 2020 and 2024"
    P06 Standfirst: "what to say, how long you get and where"
-   P06 Photograph placeholder: "families at a town hall, seated and listening"
    P06 Photograph placeholder: "what, where and when"
    6.1 reader: "Wide screens show facing pages, as the printed booklet opens, and narrow"
    6.3 alts: "Every figure, place and person"
    6.3 alts: "of pages 3 to 11, each with its topic icon and number"
-   6.3 alts: "100, 40 and 4"
+   6.3 alts: "40, 4 and 20"
    6.3 alts: "quote from an Illustrative resident, two short sections and a"
    6.3 alts: "numbered steps in a column, each with its owner and an"
    6.3 alts: "the route now of four, each listing its steps and who"
@@ -210,7 +238,7 @@ Run 21:08:19 UTC
    6.3 alts: "our tagline set large, our reader promise and the"
    7 A03: "headed Where the money goes, Who decides and Why"
    7 A03: "100 units for the service, 40 units for public hours and 4"
--- digit under ten in a sentence, read by hand (H06): 106
+-- digit under ten in a sentence, read by hand (H06): 111
    R01 Page name, read aloud: "1"
    R01 Photograph placeholder: "3"
    R02 Page name, read aloud: "2"
@@ -247,6 +275,8 @@ Run 21:08:19 UTC
    R07 Page name, read aloud: "7"
    R07 Running foot and folio: "7"
    R08 Page name, read aloud: "8"
+   R08 Big figure 1: "5"
+   R08 Big figure 2: "4"
    R08 Card 1, value: "5"
    R08 Card 1, value: "1"
    R08 Card 1, value: "2"
@@ -271,6 +301,8 @@ Run 21:08:19 UTC
    P05 Source line: "1"
    P05 Source line: "6"
    P05 Foot: "5"
+   P06 Photograph placeholder: "4"
+   P06 Date: "5"
    P06 Time: "8"
    P06 Agenda time 2: "7"
    6.1 reader: "3"
@@ -302,6 +334,7 @@ Run 21:08:19 UTC
    6.3 alts: "3"
    6.3 alts: "3"
    6.3 alts: "4"
+   6.3 alts: "4"
    6.3 alts: "5"
    6.3 alts: "6"
    6.3 alts: "7"
@@ -319,15 +352,15 @@ Run 21:08:19 UTC
    7 A03: "1"
 -- parallel run of three sentence openings (W13): 0 []
 -- sentence lengths in words, elements of two or more sentences (W03):
-   R01 Photograph placeholder: [27, 24]
+   R01 Photograph placeholder: [27, 32, 6, 14]
    R03 Intro: [22, 17]
-   R03 Paragraph: [15, 7, 9, 20]
+   R03 Paragraph: [15, 6, 16]
    R03 Paragraph: [16, 18]
    R03 Paragraph: [20, 12]
    R05 Paragraph: [17, 12]
    R05 Paragraph: [29, 10]
-   R05 Photograph placeholder: [31, 24]
-   R06 Reading guide: [11, 10]
+   R05 Photograph placeholder: [31, 32, 6, 14]
+   R06 Reading guide: [11, 9]
    R07 Reading guide: [11, 12]
    R08 Paragraph: [22, 18]
    R09 Intro: [11, 8]
@@ -338,7 +371,7 @@ Run 21:08:19 UTC
    R10 Meeting place and step: [4, 5, 5]
    R11 Source 4: [13, 10]
    R11 Paragraph: [13, 18]
-   R11 Paragraph: [26, 16]
+   R11 Paragraph: [29, 16]
    P01 Block 1: [27, 10]
    P01 Block 2: [13, 12]
    P01 Block 3: [25, 15]
@@ -351,7 +384,7 @@ Run 21:08:19 UTC
    P04 Body: [21, 22]
    P05 Chart, read aloud: [17, 37]
    P05 Source line: [2, 30, 6, 24]
-   P06 Photograph placeholder: [21, 24]
+   P06 Photograph placeholder: [29, 33, 8, 14]
    P06 Agenda time 1: [2, 4]
    P06 Agenda time 2: [2, 3]
    P06 Agenda 2: [4, 17, 4]

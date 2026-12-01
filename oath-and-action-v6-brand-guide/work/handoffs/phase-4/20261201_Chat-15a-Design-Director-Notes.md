@@ -116,3 +116,4 @@ Script: `$DD/measure/measure.js` and `$DD/measure/onum.js`, where `$DD` is `/tmp
 - DD15a-6 rule plans (13 and 9) and bytes (501,966 and 276,679 against 338,000 and 214,000), with where to move them.
 - DD15a-7 the numbers check, run, output pasted.
 - Comps: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/design-director/comps/20261201_Comp-Report-Cover.png`, `-Report-Cover-Crop-Of-B`, `-Report-Executive-Summary`, `-Report-Section-Opener`, `-Report-Evidence-Spread`, `-Report-Action-Page`, `-Report-Back-Cover`, `-Explainer` (provisional, Q15a-5), `-Event-Poster`, `-Table-Tent`.
+- 22:10 UTC. Fix pass started: DD15a-8's fault table written; in-place corrections and comps next.
