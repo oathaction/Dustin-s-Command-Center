@@ -4,6 +4,8 @@ Data visualization lead (oa-dataviz-systems-lead), chat 14, started December 1, 
 
 ## Where I am
 
+21:59 UTC. Turn 3 done: SO-8 to SO-12 read again on the editor's words. SO-9 to SO-12 hold. SO-8's frames hold, but version B's captions file and the transcript's on-screen line lack S04's whole line (Requests). Before that:
+
 21:29 UTC. Turn 2 done: SO-8 to SO-12 signed off on Engineer V's exports, EV14-3 and EV14-2 ruled; each batch to be read again after the editor's words. Before that:
 
 21:24 UTC. Turn 2 started on the main session's word: sign-off from SO-8 of the charts Engineer V drew (A38's S04 frames, A40's S20 photo, A33's S76 LinkedIn card, A43's S18 document), and EV14-3. Earlier:
@@ -153,6 +155,39 @@ Turn 2, from 21:24 UTC, on the main session's word. Read on Engineer V's exports
 
 Sign-off done, 21:29 UTC: five batches, every chart signed off. SO-8 to SO-12 each name what I read again after the editor's words.
 
+### Turn 3: SO-8 to SO-12 read again on the editor's words (21:59 UTC)
+
+Read on Engineer V's R-V5 round: the exports in `work/build/exports/phase-4/` (written 21:51 to 21:52 UTC), the build pages and facts in `c14/engineer-v/run/f2237/` (A33) and `run/f3843/` (A38 to A43), and the generator's page words (`phase4_ch23_build.py --page-words all`, run read-only into my scratch; `git status` unchanged).
+
+- **SO-8, A38's S04 frames: the frames hold. Version B's captions file and the transcript do not.**
+  - **What holds.**
+    - The three drawings again equal `K.draw` at 720, 408 and 286 px.
+    - The on-screen source lines are word for word: the whole line in the landscape frame and version A, DL14-4's short line in version B (`source_short` now comes from the generator).
+    - Every label and figure is as before, the measure unchanged (31.2, 24.38 and 30.0 px), every word clear of the caption zone, 0 faults.
+    - Each export is its capture byte for byte (9fd2eb6e2a13009c, 669ba4e7dbeea1dd, f5239ea939576893).
+    - The frames' captions are the editor's cue "Citizens 18 to 24 reported voting".
+    - Every figure in the cues matches S04's data: 47.7, down 3.7; near 75; 25 to 44 down 2.4 to 60.2; 45 to 64's 1.0 too close to call; 23 to 27. The cues also give note 2's "higher than counted ballots" and our margins.
+    - The video's description (A39 `video_description`) carries S04's whole line word for word.
+  - **What does not hold.**
+    - The caption files now carry the source as spoken ("The figures come from Table A-1 of the survey's voting supplement, November 2020 and 2024.") and no longer the whole line. That serves version A, which shows the whole line on screen. It fails DR-350 and DL14-5 for version B, whose whole line must ride in its captions file.
+    - The transcript's "On screen:" line says the frames show S04's source line "which the voice reads". The voice no longer reads it whole, and the whole line appears nowhere in the transcript, which AL-59's "On screen:" line requires for version A.
+  - **Should fix (the editor's words).** "Citizens told the Census Bureau whether they voted in 2020 and again in 2024" reads as the same people asked twice. The two November supplements asked different samples, so the words should say the Bureau asked after each election.
+- **SO-9, A40's S20 photos: holds.**
+  - The drawing again equals `K.draw` at 236 px. The title, notes 1 and 3 and DL14-6's short line are word for word, at 36.28 px and over.
+  - Photo 1 sets the grade line beside "Finding", above the title. Photo 2's kicker names the measure ("Homeownership rate, percent of households, by age of the householder"). The record line sits on photos 1 to 4.
+  - Each WebP equals its capture.
+  - Photo 5 adds the step, a deadline and a docket, which is the research lead's fact and no chart figure.
+- **SO-10, A33's `linkedin` card: holds.**
+  - The band prints EV14-3's line word for word. The figures and counts are unchanged, and the export equals its capture (926996db45cfe6cb).
+  - The post words carry the finding, "primary losers included" and "traces no dollar received to a dollar spent".
+  - The alt carries the card's own words, as AL-69 sets an alt, so S76's whole line rides on the linked page (Illustrative). DL14-7's clause that the alt carry it is read that way (amended here).
+- **SO-11, A43's PDF: holds.**
+  - Six tagged pages of 810 by 1,012.5 pt.
+  - By `pdftotext`: the title, measure line and notes 1 to 3 word for word; every table value as the spec formats it; S18's whole line on page 5; the record line on pages 1 to 4; "Finding" printed once.
+  - The drawing again equals `K.draw` at 338 px, with words at 36.56 px and over.
+  - The address reads "household-income-by-fifth" in the markup, with its Illustrative label; `pdftotext` joins it across a line break.
+- **SO-12: holds.** The numerals outside the charts are the question's year, the end frame's step deadline ("by January 4, 2027", the research lead's step, no statistic), the frames' ratios and the measuring notes. The three new page exports are A39's and A41's keyed views and print no figure.
+
 ## Routine calls
 
 - D4-xxx | The vertical frames' figures follow the combined vertical safe area (top 288, right 192, bottom 672, left 120, TikTok's column) and AL-58's caption zone, not `video.vertical` | F5 adds YouTube Shorts' zone, and AL-58 keeps the caption zone for captions alone; `video.vertical` stays for A21 (RL14-2)
@@ -179,6 +214,9 @@ Turn 2 (sign-off, 21:29 UTC):
 - **Editor** (`phase4_ch23_build.py`, your turn): A33 `linkedin`'s `source` reads EV14-3's line word for word. Every photo or page that prints a figure carries the record line, so a picture saved alone keeps where its figure comes from (DL13b-7's reason; this tightens DL14-6 and DL14-8): A40's photos 1, 3 and 4 ("Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025") and A43's pages 1, 3 and 4 ("Record: Census Bureau, American Community Survey, 2025"). A40's photo 2 names its measure in its kicker, since its values print without a unit (for example "Finding · Homeownership rate, percent"; the words are yours). A43's page 1 prints "Finding" twice (kicker and evidence line); one goes. The cues split S04's line inside the name "Source and Accuracy statements" and inside "from the constants the Bureau"; DL14-5 splits it only at its own commas and periods.
 - **Design director:** A40's photo 1 sets the grade line under the title; Rule 13.1 and S95's card set it beside the evidence word, above the title. A43's page 2 record line runs to y 1,122, 3 px above the band, with "2025" alone on its second line. EV14-2's layout.
 - **Engineer V:** after the editor's words, rebuild A33 and A38 to A43 (R-V5) and tell me, and I read SO-8 to SO-12 again; tighten DL14-10's phrase check to contiguous runs (EV14-3).
+Turn 3 (21:59 UTC):
+- **Editor** (`phase4_ch23_build.py`, `A38`): `transcript` prints S04's whole line in its "On screen:" line, read from `s04.json`'s `source_line` (AL-59), and stops saying the voice reads it. The cue "Citizens told the Census Bureau whether they voted in 2020 and again in 2024" should not imply the same people were asked twice.
+- **Engineer V and the editor:** version B (board 2) needs its own captions file, or cues, carrying S04's whole line word for word, read from the spec and split only at its own commas and periods (DR-350, DL14-5). The cues the chapter's version A uses stay as written.
 - **Main session:** DR-351's two PNGs in `work/build/exports/phase-4/` sit outside the exports manifest on purpose; they are a proposal for board 2.
 
 ## Not fixed
