@@ -2,7 +2,7 @@
 
 Written December 1, 2026 by the accessibility lead (oa-ux-accessibility-lead) for chat 15a, brief section 5.3. Started 20:38:28 UTC (date -u). The target is WCAG 2.2 AA (https://www.w3.org/WAI/WCAG22/quickref/). Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/accessibility-lead/`.
 
-Status: rulings AL15a-1 to AL15a-12 written by 20:45 UTC; AL15a-8 refined and AL15a-13 added after the research lead's facts; the contrast table, the PDF test and the V5 walk are under "Facts" and "Contrast table".
+Status: finished 20:57:01 UTC (`date -u`). Rulings AL15a-1 to AL15a-12 written by 20:45 UTC; AL15a-8 refined and AL15a-13 added after the research lead's facts; the contrast table, the PDF test and the V5 walk are under "Facts" and "Contrast table".
 
 ## Rulings
 
@@ -16,7 +16,7 @@ Read for these rulings: V5's reader script and styles (`$C15A/v5-extract/`), V5'
 - The page's **alt** is short: the report, the page's number and name, the page's kind (a dark section opener, an evidence page), what the layout shows that the words cannot (where the figure sits, which bar is red), that its figures are Illustrative, and that its words follow. Two sentences at most. Example form: "Page 7 of Research brief 01, an evidence page on Newsprint: a headline, three bars on one scale with Public hours the red bar, and a table of the same four values. Every figure on it is Illustrative; the page's words follow below."
 - The page's **words** sit under it as live HTML: the text equivalent (1.1.1, by a long description in text beside the picture, WCAG technique G74), in the page's reading order, with headings, the table as table markup (Rule 18.10), the quote as a quotation with its speaker, the figures' words, the photograph placeholders' labels, and each Illustrative label in the same sentence or cell as its item. The running foot and folio stay out of the words, since the status line names the page.
 - AL-45's `alt_words` (every word in the alt) stays for frames with few words, such as a share card (D4-211, D4-299). V5's pages hold 23 to 133 words each (counted by script from the structured extract), most with headings and several with a table; one alt that long flattens the structure 1.3.1 asks us to keep, and a screen reader would read every word twice. So report pages set `alt_words` off and carry the words block instead. This is a reading of Rule 19.4's line "the same words in the text beside it, and as alt text" for a whole page; see Requests, item 1.
-- Why pictures and not V5's live pages: V5 scaled its live pages with `transform: scale()`, so at Fit width on a 390 px phone a body line of 18 px drew at about 8 px and failed the guide's 13 px floor and contrast tests as live text, the fault D4-209 fixed for chapter 20. A picture is tested at true size on its export, and the words block gives every reader, at every width and zoom, text that reflows.
+- Why pictures, when V5 placed live pages: V5 scaled its live pages with `transform: scale()`, so at Fit width on a 390 px phone a body line of 18 px would draw at about 8 px and, as live text, would fail the guide's 13 px floor, the fault D4-209 fixed for chapter 20's frames. A picture is tested at true size on its export, and the words block gives every reader, at every width and zoom, text that reflows.
 - The working document is the tagged reading PDF (AL15a-8). The guide's reader is its specimen.
 
 ### AL15a-2. The reader is Rule 18.21's inline reader, with spreads from 48em and single pages under it
@@ -31,21 +31,21 @@ Read for these rulings: V5's reader script and styles (`$C15A/v5-extract/`), V5'
 
 - Previous page and Next page are native buttons; Enter or Space turns the page (Rule 18.21). The names stay "Previous page" and "Next page" at every width, spreads included, so the controls never change names with the screen (3.2.4) and their names match their words (2.5.3). Each arrow sits beside its word.
 - **No other keys turn pages.** V5's dialog-wide ArrowLeft and ArrowRight handler is dropped: the arrow keys already scroll the page view (Rule 18.11) and change the page size (Rule 18.3), and a screen reader uses them to read, so a page that turns under a reader's arrow press loses their place. No one-letter shortcut (2.1.4, Rule 19.5).
-- **At either end** the button keeps its place and its focus, takes `aria-disabled="true"`, draws its dashed edge and points by `aria-describedby` to the line "This is the first page." or "This is the last page." (Rule 18.21, as `c-18-report-reader.js` does). V5 used the native `disabled` attribute, which drops focus to the page's body when a reader presses Next on page 11 and lands on page 12 (2.4.3, 2.4.7). That is the one fault in V5's reader that would fail a keyboard walk.
+- **At either end** the button keeps its place and its focus, takes `aria-disabled="true"`, draws its dashed edge and points by `aria-describedby` to the line "This is the first page." or "This is the last page." (Rule 18.21, as `c-18-report-reader.js` does). V5 used the native `disabled` attribute, and my walk under "Facts" saw focus fall to the page's body when Next reached page 12 (2.4.3, 2.4.7).
 - **Tab order,** which is also the visual order (1.3.2, 2.4.3): the page view (a stop only while it overflows, Rule 18.11), Previous page, Next page, the Page size group (one stop, arrows inside), the words disclosure, then the line that opens the page at true size (AL15a-6).
 
 ### AL15a-4. One status line says the page, the count and the page's name
 
 - One visible status line, `role="status"` (polite), in the controls row: "Page 3 of 12: Executive summary" for a single page, and "Pages 4 and 5 of 12: The public decision, and The question" for a spread, written by the script after each turn (4.1.3). The page names are the editor's, from the contents list and the running foot, one name per page used everywhere (3.2.4).
 - The status line holds its first words in the HTML, so nothing is announced at load.
-- One live region only. V5 put `aria-live` on a bare counter, "3 / 12", which a screen reader reads as "3 slash 12" and which named no page. The words block is not live: it would read a whole page aloud at every press.
+- One live region only. V5 put `aria-live` on a bare counter, "3 / 12", which named no page and left the slash for each screen reader to voice in its own way. The words block is not live: it would read a whole page aloud at every press.
 - At an end, nothing new is announced beyond the reason line the button points to.
 
 ### AL15a-5. Page size is a radio group; Full size scrolls sideways in a named frame
 
 - "Fit width" and "Full size" are native radio buttons in a fieldset with the legend "Page size", drawn as Rule 18.3's segments (D2-1459, D2-1583). V5's `<select>` goes.
 - **Fit width** scales the page or spread to the column at every width down to 320 CSS px, so the guide never scrolls sideways (1.4.10).
-- **Full size** draws each page at 816 by 1056 px (8.5 by 11 in at 96 px to the inch). Where it overflows, the view becomes Rule 18.11's frame: `tabindex="0"`, `role="group"`, named for what it holds ("Page 3 at full size"), with the hint shown above it and the ring inside its edge. The view grows to the page's full height and scrolls sideways only; V5 capped its height at 78 percent of the window, which put a second, vertical scroller inside the page (a trap for a wheel or a thumb, and part of the page out of reach without it). A print page's layout needs two dimensions to mean what it shows, so 1.4.10's exception covers the frame; the words block reflows at 320 px and carries everything the page says.
+- **Full size** draws each page at 816 by 1056 px (8.5 by 11 in at 96 px to the inch). Where it overflows, the view becomes Rule 18.11's frame: `tabindex="0"`, `role="group"`, named for what it holds ("Page 3 at full size"), with the hint shown above it and the ring inside its edge. The view grows to the page's full height and scrolls sideways only; V5 capped its height at 78 percent of the window, which put a second, unnamed vertical scroller inside the page; a keyboard reader reaches it only where the browser makes a scroller focusable on its own. A print page's layout needs two dimensions to mean what it shows, so 1.4.10's exception covers the frame; the words block reflows at 320 px and carries everything the page says.
 - The size choice persists across page turns.
 
 ### AL15a-6. Phones: the page stays as a picture, with its words and a line to its true size (DR-332)
@@ -124,7 +124,7 @@ In the guide's words block, the reading PDF and the slides, the label sits in th
 
 - **Press file: PDF/X-4** (ISO 15930-7:2010, research lead F3), CMYK through `GRACoL2013UNC_CRPC3.icc` as its output intent (F1), with a TrimBox and a BleedBox 0.125 in outside it (F2). For the report, single pages in reading order with bleed, page 1 first, one page per PDF page, as the printer's guide asks (F5, practice); the printer imposes the three sheets and shingles for creep.
 - **Reading file: tagged, aiming at PDF/UA-1** (ISO 14289-1:2014, F3), at trim size, no bleed or marks, single pages in reading order. It is the file the guide links for download and the single-sheet file for office printers (brief section 7, item 3).
-- **Why two:** the Library of Congress says "PDF/X does not have specific accessibility features", and no source the research lead could read says one PDF/X-4 file can also claim PDF/UA (F3). The one route to a single file runs through PDF 2.0 (PDF/X-6 with PDF/UA-2), and nothing in this project writes or validates either. Two files also keep each reader's needs apart: a screen reader user gains nothing from bleed, marks or CMYK, and a press gains nothing from tags.
+- **Why two:** the Library of Congress says "PDF/X does not have specific accessibility features", and no source the research lead could read says one PDF/X-4 file can also claim PDF/UA (F3). The one route to a single file runs through PDF 2.0 (PDF/X-6 with PDF/UA-2), and nothing in this project writes or validates either. Two files also let each one carry only what its own reader uses.
 - **What Chromium can make,** from my test below: the reading file's structure (tags, reading order, headings, tables with scope, figures with alt, lists, links, language, title, bookmarks, embedded fonts with Unicode maps). It does not make a PDF/UA file alone: it writes no XMP metadata and no PDF/UA identifier, no `/Artifact` marks at all, and no `/Contents` on a link. It writes RGB pages with a MediaBox only, so it cannot make the press file either. Chat 15 needs, for the reading file, a step after Chromium (or another engine) that adds the XMP title and `pdfuaid:part` 1, gives each link its `/Contents`, and marks the running foot, folio and decoration as artifacts; and a validator to prove it (Requests, item 3). For the press file it needs a tool that writes PDF/X-4 with the output intent; Chromium does not.
 - **Rules for the reading file's HTML while Chromium makes it:** never hide anything that prints with `aria-hidden` or by a Chromium header or footer template: Chromium leaves both outside any marked content, neither tagged nor an artifact, which a PDF/UA validator fails by machine. Start the headings at H1 (Chromium keeps the HTML levels as they are). Write every chart and picture's alt in the HTML (`alt` or `role="img"` with `aria-label`): Chromium carries it to the `/Figure`'s `/Alt`.
 
@@ -199,6 +199,13 @@ Rulings for the design director (studio choices that use the benchmark):
 | Link text | Reading PDF `/Contents` | The link's words and its Illustrative label (DR-308) | AL15a-8 |
 | Slide titles | Each slide's title placeholder | Unique on every slide, including slides that show none | AL15a-10 |
 | Chart and picture alts | Report, explainer, slides | The finding in one sentence, the values in a table beside it | AL15a-8, Rule 19.2 |
+
+**Replies to the data lead** (their notes read at 20:56 UTC; written 20:56 UTC):
+
+- **DV15a-13 item 7, chart words in print take Charcoal:** agreed, and it is AL15a-13 for every printed word. My simulation gives Deep Stone on the Newsprint ink 3.83 to 1 with the paper's white kept and 3.95 with it shown as white, the second matching your preview. It holds unless the design director's final values measure 4.5 to 1 in the main session's rerun.
+- **Ticks at 8.1 pt:** they clear AL15a-9's 7 pt outer floor for chart labels and its 8 pt floor for captions and source lines.
+- **Item 8, Verdigris marks:** my simulation agrees, 2.76 to 1 (`$AL/contrast-run-print-chart-marks.txt`, 20:56 UTC). A Verdigris fill that carries meaning in print takes the Charcoal keyline, as you rule; the darker Verdigris steps print at 3.62 (`verdigrisC25`) and 4.01 (`verdigrisC35`) if a chart needs a Verdigris mark with no keyline. Pillar Red on the Newsprint ink prints at 2.49 here (your preview, 2.51), and its keyline holds the edge, since Charcoal on the Newsprint ink prints at 6.09.
+- **Item 10, Charcoal type from the black plate alone:** black alone (K 100) on the Newsprint tint simulates at 5.60 to 1, and at 5.71 on a K 15 tint, so type from the black plate keeps 4.5 to 1 in the simulation; the proof confirms it.
 
 ## Facts
 
@@ -478,7 +485,7 @@ The same run with `--proof relative` (paper shown as white, `/tmp/claude-0/-home
 
 ## Tested
 
-- `contrast_pairs.py` on the tokens (20:51:29 UTC, 126 rows, 1 fail, the approved keyline case), through `GRACoL2013UNC_CRPC3.icc` with the paper's white kept and with it shown as white (20:51:29 UTC, 3 printed fails each), and on six CMYK test pairs (20:48 UTC, 0 fails).
+- `contrast_pairs.py` on the tokens (20:51:29 UTC, 126 rows, 1 fail, the approved keyline case), through `GRACoL2013UNC_CRPC3.icc` with the paper's white kept and with it shown as white (20:51:29 UTC, 3 printed fails each), on six CMYK test pairs (20:48 UTC, 0 fails) and on seven chart-mark pairs for the data lead (20:56 UTC).
 - V5's reader walked by keyboard in Chromium 158 at 1440 by 900 (20:50:56 UTC): open, Next to the end, Tab, Full size, ArrowLeft, Escape, the first page button's name and contents.
 - Chromium 158's tagged PDF (Playwright 1.63.0, `tagged` and `outline` on) of a two-page test set from V5's words, read by `pdf_tag_check.py` (pypdf 6.17.0), `pdfinfo`, `pdffonts` and `pdftotext` (20:49 to 20:51 UTC), and a second print with Chromium's footer template.
 - Words on each of V5's twelve pages, counted from the structured extract (23 to 133).

@@ -32,6 +32,10 @@ Chat 14's close logs these four as DR rows.
 - 15a-14 | A creative director run (wave 3) reviews the specs and comps against section 7 and Master Brief section 6's six criteria, and the design director makes one fix pass from its list | V37's standing method (red team reviews and the creative director's scores) applied to the specs before chat 15 builds; one added run
 - 15a-15 | The research lead, the editor and the data lead get the bar by message at 20:40 UTC while running; the research lead adds saddle-stitch, imposition and paper-weight facts | Their outputs feed the design director's specs
 
+- 15a-16 | AL15a-1's reading of Rule 19.4 ("An image that must hold words: the same words in the text beside it, and as alt text") is recorded: for a whole report page, the page's words sit beside the picture as structured live text, and the alt names the page. Whether Rule 19.4 or chapter 24 says so in words is a chapter edit for chat 15 | A page of 150 to 300 words read as one alt is harder to use than the same words as headings, paragraphs and tables; this keeps 19.4's two copies of the words, one as structure and one as a name (accessibility lead's Requests item 1)
+- 15a-17 | No PDF tool is installed in this chat. Chat 15 decides, with Dustin's word where an install is needed, on veraPDF for the reading files, a step after Chromium that writes XMP, link descriptions and artifacts, and a tool that writes PDF/X-4 with its output intent | The accessibility lead's Requests item 3; CLAUDE.md and the brief keep installs to the main session, and this chat builds nothing
+- 15a-18 | The accessibility lead's request for two facts (Microsoft's pages on off-slide titles and reading order; ADA 703.5's official text) goes to the research lead, and its request for the final print pairs and the 703.5.7 and 703.5.8 measures goes to the design director, by message at about 21:00 UTC | One writer per file; both are still running
+
 ## Done
 
 - The brief, 20:36 UTC; section 7 (the quality bar), item 5.5.7 (comps) and section 5.7 (the creative director) added at 20:40 UTC.
