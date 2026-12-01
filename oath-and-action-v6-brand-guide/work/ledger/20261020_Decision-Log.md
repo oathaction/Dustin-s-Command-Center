@@ -8416,3 +8416,141 @@ The board builder was still running when the clerk read its notes (00:10 UTC, No
 | D4-744 | The closing quick check without screenshots runs on a page built from a clean worktree of commit df810e48 (strict build 22:07:08 to 22:07:29 UTC: exit 0, 0 warnings, 14,666,710 bytes, 444 rules, 842 specimens; chapter 22 at 354,442 of 386,000 bytes, chapter 23 at 765,913 of 875,000; the projection 15.76 MB, 240,645 bytes under 16 MB), started at 22:07 UTC on the gate's "OK" | The close's check reads one tree; the clerk writes only ledgers, which the page does not carry |
 | D4-745 | Three gate slips are recorded: the research lead's batch opened a browser for about 40 s at 20:06 UTC while the gate read WAIT (RL14-8), the editor chained the gate with a kit build at 20:07 (WAIT, 2 browsers), Engineer V's A43 trial build at 20:58  ran in the same command as a gate that read WAIT. Each owner ran the gate on its own call afterward | A slip is recorded (D4-427, D4-429, D4-721, D4-726) |
 | D4-746 | Chat 15a (DR-352) is running on `claude/oa-chat-15a` (tip 8cf13c27 at 22:08 UTC: the research lead's figure check and print and slide specifications, the editor's words, the design director's DD15a-1 to DD15a-7 with ten comps, a creative director's review, its fix pass started), writing new files only. Its notes merge into the ledgers when chat 15a closes, at chat 14b's or chat 15's opening, not at chat 14's close | Chat 15a has not closed; a merge of a running chat's branch would carry half-written notes |
+
+### Engineer Q, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Engineer-Q-Notes.md`, "Routine calls": Part A, the diagnosis and the fixes of QC13b-1 to QC13b-6. The design calls DQ-1 to DQ-6 that its diagnosis raised are the design director's rulings, made in full in that owner's notes.
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-747 | The fast loop builds chapters 14, 22 and 23 with `proofs.json`, not 22 and 23 alone | A page of 22 and 23 alone carries no chart kit style (chapter 14 is the first to draw a chart) and no proofs captions, so it reads 19 chart words in frames at 1.00 to 1.12 to 1, 19 more codes from the proofs appendix and one 200 percent zoom fault the page of record does not have (D4-695 built its review page the same way) |
+| D4-748 | The diagnosis reads the generators as committed (HEAD), saved to scratch `head/` | The editor's turn on both generators began at 20:04 UTC; the failed check ran on the committed text, and my scratch copies of the chapter files match HEAD byte for byte |
+| D4-749 | The hatch patterns take a suffix a view, not one pattern a plate | A view placed alone (A30 profile-390 in `s-23-opener`) would lose its pattern, W12b-1's own fault; bytes unchanged; the design director agreed (20:20 UTC) |
+| D4-750 | The feed width comes from each card's own export floor (13 × width ÷ floor) | DD-2 set each floor as 13 px at the feed's width, so the number needs no second source: 390 for the cards, A27 and X's header |
+| D4-751 | The marks of DQ-1 and DQ-3 go on the guide's frame only, never on an export page | The working email is an export (HTML); a mark there would move a file a reader downloads |
+| D4-752 | One numeral a layer's words across an application's views | Two views in one row then key alike; a row of a later view starts at 2 or 3 (EQ14-1) |
+| D4-753 | A keyed numeral leaves typeScale for the overlay keys test | It is drawn at the frame's scale, so no size holds at every window; the floor is what a reader needs |
+| D4-754 | `oa-app.mjs` passes a view's `legend` into the plate | The plate's view fields are listed there; a legend kept in the frame's markup would cost the page its bytes twice. The edit staled every plate; chapters 16, 20 and 21's run orders cleared them with no export and no chapter file moved |
+| D4-755 | Each chapter's run order runs as its own kit process | A21 built after A04 to A20 in one process lost five inputs from its record (the kit records a file only where a plate reads it first) |
+| D4-756 | The legend's style is a `<style>` block of its own | Inside the rows' block it split chapter 20's shared block (C1 step 3a) and moved chapter 20's section by 491 bytes |
+
+### Editor, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Editor-Notes.md`, "Routine calls": QC13b-2's recasts, DQ-6's alt words and the words for Rules 23.11 to 23.24. Two calls stand as written though the design director's turn 2 later ruled otherwise (DD-4f): the end frames took the research lead's dated step FU1 in place of D4-767's undated one, and S76's LinkedIn post keeps its link last, reversing D4-768.
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-757 | The frames' status label reads "our estimate, not measured" in both generators (`FRAME['estimate']`) | The brief's section 3.2 and house rule H11 (the guide speaks as we and our), as chapters 16 and 20 do; the label keeps D4-679's two facts and changes only whose estimate it names |
+| D4-758 | "the studio’s drawing" in the four profile alts of A30 and A32 becomes "as we drew it" | Read aloud, "as we drew it" says the same fact, a drawing and not a capture, the way a person would say it; chapter 16 writes "We drew the 0:08 and 0:30 frames" |
+| D4-759 | Rule 22.11's basis reads "Our standard, set by our accessibility lead" | The same two facts, whose standard and who set it, in the guide's voice; approved chapters repeat "our" in one basis line ("approved by our founder and editor … our choice of the three sizes") |
+| D4-760 | Chapter 23's opening says "elsewhere we give our estimate and label it so" | The sentence already speaks as "us" and "we" in its first half, so the second half now keeps one voice |
+| D4-761 | The manifest notes of `s-23-4-correct` and `s-23-8-correct` say "our estimate" too | They print only as a fallback caption on the proofs page, where neither specimen sits, so no reader meets them today; one voice in the file costs nothing and keeps a later fallback clean |
+| D4-762 | The renderers' stand-ins and the specs' `plate_line` go under "Words for", unedited | Neither reaches the guide page (the generator's words replace the stand-ins; `plate_line` prints on the kit's own plate page), and both files belong to another owner |
+| D4-763 | I proved the kit's redraw in my scratch only (`--plates`, `--exports` and `--out` in my folder), and wrote no plate or export in the repository | The plates and exports are the kit's output, which the engineer redraws in its turn |
+| D4-764 | DQ-6's alts name each step's state in chapter 11's words, "done" and "never happened"; slide 1's alt gives steps 2 and 3 their state through the slide's own printed line, so it is said once | Rule 11.2's words and A-5; the alt of a slide that prints the line need not say it twice |
+| D4-765 | A38's cue list opens with the printed question read over the title frame for three seconds, then the host's line "Here is what citizens told the Census Bureau after the 2020 and 2024 elections."; every later line keeps chapter 16's words | AL-60 asks every word on a title frame spoken and held three seconds; chapter 16's 0:02 line would repeat the question in other words |
+| D4-766 | One cue list serves both shapes of the video, every line 34 characters or fewer | AL-57 asks one list with the same words and times; lines that fit the tall frame fit the wide one |
+| D4-767 | The end frames carry chapter 16's step, "Check your registration with your state’s election office.", with no date until the research lead finds a dated one | Rule 02.24 asks a date; no real, dated step on the video's subject was found today, and no date is invented |
+| D4-768 | S76's LinkedIn card post carries no address, and Rule 23.24 says a post that exists to send readers to our page carries the link alone | DD-4d's "link last" on the card post and Rule 23.24's failure (an address in an image post) would show one form passed and failed on the same page |
+| D4-769 | S76's card takes the hinge headline "House campaigns & their money." and S18's document "The top fifth & the bottom fifth." | The form of the chapter's other cards ("Ten Congresses & their laws."); neither uses a word DL14-7's or DL14-8's lists bar |
+| D4-770 | TikTok's photos 3 and 4 stay apart | One says what the change means, the other what the 2025 average leaves out: two thoughts (AL-50) |
+| D4-771 | LinkedIn's About text gives the mission and the voice line, and every channel's bio or description opens with the tagline | The brand lines' table puts the mission and the voice line on the About page and the tagline at a video's last frame; X's header and bio set the tagline's form (Rule 23.4) |
+
+### Research lead, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Research-Lead-Notes.md`, "Routine calls". Its facts F1 to F7 and its follow-up FU1 and FU2 are made in full in its notes, so they take no row. The data lead ruled on D4-782's picks pick by pick (DL14-12).
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-772 | For 1920 x 1080 the guide's title-safe and action-safe areas are the broadcast standard's, EBU R 95 (graphics 5 percent: 96 px and 54 px; action 3.5 percent: 67 px and 38 px), recorded as two new rows | No platform page read states one for organic 16:9 video; YouTube's overlays are for ads; EBU R 95 and ITU-R BT.1848-1 are the published standard |
+| D4-773 | The four platforms' vertical zone is a new row, `video.vertical_shared` (top 288, right 192, bottom 672, left 120, TikTok's column); `video.vertical` and `video.landscape` keep their figures | Chapter 16's approved frame A21 reads `video.vertical` (DR-329); a change there would move an approved chapter |
+| D4-774 | `youtube.shorts` takes Google's vertical ad overlay as its safe area (studio choice, said so in the row) | Google publishes no other Shorts zone; the table already uses Meta's and TikTok's ad zones for organic posts the same way |
+| D4-775 | `tiktok.avatar`'s safe area becomes a centered circle (radius 33.67 percent) | TikTok's own template draws the 66 px safe area as a circle inside the 98 px circle |
+| D4-776 | `linkedin.page_cover` gains an exclude box, x 55 to 564, y 111 to 256, from the logged-out page at 1440 and 390 | The union of the logo's footprint at both widths, the studio's measure, labeled so in the row |
+| D4-777 | `youtube.thumbnail` and `youtube.shorts_thumbnail` move to 50,000,000 bytes | YouTube's page now gives 50 MB from a phone and a computer |
+| D4-778 | LinkedIn's alt text limit is 4,086 characters from LinkedIn's developer page on learn.microsoft.com, marked read, with "under 120 recommended" in the note | LinkedIn's developer documentation lives there; no help page gives a figure |
+| D4-779 | Measured on the platforms' own accounts (YouTube's @YouTube, LinkedIn's company page, TikTok's @tiktok); the one personal LinkedIn profile tried was LinkedIn's chief executive's public profile | Brand-neutral official pages; none political |
+| D4-780 | No refusal routed around: LinkedIn's personal profile (HTTP 999), YouTube's watch page (HTTP 429, Google's bot check) and embed (Error 153), and TikTok's support center (no text) were recorded and left | The brief and the role |
+| D4-781 | The JSON's existing "studio" wording and `studio-choice` values are left, and the new notes keep the file's wording | The editor wrote no words for the JSON (editor's notes, lines 14 and 48: no page prints its notes); `studio-choice` is a contract value scripts read; Engineer Q's 24 strings (its notes, line 141) wait for a renderer that prints a note, and none does |
+| D4-782 | Chapter 23's new examples: S04 (D10, the frames), S44 (D08, the YouTube thumbnail), S07 (D02, the TikTok carousel), S90 (D09, the LinkedIn document), S76 (D03, the LinkedIn image; S36 as the fallback) | The five domains chapter 23 does not yet use, so the chapter holds ten examples in ten domains and names no state twice (Rule 01.9); no pick turns on a party (DR-93) |
+
+### Accessibility lead, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Accessibility-Lead-Notes.md`, "Routine calls". Its rulings AL-53 to AL-74 are codes made in full in its notes, so they take no row, as chat 13b's AL-25 to AL-52 did.
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-783 | Rulings take codes AL-53 onward | Chat 13b's AL-25 to AL-52 are cited by chapters 22 and 23; one series keeps every citation unique |
+| D4-784 | Every new still export takes AL-47's proportions of the width a phone shows of it: the floor one thirtieth, the large size one fifteenth, or 0.0519 bold | AL-47 reads a 1,080 px export at 360 px with Rule 14.141's 36 px floor; a banner or a thumbnail a phone shows at another width needs the same reading |
+| D4-785 | A video frame's chart words keep the kit's 13 px at the frame's device scale, every other word takes a larger tier, and a title or end frame's question and step take the large size | A21 and Rule 16.11 are approved on that basis (DD12b-R1); the voice and the transcript carry each figure (Rule 16.12); a feed plays the title frame first, muted, at about 360 px |
+| D4-786 | The caption zone holds captions alone, in every frame, with burned-in captions or without | A player's closed captions cover whatever sits under them, and a viewer who reads captions needs the frame's words too |
+| D4-787 | A platform drawing our avatar under 27.6 px puts B under Rule 03.4's 16 px; that is recorded for the design director, not failed | The avatar is a logotype, outside 1.4.3, and the platform scales our file; Rule 03.4 is identity's to bend or keep |
+| D4-788 | The YouTube banner's words are sized for the full-width band the web shows, 2,560 px drawn 374 px wide at 390, and kept inside both that band and YouTube's 1,544 by 423 safe area | The research lead measured the web band at every window (F1, F2); the 1,546 px phone crop in third-party guides appears on no YouTube page |
+| D4-789 | On LinkedIn the full alt goes in the ALT field, not a 120-character one | The field takes 4,086 characters (F4) and a reader needs every word on the picture; LinkedIn's 120 is a recommendation |
+| D4-790 | A sole speaker is named at the first cue of each cut and again only when the voice changes (AL-72) | The viewer has just seen him with his name plate; a cut a viewer may meet first starts its own list and names him |
+| D4-791 | Chromium's Type 3 fonts with Unicode maps meet AL-67 item 4 (AL-74) | The words are text with Unicode maps and extract in order; nothing is a picture or an outline |
+| D4-792 | Chapter 19's map follows each new rule's words, as chat 13b did: 23.13 joins 1.2.5 by its Voice row and stays off 1.1.1 and 1.4.3; 23.19 stays off 1.4.3; 23.15 joins 1.1.1 by its words; 23.12 joins 1.2.5 but not 2.3.1 | A criterion reads Met only where a rule states what it asks (D2-1553); AL14-3 and AL14-8 ask the rows' owners to align them |
+| D4-793 | My checks read the exports and the renderer's word records as rebuilt at 22:02 to 22:04 UTC, after a first pass at 21:58 to 22:01 on the 21:52 build | Engineer V rebuilt A38 to A43 while I checked; the second pass is the one reported |
+| D4-794 | Version B's whole source line takes no cue; it goes word for word in every description and in the transcript, and a WebVTT NOTE may hold it in the file (AL-73) | 1.2.2 asks captions for the audio, cues never overlap and the chart's time is full; board 2 shows Dustin the voice-read option beside it |
+
+### Data visualization lead, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Dataviz-Lead-Notes.md`, "Routine calls". Its rulings DL14-1 to DL14-12 and its sign-offs SO-8 to SO-12 are codes made in full in its notes, so they take no row.
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-795 | The vertical frames' figures follow the combined vertical safe area (top 288, right 192, bottom 672, left 120, TikTok's column) and AL-58's caption zone, not `video.vertical` | F5 adds YouTube Shorts' zone, and AL-58 keeps the caption zone for captions alone; `video.vertical` stays for A21 (RL14-2) |
+| D4-796 | The landscape chart frames take device scale 2.4, S04 at 720 layout px | 720 is the widest width the kit sweeps for a reading chart and spans the 1,728 px graphics-safe width exactly; the smallest word lands at 31.2 px, 13.7 px on a phone playing full screen |
+| D4-797 | Version B's short line keeps Table A-1 and "margins of error computed by Oath & Action" | The row words "Too close to call" and "No clear change" rest on our margins; Rule 14.141's short line says where every value comes from |
+| D4-798 | S95's third crop is proposed at 1,072 by 1,107 px, placed at x 4, y 205 in the 1,080 by 1,920 story | The kit's card form takes one margin on all four edges, so only a crop sized to the story's safe box keeps Meta's unequal zones without a kit change |
+| D4-799 | S07 is not drawn on a TikTok photo; S20 takes the slot | The kit drops S07's state codes at every width a TikTok photo allows at the 36 px floor |
+
+### Design director, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Design-Director-Notes.md`: "Routine calls" (D4-800 to D4-814) and turn 2's "Routine calls" (D4-815 to D4-820). Its rulings DQ-1 to DQ-6, its later rulings and DD-4f's calls are made in full in its notes and in `work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md`, so they take no row.
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-800 | Chapter 23's vertical frames take the research lead's new row `video.vertical_shared` (top 288, right 192, bottom 672, left 120, TikTok's column); A21 keeps `video.vertical` | The four platforms post one vertical cut, so its words must clear the largest zone on each side (F5); chapter 16 is approved (DR-329, D4-734) |
+| D4-801 | The landscape frames' title-safe area is EBU R 95's graphics-safe box (x 96 to 1,824, y 54 to 1,026), with the bottom tenth kept for the player's controls and AL-58's caption zone above it | The only published 16:9 title-safe area found today (F5); YouTube's player could not be measured (RL14-3), so A21's control band stays as our estimate |
+| D4-802 | One full-bleed Charcoal band holds the caption zone on every video frame but the host frames, and stays as the vertical chart frames' ground | Any app's or player's captions then land on a dark ground and never on our words (AL-58); it is each frame's one dark panel (Rule 05.1); without it a vertical chart frame ran 93 percent Newsprint (DD12b-R1a) |
+| D4-803 | One S04 video runs through the title, chart, host and end frames, the YouTube thumbnail, the Shorts cover and the TikTok cover, all carrying the question "Which age groups reported voting in 2024?" | Rule 16.10's own example; a thumbnail stands for its video (DL14-12 refused S44); one key keeps the title and the pictures' words the same |
+| D4-804 | The title frames carry the question alone, with L8; no kicker and no wordmark | AL-60 has every word on a title frame spoken, and the platform prints our name beside the video |
+| D4-805 | The host frames' name plate sits on an opaque Newsprint plate with a 1 px edge, one line where it fits, the name in Inter 600 | AL-61 allows Newsprint or Charcoal; a Charcoal plate over the Charcoal caption band would read as two dark panels, and the light plate reads on any footage |
+| D4-806 | The end frames keep YouTube's end screen box (x 1,152 to 1,824) empty and print no address or handle | AL-60; DR-55 and DR-308; the step's link goes in the description in words |
+| D4-807 | The YouTube thumbnail carries the question alone, at 216.6 px on a 1,920 layout, with no L8, and a Charcoal band under YouTube's badge | AL-64 (the title's words or fewer), DL14-9 (no figure), DQ-2's card scale; YouTube prints our avatar and name beside every thumbnail |
+| D4-808 | The Shorts cover, the TikTok photos and the vertical stills take A36's band, y 1,380 to 1,920 | One form for every vertical still under an app's own words; Rule 05.1 holds in the 4:5 crop too |
+| D4-809 | TikTok's cover is A38's vertical title frame, chosen as the cover's moment; no new export | TikTok sets a cover from a moment of the video and states no size (F3) |
+| D4-810 | Every channel header (X, YouTube, both LinkedIn covers) carries the tagline alone, right-aligned in two lines broken after "answers", over a Charcoal foot strip, and no wordmark | Each platform types our name beside the header; one form reads alike on every channel; X's header set it (10.1) |
+| D4-811 | A22's one drawing exports at 1,080 (most platforms), 800 (`youtube.avatar`'s exact row) and 400 (`linkedin.page_logo`'s); B stays 58 percent of the tile everywhere | Rule 23.1's one avatar is one drawing; each row names an exact size; identity geometry does not move for TikTok's ads circle (AL-65) |
+| D4-812 | LinkedIn's single image is S76's one-figure card (A33's form), and its document is S18 in six pages | S76 adds the chapter's ninth domain (DL14-2, DL14-7); S18 keeps every domain once where S90 would make D09 two (DL14-12) |
+| D4-813 | The LinkedIn document's pages take A35's slide form, the whole source line on page 5 and the record line under the drawing on page 2 | DL14-8's own fallback; one form for every page, with its place in words in the band (AL-67 item 8) |
+| D4-814 | TikTok's photos export as lossless WebP if the container writes it, else JPEG at quality 95 | `tiktok.photo` takes JPEG and WebP only (F3) |
+| D4-815 | A new group of chapter 23 joins the chapter only when every plate it needs builds, after the groups before it; an unplaced group's plates are built and checked by `--check` and left out of the write | The generator writes nothing while a plate waits; a group placed out of order would leave a gap in the rule numbers |
+| D4-816 | Each upright frame, photo and page sits in its own 280 px item (`vp`, `vi`), two or more a line from 48em and one a line on a phone | The overlay's keys read 13 px at 270 px (DQ-4); frames sharing one row shrink to about 160 px on a phone |
+| D4-817 | Wide frames that are not pages carry a line under 48em that opens their PNG (`fl`, AL-71); a wide page frame gives way to its line only once the kit exports that page; A43's PDF has its line at every width | DR-332 and AL-71; a line opens only a file that exists |
+| D4-818 | The caption files' extra (`s-23-captions`, after 23.14) prints the cues from the wide cut's WebVTT export | The guide prints what the file holds, and the group waits on no word of its own |
+| D4-819 | The rows' line for an upright item names its drawn width, "drawn 278 px wide", in place of a percent | A frame's layout width and its exported width differ by its device scale, so a percent would mislead |
+| D4-820 | A short or record line in a failure plate is checked phrase by phrase against its chart's whole source line (`phrases_in`, DL14-10, Engineer V's reading) | DL14-7's band line shortens "current campaigns for House and Senate file" to "current campaigns file" |
+
+### Engineer V, chat 14
+
+From `work/handoffs/phase-4/20261201_Chat-14-Engineer-V-Notes.md`, "Routine calls". Its contracts EV-C1 to EV-C5 and its requests R-V1 to R-V5 are made in full in its notes, so they take no row.
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-821 | I draw and test in a scratch copy of the kit (its `work/build/app-kit` a copy, every other folder a link to the repository) and write `video-frame.mjs` and `social.mjs` into the repository once | `kit-frame.mjs` imports `video-frame.mjs`, so every edit to it stales A21 to A37, and Engineer Q and the main session were rebuilding those plates; one write gives one stale window and one round of run orders |
+| D4-822 | A21's style is lifted from `render()` to the module, unchanged, and both A21 and A38 write the union of A21's and A38's rules as `video-frame.css` | The guide places one style a renderer type; with two styles the last build would leave the other application's frames unstyled. A38's rules are scoped to `.vf38` and match nothing in A21's frames, so A21's exports and its plate's markup do not move (proved: 7 of 7 PNGs, 0 pixels differing) |
+| D4-823 | A38 reads `kit-frame.mjs`'s `key_layers` and `twin_lines` by a dynamic import and names `kit-frame.mjs` as its own extra input (`code_inputs`) | A static import would make a cycle (`kit-frame.mjs` imports `video-frame.mjs`) and add `kit-frame.mjs` to A21's inputs, so each of Engineer Q's edits would stale chapter 16's approved plate |
+| D4-824 | A38's overlay twins (the `-Safe-Areas-` PNGs) carry the same numeral keys as the guide's frames, and each twin's manifest entry carries the legend's words | One drawing of the overlay everywhere (DQ-4); the words stay text a reader can find, in the manifest and under the frame |
+| D4-825 | Rule 16.8's placeholder keyline on the host frames sits 24 layout px in from each edge, and L8 there takes a Newsprint clear space of 8 px | The crop marks stand 19 px outside the keyline (Rule 16.8's 12 px arms, 6 px off), which 24 exported px could not hold inside the frame; without the clear space the keyline ran through L8 |
+| D4-826 | A frame word's tier is read by its part: captions at Rule 16.11's sizes, chart words and the source line at 13 px times the scale, the question and the step at the large bold size, other title and end frame words at 64 and 36 px, every other word at 40 and 36 px | DD-4a's checks and AL-55's table, as the renderer records each word's part |
+| D4-827 | A chart's marks may reach 1 px past a zone (S04 at 286 layout px ends at x 780.7 exported, its last dot's stroke); its words may not | A stroke's half width, not a word; the drawing is the kit's at DL14-4's width |
+| D4-828 | The stand-in cue list is cut at 34 characters for both cuts, and each file then breaks its lines at its own width (42 or 34) | A cue that fits two lines at 34 fits two at 42, so one list serves both files with the same words and times (AL-57) |
+| D4-829 | A video still's manifest entry is marked `still`; `check-dimensions.py` checks its size against the video's row and leaves the row's formats (mp4, mov) to the video file; a max row whose aspect reads "16:9 or 9:16" takes either orientation | `instagram.reel` and `linkedin.video` name the video file's formats and shapes; the frames are stills of it. Self-test cases added |
+| D4-830 | A43 is laid out at 1,080 by 1,350 px with every size the 384 px layout's times 2.8125, with a 36.5625 px floor, so kit-frame states a 384 px feed | One markup serves the guide's frames and the PDF; the guide check reads 13 px on the 384 px layout and the title's 110 px at 1,080, both on D2-254 |
+| D4-831 | A43's source line and A40's long lines are set one span a sentence | `kit-frame.mjs` keeps 200 characters of a text run, so a longer run never matches its alt; the spans change no pixel |
+| D4-832 | The PDF's page box is set to 810 by 1,012.5 pt after Chromium writes 1,013.04 pt | Chromium writes a page's size in hundredths of an inch (14.07 in for 1,350 px); the 0.54 pt cut is empty ground at the foot |
+| D4-833 | TikTok's photos export as lossless WebP written by PIL from the browser's PNG | `tiktok.photo` takes JPEG or WebP (F3); PIL 13 writes WebP here, so nothing was installed (DD-4c) |
+| D4-834 | A short or record line passes DL14-10 when each phrase's words occur in order in the chart's whole source line | DL14-7's S76 band line says "current campaigns file" where the line says "current campaigns for House and Senate file"; a word-for-word substring test would stop a line the data lead ruled. Named for the data lead under Requests |
+| D4-835 | TikTok's profile grid shows A38's vertical title frame by its own markup (`video-frame.mjs`'s `a38_view`), and the social style carries the video frames' rules | The cover is A38's frame (DD-4c); drawing it again in `social.mjs` would copy it |
