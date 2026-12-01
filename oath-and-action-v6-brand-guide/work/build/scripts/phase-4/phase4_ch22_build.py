@@ -200,7 +200,7 @@ W = {
         'Source: Substack, help center articles 4408381685268, 360055169471, 360056142311, 360037832971, 360037833231, '
         '360037832371, 24034796625428 and 55331495866772, retrieved November 25, 2026 and read again November 28, 2026, '
         'unchanged. Behind every Substack size, setting and welcome email in this chapter.',
-        'Source: the studio’s measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window '
+        'Source: our measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window '
         'and 358 px in a 390 px window, November 25 and 28, 2026; the header, logo, title, cover and welcome image on live '
         'Classic publications, November 28, 2026, from Substack’s own markup and stylesheet, since its image server '
         'refused the browser. Behind Rules 22.1 to 22.6.',
@@ -231,7 +231,7 @@ FRAME = {
     'substack_form': 'Substack’s subscribe form',
     'substack_footer': 'Substack’s footer: the mailing address and the unsubscribe link',
     'substack_ground': 'Substack’s standard ground',
-    'estimate': 'the studio’s estimate, not measured',
+    'estimate': 'our estimate, not measured',
     'illustrative': 'Illustrative',
     'measured_live': 'measured on a live Classic publication, November 28, 2026',
     'overlay': {
@@ -284,11 +284,11 @@ PAGES = {
             '1080': 'The logo file, 1,080 by 1,080 px: ampersand B in red, centered on a Charcoal square that fills the file.',
             'substack-sizes': 'The logo at 256 px, the size Substack asks for, and at 40 and 32 px with the 8 px corners '
                               'Substack draws in its desktop and phone headers.',
-            'x-sizes': 'The logo cut to a circle at 134, 80 and 40 px, the sizes the studio estimates for X on a desktop '
+            'x-sizes': 'The logo cut to a circle at 134, 80 and 40 px, the sizes we estimate for X on a desktop '
                        'profile, a phone profile and beside a post.',
             'threads-sizes': 'The logo cut to a circle at 84, 64 and 36 px, the sizes measured on Threads on a desktop '
                              'profile, a phone profile and beside a post.',
-            'instagram-sizes': 'The logo cut to a circle at 150, 77 and 32 px, the sizes the studio estimates for Instagram '
+            'instagram-sizes': 'The logo cut to a circle at 150, 77 and 32 px, the sizes we estimate for Instagram '
                                'on a desktop profile, a phone profile and beside a post.',
         },
         'tags': {
@@ -391,7 +391,7 @@ PAGES = {
                     'hinge headline “Civic groups and their payrolls.” with a red ampersand, and a Charcoal band with the '
                     'Oath & Action wordmark and the lockmark, all inside the centered square every crop keeps.',
             'crops': 'Substack’s share image cut to its square crop at 160 px and its landscape crop at 360 px, the sizes '
-                     'the studio estimates for Substack’s lists; every word and mark stays whole in both.',
+                     'we estimate for Substack’s lists; every word and mark stays whole in both.',
         },
         'tags': {'square': 'The square crop at 160 px: ' + _EST, 'landscape': 'The landscape crop at 360 px: ' + _EST},
     },
@@ -567,8 +567,8 @@ R['22.2'] = {
            'ground vanishes on another, since Charcoal letters measure 1.12 to 1 against black. Substack also trims a '
            'wordmark file’s white and transparent edges, so only an opaque ground keeps its clear space.',
     'basis': 'Rules 03.1, 03.3, 03.4, 03.6 and 04.7; the avatar our founder and editor approved on November 7, 2026, and '
-             'the print L3 he approved on November 10, 2026; Substack’s help center, read again November 28, 2026; the '
-             'studio’s measure of live Classic publications, November 28, 2026',
+             'the print L3 he approved on November 10, 2026; Substack’s help center, read again November 28, 2026; our '
+             'measure of live Classic publications, November 28, 2026',
     'specs': [('Logo', '1,080 by 1,080 px: B on the Charcoal tile, 58 percent of its height. Substack asks for 256 px or '
                        'larger and draws it 40 px with 8 px corners in a desktop header and 32 px on a phone'),
               ('Wordmark', '3,180 by 288 px on Charcoal: the 24 px master filling the file’s height, with Charcoal at '
@@ -600,7 +600,7 @@ R['22.3'] = {
              'pillars in order, give one step with its date and place, and end on the tagline.'],
     'why': 'The welcome is the first promise a reader hears from us, so it quotes the promise exactly. A reader we imported '
            'never subscribed on Substack, and needs to know why we are writing and how to stop us.',
-    'basis': 'Rules 02.23, 02.24 and 03.2; Substack’s help center, read again November 28, 2026; the studio’s measure of '
+    'basis': 'Rules 02.23, 02.24 and 03.2; Substack’s help center, read again November 28, 2026; our measure of '
              'Substack’s welcome page, November 28, 2026',
     'specs': [('Welcome image', '1,360 by 630 px on Charcoal, twice the 680 by 315 px box Substack draws at a 1440 by 900 '
                                 'window: L1 from the 24 px master, 707 px wide, capitals 70 px'),
@@ -631,7 +631,7 @@ R['22.4'] = {
              'shrinks to half its size on a phone.'],
     'why': 'Substack sets the title, subtitle and byline itself and offers no field above the title. Live text reaches a '
            'screen reader, a search and a phone’s text size, and words drawn into a picture reach none of them.',
-    'basis': 'Rules 01.21, 03.1 and 04.3; WCAG 2.2 success criterion 1.4.5; the studio’s measure of live Classic '
+    'basis': 'Rules 01.21, 03.1 and 04.3; WCAG 2.2 success criterion 1.4.5; our measure of live Classic '
              'publications, November 28, 2026',
     'specs': [('Title', 'The headline, typed, which Substack sets at 32 px on 36 px lines; “and” in place of B'),
               ('Subtitle', 'The dek, one sentence, at 18 px on 24 px lines'),
@@ -655,7 +655,7 @@ R['22.5'] = {
              'The button takes the Charcoal accent, so a post spends no working red.'],
     'why': 'Headings let a reader and a screen reader jump through a post. One step with its date is a step a reader can '
            'take before the date passes.',
-    'basis': 'Rules 02.24, 04.4 and 05.3; WCAG 2.2 success criteria 1.3.1 and 2.4.6; the studio’s measure of live Classic '
+    'basis': 'Rules 02.24, 04.4 and 05.3; WCAG 2.2 success criteria 1.3.1 and 2.4.6; our measure of live Classic '
              'publications, November 28, 2026',
     'specs': [('Section head', 'Heading 2, typed; Substack sets it at 30.9 px on a desktop and 27.6 px on a phone'),
               ('Chart title', 'Heading 3'),
@@ -687,7 +687,7 @@ R['22.6'] = {
              'chart’s note on what the count leaves out in the paragraph after it.'],
     'why': 'Substack shows one picture at every width, so words drawn for the desktop column land at half their size on '
            'a phone. It crops a full-width picture taller than square, which would cut the source line away.',
-    'basis': 'Rules 13.1, 13.6 and 14.13; the studio’s measure of Substack’s column, November 25 and 28, 2026',
+    'basis': 'Rules 13.1, 13.6 and 14.13; our measure of Substack’s column, November 25 and 28, 2026',
     'specs': [('Drawing', 'The chart kit’s own, at 327 px, with its source line and credit under it'),
               ('Export', '1,456 px wide and no taller than wide; this chart’s still is 1,456 by 1,309 px'),
               ('Smallest word', '57.9 px in the file; 28.9 px at 728 px, 14.2 px at 358 and 13.04 px at 328'),
@@ -824,7 +824,7 @@ R['22.11'] = {
              'title, its finding and its source line. Leave out logos, decoration and lines of symbols.'],
     'why': 'Some readers set their mail app to plain text, and some apps show it when the HTML fails. A screen reader '
            'reads a line of symbols one symbol at a time.',
-    'basis': 'The studio’s standard, set by our accessibility lead',
+    'basis': 'Our standard, set by our accessibility lead',
     'specs': [('Paragraphs', 'One line each, wrapped by the reader’s app'),
               ('Links', 'Words, a colon and the address'),
               ('Charts', 'Title, finding, source line and the table’s address'),

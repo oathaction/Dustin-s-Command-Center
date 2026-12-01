@@ -132,7 +132,7 @@
         "text": [
           "Our name is drawn artwork, and a typed name takes a font’s ampersand. A transparent picture drawn for one ground vanishes on another, since Charcoal letters measure 1.12 to 1 against black. Substack also trims a wordmark file’s white and transparent edges, so only an opaque ground keeps its clear space."
         ],
-        "basis": "Rules 03.1, 03.3, 03.4, 03.6 and 04.7; the avatar our founder and editor approved on November 7, 2026, and the print L3 he approved on November 10, 2026; Substack’s help center, read again November 28, 2026; the studio’s measure of live Classic publications, November 28, 2026"
+        "basis": "Rules 03.1, 03.3, 03.4, 03.6 and 04.7; the avatar our founder and editor approved on November 7, 2026, and the print L3 he approved on November 10, 2026; Substack’s help center, read again November 28, 2026; our measure of live Classic publications, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-2-correct",
@@ -200,7 +200,7 @@
         "text": [
           "The welcome is the first promise a reader hears from us, so it quotes the promise exactly. A reader we imported never subscribed on Substack, and needs to know why we are writing and how to stop us."
         ],
-        "basis": "Rules 02.23, 02.24 and 03.2; Substack’s help center, read again November 28, 2026; the studio’s measure of Substack’s welcome page, November 28, 2026"
+        "basis": "Rules 02.23, 02.24 and 03.2; Substack’s help center, read again November 28, 2026; our measure of Substack’s welcome page, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-3-correct",
@@ -274,7 +274,7 @@
         "text": [
           "Substack sets the title, subtitle and byline itself and offers no field above the title. Live text reaches a screen reader, a search and a phone’s text size, and words drawn into a picture reach none of them."
         ],
-        "basis": "Rules 01.21, 03.1 and 04.3; WCAG 2.2 success criterion 1.4.5; the studio’s measure of live Classic publications, November 28, 2026"
+        "basis": "Rules 01.21, 03.1 and 04.3; WCAG 2.2 success criterion 1.4.5; our measure of live Classic publications, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-4-correct",
@@ -334,7 +334,7 @@
         "text": [
           "Headings let a reader and a screen reader jump through a post. One step with its date is a step a reader can take before the date passes."
         ],
-        "basis": "Rules 02.24, 04.4 and 05.3; WCAG 2.2 success criteria 1.3.1 and 2.4.6; the studio’s measure of live Classic publications, November 28, 2026"
+        "basis": "Rules 02.24, 04.4 and 05.3; WCAG 2.2 success criteria 1.3.1 and 2.4.6; our measure of live Classic publications, November 28, 2026"
       },
       "correct": {
         "specimen": "s-22-5-correct",
@@ -403,7 +403,7 @@
         "text": [
           "Substack shows one picture at every width, so words drawn for the desktop column land at half their size on a phone. It crops a full-width picture taller than square, which would cut the source line away."
         ],
-        "basis": "Rules 13.1, 13.6 and 14.13; the studio’s measure of Substack’s column, November 25 and 28, 2026"
+        "basis": "Rules 13.1, 13.6 and 14.13; our measure of Substack’s column, November 25 and 28, 2026"
       },
       "correct": {
         "specimen": "s-22-6-correct",
@@ -765,7 +765,7 @@
         "text": [
           "Some readers set their mail app to plain text, and some apps show it when the HTML fails. A screen reader reads a line of symbols one symbol at a time."
         ],
-        "basis": "The studio’s standard, set by our accessibility lead"
+        "basis": "Our standard, set by our accessibility lead"
       },
       "correct": {
         "specimen": "s-22-11-correct",
@@ -874,7 +874,7 @@
   ],
   "sources": [
     "Source: Substack, help center articles 4408381685268, 360055169471, 360056142311, 360037832971, 360037833231, 360037832371, 24034796625428 and 55331495866772, retrieved November 25, 2026 and read again November 28, 2026, unchanged. Behind every Substack size, setting and welcome email in this chapter.",
-    "Source: the studio’s measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window and 358 px in a 390 px window, November 25 and 28, 2026; the header, logo, title, cover and welcome image on live Classic publications, November 28, 2026, from Substack’s own markup and stylesheet, since its image server refused the browser. Behind Rules 22.1 to 22.6.",
+    "Source: our measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window and 358 px in a 390 px window, November 25 and 28, 2026; the header, logo, title, cover and welcome image on live Classic publications, November 28, 2026, from Substack’s own markup and stylesheet, since its image server refused the browser. Behind Rules 22.1 to 22.6.",
     "Source: Substack’s own web code, the script its pages load, read November 28, 2026, for the fonts its Classic theme offers; no help page lists them. Behind Rule 22.1.",
     "Source: CAN-SPAM Act of 2003, 15 U.S.C. 7704(a)(5)(A)(iii), and the Federal Trade Commission’s rule, 16 CFR 316.2(p), read at govinfo.gov, the eCFR and Cornell’s Legal Information Institute, November 25, 2026. Behind Rule 22.10. The guide quotes the law’s text and gives no legal advice.",
     "Source: W3C, WCAG2ICT, “Guidance on Applying WCAG 2 to Non-Web Information and Communications Technologies”, December 11, 2025, and the Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.1, 1.3.2, 1.4.5 and 2.4.4, retrieved November 25, 2026. Behind Rules 22.8 to 22.11.",

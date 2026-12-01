@@ -93,7 +93,7 @@
   "width_px": null,
   "alt": "A Newsprint header with the tagline at the right over a thin Charcoal strip, and two X profiles with the B avatar at the header’s lower left.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A30); every position on X’s page is the studio’s estimate.",
+  "notes": "Drawn by the application kit (A30); every position on X’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
    "work/build/app-kit/plates/a30.json": "0ce0f9dac1501a283071f33329980afafc529b01cda86e943c4408603aa988d2"
@@ -190,7 +190,7 @@
   "width_px": null,
   "alt": "An Instagram profile with the B avatar and a grid of four of our posts, each cut to 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A32); every position on Instagram’s page is the studio’s estimate.",
+  "notes": "Drawn by the application kit (A32); every position on Instagram’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
    "work/build/app-kit/plates/a32.json": "f1fab7c8965ab52cf75c5edb8f19972f1d0b115756ff1d96024e9c38d5b53514"

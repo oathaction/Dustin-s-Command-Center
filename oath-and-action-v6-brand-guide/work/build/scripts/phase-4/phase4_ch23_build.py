@@ -177,8 +177,8 @@ W = {
     'intro': [
         'This chapter sets how Oath & Action posts on X, Threads and Instagram, and YouTube, TikTok, LinkedIn and the video '
         'frames join it later. Each platform shows a post inside its own buttons and crops, so every rule here starts from '
-        'where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere the '
-        'guide gives the studio’s estimate and labels it so.',
+        'where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere we '
+        'give our estimate and label it so.',
         'One card at 1,080 by 1,350 px posts whole on all three platforms, so most posts are drawn once. Every figure and '
         'date in this chapter is real and carries its source. Our handle and our web address are stand-ins, labeled '
         'Illustrative beside them.'],
@@ -213,7 +213,7 @@ W = {
         'Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the '
         'Instagram Graph API’s media reference, read November 25 and 28, 2026; Instagram’s help center pages on photo '
         'sizes, bios and names, read November 28, 2026; Meta’s ads guide for the story’s safe zones, read November 28, '
-        '2026; the studio’s measure of a public Threads profile, November 25 and 28, 2026. Behind Rules 23.1, 23.3 and '
+        '2026; our measure of a public Threads profile, November 25 and 28, 2026. Behind Rules 23.1, 23.3 and '
         '23.6 to 23.10.',
         'Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.2 and 1.4.3, retrieved November 25, 2026. '
         'Behind Rules 23.2, 23.3 and 23.7.',
@@ -233,11 +233,11 @@ FRAME = {
     'instagram_buttons': 'Instagram’s buttons and counts',
     'instagram_name': 'Typed by Instagram',
     'reply_bar': 'Instagram’s reply bar',
-    'estimate': 'the studio’s estimate, not measured',
+    'estimate': 'our estimate, not measured',
     'measured': 'measured on a public Threads profile, November 25 and 28, 2026',
     'illustrative': 'Illustrative',
     'overlay': {
-        'A30': {'crop': 'X may crop 60 px', 'footprint': 'The avatar’s footprint, the studio’s estimate, not measured',
+        'A30': {'crop': 'X may crop 60 px', 'footprint': 'The avatar’s footprint, our estimate, not measured',
                 'box': 'The footprint box'},
         'A34': {'grid': 'Profile grid crop, 3:4, centered', 'cell': 'What a 3:4 grid cell would keep'},
         'A35': {'grid': 'Profile grid crop, 3:4, centered', 'margin': 'Margin, 64 px',
@@ -349,11 +349,11 @@ PAGES = {
         'view_alts': {
             'header': 'X’s header, 1,500 by 500 px, on Newsprint: the tagline “' + TAGLINE + '” at the right in two lines, '
                       'over a thin Charcoal strip at the foot, and the lower left kept clear for the avatar.',
-            'profile-1440': 'Oath & Action’s profile on X at a 1440 px window, the studio’s drawing: the header across X’s '
+            'profile-1440': 'Oath & Action’s profile on X at a 1440 px window, as we drew it: the header across X’s '
                             'column, the avatar, ampersand B on the Charcoal tile, in a 134 px circle over its lower left, '
                             'the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats '
                             'the tagline, and X’s buttons as labeled boxes.',
-            'profile-390': 'Oath & Action’s profile on X at a 390 px window, the studio’s drawing: the header across the '
+            'profile-390': 'Oath & Action’s profile on X at a 390 px window, as we drew it: the header across the '
                            'screen, the avatar, ampersand B on the Charcoal tile, in an 80 px circle over its lower left, '
                            'the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats '
                            'the tagline, and X’s buttons as labeled boxes.',
@@ -376,12 +376,12 @@ PAGES = {
     },
     'A32': {
         'view_alts': {
-            'profile-1440': 'Oath & Action’s profile on Instagram at a 1440 px window, the studio’s drawing: the avatar in '
+            'profile-1440': 'Oath & Action’s profile on Instagram at a 1440 px window, as we drew it: the avatar in '
                             'a 150 px circle, the handle and the address labeled Illustrative, the name typed by Instagram, '
                             'the bio, Instagram’s buttons as a labeled box, then a grid of four posts, each cut to its '
                             'centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum '
                             'wage card.',
-            'profile-390': 'Oath & Action’s profile on Instagram at a 390 px window, the studio’s drawing: the avatar in a '
+            'profile-390': 'Oath & Action’s profile on Instagram at a 390 px window, as we drew it: the avatar in a '
                            '77 px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the '
                            'bio, Instagram’s buttons as a labeled box, then a grid of four posts, each cut to its centered '
                            '3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage '
@@ -452,7 +452,7 @@ PAGES = {
         'alt_short': _A35_SHORT['slide-1'],
         'view_alts': {**_A35_FULL,
                       'x-grid': 'X’s four-picture post as a two by two grid, each square cut to its centered 2:1 band, '
-                                'the studio’s assumption: each cell keeps the tracker row, the step’s name, its number and '
+                                'our assumption: each cell keeps the tracker row, the step’s name, its number and '
                                 'date, and what happened.'},
         'view_alts_short': _A35_SHORT,
         'tags': {'x-grid': 'Each square cut to 2:1 in X’s grid: ' + _EST},
@@ -501,7 +501,7 @@ R['23.1'] = {
              'reads at 32 px beside a post and at 150 px on a profile.'],
     'why': 'A reader who meets us on four platforms sees one mark. B alone stays readable at the small sizes a feed draws '
            'an avatar, where a lockup’s words would not.',
-    'basis': 'Rules 03.7 and 04.7; the avatar our founder and editor approved on November 7, 2026; the studio’s measures '
+    'basis': 'Rules 03.7 and 04.7; the avatar our founder and editor approved on November 7, 2026; our measures '
              'of Threads’ avatar, November 25 and 28, 2026, and of Substack’s logo, November 28, 2026',
     'specs': [('File', '1,080 by 1,080 px, B 58 percent of the tile’s height'),
               ('Circle', 'B’s corners 423 px from the center, inside the 540 px circle'),
@@ -583,7 +583,7 @@ R['23.4'] = {
     'basis': 'Rules 02.23 and 04.7; X’s help center, from a search, November 25 and 28, 2026',
     'specs': [('Size', '1,500 by 500 px'),
               ('Crop bands', '60 px at the top and the foot'),
-              ('Avatar’s box', 'The lower left, 400 by 200 px, the studio’s estimate'),
+              ('Avatar’s box', 'The lower left, 400 by 200 px, our estimate'),
               ('Tagline', 'The section style at 80 px, right-aligned, two lines broken after “answers”'),
               ('Foot strip', 'Charcoal, 60 px, inside the bottom crop band'),
               ('Bio', '160 characters at most on X, and 150 on every platform we use; ours repeats the tagline')],
@@ -623,11 +623,11 @@ R['23.6'] = {
              'the same 1,080 by 1,350 px card as Instagram, since Threads takes any picture up to 10:1.'],
     'why': 'With no banner, the avatar and the bio carry the profile. One card size for two platforms of the same company '
            'keeps one file to check.',
-    'basis': 'Meta for Developers, the Threads API pages, read November 25 and 28, 2026; the studio’s measure of a public '
+    'basis': 'Meta for Developers, the Threads API pages, read November 25 and 28, 2026; our measure of a public '
              'Threads profile, November 25 and 28, 2026',
     'specs': [('Avatar', '84 px on a desktop, 64 px on a phone, 36 px beside a post (measured)'),
               ('Column', '638 px wide on a desktop (measured)'),
-              ('Post', '1,080 by 1,350 px; up to 8 MB; drawn about 430 px tall on a desktop, the studio’s estimate'),
+              ('Post', '1,080 by 1,350 px; up to 8 MB; drawn about 430 px tall on a desktop, our estimate'),
               ('Words', '500 characters and five links'),
               ('Alt', '1,000 characters')],
     'builders': ['Post the card you made for Instagram, with its own alt.'],
@@ -672,7 +672,7 @@ R['23.8'] = {
              'reported to cut posts to 3:4, leaves them whole. A carousel takes one cell, shown by its first slide.'],
     'why': 'The grid is where a new reader decides whether to follow. Words cut at a card’s sides read as a mistake.',
     'basis': 'Rule 14.141; Instagram’s grid as press reports of January 2025 give it, unconfirmed by Instagram',
-    'specs': [('Grid cell', '3:4, reported; the studio keeps to it either way'),
+    'specs': [('Grid cell', '3:4, reported; we keep to it either way'),
               ('Safe box', 'The centered 1,012 by 1,350 px of each post'),
               ('A carousel', 'One cell, its first slide'),
               ('Profile', 'Avatar, name, handle and bio as Instagram sets them; the bio 150 characters at most; positions '
@@ -714,7 +714,7 @@ R['23.10'] = {
              'already holds, with the card’s source line in the picture.'],
     'why': 'Instagram covers a story’s top and foot with its own controls, and a reader who cannot see the story reaches '
            'its words only in the post it points to.',
-    'basis': 'Meta’s ads guide for the story placement, read November 28, 2026, which the studio uses for organic posts; '
+    'basis': 'Meta’s ads guide for the story placement, read November 28, 2026, which we use for organic posts; '
              'the Instagram Graph API’s media reference, read November 25 and 28, 2026',
     'specs': [('Size', '1,080 by 1,920 px'),
               ('Kept clear', 'Top 269 px, bottom 672 px, 65 px each side'),
@@ -1020,7 +1020,7 @@ def s23_3_failure():
 
 def s23_4_correct():
     return kit_correct('s-23-4-correct', '23.4', [('A30', [['header'], ['profile-1440'], ['profile-390']])],
-                       'Drawn by the application kit (A30); every position on X’s page is the studio’s estimate.')
+                       'Drawn by the application kit (A30); every position on X’s page is our estimate.')
 
 
 HEAD = ('.hd{position:relative;container-type:inline-size;width:min(100%,37.5rem);aspect-ratio:3/1;overflow:hidden;'
@@ -1108,7 +1108,7 @@ def s23_7_failure():
 
 def s23_8_correct():
     return kit_correct('s-23-8-correct', '23.8', [('A32', [['profile-1440'], ['profile-390']])],
-                       'Drawn by the application kit (A32); every position on Instagram’s page is the studio’s estimate.')
+                       'Drawn by the application kit (A32); every position on Instagram’s page is our estimate.')
 
 
 def s23_8_failure():
