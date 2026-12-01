@@ -208,6 +208,25 @@ Black-plate values that match each neutral's printed lightness in the preview (`
 
 The check script `$DV/chart_cmyk_check.py` takes your profile and intent (`python3 -I chart_cmyk_check.py work/build/tokens/tokens.json --profile <icc> --intent relative`) and prints each condition of DV15a-13 on the simulated values, so you or the main session can run it again on your final values.
 
+### For chat 15: the sign-off list (section 5.4, item 4)
+
+Each chart the two chapters draw, to be signed off by name against its spec and these rulings once drawn. Provisional codes SO-15a-1 on; chat 15 numbers them from SO-8 after chat 14's last number. A sign-off reads the kit's check output at the print or slide width (DV15a-2, DV15a-3) and looks at the export at true size.
+
+| Code | Piece and page | Form (kit) and starter | Signed against | What the sign-off checks |
+|---|---|---|---|---|
+| SO-15a-1 | R03, the figure rail | `indicator-row`, from S60 | Rule 14.86; DV15a-1, DV15a-4 | Four figures from the data file; no fill, no red; one Illustrative label at its head; source line in place |
+| SO-15a-2 | R06, the route to a decision | `process-explainer`, from S89 | Rules 14.135, 12.9; DV15a-5 | Columns named in words; steps numbered; both public steps; no icons, no red; count agrees with R03 and R08 |
+| SO-15a-3 | R07, the budget's bars | `ranked-bar`, from S03 | Rules 14.4, 14.6, 14.15; DV15a-6 | Longest first from zero; one red bar with its keyline, others in the light fill; Illustrative data at its top edge; one annotation |
+| SO-15a-4 | R07, the budget's table | the chart's own table (Rule 14.13), as `plain-table` (S41) if set apart | Rules 14.13, 14.133; DV15a-1 item 6 | Rows match the data; right-aligned tabular figures; total under a hairline; rows at two baseline units |
+| SO-15a-5 | R06 and R07, the evidence spread | the two charts above, as a spread | DV15a-7 | No drawing crosses the gutter; one red on the spread; rows aligned across the gutter where the bars face the table |
+| SO-15a-6 | R08, the two routes | `comparison-cards`, from S91 | Rule 14.137; DV15a-8 | Same fields in the same order; the never-held hearing named in words; no red, no ink by option; no grid |
+| SO-15a-7 | R09, what remains after the bills | `big-number`, from S01, with its table | Rules 14.85, 14.133; DV15a-9 | 20 set large in the text's ink; the three shares on the 0 to 100 track; table's remainder under a hairline; no red |
+| SO-15a-8 | The worked example's data file | a dataset and sidecar of kind illustrative | DV15a-10, Q15a-1 | Every report chart reads it; the arithmetic holds (100 = 40 + 35 + 25; 100 = 35 + 45 + 20); the route's count is one number |
+| SO-15a-9 | P01, the explainer's chart | `ranked-bar`, from S03 (or V5's four bars as an illustration) | Rules 13.6, 14.6, 14.15; DV15a-11 | Title agrees with the bars; Finding with a six-part source line, or Illustration with its label; no red while the step holds it |
+| SO-15a-10 | P01, the explainer's tracker | `step-tracker`, from S62 | Rule 14.88, DR-108, DV15a-14 | Six steps; an invented bill number from Rule 11.1's range with Illustrative; a check date; no grid, no "Stage" words |
+| SO-15a-11 | The data slide | S04 (`dumbbell`), or S58, or V5's chart redrawn | DV15a-3, DV15a-12 | Drawn at the area's width ÷ 2.8; ticks 36 px or more; source line and notes placed; no red and blue together |
+| SO-15a-12 | Print color for every printed chart | the design director's CMYK values | DV15a-13 | `chart_cmyk_check.py` passes items 3 to 6 on the final values; items 7 to 10 confirmed on the press proof |
+
 ## Done
 
 - Rulings DV15a-1 to DV15a-14 (items 1, 2 and 3 of section 5.4), posted before 21:18 UTC.

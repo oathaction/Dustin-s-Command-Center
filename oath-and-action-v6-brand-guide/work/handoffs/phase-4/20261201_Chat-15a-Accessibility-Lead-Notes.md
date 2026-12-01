@@ -145,6 +145,40 @@ So on printed Newsprint, Charcoal and Prussian, captions, source lines, notes, t
 
 ## Routine calls
 
+- 15a-__ | Chapter 24's twelve pages place in the guide as C4 page frames (pictures named by a short alt), with each page's words as live HTML beside it in a disclosure; report pages set `alt_words` (AL-45) off | AL15a-1: one outline and one Tab stop a page (D4-129, D4-136); a 23 to 133 word page with headings and tables needs structure an alt cannot hold (1.3.1); a long description beside the picture meets 1.1.1 (WCAG technique G74)
+- 15a-__ | The reader is Rule 18.21's inline reader on `c-18-report-reader.js`, showing spreads from 48em (seven views) and single pages under it (twelve views), keeping the lowest page number across the break | AL15a-2: Rule 18.21 opens a dialog only for a reader that fills the screen; brief section 7, item 2; 48em is DR-332's break
+- 15a-__ | Only the Previous page and Next page buttons turn pages; V5's arrow-key handler goes; at either end a button keeps focus with `aria-disabled` and its reason | AL15a-3: the V5 walk lost focus to the body at page 12 and turned a page on ArrowLeft from Close (2.4.3, 2.4.7); the arrows belong to Rules 18.3 and 18.11
+- 15a-__ | One `role="status"` line: "Page 3 of 12: Executive summary", "Pages 4 and 5 of 12: The public decision, and The question" | AL15a-4: 4.1.3; V5's "3 / 12" named no page
+- 15a-__ | Full size grows the view to the page's height and scrolls sideways in Rule 18.11's frame | AL15a-5: V5's 702 px cap made a second, unnamed vertical scroller
+- 15a-__ | Each printed piece has a PDF/X-4 press file and a tagged reading file aiming at PDF/UA-1 | AL15a-8 refined: research lead F3; Chromium's test output can make neither file whole
+- 15a-__ | In print on Newsprint, Charcoal and Prussian, secondary text takes the primary ink unless the design director's print values measure 4.5 to 1 in the simulation | AL15a-13: Deep Stone on Newsprint prints at 3.83, Dim Newsprint on Charcoal at 3.58 and on Prussian at 2.90 through `GRACoL2013UNC_CRPC3.icc`
+- 15a-__ | Print floors: body 10 pt, tables 9 pt, captions and source lines 8 pt, the Illustrative label at its item's caption size and 8 pt at least, running foot and folio 7 pt | AL15a-9: studio choices; WCAG sets no print size
+- 15a-__ | Slide floors at 1920 by 1080: titles 36 pt, body 24 pt, chart labels, source lines and the Illustrative label 18 pt, footer 14 pt; body text 7 to 1 | AL15a-10: studio choices for a projected room
+
+## Contracts
+
+**Words the editor writes for the reader and the files** (the editor's item 4 and the design director's specs use these slots; the forms in quotation marks are mine to keep or change):
+
+| Slot | Where | Form | Ruling |
+|---|---|---|---|
+| Page names, 12 | Status line, contents page, running foot, bookmarks, alts | One name a page, the same everywhere | AL15a-4 |
+| Status, one page | `role="status"` line | "Page 3 of 12: Executive summary" | AL15a-4 |
+| Status, a spread | Same line | "Pages 4 and 5 of 12: The public decision, and The question" | AL15a-4 |
+| Buttons | Controls row | "Previous page", "Next page" at every width | AL15a-3 |
+| Reason lines | Under the controls | "This is the first page.", "This is the last page." | AL15a-3, Rule 18.21 |
+| Size choice | Fieldset | Legend "Page size"; "Fit width", "Full size" | AL15a-5, D2-1459 |
+| Scroll frame name | The view at Full size | "Page 3 at full size", "Pages 4 and 5 at full size"; Rule 18.11's hint as written | AL15a-5 |
+| Words disclosure | Summary | "Page 3 as text", "Pages 4 and 5 as text" | AL15a-7 |
+| True-size line | Under 48em | "Open page 3 at true size", with file type and size (Rule 18.14) | AL15a-6, D4-564 |
+| Page alts, 12 | Each C4 frame | Two sentences at most, naming the page, what the layout shows, the Illustrative status and that the words follow | AL15a-1 |
+| Contents row alt | If the design director draws one | The pages in order with the dark beats named | AL15a-2 |
+| Modal heading and Close | If a full-screen view is added | Heading names the report; "Close" | AL15a-2 |
+| PDF title | Reading PDF's XMP `dc:title` and `<title>` | "Research brief 01: The decision behind the service" or the editor's title | AL15a-8 |
+| PDF bookmarks | Reading PDF | One for each section and each page that opens one, matching the contents page | AL15a-8 |
+| Link text | Reading PDF `/Contents` | The link's words and its Illustrative label (DR-308) | AL15a-8 |
+| Slide titles | Each slide's title placeholder | Unique on every slide, including slides that show none | AL15a-10 |
+| Chart and picture alts | Report, explainer, slides | The finding in one sentence, the values in a table beside it | AL15a-8, Rule 19.2 |
+
 ## Facts
 
 Each fact is from a check I ran, with its time (UTC, `date -u`) and the file that holds its output. `$AL` is my scratch folder, `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/accessibility-lead`.
@@ -391,8 +425,6 @@ Rows: 158. Fails at the level each row needs: 4.
 
 
 The same run with `--proof relative` (paper shown as white, `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/accessibility-lead/contrast-run-press-relative.txt`) gives the same three fails: Deep Stone on Newsprint 3.95, Dim Newsprint on Charcoal 3.72, Dim Newsprint on Prussian 2.96.
-
-## Contracts
 
 ## Done
 
