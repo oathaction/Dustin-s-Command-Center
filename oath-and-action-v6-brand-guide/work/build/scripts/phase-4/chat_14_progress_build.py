@@ -831,10 +831,11 @@ def sec_qc(caps, meta, results):
              f'<div class="fact"><b>{n(w1440["specimens"]["stages"])}</b><span>specimens read at each width</span></div>'
              f'<div class="fact"><b>{n(w1440["anchors"]["links"])}</b><span>links on the page, none broken</span></div></div>')
     if ok:
-        S.append(f'<p>The main session ran it on {day(qc["checked"])}, from {qc["checked"][11:16]} UTC, on the '
-                 f'page built from commit {QC_COMMIT}, {n(qrep["bytes"])} bytes, with Engineer Q’s fixes and before chapter 23’s '
-                 f'new rules went in. At both widths it listed none of chat 13b’s faults: type off the scale, words under 13 px, '
-                 '“the studio” in a reader’s text, a repeated id, words under their contrast or a near miss of a locked line.'
+        S.append(f'<p>The main session ran it on {day(qc["checked"])}, from {qc["checked"][11:16]} UTC, on a page of '
+                 f'{n(qrep["bytes"])} bytes built from commit {QC_COMMIT}. That commit holds Engineer Q’s fixes and comes before '
+                 'chapter 23’s new rules. At both widths it listed none of chat 13b’s faults: type off the scale, words under 13 '
+                 'px, “the studio” in a reader’s text, a repeated id, words under their contrast, a near miss of a locked line or '
+                 'step marks without their state in words.'
                  + (f' With all {w1440["overlayKeys"]["switches"]} switches on, none of the {w1440["overlayKeys"]["labels"]} '
                     'numbered keys drew under 13 px.' if ok_k else '')
                  + ' The main session runs the check again on the final page at this chat’s close.</p>')
@@ -842,8 +843,8 @@ def sec_qc(caps, meta, results):
         S.append('<p>The kept results do not record a pass; this section waits for a passing run.</p>')
     u14, u39 = w1440['overlayKeys'], w390['overlayKeys']
     if u14['unkeyed']:
-        S.append(f'<p class="note">{num(u14["unkeyed"]).capitalize()} overlay labels in chapters 16, 20 and 21 carry no numeral '
-                 'yet, since those chapters were approved as they stand and this chat leaves them so. The check lists them '
+        S.append(f'<p class="note">Chapters 16, 20 and 21 hold {num(u14["unkeyed"])} overlay labels with no numeral yet, since '
+                 'those chapters were approved as they stand and this chat leaves them so. The check lists them '
                  f'without failing them: with every switch on, {num(u14["unkeyedUnder13"])} draws under 13 px at 1440 and '
                  f'{num(u39["unkeyedUnder13"])} at 390. They come to board 2 by name.</p>')
     S.append('</section>')
@@ -873,7 +874,8 @@ def sec_ch23(k):
 
     # ---- A38
     S.append('<h3 id="video">The video frames (A38)</h3>'
-             '<p>One video of about a minute on chart S04, reported voting by age group in 2020 and 2024, cut twice: landscape '
+             '<p>The frames come from one video of about a minute on chart S04, reported voting by age group in 2020 and 2024, '
+             'cut twice: landscape '
              'at 1,920 by 1,080 px for YouTube and LinkedIn, and upright at 1,080 by 1,920 px for YouTube’s Shorts, TikTok, '
              'Instagram’s Reels and LinkedIn. Each frame keeps its words inside the area every app leaves clear. The captions '
              'drawn on each frame show where a player puts them, and the host’s picture is a placeholder until the video is '
@@ -888,8 +890,8 @@ def sec_ch23(k):
            ('1080-s04-whole', 'S04 with its whole source line, 0:08.'), ('1080-end', 'The end frame, 1:00.')]
     S.append(row(*[k.thumb(EXP / f'{DAY}_{A38[key].format("")}.png', A38[key].format(''), k.view('A38', key)['alt'], c, 4)
                    for key, c in ups], cls='strip'))
-    S.append('<p class="note">The four upright frames, shown at a quarter. Each opens at true size, and each shows at true size '
-             'with its safe areas below.</p>')
+    S.append('<p class="note">The four upright frames at a quarter of their size. Below, the title frame shows at true size with '
+             'its safe areas, and the other three wait in the closed list under it.</p>')
     S.append(row(k.a38('1080-title', 'The title frame at 0:00.')))
     S.append(details('The upright name plate, chart and end frames at true size',
                      row(k.a38('1080-host', 'The name plate at 0:03.'))
@@ -930,15 +932,14 @@ def sec_ch23(k):
                  k.frame('A40', 'photo-2-app-390', 'The chart’s photo full screen in TikTok on a 390 px phone.')))
     S.append(row(*[k.thumb(EXP / EXPORTS['A40'][f'photo-{i}'], Path(EXPORTS['A40'][f'photo-{i}']).stem.split('_', 1)[1],
                            k.view('A40', f'photo-{i}')['alt'], f'Photo {i} of 5.', 5) for i in range(1, 6)], cls='strip'))
-    S.append('<p class="note">The five photos in order, shown at a fifth. Each opens at true size.</p>')
+    S.append('<p class="note">The five photos in order, at a fifth of their size; open one to see it whole.</p>')
     S.append(row(k.export('A40', 'photo-1', 'Photo 1 of 5.'), k.export('A40', 'photo-2', 'Photo 2 of 5, the chart.')))
     S.append(details('Photos 3 to 5 at true size', row(*[k.export('A40', f'photo-{i}', f'Photo {i} of 5.') for i in range(3, 6)])))
 
     # ---- LinkedIn
     S.append('<h3 id="linkedin">LinkedIn (A41)</h3>'
              '<p>The company page and the founder’s profile each take their own cover, with the tagline clear of the logo and '
-             'the photograph. A post carries one card whole at 4:5, a link post lets LinkedIn draw its card from our page’s '
-             'share image, and a document post carries a tagged PDF.</p>')
+             'the photograph. The posts follow the two pages.</p>')
     S.append(row(k.export('A41', 'company-cover', 'The company page’s cover.')))
     S.append(row(k.export('A41', 'personal-cover', 'The profile’s cover.')))
     S.append(row(k.export('A41', 'company-1440', 'The company page at a 1440 px window.', label=['Export', '1,440 by 485 px', 'Our drawing'])))
@@ -954,20 +955,21 @@ def sec_ch23(k):
     S.append(row(k.frame('A37', 'linkedin-card', 'The link post, its card drawn from our page’s share image, at 552 and 390 px.')))
     pdf_bytes = (EXP / PDF).stat().st_size
     S.append('<h4>The document post (A43)</h4>'
-             f'<p>A tagged PDF of six pages on chart S18, household income by fifth of households in 2025, {n(pdf_bytes)} bytes, '
-             'one whole thought a page. Its tags give a screen reader the title, the headings, the table and an alt for each '
+             f'<p>The document is a tagged PDF of six pages on chart S18, household income by fifth of households in 2025, with '
+             f'one whole thought a page, and it weighs {n(pdf_bytes)} bytes. Its tags give a screen reader the title, the headings, the table and an alt for each '
              'picture, as Engineer V’s check of the file found. These are its pages as a PDF reader draws them, rendered at '
              '1,080 by 1,350 px. The web address on the last page is a labeled Illustrative slot.</p>')
     S.append(row(*[k.thumb(k.pdf[i], f'LinkedIn-Document-Page-{i}-Of-6', k.view('A43', f'page-{i}')['alt'], f'Page {i} of 6.', 5)
                    for i in range(1, 7)], cls='strip'))
-    S.append('<p class="note">The six pages in order, shown at a fifth. Each opens at true size.</p>')
+    S.append('<p class="note">The six pages in order at a fifth. Pages 1 and 2 follow at true size with their safe areas, and '
+             'pages 3 to 6 sit in the closed list under them.</p>')
     S.append(row(k.pdf_page(1, 'Page 1 of 6.'), k.pdf_page(2, 'Page 2 of 6, the chart.')))
     S.append(details('Pages 3 to 6 at true size', row(*[k.pdf_page(i, f'Page {i} of 6.') for i in range(3, 7)])))
 
     # ---- A22
     S.append('<h3 id="avatar">The avatar on the three new channels (A22)</h3>'
-             '<p>One drawing still serves every platform: ampersand B on the Charcoal tile, whole inside the circle or square '
-             'each app cuts. YouTube asks for an 800 px file and LinkedIn’s company page for a 400 px one, both drawn from the '
+             '<p>Ampersand B on the Charcoal tile still serves every platform, whole inside the circle or square each app '
+             'cuts. YouTube asks for an 800 px file and LinkedIn’s company page for a 400 px one, both drawn from the '
              'same master.</p>')
     S.append(row(k.frame('A22', 'youtube-sizes', 'YouTube.'), k.frame('A22', 'tiktok-sizes', 'TikTok.'),
                  k.frame('A22', 'linkedin-sizes', 'LinkedIn.')))
@@ -989,8 +991,8 @@ def sec_board2(k):
          'so you can see them, and this board asks nothing about them.</p>']
     S.append('<h3 id="dr350">S04’s words on a phone (DR-350)</h3>'
              '<p>Your answer DR-350 asked for S04’s upright frame drawn both ways, side by side at true size. The first prints '
-             'S04’s whole source line on screen, as Rule 13.6 asks. The second prints a shorter line on screen and carries the '
-             'whole line in the captions file and the video’s description. The whole line stands in the chapter until board 2.</p>')
+             'S04’s whole source line on screen, as Rule 13.6 asks. In the second, a shorter line sits on screen, and the '
+             'captions file and the video’s description carry the whole line. The whole line stands in the chapter until board 2.</p>')
     S.append(row(k.a38('1080-s04-whole', 'The whole source line on screen, the version in the chapter today.',
                        label=['Export', '1,080 by 1,920 px', 'In the chapter']),
                  k.a38('1080-s04-short', 'A shorter line on screen, drawn for board 2.',
@@ -999,7 +1001,7 @@ def sec_board2(k):
     s = k.view('A38', '1080-s04-short')['alt']
     fw = SAVED[A38['1080-s04-whole'].format('')][0]
     fs = SAVED[A38['1080-s04-short'].format('')][0]
-    S.append('<p>The same two frames at 390 px, the width of a phone held upright that plays them full screen:</p>')
+    S.append('<p>Below, the same two frames show at 390 px, the width of a phone held upright that plays them full screen.</p>')
     S.append(row(fig(fw, 390, 693, w, labels('Shown at 390 px') + 'The whole source line.'),
                  fig(fs, 390, 693, s, labels('Shown at 390 px') + 'The shorter line.'), cls='cmp'))
 
@@ -1056,7 +1058,19 @@ def styles(rep):
     return out
 
 
-def sec_weight(rep, before):
+CHAPTER_SPAN = {'16': ('photography', 'part-behavior'), '20': ('web', 'atlas'), '21': ('atlas', 'newsletter-and-email')}
+
+
+def scope_lists(page_path, c):
+    """The specimen lists of the shared plate styles (C1's step 3a) inside one chapter's section of a built page."""
+    t = Path(page_path).read_text(encoding='utf-8')
+    a, b = CHAPTER_SPAN[c]
+    i = re.search(r'<section[^>]*id="' + a + r'"', t).start()
+    j = re.search(r'<section[^>]*id="' + b + r'"', t).start()
+    return re.findall(r'<style>@scope \(([^)]*)\)\{', t[i:j])
+
+
+def sec_weight(rep, before, pages):
     w = rep['weight']
     proj = w['projection']
     built, built0 = proj['phase_4_built'], before['weight']['projection']['phase_4_built']
@@ -1098,6 +1112,14 @@ def sec_weight(rep, before):
             others.append((c, 0, ''))
             continue
         why = ''
+        sa, sb = scope_lists(pages[0], c), scope_lists(pages[1], c)
+        grown = sum(map(len, sb)) - sum(map(len, sa))
+        if len(sa) == len(sb) and grown == dv:
+            added = sorted(set(re.findall(r'data-specimen="([^"]+)"', ''.join(sb))) - set(re.findall(r'data-specimen="([^"]+)"', ''.join(sa))))
+            ch23 = [x for x in added if x.startswith('s-23-')]
+            if added and len(ch23) == len(added):
+                why = (f' in a plate style the page draws once for many plates, whose list of the plates it serves now names '
+                       f'{num(len(ch23))} of chapter 23’s new plates')
         if c == '16' and 'video-frame' in st and 'video-frame' in st0 and st['video-frame'][0] - st0['video-frame'][0] == dv:
             why = (f', all of it the video frames’ style, which A38’s rules joined and which weighs in chapter 16, the first '
                    f'chapter to draw it ({n(st0["video-frame"][0])} bytes then, {n(st["video-frame"][0])} now)')
@@ -1503,7 +1525,7 @@ def main():
     results = {}
     kit = Kit(caps)
     kit.pdf = render_pdf(caps)
-    body = sec_qc(caps, meta, results) + sec_ch23(kit) + sec_board2(kit) + sec_weight(rep, before)
+    body = sec_qc(caps, meta, results) + sec_ch23(kit) + sec_board2(kit) + sec_weight(rep, before, (args.before, args.now))
     out = page(body, rep, faces(args.now), len(SAVED))
     PAGE.write_text(out, encoding='utf-8')
     problems, notes = check(out)

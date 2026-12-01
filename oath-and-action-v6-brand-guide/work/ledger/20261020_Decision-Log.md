@@ -8554,3 +8554,10 @@ From `work/handoffs/phase-4/20261201_Chat-14-Engineer-V-Notes.md`, "Routine call
 | D4-833 | TikTok's photos export as lossless WebP written by PIL from the browser's PNG | `tiktok.photo` takes JPEG or WebP (F3); PIL 13 writes WebP here, so nothing was installed (DD-4c) |
 | D4-834 | A short or record line passes DL14-10 when each phrase's words occur in order in the chart's whole source line | DL14-7's S76 band line says "current campaigns file" where the line says "current campaigns for House and Senate file"; a word-for-word substring test would stop a line the data lead ruled. Named for the data lead under Requests |
 | D4-835 | TikTok's profile grid shows A38's vertical title frame by its own markup (`video-frame.mjs`'s `a38_view`), and the social style carries the video frames' rules | The cover is A38's frame (DD-4c); drawing it again in `social.mjs` would copy it |
+
+### Main session, the close (chat 14)
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-836 | The board builder's comparison of the page of record with commit 3512bba2's build finds chapter 16 heavier by 3,255 bytes and chapter 20 by 102: the video-frame style that Engineer V extended weighs in chapter 16, the first chapter to draw it, and one shared plate style's scope list (C1's 3a) now names three of chapter 23's plates. Neither approved chapter's words, plates or pixels moved (every existing export byte for byte, D4-743's and Engineer V's proofs); the attributions stand and go to the handoff | A build's weight attribution is not a change to an approved chapter (DR-329); it is reported, not hidden |
+| D4-837 | The board builder's BB14-1 (A43 page 1's alt reads "The top fifth the bottom fifth." because the ampersand drops out of the alt) goes to the register for chat 14b's fix pass, unfixed; BB14-2 (A40 photo 2's export against its plate frame) is checked again on the final tree | Found after the final tree was fixed for the closing check; a change now would leave the page under check behind the tree |
