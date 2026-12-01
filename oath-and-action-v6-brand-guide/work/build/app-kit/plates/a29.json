@@ -3,7 +3,7 @@
  "type": "email",
  "title": null,
  "css": "email.css",
- "written": "2026-12-01T21:51:30.126Z",
+ "written": "2026-12-01T22:02:54.302Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -326,7 +326,7 @@
   "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/email.mjs": "4985063cb3dcf7385927f00a7d1382dd27f5a897c2350ecf720ee2755ceee479",
   "work/build/app-kit/renderers/kit-frame.mjs": "9c654382653e1a4f5836fb448b794750c6941cec9b44cbdf81c012a48bbf63aa",
-  "work/build/app-kit/renderers/video-frame.mjs": "cfad66edc52b0633fb7e0f3c581922bc5230c9ed5dd5d10ce07a4dce8d316c88",
+  "work/build/app-kit/renderers/video-frame.mjs": "45e25411f99b7efe527001451e2ded77e7cd6d7741e70b9b329b270982533a0d",
   "work/build/app-kit/specs/a29-email-working.json": "2d82201f27204e8a271edc75d2507bfefd9a8ddb7c8b85cea38cb1557c3fca29",
   "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg": "78e237c09788d3c7ffdbedebb4b282d91850134c230b1eba39725cb87885b938",
   "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg": "209ec533cd490ee4c7047c9b22a2a4169b64593fb4c2dad32a66c96f526dbc8a",

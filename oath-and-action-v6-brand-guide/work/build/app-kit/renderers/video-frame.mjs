@@ -916,6 +916,15 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
     const t = cue_text(c).replace(new RegExp(`^${who}:\\s*`), '');
     return `<li><span class="tc">${ts(c.start, '.').slice(3, 8)}</span> <b>${esc(who)}:</b> ${esc(t)}</li>`;
   });
+  // the words a frame shows that nobody says (AL-59): the editor's entries in time order, each "On screen at {at}: {words}",
+  // with the table's link after the entry that names it (link: "table"); a stand-in until the editor writes them
+  const table_p = `<p><a href="${esc(table)}">${esc(T.table_words || 'The table behind chart S04, reported voting by age, 2020 and 2024')}</a> (Illustrative address).</p>`;
+  if (!T.table_words) r.composed.push({ where: 'A38 transcript.table_words', words: 'The table behind chart S04, reported voting by age, 2020 and 2024' });
+  const secs = (x) => String(x).split(':').reduce((a, n) => a * 60 + +n, 0);
+  const on_screen = Array.isArray(T.on_screen) && T.on_screen.length
+    ? [...T.on_screen].sort((a, b) => secs(a.at) - secs(b.at)).map((e) => `<p>On screen at ${esc(e.at)}: ${esc(e.words)}</p>` + (e.link === 'table' ? '\n' + table_p : '')).join('\n')
+      + (T.on_screen.some((e) => e.link === 'table') ? '' : '\n' + table_p)
+    : (r.composed.push({ where: 'A38 transcript.on_screen', words: '(the stand-in paragraph)' }), `<p>On screen: the Oath &amp; Action monogram at the top right of every frame; on the chart frames, chart S04 with its labels, as the chart kit draws it, and its source line.</p>\n${table_p}`);
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -936,8 +945,7 @@ main{max-width:40rem;margin:0 auto;padding:24px 16px}h1{font:var(--oa-type-h3)}o
 ${lines.join('\n')}
 </ol>
 <h2>On screen</h2>
-<p>On screen: the Oath &amp; Action monogram at the top right of every frame; on the chart frames, chart S04 with its labels, as the chart kit draws it, and its source line, which the voice reads.</p>
-<p><a href="${esc(table)}">The table behind chart S04, reported voting by age, 2020 and 2024</a> (Illustrative address).</p>
+${on_screen}
 <p>The step: ${esc(r.step)}</p>
 </main>
 </body>

@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-01T21:51:41.234Z",
+ "written": "2026-12-01T22:03:04.463Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -100,7 +100,7 @@
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
   "work/build/app-kit/renderers/social.mjs": "722820d765f03a53b023c1c2bbea13f49192f77b8da462e6dc1d585419cd8761",
-  "work/build/app-kit/renderers/video-frame.mjs": "cfad66edc52b0633fb7e0f3c581922bc5230c9ed5dd5d10ce07a4dce8d316c88",
+  "work/build/app-kit/renderers/video-frame.mjs": "45e25411f99b7efe527001451e2ded77e7cd6d7741e70b9b329b270982533a0d",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a34-instagram-chart-card.json": "7c85c700f4ca7fc49f843129fe4afdacd0baea7293f9dee3fa78233326a1fe9f",

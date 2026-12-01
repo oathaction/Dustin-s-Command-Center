@@ -6,6 +6,17 @@ Written December 1, 2026 by Engineer V, from 20:34 UTC. Brief: `work/handoffs/ph
 
 21:23 UTC. Items 1 to 3 done; item 4 done but for A22's three views and two exports, which wait on R-V2 (A22's renderer is `substack.mjs`, Engineer Q's file). Contract 20:37 UTC. `video-frame.mjs`, `social.mjs` and the new `document.mjs` written into the repository at 21:17:14 UTC, then: chapter 16's run order (21:17:25 to 21:17:31, A21 alone; 7 of 7 PNGs with 0 pixels differing), the kit's A22 to A37 (21:17:58 to 21:18:44) and A38 to A43 (21:19:12 to 21:19:56), chapter 20's generator (its manifest hash only). No plate is stale. Chapters 22 and 23's generators must run next to record the new plates (R-V1); the strict build warns on nothing else.
 
+## The transcript's on-screen words (the main session's word, 22:03 UTC)
+
+Done 22:06 UTC.
+
+- **`video-frame.mjs`:** the transcript prints the editor's `transcript.on_screen` entries in time order, each "On screen at {at}: {words}", with the table's link (`table_words` to `table_link`, "(Illustrative address)") right after the entry marked `link: "table"` (0:08); the old hard-coded paragraph is gone (it stays only as a listed stand-in if the keys are missing). The recast host cue reaches the host frames and the caption files from the generator's words.
+- **Rebuilt** (each after the gate, under the lock, 0 faults): chapter 16's run order with A21 alone (22:02:18 to 22:02:23 UTC), whose seven PNGs are byte for byte the same; A22 to A37 (22:02:30 to 22:03:13) and A38 to A43 (22:03:20 to 22:04:05), since `kit-frame.mjs` imports `video-frame.mjs`. No plate stale (38).
+- **Proof against my snapshot of 22:02 UTC (RGB):** 129 images and 14 other files byte for byte; moved where the words land: the four host frame PNGs (the recast cue), the four caption files, the transcript; the PDF's bytes moved in its dates only (6 of 6 pages the same pixels, `pdftotext` the same); the manifest.
+- **Checks:** `check-dimensions.py` 191 of 191; `export_checks.py` 34 of 34.
+- **Generators, unedited, under the lock:** `phase4_ch23_build.py` (22:04:57 UTC) moved only `specimens/manifest-social.json` and `s-23-captions.html` (the cue list); `s-19-criteria.html` and `stage_c_ch19_build.py` were already modified before my run, by another owner. A first strict build then warned 18 times (chapter 20 once, 22 seventeen, from my rebuild of A22 to A29 and the manifest), so I ran `phase4_ch20_build.py` and `phase4_ch22_build.py` unedited (22:05:52 UTC): only `manifest-web.json` and `manifest-newsletter.json` moved, every changed line a recorded hash; chapters 20 and 22's files as in HEAD.
+- **Strict build** to scratch (22:05:59 to 22:06:18 UTC): exit 0, 0 warnings, 14,666,710 bytes, 24 chapters, 444 rules, 842 specimens; chapter 23 765,913 bytes of its 875,000, chapter 22 354,442 of 386,000, chapter 16 285,534 of 300,000, chapter 20 786,275 (its budget reads 757,000, as before this round).
+
 ## R-V5 round: the editor's words, the record lines, the three page exports (the main session's word, 21:45 UTC)
 
 Done 21:55 UTC.
