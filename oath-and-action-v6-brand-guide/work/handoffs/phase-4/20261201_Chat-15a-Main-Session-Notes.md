@@ -39,6 +39,36 @@ Chat 14's close logs these four as DR rows.
 - 15a-19 | H.4212 appears in no guide chapter or kit spec (only in `work/build/scripts/phase-2/board6_tracker_build.py`, an old board's script), so the collision with the real Massachusetts bill touches chapter 25's V5 material alone | Searched at about 21:05 UTC after the research lead's finding 16
 - 15a-20 | Q15a-5 (the explainer's premise and its bill) goes to Dustin. The editor and the design director work to the recommended option meanwhile, each affected line and comp marked "provisional, Q15a-5" | The research lead's findings 14 to 16: a real, unrelated bill number, and a "move" that restates current Massachusetts law; the work goes on while he answers
 
+- 15a-21 | The design director's ten comps are copied unchanged from its scratch to `work/handoffs/phase-4/chat-15a-comps/` (21:42 UTC), each at 96 px to the inch at 2x | 15a-13; the creative director and Dustin read them from the repository
+- 15a-22 | The creative director reviews independently: its task names the files and the bar, and carries none of the main session's own reading of the comps | A review handed the reviewer's conclusion tends to return it confirmed; the main session compares the two after
+- 15a-23 | The red bar on Newsprint (2.47 to 1 in the press simulation) and page 7's light fill bars (`oa.color.tint.stoneN55`, 1.68 to 1) stay as the specs set them: the red bar carries the Charcoal keyline Rules 05.3 and 05.5 require (5.58 to 1), and every bar carries its value beside it and in the table; both forms are the approved chart kit's (G3-02). Chat 15's press proof measures them on paper | The chart system is settled (DR-52 to DR-61); the simulation is a profile's, never a measured proof
+- 15a-24 | The design director's byte proposal (chapter 24 to 500,000 and 25 to 300,000, 248,000 bytes from chapter 23's 527,163 unspent) goes to chat 15 as a proposal, unlogged: chat 14 is spending chapter 23's allocation on YouTube, TikTok, LinkedIn and the video frames now, so chat 14's built bytes decide what is free. Only the page's 16 MB is fixed (DR-271) | One writer for allocations (`guide_charts.py`, chat 14's to edit); the figure moves when chapter 23 is measured
+
+## Tested (main session)
+
+- **The numbers check, rerun** (`$C15A/design-director/check/numbers_check.py`, `python3 -I`, 21:42:26 UTC): exit 0, "0 failed", 69 checks passed; its output matches the design director's pasted run line for line but for the time stamp (`diff`). Output kept at `$C15A/main/checks/numbers-check-rerun.txt`.
+- **The contrast script on the design director's final print pairs** (`$C15A/accessibility-lead/contrast_pairs.py $C15A/design-director/cmyk/final-print-pairs.json --profile …/GRACoL2013UNC_CRPC3.icc --intent relative --bpc`, 21:42:35 UTC): 16 rows, 6 below the level each needs. Four are expected: two pairs kept for the record and used nowhere in print, a decorative hairline on Charcoal, and the signature red B, an identity mark (logotypes take no contrast minimum, SC 1.4.11). Two are marks in page 7's chart (15a-23). Every text pair passes. The table:
+
+| Pair | Ink | Ground | Ratio | Needs | Verdict |
+|---|---|---|---|---|---|
+| Body, captions, labels, folio: Charcoal (black plate) on Newsprint ink | CMYK 0/0/0/100 | CMYK 14/11/14/0 | 5.58 | 4.5 | pass |
+| Headlines, Charcoal four-color build on Newsprint | CMYK 84/58/27/92 | CMYK 14/11/14/0 | 6.07 | 3 | pass |
+| Newsprint text on the Charcoal flood (pages 4 and 12), 10 pt | CMYK 14/11/14/0 | CMYK 84/58/27/92 | 6.07 | 4.5 | pass |
+| White words (bare paper) on Pillar Red, 14 pt bold (page 10; explainer) | CMYK 0/0/0/0 | CMYK 0/96/80/0 | 3.38 | 3 | pass |
+| The red bar on Newsprint (page 7), a mark | CMYK 0/96/80/0 | CMYK 14/11/14/0 | 2.47 | 3 | FAIL (keyline carries it, 15a-23) |
+| The red bar's keyline, Charcoal (black plate) on Newsprint | CMYK 0/0/0/100 | CMYK 14/11/14/0 | 5.58 | 3 | pass |
+| Light fill bars (`stoneN55`) on Newsprint, page 7 | CMYK 33/25/23/10 | CMYK 14/11/14/0 | 1.68 | 3 | FAIL (values labeled, 15a-23) |
+| Stone hairline on Newsprint, decoration | CMYK 59/43/29/36 | CMYK 14/11/14/0 | 3.28 | 3 | pass |
+| Stone hairline on the Charcoal flood, decoration | CMYK 59/43/29/36 | CMYK 84/58/27/92 | 1.85 | 3 | FAIL (decoration) |
+| Signature red B on the Charcoal flood (page 12), identity mark | CMYK 0/96/80/0 | CMYK 84/58/27/92 | 2.46 | 3 | FAIL (identity mark) |
+| Explain icon in Newsprint on the Charcoal flood (page 4) | CMYK 14/11/14/0 | CMYK 84/58/27/92 | 6.07 | 3 | pass |
+| Evidence chip: Newsprint words on the Charcoal chip, 10 pt bold | CMYK 14/11/14/0 | CMYK 0/0/0/100 | 5.58 | 4.5 | pass |
+| Charcoal (black plate) on bare white paper (letterhead) | CMYK 0/0/0/100 | CMYK 0/0/0/0 | 7.66 | 4.5 | pass |
+| For the record, unused in print: Deep Stone on Newsprint | CMYK 63/47/31/48 | CMYK 14/11/14/0 | 3.86 | 4.5 | FAIL (unused) |
+| For the record, unused in print: Dim Newsprint on Charcoal | CMYK 32/25/27/11 | CMYK 84/58/27/92 | 3.57 | 4.5 | FAIL (unused) |
+
+The body-text row appears twice in the script's table (two pairs in the JSON with the same inks); it is listed once here. The simulation converts sRGB to CMYK by relative colorimetric with black point compensation, then CMYK to sRGB by absolute colorimetric so the paper white counts (#F0F0F9). It is a profile's simulation, never a measured proof.
+
 ## Done
 
 - The brief, 20:36 UTC; section 7 (the quality bar), item 5.5.7 (comps) and section 5.7 (the creative director) added at 20:40 UTC.
