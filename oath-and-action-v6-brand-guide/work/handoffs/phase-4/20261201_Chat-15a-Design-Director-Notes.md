@@ -121,7 +121,7 @@ Script: `$DD/measure/measure.js` and `$DD/measure/onum.js`, where `$DD` is `/tmp
 - DD15a-5 CMYK for the seven brand colors and every chart and tint token, by script, to be proofed; the final pairs JSON.
 - DD15a-6 rule plans (13 and 9) and bytes (501,966 and 276,679 against 338,000 and 214,000), with where to move them.
 - DD15a-7 the numbers check, run, output pasted.
-- Comps: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/design-director/comps/20261201_Comp-Report-Cover.png`, `-Report-Cover-Crop-Of-B`, `-Report-Executive-Summary`, `-Report-Section-Opener`, `-Report-Evidence-Spread`, `-Report-Action-Page`, `-Report-Back-Cover`, `-Explainer` (provisional, Q15a-5), `-Event-Poster`, `-Table-Tent`.
+- Comps: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/design-director/comps/20261201_Comp-Report-Cover.png`, `-Report-Cover-Crop-Of-B`, `-Report-Executive-Summary`, `-Report-Section-Opener`, `-Report-Evidence-Spread`, `-Report-Action-Page`, `-Report-Back-Cover`, `-Explainer` (Q15a-5, answered as recommended December 1), `-Event-Poster`, `-Table-Tent`.
 - 22:10 UTC. Fix pass started: DD15a-8's fault table written; in-place corrections and comps next.
 
 ## Fix pass (22:05 to 22:26 UTC)
@@ -130,7 +130,7 @@ From the creative director's 18 faults and the main session's provisional answer
 
 ### Routine calls, fix pass
 
-- 15a-105 | One Illustrative label at the end of each report page's kicker line (pages 1 to 11, as the editor placed them) and "Illustrative data" on each chart; nothing else on a report page takes a chip | Provisional Q15a-8, DR-97, Rule 13.8; the brief drops from 34 chips to 16
+- 15a-105 | One Illustrative label at the end of each report page's kicker line (pages 1 to 11, as the editor placed them) and "Illustrative data" on each chart; nothing else on a report page takes a chip | Q15a-8, answered as recommended December 1, DR-97, Rule 13.8; the brief drops from 34 chips to 16
 - 15a-106 | One ask form for every piece: a keylined card under a wordless red band with a Charcoal foot rule | Rule 05.5's keyline on all four sides of the red; the review's fault 3
 - 15a-107 | The evidence spread shares its chart labels (280.5) and drawings (297), and the first line under each headline (181.5) | The review's datums, except page 6's reading guide, which at 231 left a two-unit hole
 - 15a-108 | Back cover tagline at display 69/66 in V5's three lines; B at 198 pt on 346.5 | Rule 06.2's scale; fault 5

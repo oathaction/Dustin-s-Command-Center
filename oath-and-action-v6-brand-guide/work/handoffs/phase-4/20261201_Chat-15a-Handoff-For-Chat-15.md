@@ -4,7 +4,7 @@ Written December 1, 2026, at 22:36 UTC, at the close of chat 15a. Chat 15a ran b
 
 ## 1. Where things stand
 
-The facts, the words and the specifications for chapter 24 (the twelve-page report) and chapter 25 (print and presentation) are written, checked and reviewed once against Dustin's quality bar. The calls run 15a-1 to 15a-114, numbered in every owner's notes.
+The facts, the words and the specifications for chapter 24 (the twelve-page report) and chapter 25 (print and presentation) are written, checked and reviewed once against Dustin's quality bar. The calls run 15a-1 to 15a-115, numbered in every owner's notes. Dustin answered all eight of this chat's questions.
 
 - **Facts.** All three data keys passed one request each at 20:19:14 UTC. The V5 report holds no real figure: page 11 says its figures are illustrative, and the keys check nothing in it. The research lead's figure check covers 81 items, each timed, plus a fix-pass section. Chapter 25's V5 pieces made real-world claims, and several were wrong. The explainer's headline contradicted its own bars, and "Fifteen states do not" matched no count. H.4212 is a real, unrelated Massachusetts bill. The flyer's date is a Friday, when the library closes at 5 p.m. The data slide's twelve years are ten. Print and slide rows rest on official sources where one exists: GPO for bleed, image resolution, saddle stitch and paper weights; the Library of Congress for PDF/X-4 and PDF/UA; the ICC registry for the GRACoL 2013 uncoated profile; Microsoft for slides and font embedding; ada.gov for 703.5. Each row carries its address and the time read.
 - **Words.** Every reader-facing line of the twelve pages, the reader's controls and alts, and chapter 25's pieces, with V5's words copied by script, our words, a character count and a reason by rule code. The report now agrees with itself. The explainer's chart carries the Election Assistance Commission's counts, as of October 1, 2026 (15a-30), with New Mexico's 2025 law and Louisiana's 2024 act in its source line.
@@ -17,11 +17,13 @@ The facts, the words and the specifications for chapter 24 (the twelve-page repo
 
 Answered December 1, "As recommended": **Q15a-1** (the report keeps V5's worked example, checked and dated); **Q15a-2** (the editor carries chapter 25's five approved pieces too, with DR-100 and DR-223); **Q15a-3** (the table sign is a tent folded from 11 by 17 in); **Q15a-4** (CMYK from a GRACoL 2013 profile, to be proofed; Newsprint as a light ink on white uncoated stock; no Pantone; the values to board 3 for his word by name).
 
-Open, with the recommended answer applied provisionally and every affected line marked "provisional":
-- **Q15a-5**, the explainer's premise. Recommended: keep Massachusetts and the open-primaries subject; the invented bill H.99011 (Rule 11.1's range), labeled, would let a voter enrolled in one party choose any party's ballot, as the 15 open-primary states do. Context for his answer: Massachusetts's 2026 Question 3, a single all-party primary for state offices, failed on November 3 with 39.1 percent yes (15a-28).
-- **Q15a-6**, page 10's date. Recommended: the second Tuesday, November 10, 2026, since November 3 is general election day.
-- **Q15a-7**, the poster's venue. Recommended: an invented place we keep for examples (Rule 13.8); the editor chose the Wrenfield Public Library in Wrenfield, Massachusetts (D2-300), with no street address.
-- **Q15a-8**, the labels. The main session's wording of Q15a-1 asked for a label beside every invented item, which missed DR-97 and Rule 13.8 (15a-26). Recommended: one label per report page at the kicker line and "Illustrative data" on each chart, 16 labels in the brief in place of 34; items in mixed pieces keep their own labels.
+Answered December 1, "as recommended", after the review; the words and specs were already written to these answers, and the main session marked every affected line answered (15a-115):
+- **Q15a-5**, the explainer's premise: keep Massachusetts and the open-primaries subject; the invented bill H.99011 (Rule 11.1's range), labeled, would let a voter enrolled in one party choose any party's ballot, as the 15 open-primary states do. Context for his answer: Massachusetts's 2026 Question 3, a single all-party primary for state offices, failed on November 3 with 39.1 percent yes (15a-28).
+- **Q15a-6**, page 10's date: the second Tuesday, November 10, 2026, since November 3 is general election day.
+- **Q15a-7**, the poster's venue: an invented place we keep for examples (Rule 13.8), the Wrenfield Public Library in Wrenfield, Massachusetts (D2-300), with no street address.
+- **Q15a-8**, the labels. The main session's wording of Q15a-1 asked for a label beside every invented item, which missed DR-97 and Rule 13.8 (15a-26). Answered: one label per report page at the kicker line and "Illustrative data" on each chart, 16 labels in the brief in place of 34; items in mixed pieces keep their own labels.
+
+The second fix pass on the ten items under 4 stays chat 15's first task (15a-MS-1, 15a-32).
 
 ## 3. The files
 
@@ -39,15 +41,15 @@ Scratch files the notes cite live in `/tmp/claude-0/-home-user-Dustin-s-Command-
 
 ## 4. For chat 14's close (DR-352)
 
-1. Log Q15a-1 to Q15a-4 as DR rows, and Q15a-5 to Q15a-8 once Dustin answers.
-2. Copy the calls 15a-1 to 15a-114 into the decision log under a "Chat 15a" heading, from the seven notes files in the order 15a-33 sets.
-3. Add the "Not fixed" rows to the deferred fixes register under a chat 15a section: 15a-MS-1 to 15a-MS-4, 15a-RL-12 and -13, 15a-ED-5 and -6, 15a-AL-1 to -7, 15a-DV-1 to -3, 15a-DD-1 to -4, -6 and -7. Rows marked "Reported to the editor" or "Settled" are closed in the words file. 15a-ED-4's status line still says "December 1, 2026", which 15a-30 replaced with October 1.
+1. Log Q15a-1 to Q15a-8 as DR rows (Dustin, December 1, "As recommended" for the first four and "as recommended" for the last four).
+2. Copy the calls 15a-1 to 15a-114 into the decision log under a "Chat 15a" heading, from the seven notes files in the order 15a-33 sets, then 15a-115 from the main session's notes.
+3. Add the "Not fixed" rows to the deferred fixes register under a chat 15a section: 15a-MS-1 to 15a-MS-4, 15a-RL-12 and -13, 15a-ED-6, 15a-AL-1 to -7, 15a-DV-1 to -3, 15a-DD-1 to -4, -6 and -7. Rows marked "Reported to the editor", "Settled" or "Answered" are closed in the words file, 15a-ED-1, -2 and -5 among them. 15a-ED-4's status line still says "December 1, 2026", which 15a-30 replaced with October 1.
 4. Add the change ledger's rows for the files in section 3.
 5. Merge the print and slide rows into `work/research/20261121_Platform-Specifications.md` and `.json`, replacing the "studio choice, not found" rows for `print.letter`, `print.letterhead`, `print.poster`, `print.table_sign` and `slides.layout` where a source now governs, after chat 14's own last write to that file.
 
 ## 5. For chat 15, in order
 
-1. **Dustin's answers to Q15a-5 to Q15a-8** applied, and every "provisional" mark removed or changed.
+1. **Dustin's answers to Q15a-5 to Q15a-8** are applied and marked answered (15a-115); nothing to do but read them.
 2. **The ten items under 4 (15a-MS-1)**, fixed in the specs from the creative director's "Second pass" before any build: hyphenation settings (no consecutive hyphenated lines, no word under seven letters split), page 3's empty band, page 5's attribution and column starts in both forms, page 8's label spacing and hanging indents, page 9's widowed title word, page 11's closing strip and the colophon's contact ("the editor", DR-102, through the editor), the explainer's grade line and bar values, the content slide's 8 columns and margin, the data slide (with item 5), and the poster's ask card at the 96 pt margin. Then a third look by the creative director.
 3. **The editor's open rows:** the explainer's pointer line to its back face and the back face's kicker; the alts checked against the final layouts (15a-ED-6); A03's four completed paragraphs replaced with V5's words (D4-46, the "Words for" row).
 4. **The PDF tools (15a-MS-2):** a decision, with Dustin's word on any install, on veraPDF for the reading files, a step after Chromium that writes XMP, the PDF/UA marker, link descriptions and artifacts (pypdf 6.17.0 is installed and can write the first three), and a tool that writes PDF/X-4 with the GRACoL output intent. Chapter 25's preflight reads the system's static Inter files (DR-344); every guide font and every static Inter file has `fsType` 0x0000.

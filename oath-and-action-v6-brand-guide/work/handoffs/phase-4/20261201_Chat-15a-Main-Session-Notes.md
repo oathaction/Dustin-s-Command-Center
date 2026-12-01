@@ -11,7 +11,12 @@ Chat 15a runs beside chat 14 (DR-352) on "Oath & Action Brand Polish - Round 2",
 | Q15a-3 | The table sign is a tent folded from 11 by 17 in to two 11 by 8.5 in faces | Dustin, December 1, "As recommended" |
 | Q15a-4 | CMYK values from a GRACoL 2013 profile, marked "to be proofed"; Newsprint as a light ink on white uncoated stock; no Pantone until a printer proofs; the values to board 3 by name | Dustin, December 1, "As recommended" |
 
-Chat 14's close logs these four as DR rows.
+| Q15a-5 | The explainer keeps Massachusetts and V5's open-primaries subject; the invented bill H.99011, labeled, would let a voter enrolled in one party choose any party's ballot | Dustin, December 1, "as recommended" |
+| Q15a-6 | Page 10's meeting moves to the second Tuesday, Tuesday, November 10, 2026, since November 3 is general election day | Dustin, December 1, "as recommended" |
+| Q15a-7 | The workshop moves to an invented place we keep for examples (Rule 13.8): the Wrenfield Public Library, Wrenfield, Massachusetts, with no street address | Dustin, December 1, "as recommended" |
+| Q15a-8 | The report follows DR-97 and Rule 13.8: one Illustrative label per page at the kicker line and "Illustrative data" on each chart; items in mixed pieces keep their own labels | Dustin, December 1, "as recommended" |
+
+Chat 14's close logs these eight as DR rows.
 
 ## Routine calls
 
@@ -57,6 +62,8 @@ Chat 14's close logs these four as DR rows.
 - 15a-32 | The creative director's second pass (22:35 UTC) passes 11 of 21 items: both cover forms, contents, the section opener, the evidence spread, the action page, the back cover, the letterhead, the slide cover and the tent. The ten that fail (pages 3, 5 in both forms, 8, 9 and 11, the explainer, the content and data slides, the poster) go to chat 15 as its first task, fixed in the specs before any build, each fix written in the specs' terms in the creative director's "Second pass" | The brief's method (5.7): one fix pass and a short second pass, the rest to "Not fixed" with its reason; several of the ten are faults in the comps' drawing (the content slide at 12 columns against its spec's 8; page 5's short form against its own row), which a build from the specs does not carry. A second fix pass in this chat is offered to Dustin
 - 15a-33 | The owners' calls are numbered at the close in one pass, in this order: the main session (15a-1 to 15a-34), then the research lead, the editor, the accessibility lead, the data lead, the design director and the creative director | The brief's section 1; one sequence for chat 14's close to merge
 - 15a-34 | The handoff for chat 15 is `work/handoffs/phase-4/20261201_Chat-15a-Handoff-For-Chat-15.md`; chat 14's close merges this chat's answers, calls, research rows and "Not fixed" rows into the ledgers, the shared platform specifications and the register | DR-352
+
+- 15a-115 | Dustin's "as recommended" (after 22:40 UTC) settles Q15a-5 to Q15a-8. The main session marks them answered in the words file, the specs and three owners' notes by script (`$C15A/main/settle_answers.py`: 74 marks, each "Provisional, Q15a-n" becoming "Q15a-n, answered as recommended December 1"), then five current-state lines by hand; "Provisional IDs", draft rule numbers and past-tense narration stay as written. The second fix pass stays chat 15's first task (15a-MS-1), as 15a-32 set | His answer to the four questions; 15a-32's default for the fix pass, which his reply did not change
 
 ## Not fixed (main session)
 
