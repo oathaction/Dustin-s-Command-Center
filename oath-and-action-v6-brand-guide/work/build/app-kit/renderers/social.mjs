@@ -268,7 +268,7 @@ async function app_a35() {
     html: `<div class="so so--white" style="width:538px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:506px;display:grid;gap:8px">`
       + `<div style="display:grid;grid-template-columns:${cw}px ${cw}px;gap:4px">${cells}</div>`
       + est_tag(pick(TG(W, 'x-grid'), 'A35 x-grid', `Each square cut to 2:1 in X’s grid: ${F.estimate}`), { ground: 'white' }) + `</div></div>`,
-    alt: pick(VA(W, 'x-grid'), 'A35 x-grid alt', 'X’s four-image post as a two-by-two grid, each square cut to its centered 2:1 band, the studio’s assumption: each cell keeps the tracker row, the step’s name, its number and date, and what happened.') });
+    alt: pick(VA(W, 'x-grid'), 'A35 x-grid alt', 'X’s four-image post as a two-by-two grid, each square cut to its centered 2:1 band, our assumption: each cell keeps the tracker row, the step’s name, its number and date, and what happened.') });
   return { views, words_records: [{ generator: GEN23, id: 'A35' }, { generator: GEN23, id: 'A30:frame' }] };
 }
 
@@ -303,10 +303,12 @@ async function app_a36() {
 }
 
 // ------------------------------------------------------------------------------------------------------------- profiles
-// A30: X's header and profile (every position the studio's estimate: X refused the capture, F4)
+// A30: X's header and profile (every position our estimate: X refused the capture, F4)
+// QC13b-5 (chat 14): a space between the tagline's two line spans, so its text reads whole wherever the page's words are
+// joined (the spans are blocks, so the space draws nothing)
 function x_header(W, F) {
   const t = W.tagline;
-  return `<div class="so" style="width:1500px;height:500px"><p class="so-hl" style="position:absolute;right:64px;top:168px;text-align:right;${type_css('section', { size: '80px', lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${esc(t[0])}</span><span class="ln">${esc(t[1])}</span></p>`
+  return `<div class="so" style="width:1500px;height:500px"><p class="so-hl" style="position:absolute;right:64px;top:168px;text-align:right;${type_css('section', { size: '80px', lh: '1.03' })};color:var(--oa-color-text-primary-on-newsprint)"><span class="ln">${esc(t[0])}</span> <span class="ln">${esc(t[1])}</span></p>`
     + `<div class="so-band" style="top:440px;height:60px"></div></div>`;
 }
 function app_a30() {
@@ -333,7 +335,7 @@ function app_a30() {
       + est_tag(pick(TG(W, 'profile'), 'A30 profile', `Every place and size here: ${F.estimate}`), { ground: 'white' }) + `</div></div></div>`;
     const { ls: l2, sw: s2 } = chip(cw);
     return { key: `profile-${w}`, w: cw, h: 0, measure: true, pad_bottom: 0, theme: 'light', html, judge: false,
-      alt: pick(VA(W, `profile-${w}`), `A30 profile-${w} alt`, `Oath & Action’s profile on X at a ${w} px window, the studio’s drawing: the header across X’s column, the avatar, ampersand B on the Charcoal tile, in a ${av} px circle over its lower left, the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats the tagline, and X’s buttons as labeled boxes.`),
+      alt: pick(VA(W, `profile-${w}`), `A30 profile-${w} alt`, `Oath & Action’s profile on X at a ${w} px window, as we drew it: the header across X’s column, the avatar, ampersand B on the Charcoal tile, in a ${av} px circle over its lower left, the name typed by X, the handle and the address labeled Illustrative, the bio, which repeats the tagline, and X’s buttons as labeled boxes.`),
       layers_fn: () => [{ kind: 'hatch-in', x: 0, y: 0, w: cw, h: r2(60 * k), sw: s2, ls: l2 }, { kind: 'hatch-in', x: 0, y: r2(hh - 60 * k), w: cw, h: r2(60 * k), sw: s2, ls: l2 },
         { x: 0, y: r2(300 * k), w: r2(400 * k), h: r2(200 * k), sw: s2, ls: l2, label: pick(OV(W, 'A30', 'box'), 'A30 overlay', 'The footprint box'), lx: r2(400 * k) + 8, ly: r2(300 * k) }] };
   };
@@ -386,7 +388,7 @@ async function app_a32() {
       + `<div style="display:grid;grid-template-columns:repeat(3,${cell}px);gap:${gap}px;padding:0 ${narrow ? 0 : 0}px">${cells}</div>`
       + `<div style="padding:12px 16px">${est_tag(pick(TG(W32, 'profile'), 'A32 profile', `The grid’s 3:4 cut and every size here: ${F.estimate}`), { ground: 'white' })}</div></div></div>`;
     return { key: `profile-${w}`, w: colw, h: 0, measure: true, pad_bottom: 0, theme: 'light', html, judge: false, same_card: true,
-      alt: pick(VA(W32, `profile-${w}`), `A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, the studio’s drawing: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of four posts, each cut to its centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.`) };
+      alt: pick(VA(W32, `profile-${w}`), `A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, as we drew it: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of four posts, each cut to its centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.`) };
   };
   return { views: [prof(1440), prof(390)], kit_css: card.css, words_records: [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A35' }] };
 }

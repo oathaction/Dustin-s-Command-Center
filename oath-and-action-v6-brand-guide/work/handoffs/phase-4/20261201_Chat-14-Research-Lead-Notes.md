@@ -1,12 +1,12 @@
 # Chat 14, research lead's notes
 
-**Specifications JSON, last write: not yet written this chat.** When I write it, this line gives the UTC time (from `date -u`), the SHA-256's first 16 characters and the row count. Every kit plate that reads `work/research/20261121_Platform-Specifications.json` goes stale from that time.
+**Specifications JSON, one write this chat: 20:18:05 UTC, December 1, 2026 (`date -u` in the same command; file time 20:18:05.116 from `stat`; SHA-256 begins dcaf0f937f787ab0, from ac1517617ed81228 before; 80 rows, from 77).** Main session: every kit plate that reads `work/research/20261121_Platform-Specifications.json` (A09, A10, A21, A22 to A37 and any placed since) is stale from this time; run the kit's run orders after it. I will not write the JSON again unless a reader of these notes asks; if I do, this line changes.
 
 Research lead, chat 14, December 1, 2026, started 19:59:25 UTC (read with `date -u`). Brief section 3.4: YouTube, TikTok and LinkedIn's official help pages read today, the video frames' safe areas, and the content the new posts and frames can carry. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/3e13566b-d36f-51c2-b4d8-79d03d8d1293/scratchpad/c14/research-lead/` (downloads in `dl/`, each download's `date -u` time in `dl/times.log`; captures in `shots/`).
 
 ## Where I am
 
-20:14 UTC: Facts F1 to F7 written. Next: the specifications Markdown, the editor's words, and the JSON's one write.
+20:20 UTC: done. Facts F1 to F7 written by 20:13 UTC; the specifications Markdown updated 20:14 to 20:16 UTC; the JSON written once at 20:18:05 UTC (top line). Every item below ends in Done or Not fixed.
 
 ## Facts
 
@@ -112,7 +112,7 @@ This is wider at the top and right than chapter 16's `video.vertical` (top 269, 
 | TikTok | None found: no official page read names a caption file; the support center drew no text | Video caption 2,200; photo title 90, description 4,000 (UTF-16 runes) | No field found on the developer pages |
 | Instagram Reels | No file for an organic reel: "Instagram uses speech recognition technology to automatically create closed captions for Reels", on or off, in the app only (https://help.instagram.com/7487270478066359/, read in Chromium 20:11:48 UTC: "This feature isn't available on computers"). Ads take a SubRip .srt file named `filename.[language code]_[country code].srt` in Ads Manager (https://www.facebook.com/business/help/1675722002698686, read in Chromium 20:11:57 UTC) | Caption 2,200 (Meta, November 25 and 28) | Not on reels (Meta, November 25) |
 
-### F7. Content for the new posts and frames (written 20:14 UTC)
+### F7. Content for the new posts and frames (written 20:12 UTC)
 
 Every pick is an approved chart in `work/build/chart-kit/specs/`, so its words, marks and source line come from the kit and its sidecar in `work/build/data/`; the data lead rules on each drawing and the editor writes the post words. None is illustrative. Chapter 23 already carries five examples from five domains: S95 (D05; names Mississippi and Massachusetts), S62 (D01), S17 (D04), S84 (D07; all states, none alone) and S24 (D06; names Wyoming), counted from `phase4_ch23_build.py` today. Rule 01.9, counted within the chapter: no more than one example in four from one domain and one in five from one state. The five picks below come from the five domains chapter 23 does not yet use, so the chapter reaches ten examples in ten domains, one each (the cap would allow two), and no state is named more than once (the cap would allow two). No pick turns on a party; none is added for balance (DR-93).
 
@@ -131,15 +131,72 @@ Every pick is an approved chart in `work/build/chart-kit/specs/`, so its words, 
 
 ## Routine calls
 
+- D4-xxx | For 1920 x 1080 the guide's title-safe and action-safe areas are the broadcast standard's, EBU R 95 (graphics 5 percent: 96 px and 54 px; action 3.5 percent: 67 px and 38 px), recorded as two new rows | No platform page read states one for organic 16:9 video; YouTube's overlays are for ads; EBU R 95 and ITU-R BT.1848-1 are the published standard
+- D4-xxx | The four platforms' vertical zone is a new row, `video.vertical_shared` (top 288, right 192, bottom 672, left 120, TikTok's column); `video.vertical` and `video.landscape` keep their figures | Chapter 16's approved frame A21 reads `video.vertical` (DR-329); a change there would move an approved chapter
+- D4-xxx | `youtube.shorts` takes Google's vertical ad overlay as its safe area (studio choice, said so in the row) | Google publishes no other Shorts zone; the table already uses Meta's and TikTok's ad zones for organic posts the same way
+- D4-xxx | `tiktok.avatar`'s safe area becomes a centered circle (radius 33.67 percent) | TikTok's own template draws the 66 px safe area as a circle inside the 98 px circle
+- D4-xxx | `linkedin.page_cover` gains an exclude box, x 55 to 564, y 111 to 256, from the logged-out page at 1440 and 390 | The union of the logo's footprint at both widths, the studio's measure, labeled so in the row
+- D4-xxx | `youtube.thumbnail` and `youtube.shorts_thumbnail` move to 50,000,000 bytes | YouTube's page now gives 50 MB from a phone and a computer
+- D4-xxx | LinkedIn's alt text limit is 4,086 characters from LinkedIn's developer page on learn.microsoft.com, marked read, with "under 120 recommended" in the note | LinkedIn's developer documentation lives there; no help page gives a figure
+- D4-xxx | Measured on the platforms' own accounts (YouTube's @YouTube, LinkedIn's company page, TikTok's @tiktok); the one personal LinkedIn profile tried was LinkedIn's chief executive's public profile | Brand-neutral official pages; none political
+- D4-xxx | No refusal routed around: LinkedIn's personal profile (HTTP 999), YouTube's watch page (HTTP 429, Google's bot check) and embed (Error 153), and TikTok's support center (no text) were recorded and left | The brief and the role
+- D4-xxx | The JSON's existing "studio" wording and `studio-choice` values are left, and the new notes keep the file's wording | The editor wrote no words for the JSON (editor's notes, lines 14 and 48: no page prints its notes); `studio-choice` is a contract value scripts read; Engineer Q's 24 strings (its notes, line 141) wait for a renderer that prints a note, and none does
+- D4-xxx | Chapter 23's new examples: S04 (D10, the frames), S44 (D08, the YouTube thumbnail), S07 (D02, the TikTok carousel), S90 (D09, the LinkedIn document), S76 (D03, the LinkedIn image; S36 as the fallback) | The five domains chapter 23 does not yet use, so the chapter holds ten examples in ten domains and names no state twice (Rule 01.9); no pick turns on a party (DR-93)
+
 ## Done
 
+- **Facts** (20:09 to 20:13 UTC): F1 to F7 above, with the avatar over each banner first (F1).
+- **YouTube** (item 1): seven help pages read (20:00:18 and 20:00:48 UTC); the channel page measured at 1440, 1024 and 390 (20:04 UTC); Google's ad safe zones read and measured (20:02 to 20:03 UTC). Changed: the thumbnail limits (50 MB); new: the banner band on the web, the avatar's place, the Shorts zone, title and description limits, caption formats.
+- **TikTok** (item 2): ads page, two template files and three developer pages read (20:00:48 to 20:01:56 UTC); the profile measured (20:05 UTC). Changed: the avatar's safe area is a circle; new: caption and photo post limits. The support center drew no text.
+- **LinkedIn** (item 3): 14 help pages and 4 developer pages read (20:00:48 to 20:07:27 UTC); the company page measured at 1440 and 390 (20:04 UTC); the personal profile refused (HTTP 999). Changed: the video row is read; new: the logo's footprint on the company cover, alt text limit, SRT captions.
+- **The video frames** (item 4): EBU R 95 and ITU-R BT.1848-1 read (20:02:49 UTC) for the landscape safe areas; the vertical zones of YouTube, TikTok, Instagram (Meta's guide read again 20:11:30 UTC) and LinkedIn combined; caption files for each platform (F6).
+- **Content** (item 5): F7, five picks from the approved chart kit, each with its source line, period and qualification, counted against Rule 01.9.
+- **The editor's words** (item 6): none keyed to the JSON (editor's notes, read 20:12 and 20:17 UTC); nothing to place.
+- `work/research/20261121_Platform-Specifications.md`: modified in place, 20:14 to 20:16 UTC: a chat 14 paragraph under the title; a new section "What changed on December 1, 2026"; 27 table rows in sections 6, 7, 8 and 11 with "checked again December 1, 2026" and their times (24 rows read again, 3 new rows in section 11); `linkedin.video` from search-result to read; a "Checked again December 1, 2026" block in sections 6, 7, 8 and 11; "Could not verify" updated (`linkedin.video` leaves it; `tiktok.avatar` and `tiktok.cover` updated); a new list "Could not read on December 1, 2026". The main session's snapshot 34f73263 (20:16:50 UTC) took it in.
+- `work/research/20261121_Platform-Specifications.json`: written once, 20:18:05 UTC (top line): 24 rows read again carry `checked` 2026-12-01, `first_checked`, `read_at_utc` and a note ending "Checked again December 1, 2026: ..."; three new rows, `video.landscape_graphics_safe`, `video.landscape_action_safe`, `video.vertical_shared`; changed figures: `youtube.thumbnail` and `youtube.shorts_thumbnail` `max_bytes`, `youtube.shorts` and `tiktok.avatar` and `linkedin.page_cover` `safe_area`, `linkedin.video` `status`, `formats` and `source`; new optional keys `shown_measured` (YouTube avatar, TikTok avatar, LinkedIn logo), `alt_text_max_chars` (LinkedIn images, 4,086) and `post_text_max_chars` (YouTube video 5,000, TikTok video 2,200, TikTok photo 4,000); the contract's `checked` and `first_checked` texts name December 1; the top `checked` reads 2026-12-01. 77 rows to 80.
+- This file, from 19:59 UTC.
+
 ## Requests
+
+- **Main session:** the JSON was written at 20:18:05 UTC (top line). Every plate that hashes it (A09, A10, A21, and A22 to A37) reads as stale until the kit's run orders run after that time. No figure that A09, A10 or A21 reads changed (`website.*`, `video.vertical` and `video.landscape` keep their numbers), so their rebuilds should give the same pixels; please have that proved as 3.1.4 asks. `check-dimensions.py` passes 121 of 121 exports with the new table (20:18:14 UTC), as before the write.
+- **Design director (relay), for DD-4:** F1's footprints (YouTube's avatar sits below its banner; LinkedIn's company logo covers x 55 to 564, y 111 to 256 of the cover; the personal cover's footprint needs your studio choice, since LinkedIn refused the capture); YouTube's banner shows a 2,560 x 413 band on the web, so words inside 1,544 x 413 centered survive every web width; `video.landscape_graphics_safe` for CD12b-S4's landscape safe area; `video.vertical_shared` for chapter 23's vertical frames; RL14-2 for board 2.
+- **Engineer of the new renderers (relay):** the three new row ids; `youtube.shorts` now has a safe area; `tiktok.avatar` is a circle; `linkedin.page_cover`'s exclude box; `lib.mjs`'s `platform()` and `safe_boxes()` read all of them (Tested).
+- **Editor (relay):** word limits for Part B: YouTube title 100 and description 5,000; TikTok video caption 2,200, photo title 90 and description 4,000 (UTF-16); LinkedIn alt text under 120 recommended (4,086 at most); a LinkedIn document needs a title.
+- **Accessibility lead (relay):** F6's caption files (YouTube .srt and .vtt; LinkedIn SRT on desktop; Instagram reels auto captions only; TikTok none found); LinkedIn lets members download a document post as a PDF; YouTube gives no alt text field, so the title and description carry the words.
+- **Data lead (relay):** F7's five picks and S36 as S76's fallback, for your rulings.
 
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| RL14-1 | Research lead | `linkedin.banner_personal`, `linkedin.avatar_personal` | Where the profile photo sits over a personal cover is not stated and not measured | A screenshot Dustin takes of his own profile at a desktop and a phone width, or a studio choice in DD-4 | LinkedIn answered the browser with HTTP 999 and its sign-up wall; the studio does not route around a refusal | Open |
+| RL14-2 | Research lead | `video.vertical` (chapter 16's A21, approved) | Its zone (top 269, right 120) is narrower than the four platforms' combined zone (top 288, right 192), so a word in chapter 16's vertical frame could sit under YouTube Shorts' buttons | Board 2: show A21's vertical frame with the shared zone over it, and let Dustin choose | Chapter 16 is approved (DR-329) and does not change in this chat | Open, for board 2 |
+| RL14-3 | Research lead | `youtube.video`, `video.landscape` | Where YouTube's player draws its controls and captions on an organic video is not measured | A screenshot Dustin takes of a YouTube video with captions on, at a desktop and a phone width | The watch page sent the browser to Google's bot check (HTTP 429); the embed answered Error 153 | Open |
+| RL14-4 | Research lead | `tiktok.avatar`, `tiktok.cover`, caption files | TikTok's support center drew no text, so the organic avatar size, the cover and any caption file rest on ads and developer pages | Read the support center in the app or a browser session Dustin opens | A page shell with no text, in a plain download and in Chromium | Open |
+| RL14-5 | Research lead | `youtube.banner` | The banner on a TV is not measured | A photo of the channel on a TV, if board 2 needs it | No TV in this session | Open |
+| RL14-6 | Research lead | `youtube.video` (ads only) | Google's two horizontal ad overlays disagree, and neither is dated | None needed for organic video; recorded for whoever builds ads | Two official files; nothing to choose between them | Open, information only |
+| RL14-7 | Research lead | `linkedin.page_cover`, `linkedin.page_logo` | Measured on the logged-out public page only; the members' view and the app may place the logo differently | Dustin's screenshot of the Oath & Action page once it exists | No login in this session | Open |
+| RL14-8 | Research lead | Process | At 20:06:23 UTC the browser gate said "WAIT: 2 browsers open" and my capture batch, run in the same command, opened a third browser for about 40 seconds (closed by 20:07:05) | Run the gate alone and read it first | A lapse; every later batch waited for "OK to open one" (20:11:43) | Closed, recorded |
+
+Still open from chat 13b and not read today: RL13b-1 (X's footprint), RL13b-2 (Instagram's profile), RL13b-3 and RL13b-4 (Substack's drawn images and emails).
 
 ## Tested
 
+- Every download with its `date -u` time in `dl/times.log` (20:00:18 to 20:18:49 UTC); refusals recorded with their status. The first seven YouTube downloads (20:00:18 UTC) sent a browser-like agent string; I switched to curl's own agent at 20:00:48 and read all seven pages again with it (20:00:48 and 20:18:49 UTC): every page's text matched word for word. No site had refused.
+- Captures, one Chromium (Playwright's default agent, no login), one tab at a time, device scale 1: batch 1, 20:04:16 to 20:05:23 UTC (gate "OK to open one" at 20:04:16); batch 2, 20:06:24 to 20:07:05 UTC (gate said WAIT, RL14-8); batch 3, 20:11:48 to 20:12:06 UTC (gate OK at 20:11:43). Each browser closed after its batch.
+- TikTok's two template files and Google's four overlays measured by script from their transparent pixels (Pillow), with the results in F3 and F5; EBU R 95's Figure 4 read from the PDF page as rendered.
+- The new JSON built in scratch, then copied once over the old (20:18:05 UTC); it parses, holds 80 unique ids and no em or en dash; the 77 old rows' ids are all present.
+- `python3 -I work/build/app-kit/check-dimensions.py --self-test`: pass. A full run: 121 of 121 exports pass before the write (20:15:54 UTC) and after it (20:18:14 UTC).
+- `lib.mjs`'s `platform()` and `safe_boxes()` read the three new rows and `youtube.shorts`, `tiktok.avatar`, `linkedin.page_cover` and `youtube.thumbnail` (20:18:14 UTC): the graphics-safe box [96, 54, 1728, 972], the action-safe box [67, 38, 1786, 1004], the shared vertical box [120, 288, 768, 960], `video.vertical` still [120, 269, 840, 979], the TikTok circle of radius 363.6 px at 1080.
+- No kit or build file prints a row's `checked`, `status` or `note` (grep of `app-kit` and `scripts`), so the write changes no printed word.
+- `git diff --stat 68e65ac1 -- work/research/` (68e65ac1 is the commit at my start, 19:58:34 UTC; the working tree was clean then): only `20261121_Platform-Specifications.json` and `20261121_Platform-Specifications.md` moved. Outside `work/research/` my only file is these notes; the other files in `git status` (the kit's renderers and specs, `guide_check.js`, `phase4_ch23_build.py`, other owners' notes) are other owners' work.
+- No em dash in the specifications Markdown, the JSON or these notes (grep).
+
 ## Not tested
+
+- The kit's plates and exports rebuilt from the new table: not run (the main session orders the run orders).
+- The strict build: not run; I changed no generator.
+- LinkedIn's personal profile, YouTube's player, TikTok's support center, YouTube on a TV: not read or not measured (Not fixed).
+- The logged-in views of every platform and the phone apps: not measured; every measure is the web page, logged out, at three window widths.
+- Rule 01.9's tally for chapter 23 is counted by hand from the generator's chart ids, not by the guide's rotation check.
+- The data lead's legibility of F7's picks at each export size: not checked by me.

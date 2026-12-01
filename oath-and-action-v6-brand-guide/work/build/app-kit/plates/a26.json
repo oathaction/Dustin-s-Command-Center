@@ -3,14 +3,14 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-11-28T23:28:28.297Z",
+ "written": "2026-12-01T20:19:57.644Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A26",
-   "sha256": "403a6fa5c913e363365c92d5fb0ca680991e2604c58e51241e4132fc6957671d"
+   "sha256": "722a936a9f18a4736f73f2f1d51f20654fabe0b4d91d52fc94ed1ca1e9db057d"
   }
  ],
  "symbols": {
@@ -107,14 +107,14 @@
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
   "work/build/app-kit/oa-app.mjs": "8806714283bf5acfe3ba8e5469eb9915127413305a82c6e4742eca9d9ac20d98",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "04fb804614ca06fd3e068fb16e936dfd941af98e00c926b4723a39508445ddaf",
+  "work/build/app-kit/renderers/kit-frame.mjs": "000f18f8f5e97b54a4b9f1d2c52f95738fc5375324aa53f85382f9144b77a48f",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
-  "work/build/app-kit/renderers/substack.mjs": "a36a842563a5e33f49cf0c0d9e6969a6adcbd3b4c35cf966882e5cb2123cd8b3",
+  "work/build/app-kit/renderers/substack.mjs": "0389ec5cb430c69c5b5fb441f5c6b430ca637e016924004d2d04f60f0139c881",
   "work/build/app-kit/renderers/video-frame.mjs": "256a867e8cadd92dd90c55043a060f08edd54f2739375289110cfa643bf66b6f",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
-  "work/build/app-kit/specs/a26-substack-post.json": "3f7852f9fd22d0c7cc97dda3c8d7b9a23669cd6ee75c1305ab1a6848b31f8377",
+  "work/build/app-kit/specs/a26-substack-post.json": "44bf36e1d1a77975a546e25492c8c0acfdb17b4b54239fedf71198f4a539d84b",
   "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
   "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",
   "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
@@ -231,6 +231,6 @@
   "work/build/data/census-cbp-civic-organizations.meta.json": "094a89fc11ba8126ca43b8245357dcd0a8b3de48ee8e6774066c130d6f3b6bdd",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
-  "work/research/20261121_Platform-Specifications.json": "ac1517617ed8122892f1a13af9a0ce9f7b041ce95e8d640cd7433c830b2ea1cf"
+  "work/research/20261121_Platform-Specifications.json": "dcaf0f937f787ab056e86ed00f28dd145e6397b57eab19057f97172dccf82326"
  }
 }

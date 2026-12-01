@@ -1241,7 +1241,10 @@ async function sbAudit(page) {
       if (st.closest('.plate--failure')) continue;
       // a plate may draw one row twice, one copy for each screen width, and hide the other: only the copy on screen counts,
       // as only it reaches a reader (round 3, the editor's note on s-01-pieces)
-      const onScreen = (s) => [...s.querySelectorAll('[data-icon-family="status"][data-icon]')].filter((m) => rendered(m));
+      // chat 14 (QC13b-6): a mark inside a frame's page belongs to the picture, so it never counts, whichever svg holds
+      // it; the frame's own svg.oa-app-scale holds the page in its foreignObject without sitting inside it, and once
+      // counted every mark the page draws as one live tracker
+      const onScreen = (s) => [...s.querySelectorAll('[data-icon-family="status"][data-icon]')].filter((m) => rendered(m) && !window.__sb.framePage(m));
       // 22:07 call: a tracker drawn in a frame's page belongs to the picture; the frame's alt describes it
       const trackers = [...st.querySelectorAll('svg')].filter((s) => !window.__sb.framePage(s) && onScreen(s).length >= 3);
       if (!trackers.length) continue;
@@ -2946,6 +2949,8 @@ const PLANTS = [
   { key: 'stateWords', fault: 'a live tracker drawn twice, one copy for each screen width with the other hidden, its words giving each state once (allowed: must not be flagged)', expect: false, js: () => {
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div data-specimen="s-demo-live" role="group" aria-label="A bill"><p>Step 3 of 3: Committee vote. <span class="vh">Steps 1 to 2, Filed and Hearing, done. Step 3 Committee vote now.</span></p><svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-done" data-icon-family="status"><circle cx="48" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="83" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g></svg><svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false" style="display:none"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-done" data-icon-family="status"><circle cx="48" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="83" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g></svg></div>'); },
     verify: (r) => r.runs[0].stageB.stateStages >= 1 },
+  { key: 'stateWords', expect: false, fault: 'a page frame whose page draws a three-step tracker with no state in words: the frame is a picture its alt describes (chat 14, QC13b-6; allowed: must not be flagged)', js: pageFramePlant('tracker') },
+  { key: 'stateWords', fault: 'the same three-step tracker with no state in words, live in the stage beside a page frame (chat 14, QC13b-6)', js: pageFramePlant('trackerBeside') },
   { key: 'stateWords', fault: 'a picture of a tracker whose alt describes shapes only: listed for its owner, not failed (allowed: must not be flagged)', expect: false, js: () => {
     const st = document.querySelector('.plate--correct [data-specimen][role="img"]'); st.setAttribute('aria-label', 'A bill at true size, on a line of three steps: a filled circle, a heavy ring and a fine ring.');
     st.insertAdjacentHTML('beforeend', '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>'); },
@@ -3210,11 +3215,13 @@ function pageFramePlant(variant) {
   // PR-S6 (chat 12): 'lowContrast' faint words in the page; 'glyphInside' and 'glyphBeside' a glyph-only button in the page
   // and in the stage; 'atlas' the frame typed as an atlas page's; 'twoArts' a second page in the foreignObject
   const glyph = '<button type="button" aria-label="Settings" style="min-width:44px;min-height:44px"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg></button>';
+  // chat 14 (QC13b-6): 'tracker' a three-step tracker with no state in words in the page, 'trackerBeside' the same in the stage
+  const tracker = '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>';
   const off = variant === 'offScale' ? '<p style="font-size:21.3px;margin:0">A line at a size no token takes.</p>'
     : variant === 'small' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>'
     : variant === 'lowContrast' ? '<p style="font-size:17px;margin:0;color:#C9C6BF">Faint words of the page.</p>'
-    : variant === 'glyphInside' ? glyph : '';
-  const beside = variant === 'smallOutside' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>' : variant === 'glyphBeside' ? glyph : '';
+    : variant === 'glyphInside' ? glyph : variant === 'tracker' ? tracker : '';
+  const beside = variant === 'smallOutside' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>' : variant === 'glyphBeside' ? glyph : variant === 'trackerBeside' ? tracker : '';
   const second = variant === 'twoArts' ? `<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" aria-hidden="true" hidden style="width:${W}px;height:600px"><p style="font-size:17px;margin:0">A second page.</p></div>` : '';
   const type = variant === 'atlas' ? 'atlas-page' : 'web-page';
   const html = `<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-app" ${role}>`

@@ -1,7 +1,7 @@
 {
  "title": "Platform specifications for Phase 4",
- "checked": "2026-11-28",
- "made_by": "Research lead, chat 10; rows read again by the research lead, chat 13b (November 25) and research lead 2, chat 13b (November 28)",
+ "checked": "2026-12-01",
+ "made_by": "Research lead, chat 10; rows read again by the research lead, chat 13b (November 25) and research lead 2, chat 13b (November 28); rows of YouTube, TikTok, LinkedIn and the video frames read again by the research lead, chat 14 (December 1)",
  "markdown": "work/research/20261121_Platform-Specifications.md",
  "contract": {
   "file": "work/research/20261121_Platform-Specifications.json",
@@ -17,13 +17,13 @@
    "safe_area": "null, or an object: {'type': 'insets', 'top', 'right', 'bottom', 'left'} in the row's unit, with an optional 'exclude' list of boxes {'x', 'y', 'width', 'height'} measured from the top left that must also stay clear; {'type': 'box', 'width', 'height'} centered; {'type': 'circle', 'radius_pct'} centered, as a percent of the width",
    "smallest_shown_px": "The smallest size, in CSS px, at which the platform's own page says it shows the item, or null where the page does not say",
    "source": "The official page's address",
-   "checked": "The date the row's sources were last read: 2026-11-21, or 2026-11-25 or 2026-11-28 where chat 13b read them again",
+   "checked": "The date the row's sources were last read: 2026-11-21, or 2026-11-25 or 2026-11-28 where chat 13b read them again, or 2026-12-01 where chat 14 read them again (YouTube, TikTok, LinkedIn and video rows)",
    "status": "read, search-result, not-found, or measured (the studio measured the figure by capture on a public page, on the 'checked' date; the note names the page, window and time)",
    "match": "exact (the export must be this size), min (this size or larger, same ratio), max (this size or smaller), or ratio (any size at the aspect)",
    "basis": "platform (the platform states the figure) or studio-choice (the studio sets the figure, inside any platform limits the note names)",
    "note": "Plain words on anything a script should not assume",
    "bleed": "Print rows only: the bleed on each side, in inches. width and height are the trim size. A PDF passes when its TrimBox equals the trim size and its BleedBox (or MediaBox) equals the trim plus twice the bleed (8.75 x 11.25 in for Letter). Null on every other row",
-   "first_checked": "On rows read again or added later: the date first read (2026-11-21, 2026-11-25 or 2026-11-28)",
+   "first_checked": "On rows read again or added later: the date first read (2026-11-21, 2026-11-25, 2026-11-28 or 2026-12-01)",
    "read_at_utc": "On rows read again: the time or times (UTC, from date -u) the row's pages were read or measured on the 'checked' date",
    "shown_measured": "Optional: the size in CSS px at which the studio measured the platform drawing the item, keyed by window width in px, for example {'1440': 84, '390': 64}; other keys name a place, such as 'feed' or 'cover_1440'. A measurement, not the platform's statement",
    "alt_text_max_chars": "Optional: the most characters the platform's own page allows in an image's alt text, or null where no page states it",
@@ -1179,12 +1179,19 @@
    },
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/10456525",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "The page says only that the picture renders at 98 x 98 px; 800 x 800 upload is the studio's. No animated GIF.",
-   "bleed": null
+   "note": "The page says only that the picture renders at 98 x 98 px; 800 x 800 upload is the studio's. No animated GIF. Checked again December 1, 2026: the help page is unchanged: JPG, GIF, BMP or PNG, no animated GIFs, 15 MB at most, \"Image that renders at 98 X 98 px.\" Studio's measure on https://www.youtube.com/@YouTube (logged out, one Chromium tab, device scale 1): a 160 px circle at 1440 x 900 and 1024 x 768 and a 72 px circle at 390 x 844, below the banner (34 px below at 1440 and 1024, 16 px at 390), its left edge on the banner's. It does not overlap the banner.",
+   "bleed": null,
+   "shown_measured": {
+    "1440": 160,
+    "1024": 160,
+    "390": 72
+   },
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18, 20:00:48 (help page); 20:04:16, 20:04:24, 20:04:31 (captures)"
   },
   {
    "id": "youtube.banner",
@@ -1203,12 +1210,14 @@
    },
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/10456525",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "Minimum 2048 x 1152 with a 1235 x 338 safe area for text and logos; 2560 x 1440 recommended. Safe box scaled by the studio to 2560.",
-   "bleed": null
+   "note": "Minimum 2048 x 1152 with a 1235 x 338 safe area for text and logos; 2560 x 1440 recommended. Safe box scaled by the studio to 2560. Checked again December 1, 2026: figures unchanged. New lines on the page: \"The same banner image is used across computer, mobile, and TV displays, but it shows differently depending on your device.\" \"Images should accommodate the entire screen for larger devices but will get cropped on certain views and devices.\" No device crop is stated. Studio's measure on https://www.youtube.com/@YouTube: the page asks for fcrop64=1,00005a57ffffa5a8, a centered band the file's full width and 29.4 percent of its height (2,560 x 424 of a 2,560 x 1,440 file), drawn with object-fit cover into a 6.2:1 box: 1,070 x 172.5 px at 1440 (16 px corners), 856 x 138 at 1024, 374 x 60.3 at 390 (8 px corners). A reader sees 2,560 x 413 px of the file (y 514 to 926), so the 1,544 x 423 safe box may lose about 5 px at top and bottom on the web. TV not measured. The avatar sits below the banner, not over it.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18, 20:00:48 (help page); 20:04:16, 20:04:24, 20:04:31 (captures)"
   },
   {
    "id": "youtube.thumbnail",
@@ -1222,16 +1231,18 @@
     "jpg",
     "png"
    ],
-   "max_bytes": 2000000,
+   "max_bytes": 50000000,
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/72431",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "Minimum 640 px wide. 2 MB from a phone, 50 MB from a computer; the stricter 2 MB is stored.",
-   "bleed": null
+   "note": "Minimum 640 px wide. 2 MB from a phone, 50 MB from a computer; the stricter 2 MB is stored. Checked again December 1, 2026: changed: \"Mobile: 50 MB for video thumbnails or 10 MB for podcasts.\" \"Desktop: 50 MB for video, Shorts, and podcast thumbnails.\" max_bytes moves from 2,000,000 to 50,000,000. 3840 x 2160 recommended, at least 640 px wide, JPG or PNG, 16:9: unchanged.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18"
   },
   {
    "id": "youtube.shorts_thumbnail",
@@ -1245,16 +1256,18 @@
     "jpg",
     "png"
    ],
-   "max_bytes": 2000000,
+   "max_bytes": 50000000,
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/72431",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "Minimum 640 px high. Uploaded from YouTube Studio on a computer only.",
-   "bleed": null
+   "note": "Minimum 640 px high. Uploaded from YouTube Studio on a computer only. Checked again December 1, 2026: changed: \"Desktop: 50 MB for video, Shorts, and podcast thumbnails.\" max_bytes moves from 2,000,000 to 50,000,000. 2160 x 3840 recommended, at least 640 px high, 9:16, JPG or PNG: unchanged. The steps for a custom Short thumbnail are given for YouTube Studio on a computer.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18"
   },
   {
    "id": "youtube.video",
@@ -1268,13 +1281,16 @@
    "max_bytes": null,
    "safe_area": null,
    "smallest_shown_px": null,
-   "source": "https://support.google.com/youtube/answer/6375112",
-   "checked": "2026-11-21",
+   "source": "https://support.google.com/youtube/answer/6375112 ; https://support.google.com/youtube/answer/57407",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "1080p in YouTube's list of 16:9 resolutions.",
-   "bleed": null
+   "note": "1080p in YouTube's list of 16:9 resolutions. Checked again December 1, 2026: unchanged: 1080p at 1920 x 1080. New: YouTube \"may add more padding\" around vertical videos on computers and asks for no padding or black bars in the file. \"Video titles have a character limit of 100 characters\" and \"Video descriptions have a character limit of 5,000 characters\" (https://support.google.com/youtube/answer/57407, read); post_text_max_chars holds the description's 5,000. No safe area for an organic video is stated. Google's ad overlays (https://support.google.com/google-ads/answer/13547298) are for ads; where the player draws its controls and captions was not measured (the watch page sent the browser to Google's bot check, HTTP 429; the embedded player answered Error 153). See video.landscape_graphics_safe.",
+   "bleed": null,
+   "post_text_max_chars": 5000,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18"
   },
   {
    "id": "youtube.shorts",
@@ -1286,15 +1302,23 @@
    "aspect": "9:16",
    "formats": null,
    "max_bytes": null,
-   "safe_area": null,
+   "safe_area": {
+    "type": "insets",
+    "top": 288,
+    "right": 192,
+    "bottom": 672,
+    "left": 48
+   },
    "smallest_shown_px": null,
-   "source": "https://support.google.com/youtube/answer/12779649",
-   "checked": "2026-11-21",
+   "source": "https://support.google.com/youtube/answer/12779649 ; https://support.google.com/google-ads/answer/13547298 ; https://services.google.com/fh/files/misc/youtubesafezoneoverlay_vertical_final.png",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "\"Up to 3 minutes. With a square or vertical aspect ratio.\" Pixel size is the studio's.",
-   "bleed": null
+   "note": "\"Up to 3 minutes. With a square or vertical aspect ratio.\" Pixel size is the studio's. Checked again December 1, 2026: unchanged: \"Up to 3 minutes. With a square or vertical aspect ratio.\" New safe area, studio choice: Google's vertical ad overlay for YouTube (youtubesafezoneoverlay_vertical_final.png, 1,080 x 1,920), linked from Google Ads' help page \"About video ad specs\" and Google's \"Universal Video Ad Safe Zones\" sheet, measured from its transparent area: x 48 to 887 and y 288 to 1,247 clear, so top 288, right 192, bottom 672, left 48. Written for ads; Google publishes no other Shorts zone, so the studio uses it for organic Shorts. Google's Shorts ads guide (https://support.google.com/google-ads/answer/16041697) names a right-hand panel of buttons.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18 (help page); 20:02:49 (Google Ads); 20:03:21 (overlay)"
   },
   {
    "id": "youtube.watermark",
@@ -1309,12 +1333,14 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/10456525",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "min",
    "basis": "platform",
-   "note": "\"Minimum 150x150 pixels. Square image less than 1 MB in size.\" Hidden during end screens.",
-   "bleed": null
+   "note": "\"Minimum 150x150 pixels. Square image less than 1 MB in size.\" Hidden during end screens. Checked again December 1, 2026: figures unchanged. Shown \"for the last 15 seconds\", from a chosen time, or throughout; \"available in landscape view on computers and mobile devices (not clickable on mobile)\"; not on videos made for kids. Its place in the frame is not stated.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18, 20:00:48 (help page)"
   },
   {
    "id": "youtube.end_screen",
@@ -1329,12 +1355,14 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/6388789",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "Up to four elements at 16:9; the video must run at least 25 seconds. Element positions are set in YouTube Studio; no zone is stated.",
-   "bleed": null
+   "note": "Up to four elements at 16:9; the video must run at least 25 seconds. Element positions are set in YouTube Studio; no zone is stated. Checked again December 1, 2026: unchanged: the last 5 to 20 seconds, up to four elements at 16:9 (\"Other aspect ratios may have a lower limit\"), at least 25 seconds; not on mobile web; elements dragged onto a grid in YouTube Studio; no fixed zone stated.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18"
   },
   {
    "id": "tiktok.avatar",
@@ -1347,18 +1375,23 @@
    "formats": null,
    "max_bytes": null,
    "safe_area": {
-    "type": "box",
-    "width": 727,
-    "height": 727
+    "type": "circle",
+    "radius_pct": 33.67
    },
    "smallest_shown_px": null,
    "source": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads (ads profile photo only)",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "not-found",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "No organic size found. Ads profile photo: 98 x 98 px, key element in the center 66 x 66. The studio's safe box keeps that proportion at 1080.",
-   "bleed": null
+   "note": "No organic size found. Ads profile photo: 98 x 98 px, key element in the center 66 x 66. The studio's safe box keeps that proportion at 1080. Checked again December 1, 2026: the ads page (\"Last updated: June 2026\") is unchanged: 98 x 98 px, key element in the center 66 x 66. TikTok's template (Profile cover.zip, \"Profile Photo.png\", 980 x 980 px) draws the photo as a circle and the safe area as a green circle 66 px across, 16 px in on each side, \"please keep your brand image inside the GREEN area\", so the safe area becomes a centered circle, radius 33.67 percent of the width (727 px across at 1080), from the 727 px box. Still ads only. Studio's measure on https://www.tiktok.com/@tiktok (logged out): a 172 px circle at 1440 x 900 and a 140 px circle at 390 x 844; no banner.",
+   "bleed": null,
+   "shown_measured": {
+    "1440": 172,
+    "390": 140
+   },
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (ads page); 20:01:56 (template); 20:05:07, 20:05:14 (captures)"
   },
   {
    "id": "tiktok.video",
@@ -1390,13 +1423,16 @@
     ]
    },
    "smallest_shown_px": null,
-   "source": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads ; https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide",
-   "checked": "2026-11-21",
+   "source": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads ; https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide ; https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "Ads: 9:16 at 540 x 960 or more, 500 MB. Developer guide: 360 to 4096 px, 4 GB. 1080 x 1920 is the studio's. Safe zone measured from TikTok's in-feed template, scaled 1.5 from 720 x 1280.",
-   "bleed": null
+   "note": "Ads: 9:16 at 540 x 960 or more, 500 MB. Developer guide: 360 to 4096 px, 4 GB. 1080 x 1920 is the studio's. Safe zone measured from TikTok's in-feed template, scaled 1.5 from 720 x 1280. Checked again December 1, 2026: figures unchanged. Ads page: vertical at least 540 x 960, horizontal 960 x 540, square 640 x 640; .mp4, .mov, .mpeg, .3gp or .avi; 500 MB. TikTok's standard file (In-Feed-Standard Version LTR.zip) is one image, 2,880 x 5,120 px, four times the 720 x 1,280 frame it labels; measured from its transparent area: 80 px each side, 160 at the top, 440 at the bottom, and a column 120 px wide and 720 px tall at the right, the zone read on November 21. No horizontal file is offered. Developer pages: media guide (\"Last updated November 26, 2026\") unchanged; the video caption \"The maximum length is 2200 in UTF-16 runes\" (direct post reference, \"Last updated November 25, 2026\"); post_text_max_chars holds 2,200.",
+   "bleed": null,
+   "post_text_max_chars": 2200,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (ads page, developer pages); 20:01:56 (template)"
   },
   {
    "id": "tiktok.photo",
@@ -1428,12 +1464,15 @@
    },
    "smallest_shown_px": null,
    "source": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide ; https://developers.tiktok.com/doc/content-posting-api-reference-photo-post",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "max",
    "basis": "studio-choice",
-   "note": "\"Maximum 1080p\", 20 MB each, up to 35 photos; the cover is one of the photos. 9:16 is the studio's choice, so the photos share the video's safe zone.",
-   "bleed": null
+   "note": "\"Maximum 1080p\", 20 MB each, up to 35 photos; the cover is one of the photos. 9:16 is the studio's choice, so the photos share the video's safe zone. Checked again December 1, 2026: unchanged: up to 35 photos, \"Maximum 1080p\", 20 MB each, WebP or JPEG. New: \"The maximum length for photo posts is 90 in UTF-16 runes\" for the title and 4,000 for the description (photo post reference, \"Last updated November 25, 2026\"); post_text_max_chars holds the description's 4,000.",
+   "bleed": null,
+   "post_text_max_chars": 4000,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48"
   },
   {
    "id": "tiktok.cover",
@@ -1461,13 +1500,15 @@
     ]
    },
    "smallest_shown_px": null,
-   "source": "No TikTok page found",
-   "checked": "2026-11-21",
+   "source": "No TikTok page states a size; https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+   "checked": "2026-12-01",
    "status": "not-found",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "Chosen in the app from the video; size not stated. Build it as a frame of the video, inside the video's safe zone.",
-   "bleed": null
+   "note": "Chosen in the app from the video; size not stated. Build it as a frame of the video, inside the video's safe zone. Checked again December 1, 2026: still no size stated. The posting interface sets the cover as a moment of the video (video_cover_timestamp_ms); a photo post's cover is one of its photos (photo_cover_index). TikTok's support center drew no text in a browser today.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48"
   },
   {
    "id": "linkedin.avatar_personal",
@@ -1488,12 +1529,14 @@
    },
    "smallest_shown_px": null,
    "source": "https://www.linkedin.com/help/linkedin/answer/a549049",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "min",
    "basis": "platform",
-   "note": "Between 400 x 400 and 7680 x 4320 px. Dustin's own photograph, not the brand avatar.",
-   "bleed": null
+   "note": "Between 400 x 400 and 7680 x 4320 px. Dustin's own photograph, not the brand avatar. Checked again December 1, 2026: unchanged (\"Last updated: 2 years ago\"). Where it sits over the cover is not measured: https://www.linkedin.com/in/ryanroslansky/ answered the browser with HTTP 999 and LinkedIn's sign-up wall at 1440 and 390; not worked around.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:04:54, 20:05:00 (capture refused)"
   },
   {
    "id": "linkedin.banner_personal",
@@ -1511,12 +1554,14 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://www.linkedin.com/help/linkedin/answer/a568217",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "Appears behind the profile photo; the photo's footprint on the cover is not stated and is measured by capture in chapter 23.",
-   "bleed": null
+   "note": "Appears behind the profile photo; the photo's footprint on the cover is not stated and is measured by capture in chapter 23. Checked again December 1, 2026: figures unchanged (\"Last updated: 4 weeks ago\"). New lines: \"How your image appears may change based on the size of your web browser window and screen resolution\"; a Live broadcast replaces the cover while it runs. The photo's footprint is still not stated and not measured (HTTP 999, sign-up wall).",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:04:54, 20:05:00 (capture refused)"
   },
   {
    "id": "linkedin.page_logo",
@@ -1534,12 +1579,19 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://www.linkedin.com/help/linkedin/answer/a563309",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "Minimum 268 x 268. Shown on light and dark backgrounds; a transparent logo shows on white.",
-   "bleed": null
+   "note": "Minimum 268 x 268. Shown on light and dark backgrounds; a transparent logo shows on white. Checked again December 1, 2026: unchanged (\"Last updated: 3 months ago\"). Studio's measure on https://www.linkedin.com/company/linkedin/ (the logged-out public page, under a sign-in prompt): a square tile 128 x 128 px with a white edge, no rounding, over the cover's lower left at 1440 x 900 and 390 x 844; 48 px in the page's list of affiliated pages and 64 px in the sign-in prompt.",
+   "bleed": null,
+   "shown_measured": {
+    "1440": 128,
+    "390": 128,
+    "list_1440": 48
+   },
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:04:39, 20:04:46 (captures)"
   },
   {
    "id": "linkedin.page_cover",
@@ -1554,15 +1606,31 @@
     "jpg"
    ],
    "max_bytes": 3000000,
-   "safe_area": null,
+   "safe_area": {
+    "type": "insets",
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0,
+    "exclude": [
+     {
+      "x": 55,
+      "y": 111,
+      "width": 509,
+      "height": 145
+     }
+    ]
+   },
    "smallest_shown_px": null,
    "source": "https://www.linkedin.com/help/linkedin/answer/a563309",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "platform",
-   "note": "Minimum and recommended are the same. Keep key details away from the edges, especially the lower right; may be trimmed to fit a screen.",
-   "bleed": null
+   "note": "Minimum and recommended are the same. Keep key details away from the edges, especially the lower right; may be trimmed to fit a screen. Checked again December 1, 2026: figures unchanged. Studio's measure on https://www.linkedin.com/company/linkedin/ (the logged-out public page): the cover drawn 782 x 134 px at x 157, y 97 at 1440 x 900 and 388 x 66.5 px at x 1, y 137 at 390 x 844, object-fit cover (about 9 px of the file trimmed at each side). The logo tile (128 px) covers x 55 to 300, y 111 to 256 of the file at 1440 and x 71 to 564, y 127 to 256 at 390; the safe area's exclude box is the two together, x 55 to 564, y 111 to 256 (the studio's measure, not LinkedIn's statement). LinkedIn's own advice stands: key details away from the edges, especially the lower right. The logged-in view and the app were not measured.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:04:39, 20:04:46 (captures)"
   },
   {
    "id": "linkedin.image_landscape",
@@ -1579,13 +1647,16 @@
    "max_bytes": 5000000,
    "safe_area": null,
    "smallest_shown_px": null,
-   "source": "https://www.linkedin.com/help/linkedin/answer/a527229 ; https://www.linkedin.com/help/linkedin/answer/a563309",
-   "checked": "2026-11-21",
+   "source": "https://www.linkedin.com/help/linkedin/answer/a527229 ; https://www.linkedin.com/help/linkedin/answer/a563309 ; https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "Inside LinkedIn's 3:1 to 4:5 range; 1200 x 627 is LinkedIn's own figure for a page post's link image.",
-   "bleed": null
+   "note": "Inside LinkedIn's 3:1 to 4:5 range; 1200 x 627 is LinkedIn's own figure for a page post's link image. Checked again December 1, 2026: figures unchanged (\"Share photos\", \"Last updated: 5 days ago\"): 5 MB, at least 552 x 276, 1080 wide recommended, 3:1 to 4:5, taller images centered and cropped; new multi-photo rules (a max ratio of 4:5) and \"You can share either a URL link or an image in a post, but not both at the same time.\" Alt text: the help page gives the ALT button and no limit; LinkedIn's developer page for images (https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api, \"Last updated on 2026-06-24\") gives \"Maximum length is 4,086 characters, recommended length is less than 120 characters\"; alt_text_max_chars holds 4,086.",
+   "bleed": null,
+   "alt_text_max_chars": 4086,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:07:27 (developer page)"
   },
   {
    "id": "linkedin.image_square",
@@ -1602,13 +1673,16 @@
    "max_bytes": 5000000,
    "safe_area": null,
    "smallest_shown_px": null,
-   "source": "https://www.linkedin.com/help/linkedin/answer/a527229",
-   "checked": "2026-11-21",
+   "source": "https://www.linkedin.com/help/linkedin/answer/a527229 ; https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "1080 wide is LinkedIn's recommendation; square is inside the range.",
-   "bleed": null
+   "note": "1080 wide is LinkedIn's recommendation; square is inside the range. Checked again December 1, 2026: figures unchanged (\"Share photos\", \"Last updated: 5 days ago\"): 5 MB, at least 552 x 276, 1080 wide recommended, 3:1 to 4:5, taller images centered and cropped; new multi-photo rules (a max ratio of 4:5) and \"You can share either a URL link or an image in a post, but not both at the same time.\" Alt text: the help page gives the ALT button and no limit; LinkedIn's developer page for images (https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api, \"Last updated on 2026-06-24\") gives \"Maximum length is 4,086 characters, recommended length is less than 120 characters\"; alt_text_max_chars holds 4,086.",
+   "bleed": null,
+   "alt_text_max_chars": 4086,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:07:27 (developer page)"
   },
   {
    "id": "linkedin.image_portrait",
@@ -1625,13 +1699,16 @@
    "max_bytes": 5000000,
    "safe_area": null,
    "smallest_shown_px": null,
-   "source": "https://www.linkedin.com/help/linkedin/answer/a527229",
-   "checked": "2026-11-21",
+   "source": "https://www.linkedin.com/help/linkedin/answer/a527229 ; https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "4:5 is LinkedIn's tallest ratio; taller is centered and cropped.",
-   "bleed": null
+   "note": "4:5 is LinkedIn's tallest ratio; taller is centered and cropped. Checked again December 1, 2026: figures unchanged (\"Share photos\", \"Last updated: 5 days ago\"): 5 MB, at least 552 x 276, 1080 wide recommended, 3:1 to 4:5, taller images centered and cropped; new multi-photo rules (a max ratio of 4:5) and \"You can share either a URL link or an image in a post, but not both at the same time.\" Alt text: the help page gives the ALT button and no limit; LinkedIn's developer page for images (https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api, \"Last updated on 2026-06-24\") gives \"Maximum length is 4,086 characters, recommended length is less than 120 characters\"; alt_text_max_chars holds 4,086.",
+   "bleed": null,
+   "alt_text_max_chars": 4086,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help page); 20:07:27 (developer page)"
   },
   {
    "id": "linkedin.document",
@@ -1648,12 +1725,14 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://www.linkedin.com/help/linkedin/answer/a518909 ; https://www.linkedin.com/help/linkedin/answer/a523054",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "100 MB and 300 pages at most; one page size throughout; flatten layers. Page size is the studio's.",
-   "bleed": null
+   "note": "100 MB and 300 pages at most; one page size throughout; flatten layers. Page size is the studio's. Checked again December 1, 2026: unchanged (\"Last updated: 3 years ago\"): 100 MB, 300 pages, PPT, PPTX, DOC, DOCX or PDF, one document a post with a title, layers flattened, one page size; members can download it as a PDF. LinkedIn's documents developer page (\"Last updated on 2026-06-24\") repeats 100 MB and 300 pages. The page size is still not stated.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (help pages); 20:07:27 (developer page)"
   },
   {
    "id": "linkedin.link_card",
@@ -1668,12 +1747,14 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://www.linkedin.com/help/linkedin/answer/a521928",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "min",
    "basis": "platform",
-   "note": "The website's 1200 x 630 share image meets it.",
-   "bleed": null
+   "note": "The website's 1200 x 630 share image meets it. Checked again December 1, 2026: unchanged (\"Last updated: 3 years ago\"): 5 MB, at least 1200 x 627, 1.91:1. The page also says \"Images less than 401 pixels wide display as a thumbnail image\", under its ads part.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48"
   },
   {
    "id": "linkedin.video",
@@ -1683,17 +1764,26 @@
    "height": 1080,
    "unit": "px",
    "aspect": "16:9 or 9:16",
-   "formats": null,
+   "formats": [
+    "mp4",
+    "mov",
+    "avi",
+    "webm",
+    "mkv",
+    "wmv"
+   ],
    "max_bytes": 5000000000,
    "safe_area": null,
    "smallest_shown_px": null,
-   "source": "https://www.linkedin.com/help/linkedin/answer/a527229",
-   "checked": "2026-11-21",
-   "status": "search-result",
+   "source": "https://www.linkedin.com/help/linkedin/answer/a7486279 ; https://www.linkedin.com/help/linkedin/answer/a548372 ; https://www.linkedin.com/help/linkedin/answer/93997",
+   "checked": "2026-12-01",
+   "status": "read",
    "match": "max",
    "basis": "studio-choice",
-   "note": "5 GB; 3 seconds to 15 minutes from a computer (search-result). The shared video frames serve (section 11).",
-   "bleed": null
+   "note": "5 GB; 3 seconds to 15 minutes from a computer (search-result). The shared video frames serve (section 11). Checked again December 1, 2026: now read on LinkedIn's own pages (\"Share videos on LinkedIn\", a7486279, and \"Video sharing troubleshooting\", a548372): \"Maximum file size: 5 GB\", \"Minimum file size: 75 KB\", \"Maximum video duration: 15 minutes\", 3 seconds from a computer and 2 from the app, \"Resolution range: 256x144 to 4096x2304\", \"Aspect ratio: 1:2.4 - 2.4:1\", \"Frame rates: 10fps - 60 fps\"; MP4, MOV, AVI, WEBM, MKV, WMV and others. \"Video safe zones: Keep the edges (top, bottom, and sides) of your video free of key elements, text, and logos\"; no figure, so the video channel's shared rows serve. Captions: an SRT file on desktop (93997, now a552177) and auto captions in ten languages. A Page's own Life tab video: 10 minutes at most and no MOV (a1311816).",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:01:26"
   },
   {
    "id": "print.letter",
@@ -1842,12 +1932,14 @@
    "safe_area": null,
    "smallest_shown_px": null,
    "source": "https://support.google.com/youtube/answer/6375112",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "YouTube's 1080p. Safe area set in chapter 23.",
-   "bleed": null
+   "note": "YouTube's 1080p. Safe area set in chapter 23. Checked again December 1, 2026: YouTube's 1080p unchanged. Still no platform states a title-safe or caption-safe area for organic 16:9 video; the new rows video.landscape_graphics_safe and video.landscape_action_safe carry EBU R 95's. safe_area stays null here, so chapter 16's frame (A21), which sets its own, is unchanged.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:18"
   },
   {
    "id": "video.vertical",
@@ -1876,12 +1968,106 @@
    },
    "smallest_shown_px": null,
    "source": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads ; https://www.facebook.com/business/ads-guide/update/image/instagram-reels",
-   "checked": "2026-11-21",
+   "checked": "2026-12-01",
    "status": "read",
    "match": "exact",
    "basis": "studio-choice",
-   "note": "The larger of TikTok's and Instagram's margins on each side, plus TikTok's button column.",
-   "bleed": null
+   "note": "The larger of TikTok's and Instagram's margins on each side, plus TikTok's button column. Checked again December 1, 2026: figures unchanged: TikTok's zone and Meta's Reels zone, read again today, hold. YouTube Shorts' zone (Google's overlay, read today: top 288, right 192, bottom 672, left 48) is larger at the top and right; the combination of all four platforms is the new row video.vertical_shared. This row keeps its figures because chapter 16's approved frame (A21, DR-329) reads it.",
+   "bleed": null,
+   "first_checked": "2026-11-21",
+   "read_at_utc": "20:00:48 (TikTok); 20:11:30 (Meta)"
+  },
+  {
+   "id": "video.landscape_graphics_safe",
+   "channel": "video",
+   "application": "Video frame, landscape, graphics safe (title safe)",
+   "width": 1920,
+   "height": 1080,
+   "unit": "px",
+   "aspect": "16:9",
+   "formats": null,
+   "max_bytes": null,
+   "safe_area": {
+    "type": "insets",
+    "top": 54,
+    "right": 96,
+    "bottom": 54,
+    "left": 96
+   },
+   "smallest_shown_px": null,
+   "source": "https://tech.ebu.ch/docs/r/r095.pdf ; https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1848-1-201510-I!!PDF-E.pdf",
+   "checked": "2026-12-01",
+   "status": "read",
+   "match": "exact",
+   "basis": "studio-choice",
+   "note": "New December 1, 2026. No platform page read states a title-safe area for organic 16:9 video, so the studio takes the broadcast standard's. EBU R 95, \"Safe areas for 16:9 television production\", version 1.1, June 2017, note 5: \"The action safe area is 3.5% and the graphics safe area is 5%, at the top, bottom and lateral parts of the image.\" ITU-R BT.1848-1 (October 2015) states the same percentages. EBU's Figure 4 (1080p): graphics safe 1,728 x 972 px, 96 px in at each side and 54 lines at top and bottom. The same figure marks a \"4:3 caption safe area\" 1,296 px wide (312 px in at each side), for a 4:3 screen showing the picture's center. YouTube's ad overlays (Google Ads, 13547298) are for ads and do not cover organic video; LinkedIn asks for the edges kept free with no figure.",
+   "bleed": null,
+   "first_checked": "2026-12-01",
+   "read_at_utc": "20:02:49"
+  },
+  {
+   "id": "video.landscape_action_safe",
+   "channel": "video",
+   "application": "Video frame, landscape, action safe",
+   "width": 1920,
+   "height": 1080,
+   "unit": "px",
+   "aspect": "16:9",
+   "formats": null,
+   "max_bytes": null,
+   "safe_area": {
+    "type": "insets",
+    "top": 38,
+    "right": 67,
+    "bottom": 38,
+    "left": 67
+   },
+   "smallest_shown_px": null,
+   "source": "https://tech.ebu.ch/docs/r/r095.pdf ; https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1848-1-201510-I!!PDF-E.pdf",
+   "checked": "2026-12-01",
+   "status": "read",
+   "match": "exact",
+   "basis": "studio-choice",
+   "note": "New December 1, 2026. EBU R 95, \"Safe areas for 16:9 television production\", version 1.1, June 2017, note 5: \"The action safe area is 3.5% and the graphics safe area is 5%, at the top, bottom and lateral parts of the image.\" ITU-R BT.1848-1 (October 2015) states the same percentages. EBU's Figure 4 (1080p): action safe 1,786 x 1,004 px, 67 px in at each side and 38 lines at top and bottom (EBU corrected the 67 from a misprinted 76 in March 2016). Essential action stays inside it; words stay inside video.landscape_graphics_safe.",
+   "bleed": null,
+   "first_checked": "2026-12-01",
+   "read_at_utc": "20:02:49"
+  },
+  {
+   "id": "video.vertical_shared",
+   "channel": "video",
+   "application": "Video frame, vertical, shared by YouTube Shorts, TikTok, Instagram Reels and LinkedIn",
+   "width": 1080,
+   "height": 1920,
+   "unit": "px",
+   "aspect": "9:16",
+   "formats": null,
+   "max_bytes": null,
+   "safe_area": {
+    "type": "insets",
+    "top": 288,
+    "right": 192,
+    "bottom": 672,
+    "left": 120,
+    "exclude": [
+     {
+      "x": 780,
+      "y": 840,
+      "width": 180,
+      "height": 420
+     }
+    ]
+   },
+   "smallest_shown_px": null,
+   "source": "https://services.google.com/fh/files/misc/youtubesafezoneoverlay_vertical_final.png ; https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads ; https://www.facebook.com/business/ads-guide/update/image/instagram-reels ; https://www.linkedin.com/help/linkedin/answer/a7486279",
+   "checked": "2026-12-01",
+   "status": "read",
+   "match": "exact",
+   "basis": "studio-choice",
+   "note": "New December 1, 2026. The larger of each platform's published zone on each side: top 288 (YouTube Shorts; TikTok 240, Instagram 269), right 192 (YouTube; TikTok 120, Instagram 65), bottom 672 (YouTube and Instagram; TikTok 660), left 120 (TikTok; YouTube 48, Instagram 65), and TikTok's button column, x 780 to 960 from y 840 down, which crosses the clear box from x 780 to 888. Clear box 768 x 960 at x 120, y 288. LinkedIn asks for the edges kept free with no figure. Each zone is written for ads and is the only one its platform publishes; the studio uses them for organic video. Read today: LinkedIn's video page (20:01:26 UTC), TikTok's in-feed file (20:01:56), Google's vertical overlay (20:03:21), Meta's Reels guide (20:11:30). video.vertical, chapter 16's row, keeps its figures.",
+   "bleed": null,
+   "first_checked": "2026-12-01",
+   "read_at_utc": "20:01:26, 20:01:56, 20:03:21, 20:11:30"
   },
   {
    "id": "email.body_width",

@@ -140,9 +140,9 @@ function logo(spec) {
   const S = (a, b) => `${a} px: ${b}`;
   const views = [v1080,
     sizes_view(spec, W, 'substack-sizes', [[256, S(256, 'the size Substack asks for, at least')], [40, (`40 px with 8 px corners: Substack’s header, ${MEASURED}`), 8], [32, (`32 px with 8 px corners: the smallest Substack draws it, ${MEASURED}`), 8]], ('At 256 px, and at 40 and 32 px with the 8 px corners Substack draws.')),
-    sizes_view(spec, W, 'x-sizes', [[134, S(134, `X’s profile at 1440, ${est}`)], [80, S(80, `X’s profile on a phone, ${est}`)], [40, S(40, `beside a post, ${est}`)]], ('Cut to a circle at 134, 80 and 40 px, the sizes the studio estimates for X.')),
+    sizes_view(spec, W, 'x-sizes', [[134, S(134, `X’s profile at 1440, ${est}`)], [80, S(80, `X’s profile on a phone, ${est}`)], [40, S(40, `beside a post, ${est}`)]], ('Cut to a circle at 134, 80 and 40 px, the sizes we estimate for X.')),
     sizes_view(spec, W, 'threads-sizes', [[84, S(84, `Threads’ profile at 1440, ${mea}`)], [64, S(64, `Threads’ profile at 390, ${mea}`)], [36, S(36, `beside each post, ${mea}`)]], ('Cut to a circle at 84, 64 and 36 px, the sizes measured on Threads.')),
-    sizes_view(spec, W, 'instagram-sizes', [[150, S(150, `Instagram’s profile at 1440, ${est}`)], [77, S(77, `Instagram’s profile on a phone, ${est}`)], [32, S(32, `beside a post, ${est}`)]], ('Cut to a circle at 150, 77 and 32 px, the sizes the studio estimates for Instagram.')),
+    sizes_view(spec, W, 'instagram-sizes', [[150, S(150, `Instagram’s profile at 1440, ${est}`)], [77, S(77, `Instagram’s profile on a phone, ${est}`)], [32, S(32, `beside a post, ${est}`)]], ('Cut to a circle at 150, 77 and 32 px, the sizes we estimate for Instagram.')),
   ];
   return { views, words_records: [{ generator: GEN22, id: 'A22' }, { generator: GEN23, id: 'A30:frame' }] };
 }
@@ -272,7 +272,7 @@ function share(spec) {
   };
   const crops = { key: 'crops', w: 640, h: 330, theme: 'light', same_card: true,
     html: `<div class="sb" style="width:640px;height:330px"><div class="sb-sizes">${crop('square', 160, pick(TG(W, 'square'), 'A27 crops', `The square crop at 160 px: ${page_words(GEN22).A27.frame.estimate}`))}${crop('landscape', 360, pick(TG(W, 'landscape'), 'A27 crops', `The landscape crop at 360 px: ${page_words(GEN22).A27.frame.estimate}`))}</div></div>`,
-    alt: pick(VA(W, 'crops'), 'A27 crops alt', 'Substack’s share image cut to its square crop at 160 px and its landscape crop at 360 px, the sizes the studio estimates for Substack’s lists; every word and mark stays whole in both.'), layers: [] };
+    alt: pick(VA(W, 'crops'), 'A27 crops alt', 'Substack’s share image cut to its square crop at 160 px and its landscape crop at 360 px, the sizes we estimate for Substack’s lists; every word and mark stays whole in both.'), layers: [] };
   return { views: [v, crops], words_records: [{ generator: GEN22, id: 'A27' }] };
 }
 

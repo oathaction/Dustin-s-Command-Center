@@ -1034,7 +1034,7 @@ HEAD = ('.hd{position:relative;container-type:inline-size;width:min(100%,37.5rem
 def s23_4_failure():
     r = R['23.4']
     a = PAGES['A30']['tagline']
-    html = css(HEAD) + f'<div class="w"><div class="hd"><p class="t">{a[0]}<br>{a[1]}</p><div class="av"></div></div></div>'
+    html = css(HEAD) + f'<div class="w"><div class="hd"><p class="t">{a[0]}<br> {a[1]}</p><div class="av"></div></div></div>'
     return spec('s-23-4-failure', html, '23.4', r['failure_alt'], exempt=['scale', 'size'], readable=False,
                 notes='A drawing of a fault: the header drawn to its frame’s scale (cqi), the tagline at its lower left '
                       'under the avatar’s circle.')

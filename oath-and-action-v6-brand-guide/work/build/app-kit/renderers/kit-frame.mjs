@@ -294,8 +294,13 @@ ${r.css}</style>
     // the guide's frame: each identity master by <use> of one symbol (step 4), the overlay in two inks
     const sym = symbolize(uniq_ids(v.html, `${spec.id.toLowerCase()}-${v.key}`));
     Object.assign(symbols, sym.symbols);
+    // QC13b-3 (chat 14): each frame's hatch patterns take the view's suffix, id and every url(#…), as uniq_ids() gives the
+    // page's own ids, so a plate that places two or three views of one application never repeats a pattern id; the fills
+    // stay named inline (W12b-1), and a view placed alone still carries its own pattern
+    const hsfx = `${spec.id.toLowerCase()}-${v.key}`;
     const fr = overlay_two_inks(frame({ w: W, h: H_, html: sym.html, alt: v.alt, layers: v.layers || [], page: { id: spec.id, key: v.key, type: spec.type } })
-      .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
+      .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '))
+      .replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${hsfx}$3`);
     frames.push(fr);
     const r5 = rec.rule_05_1 || {};
     views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr,
