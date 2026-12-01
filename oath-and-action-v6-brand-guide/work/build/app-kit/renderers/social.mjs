@@ -247,7 +247,7 @@ async function app_a35() {
   for (let n = 1; n <= 6; n++) {
     const st = W.slides[n - 2];
     const words = n === 1 ? `${W.kicker[0]}${W.kicker[1]}. ${S.headline[0]} and ${S.headline[1]} ${S.never}` : n <= 5 ? `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what}` : `${s62.evidence_label} · ${s62.grade_line}. ${W.finding}`;
-    const trk_words = n < 6 ? ' Under it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck through as steps that never happened.' : '';
+    const trk_words = n < 6 ? ' Under it, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened.' : '';
     const alt = pick(VA(W, `slide-${n}`), `A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}, beside the lockmark.`);
     // DQ-4 (chat 14): the chapter places the slides two to a row, 122 px wide at a 360 px window
     views.push({ key: `slide-${n}`, w: 1080, h: 1350, theme: 'light', html: slide(n, S, s62), alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: 122,

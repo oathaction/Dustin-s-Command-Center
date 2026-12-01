@@ -14,6 +14,8 @@ Per view (each PNG export with its facts):
   screens   a web page (chat 11, contract C5; DR-310): the shares and dark panels of its first screen and of each section's
             opening screen, by tools/screen_shares.py, judged by Rule 05.1 on a light page (red alone on a dark one); this
             replaces the whole capture's Newsprint test for web pages
+  video     (chat 14) A38's frames carry their words in exported px, so contrast is measured on each frame's pixels;
+            A21's frames, which record a word count, are checked by their renderer and skipped here
   feed      the post only (Rule 08.2's feed test, dark card): reduced with Lanczos to 432 and 360 px wide, each of the
             sign-off's eight nodes keeps a 2 by 2 block with every channel over 155, and the lever at least four red pixels
 """
@@ -259,6 +261,9 @@ def main(out_dir, exports, report=None):
                 all_res[v["png"]] = {"faults": [] if (v.get("menu") or {}).get("open") else ["the menu did not open"], "menu": v.get("menu")}
                 print(f"{'PASS' if (v.get('menu') or {}).get('open') else 'FAIL'} {v['png']}: menu {v.get('menu')}")
                 continue
+            if facts["type"] == "video-frame" and not isinstance(v.get("words"), list):
+                # chat 12b's frames (A21) record a word count: their renderer checks each word on the page
+                continue
             r = check_view(v, exports, facts["type"])
             # chat 13b (Engineer S): the Substack card (A27), the social cards, slides, squares and story (A33, A35, A36) take
             # the same feed test, the 1,200 px card at 500 and 360 px and a 1,080 px export at 432 and 360
@@ -269,6 +274,9 @@ def main(out_dir, exports, report=None):
                 nsh = r["shares"]["newsprint"]
                 if v["sign_off"].get("ground", "newsprint") == "newsprint" and not 60 <= nsh <= 85:
                     r["faults"].append(f"Newsprint covers {nsh} percent, outside Rule 05.1's 60 to 85")
+            if facts["type"] == "video-frame" and v.get("rule_05_1"):
+                # chat 14 (A38): the renderer judged Rule 05.1 on the frame (a host frame is footage, judged as information)
+                r["rule_05_1"] = v["rule_05_1"]
             if facts["type"] in ("web-page", "web-site", "atlas-page") and v.get("vh"):
                 # chat 11 (contract C5, DR-310): Rule 05.1 by screen, the first and each section's opening screen
                 r["screens"] = screen_shares.measure(exports / v["png"], v["vh"], v.get("sections") or [], v.get("dark") or [],

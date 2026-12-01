@@ -528,6 +528,9 @@ function audit(page) {
         const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).map((n) => n.textContent.trim()).join(' ');
         if (!own || !visible(el)) return;
         const r = el.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) return;
+        // chat 14 (DQ-4): a keyed overlay's numeral is drawn at the frame's scale, so its size follows the window; the overlay
+        // keys test holds it to the 13 px floor instead
+        if (el.closest('.oa-app-safe [data-oa-keyed]')) return;
         const fart = pageArt(el);
         if (fart && (inImage(el, fart) || platformType(el, fart))) return;   // chat 14, DQ-1 and DQ-3
         const size = drawnSize(el, fart);
@@ -3006,6 +3009,8 @@ const PLANTS = [
     verify: (r) => r.runs[0].overlayKeys && r.runs[0].overlayKeys.unkeyedUnder13 >= 1 },
   { key: 'overlayKeys', expect: false, fault: 'a keyed numeral at 26 px of a 300 px frame drawn at the column\'s width, about 17 px (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('keyedBig'),
     verify: (r) => r.runs[0].overlayKeys && r.runs[0].overlayKeys.labels >= 1 },
+  { key: 'typeScale', expect: false, fault: 'a keyed overlay numeral shown at load, 52 px on screen, off D2-254: left to the overlay keys test (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('keyedOn') },
+  { key: 'typeScale', fault: 'an older overlay\'s word shown at load, 52 px on screen, off D2-254 (chat 14: unkeyed overlays still read)', js: overlayPlant('unkeyedOn') },
   { key: 'stateWords', fault: 'a picture of a tracker whose alt describes shapes only: listed for its owner, not failed (allowed: must not be flagged)', expect: false, js: () => {
     const st = document.querySelector('.plate--correct [data-specimen][role="img"]'); st.setAttribute('aria-label', 'A bill at true size, on a line of three steps: a filled circle, a heavy ring and a fine ring.');
     st.insertAdjacentHTML('beforeend', '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>'); },
@@ -3323,12 +3328,15 @@ function tokenPlant(variant) {
 // 13 px of 1,080 (about 8 px on screen); 'keyed' marks the overlay as keyed, 'unkeyed' leaves it as overlays were drawn
 // before the keys, 'keyedBig' sets the keyed numeral at 26 px of 1,080 inside a 300 px frame (about 17 px on screen)
 function overlayPlant(variant) {
-  const W = variant === 'keyedBig' ? 300 : 1080, ls = variant === 'keyedBig' ? 26 : 13;
-  const keyed = variant === 'unkeyed' ? '' : ' data-oa-keyed';
+  // 'keyedOn' and 'unkeyedOn': the switch on at load, a 300 px frame drawn 600 px wide, the word at 26 px, so 52 px on
+  // screen, off D2-254: a keyed numeral is left to the overlay keys test, an older overlay's word stays under typeScale
+  const on = /On$/.test(variant);
+  const W = variant === 'keyedBig' || on ? 300 : 1080, ls = variant === 'keyedBig' || on ? 26 : 13;
+  const keyed = /^unkeyed/.test(variant) ? '' : ' data-oa-keyed';
   const html = '<style>.oa-app-safe{display:none}.oa-app-plate:has(.oa-app-switch input:checked) .oa-app-safe{display:inline}</style>'
     + '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-ov" role="group" aria-label="A plate with an overlay, a fixture, specimen">'
-    + '<div class="oa-app-plate" data-oa-app-switch="A92"><label class="oa-app-switch"><input type="checkbox" name="s-demo-ov-safe">Show the safe areas</label>'
-    + `<div class="oa-app-row" data-oa-app="A92"><div class="oa-app-frame" style="max-width:none" data-oa-page-frame="A92 ${W}-light" data-oa-app-type="social" data-w="${W}" data-h="300">`
+    + `<div class="oa-app-plate" data-oa-app-switch="A92"><label class="oa-app-switch"><input type="checkbox" name="s-demo-ov-safe"${on ? ' checked' : ''}>Show the safe areas</label>`
+    + `<div class="oa-app-row" data-oa-app="A92"><div class="oa-app-frame" style="${on ? 'width:600px;flex:none;' : ''}max-width:none" data-oa-page-frame="A92 ${W}-light" data-oa-app-type="social" data-w="${W}" data-h="300">`
     + `<svg class="oa-app-scale" viewBox="0 0 ${W} 300" role="img" aria-label="A fixture card with an overlay key." style="display:block;width:100%;height:auto">`
     + `<foreignObject x="0" y="0" width="${W}" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:${W}px;height:300px"><div style="background:var(--oa-color-surface);height:300px"></div></div></foreignObject>`
     + `<g class="oa-app-safe" aria-hidden="true"><g class="oa-surface-newsprint" data-oa-theme="light"${keyed}><rect class="chip" x="16" y="16" width="${Math.round(ls * 1.48)}" height="${Math.round(ls * 1.6)}"/><text x="${16 + ls * 0.4}" y="${16 + ls * 1.12}" font-size="${ls}">1</text></g></g>`

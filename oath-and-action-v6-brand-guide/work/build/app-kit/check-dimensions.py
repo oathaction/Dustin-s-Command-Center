@@ -27,6 +27,18 @@ Checks, per file:
   PNG     (chat 13b) a row whose "match" is "max" and whose sides are equal reads as "no taller than wide" too
           (substack.post_chart: Substack crops a taller full-width image to 1:1); an entry with no row names its studio
           size in "expect" (the report page's proof, and since chat 13b the working email's images, until a row exists)
+  VTT/SRT (chat 14, Engineer V; AL-57) a caption file and its pair, written from one cue list: UTF-8; a WebVTT file
+          opens "WEBVTT"; SubRip cues numbered from 1 with "00:00:00,000" times; the two files hold the same words and times;
+          each cue one or two lines of at most the entry's "chars"; each cue 1 to 7 seconds at 20 characters a second or
+          fewer; no cue overlaps the next; no cue settings after a WebVTT time
+  PDF     (chat 14) a row in px (linkedin.document): every page the row's size at 96 px to the inch (0.75 pt a px), one
+          page size; with "tagged" in the entry, AL-67's points pypdf can read: /MarkInfo /Marked true, a structure tree
+          with a Figure that carries /Alt, /Lang en, /Title equal to the entry's "title", /DisplayDocTitle true, no
+          encryption, the entry's page count, and each of the entry's "words" found in the text in order
+  STILL   (chat 14) an entry marked "still" is a frame of a video: its size is checked against the video's row, and the
+          row's formats (mp4, mov) name the video file, not the still; a "max" row whose aspect names two shapes
+          ("16:9 or 9:16", linkedin.video) takes either orientation
+  JPG/WEBP (chat 14) a photo for a row that takes JPEG or WebP (tiktok.photo): checked as a PNG is
 A file the manifest names that is missing, a row id the table lacks, or a format the row does not list, fails.
 Exit 0 when every file passes, 1 otherwise.
 """
@@ -77,6 +89,9 @@ def check_png(path, row):
         faults.append(f"the row is in {row.get('unit')}, and a PNG is checked in px")
         return faults, facts
     m = row.get("match") or "exact"
+    # chat 14: a max row whose aspect names both shapes ("16:9 or 9:16") holds a picture of either orientation
+    if m == "max" and " or " in str(row.get("aspect") or "") and row.get("width") and row.get("height") and h > w and row["width"] > row["height"]:
+        row = {**row, "width": row["height"], "height": row["width"]}
     for side, got, want in (("width", w, row.get("width")), ("height", h, row.get("height"))):
         if not side_ok(got, want, m):
             word = {"min": "at least", "max": "at most"}.get(m, "exactly")
@@ -172,6 +187,155 @@ def check_pdf(path, row):
     return faults, facts
 
 
+def read_cues(path):
+    """The cues of a WebVTT or SubRip file: [(start s, end s, [lines], settings)]; raises ValueError on a malformed file."""
+    t = Path(path).read_bytes().decode("utf-8")
+    vtt = Path(path).suffix.lower() == ".vtt"
+    blocks = [b for b in re.split(r"\n\s*\n", t.replace("\r\n", "\n").strip("\n")) if b.strip()]
+    if vtt:
+        if not blocks or not blocks[0].startswith("WEBVTT"):
+            raise ValueError("a WebVTT file must open with WEBVTT")
+        blocks = blocks[1:]
+    sec = lambda h, m, x, ms: int(h) * 3600 + int(m) * 60 + int(x) + int(ms) / 1000
+    out = []
+    for i, b in enumerate(blocks, 1):
+        ls = b.split("\n")
+        if not vtt:
+            if ls[0].strip() != str(i):
+                raise ValueError(f"SubRip cue {i} is numbered {ls[0].strip()!r}")
+            ls = ls[1:]
+        sep = "\\." if vtt else ","
+        m = re.fullmatch(rf"(\d\d):(\d\d):(\d\d){sep}(\d{{3}}) --> (\d\d):(\d\d):(\d\d){sep}(\d{{3}})(.*)", ls[0].strip())
+        if not m:
+            raise ValueError(f"cue {i}'s time line {ls[0]!r} is not {'WebVTT' if vtt else 'SubRip'}'s form")
+        g = m.groups()
+        out.append((sec(*g[:4]), sec(*g[4:8]), [re.sub(r"^<v [^>]+>", "", x) for x in ls[1:]], g[8].strip()))
+    return out
+
+
+def check_captions(path, ent):
+    faults, facts = [], {}
+    try:
+        a = read_cues(path)
+    except (ValueError, UnicodeDecodeError) as e:
+        return [str(e)], facts
+    facts.update(cues=len(a), length_s=round(a[-1][1], 3) if a else 0)
+    n = ent.get("chars") or 42
+    for i, (st, en, ls, cfg) in enumerate(a, 1):
+        text = " ".join(ls)
+        if cfg:
+            faults.append(f"cue {i} carries cue settings ({cfg}); AL-57 leaves them to each player")
+        if not 1 <= len(ls) <= 2:
+            faults.append(f"cue {i} has {len(ls)} lines; one or two")
+        long = [x for x in ls if len(x) > n]
+        if long:
+            faults.append(f"cue {i}'s line {long[0]!r} runs {len(long[0])} characters, over {n}")
+        d = en - st
+        if d < 1 - 1e-9 or d > 7 + 1e-9:
+            faults.append(f"cue {i} lasts {d:.3f} s, outside 1 to 7")
+        elif len(text) / d > 20 + 1e-9:
+            faults.append(f"cue {i} runs {len(text) / d:.1f} characters a second, over 20")
+        if i > 1 and st < a[i - 2][1] - 1e-9:
+            faults.append(f"cue {i} starts before cue {i - 1} ends")
+    pair = Path(path).with_name(ent["pair"]) if ent.get("pair") else None
+    if pair is not None:
+        if not pair.exists():
+            faults.append(f"its pair {ent['pair']} is missing")
+        else:
+            try:
+                b = read_cues(pair)
+                words = lambda c: [(round(x[0], 3), round(x[1], 3), " ".join(" ".join(x[2]).split())) for x in c]
+                wa, wb = words(a), words(b)
+                diff = [k for k, (x, y) in enumerate(zip(wa, wb), 1) if x != y]
+                if len(wa) != len(wb) or diff:
+                    faults.append(f"its words or times differ from {ent['pair']}'s" + (f", first at cue {diff[0]}" if diff else f": {len(wa)} cues against {len(wb)}"))
+            except (ValueError, UnicodeDecodeError) as e:
+                faults.append(f"its pair: {e}")
+    return faults, facts
+
+
+def check_pdf_px(path, row, ent):
+    """A PDF for a row in px: every page the row's size at 96 px to the inch, and, for a tagged entry, AL-67."""
+    from pypdf import PdfReader
+    faults, facts = [], {}
+    rd = PdfReader(str(path))
+    facts["pages"] = len(rd.pages)
+    if rd.is_encrypted:
+        return ["the file is encrypted"], facts
+    sizes = set()
+    for i, pg in enumerate(rd.pages, 1):
+        mb = [float(v) for v in pg.mediabox]
+        w, h = (mb[2] - mb[0]) / 0.75, (mb[3] - mb[1]) / 0.75
+        sizes.add((round(w, 1), round(h, 1)))
+        if row.get("width") and abs(w - row["width"]) > 0.5 or row.get("height") and abs(h - row["height"]) > 0.5:
+            faults.append(f"page {i} is {w:.1f} by {h:.1f} px; the row wants {row.get('width')} by {row.get('height')}")
+    facts["page_px"] = sorted(sizes)
+    if len(sizes) > 1:
+        faults.append(f"{len(sizes)} page sizes; the row takes one")
+    if ent.get("pages") and len(rd.pages) != ent["pages"]:
+        faults.append(f"{len(rd.pages)} pages; the entry names {ent['pages']}")
+    if ent.get("tagged"):
+        root = rd.trailer["/Root"]
+        mi = root.get("/MarkInfo")
+        if not (mi and mi.get_object().get("/Marked")):
+            faults.append("not tagged: no /MarkInfo /Marked true")
+        st = root.get("/StructTreeRoot")
+        if st is None:
+            faults.append("no structure tree")
+        else:
+            figs, alts, kinds = 0, 0, set()
+
+            def walk(n, depth=0):
+                nonlocal figs, alts
+                if depth > 60:
+                    return
+                n = n.get_object() if hasattr(n, "get_object") else n
+                if isinstance(n, dict):
+                    sv = n.get("/S")
+                    if sv is not None:
+                        kinds.add(str(sv))
+                    if str(sv) == "/Figure":
+                        figs += 1
+                        alts += 1 if n.get("/Alt") else 0
+                    k = n.get("/K")
+                    if k is not None:
+                        walk(k, depth + 1)
+                elif isinstance(n, list):
+                    for x in n:
+                        walk(x, depth + 1)
+            walk(st)
+            facts["structure"] = sorted(kinds)
+            facts["figures"] = [figs, alts]
+            if not figs or alts < figs:
+                faults.append(f"{figs} Figure(s), {alts} with /Alt; every Figure carries its alt (AL-67)")
+            for need in ("/H1", "/Table"):
+                if need not in kinds:
+                    faults.append(f"no {need[1:]} in the structure (AL-67)")
+        lang = str(root.get("/Lang") or "")
+        facts["lang"] = lang
+        if not lang.lower().startswith("en"):
+            faults.append(f"/Lang is {lang!r}, not en-US")
+        vp = root.get("/ViewerPreferences")
+        if not (vp and vp.get_object().get("/DisplayDocTitle")):
+            faults.append("no /DisplayDocTitle true")
+        title = (rd.metadata or {}).get("/Title")
+        facts["title"] = title
+        if ent.get("title") and title != ent["title"]:
+            faults.append(f"/Title is {title!r}, not the entry's {ent['title']!r}")
+        if ent.get("words"):
+            text = " ".join(" ".join((pg.extract_text() or "").split()) for pg in rd.pages)
+            at, miss = 0, []
+            for w in ent["words"]:
+                j = text.find(w, at)
+                if j < 0:
+                    miss.append(w)
+                else:
+                    at = j + len(w)
+            if miss:
+                faults.append(f"{len(miss)} of the entry's words not found in the text in order, first {miss[0]!r}")
+    return faults, facts
+
+
 def check_ico(path, row, ent):
     sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
     import ico
@@ -254,12 +418,18 @@ def run(exports, specs_path, out=None):
             faults.append("the file is missing")
         else:
             fmt = ent.get("format") or f.suffix.lstrip(".").lower()
-            if row.get("formats") and fmt not in [x.lower() for x in row["formats"]] and not (fmt in ("png", "html") and row.get("basis") == "studio-choice"):
+            if row.get("formats") and fmt not in [x.lower() for x in row["formats"]] and not (fmt in ("png", "html") and row.get("basis") == "studio-choice") and not (ent.get("still") and fmt == "png"):
                 faults.append(f"{fmt} is not among the row's formats ({', '.join(row['formats'])})")
             if fmt == "png":
                 fa, facts = check_png(f, row)
+            elif fmt == "pdf" and row.get("unit") == "px":
+                fa, facts = check_pdf_px(f, row, ent)
             elif fmt == "pdf":
                 fa, facts = check_pdf(f, row)
+            elif fmt in ("vtt", "srt"):
+                fa, facts = check_captions(f, ent)
+            elif fmt in ("jpg", "jpeg", "webp"):
+                fa, facts = check_png(f, row)
             elif fmt == "ico":
                 fa, facts = check_ico(f, row, ent)
             elif fmt == "svg":
@@ -283,7 +453,9 @@ def run(exports, specs_path, out=None):
         if row:
             want = f"{row.get('width')} x {row.get('height')} {row.get('unit')}" + (f", {row.get('match')}" if row.get("match") not in (None, "exact") else "") \
                    + (f", bleed {row.get('bleed')} in" if row.get("bleed") else "")
-        got = (f"sizes {facts['sizes']} px" if "sizes" in facts else f"viewBox {facts['viewBox']}" if "viewBox" in facts else
+        got = (f"captions, {facts['cues']} cues, {facts['length_s']} s" if "cues" in facts else
+               f"{facts['pages']} pages of {facts.get('page_px')} px" if "page_px" in facts else
+               f"sizes {facts['sizes']} px" if "sizes" in facts else f"viewBox {facts['viewBox']}" if "viewBox" in facts else
                f"page, lang {facts['lang']}, width {facts.get('width')}" if "lang" in facts else
                f"text, {facts['lines']} lines" if "lines" in facts else
                f"{facts.get('width')} x {facts.get('height')} px" if "width" in facts else
@@ -349,14 +521,54 @@ def self_test():
                          {"file": "p.html", "platform": "page", "format": "html", "width": 1440},
                          {"file": "p.txt", "platform": "page", "format": "txt"}, {"file": "q.txt", "platform": "page", "format": "txt"},
                          {"file": "r.png", "platform": "chart"}]}
+        # chat 14: a caption pair that agrees; a pair whose second cue's time differs and whose line runs long; a tagged PDF
+        # on a px row and an untagged one; a WebP photo
+        (d / "s.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:02.500\n<v Dustin Cathcart>Dustin Cathcart: Which age groups\nreported voting?\n\n00:00:02.500 --> 00:00:04.000\nA short cue.\n")
+        (d / "s.srt").write_text("1\n00:00:00,000 --> 00:00:02,500\nDustin Cathcart: Which age groups\nreported voting?\n\n2\n00:00:02,500 --> 00:00:04,000\nA short cue.\n")
+        (d / "t.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:00.500 line:0\nA line far longer than thirty-four characters\n\n00:00:00.400 --> 00:00:04.000\nA short cue.\n")
+        (d / "t.srt").write_text("1\n00:00:00,000 --> 00:00:00,500\nA line far longer than thirty-four characters\n\n2\n00:00:00,500 --> 00:00:04,000\nA short cue.\n")
+        from pypdf.generic import NameObject, BooleanObject, DictionaryObject, TextStringObject, ArrayObject
+        w = PdfWriter()
+        w.add_blank_page(width=810, height=1012.5)
+        fig = DictionaryObject({NameObject("/S"): NameObject("/Figure"), NameObject("/Alt"): TextStringObject("A chart")})
+        kids = ArrayObject([DictionaryObject({NameObject("/S"): NameObject("/H1")}), DictionaryObject({NameObject("/S"): NameObject("/Table")}), fig])
+        w._root_object.update({NameObject("/MarkInfo"): DictionaryObject({NameObject("/Marked"): BooleanObject(True)}),
+                               NameObject("/Lang"): TextStringObject("en-US"),
+                               NameObject("/StructTreeRoot"): DictionaryObject({NameObject("/Type"): NameObject("/StructTreeRoot"), NameObject("/K"): kids}),
+                               NameObject("/ViewerPreferences"): DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})})
+        w.add_metadata({"/Title": "A document"})
+        w.write(str(d / "u.pdf"))
+        w = PdfWriter()
+        w.add_blank_page(width=810, height=1012.5)
+        w.write(str(d / "v.pdf"))
+        Image.new("RGB", (1080, 1920), "white").save(d / "x.webp", lossless=True)
+        specs["rows"] += [{"id": "vid", "width": 1920, "height": 1080, "unit": "px", "match": "exact"},
+                          {"id": "doc", "width": 1080, "height": 1350, "unit": "px", "match": "exact", "formats": ["pdf"]},
+                          {"id": "photo", "width": 1080, "height": 1920, "unit": "px", "match": "max", "formats": ["jpg", "webp"]},
+                          {"id": "reel", "width": 1080, "height": 1920, "unit": "px", "match": "exact", "formats": ["mp4"], "basis": "platform"},
+                          {"id": "lv", "width": 1920, "height": 1080, "unit": "px", "aspect": "16:9 or 9:16", "match": "max", "formats": ["mp4"]}]
+        Image.new("RGB", (1080, 1920), "white").save(d / "y.png")
+        (d / "specs.json").write_text(json.dumps(specs))
+        man["files"] += [{"file": "s.vtt", "platform": "vid", "format": "vtt", "chars": 34, "pair": "s.srt"},
+                         {"file": "s.srt", "platform": "vid", "format": "srt", "chars": 34, "pair": "s.vtt"},
+                         {"file": "t.vtt", "platform": "vid", "format": "vtt", "chars": 34, "pair": "t.srt"},
+                         {"file": "u.pdf", "platform": "doc", "format": "pdf", "tagged": True, "title": "A document", "pages": 1},
+                         {"file": "v.pdf", "platform": "doc", "format": "pdf", "tagged": True, "title": "A document", "pages": 1},
+                         {"file": "x.webp", "platform": "photo", "format": "webp"},
+                         {"file": "y.png", "platform": "reel", "still": True}, {"file": "y.png", "platform": "reel"},
+                         {"file": "y.png", "platform": "lv", "still": True}, {"file": "c.png", "platform": "lv", "still": True}]
         (d / "20260101_Phase-4-Exports-Manifest.json").write_text(json.dumps(man))
         code, res = run(d, d / "specs.json")
-        want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False]
+        want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False,
+                True, True, False, True, False, True, True, False, True, False]
         got = [r["pass"] for r in res]
         ok = got == want and code == 1
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
               f"an ICO of 16, 32 and 48, one without 32, a square SVG with title and desc, one not square and bare, a working page, "
-              f"a plain-text part, one with a line of symbols and a wrapped paragraph, and a chart taller than wide: {got}")
+              f"a plain-text part, one with a line of symbols and a wrapped paragraph, a chart taller than wide, "
+              f"a caption pair that agrees (both files), a pair with a cue setting, a long line, a short cue and a time that differs, "
+              f"a tagged PDF in px, an untagged one, a WebP photo, a video's still on a row of video formats, the same with no still mark, "
+              f"a vertical still on a max row of two shapes, and a still past its limits: {got}")
         bad += not ok
     return bad
 

@@ -244,7 +244,7 @@ export function twin_lines(svg) {
 // Substack's column, the email's images; a view that is the chart kit's own card, v.image). The guide check reads a
 // platform's words against the floor and contrast only, and an image's words not at all, since the kit checks the file
 export function frame_marks(html, v = {}) {
-  let out = html.replace(/ class="(so-pic|so-cell|sb-img)"/g, ' class="$1" data-oa-image')
+  let out = html.replace(/ class="(so-pic|so-cell|sb-img|sb-crop)"/g, ' class="$1" data-oa-image')
     .replace(/ data-img="/g, ' data-oa-image data-img="')
     .replace(/ class="(sb-col sb-body|sb-wl)"/g, ' class="$1" data-oa-type="platform"');
   if (v.image) out = out.replace('<div class="so"', '<div class="so" data-oa-image');

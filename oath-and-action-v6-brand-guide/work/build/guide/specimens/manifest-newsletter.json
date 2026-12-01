@@ -8,7 +8,7 @@
   "notes": "Drawn by the application kit (A23, the header views).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a23.json": "874e588ac3c865e54b16f9b6ecead9bfd5b4f521f06d1d6e8aa6271cad4dffd5"
+   "work/build/app-kit/plates/a23.json": "8281babaa5f9b8116f266d9927bd760894759bcb8f86ae6971af1170e642ded9"
   }
  },
  "s-22-1-failure": {
@@ -32,7 +32,7 @@
   "notes": "Drawn by the application kit (A29, from the step to the footer’s last line).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7738f6a1614da5695c3cc454fbe19dd422e8a0e29bf5cf47855e1edfb02d5cc2"
+   "work/build/app-kit/plates/a29.json": "b8fe46b340aec210827a17f449b93580fd83074cbb9169777ca7f5eea3063c22"
   }
  },
  "s-22-10-failure": {
@@ -53,7 +53,7 @@
   "notes": "Drawn by the application kit (A29, the plain-text part).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7738f6a1614da5695c3cc454fbe19dd422e8a0e29bf5cf47855e1edfb02d5cc2"
+   "work/build/app-kit/plates/a29.json": "b8fe46b340aec210827a17f449b93580fd83074cbb9169777ca7f5eea3063c22"
   }
  },
  "s-22-11-failure": {
@@ -75,9 +75,9 @@
   "notes": "Drawn by the application kit (A22, A23 and A25).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a22.json": "6227f8357e8cfd330822697b9ec1eff723a370ccd0081c6ea43e1c954757fbd6",
-   "work/build/app-kit/plates/a23.json": "874e588ac3c865e54b16f9b6ecead9bfd5b4f521f06d1d6e8aa6271cad4dffd5",
-   "work/build/app-kit/plates/a25.json": "4c325be9882aa4e2ac1cff80ebd62bd7971602e4a3b026c7fb9d0b38cf7e438b"
+   "work/build/app-kit/plates/a22.json": "f8beb1aaa6317663d7940dc5fc35b26baea31dfcb64dc0b83c9b836e22a1d0d2",
+   "work/build/app-kit/plates/a23.json": "8281babaa5f9b8116f266d9927bd760894759bcb8f86ae6971af1170e642ded9",
+   "work/build/app-kit/plates/a25.json": "0f57223d424e0ede969c238c1ee0914e367cb24e3ff1c8060bf03a246732d3d1"
   }
  },
  "s-22-2-failure": {
@@ -99,7 +99,7 @@
   "notes": "Drawn by the application kit (A28: the welcome page and the two welcome emails).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a28.json": "36cc976ab7ff31f1c72adc6505c1c84c642b61dec92faf508f3e88a65ca2dffc"
+   "work/build/app-kit/plates/a28.json": "d45cf1d16e36193303a58f399f85adbee94d69b658998365ee80792747b5e687"
   }
  },
  "s-22-3-failure": {
@@ -111,7 +111,7 @@
   "notes": "A drawing of a fault: the name typed in the reading face under the welcome image, its ampersand the font’s, beside the one the image draws (DD-3: L1 on a 1,360 by 630 Charcoal image).",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "399f8f5a107c5eadfcd31b70664610f9ac3c8f5115e7931ff259bfd24cf0704d"
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "39a47a3f9e8616899fb0074355266b9e2dcca5c3d3c7ba6166e361dd371d0a91"
   }
  },
  "s-22-4-correct": {
@@ -123,7 +123,7 @@
   "notes": "Drawn by the application kit (A26, the first screens).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "20bf3674deb3a01a892ebc345e6daeb97af8bb953507dfe703636782cddb03fd"
+   "work/build/app-kit/plates/a26.json": "e845177e90bb2e0f44f12aa093ea73c325f439ca4bbc7e0cc7a926375025a5d6"
   }
  },
  "s-22-4-failure": {
@@ -147,7 +147,7 @@
   "notes": "Drawn by the application kit (A26, the end).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "20bf3674deb3a01a892ebc345e6daeb97af8bb953507dfe703636782cddb03fd"
+   "work/build/app-kit/plates/a26.json": "e845177e90bb2e0f44f12aa093ea73c325f439ca4bbc7e0cc7a926375025a5d6"
   }
  },
  "s-22-5-failure": {
@@ -168,7 +168,7 @@
   "notes": "Drawn by the application kit (A26, the chart block); the still is the chart kit’s S28.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "20bf3674deb3a01a892ebc345e6daeb97af8bb953507dfe703636782cddb03fd"
+   "work/build/app-kit/plates/a26.json": "e845177e90bb2e0f44f12aa093ea73c325f439ca4bbc7e0cc7a926375025a5d6"
   }
  },
  "s-22-6-failure": {
@@ -192,7 +192,7 @@
   "notes": "Drawn by the application kit (A27); the plate opens with the crops overlay on, and a reader can switch it off.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a27.json": "1158f23b7b6a3eaa8eea07212d92216626a7ce676bc7638586b7512eb0084ca8"
+   "work/build/app-kit/plates/a27.json": "9a06ab4e82183db58b0bc7b35230d940473a62789b6bb4507d02386178297298"
   }
  },
  "s-22-7-failure": {
@@ -216,7 +216,7 @@
   "notes": "Drawn by the application kit (A29, the whole email at both widths).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7738f6a1614da5695c3cc454fbe19dd422e8a0e29bf5cf47855e1edfb02d5cc2"
+   "work/build/app-kit/plates/a29.json": "b8fe46b340aec210827a17f449b93580fd83074cbb9169777ca7f5eea3063c22"
   }
  },
  "s-22-8-failure": {
@@ -240,7 +240,7 @@
   "notes": "Drawn by the application kit (A29, images off and the dark treatment).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "7738f6a1614da5695c3cc454fbe19dd422e8a0e29bf5cf47855e1edfb02d5cc2"
+   "work/build/app-kit/plates/a29.json": "b8fe46b340aec210827a17f449b93580fd83074cbb9169777ca7f5eea3063c22"
   }
  },
  "s-22-9-failure": {
@@ -271,7 +271,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "399f8f5a107c5eadfcd31b70664610f9ac3c8f5115e7931ff259bfd24cf0704d",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "39a47a3f9e8616899fb0074355266b9e2dcca5c3d3c7ba6166e361dd371d0a91",
    "work/build/exports/phase-4/20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png": "da03d1f7cef6b0005bb0d8e87b4b71358165d5bf430c04437560ad0f21b519d2",
    "work/build/exports/phase-4/20261128_Substack-Wordmark-3180x288.png": "dc6def1fb30503e1a215e9cfc88d6f84c4043f0b3ab48e0e0d676dc312246833",
    "work/build/exports/phase-4/20261128_Substack-Email-Banner-1100x220.png": "37ff851c319e687e6f205f852e1e638bee741beb8f56f1f8b75dbbf1e6cac1d6",
@@ -302,8 +302,8 @@
   "notes": "Drawn by the application kit: A26’s first screen at 1440 px and A29’s at 375 px.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "20bf3674deb3a01a892ebc345e6daeb97af8bb953507dfe703636782cddb03fd",
-   "work/build/app-kit/plates/a29.json": "7738f6a1614da5695c3cc454fbe19dd422e8a0e29bf5cf47855e1edfb02d5cc2"
+   "work/build/app-kit/plates/a26.json": "e845177e90bb2e0f44f12aa093ea73c325f439ca4bbc7e0cc7a926375025a5d6",
+   "work/build/app-kit/plates/a29.json": "b8fe46b340aec210827a17f449b93580fd83074cbb9169777ca7f5eea3063c22"
   }
  }
 }

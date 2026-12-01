@@ -3,7 +3,7 @@
  "type": "video-frame",
  "title": null,
  "css": "video-frame.css",
- "written": "2026-12-01T20:21:11.097Z",
+ "written": "2026-12-01T20:40:37.562Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -88,7 +88,7 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "8806714283bf5acfe3ba8e5469eb9915127413305a82c6e4742eca9d9ac20d98",
+  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/video-frame.mjs": "256a867e8cadd92dd90c55043a060f08edd54f2739375289110cfa643bf66b6f",
   "work/build/app-kit/specs/a21-video-s04.json": "9f38e9ebca532f2fa5094a65d85bb0e5efaeebee2d90b7e8ad7d941c193e8efd",
   "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",

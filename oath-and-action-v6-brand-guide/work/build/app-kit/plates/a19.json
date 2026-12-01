@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loop R18, “Weakening watchdogs lowers the cost of further unilateral action” | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-11-28T22:28:55.095Z",
+ "written": "2026-12-01T20:37:30.069Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -48,7 +48,7 @@
   "work/boards/phase-2/atlas-editorial/shared/20261105_Atlas-Editorial-Data.json": "e8e36a9fbe6100c3a88bfaad14038a2f8797ef5de0e864b465eb1ba538a2f74c",
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "8806714283bf5acfe3ba8e5469eb9915127413305a82c6e4742eca9d9ac20d98",
+  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/atlas-page.mjs": "7f3513f92c80c405790086b81287295cb7d710f8d00ab32d50a6c9fc87aa688f",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
@@ -100,7 +100,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-11-28T22:29:42.957Z",
+  "ran": "2026-12-01T20:38:20.103Z",
   "pass": 64,
   "fail": 0,
   "first_fail": null,

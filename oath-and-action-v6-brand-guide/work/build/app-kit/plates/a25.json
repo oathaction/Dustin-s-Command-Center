@@ -3,7 +3,7 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-01T20:19:54.416Z",
+ "written": "2026-12-01T20:47:10.292Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -32,7 +32,17 @@
      "panels": 1
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 1100\" data-oa-app-type=\"substack\" data-w=\"1100\" data-h=\"220\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1100 220\" role=\"img\" aria-label=\"The email banner file, 1,100 by 220 px: L3, the Oath &amp; Action wordmark with the lockmark, in Newsprint with a red ampersand and lever, on Charcoal.\"><foreignObject x=\"0\" y=\"0\" width=\"1100\" height=\"220\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1100px;height:220px\"><div class=\"sb\" style=\"width:1100px;height:220px\"><div class=\"sb-bni\" style=\"width:1100px;height:220px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"660\" height=\"114.6\" style=\"position:absolute;left:56px;top:53px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\"><rect class=\"edge\" x=\"3.5\" y=\"0.5\" width=\"765\" height=\"219.6\" stroke-width=\"1.53\" stroke-dasharray=\"9.18 6.12\"/><rect x=\"3.5\" y=\"0.5\" width=\"765\" height=\"219.6\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53;stroke-dasharray:6.12 9.18;stroke-dashoffset:6.12\"/><rect class=\"chip\" x=\"784.5\" y=\"16\" width=\"247\" height=\"32\"/><text x=\"792.5\" y=\"38.400000000000006\" font-size=\"20\">Clear space, 1.0x</text><rect class=\"solid\" x=\"56\" y=\"53\" width=\"628.57\" height=\"114.6\" stroke-width=\"1.53\"/><rect class=\"chip\" x=\"784.5\" y=\"60\" width=\"778\" height=\"32\"/><text x=\"792.5\" y=\"82.4\" font-size=\"20\">L3’s 196 px minimum, as a 343 px column draws the banner</text></g></g></svg></div>"
+   "legend": [
+    {
+     "n": 1,
+     "words": "Clear space, 1.0x"
+    },
+    {
+     "n": 2,
+     "words": "L3’s 196 px minimum, as a 343 px column draws the banner"
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 1100\" data-oa-app-type=\"substack\" data-w=\"1100\" data-h=\"220\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1100 220\" role=\"img\" aria-label=\"The email banner file, 1,100 by 220 px: L3, the Oath &amp; Action wordmark with the lockmark, in Newsprint with a red ampersand and lever, on Charcoal.\"><foreignObject x=\"0\" y=\"0\" width=\"1100\" height=\"220\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1100px;height:220px\"><div class=\"sb\" style=\"width:1100px;height:220px\"><div class=\"sb-bni\" style=\"width:1100px;height:220px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"660\" height=\"114.6\" style=\"position:absolute;left:56px;top:53px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"2.74\" y=\"0.77\" width=\"766.53\" height=\"218.47\" stroke-width=\"1.53\" stroke-dasharray=\"9.18 6.12\"/><rect x=\"2.74\" y=\"0.77\" width=\"766.53\" height=\"218.47\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53;stroke-dasharray:6.12 9.18;stroke-dashoffset:6.12\"/><rect class=\"chip\" x=\"784.5\" y=\"16\" width=\"83\" height=\"90\"/><text x=\"806.9\" y=\"78.72\" font-size=\"56\">1</text><rect class=\"solid\" x=\"55.24\" y=\"52.24\" width=\"630.1\" height=\"116.13\" stroke-width=\"1.53\"/><rect x=\"53.71\" y=\"50.71\" width=\"633.16\" height=\"119.19\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53\"/><rect class=\"chip\" x=\"70\" y=\"67\" width=\"83\" height=\"90\"/><text x=\"92.4\" y=\"129.72\" font-size=\"56\">2</text></g></g></svg></div>"
   },
   {
    "key": "email-600",
@@ -71,12 +81,12 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "8806714283bf5acfe3ba8e5469eb9915127413305a82c6e4742eca9d9ac20d98",
+  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "000f18f8f5e97b54a4b9f1d2c52f95738fc5375324aa53f85382f9144b77a48f",
+  "work/build/app-kit/renderers/kit-frame.mjs": "e6952eed4899bf42ec5c3a850320b02c9ce73b617b9d47c9defd9f0bae849a67",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
-  "work/build/app-kit/renderers/substack.mjs": "0389ec5cb430c69c5b5fb441f5c6b430ca637e016924004d2d04f60f0139c881",
+  "work/build/app-kit/renderers/substack.mjs": "c5c35666dd4c3e5a1157771c394d4fa4a71dbc896d6071f82334d2eafb710943",
   "work/build/app-kit/renderers/video-frame.mjs": "256a867e8cadd92dd90c55043a060f08edd54f2739375289110cfa643bf66b6f",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",

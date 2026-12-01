@@ -267,7 +267,8 @@ function share(spec) {
   // landscape at 360 px, each the card drawn whole and cut by its box
   const crop = (k, shown, words) => {
     const [x, , cw] = c.crops[k], sc = shown / cw, ch_ = r2(630 * sc);
-    return `<div class="sb-size"><div style="position:relative;width:${shown}px;height:${ch_}px;overflow:hidden;outline:1px solid var(--oa-color-border-hairline-on-newsprint)"><div style="position:absolute;left:${r2(-x * sc)}px;top:0;width:1200px;height:630px;transform:scale(${r2(sc * 100000) / 100000});transform-origin:0 0">${c.html.replace(/a27-b-keyline/g, `a27-${k}-b-keyline`)}</div></div>`
+    // DQ-3 (chat 14): the crop draws the share image's file as Substack's lists show it, so the guide reads it as an image
+    return `<div class="sb-size"><div class="sb-crop" style="position:relative;width:${shown}px;height:${ch_}px;overflow:hidden;outline:1px solid var(--oa-color-border-hairline-on-newsprint)"><div style="position:absolute;left:${r2(-x * sc)}px;top:0;width:1200px;height:630px;transform:scale(${r2(sc * 100000) / 100000});transform-origin:0 0">${c.html.replace(/a27-b-keyline/g, `a27-${k}-b-keyline`)}</div></div>`
       + `<p class="sb-cap" data-kit-label="size">${esc(words)}</p></div>`;
   };
   const crops = { key: 'crops', w: 640, h: 330, theme: 'light', same_card: true,

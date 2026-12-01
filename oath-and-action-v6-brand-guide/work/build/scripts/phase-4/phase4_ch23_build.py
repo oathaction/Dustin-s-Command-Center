@@ -290,15 +290,17 @@ _A35_STEPS = [
     {'name': 'President', 'n': 6, 'date': STEPS['signed'],
      'what': f'The President signed it, and it became Public Law {LAW_NO}.'},
 ]
-_TRACKER = 'the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3, the hearing and the committee vote, struck ' \
-           'through'
+# DQ-6 (chat 14): the tracker's states in chapter 11's words (the editor's, 20:36 UTC)
+_TRACKER = ('the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee '
+            'vote, never happened')
+_TRACKER_DONE = 'the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done'
 
 
 def _slide_alts():
     full, short = {}, {}
     h = f'{_A35_HEAD[0]} and {_A35_HEAD[1]}'
-    full['slide-1'] = (f'{_A35_KICKER[0]}{_A35_KICKER[1]}. {h} Under the headline, {_TRACKER}. {_A35_NEVER} The band at '
-                       f'the foot reads {_A35_RECORD}, and Slide 1 of 6, beside the lockmark.')
+    full['slide-1'] = (f'{_A35_KICKER[0]}{_A35_KICKER[1]}. {h} Under the headline, {_TRACKER_DONE}, then the line: '
+                       f'{_A35_NEVER} The band at the foot reads {_A35_RECORD}, and Slide 1 of 6, beside the lockmark.')
     short['slide-1'] = f'{h[:-1]}: the record of S. 146, the TAKE IT DOWN Act, in six slides.'
     for i, st in enumerate(_A35_STEPS):
         step = f'{st["name"]}. Step {st["n"]} of 6 · {st["date"]}. {st["what"]}'
@@ -379,13 +381,13 @@ PAGES = {
             'profile-1440': 'Oath & Action’s profile on Instagram at a 1440 px window, as we drew it: the avatar in '
                             'a 150 px circle, the handle and the address labeled Illustrative, the name typed by Instagram, '
                             'the bio, Instagram’s buttons as a labeled box, then a grid of four posts, each cut to its '
-                            'centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum '
-                            'wage card.',
+                            'centered 3:4: the carousel’s first slide, whose tracker shows steps 1, 4, 5 and 6 done and '
+                            'steps 2 and 3 never happened; the prison rates card; the laws card; and the minimum wage card.',
             'profile-390': 'Oath & Action’s profile on Instagram at a 390 px window, as we drew it: the avatar in a '
                            '77 px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the '
                            'bio, Instagram’s buttons as a labeled box, then a grid of four posts, each cut to its centered '
-                           '3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage '
-                           'card.',
+                           '3:4: the carousel’s first slide, whose tracker shows steps 1, 4, 5 and 6 done and steps 2 and '
+                           '3 never happened; the prison rates card; the laws card; and the minimum wage card.',
         },
         'tags': {'profile': 'The grid’s 3:4 cut and every size here: ' + _EST},
     },
@@ -452,8 +454,8 @@ PAGES = {
         'alt_short': _A35_SHORT['slide-1'],
         'view_alts': {**_A35_FULL,
                       'x-grid': 'X’s four-picture post as a two by two grid, each square cut to its centered 2:1 band, '
-                                'our assumption: each cell keeps the tracker row, the step’s name, its number and '
-                                'date, and what happened.'},
+                                'our assumption: each cell keeps the tracker row, with steps 1, 4, 5 and 6 done and steps '
+                                '2 and 3 never happened, and the step’s name, number, date and what happened.'},
         'view_alts_short': _A35_SHORT,
         'tags': {'x-grid': 'Each square cut to 2:1 in X’s grid: ' + _EST},
         'post': (S62['title'] + f' The Senate recorded no vote, and the House passed it {HOUSE_VOTE[0]} to '
@@ -649,8 +651,8 @@ R['23.7'] = {
     'basis': 'Rules 11.2, 11.4 and 14.141; WCAG 2.2 success criterion 1.3.2',
     'specs': [('Slides', 'Six at 1,080 by 1,350 px; Threads and Instagram take up to 20'),
               ('Each slide', 'One step, its number, its date, what happened, and its place in the set'),
-              ('Tracker', 'The guide’s six-step bill tracker at the record’s end, steps that never happened struck '
-                          'through and none marked now, drawn at 2.769 times its 390 px layout'),
+              ('Tracker', 'The guide’s six-step bill tracker at the record’s end, steps that never happened under a '
+                          'slash and none marked now, drawn at 2.769 times its 390 px layout'),
               ('First slide', 'The headline, the tracker and a line saying which steps never happened'),
               ('Foot band', 'Charcoal, 224 px, with the record line, the slide’s place and the 96 px sign-off'),
               ('Last slide', 'The finding and the short source line')],
