@@ -70,6 +70,8 @@ Chat 14's close logs these eight as DR rows.
 - 15a-118 | The print and slide rows join the platform specifications in chat 14b's one planned JSON write (V38 2B, FU2's four word limits), so the plates stale once; chat 15 writes them only if that write has already happened | A write to the JSON stales every plate that hashes it (V37 section 3)
 - 15a-119 | Chat 15's PDF work starts from chat 14's `document.mjs` and `tools/pdf_tags.py` (A43's tagged PDF, AL-67), extended for the PDF/UA marker, link descriptions and artifacts | Chat 14 built the step this chat's 15a-MS-2 asked for, in part; one tool, never a copy
 
+- 15a-120 | Dustin asked for the handoff prompt in the reply, ready to paste, from now on. The reply carries chat 14b's prompt (V38 section 4 as of chat 14's tip `195d7506`, 23:06 UTC, with three additions: chat 15a's closing note and what its merge logs, the chat 15a answers in the settled list, and a "How to work with me" line asking for the next prompt in the last reply) and chat 15's prompt, saved as the handoff's section 8 with the same line | His request; a line in every prompt's "How to work with me" carries the practice from chat to chat, since a new chat does not remember this one
+
 ## Not fixed (main session)
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
