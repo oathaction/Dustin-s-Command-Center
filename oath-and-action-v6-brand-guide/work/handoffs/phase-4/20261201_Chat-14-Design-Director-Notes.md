@@ -175,3 +175,22 @@ Every field below is in `work/build/scripts/phase-4/phase4_ch23_build.py`. My dr
 Turn 2 done, 21:28 UTC.
 
 - `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 21:28 UTC.
+
+## Turn 3, groups 7 and 8 checked (December 1, from 21:43 UTC)
+
+The main session's word at 21:45 UTC (the editor wrote "done, design director's now, 21:42 UTC").
+
+### Checked against DD-4e
+
+The editor's run placed Rules 23.18 to 23.24 through the generator's staging, and its turn changed none of my layout code (only `EXTRA_CAPTIONS`' words), diffed against my turn 2 source. Each placed plate holds DD-4e's views on Engineer V's keys: 23.18 A40 `profile-390`; 23.19 the five photos in 280 px items and `photo-2-app-390`; 23.20 the table of five photos and the description (six rows); 23.21 both covers with their phone lines, then the four pages, each its own row; 23.22 A33 `linkedin` and `linkedin-feed`; 23.23 the six pages two a line and the PDF's line; 23.24 A37 `linkedin-card`. No plate of groups 7 and 8 opens its overlay at load, as DD-4e sets. The three wide page frames still stay frames until Engineer V's PNGs land (DD14-NF4); the generator writes their lines with no change once they do.
+
+### Rulings
+
+- **The data lead's item, A40's photo 1:** photo 1 opens on Rule 13.1's evidence line, "Finding · Documented: a Census Bureau survey", the evidence word in A01's kicker style and the primary ink, a middle dot, the grade line in the secondary ink, at 13 layout px (36.3 exported); S20's title 24 px under it; nothing under the title but the place line. The topic kicker ("Finding · Housing") goes, and the description carries the topic. Reason: Rule 13.1 and S95's card set the grade line beside the evidence word, above the title, and A35's slide 6 draws it so already. DD-4f records it.
+- **The data lead's item, A43's page 2:** the record line sets balanced, so "2025" no longer stands alone on its second line, and ends 16 px or more above the band (craft check 9; DD-4d's budget and overflow order). DD-4f records it.
+
+### Requests
+
+- **Engineer V, `renderers/social.mjs`, A40's photo 1 (the drawing at about line 687):** draw the evidence line above the title in place of the kicker, as A35's slide 6 draws its `so-t` line (`evidence_label · grade_line`, read from S20's spec), and drop the grade line under the title; photo 1's alt follows the new order.
+- **Engineer V, `renderers/document.mjs`, A43's page 2:** `text-wrap: balance` on the record line, and its foot 16 px or more above the band.
+- **Editor:** `PAGES['A40']['photos'][0]` in the drawing's new order, the evidence line first and no "Housing"; Rule 23.20's table prints that list. `PAGES['A40']['kicker']` stops printing on photo 1.
