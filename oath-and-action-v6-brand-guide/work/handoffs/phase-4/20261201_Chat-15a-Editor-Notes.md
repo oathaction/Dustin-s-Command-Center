@@ -68,6 +68,15 @@ Added 21:07 UTC, from the other owners' files.
 6. **The scan (item 6).** Run four times; the last run, made after the rest of these notes were written, is pasted under "Scan output". No run found a listed word or mark in our words. Its hand-read lists led to five fixes: the grade line's "compilation" (W15), two sentences of one length on page 10 (W03), three short sentences in a row on page 3 (W03), the poster's third agenda line repeating the standfirst (W12), and digits under ten in page 8's alt (H06). My own sentence that quoted the banned phrase was reworded so no check trips on it.
 7. **The quality bar (brief section 7).** Every headline is broken by sense, with each line counted; the report's page names, kickers and contents agree; section 2 of the words file gives the argument as one line from cover to back cover.
 
+## Explainer pass (2)
+
+Explainer words done (2), 22:25 UTC.
+
+1. **Dates.** P01.6, P01.13, P01.14 and P01.15 date the counts October 1, 2026, the piece's own month ("Reform 101 · October 2026", unchanged), where they said December 1. Each reason says the research lead verified on December 1, 2026 that no state changed type between October 1 and December 1, so the counts held on October 1. The source line keeps "Retrieved December 1, 2026", the day the sources were read, and its qualification now says "as of October 1, 2026".
+2. **Louisiana's note,** cut from 254 characters to 105: "Louisiana, multi-party: closed primaries for Congress, its top court, utility regulator and school board." The offices are named in plain words, and the reason gives each one's official name. The specs' notes slot (P01: columns 1 to 7, 56 characters a line) cannot hold four office names, so the note takes one line at the source line's full measure (107 characters), directly above it. That placement is a request to the design director.
+3. **The type definitions,** cut from 631 characters to 548 to fit the notes slot's 560. Each keeps the meaning the research lead checked.
+4. **Still over its slot:** the source line, at 754 characters against the specs' "Up to 3 lines of 107" (321), since DV15a-15 adds two sources in all their parts after the specs were written. Request to the design director: give the source line the lines it needs at the caption size, or move the explainer's sources to the back face's foot. Cutting a source's parts would break Rule 13.6.
+
 ## Explainer pass
 
 Explainer words done, 22:22 UTC.
@@ -109,6 +118,7 @@ Design-only faults (3, 6's sizes, 8, 10, 11, 16, 17, 18) and the design parts of
 - **DD-1, to the design director and the data lead:** draw the public's two chances to take part as notes inside steps 2 and 3 of page 6's process explainer, so the route keeps the four numbered steps pages 3 and 8 count (DV15a-5 places the public "as steps of their own", which would make six). The icon named "Committee hearing" leaves with the other icons.
 - **DD-2, to the design director:** settled by the creative director's fault 2 (1,536 by 720 pt, cropped from a 3:2 original).
 - **DD-4, to the design director:** a column for P06's photograph in the specs' section 2.3 (fault 2, item 5); the placeholder's focal point and light lines are mine until it exists.
+- **DD-5, to the design director:** P01's Louisiana note runs one line at the source line's full measure (105 of 107 characters), and P01's source line needs about 8 lines of 107 where the specs give 3 (explainer pass (2), item 4).
 - **To chat 15:** this file writes apostrophes and quotation marks straight; the pages set them typographic (D3-1595).
 - **DD-3, to the design director:** confirm each page's alt (words file, 6.3) against the final layouts, and whether the cover and back cover drop the running foot and folio, as our words do.
 - **RL-1, to the research lead:** check my six one-line glosses of the primary types (P01, notes) against the Election Assistance Commission's own definitions page; the spreadsheet holds none.
@@ -154,10 +164,10 @@ All scripts are in `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-03
 
 ## Scan output
 
-`scan_words.py` after the explainer pass, over the 301 elements of our words (Part A) and over this file and the words file whole (Part B). Part A's listed checks must read 0; its "read by hand" lists are what I read for W15, W12, W03 and H06. This run found nothing to fix.
+`scan_words.py` after the explainer's second pass, over the 301 elements of our words (Part A) and over this file and the words file whole (Part B). Part A's listed checks must read 0; its "read by hand" lists are what I read for W15, W12, W03 and H06. This run found nothing to fix: "utility" is a match on its ending, and the note's list of offices has the four items the facts hold.
 
 ```
-Run 22:22:46 UTC
+Run 22:25:10 UTC
 === Part A: our words, 301 elements
 -- em dash: 0
 -- en dash: 0
@@ -196,7 +206,7 @@ Run 22:22:46 UTC
    R10 Subhead: "question"
    R11 Paragraph: "quantity"
    P01 Block 2: "election"
-   P01 Notes, what each type means: "election"
+   P01 Note on Louisiana: "utility"
    P01 Source line: "elections"
    P01 Your move: "oathandaction"
    P01 Foot address: "oathandaction"
@@ -216,7 +226,7 @@ Run 22:22:46 UTC
    7 A03: "question"
    7 A03: "completions"
    P05 fallback: "election"
--- three-item list, read by hand (W12): 37
+-- three-item list, read by hand (W12): 36
    R01 Photograph placeholder: "meeting in a school cafeteria, with folding tables and paper"
    R01 Photograph placeholder: "agendas, and the board and the"
    R01 Photograph placeholder: "what, where and when"
@@ -230,8 +240,7 @@ Run 22:22:46 UTC
    R11 Paragraph: "person, date and source"
    P01 Standfirst: "What the rule says, who it leaves out and how"
    P01 Chart, read aloud: "Massachusetts among them, open 15 and multi"
-   P01 Notes, what each type means: "whom Massachusetts calls unenrolled, choose one party's primary, and members"
-   P01 Note on Louisiana: "its Supreme Court, its Public Service Commission and its"
+   P01 Note on Louisiana: "its top court, utility regulator and school"
    P01 Source line: "secondary source compiling state laws, Primary Types and Laws"
    P01 Source line: "count from the commission's table, with New Mexico and Louisiana"
    P05 Chart, read aloud: "by age group, in 2020 and 2024"
@@ -394,8 +403,7 @@ Run 22:22:46 UTC
    P01 Block 2: [13, 12]
    P01 Block 3: [22, 15]
    P01 Reading guide: [22, 6, 12]
-   P01 Notes, what each type means: [9, 13, 22, 22, 7, 31]
-   P01 Note on Louisiana: [29, 10]
+   P01 Notes, what each type means: [9, 12, 19, 20, 7, 21]
    P01 Source line: [2, 19, 4, 18, 4, 26, 4, 34, 4, 1, 5]
    P01 Tracker: [16, 3, 7]
    P01 Your move: [14, 5]
