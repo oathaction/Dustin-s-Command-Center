@@ -585,6 +585,17 @@ Word fields only, from my draft: `PAGES['A22']['view_alts']` for `youtube-sizes`
 
 phase4_ch22_build.py: done, 21:43 UTC
 
+## The data lead's two faults in A38's words (SO-8 reread; the main session's word at 22:05 UTC)
+
+1. **The transcript's "On screen" line.** `video-frame.mjs` writes it itself (line 939: "… and its source line, which the voice reads."), so the fix is Engineer V's; the words are now keys in `PAGES['A38']['transcript']`:
+   - `on_screen`, a list in time order, each `{at, words}`: 0:00, "The Oath & Action monogram, L8, at the top right of every frame."; 0:03, "The name plate: Dustin Cathcart, Founder and Editor."; 0:08, "Chart S04, reported voting by age, 2020 and 2024, as the chart kit draws it on a scale from 40 to 80 percent:" then each group's two rates and row words, read from S04's data and spec, then "Under it, its source line:" and S04's whole line from `s04.json` in quotation marks, word for word. The 0:08 entry carries `link: 'table'`.
+   - `table_words`, "The table behind chart S04, reported voting by age, 2020 and 2024", with the existing `table_link`.
+   - **Words for Engineer V (`video-frame.mjs`, the transcript):** replace the hard-coded "On screen" paragraph with `T.on_screen`, each entry as "On screen at {at}: {words}" in time order (or each placed after the cue at its time), and print the table's link, `T.table_words` to `T.table_link` with "(Illustrative address)", right after the 0:08 entry. No word in it says the voice reads the source line.
+2. **The host's cue.** "whether they voted in 2020 / and again in 2024" suggested the same people answered twice. Now: "The Census Bureau asks a sample" / "of citizens whether they voted" / "after each federal election." (0:03 to 0:08, each one line of 34 characters or fewer). The host frames' captions and alts and Rule 23.14's `fail_caption` follow.
+- Run under the lock (22:01:12 UTC): `--check` and the write, exit 0, 24 rules and 51 specimens; `git status` before and after: only `specimens/manifest-social.json` and `s-23-14-failure.html` moved. `check_turn.py` on `--page-words all`: no fault (35 cues within AL-57; every limit kept; the step and tagline spoken; no must-not word, em dash or "studio").
+
+phase4_ch23_build.py: done, 22:01 UTC
+
 ## Words for
 
 Low priority: none of these reaches the guide page today. Place them when the file is open anyway, and fold the specs into the same kit rebuild, since a spec is one of its plate's inputs.
