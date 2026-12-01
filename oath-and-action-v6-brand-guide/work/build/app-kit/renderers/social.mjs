@@ -483,6 +483,19 @@ export async function build(args) {
       if (rec) rec.png = path.basename(webp);
     }
   }
+  // EV14-2 (the design director's turn 2): on each TikTok photo, no word's ink within 14 px of the sign-off's box, read on the
+  // export's own pixels (export_checks.py's ink_box), whatever its line box does
+  if (spec.id === 'A40' && o.export) {
+    const items = (facts.views || []).filter((x) => x.png && /^photo-\d$/.test(x.key)).map((x) => ({ key: x.key, png: path.join(o.exports, x.png), sign: (r.views.find((v) => v.key === x.key) || {}).sign_off, rects: x.words.filter((w) => !w.label).flatMap((w) => w.rects.map((rr) => [w.text.slice(0, 30), rr])) }));
+    const py = 'import sys, json\nsys.path.insert(0, sys.argv[1])\nimport numpy as np\nfrom PIL import Image\nfrom export_checks import ink_box\nout = []\nfor it in json.load(sys.stdin):\n  px = np.asarray(Image.open(it["png"]).convert("RGB")).astype(int)\n  s = it["sign"]; b = [s["x"], s["y"], s["size"], s["size"]]\n  near = None\n  for t, r in it["rects"]:\n    k = ink_box(px, r)\n    if not k: continue\n    dx = max(b[0] - (k[0] + k[2]), k[0] - (b[0] + b[2]), 0); dy = max(b[1] - (k[1] + k[3]), k[1] - (b[1] + b[3]), 0)\n    d = (dx * dx + dy * dy) ** 0.5\n    if near is None or d < near[0]: near = [round(float(d), 1), t]\n  out.append({"key": it["key"], "nearest": near})\nprint(json.dumps(out))\n';
+    const g = spawnSync('python3', ['-I', '-c', py, path.join(ROOT, 'work/build/app-kit/tools')], { input: JSON.stringify(items), encoding: 'utf8' });
+    if (g.status !== 0) out.faults.push(`the ink guard did not run: ${(g.stderr || '').trim().slice(0, 200)}`);
+    else for (const x of JSON.parse(g.stdout)) {
+      const rec = facts.views.find((v) => v.key === x.key); if (rec) rec.ink_to_sign_off = x.nearest;
+      if (x.nearest && x.nearest[0] < 14) out.faults.push(`${x.key}: "${x.nearest[1]}" has ink ${x.nearest[0]} px from the sign-off's box, under 14 (EV14-2)`);
+      console.log(`  ${spec.id} ${x.key}: nearest ink to the sign-off ${x.nearest ? x.nearest[0] + ' px ("' + x.nearest[1] + '")' : '-'}`);
+    }
+  }
   return out;
 }
 
@@ -571,6 +584,7 @@ function app_a39() {
         + `<div style="position:absolute;left:${bx + av + 24}px;top:${avy}px;width:${1070 - av - 24}px">${words}</div>`
         + `<div style="padding:${r2(avy + av + 24)}px 0 16px ${bx}px;display:grid;gap:16px">${part_box(PLAT(F, 'youtube_tabs', 'YouTube’s tabs'), { ground: 'white', style: 'width:1070px;height:40px' })}${grid}</div></div></div>`;
     return { key: `channel-${w}`, w: narrow ? 390 : 1440, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: narrow ? 360 : 320, html,
+      ...(narrow ? {} : { export: { name: 'YouTube-Channel-Page-1440xHEIGHT', platform: null, note: 'the channel page as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL-71)' } }),
       alt: pick(VA(W, `channel-${w}`), `A39 channel-${w} alt`, `Oath & Action’s YouTube channel at a ${w} px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, ${bw} px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a ${av} px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “${q}”.`) };
   };
   views.push(chan(1440), chan(390));
@@ -640,6 +654,7 @@ function app_a41() {
     const tagline = est_tag(pick(TG(W, `${kind}-${w}`), `A41 ${kind}-${w}`, comp ? 'The cover, the logo and their places: measured December 1, 2026; the column’s parts: our estimate' : `Every place and size here: ${F.estimate}`), { ground: 'white' });
     const fw = narrow ? 390 : 1440;
     return { key: `${kind}-${w}`, w: fw, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: narrow ? 360 : 320,
+      ...(narrow ? {} : { export: { name: comp ? 'LinkedIn-Company-Page-1440xHEIGHT' : 'LinkedIn-Personal-Profile-1440xHEIGHT', platform: null, note: `the ${comp ? 'company page' : 'personal profile'} as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL-71)` } }),
       html: `<div class="so so--white" style="width:${fw}px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:${fw}px">`
         + part_box(PLAT(F, 'linkedin_top', 'LinkedIn’s top bar'), { ground: 'white', style: `position:absolute;left:0;top:0;width:${fw}px;height:${narrow ? 56 : 52}px` })
         + `<div style="position:absolute;left:${cx}px;top:${cy}px">${head}</div>${mark}`
@@ -659,43 +674,51 @@ function app_a41() {
 // chart kit's 13 px words land at 36.3 px (a 387 px feed, which kit-frame states from the floor)
 const K40 = 1080 / 387, k40 = (n) => +(n * K40).toFixed(3);
 const S20_SHORT = 'Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action.';
-// DL14-10: each phrase of a short or record line is the whole line's own: its words, in order, in the chart's source line
+// DL14-10 with EV14-3 (the data lead's ruling, 21:29 UTC): each phrase of a short or record line runs whole in the chart's source line
 export function phrases_faults(short, whole, where) {
-  const n = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
-  const W = n(whole).split(/[\s,;:.()/]+/).filter(Boolean);
-  return n(short).replace(/^(source|record):\s*/, '').split(/(?:,\s|;\s|\.\s)/).map((p) => p.replace(/\.$/, '').trim()).filter(Boolean).filter((p) => {
-    const ws = p.split(/[\s,;:.()/]+/).filter(Boolean); let at = 0;
-    for (const w of ws) { const i = W.indexOf(w, at); if (i < 0) return true; at = i + 1; }
-    return false;
-  }).map((p) => `${where}: the phrase "${p}" is not the chart's source line's own, its words in order (DL14-10)`);
+  const n = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  const W = n(whole);
+  return n(short).replace(/^(source|record):\s*/, '').split(/(?:,\s|;\s|\.\s)/).map((p) => p.replace(/\.$/, '').trim()).filter(Boolean)
+    .filter((p) => !W.includes(p))
+    .map((p) => `${where}: the phrase "${p}" is not a run of the chart's whole source line (DL14-10, EV14-3)`);
 }
 async function a40_photos() {
   const g = PW23('A30'), F = g.frame, W = PW23('A40');
   const d = await chart_still('s20', 236);
   const s = d.spec, faults = d.faults.map((x) => `S20 at 236 px: ${x}`);
   const place = pick(W.place, 'A40 place', '{n} of {total}');
-  const kick = W.kicker || JSON.parse(composed('A40 kicker', JSON.stringify(['Finding', ' · Homeownership'])));
   const record = pick(W.record, 'A40 record line (DL14-6)', 'Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025');
   const short = pick(W.source_short, 'A40 short source line (DL14-6)', S20_SHORT);
   faults.push(...phrases_faults(short, s.source_line, 'A40 short line'), ...phrases_faults(record, s.source_line, 'A40 record line'));
   const notes = W.notes || JSON.parse(composed('A40 photos 3 and 4 (S20’s notes 1 and 3)', JSON.stringify([s.notes[0], s.notes[2]])));
   const svg = sized(d.svg, k40(236), k40(d.h));
   const T = (t, size, lh, extra = '') => `<p class="so-t" style="font-size:${k40(size)}px;line-height:${lh}px${extra}">${t}</p>`;
+  const measure = pick(W.chart_measure, 'A40 chart_measure (the data lead’s item 3)', 'Homeownership rate, percent of households, by age of the householder');
+  // the record line under a photo's words, so a photo saved alone keeps where its figures come from (DL13b-7; the data
+  // lead's item 2); 590 px holds DL14-6's two lines (EV14-2: the guard is on the ink, 14 px from the sign-off)
+  const rec = (top) => T(esc(record), 13, 47, `;margin-top:${top}px;width:590px;text-wrap:balance;color:var(--oa-color-text-secondary-on-newsprint)`);
+  // photo 1's title takes TikTok's whole safe width above y 840 and the narrower width under it, so its ten lines at 660 px
+  // become seven and the record line fits above the place line: two floats at the right, the first as tall as the lines
+  // that end above y 840 (from the title's top at y 311), the second 180 px wide from there down
+  // photo 2's record line 24 px under the chart's lowest label (its baseline in the kit's drawing plus 4 px of descent),
+  // not under the drawing's box, whose foot is empty; a drawing with transforms keeps the box's foot
+  const low = /transform=/.test(d.svg) ? null : Math.max(...[...d.svg.matchAll(/<text\b[^>]*?\sy="([\d.]+)"/g)].map((m) => +m[1]));
+  const ink_gap = low == null ? 0 : r2(24 - k40(d.h - (low + 4)));
+  const t_top = 240 + 47 + 24, t_lh = r2(k40(26) * 1.08), above = Math.floor((840 - t_top) / t_lh) * t_lh;
   const body = [
-    kicker(kick).replace('<p class="so-k">', `<p class="so-k" style="font-size:${k40(13)}px">`)
-      + `<p class="so-h3" style="margin-top:16px;font-size:${k40(26)}px;width:660px;text-wrap:balance">${esc(s.title)}</p>`
-      + T(esc(s.grade_line), 15, 52, ';margin-top:16px;width:660px;color:var(--oa-color-text-secondary-on-newsprint)'),
-    `<p class="so-lab" style="font-size:${k40(13)}px">${esc(s.evidence_label)}</p><div style="margin-top:12px;width:${k40(236)}px">${svg}</div>`
-      // DL14-6: two lines at about the chart's width; DD-4c's x 660 holds three, which meet the place line (Not fixed EV14-2)
-      + T(esc(record), 13, 47, ';margin-top:16px;width:590px'),
-    T(esc(notes[0]), 17, 64, ';width:660px'),
-    T(esc(notes[1]), 17, 64, ';width:660px'),
-    T(short.split(/(?<=\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),
+    `<p class="so-t" style="font-size:${k40(13)}px;line-height:47px"><span style="font-family:var(--oa-type-h3-font-family);font-weight:800;color:var(--oa-color-text-primary-on-newsprint)">${esc(s.evidence_label)}</span> · <span style="color:var(--oa-color-text-secondary-on-newsprint)">${esc(s.grade_line)}</span></p>`
+      + `<div style="margin-top:24px;width:840px"><span style="float:right;width:0;height:${r2(above)}px"></span><span style="float:right;clear:right;width:180px;height:1400px"></span>`
+      + `<p class="so-h3" style="font-size:${k40(26)}px;text-wrap:pretty">${esc(s.title)}</p>` + rec(24) + `</div>`,
+    kicker([s.evidence_label, ` · ${measure}`]).replace('<p class="so-k">', `<p class="so-k" style="font-size:${k40(13)}px;width:840px">`)
+      + `<div style="margin-top:12px;width:${k40(236)}px">${svg}</div>` + rec(ink_gap),
+    T(esc(notes[0]), 17, 64, ';width:660px') + rec(24),
+    T(esc(notes[1]), 17, 64, ';width:660px') + rec(24),
+    T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),
   ];
   const html = body.map((b, i) => `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:120px;top:240px;width:840px">${b}</div>`
     + `<p class="so-t" style="position:absolute;left:120px;bottom:660px;font-size:${k40(13)}px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)">${esc(place.replace('{n}', i + 1).replace('{total}', body.length))}</p>`
     + sign_off(684, 1164, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`);
-  return { g, F, W, d, s, html, faults, place, short, record, notes, kick };
+  return { g, F, W, d, s, html, faults, place, short, record, notes };
 }
 async function app_a40() {
   const A = await a40_photos(), { F, W, s } = A, P = A.g.profile;
@@ -778,7 +801,7 @@ function s76_card() {
 function linkedin_column(F, P, card_html, cw, ch, words, col) {
   return `<div style="width:${col}px;display:grid;gap:10px">`
     + `<div class="so-row">${avatar(48).replace('class="so-av"', 'class="so-av so-av--sq"')}<div class="so-col so-ui" style="font-size:14px;line-height:20px"><span class="nm">${esc(P.name)}</span>${est_tag(PLAT(F, 'linkedin_name', 'Typed by LinkedIn'), { ground: 'white' })}</div></div>`
-    + (words ? `<p class="so-ui" style="font-size:14px;line-height:20px">${esc(words)}</p>` : '')
+    + (words ? `<p class="so-ui" style="font-size:14px;line-height:20px">${esc(words).replace(/\n/g, '<br>')}</p>` : '')
     + pic(card_html, cw, ch, col)
     + part_box(PLAT(F, 'linkedin_buttons', 'LinkedIn’s buttons and counts'), { ground: 'white', style: `width:${col}px;height:36px` }) + `</div>`;
 }
@@ -801,7 +824,7 @@ function a37_linkedin(c_html, kick, head, W) {
   const words = pick((W.linkedin || {}).post, 'A37 linkedin post', W.post);
   const col = (w) => `<div style="width:${w}px;display:grid;gap:10px">`
     + `<div class="so-row">${avatar(48).replace('class="so-av"', 'class="so-av so-av--sq"')}<div class="so-col so-ui" style="font-size:14px;line-height:20px"><span class="nm">${esc(P.name)}</span>${est_tag(PLAT(F, 'linkedin_name', 'Typed by LinkedIn'), { ground: 'white' })}</div></div>`
-    + `<p class="so-ui" style="font-size:14px;line-height:20px">${esc(words)}</p>`
+    + `<p class="so-ui" style="font-size:14px;line-height:20px">${esc(words).replace(/\n/g, '<br>')}</p>`
     + pic(c_html.replace(/sh-b-keyline/g, `a37-l${w}-b`), 1200, 630, w)
     + part_box(PLAT(F, 'linkedin_card_title', 'LinkedIn’s title line and domain, typed from the page'), { ground: 'white', style: `width:${w}px;height:52px` })
     + part_box(PLAT(F, 'linkedin_buttons', 'LinkedIn’s buttons and counts'), { ground: 'white', style: `width:${w}px;height:36px` }) + `</div>`;

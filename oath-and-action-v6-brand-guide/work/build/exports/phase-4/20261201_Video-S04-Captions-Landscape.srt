@@ -1,69 +1,139 @@
 1
-00:00:00,000 --> 00:00:03,900
-Dustin Cathcart: Which age groups reported
-voting in 2024?
+00:00:00,000 --> 00:00:01,700
+Dustin Cathcart: Which age groups
 
 2
-00:00:03,900 --> 00:00:07,000
-Here is what the Census Bureau’s survey
-shows.
+00:00:01,700 --> 00:00:03,000
+reported voting in 2024?
 
 3
-00:00:08,000 --> 00:00:12,500
-Citizens 18 to 24 reported voting at 47.7
-percent, down 3.7 points.
+00:00:03,000 --> 00:00:04,700
+Citizens told the Census Bureau
 
 4
-00:00:12,500 --> 00:00:15,200
-Those 65 and over stayed near 75 percent.
+00:00:04,700 --> 00:00:06,200
+whether they voted in 2020
 
 5
-00:00:15,200 --> 00:00:19,600
-So the gap between the youngest and the
-oldest grew from 23 points
+00:00:06,200 --> 00:00:08,000
+and again in 2024.
 
 6
-00:00:19,600 --> 00:00:21,100
-to 27.
+00:00:08,000 --> 00:00:09,800
+Citizens 18 to 24 reported voting
 
 7
-00:00:21,100 --> 00:00:23,200
-Our source: U.S. Census Bureau,
+00:00:09,800 --> 00:00:11,500
+at 47.7 percent, down 3.7 points
 
 8
-00:00:23,200 --> 00:00:27,300
-Current Population Survey Voting and
-Registration Supplement,
+00:00:11,500 --> 00:00:13,200
+from 2020. Those 65 and over
 
 9
-00:00:27,300 --> 00:00:31,700
-Table A-1, reported voting by age, and
-Table 1 with the Source and
+00:00:13,200 --> 00:00:15,000
+stayed near 75 percent.
 
 10
-00:00:31,700 --> 00:00:35,600
-Accuracy statements, November 2020 and
-2024, United States.
+00:00:15,000 --> 00:00:16,800
+Citizens 25 to 44 fell 2.4 points,
 
 11
-00:00:35,600 --> 00:00:37,900
-Retrieved November 6 and 11, 2026.
+00:00:16,800 --> 00:00:18,500
+to 60.2 percent.
 
 12
-00:00:37,900 --> 00:00:41,100
-Self-reported voting among citizens 18 and
-over;
+00:00:18,500 --> 00:00:20,300
+For those 45 to 64, a fall of
 
 13
-00:00:41,100 --> 00:00:45,400
-margins of error computed by Oath & Action
-from the constants the
+00:00:20,300 --> 00:00:23,000
+1.0 point is too close to call.
 
 14
-00:00:45,400 --> 00:00:47,700
-Bureau publishes for that purpose.
+00:00:23,000 --> 00:00:25,000
+Our margins of error use constants
 
 15
-00:00:47,700 --> 00:00:51,800
-Our step, with its date and place, waits
-on the research lead.
+00:00:25,000 --> 00:00:27,000
+the Bureau publishes for them.
+
+16
+00:00:30,000 --> 00:00:31,700
+So the gap between the youngest
+
+17
+00:00:31,700 --> 00:00:32,700
+and the oldest
+
+18
+00:00:32,700 --> 00:00:35,000
+grew from 23 points to 27.
+
+19
+00:00:35,000 --> 00:00:36,200
+These are answers to
+
+20
+00:00:36,200 --> 00:00:37,600
+the Census Bureau’s survey,
+
+21
+00:00:37,600 --> 00:00:38,600
+which run higher
+
+22
+00:00:38,600 --> 00:00:40,000
+than counted ballots.
+
+23
+00:00:40,000 --> 00:00:41,700
+The figures come from Table A-1
+
+24
+00:00:41,700 --> 00:00:43,500
+of the survey’s voting supplement,
+
+25
+00:00:43,500 --> 00:00:45,500
+November 2020 and 2024.
+
+26
+00:00:50,000 --> 00:00:51,800
+The Census Bureau invites comments
+
+27
+00:00:51,800 --> 00:00:52,800
+on the questions
+
+28
+00:00:52,800 --> 00:00:54,600
+in its American Community Survey.
+
+29
+00:00:54,600 --> 00:00:55,800
+Send yours by email
+
+30
+00:00:55,800 --> 00:00:57,000
+or at Regulations.gov.
+
+31
+00:00:59,000 --> 00:01:00,000
+Comment on the
+
+32
+00:01:00,000 --> 00:01:01,500
+American Community Survey
+
+33
+00:01:01,500 --> 00:01:02,800
+by January 4, 2027.
+
+34
+00:01:02,800 --> 00:01:04,000
+A country that answers
+
+35
+00:01:04,000 --> 00:01:05,000
+to its people.

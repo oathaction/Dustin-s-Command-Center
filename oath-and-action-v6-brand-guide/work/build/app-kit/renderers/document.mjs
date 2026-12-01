@@ -22,7 +22,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, type_css } from '../lib.mjs';
 import { GEN23, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
-import { sign_off, hinge_b, kicker, sized, word_overlaps } from './social.mjs';
+import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults } from './social.mjs';
 
 export const type = 'document';
 const K = 2.8125, M = 64, SIGN = 96, BAND = 224;
@@ -61,9 +61,9 @@ function css() {
 .dc-h2{${type_css('label')};font-size:${FLOOR}px;line-height:1.4;color:var(--oa-color-text-primary-on-newsprint)}
 .dc-ev{font-family:var(--oa-type-body-font-family);font-size:${px(15)}px;line-height:1.5;color:var(--oa-color-text-primary-on-newsprint)}
 .dc-ev b{font-weight:700}
-.dc-body{font-family:var(--oa-type-body-font-family);font-size:${px(17)}px;line-height:1.45;color:var(--oa-color-text-primary-on-newsprint);text-wrap:pretty}
+.dc-body{font-family:var(--oa-type-body-font-family);font-size:${px(17)}px;line-height:1.4;color:var(--oa-color-text-primary-on-newsprint);text-wrap:pretty}
 .dc-small{font-family:var(--oa-type-body-font-family);font-size:${px(15)}px;line-height:1.5;color:var(--oa-color-text-primary-on-newsprint);text-wrap:pretty}
-.dc-rec{font-family:var(--oa-type-body-font-family);font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-secondary-on-newsprint)}
+.dc-rec{font-family:var(--oa-type-body-font-family);font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-secondary-on-newsprint);text-wrap:balance}
 .dc-tag{font-family:var(--oa-type-h3-font-family);font-weight:800;font-size:${px(26)}px;line-height:1.08;letter-spacing:-0.01em;color:var(--oa-color-text-primary-on-newsprint)}
 .dc-tag .ln{display:block}
 .dc-fig .oac-svg{display:block;max-width:none}
@@ -71,7 +71,7 @@ function css() {
 .dc-tb th{font-weight:700;text-align:left;vertical-align:bottom;padding:0 ${px(6)}px ${px(6)}px 0;border-bottom:2px solid var(--oa-color-border-strong)}
 .dc-tb td{text-align:left;vertical-align:top;padding:${px(5)}px ${px(6)}px ${px(5)}px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 .dc-tb th.n,.dc-tb td.n{text-align:right}
-.dc-tb th[scope=row]{font-weight:700;border-bottom:1px solid var(--oa-color-border-hairline);vertical-align:top;padding:${px(5)}px ${px(6)}px ${px(5)}px 0}
+.dc-tb th[scope=row]{font-weight:700;white-space:nowrap;border-bottom:1px solid var(--oa-color-border-hairline);vertical-align:top;padding:${px(5)}px ${px(6)}px ${px(5)}px 0}
 .dc-ill{${type_css('label')};font-size:${FLOOR}px;padding:0 ${px(2)}px;border:1px solid var(--oa-color-border-strong-on-newsprint);color:var(--oa-color-text-secondary-on-newsprint);white-space:nowrap}
 .dc-band{position:absolute;left:0;right:0;top:${1350 - BAND}px;height:${BAND}px;box-sizing:border-box;background:var(--oa-color-surface-charcoal);color-scheme:dark}
 .dc-place{position:absolute;left:${M}px;bottom:${M}px;font-family:var(--oa-type-body-font-family);font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-secondary-on-charcoal)}
@@ -93,11 +93,15 @@ async function pages_of(spec) {
   const head = W.headline || JSON.parse(composed('A43 headline (two lines, B joins them)', JSON.stringify(DRAFT.headline)));
   const heads = DRAFT.heads.map((h, i) => (W.pages && W.pages[i] && W.pages[i].heading) || (i ? composed(`A43 pages[${i}].heading`, h) : h));
   const record = pick(W.record, 'A43 record line (DL14-8)', DRAFT.record);
+  // EV14-3: each of the record line's phrases runs whole in S18's line as the chart kit prints it
   const place = pick(W.place, 'A43 place', DRAFT.place);
   const site = W.site || JSON.parse(composed('A43 site (the address as DR-308 allows, Illustrative)', JSON.stringify(DRAFT.site)));
   const tl0 = W.tagline || shared.tagline || ['A country that answers', 'to its people.'];
   const tag = Array.isArray(tl0) ? tl0 : [tl0.replace(/\s+to its people\.$/, ''), 'to its people.'];
   if (tag.join(' ') !== 'A country that answers to its people.') faults.push('the tagline is not the locked line (H01)');
+  faults.push(...phrases_faults(record, (d.src || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'), 'A43 record line'));
+  // the record line under a page's words wherever the page prints a figure (the data lead's item 2: pages 1, 3 and 4)
+  const rec = (top) => `<p class="dc-rec" style="margin-top:${top}px">${esc(record)}</p>`;
   // DL14-10: the figures, read from the data file, must be the drawing's own
   const rows = csv_rows();
   const drawn = d.svg.replace(/<[^>]+>/g, ' ');
@@ -120,19 +124,19 @@ async function pages_of(spec) {
   P.push(kicker(kick).replace('<p class="so-k">', '<p class="so-k">')
     + `<h1 class="so-hl" style="margin-top:40px;font-size:110px"><span class="ln">${esc(head[0])}</span> <span class="ln">${hinge_b(110, 'a43-b')}&nbsp;${esc(head[1]).replace(/ /g, '&nbsp;')}</span></h1>`
     + `<p class="dc-ev" style="margin-top:64px"><b>${esc(s.evidence_label)}</b> · ${esc(s.grade_line)}</p>`
-    + `<p class="dc-body" style="margin-top:${px(8)}px">${esc(s.title)}</p>`);
+    + `<p class="dc-body" style="margin-top:${px(8)}px">${esc(s.title)}</p>` + rec(32));
   // page 2: a one-line heading, S18 drawn by the chart kit at 338 layout px, nothing redrawn, a figure with S18's alt; the record line
   P.push(`<h2 class="dc-h2">${esc(heads[1])}</h2>`
     + `<div class="dc-fig" style="margin-top:8px">${svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<svg\b/, `<svg role="img" aria-label="${esc(s.alt)}"`)}</div>`
-    + `<p class="dc-rec" style="margin-top:24px">${esc(record)}</p>`);
+    + `<p class="dc-rec" style="margin-top:8px">${esc(record)}</p>`);
   // page 3: the measure line and the notes
   P.push(`<h2 class="dc-h2">${esc(heads[2])}</h2>`
     + `<p class="dc-body" style="margin-top:16px">${esc(s.measure_line)}</p>`
-    + s.notes.map((n) => `<p class="dc-body" style="margin-top:24px">${esc(n)}</p>`).join(''));
+    + s.notes.map((n) => `<p class="dc-body" style="margin-top:16px">${esc(n)}</p>`).join('') + rec(16));
   // page 4: the table as text (Rule 14.141 keeps the table with the chart)
-  P.push(`<h2 class="dc-h2">${esc(heads[3])}</h2><div style="margin-top:24px">${tb}</div>`);
+  P.push(`<h2 class="dc-h2">${esc(heads[3])}</h2><div style="margin-top:24px">${tb}</div>` + rec(24));
   // page 5: S18's whole source line, as the chart kit prints it
-  const sentences = src_text.split(/(?<=\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' ');
+  const sentences = src_text.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' ');
   P.push(`<h2 class="dc-h2">${esc(heads[4])}</h2><p class="dc-small" style="margin-top:16px">${sentences}</p>`);
   // page 6: the tagline, and where to read the chart and its table on our site, in words
   P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
@@ -180,7 +184,7 @@ export async function build(args) {
   for (const v of facts.views) for (const w of v.words || []) {
     if (/^\d+ of \d+$/.test(w.text)) continue;
     const foot = Math.max(...w.rects.map((rr) => rr[1] + rr[3]));
-    if (foot > 1350 - BAND + 0.5) { out.faults.push(`${v.key}: "${w.text.slice(0, 40)}" reaches the band, its foot at y ${Math.round(foot)}`); break; }
+    if (foot > 1350 - BAND - 16 + 0.5) { out.faults.push(`${v.key}: "${w.text.slice(0, 40)}" ends ${Math.round(1350 - BAND - foot)} px above the band, under 16 (craft check 9)`); break; }
   }
   const title = D.title;
   const page = `<!doctype html>

@@ -623,6 +623,10 @@ export function cues_of(text, n) {
   if (cur.length) cues.push(cur.join(' '));
   return cues;
 }
+// a cue's own lines where the editor breaks it at a phrase (a lines list, or a line break in its text), else its text
+// broken at n characters; and its words as one run, for the timing and the transcript (the editor's request, chat 14)
+export const cue_lines = (c, n) => (Array.isArray(c.lines) && c.lines.length ? c.lines : /\n/.test(c.text || '') ? String(c.text).split(/\n/).map((x) => x.trim()).filter(Boolean) : wrap_chars(c.text, n));
+export const cue_text = (c) => (Array.isArray(c.lines) && c.lines.length ? c.lines.join(' ') : String(c.text || '').replace(/\s*\n\s*/g, ' ')).trim();
 const ts = (s, sep) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, x = Math.floor(ms / 1000) % 60, r = ms % 1000;
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}${sep}${String(r).padStart(3, '0')}`; };
 // AL-57's timing: each cue on screen 1 to 7 seconds at 20 characters a second or fewer; here 15, with a floor of 1.5 s
@@ -630,7 +634,7 @@ const dur = (t) => Math.min(7, Math.max(1.5, +(t.length / 15).toFixed(1)));
 export function write_cues(cues, n) {
   const vtt = ['WEBVTT', ''], srt = [];
   cues.forEach((c, i) => {
-    const lines = wrap_chars(c.text, n);
+    const lines = cue_lines(c, n);
     vtt.push(`${ts(c.start, '.')} --> ${ts(c.end, '.')}`, ...(c.speaker ? [`<v ${c.speaker}>${lines[0]}`, ...lines.slice(1)] : lines), '');
     srt.push(String(i + 1), `${ts(c.start, ',')} --> ${ts(c.end, ',')}`, ...lines, '');
   });
@@ -699,7 +703,7 @@ async function render_dd4(spec) {
     const parts = [];
     const cap_n = spec.captions[ori].chars;
     const cue = fw.caption ? null : cue_for(v.kind);
-    const cap = fw.caption || (cue ? wrap_chars(cue.text, cap_n) : []);
+    const cap = fw.caption || (cue ? cue_lines(cue, cap_n) : []);
     if (!fw.caption) COMPOSED38.push({ where: `A38 frames.${v.key}.caption`, words: cap.join(' / ') });
     if (cap.length > 2) throw new Error(`A38 ${v.key}: ${cap.length} caption lines; Rule 16.11 allows two`);
     const csz = ori === 'landscape' ? 40 : 37.5, clh = ori === 'landscape' ? 46 : 43.125;
@@ -879,7 +883,9 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   cues.forEach((c, i) => {
     const d = c.end - c.start;
     if (d < 1 - 1e-6 || d > 7 + 1e-6) faults.push(`cue ${i + 1} lasts ${d.toFixed(2)} s, outside 1 to 7 (AL-57)`);
-    if (c.text.length / d > 20 + 1e-6) faults.push(`cue ${i + 1} runs ${(c.text.length / d).toFixed(1)} characters a second, over 20 (AL-57)`);
+    const t = cue_text(c);
+    if (t.length / d > 20 + 1e-6) faults.push(`cue ${i + 1} runs ${(t.length / d).toFixed(1)} characters a second, over 20 (AL-57)`);
+    for (const [cut, c2] of Object.entries(spec.captions)) { const ls = cue_lines(c, c2.chars); if (ls.length > 2 || ls.some((x) => x.length > c2.chars)) faults.push(`cue ${i + 1} does not set in two lines of ${c2.chars} characters for the ${cut} cut (AL-57)`); }
     if (i && c.start < cues[i - 1].end - 1e-6) faults.push(`cue ${i + 1} overlaps cue ${i}`);
   });
   facts.cues = cues;
@@ -907,7 +913,7 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   let speaker = null;
   const lines = cues.map((c) => {
     const who = c.speaker || speaker || 'Dustin Cathcart'; speaker = who;
-    const t = c.text.replace(new RegExp(`^${who}:\\s*`), '');
+    const t = cue_text(c).replace(new RegExp(`^${who}:\\s*`), '');
     return `<li><span class="tc">${ts(c.start, '.').slice(3, 8)}</span> <b>${esc(who)}:</b> ${esc(t)}</li>`;
   });
   const html = `<!doctype html>
