@@ -1,0 +1,36 @@
+# Chat 15a: the main session's notes
+
+Chat 15a runs beside chat 14 (DR-352) on "Oath & Action Brand Polish - Round 2", on `claude/oa-chat-15a` from chat 14's tip `bcd4370c`. The brief is `work/handoffs/phase-4/20261201_Chat-15a-Brief.md`. Calls are numbered 15a-1 onward here first, then the owners' in the order the close lists them.
+
+## Dustin's answers
+
+| # | Answer | Source |
+|---|---|---|
+| Q15a-1 | The report keeps V5's worked example; every invented figure, place, person, source and date is labeled Illustrative beside it; the research lead checks arithmetic, agreement between pages and the calendar, dated | Dustin, December 1, "As recommended" |
+| Q15a-2 | The editor carries V5's words for chapter 25's five approved pieces too, with DR-100 and DR-223; V5's other print pieces are listed only | Dustin, December 1, "As recommended" |
+| Q15a-3 | The table sign is a tent folded from 11 by 17 in to two 11 by 8.5 in faces | Dustin, December 1, "As recommended" |
+| Q15a-4 | CMYK values from a GRACoL 2013 profile, marked "to be proofed"; Newsprint as a light ink on white uncoated stock; no Pantone until a printer proofs; the values to board 3 by name | Dustin, December 1, "As recommended" |
+
+Chat 14's close logs these four as DR rows.
+
+## Routine calls
+
+- 15a-1 | The session runs on "Oath & Action Brand Polish - Round 2"; `get_environment` at the start reports it current, with the two network secrets (api.congress.gov, api.open.fec.gov) and `CENSUS_API_KEY` | Dustin's opening message; DR-300
+- 15a-2 | `claude/oa-chat-15a` is made from `claude/friendly-brahmagupta-tonmfa`'s tip `bcd4370c` (fetched December 1, about 20:05 UTC); this chat commits and pushes to it alone | DR-352
+- 15a-3 | The three key tests pass at 20:19:14 UTC: api.open.fec.gov 200 (518 bytes), api.congress.gov 200 (1,162 bytes), Census with `CENSUS_API_KEY` set 200 (42 bytes) | Dustin's "test each data key with one request before use"
+- 15a-4 | The upload matches the source manifest's V5 Polished file to the hash (`f4fff9cc...`), so the report is read from the same file Phase 0 counted | Source manifest, row 10
+- 15a-5 | V5 is extracted once by the main session into the scratch folder (`v5-extract/`, four text files) and rendered once (`v5-png/`, the twelve report pages at 816 by 1057 px in print media and eleven print pieces), so every owner reads one copy | CLAUDE.md "Large files"; one extraction serves five owners
+- 15a-6 | The V5 report holds no real figure: every figure, the town, its sources, the quoted reader and the meeting date are invented, as page 11 says. The keys check nothing in the report | Read in the extract; put to Dustin as Q15a-1
+- 15a-7 | V5's explainer chart headline ("Closed primaries are the largest group.") disagrees with its own bars (Open 18, Closed 15); the research lead and the editor settle it under Q15a-2 | Seen in `v5-print-01-One-page-explainer.png`
+- 15a-8 | The flyer's "Thursday, November 6" and the report's "Tuesday, November 4" fall on a Friday and a Wednesday in 2026 | Python's calendar, run at 20:20 UTC
+- 15a-9 | Provisional IDs `R01` to `R12` (report pages) and `P01` on (chapter 25's pieces), since chat 14 numbers its new kit specs from `a38` | One numbering per file; chat 15 assigns A-numbers after chat 14 closes
+- 15a-10 | The data visualization lead starts in wave 1 beside the research lead, the editor and the accessibility lead, ahead of the design director, in place of the plan's start beside the design director | V37's lesson: the data lead's rulings changed the specs before drawing; the design director reads them first
+- 15a-11 | The research lead's own new files carry the print and slide rows; the shared platform specifications file stays chat 14's to write, and chat 15 merges the rows | DR-352: new files alone; one writer per file
+
+## Done
+
+- The brief, 20:36 UTC.
+
+## Not tested
+
+- Nothing is built in this chat, so no guide check, quick check or export check runs here (DR-352).
