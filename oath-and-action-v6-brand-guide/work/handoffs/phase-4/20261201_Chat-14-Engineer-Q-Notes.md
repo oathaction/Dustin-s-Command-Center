@@ -6,6 +6,14 @@ Engineer Q, chat 14, Part A (brief section 3.1). Started 19:59 UTC, December 1, 
 
 - D4-xxx | The fast loop builds chapters 14, 22 and 23 with `proofs.json`, not 22 and 23 alone | A page of 22 and 23 alone carries no chart kit style (chapter 14 is the first to draw a chart) and no proofs captions, so it reads 19 chart words in frames at 1.00 to 1.12 to 1, 19 more codes from the proofs appendix and one 200 percent zoom fault the page of record does not have (D4-695 built its review page the same way)
 - D4-xxx | The diagnosis reads the generators as committed (HEAD), saved to scratch `head/` | The editor's turn on both generators began at 20:04 UTC; the failed check ran on the committed text, and my scratch copies of the chapter files match HEAD byte for byte
+- D4-xxx | The hatch patterns take a suffix a view, not one pattern a plate | A view placed alone (A30 profile-390 in `s-23-opener`) would lose its pattern, W12b-1's own fault; bytes unchanged; the design director agreed (20:20 UTC)
+- D4-xxx | The feed width comes from each card's own export floor (13 × width ÷ floor) | DD-2 set each floor as 13 px at the feed's width, so the number needs no second source: 390 for the cards, A27 and X's header
+- D4-xxx | The marks of DQ-1 and DQ-3 go on the guide's frame only, never on an export page | The working email is an export (HTML); a mark there would move a file a reader downloads
+- D4-xxx | One numeral a layer's words across an application's views | Two views in one row then key alike; a row of a later view starts at 2 or 3 (EQ14-1)
+- D4-xxx | A keyed numeral leaves typeScale for the overlay keys test | It is drawn at the frame's scale, so no size holds at every window; the floor is what a reader needs
+- D4-xxx | `oa-app.mjs` passes a view's `legend` into the plate | The plate's view fields are listed there; a legend kept in the frame's markup would cost the page its bytes twice. The edit staled every plate; chapters 16, 20 and 21's run orders cleared them with no export and no chapter file moved
+- D4-xxx | Each chapter's run order runs as its own kit process | A21 built after A04 to A20 in one process lost five inputs from its record (the kit records a file only where a plate reads it first)
+- D4-xxx | The legend's style is a `<style>` block of its own | Inside the rows' block it split chapter 20's shared block (C1 step 3a) and moved chapter 20's section by 491 bytes
 
 ## Diagnosis
 
@@ -186,6 +194,7 @@ Self-test plants added (each proves the narrowed test still catches our own word
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | EQ14-1 | My numbering, DQ-4 | A29's 375 px rows, A30's profile rows, A34's square | One numeral a layer's words across an application's views, so a row that shows a later view starts its legend at 2 or 3 ("2 Content, 343 px") | Number per row, which needs the kit to know the chapter's rows | The kit draws views, not rows; one numeral per words keeps two views in one row keyed alike | Open, low, for the design director at board 2 |
+| EQ14-3 | My look at the plates | A35's slides in `s-23-7-correct` | The numerals sit mid-card, clear of words but away from the corner of the box they key | Smaller boxes' keys outside the card, or a line from numeral to box | The design director's call; no word is covered | Open, low, board 2 |
 | EQ14-2 | The check's overlay test | Chapters 16, 20 and 21's overlays | Overlays drawn before the keys are listed (`overlayKeys.unkeyed`), not failed; with every switch on, their labels may draw under 13 px (CL12b-1, CD12b-S2) | DQ-4's keys there, on board 2's word (D4-734) | Approved chapters, unchanged in this chat | Open, for board 2 |
 
 ## Tested
@@ -196,8 +205,15 @@ Self-test plants added (each proves the narrowed test still catches our own word
 - `scripts/diag.js` (20:06 to 20:07 UTC) and `scripts/diag2.js` (20:09 to 20:10 UTC), read-only, on the 14, 22, 23 page at 1440 and 390 px: every off-scale and under-13 word with its frame, place, CSS scale and frame scale; every tracker the stage test counts; the tagline's nodes; overlay labels with every switch on; the ground and boxes under `s-23-2-failure`'s source line.
 - The committed generators compared with the scratch chapter copies (equal to HEAD).
 
+- Step 2: `guide_check.js --self-test` twice: after the stateWords fix (20:18 to 20:34 UTC, `selftest1.json`): PASS, 168 of 168 planted faults caught, 64 of 64 allowed cases left alone; after every check change (20:51 to 21:09 UTC, `selftest2.json`): PASS, 176 of 176 caught, 72 of 72 left alone, the 26 chat 14 plants among them. Both wrote their results to scratch.
+- Kit builds into scratch first (20:18, 20:28 and 20:33 UTC): 37 of 37 exports byte for byte the repository's each time; then into the repository: A22 to A37 at 20:19, 20:41 and 20:47 UTC, A04 to A21 as above. Every export the kit writes is byte for byte the same as before chat 14 (121 files; the exports manifest moved only in its time and in A35's alts).
+- The fast loop (14, 22, 23 with `proofs.json`) at 20:42 (two failures left in `s-22-7-correct`: the crops view's file, then a keyed numeral) and 20:48 to 20:51 UTC: no failure in chapters 22 and 23. A wider loop (14, 16, 20, 21, 22, 23 with `proofs.json`, 20:57 to 21:05 UTC): no failure in chapters 16, 20, 21, 22 or 23 at 1440 or 390 px; 53 keyed overlay words read with all 31 switches on, none under 13 px; 16 overlay words in chapters 16, 20 and 21 counted as unkeyed, 1 at 1440 and 2 at 390 under 13 px, listed (EQ14-2). Both loops' other 9 failures are chapter 14's alone, as on the baseline loop.
+- Strict build of the full tree to scratch at 20:56 UTC: exit 0, 0 warnings, 0 stale plates, 14,245,253 bytes (14,237,932 before, 7,321 more), 24 chapters, 430 rules, 812 specimens. Chapter 22 348,717 to 353,647 of 386,000; chapter 23 347,837 to 350,228 of 875,000; chapters 16, 20 and 21 the same to the byte (282,279, 786,173 and 1,258,000 bytes in the build report, before and after), each section's markup hashed equal to the page of record's, the head equal; the only other difference is the colophon's build time. (A first strict build at 20:52 warned once: `s-20-files` recorded the exports manifest from before the kit's last build; chapter 20's generator again moved only `manifest-web.json`'s recorded hashes.)
+- My own look at `s-22-2`, `s-22-6`, `s-22-7`, `s-23-4` and `s-23-7-correct` with their switches on at 1440 and 390 px (scratch `shots/`): numerals readable, legends live under the rows. On A35's slides every corner of both boxes holds words or marks, so the numerals fall back to the nearest clear place, mid-card (EQ14-3).
+
 ## Not tested
 
 - The full page's check (the main session's).
-- Any fix: none is made in this step.
+- The full page's quick check after step 2 (the main session's). My loops ran at 1440 and 390 px only; the four-width check is chat 14b's.
+- A screen reader on the new legends.
 - The contrast figure of 7.25 to 1 is computed from the computed colors and the boxes, not from captured pixels.

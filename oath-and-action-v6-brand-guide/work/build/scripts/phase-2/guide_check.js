@@ -142,6 +142,15 @@
 //                      frame's own width (its scale divided out) for under13, contrast and typeScale, whose sizes there
 //                      are D2-254's for the frame's width, its tokens and the chart sizes as they compute inside it. A
 //                      frame whose page is not inert and hidden, or whose alt is short, fails pageFrame and is read live
+// Added in chat 14 (December 1, 2026, QC13b-1 to QC13b-6 and the design director's DQ-1 to DQ-4):
+//   overlayKeys        every plate's switch turned on once: each word of a keyed overlay (data-oa-keyed, numerals keyed to a
+//                      live legend) draws at 13 px or more; an overlay drawn before the keys is counted, not failed
+//                      Inside a well-formed page alone: a box marked data-oa-image draws a file the kit checks, so its words
+//                      skip typeScale, under13 and contrast; words under data-oa-type="platform" (but not the kit's own
+//                      data-kit-label) skip D2-254 and keep the floor and contrast; a frame with data-feed-w also passes a word
+//                      whose size at the feed's width is a phone floor size; a fluid token counts only where the page
+//                      restates it in cqi. stateWords counts no mark inside a frame's page; typeScale leaves a keyed numeral
+//                      to overlayKeys
 // Added in chat 10 (November 21, 2026, P4-5):
 //   photoDrawn         every photograph request (<img data-oa-photo>, no src) draws the one copy of its photograph the
 //                      page carries in <style id="oa-photos"> (its computed content is the image)
