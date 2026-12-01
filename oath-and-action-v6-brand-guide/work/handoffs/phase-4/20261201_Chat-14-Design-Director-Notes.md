@@ -145,7 +145,7 @@ The main session's word at 21:12 UTC. Read: Engineer Q's "Done" (the markers `da
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| DD14-NF4 | Design director, turn 2 | `s-23-15-correct`, `s-23-21-correct` | The three wide page frames have no page export, so under 48em they stay frames instead of giving way to lines (DR-332, AL-71) | Engineer V exports the three pages as PNGs; the generator then writes their lines with no change | The kit's file | Open, for the kit's next build |
+| DD14-NF4 | Design director, turn 2 (closed in turn 3, 21:55 UTC: the PNGs exist and the lines print) | `s-23-15-correct`, `s-23-21-correct` | The three wide page frames have no page export, so under 48em they stay frames instead of giving way to lines (DR-332, AL-71) | Engineer V exports the three pages as PNGs; the generator then writes their lines with no change | The kit's file | Closed |
 
 ### Tested
 
@@ -186,7 +186,7 @@ The editor's run placed Rules 23.18 to 23.24 through the generator's staging, an
 
 ### Rulings
 
-- **The data lead's item, A40's photo 1:** photo 1 opens on Rule 13.1's evidence line, "Finding · Documented: a Census Bureau survey", the evidence word in A01's kicker style and the primary ink, a middle dot, the grade line in the secondary ink, at 13 layout px (36.3 exported); S20's title 24 px under it; nothing under the title but the place line. The topic kicker ("Finding · Housing") goes, and the description carries the topic. Reason: Rule 13.1 and S95's card set the grade line beside the evidence word, above the title, and A35's slide 6 draws it so already. DD-4f records it.
+- **The data lead's item, A40's photo 1:** photo 1 opens on Rule 13.1's evidence line, "Finding · Documented: a Census Bureau survey", the evidence word in A01's kicker style and the primary ink, a middle dot, the grade line in the secondary ink, at 13 layout px (36.3 exported); S20's title 24 px under it. (Amended 21:55 UTC: the record line stays under the title, below.) The topic kicker ("Finding · Housing") goes, and the description carries the topic. Reason: Rule 13.1 and S95's card set the grade line beside the evidence word, above the title, and A35's slide 6 draws it so already. DD-4f records it.
 - **The data lead's item, A43's page 2:** the record line sets balanced, so "2025" no longer stands alone on its second line, and ends 16 px or more above the band (craft check 9; DD-4d's budget and overflow order). DD-4f records it.
 
 ### Requests
@@ -194,3 +194,23 @@ The editor's run placed Rules 23.18 to 23.24 through the generator's staging, an
 - **Engineer V, `renderers/social.mjs`, A40's photo 1 (the drawing at about line 687):** draw the evidence line above the title in place of the kicker, as A35's slide 6 draws its `so-t` line (`evidence_label · grade_line`, read from S20's spec), and drop the grade line under the title; photo 1's alt follows the new order.
 - **Engineer V, `renderers/document.mjs`, A43's page 2:** `text-wrap: balance` on the record line, and its foot 16 px or more above the band.
 - **Editor:** `PAGES['A40']['photos'][0]` in the drawing's new order, the evidence line first and no "Housing"; Rule 23.20's table prints that list. `PAGES['A40']['kicker']` stops printing on photo 1.
+
+### Ruling, 21:55 UTC: A40's photo 1, the record line
+
+- **Accepted: Engineer V's layout.** Photo 1 keeps its record line under the title, as the data lead's item 2 asks, and the title runs across TikTok's full safe width above y 840 (x 120 to 960, and x 120 to 780 below it), seven lines in place of ten. My turn 3 words "nothing under the title but the place line" are withdrawn. Reason: the title prints figures (37.0 percent, 2.0 points), and a figure keeps its source in the same picture (DL13b-11, DL14-6, Rule 13.6); the wider measure is the zone DD-4c already allows above y 840, and the kit's checks hold every word clear of TikTok's column. DD-4f's photo 1 row says so.
+
+### Done (turn 3)
+
+- Checked groups 7 and 8 against DD-4e (above): no layout change was needed in `phase4_ch23_build.py`; the data lead's two items went to Engineer V as requests and DD-4f rows, and photo 1's record line was settled at 21:55 UTC.
+- `--check` under the lock at 21:44:37 UTC: 24 rules, 51 specimens, nothing waiting.
+- After Engineer V's R-V5 round: the generator under the lock at 21:55:52 UTC, 24 rules, 51 specimens. Against my record of every guide file's SHA-256 taken just before (`guide-before3.sha`, `guide-after3.sha`), 14 files moved, all chapter 23's: `manifest-social.json`, `s-23-1-correct`, `s-23-11-correct` to `s-23-17-correct`, `s-23-19-correct`, `s-23-21-correct`, `s-23-23-correct`, `s-23-captions` and `s-23-files` (the rebuilt plates' hashes, the manifest, and the new lines); the chapter file did not move. The three wide page frames now give way to their lines under 48em: `20261201_YouTube-Channel-Page-1440x763.png`, `20261201_LinkedIn-Company-Page-1440x485.png`, `20261201_LinkedIn-Personal-Profile-1440x555.png` (DD14-NF4 closed).
+- Strict build to scratch under the lock, 21:55:59 to 21:56:18 UTC: exit 0, 0 warnings, 14,666,226 bytes, 24 chapters, 444 rules, 842 specimens; chapter 23 at 765,899 of 875,000 (88 percent), chapter 22 at 354,442 of 386,000. Chapter 23 stays `IN_PROGRESS`.
+
+### Not tested (turn 3)
+
+- No browser: the plates of groups 7 and 8, the photo 1 and page 2 changes and the lines under 48em were read in markup, not seen.
+- The guide check on the full page (the main session's).
+
+Turn 3 done, 21:56 UTC.
+
+- `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the main session's to assign, 21:56 UTC.
