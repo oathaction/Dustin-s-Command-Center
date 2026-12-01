@@ -127,6 +127,16 @@ function sizes_view(spec, W, key, list, est) {
     alt: VA(W, key) || `${String(W.alt).replace(/\.?$/, '.')} ${est}`, theme: 'light', layers: [] };
 }
 
+// chat 14 (DD-4c, AL-65): the TikTok row's overlay draws the circle TikTok cuts on its 172 px tile (the row's first, at the
+// sizes row's 32 px padding) and, as information, the ads template's circle, 66/98 of the width: an ads margin, since the
+// profile draws the full circle (B keeps 58 percent of the tile)
+function tiktok_sizes(v, W) {
+  const c = 32 + 86, sw = 1;
+  v.layers = [{ kind: 'circle', cx: c, cy: c, r: 86, sw, x: 0, y: 0, w: 0, h: 0, label: pick(OV(W, 'A22', 'tiktok_circle'), 'A22 overlay', 'The circle TikTok cuts, at 172 px') },
+    { kind: 'circle', cx: c, cy: c, r: r2(86 * 66 / 98), sw, x: 0, y: 0, w: 0, h: 0, label: pick(OV(W, 'A22', 'tiktok_ads'), 'A22 overlay', 'TikTok’s ads circle, 66/98 of the width: an ads margin; the profile draws the full circle') }];
+  return v;
+}
+
 function logo(spec) {
   const W = page_words(GEN22).A22, W23 = page_words(GEN23).A30 || {};
   const F23 = W23.frame || {};
@@ -137,9 +147,6 @@ function logo(spec) {
       { kind: 'label', x: 0, y: 0, w: 0, h: 0, ls, lx: 24, ly: 24, label: pick(OV(W, 'A22', 'circle'), 'A22 overlay', 'The circle each app cuts') },
       { kind: 'solid', x: r2(540 - 569.05 / 2), y: r2(540 - 626.4 / 2), w: 569.05, h: 626.4, sw, ls, label: pick(OV(W, 'A22', 'b'), 'A22 overlay', 'B, 58 percent of the tile'), lx: r2(540 - 569.05 / 2), ly: r2(540 + 626.4 / 2 + 8) }],
     export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-1080x1080', platform: 'substack.logo', also: ['x.avatar', 'threads.avatar', 'instagram.avatar', 'youtube.watermark', 'tiktok.avatar'] } };
-  // chat 14 (DD-4c, AL-65): TikTok's ads template keeps its key element inside a centered circle 66/98 of the width; shown as
-  // information on the file's view (B keeps 58 percent of the tile; the profile draws the full circle)
-  v1080.layers.push({ kind: 'circle', cx: 540, cy: 540, r: r2(540 * 66 / 98), sw, ls, x: 0, y: 0, w: 0, h: 0, label: pick(OV(W, 'A22', 'tiktok_ads'), 'A22 overlay', 'TikTok’s ads circle, 66/98 of the width: an ads margin; the profile draws the full circle') });
   const S = (a, b) => `${a} px: ${b}`;
   const MEA14 = 'measured December 1, 2026';
   const views = [v1080,
@@ -148,7 +155,7 @@ function logo(spec) {
     sizes_view(spec, W, 'threads-sizes', [[84, S(84, `Threads’ profile at 1440, ${mea}`)], [64, S(64, `Threads’ profile at 390, ${mea}`)], [36, S(36, `beside each post, ${mea}`)]], ('Cut to a circle at 84, 64 and 36 px, the sizes measured on Threads.')),
     // chat 14 (DD-4b to DD-4d; AL-65): YouTube's, TikTok's and LinkedIn's sizes, B's drawn height beside each
     sizes_view(spec, W, 'youtube-sizes', [[160, S(160, `the channel page at 1,440 and 1,024, ${MEA14}; B 92.8 px`)], [98, S(98, 'the size YouTube states; B 56.8 px')], [72, S(72, `the channel page at 390, ${MEA14}; B 41.8 px`)]], ('Cut to YouTube’s circle at 160, 98 and 72 px.')),
-    sizes_view(spec, W, 'tiktok-sizes', [[172, S(172, `the web profile at 1,440, ${MEA14}; B 99.8 px`)], [140, S(140, `the web profile at 390, ${MEA14}; B 81.2 px`)]], ('Cut to TikTok’s circle at 172 and 140 px.')),
+    tiktok_sizes(sizes_view(spec, W, 'tiktok-sizes', [[172, S(172, `the web profile at 1,440, ${MEA14}; B 99.8 px`)], [140, S(140, `the web profile at 390, ${MEA14}; B 81.2 px`)]], ('Cut to TikTok’s circle at 172 and 140 px.')), W),
     sizes_view(spec, W, 'linkedin-sizes', [[128, S(128, `the company page at 1,440 and 390, ${MEA14}; B 74.2 px`)], [64, S(64, `the sign-in prompt, ${MEA14}; B 37.1 px`)], [48, S(48, `the Affiliated pages list, ${MEA14}; B 27.8 px`)]], ('A square tile at 128, 64 and 48 px, as LinkedIn draws a company logo.')),
     { key: '800', w: 800, h: 800, theme: 'light', frame: false, html: tile(800), alt: `${String(W.alt).replace(/\.?$/, '.')} The file, 800 by 800 px, for YouTube.`, export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-800x800', platform: 'youtube.avatar', date: '20261201' } },
     { key: '400', w: 400, h: 400, theme: 'light', frame: false, html: tile(400), alt: `${String(W.alt).replace(/\.?$/, '.')} The file, 400 by 400 px, for LinkedIn.`, export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-400x400', platform: 'linkedin.page_logo', date: '20261201' } },
