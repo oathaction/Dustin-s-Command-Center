@@ -722,8 +722,9 @@ PAGES = {
             {'start': 59.0, 'end': 60.0, 'text': 'Comment on the', 'frame': 'end'},
             {'start': 60.0, 'end': 61.5, 'text': STEP['survey'], 'frame': 'end'},
             {'start': 61.5, 'end': 62.8, 'text': f'by {STEP["closes"]}.', 'frame': 'end'},
-            {'start': 62.8, 'end': 64.0, 'text': 'A country that answers', 'frame': 'end'},
-            {'start': 64.0, 'end': 65.0, 'text': 'to its people.', 'frame': 'end'},
+            # the locked line whole in one cue (H01), its two lines broken after "answers" as the end frame breaks it
+            {'start': 62.8, 'end': 65.0, 'text': TAGLINE, 'lines': ['A country that answers', 'to its people.'],
+             'frame': 'end'},
         ],
         # each frame shows the cue spoken at its moment; the chart frames' alts are the kit's, built from the words it draws
         'frames': {
