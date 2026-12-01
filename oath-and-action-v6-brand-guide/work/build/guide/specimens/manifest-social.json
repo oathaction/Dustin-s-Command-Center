@@ -3,12 +3,12 @@
   "chapter": "23",
   "rule": "23.1",
   "width_px": null,
-  "alt": "Ampersand B on a Charcoal circle at nine sizes, three for each of Threads, X and Instagram.",
+  "alt": "Ampersand B on a Charcoal tile at 17 sizes: in circles for Threads, X, Instagram, YouTube and TikTok, and as a square for LinkedIn.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A22, chapter 23’s views).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a22.json": "5ca3ef0114917130348c0e2bd13c2dd9c5811a7612afa3b484008ffd040d530f"
+   "work/build/app-kit/plates/a22.json": "472c8b3a779575d5af71b2b92dbe764696a8a2d1bb04d40278a3360338023901"
   }
  },
  "s-23-1-failure": {
@@ -30,7 +30,7 @@
   "notes": "Drawn by the application kit (A36), with Meta’s safe zones in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a36.json": "fdfdb2050b0dd9ec8b664f81828466877e52998b9c8fb5a00d1144dc7ab9ff5c"
+   "work/build/app-kit/plates/a36.json": "5509483fdd87ac7e3397bcc16540a1723218cd5544161103b69695c50e9d3c45"
   }
  },
  "s-23-10-failure": {
@@ -49,20 +49,20 @@
   "chapter": "23",
   "rule": "23.11",
   "width_px": null,
-  "alt": "Two upright video frames and one wide one, each on Newsprint with a Charcoal band at its foot, the safe areas drawn over them.",
+  "alt": "Two upright frames and one wide one on Newsprint: the title frames with the question Which age groups reported voting in 2024? in large type, and the upright end frame with the step and the tagline, each with L8 at the top right and captions on a Charcoal band at the foot. The safe areas show: a dashed safe area, a solid caption zone, and on the upright frames a hatched box for TikTok’s buttons.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A38); the safe areas show at load, since the rule teaches them.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "ad18185978a67048d4d984852f67f4f9ea4e7d6c1bf00f92597b89fa612d9140",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8"
+   "work/build/app-kit/plates/a38.json": "58c784158420dbecbb3aa4a3496e5e7dc33d4274f2a06ef52575937c62002b07",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-11-failure": {
   "chapter": "23",
   "rule": "23.11",
   "width_px": null,
-  "alt": "Failure case: do not publish. An upright frame whose question runs into the caption band and under a box marked TikTok’s buttons. Its words: “Which age groups reported voting in 2024?”; “Citizens 18 to 24 reported voting less”; “TikTok’s buttons”.",
+  "alt": "Failure case: do not publish. A tall title frame whose question runs down into the caption zone and under a box marked TikTok’s buttons, with the captions over its last line. Its words: “Which age groups reported voting in 2024?”; “Dustin Cathcart: Which age groups”; “TikTok’s buttons”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: the question set low on an upright frame, its last lines under the caption band and TikTok’s buttons.",
   "check_exempt": [
@@ -74,20 +74,20 @@
   "chapter": "23",
   "rule": "23.12",
   "width_px": null,
-  "alt": "A wide end frame on Newsprint with the step and the tagline at the left and the right part empty.",
+  "alt": "A wide end frame on Newsprint: L8 at the top right, the step Comment on the American Community Survey by January 4, 2027. in large type at the left, the tagline A country that answers to its people. under it, captions on a Charcoal band at the foot, and the right part empty.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A38), with YouTube’s end screen box in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "ad18185978a67048d4d984852f67f4f9ea4e7d6c1bf00f92597b89fa612d9140",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8"
+   "work/build/app-kit/plates/a38.json": "58c784158420dbecbb3aa4a3496e5e7dc33d4274f2a06ef52575937c62002b07",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-12-failure": {
   "chapter": "23",
   "rule": "23.12",
   "width_px": null,
-  "alt": "Failure case: do not publish. A wide end frame whose step sits at the right, half under a box marked A video YouTube suggests. Its words: “Comment to the Census Bureau on its survey questions by January 4, 2027.”; “A video YouTube suggests”.",
+  "alt": "Failure case: do not publish. A wide end frame whose step sits at the right, half under a box marked A video YouTube suggests. Its words: “Comment on the American Community Survey by January 4, 2027.”; “A video YouTube suggests”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a wide end frame whose step sits in the right part, under a box for a YouTube end screen element.",
   "check_exempt": [
@@ -99,20 +99,20 @@
   "chapter": "23",
   "rule": "23.13",
   "width_px": null,
-  "alt": "A wide and an upright video frame, each with chart S04 and its source line above a Charcoal band.",
+  "alt": "Two video frames of chart S04, reported voting by age in 2020 and 2024: the wide frame with the chart across its width and four lines of source under it, the upright frame with the chart at the top and its source line on the Charcoal band, each with captions at the foot.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A38): S04 by the chart kit; version B of the upright frame waits for board 2 (DR-350).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "ad18185978a67048d4d984852f67f4f9ea4e7d6c1bf00f92597b89fa612d9140",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8"
+   "work/build/app-kit/plates/a38.json": "58c784158420dbecbb3aa4a3496e5e7dc33d4274f2a06ef52575937c62002b07",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-13-failure": {
   "chapter": "23",
   "rule": "23.13",
   "width_px": null,
-  "alt": "Failure case: do not publish. A wide frame with a chart of paired dots and a caption band, and no source line. Its words: “Chart S04, drawn by the chart kit”; “The gap grew from 23 points to 27”.",
+  "alt": "Failure case: do not publish. A wide frame with a box standing for chart S04 and a caption band, and no source line anywhere. Its words: “Chart S04, drawn by the chart kit”; “Citizens 18 to 24 reported voting”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a wide chart frame with the chart and its captions and no source line under the chart.",
   "check_exempt": [
@@ -124,20 +124,20 @@
   "chapter": "23",
   "rule": "23.14",
   "width_px": null,
-  "alt": "A wide and an upright frame holding a placeholder for the camera, with the name plate above the captions.",
+  "alt": "Two video frames, each filled by a placeholder with crop marks that reads Placeholder and Dustin Cathcart on camera, from the chest up; L8 at the top right; a Newsprint name plate reading Dustin Cathcart, Founder and Editor; and captions on a fitted Charcoal band.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A38).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "ad18185978a67048d4d984852f67f4f9ea4e7d6c1bf00f92597b89fa612d9140",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8"
+   "work/build/app-kit/plates/a38.json": "58c784158420dbecbb3aa4a3496e5e7dc33d4274f2a06ef52575937c62002b07",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-14-failure": {
   "chapter": "23",
   "rule": "23.14",
   "width_px": null,
-  "alt": "Failure case: do not publish. A wide frame whose name plate is half covered by a caption band. Its words: “Placeholder: Dustin Cathcart on camera”; “Dustin Cathcart, Founder and Editor”; “Which age groups told the Census Bureau they voted”.",
+  "alt": "Failure case: do not publish. A host frame whose name plate sits at the foot, half covered by a line of captions. Its words: “Placeholder: Dustin Cathcart on camera”; “Dustin Cathcart, Founder and Editor”; “Citizens told the Census Bureau”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a wide host frame whose name plate sits in the caption zone, half under the captions.",
   "check_exempt": [
@@ -149,20 +149,20 @@
   "chapter": "23",
   "rule": "23.15",
   "width_px": null,
-  "alt": "A Newsprint banner with the tagline over a Charcoal strip, and the channel page at two widths.",
+  "alt": "A wide Newsprint banner with the tagline A country that answers to its people. at the right of its middle band, over a thin Charcoal strip; the same band at three widths; and two YouTube channel pages with the banner, the B avatar under it, our name and the handle labeled Illustrative.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A39); the banner’s band shows at load, since the rule teaches it.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "b8a707e5a7d6be0d34b94fd7e6ead7c34a26f89199f9a8eea51fd33dcee13751",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8"
+   "work/build/app-kit/plates/a39.json": "82205b0ee7ea6aa2fed840ee48d07bdf85cafa00e2668ccb7c7fddf2b8139e29",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-15-failure": {
   "chapter": "23",
   "rule": "23.15",
   "width_px": null,
-  "alt": "Failure case: do not publish. A banner whose tagline sits above a dashed band marked What a computer or phone shows. Its words: “A country that answers to its people.”; “What a computer or phone shows”.",
+  "alt": "Failure case: do not publish. A banner whose tagline sits in its top left corner, above a dashed band marked What the web shows. Its words: “A country that answers to its people.”; “What the web shows”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a 2,560 by 1,440 banner whose tagline sits above the band every computer and phone shows.",
   "check_exempt": [
@@ -174,20 +174,20 @@
   "chapter": "23",
   "rule": "23.16",
   "width_px": null,
-  "alt": "A Newsprint thumbnail with the question in large type over a Charcoal band, at full size and in a phone feed.",
+  "alt": "A Newsprint thumbnail with the question Which age groups reported voting in 2024? in large type over a Charcoal band, and the same thumbnail small in a phone’s feed above the video’s title and our channel’s name.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A39).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "b8a707e5a7d6be0d34b94fd7e6ead7c34a26f89199f9a8eea51fd33dcee13751",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8"
+   "work/build/app-kit/plates/a39.json": "82205b0ee7ea6aa2fed840ee48d07bdf85cafa00e2668ccb7c7fddf2b8139e29",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-16-failure": {
   "chapter": "23",
   "rule": "23.16",
   "width_px": null,
-  "alt": "Failure case: do not publish. A small thumbnail with a large figure and a source line too small to read. Its words: “27 points”; “the gap in reported voting between citizens 18 to 24 and 65 and over, 2024”; “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.”.",
+  "alt": "Failure case: do not publish. A thumbnail with a large figure and a line of tiny type under it, shown at a phone feed’s width. Its words: “27 points”; “the gap in reported voting between citizens 18 to 24 and those 65 and over, 2024”; “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a thumbnail drawn 360 px wide, as a phone’s feed shows it, its source line at about 2 px.",
   "check_exempt": [
@@ -199,21 +199,69 @@
   "chapter": "23",
   "rule": "23.17",
   "width_px": null,
-  "alt": "An upright Newsprint cover with the question inside a centered box, and the same cut to 4:5.",
+  "alt": "A tall Newsprint cover with the question Which age groups reported voting in 2024? over a Charcoal band, and the same cover cut to 4:5 with every word kept.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A39); the 4:5 box shows at load, since the rule teaches it.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "b8a707e5a7d6be0d34b94fd7e6ead7c34a26f89199f9a8eea51fd33dcee13751"
+   "work/build/app-kit/plates/a39.json": "82205b0ee7ea6aa2fed840ee48d07bdf85cafa00e2668ccb7c7fddf2b8139e29"
   }
  },
  "s-23-17-failure": {
   "chapter": "23",
   "rule": "23.17",
   "width_px": null,
-  "alt": "Failure case: do not publish. An upright cover whose question starts above a dashed box marked YouTube’s 4:5 cut. Its words: “Which age groups reported voting in 2024?”; “YouTube’s 4:5 cut”.",
+  "alt": "Failure case: do not publish. A tall cover whose first line sits above a dashed box marked YouTube’s 4:5 cut. Its words: “Which age groups reported voting in 2024?”; “YouTube’s 4:5 cut”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: an upright cover whose question starts above the centered 4:5 box YouTube may cut it to.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-18-correct": {
+  "chapter": "23",
+  "rule": "23.18",
+  "width_px": null,
+  "alt": "A TikTok profile at 390 px: the B avatar in a circle, the name typed by TikTok, the handle labeled Illustrative, the bio with the tagline, TikTok’s buttons as a labeled box, and a grid holding the video’s title frame and the carousel’s first photo.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A40), the cover A38’s title frame.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a40.json": "bcf382663ffd59de7fee12c5df4b538bae48a7ae7b9ef82be932f0d83f0fdbf7"
+  }
+ },
+ "s-23-18-failure": {
+  "chapter": "23",
+  "rule": "23.18",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A tall cover whose question sits low, under a dashed box marked TikTok’s caption and buttons. Its words: “Which age groups reported voting in 2024?”; “TikTok’s caption and buttons”.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: an upright cover whose question sits in the bottom 660 px, under TikTok’s caption and buttons.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-19-correct": {
+  "chapter": "23",
+  "rule": "23.19",
+  "width_px": null,
+  "alt": "Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of homeownership by age with its record line, two photos of notes, and one with the source line and a step; then the chart’s photo on a phone with TikTok’s buttons as a labeled box.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A40), S20 by the chart kit.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a40.json": "bcf382663ffd59de7fee12c5df4b538bae48a7ae7b9ef82be932f0d83f0fdbf7"
+  }
+ },
+ "s-23-19-failure": {
+  "chapter": "23",
+  "rule": "23.19",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A tall photo with a wide chart shrunk across its middle, its labels too small to read. Its words: “2015”; “2025”; “Under 35”; “35 to 44”; “45 to 54”; “55 to 64”; “65 and over”.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a photo holding a chart drawn for the guide’s wide column, its labels at about 5 px on a phone.",
   "check_exempt": [
    "scale",
    "size"
@@ -228,7 +276,7 @@
   "notes": "Drawn by the application kit (A33, A01’s layout with chapter 23’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "3b23adde93e92d4d147fdca434eb90094f4513fd4fa5a0a626eb9df751998196"
+   "work/build/app-kit/plates/a33.json": "528a27b53f45f9e1c0542b6b69c8b9a34fdb7a65fcdd91b4515db156e348be4d"
   }
  },
  "s-23-2-failure": {
@@ -242,6 +290,118 @@
    "scale",
    "size"
   ]
+ },
+ "s-23-20-correct": {
+  "chapter": "23",
+  "rule": "23.20",
+  "width_px": null,
+  "alt": "A table of five rows, each photo’s words in order, and a last row with the post’s description, which carries every one of them, the whole source line and the way to the chart’s page.",
+  "illustrative": false,
+  "notes": "Written by this generator from A40’s words; the photos are the kit’s, in Rule 23.19’s plate.",
+  "readable": true
+ },
+ "s-23-20-failure": {
+  "chapter": "23",
+  "rule": "23.20",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A post’s description reading Swipe to see.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: a description with no finding, no source and no route to the transcript.",
+  "readable": true
+ },
+ "s-23-21-correct": {
+  "chapter": "23",
+  "rule": "23.21",
+  "width_px": null,
+  "alt": "Two Newsprint covers, a short one for the company page and a taller one for the founder’s profile, each with the tagline at the right over a Charcoal strip and its lower left clear; then four LinkedIn pages showing them, with the B logo and a placeholder for the founder’s photograph.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A41); the personal page is our estimate throughout.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a41.json": "ad870d883420f36f19b09dee60376d89349fb1b575e66f52e67533e31c4eef80",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
+  }
+ },
+ "s-23-21-failure": {
+  "chapter": "23",
+  "rule": "23.21",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A cover whose tagline is half hidden by the square B logo at the lower left. Its words: “A country that answers to its people.”.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a 1,512 by 256 cover whose tagline sits at the lower left, under the logo’s Charcoal tile.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-22-correct": {
+  "chapter": "23",
+  "rule": "23.22",
+  "width_px": null,
+  "alt": "A Newsprint card with a hinge headline, the figure $1,384.1 million and what it counts, and a Charcoal band with the source and the lockmark, shown large and in LinkedIn’s feed on a desktop and a phone.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A33, A01’s layout with S76’s words).",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a33.json": "528a27b53f45f9e1c0542b6b69c8b9a34fdb7a65fcdd91b4515db156e348be4d"
+  }
+ },
+ "s-23-22-failure": {
+  "chapter": "23",
+  "rule": "23.22",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A tall card whose foot band with the source lies below a dashed line marked LinkedIn’s 4:5 cut. Its words: “$1,384.1 million”; “LinkedIn’s 4:5 cut”; “Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.”.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a 1,080 by 1,920 card with the dashed 4:5 cut LinkedIn makes, its band and source line below the cut.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-23-correct": {
+  "chapter": "23",
+  "rule": "23.23",
+  "width_px": null,
+  "alt": "Six Newsprint pages, each with a Charcoal foot band holding its place and the lockmark: a hinge headline over the finding; the chart of income shares by fifth; the notes; the table; the source line; and the tagline with where to read the chart on our site.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A43) from the HTML its tagged PDF is written from.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a43.json": "73ee52f60c669053dbc72913acddc0cf22c3979e9a96616fbf73c96b987e0fcf",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
+  }
+ },
+ "s-23-23-failure": {
+  "chapter": "23",
+  "rule": "23.23",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two pages side by side, one sentence cut between them. Its words: “The highest-income fifth of households received 51.6 percent of all”; “household income in 2025, and the lowest fifth received 3.0 percent.”.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: two pages of a document side by side, one sentence cut between them.",
+  "check_exempt": [
+   "scale",
+   "size"
+  ]
+ },
+ "s-23-24-correct": {
+  "chapter": "23",
+  "rule": "23.24",
+  "width_px": null,
+  "alt": "A LinkedIn post with its words and, under them, the page’s share image with Explainer · Business applications over Applications rose in every state., then LinkedIn’s title line and domain as a labeled box.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A37), A09’s layout with S24’s words.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/app-kit/plates/a37.json": "0c42ef3d33f10052aa2c80a4d0e78ef2eca8e2d1eed2a6d5b44d490a9ab14920"
+  }
+ },
+ "s-23-24-failure": {
+  "chapter": "23",
+  "rule": "23.24",
+  "width_px": null,
+  "alt": "Failure case: do not publish. LinkedIn’s link card for a page with no share image: an empty box over the page’s title and our address. Its words: “No picture”; “Applications to start a business rose in every state and DC from 2019 to 2025, by 62 percent nationwide and most in Wyoming, where they quadrupled.”; “oathandaction.org”, labeled “Illustrative”.",
+  "illustrative": false,
+  "notes": "A drawing of a fault: LinkedIn’s link preview of a page that carries no share image, a box with no picture over the page’s title and our address."
  },
  "s-23-3-correct": {
   "chapter": "23",
@@ -270,7 +430,7 @@
   "notes": "Drawn by the application kit (A30); every position on X’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a30.json": "6414d33c65fb580b0f0a1c88f535dea90ab4c4618b0a9fa22e33f0646a2f6b13"
+   "work/build/app-kit/plates/a30.json": "a66ac3cc49a039e0a7a26c90235a81ac24af7f8561f7d4a6bf9b9fcfde025cbc"
   }
  },
  "s-23-4-failure": {
@@ -294,8 +454,8 @@
   "notes": "Drawn by the application kit (A35’s four squares in X’s grid, and A37).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "8a3ab9b77470550243558aa3c1ff125666fc6efbae07adb5327e267c66659f77",
-   "work/build/app-kit/plates/a37.json": "662c7038ca929b1a3a867f4346f4ed08934429c5f86a5e84744b4e55c91d1abd"
+   "work/build/app-kit/plates/a35.json": "9c28ab3fa0c78f9644b320a38075b55742e2ad07f11c539153a97094100be946",
+   "work/build/app-kit/plates/a37.json": "0c42ef3d33f10052aa2c80a4d0e78ef2eca8e2d1eed2a6d5b44d490a9ab14920"
   }
  },
  "s-23-5-failure": {
@@ -319,7 +479,7 @@
   "notes": "Drawn by the application kit (A31) from the research lead’s measures of a Threads profile.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a31.json": "85d03f446f577e346b5066163dd188a0c59b008e7580694f8ec7d2b8758153c1"
+   "work/build/app-kit/plates/a31.json": "48ed88e0c0f3c5e42ed896132a6408ddf423c4c3c029cf1e843ee36846a25c12"
   }
  },
  "s-23-6-failure": {
@@ -343,7 +503,7 @@
   "notes": "Drawn by the application kit (A35, the six slides).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "8a3ab9b77470550243558aa3c1ff125666fc6efbae07adb5327e267c66659f77"
+   "work/build/app-kit/plates/a35.json": "9c28ab3fa0c78f9644b320a38075b55742e2ad07f11c539153a97094100be946"
   }
  },
  "s-23-7-failure": {
@@ -367,7 +527,7 @@
   "notes": "Drawn by the application kit (A32); every position on Instagram’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "2b80ba46d9d7225b48329660c4693153d4d4fa7cecc6fb0add92db1972c40d48"
+   "work/build/app-kit/plates/a32.json": "b1607fd44b078a35510bd8c062d574b3070d5ad821bebf40ed0749de94a7f2da"
   }
  },
  "s-23-8-failure": {
@@ -391,7 +551,7 @@
   "notes": "Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a34.json": "59dbe8295f6018505cd98d5e91fc65d78cb6442bcb94cdd9b3ddc648666b51e9"
+   "work/build/app-kit/plates/a34.json": "f2eabe33c3b7972e053549aa5cabfde29ae322d62c1951c8b97666ef3f0499f6"
   }
  },
  "s-23-9-failure": {
@@ -410,13 +570,25 @@
   "chapter": "23",
   "rule": null,
   "width_px": null,
-  "alt": "A table of the video’s caption cues, each with its start, its end and its words, and four links to the caption files.",
+  "alt": "A table of the video’s caption cues, each with its start, its end and its words, and four lines that open the caption files.",
   "illustrative": false,
   "notes": "Written by this generator from the wide cut’s WebVTT export, as the file sets each cue; the four files are the kit’s exports (AL-57, AL-63).",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c0c2a44bfc4ddc68897c07aeba56d0f7f6a5de06afee75006e682959ba2f6ed8",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918",
    "work/build/exports/phase-4/20261201_Video-S04-Captions-Landscape.vtt": "55085ee326e159d48674d192dc5c798b7cc6f1def9a7a5c3f3f838201f822329"
+  }
+ },
+ "s-23-files": {
+  "chapter": "23",
+  "rule": null,
+  "width_px": null,
+  "alt": "A table of the chapter’s export files: each application, its file name and its size.",
+  "illustrative": false,
+  "notes": "Read from the kit’s exports manifest, as chapter 22’s list of files is.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "5ec334d951b1680e0119b620fabc0c5a39b4baff9f1218cfbf0343d4d31b2918"
   }
  },
  "s-23-opener": {
@@ -428,8 +600,8 @@
   "notes": "Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "2b80ba46d9d7225b48329660c4693153d4d4fa7cecc6fb0add92db1972c40d48",
-   "work/build/app-kit/plates/a30.json": "6414d33c65fb580b0f0a1c88f535dea90ab4c4618b0a9fa22e33f0646a2f6b13"
+   "work/build/app-kit/plates/a32.json": "b1607fd44b078a35510bd8c062d574b3070d5ad821bebf40ed0749de94a7f2da",
+   "work/build/app-kit/plates/a30.json": "a66ac3cc49a039e0a7a26c90235a81ac24af7f8561f7d4a6bf9b9fcfde025cbc"
   }
  }
 }

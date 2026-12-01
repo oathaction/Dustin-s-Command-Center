@@ -202,6 +202,14 @@ for _k, _v in STEP.items():
     if _v.lower() not in _STEP_TEXT.lower():
         stop(STEP_FILE, f'the step’s {_k} ({_v}) is no longer in the research lead’s notes (FU1)')
 
+# the step's notice, for the sources line (the editor, chat 14), read from FU1 with a stop
+_STEP_NOTICE = ('Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for '
+                'Review and Approval; Comment Request; American Community Survey and Puerto Rico Community Survey')
+_STEP_CITE = '91 FR 68928, November 2, 2026'
+for _x in (_STEP_NOTICE, 'page 68928', 'November 2, 2026'):
+    if _x.lower() not in _STEP_TEXT.lower():
+        stop(STEP_FILE, f'FU1 no longer gives “{_x}” for the step’s notice')
+
 TAGLINE = 'A country that answers to its people.'
 HANDLE = '@oathandaction'          # DR-302: a stand-in, labeled Illustrative
 ADDRESS = 'oathandaction.org'      # DR-308: a stand-in, labeled Illustrative
@@ -224,22 +232,23 @@ W = {
     'title': 'Social and video',
     'instruction': 'Size each post and video frame for its platform, with text clear of the app’s buttons.',
     'intro': [
-        'This chapter sets how Oath & Action posts on X, Threads and Instagram, and YouTube, TikTok, LinkedIn and the video '
-        'frames join it later. Each platform shows a post inside its own buttons and crops, so every rule here starts from '
-        'where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere we '
-        'give our estimate and label it so.',
-        'One card at 1,080 by 1,350 px posts whole on all three platforms, so most posts are drawn once. Every figure and '
-        'date in this chapter is real and carries its source. Our handle and our web address are stand-ins, labeled '
-        'Illustrative beside them.'],
+        'This chapter sets how Oath & Action posts on X, Threads, Instagram, YouTube, TikTok and LinkedIn, and how our '
+        'video frames sit inside each app. Each platform shows a post inside its own buttons and crops, so every rule here '
+        'starts from where a platform cuts or covers a picture. Where a public page opened to us we measured it, and '
+        'elsewhere we give our estimate and label it so.',
+        'One card at 1,080 by 1,350 px posts whole on X, Threads, Instagram and LinkedIn, so most posts are drawn once, '
+        'and one video runs in two shapes, 1,920 by 1,080 and 1,080 by 1,920. Every figure in this chapter is real and '
+        'carries its source. Our handle, our web address and the video’s script are stand-ins, each labeled Illustrative '
+        'beside it.'],
     'groups': [
-        ('23.1', 'What the three share', 'One avatar, one card size and two alts for every picture, with the picture’s '
-                                          'words carried again in the post.'),
+        ('23.1', 'What the platforms share', 'One avatar on all seven, one card size for X, Threads and Instagram, and two '
+                                              'alts for every picture, with its words carried again in the post.'),
         ('23.4', 'X', 'A header clear of the crops and the avatar, and posts X shows whole.'),
         ('23.6', 'Threads', 'A profile with no banner, posts at Instagram’s sizes and a carousel a step at a time.'),
         ('23.8', 'Instagram', 'The grid’s cut, the chart card and the story.'),
         # chat 14 (DD-4e), drafts for the editor; a group's line prints only once its group is placed
         ('23.11', 'Video frames', 'Title, chart, host and end frames at 1,920 by 1,080 and 1,080 by 1,920 px, every word '
-                                  'clear of each app’s buttons and the captions.'),
+                                  'clear of each app’s buttons and of the captions.'),
         ('23.15', 'YouTube', 'A banner in the band every screen shows, and a thumbnail and a Shorts cover that say only '
                              'the video’s question.'),
         ('23.18', 'TikTok', 'The title frame as the cover, and a carousel a photo at a time with its words in the '
@@ -258,7 +267,10 @@ W = {
         ('08', 'The 96 px sign-off on every card (Rule 08.2).'),
         ('11', 'The step tracker the carousel carries.'),
         ('14', 'The social data card (Rule 14.141) and the charts the posts quote.'),
-        ('16', 'Captions, transcripts and the generated-image labels each platform takes.'),
+        ('02', 'One step with its date at the end of every piece (Rule 02.24), and the tagline word for word.'),
+        ('12', 'L8, the monogram that signs a corner of every video frame (Rule 12.3).'),
+        ('16', 'The video’s question, captions, transcript and card (Rules 16.10 to 16.13), and the generated-image labels '
+               'each platform takes.'),
         ('19', 'The WCAG map this chapter adds to.'),
         ('20', 'The share preview a link card shows.'),
         ('22', 'The same avatar as Substack’s logo.'),
@@ -279,6 +291,32 @@ W = {
         S17['source'] + ' X’s card.',
         S84['source'] + ' Threads’ card.',
         S24['source'] + ' The text post and its link card.',
+        # chat 14, the editor: the pages read for the new channels (F1 to F7, FU1, FU2), the step and the charts' lines
+        'Source: YouTube Help, the pages on channel branding, thumbnails, video sizes, Shorts, end screens, titles and '
+        'descriptions, and caption files, read December 1, 2026; Google’s YouTube Data API reference for a channel’s '
+        'description, read the same day; our measures of a public YouTube channel at 1440, 1024 and 390 px windows, '
+        'December 1, 2026. Behind Rules 23.1 and 23.11 to 23.17.',
+        'Source: TikTok’s ads help center on in-feed ads and its creative templates, TikTok for Developers, the content '
+        'posting pages, and TikTok’s help center on bios, read December 1, 2026; our measure of a public TikTok profile, '
+        'December 1, 2026. Behind Rules 23.1, 23.11 and 23.18 to 23.20.',
+        'Source: LinkedIn Help, the pages on profile photos and cover images, Page logos and covers, posts, image, '
+        'document, link and video posts, and caption files, and LinkedIn’s developer pages on images and documents, read '
+        'December 1, 2026; our measure of a public company page, December 1, 2026. A personal profile would not open to '
+        'us. Behind Rules 23.1, 23.11 and 23.21 to 23.24.',
+        'Source: European Broadcasting Union, EBU R 95, “Safe areas for 16:9 television production”, version 1.1, June '
+        '2017, and ITU-R BT.1848-1, October 2015, read December 1, 2026; the vertical safe zones in Google’s Shorts ad '
+        'overlay, TikTok’s in-feed ad template and Meta’s ads guide for Reels, read December 1, 2026. Behind Rules 23.11 '
+        'to 23.14.',
+        'Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.2.1, 1.2.2, 1.2.3, 1.2.5, 1.4.2, 2.2.2 and 2.3.1, and '
+        'the PDF techniques PDF1, PDF3, PDF9, PDF16 and PDF18, retrieved December 1, 2026. Behind Rules 23.11 to 23.14 '
+        'and 23.23.',
+        'Source: Federal Register, document ' + STEP['fr_doc'] + ', ' + STEP['agency'] + ', “' + _STEP_NOTICE + '”, '
+        + _STEP_CITE + ', docket ' + STEP['docket'] + ', read in the Government Publishing Office’s edition, December 1, '
+        '2026. The video’s step and the carousel’s; comments close ' + STEP['closes'] + '.',
+        S04['source'] + ' The video.',
+        S20['source'] + ' TikTok’s carousel.',
+        S18['source'] + ' LinkedIn’s document.',
+        S76['source'] + ' LinkedIn’s card.',
     ],
 }
 
@@ -314,6 +352,13 @@ PROFILE = {
 }
 
 # The one-figure cards (A33): every word the card prints, then what it draws (AL-45)
+# LinkedIn's card (chat 14, the editor; DL14-7, and the data lead's band line of SO-8, EV14-3), each phrase checked
+_L_KICK = ['Finding', ' · Campaign money']
+_L_HEAD = ['House campaigns', 'their money.']
+_L_COUNTS = 'given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024'
+_L_CONTEXT = '61 percent of all they took in, more than any other source.'
+_L_SRC = ('Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath '
+          '& Action.')
 _X_SRC = ('Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, '
           'short or long.')
 _X_CONTEXT = 'The fewest of the ten Congresses from 2005 to 2024.'
@@ -402,6 +447,53 @@ _A37_HEAD = ['Applications rose', 'in every state.']
 _STORY_LINES = [[RATE_MA, 'sentenced prisoners per 100,000 residents in Massachusetts at the end of 2023'],
                 [RATE_MS, 'sentenced prisoners per 100,000 residents in Mississippi at the end of 2023']]
 
+# chat 14, the editor's turn (December 1, 2026): the facts the new channels' words carry, each read from its file with a
+# stop, so no figure is typed twice (DL14-10)
+# the video's question is Rule 16.10's own (chapter 16's generator prints it), so the two chapters never differ
+_QUESTION = 'Which age groups reported voting in 2024?'
+if f"'question': '{_QUESTION}'" not in _read('work/build/scripts/phase-4/phase4_ch16_build.py'):
+    stop('phase4_ch16_build.py', 'Rule 16.10’s question is no longer the video’s')
+# S04's rates (census-cps-reported-voting.csv through S04's filter) and its row words, for the cues and the transcript
+_S04_RATES = {r['age_group']: r['voted_pct'] for r in csv.DictReader(open(DATA / 'census-cps-reported-voting.csv'))
+              if r['election_type'] == 'presidential' and r['base'] == 'citizen_voting_age_population'
+              and r['year'] in ('2020', '2024') and r['age_group'] in S04['spec']['where']['age_group'] and r['year'] == '2024'}
+_S04_RATES_2020 = {r['age_group']: r['voted_pct'] for r in csv.DictReader(open(DATA / 'census-cps-reported-voting.csv'))
+                   if r['election_type'] == 'presidential' and r['base'] == 'citizen_voting_age_population'
+                   and r['year'] == '2020' and r['age_group'] in S04['spec']['where']['age_group']}
+_f1 = lambda v: f'{float(v):.1f}'
+_Y24, _Y44, _Y64 = _f1(_S04_RATES['18_to_24']), _f1(_S04_RATES['25_to_44']), _f1(_S04_RATES['45_to_64'])
+_D24 = _f1(float(_S04_RATES_2020['18_to_24']) - float(_S04_RATES['18_to_24']))
+_D44 = _f1(float(_S04_RATES_2020['25_to_44']) - float(_S04_RATES['25_to_44']))
+_D64 = _f1(float(_S04_RATES_2020['45_to_64']) - float(_S04_RATES['45_to_64']))
+_GAP_2020 = _GAP.group(1)
+_ROWW = S04['spec']['labels']['row_words']
+if (f'Down {_D24} points' != _ROWW['18_to_24'] or f'Down {_D44} points' != _ROWW['25_to_44']
+        or f'({chr(0x2212)}{_D64})' not in _ROWW['45_to_64'] or 'Too close to call' not in _ROWW['45_to_64']):
+    stop('census-cps-reported-voting.csv', 'the rates no longer give S04’s row words (Down 3.7, Down 2.4, too close to call)')
+# S20's ten rates (census-hvs-homeownership-by-age.csv through S20's filter), in the chart's order
+_S20_W = S20['spec']['where']
+_S20_RATES = {}
+for _r in csv.DictReader(open(DATA / 'census-hvs-homeownership-by-age.csv')):
+    if (_r['grouping'] == _S20_W['grouping'] and int(_r['year']) in _S20_W['year']
+            and _r['series_variant'] not in _S20_W['series_variant']['not'] and _r['age_group'] in S20['spec']['labels']['categories']):
+        _S20_RATES.setdefault(S20['spec']['labels']['categories'][_r['age_group']], {})[_r['year']] = _f1(_r['rate_pct'])
+if list(_S20_RATES) != S20_GROUPS or any(len(v) != 2 for v in _S20_RATES.values()):
+    stop('census-hvs-homeownership-by-age.csv', 'S20’s five groups no longer each have a 2015 and a 2025 rate')
+_S20_FROM, _S20_TO = S20['spec']['labels']['from'], S20['spec']['labels']['to']
+_S20_CHART = '; '.join(f'{g}, {v[_S20_FROM]} and {v[_S20_TO]}' for g, v in _S20_RATES.items())
+_S20_LEAD = S20['title'].split(', up ')[0]
+if _S20_LEAD == S20['title'] or len(_S20_LEAD.encode('utf-16-le')) // 2 > 90:
+    stop('s20.json', 'the title no longer opens with a finding of 90 UTF-16 units or fewer before “, up”')
+# S76's counts and share, as the card prints them (DL14-7); the renderer reads the same from the data with its own stop
+_S76_N = '1,926'
+_S76_PCT = '61'
+if f'all {_S76_N} House candidates' not in ' '.join(S76['spec']['notes']) or f'{_S76_PCT} percent' not in S76['title'].replace('\u00a0', ' '):
+    stop('s76.json', 'the notes or the title no longer give 1,926 campaigns and 61 percent')
+_S76_FIG = S76_FIGURE.replace('\u00a0', ' ')
+# S18's note on the top 5 percent, for the post and page 3 (DL14-8)
+if '23.1 percent' not in S18['spec']['notes'][0] or 'before taxes' not in S18['spec']['notes'][1]:
+    stop('s18.json', 'the notes no longer give the top 5 percent’s 23.1 percent and money income before taxes')
+
 PAGES = {
     'A30': {
         'tagline': [TAGLINE.split(' to ')[0], 'to ' + TAGLINE.split(' to ')[1]],
@@ -487,6 +579,25 @@ PAGES = {
                             'Threads’ own parts as labeled boxes: ' + _card_alt(
                                 ['Explainer', ' · Wages'], ['The federal floor', 'the state rates.'], str(ABOVE_2024[0]),
                                 _T_COUNTS, _T_CONTEXT, _T_SRC),
+            'linkedin-feed': 'The House campaigns card in LinkedIn’s feed at 552 px, our estimate of the desktop column, and '
+                             'at a 390 px phone width, each under the post’s words, with LinkedIn’s own parts as labeled '
+                             'boxes: ' + _card_alt(_L_KICK, _L_HEAD, _S76_FIG, _L_COUNTS, _L_CONTEXT, _L_SRC),
+        },
+        # chat 14 (DL14-7, SO-8 to SO-12): S76's one-figure card for LinkedIn, A01's layout as X's and Threads' cards
+        'linkedin': {
+            'kicker': _L_KICK,
+            'headline': _L_HEAD,
+            'counts': _L_COUNTS,
+            'context': _L_CONTEXT,
+            'source': _L_SRC,
+            'alt': _card_alt(_L_KICK, _L_HEAD, _S76_FIG, _L_COUNTS, _L_CONTEXT, _L_SRC),
+            'alt_short': (f'House campaigns and their money: individuals gave the campaigns of all {_S76_N} House candidates '
+                          f'{_S76_FIG} in 2023 and 2024, {_S76_PCT} percent of all they took in.'),
+            # AL-70: the finding, its qualification, the publisher and the period, the link last on its own line (DD-4f)
+            'post': (S76['title'] + f' That counts the committees of all {_S76_N} House candidates together, primary losers '
+                     'included, and traces no dollar received to a dollar spent. Source: Federal Election Commission, current '
+                     f'campaigns for House and Senate file, 2023 to 2024 cycle.\n{ADDRESS}/charts/house-campaign-money '
+                     '(Illustrative)'),
         },
     },
     'A34': {
@@ -543,10 +654,293 @@ PAGES = {
                             f'preview, whole: the post’s words, then the page’s share image, “{_A37_KICKER[0]} · '
                             f'{_A37_KICKER[1]}” over “{_A37_HEAD[0]} {_A37_HEAD[1]}”, the address labeled Illustrative '
                             'and Threads’ buttons as a labeled box.',
+            'linkedin-card': 'A post linking to our chart page on business applications, as LinkedIn draws its link '
+                             'preview, whole at 1.91:1, at 552 px and at 390 px: the post’s words, then the page’s share '
+                             f'image, “{_A37_KICKER[0]} · {_A37_KICKER[1]}” over “{_A37_HEAD[0]} {_A37_HEAD[1]}”, then '
+                             'LinkedIn’s title line and domain and its buttons as labeled boxes.',
         },
         'tags': {'x-card': 'The card cut to 2:1 at X’s column, 506 px: ' + _EST,
                  'threads-card': 'The card whole at 537.5 px, the landscape width ' + FRAME['measured'] + '; that Threads '
-                                 'draws a link card so: ' + _EST},
+                                 'draws a link card so: ' + _EST,
+                 'linkedin-card': 'The card whole at 1.91:1, at 552 px and 390 px: ' + _EST},
+        # chat 14 (DD-4d, Rule 23.24): the link post on LinkedIn, the link alone with its words, the address last
+        'linkedin': {
+            'post': (_A37_POST.replace('Business Formation Statistics.', 'Business Formation Statistics, 2019 and 2025.')
+                     + f'\n{ADDRESS}/charts/business-applications-by-state (Illustrative)'),
+        },
+    },
+    # chat 14, the editor (DD-4a to DD-4f, AL-53 to AL-71, DL14-1 to DL14-12, SO-8 to SO-12; Engineer V's EV-C3 and R-V4)
+    # A38: the video's frames. The video is planned and its script is ours (Illustrative); every figure is S04's, read above.
+    'A38': {
+        'question': _QUESTION,
+        'step': f'Comment on the {STEP["survey"]} by {STEP["closes"]}.',
+        'name_plate': {'name': 'Dustin Cathcart', 'role': 'Founder and Editor'},
+        'placeholder': {'landscape': ['Placeholder', 'Dustin Cathcart on camera, from the chest up', '16:9, the whole frame'],
+                        'vertical': ['Placeholder', 'Dustin Cathcart on camera, from the chest up', '9:16, the whole frame']},
+        # DL14-4's short line, version B (board 2 only); the build checks each phrase against S04's whole line
+        'source_short': phrases_in('Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. '
+                                   'Self-reported voting; margins of error computed by Oath & Action.', S04['source'],
+                                   'A38 source_short'),
+        # AL-57: one list for both shapes, each cue one line of 34 characters or fewer, so neither file breaks a name
+        'cues': [
+            {'start': 0.0, 'end': 1.7, 'text': 'Dustin Cathcart: Which age groups', 'speaker': 'Dustin Cathcart', 'frame': 'title'},
+            {'start': 1.7, 'end': 3.0, 'text': 'reported voting in 2024?', 'frame': 'title'},
+            {'start': 3.0, 'end': 4.7, 'text': 'Citizens told the Census Bureau', 'frame': 'host'},
+            {'start': 4.7, 'end': 6.2, 'text': 'whether they voted in 2020', 'frame': 'host'},
+            {'start': 6.2, 'end': 8.0, 'text': 'and again in 2024.', 'frame': 'host'},
+            {'start': 8.0, 'end': 9.8, 'text': 'Citizens 18 to 24 reported voting', 'frame': 'chart'},
+            {'start': 9.8, 'end': 11.5, 'text': f'at {_Y24} percent, down {_D24} points', 'frame': 'chart'},
+            {'start': 11.5, 'end': 13.2, 'text': 'from 2020. Those 65 and over', 'frame': 'chart'},
+            {'start': 13.2, 'end': 15.0, 'text': 'stayed near 75 percent.', 'frame': 'chart'},
+            {'start': 15.0, 'end': 16.8, 'text': f'Citizens 25 to 44 fell {_D44} points,', 'frame': 'chart'},
+            {'start': 16.8, 'end': 18.5, 'text': f'to {_Y44} percent.', 'frame': 'chart'},
+            {'start': 18.5, 'end': 20.3, 'text': 'For those 45 to 64, a fall of', 'frame': 'chart'},
+            {'start': 20.3, 'end': 23.0, 'text': f'{_D64} point is too close to call.', 'frame': 'chart'},
+            {'start': 23.0, 'end': 25.0, 'text': 'Our margins of error use constants', 'frame': 'chart'},
+            {'start': 25.0, 'end': 27.0, 'text': 'the Bureau publishes for them.', 'frame': 'chart'},
+            {'start': 30.0, 'end': 31.7, 'text': 'So the gap between the youngest', 'frame': 'chart'},
+            {'start': 31.7, 'end': 32.7, 'text': 'and the oldest', 'frame': 'chart'},
+            {'start': 32.7, 'end': 35.0, 'text': f'grew from {_GAP_2020} points to {GAP_2024}.', 'frame': 'chart'},
+            {'start': 35.0, 'end': 36.2, 'text': 'These are answers to', 'frame': 'chart'},
+            {'start': 36.2, 'end': 37.6, 'text': 'the Census Bureau’s survey,', 'frame': 'chart'},
+            {'start': 37.6, 'end': 38.6, 'text': 'which run higher', 'frame': 'chart'},
+            {'start': 38.6, 'end': 40.0, 'text': 'than counted ballots.', 'frame': 'chart'},
+            {'start': 40.0, 'end': 41.7, 'text': 'The figures come from Table A-1', 'frame': 'chart'},
+            {'start': 41.7, 'end': 43.5, 'text': 'of the survey’s voting supplement,', 'frame': 'chart'},
+            {'start': 43.5, 'end': 45.5, 'text': 'November 2020 and 2024.', 'frame': 'chart'},
+            {'start': 50.0, 'end': 51.8, 'text': 'The Census Bureau invites comments', 'frame': 'host'},
+            {'start': 51.8, 'end': 52.8, 'text': 'on the questions', 'frame': 'host'},
+            {'start': 52.8, 'end': 54.6, 'text': f'in its {STEP["survey"]}.', 'frame': 'host'},
+            {'start': 54.6, 'end': 55.8, 'text': 'Send yours by email', 'frame': 'host'},
+            {'start': 55.8, 'end': 57.0, 'text': 'or at Regulations.gov.', 'frame': 'host'},
+            {'start': 59.0, 'end': 60.0, 'text': 'Comment on the', 'frame': 'end'},
+            {'start': 60.0, 'end': 61.5, 'text': STEP['survey'], 'frame': 'end'},
+            {'start': 61.5, 'end': 62.8, 'text': f'by {STEP["closes"]}.', 'frame': 'end'},
+            {'start': 62.8, 'end': 64.0, 'text': 'A country that answers', 'frame': 'end'},
+            {'start': 64.0, 'end': 65.0, 'text': 'to its people.', 'frame': 'end'},
+        ],
+        # each frame shows the cue spoken at its moment; the chart frames' alts are the kit's, built from the words it draws
+        'frames': {
+            '1920-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups'],
+                           'alt': ('The video’s title frame at 0:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
+                                   f'right; the question “{_QUESTION}” in large type; and on a Charcoal band at its foot, the '
+                                   'player’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age '
+                                   'groups”.')},
+            '1080-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups'],
+                           'alt': ('The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 '
+                                   f'monogram at its top right; the question “{_QUESTION}” in large type; and under it a '
+                                   'Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin '
+                                   'Cathcart: Which age groups”.')},
+            '1920-s04': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
+            '1080-s04-whole': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
+            '1080-s04-short': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
+            '1920-host': {'time': '0:03', 'caption': ['Citizens told the Census Bureau'],
+                          'alt': ('A still from the video at 0:03, 1,920 by 1,080 px. A placeholder with corner crop marks '
+                                  'fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” '
+                                  'and “16:9, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate '
+                                  'reads “Dustin Cathcart, Founder and Editor”, and a Charcoal band fitted to its line holds '
+                                  'the player’s closed captions: “Citizens told the Census Bureau”.')},
+            '1080-host': {'time': '0:03', 'caption': ['Citizens told the Census Bureau'],
+                          'alt': ('A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with '
+                                  'corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, '
+                                  'from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A '
+                                  'Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a '
+                                  'Charcoal band fitted to its line holds the app’s closed captions: “Citizens told the '
+                                  'Census Bureau”.')},
+            '1920-end': {'time': '1:00', 'caption': [STEP['survey']],
+                         'alt': ('The video’s end frame at 1:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
+                                 f'right; at the left the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” in large '
+                                 f'type, and under it the tagline “{TAGLINE}”; on a Charcoal band at its foot, the player’s '
+                                 f'closed captions: “{STEP["survey"]}”. The right part stays empty for YouTube’s end '
+                                 'screen.')},
+            '1080-end': {'time': '1:00', 'caption': [STEP['survey']],
+                         'alt': ('The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 '
+                                 f'monogram at its top right; the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” '
+                                 f'in large type, and under it the tagline “{TAGLINE}”; under them a Charcoal band with the '
+                                 f'app’s closed captions: “{STEP["survey"]}”.')},
+        },
+        'transcript': {
+            'title': _QUESTION,
+            'date': 'December 2026 (Illustrative)',
+            'finding': (f'Citizens 18 to 24 reported voting at {_Y24} percent in 2024, down {_D24} points from 2020, in '
+                        'the Census Bureau’s survey.'),
+            'table_link': f'https://{ADDRESS}/charts/reported-voting-by-age#table',
+        },
+        # DQ-4: each overlay layer's words in the live legend, with its figures and basis
+        'legend': {
+            'title_safe': ('The safe area: 96 px in from each side and 54 px from the top and foot, the graphics-safe area '
+                           'of EBU R 95, the broadcast standard.'),
+            'caption_zone_landscape': 'The caption zone, x 96 to 1,824, y 848 to 972, for the player’s captions alone.',
+            'controls': 'The player’s controls, y 972 to 1,080: our estimate, not measured.',
+            'watermark': 'YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate, not measured.',
+            'end_screen': 'YouTube’s end screen, x 1,152 to 1,824, y 54 to 824, kept empty for the elements a creator places.',
+            'shared_safe': ('The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px '
+                            'from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a '
+                            'vertical video.'),
+            'tiktok_buttons': 'TikTok’s buttons, x 780 to 960 from y 840.',
+            'caption_zone_vertical': 'The caption zone, x 120 to 780, y 1,128 to 1,248, for the app’s captions alone.',
+        },
+        'switch': 'Show the safe areas',
+    },
+    # A39: YouTube. The video's title and both pictures' words are A38's question.
+    'A39': {
+        'measured': 'measured December 1, 2026',
+        'channel_description': (TAGLINE + ' We explain how a decision is made and give you a practical way to take part. '
+                                'Each video answers one question from the public record, names its source and links its '
+                                'transcript.'),
+        'video_title': _QUESTION,
+        'video_description': (
+            f'{S04["title"]} Citizens 18 to 24 reported voting at {_Y24} percent in 2024, down {_D24} points from 2020. '
+            'Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, November 2020 and '
+            f'2024.\nRead the transcript: {ADDRESS}/video/which-age-groups-reported-voting-in-2024 (Illustrative)\n\n'
+            'These rates are what people told a Census survey, which runs higher than counted ballots.\n\n'
+            f'{S04["source"]}\n\n'
+            f'The step: comment to the {STEP["agency"]} on the {STEP["survey"]}’s questions by {STEP["closes"]}, by email '
+            f'to {STEP["email"]}, naming the American Community Survey and the Puerto Rico Community Survey in the subject '
+            f'line, or at Regulations.gov, docket {STEP["docket"]}. Comments are a matter of public record.'),
+        'view_alts': {
+            'banner': ('YouTube’s channel banner, 2,560 by 1,440 px, on Newsprint: the tagline “' + TAGLINE + '” '
+                       'right-aligned in two lines in the middle band, over a thin Charcoal strip, and the rest of the '
+                       'file empty.'),
+            'banner-devices': ('The banner’s middle band as YouTube’s web pages draw it, at true size: 1,070 by 172.5 px at '
+                               'a 1,440 px window, 856 by 138 at 1,024 and 374 by 60.3 at 390, the tagline “' + TAGLINE
+                               + '” whole in each.'),
+            'channel-1440': ('Oath & Action’s YouTube channel at a 1440 px window, as we drew it: the banner’s middle band '
+                             'in a rounded box across the top with the tagline at its right; under it the B avatar in a '
+                             '160 px circle; the name typed by YouTube, the handle labeled Illustrative and the '
+                             'description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then '
+                             'our thumbnail in YouTube’s grid, its size our estimate.'),
+            'channel-390': ('Oath & Action’s YouTube channel at a 390 px window, as we drew it: the banner’s middle band '
+                            'across the screen with the tagline at its right; under it the B avatar in a 72 px circle; '
+                            'the name typed by YouTube, the handle labeled Illustrative and the tagline; YouTube’s '
+                            'buttons and tabs as labeled boxes; then our thumbnail, its size our estimate.'),
+            'thumbnail': (f'A Newsprint thumbnail, 3,840 by 2,160 px, with the question “{_QUESTION}” in large type over a '
+                          'Charcoal band at the foot.'),
+            'thumbnail-feed-360': (f'The thumbnail 360 px wide, as a phone’s feed draws it, with the title “{_QUESTION}” '
+                                   'and our channel’s name typed under it by YouTube.'),
+            'shorts-cover': (f'A tall Newsprint cover, 2,160 by 3,840 px, with the question “{_QUESTION}” in large type '
+                             'over a Charcoal band at the foot.'),
+            'shorts-cover-4x5': f'The Shorts cover cut to 4:5, as we read YouTube’s lists, with “{_QUESTION}” whole.',
+        },
+        'tags': {'devices-1070': 'At a 1,440 px window and wider, drawn 1,070 by 172.5 px: measured December 1, 2026',
+                 'devices-856': 'At a 1,024 px window, drawn 856 by 138 px: measured December 1, 2026',
+                 'devices-374': 'At a 390 px window, drawn 374 by 60.3 px: measured December 1, 2026',
+                 'grid': 'The thumbnail’s size in YouTube’s grid: ' + _EST,
+                 'feed': 'The title’s and the channel line’s sizes: ' + _EST},
+        'legend': {
+            'safe': 'YouTube’s safe area, 1,544 by 423 px at the file’s center, from YouTube’s help page.',
+            'band': 'The band every web window shows, y 514 to 926 across the whole width: measured December 1, 2026.',
+            'words': 'The word box, where the safe area and the band meet.',
+            'title_safe': 'The safe area, 192 px from each side and 108 px from the top and foot of the 3,840 px file.',
+            'thumb_band': 'The Charcoal band, 432 px, under YouTube’s length and progress bar.',
+            'kept_clear': 'Kept clear: the lower right 768 by 432 px, where YouTube prints the length: ' + _EST + '.',
+            'shorts_band': 'The Charcoal band, the 1,080 px at the foot of the 3,840 px file.',
+        },
+    },
+    # A40: TikTok, S20 in five photos (DL14-6); photo 1 and 2 print S20's own title, grade and drawing
+    'A40': {
+        'profile': {'bio': {'tiktok': TAGLINE}},
+        'kicker': ['Finding', ' · Housing'],
+        'chart_measure': 'Homeownership rate, percent of households, by age of the householder',
+        'record': phrases_in('Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025', S20['source'], 'A40 record'),
+        'source_short': phrases_in('Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 '
+                                   'and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out '
+                                   'October; margins of the changes computed by Oath & Action.', S20['source'],
+                                   'A40 source_short'),
+        'notes': [S20['spec']['notes'][0], S20['spec']['notes'][2]],
+        'place': '{n} of {total}',
+        'step': (f'Comment to the {STEP["agency"]} on the {STEP["survey"]} by {STEP["closes"]}: email {STEP["email"]} '
+                 f'or go to Regulations.gov, docket {STEP["docket"]}.'),
+        'post_title': _S20_LEAD,
+        # Rule 23.20's table prints each photo's words in order; the description carries every one of them
+        'photos': [
+            ['Finding · Housing', S20['title'], S20['grade'], '1 of 5'],
+            ['Finding', f'{_S20_FROM} and {_S20_TO}', _S20_CHART, 'Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025', '2 of 5'],
+            [S20['spec']['notes'][0], '3 of 5'],
+            [S20['spec']['notes'][2], '4 of 5'],
+            ['Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, '
+             'United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath '
+             '& Action.',
+             f'Comment to the {STEP["agency"]} on the {STEP["survey"]} by {STEP["closes"]}: email {STEP["email"]} or go to '
+             f'Regulations.gov, docket {STEP["docket"]}.', '5 of 5'],
+        ],
+        'post_description': '\n\n'.join([
+            f'Photo 1 of 5. Finding · Housing. {S20["title"]} {S20["grade"]}.',
+            f'Photo 2 of 5. Finding. The homeownership rate, percent of households, by age of the householder, '
+            f'{_S20_FROM} and {_S20_TO}: {_S20_CHART}. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025.',
+            f'Photo 3 of 5. {S20["spec"]["notes"][0]}',
+            f'Photo 4 of 5. {S20["spec"]["notes"][2]}',
+            f'Photo 5 of 5. {S20["source"]} Comment to the {STEP["agency"]} on the {STEP["survey"]} by {STEP["closes"]}: '
+            f'email {STEP["email"]} or go to Regulations.gov, docket {STEP["docket"]}.',
+            'The chart and its table are on our site, linked from our profile.']),
+        'alt_short': {'photo-1': S20['title'], 'photo-2': f'A slope chart of the homeownership rate by age, {_S20_FROM} and '
+                                                         f'{_S20_TO}: {_S20_CHART}.',
+                      'photo-3': S20['spec']['notes'][0], 'photo-4': S20['spec']['notes'][2],
+                      'photo-5': 'The source line, and the step: comment on the American Community Survey by '
+                                 f'{STEP["closes"]}.'},
+        'view_alts': {
+            'photo-2-app-390': ('The chart’s photo full screen on a 390 px phone in TikTok, with TikTok’s buttons and its '
+                                'caption drawn as labeled boxes over the right edge and the Charcoal band, and every word of '
+                                'the photo clear of them.'),
+        },
+        'tags': {'profile': ('The avatar’s circle and place: measured December 1, 2026 on TikTok’s web page at a 390 px '
+                             'window; the grid’s 3:4 cut: ' + _EST)},
+        'legend': {
+            'safe': ('TikTok’s safe zone: 120 px from each side, 240 px from the top and 660 px from the foot, from '
+                     'TikTok’s in-feed ad template, which we use for organic posts.'),
+            'buttons': 'TikTok’s buttons, x 780 to 960 from y 840.',
+            'bottom': 'The bottom 660 px, where TikTok prints its caption and its own words, with our band under them.',
+        },
+    },
+    # A41: LinkedIn's company page and the founder's profile (P4-1)
+    'A41': {
+        'company': {'name': 'Oath & Action', 'tagline_field': TAGLINE,
+                    'about': ('Our mission: “Help people understand and improve the rules that shape their lives.” We’ll '
+                              'explain the rules and track what happens to them. When a decision is coming, we’ll connect '
+                              'you with the people making it, so you can act in time.')},
+        'personal': {'name': 'Dustin Cathcart', 'headline': 'Founder and Editor, Oath & Action',
+                     'placeholder': ['Placeholder', 'Dustin Cathcart’s photograph']},
+        'view_alts': {
+            'company-cover': ('LinkedIn’s company cover, 1,512 by 256 px, on Newsprint: the tagline “' + TAGLINE + '” in '
+                              'two lines at the right, over a thin Charcoal strip, and the lower left kept clear for the '
+                              'logo.'),
+            'personal-cover': ('LinkedIn’s profile cover, 1,584 by 396 px, on Newsprint: the tagline “' + TAGLINE + '” in '
+                               'two lines at the right, over a Charcoal strip, and the lower left kept clear for the '
+                               'photograph.'),
+        },
+        'tags': {'company-1440': 'The cover, the logo and their places: measured December 1, 2026; the column’s parts: ' + _EST,
+                 'company-390': 'The cover, the logo and their places: measured December 1, 2026; the column’s parts: ' + _EST,
+                 'personal-1440': 'Every place and size here: ' + _EST,
+                 'personal-390': 'Every place and size here: ' + _EST},
+        'legend': {
+            'footprint': 'The logo’s footprint, x 55 to 564, y 111 to 256: measured December 1, 2026 at 1440 and 390 px windows.',
+            'trim': 'About 9 px LinkedIn trims at each side: measured.',
+            'lower_right': 'The lower right, which LinkedIn asks page owners to keep free of key details.',
+            'photo': ('The photograph’s box, x 0 to 600, y 180 to 396: ' + _EST + ', since a personal profile would not '
+                      'open to us.'),
+        },
+    },
+    # A43: LinkedIn's document, a tagged PDF of S18 (DL14-8, AL-67, AL-68); figures, labels and lines are S18's own
+    'A43': {
+        'title': 'Household income by fifth of households, 2025',
+        'kicker': ['Explainer', ' · Household income'],
+        'headline': ['The top fifth', 'the bottom fifth.'],
+        'pages': [{'heading': ''}, {'heading': 'Each fifth’s share of income, 2025'}, {'heading': 'What the shares count'},
+                  {'heading': S18['spec']['table']['caption']}, {'heading': 'Source'},
+                  {'heading': 'Read the chart on our site'}],
+        'record': phrases_in('Record: Census Bureau, American Community Survey, 2025', S18['source'], 'A43 record'),
+        'place': '{n} of {total}',
+        'site': ['The chart, its table and this document as a web page:', f'{ADDRESS}/charts/household-income-by-fifth',
+                 FRAME['illustrative']],
+        'alt_short': 'Household income by fifth of households, 2025: ' + S18['title'],
+        # AL-68: the title, the finding, the source's three parts, the pages, and the link to the same document last
+        'post': (S18['title'] + ' The figures count money income before taxes and leave out noncash benefits such as '
+                 'food aid. Source: U.S. Census Bureau, American Community Survey 1-year estimates, Table B19082, 2025.\n\n'
+                 'Six pages step through the finding, the chart, what the shares count, the table and the source.\n\n'
+                 f'The same document as a tagged PDF and a web page:\n{ADDRESS}/charts/household-income-by-fifth '
+                 '(Illustrative)'),
+        'legend': {'margin': 'The margin, 64 px on every side.',
+                   'band': 'The Charcoal band, 224 px, holding the page’s place and the sign-off.'},
     },
 }
 
@@ -554,24 +948,35 @@ R = {}
 
 # ---- Group 1, what the three share
 R['23.1'] = {
-    'title': 'Use one avatar on every platform: B on the Charcoal tile, whole inside each app’s circle.',
-    'rule': ['Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads and Instagram, the '
-             'same file Substack takes as our logo. Each app cuts its own circle, and B stays inside it, so the one file '
-             'reads at 32 px beside a post and at 150 px on a profile.'],
-    'why': 'A reader who meets us on four platforms sees one mark. B alone stays readable at the small sizes a feed draws '
+    'title': 'Use one avatar on every platform: B on the Charcoal tile, whole inside the circle or square each app cuts.',
+    'rule': ['Upload ampersand B on the Charcoal tile, a full-bleed square at 1,080 px, to X, Threads, Instagram, YouTube and '
+             'TikTok, the same file Substack takes as our logo, and use it as YouTube’s watermark, the small mark YouTube can '
+             'show over a landscape video. YouTube’s profile picture takes the same drawing at 800 by 800 px, our upload size, '
+             'and LinkedIn’s company logo takes it at 400 by 400 px, the size LinkedIn recommends. Each app cuts its own '
+             'circle, or LinkedIn its square, and B stays inside it, so the one drawing reads at 32 px beside a post and at '
+             '172 px on a profile.'],
+    'why': 'A reader who meets us on seven platforms sees one mark. B alone stays readable at the small sizes a feed draws '
            'an avatar, where a lockup’s words would not.',
     'basis': 'Rules 03.7 and 04.7; the avatar our founder and editor approved on November 7, 2026; our measures '
-             'of Threads’ avatar, November 25 and 28, 2026, and of Substack’s logo, November 28, 2026',
+             'of Threads’ avatar, November 25 and 28, 2026, of Substack’s logo, November 28, 2026, and of YouTube’s, '
+             'TikTok’s and LinkedIn’s, December 1, 2026; YouTube Help and LinkedIn Help, read December 1, 2026',
     'specs': [('File', '1,080 by 1,080 px, B 58 percent of the tile’s height'),
               ('Circle', 'B’s corners 423 px from the center, inside the 540 px circle'),
               ('Threads', '84 px on a desktop profile, 64 px on a phone, 36 px beside a post (measured)'),
               ('Substack', '40 px with 8 px corners in a desktop header, 32 px on a phone (measured)'),
+              ('YouTube', '160 px on a channel page at 1440 and 1024 px and 72 px at 390 px (measured); 98 px, the size '
+                          'YouTube states; uploaded at 800 by 800 px'),
+              ('Watermark', 'The 1,080 px file; YouTube shows it on landscape videos only and does not say where'),
+              ('TikTok', '172 px on a profile at 1440 px and 140 px at 390 px (measured)'),
+              ('LinkedIn', 'A square tile, 128 px on the company page, 64 px and 48 px in its lists (measured); uploaded at '
+                           '400 by 400 px, opaque, so LinkedIn never sets it on White'),
               ('X and Instagram', 'Estimated, since neither profile page opened to a capture'),
               ('Smallest', 'At 32 px, B stands 18.6 px tall, over its 16 px minimum')],
     'builders': ['Upload the one file everywhere, and check it beside a post at the smallest size the app draws it.'],
-    'correct_caption': 'The avatar cut to each app’s circle, at the sizes Threads draws it and the sizes we estimate for '
-                       'X and Instagram.',
-    'correct_alt': 'Ampersand B on a Charcoal circle at nine sizes, three for each of Threads, X and Instagram.',
+    'correct_caption': 'The avatar cut to each app’s circle or LinkedIn’s square, at the sizes Threads, YouTube, TikTok '
+                       'and LinkedIn draw it and the sizes we estimate for X and Instagram.',
+    'correct_alt': 'Ampersand B on a Charcoal tile at 17 sizes: in circles for Threads, X, Instagram, YouTube and TikTok, '
+                   'and as a square for LinkedIn.',
     'failure_caption': '<strong>Fails Rule 23.1.</strong> L8, the monogram, as an avatar: the circle cuts its O and its A, '
                        'and Rule 03.7 keeps L8 for squares where the name must show.',
     'failure_alt': 'A Charcoal circle with the monogram O and A cut off at both sides.',
@@ -793,190 +1198,310 @@ R['23.10'] = {
 
 # ---- Group 5, the video frames (chat 14; DD-4a and DD-4e). Drafts by the design director for the editor's turn: every
 # key below is the editor's to rewrite; facts read above (the step, the figures, S04's line) stay as read.
-_Q = 'Which age groups reported voting in 2024?'      # Rule 16.10's own example question; A38's key once the editor writes it
+_Q = _QUESTION      # Rule 16.10's own example question, read above with a stop; A38's key, never typed twice
 R['23.11'] = {
     'title': 'Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.',
-    'rule': ['Set every word of a 1,080 by 1,920 px frame between 288 and 1,248 px from its top and 120 px from its left, '
-             'and below 840 px keep it left of 780 px, where TikTok’s buttons sit. On a 1,920 by 1,080 px frame keep '
-             'words inside the title-safe box, 96 px from the sides and 54 px from the top and foot. Leave the caption '
-             'zone at the foot of that area to the captions alone.'],
-    'why': 'YouTube Shorts, TikTok, Instagram’s Reels and LinkedIn each cover a different edge of the frame, and a '
-           'player’s captions cover whatever sits under them. A viewer who reads captions needs the frame’s words too.',
-    'basis': 'Rule 16.11; EBU R 95 and the platforms’ safe zones, read December 1, 2026',
-    'specs': [('Vertical', 'x 120 to 888, y 288 to 1,248; below y 840, x 120 to 780'),
-              ('Landscape', 'x 96 to 1,824, y 54 to 824'),
-              ('Caption zone', 'x 120 to 780, y 1,128 to 1,248 upright; x 96 to 1,824, y 848 to 972 wide'),
-              ('Band', 'Charcoal, full bleed, under the caption zone')],
-    'builders': ['Turn on the safe areas over each frame before you export it, and check the last line of every word.'],
-    'correct_caption': 'The title and end frames with their safe areas showing: every word above the caption zone and '
-                       'clear of the apps’ buttons.',
-    'correct_alt': 'Two upright video frames and one wide one, each on Newsprint with a Charcoal band at its foot, the '
-                   'safe areas drawn over them.',
-    'failure_caption': '<strong>Fails Rule 23.11.</strong> The question runs down into the caption zone and under '
-                       'TikTok’s buttons.',
-    'failure_alt': 'An upright frame whose question runs into the caption band and under a box marked TikTok’s buttons.',
+    'rule': ['Set every word and mark of a video frame inside its safe area, the part of the frame no app’s buttons or '
+             'crops cover. On a 1,920 by 1,080 px frame, that is the graphics-safe area of EBU R 95, the broadcast '
+             'standard: 96 px in from each side and 54 px from the top and foot. On a 1,080 by 1,920 px frame, it takes on '
+             'each side the largest margin YouTube, TikTok or Instagram publishes for vertical video, which YouTube calls '
+             'Shorts and Instagram calls Reels: 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the '
+             'right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.',
+             'Leave the caption zone, the box where a player’s or an app’s captions land, to the captions alone, and lay '
+             'the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 '
+             'signs the top right corner, the one mark outside the safe area.'],
+    'why': 'A feed plays a video muted and lays its buttons and words over the frame’s edges. Captions cover whatever sits '
+           'under them, and a viewer who reads captions needs every other word on the frame too.',
+    'basis': 'Rules 12.3 and 16.11; EBU R 95, version 1.1, June 2017; Google’s, TikTok’s and Meta’s ad safe zones, read '
+             'December 1, 2026, which we use for organic posts; WCAG 2.2 success criterion 1.2.2',
+    'specs': [('Landscape safe area', 'x 96 to 1,824, y 54 to 1,026; our words above the caption zone, to y 824'),
+              ('Landscape caption zone', 'x 96 to 1,824, y 848 to 972, captions alone'),
+              ('Player’s controls', 'y 972 to 1,080, our estimate, not measured'),
+              ('YouTube’s watermark', 'x 1,632 to 1,824, y 780 to 972, kept clear, our estimate'),
+              ('Vertical safe area', 'x 120 to 888, y 288 to 1,248; below y 840, x 120 to 780'),
+              ('Vertical caption zone', 'x 120 to 780, y 1,128 to 1,248, captions alone'),
+              ('Band', 'Charcoal, full bleed: from y 848 to the foot on a landscape frame; to y 1,248 on a vertical one, '
+                       'with Newsprint under it'),
+              ('Captions', 'Inter 600 in Newsprint, two lines at most: 40 px on 46 px landscape, 37.5 px on 43.125 px '
+                           'vertical (Rule 16.11)'),
+              ('Signature', 'L8, 96 px wide, 24 px in from the top and right edges (Rule 12.3)')],
+    'builders': ['Switch the safe areas on over each frame before you export it, then play the cut on a phone with '
+                 'captions on.'],
+    'correct_caption': ('The title frame in both shapes, and the upright end frame, with their safe areas showing: every '
+                        'word inside the area every app leaves clear, and the captions alone in their zone on the Charcoal '
+                        'band.' + ' The video is not yet made, so its script is Illustrative.'),
+    'correct_alt': ('Two upright frames and one wide one on Newsprint: the title frames with the question ' + _Q + ' in '
+                    'large type, and the upright end frame with the step and the tagline, each with L8 at the top right '
+                    'and captions on a Charcoal band at the foot. The safe areas show: a dashed safe area, a solid caption '
+                    'zone, and on the upright frames a hatched box for TikTok’s buttons.'),
+    'failure_caption': ('<strong>Fails Rule 23.11.</strong> The question sits low, so its last lines fall in the caption '
+                        'zone, where the app’s captions cover them, and under TikTok’s buttons.'),
+    'failure_alt': ('A tall title frame whose question runs down into the caption zone and under a box marked TikTok’s '
+                    'buttons, with the captions over its last line.'),
     'fail_question': _Q,
-    'fail_caption': 'Citizens 18 to 24 reported voting less',
+    'fail_caption': 'Dustin Cathcart: Which age groups',
     'fail_buttons': 'TikTok’s buttons',
 }
 R['23.12'] = {
-    'title': 'End on the step in large words the voice reads aloud, clear of YouTube’s end screen.',
-    'rule': ['Close every video on an end frame that holds the step in one sentence with its date and place, and the '
-             'tagline under it. Say every word on the frame aloud and hold it three seconds or more. On a wide frame '
-             'leave the right part, x 1,152 to 1,824, empty for YouTube’s end screen.'],
-    'why': 'YouTube’s end screen covers what lies under its elements, and a viewer can hide it, so the step has to stand '
-           'whole in the frame’s words and the voice.',
-    'basis': 'Rules 02.24 and 16.10; YouTube Help, read December 1, 2026',
-    'specs': [('Step', 'The title style at 112 px wide, 82.5 px upright'),
-              ('Tagline', 'The H3 face at 64 px wide, 48.75 px upright'),
-              ('End screen', 'x 1,152 to 1,824, y 54 to 824, empty'),
-              ('On screen', 'Three seconds or more, a second for every three words')],
-    'builders': ['Read the end frame aloud against a clock before you export it.'],
-    'correct_caption': 'The wide end frame, its right part left to YouTube’s end screen.',
-    'correct_alt': 'A wide end frame on Newsprint with the step and the tagline at the left and the right part empty.',
-    'failure_caption': '<strong>Fails Rule 23.12.</strong> The step sits in the right part, where a video from YouTube’s '
-                       'end screen covers its date.',
+    'title': 'End on the step, in large words the voice reads aloud, clear of YouTube’s end screen.',
+    'rule': ['Close every video on an end frame that holds the step in one sentence, with its date, and under it the '
+             'tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it '
+             'shows, and hold it for three seconds or more, and a second for every three words. Give the step’s place and '
+             'the way to take it in the voice and the description.',
+             'On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the '
+             'up to four elements a creator places over a video’s last 5 to 20 seconds. Print no web address or handle on '
+             'the frame; the description gives the step’s link in words.'],
+    'why': 'YouTube’s end screen covers what sits under its elements, does not show in a phone’s web browser, and lets a '
+           'viewer hide it, so the step has to stand whole in the frame’s words and the voice. A viewer who cannot see the '
+           'frame hears every word on it.',
+    'basis': 'Rules 02.23, 02.24, 12.3 and 16.10; YouTube Help on end screens, read December 1, 2026; the Census Bureau’s '
+             'notice in the Federal Register of November 2, 2026; WCAG 2.2 success criterion 1.2.5',
+    'specs': [('Step', 'One sentence with its date (Rule 02.24): the title style at 112 px landscape, the section style at '
+                       '82.5 px vertical'),
+              ('Tagline', '“A country that answers to its people.”, broken after “answers”: 64 px landscape, 48.75 px '
+                          'vertical'),
+              ('End screen', 'x 1,152 to 1,824, y 54 to 824, kept empty on a landscape frame'),
+              ('On screen', 'Three seconds or more, and a second for every three words'),
+              ('Spoken', 'Every word on the frame, and the step’s place and way before it'),
+              ('Address and handle', 'In the description, in words; none on the frame')],
+    'builders': ['Read the end frame aloud at the cut’s pace, and time it.'],
+    'correct_caption': ('The wide end frame: the step with its date and the tagline, each word spoken, and the right part '
+                        'left to YouTube’s end screen.' + ' The video is not yet made, so its script is Illustrative.'),
+    'correct_alt': ('A wide end frame on Newsprint: L8 at the top right, the step Comment on the ' + STEP['survey']
+                    + ' by ' + STEP['closes'] + '. in large type at the left, the tagline ' + TAGLINE + ' under it, '
+                    'captions on a Charcoal band at the foot, and the right part empty.'),
+    'failure_caption': ('<strong>Fails Rule 23.12.</strong> The step sits in the right part, where a video from YouTube’s '
+                        'end screen covers its date.'),
     'failure_alt': 'A wide end frame whose step sits at the right, half under a box marked A video YouTube suggests.',
-    'fail_step': f'Comment to the Census Bureau on its survey questions by {STEP["closes"]}.',
+    'fail_step': f'Comment on the {STEP["survey"]} by {STEP["closes"]}.',
     'fail_element': 'A video YouTube suggests',
 }
 R['23.13'] = {
     'title': 'Show a chart with its whole source line on screen, across the width the frame allows.',
-    'rule': ['Draw the chart with the chart kit across the title-safe width of a wide frame, and set its whole source '
-             'line under it for as long as it shows. On an upright frame keep the whole line until our founder and '
-             'editor chooses a shorter one.'],
-    'why': 'A viewer who pauses on a chart needs to know where its figures come from, and the kit’s drawing keeps every '
-           'label at its tested size.',
-    'basis': 'Rules 13.6 and 16.10; DR-350',
-    'specs': [('Wide', 'S04 at 1,728 px, scale 2.4, its smallest word 31.2 px'),
-              ('Upright', 'S04 at 765 px, scale 1.875, its smallest word 24.4 px'),
-              ('Source line', 'Whole, 24 px under the chart’s ink')],
-    'builders': ['Pause the video on every chart and read its source line in full.'],
-    'correct_caption': 'S04 across the title-safe width, and upright with its whole source line.',
-    'correct_alt': 'A wide and an upright video frame, each with chart S04 and its source line above a Charcoal band.',
-    'failure_caption': '<strong>Fails Rule 23.13.</strong> The chart shows with no source line on screen.',
-    'failure_alt': 'A wide frame with a chart of paired dots and a caption band, and no source line.',
-    'fail_caption': 'The gap grew from 23 points to 27',
+    'rule': ['Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or '
+             'notes on screen, since the voice reads the finding. Set the chart’s whole source line under it for as long as '
+             'the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px '
+             'frame the chart spans the safe area’s whole 1,728 px; on a 1,080 by 1,920 px frame it runs 765 px wide, '
+             'with the source line in a column 660 px wide on the band.'],
+    'why': 'A figure without its source is a claim a viewer cannot check, and a video offers no page to scroll to. A '
+           'viewer who pauses on the chart finds where its figures come from on the same frame.',
+    'basis': 'Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criteria 1.1.1 and 1.4.3',
+    'specs': [('Chart', 'The chart kit’s own drawing, nothing redrawn; no title, measure line or notes on screen'),
+              ('Landscape', 'Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px '
+                            'exported, from x 96; its smallest word 31.2 px'),
+              ('Vertical', 'Laid out at 576 by 1,024 px and drawn 1.875 times: the chart 408 px wide on the layout, 765 px '
+                           'exported, from x 120; its smallest word 24.4 px, 8.8 px on a 390 px phone'),
+              ('Source line', 'The whole line, all six parts of Rule 13.6, under the chart'),
+              ('Voice', 'Reads each figure, what it measures and whose source it is (Rule 16.12)')],
+    'builders': ['Pause the cut on each chart frame at a phone’s width and read the source line.'],
+    'correct_caption': ('Chart S04, reported voting by age, across the whole safe area of the wide frame and at the top of '
+                        'the upright one, each with its whole source line on screen and the captions in their zone.' + ' The video is not yet made, so its script is Illustrative.'),
+    'correct_alt': ('Two video frames of chart S04, reported voting by age in 2020 and 2024: the wide frame with the chart '
+                    'across its width and four lines of source under it, the upright frame with the chart at the top and '
+                    'its source line on the Charcoal band, each with captions at the foot.'),
+    'failure_caption': ('<strong>Fails Rule 23.13.</strong> The chart shows with no source line, so a viewer who pauses on '
+                        'it cannot tell where its figures come from.'),
+    'failure_alt': 'A wide frame with a box standing for chart S04 and a caption band, and no source line anywhere.',
+    'fail_caption': 'Citizens 18 to 24 reported voting',
     'fail_chart': 'Chart S04, drawn by the chart kit',
 }
 R['23.14'] = {
     'title': 'Name the host once, on a plate of its own, clear of the captions.',
-    'rule': ['The first time Dustin appears, set “Dustin Cathcart, Founder and Editor” on an opaque Newsprint plate in '
-             'the lower third, its foot 48 px above the caption zone. Show it once.'],
-    'why': 'A plate in the caption zone would sit under the player’s captions, and a viewer would lose both.',
-    'basis': 'Rules 16.10 and 16.11',
-    'specs': [('Plate', 'Newsprint, 1 px edge, padding 24 by 32 px'),
-              ('Words', 'Inter 600 and 400, 48 px wide, 37.5 px upright')],
-    'builders': ['Watch the host’s first seconds with captions on.'],
-    'correct_caption': 'The host frames with the name plate above the caption zone.',
-    'correct_alt': 'A wide and an upright frame holding a placeholder for the camera, with the name plate above the '
-                   'captions.',
-    'failure_caption': '<strong>Fails Rule 23.14.</strong> The name plate sits in the caption zone, under the captions.',
-    'failure_alt': 'A wide frame whose name plate is half covered by a caption band.',
+    'rule': ['The first time Dustin appears on camera, set “Dustin Cathcart, Founder and Editor” on an opaque Newsprint '
+             'plate with a 1 px Charcoal edge, his name in Inter 600 and his title in Inter 400, above the caption zone and '
+             'clear of YouTube’s watermark. Over footage, fit the captions’ Charcoal band to their lines, so the picture '
+             'around them stays in view.'],
+    'why': 'Words set on the footage itself would change contrast with every shot, and a plate in the caption zone sits '
+           'under the player’s captions. A viewer meets the host’s name and role once, where nothing covers them.',
+    'basis': 'Rule 16.10; WCAG 2.2 success criteria 1.2.2 and 1.4.3',
+    'specs': [('Words', '“Dustin Cathcart, Founder and Editor”, exactly'),
+              ('Plate', 'Newsprint, opaque, with a 1 px Charcoal edge, padded 24 by 32 px exported'),
+              ('Type', 'The name in Inter 600 and the title in Inter 400, Charcoal: 48 px landscape, 37.5 px vertical'),
+              ('Place', 'Landscape: x 96, its foot at y 800; vertical: x 120, its foot at y 1,080, broken after the comma'),
+              ('Captions over footage', 'On a Charcoal band as wide as the longer line plus 48 px'),
+              ('Until we film', 'A frame that says Placeholder holds the camera’s place (Rule 16.8)')],
+    'builders': ['Pause on the host’s first shot and check that the captions and the watermark leave the plate whole.'],
+    'correct_caption': ('The host frames in both shapes, a placeholder where the footage will go: the name plate on '
+                        'Newsprint above the captions.' + ' The video is not yet made, so its script is Illustrative.'),
+    'correct_alt': ('Two video frames, each filled by a placeholder with crop marks that reads Placeholder and Dustin '
+                    'Cathcart on camera, from the chest up; L8 at the top right; a Newsprint name plate reading Dustin '
+                    'Cathcart, Founder and Editor; and captions on a fitted Charcoal band.'),
+    'failure_caption': ('<strong>Fails Rule 23.14.</strong> The name plate sits in the caption zone, and the player’s '
+                        'captions cover the host’s title.'),
+    'failure_alt': 'A host frame whose name plate sits at the foot, half covered by a line of captions.',
     'fail_name': 'Dustin Cathcart, Founder and Editor',
-    'fail_caption': 'Which age groups told the Census Bureau they voted',
+    'fail_caption': 'Citizens told the Census Bureau',
     'fail_placeholder': 'Placeholder: Dustin Cathcart on camera',
 }
 
 # ---- Group 6, YouTube
 R['23.15'] = {
     'title': 'Set the banner’s words in the band every screen shows, inside YouTube’s safe area.',
-    'rule': ['Set the tagline right-aligned in two lines inside the centered 1,544 by 413 px band of the 2,560 by 1,440 '
-             'banner, the band YouTube shows on every computer and phone. Keep the rest of the file free of words.'],
-    'why': 'YouTube shows the same thin band at every window width, so a word outside it never reaches most readers.',
-    'basis': 'Rule 02.23; YouTube Help, read December 1, 2026; our measure of a channel page',
-    'specs': [('File', '2,560 by 1,440 px'), ('Band', 'y 514 to 926, measured'),
-              ('Tagline', '131.3 px, right-aligned to x 2,028'), ('Strip', 'Charcoal, y 870 to 926')],
-    'builders': ['Look at the channel on a phone and a computer after you upload the banner.'],
-    'correct_caption': 'The banner with the band each screen shows, and the channel on a phone and a computer.',
-    'correct_alt': 'A Newsprint banner with the tagline over a Charcoal strip, and the channel page at two widths.',
-    'failure_caption': '<strong>Fails Rule 23.15.</strong> The tagline sits at the banner’s top left, outside the band '
-                       'every screen shows.',
-    'failure_alt': 'A banner whose tagline sits above a dashed band marked What a computer or phone shows.',
-    'fail_band': 'What a computer or phone shows',
+    'rule': ['Upload the banner at 2,560 by 1,440 px, and set the tagline in its middle band, the 412 px across the file’s '
+             'width that YouTube shows in every web window we measured, inside YouTube’s own safe area of 1,544 by 423 px. '
+             'Right-align it in two lines broken after “answers”, over a Charcoal strip at the band’s foot, and open the '
+             'channel’s description with the same words.'],
+    'why': 'YouTube shows the same band of the file at every web width and crops the rest. A banner takes no alt text, so '
+           'its words must live in the description too.',
+    'basis': 'Rules 02.23 and 23.4; YouTube Help on channel branding, read December 1, 2026; our measures of a public '
+             'channel at 1440, 1024 and 390 px windows, December 1, 2026; WCAG 2.2 success criterion 1.1.1',
+    'specs': [('File', '2,560 by 1,440 px, 6 MB or less'),
+              ('Web band', 'y 514 to 926 across the whole width, what every web window shows (measured)'),
+              ('Word box', 'x 508 to 2,052, y 514 to 926: YouTube’s safe area cut to the band'),
+              ('Tagline', 'The section style’s face at 131.3 px, right-aligned to x 2,028, two lines broken after '
+                          '“answers”'),
+              ('Foot strip', 'Charcoal, the band’s last 56 px, carrying nothing'),
+              ('On a TV', 'Not measured; a TV may show the whole file'),
+              ('Description', 'Opens with the tagline, word for word; 1,000 characters at most')],
+    'builders': ['Look at the channel at a phone’s width and a desktop’s after you upload the banner.'],
+    'correct_caption': ('The banner at true size with YouTube’s safe area and the web band over it, the band as three '
+                        'window widths draw it, and our channel on a phone and a desktop, with every place we did not '
+                        'measure labeled as our estimate.'),
+    'correct_alt': ('A wide Newsprint banner with the tagline ' + TAGLINE + ' at the right of its middle band, over a thin '
+                    'Charcoal strip; the same band at three widths; and two YouTube channel pages with the banner, the B '
+                    'avatar under it, our name and the handle labeled Illustrative.'),
+    'failure_caption': ('<strong>Fails Rule 23.15.</strong> The tagline sits at the banner’s top left, outside the band '
+                        'YouTube shows on the web, so no computer or phone shows it.'),
+    'failure_alt': 'A banner whose tagline sits in its top left corner, above a dashed band marked What the web shows.',
+    'fail_band': 'What the web shows',
 }
 R['23.16'] = {
     'title': 'Make the thumbnail the video’s question in large words, and put nothing on it the title does not say.',
-    'rule': ['Set the video’s question on the thumbnail and nothing else, at 216.6 px on its 1,920 px layout, clear of '
-             'YouTube’s length badge at the lower right.'],
-    'why': 'YouTube prints the title beside the thumbnail and gives it no alt, so the picture can carry only words the '
-           'title carries, and a list draws it small.',
-    'basis': 'Rule 16.10; YouTube Help, read December 1, 2026',
-    'specs': [('File', '3,840 by 2,160 px, a 1,920 px layout drawn twice'), ('Question', '216.6 px, three lines at most'),
-              ('Kept clear', 'The lower right 384 by 216 px')],
-    'builders': ['Check the thumbnail at 360 px wide, a phone’s feed.'],
-    'correct_caption': 'The thumbnail, and the same in a 360 px phone feed.',
-    'correct_alt': 'A Newsprint thumbnail with the question in large type over a Charcoal band, at full size and in a '
-                   'phone feed.',
-    'failure_caption': '<strong>Fails Rule 23.16.</strong> A figure with its source line, which a phone’s feed draws '
-                       'at about 2 px.',
-    'failure_alt': 'A small thumbnail with a large figure and a source line too small to read.',
+    'rule': ['Set the video’s question on the thumbnail and nothing else, in the section style at 216.6 px on a 1,920 by '
+             '1,080 px layout, exported at 3,840 by 2,160 px, inside the safe area and out of the lower right corner, where '
+             'YouTube prints the video’s length. Lay a Charcoal band across its foot. Use the same question as the video’s '
+             'title, so the words beside the thumbnail say what it says, and leave charts and figures off it.'],
+    'why': 'YouTube gives a thumbnail no alt text and prints the title beside it, so a word on the picture that the title '
+           'lacks never reaches a screen reader. In a list YouTube draws the thumbnail at a fraction of its width, where no '
+           'source line could be read beside a figure.',
+    'basis': 'Rule 16.10; YouTube Help on thumbnails, titles and descriptions, read December 1, 2026; WCAG 2.2 success '
+             'criteria 1.1.1 and 1.4.3',
+    'specs': [('File', '3,840 by 2,160 px from a 1,920 by 1,080 px layout; 50 MB or less'),
+              ('Question', 'The section style at 216.6 px on the layout, balanced, three lines at most, its last line '
+                           'ending at y 776'),
+              ('Band', 'Charcoal, y 864 to 1,080, carrying nothing'),
+              ('Kept clear', 'The lower right 384 by 216 px, where YouTube prints the length, our estimate'),
+              ('Title', 'The same question, 100 characters or fewer'),
+              ('Left off', 'Any chart, figure, L8 or wordmark; YouTube prints our avatar and name beside every thumbnail')],
+    'builders': ['Look at the thumbnail at 360 px wide, the width a phone’s feed gives it, beside its title.'],
+    'correct_caption': 'The thumbnail at true size, and at 360 px in a phone’s feed with YouTube’s title and channel line '
+                       'under it.',
+    'correct_alt': ('A Newsprint thumbnail with the question ' + _Q + ' in large type over a Charcoal band, and the same '
+                    'thumbnail small in a phone’s feed above the video’s title and our channel’s name.'),
+    'failure_caption': ('<strong>Fails Rule 23.16.</strong> The thumbnail carries a figure and its source line, which a '
+                        'phone’s feed draws at about 2 px, and the title beside it says neither.'),
+    'failure_alt': 'A thumbnail with a large figure and a line of tiny type under it, shown at a phone feed’s width.',
     'fail_figure': f'{GAP_2024} points',
-    'fail_counts': 'the gap in reported voting between citizens 18 to 24 and 65 and over, 2024',
+    'fail_counts': 'the gap in reported voting between citizens 18 to 24 and those 65 and over, 2024',
     'fail_source': phrases_in('Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. '
                               'Self-reported voting; margins of error computed by Oath & Action.', S04['source'],
                               'R 23.16 fail_source'),
 }
 R['23.17'] = {
     'title': 'Keep a Short’s cover inside the 4:5 box YouTube may cut it to.',
-    'rule': ['Set every word of the 2,160 by 3,840 px cover inside its centered 4:5 box, y 285 to 1,635 on its 1,080 px '
-             'layout, with 64 px at each side.'],
-    'why': 'YouTube puts a 4:5 thumbnail on a vertical video in some lists, and a word outside the box is cut there.',
-    'basis': 'YouTube Help, read December 1, 2026',
-    'specs': [('File', '2,160 by 3,840 px'), ('Box', '1,080 by 1,350 px on the layout, centered'),
-              ('Question', '121.8 px, four lines at most')],
-    'builders': ['Crop the cover to 4:5 yourself and read every word.'],
-    'correct_caption': 'The Shorts cover with its 4:5 box, and the cut YouTube may make.',
-    'correct_alt': 'An upright Newsprint cover with the question inside a centered box, and the same cut to 4:5.',
-    'failure_caption': '<strong>Fails Rule 23.17.</strong> The question sits at the cover’s top, cut by the 4:5 box.',
-    'failure_alt': 'An upright cover whose question starts above a dashed box marked YouTube’s 4:5 cut.',
+    'rule': ['Draw the cover for a Short at 2,160 by 3,840 px from a 1,080 by 1,920 px layout, and set the question inside '
+             'the centered 4:5 box, 1,080 by 1,350 px on the layout, with 64 px at each side. Lay the story’s Charcoal band '
+             '(Rule 23.10) across its foot, so part of it falls inside the box too.'],
+    'why': 'YouTube draws some vertical videos with a 4:5 thumbnail in its lists, and no page says where it cuts a 9:16 '
+           'cover. Words inside the centered box survive the cut wherever it falls.',
+    'basis': 'Rules 23.10 and 23.16; YouTube Help on thumbnails, read December 1, 2026',
+    'specs': [('File', '2,160 by 3,840 px from a 1,080 by 1,920 px layout; 50 MB or less'),
+              ('4:5 box', 'y 285 to 1,635 on the layout, the full width, with 64 px at each side'),
+              ('Question', 'The section style at 121.8 px, four lines at most, its last line ending at y 1,316'),
+              ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing'),
+              ('Words', 'The question alone, the same as the title')],
+    'builders': ['Crop the cover to its centered 4:5 box and read every word in the crop.'],
+    'correct_caption': 'The Shorts cover at true size with the 4:5 box over it, and the cover cut to 4:5 as we read '
+                       'YouTube’s lists.',
+    'correct_alt': ('A tall Newsprint cover with the question ' + _Q + ' over a Charcoal band, and the same cover cut to '
+                    '4:5 with every word kept.'),
+    'failure_caption': '<strong>Fails Rule 23.17.</strong> The question starts at the cover’s top, and the 4:5 cut takes '
+                       'its first line.',
+    'failure_alt': 'A tall cover whose first line sits above a dashed box marked YouTube’s 4:5 cut.',
     'fail_box': 'YouTube’s 4:5 cut',
 }
 
 # ---- Group 7, TikTok
 R['23.18'] = {
     'title': 'Take the title frame as the video’s cover, its words clear of TikTok’s buttons and caption.',
-    'rule': ['Choose the title frame’s moment as the cover, so its question sits inside TikTok’s safe zone and inside '
-             'the centered 3:4 a profile grid may keep.'],
-    'why': 'TikTok draws the cover from a moment of the video, under its own buttons and caption.',
-    'basis': 'TikTok’s ads and developer pages, read December 1, 2026',
-    'specs': [('Cover', 'The title frame, 1,080 by 1,920 px'), ('Zone', 'x 120 to 960, y 240 to 1,260')],
-    'builders': ['Pick the cover in TikTok and look at the profile grid.'],
-    'correct_caption': 'The profile on a phone, the title frame as the cover in its grid.',
-    'correct_alt': 'A TikTok profile at 390 px with the B avatar and three covers in its grid.',
-    'failure_caption': '<strong>Fails Rule 23.18.</strong> A cover taken mid-video, its words under TikTok’s caption.',
-    'failure_alt': 'An upright cover whose words sit under a box marked TikTok’s caption and buttons.',
+    'rule': ['TikTok takes a video’s cover from a moment of the video, so choose the title frame’s moment, whose question '
+             'sits clear of TikTok’s buttons and above its caption. Keep every word of a TikTok video or photo 120 px from '
+             'each side, 240 px from the top and 660 px from the foot, and left of TikTok’s buttons from 840 px down.'],
+    'why': 'A profile’s grid shows each video by its cover. A moment from mid-video puts a chart’s small words or the '
+           'captions under TikTok’s own caption, and the grid shows them cut short.',
+    'basis': 'TikTok for Developers, the content posting pages, and TikTok’s in-feed ad template, read December 1, 2026; '
+             'our measure of a public profile, December 1, 2026',
+    'specs': [('Cover', 'The title frame’s moment, chosen when you post; no file of its own'),
+              ('Safe zone', '120 px at each side, 240 px at the top, 660 px at the foot; TikTok’s buttons from x 780 and '
+                            'y 840'),
+              ('Grid cell', 'A centered 3:4 cut, our estimate; TikTok states none'),
+              ('Profile', 'No banner; the avatar a 140 px circle in a phone’s browser (measured)'),
+              ('Bio', 'The tagline, word for word; 80 characters at most'),
+              ('Caption', '2,200 characters, counted in UTF-16 units, TikTok’s count, in which one emoji can count as two '
+                          'or more')],
+    'builders': ['Choose the cover in TikTok before you post, then look at the profile’s grid on a phone.'],
+    'correct_caption': 'Our TikTok profile on a phone, with the title frame as the video’s cover and the carousel’s first '
+                       'photo in the grid, each cut as we estimate TikTok cuts a cell.',
+    'correct_alt': ('A TikTok profile at 390 px: the B avatar in a circle, the name typed by TikTok, the handle labeled '
+                    'Illustrative, the bio with the tagline, TikTok’s buttons as a labeled box, and a grid holding the '
+                    'video’s title frame and the carousel’s first photo.'),
+    'failure_caption': ('<strong>Fails Rule 23.18.</strong> The cover is a moment with its question in the bottom 660 px, '
+                        'under TikTok’s own caption and buttons.'),
+    'failure_alt': 'A tall cover whose question sits low, under a dashed box marked TikTok’s caption and buttons.',
     'fail_box': 'TikTok’s caption and buttons',
 }
 R['23.19'] = {
     'title': 'Carry a chart in a photo carousel, one whole thought a photo, the chart drawn at the 36 px floor.',
-    'rule': ['Lay each 1,080 by 1,920 px photo out at 387 px and draw it 2.79 times, so the chart kit’s 13 px words land '
-             'at 36 px. Give each photo one thought, its place in words and the 96 px sign-off.'],
-    'why': 'A phone shows a photo full width, where 36 px words read at 13 px.',
-    'basis': 'Rules 14.141 and 23.7; DL14-6',
-    'specs': [('Photo', '1,080 by 1,920 px, WebP'), ('Chart', 'S20 at 236 px, scale 2.79'),
-              ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing')],
-    'builders': ['Swipe the carousel on a phone before you post it.'],
-    'correct_caption': 'The five photos, and the chart’s photo as a phone shows it.',
-    'correct_alt': 'Five upright photos on Newsprint, the second with chart S20, and that photo on a phone with TikTok’s '
-                   'buttons.',
-    'failure_caption': '<strong>Fails Rule 23.19.</strong> The guide’s drawing pasted on a photo: its words at about '
-                       '5 px on a phone.',
-    'failure_alt': 'An upright photo with a small chart whose labels are too small to read.',
+    'rule': ['Post a chart on TikTok as five photos at 1,080 by 1,920 px, each holding one whole thought: the finding, the '
+             'chart, what it means, what it leaves out, and the source with a step. Draw the chart with the chart kit at '
+             '236 px on a 387 px layout, so its smallest words land at 36 px and read at 13 px on a phone, and set a record '
+             'line under it, so the photo saved alone keeps where its figures come from. Print each photo’s place, “2 of '
+             '5”, and sign off at 96 px clear of TikTok’s buttons.'],
+    'why': 'A reader may stop on any photo, and TikTok gives a photo no alt text, so each photo has to make sense alone and '
+           'say where its figures come from.',
+    'basis': 'Rules 02.24, 08.2, 14.141 and 23.7; TikTok for Developers, the photo post pages, read December 1, 2026; WCAG '
+             '2.2 success criterion 1.4.3',
+    'specs': [('Photos', 'Five at 1,080 by 1,920 px, JPEG or WebP, 20 MB each at most'),
+              ('Layout', '387 by 688 px drawn 2.7907 times, so 13 px words land at 36.3 px'),
+              ('Chart', 'The chart kit’s own drawing at 236 px on the layout, nothing redrawn; its red line the photo’s one '
+                        'working red'),
+              ('Record line', 'Under the chart, two lines, clear of the sign-off by 14 px or more'),
+              ('Place', '“2 of 5”, in the label style, at the safe zone’s foot'),
+              ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing'),
+              ('Sign-off', 'The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons')],
+    'builders': ['Read each photo alone at 390 px wide, then read the description without the photos.'],
+    'correct_caption': ('Five photos on homeownership for householders under 35, each at a quarter of its size, and the '
+                        'chart’s photo full screen on a phone with TikTok’s buttons and caption over it.'),
+    'correct_alt': ('Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of '
+                    'homeownership by age with its record line, two photos of notes, and one with the source line and a '
+                    'step; then the chart’s photo on a phone with TikTok’s buttons as a labeled box.'),
+    'failure_caption': ('<strong>Fails Rule 23.19.</strong> The chart drawn for a page’s 722 px column sits on the photo '
+                        'whole, so its labels read at about 5 px on a phone.'),
+    'failure_alt': 'A tall photo with a wide chart shrunk across its middle, its labels too small to read.',
 }
 R['23.20'] = {
-    'title': 'Write the description to carry every photo’s words and the whole source line, since TikTok takes no alt.',
-    'rule': ['Put every photo’s words in order in the description, then the chart’s whole source line, and say in words '
-             'where the transcript and the chart’s page are.'],
-    'why': 'TikTok gives a photo no alt field, so a reader who cannot see the photos meets them in the description.',
-    'basis': 'Rule 19.4; TikTok’s developer pages, read December 1, 2026',
-    'specs': [('Title', '90 characters'), ('Description', '4,000 characters')],
-    'builders': ['Read the description without the photos.'],
-    'correct_caption': 'Each photo’s words beside the description that carries them.',
-    'correct_alt': 'A table of each photo’s words and the description.',
-    'failure_caption': '<strong>Fails Rule 23.20.</strong> A description with no finding, no source and no route to the '
-                       'transcript.',
-    'failure_alt': 'A description reading Swipe to see.',
+    'title': 'Write the description to carry every photo’s words and the whole source line, since TikTok takes no alt '
+             'text.',
+    'rule': ['Give the photo post a title, the finding in 90 characters or fewer, and a description that carries every '
+             'photo’s words in order, the chart’s whole source line and, in words, where to find the chart and its table. '
+             'TikTok counts both in UTF-16 units: 90 for the title, 4,000 for the description.'],
+    'why': 'A reader who cannot see the photos reaches them only through the description, and no TikTok page we read says '
+           'a description takes a working link.',
+    'basis': 'Rules 14.141 and 23.3; TikTok for Developers, the photo post reference, read December 1, 2026; WCAG 2.2 '
+             'success criterion 1.1.1',
+    'specs': [('Title', 'The finding, 90 UTF-16 units or fewer'),
+              ('Description', 'Every photo’s words in order, the whole source line and the way to the chart’s page; 4,000 '
+                              'units or fewer'),
+              ('Photos', 'No word the description lacks'),
+              ('Hashtags', 'In capitalized words, as #PublicRecords'),
+              ('Links', 'Named in words; the profile’s link reaches our site')],
+    'builders': ['Read the description aloud without the photos, and check it holds every word they print.'],
+    'correct_caption': 'Each photo’s words, then the description that carries them all, from the carousel in Rule 23.19.',
+    'correct_alt': ('A table of five rows, each photo’s words in order, and a last row with the post’s description, which '
+                    'carries every one of them, the whole source line and the way to the chart’s page.'),
+    'failure_caption': ('<strong>Fails Rule 23.20.</strong> The description says “Swipe to see” and nothing more, so a '
+                        'reader who cannot see the photos gets no finding, no source and no way to the chart’s page.'),
+    'failure_alt': 'A post’s description reading Swipe to see.',
     'table_head': ['Photo', 'Its words'],
     'fail_label': 'Description',
     'fail_desc': 'Swipe to see.',
@@ -986,62 +1511,118 @@ R['23.20'] = {
 R['23.21'] = {
     'title': 'Give the company page and the founder’s profile each its own cover, the tagline clear of the logo and the '
              'photo.',
-    'rule': ['Set the tagline right-aligned in two lines at each cover’s right, over a Charcoal foot strip, and keep the '
-             'lower left clear: x 55 to 564 of the company cover, measured, and our estimate of the profile photo’s box.'],
-    'why': 'LinkedIn sets the logo and the photo over each cover’s lower left and trims its edges by screen.',
-    'basis': 'LinkedIn Help, read December 1, 2026; our measure of a public company page',
-    'specs': [('Company cover', '1,512 by 256 px, the tagline at 77.5 px'),
-              ('Personal cover', '1,584 by 396 px, the tagline at 81.2 px'),
-              ('Logo', 'B on the Charcoal tile, 400 by 400 px')],
-    'builders': ['Look at both pages on a phone after you upload.'],
-    'correct_caption': 'Both covers, and both pages on a phone and a computer.',
-    'correct_alt': 'Two Newsprint covers with the tagline at the right over a Charcoal strip, and the pages at two widths.',
-    'failure_caption': '<strong>Fails Rule 23.21.</strong> The tagline sits at the cover’s lower left, under the logo.',
-    'failure_alt': 'A company cover whose tagline is covered by a Charcoal logo tile.',
+    'rule': ['Make two covers: 1,512 by 256 px for the company page and 1,584 by 396 px for Dustin’s profile. On each, set '
+             'the tagline at the right in two lines broken after “answers”, over a Charcoal strip at the foot, and keep the '
+             'lower left clear, where the company page’s logo covers x 55 to 564 and the profile’s photo takes about the '
+             'lower left 600 by 216 px, our estimate. Upload the avatar’s drawing at 400 by 400 px as the logo, and repeat '
+             'the tagline in the page’s tagline field.'],
+    'why': 'LinkedIn lays the logo and the photo over each cover’s lower left and asks for key details away from the '
+           'edges, the lower right most of all. A cover takes no alt text, so its words must also live in the page’s own '
+           'text.',
+    'basis': 'Rules 02.23, 23.1 and 23.4; LinkedIn Help on Page logos and covers and on profile cover images, read December '
+             '1, 2026; our measure of a public company page, December 1, 2026; WCAG 2.2 success criterion 1.1.1',
+    'specs': [('Company cover', '1,512 by 256 px; the tagline at 77.5 px, right-aligned to x 1,440; a 40 px strip'),
+              ('Logo’s footprint', 'x 55 to 564, y 111 to 256, measured at 1440 and 390 px windows'),
+              ('Personal cover', '1,584 by 396 px; the tagline at 81.2 px, right-aligned to x 1,512; a 56 px strip'),
+              ('Photo’s box', 'x 0 to 600, y 180 to 396, our estimate, not measured'),
+              ('Logo', 'The avatar’s drawing at 400 by 400 px, opaque'),
+              ('Page text', 'The tagline field repeats the tagline, in 120 characters or fewer by LinkedIn’s own course; '
+                            'the About text gives our mission and voice line'),
+              ('Headline', '“Founder and Editor, Oath & Action”')],
+    'builders': ['Look at both pages at a phone’s width and a desktop’s after you upload the covers.'],
+    'correct_caption': ('Both covers at true size, and the company page and Dustin’s profile on a phone and a desktop, '
+                        'with the profile’s places our estimate.'),
+    'correct_alt': ('Two Newsprint covers, a short one for the company page and a taller one for the founder’s profile, '
+                    'each with the tagline at the right over a Charcoal strip and its lower left clear; then four LinkedIn '
+                    'pages showing them, with the B logo and a placeholder for the founder’s photograph.'),
+    'failure_caption': ('<strong>Fails Rule 23.21.</strong> The tagline sits at the company cover’s lower left, where '
+                        'LinkedIn lays the logo over it.'),
+    'failure_alt': 'A cover whose tagline is half hidden by the square B logo at the lower left.',
 }
 R['23.22'] = {
     'title': 'Post one card whole at 4:5, with its full alt in LinkedIn’s ALT field.',
-    'rule': ['Post a 1,080 by 1,350 px card, which LinkedIn shows whole, and paste the full alt into its ALT field.'],
-    'why': 'LinkedIn cuts anything taller than 4:5, and a reader needs every word on the card in its alt.',
-    'basis': 'Rule 23.2; LinkedIn Help, read December 1, 2026',
-    'specs': [('Card', '1,080 by 1,350 px, A01’s layout'), ('Alt', 'Up to 4,086 characters')],
-    'builders': ['Paste the full alt before you post, and read the post on a phone.'],
-    'correct_caption': 'The card at true size and in LinkedIn’s feed.',
-    'correct_alt': 'A Newsprint card with a figure and a Charcoal band, and the same card in a feed.',
-    'failure_caption': '<strong>Fails Rule 23.22.</strong> A taller card that LinkedIn cuts to 4:5: its source line and '
-                       'sign-off are gone.',
-    'failure_alt': 'A tall card whose foot band lies below a dashed line marked LinkedIn’s 4:5 cut.',
+    'rule': ['Post a single image at 1,080 by 1,350 px, 4:5, the tallest shape LinkedIn shows whole, and paste the full alt '
+             'into the ALT field. Carry the finding, its qualification, the publisher and the period in the post’s words, '
+             'with the link to our chart page last on its own line.'],
+    'why': 'LinkedIn cuts an image taller than 4:5 to fit, and its ALT field takes 4,086 characters, room for every word on '
+           'the card.',
+    'basis': 'Rules 14.141, 23.2 and 23.3; LinkedIn Help on image posts and LinkedIn’s developer page on images, read '
+             'December 1, 2026; WCAG 2.2 success criterion 1.1.1',
+    'specs': [('Size', '1,080 by 1,350 px, 4:5; 5 MB or less'),
+              ('Card', 'The one-figure card of Rule 23.2, every word 36 px or more'),
+              ('Alt', 'The full alt in the ALT field, which takes 4,086 characters; LinkedIn suggests under 120, and the '
+                      'short alt serves only if the field refuses the full one'),
+              ('Post words', 'The finding, its qualification, the publisher and the period, the link last; 3,000 '
+                             'characters at most')],
+    'builders': ['Paste the full alt, then preview the post at a phone’s width and check the card is whole.'],
+    'correct_caption': 'The House campaigns card at true size, and in LinkedIn’s feed at 552 px and at 390 px, the feed’s '
+                       'widths our estimate.',
+    'correct_alt': ('A Newsprint card with a hinge headline, the figure ' + _S76_FIG + ' and what it counts, and a '
+                    'Charcoal band with the source and the lockmark, shown large and in LinkedIn’s feed on a desktop and a '
+                    'phone.'),
+    'failure_caption': ('<strong>Fails Rule 23.22.</strong> The card is 1,080 by 1,920 px, so LinkedIn cuts it to 4:5, and '
+                        'its source line and sign-off fall away.'),
+    'failure_alt': 'A tall card whose foot band with the source lies below a dashed line marked LinkedIn’s 4:5 cut.',
     'fail_cut': 'LinkedIn’s 4:5 cut',
-    # DL14-7's band line, word for word; the build checks each phrase against S76's whole source line (DL14-10)
-    'fail_source': 'Federal Election Commission, current campaigns file, 2023 to 2024 cycle, all House candidates. '
-                   'Summed by Oath & Action.',
+    # the card's band line (DL14-7, SO-8's EV14-3), word for word; the build checks each phrase against S76's whole line
+    'fail_source': _L_SRC,
 }
 R['23.23'] = {
     'title': 'Post a document as a tagged PDF, one whole thought a page, and carry its reading in the post.',
-    'rule': ['Export the document as a tagged PDF with a title, its language and real text, one thought a page and its '
-             'place in words, and give its finding and source in the post’s words.'],
-    'why': 'LinkedIn shows each page as a picture, so the post and the tagged file carry the reading.',
-    'basis': 'LinkedIn Help, read December 1, 2026; WCAG 2.2 through WCAG2ICT',
-    'specs': [('Pages', 'Six at 1,080 by 1,350 px'), ('PDF', 'Tagged, titled, en-US, under 100 MB')],
-    'builders': ['Open the PDF with a screen reader before you post it.'],
-    'correct_caption': 'The six pages, and a line that opens the PDF.',
-    'correct_alt': 'Six Newsprint pages with Charcoal foot bands, the second holding chart S18.',
-    'failure_caption': '<strong>Fails Rule 23.23.</strong> A sentence runs from one page onto the next.',
+    'rule': ['Post a document as a PDF of pages at 1,080 by 1,350 px, tagged, which means it holds a structure a screen '
+             'reader follows: a title LinkedIn also shows, its language, real text, headings, the page’s reading order and '
+             'alt text on each chart. Give each page one whole thought and its place in words, “2 of 6”, and run no '
+             'sentence onto the next page.',
+             'LinkedIn shows each page as a picture with no alt text, so the post carries the reading too: the finding, '
+             'the source’s publisher, title and period, the number of pages and what they step through, and last the link '
+             'to the same document on our site.'],
+    'why': 'A reader may meet the document in LinkedIn’s viewer, which shows pictures, or download it as a PDF, so the '
+           'file and the post each carry the whole reading.',
+    'basis': 'Rules 14.141 and 23.7; LinkedIn Help on document posts, read December 1, 2026; WCAG 2.2 success criteria '
+             '1.1.1, 1.3.1, 1.3.2, 2.4.2 and 3.1.1, and the W3C’s PDF techniques PDF1, PDF3, PDF9, PDF16 and PDF18',
+    'specs': [('Pages', 'Six at 1,080 by 1,350 px, one page size; 100 MB and 300 pages at most'),
+              ('Layout', '384 by 480 px drawn 2.8125 times, so 13 px words land at 36.6 px'),
+              ('Tags', 'A title shown in the viewer, the language en-US, real text, headings, the reading order and alt '
+                       'text on the chart'),
+              ('Decoration', 'Bands and rules tagged as artifacts, the parts a screen reader skips'),
+              ('Each page', 'One whole thought, its place in words in the foot band, and the 96 px sign-off'),
+              ('Chart', 'The chart kit’s own drawing at 338 px on the layout, with its table as text on its own page'),
+              ('Post words', 'The document’s title, the finding, the source’s publisher, title and period, the page count, '
+                             'and the link last; 3,000 characters at most')],
+    'builders': ['Read the PDF start to finish with a screen reader before you upload it.'],
+    'correct_caption': 'The six pages of the household income document, each at a quarter of its size, with a line that '
+                       'opens the tagged PDF.',
+    'correct_alt': ('Six Newsprint pages, each with a Charcoal foot band holding its place and the lockmark: a hinge '
+                    'headline over the finding; the chart of income shares by fifth; the notes; the table; the source line; '
+                    'and the tagline with where to read the chart on our site.'),
+    'failure_caption': ('<strong>Fails Rule 23.23.</strong> A sentence starts on one page and ends on the next, so a reader '
+                        'who stops on either page meets half a thought.'),
     'failure_alt': 'Two pages side by side, one sentence cut between them.',
 }
 R['23.24'] = {
-    'title': 'Link to our page in a post of its own, and let LinkedIn draw the page’s card.',
-    'rule': ['Post the link alone when a post exists to send readers to our page, so LinkedIn draws the page’s share '
-             'image as its card. The page must carry its share image in its tags.'],
-    'why': 'LinkedIn draws a card from the page’s own tags, and with no share image it draws none.',
-    'basis': 'Rule 20.10; LinkedIn Help, read December 1, 2026',
-    'specs': [('Card', '1,200 by 627 px or larger, 1.91:1'), ('Tags', 'Open Graph, the image 5 MB at most')],
-    'builders': ['Paste the address into LinkedIn’s post box and wait for the card before you post.'],
-    'correct_caption': 'The page’s card as LinkedIn draws it.',
-    'correct_alt': 'A link card with the page’s share image, its title and our address.',
-    'failure_caption': '<strong>Fails Rule 23.24.</strong> The page carries no share image in its tags, so LinkedIn draws '
-                       'no picture.',
-    'failure_alt': 'A link card with no picture, only a gray box, the page’s title and our address.',
+    'title': 'Send readers to our page with its link alone, and let LinkedIn draw the card from the page’s share image.',
+    'rule': ['When a post exists to send readers to one of our pages, post its link with no picture or document attached, '
+             'so LinkedIn draws the page’s card from the share image its tags name, 1,200 by 630 px. Carry the finding, its '
+             'qualification, the publisher and the period in the post’s words, with the link last on its own line.'],
+    'why': 'LinkedIn builds the card from the page’s own tags. A page whose tags name no share image gets a card with no '
+           'picture, and a post with a picture attached gets no card at all.',
+    'basis': 'Rule 20.10; LinkedIn Help on image posts and link previews, read December 1, 2026; WCAG 2.2 success '
+             'criterion 2.4.4',
+    'specs': [('Card', 'The page’s own share image, 1,200 by 630 px, inside LinkedIn’s 1,200 by 627 px minimum at 1.91:1'),
+              ('Tags', 'Open Graph, the image 5 MB at most'),
+              ('Post', 'The link alone, with no picture or document'),
+              ('Words', 'The finding, its qualification, the publisher and the period, then the link; 3,000 characters at '
+                        'most'),
+              ('Drawn', 'About 552 px wide on a desktop and 390 px on a phone, our estimate')],
+    'builders': ['Paste the link, wait for the card to draw, and read its title before you post.'],
+    'correct_caption': 'A post linking to our chart page on business applications, as LinkedIn draws its card on a desktop '
+                       'and a phone, each width our estimate.',
+    'correct_alt': ('A LinkedIn post with its words and, under them, the page’s share image with ' + _A37_KICKER[0] + ' · '
+                    + _A37_KICKER[1] + ' over ' + _A37_HEAD[0] + ' ' + _A37_HEAD[1] + ', then LinkedIn’s title line and '
+                    'domain as a labeled box.'),
+    'failure_caption': ('<strong>Fails Rule 23.24.</strong> The page’s tags name no share image, so LinkedIn draws its card '
+                        'with no picture.'),
+    'failure_alt': 'LinkedIn’s link card for a page with no share image: an empty box over the page’s title and our address.',
     'fail_box': 'No picture',
 }
 
@@ -1060,17 +1641,17 @@ VIEW_WORDS.update({
     'youtube-sizes': 'YouTube, measured and stated', 'tiktok-sizes': 'TikTok, measured', 'linkedin-sizes': 'LinkedIn, measured',
     '1920-title': 'The title frame, 1,920 by 1,080 px', '1080-title': 'The title frame, 1,080 by 1,920 px',
     '1920-end': 'The end frame, 1,920 by 1,080 px', '1080-end': 'The end frame, 1,080 by 1,920 px',
-    '1920-s04': 'S04, 1,920 by 1,080 px', '1080-s04-whole': 'S04 with its whole source line, 1,080 by 1,920 px',
+    '1920-s04': 'At 0:08, 1,920 by 1,080 px', '1080-s04-whole': 'At 0:08 with the whole source line, 1,080 by 1,920 px',
     '1920-host': 'The host frame, 1,920 by 1,080 px', '1080-host': 'The host frame, 1,080 by 1,920 px',
-    'banner': 'The banner, 2,560 by 1,440 px', 'banner-devices': 'The band a computer, a tablet and a phone show',
+    'banner': 'The banner, 2,560 by 1,440 px', 'banner-devices': 'The web band in three windows',
     'channel-1440': '1440 px, the channel', 'channel-390': '390 px, the channel',
     'thumbnail': 'The thumbnail, 3,840 by 2,160 px', 'thumbnail-feed-360': 'In a 360 px phone feed',
     'shorts-cover': 'The Shorts cover, 2,160 by 3,840 px', 'shorts-cover-4x5': 'Cut to 4:5',
     'photo-1': 'Photo 1', 'photo-2': 'Photo 2', 'photo-3': 'Photo 3', 'photo-4': 'Photo 4', 'photo-5': 'Photo 5',
     'photo-2-app-390': 'Photo 2 in TikTok on a 390 px phone',
-    'company-cover': 'The company cover, 1,512 by 256 px', 'personal-cover': 'The personal cover, 1,584 by 396 px',
+    'company-cover': 'The company cover, 1,512 by 256 px', 'personal-cover': 'The profile cover, 1,584 by 396 px',
     'company-1440': '1440 px, the company page', 'company-390': '390 px, the company page',
-    'personal-1440': '1440 px, the profile, our estimate', 'personal-390': '390 px, the profile, our estimate',
+    'personal-1440': '1440 px, the founder’s profile, our estimate', 'personal-390': '390 px, the founder’s profile, our estimate',
     'page-1': 'Page 1', 'page-2': 'Page 2', 'page-3': 'Page 3', 'page-4': 'Page 4', 'page-5': 'Page 5', 'page-6': 'Page 6',
     'linkedin': 'LinkedIn, 1,080 by 1,350 px', 'linkedin-feed': 'In LinkedIn’s feed', 'linkedin-card': 'A link on LinkedIn',
     'drawn': 'drawn 278 px wide on a 1440 px screen',
@@ -1961,15 +2542,15 @@ def s23_24_failure():
 # ---- the two extras
 EXTRA_CAPTIONS = {
     'label': 'The caption files',
-    'caption': 'The video’s captions as its files set them, each cue with its times, and a line that opens each file.',
-    'alt': 'A table of the video’s caption cues, each with its start, its end and its words, and four links to the '
-           'caption files.',
+    'caption': ('The video’s cues as its WebVTT file sets them, one list for both shapes, each cue one line of 34 '
+                'characters or fewer, and a line that opens each of the four files.'),
+    'alt': ('A table of the video’s caption cues, each with its start, its end and its words, and four lines that open the '
+            'caption files.'),
     'head': ['From', 'To', 'Words'],
-    'file_line': 'Open the {cut} cut’s caption file, {fmt}',
+    'file_line': 'Open the caption file for the {cut} video, {fmt}',
     'cuts': {'Landscape': 'wide', 'Vertical': 'upright'},
     'formats': {'vtt': 'WebVTT', 'srt': 'SubRip'},
 }
-
 
 def _vtt_cues(path):
     """The cues of a WebVTT file as it is written: each cue's start, end and words, its voice tag taken off (the file
@@ -2020,7 +2601,6 @@ EXTRA_FILES = {
              'A40': 'TikTok', 'A41': 'LinkedIn pages', 'A43': 'LinkedIn document'},
     'formats': {'vtt': 'WebVTT captions', 'srt': 'SubRip captions', 'pdf': 'A tagged PDF', 'html': 'A transcript page'},
 }
-
 
 def s23_files():
     e = EXTRA_FILES
