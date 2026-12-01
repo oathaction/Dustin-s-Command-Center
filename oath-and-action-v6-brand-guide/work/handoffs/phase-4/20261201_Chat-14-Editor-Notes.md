@@ -577,6 +577,14 @@ The main session's word at 21:30 UTC, after the design director's "Turn 2 done, 
 
 phase4_ch23_build.py: done, design director's now, 21:42 UTC
 
+## My turn on `phase4_ch22_build.py`, A22's new views (December 1, 21:43 UTC)
+
+Word fields only, from my draft: `PAGES['A22']['view_alts']` for `youtube-sizes`, `tiktok-sizes` and `linkedin-sizes`, and for the two new files `800` and `400`; `PAGES['A22']['tags']` for the three views, each size with B's drawn height (58 percent of the tile, computed) and its basis, "measured December 1, 2026" or "the size YouTube’s help page states"; `FRAME['overlay']['A22']` gains `tiktok_circle` and `tiktok_ads`. Two small helpers sit beside `_THREADS_MEASURED` (`_DEC1`, `_B`).
+- The run under the lock (21:43:47 UTC), exit 0: 11 rules, 25 specimens. `git status` before and after: no output file moved, since A22's words reach the guide only through its kit plate; `git diff --stat` shows the generator alone. `--page-words A22` read back the new tags and overlay words.
+- Two things the main session should know: `substack.mjs` composes the 800 and 400 px files' alts from A22's `alt` and reads no key for them yet, so `view_alts['800']` and `['400']` wait on that file's owner; and `FRAME` is part of every chapter 22 application's words, so the overlay words stale A22 to A29 by words until the final kit round rebuilds them.
+
+phase4_ch22_build.py: done, 21:43 UTC
+
 ## Words for
 
 Low priority: none of these reaches the guide page today. Place them when the file is open anyway, and fold the specs into the same kit rebuild, since a spec is one of its plate's inputs.

@@ -235,7 +235,11 @@ FRAME = {
     'illustrative': 'Illustrative',
     'measured_live': 'measured on a live Classic publication, November 28, 2026',
     'overlay': {
-        'A22': {'circle': 'The circle each app cuts', 'b': 'B, 58 percent of the tile’s height'},
+        'A22': {'circle': 'The circle each app cuts', 'b': 'B, 58 percent of the tile’s height',
+                # chat 14 (DD-4c, AL-65): the TikTok view's two circles, the second shown as information
+                'tiktok_circle': 'The circle TikTok cuts on a profile, 172 px at a 1440 px window',
+                'tiktok_ads': ('The smaller circle TikTok’s ads template asks a brand’s mark to stay inside, 66/98 of '
+                               'the width. It binds ads; a profile shows the full circle, where B stays whole.')},
         'A23': {'capitals': 'Capitals, 264 px', 'sides': 'Clear space, 1.0x, at each side'},
         'A25': {'clear': 'Clear space, 1.0x', 'minimum': 'L3’s 196 px minimum, as a 343 px column draws the banner'},
         'A26': {'column': 'Substack’s column, {col} px', 'square': 'Substack’s 1:1 limit: no taller than wide'},
@@ -247,6 +251,9 @@ FRAME = {
 _LIVE = FRAME['measured_live']
 _EST = FRAME['estimate']
 _THREADS_MEASURED = 'measured on a public Threads profile, November 25 and 28, 2026'
+# chat 14 (the editor): the measure date of the new channels' avatar sizes, and a size's words with B's drawn height
+_DEC1 = 'measured December 1, 2026'
+_B = lambda px: f'{px} px, B {px * 0.58:.1f} px tall: '
 
 # The post (A26): its typed title is the share image's hinge headline with "and" for B (Rules 04.3 and 22.4)
 _POST_TITLE = 'Civic groups and their payrolls'
@@ -290,6 +297,17 @@ PAGES = {
                              'profile, a phone profile and beside a post.',
             'instagram-sizes': 'The logo cut to a circle at 150, 77 and 32 px, the sizes we estimate for Instagram '
                                'on a desktop profile, a phone profile and beside a post.',
+            # chat 14 (DD-4b to DD-4d), the editor: YouTube's, TikTok's and LinkedIn's sizes, and the two new files
+            'youtube-sizes': 'The logo cut to a circle at 160, 98 and 72 px: YouTube’s channel page on a desktop, the '
+                             'size YouTube’s help page states, and the channel page on a phone.',
+            'tiktok-sizes': 'The logo cut to a circle at 172 and 140 px, the sizes measured on TikTok’s profile at a 1440 '
+                            'px window and a 390 px window.',
+            'linkedin-sizes': 'The logo as a square tile at 128, 64 and 48 px, the sizes measured on LinkedIn’s company '
+                              'page, its sign-in prompt and its list of affiliated pages.',
+            '800': 'The logo file, 800 by 800 px, for YouTube’s profile picture: ampersand B in red, centered on a '
+                   'Charcoal square that fills the file.',
+            '400': 'The logo file, 400 by 400 px, for LinkedIn’s company logo: ampersand B in red, centered on a Charcoal '
+                   'square that fills the file.',
         },
         'tags': {
             'substack-sizes': ['256 px: the size Substack asks for, at least',
@@ -302,6 +320,15 @@ PAGES = {
                               '36 px: beside each post, ' + _THREADS_MEASURED],
             'instagram-sizes': ['150 px: Instagram’s profile on a desktop, ' + _EST,
                                 '77 px: Instagram’s profile on a phone, ' + _EST, '32 px: beside a post, ' + _EST],
+            # each size with B's drawn height, 58 percent of the tile (Rule 23.1), and its basis
+            'youtube-sizes': [_B(160) + 'YouTube’s channel page at 1440 and 1024 px windows, ' + _DEC1,
+                              _B(98) + 'the size YouTube’s help page states',
+                              _B(72) + 'YouTube’s channel page at a 390 px window, ' + _DEC1],
+            'tiktok-sizes': [_B(172) + 'TikTok’s profile at a 1440 px window, ' + _DEC1,
+                             _B(140) + 'TikTok’s profile at a 390 px window, ' + _DEC1],
+            'linkedin-sizes': [_B(128) + 'LinkedIn’s company page at 1440 and 390 px windows, ' + _DEC1,
+                               _B(64) + 'LinkedIn’s sign-in prompt, ' + _DEC1,
+                               _B(48) + 'LinkedIn’s list of affiliated pages, ' + _DEC1],
         },
     },
     'A23': {
