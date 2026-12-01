@@ -2,7 +2,7 @@
 
 Started December 1, 2026 at 20:38:25 UTC by the data visualization lead (oa-dataviz-systems-lead), brief section 5.4, with section 7's quality bar. Scratch: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/c84eb5c8-0382-5543-85b1-cf4212ae6b19/scratchpad/c15a/dataviz-lead/` (called `$DV` below).
 
-Status: Rulings DV15a-1 to DV15a-14 posted at 20:52 UTC for the design director. DV15a-11 (the explainer's chart) took the research lead's count at 20:55 UTC: real counts from the Election Assistance Commission. The print token list for Q15a-4 is under "Contracts".
+Status: Rulings DV15a-1 to DV15a-14 posted at 20:52 UTC for the design director. DV15a-11 (the explainer's chart) took the research lead's count at 20:55 UTC: real counts from the Election Assistance Commission. DV15a-15 (22:21 UTC) dates them to December 1, 2026 and rules on Louisiana. The print token list for Q15a-4 is under "Contracts".
 
 ## Routine calls
 
@@ -145,7 +145,7 @@ V5's chart cannot stand as drawn: its heading contradicts its bars (F2), its bar
   - **Inks:** the explainer's step holds the red (Rule 05.3), so the bar for Massachusetts's type, Open to Unaffiliated, takes the text's ink at the subject weight with its label, and the other five the light fill (Rule 14.6). No red on the chart.
   - **Words** (the editor's): evidence label Finding; grade line "Documented: an Election Assistance Commission compilation of state laws"; a title with a record verb that names Massachusetts's group and its count and agrees with the bars; a measure line naming states counted by primary type, 50 states, as of the file's date; a reading guide that glosses each type in a few words from the EAC's own definitions; a source line in its six parts (Rule 13.6), with "a secondary source" after the EAC's name since it compiles the states' laws, and the qualification that parties can set some rules and types change between elections. The explainer's "Fifteen states do not" matches no count in the file (research lead); the chart's figures let the editor write a sentence that does, such as the ten states the file lists as Closed.
   - **Size:** six bars at 26.25 pt pitch take about 158 pt of height at k = 0.625, plus the anatomy's words; the design director fits it to the one page.
-  - **Date:** the explainer is dated October 2026 and the file April 2024. The measure line prints the file's date (Rule 13.7), and I ask the research lead to check whether any state changed its type after April 2024 before the explainer prints. From my own knowledge, not checked: Louisiana passed a law in 2024 moving some offices to party primaries from 2026.
+  - **Date:** superseded by DV15a-15: the explainer prints the counts as of December 1, 2026, with New Mexico's and Louisiana's laws applied.
 - The illustrative fallback is withdrawn, since a dated official count exists.
 - The tile map (Rule 14.114, S07's form) would show where each state falls, at more than twice the height; I hold it for a two-page explainer or the web, where the 50 states and their statutes can sit in its table.
 
@@ -175,6 +175,15 @@ The design director converts; these are the conditions the converted values and 
 ### DV15a-14. The explainer's tracker line
 
 V5's "H.4212 · Stage 3 of 9" with its grid uses retired words and a retired grid (DR-110, D2-397). It becomes the step tracker (Rule 14.88, S62's form `step-tracker`) with DR-108's six steps (Filed, Hearing, Committee vote, First chamber, Second chamber, Governor), for the invented bill the editor numbers H.99011 (their routine call; Rule 13.8's one count from H.99001) with Illustrative beside it, and the date it was checked in place of "Updated weekly" (Rule 13.10). The step the reader can take holds the red, so the tracker takes the text's ink.
+
+### DV15a-15. The explainer's counts as of today, and Louisiana (posted 22:21 UTC)
+
+The research lead's fix pass (`work/research/20261201_Report-Figure-Check.md`, "Added at the fix pass", 22:11 to 22:18 UTC) found two states whose type changed by law after the EAC's April 2024 file. I applied both to the file myself (`$DV/eac_count_today.py`, run 22:20:01 UTC); the counts match theirs.
+
+1. **The explainer prints today's counts, dated by the day they were checked,** not the April 2024 counts. Its first block is "The rule now", and April 2024's table would show New Mexico as closed after its law opened its primary on July 1, 2025. Rule 13.7 has a chart take a publisher's newer release, and the same holds when a state's law has changed since the table; Rule 13.10 dates what can change. The measure line says "as of December 1, 2026", the day the research lead checked the laws. Both changes took effect before the explainer's October 2026 date (New Mexico July 1, 2025; Louisiana's first closed party primaries in the spring of 2026), so the counts also hold at that date. The research lead found no other change through November's ballot measures, and could not read every state's 2025 and 2026 session laws.
+2. **Louisiana counts as multi-party, with a one-line note on the chart.** The EAC file gives each state one type for the whole state. Act 1 of 2024 moved only Congress, the state Supreme Court, the Public Service Commission and the Board of Elementary and Secondary Education to closed party primaries; most state, parish and municipal offices keep one ballot for every party. Counting Louisiana by its congressional primaries alone would judge one state by one office and the other 49 by their whole system, which breaks one standard for everyone (DR-93). The note sits in the chart's notes, above the source line in its fixed place (DV15a-1 item 7), and names the offices that changed so a reader can count it the other way.
+3. **The source line names three sources, each in its six parts (Rule 13.6, "a chart with two sources gives each its six parts"),** with one qualification at the end: the EAC file (a secondary source, since it compiles state laws), New Mexico's law, and Louisiana's law as its Secretary of State describes it. The facts are under "Contracts". In the kit, the six counts are a derived file (`kind: "derived"`, `derived_from` the EAC file, `derivation` naming the two changes), so its printed source line names each source's publisher (the kit's README).
+4. **Massachusetts's bar stays in the text's ink at the subject weight,** and the other five bars take the light fill. The explainer's step, "Send testimony by October 27" (the editor's P01.25), holds the view's working red (Rule 05.3), so the bar the title names gives up the red (Rule 14.6). Its count is now 8.
 
 ## Contracts
 
@@ -214,6 +223,29 @@ Black-plate values that match each neutral's printed lightness in the preview (`
 
 The check script `$DV/chart_cmyk_check.py` takes your profile and intent (`python3 -I chart_cmyk_check.py work/build/tokens/tokens.json --profile <icc> --intent relative`) and prints each condition of DV15a-13 on the simulated values, so you or the main session can run it again on your final values.
 
+### For the editor: the explainer's figures and facts (DV15a-15)
+
+Counts as of December 1, 2026, in the chart's order, from the EAC file with New Mexico moved from Closed to Open to Unaffiliated, and Louisiana kept as Multi-Party. Total 50 states; the file has no District of Columbia row.
+
+| Type (EAC's words) | Count | States |
+|---|---|---|
+| Closed | 9 | Delaware, Florida, Kentucky, Nevada, New Jersey, New York, Pennsylvania, Tennessee, Wyoming |
+| Partially Closed | 9 | Connecticut, Idaho, Kansas, Maryland, Oklahoma, Oregon, South Dakota, Utah, West Virginia |
+| Partially Open | 4 | Illinois, Indiana, Iowa, Ohio |
+| Open to Unaffiliated | 8 | Arizona, Colorado, Maine, Massachusetts, New Hampshire, New Mexico, North Carolina, Rhode Island |
+| Open | 15 | Alabama, Arkansas, Georgia, Hawaii, Michigan, Minnesota, Mississippi, Missouri, Montana, North Dakota, South Carolina, Texas, Vermont, Virginia, Wisconsin |
+| Multi-Party | 5 | Alaska, California, Louisiana, Nebraska, Washington |
+
+What changes in your P01 rows: Massachusetts is one of eight (P01.6, P01.13, P01.14), Closed is 9 and Open to Unaffiliated 8 (P01.14, P01.17), the measure line's date is December 1, 2026 (P01.15), and the source line takes the three sources below (P01.20). Open stays 15, so P01.10 and P01.16's "largest group" hold.
+
+**Louisiana's note, facts for one line:** Louisiana is counted as multi-party. Beginning in 2026, its primaries for Congress, the state Supreme Court, the Public Service Commission and the Board of Elementary and Secondary Education are closed party primaries, and a "No Party" voter may choose the Democratic or the Republican one, but not both. Its other state, parish and municipal offices keep one ballot for every party. Source: Act 1 of the 2024 First Extraordinary Session, as the Louisiana Secretary of State's "Types of Elections" page describes it (read by the research lead at 22:12:46 UTC). Counted by its congressional primaries, Open to Unaffiliated would be 9 and Multi-Party 4.
+
+**The three sources, each part in Rule 13.6's order** (publisher; title or table; observation period; geography; date retrieved), then one qualification:
+1. U.S. Election Assistance Commission, a secondary source compiling state laws; "Primary Types and Laws by State", the spreadsheet linked from eac.gov's "Primary Election Types" page; April 2024; 50 states; retrieved December 1, 2026.
+2. New Mexico Legislature; Senate Bill 16 (2025), Laws 2025, chapter 54, signed April 7, 2025, in effect July 1, 2025 (the New Mexico Secretary of State's date); New Mexico; retrieved December 1, 2026.
+3. Louisiana Legislature; Act 1 of the 2024 First Extraordinary Session, as the Louisiana Secretary of State describes it in "Types of Elections"; primaries from 2026; Louisiana; retrieved December 1, 2026.
+- Qualification: Oath & Action's count from the EAC table, with New Mexico and Louisiana updated to their laws as of December 1, 2026, and Louisiana counted as multi-party; parties set some of these rules, and a state's type can change between elections. Massachusetts's rule, M.G.L. c. 53, §§ 37 and 38, stays where your P01.20 puts it.
+
 ### For chat 15: the sign-off list (section 5.4, item 4)
 
 Each chart the two chapters draw, to be signed off by name against its spec and these rulings once drawn. Provisional codes SO-15a-1 on; chat 15 numbers them from SO-8 after chat 14's last number. A sign-off reads the kit's check output at the print or slide width (DV15a-2, DV15a-3) and looks at the export at true size.
@@ -228,7 +260,7 @@ Each chart the two chapters draw, to be signed off by name against its spec and 
 | SO-15a-6 | R08, the two routes | `comparison-cards`, from S91 | Rule 14.137; DV15a-8 | Same fields in the same order; the never-held hearing named in words; no red, no ink by option; no grid |
 | SO-15a-7 | R09, what remains after the bills | `big-number`, from S01, with its table | Rules 14.85, 14.133; DV15a-9 | 20 set large in the text's ink; the three shares on the 0 to 100 track; table's remainder under a hairline; no red |
 | SO-15a-8 | The worked example's data file | a dataset and sidecar of kind illustrative | DV15a-10, Q15a-1 | Every report chart reads it; the arithmetic holds (100 = 40 + 35 + 25; 100 = 35 + 45 + 20); the routes count 5 and 4 steps on every page |
-| SO-15a-9 | P01, the explainer's chart | `ranked-bar`, from S03, on a derived file of the EAC's six counts | Rules 13.6, 13.7, 14.6, 14.15; DV15a-11 | Six bars in the types' own order; counts match the EAC file; title agrees with the bars; Finding with a six-part source line and the file's date; Massachusetts's bar in the text's ink, no red |
+| SO-15a-9 | P01, the explainer's chart | `ranked-bar`, from S03, on a derived file of the EAC's six counts | Rules 13.6, 13.7, 14.6, 14.15; DV15a-11 | Six bars in the types' own order; counts match the derived file (EAC with New Mexico and Louisiana, DV15a-15); title agrees with the bars; Finding with three six-part sources and the check date; Louisiana's note; Massachusetts's bar in the text's ink, no red |
 | SO-15a-10 | P01, the explainer's tracker | `step-tracker`, from S62 | Rule 14.88, DR-108, DV15a-14 | Six steps; an invented bill number from Rule 11.1's range with Illustrative; a check date; no grid, no "Stage" words |
 | SO-15a-11 | The data slide | S04 (`dumbbell`), or S58, or V5's chart redrawn | DV15a-3, DV15a-12 | Drawn at the area's width ÷ 2.8; ticks 36 px or more; source line and notes placed; no red and blue together |
 | SO-15a-12 | Print color for every printed chart | the design director's CMYK values | DV15a-13 | `chart_cmyk_check.py` passes items 3 to 6 on the final values; items 7 to 10 confirmed on the press proof |
@@ -239,6 +271,7 @@ Each chart the two chapters draw, to be signed off by name against its spec and 
 - **Item 2, the two recommendations:** the explainer's chart takes the EAC's real counts as six bars (DV15a-11, outcome 20:55 UTC); the data slide takes S04, or S58 if Rule 01.9's count needs it (DV15a-12).
 - **Item 3, print color:** every chart token print can use, with source values and a preview conversion, under "Contracts"; the conditions that must hold in CMYK in DV15a-13; the check script for the design director's final values.
 - **Item 4, the sign-off list:** SO-15a-1 to SO-15a-12 under "Contracts".
+- **DV15a-15 (coordinator's request, 22:19 UTC):** today's counts, Louisiana as multi-party with its note, the three sources, Massachusetts's bar in the text's ink; figures and facts for the editor under "Contracts".
 - **Section 7's quality bar for charts:** direct labels, the annotation layer, numbers on the grid and the source line's fixed place (DV15a-1 items 4 to 7), strokes and type in points tied to the baseline grid (DV15a-2), and the evidence spread (DV15a-7).
 
 ## Requests
@@ -280,6 +313,7 @@ FAILS: secondary below 4.5 to 1 on Newsprint; categorical group 2 below 3 to 1 o
   The perceptual intent gave the same two failures, with the gridline 10.1 L* and the track 3.6 L* from the ground, and the Verdigris group at 2.62 to 1, which is why I rule the relative intent. Full outputs: `$DV/chart_cmyk_check_srgb.txt`, `$DV/chart_cmyk_check_crpc3_relative.txt`, `$DV/chart_cmyk_check_crpc3_perceptual.txt`.
 - `$DV/k_only_match.py` (run 20:48:29 UTC): the black-plate values under "Contracts".
 - `$DV/eac_count.py` (run 20:54:14 UTC, `python3 -I` over the research lead's downloaded `Primary_Types_and_Laws_by_State.xlsx`): 50 rows; Closed 10, Partially Closed 9, Partially Open 4, Open to Unaffiliated 7, Open 15, Multi-Party 5; Massachusetts under Open to Unaffiliated; no D.C. row.
+- `$DV/eac_count_today.py` (run 22:20:01 UTC): the EAC file with New Mexico moved to Open to Unaffiliated gives Closed 9, Partially Closed 9, Partially Open 4, Open to Unaffiliated 8, Open 15, Multi-Party 5 (total 50); with Louisiana also moved, 9 and 4. Both match the research lead's script. I did not read the two state laws myself; their facts are the research lead's reads.
 
 ## Not tested
 
