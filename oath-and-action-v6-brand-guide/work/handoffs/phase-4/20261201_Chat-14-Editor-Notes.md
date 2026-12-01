@@ -596,6 +596,13 @@ phase4_ch22_build.py: done, 21:43 UTC
 
 phase4_ch23_build.py: done, 22:01 UTC
 
+## The tagline split across two cues (the closing quick check's near miss; the main session's word at 22:58 UTC)
+
+The last two cues held "A country that answers" (1:02.8 to 1:04.0) and "to its people." (1:04.0 to 1:05.0), which the captions on the page read as a broken locked line. Now one cue, 1:02.8 to 1:05.0, its `text` the tagline exactly (`TAGLINE`) and its `lines` the two halves broken after "answers", which `cue_lines()` keeps and `cue_text()` joins: 37 characters in 2.2 seconds, 16.8 a second, each line 22 and 14 characters. No other place in A38's cues, transcript or words splits it: the end frame draws it from the shared tagline key, and the transcript prints each cue's joined text. 34 cues now.
+- Run under the lock (22:56:16 UTC): `--check` and the write, exit 0, 24 rules and 51 specimens. No guide file moved (the captions table reads the kit's export, which changes when A38 is rebuilt); the main session's snapshot `62bd3487` (22:56:20 UTC) holds my five changed lines of the generator and nothing else of mine. `check_turn.py`, which now also checks each cue's `lines` (34 characters or fewer, joining to its text) and flags any cue that holds part of the tagline: no fault.
+
+phase4_ch23_build.py: done, 22:56 UTC
+
 ## Words for
 
 Low priority: none of these reaches the guide page today. Place them when the file is open anyway, and fold the specs into the same kit rebuild, since a spec is one of its plate's inputs.

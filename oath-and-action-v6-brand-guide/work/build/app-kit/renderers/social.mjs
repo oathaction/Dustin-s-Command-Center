@@ -19,7 +19,7 @@ import { ROOT, esc, mark, platform, safe_boxes, type_css } from '../lib.mjs';
 import { render as post_render } from './social-post.mjs';
 import { render as share_render } from './share-image.mjs';
 import { keyline } from './hinge-keyline.mjs';
-import { GEN23, KF_CSS, OV, TG, VA, build_views, chart_card, chart_still, chip, composed, est_tag, page_words, part_box, pick } from './kit-frame.mjs';
+import { GEN23, KF_CSS, OV, ROW_MIN, TG, VA, build_views, chart_card, chart_still, chip, composed, est_tag, page_words, part_box, pick } from './kit-frame.mjs';
 import { VIDEO_CSS } from './video-frame.mjs';
 
 export const type = 'social';
@@ -530,6 +530,8 @@ const typed = (t, size, lh, { cls = '', style = '' } = {}) => `<p class="so-ui${
 const q_html = (q, { left, width, bottom, size }) => `<p class="so-q" style="position:absolute;left:${left}px;bottom:${bottom}px;width:${width}px;${type_css('section', { size: `${size}px`, lh: '1.03' })};text-wrap:balance;color:var(--oa-color-text-primary-on-newsprint)">${esc(q)}</p>`;
 
 // ------------------------------------------------------------------------------------------------------------- A39
+// A wide frame alone in its row keys its overlay for ROW_MIN (kit-frame.mjs: the plate's narrowest draw, at a 360 px window),
+// so each numeral reads 13 px or more at every width (the closing check, 22:58 UTC)
 function a39_parts() {
   const g = PW23('A30'), F = g.frame, P = g.profile, W = PW23('A39');
   const tag = TAG2(g), q = QUESTION();
@@ -548,7 +550,7 @@ function app_a39() {
   const lg = (k, d) => pick(L[k], `A39 legend.${k}`, d);
   const views = [];
   const c25 = chip(2560);
-  views.push({ key: 'banner', w: 2560, h: 1440, theme: 'light', html: banner, floor_px: 85.3, live: [508, 514, 1544, 412], judge: false, min_draw: 320,
+  views.push({ key: 'banner', w: 2560, h: 1440, theme: 'light', html: banner, floor_px: 85.3, live: [508, 514, 1544, 412], judge: false, min_draw: ROW_MIN,
     alt: pick(VA(W, 'banner'), 'A39 banner alt', `YouTube’s channel banner, 2,560 by 1,440 px, on Newsprint: the tagline “${tag.join(' ')}” right-aligned in two lines in the middle band, over a Charcoal strip, the rest of the file empty.`),
     layers: [{ x: 508, y: 508.5, w: 1544, h: 423, sw: c25.sw, label: lg('safe', 'YouTube’s stated safe area, 1,544 by 423 px at the file’s center') },
       { kind: 'solid', x: 0, y: 514, w: 2560, h: 412, sw: c25.sw, label: lg('band', `The band every computer, tablet and phone shows, 2,560 by 412 px: ${mea}`) },
@@ -589,7 +591,7 @@ function app_a39() {
   };
   views.push(chan(1440), chan(390));
   const c19 = chip(3840);
-  views.push({ key: 'thumbnail', w: 3840, h: 2160, theme: 'light', html: thumb, floor_px: 256, feed_w: 390, live: [192, 108, 3456, 1944], judge: true, alt_words: true, min_draw: 320,
+  views.push({ key: 'thumbnail', w: 3840, h: 2160, theme: 'light', html: thumb, floor_px: 256, feed_w: 390, live: [192, 108, 3456, 1944], judge: true, alt_words: true, min_draw: ROW_MIN,
     alt: pick(VA(W, 'thumbnail'), 'A39 thumbnail alt', `The video’s thumbnail, 3,840 by 2,160 px, on Newsprint: the question “${q}” in large type, over a Charcoal band along the foot, where YouTube draws the video’s length.`),
     layers: [{ x: 192, y: 108, w: 3456, h: 1944, sw: c19.sw, label: lg('title_safe', 'The title-safe insets, 192 px at the sides and 108 px at the top and foot of the 3,840 px file') },
       { kind: 'solid', x: 0, y: 1728, w: 3840, h: 432, sw: c19.sw, label: lg('thumb_band', 'The Charcoal band, 432 px, under YouTube’s length badge and progress bar') },
@@ -626,13 +628,13 @@ function app_a41() {
   const personal = channel_header(1584, 396, tag, 81.2, 1512, [340, 56]);
   const views = [];
   const c15 = chip(1512);
-  views.push({ key: 'company-cover', w: 1512, h: 256, theme: 'light', html: company, floor_px: 50.4, live: [572, 9, 931, 207], judge: true, alt_words: true, min_draw: 320,
+  views.push({ key: 'company-cover', w: 1512, h: 256, theme: 'light', html: company, floor_px: 50.4, live: [572, 9, 931, 207], judge: true, alt_words: true, min_draw: ROW_MIN,
     alt: pick(VA(W, 'company-cover'), 'A41 company-cover alt', `The company page’s cover, 1,512 by 256 px, on Newsprint: the tagline “${tag.join(' ')}” right-aligned in two lines, over a Charcoal strip at the foot, under the logo.`),
     layers: [{ kind: 'hatch-in', x: 55, y: 111, w: 509, h: 145, sw: c15.sw, label: lg('footprint', 'The logo’s footprint at 1,440 and 390 px, measured December 1, 2026') },
       { kind: 'hatch-in', x: 0, y: 0, w: 9, h: 256, sw: c15.sw, label: lg('trim', 'About 9 px LinkedIn trims at each side, measured') }, { kind: 'hatch-in', x: 1503, y: 0, w: 9, h: 256, sw: c15.sw, label: lg('trim', 'About 9 px LinkedIn trims at each side, measured') },
       { x: 1134, y: 192, w: 369, h: 64, sw: c15.sw, label: lg('lower_right', 'The lower right, which LinkedIn asks to keep free of key details') }],
     export: { name: 'LinkedIn-Company-Cover-1512x256', platform: 'linkedin.page_cover', alt_short: `The company cover: ${tag.join(' ')}`, carried_by: 'The page’s name, its tagline field and its About text (AL-66, AL-69)' } });
-  views.push({ key: 'personal-cover', w: 1584, h: 396, theme: 'light', html: personal, floor_px: 52.8, live: [608, 0, 976, 340], judge: true, alt_words: true, min_draw: 320,
+  views.push({ key: 'personal-cover', w: 1584, h: 396, theme: 'light', html: personal, floor_px: 52.8, live: [608, 0, 976, 340], judge: true, alt_words: true, min_draw: ROW_MIN,
     alt: pick(VA(W, 'personal-cover'), 'A41 personal-cover alt', `The founder’s profile cover, 1,584 by 396 px, on Newsprint: the tagline “${tag.join(' ')}” right-aligned in two lines, over a Charcoal strip at the foot, under the photograph.`),
     layers: [{ kind: 'hatch-in', x: 0, y: 180, w: 600, h: 216, sw: chip(1584).sw, label: lg('photo', `The profile photograph’s box: ${F.estimate}`) }],
     export: { name: 'LinkedIn-Personal-Cover-1584x396', platform: 'linkedin.banner_personal', alt_short: `The founder’s cover: ${tag.join(' ')}`, carried_by: 'The profile’s name, headline and About text (AL-66, AL-69)' } });

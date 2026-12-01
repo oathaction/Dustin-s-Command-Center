@@ -96,7 +96,7 @@
     "linkedin.video"
    ],
    "scale": 2,
-   "min_draw": 320,
+   "min_draw": 262,
    "key": "1920-title",
    "kind": "title",
    "moment": "0:00",
@@ -145,7 +145,7 @@
     "linkedin.video"
    ],
    "scale": 2.4,
-   "min_draw": 320,
+   "min_draw": 262,
    "key": "1920-s04",
    "kind": "chart",
    "moment": "0:08",
@@ -262,7 +262,7 @@
     "linkedin.video"
    ],
    "scale": 2,
-   "min_draw": 320,
+   "min_draw": 262,
    "key": "1920-host",
    "kind": "host",
    "moment": "0:04",
@@ -326,7 +326,7 @@
     "linkedin.video"
    ],
    "scale": 2,
-   "min_draw": 320,
+   "min_draw": 262,
    "key": "1920-end",
    "kind": "end",
    "moment": "end",
