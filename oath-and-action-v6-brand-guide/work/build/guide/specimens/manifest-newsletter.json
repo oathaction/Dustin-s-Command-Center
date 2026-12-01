@@ -111,7 +111,7 @@
   "notes": "A drawing of a fault: the name typed in the reading face under the welcome image, its ampersand the font’s, beside the one the image draws (DD-3: L1 on a 1,360 by 630 Charcoal image).",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "21b4a42ac8d5b177fe5564bf0856e7a227367d02a3e94fb8bd90d887edd6d74f"
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c90e75d0a36b4277acfcf5a2b8a51427ee0f8a6b4c9b64fc6092850ce7372462"
   }
  },
  "s-22-4-correct": {
@@ -271,7 +271,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "21b4a42ac8d5b177fe5564bf0856e7a227367d02a3e94fb8bd90d887edd6d74f",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c90e75d0a36b4277acfcf5a2b8a51427ee0f8a6b4c9b64fc6092850ce7372462",
    "work/build/exports/phase-4/20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png": "da03d1f7cef6b0005bb0d8e87b4b71358165d5bf430c04437560ad0f21b519d2",
    "work/build/exports/phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png": "90e0857e0620d959ec921659a207d1f9d96db26851708a5da731a8b9dee4bd56",
    "work/build/exports/phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png": "1185c58a10ec95826521ec5cf1b9816dcb0226719211d7339d113d7c6d6cf656",

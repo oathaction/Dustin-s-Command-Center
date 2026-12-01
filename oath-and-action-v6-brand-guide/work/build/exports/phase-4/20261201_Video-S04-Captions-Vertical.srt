@@ -131,9 +131,6 @@ American Community Survey
 by January 4, 2027.
 
 34
-00:01:02,800 --> 00:01:04,000
+00:01:02,800 --> 00:01:05,000
 A country that answers
-
-35
-00:01:04,000 --> 00:01:05,000
 to its people.

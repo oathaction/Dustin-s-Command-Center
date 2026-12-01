@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-01T22:03:57.788Z",
+ "written": "2026-12-01T22:58:15.936Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -15,7 +15,7 @@
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A38",
-   "sha256": "f324a81f12bf86a2df1306f276087b21571b5d226e0b148312118a9178d661cc"
+   "sha256": "b17753059ea5dd3f19bcc3c54ccc5e9747b4ed2579aa29f510aa7bb09a68bce3"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
@@ -227,11 +227,11 @@
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
-  "work/build/app-kit/renderers/social.mjs": "722820d765f03a53b023c1c2bbea13f49192f77b8da462e6dc1d585419cd8761",
+  "work/build/app-kit/renderers/social.mjs": "ffbfb97193e04857310611c10a353267c47ed8230685ae52c1292b79f756569c",
   "work/build/app-kit/renderers/video-frame.mjs": "45e25411f99b7efe527001451e2ded77e7cd6d7741e70b9b329b270982533a0d",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
-  "work/build/app-kit/specs/a38-video-frames.json": "b923e6d15649e92354bdc7a925f71b92946e459d0d5a9fea11d7c4e7014d5998",
+  "work/build/app-kit/specs/a38-video-frames.json": "649d384777ade2b8061e94a2af0a0a4d418574e61821cae987bdcfbcc90ce831",
   "work/build/app-kit/specs/a40-tiktok.json": "2f2fbd9ccaafa2b875a0266805afb85f901333e28e649bba4b0021a92f6d98f9",
   "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
   "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",

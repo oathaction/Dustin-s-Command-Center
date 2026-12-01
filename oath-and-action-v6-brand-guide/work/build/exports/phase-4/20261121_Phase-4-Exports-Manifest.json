@@ -1,5 +1,5 @@
 {
- "written": "2026-12-01T22:03:20.264Z",
+ "written": "2026-12-01T22:57:21.363Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -1977,7 +1977,7 @@
    "platform": "video.landscape",
    "format": "vtt",
    "chars": 42,
-   "cues": 35,
+   "cues": 34,
    "pair": "20261201_Video-S04-Captions-Landscape.srt",
    "note": "closed captions for the landscape cut (YouTube, LinkedIn)"
   },
@@ -1987,7 +1987,7 @@
    "platform": "video.landscape",
    "format": "srt",
    "chars": 42,
-   "cues": 35,
+   "cues": 34,
    "pair": "20261201_Video-S04-Captions-Landscape.vtt",
    "note": "closed captions for the landscape cut (YouTube, LinkedIn)"
   },
@@ -1997,7 +1997,7 @@
    "platform": "video.vertical_shared",
    "format": "vtt",
    "chars": 34,
-   "cues": 35,
+   "cues": 34,
    "pair": "20261201_Video-S04-Captions-Vertical.srt",
    "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)"
   },
@@ -2007,7 +2007,7 @@
    "platform": "video.vertical_shared",
    "format": "srt",
    "chars": 34,
-   "cues": 35,
+   "cues": 34,
    "pair": "20261201_Video-S04-Captions-Vertical.vtt",
    "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)"
   },

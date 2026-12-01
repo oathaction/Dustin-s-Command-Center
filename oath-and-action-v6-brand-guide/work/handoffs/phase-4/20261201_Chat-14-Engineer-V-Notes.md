@@ -6,6 +6,20 @@ Written December 1, 2026 by Engineer V, from 20:34 UTC. Brief: `work/handoffs/ph
 
 21:23 UTC. Items 1 to 3 done; item 4 done but for A22's three views and two exports, which wait on R-V2 (A22's renderer is `substack.mjs`, Engineer Q's file). Contract 20:37 UTC. `video-frame.mjs`, `social.mjs` and the new `document.mjs` written into the repository at 21:17:14 UTC, then: chapter 16's run order (21:17:25 to 21:17:31, A21 alone; 7 of 7 PNGs with 0 pixels differing), the kit's A22 to A37 (21:17:58 to 21:18:44) and A38 to A43 (21:19:12 to 21:19:56), chapter 20's generator (its manifest hash only). No plate is stale. Chapters 22 and 23's generators must run next to record the new plates (R-V1); the strict build warns on nothing else.
 
+## The closing check's overlay keys at 390 px (the main session's word, 22:58 UTC)
+
+Done 23:04 UTC.
+
+- **Cause:** A38's landscape frames and A39's banner and thumbnail keyed their numerals for a 320 px draw (DD-4a's "never under 320"); the plate draws a frame alone in its row at about 290 px at 390 and at 262 px at 360, so the numerals drew 12.04 to 12.17 px (27 keys; 7 also under the text floor in `s-23-11` and `s-23-15`, whose switches start on).
+- **Fix:** those views key for `ROW_MIN` (`kit-frame.mjs`, 262 px, Engineer Q's measure of the narrowest draw of a frame alone in its row): A38's four landscape views (`specs/a38-video-frames.json`), A39's `banner` and `thumbnail` and A41's two covers (`social.mjs`). A38's numerals now draw 13.3 to 13.6 px at that width.
+- **The editor's tagline cue** (one cue, two lines, 1:02.8 to 1:05.0) reaches the caption files and transcript through the cue's own `lines`.
+- **Rebuilt** after the gate, under the lock, 0 faults: A21 alone (22:57:08 UTC; its seven PNGs byte for byte, its plate file unchanged), A30 to A43 (22:57:21 to 22:58:23). No plate stale.
+- **Proof against my snapshot of 22:57 UTC (RGB):** 129 images and 14 other files byte for byte. Moved: the four landscape `-Safe-Areas-` twins, each only on overlay pixels (0 changed pixels outside the overlay, checked against its plain frame); the four caption files and the transcript (the tagline cue); the PDF's bytes (6 of 6 pages the same); the manifest.
+- **Checks:** `check-dimensions.py` 191 of 191; `export_checks.py` 31 of 31.
+- **`phase4_ch23_build.py`**, unedited, under the lock (22:59:22 UTC): only `manifest-social.json` and `s-23-captions.html` moved.
+- **Scratch page** of chapters 14, 22 and 23 with `proofs.json` (`guide_build.py --chapters`, 22:59:33 UTC, 4,511,890 bytes) and `guide_check.js --quick --no-captures` (22:59:46 to 23:03:46 UTC): 9 failures, all chapter 14's own on a page without chapter 15 (Rule 15.22's link twice, G-4 twice, four key-path steps), as Engineer Q's baseline recorded; **chapters 22 and 23: no failure** (overlay keys, under 13, locked lines and the rest).
+- **Then** a strict build to scratch warned 3 times (chapter 20 once, 22 twice: the exports manifest moved), so I ran `phase4_ch20_build.py` and `phase4_ch22_build.py` unedited (23:04 UTC): only `manifest-web.json` and `manifest-newsletter.json` moved, every changed line a recorded hash. Strict build (23:04:25 to 23:04:43 UTC): exit 0, 0 warnings, 14,666,602 bytes.
+
 ## The transcript's on-screen words (the main session's word, 22:03 UTC)
 
 Done 22:06 UTC.
