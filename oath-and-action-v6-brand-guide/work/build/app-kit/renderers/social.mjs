@@ -494,6 +494,8 @@ export async function build(args) {
 // Every channel header takes one form (DD-4d): the tagline alone, right-aligned in two lines broken after "answers", in the
 // section style's face, over a Charcoal foot strip that carries nothing, under the platform's avatar or logo.
 const PW23 = (id) => page_words(GEN23)[id] || {};
+// an application's own words record once the generator prints its entry, so the editor's words stale its plate
+const REC23 = (...ids) => ids.filter((id) => page_words(GEN23)[id]).map((id) => ({ generator: GEN23, id }));
 // the chart kit's drawing drawn at a size on the page: its root's width and height replaced, its viewBox kept
 export const sized = (svg, w, h) => svg.replace(/<svg\b[^>]*>/, (t) => t.replace(/\s(width|height)="[\d.]+"/g, '').replace('<svg', `<svg width="${w}" height="${h}"`));
 const TAG2 = (g) => (Array.isArray(g.tagline) ? g.tagline : ['A country that answers', 'to its people.']);
@@ -593,7 +595,7 @@ function app_a39() {
   views.push({ key: 'shorts-cover-4x5', w: 1080, h: 1350, theme: 'light', judge: true, min_draw: 270, alt_words: true,
     html: `<div class="so" style="width:1080px;height:1350px">${pic(shorts, 2160, 3840, 1080, { top: -570, h: 1350, outline: false })}</div>`,
     alt: pick(VA(W, 'shorts-cover-4x5'), 'A39 shorts-cover-4x5 alt', `The Short’s cover cut to 4:5, as we read YouTube’s help page on vertical videos: the question “${q}” whole, and the top of the Charcoal band.`) });
-  return { views, words_records: [{ generator: GEN23, id: 'A30' }] };
+  return { views, words_records: [...REC23('A39', 'A38'), { generator: GEN23, id: 'A30' }] };
 }
 
 // ------------------------------------------------------------------------------------------------------------- A41
@@ -648,7 +650,7 @@ function app_a41() {
         : `Dustin Cathcart’s profile on LinkedIn at a ${w} px window, as we drew it: the cover with the tagline at its right; over its lower left, a placeholder in LinkedIn’s circle for his photograph, “${ph.join(', ')}”; his name and headline, “${phead}”, typed by LinkedIn; LinkedIn’s buttons as a labeled box.`) };
   };
   views.push(page('company', 390), page('personal', 390), page('company', 1440), page('personal', 1440));
-  return { views, words_records: [{ generator: GEN23, id: 'A30' }] };
+  return { views, words_records: [...REC23('A41'), { generator: GEN23, id: 'A30' }] };
 }
 
 // ------------------------------------------------------------------------------------------------------------- A40
@@ -725,7 +727,9 @@ async function app_a40() {
   const cover = await VF.a38_view('1080-title');
   const cell = 128, ch = r2(cell * 4 / 3);
   const cut = (html, fw, fh, top) => pic(html, fw, fh, cell, { top: -top, h: ch, outline: false });
-  const bio = pick((W.profile || {}).bio, 'A40 profile.bio', P.bio.threads);
+  // the shared PROFILE keys each bio by platform (bio.x, bio.threads, bio.instagram): TikTok's is bio.tiktok
+  const bio0 = (W.profile || {}).bio;
+  const bio = typeof bio0 === 'string' ? bio0 : pick(bio0 && bio0.tiktok, 'A40 profile.bio.tiktok', P.bio.threads);
   views.push({ key: 'profile-390', w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: 360,
     html: `<div class="so so--white" style="width:390px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:390px">`
       + `<div style="position:absolute;left:161px;top:24px">${avatar(140)}</div>`
@@ -738,7 +742,7 @@ async function app_a40() {
       + est_tag(pick(TG(W, 'profile'), 'A40 profile', `The avatar’s circle and place: measured December 1, 2026 on TikTok’s web page at 390 px; the grid’s 3:4 cut: ${F.estimate}`), { ground: 'white' }) + `</div></div></div>`,
     kit_css_extra: cover.css,
     alt: pick(VA(W, 'profile-390'), 'A40 profile-390 alt', `Oath & Action’s profile on TikTok at a 390 px window: the avatar, ampersand B on the Charcoal tile, in a 140 px circle; the name typed by TikTok; the handle labeled Illustrative; TikTok’s buttons and counts as a labeled box; the bio, “${bio}”; then the grid, each cell cut to 3:4: the video’s cover, its title frame with the question “${QUESTION()}”, and the carousel’s first photo.`) });
-  return { views, faults: A.faults, kit_css: A.d.css, extra_css: cover.css, words_records: [{ generator: GEN23, id: 'A30' }] };
+  return { views, faults: A.faults, kit_css: A.d.css, extra_css: cover.css, words_records: [...REC23('A40', 'A38'), { generator: GEN23, id: 'A30' }] };
 }
 
 // ------------------------------------------------------------------------------------------------------------- A33, A37 on LinkedIn
