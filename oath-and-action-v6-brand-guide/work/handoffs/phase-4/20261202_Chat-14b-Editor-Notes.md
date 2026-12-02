@@ -189,6 +189,17 @@ Bytes (strict build, 00:51:43 to 00:54:29 UTC): chapter 22 358,472 of 386,000; c
 phase4_ch22_build.py: done, design director's now, 00:54 UTC
 phase4_ch23_build.py: done, design director's now, 00:54 UTC
 
+### Turn 4, 01:01 to 01:03 UTC (my clock)
+
+- **Rule 23.9:** its failure caption says "about 7 px", as the design director measured (7.05 px at a 358 px feed).
+- **Rule 23.13:** its failure alt describes the frame as drawn: "A wide frame with chart S04 drawn across it, L8 at the top right and the captions on a Charcoal band at the foot, and no source line anywhere." The generator appends every word the picture shows.
+- **Cleanup:** my AX-4 words for 22.6 and 23.9 are out, since the design director's CD-M8 code keeps only each alt's first sentence and appends the drawing's own words.
+- **PR-M1 part 3:** `work/build/app-kit/README.md` does not exist (checked 01:01 UTC), so the five builders lines stay drafted, with their placeholders, unplaced.
+- **Runs, under the lock:** both generators from 01:01:59 to 01:02:52 UTC, exit 0. The guide's files were unmodified before the runs. After: chapter 23's JSON (the caption), both manifests and 13 specimens, `s-22-opener` and twelve `s-23-*`, all chapter 22 and 23 files. The specimens beyond my two words record the plates the engineer rebuilt meanwhile. The plates and Engineer T's notes in the same stat are the engineer's; a snapshot at 01:02:05 UTC committed the two generators.
+
+phase4_ch22_build.py: done, 01:03 UTC
+phase4_ch23_build.py: done, 01:03 UTC
+
 ## For sign-off
 
 For the evidence reader: every word placed this turn that states or frames a chart's figure.

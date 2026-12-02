@@ -605,7 +605,7 @@
       },
       "failure": {
         "specimen": "s-23-9-failure",
-        "caption": "<strong>Fails Rule 23.9.</strong> The chart’s page drawing posted as it is: its words land at about 5 px in a feed."
+        "caption": "<strong>Fails Rule 23.9.</strong> The chart’s page drawing posted as it is: its words land at about 7 px in a feed."
       },
       "specs": [
         {
