@@ -1746,6 +1746,12 @@ VIEW_WORDS.update({
     'linkedin': 'LinkedIn, 1,080 by 1,350 px', 'linkedin-feed': 'In LinkedIn’s feed', 'linkedin-card': 'A link on LinkedIn',
     'drawn': 'drawn 278 px wide on a 1440 px screen',
     'frame_line': 'Open the {size} frame at true size',
+    # chat 14b (AX-5): a post's line names the file, since a plate may hold two of one size (the design director's drafts)
+    'post_line': 'Open {name}, {size}, at true size',
+    'line_names': {'A30 header': 'X’s header', 'A33 x': 'the card for X', 'A33 threads': 'the card for Threads',
+                   'A33 linkedin': 'the card for LinkedIn', 'A34 portrait': 'the portrait card',
+                   'A34 square': 'the square card', 'A36 story': 'the story', 'A37 x-card': 'the share image',
+                   'A37 linkedin-card': 'the share image'},
     'wide_line': 'Open the {w} px page in the {theme} theme at true size',
     # chat 14b (AL13b-4): a page's line names its page, since Rule 23.21's plate gives way to two lines that read alike
     # and their rows' labels hide under 48em (2.4.4); the design director's drafts, for the editor to write
@@ -2041,8 +2047,8 @@ def s23_1_failure():
 
 def s23_2_correct():
     # DD-3: each feed view in a row of its own, so it draws at true size beside nothing wider (one scale a row, contract C4)
-    return kit_correct('s-23-2-correct', '23.2', [('A33', [['x'], ['x-feed'], ['threads'], ['threads-feed']])],
-                       'Drawn by the application kit (A33, A01’s layout with chapter 23’s words).')
+    return kit_correct2('s-23-2-correct', '23.2', frows('A33', [['x'], ['x-feed'], ['threads'], ['threads-feed']]), ['A33'],
+                        'Drawn by the application kit (A33, A01’s layout with chapter 23’s words).')
 
 
 def s23_2_failure():
@@ -2060,6 +2066,8 @@ TABLE = (f'.tb{{border-collapse:collapse;width:100%;{ty("bodySmall")}}}'
          '@container (max-width:30em){.tb thead{display:none}.tb tr{display:block;padding:8px 0;'
          'border-bottom:1px solid var(--oa-color-border-hairline)}.tb td{display:block;border:0;padding:2px 0}}')
 
+# CD-S11 (chat 14b): a file name as typed: Inter's contextual alternates draw the x in 1080x1350 as a times sign
+FN = '.tb td.fn{font-variant-ligatures:no-contextual}'
 
 def s23_3_correct():
     r = R['23.3']
@@ -2119,8 +2127,8 @@ def s23_4_failure():
 
 
 def s23_5_correct():
-    return kit_correct('s-23-5-correct', '23.5', [('A35', [['x-grid']]), ('A37', [['x-card']])],
-                       'Drawn by the application kit (A35’s four squares in X’s grid, and A37).')
+    return kit_correct2('s-23-5-correct', '23.5', frows('A35', [['x-grid']]) + frows('A37', [['x-card']]), ['A35', 'A37'],
+                        'Drawn by the application kit (A35’s four squares in X’s grid, and A37).')
 
 
 GRID = ('.gd{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,24rem)}'
@@ -2162,9 +2170,9 @@ def s23_6_failure():
 
 
 def s23_7_correct():
-    return kit_correct('s-23-7-correct', '23.7',
-                       [('A35', [['slide-1', 'slide-2'], ['slide-3', 'slide-4'], ['slide-5', 'slide-6']])],
-                       'Drawn by the application kit (A35, the six slides).')
+    return kit_correct2('s-23-7-correct', '23.7',
+                        frows('A35', [['slide-1', 'slide-2'], ['slide-3', 'slide-4'], ['slide-5', 'slide-6']], stack=True),
+                        ['A35'], 'Drawn by the application kit (A35, the six slides).')
 
 
 SLIDES = ('.sl{display:flex;gap:12px;flex-wrap:wrap}'
@@ -2199,8 +2207,8 @@ def s23_8_failure():
 
 
 def s23_9_correct():
-    return kit_correct('s-23-9-correct', '23.9', [('A34', [['portrait', 'square'], ['feed']])],
-                       'Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.')
+    return kit_correct2('s-23-9-correct', '23.9', frows('A34', [['portrait', 'square'], ['feed']], stack=True), ['A34'],
+                        'Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.')
 
 
 TINY = ('.ti{container-type:inline-size;width:min(100%,22.375rem);padding:8px;background:var(--oa-color-surface-newsprint);'
@@ -2221,8 +2229,8 @@ def s23_9_failure():
 
 
 def s23_10_correct():
-    return kit_correct('s-23-10-correct', '23.10', [('A36', [['story']])],
-                       'Drawn by the application kit (A36), with Meta’s safe areas in its overlay.')
+    return kit_correct2('s-23-10-correct', '23.10', frows('A36', [['story']]), ['A36'],
+                        'Drawn by the application kit (A36), with Meta’s safe areas in its overlay.')
 
 
 STORY = ('.st{container-type:inline-size;width:min(100%,13.5rem);aspect-ratio:1080/1920;position:relative;overflow:hidden;'
@@ -2292,15 +2300,21 @@ def appv(aid, keys, switch=None):
 # a wide page frame gives way to its line under 48em, its phone frames first (DR-332, chapter 20's form); A43's PDF has
 # its line at every width (AL-71). Vertical frames sit in items 280 px wide, so a frame draws 278 px at every width, over
 # the 270 px its overlay keys are sized for (DD-4a, DQ-4), and the items wrap to one a line on a phone.
-# chat 14b (AL13b-4, D4-720): X's header file (A30 `header`, 1,500 by 500 px) takes its line as the other files do
-WIDE_KEYS = {'1920-title', '1920-s04', '1920-host', '1920-end', 'banner', 'thumbnail', 'company-cover', 'personal-cover',
-             'header'}
+WIDE_KEYS = {'1920-title', '1920-s04', '1920-host', '1920-end', 'banner', 'thumbnail', 'company-cover', 'personal-cover'}
+# chat 14b (AL13b-4, AX-5, D4-720): the files we post that a phone shows at about a quarter of their size keep their frame
+# and gain a line under 48em that names the file and opens it at true size: X's header, the cards, S95's two files and
+# the story; A37's link cards open the share image they draw, once the kit exports it. A carousel or two posts in one row
+# stack one a line instead (CD-M9), each then as wide as the column
+POST_FILES = {('A30', 'header'): 'header', ('A33', 'x'): 'x', ('A33', 'threads'): 'threads',
+              ('A33', 'linkedin'): 'linkedin', ('A34', 'portrait'): 'portrait', ('A34', 'square'): 'square',
+              ('A36', 'story'): 'story', ('A37', 'x-card'): 'share', ('A37', 'linkedin-card'): 'share'}
 NARROW = ('.fl{display:none}.wl{display:none}'
           '.pl{margin:8px 0 0;font:var(--oa-type-body-small)}'
           '.pl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
           '.vp{display:flex;flex-wrap:wrap;gap:32px 24px;align-items:flex-start}.vi{flex:0 0 280px;max-width:100%}'
           '.vp .rw2+.rw2{margin-top:0}.vp+.rw2,.rw2+.vp,.vp+.vp{margin-top:32px}'
           '@media (max-width:47.99em){.fl{display:block;margin:8px 0 0;font:var(--oa-type-body-small)}'
+          '.cs [data-oa-app]{display:block}.cs [data-oa-app]>*+*{margin-top:16px}'
           '.fl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
           # chat 14b: every row before the lines keeps 32 px to the next (24 px under it and the 8 px gap), so a wide
           # frame's own line never sits 8 px over the next row's label (s-23-15, s-23-21 at 390 px)
@@ -2318,8 +2332,14 @@ def _line(cls, f, words):
 
 
 def frame_line(aid, key):
-    f = export_of(aid, key) if key in WIDE_KEYS else None
-    return _line('fl', f, VIEW_WORDS['frame_line'].format(size=f['size'])) if f else ''
+    src = POST_FILES.get((aid, key)) or (key if key in WIDE_KEYS else None)
+    f = export_of(aid, src) if src else None
+    if not f:
+        return ''
+    name = VIEW_WORDS.get('line_names', {}).get(f'{aid} {key}')
+    words = (VIEW_WORDS['post_line'].format(name=name, size=f['size']) if name
+             else VIEW_WORDS['frame_line'].format(size=f['size']))
+    return _line('fl', f, words)
 
 
 def _page_w(key):
@@ -2333,9 +2353,10 @@ def wide_line(aid, key):
     return _line('wl', f, words) if f else ''
 
 
-def frows(aid, layout, switch=None):
-    """Rows of frames, one placeholder a row, each wide frame with its line for phones (AL-71)."""
-    return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
+def frows(aid, layout, switch=None, stack=False):
+    """Rows of frames, one placeholder a row, each wide frame with its line for phones (AL-71); stack: under 48em the
+    row's posts stand one under another, each as wide as the column (CD-M9)"""
+    return ''.join(f'<div class="{"rw2 cs" if stack and len(r) > 1 else "rw2"}"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
                    f'{appv(aid, r, switch)}{legend(aid, r)}{"".join(frame_line(aid, k) for k in r)}</div>' for r in layout)
 
 
@@ -2713,15 +2734,18 @@ EXTRA_FILES = {
     'caption': 'Each picture and file this chapter shows, as a file in our exports, with its size.',
     'head': ['Application', 'File', 'Size'],
     'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
-    'apps': {'A30': 'X', 'A31': 'Threads', 'A32': 'Instagram', 'A33': 'One-figure cards', 'A34': 'Chart card',
+    # CD-M4 and CD-S11 (chat 14b): A22's avatar files for chapter 23's platforms; version B's still marked as waiting
+    'apps': {'A22': 'Avatar', 'A30': 'X', 'A31': 'Threads', 'A32': 'Instagram', 'A33': 'One-figure cards', 'A34': 'Chart card',
              'A35': 'A sequence of steps', 'A36': 'Story', 'A37': 'Link cards', 'A38': 'Video frames', 'A39': 'YouTube',
              'A40': 'TikTok', 'A41': 'LinkedIn pages', 'A43': 'LinkedIn document'},
     'formats': {'vtt': 'WebVTT captions', 'srt': 'SubRip captions', 'pdf': 'A tagged PDF', 'html': 'A transcript page'},
+    'waiting': {'1080-s04-short': '{size}; version B, which waits on Dustin’s choice'},
 }
 
 def s23_files():
     e = EXTRA_FILES
-    files = [f for f in _manifest() if f.get('spec') in e['apps'] and not f.get('overlay')]
+    files = [f for f in _manifest() if f.get('spec') in e['apps'] and not f.get('overlay')
+             and (f['spec'] != 'A22' or not str(f.get('platform', '')).startswith('substack.'))]
     if not files:
         raise Waiting('the exports manifest lists no chapter 23 file yet')
     seen, rows_ = set(), []
@@ -2731,10 +2755,11 @@ def s23_files():
         seen.add(f['file'])
         rows_.append(f)
     h = e['head']
-    body = ''.join(f'<tr><td data-k="{h[0]}">{e["apps"][f["spec"]]}</td><td data-k="{h[1]}">{f["file"]}</td>'
-                   f'<td data-k="{h[2]}">{f.get("size") or e["formats"].get(f["format"], f["format"])}</td></tr>'
-                   for f in rows_)
-    html = (css(TABLE) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
+    size = lambda f: f.get('size') or e['formats'].get(f['format'], f['format'])
+    note = lambda f: e['waiting'][f['view']].format(size=size(f)) if f.get('view') in e.get('waiting', {}) else size(f)
+    body = ''.join(f'<tr><td data-k="{h[0]}">{e["apps"][f["spec"]]}</td><td class="fn" data-k="{h[1]}">{f["file"]}</td>'
+                   f'<td data-k="{h[2]}">{_esc(note(f))}</td></tr>' for f in rows_)
+    html = (css(TABLE + FN) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{body}</tbody></table></div>')
     return spec('s-23-files', html, None, e['alt'], kit_inputs=_MAN_FILE,
                 notes='Read from the kit’s exports manifest, as chapter 22’s list of files is.')

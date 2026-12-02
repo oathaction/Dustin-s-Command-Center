@@ -960,7 +960,7 @@ TOKENS = {
     '22.1': ['oa.color.surface.newsprint', 'oa.color.surface.charcoal', 'oa.color.action.primary.fill.onNewsprint'],
     '22.2': ['oa.component.appIcon.tile', 'oa.color.identity.signature.onCharcoal', 'oa.color.text.primary.onCharcoal'],
     '22.3': ['oa.color.surface.charcoal', 'oa.color.text.primary.onCharcoal', 'oa.color.identity.signature.onCharcoal'],
-    '22.4': ['oa.type.label'],
+    '22.4': [],     # CE10 (chat 14b): Substack sets the kicker in its own bold body type; no token of ours draws it
     '22.5': ['oa.color.action.primary.fill.onNewsprint'],
     '22.6': ['oa.type.caption', 'oa.color.text.secondary.onNewsprint'],
     '22.7': ['oa.type.section', 'oa.type.h3', 'oa.color.surface.charcoal', 'oa.color.identity.signature.onNewsprint'],
@@ -1291,7 +1291,8 @@ BTNS = ('.bt{display:flex;flex-wrap:wrap;gap:16px;padding:24px;background:var(--
 
 def s22_1_failure():
     r = R['22.1']
-    html = css(BTNS) + '<div class="w"><div class="bt">' + ''.join(
+    # AX-9 (chat 14b): the drawing inert as well as hidden, as every kit frame is (D4-136), so no tool reads its labels
+    html = css(BTNS) + '<div class="w" inert><div class="bt">' + ''.join(
         f'<span data-red="working">{b}</span>' for b in r['fail_buttons']) + '</div></div>'
     # AL13b-1 (D4-211, D4-299): a drawing of a fault is a picture, heard once by its alt, which names every word it shows
     return spec('s-22-1-failure', html, '22.1', r['failure_alt'], readable=False, exempt=['red', 'contrast'],
@@ -1557,6 +1558,8 @@ FILES = (f'.tb{{border-collapse:collapse;width:100%;{ty("bodySmall")}}}'
          '.tb th,.tb td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;'
          'border-bottom:1px solid var(--oa-color-border-hairline)}'
          f'.tb th{{{ty("label")}}}.tb td.n{{font-variant-numeric:tabular-nums;white-space:nowrap}}'
+         # CD-S11 (chat 14b): a file name as typed: Inter's contextual alternates draw the x in 1080x1350 as a times sign
+         '.tb td.fn{font-variant-ligatures:no-contextual}'
          '@container (max-width:30em){.tb thead{display:none}.tb tr{display:block;padding:8px 0;'
          'border-bottom:1px solid var(--oa-color-border-hairline)}.tb td{display:block;border:0;padding:2px 0}}')
 
@@ -1580,12 +1583,19 @@ def s22_files():
     man = sorted(EXPORTS.glob('*_Phase-4-Exports-Manifest.json'))
     if not man:
         raise Waiting('the extra needs the kit’s exports manifest')
-    files = [f for f in json.loads(man[-1].read_text()).get('files', []) if f.get('spec') in EXTRA_FILES['apps']]
+    # CD-M4 (chat 14b): one row a file; A22's logo file is chapter 22's for Substack, and its other platforms' rows are
+    # chapter 23's (s-23-files)
+    files, seen = [], set()
+    for f in sorted((f for f in json.loads(man[-1].read_text()).get('files', []) if f.get('spec') in EXTRA_FILES['apps']
+                     and not f.get('overlay') and (f['spec'] != 'A22' or str(f.get('platform', '')).startswith('substack.'))),
+                    key=lambda f: (f['spec'], f['file'])):
+        if f['file'] not in seen:
+            seen.add(f['file'])
+            files.append(f)
     if not files:
         raise Waiting('the exports manifest lists no chapter 22 file yet')
-    files.sort(key=lambda f: (f['spec'], f['file']))
     h = EXTRA_FILES['head']
-    body = ''.join(f'<tr><td data-k="{h[0]}">{EXTRA_FILES["apps"][f["spec"]]}</td><td data-k="{h[1]}">{f["file"]}</td>'
+    body = ''.join(f'<tr><td data-k="{h[0]}">{EXTRA_FILES["apps"][f["spec"]]}</td><td class="fn" data-k="{h[1]}">{f["file"]}</td>'
                    f'<td class="n" data-k="{h[2]}">{_size_words(f["file"])}</td></tr>' for f in files)
     html = (css(FILES) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{body}</tbody></table></div>')

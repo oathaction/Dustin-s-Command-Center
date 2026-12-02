@@ -23,6 +23,10 @@ Queued for after items 1 to 8, unless done with them (each moves to "Done" or "N
 - D4-xxx | The A43 PDF's capitals and halos are fixed in the PDF's last step (`tools/pdf_tags.py`), not in the page's markup: each run the label style sets in capitals takes its own-case words as /ActualText, and each halo copy Chromium writes as a second text run is drawn as the same glyph outlines in paths | One markup serves the guide's frames and the PDF (DD-4d); Chromium writes the CSS capitals and the halo's stroke as text, and only the PDF's own content can say otherwise; the pages' pixels stay the same
 - D4-xxx | A43's page 5 source line is one run of words, not a span a sentence | Chromium draws no space between two spans, and EV14-5 (chat 14) lifted the 200-character limit the spans served
 
+- D4-xxx | A slip, recorded: at 23:59 UTC on December 1 I ran `tools/pdf_tags.py` on the repository's A43 PDF to read its report, and the tool rewrote the file (693 bytes; it went into commit 7f4f2be1); my A43 build at 00:31 UTC replaced it, and the tool now writes only with `--write` | A report run must leave the file it reads byte for byte (Addendum 4); I run the tools on copies
+- D4-xxx | A slip, recorded: at about 00:16 UTC one scratch kit build of A34 ran without its own gate call (it followed a gate call that had opened the chart kit's build); every later build ran after its own call | The gate runs on its own call before every browser (D4-745)
+- D4-xxx | AL13b-7 is made in `tools/app_plates.py` as an opt-in: a placeholder may carry `data-oa-app-switch-name`, and only then the switch reads "{switch words}: {name}"; chapters 16, 20 and 21's placeholders carry none, so their specimens stay byte for byte | The main session's word at 00:44 UTC; the name is the editor's words, placed by the chapter's own generator
+
 ## For sign-off
 
 - A40 `photo-2` (BB14-2): S20's drawing is now a block, so the record line under it sits 4 px higher in the export (y 1,087 to 1,173); the drawing, its labels and the record line's words do not change. For the evidence reader.
