@@ -401,7 +401,7 @@ function app_a31() {
       + est_tag(pick(TG(W31, 'card'), 'A31 profile', `A portrait card ${ch} px tall: ${F.estimate}`, { h: ch }), { ground: 'white' }) + `</div></div>`
       + est_tag(pick(TG(W31, 'measured'), 'A31 profile', `The column, the avatar and the landscape image: ${F.measured}`), { ground: 'white' }) + `</div></div>`;
     return { key: `profile-${w}`, w: narrow ? 390 : 670, h: 0, measure: true, pad_bottom: 24, theme: 'light', html, judge: false,
-      alt: pick(VA(W31, `profile-${w}`), `A31 profile-${w} alt`, `Oath & Action’s profile on Threads at a ${w} px window, with no banner: the name typed by Threads and the handle labeled Illustrative at the left, the avatar in a ${av} px circle at the right, the bio, the address labeled Illustrative, Threads’ buttons as a labeled box, then one post with the minimum wage card.`) };
+      alt: pick(VA(W31, `profile-${w}`), `A31 profile-${w} alt`, `Oath & Action’s profile on Threads at a ${w} px window, with no banner: the name typed by Threads and the handle labeled Illustrative at the left, the avatar in a ${av} px circle at the right, the bio, the address labeled Illustrative, Threads’ buttons as a labeled box, then one post with the minimum wage card.`, { h: ch, w: cwid }) };
   };
   return { views: [prof(1440), prof(390)], words_records: [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }] };
 }

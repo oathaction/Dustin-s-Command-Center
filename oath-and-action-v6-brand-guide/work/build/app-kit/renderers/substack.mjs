@@ -323,7 +323,7 @@ function welcome(spec) {
       + `<a style="font-size:15px;line-height:24px">${esc(W.skip)}</a>`
       + `</div></div>`;
     return { key: String(w), w, h: vh, theme: 'light', html, judge: false, ...page_png(W, 'A28', String(w), w, vh, 'Substack-Welcome-Page', 'the welcome page as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL13b-4)', 'Our Substack welcome page, as we drew it at a 1,440 px window.'),
-      alt: pick(VA(W, String(w)), `A28 ${w} alt`, `Substack’s welcome page at ${w} px, on Newsprint: the welcome image with the wordmark on Charcoal, the reader promise “${W.description}”, Substack’s subscribe form as a labeled box, and the skip link “${W.skip}”.`), layers: [] };
+      alt: pick(VA(W, String(w)), `A28 ${w} alt`, `Substack’s welcome page at ${w} px, on Newsprint: the welcome image with the wordmark on Charcoal, the reader promise “${W.description}”, Substack’s subscribe form as a labeled box, and the skip link “${W.skip}”.`, { w: img, h: r2(WLF.h * img / WLF.w) }), layers: [] };
   };
   const email = (kind, w) => {
     const E = W[kind], x = w < 480 ? 16 : 24, vh = w < 480 ? 667 : 760, bw = w < 480 ? w - 32 : w;

@@ -123,8 +123,9 @@ async function pages_of(spec) {
   // page 1: the kicker, the document's title as a hinge headline (an h1), S18's title with its evidence label and grade line
   P.push(kicker(kick).replace('<p class="so-k">', '<p class="so-k">')
     // CE1 (chat 14b): the headline as the editor writes it, B only where a line holds {B} (none today); PR-S6: the lines
-    // part by a space and a <br>, so the PDF's bookmark and its H1 read the words with their spaces
-    + `<h1 class="so-hl" style="margin-top:40px;font-size:110px;white-space:nowrap">${head.map((l) => (/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(110, 'a43-b')) : esc(l))).join(' <br>')}</h1>`
+    // part by a no-break space and a <br> (a plain space before a forced break collapses, and the bookmark read
+    // "Household incomeby fifth, 2025."), so the PDF's bookmark and its H1 read the words with their spaces
+    + `<h1 class="so-hl" style="margin-top:40px;font-size:110px;white-space:nowrap">${head.map((l) => (/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(110, 'a43-b')) : esc(l))).join('&nbsp;<br>')}</h1>`
     + `<p class="dc-ev" style="margin-top:64px"><b>${esc(s.evidence_label)}</b> · ${esc(s.grade_line)}</p>`
     + `<p class="dc-body" style="margin-top:${px(8)}px">${esc(s.title)}</p>` + rec(32));
   // page 2: a one-line heading, S18 drawn by the chart kit at 338 layout px, nothing redrawn, a figure with S18's alt; the record line

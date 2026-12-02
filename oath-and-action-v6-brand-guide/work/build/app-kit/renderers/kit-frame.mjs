@@ -51,7 +51,8 @@ export function composed(where, words) { COMPOSED.push({ where, words }); return
 // {w}, {h} and {col} in a word take the number the renderer draws
 export function pick(v, where, fallback, vars = {}) {
   const s = v != null && v !== '' ? v : composed(where, fallback);
-  return typeof s === 'string' ? s.replace(/\{(w|h|col)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : m)) : s;
+  // AX-1 (chat 14b): the editor may write a number the kit draws as {w} or {{w}}
+  return typeof s === 'string' ? s.replace(/\{\{(w|h|col)\}\}|\{(w|h|col)\}/g, (m, k1, k2) => { const k = k1 || k2; return vars[k] != null ? String(vars[k]) : m; }) : s;
 }
 export const VA = (W, k) => (W.view_alts || {})[k];
 export const OV = (W, id, k) => (((W.frame || {}).overlay || {})[id] || {})[k];

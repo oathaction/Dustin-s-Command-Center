@@ -4,6 +4,8 @@ Written December 2, 2026 by the engineer of chat 14b's fix pass, from 23:57 UTC 
 
 ## Where I am
 
+**Renderers final, 01:24 UTC.** Written into the repository at 01:24:36 UTC, with no rebuild (Engineer T lands `oa-app.mjs` and `lib.mjs` and runs every chapter's run order once): `document.mjs` (A43's headline lines parted by a no-break space before the `<br>`, since a plain space before a forced break collapsed and the bookmark read "Household incomeby fifth, 2025."; a scratch build of A43 at 01:24:25 to 01:24:30 UTC gives the bookmark "Household income by fifth, 2025." with that no-break space, and page 1's alt reads as before), `social.mjs` and `substack.mjs` (AX-1: A31's profile alts and A28's page alts take the kit's numbers, `{h}` and `{w}`), `kit-frame.mjs` (`pick()` fills a doubled `{{w}}`, `{{h}}` or `{{col}}` as it fills `{w}`). The H2 bookmarks still read in capitals and lose the space at a wrap ("FIFTH OFHOUSEHOLDS"): PR-S6's other half, `pdf_tags.py`'s outline titles from `--actual`, is Engineer T's (Requests).
+
 01:15 UTC. **Item 9 done:** the one write of `work/research/20261121_Platform-Specifications.json` at **01:12:24 UTC** (`date -u` before and after: 01:12:24.451 to 01:12:24.480), and its `.md` in step at 01:14:51 UTC (one more sentence at 01:15:02). The container restarted while I was writing (the main session's word, 01:13 UTC): the JSON had been written whole and committed (3bd02ea2); the Markdown had not been touched, so I wrote it after the restart. The final rebuild waits for Engineer T's `oa-app.mjs` and `lib.mjs` and the editor's last turn (the main session's word); every plate that hashes the JSON (A09, A10, A21, A22 to A41) reads stale until then.
 
 ## The review's items for me (addenda 1 to 3, read 00:18 UTC)
