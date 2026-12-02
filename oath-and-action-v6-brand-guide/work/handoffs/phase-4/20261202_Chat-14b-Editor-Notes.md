@@ -14,18 +14,51 @@ Editor (oa-editor), chat 14b's fix pass on chapters 22 and 23. Started December 
 - D4-xxx | Rule 23.13's row names 1.2.5 in place of 1.1.1 and 1.4.3, and Rule 23.19's names none | 23.13's Voice row states 1.2.5; 23.19's words state sizes only (AL14-8, and the accessibility lead's chat 14 call on the map)
 - D4-xxx | The transcript's step paragraph and the YouTube description's are one string, `_STEP_WAY` | The two can never differ; the description's words stay byte for byte (checked)
 
+- D4-xxx | DF5 replaces turn 1's sign-off words: a posted alt ends "Signed at the lower right with the Oath & Action mark." | The mark is a drawing, not the words "Oath & Action"; "Signed Oath & Action" told a listener our name was printed there
+- D4-xxx | DF5 reaches chapter 22's A25 and A27 export alts too ("our name, Oath & Action, with our mark at its right"); A29's guide-only alts keep "the lockmark" | Those two files go to platforms with their alts; turn 1's call kept them, and the words reader showed they are public
+- D4-xxx | CE1: every card takes a plain headline, none a hinge. S17 "The fewest laws in ten Congresses.", S84 "More states top the federal $7.25.", S76 "Individuals gave House campaigns the most.", S62 "From bill to law in four months." and S20's photo 1 "Homeownership under 35: 37.0 percent." state their chart's finding; S28 "Civic groups with paid staff, 1998 to 2023.", S95 "Prison rates by state, 2023." and S18 "Household income by fifth, 2025." name their chart's subject and period | Rule 02.27 asks a hinge headline to open on a rule a reader could look up, and none of the seven charts is a rule. S28 counts locations, not groups, so a finding headline ("fewer civic groups") would overstate (W20); S95's story and S18's page 1 print the finding right under the headline; S18's also answers the right-leaning reader's objection (RP)
+- D4-xxx | "The federal floor & the state rates." goes too | The federal minimum is a rule, but the state rates are not what it produces in a reader's life, Rule 02.27's second half
+- D4-xxx | CD-M7: TikTok's photo 1 carries no kicker; its first line stays S20's evidence line, "Finding · Documented: a Census Bureau survey", then CR-10's headline, then S20's title in the reading style | DL14-6 asked for S20's own grade line on the photo; "Finding · Housing" breaks Rule 01.21 and was never drawn
+- D4-xxx | ST-1: "public laws from the 118th Congress, 2023 to 2024", and "The 118th Congress, which sat in 2023 and 2024, produced 274 public laws" in the alt and post | 65 of the 274 became law in January 2025; S17's approved title is for Dustin (evidence reader's item)
+- D4-xxx | ST-4 on X: the release named, "Source: Census Bureau, Business Formation Statistics, September 2026 release.", with the finding recast to "fourfold in Wyoming, the most" and the qualification to "Each is a filing for a tax ID; many never hire." (253 of 256) | Every form that kept "U.S." and "where they quadrupled" ran 263 to 277 characters; LinkedIn's version keeps "U.S. Census Bureau" and adds 2019 and 2025
+- D4-xxx | TikTok's photo 3 keeps S20's note word for word, "at 90 percent confidence" included | CE5 asked to drop it; the note is the approved chart's own, and the evidence reader would sign off any cut
+- D4-xxx | DF3 (one method sentence, then "our estimate" alone) waits | I cannot vouch one method for every estimate in two chapters; the research lead's notes hold how each was made
+- D4-xxx | CE6's Substack article titles wait | The record holds their numbers and subjects, not their titles, and I do not invent a title
+- D4-xxx | The design director's `frame_line` keeps "frame" in chapter 23 and `file_line` keeps "file" in chapter 22 | Chapter 23's lines open video frames as well as files; each chapter's word fits what most of its lines open
+- D4-xxx | A35's `x-grid` alt waits for the engineer's R-5 | The coordinator's word: the alt names the post's words once the grid draws them; drafted below
+
 ## Words for
 
-For the engineer, who places them in the kit. Every word below is read from the generator where a key is named.
+For the engineer, who places them in the kit. Turn 2 (00:24 UTC on) supersedes turn 1's wording where they differ: the sign-off now reads "Signed at the lower right with the Oath & Action mark." (DF5).
 
-1. **`renderers/video-frame.mjs`, the transcript writer's last paragraph** (now `<p>The step: ${esc(r.step)}</p>`), AL14-7 and your item 2: print `PAGES['A38']['transcript']['step']` whole as that paragraph, `<p>${esc(T.step)}</p>`, keeping the present line as the fallback. The key holds "The step: " itself and reads: "The step: comment to the Census Bureau on the American Community Survey’s questions by January 4, 2027, by email to acso.pra@census.gov, naming the American Community Survey and the Puerto Rico Community Survey in the subject line, or at Regulations.gov, docket USBC-2026-0760. Comments are a matter of public record." The end frames keep `PAGES['A38']['step']`, the short line.
-2. **`renderers/document.mjs`, `render()`, each page's built alt** (the `pick((W.page_alts || {})[key], ...)` fallback), BB14-1 and AL13b-8, your item 4:
-   - Page 1: write the hinge headline as `${head[0]} and ${head[1]}`. The drawn B is a picture with no text, so `words.replace(/ B /, ' and ')` finds nothing and the alt reads "The top fifth the bottom fifth."
-   - The closing words: in place of " A Charcoal band at the foot holds the page’s place and the lockmark." write " A Charcoal band at the foot holds the page’s place." and then, unless the alt already names Oath & Action, " Signed Oath & Action at the lower right."
-   - With it, please: end each drawn block with a period where its words lack one, so "2025 1 of 6" reads "2025. 1 of 6." and "Household income The top fifth" reads "Household income. The top fifth"; on page 6, "household-income-by-fifth (Illustrative). 6 of 6." Page 1 would then read: "Page 1 of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: Explainer · Household income. The top fifth and the bottom fifth. Finding · Documented: a Census Bureau survey. The highest-income fifth of households received 51.6 percent of all household income in 2025, and the lowest fifth received 3.0 percent. Record: Census Bureau, American Community Survey, 2025. 1 of 6. A Charcoal band at the foot holds the page’s place. Signed Oath & Action at the lower right."
-3. **`renderers/social.mjs`, `app_a40()`, each photo's built alt**, AL13b-8: in place of " The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption." write " Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption."; where the alt already names Oath & Action (photo 5, "computed by Oath & Action"), write " A Charcoal band at the foot, where TikTok draws its caption." The same request on periods: "2015 and 2025 1 of 5" should read "2015 and 2025. 1 of 5." These alts reach the exports manifest.
-4. **`renderers/social.mjs`, `app_a35()`, the stand-in alt of `x-1` to `x-4`**, the register's "A35's x squares' alt stand-in" (item 6), in chapter 11's words: `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what} Above it, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3 never happened. The band at the foot reads ${S.record}, and ${fmt(W.square_place || W.place, i, 4)}. Signed Oath & Action at the lower right.`
-5. **The same file, the stand-ins no reader meets while the generator's alts stand** (only if you are in the file): line 138 (A33's card) and line 796 (A33's LinkedIn card), "…, and the lockmark." becomes "…." with the sign-off rule above; line 261 (A35's slides), ", beside the lockmark." becomes ". Signed Oath & Action at the lower right."; line 308 (A36's story), "The lockmark at the foot of the words, over a dark band" becomes "Signed Oath & Action under the words, over a dark band".
+1. **`renderers/video-frame.mjs`, the transcript** (AL14-2, AL14-7, CE3 and ST-3, RP1, RP2, AX-7):
+   - The last paragraph: print `PAGES['A38']['transcript']['step']` whole, in place of "The step: " and the end frames' short step. It now opens "The step: the Census Bureau also runs the American Community Survey, a different survey from the one charted here, …".
+   - Under the title: `transcript.label`, "The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced." Put the same words in a `NOTE` block after each WebVTT file's header, and in the exports manifest's `note` on all four caption files and the transcript. SubRip takes no comment, so its manifest note carries them.
+   - `transcript.pauses`: three entries `{at, words}` for the three spans with no speech, each set at its time in AL14-2's paragraphs.
+   - `transcript.on_screen`: each line closes its frame's paragraph at its time (AX-7). The 0:00 line no longer says "L8".
+   - The cues changed (RP1, RP2, CE5, CE8): 35 cues, none over 34 characters, none overlapping. Rebuild the four caption files from `PAGES['A38']['cues']`.
+2. **`renderers/document.mjs`, A43**: page 1's headline is now plain, `['Household income', 'by fifth, 2025.']`, with no B (CE1). Draw it without `hinge_b`, and give the PDF's H1 its words as typed. The page alts close " A Charcoal band at the foot holds the page’s place." then, unless the alt names Oath & Action, " Signed at the lower right with the Oath & Action mark." With it, please: a period after each drawn block whose words lack one ("2025. 1 of 6."; "Source" then "Source:" reads "Source. Source: …").
+3. **`renderers/social.mjs`**:
+   - **Plain headlines (CE1).** A33's three cards, A35's slide 1 and A36's story now hold headlines with no B. The generator's lines no longer imply B between them. Draw them as written in the same style, and put B only where a line holds `{B}`, as A27's share image does. None does today.
+   - **A40's photo 1 (CR-10 with CD-M7).** In order: S20's evidence line as now; `PAGES['A40']['headline']`, "Homeownership under 35: 37.0 percent.", in the display style; S20's title in the 36 px reading style; then the record line. The design director sets the layout.
+   - **Photos 3 and 4 (CD-S5, ST-7).** Each gains a short head from `PAGES['A40']['heads']` ("What the rise means", "About the two years") over its note. Photo 4's note, `notes[1]`, is now two sentences: S20's note on the 2015 start, then the October gap. The design director checks the fit at the 36 px floor.
+   - **The photo alts (line 757).** The sign-off now reads " Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption."; photo 5 keeps " A Charcoal band at the foot, where TikTok draws its caption." Add a period after each run that lacks one (AX-6, CE9). Photo 2's labels go in pairs ("Under 35, 35.0 in 2015 and 37.0 in 2025; …"), or leave them to the chart's own alt that follows.
+   - **A35 (CD-M5).** One no-wrap span over "Public Law 119-12" on slide 5 and square 4, the name with its number (H11). The words stand. `step_place` is now "Step {n}" (CD-S6).
+   - **A35's `x-1` to `x-4` stand-in alt (item 6).** `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what} Above it, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3 never happened. The band at the foot reads ${S.record}, and ${fmt(W.square_place || W.place, i, 4)}. Signed at the lower right with the Oath & Action mark.`
+   - **The other stand-ins** (lines 138, 261, 308, 796): the same sign-off words, if you are in the file.
+   - **AX-1, the alts the kit writes.** A31's two profile alts end with the card tag's words, with the height the kit draws: "A portrait card {h} px tall: our estimate, not measured." The generator cannot know {h}, and the alt's `pick` passes no vars. A40's `profile-390` alt ends with its tag's words. A41's four page alts end with both of their labels, as printed.
+4. **`renderers/substack.mjs`, A27**: the headline is now three lines with no `{B}`: `['Civic groups', 'with paid staff,', '1998 to 2023.']`. The design director checks the width against Rule 22.7's three-line limit.
+5. **`renderers/email.mjs`**: no new key. `panel_fact` now opens "As of November 21, 2026," (CE13), and the plain-text part takes the same words.
+6. **CD-S1's legends**: each measure note moves into its frame's legend with its words unchanged. I add no new words.
+7. **CE9**: the stray space in "Table A-1 , reported voting" (13 manifest alts, two guide alts) comes from a join in the kit. Please close it.
+
+## Drafted for the generators
+
+Not placed this turn; for my next turn.
+
+- `phase4_ch23_build.py`, `PAGES['A35']['view_alts']['x-grid']`, once R-5 draws the post over the grid: "X’s four-picture post at X’s column: the name, the handle labeled Illustrative and the post’s words, “{the words of `x_post`}”, with the link labeled Illustrative, then the four squares as a two by two grid, each cut to its centered 2:1 band, our assumption: each cell keeps the tracker row, with steps 1, 4, 5 and 6 done and steps 2 and 3 never happened, and the step’s name, number, date and what happened." Then AX-1's label follows, as now.
+- AX-3 (54 frames' alts against their words) and AX-4 (eleven failure alts, "Its words: …" in chat 14's form): not drafted this turn. They need a word-by-word pass over each frame's printed words against its alt, which I start next turn from the accessibility reader's `out/altcheck.txt`.
+- AX-5: the rows' lines take the existing `frame_line` words ("Open the {size} frame at true size"); no new words, unless the design director's layout needs a page line.
 
 ## Done
 
@@ -45,9 +78,58 @@ Bytes: chapter 22's JSON 39,064 to 39,316, its specimens 51,751 both times; chap
 phase4_ch22_build.py: done, design director's now, 00:07 UTC
 phase4_ch23_build.py: done, design director's now, 00:07 UTC
 
-### Turn 2 (from 00:24 UTC; this line written 00:26 UTC)
+### Turn 2, 00:24 to 00:34 UTC
 
-In progress: chapter 22's words for Addenda 1 to 3 placed and checked (`--check` exit 0); chapter 23 next. The full list follows when the turn closes.
+Every item below is placed in the generators unless it says otherwise; kit words are under "Words for".
+
+- **CE1:** plain headlines on all seven cards and photo 1 (see the call), with every alt, short alt and post that quotes them: `_POST_TITLE` and A27's three lines and alt (chapter 22); A33's `x`, `threads` and `linkedin` lines, alts and short alts; `_A35_HEAD` and slide 1's alts; A36's lines and story alt; A43's lines; A33 `linkedin`'s kicker "Explainer · Campaign money". Words that described cards as hinge headlines now say "headline": Rule 23.2's Floor row and correct alt, Rules 22.7, 23.10, 23.22 and 23.23's correct alts, and the related-chapter lines for 01 (chapter 23) and 04 (chapter 22).
+- **CE2 with CD-S2:** Rule 23.4: "between the 60 px bands X may cut". Rule 22.7's title: "… that each crop in Substack’s lists keeps"; its Crops row adds that the Share Center's 9:16 "cuts the words at both sides".
+- **CE2 with CD-M7, CR-10, CD-S5 and ST-7:** A40's block rebuilt. Photo 1 has no kicker, and its new `headline` reads "Homeownership under 35: 37.0 percent.", read from S20's data. `heads` give photos 3 and 4 their short heads. Photo 4 carries S20's note on the 2015 start beside the October gap. `photos` (Rule 23.20's table) and `post_description` follow the photos' order, record lines included. The design director builds `s-23-20`'s rows from the kit's word list.
+- **CE3 and ST-3:** the captions extra now says "each line 34 characters or fewer", defines caption file, cue and transcript (CE5), names five lines, and ends "The video is not yet made, so its script is Illustrative."; its label is "The caption files and the transcript". `transcript.label` is set for the kit.
+- **RP1:** the cues at 0:50 to 0:58 say the step's survey is another one; `_STEP_WAY` (the description and the transcript) says so; TikTok's step, photo 5's short alt and the description say "a different Census Bureau survey".
+- **RP2, CE5 and CE8:** the chart frame's cues break at phrases' ends, the speech's times kept, with "Among citizens 25 to 44, the rate / fell 2.4 points, to 60.2 percent.", "We worked out each margin of error / from figures the Bureau publishes." and "People report voting in the survey / more often than ballots show."; `transcript.pauses` for the three silent spans.
+- **ST-1:** the card's counts line, its alts and its post. **ST-2:** A39's banner legend and Rule 23.15 give YouTube's 1,235 by 338 px and our scaling; A38's end-screen legend, Rule 23.12's rule and End screen row say the right part is our choice; Rule 23.5's Link card row says "our estimate"; A38's vertical legend and Rule 23.11 say the margins come from ads. **ST-4:** both versions of A37's post name the September 2026 release; Rule 23.3's builders add "check that the release the source line names is still the latest". **ST-5:** chapter 22's FDA source line in H04's order, the rule's title read with the docket's facts. **ST-6:** Rule 22.10 quotes 16 CFR 316.2(p) whole, as the research lead's notes give it. **ST-8:** chapter 23's opening: "Every statistic in our posts and frames is real and carries its source, and a size we could not measure is labeled our estimate."
+- **NB-1:** both welcome emails gain a paragraph: "Every explainer starts from a public record and names it. One of our charts finds that …", then S20's title, its note on the 2015 start and its whole source line, each read from the spec and sidecar. Chapter 22's opening and sources name it. Chapter 22 now holds D10, D01, D04 and D09, counting steps.
+- **CE4 and CD-S3:** chapter 22's instruction covers Substack and the email; both openings say how a plate's switch and legend read and define the safe area (CE5). The opener's redraw is the design director's.
+- **CE5:** Classic (22.1), L3 (22.2), deck and alt text (22.4), alt (23.3), carousel (23.7), thumbnail (23.16), record line (23.19), Open Graph tags (23.24), docket in the post and the email, and unanimous consent on slide 3, square 2 and the carousel's post.
+- **CE6:** the PDF techniques named by what they do, in the sources and Rule 23.23's basis; "Chart S04" leaves the public transcript. The Substack article titles wait (call above).
+- **CE7:** the free welcome's heading is "Welcome to Oath & Action", and the pillars paragraph promises what an issue keeps: "Our work follows four pillars in order … and every issue ends on one step you can take before its date passes." Whether every issue carries all four pillars is Dustin's, as the report says.
+- **CE8:** Rules 22.1 and 22.4's why lines, 23.5's title, 23.7, 23.8's why ("in our design judgment"), 23.12's timing, 23.15's band, 23.21's Page text row.
+- **CE10 (my half):** "the title style’s face" and "the section style’s face" where a size passes the style's range (23.12, 23.16, 23.17); 23.16's Kept clear row names its layout. The token row of Rule 22.4 is the design director's.
+- **CE11:** Rule 23.18 keeps its margins for TikTok's own photos and videos, and sends a shared cut to Rule 23.11.
+- **CE13:** the email's panel opens "As of November 21, 2026,".
+- **DF1:** Rule 23.11 ties the caption zone to chapter 16's caption-safe area. **DF2:** "safe area" in place of "safe zone" in Rules 23.10, 23.11, 23.18 and 23.19, A40's legend and two source lines. **DF4:** "deck". **DF5:** the sign-off words (call above), in the generator's alts and A25's and A27's. **DF6:** Threads and Instagram take X's bio; TikTok's bio adds "Every post ends on a step to take." (72 of 80), and Rule 23.18's Bio row says so. **DF7:** "the step to take" in Rules 23.12 and 23.19. **DF8:** the Federal Register line names "TikTok’s photos".
+- **CD-S6:** "Step 4 · February 13, 2025": `step_place` is "Step {n}", and the slides' and squares' alts follow. **CD-S10:** Rule 23.10's caption: "shown at 65 percent on a 1440 px screen", the scale the plate prints. **CD-M5:** words stand; the no-wrap span is the engineer's ("Words for" 3).
+- **The design director's Words for:** chapter 22's two page lines and chapter 23's three now read "Open the …, 1440 px wide, at true size"; `file_line`, `email_line` and `plain_line` stand as drafted; the captions extra's label, caption and alt name the transcript and five lines. A35's `x-grid` alt is drafted above, waiting on R-5.
+- **AX-1:** the alts of A25's two email frames, A30's and A32's profiles, A35's `x-grid`, A37's `x-card` and `linkedin-card` and A39's `thumbnail-feed-360` end with their frame's label, word for word. A31, A40's profile and A41's pages are the kit's ("Words for" 3). **AX-7:** "L8" leaves the transcript's 0:00 line.
+- **Not this turn:** AX-3, AX-4 (drafting next turn), and DF3, CE6's titles (calls above).
+
+Runs, under the lock: `phase4_ch22_build.py` at 00:32:10 UTC (exit 0; 11 rules, 25 specimens) and `phase4_ch23_build.py` at 00:32:11 UTC (exit 0; 24 rules, 51 specimens). `git status` before the runs (00:32:10) and `git diff --stat` after: my runs moved the two chapter JSONs, `manifest-newsletter.json`, `manifest-social.json` and 13 specimens, all `s-22-*` and `s-23-*`. Every kit, export and review file in the stat was already modified before the runs, by their owners.
+
+Bytes (strict build at 00:32:24 UTC, the kit's plates as they stood): chapter 22 357,854 of 386,000 (turn 1: 354,691); chapter 23 753,504 of 875,000 (turn 1: 765,933); the page 14,658,499 bytes, 444 rules, 842 specimens. These figures include the other owners' changes since turn 1. Exit 1 with 54 warnings: plates A25, A27, A30, A32, A33, A35, A37, A38, A39, A40 and A41 stale by our words, and chapter 20's files extra reading the manifest the engineer changed (PR-S5).
+
+phase4_ch22_build.py: done, design director's now, 00:34 UTC
+phase4_ch23_build.py: done, design director's now, 00:34 UTC
+
+## For sign-off
+
+For the evidence reader: every word placed this turn that states or frames a chart's figure.
+
+| Where | Chart | The words |
+|---|---|---|
+| A33 `x`: headline, counts line, alts, post | S17 | "The fewest laws in ten Congresses."; "public laws from the 118th Congress, 2023 to 2024"; "The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten Congresses from 2005 to 2024." |
+| A33 `threads`: headline, short alt | S84 | "More states top the federal $7.25."; "… 30 states and DC had a minimum wage above it on January 1, 2024, up from 14 states and DC in 2010." |
+| A33 `linkedin`: headline, short alt | S76 | "Individuals gave House campaigns the most."; "Individuals gave the campaigns of all 1,926 House candidates $1,384.1 million in 2023 and 2024, 61 percent of all they took in and more than any other source." |
+| A35: headline, slide 3 and square 2, post | S62 | "From bill to law in four months."; "… passed it by unanimous consent, which means no senator objected, so no vote was recorded."; "Unanimous consent means no senator objected, so the Senate recorded no vote; the House passed it 409 to 2." |
+| A36: headline | S95 | "Prison rates by state, 2023." |
+| A43: headline | S18 | "Household income by fifth, 2025." |
+| A26 and A27: title and headline | S28 | "Civic groups with paid staff, 1998 to 2023" |
+| A37: both posts | S24 | "… by 62 percent nationwide and fourfold in Wyoming, the most. Each is a filing for a tax ID; many never hire. Source: Census Bureau, Business Formation Statistics, September 2026 release." (X and Threads); LinkedIn's: "… Source: U.S. Census Bureau, Business Formation Statistics, 2019 and 2025, September 2026 release." |
+| A40: photo 1's headline, photo 3 and 4's heads, photo 4's note, the step | S20 | "Homeownership under 35: 37.0 percent."; "What the rise means"; "About the two years"; S20's notes 2 and 3 together on photo 4; "Comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027: …" |
+| A28's two welcome emails | S20 | "Every explainer starts from a public record and names it. One of our charts finds that the homeownership rate for householders under 35 stood at 37.0 percent in 2025, …", S20's note on the 2015 start and its whole source line |
+| A38's cues, 0:08 to 0:40 | S04 | "at 47.7 percent, / down 3.7 points from 2020."; "Among citizens 25 to 44, the rate / fell 2.4 points, to 60.2 percent."; "For those 45 to 64, / a fall of 1.0 point / is too close to call."; "We worked out each margin of error / from figures the Bureau publishes."; "People report voting in the survey / more often than ballots show." |
+| A38's cues at 0:50, the description and the transcript | FU1 | "The Bureau runs another survey, / the American Community Survey, / and asks what you think / of its questions."; `_STEP_WAY` |
+| Chapter 22's FDA source line; Rule 22.10's quotation | Federal Register; 16 CFR 316.2(p) | ST-5's line; the definition quoted whole |
 
 ## Requests
 
@@ -55,12 +137,20 @@ In progress: chapter 22's words for Addenda 1 to 3 placed and checked (`--check`
 2. **The accessibility reader, for chapter 19's map (brief 3.4):** Rule 22.9 now states 1.4.1 (its Links row) and can join that row; Rule 23.12 states 2.3.1 (its Flashes row) and can join it, so the row can read Met. Rules 22.6 (1.1.1 only), 22.8 (2.4.2 added), 23.13 (1.2.5 only) and 23.19 (none) now match what the map already reads.
 3. **Design director, a question only:** `PAGES['A35']['x_post']` holds X's four-picture post. If Rule 23.3's table or Rule 23.5's plate should show it, that is your layout call; I wrote no words for a new row.
 
+4. **Engineer (turn 2):** "Words for" 1 to 7, then the kit's rebuild of A25, A27 and A30 to A43, then both generators again.
+5. **Research lead:** the titles of Substack's eight help articles (CE6) and one sentence on how chapters 22 and 23 made their estimates (DF3), so the labels can shorten to "our estimate".
+6. **Design director:** the widths of the new headlines (named place 2): A27's three lines at 80 px, A33's three cards, A35's slide 1, A36's story, A43's page 1 at 110 px, and A40's photo 1. Also the fit of slide 3 and square 2's longer step, photo 4's two notes (ST-7) and photo 5's longer step, and Rule 22.4's token row (CE10).
+
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | AL13b-8 (A01) | Fix brief 3.3, item 2 | `work/build/app-kit/specs/a01-instagram-portrait.json`, `alt` | A01's approved alt ends "…, retrieved November 12, 2026, and the lockmark.", a studio word in an alt a platform posts | End it "…, retrieved November 12, 2026. Signed Oath & Action at the lower right." | Chapter 16 is approved (DR-329) | For Phase 4 board 2, by name |
 | ED14b-1 | My read of the kit's built alts, this turn | A40's five photo alts and A43's six page alts (`renderers/social.mjs`, `app_a40()`; `renderers/document.mjs`, `render()`) | Each alt joins the drawn blocks with spaces, so a screen reader hears "2015 and 2025 1 of 5" and "Household income The top fifth" as one run | A period after each block whose words lack one ("Words for" 2 and 3) | Renderer code, the engineer's | Requested of the engineer this turn |
+| CE6 (part) | Words and readers, CE6 | Chapter 22's first source line | Substack's help articles are named by number only (H11) | Each article's title, with its number after it | The record holds no title, and I do not invent one | Requested of the research lead |
+| DF3 | Words and readers, DF3 | `FRAME['estimate']` in both generators, and 41 labels | "our estimate, not measured" is the "X, not Y" shape and gives no method (chapter 13) | One sentence on the method in each opening, then "our estimate" alone | I cannot vouch one method for every estimate | Requested of the research lead |
+| AX-3, AX-4 | Accessibility, AX-3 and AX-4 | 54 frames' alts; eleven failure alts in chapters 22 and 23 | Alts leave out words their pictures show | Each alt carries every word, or for a whole email or page a line that opens the file | Not reached this turn | For my next turn |
+| CE5 (part) | Words and readers, CE5 | TikTok's photo 3 | "at 90 percent confidence" is unexplained in public words | Drop the phrase from the photo | The note is S20's own, word for word, in the approved chart kit | For the evidence reader, or Dustin with S20 |
 
 ## Tested
 
@@ -74,9 +164,17 @@ In progress: chapter 22's words for Addenda 1 to 3 placed and checked (`--check`
 - The strict build at 00:05:19 UTC: exit 1, 41 warnings, each a plate stale by chapter 23's words; 14,666,979 bytes, 444 rules, 842 specimens.
 - A full read of every string I changed, in both generators, against chapter 02's rules.
 
+- Turn 2: both generators' `--check` after each batch, exit 0; then both runs under the lock, exit 0.
+- Turn 2's page words, by script: no em or en dash and none of the listed words in either chapter; "lockmark" in no chapter 23 alt, and in chapter 22 only A29's guide-only alts; the longest alt 825 characters; A37's X post 253 and A33's 232 of 256; A35's post 488 of Threads' 500; A40's description 2,016 of 4,000 UTF-16 units; TikTok's bio 72 of 80; 35 cues, none over 34 characters, none overlapping.
+- The FDA rule's title against `work/research/20261121_Act-Page-Docket.md`, and the CFR definition's last words against the chat 13b research lead's notes, line 89.
+- The strict build at 00:32:24 UTC, as under turn 2.
+
 ## Not tested
 
 - The strict build at 0 warnings: it waits for the engineer's rebuild of A31 to A40.
 - The words the engineer places from "Words for": their alts, the transcript's last paragraph and the stand-in, until the kit is rebuilt.
 - Any alt or the transcript read aloud by a screen reader.
 - The chapters in a browser: I opened none.
+- Turn 2's words in the kit's pictures, until the engineer rebuilds: widths, fits and the new headlines' lines.
+- AX-1's labels against the kit's printed labels after the rebuild (the word-by-word check AX-3 asks for).
+- The cue timings spoken aloud.
