@@ -157,8 +157,8 @@ function logo(spec) {
     sizes_view(spec, W, 'youtube-sizes', [[160, S(160, `the channel page at 1,440 and 1,024, ${MEA14}; B 92.8 px`)], [98, S(98, 'the size YouTube states; B 56.8 px')], [72, S(72, `the channel page at 390, ${MEA14}; B 41.8 px`)]], ('Cut to YouTube’s circle at 160, 98 and 72 px.')),
     tiktok_sizes(sizes_view(spec, W, 'tiktok-sizes', [[172, S(172, `the web profile at 1,440, ${MEA14}; B 99.8 px`)], [140, S(140, `the web profile at 390, ${MEA14}; B 81.2 px`)]], ('Cut to TikTok’s circle at 172 and 140 px.')), W),
     sizes_view(spec, W, 'linkedin-sizes', [[128, S(128, `the company page at 1,440 and 390, ${MEA14}; B 74.2 px`)], [64, S(64, `the sign-in prompt, ${MEA14}; B 37.1 px`)], [48, S(48, `the Affiliated pages list, ${MEA14}; B 27.8 px`)]], ('A square tile at 128, 64 and 48 px, as LinkedIn draws a company logo.')),
-    { key: '800', w: 800, h: 800, theme: 'light', frame: false, html: tile(800), alt: pick(VA(W, '800'), 'A22 800 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 800 by 800 px, for YouTube.`), export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-800x800', platform: 'youtube.avatar', date: '20261201', alt_short: (W.view_alts_short || {})['800'] || 'Oath & Action' } },
-    { key: '400', w: 400, h: 400, theme: 'light', frame: false, html: tile(400), alt: pick(VA(W, '400'), 'A22 400 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 400 by 400 px, for LinkedIn.`), export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-400x400', platform: 'linkedin.page_logo', date: '20261201', alt_short: (W.view_alts_short || {})['400'] || 'Oath & Action' } },
+    { key: '800', w: 800, h: 800, theme: 'light', frame: false, html: tile(800), alt: pick(VA(W, '800'), 'A22 800 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 800 by 800 px, for YouTube.`), export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-800x800', platform: 'youtube.avatar', date: '20261201', alt_short: (W.view_alts_short || {})['800'] || 'Oath & Action', carried_by: CARRIED_AVATAR } },
+    { key: '400', w: 400, h: 400, theme: 'light', frame: false, html: tile(400), alt: pick(VA(W, '400'), 'A22 400 alt', `${String(W.alt).replace(/\.?$/, '.')} The file, 400 by 400 px, for LinkedIn.`), export: { name: 'Avatar-Ampersand-B-Charcoal-Tile-400x400', platform: 'linkedin.page_logo', date: '20261201', alt_short: (W.view_alts_short || {})['400'] || 'Oath & Action', carried_by: CARRIED_AVATAR } },
     sizes_view(spec, W, 'instagram-sizes', [[150, S(150, `Instagram’s profile at 1440, ${est}`)], [77, S(77, `Instagram’s profile on a phone, ${est}`)], [32, S(32, `beside a post, ${est}`)]], ('Cut to a circle at 150, 77 and 32 px, the sizes we estimate for Instagram.')),
   ];
   return { views, words_records: [{ generator: GEN22, id: 'A22' }, { generator: GEN23, id: 'A30:frame' }] };
@@ -227,7 +227,7 @@ async function post(spec) {
       + W.lead.map((x) => `<p style="margin-top:${r2(s.lh * 0.6)}px;font-size:${s.body}px;line-height:${s.lh}px">${esc(x)}</p>`).join('')
       + `</div></div>`;
     const { ls, sw } = chip(w);
-    return { key: `${w}-screen`, w, h: vh, theme: 'light', html, screen_vh: vh, judge: false,
+    return { key: `${w}-screen`, w, h: vh, theme: 'light', html, screen_vh: vh, judge: false, ...page_png(W, 'A26', `${w}-screen`, w, vh, 'Substack-Post-First-Screen', 'the post’s first screen as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL13b-4)', 'Our Substack post’s first screen, as we drew it at a 1,440 px window.'),
       alt: pick(VA(W, `${w}-screen`), `A26 ${w}-screen alt`, `A Substack post’s first window at ${w} px: the Charcoal header with the wordmark, the typed title “${W.title}”, the subtitle, Substack’s byline as a labeled box, the kicker “${W.kicker}” in bold, and the lead.`),
       layers: [{ x: s.x, y: 0, w: s.col, h: vh, sw, ls, label: pick(OV(W, 'A26', 'column'), 'A26 overlay', `Substack’s column, ${s.col} px`, { col: s.col }), lx: s.x + 8, ly: vh - Math.round(ls * 1.6) - 16 }] };
   };
@@ -309,7 +309,7 @@ function welcome(spec) {
       + part_box(W.frame.substack_form, { style: `width:${col}px;height:56px` })
       + `<a style="font-size:15px;line-height:24px">${esc(W.skip)}</a>`
       + `</div></div>`;
-    return { key: String(w), w, h: vh, theme: 'light', html, judge: false,
+    return { key: String(w), w, h: vh, theme: 'light', html, judge: false, ...page_png(W, 'A28', String(w), w, vh, 'Substack-Welcome-Page', 'the welcome page as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL13b-4)', 'Our Substack welcome page, as we drew it at a 1,440 px window.'),
       alt: pick(VA(W, String(w)), `A28 ${w} alt`, `Substack’s welcome page at ${w} px, on Newsprint: the welcome image with the wordmark on Charcoal, the reader promise “${W.description}”, Substack’s subscribe form as a labeled box, and the skip link “${W.skip}”.`), layers: [] };
   };
   const email = (kind, w) => {
@@ -343,6 +343,20 @@ export async function render(spec) {
     plate: { head: spec.plate_head, line: spec.plate_line } };
 }
 
+// R-4 (the design director, chat 14b; AL13b-4): a page view at a 1,440 px window exports as a PNG for its phone-width line to
+// open at true size, with the view's alt pair (AL14-9); the short alt is the editor's (view_alts_short), a stand-in till then
+function page_png(W, id, key, w, h, name, note, short) {
+  if (w !== 1440) return {};
+  return { export: { name: `${name}-${w}x${h}`, date: '20261202', platform: null, note, alt_short: pick((W.view_alts_short || {})[key], `${id} ${key} alt_short`, short) } };
+}
+// AL14-9 (chat 14b): the avatar files a platform shows with no alt field name what carries their words (AL-69)
+const CARRIED_AVATAR = 'The account’s name, Oath & Action (AL-69)';
 export async function build(args) {
-  return build_views(args);
+  const out = await build_views(args);
+  const { r, spec, o, manifest } = args;
+  if (o.export) for (const v of r.views) {
+    if (!v.export || !v.export.carried_by) continue;
+    for (const e of manifest.files.filter((x) => x.spec === spec.id && x.view === v.key)) e.carried_by = v.export.carried_by;
+  }
+  return out;
 }

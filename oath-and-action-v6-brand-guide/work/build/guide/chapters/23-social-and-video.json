@@ -10,7 +10,7 @@
   "instruction": "Size each post and video frame for its platform, with text clear of the app’s buttons.",
   "intro": [
     "This chapter sets how Oath & Action posts on X, Threads, Instagram, YouTube, TikTok and LinkedIn, and how our video frames sit inside each app. Each platform shows a post inside its own buttons and crops, so every rule here starts from where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere we give our estimate and label it so.",
-    "One card at 1,080 by 1,350 px posts whole on X, Threads, Instagram and LinkedIn, so most posts are drawn once, and one video runs in two shapes, 1,920 by 1,080 and 1,080 by 1,920. Every figure in this chapter is real and carries its source. Our handle, our web address and the video’s script are stand-ins, each labeled Illustrative beside it."
+    "One card at 1,080 by 1,350 px posts whole on X, Threads, Instagram and LinkedIn, so most posts are drawn once, and one video runs in two shapes, 1,920 by 1,080 and 1,080 by 1,920. Every statistic in our posts and frames is real and carries its source, and a size we could not measure is labeled our estimate. Our handle, our web address and the video’s script are stand-ins, each labeled Illustrative beside it. Each plate’s switch, such as Show the safe areas, draws numbered boxes over the picture for the sizes this chapter gives, among them the safe area, the part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of one application, so a view’s legend can start past 1."
   ],
   "groups": [
     {
@@ -180,7 +180,7 @@
         },
         {
           "label": "Floor",
-          "value": "36 px; a hinge headline 56 px bold or more, so B passes as large text"
+          "value": "36 px; a headline 56 px bold or more, so a hinge headline’s B passes as large text"
         },
         {
           "label": "Margin",
@@ -221,7 +221,7 @@
       "id": "23.3",
       "title": "Give every picture two alts, and carry its words again in the post.",
       "rule": [
-        "Write a full alt that gives every word on the picture in reading order and then what the drawing shows, in 1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the link last on its own line."
+        "Write a full alt, the text a screen reader reads in the picture’s place (Rule 16.7), giving every word on the picture in reading order and then what the drawing shows, in 1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the link last on its own line."
       ],
       "tokens": [
         "oa.type.bodySmall"
@@ -287,14 +287,14 @@
         "19.4"
       ],
       "builders": [
-        "Paste the full alt into each platform’s alt field before you post, and read the post’s words without the picture."
+        "Paste the full alt into each platform’s alt field before you post, read the post’s words without the picture, and check that the release the source line names is still the latest."
       ]
     },
     {
       "id": "23.4",
       "title": "Set the header’s words clear of the crop bands and the avatar, and repeat them in the bio.",
       "rule": [
-        "Set the tagline at the header’s right, inside the 60 px X may cut from its top and its foot, and keep the lower left clear for the avatar. Repeat the tagline word for word in the bio, since the header takes no alt text."
+        "Set the tagline at the header’s right, between the 60 px bands X may cut from its top and its foot, and keep the lower left clear for the avatar. Repeat the tagline word for word in the bio, since the header takes no alt text."
       ],
       "tokens": [
         "oa.type.section",
@@ -355,7 +355,7 @@
     },
     {
       "id": "23.5",
-      "title": "On X, post one card whole, four steps inside their 2:1 bands, and a link with its page’s card.",
+      "title": "On X, post one card whole, four pictures each with its words inside a 2:1 band, and a link with its page’s card.",
       "rule": [
         "Post a single card at 1,080 by 1,350 px, which X shows whole. For four pictures, keep each square’s words and marks inside its centered 2:1 band, since X does not say how its grid crops four, and number each square among the four. A link to a page on our site shows that page’s share image, cut to 2:1."
       ],
@@ -392,7 +392,7 @@
         },
         {
           "label": "Link card",
-          "value": "The page’s 1,200 by 630 px share image, cut to 1,200 by 600"
+          "value": "The page’s 1,200 by 630 px share image, cut to 1,200 by 600, our estimate"
         },
         {
           "label": "Words",
@@ -470,7 +470,7 @@
       "id": "23.7",
       "title": "Carry a sequence in a carousel, one whole step a slide.",
       "rule": [
-        "Give each slide one whole step: its name, its number, its date and what happened, under the tracker as the record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence from one slide to the next."
+        "A carousel is one post of up to 20 pictures a reader swipes through. Give each slide one whole step: its name, its number, its date and what happened, under the tracker, drawn as the record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence from one slide to the next."
       ],
       "tokens": [
         "oa.type.h3",
@@ -543,7 +543,7 @@
       ],
       "why": {
         "text": [
-          "The grid is where a new reader decides whether to follow. Words cut at a card’s sides read as a mistake."
+          "A new visitor often meets the grid first, in our design judgment, and words cut at a card’s sides read as a mistake."
         ],
         "basis": "Rule 14.141; Instagram’s grid as press reports of January 2025 give it, unconfirmed by Instagram"
       },
@@ -637,7 +637,7 @@
     },
     {
       "id": "23.10",
-      "title": "Keep a story’s words inside Meta’s safe zones, and put nothing in it the post does not carry.",
+      "title": "Keep a story’s words inside Meta’s safe areas, and put nothing in it the post does not carry.",
       "rule": [
         "Keep every word and mark of a 1,080 by 1,920 px story out of the top 269 px, the bottom 672 px and 65 px at each side, where Instagram sets its own parts. A story takes no alt text, so it carries only words its post already holds, with the card’s source line in the picture."
       ],
@@ -654,7 +654,7 @@
       },
       "correct": {
         "specimen": "s-23-10-correct",
-        "caption": "The story at true size with its safe zones, pointing to the imprisonment rates post."
+        "caption": "The story shown at 65 percent on a 1440 px screen, with its safe areas, pointing to the imprisonment rates post."
       },
       "failure": {
         "specimen": "s-23-10-failure",
@@ -710,8 +710,8 @@
       "id": "23.11",
       "title": "Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.",
       "rule": [
-        "Set every word and mark of a video frame inside its safe area, the part of the frame no app’s buttons or crops cover. On a 1,920 by 1,080 px frame, that is the graphics-safe area of EBU R 95, the broadcast standard: 96 px in from each side and 54 px from the top and foot. On a 1,080 by 1,920 px frame, it takes on each side the largest margin YouTube, TikTok or Instagram publishes for vertical video, which YouTube calls Shorts and Instagram calls Reels: 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.",
-        "Leave the caption zone, the box where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs the top right corner, the one mark outside the safe area."
+        "Set every word and mark of a video frame inside its safe area, the part of the frame no app’s buttons or crops cover. On a 1,920 by 1,080 px frame, that is the graphics-safe area of EBU R 95, the broadcast standard: 96 px in from each side and 54 px from the top and foot. On a 1,080 by 1,920 px frame, it takes on each side the largest margin YouTube, TikTok or Instagram publishes for its vertical video ads, which we use for organic posts too; YouTube calls its vertical videos Shorts and Instagram calls them Reels. The margins are 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.",
+        "Leave the caption zone, the caption-safe area Rule 16.11 names, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs the top right corner, the one mark outside the safe area."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -721,7 +721,7 @@
         "text": [
           "A feed plays a video muted and lays its buttons and words over the frame’s edges. Captions cover whatever sits under them, and a viewer who reads captions needs every other word on the frame too."
         ],
-        "basis": "Rules 12.3 and 16.11; EBU R 95, version 1.1, June 2017; Google’s, TikTok’s and Meta’s ad safe zones, read December 1, 2026, which we use for organic posts; WCAG 2.2 success criterion 1.2.2"
+        "basis": "Rules 12.3 and 16.11; EBU R 95, version 1.1, June 2017; Google’s, TikTok’s and Meta’s ad safe areas, read December 1, 2026, which we use for organic posts; WCAG 2.2 success criterion 1.2.2"
       },
       "correct": {
         "specimen": "s-23-11-correct",
@@ -786,10 +786,10 @@
     },
     {
       "id": "23.12",
-      "title": "End on the step, in large words the voice reads aloud, clear of YouTube’s end screen.",
+      "title": "End on the step to take, in large words the voice reads aloud, clear of YouTube’s end screen.",
       "rule": [
-        "Close every video on an end frame that holds the step in one sentence, with its date, and under it the tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it shows, and hold it for three seconds or more, and a second for every three words. Give the step’s place and the way to take it in the voice and the description.",
-        "On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the up to four elements a creator places over a video’s last 5 to 20 seconds. Print no web address or handle on the frame; the description gives the step’s link in words."
+        "Close every video on an end frame that holds the step in one sentence, with its date, and under it the tagline, “A country that answers to its people.”, word for word. Say every word on the frame aloud while it shows, and hold it for three seconds, or a second for every three words if that is longer. Give the step’s place and the way to take it in the voice and the description.",
+        "On a 1,920 by 1,080 px frame, leave the right part empty, x 1,152 to 1,824, for YouTube’s end screen, the up to four elements a creator places over a video’s last 5 to 20 seconds; YouTube lets a creator place them anywhere, so that part is our choice. Print no web address or handle on the frame; the description gives the step’s link in words."
       ],
       "tokens": [
         "oa.type.title",
@@ -812,7 +812,7 @@
       "specs": [
         {
           "label": "Step",
-          "value": "One sentence with its date (Rule 02.24): the title style at 112 px landscape, the section style at 82.5 px vertical"
+          "value": "One sentence with its date (Rule 02.24): the title style’s face at 112 px landscape, the section style’s face at 82.5 px vertical"
         },
         {
           "label": "Tagline",
@@ -820,11 +820,11 @@
         },
         {
           "label": "End screen",
-          "value": "x 1,152 to 1,824, y 54 to 824, kept empty on a landscape frame"
+          "value": "x 1,152 to 1,824, y 54 to 824, kept empty on a landscape frame; our choice, since YouTube states no zone"
         },
         {
           "label": "On screen",
-          "value": "Three seconds or more, and a second for every three words"
+          "value": "Three seconds, or a second for every three words if that is longer"
         },
         {
           "label": "Spoken",
@@ -984,7 +984,7 @@
       "id": "23.15",
       "title": "Set the banner’s words in the band every screen shows, inside YouTube’s safe area.",
       "rule": [
-        "Upload the banner at 2,560 by 1,440 px, and set the tagline in its middle band, the 412 px across the file’s width that YouTube shows in every web window we measured, inside YouTube’s own safe area of 1,544 by 423 px. Right-align it in two lines broken after “answers”, over a Charcoal strip at the band’s foot, and open the channel’s description with the same words."
+        "Upload the banner at 2,560 by 1,440 px, and set the tagline in its middle band, the band 412 px tall across the file’s full width that YouTube shows in every web window we measured, inside YouTube’s safe area, which YouTube states as 1,235 by 338 px on its 2,048 px minimum and we scale to 1,544 by 423 px. Right-align it in two lines broken after “answers”, over a Charcoal strip at the band’s foot, and open the channel’s description with the same words."
       ],
       "tokens": [
         "oa.type.section",
@@ -1049,7 +1049,7 @@
       "id": "23.16",
       "title": "Make the thumbnail the video’s question in large words, and put nothing on it the title does not say.",
       "rule": [
-        "Set the video’s question on the thumbnail and nothing else, in the section style at 216.6 px on a 1,920 by 1,080 px layout, exported at 3,840 by 2,160 px, inside the safe area and out of the lower right corner, where YouTube prints the video’s length. Lay a Charcoal band across its foot. Use the same question as the video’s title, so the words beside the thumbnail say what it says, and leave charts and figures off it."
+        "Set the video’s question on the thumbnail, the picture YouTube shows for a video in its lists, and nothing else, in the section style’s face at 216.6 px on a 1,920 by 1,080 px layout, exported at 3,840 by 2,160 px, inside the safe area and out of the lower right corner, where YouTube prints the video’s length. Lay a Charcoal band across its foot. Use the same question as the video’s title, so the words beside the thumbnail say what it says, and leave charts and figures off it."
       ],
       "tokens": [
         "oa.type.section",
@@ -1076,7 +1076,7 @@
         },
         {
           "label": "Question",
-          "value": "The section style at 216.6 px on the layout, balanced, three lines at most, its last line ending at y 776"
+          "value": "The section style’s face at 216.6 px on the layout, balanced, three lines at most, its last line ending at y 776"
         },
         {
           "label": "Band",
@@ -1084,7 +1084,7 @@
         },
         {
           "label": "Kept clear",
-          "value": "The lower right 384 by 216 px, where YouTube prints the length, our estimate"
+          "value": "The lower right 384 by 216 px on the 1,920 by 1,080 layout, where YouTube prints the length, our estimate"
         },
         {
           "label": "Title",
@@ -1144,7 +1144,7 @@
         },
         {
           "label": "Question",
-          "value": "The section style at 121.8 px, four lines at most, its last line ending at y 1,316"
+          "value": "The section style’s face at 121.8 px, four lines at most, its last line ending at y 1,316"
         },
         {
           "label": "Band",
@@ -1169,7 +1169,7 @@
       "id": "23.18",
       "title": "Take the title frame as the video’s cover, its words clear of TikTok’s buttons and caption.",
       "rule": [
-        "TikTok takes a video’s cover from a moment of the video, so choose the title frame’s moment, whose question sits clear of TikTok’s buttons and above its caption. Keep every word of a TikTok video or photo 120 px from each side, 240 px from the top and 660 px from the foot, and left of TikTok’s buttons from 840 px down."
+        "TikTok takes a video’s cover from a moment of the video, so choose the title frame’s moment, whose question sits clear of TikTok’s buttons and above its caption. Keep every word of a TikTok photo, or of a video made for TikTok alone, 120 px from each side, 240 px from the top and 660 px from the foot, and left of TikTok’s buttons from 840 px down. A cut shared with other apps keeps Rule 23.11’s wider margins."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
@@ -1194,7 +1194,7 @@
           "value": "The title frame’s moment, chosen when you post; no file of its own"
         },
         {
-          "label": "Safe zone",
+          "label": "Safe area",
           "value": "120 px at each side, 240 px at the top, 660 px at the foot; TikTok’s buttons from x 780 and y 840"
         },
         {
@@ -1207,7 +1207,7 @@
         },
         {
           "label": "Bio",
-          "value": "The tagline, word for word; 80 characters at most"
+          "value": "The tagline, word for word, then one line on what we post; 80 characters at most"
         },
         {
           "label": "Caption",
@@ -1229,7 +1229,7 @@
       "id": "23.19",
       "title": "Carry a chart in a photo carousel, one whole thought a photo, the chart drawn at the 36 px floor.",
       "rule": [
-        "Post a chart on TikTok as five photos at 1,080 by 1,920 px, each holding one whole thought: the finding, the chart, what it means, what it leaves out, and the source with a step. Draw the chart with the chart kit at 236 px on a 387 px layout, so its smallest words land at 36 px and read at 13 px on a phone, and set a record line under it, so the photo saved alone keeps where its figures come from. Print each photo’s place, “2 of 5”, and sign off at 96 px clear of TikTok’s buttons."
+        "Post a chart on TikTok as five photos at 1,080 by 1,920 px, each holding one whole thought: the finding, the chart, what it means, what it leaves out, and the source with the step to take. Draw the chart with the chart kit at 236 px on a 387 px layout, so its smallest words land at 36 px and read at 13 px on a phone, and set a record line under it, so the photo saved alone keeps where its figures come from. Print each photo’s place, “2 of 5”, and sign off at 96 px clear of TikTok’s buttons."
       ],
       "tokens": [
         "oa.color.surface.charcoal"
@@ -1267,7 +1267,7 @@
         },
         {
           "label": "Place",
-          "value": "“2 of 5”, in the label style, at the safe zone’s foot"
+          "value": "“2 of 5”, in the label style, at the safe area’s foot"
         },
         {
           "label": "Band",
@@ -1398,7 +1398,7 @@
         },
         {
           "label": "Page text",
-          "value": "The tagline field repeats the tagline, in 120 characters or fewer by LinkedIn’s own course; the About text gives our mission and voice line"
+          "value": "The tagline field repeats the tagline, in 120 characters or fewer, the limit a LinkedIn Learning course gives; the About text gives our mission and voice line"
         },
         {
           "label": "Headline",
@@ -1492,7 +1492,7 @@
         "text": [
           "A reader may meet the document in LinkedIn’s viewer, which shows pictures, or download it as a PDF, so the file and the post each carry the whole reading."
         ],
-        "basis": "Rules 14.141 and 23.7; LinkedIn Help on document posts, read December 1, 2026; WCAG 2.2 success criteria 1.1.1, 1.3.1, 1.3.2, 2.4.2 and 3.1.1, and the W3C’s PDF techniques PDF1, PDF3, PDF9, PDF16 and PDF18"
+        "basis": "Rules 14.141 and 23.7; LinkedIn Help on document posts, read December 1, 2026; WCAG 2.2 success criteria 1.1.1, 1.3.1, 1.3.2, 2.4.2 and 3.1.1, and the W3C’s PDF techniques for alt text on images (PDF1), reading order (PDF3), headings (PDF9), the document’s language (PDF16) and its title (PDF18)"
       },
       "correct": {
         "specimen": "s-23-23-correct",
@@ -1552,7 +1552,7 @@
       "id": "23.24",
       "title": "Send readers to our page with its link alone, and let LinkedIn draw the card from the page’s share image.",
       "rule": [
-        "When a post exists to send readers to one of our pages, post its link with no picture or document attached, so LinkedIn draws the page’s card from the share image its tags name, 1,200 by 630 px. Carry the finding, its qualification, the publisher and the period in the post’s words, with the link last on its own line."
+        "When a post exists to send readers to one of our pages, post its link with no picture or document attached, so LinkedIn draws the page’s card from the share image its Open Graph tags name, 1,200 by 630 px; those tags, in the page’s code, give its title and share image (Rule 20.10). Carry the finding, its qualification, the publisher and the period in the post’s words, with the link last on its own line."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
@@ -1609,8 +1609,8 @@
     {
       "after_rule": "23.14",
       "specimen": "s-23-captions",
-      "label": "The caption files",
-      "caption": "The video’s cues as its WebVTT file sets them, one list for both shapes, each cue one line of 34 characters or fewer, and a line that opens each of the four files."
+      "label": "The caption files and the transcript",
+      "caption": "A caption file holds the video’s words as timed lines, called cues, in WebVTT or SubRip (Rule 16.11), and the transcript holds every word on one page (Rule 16.12). Here are the cues as the WebVTT file sets them, one list for both shapes, each line 34 characters or fewer, with lines that open the four caption files and the transcript. The video is not yet made, so its script is Illustrative."
     },
     {
       "after_rule": "23.24",
@@ -1622,7 +1622,7 @@
   "related_chapters": [
     {
       "chapter": "01",
-      "reason": "Content labels, hinge headlines and the spread of examples across issues and places."
+      "reason": "Content labels and the spread of examples across issues and places."
     },
     {
       "chapter": "03",
@@ -1675,7 +1675,7 @@
   ],
   "sources": [
     "Source: X’s developer documentation (docs.x.com), media upload and character counting, read November 25 and 28, 2026; X’s help center pages on profiles, pictures, names and image descriptions, from a search on both days, since the pages refused an automated reader. Behind Rules 23.1 to 23.5.",
-    "Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the Instagram Graph API’s media reference, read November 25 and 28, 2026; Instagram’s help center pages on photo sizes, bios and names, read November 28, 2026; Meta’s ads guide for the story’s safe zones, read November 28, 2026; our measure of a public Threads profile, November 25 and 28, 2026. Behind Rules 23.1, 23.3 and 23.6 to 23.10.",
+    "Source: Meta for Developers, the Threads API’s overview, posts, publishing and accessibility pages, and the Instagram Graph API’s media reference, read November 25 and 28, 2026; Instagram’s help center pages on photo sizes, bios and names, read November 28, 2026; Meta’s ads guide for the story’s safe areas, read November 28, 2026; our measure of a public Threads profile, November 25 and 28, 2026. Behind Rules 23.1, 23.3 and 23.6 to 23.10.",
     "Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.1.1, 1.3.2 and 1.4.3, retrieved November 25, 2026. Behind Rules 23.2, 23.3 and 23.7.",
     "Source: Bureau of Justice Statistics, Prisoners in 2023, Table 7, imprisonment rates of sentenced prisoners, year-end 2023, 50 states. Retrieved November 11, 2026. Sentences of more than one year; six states with combined prison and jail systems include jail populations. Instagram’s chart card and the story.",
     "Source: Library of Congress, Congress.gov, S. 146, TAKE IT DOWN Act, actions, January 16 to May 19, 2025, United States Congress. Retrieved November 11, 2026. Passed the Senate by unanimous consent with no recorded vote; became Public Law 119-12. The carousel and X’s four squares.",
@@ -1685,9 +1685,9 @@
     "Source: YouTube Help, the pages on channel branding, thumbnails, video sizes, Shorts, end screens, titles and descriptions, and caption files, read December 1, 2026; Google’s YouTube Data API reference for a channel’s description, read the same day; our measures of a public YouTube channel at 1440, 1024 and 390 px windows, December 1, 2026. Behind Rules 23.1 and 23.11 to 23.17.",
     "Source: TikTok’s ads help center on in-feed ads and its creative templates, TikTok for Developers, the content posting pages, and TikTok’s help center on bios, read December 1, 2026; our measure of a public TikTok profile, December 1, 2026. Behind Rules 23.1, 23.11 and 23.18 to 23.20.",
     "Source: LinkedIn Help, the pages on profile photos and cover images, Page logos and covers, posts, image, document, link and video posts, and caption files, and LinkedIn’s developer pages on images and documents, read December 1, 2026; our measure of a public company page, December 1, 2026. A personal profile would not open to us. Behind Rules 23.1, 23.11 and 23.21 to 23.24.",
-    "Source: European Broadcasting Union, EBU R 95, “Safe areas for 16:9 television production”, version 1.1, June 2017, and ITU-R BT.1848-1, October 2015, read December 1, 2026; the vertical safe zones in Google’s Shorts ad overlay, TikTok’s in-feed ad template and Meta’s ads guide for Reels, read December 1, 2026. Behind Rules 23.11 to 23.14.",
-    "Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.2.1, 1.2.2, 1.2.3, 1.2.5, 1.4.2, 2.2.2 and 2.3.1, and the PDF techniques PDF1, PDF3, PDF9, PDF16 and PDF18, retrieved December 1, 2026. Behind Rules 23.11 to 23.14 and 23.23.",
-    "Source: Federal Register, document 2026-22322, Census Bureau, “Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; American Community Survey and Puerto Rico Community Survey”, 91 FR 68928, November 2, 2026, docket USBC-2026-0760, read in the Government Publishing Office’s edition, December 1, 2026. The video’s step and the carousel’s; comments close January 4, 2027.",
+    "Source: European Broadcasting Union, EBU R 95, “Safe areas for 16:9 television production”, version 1.1, June 2017, and ITU-R BT.1848-1, October 2015, read December 1, 2026; the vertical safe areas in Google’s Shorts ad overlay, TikTok’s in-feed ad template and Meta’s ads guide for Reels, read December 1, 2026. Behind Rules 23.11 to 23.14.",
+    "Source: W3C, Understanding pages for WCAG 2.2’s criteria 1.2.1, 1.2.2, 1.2.3, 1.2.5, 1.4.2, 2.2.2 and 2.3.1, and the W3C’s PDF techniques for alt text on images (PDF1), reading order (PDF3), headings (PDF9), the document’s language (PDF16) and its title (PDF18), retrieved December 1, 2026. Behind Rules 23.11 to 23.14 and 23.23.",
+    "Source: Federal Register, document 2026-22322, Census Bureau, “Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; American Community Survey and Puerto Rico Community Survey”, 91 FR 68928, November 2, 2026, docket USBC-2026-0760, read in the Government Publishing Office’s edition, December 1, 2026. The step in the video and in TikTok’s photos; comments close January 4, 2027.",
     "Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose. The video.",
     "Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Annual Statistics 2015 and 2025, Tables 17 and B-5, homeownership rate by age of householder with margins of error, 2015 and 2025, United States. Retrieved November 11 and 12, 2026. Survey estimates; the 2025 average leaves out October, when no data were collected; margins of the changes computed by Oath & Action. TikTok’s carousel.",
     "Source: U.S. Census Bureau, American Community Survey 1-year estimates, Table B19082, shares of aggregate household income by quintile, 2025, United States. Retrieved November 11, 2026. Survey estimates of pretax money income; margins of error are 0.08 points or less. LinkedIn’s document.",

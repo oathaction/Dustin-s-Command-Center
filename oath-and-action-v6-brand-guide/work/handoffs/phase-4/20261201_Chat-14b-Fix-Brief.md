@@ -155,3 +155,23 @@ Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-Review-Accessibili
 | AX-11 | A38's landscape end frame numbers its legend 1, 2, 3, 5 (with CR-2) | Engineer; editor |
 | AX-12 | A29's content line runs through the first letter of every line | Engineer |
 | PDF tool | `tools/pdf_tags.py` rewrites the PDF it reads; a report run must leave the file byte for byte | Engineer |
+
+### Addendum 5, 00:32 UTC December 2: production (PR), and a second engineer
+
+Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-Review-Production.md`. A second engineer, **Engineer T**, joins for the kit's tools and its README, so the first engineer (Engineer R from here, for renderers) keeps the renderers. One writer per file:
+
+- **Engineer T owns:** `work/build/app-kit/README.md` (new), `oa-app.mjs`, `lib.mjs`, `check-dimensions.py`, `tools/export_checks.py`, `tools/pdf_tags.py`, and `work/build/scripts/phase-2/guide_check.js` for PR-S2. Its edits to the two shared files (`oa-app.mjs`, `lib.mjs`) are made and tested in a scratch copy of the kit and land in the repository in one write, at the main session's word, before Engineer R's final rebuild; every chapter's run order then runs once, the approved chapters' exports proved byte for byte. The `pdf_tags.py` item of Addendum 4 moves to Engineer T.
+- **Engineer R keeps:** every renderer (`kit-frame.mjs`, `social.mjs`, `social-post.mjs`, `share-image.mjs`, `substack.mjs`, `email.mjs`, `video-frame.mjs`, `document.mjs`), the specs, the plates, the exports and their manifest, and the specifications JSON's one write.
+
+| Code | What | Owner |
+|---|---|---|
+| PR-M1 (Must) | The production test fails for the carousel, the Substack still and the video frames. (1) A README for the kit, written as the chart kit's is, one recipe a kind of application (the one-figure card, a chart still at a column's width and an export width, a photo carousel, video frames with their caption files and transcript, a tagged document), each naming its content file's keys, the free ids, the platform rows and both checks; (2) content-file types that carry their own words, chart, step and file names for the carousel, the still and the video, the guide's own applications keeping their generator words; (3) one builders line in each of Rules 22.6, 23.2, 23.13, 23.19 and 23.22 naming the command and the README. Part (2) lands where it is simple and safe; what does not land goes under "Not fixed" with its reason | (1) Engineer T; (2) Engineer R; (3) editor |
+| PR-M2 (Must) | A faulted kit build still writes its exports and manifest, and frames drawn from another application's words pass: write exports to a temporary folder and move them with their manifest entries only at 0 faults; fail a view whose words were recorded for another id or chart | Engineer T (`oa-app.mjs`); Engineer R for the renderer's words check |
+| PR-S1 | A plate's record of its inputs depends on which plates ran first in the process (`lib.mjs`, `track()`) | Engineer T |
+| PR-S2 | Four of the guide check's six narrowed tests trust a mark without checking where it sits; add the check and a plant each | Engineer T |
+| PR-S3, PR-S10 | `check-dimensions.py` passes an export the contract fails and hides which rows are our estimate; `export_checks.py` reads 93 of 117 entries | Engineer T |
+| PR-S4, PR-S7 | `pdf_tags.py` rewrites the PDF it reports on and accepts any title; the PDF's dates change every build (fix the dates in the build, `document.mjs` or the tool, whichever writes them) | Engineer T; Engineer R if the dates belong in `document.mjs` |
+| PR-S5 | About 60,000 bytes in chapters 22 and 23 reach no reader (`document.mjs` `place_kit_css`, `email.mjs`): remove what no reader meets, proved on the page | Engineer R |
+| PR-S6 | The PDF's bookmarks lose the ampersand and two spaces | Engineer R |
+| PR-S8 | Two board-only pictures sit in the exports folder outside its manifest: move them beside DR-351's proposal in `work/boards/phase-4/chat-14/dr-351-proposal/` | Engineer R |
+| PR-S9 | The generic card does not check Rule 23.2's short source line | Engineer R (`social-post.mjs`); Engineer T (`export_checks.py`) |

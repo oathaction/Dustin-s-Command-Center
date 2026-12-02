@@ -22,7 +22,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, type_css } from '../lib.mjs';
 import { GEN23, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
-import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults } from './social.mjs';
+import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words } from './social.mjs';
 
 export const type = 'document';
 const K = 2.8125, M = 64, SIGN = 96, BAND = 224;
@@ -136,8 +136,10 @@ async function pages_of(spec) {
   // page 4: the table as text (Rule 14.141 keeps the table with the chart)
   P.push(`<h2 class="dc-h2">${esc(heads[3])}</h2><div style="margin-top:24px">${tb}</div>` + rec(24));
   // page 5: S18's whole source line, as the chart kit prints it
-  const sentences = src_text.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' ');
-  P.push(`<h2 class="dc-h2">${esc(heads[4])}</h2><p class="dc-small" style="margin-top:16px">${sentences}</p>`);
+  // AL14-4 (chat 14b): one run of words, so the PDF draws the space between its sentences; Chromium draws no space
+  // between two spans, and pypdf read "United States.Retrieved" (the spans served kit-frame's 200-character runs, which
+  // EV14-5 lifted)
+  P.push(`<h2 class="dc-h2">${esc(heads[4])}</h2><p class="dc-small" style="margin-top:16px">${esc(src_text)}</p>`);
   // page 6: the tagline, and where to read the chart and its table on our site, in words
   P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
     + `<p class="dc-tag" style="margin-top:32px"><span class="ln">${esc(tag[0])}</span> <span class="ln">${esc(tag[1])}</span></p>`
@@ -161,9 +163,11 @@ export async function render(spec) {
   const W = D.W;
   const views = D.html.map((h, i) => {
     const key = `page-${i + 1}`;
-    const words = h.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-    const what = i === 1 ? ` The chart: ${D.s.alt}` : '';
-    const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `Page ${i + 1} of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: ${words.replace(/ B /, ' and ')}.${what} A Charcoal band at the foot holds the page’s place and the lockmark.`);
+    // BB14-1 and the editor's words (chat 14b): the hinge headline's B read as its own label, "and" (AL-69), where the tags
+    // alone left "The top fifth the bottom fifth."; each drawn block ending with a stop; the Illustrative chip in brackets;
+    // the sign-off in words (AL13b-8) unless the page's words already name Oath & Action
+    const words = block_words(h.replace(/<span class="dc-ill">([^<]*)<\/span>/g, '($1)')) + (i === 1 ? ` The chart: ${D.s.alt}` : '');
+    const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `Page ${i + 1} of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: ${words} A Charcoal band at the foot holds the page’s place.${/Oath & Action/.test(words) ? '' : ' Signed Oath & Action at the lower right.'}`);
     return { key, w: 1080, h: 1350, theme: 'light', html: h, alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: 270,
       live: [M, M, 1080 - 2 * M, 1350 - 2 * M], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(((W.legend || {}).margin), 'A43 legend.margin', 'The margin, 64 px on every side') },
@@ -214,7 +218,10 @@ ${D.html.join('\n')}
   await p.pdf({ path: dest, width: '1080px', height: '1350px', printBackground: true, tagged: true, outline: true, preferCSSPageSize: true });
   await p.close();
   const faults = [...out.faults];
-  const tr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/pdf_tags.py'), dest, title, '1080', '1350'], { encoding: 'utf8' });
+  // AL14-5 (chat 14b): the words the label style sets in capitals (each page's heading and the Illustrative chip) reach the
+  // text in their own case through /ActualText, and each chart label's halo copy becomes a drawing, so the label is text once
+  const own = [...D.heads.slice(1), D.site[2]].filter(Boolean);
+  const tr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/pdf_tags.py'), dest, title, '1080', '1350', '--write', '--actual', JSON.stringify(own), '--halo-paths'], { encoding: 'utf8' });
   if (tr.status !== 0) faults.push('pdf_tags.py: ' + (tr.stderr || tr.stdout).trim().slice(0, 300));
   let tags = null;
   try { tags = JSON.parse(tr.stdout); } catch (e) { faults.push('pdf_tags.py printed no report'); }

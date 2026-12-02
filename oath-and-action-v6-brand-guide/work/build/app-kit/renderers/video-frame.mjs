@@ -631,8 +631,10 @@ const ts = (s, sep) => { const ms = Math.round(s * 1000); const h = Math.floor(m
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}${sep}${String(r).padStart(3, '0')}`; };
 // AL-57's timing: each cue on screen 1 to 7 seconds at 20 characters a second or fewer; here 15, with a floor of 1.5 s
 const dur = (t) => Math.min(7, Math.max(1.5, +(t.length / 15).toFixed(1)));
-export function write_cues(cues, n) {
-  const vtt = ['WEBVTT', ''], srt = [];
+// CE3 and ST-3 (chat 14b): a WebVTT file may carry a NOTE block after its header (the script's Illustrative label);
+// SubRip takes no comment, so its manifest note carries the label
+export function write_cues(cues, n, note = null) {
+  const vtt = ['WEBVTT', '', ...(note ? [`NOTE ${String(note).replace(/-->/g, '->')}`, ''] : [])], srt = [];
   cues.forEach((c, i) => {
     const lines = cue_lines(c, n);
     vtt.push(`${ts(c.start, '.')} --> ${ts(c.end, '.')}`, ...(c.speaker ? [`<v ${c.speaker}>${lines[0]}`, ...lines.slice(1)] : lines), '');
@@ -890,15 +892,20 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   });
   facts.cues = cues;
   facts.composed = r.composed;
+  // CE3 and ST-3 (chat 14b): the script is Illustrative (Dustin has not said these words); the editor's sentence under the
+  // transcript's title, in a NOTE block in each WebVTT file and in the manifest's note on all five files
+  const T0 = (r.frame_words || {}).transcript || {};
+  const ill = T0.illustrative || (r.composed.push({ where: 'A38 transcript.illustrative', words: '(the script’s Illustrative line, below)' }),
+    'Illustrative: the video is not yet made, and this script is a sample; every figure in it is real.');
   if (!o.export) return faults;
   const row = { landscape: 'video.landscape', vertical: 'video.vertical_shared' };
   for (const [ori, c] of Object.entries(spec.captions)) {
-    const { vtt, srt } = write_cues(cues, c.chars);
+    const { vtt, srt } = write_cues(cues, c.chars, ill);
     for (const [ext, text] of [['vtt', vtt], ['srt', srt]]) {
       const file = stem(c.name) + '.' + ext;
       fs.writeFileSync(path.join(o.exports, file), text);
       manifest.files.push({ file, spec: spec.id, platform: row[ori], format: ext, chars: c.chars, cues: cues.length, pair: stem(c.name) + (ext === 'vtt' ? '.srt' : '.vtt'),
-        note: ori === 'landscape' ? 'closed captions for the landscape cut (YouTube, LinkedIn)' : 'closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)' });
+        note: (ori === 'landscape' ? 'closed captions for the landscape cut (YouTube, LinkedIn)' : 'closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)') + `. ${ill}` });
     }
   }
   // the transcript (AL-59): the title, the length and date, the finding, every cue with its speaker, an "On screen" line
@@ -910,12 +917,25 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   const finding = T.finding || cs.title;
   if (!T.finding) r.composed.push({ where: 'A38 transcript.finding', words: finding });
   const table = T.table_link || 'https://oathandaction.org/charts/s04#table';
-  let speaker = null;
-  const lines = cues.map((c) => {
+  // AL14-2 (chat 14b): the cues joined into sentences, one paragraph for each run of a frame as the video cuts (the title,
+  // the host, the chart, the host again for the step, the end frame), each with its start time; a change of voice inside a
+  // frame starts a paragraph too. The speaker is named at the first paragraph and again only where the voice changes
+  // (AL-72). Every spoken word stays, in order.
+  const paras = [];
+  let speaker = null, named = null;
+  for (const c of cues) {
     const who = c.speaker || speaker || 'Dustin Cathcart'; speaker = who;
     const t = cue_text(c).replace(new RegExp(`^${who}:\\s*`), '');
-    return `<li><span class="tc">${ts(c.start, '.').slice(3, 8)}</span> <b>${esc(who)}:</b> ${esc(t)}</li>`;
-  });
+    const last = paras[paras.length - 1];
+    if (last && last.frame === c.frame && last.who === who) last.words.push(t); else paras.push({ frame: c.frame, who, start: c.start, words: [t] });
+  }
+  const lines = paras.map((p) => { const name = p.who !== named; named = p.who;
+    return `<p class="tp"><span class="tc">${ts(p.start, '.').slice(3, 8)}</span> ${name ? `<b>${esc(p.who)}:</b> ` : ''}${esc(p.words.join(' '))}</p>`; });
+  // AL14-7 (chat 14b): the step's last paragraph with the ways to take it, in the editor's words (transcript.step, whole,
+  // "The step: " included); until they exist, the end frame's step with the record's ways, listed as a stand-in
+  const SR = W.step_record || {};
+  const step_p = T.step || (r.composed.push({ where: 'A38 transcript.step', words: '(the step with its ways, below)' }),
+    `The step: ${String(r.step).replace(/\.$/, '')}${SR.email ? `, by email to ${SR.email}` : ''}${SR.docket ? ` or at Regulations.gov, docket ${SR.docket}` : ''}.`);
   // the words a frame shows that nobody says (AL-59): the editor's entries in time order, each "On screen at {at}: {words}",
   // with the table's link after the entry that names it (link: "table"); a stand-in until the editor writes them
   const table_p = `<p><a href="${esc(table)}">${esc(T.table_words || 'The table behind chart S04, reported voting by age, 2020 and 2024')}</a> (Illustrative address).</p>`;
@@ -933,20 +953,19 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
 <title>${esc(T.title || r.question)} Transcript</title>
 <style>${tokens}
 body{margin:0;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font:var(--oa-type-body)}
-main{max-width:40rem;margin:0 auto;padding:24px 16px}h1{font:var(--oa-type-h3)}ol{padding-left:0;list-style:none}li{margin:0 0 12px}
+main{max-width:40rem;margin:0 auto;padding:24px 16px}h1{font:var(--oa-type-h3)}.tp{margin:0 0 16px}
 .tc{font-variant-numeric:tabular-nums;color:var(--oa-color-text-secondary-on-newsprint)}a{color:inherit}</style>
 </head>
 <body>
 <main>
 <h1>${esc(T.title || r.question)}</h1>
+<p>${esc(ill)}</p>
 <p>A video of ${esc(mmss)}, published ${esc(T.date || 'December 2026')}. ${esc(finding)}</p>
 <h2>Transcript</h2>
-<ol>
 ${lines.join('\n')}
-</ol>
 <h2>On screen</h2>
 ${on_screen}
-<p>The step: ${esc(r.step)}</p>
+<p>${esc(step_p)}</p>
 </main>
 </body>
 </html>
@@ -954,7 +973,7 @@ ${on_screen}
   if (!T.title) r.composed.push({ where: 'A38 transcript (title, date, table_link)', words: 'the question as the title; "December 2026"; the Illustrative table address' });
   const tf = stem(spec.transcript.name) + '.html';
   fs.writeFileSync(path.join(o.exports, tf), html);
-  manifest.files.push({ file: tf, spec: spec.id, platform: 'website.page_1440', format: 'html', width: 1440, size: 'the transcript, at any width', note: 'the video’s transcript (AL-59), live HTML for the video’s page on our site' });
+  manifest.files.push({ file: tf, spec: spec.id, platform: 'website.page_1440', format: 'html', width: 1440, size: 'the transcript, at any width', note: `the video’s transcript (AL-59), live HTML for the video’s page on our site. ${ill}` });
   return faults;
 }
 

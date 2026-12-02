@@ -368,10 +368,12 @@ PAGES = {
         },
     },
     'A25': {
-        'alt': 'L3, our wordmark with the lockmark, in Newsprint with a red ampersand and lever, on a Charcoal band.',
+        # DF5 (chat 14b, the editor): an export's alt names our mark in words a reader knows, and no guide code
+        'alt': 'Our name, Oath & Action, with our mark at its right, in Newsprint with a red ampersand and lever, on a '
+               'Charcoal band.',
         'view_alts': {
-            '1100': 'The email banner file, 1,100 by 220 px: L3, the Oath & Action wordmark with the lockmark, in Newsprint '
-                    'with a red ampersand and lever, on Charcoal.',
+            '1100': 'The email banner file, 1,100 by 220 px: our name, Oath & Action, with our mark at its right, in '
+                    'Newsprint with a red ampersand and lever, on Charcoal.',
             'email-600': 'The top of a Substack email at 600 px, on Substack’s standard White ground: the Charcoal banner '
                          'with L3 across the email, then Substack’s byline as a labeled box.',
             'email-375': 'The top of a Substack email at 375 px, on Substack’s standard White ground: the Charcoal banner '
@@ -436,8 +438,8 @@ PAGES = {
         'focal': 'center',
         'view_alts': {
             '1200': 'Substack’s share image, 1,200 by 630 px, on Newsprint: the kicker “Explainer · Taking part”, the '
-                    'headline “Civic groups with paid staff, 1998 to 2023.”, and a Charcoal band with the Oath & Action '
-                    'wordmark and the lockmark, all inside the centered square each crop in Substack’s lists keeps.',
+                    'headline “Civic groups with paid staff, 1998 to 2023.”, and a Charcoal band with our name, Oath & '
+                    'Action, and our mark, all inside the centered square each crop in Substack’s lists keeps.',
             'crops': 'Substack’s share image cut to its square crop at 160 px and its landscape crop at 360 px, the sizes '
                      'we estimate for Substack’s lists; every word and mark stays whole in both.',
         },
@@ -566,6 +568,10 @@ PAGES = {
         },
     },
 }
+
+# AX-1 (chat 14b, the editor): the banner's frames print our estimate, and their alts say so in the label's own words
+for _v in ('email-600', 'email-375'):
+    PAGES['A25']['view_alts'][_v] = f"{PAGES['A25']['view_alts'][_v]} {PAGES['A25']['tags']['email']}."
 
 R = {}
 

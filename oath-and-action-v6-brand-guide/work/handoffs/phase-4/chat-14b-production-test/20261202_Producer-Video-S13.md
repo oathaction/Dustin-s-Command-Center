@@ -57,7 +57,7 @@ A country that answers
 to its people.
 ```
 
-The SubRip file holds the same cues numbered from 1 with commas in the times. Check by hand: every cue 3.4 to 5.2 s, 13 to 18 characters a second, under the 20 the kit's check allows.
+The SubRip file holds the same cues numbered from 1 with commas in the times. Checked by script: every cue 3.4 to 5.2 s, 7.7 to 14.3 characters a second (under the 20 the kit's check allows), lines of 22 to 33 characters.
 
 ## Transcript outline (chapter 16's transcript rule as chapter 23 cites it)
 

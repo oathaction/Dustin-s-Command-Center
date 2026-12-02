@@ -1,5 +1,5 @@
 {
- "written": "2026-12-01T22:57:21.363Z",
+ "written": "2026-12-02T00:31:09.583Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -699,7 +699,8 @@
    "size": "800 by 800 px",
    "view": "800",
    "alt": "The logo file, 800 by 800 px, for YouTube’s profile picture: ampersand B in red, centered on a Charcoal square that fills the file.",
-   "alt_short": "Oath & Action"
+   "alt_short": "Oath & Action",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png",
@@ -710,7 +711,8 @@
    "size": "400 by 400 px",
    "view": "400",
    "alt": "The logo file, 400 by 400 px, for LinkedIn’s company logo: ampersand B in red, centered on a Charcoal square that fills the file.",
-   "alt_short": "Oath & Action"
+   "alt_short": "Oath & Action",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261128_Substack-Wordmark-3180x288.png",
@@ -731,6 +733,22 @@
    "view": "1100"
   },
   {
+   "file": "20261202_Substack-Post-First-Screen-1440x900.png",
+   "spec": "A26",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,440 by 900 px",
+   "view": "1440-screen",
+   "alt": "A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, the typed title “Civic groups with paid staff, 1998 to 2023”, the subtitle, Substack’s byline as a labeled box, the kicker “Explainer · Taking part” in bold, and the first two paragraphs.",
+   "alt_short": "Our Substack post’s first screen, as we drew it at a 1,440 px window.",
+   "expect": {
+    "width": 1440,
+    "height": 900
+   },
+   "note": "the post’s first screen as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL13b-4)"
+  },
+  {
    "file": "20261128_Substack-Post-Chart-S28-1456x1309.png",
    "spec": "A26",
    "platform": "substack.post_chart",
@@ -748,6 +766,22 @@
    "theme": "light",
    "size": "1,200 by 630 px",
    "view": "1200"
+  },
+  {
+   "file": "20261202_Substack-Welcome-Page-1440x900.png",
+   "spec": "A28",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,440 by 900 px",
+   "view": "1440",
+   "alt": "Substack’s welcome page at 1440 px, on Newsprint: the welcome image, our wordmark on a wide Charcoal band, over the reader promise “We explain how a decision is made and give you a practical way to take part.”, Substack’s subscribe form as a labeled box, and the skip link “Not now”.",
+   "alt_short": "Our Substack welcome page, as we drew it at a 1,440 px window.",
+   "expect": {
+    "width": 1440,
+    "height": 900
+   },
+   "note": "the welcome page as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL13b-4)"
   },
   {
    "file": "20261128_Substack-Welcome-Image-1360x630.png",
@@ -869,7 +903,7 @@
    "platform": "email.body_width",
    "format": "html",
    "width": 600,
-   "size": "the working email, 600 px wide and fluid to 375; 18,923 bytes",
+   "size": "the working email, 600 px wide and fluid to 375; 19,133 bytes",
    "view": "file"
   },
   {
@@ -877,7 +911,7 @@
    "spec": "A29",
    "platform": "email.gmail_clip",
    "format": "html",
-   "size": "18,923 bytes, under Gmail's reported clip",
+   "size": "19,133 bytes, under Gmail's reported clip",
    "view": "file"
   },
   {
@@ -885,7 +919,7 @@
    "spec": "A29",
    "platform": "email.body_width",
    "format": "txt",
-   "size": "3,625 bytes, the plain-text part",
+   "size": "3,698 bytes, the plain-text part",
    "view": "plain-text"
   },
   {
@@ -894,7 +928,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "light",
-   "size": "600 by 2,998 px",
+   "size": "600 by 3,025 px",
    "view": "file-600-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -904,7 +938,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "dark",
-   "size": "600 by 3,001 px",
+   "size": "600 by 3,028 px",
    "view": "file-600-dark",
    "note": "a capture of the working file in Chromium"
   },
@@ -914,7 +948,7 @@
    "platform": "email.body_width",
    "format": "png",
    "theme": "light",
-   "size": "600 by 2,998 px",
+   "size": "600 by 3,025 px",
    "view": "file-600-images-off",
    "note": "a capture of the working file in Chromium"
   },
@@ -924,7 +958,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 3,425 px",
+   "size": "375 by 3,479 px",
    "view": "file-375-light",
    "note": "a capture of the working file in Chromium"
   },
@@ -934,7 +968,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "dark",
-   "size": "375 by 3,428 px",
+   "size": "375 by 3,482 px",
    "view": "file-375-dark",
    "note": "a capture of the working file in Chromium"
   },
@@ -944,7 +978,7 @@
    "platform": "email.phone_check",
    "format": "png",
    "theme": "light",
-   "size": "375 by 3,425 px",
+   "size": "375 by 3,479 px",
    "view": "file-375-images-off",
    "note": "a capture of the working file in Chromium"
   },
@@ -965,8 +999,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "x",
-   "alt": "Explainer · Congress. Ten Congresses and their laws. 274: public laws the 118th Congress enacted in 2023 and 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. The lockmark signs off at the lower right.",
-   "alt_short": "Ten Congresses and their laws: the 118th enacted 274 public laws in 2023 and 2024, the fewest of the ten from 2005 to 2024."
+   "alt": "Explainer · Congress. The fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten from 2005 to 2024."
   },
   {
    "file": "20261128_Threads-Post-Minimum-Wage-1080x1350.png",
@@ -976,8 +1010,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "threads",
-   "alt": "Explainer · Wages. The federal floor and the state rates. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. In the dark band at the foot, the source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. The lockmark signs off at the lower right.",
-   "alt_short": "The federal floor and the state rates: 30 states and DC had a minimum wage above the federal $7.25 on January 1, 2024, up from 14 states and DC in 2010."
+   "alt": "Explainer · Wages. More states top the federal $7.25. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. In the dark band at the foot, the source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "More states top the federal $7.25: 30 states and DC had a minimum wage above it on January 1, 2024, up from 14 states and DC in 2010."
   },
   {
    "file": "20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png",
@@ -987,8 +1021,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "linkedin",
-   "alt": "Finding · Campaign money. House campaigns and their money. $1,384.1 million: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. In the dark band at the foot, the source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action. The lockmark signs off at the lower right.",
-   "alt_short": "House campaigns and their money: individuals gave the campaigns of all 1,926 House candidates $1,384.1 million in 2023 and 2024, 61 percent of all they took in.",
+   "alt": "Explainer · Campaign money. Individuals gave House campaigns the most. $1,384.1 million: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. In the dark band at the foot, the source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.",
+   "alt_short": "Individuals gave the campaigns of all 1,926 House candidates $1,384.1 million in 2023 and 2024, 61 percent of all they took in and more than any other source.",
    "carried_by": "LinkedIn’s ALT field takes the full alt (AL-69); the post’s words carry the finding and its source"
   },
   {
@@ -999,7 +1033,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "portrait",
-   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action. The lockmark signs off at the lower right.",
+   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action.",
    "alt_short": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
    "note": "the chart kit’s own PNG, copied byte for byte (DL13b-5)"
   },
@@ -1011,6 +1045,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "square",
+   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action.",
+   "alt_short": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
    "note": "the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)"
   },
   {
@@ -1021,8 +1057,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-1",
-   "alt": "Tracker · Congress. A bill in January and a law by May. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6, beside the lockmark.",
-   "alt_short": "A bill in January and a law by May: the record of S. 146, the TAKE IT DOWN Act, in six slides."
+   "alt": "Tracker · Congress. From bill to law in four months. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "From bill to law in four months: the record of S. 146, the TAKE IT DOWN Act, in six slides."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
@@ -1032,8 +1068,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-1",
-   "alt": "Tracker · Congress. A bill in January and a law by May. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6, beside the lockmark.",
-   "alt_short": "A bill in January and a law by May: the record of S. 146, the TAKE IT DOWN Act, in six slides."
+   "alt": "Tracker · Congress. From bill to law in four months. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "From bill to law in four months: the record of S. 146, the TAKE IT DOWN Act, in six slides."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
@@ -1043,8 +1079,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-2",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 of 6 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6, beside the lockmark.",
-   "alt_short": "Step 1 of 6, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
@@ -1054,8 +1090,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-2",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 of 6 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6, beside the lockmark.",
-   "alt_short": "Step 1 of 6, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -1065,8 +1101,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-3",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 of 6 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6, beside the lockmark.",
-   "alt_short": "Step 4 of 6, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 4, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -1076,8 +1112,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-3",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 of 6 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6, beside the lockmark.",
-   "alt_short": "Step 4 of 6, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 4, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1087,8 +1123,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-4",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 of 6 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6, beside the lockmark.",
-   "alt_short": "Step 5 of 6, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 5, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1098,8 +1134,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-4",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 of 6 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6, beside the lockmark.",
-   "alt_short": "Step 5 of 6, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 5, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
@@ -1109,8 +1145,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-5",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 of 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6, beside the lockmark.",
-   "alt_short": "Step 6 of 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
@@ -1120,8 +1156,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-5",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 of 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6, beside the lockmark.",
-   "alt_short": "Step 6 of 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
@@ -1131,7 +1167,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-6",
-   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6, beside the lockmark.",
+   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6. Signed at the lower right with the Oath & Action mark.",
    "alt_short": "The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
   },
   {
@@ -1142,7 +1178,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-6",
-   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6, beside the lockmark.",
+   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6. Signed at the lower right with the Oath & Action mark.",
    "alt_short": "The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
   },
   {
@@ -1153,8 +1189,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-1",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 of 6 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 1 of 4, beside the lockmark.",
-   "alt_short": "Step 1 of 6, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 1 of 4. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
@@ -1164,8 +1200,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-2",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 of 6 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 2 of 4, beside the lockmark.",
-   "alt_short": "Step 4 of 6, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no recorded vote."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 2 of 4. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 4, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
@@ -1175,8 +1211,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-3",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 of 6 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 3 of 4, beside the lockmark.",
-   "alt_short": "Step 5 of 6, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 3 of 4. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 5, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
@@ -1186,8 +1222,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-4",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 of 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 4 of 4, beside the lockmark.",
-   "alt_short": "Step 6 of 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
+   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 4 of 4. Signed at the lower right with the Oath & Action mark.",
+   "alt_short": "Step 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
@@ -1354,7 +1390,7 @@
    "legend": [
     {
      "n": 1,
-     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video."
+     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
     },
     {
      "n": 2,
@@ -1522,7 +1558,7 @@
    "legend": [
     {
      "n": 1,
-     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video."
+     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
     },
     {
      "n": 2,
@@ -1623,7 +1659,7 @@
    "legend": [
     {
      "n": 1,
-     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video."
+     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
     },
     {
      "n": 2,
@@ -1791,7 +1827,7 @@
    "legend": [
     {
      "n": 1,
-     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video."
+     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
     },
     {
      "n": 2,
@@ -1871,7 +1907,7 @@
     },
     {
      "n": 5,
-     "words": "YouTube’s end screen, x 1,152 to 1,824, y 54 to 824, kept empty for the elements a creator places."
+     "words": "The part we keep for YouTube’s end screen, x 1,152 to 1,824, y 54 to 824: our choice, since YouTube lets a creator place its elements anywhere."
     }
    ]
   },
@@ -1959,7 +1995,7 @@
    "legend": [
     {
      "n": 1,
-     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video."
+     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
     },
     {
      "n": 2,
@@ -1977,9 +2013,9 @@
    "platform": "video.landscape",
    "format": "vtt",
    "chars": 42,
-   "cues": 34,
+   "cues": 35,
    "pair": "20261201_Video-S04-Captions-Landscape.srt",
-   "note": "closed captions for the landscape cut (YouTube, LinkedIn)"
+   "note": "closed captions for the landscape cut (YouTube, LinkedIn). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
   },
   {
    "file": "20261201_Video-S04-Captions-Landscape.srt",
@@ -1987,9 +2023,9 @@
    "platform": "video.landscape",
    "format": "srt",
    "chars": 42,
-   "cues": 34,
+   "cues": 35,
    "pair": "20261201_Video-S04-Captions-Landscape.vtt",
-   "note": "closed captions for the landscape cut (YouTube, LinkedIn)"
+   "note": "closed captions for the landscape cut (YouTube, LinkedIn). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
   },
   {
    "file": "20261201_Video-S04-Captions-Vertical.vtt",
@@ -1997,9 +2033,9 @@
    "platform": "video.vertical_shared",
    "format": "vtt",
    "chars": 34,
-   "cues": 34,
+   "cues": 35,
    "pair": "20261201_Video-S04-Captions-Vertical.srt",
-   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)"
+   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
   },
   {
    "file": "20261201_Video-S04-Captions-Vertical.srt",
@@ -2007,9 +2043,9 @@
    "platform": "video.vertical_shared",
    "format": "srt",
    "chars": 34,
-   "cues": 34,
+   "cues": 35,
    "pair": "20261201_Video-S04-Captions-Vertical.vtt",
-   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)"
+   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
   },
   {
    "file": "20261201_Video-S04-Transcript.html",
@@ -2018,7 +2054,7 @@
    "format": "html",
    "width": 1440,
    "size": "the transcript, at any width",
-   "note": "the video’s transcript (AL-59), live HTML for the video’s page on our site"
+   "note": "the video’s transcript (AL-59), live HTML for the video’s page on our site. Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
   },
   {
    "file": "20261201_YouTube-Banner-2560x1440.png",
@@ -2040,6 +2076,8 @@
    "theme": "light",
    "size": "1,440 by 763 px",
    "view": "channel-1440",
+   "alt": "Oath & Action’s YouTube channel at a 1440 px window, as we drew it: the banner’s middle band in a rounded box across the top with the tagline at its right; under it the B avatar in a 160 px circle; the name typed by YouTube, the handle labeled Illustrative and the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then our thumbnail in YouTube’s grid, its size our estimate.",
+   "alt_short": "Oath & Action’s YouTube channel page, as we drew it at a 1,440 px window.",
    "expect": {
     "width": 1440,
     "height": 763
@@ -2078,9 +2116,15 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-1",
-   "alt": "Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Documented: a Census Bureau survey The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025 1 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Documented: a Census Bureau survey. The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 1 of 5. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
+   "words": [
+    "Finding · Documented: a Census Bureau survey",
+    "The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.",
+    "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
+    "1 of 5"
+   ],
    "bytes": 37058
   },
   {
@@ -2091,10 +2135,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-2",
-   "alt": "Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership rate, percent of households, by age of the householder 2015 2025 35.0 58.5 70.0 75.4 78.9 37.0 Under 35 60.8 35 to 44 69.8 45 to 54 75.9 55 to 64 78.6 65 and over Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership rate, percent of households, by age of the householder. 2015 2025 35.0 58.5 70.0 75.4 78.9 37.0 Under 35 60.8 35 to 44 69.8 45 to 54 75.9 55 to 64 78.6 65 and over. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "A slope chart of the homeownership rate by age, 2015 and 2025: Under 35, 35.0 and 37.0; 35 to 44, 58.5 and 60.8; 45 to 54, 70.0 and 69.8; 55 to 64, 75.4 and 75.9; 65 and over, 78.9 and 78.6.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
-   "bytes": 35404
+   "words": [
+    "Finding · Homeownership rate, percent of households, by age of the householder",
+    null,
+    "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
+    "2 of 5"
+   ],
+   "bytes": 35420
   },
   {
    "file": "20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2104,9 +2154,14 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-3",
-   "alt": "Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025 3 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 3 of 5. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
+   "words": [
+    "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.",
+    "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
+    "3 of 5"
+   ],
    "bytes": 37426
   },
   {
@@ -2117,10 +2172,15 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-4",
-   "alt": "Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025 4 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
-   "alt_short": "The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
+   "alt": "Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 4 of 5. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt_short": "The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
-   "bytes": 24336
+   "words": [
+    "The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
+    "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
+    "4 of 5"
+   ],
+   "bytes": 34570
   },
   {
    "file": "20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2130,10 +2190,15 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-5",
-   "alt": "Photo 5 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action. Comment to the Census Bureau on the American Community Survey by January 4, 2027: email acso.pra@census.gov or go to Regulations.gov, docket USBC-2026-0760. 5 of 5. The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
-   "alt_short": "The source line, and the step: comment on the American Community Survey by January 4, 2027.",
+   "alt": "Photo 5 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action. Comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027: email acso.pra@census.gov or go to Regulations.gov, docket USBC-2026-0760. 5 of 5. A Charcoal band at the foot, where TikTok draws its caption.",
+   "alt_short": "The source line, and the step: comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
-   "bytes": 45200
+   "words": [
+    "Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action.",
+    "Comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027: email acso.pra@census.gov or go to Regulations.gov, docket USBC-2026-0760.",
+    "5 of 5"
+   ],
+   "bytes": 46300
   },
   {
    "file": "20261201_LinkedIn-Company-Cover-1512x256.png",
@@ -2167,6 +2232,8 @@
    "theme": "light",
    "size": "1,440 by 485 px",
    "view": "company-1440",
+   "alt": "Oath & Action’s company page on LinkedIn at a 1440 px window: the cover, 782 px wide, with the tagline at its right; the logo, ampersand B on the Charcoal tile, a square tile over the cover’s lower left; the page’s name typed by LinkedIn; its tagline field, “A country that answers to its people.”; LinkedIn’s buttons and counts as a labeled box.",
+   "alt_short": "Oath & Action’s company page on LinkedIn, as we drew it at a 1,440 px window.",
    "expect": {
     "width": 1440,
     "height": 485
@@ -2181,6 +2248,8 @@
    "theme": "light",
    "size": "1,440 by 555 px",
    "view": "personal-1440",
+   "alt": "Dustin Cathcart’s profile on LinkedIn at a 1440 px window, as we drew it: the cover with the tagline at its right; over its lower left, a placeholder in LinkedIn’s circle for his photograph, “Placeholder, Dustin Cathcart’s photograph”; his name and headline, “Founder and Editor, Oath & Action”, typed by LinkedIn; LinkedIn’s buttons as a labeled box.",
+   "alt_short": "Dustin Cathcart’s profile on LinkedIn, as we drew it at a 1,440 px window.",
    "expect": {
     "width": 1440,
     "height": 555

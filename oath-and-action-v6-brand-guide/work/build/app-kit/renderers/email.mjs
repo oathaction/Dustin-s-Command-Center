@@ -89,6 +89,9 @@ function email(W, mode, o) {
   const kick = (k) => { const [a, ...b] = Array.isArray(k) ? k : String(k).split(' · '); return `<p${at('f lab t1 m0')}>${esc(a)}${b.length ? `<span${at('t2')}> · ${esc(b.join(' · '))}</span>` : ''}</p>`; };
   const P = (t, names = 'f body t1 m0', extra = '') => `<p${at(names, extra)}>${t}</p>`;
   const linkp = (words, url, slotname, names = 'f body t1 a') => `<p${at('f body t1 m0')}>${slotname ? `<!-- slot: ${slotname}; replace with your sending service's merge tag -->` : ''}<a href="${esc(url)}"${at(`${names} box`)}>${esc(words)}</a></p>`;
+  // CD-S4 (chat 14b): a docket number kept whole on its line ("FDA-2025-N-" broke from "2699." at 375 px), by an inline
+  // block, since the file's own check bars white-space:nowrap (AL-30 e)
+  const whole = (t) => esc(t).replace(/\b([A-Z]{2,6}-\d{4}-[A-Z]{1,3}-\d{3,6})\b/g, '<span style="display:inline-block">$1</span>');
   const rows = [];
   // the top line: the date at the left, the web version at the right; under 480 px stacked, the link second
   rows.push(`<tr><td${at('np pad', pad(12, 12))}>${T(' width="100%"')}<tr>`
@@ -123,13 +126,13 @@ function email(W, mode, o) {
     + `<h2${at('f h t1 m0', 'padding-top:8px')}>${esc(X.headline)}</h2>`
     + X.record.map((x, i) => P(esc(x), 'f body t1 m0', `padding-top:${i ? 16 : 12}px`)).join('')
     + `<div style="padding-top:24px">${T(' width="100%"')}<tr><td${at('chb pn pnp', 'padding:24px')}>`
-    + `<p${at('f lab td m0')}>${esc(X.panel_label)}</p><p${at('f body tn b m0', 'padding-top:8px')}>${esc(X.panel_fact)}</p></td></tr></table></div>`
+    + `<p${at('f lab td m0')}>${whole(X.panel_label)}</p><p${at('f body tn b m0', 'padding-top:8px')}>${esc(X.panel_fact)}</p></td></tr></table></div>`
     + `<div style="padding-top:24px">${T(' width="100%"')}<tr>`
     + `<td style="vertical-align:top">${T(' width="100%"')}<tr><td${at('hl', 'height:12px')}>&nbsp;</td></tr><tr><td style="height:12px;font-size:0;line-height:0">&nbsp;</td></tr></table></td>`
     + `<td style="width:48px;vertical-align:top">${img('divider', IM.divider || '', 'f small t1', 'oa-l')}${img('divider_dark', IM.divider || '', 'f small t1', 'oa-d', ';display:none;max-height:0;overflow:hidden;mso-hide:all')}</td>`
     + `<td style="vertical-align:top">${T(' width="100%"')}<tr><td${at('hl', 'height:12px')}>&nbsp;</td></tr><tr><td style="height:12px;font-size:0;line-height:0">&nbsp;</td></tr></table></td>`
     + `</tr></table></div>`
-    + P(esc(X.step), 'f body t1 b m0', 'padding-top:24px').replace('<p ', '<p data-part="step" ')
+    + P(whole(X.step), 'f body t1 b m0', 'padding-top:24px').replace('<p ', '<p data-part="step" ')
     + `<div style="padding-top:16px">${T('')}<tr><td><!-- slot: step_url; the record's own page --><a href="${esc(D.comment_url)}"${at('f ask')}>${esc(X.ask)}</a></td></tr></table></div>`
     + `</td></tr>`);
   // the footer (DD-3 6.2): on Newsprint under a 1 px Stone hairline, 32 px above and below; Rule 08.2's row with the lockmark
@@ -145,14 +148,16 @@ function email(W, mode, o) {
     + `<div style="padding-top:8px">${flink(FT.unsubscribe, U.unsubscribe_url, 'unsubscribe_url')}${flink(FT.preferences, U.preferences_url, 'preferences_url')}${flink(W.web_link, U.web_version_url, 'web_version_url')}</div>`
     + `</td></tr>`);
   const body = `<div lang="en" dir="ltr"${at('np', 'margin:0;padding:0')}>`
-    + `${T(` width="100%"${F ? ` style="${fill(STY.np, 'file')}"` : ` class="e-np"`}`)}<tr><td align="center" style="padding:0">`
+    // AL13b-5 (chat 14b): the outer table takes class e-np in the file too, so the dark treatment reaches a reading pane
+    // wider than 600 px and leaves no Newsprint gutters beside the Charcoal column
+    + `${T(` width="100%"${F ? ` class="e-np" style="${fill(STY.np, 'file')}"` : ` class="e-np"`}`)}<tr><td align="center" style="padding:0">`
     + (F ? `<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->` : '')
     + `${T(' style="width:100%;max-width:600px;margin:0 auto"')}${rows.join('')}</table>`
     + (F ? `<!--[if mso]></td></tr></table><![endif]-->` : '')
     + `</td></tr></table></div>`;
   if (!F) return body;
   const head_css = `@media (max-width:480px){${rules(PHONE, 'file', '', true)}}`
-    + `@media (prefers-color-scheme:dark){${rules(DARK, 'file', '', true)}}`
+    + `@media (prefers-color-scheme:dark){body{${fill(DARK.np, 'file')}!important}${rules(DARK, 'file', '', true)}}`
     + rules(DARK, 'file', '[data-ogsc] ', true)
     + `a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}`;
   return `<!DOCTYPE html>
@@ -381,7 +386,8 @@ async function settle(browser, args, views, S) {
       document.querySelectorAll('[data-scale-wrap]').forEach((w) => { const k = +w.getAttribute('data-scale-wrap'); w.style.height = `${+(w.firstElementChild.offsetHeight * k).toFixed(3)}px`; });
       const root = document.querySelector('.oa-app-art').firstElementChild;
       const step = document.querySelector('[data-part="step"]');
-      return { html: root.outerHTML, H: Math.ceil(root.getBoundingClientRect().height), step: step ? Math.floor(step.getBoundingClientRect().top) - 16 : 0 };
+      // CD-M3 (chat 14b): the crop starts at the step's own box, under the hinge divider, never 16 px up through its B
+      return { html: root.outerHTML, H: Math.ceil(root.getBoundingClientRect().height), step: step ? Math.floor(step.getBoundingClientRect().top) : 0 };
     });
     await p.close();
     m.html = self_close(m.html);

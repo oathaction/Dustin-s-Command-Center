@@ -196,7 +196,8 @@ def read_cues(path):
     if vtt:
         if not blocks or not blocks[0].startswith("WEBVTT"):
             raise ValueError("a WebVTT file must open with WEBVTT")
-        blocks = blocks[1:]
+        # chat 14b (CE3, ST-3): a NOTE block is a comment, and STYLE and REGION blocks are no cues
+        blocks = [b for b in blocks[1:] if not re.match(r"(NOTE|STYLE|REGION)(\s|$)", b)]
     sec = lambda h, m, x, ms: int(h) * 3600 + int(m) * 60 + int(x) + int(ms) / 1000
     out = []
     for i, b in enumerate(blocks, 1):
@@ -525,7 +526,7 @@ def self_test():
                          {"file": "r.png", "platform": "chart"}]}
         # chat 14: a caption pair that agrees; a pair whose second cue's time differs and whose line runs long; a tagged PDF
         # on a px row and an untagged one; a WebP photo
-        (d / "s.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:02.500\n<v Dustin Cathcart>Dustin Cathcart: Which age groups\nreported voting?\n\n00:00:02.500 --> 00:00:04.000\nA short cue.\n")
+        (d / "s.vtt").write_text("WEBVTT\n\nNOTE Illustrative: a sample script.\n\n00:00:00.000 --> 00:00:02.500\n<v Dustin Cathcart>Dustin Cathcart: Which age groups\nreported voting?\n\n00:00:02.500 --> 00:00:04.000\nA short cue.\n")
         (d / "s.srt").write_text("1\n00:00:00,000 --> 00:00:02,500\nDustin Cathcart: Which age groups\nreported voting?\n\n2\n00:00:02,500 --> 00:00:04,000\nA short cue.\n")
         (d / "t.vtt").write_text("WEBVTT\n\n00:00:00.000 --> 00:00:00.500 line:0\nA line far longer than thirty-four characters\n\n00:00:00.400 --> 00:00:04.000\nA short cue.\n")
         (d / "t.srt").write_text("1\n00:00:00,000 --> 00:00:00,500\nA line far longer than thirty-four characters\n\n2\n00:00:00,500 --> 00:00:04,000\nA short cue.\n")

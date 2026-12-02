@@ -3,24 +3,24 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-01T22:57:56.189Z",
+ "written": "2026-12-02T00:31:25.366Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A39",
-   "sha256": "6acca380afc2ee1bec9219d5ae081dfd59e1fb2ba1bc7258fb89f77e1a4764ac"
+   "sha256": "912446664ddcfa600e0ed5c835c59d20774664fc403bc98d2965d64403d47027"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A38",
-   "sha256": "b17753059ea5dd3f19bcc3c54ccc5e9747b4ed2579aa29f510aa7bb09a68bce3"
+   "sha256": "d7355276c4a371310a4a0bfb2650363e3cf07ba4499e1a87d30f4f7199d6a80b"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A30",
-   "sha256": "b65f72868079bc79aa3e7a9341c7e439683160811a068124ff21f103c2733402"
+   "sha256": "8ebfb81b7cd287ee1ad502f3d340b3f7a83c9a0a1b4f6f0cf141edad01b89cd6"
   }
  ],
  "symbols": {
@@ -45,7 +45,7 @@
    "legend": [
     {
      "n": 1,
-     "words": "YouTube’s safe area, 1,544 by 423 px at the file’s center, from YouTube’s help page."
+     "words": "YouTube’s safe area, which YouTube states as 1,235 by 338 px on its 2,048 px minimum and we scale to 1,544 by 423 px at the file’s center."
     },
     {
      "n": 2,
@@ -210,14 +210,15 @@
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
-  "work/build/app-kit/renderers/social.mjs": "ffbfb97193e04857310611c10a353267c47ed8230685ae52c1292b79f756569c",
-  "work/build/app-kit/renderers/video-frame.mjs": "45e25411f99b7efe527001451e2ded77e7cd6d7741e70b9b329b270982533a0d",
+  "work/build/app-kit/renderers/social.mjs": "cd44e0275b4cea9f15508948475b6d8c580f7ca036ff2c0230282a46c9a6ac5c",
+  "work/build/app-kit/renderers/video-frame.mjs": "7cedb793ea38780ce9600deda173f0d2bc2ce4655a54db567412f36498590cf6",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a39-youtube-channel.json": "942ece6760f6f9c5d6262de93e3792c1b530f1cbc909b3d1a4620d33ecbce061",
   "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
   "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
   "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg": "9a7d811650a0952e09e713ab68836a0901edd780c04f796c385278015cff423a",
+  "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
   "work/research/20261121_Platform-Specifications.json": "dcaf0f937f787ab056e86ed00f28dd145e6397b57eab19057f97172dccf82326"
  }
 }

@@ -3,19 +3,19 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-01T22:58:18.641Z",
+ "written": "2026-12-02T00:31:47.838Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A41",
-   "sha256": "fbd5ba014bbbe35a0ef45b28eb10923e7aec0b4d35c099378886c375190faf33"
+   "sha256": "34a250a72b334072dc20567d8a4aed5c2fe0f8c503510937fa220b3243f45965"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A30",
-   "sha256": "b65f72868079bc79aa3e7a9341c7e439683160811a068124ff21f103c2733402"
+   "sha256": "8ebfb81b7cd287ee1ad502f3d340b3f7a83c9a0a1b4f6f0cf141edad01b89cd6"
   }
  ],
  "symbols": {
@@ -153,8 +153,8 @@
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "1b52271e724bdabe694e93b59110208d269104894494cab76f1df7c811543d1e",
-  "work/build/app-kit/renderers/social.mjs": "ffbfb97193e04857310611c10a353267c47ed8230685ae52c1292b79f756569c",
-  "work/build/app-kit/renderers/video-frame.mjs": "45e25411f99b7efe527001451e2ded77e7cd6d7741e70b9b329b270982533a0d",
+  "work/build/app-kit/renderers/social.mjs": "cd44e0275b4cea9f15508948475b6d8c580f7ca036ff2c0230282a46c9a6ac5c",
+  "work/build/app-kit/renderers/video-frame.mjs": "7cedb793ea38780ce9600deda173f0d2bc2ce4655a54db567412f36498590cf6",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a41-linkedin-profiles.json": "67370cc12e755d77163a2af81d01a03eadb774533e6244143bbf558df771dd5f",

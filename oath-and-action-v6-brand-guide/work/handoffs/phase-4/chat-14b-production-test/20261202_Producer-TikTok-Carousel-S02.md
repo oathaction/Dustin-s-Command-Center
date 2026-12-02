@@ -14,7 +14,7 @@ Written from chapter 23's Rules 23.18 to 23.20 alone, with S02's own spec for ev
 
 ## Title (90 UTF-16 units or fewer, Rule 23.20)
 
-Child poverty was 5.1 percent in 2021, the lowest since 2009, under the supplemental measure (88 units)
+Child poverty was 5.1 percent in 2021, the lowest since the series began in 2009 (80 units; a first draft ran to 92, over the limit, counted by script)
 
 ## Description (Rule 23.20: every photo's words in order, the whole source line, the way to the chart's page)
 
@@ -29,4 +29,4 @@ The chart and its table are on our site under Charts, S02 (Illustrative address:
 
 ## Drawing it
 
-Not drawn: the kit has no carousel type a content file can feed. See the log, step 1b.
+Not drawn: the kit has no carousel type a content file can feed ("Error: A91: no social application", 00:28:24 UTC). See the log, step 1b.

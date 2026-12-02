@@ -44,7 +44,24 @@ export function hinge_b(size, id) {
     .replace(' data-oa-master=', ' data-oa-master-keyline=');
 }
 const hinge = (lines, size, id) => `<p class="so-hl" style="font-size:${size}px"><span class="ln">${esc(lines[0])}</span><span class="ln">${hinge_b(size, id)}&nbsp;${esc(lines[1]).replace(/ /g, '&nbsp;')}</span></p>`;
+// BB13b-2, CD-M5 and CR-4 (the design director's R-2, chat 14b): a law's number kept on one line ("Public Law 119-12"), its
+// hyphen ASCII (D2-975), so slide 5 and square 4 break before "Public Law"
+const law_whole = (t) => esc(t).replace(/Public Law \d+-\d+/g, (m) => `<span style="white-space:nowrap">${m}</span>`);
 export const kicker = (k) => `<p class="so-k">${esc(k[0])}<span class="s">${esc(k[1])}</span></p>`;
+// chat 14b (the editor's ED14b-1, BB14-1): a view's words for the alt the kit builds, block by block, each block ending
+// with a stop where its words lack one ("2025. 1 of 6."), and a hinge headline's B read as its own label, "and" (AL-69)
+// blocks(h): the drawn blocks' words in order; with { chart: false } a chart drawing (svg.oac-svg) stands as null in the list
+export function blocks(h, { chart = true } = {}) {
+  let t = h.replace(/<svg\b(?=[^>]*\bclass="so-b")(?=[^>]*\baria-label="([^"]*)")[^>]*>[\s\S]*?<\/svg>/g, (m, l) => ` ${l} `);
+  if (!chart) t = t.replace(/<svg\b(?=[^>]*\bclass="oac-svg")[^>]*>[\s\S]*?<\/svg>/g, '\u0001\u0002\u0001');
+  return t.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
+    .replace(/<\/(?:p|h1|h2|h3|table)>|<\/svg>(?=\s*<\/div>)/g, (m) => m + '\u0001')
+    .split('\u0001').map((b) => (b === '\u0002' ? null : b.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()))
+    .filter((b) => b !== '');
+}
+export const block_words = (h) => blocks(h).map((b) => (/[.?!]$/.test(b) ? b : b + '.')).join(' ');
+// AL13b-8 (the editor, chat 14b): an alt the kit builds ends with the sign-off in words unless it already names Oath & Action
+const signed = (t, where = 'at the lower right') => (/Oath & Action/.test(t) ? t : `${t} Signed Oath & Action ${where}.`);
 // the avatar: B on the Charcoal tile, cut to a circle, at px (DD-1 section 0; DD-2 section 9)
 function avatar(px) {
   const bh = r2(0.58 * px), bw = r2(93.29 * bh / 102.69);
@@ -135,7 +152,7 @@ function figure_card(which) {
   const source = ruled(`A33 ${which} source line (DL13b-6)`, W.source, DRAFT_SRC, D.source[1]);
   const head = W.headline;
   const k = [W.kicker[0], W.kicker[1]];
-  const alt = W.alt || composed(`A33 ${which} full alt`, `A Newsprint card headed ${k[0]} ${String(k[1]).trim()}. Headline: ${head[0]} and ${head[1]} The figure ${W.figure}: ${W.counts}. ${context} A dark band at the foot gives the source, “${source}”, and the lockmark.`);
+  const alt = W.alt || composed(`A33 ${which} full alt`, signed(`A Newsprint card headed ${k[0]} ${String(k[1]).trim()}. Headline: ${head[0]} and ${head[1]} The figure ${W.figure}: ${W.counts}. ${context} A dark band at the foot gives the source, “${source}”.`));
   const r = post_render({ id: `a33-${which}`, platform: 'instagram.portrait', kicker: k, headline: head, hinge_job: 'the one point the headline names',
     figure: W.figure, counts: W.counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
   // SO-3: the counts and context lines set balanced, by a class on a wrapper the card's own markup never carries, so
@@ -192,7 +209,7 @@ async function app_a34() {
     export: { name: 'Instagram-Post-Imprisonment-Rates-S95-1080x1350', platform: 'instagram.portrait', copy_from: P1350, alt_short: W.alt_short, note: 'the chart kit’s own PNG, copied byte for byte (DL13b-5)' } };
   const sv = { key: 'square', w: 1080, h: 1080, theme: 'light', html: `<div class="so" style="width:1080px;height:1080px">${card.crops['1080x1080']}</div>`, alt: W.alt, judge: false, image: true, min_draw: 122,
     layers: [{ kind: 'shade', x: 135, y: 0, w: 810, h: 1080, sw, ls, label: pick(OV(g, 'A34', 'cell'), 'A34 overlay', 'A 3:4 grid cell would keep this much'), lx: 149, ly: 1080 - 60 }],
-    export: { name: 'Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080', platform: 'instagram.square', copy_from: P1080, note: 'the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)' } };
+    export: { name: 'Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080', platform: 'instagram.square', copy_from: P1080, alt_short: W.alt_short, note: 'the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)' } };
   const fv = { key: 'feed', w: 390, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
     html: feed(F, P, 'instagram', `<div class="so" style="width:1080px;height:1350px">${card.crops['1080x1350']}</div>`, 1080, 1350, W.post, 32),
     alt: pick(VA(W, 'feed'), 'A34 feed alt', `${W.alt} The card in Instagram’s feed at a 390 px phone width, with the post’s words and Instagram’s own parts as labeled boxes.`) };
@@ -227,7 +244,7 @@ function slide(n, S, s62) {
     const st = W.slides[n - 2];
     top = trow + `<p class="so-h3" style="margin-top:64px;font-size:72px">${esc(st.name)}</p>`
       + `<p class="so-t b" style="margin-top:16px">${esc(fmt(W.step_place, STEP_N[st.name] || n, 6))} · ${esc(st.date)}</p>`
-      + `<p class="so-t" style="margin-top:24px">${esc(st.what)}</p>`;
+      + `<p class="so-t" style="margin-top:24px">${law_whole(st.what)}</p>`;
   } else {
     top = `<p class="so-t"><span style="font-weight:700">${esc(s62.evidence_label)}</span> · ${esc(s62.grade_line)}</p>`
       + `<p class="so-t sb" style="margin-top:32px;font-size:48px;line-height:1.25">${esc(W.finding)}</p>`;
@@ -244,7 +261,7 @@ function square(i, S) {
   const top = `<div style="height:${r2(32 * ROW_K)}px">${trk()}</div>`
     + `<p class="so-h3" style="margin-top:32px;font-size:72px">${esc(st.name)}</p>`
     + `<p class="so-t b" style="margin-top:12px">${esc(fmt(W.step_place, STEP_N[st.name] || i, 6))} · ${esc(st.date)}</p>`
-    + `<p class="so-t" style="margin-top:16px">${esc(st.what)}</p>`;
+    + `<p class="so-t" style="margin-top:16px">${law_whole(st.what)}</p>`;
   const band = `<div class="so-band" style="top:856px;height:224px"><div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p><p class="so-t">${esc(fmt(W.square_place || W.place, i, 4))}</p></div></div>`;
   return `<div class="so" style="width:1080px;height:1080px"><div style="position:absolute;left:${M}px;top:270px;width:${1080 - 2 * M}px">${top}</div>${band}${sign_off(920, 920)}</div>`;
 }
@@ -258,7 +275,7 @@ async function app_a35() {
     const st = W.slides[n - 2];
     const words = n === 1 ? `${W.kicker[0]}${W.kicker[1]}. ${S.headline[0]} and ${S.headline[1]} ${S.never}` : n <= 5 ? `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what}` : `${s62.evidence_label} · ${s62.grade_line}. ${W.finding}`;
     const trk_words = n < 6 ? ' Under it, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened.' : '';
-    const alt = pick(VA(W, `slide-${n}`), `A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}, beside the lockmark.`);
+    const alt = pick(VA(W, `slide-${n}`), `A35 slide-${n} alt`, `${words}${trk_words} The band at the foot reads ${n < 6 ? `${S.record}, ` : `${S.source} `}${fmt(S.place, n, 6)}. Signed Oath & Action at the lower right.`);
     // DQ-4 (chat 14): the chapter places the slides two to a row, 122 px wide at a 360 px window
     views.push({ key: `slide-${n}`, w: 1080, h: 1350, theme: 'light', html: slide(n, S, s62), alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: 122,
       live: [34, 0, 1012, 1350], sign_off: { x: 920, y: 1190, size: SIGN },
@@ -267,7 +284,7 @@ async function app_a35() {
   }
   for (let i = 1; i <= 4; i++) {
     const st = W.slides[i - 1];
-    const alt = pick(VA(W, `x-${i}`), `A35 x-${i} alt`, `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what} Above it, the bill’s path as six numbered steps: 1, 4, 5 and 6 done; 2 and 3 struck through as steps that never happened. The band at the foot reads ${S.record}, ${fmt(W.square_place || W.place, i, 4)}, beside the lockmark.`);
+    const alt = pick(VA(W, `x-${i}`), `A35 x-${i} alt`, `${st.name}. ${fmt(W.step_place, STEP_N[st.name], 6)} · ${st.date}. ${st.what} Above it, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3 never happened. The band at the foot reads ${S.record}, and ${fmt(W.square_place || W.place, i, 4)}. Signed Oath & Action at the lower right.`);
     views.push({ key: `x-${i}`, w: 1080, h: 1080, theme: 'light', html: square(i, S), alt, alt_words: true, floor_px: FLOOR, judge: true, live: [M, 270, 1080 - 2 * M, 540 + 270],
       sign_off: { x: 920, y: 920, size: SIGN },
       layers: [{ kind: 'shade', x: 0, y: 270, w: 1080, h: 540, sw, ls, label: pick(OV(W, 'A35', 'band'), 'A35 overlay', 'The centered 2:1 band a grid may keep'), lx: M, ly: 278 }],
@@ -305,7 +322,7 @@ async function app_a36() {
     + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1248}px;width:822px">${esc(source)}</p>`
     + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
   const { ls, sw } = chip(1080);
-  const alt = pick(VA(W, 'story'), 'A36 story alt', `${W.kicker[0]}${W.kicker[1]}. ${W.headline[0]} and ${W.headline[1]} ${figs.map(([f, w]) => `${f}: ${w}.`).join(' ')} ${source} The lockmark at the foot of the words, over a dark band where Instagram draws its reply bar.`);
+  const alt = pick(VA(W, 'story'), 'A36 story alt', `${W.kicker[0]}${W.kicker[1]}. ${W.headline[0]} and ${W.headline[1]} ${figs.map(([f, w]) => `${f}: ${w}.`).join(' ')} ${source} Signed Oath & Action under the words, over a dark band where Instagram draws its reply bar.`);
   return { views: [{ key: 'story', w: 1080, h: 1920, theme: 'light', html, alt, alt_words: true, floor_px: FLOOR, live: [65, 269, 950, 979], judge: true, sign_off: { x: 919, y: 1152, size: SIGN, ground: 'newsprint' },
     layers: [{ kind: 'hatch-in', x: 0, y: 0, w: 1080, h: 269, sw, ls, label: pick(OV(W, 'A36', 'top'), 'A36 overlay', 'Kept clear: top 269 px'), lx: 16, ly: 16 },
       { kind: 'hatch-in', x: 0, y: 1248, w: 1080, h: 672, sw, ls, label: pick(OV(W, 'A36', 'bottom'), 'A36 overlay', 'Kept clear: bottom 672 px'), lx: 16, ly: 1264 },
@@ -466,6 +483,9 @@ export async function build(args) {
     if (!v.export || !o.export) continue;
     const ents = manifest.files.filter((e) => e.spec === spec.id && e.view === v.key);
     for (const e of ents) if (v.export.carried_by) e.carried_by = v.export.carried_by;
+    // CE2 and CD-M7 (chat 14b): each TikTok photo's words as the export draws them, block by block in order, record lines
+    // included, the chart as null where it stands, for the generator's table and description to read
+    if (spec.id === 'A40' && /^photo-\d$/.test(v.key)) for (const e of ents) e.words = blocks(v.html, { chart: false });
     if (v.export.date && ents.length && !ents[0].file.startsWith(v.export.date + '_')) {
       const was = ents[0].file, now = was.replace(/^\d{8}_/, `${v.export.date}_`);
       fs.renameSync(path.join(o.exports, was), path.join(o.exports, now));
@@ -586,7 +606,7 @@ function app_a39() {
         + `<div style="position:absolute;left:${bx + av + 24}px;top:${avy}px;width:${1070 - av - 24}px">${words}</div>`
         + `<div style="padding:${r2(avy + av + 24)}px 0 16px ${bx}px;display:grid;gap:16px">${part_box(PLAT(F, 'youtube_tabs', 'YouTube’s tabs'), { ground: 'white', style: 'width:1070px;height:40px' })}${grid}</div></div></div>`;
     return { key: `channel-${w}`, w: narrow ? 390 : 1440, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: narrow ? 360 : 320, html,
-      ...(narrow ? {} : { export: { name: 'YouTube-Channel-Page-1440xHEIGHT', platform: null, note: 'the channel page as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL-71)' } }),
+      ...(narrow ? {} : { export: { name: 'YouTube-Channel-Page-1440xHEIGHT', platform: null, alt_short: pick((W.view_alts_short || {})['channel-1440'], 'A39 channel-1440 alt_short', 'Oath & Action’s YouTube channel page, as we drew it at a 1,440 px window.'), note: 'the channel page as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL-71)' } }),
       alt: pick(VA(W, `channel-${w}`), `A39 channel-${w} alt`, `Oath & Action’s YouTube channel at a ${w} px window, as YouTube’s web page draws it, measured December 1, 2026 where it says so and our estimate elsewhere: the banner’s middle band, ${bw} px wide, with the tagline; under it the avatar, ampersand B on the Charcoal tile, in a ${av} px circle; the name typed by YouTube; the handle labeled Illustrative; the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then one thumbnail with the video’s title, “${q}”.`) };
   };
   views.push(chan(1440), chan(390));
@@ -656,7 +676,8 @@ function app_a41() {
     const tagline = est_tag(pick(TG(W, `${kind}-${w}`), `A41 ${kind}-${w}`, comp ? 'The cover, the logo and their places: measured December 1, 2026; the column’s parts: our estimate' : `Every place and size here: ${F.estimate}`), { ground: 'white' });
     const fw = narrow ? 390 : 1440;
     return { key: `${kind}-${w}`, w: fw, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false, min_draw: narrow ? 360 : 320,
-      ...(narrow ? {} : { export: { name: comp ? 'LinkedIn-Company-Page-1440xHEIGHT' : 'LinkedIn-Personal-Profile-1440xHEIGHT', platform: null, note: `the ${comp ? 'company page' : 'personal profile'} as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL-71)` } }),
+      ...(narrow ? {} : { export: { name: comp ? 'LinkedIn-Company-Page-1440xHEIGHT' : 'LinkedIn-Personal-Profile-1440xHEIGHT', platform: null,
+        alt_short: pick((W.view_alts_short || {})[`${kind}-1440`], `A41 ${kind}-1440 alt_short`, comp ? 'Oath & Action’s company page on LinkedIn, as we drew it at a 1,440 px window.' : 'Dustin Cathcart’s profile on LinkedIn, as we drew it at a 1,440 px window.'), note: `the ${comp ? 'company page' : 'personal profile'} as we drew it at a 1,440 px window, opened at true size by its phone-width line (DR-332, AL-71)` } }),
       html: `<div class="so so--white" style="width:${fw}px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:0;top:0;width:${fw}px">`
         + part_box(PLAT(F, 'linkedin_top', 'LinkedIn’s top bar'), { ground: 'white', style: `position:absolute;left:0;top:0;width:${fw}px;height:${narrow ? 56 : 52}px` })
         + `<div style="position:absolute;left:${cx}px;top:${cy}px">${head}</div>${mark}`
@@ -712,7 +733,9 @@ async function a40_photos() {
       + `<div style="margin-top:24px;width:840px"><span style="float:right;width:0;height:${r2(above)}px"></span><span style="float:right;clear:right;width:180px;height:1400px"></span>`
       + `<p class="so-h3" style="font-size:${k40(26)}px;text-wrap:pretty">${esc(s.title)}</p>` + rec(24) + `</div>`,
     kicker([s.evidence_label, ` · ${measure}`]).replace('<p class="so-k">', `<p class="so-k" style="font-size:${k40(13)}px;width:840px">`)
-      + `<div style="margin-top:12px;width:${k40(236)}px">${svg}</div>` + rec(ink_gap),
+      // BB14-2 (chat 14b): the drawing as a block, so its box is the drawing's own height; drawn inline, it stood on a line box
+      // 4 px taller in the export and about 1.7 px taller again in the guide's frame, and the record line under it moved
+      + `<div style="margin-top:12px;width:${k40(236)}px">${svg.replace('<svg ', '<svg style="display:block" ')}</div>` + rec(ink_gap),
     T(esc(notes[0]), 17, 64, ';width:660px') + rec(24),
     T(esc(notes[1]), 17, 64, ';width:660px') + rec(24),
     T(short.split(/(?<=[a-z0-9]\.)\s+(?=[A-Z])/).map((x) => `<span>${esc(x)}</span>`).join(' '), 15, 56, ';width:840px') + (W.step ? T(esc(W.step), 17, 64, ';margin-top:32px;width:660px') : ''),
@@ -728,11 +751,10 @@ async function app_a40() {
   const lg = (k, d) => pick(L[k], `A40 legend.${k}`, d);
   const views = [];
   const c = chip(1080);
-  const strip = (t) => t.replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   A.html.forEach((h, i) => {
     const n = i + 1, key = `photo-${n}`;
-    const words = strip(h);
-    const alt = pick(VA(W, key), `A40 ${key} alt`, `Photo ${n} of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: ${words.replace(/ B /, ' and ')}.${n === 2 ? ` The chart: ${s.alt}` : ''} The lockmark sits at the lower right of the words, over a Charcoal band where TikTok draws its caption.`);
+    const words = block_words(h) + (n === 2 ? ` The chart: ${s.alt}` : '');
+    const alt = pick(VA(W, key), `A40 ${key} alt`, `Photo ${n} of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: ${words}${/Oath & Action/.test(words) ? ' A Charcoal band at the foot, where TikTok draws its caption.' : ' Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.'}`);
     views.push({ key, w: 1080, h: 1920, theme: 'light', html: h, alt, alt_words: true, floor_px: k40(13), live: [120, 240, 840, 1020], judge: true, min_draw: 270,
       sign_off: { x: 684, y: 1164, size: SIGN, ground: 'newsprint' },
       layers: [{ x: 120, y: 240, w: 840, h: 1020, sw: c.sw, label: lg('safe', 'TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side') },
@@ -793,7 +815,7 @@ function s76_card() {
   const context = pick(W.context, 'A33 linkedin context (DL14-7)', `${pct} percent of all they took in, more than any other source`);
   const source = pick(W.source, 'A33 linkedin source (DL14-7)', 'Federal Election Commission, current campaigns file, 2023 to 2024 cycle, all House candidates. Summed by Oath & Action.');
   faults.push(...phrases_faults(source, s76.source_line, 'A33 linkedin source line'));
-  const alt = pick(W.alt, 'A33 linkedin full alt', `A Newsprint card headed ${kick[0]}${kick[1]}. Headline: ${head[0]} and ${head[1]} The figure ${fig}: ${counts}. ${context}. A dark band at the foot gives the source, “${source}”, and the lockmark.`);
+  const alt = pick(W.alt, 'A33 linkedin full alt', signed(`A Newsprint card headed ${kick[0]}${kick[1]}. Headline: ${head[0]} and ${head[1]} The figure ${fig}: ${counts}. ${context}. A dark band at the foot gives the source, “${source}”.`));
   const r = post_render({ id: 'a33-linkedin', platform: 'linkedin.image_portrait', kicker: kick, headline: head, hinge_job: 'the one point the headline names',
     figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '' });
   const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, 'a33-linkedin-b').replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;

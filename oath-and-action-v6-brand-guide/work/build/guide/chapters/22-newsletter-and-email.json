@@ -7,10 +7,10 @@
     "specimen": "s-22-opener",
     "caption": "A Substack post and our working email open the same way, under a Charcoal band with our name drawn from its master, and the story follows on Newsprint."
   },
-  "instruction": "Build an email that reads well with images off and web fonts unavailable.",
+  "instruction": "Set up our Substack from our tokens and masters, and build an email that reads well with images off and web fonts unavailable.",
   "intro": [
     "This chapter sets how Oath & Action appears on Substack, the platform that publishes our newsletter, and in a working email that any other sending service can send. Substack draws its own pages and emails, so the first two groups cover the parts it lets a publisher set: the colors and fonts, the pictures that carry our name, the welcome a new reader meets, and a post from its title to its last step. The third group is the working email, built for mail apps that block images, drop web fonts or repaint colors for a dark mode, with a plain-text part beside it.",
-    "The charts and the steps here are real. The post carries a Census Bureau count of civic and social organizations with paid staff and ends on AmeriCorps’ request for comments, open until December 29, 2026. The email carries a count of newspaper publishers’ paid employees and ends on the FDA’s proposed rule on NAC, open for comment until January 19, 2027. Our Substack address, the postal address and the email’s merge fields, the slots a sending service fills in for each reader, are stand-ins, each labeled Illustrative beside it."
+    "The charts and the steps here are real. The post carries a Census Bureau count of civic and social organizations with paid staff and ends on AmeriCorps’ request for comments, open until December 29, 2026. The email carries a count of newspaper publishers’ paid employees and ends on the FDA’s proposed rule on NAC, open for comment until January 19, 2027. The welcome emails carry a Census Bureau finding on homeownership by age. Our Substack address, the postal address and the email’s merge fields, the slots a sending service fills in for each reader, are stand-ins, each labeled Illustrative beside it. Each plate’s switch, Show the safe areas, draws numbered boxes over the picture for the sizes this chapter measures, among them the safe area, the part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of one application, so a view’s legend can start past 1."
   ],
   "groups": [
     {
@@ -37,7 +37,7 @@
       "id": "22.1",
       "title": "Set Substack’s colors, fonts and links from our tokens, with Charcoal for every button.",
       "rule": [
-        "On Substack’s Classic theme, set the background, the welcome page and the footer in Newsprint, and the header, the secondary footer, the accent and the subscribe color in Charcoal. Underline links in posts. Set the body in Inter. Set post titles and section titles in Inter Tight 800 if Substack still offers it when you set up the publication, and otherwise in Sans, Substack’s system face, at 700.",
+        "We use Classic, the Substack page design that sets a post in one column under its header. On it, set the background, the welcome page and the footer in Newsprint, and the header, the secondary footer, the accent and the subscribe color in Charcoal. Underline links in posts. Set the body in Inter. Set post titles and section titles in Inter Tight 800 if Substack still offers it when you set up the publication, and otherwise in Sans, Substack’s system face, at 700.",
         "Substack paints every button in the accent color, so a Charcoal accent puts no red on a button. A post’s header is its first dark panel, and the wordmark sits on it."
       ],
       "tokens": [
@@ -47,7 +47,7 @@
       ],
       "why": {
         "text": [
-          "Substack lets a publisher set seven colors and four fonts, and draws everything else itself. Set from our tokens, its pages keep our Newsprint, our dark panel and our one working red, and a reader who knows our site knows the page."
+          "Substack lets a publisher set seven colors and four fonts, and draws everything else itself. Set from our tokens, its pages keep our colors and our one working red, the same ones our website uses."
         ],
         "basis": "Rules 05.1, 05.3 and 18.5; Substack’s help center, retrieved November 25, 2026 and read again November 28, 2026; Substack’s web code, read November 28, 2026, for its font lists"
       },
@@ -120,7 +120,7 @@
       "id": "22.2",
       "title": "Draw our name from the masters in every picture Substack sets, and give each picture its own ground.",
       "rule": [
-        "Upload ampersand B on the Charcoal tile as the logo, the wordmark on Charcoal for the header, and L3 on a Charcoal band as the email banner. Set Substack’s wordmark size to 24 px. Each picture carries its own opaque ground, so no page or mail app can set a dark ground behind letters drawn to read on light.",
+        "Upload ampersand B on the Charcoal tile as the logo, the wordmark on Charcoal for the header, and L3, the wordmark with the lockmark, on a Charcoal band as the email banner. Set Substack’s wordmark size to 24 px. Each picture carries its own opaque ground, so no page or mail app can set a dark ground behind letters drawn to read on light.",
         "Substack types our name in a font wherever a publisher leaves it a text field. Where Substack takes a picture in the field’s place, the picture is drawn from our masters."
       ],
       "tokens": [
@@ -264,15 +264,15 @@
       "id": "22.4",
       "title": "Open a post in Substack’s own fields, with the kicker as its first line and no words in a picture.",
       "rule": [
-        "Type the headline in the title field and the dek in the subtitle. Only our masters draw B, so a hinge headline takes the word “and” in a typed title. Make the kicker the first line of the body, in bold.",
-        "Leave every word as live text. A picture of a headline reads to a screen reader as its alt alone and shrinks to half its size on a phone."
+        "Type the headline in the title field and the deck, the line under the headline, in the subtitle. Only our masters draw B, so a hinge headline takes the word “and” in a typed title. Make the kicker the first line of the body, in bold.",
+        "Leave every word as live text. A screen reader meets a picture of a headline only through its alt text, the words it reads in a picture’s place (Rule 16.7), and a phone shrinks the picture to half its size."
       ],
       "tokens": [
         "oa.type.label"
       ],
       "why": {
         "text": [
-          "Substack sets the title, subtitle and byline itself and offers no field above the title. Live text reaches a screen reader, a search and a phone’s text size, and words drawn into a picture reach none of them."
+          "Substack sets the title, subtitle and byline itself and offers no field above the title. A screen reader, a search engine and a phone’s text-size setting all read live text, so every word above the first picture stays typed."
         ],
         "basis": "Rules 01.21, 03.1 and 04.3; WCAG 2.2 success criterion 1.4.5; our measure of live Classic publications, November 28, 2026"
       },
@@ -291,7 +291,7 @@
         },
         {
           "label": "Subtitle",
-          "value": "The dek, one sentence, at 18 px on 24 px lines"
+          "value": "The deck, one sentence, at 18 px on 24 px lines"
         },
         {
           "label": "Kicker",
@@ -467,7 +467,7 @@
     },
     {
       "id": "22.7",
-      "title": "Keep the share image’s words inside the centered square that every crop keeps.",
+      "title": "Keep the share image’s words inside the centered square that each crop in Substack’s lists keeps.",
       "rule": [
         "Set the kicker and the post’s title inside the centered 630 by 630 px square of the 1,200 by 630 px share image, with the wordmark and the 96 px sign-off on a Charcoal foot band. Leave the focal point at the center. Substack cuts the picture to a square, a 16:9 and a 3:2 for its own lists, and each keeps that square whole.",
         "Set this card as every post’s share image. A chart never takes its place, since no crop would keep the chart with its source line."
@@ -519,7 +519,7 @@
         },
         {
           "label": "Crops",
-          "value": "Square 630 by 630; landscape 16:9; thumbnail 3:2; portrait 9:16 for the Share Center only"
+          "value": "Square 630 by 630; landscape 16:9; thumbnail 3:2; portrait 9:16 for the Share Center only, which cuts the words at both sides"
         }
       ],
       "related": [
@@ -722,7 +722,7 @@
         },
         {
           "label": "Postal address",
-          "value": "“the sender’s current street address, a Post Office box the sender has accurately registered with the United States Postal Service, or a private mailbox the sender has accurately registered with a commercial mail receiving agency” (16 CFR 316.2(p))"
+          "value": "“the sender’s current street address, a Post Office box the sender has accurately registered with the United States Postal Service, or a private mailbox the sender has accurately registered with a commercial mail receiving agency that is established pursuant to United States Postal Service regulations” (16 CFR 316.2(p))"
         },
         {
           "label": "Whether it is commercial",
@@ -837,7 +837,7 @@
     },
     {
       "chapter": "04",
-      "reason": "Ampersand B on the Charcoal tile, the hinge headline and the hinge divider (Rules 04.3, 04.4 and 04.7)."
+      "reason": "Ampersand B on the Charcoal tile and the hinge divider (Rules 04.4 and 04.7)."
     },
     {
       "chapter": "05",
@@ -885,6 +885,7 @@
     "Source: U.S. Census Bureau, County Business Patterns, civic and social organizations (NAICS 813410), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March. The post’s chart.",
     "Source: U.S. Census Bureau, County Business Patterns, newspaper publishers (NAICS 511110), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March. The email’s chart.",
     "Source: Federal Register, document 2026-22216, AmeriCorps, “Agency Information Collection Activities; Comment Request; AmeriCorps Application Questions”, 91 FR 68497, October 30, 2026, docket CNCS-2026-0364, read in the Government Publishing Office’s edition, November 28, 2026. The post’s step; comments close December 29, 2026.",
-    "Source: Federal Register, document 2026-23351, docket FDA-2025-N-2699, November 17, 2026, retrieved November 21, 2026. The email’s last story."
+    "Source: Federal Register, document 2026-23351, Food and Drug Administration, “Rulemaking To Provide That N-acetyl-L-cysteine Is Not Excluded From the Dietary Supplement Definition”, proposed rule, 91 FR 73717, November 17, 2026, docket FDA-2025-N-2699. Retrieved November 21, 2026. The email’s last story; comments close January 19, 2027.",
+    "Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Annual Statistics 2015 and 2025, Tables 17 and B-5, homeownership rate by age of householder with margins of error, 2015 and 2025, United States. Retrieved November 11 and 12, 2026. Survey estimates; the 2025 average leaves out October, when no data were collected; margins of the changes computed by Oath & Action. The welcome emails."
   ]
 }
