@@ -137,3 +137,21 @@ Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-Review-Craft-Brand
 | CR-11 | A43's PDF embeds Inter as Type 3 glyphs: embed it as a CID TrueType font as Inter Tight already is, if `document.mjs` can without a new install; otherwise "Not fixed" with chat 15's PDF work (15a-MS-2) | Engineer |
 | CR-12 | One overlay line, two meanings: A27's dashed crop edge and solid safe square against A38's dash-dot safe area, dashed caption zone and solid watermark box. Rule one vocabulary for chapters 22 and 23's overlays and apply it | Design director (ruling); engineer |
 | BB13b-3 | The reader recommends closing it: the flat top and foot are drawn into the 24 px master itself. Confirm and close | Design director |
+
+### Addendum 4, 00:28 UTC December 2: accessibility (AX)
+
+Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-Review-Accessibility.md`. AX-2 (Rule 23.21's two identical link texts) was fixed in the design director's turn 1; the reader confirms it in the second pass.
+
+| Code | What | Owner |
+|---|---|---|
+| AX-1 (Must) | 19 frames label a size "our estimate, not measured" on the picture while the alt states it as a measure: each alt carries the same label | Editor |
+| AX-3, AX-4 | 54 of 96 frames' alts and chat 13b's 11 failure pictures leave out words they show (AL-63): every word a frame shows in its alt | Editor; engineer for A40's alt join (AX-6) |
+| AX-5 | Chapter 23's X, Threads and Instagram plates and the LinkedIn link frames shrink on a phone with no line to their files (DR-332, with AL13b-4) | Design director; editor |
+| AX-6 | A40's alts run the photo's words together (with ED14b-1's periods) | Engineer |
+| AX-7 | The transcript's "On screen" lines sit after the words, not at their times | Engineer; editor |
+| AX-8 | The PDF's last page breaks the locked tagline and the address across lines | Engineer |
+| AX-9 | Rule 22.1's failure picture is `aria-hidden` but not `inert` | Design director |
+| AX-10 | Exports with no alt field carry no `carried_by` (with AL14-9) | Engineer |
+| AX-11 | A38's landscape end frame numbers its legend 1, 2, 3, 5 (with CR-2) | Engineer; editor |
+| AX-12 | A29's content line runs through the first letter of every line | Engineer |
+| PDF tool | `tools/pdf_tags.py` rewrites the PDF it reads; a report run must leave the file byte for byte | Engineer |

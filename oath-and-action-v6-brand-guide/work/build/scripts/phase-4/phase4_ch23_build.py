@@ -876,45 +876,46 @@ PAGES = {
     },
     # A40: TikTok, S20 in five photos (DL14-6); photo 1 and 2 print S20's own title, grade and drawing
     'A40': {
-        'profile': {'bio': {'tiktok': TAGLINE}},
-        'kicker': ['Finding', ' · Housing'],
-        'chart_measure': 'Homeownership rate, percent of households, by age of the householder',
-        'record': phrases_in('Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025', S20['source'], 'A40 record'),
+        # DF6 (chat 14b, the editor): the tagline, then one line on what we post, inside TikTok's 80 characters
+        'profile': {'bio': {'tiktok': TAGLINE + ' Every post ends on a step to take.'}},
+        # CD-M7 and CE1: photo 1 carries no kicker; its first line is S20's own evidence line (DL14-6), and a "Finding"
+        # kicker breaks Rule 01.21. CR-10: a short headline with the figure, then S20's title in the reading style
+        'headline': _A40_HEAD,
+        'heads': _A40_HEADS,
+        'chart_measure': _A40_MEASURE,
+        'record': _A40_REC,
         'source_short': phrases_in('Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 '
                                    'and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out '
                                    'October; margins of the changes computed by Oath & Action.', S20['source'],
                                    'A40 source_short'),
-        'notes': [S20['spec']['notes'][0], S20['spec']['notes'][2]],
+        # ST-7: photo 4 carries S20's note on the 2015 start beside the October gap, both word for word
+        'notes': [S20['spec']['notes'][0], _A40_NOTE4],
         'place': '{n} of {total}',
-        'step': (f'Comment to the {STEP["agency"]} on the {STEP["survey"]} by {STEP["closes"]}: email {STEP["email"]} '
-                 f'or go to Regulations.gov, docket {STEP["docket"]}.'),
+        'step': _A40_STEP,
         'post_title': _S20_LEAD,
-        # Rule 23.20's table prints each photo's words in order; the description carries every one of them
+        # Rule 23.20's table prints each photo's words in the order the photo draws them, record lines included (CE2,
+        # CD-M7); the description carries every one of them
         'photos': [
-            ['Finding · Housing', S20['title'], S20['grade'], '1 of 5'],
-            ['Finding', f'{_S20_FROM} and {_S20_TO}', _S20_CHART, 'Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025', '2 of 5'],
-            [S20['spec']['notes'][0], '3 of 5'],
-            [S20['spec']['notes'][2], '4 of 5'],
+            [f'{S20["label"]} · {S20["grade"]}', _A40_HEAD, S20['title'], _A40_REC, '1 of 5'],
+            [f'{S20["label"]} · {_A40_MEASURE}', f'{_S20_FROM} and {_S20_TO}', _S20_CHART, _A40_REC, '2 of 5'],
+            [_A40_HEADS['photo-3'], S20['spec']['notes'][0], _A40_REC, '3 of 5'],
+            [_A40_HEADS['photo-4'], _A40_NOTE4, _A40_REC, '4 of 5'],
             ['Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, '
              'United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath '
-             '& Action.',
-             f'Comment to the {STEP["agency"]} on the {STEP["survey"]} by {STEP["closes"]}: email {STEP["email"]} or go to '
-             f'Regulations.gov, docket {STEP["docket"]}.', '5 of 5'],
+             '& Action.', _A40_STEP, '5 of 5'],
         ],
         'post_description': '\n\n'.join([
-            f'Photo 1 of 5. Finding · Housing. {S20["title"]} {S20["grade"]}.',
-            f'Photo 2 of 5. Finding. The homeownership rate, percent of households, by age of the householder, '
-            f'{_S20_FROM} and {_S20_TO}: {_S20_CHART}. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025.',
-            f'Photo 3 of 5. {S20["spec"]["notes"][0]}',
-            f'Photo 4 of 5. {S20["spec"]["notes"][2]}',
-            f'Photo 5 of 5. {S20["source"]} Comment to the {STEP["agency"]} on the {STEP["survey"]} by {STEP["closes"]}: '
-            f'email {STEP["email"]} or go to Regulations.gov, docket {STEP["docket"]}.',
+            f'Photo 1 of 5. {S20["label"]} · {S20["grade"]}. {_A40_HEAD} {S20["title"]} {_A40_REC}.',
+            f'Photo 2 of 5. {S20["label"]} · {_A40_MEASURE}, {_S20_FROM} and {_S20_TO}: {_S20_CHART}. {_A40_REC}.',
+            f'Photo 3 of 5. {_A40_HEADS["photo-3"]}. {S20["spec"]["notes"][0]} {_A40_REC}.',
+            f'Photo 4 of 5. {_A40_HEADS["photo-4"]}. {_A40_NOTE4} {_A40_REC}.',
+            f'Photo 5 of 5. {S20["source"]} {_A40_STEP}',
             'The chart and its table are on our site, linked from our profile.']),
         'alt_short': {'photo-1': S20['title'], 'photo-2': f'A slope chart of the homeownership rate by age, {_S20_FROM} and '
                                                          f'{_S20_TO}: {_S20_CHART}.',
-                      'photo-3': S20['spec']['notes'][0], 'photo-4': S20['spec']['notes'][2],
-                      'photo-5': 'The source line, and the step: comment on the American Community Survey by '
-                                 f'{STEP["closes"]}.'},
+                      'photo-3': S20['spec']['notes'][0], 'photo-4': _A40_NOTE4,
+                      'photo-5': f'The source line, and the step: comment on the {STEP["survey"]}, a different '
+                                 f'{STEP["agency"]} survey, by {STEP["closes"]}.'},
         'view_alts': {
             'photo-2-app-390': ('The chart’s photo full screen on a 390 px phone in TikTok, with TikTok’s buttons and its '
                                 'caption drawn as labeled boxes over the right edge and the Charcoal band, and every word of '

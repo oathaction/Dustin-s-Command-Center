@@ -45,6 +45,10 @@ Bytes: chapter 22's JSON 39,064 to 39,316, its specimens 51,751 both times; chap
 phase4_ch22_build.py: done, design director's now, 00:07 UTC
 phase4_ch23_build.py: done, design director's now, 00:07 UTC
 
+### Turn 2 (from 00:24 UTC; this line written 00:26 UTC)
+
+In progress: chapter 22's words for Addenda 1 to 3 placed and checked (`--check` exit 0); chapter 23 next. The full list follows when the turn closes.
+
 ## Requests
 
 1. **Engineer:** the plates chapter 23's words now stale, A31, A32, A33, A34, A35, A36, A38, A39 and A40 (the strict build's 41 warnings at 00:05 UTC, every one "its words in phase4_ch23_build.py"), rebuilt with "Words for" 1 to 5, then chapter 23's generator again. Nothing in chapter 22's words stales a plate.
