@@ -1,0 +1,798 @@
+{
+ "title": "Creative director’s rescore for Phase 4, chat 14b, after the fix pass: chapters 22 and 23 by rule group and whole, and the application kit’s exports A22 to A43",
+ "date": "2026-12-02",
+ "author": "Creative director (oa-creative-director), subagent of the main session, resumed",
+ "pass": "rescore after the fix pass",
+ "first_pass_of_review": "chat 14b",
+ "basis": "The fix brief’s section 6 with addenda 1 to 5; the owners’ notes (editor, design director, Engineer R, Engineer T), Done and Not fixed; the evidence reader’s SB-1 and SB-2; the accessibility reader’s second pass; the final capture set (scratchpad c14b/captures-final: all 76 plates at 1440 px in contact sheets at 0.8, pixel-compared with the first set, 71 of 76 changed; the carousel and the opener at 390 px; s-22-opener, s-22-10 at 2x; two plates on the Charcoal stage); the exports at true size or half size (the six carousel slides, X square 4, the LinkedIn card, A43 page 1 rendered by pdftoppm, the five TikTok photos, photo 2 at true size with its ink rows measured by script); the chapter files’ new instructions, intros and Rule 22.7 and 23.10’s words. Commit 5a2a6c73, page 14,646,798 bytes.",
+ "review": "work/handoffs/phase-4/20261202_Chat-14b-CD-Rescore.md",
+ "first_pass_scores": "work/handoffs/phase-4/20261202_Chat-14b-CD-Scores.json",
+ "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "items": [
+  {
+   "key": "C22-S",
+   "name": "Chapter 22, Rules 22.1 to 22.3: the publication on Substack",
+   "anchor": "#rule-22-1 to #rule-22-3; s-22-1-* to s-22-3-*; A22, A23, A25, A28",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The standard-ground label now sits under the imported email’s last whole line (\"Every explainer starts from a public record\") with clear space (CD-M1, seen at 1440 and 390 px); the 1440 px frames still carry 3 px measure notes (CD-S1, for board 2).",
+    "clarity": "Each rule says what to set and why, and the switches now name their file (\"Show the safe areas: the logo file\").",
+    "brand_fidelity": "B on the Charcoal tile, the name drawn from the masters on an opaque ground, a Charcoal accent, and the reader promise exact.",
+    "usefulness": "Every setting with its token, every file’s size and the Substack draw sizes, as before.",
+    "evidence_honesty": "Measured and estimated sizes kept apart, and the welcome emails’ S20 finding now says it passes its margin of error (SB-2).",
+    "accessibility": "Opaque grounds, file lines under 48em for the wordmark and banner, and full alts (AX-1, AX-3 hold)."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C22-P",
+   "name": "Chapter 22, Rules 22.4 to 22.7: a post",
+   "anchor": "#rule-22-4 to #rule-22-7; s-22-4-* to s-22-7-*; A26, A27",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Both crops and their lines now stand whole in s-22-7-correct (\"The landscape crop at 360 px: our estimate\"), and the 3:2 and 9:16 crops are solid edges, the keep-square dashed (CR-12).",
+    "clarity": "Rule 22.7’s title now says the square \"each crop in Substack’s lists keeps\", and its Crops row says the Share Center’s 9:16 cuts the words.",
+    "brand_fidelity": "Typed titles, a share card in the section style with the keylined sign-off, no working red in the post.",
+    "usefulness": "Column widths, the 327 px drawing, the heading sizes and the four crops, exact.",
+    "evidence_honesty": "s-22-6-failure is now S28 as the chart kit draws it for the 728 px column, shown at 358 px; its one fault is its size (SB-2 holds).",
+    "accessibility": "Live text above every picture, real headings, the floor worked out for each column."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 3,
+    "accessibility": 4
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    },
+    "evidence_honesty": {
+     "from": 3,
+     "to": 5
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C22-E",
+   "name": "Chapter 22, Rules 22.8 to 22.11: the working email",
+   "anchor": "#rule-22-8 to #rule-22-11; s-22-8-* to s-22-11-*; A29",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The end view starts at the step, clear of the hinge divider (CD-M3), the docket stays whole (\"FDA-2025-N-2699.\" on one line, CD-S4), and the content line sits clear of every letter (AX-12).",
+    "clarity": "The images-off view, the dark treatment and the plain-text part each show one condition, with lines that open the HTML and the text part.",
+    "brand_fidelity": "The Charcoal masthead with L3, the docket panel, the keylined red ask and the sign-off.",
+    "usefulness": "Everything a sending service needs, as before.",
+    "evidence_honesty": "The FDA source line now names the agency, the title and 91 FR 73717 (ST-5), and the CAN-SPAM definition is quoted whole (ST-6).",
+    "accessibility": "The dark gutter now takes Charcoal (AL13b-5), the WCAG rows match the words (AL13b-10), and the email passes axe in eight cases."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C22",
+   "name": "Chapter 22 whole, with its opener, the cover’s place and the files extra",
+   "anchor": "#newsletter-and-email; s-22-opener, s-22-cover, s-22-files",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The redrawn opener shows the post at 390 px beside the email at 375 px at one scale, but the email’s view still ends through a line, \"Paid employees of newspaper publishers, print and\", the frame’s edge cutting its letters at 1440 and 390 px (seen at 2x): the crop_para view does not end at a whole paragraph.",
+    "clarity": "The new instruction speaks for the whole chapter (\"Set up our Substack from our tokens and masters, and build an email …\"), and the intro now says how an estimate, a switch and a legend read.",
+    "brand_fidelity": "One family with chapters 18 and 20.",
+    "usefulness": "s-22-files lists each file once and points to the kit’s README; two rows name the wrong application (\"Chart in a post\" for `20261202_Substack-Post-First-Screen-1440x900.png`, \"Welcome image\" for the welcome page’s 1440 px PNG).",
+    "evidence_honesty": "SB-2 holds on every figure; four domains under chat 13b’s count, with the count’s method for Dustin.",
+    "accessibility": "AL13b-4’s lines are placed; five small alt gaps remain in A26 and A28 (AX-3, low)."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 3,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "changed_from_first_pass": {
+    "clarity": {
+     "from": 4,
+     "to": 5
+    },
+    "usefulness": {
+     "from": 3,
+     "to": 4
+    },
+    "evidence_honesty": {
+     "from": 4,
+     "to": 5
+    }
+   },
+   "to_lift": {
+    "craft": "Engineer R (`kit-frame.mjs` `crop_para`, A29 `375-opener`): end the view 24 px under the last whole paragraph and take out every later node, as R-1 already does for A28’s windows, so the frame shows no part of \"Paid employees …\"; rerun A29 and chapter 22’s generator, and check s-22-opener at 1440 and 390 px. Short pass: yes."
+   },
+   "specimens_under_the_bar": [
+    "s-22-opener"
+   ],
+   "should_fix": [
+    "CD2-S1",
+    "CD2-S3"
+   ],
+   "ready": false
+  },
+  {
+   "key": "C23-A",
+   "name": "Chapter 23, Rules 23.1 to 23.3: what the platforms share",
+   "anchor": "#rule-23-1 to #rule-23-3; s-23-1-* to s-23-3-*; A22, A33",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "The avatar labels now clear their frames’ rules (CD-S9), and the cards hold their floor and safe box.",
+    "clarity": "One avatar, one card size and two alts, each shown plainly; s-23-1-failure now draws the circle the app cuts.",
+    "brand_fidelity": "Every card now takes a plain headline with no B (CE1, Rules 02.27 and 14.141), so recognition rests on the Charcoal band, the kicker and the 96 px sign-off; correct by the approved rules, and a step back in distinctiveness I put to Dustin.",
+    "usefulness": "Sizes labeled measured or estimated, the floor, the safe box and each platform’s limits.",
+    "evidence_honesty": "Measured and estimated kept apart, with dates; the alts say so where the picture does (AX-1).",
+    "accessibility": "Two alts a picture, every word carried in the post."
+   },
+   "first_pass_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "changed_from_first_pass": {
+    "brand_fidelity": {
+     "from": 5,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23-X",
+   "name": "Chapter 23, Rules 23.4 and 23.5: X",
+   "anchor": "#rule-23-4, #rule-23-5; s-23-4-*, s-23-5-*; A30, A35 (x-1 to x-4), A37",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "\"Public Law 119-12.\" now stands whole on the fourth square and on slide 5 (CD-M5).",
+    "clarity": "The grid view draws X’s name, handle and post above the four squares (AL13b-2), so the plate reads as a post.",
+    "brand_fidelity": "The avatar, the header and the link card read as ours.",
+    "usefulness": "The crop bands, the avatar box, the 2:1 band and the link card cut, exact.",
+    "evidence_honesty": "Every X position labeled our estimate.",
+    "accessibility": "The post carries the finding and source in 230 characters with the link on its own line."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23-T",
+   "name": "Chapter 23, Rule 23.6: Threads",
+   "anchor": "#rule-23-6; s-23-6-*; A31",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Unchanged and clean; the card takes CE1’s plain headline.",
+    "clarity": "One plain point.",
+    "brand_fidelity": "The avatar and the card carry the system.",
+    "usefulness": "Measured sizes and limits.",
+    "evidence_honesty": "Threads measured at both widths, dated.",
+    "accessibility": "Post words carry the finding and the source."
+   },
+   "first_pass_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_from_first_pass": {},
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23-I",
+   "name": "Chapter 23, Rules 23.7 to 23.10: the carousel, Instagram’s grid, the chart card and the story",
+   "anchor": "#rule-23-7 to #rule-23-10; s-23-7-* to s-23-10-*; A32, A34, A35, A36",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Carousel slides 2 to 5 now set each step’s name at 110 px over its date and sentence, with the tracker as the exhibit at the foot (CD-S5): a set that fills its field.",
+    "clarity": "Each slide holds one step, \"Step 4 · February 13, 2025\" over \"Slide 3 of 6\" in the band; s-23-10’s caption says the scale it shows.",
+    "brand_fidelity": "The guide’s own tracker, the Charcoal band and the sign-off on every slide; the cards’ B is gone by CE1.",
+    "usefulness": "The tracker’s scale, the band, the story’s zones and both crops.",
+    "evidence_honesty": "s-23-9-failure is now S19, the kit’s page chart of the same BJS figures, all 50 rates checked (SB-2).",
+    "accessibility": "Under 48em the slides stand one a line at the column’s width (CD-M9), each with a line to its file (AX-5)."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 3
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    },
+    "evidence_honesty": {
+     "from": 3,
+     "to": 5
+    },
+    "accessibility": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23-V",
+   "name": "Chapter 23, Rules 23.11 to 23.14 and the caption files",
+   "anchor": "#rule-23-11 to #rule-23-14; s-23-11-* to s-23-14-*, s-23-captions; A38",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "s-23-13-failure is S04 by the kit with no source line, the title leading opens (CR-5), and keys sit clear of every layer, though in the wide title frame key 2 now floats about 120 layout px above the caption zone it keys (low).",
+    "clarity": "The overlay vocabulary is stated in the opening and applied: dashed for our area, hatched for a platform’s parts.",
+    "brand_fidelity": "L8, the Charcoal band, the name plate and the tagline exact.",
+    "usefulness": "Every zone in pixels, caption sizes, the end screen box, the hold time, files in two formats.",
+    "evidence_honesty": "The script is labeled Illustrative in the captions extra, the transcript, each WebVTT NOTE and the manifest (CE3, ST-3); the margins say they come from ads (ST-2).",
+    "accessibility": "The transcript runs a paragraph a frame with the name twice and the step with its email and docket (AL14-2, AL14-7, AX-7), and Rule 23.12 states the flash limit (AL14-3); version A’s 8.8 px chart words on a phone stay Dustin’s choice (DR-350)."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 3
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    },
+    "accessibility": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23-Y",
+   "name": "Chapter 23, Rules 23.15 to 23.17: YouTube",
+   "anchor": "#rule-23-15 to #rule-23-17; s-23-15-* to s-23-17-*; A39",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "Banner, thumbnail and Shorts cover unchanged and clean; the banner’s band is now a shade and its word box dashed (CR-12).",
+    "clarity": "The web band at three widths teaches the banner at a glance.",
+    "brand_fidelity": "Type over the Charcoal strip beside the avatar.",
+    "usefulness": "Exact sizes, now with YouTube’s 1,235 by 338 px stated beside our scaling (ST-2).",
+    "evidence_honesty": "Measured, stated and not measured kept apart.",
+    "accessibility": "The thumbnail says only the title’s words; the page PNG carries an alt pair (AL14-9)."
+   },
+   "first_pass_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "changed_from_first_pass": {},
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23-K",
+   "name": "Chapter 23, Rules 23.18 to 23.20: TikTok",
+   "anchor": "#rule-23-18 to #rule-23-20; s-23-18-* to s-23-20-*; A40",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Photo 2’s record line now clears S20’s axis rules (CD-M6), but it ends 5 px above \"2 of 5\" (ink rows 1,184 to 1,218, then 1,223), where photos 1, 3, 4 and 5 leave 188 to 282 px, so the record line and the place read as one block at true size.",
+    "clarity": "s-23-20’s rows and description now match the photos word for word, record lines included (CD-M7), and photos 3 and 4 open on heads (\"What the rise means\", \"About the two years\").",
+    "brand_fidelity": "One working red on the chart, the sign-off, the Charcoal foot band; photo 1 now leads with a 110 px headline.",
+    "usefulness": "The layout, the chart width and the UTF-16 counts, and a table that tells a producer the truth.",
+    "evidence_honesty": "s-23-19-failure is S20 drawn by the kit for 722 px (SB-2), and the step names \"a different Census Bureau survey\" (RP1).",
+    "accessibility": "The description carries every word the photos print, and the alts read as sentences with values in pairs (AX-6)."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 3
+   },
+   "changed_from_first_pass": {
+    "clarity": {
+     "from": 3,
+     "to": 4
+    },
+    "evidence_honesty": {
+     "from": 3,
+     "to": 5
+    },
+    "accessibility": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {
+    "craft": "Design director chooses, Engineer R applies in `social.mjs` `a40_photos()`: give photo 2’s record line 24 px or more above \"2 of 5\", the guard the other photos keep, by drawing S20 on a layout about 30 px shorter (about 65 px of axis runs below its Under 35 row) or by a one-line record line in the evidence reader’s words; rerun A40 and chapter 23’s generator. Short pass: yes."
+   },
+   "specimens_under_the_bar": [
+    "s-23-19-correct"
+   ],
+   "should_fix": [],
+   "ready": false
+  },
+  {
+   "key": "C23-L",
+   "name": "Chapter 23, Rules 23.21 to 23.24: LinkedIn",
+   "anchor": "#rule-23-21 to #rule-23-24; s-23-21-* to s-23-24-*; A33 linkedin, A41, A43",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The card and page 1 take plain headlines that fit (\"Household income by fifth, 2025.\", 914 of 952 px); Inter still reaches the PDF as Type 3 glyphs (CR-11, for chat 15).",
+    "clarity": "Each rule one point; each page one thought with its place.",
+    "brand_fidelity": "One form across the covers, the card and the six pages.",
+    "usefulness": "Footprints, the ALT field, the page size, the tags and now FU2’s limits in the specifications.",
+    "evidence_honesty": "FEC sums labeled, ACS margins stated, the profile labeled our estimate.",
+    "accessibility": "The PDF draws each value once, its heads extract in their own case, page 5’s source reads with its spaces, and the bookmarks keep their words (AL14-4, AL14-5, PR-S6); pypdf still reads capitals, for the device script."
+   },
+   "first_pass_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 3
+   },
+   "changed_from_first_pass": {
+    "accessibility": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "C23",
+   "name": "Chapter 23 whole, with its opener and the files extra",
+   "anchor": "#social-and-video; s-23-opener, s-23-files",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Every group’s Must fix landed; the one spacing slip left sits in C23-K and AK2.",
+    "clarity": "The opening now says what an estimate, a switch, a legend and each overlay form mean.",
+    "brand_fidelity": "Recognizable by bands, kickers and the sign-off; narrower without B on the cards (CE1).",
+    "usefulness": "s-23-files carries the avatars and marks version B as waiting on Dustin; the kit’s README answers the producer.",
+    "evidence_honesty": "Every failure draws a real chart, every figure holds (SB-2), and the opening’s sentence on what is real is exact (ST-8).",
+    "accessibility": "Lines to every file under 48em, one slide a line, the transcript and the PDF fixed; axe 0 at both widths."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "changed_from_first_pass": {
+    "craft": {
+     "from": 3,
+     "to": 4
+    },
+    "evidence_honesty": {
+     "from": 4,
+     "to": 5
+    },
+    "accessibility": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {},
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": true
+  },
+  {
+   "key": "AK2",
+   "name": "The application kit’s exports A22 to A43",
+   "anchor": "work/build/exports/phase-4/ (2026112* and 20261201_* files), work/build/app-kit/",
+   "stage": "Phase 4, chat 14b, rescore after the fix pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "194 exports at 0 faults, but A40’s photo 2 sets its record line 5 px above its place line, and A43 embeds Inter as Type 3 glyphs (CR-11, chat 15).",
+    "clarity": "Names carry date, application and size; the manifest carries alts, carried_by and words.",
+    "brand_fidelity": "Masters, keylines and the 96 px sign-off; plain card headlines by CE1.",
+    "usefulness": "A README with five recipes, staged exports that land only at 0 faults, check-dimensions with each row’s status, and export_checks reading every picture.",
+    "evidence_honesty": "Source and record lines travel inside the pictures; board-only proposals left the folder (PR-S8), and version B’s still is marked in the guide as waiting, though its file sits in the exports folder unmarked by name.",
+    "accessibility": "Alt pairs and carried_by on every file that needs them (AX-10, AL14-9), the PDF and transcript fixed."
+   },
+   "first_pass_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "changed_from_first_pass": {
+    "usefulness": {
+     "from": 4,
+     "to": 5
+    },
+    "accessibility": {
+     "from": 3,
+     "to": 4
+    }
+   },
+   "to_lift": {
+    "craft": "As C23-K’s instruction (A40 photo 2). CR-11 stays with chat 15’s PDF work and does not hold the score. Short pass: yes."
+   },
+   "specimens_under_the_bar": [],
+   "should_fix": [],
+   "ready": false
+  }
+ ],
+ "totals": {
+  "ready": [
+   "C22-S",
+   "C22-P",
+   "C22-E",
+   "C23-A",
+   "C23-X",
+   "C23-T",
+   "C23-I",
+   "C23-V",
+   "C23-Y",
+   "C23-L",
+   "C23"
+  ],
+  "not_ready": [
+   "C22",
+   "C23-K",
+   "AK2"
+  ],
+  "under_4": [
+   "C22.craft",
+   "C23-K.craft",
+   "AK2.craft"
+  ],
+  "first_pass_ready": [
+   "C23-A",
+   "C23-T",
+   "C23-Y"
+  ],
+  "should_fix": 3,
+  "specimens_under_the_bar": [
+   "s-22-opener",
+   "s-23-19-correct"
+  ]
+ },
+ "lowest_score_by_item": {
+  "C22-S": 4,
+  "C22-P": 4,
+  "C22-E": 4,
+  "C22": 3,
+  "C23-A": 4,
+  "C23-X": 4,
+  "C23-T": 4,
+  "C23-I": 4,
+  "C23-V": 4,
+  "C23-Y": 4,
+  "C23-K": 3,
+  "C23-L": 4,
+  "C23": 4,
+  "AK2": 3
+ },
+ "first_pass_must_fix": {
+  "CD-M1": "Closed: the label stands under the last whole line (R-1), seen at 1440 and 390 px.",
+  "CD-M2": "Closed: both crops and their lines whole.",
+  "CD-M3": "Closed: the end view starts at the step, clear of the divider.",
+  "CD-M4": "Closed: one row a file; two application labels wrong (CD2-S1).",
+  "CD-M5": "Closed: \"Public Law 119-12.\" whole on square 4 and slide 5.",
+  "CD-M6": "Half closed: the record line clears the axis rules, and now sits 5 px above the place line (C23-K’s instruction).",
+  "CD-M7": "Closed: rows and description from the drawn words, record lines included.",
+  "CD-M8": "Closed: four failures drawn by the chart kit (S28, S19, S04, S20), signed off by the evidence reader (SB-2).",
+  "CD-M9": "Closed: one slide a line under 48em."
+ },
+ "first_pass_should_fix": {
+  "CD-S1": "Not fixed; board 2 (CD2-S3).",
+  "CD-S2": "Closed.",
+  "CD-S3": "Closed in words and layout; the email view’s crop still cuts a line (C22’s instruction).",
+  "CD-S4": "Closed.",
+  "CD-S5": "Closed for the carousel and photos 3 and 4.",
+  "CD-S6": "Closed: \"Step 4 · February 13, 2025\"; the band keeps \"Slide 3 of 6\" as Rule 23.7 asks.",
+  "CD-S7": "Ruled by the design director, measured: each upright keeps its band by its job (a video frame’s under its captions, a still’s at its foot), since one band run to the foot would leave A38’s frames at 39 to 44 percent Newsprint. I accept it.",
+  "CD-S8": "Closed.",
+  "CD-S9": "Closed.",
+  "CD-S10": "Closed.",
+  "CD-S11": "Closed in the guide; version B’s file sits unmarked by name in the exports folder.",
+  "CD-S12": "Closed (CR-9): overlay lines visible on a Charcoal stage."
+ },
+ "second_pass_instructions": [
+  {
+   "item": "C22",
+   "criterion": "craft",
+   "instruction": "Engineer R (`kit-frame.mjs` `crop_para`, A29 `375-opener`): end the view 24 px under the last whole paragraph and take out every later node, as R-1 already does for A28’s windows, so the frame shows no part of \"Paid employees …\"; rerun A29 and chapter 22’s generator, and check s-22-opener at 1440 and 390 px. Short pass: yes.",
+   "owner": "Engineer R",
+   "short_second_pass": true
+  },
+  {
+   "item": "C23-K",
+   "criterion": "craft",
+   "instruction": "Design director chooses, Engineer R applies in `social.mjs` `a40_photos()`: give photo 2’s record line 24 px or more above \"2 of 5\", the guard the other photos keep, by drawing S20 on a layout about 30 px shorter (about 65 px of axis runs below its Under 35 row) or by a one-line record line in the evidence reader’s words; rerun A40 and chapter 23’s generator. Short pass: yes.",
+   "owner": "design director, then Engineer R; the evidence reader if the record line’s words change",
+   "short_second_pass": true
+  },
+  {
+   "item": "AK2",
+   "criterion": "craft",
+   "instruction": "The same fix as C23-K (A40 photo 2’s export).",
+   "owner": "Engineer R",
+   "short_second_pass": true
+  }
+ ],
+ "should_fix": {
+  "CD2-S1": "s-22-files names two files’ application wrongly: \"Chart in a post\" for the post’s first screen and \"Welcome image\" for the welcome page. Write \"A post’s first screen\" and \"Welcome page\". Owner: editor (the design director’s `s22_files()` if the label comes from layout). Low.",
+  "CD2-S2": "In A38’s wide title frame with the safe areas on, key 2 sits in the safe area about 120 layout px above the caption zone it keys, where it reads as keying the question. Seek the key’s place on the zone’s own edge first (`kit-frame.mjs`, `key_layers`, A38 only). Owner: Engineer R. Low.",
+  "CD2-S3": "CD-S1 stands Not fixed (Engineer R): measure notes still draw at 3 to 6 px inside the 1440 px frames shown at 50 percent. For board 2 with a recommendation: a note with no box as a legend line under the frame, a small contract change for the next chapter’s pass."
+ },
+ "chapters_22_23_finished": "Nearly. Every Must fix from my first pass landed but one half, and the chapters now read as one family with chapters 18 and 20: the redrawn carousel, TikTok’s headed photos and four failures drawn by the chart kit are work a leading firm would sign. Two spacing slips stand between them and a signature, the email view that ends through a line on chapter 22’s opener and TikTok photo 2’s record line 5 px above its place line; each is one change in a short second pass. After them I would sign both chapters, with CD2-S1 to CD2-S3 and the board’s choices open.",
+ "board_2_must_show": [
+  "Every channel’s applications at true size with their overlays and export sizes, after the fix pass, with each Must fix that touched a correct plate or an export shown before and after at true size (s-22-3, s-22-7, s-22-10, A35 x-4, A40 photo 2).",
+  "CE1 by name, though it follows approved rules: the cards before (hinge headlines with B) and after (plain headlines) side by side at true size, since B has left every social card and the cards now read as ours by their band, kicker and sign-off alone. My recommendation: keep the plain headlines, and at Phase 5 let one card a series take a hinge headline in Rule 02.27’s form where the record holds a true pair.",
+  "CD-S7’s ruling, as information: A38’s upright frames beside A40’s photos and the story, each band by its job, with the design director’s measured Newsprint shares.",
+  "CD-S1, the measure notes inside the 1440 px frames, with the legend-line fix proposed for a later pass.",
+  "DR-350, versions A and B side by side at a 390 px phone’s true scale (not the guide’s 278 px drawing), each with its smallest chart word and its source line’s size measured: by eye A’s chart words land near 9 px and its whole line near 8 px, B’s near 11 px. With version B, its caption file under AL-73’s options and the editor’s line under the second frame. My recommendation: B, with the whole line in the description and on the chart’s page and the source spoken, because a line no phone can read is not a source a viewer meets; whichever he chooses, a later pass can draw the chart by Rule 23.19’s method so its words reach 13 px.",
+  "DR-351: today’s story (A36) beside the S95 crop proposal at true size and in a phone with Instagram’s reply bar. My recommendation: keep A36 and leave S95’s spec as it is; the proposal’s words run to the 65 px side zones with no margin inside them, and a story with no alt is a pointer to the post, where the chart already is.",
+  "ED14-1 by name: chapter 16’s storyboard at 0:00 to 0:03 beside A38’s held title frame, and the two endings (chapter 16’s registration step, A38’s American Community Survey step) with the voice line that bridges a voting video to a comment on the ACS.",
+  "Chapter 16 by name: DD14-NF1 with EQ14-2, DL14-NF1 and AL14-1 with RL14-2, each original beside the proposal at true size.",
+  "The Substack questions: the wordmark upload test (RL13b2-4) with A23 and a 21:4 fallback drawn, so his answer can be either; the welcome emails’ cadence (ED2-NF4); the post’s Newsprint share under Substack’s layout (DD2-NF1); Instagram’s 3:4 beside our 4:5 (DD2-NF4).",
+  "The screenshots only his accounts can take (RL13b-1, RL13b-2, RL14-1, RL14-3, and the live sizes still unread), listed as a short checklist with the place each answer lands in the specifications file.",
+  "DD14-NF2 with RL14-5 and EQ14-1 and EQ14-3, low; and Inter’s × in file names in chapter 20’s approved table (CD-S11), by name.",
+  "The evidence reader’s three items for Dustin: S17’s approved title (\"enacted 274 public laws in 2023 and 2024\"), S95’s card qualification, and how Rule 01.9 counts steps; and the editor’s and Engineer T’s chapter 16 items by name: A01’s alt (\"the lockmark\") and A01’s five-line source line against Rule 23.2’s three.",
+  "The rescore table after the short second pass, every item named with its scores."
+ ],
+ "distinctiveness_test": [
+  {
+   "view": "The cards (A33, A35, A36) with the sign-off covered",
+   "verdict": "Read as ours by the Charcoal foot band, the kicker’s two weights and Inter Tight 800; with B gone, narrower than in the first pass."
+  },
+  {
+   "view": "The carousel",
+   "verdict": "Reads as ours by the guide’s own tracker and the band."
+  },
+  {
+   "view": "TikTok’s photos",
+   "verdict": "Read as ours by the kicker, the headline face, the one red line and the sign-off."
+  }
+ ],
+ "risks_for_dustin": [
+  "A chart still in a Substack post sets its words 1.6 times the post’s body on a desktop, and its source line prints twice, once in the picture and once in the caption. Both follow from one picture serving every width and from Rule 13.6; I would keep them.",
+  "The video’s step asks a viewer of a voting video to comment on the American Community Survey (RL14-11). It is real, national and dated, but the voice needs a line that says why it follows.",
+  "B no longer appears on any social card (CE1). It is the brand’s hinge, and the approved rules allow it only in Rule 02.27’s form; the cards are correct, but the brand’s most recognizable device now lives in the avatar alone on social."
+ ],
+ "tested": [
+  "Read the fix brief’s section 6 and addenda 1 to 5, the four owners’ notes (Done, Not fixed, rulings), the evidence reader’s SB-1 and SB-2 and the accessibility reader’s second pass.",
+  "Compared the 76 plates at 1440 px between the first and final capture sets pixel for pixel by script: 71 changed, 5 the same.",
+  "Looked at all chapter 22 plates and every chapter 23 plate that changed in contact sheets at 0.8, the redrawn failures at 1x, the carousel at 390 px, two plates on the Charcoal stage, and s-22-opener and s-22-10-correct at 2x and 390 px.",
+  "Looked at the six carousel slides, X square 4, the LinkedIn card, A43 page 1 (pdftoppm at 48 dpi), the five TikTok photos at half size and photo 2 at true size; measured the ink rows above each photo’s place line by script.",
+  "Read A43 with pdftotext and pdffonts; read the chapters’ new instructions and intros and Rules 22.7, 23.2 and 23.10’s words from the chapter files; read which views the opener places in s-22-opener."
+ ],
+ "not_tested": [
+  "No browser opened.",
+  "No contrast or Newsprint share measured; the 1024 and 360 px captures, the rule captures and most plates at 390 px and on Charcoal not looked at.",
+  "The headline widths taken from the design director’s table and by eye, not measured by me.",
+  "No figure checked against a source; SB-2 is the evidence reader’s."
+ ]
+}
