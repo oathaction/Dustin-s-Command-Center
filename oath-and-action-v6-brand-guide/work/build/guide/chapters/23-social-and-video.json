@@ -799,7 +799,7 @@
         "text": [
           "YouTube’s end screen covers what sits under its elements, does not show in a phone’s web browser, and lets a viewer hide it, so the step has to stand whole in the frame’s words and the voice. A viewer who cannot see the frame hears every word on it."
         ],
-        "basis": "Rules 02.23, 02.24, 12.3 and 16.10; YouTube Help on end screens, read December 1, 2026; the Census Bureau’s notice in the Federal Register of November 2, 2026; WCAG 2.2 success criterion 1.2.5"
+        "basis": "Rules 02.23, 02.24, 12.3 and 16.10; YouTube Help on end screens, read December 1, 2026; the Census Bureau’s notice in the Federal Register of November 2, 2026; WCAG 2.2 success criteria 1.2.5 and 2.3.1"
       },
       "correct": {
         "specimen": "s-23-12-correct",
@@ -835,6 +835,10 @@
           "value": "In the description, in words; none on the frame"
         },
         {
+          "label": "Flashes",
+          "value": "None: no two cuts between a light full frame, Newsprint or White, and a dark one, Charcoal, inside one second, counting the cut where a Short or a TikTok loops from the end frame back to the title frame"
+        },
+        {
           "label": "WCAG 2.2",
           "value": "1.2.5, 2.3.1"
         }
@@ -864,7 +868,7 @@
         "text": [
           "A figure without its source is a claim a viewer cannot check, and a video offers no page to scroll to. A viewer who pauses on the chart finds where its figures come from on the same frame."
         ],
-        "basis": "Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criteria 1.1.1 and 1.4.3"
+        "basis": "Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criterion 1.2.5"
       },
       "correct": {
         "specimen": "s-23-13-correct",
@@ -897,7 +901,7 @@
         },
         {
           "label": "WCAG 2.2",
-          "value": "1.1.1, 1.4.3"
+          "value": "1.2.5"
         }
       ],
       "related": [
@@ -1234,7 +1238,7 @@
         "text": [
           "A reader may stop on any photo, and TikTok gives a photo no alt text, so each photo has to make sense alone and say where its figures come from."
         ],
-        "basis": "Rules 02.24, 08.2, 14.141 and 23.7; TikTok for Developers, the photo post pages, read December 1, 2026; WCAG 2.2 success criterion 1.4.3"
+        "basis": "Rules 02.24, 08.2, 14.141 and 23.7; TikTok for Developers, the photo post pages, read December 1, 2026"
       },
       "correct": {
         "specimen": "s-23-19-correct",
@@ -1272,10 +1276,6 @@
         {
           "label": "Sign-off",
           "value": "The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons"
-        },
-        {
-          "label": "WCAG 2.2",
-          "value": "1.4.3"
         }
       ],
       "related": [

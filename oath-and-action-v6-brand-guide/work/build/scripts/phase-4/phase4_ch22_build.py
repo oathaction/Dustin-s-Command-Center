@@ -714,7 +714,8 @@ R['22.6'] = {
              'chart’s note on what the count leaves out in the paragraph after it.'],
     'why': 'Substack shows one picture at every width, so words drawn for the desktop column land at half their size on '
            'a phone. It crops a full-width picture taller than square, which would cut the source line away.',
-    'basis': 'Rules 13.1, 13.6 and 14.13; our measure of Substack’s column, November 25 and 28, 2026',
+    'basis': 'Rules 13.1, 13.6 and 14.13; WCAG 2.2 success criterion 1.1.1; our measure of Substack’s column, November 25 '
+             'and 28, 2026',
     'specs': [('Drawing', 'The chart kit’s own, at 327 px, with its source line and credit under it'),
               ('Export', '1,456 px wide and no taller than wide; this chart’s still is 1,456 by 1,309 px'),
               ('Smallest word', '57.9 px in the file; 28.9 px at 728 px, 14.2 px at 358 and 13.04 px at 328'),
@@ -768,14 +769,14 @@ R['22.7'] = {
 # ---- Group 3, the working email
 R['22.8'] = {
     'title': 'Build the email from layout tables in the system fonts, 600 px wide and fluid to 375.',
-    'rule': ['Lay the email out in tables marked as presentation, with every style inline, in Helvetica, Arial or a '
-             'sans-serif the reader’s system holds. Let the body run to 600 px and narrow with the screen, so a phone '
+    'rule': ['Lay the email out in tables marked as presentation, in the order a reader reads it, with every style '
+             'inline, in Helvetica, Arial or a sans-serif the reader’s system holds. Let the body run to 600 px and narrow with the screen, so a phone '
              'draws it at true size, and keep its HTML under 40,000 bytes. Give it a title that repeats the subject line '
              'word for word.'],
     'why': 'Mail apps strip styles and fonts they do not trust and shrink a fixed 600 px layout to fit a phone, where 13 '
            'px words land at about 8 px. Gmail cuts a message whose HTML passes about 102 KB, by Substack’s account.',
-    'basis': 'Rule 06.9; WCAG 2.2 success criteria 1.3.1, 1.3.2, 1.4.4, 1.4.10 and 3.1.1 through WCAG2ICT, the W3C’s '
-             'guidance for documents outside the web',
+    'basis': 'Rule 06.9; WCAG 2.2 success criteria 1.3.1, 1.3.2, 1.4.4, 1.4.10, 2.4.2 and 3.1.1 through WCAG2ICT, the '
+             'W3C’s guidance for documents outside the web',
     'specs': [('Width', '100 percent, at most 600 px; content 552 px at 600 and 343 px at 375'),
               ('Tables', '<code>role="presentation"</code>, no header cells'),
               ('Fonts', 'Helvetica, Arial, sans-serif; Georgia italic for a quotation'),
@@ -806,6 +807,8 @@ R['22.9'] = {
               ('Dark treatment', 'Newsprint grounds to Charcoal and words to Newsprint; the masthead, the fact panel and '
                                  'the footer keep Charcoal with a 1 px Stone line, the footer’s on its top edge'),
               ('Twins', 'The lockmark, the divider’s B and the chart each have a Charcoal twin with the same alt'),
+              ('Links', 'Underlined in both treatments, since the dark one gives a link the color of the words around it; '
+                        'the ask is a button'),
               ('Ask', 'White on Pillar Red, 4.17 to 1 at 19 px bold, in both')],
     'builders': ['Turn images off and dark mode on in your mail app, and read the email both ways.'],
     'correct_caption': 'The email at 600 px with images off, and at 375 px in the dark treatment.',
@@ -909,8 +912,8 @@ VIEW_WORDS = {'1080': '1,080 px, the file', 'substack-sizes': 'the sizes Substac
 WCAG = {
     '22.4': ['1.3.1', '1.4.5', '2.4.6'],
     '22.5': ['1.3.1', '2.4.6'],
-    '22.6': ['1.1.1', '1.4.3', '1.4.11'],
-    '22.8': ['1.3.1', '1.3.2', '1.4.4', '1.4.10', '3.1.1'],
+    '22.6': ['1.1.1'],    # chat 14b, the editor (AL13b-10): the rule states its alt and sizes, and no contrast
+    '22.8': ['1.3.1', '1.3.2', '1.4.4', '1.4.10', '2.4.2', '3.1.1'],    # AL13b-10: the email's title
     '22.9': ['1.1.1', '1.4.1', '1.4.3', '1.4.11'],
     '22.10': ['2.4.4', '2.5.8'],
 }

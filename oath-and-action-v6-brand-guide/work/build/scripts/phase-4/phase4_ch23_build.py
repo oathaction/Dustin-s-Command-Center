@@ -369,9 +369,18 @@ _T_COUNTS = 'states and DC with a minimum wage above the federal $7.25 on Januar
 _T_CONTEXT = 'Up from ' + str(ABOVE_2010[0]) + ' states and DC on January 1, 2010.'
 
 
+# AL13b-8 (chat 14b, the editor): a posted alt says who signs the picture in words a reader knows, and leaves the
+# sign-off out where its words already name Oath & Action; "lockmark" stays a guide term (chapter 08), never in an alt
+SIGNED = 'Signed Oath & Action at the lower right.'
+
+
+def _signed(alt):
+    return alt if 'Oath & Action' in alt else f'{alt} {SIGNED}'
+
+
 def _card_alt(kicker, head, figure, counts, context, source):
-    return (f'{kicker[0]}{kicker[1]}. {head[0]} and {head[1]} {figure}: {counts}. {context} In the dark band at the foot, '
-            f'the source: {source} The lockmark signs off at the lower right.')
+    return _signed(f'{kicker[0]}{kicker[1]}. {head[0]} and {head[1]} {figure}: {counts}. {context} In the dark band at '
+                   f'the foot, the source: {source}')
 
 
 # S62's record (A35): the slides' and squares' words, every date, vote and number read above
@@ -401,18 +410,18 @@ _TRACKER_DONE = 'the bill’s path as six numbered steps, with steps 1, 4, 5 and
 def _slide_alts():
     full, short = {}, {}
     h = f'{_A35_HEAD[0]} and {_A35_HEAD[1]}'
-    full['slide-1'] = (f'{_A35_KICKER[0]}{_A35_KICKER[1]}. {h} Under the headline, {_TRACKER_DONE}, then the line: '
-                       f'{_A35_NEVER} The band at the foot reads {_A35_RECORD}, and Slide 1 of 6, beside the lockmark.')
+    full['slide-1'] = _signed(f'{_A35_KICKER[0]}{_A35_KICKER[1]}. {h} Under the headline, {_TRACKER_DONE}, then the '
+                              f'line: {_A35_NEVER} The band at the foot reads {_A35_RECORD}, and Slide 1 of 6.')
     short['slide-1'] = f'{h[:-1]}: the record of S. 146, the TAKE IT DOWN Act, in six slides.'
     for i, st in enumerate(_A35_STEPS):
         step = f'{st["name"]}. Step {st["n"]} of 6 · {st["date"]}. {st["what"]}'
-        full[f'slide-{i + 2}'] = (f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and Slide '
-                                  f'{i + 2} of 6, beside the lockmark.')
-        full[f'x-{i + 1}'] = (f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and {i + 1} of 4, '
-                              'beside the lockmark.')
+        full[f'slide-{i + 2}'] = _signed(f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and '
+                                         f'Slide {i + 2} of 6.')
+        full[f'x-{i + 1}'] = _signed(f'At the top, {_TRACKER}. {step} The band at the foot reads {_A35_RECORD}, and '
+                                     f'{i + 1} of 4.')
         short[f'slide-{i + 2}'] = short[f'x-{i + 1}'] = f'Step {st["n"]} of 6, {st["date"]}: {st["what"]}'
-    full['slide-6'] = (f'{S62["label"]} · {S62["grade"]}. {S62["title"]} The band at the foot reads {_A35_SOURCE} Slide 6 '
-                       'of 6, beside the lockmark.')
+    full['slide-6'] = _signed(f'{S62["label"]} · {S62["grade"]}. {S62["title"]} The band at the foot reads '
+                              f'{_A35_SOURCE} Slide 6 of 6.')
     short['slide-6'] = S62['title']
     return full, short
 
@@ -430,8 +439,8 @@ _A34_ALT = (f'{S95["label"]} · {S95["grade"]}. {S95["title"]} A dot for each of
             'sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi '
             f'{RATE_MS} and Massachusetts {RATE_MA} are labeled, and a dashed line marks All states together: '
             f'{RATE_STATES}. Open dots mark states where prisons and jails form one system, so the rate includes jail '
-            f'populations. Each dot is a state, highest at the left. {_S95_SIGN}. The lockmark signs off at the lower '
-            'right.')
+            f'populations. Each dot is a state, highest at the left. {_S95_SIGN}.')
+_A34_ALT = _signed(_A34_ALT)      # S95's own sign line names Oath & Action, so the alt ends there (AL13b-8)
 _A34_SHORT = S95['title']
 
 # S24 (A37): the post's words carry the finding, its qualification and its publisher (DL13b-9, AL-46); its figures are the
@@ -499,6 +508,12 @@ _S76_FIG = S76_FIGURE.replace('\u00a0', ' ')
 # S18's note on the top 5 percent, for the post and page 3 (DL14-8)
 if '23.1 percent' not in S18['spec']['notes'][0] or 'before taxes' not in S18['spec']['notes'][1]:
     stop('s18.json', 'the notes no longer give the top 5 percent’s 23.1 percent and money income before taxes')
+
+# AL14-7 (chat 14b, the editor): the step with the ways to take it, in words, as the video's description and its
+# transcript both print it (A38 transcript.step, A39 video_description)
+_STEP_WAY = (f'The step: comment to the {STEP["agency"]} on the {STEP["survey"]}’s questions by {STEP["closes"]}, by email '
+             f'to {STEP["email"]}, naming the American Community Survey and the Puerto Rico Community Survey in the subject '
+             f'line, or at Regulations.gov, docket {STEP["docket"]}. Comments are a matter of public record.')
 
 PAGES = {
     'A30': {
@@ -635,6 +650,11 @@ PAGES = {
         'post': (S62['title'] + f' The Senate recorded no vote, and the House passed it {HOUSE_VOTE[0]} to '
                  f'{HOUSE_VOTE[1]}. ' + S62['spec']['notes'][0] + ' Source: Library of Congress, Congress.gov, S. 146, '
                  'actions, January 16 to May 19, 2025.'),
+        # AL13b-2 (chat 14b, the editor): X's four-picture post (x-1 to x-4) takes words of its own inside X's 280: the
+        # finding and its source's publisher, title and period in 256 characters or fewer, then the link on its own line,
+        # which X counts as 23 (Rule 23.3; check_limits())
+        'x_post': (S62['title'] + ' Source: Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, '
+                   f'2025.\n{ADDRESS}/charts/take-it-down-act (Illustrative)'),
     },
     'A36': {
         'kicker': ['Explainer', ' · Prisons'],
@@ -642,7 +662,7 @@ PAGES = {
         'figures': _STORY_LINES,
         'view_alts': {'story': f'Explainer · Prisons. State prisons and their rates. {_STORY_LINES[0][0]}: '
                                f'{_STORY_LINES[0][1]}. {_STORY_LINES[1][0]}: {_STORY_LINES[1][1]}. Every state’s rate: '
-                               'Bureau of Justice Statistics, Prisoners in 2023, Table 7. The lockmark at the foot of the '
+                               'Bureau of Justice Statistics, Prisoners in 2023, Table 7. Signed Oath & Action under the '
                                'words, over a Charcoal band where Instagram draws its reply bar.'},
     },
     'A37': {
@@ -773,6 +793,8 @@ PAGES = {
                         'the Census Bureau’s survey.'),
             'table_link': f'https://{ADDRESS}/charts/reported-voting-by-age#table',
             'table_words': 'The table behind chart S04, reported voting by age, 2020 and 2024',
+            # AL14-7: the transcript's last paragraph, whole, in place of "The step: " and the end frame's short step
+            'step': _STEP_WAY,
             # AL-59 and AL-73: an "On screen" line for every word a frame shows that nobody says, at its time, with S04's
             # whole source line word for word from s04.json at 0:08 and the table's link beside it (the data lead, SO-8)
             'on_screen': [
@@ -812,10 +834,7 @@ PAGES = {
             'Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, November 2020 and '
             f'2024.\nRead the transcript: {ADDRESS}/video/which-age-groups-reported-voting-in-2024 (Illustrative)\n\n'
             'These rates are what people told a Census survey, which runs higher than counted ballots.\n\n'
-            f'{S04["source"]}\n\n'
-            f'The step: comment to the {STEP["agency"]} on the {STEP["survey"]}’s questions by {STEP["closes"]}, by email '
-            f'to {STEP["email"]}, naming the American Community Survey and the Puerto Rico Community Survey in the subject '
-            f'line, or at Regulations.gov, docket {STEP["docket"]}. Comments are a matter of public record.'),
+            f'{S04["source"]}\n\n' + _STEP_WAY),
         'view_alts': {
             'banner': ('YouTube’s channel banner, 2,560 by 1,440 px, on Newsprint: the tagline “' + TAGLINE + '” '
                        'right-aligned in two lines in the middle band, over a thin Charcoal strip, and the rest of the '
@@ -1273,7 +1292,7 @@ R['23.12'] = {
            'viewer hide it, so the step has to stand whole in the frame’s words and the voice. A viewer who cannot see the '
            'frame hears every word on it.',
     'basis': 'Rules 02.23, 02.24, 12.3 and 16.10; YouTube Help on end screens, read December 1, 2026; the Census Bureau’s '
-             'notice in the Federal Register of November 2, 2026; WCAG 2.2 success criterion 1.2.5',
+             'notice in the Federal Register of November 2, 2026; WCAG 2.2 success criteria 1.2.5 and 2.3.1',
     'specs': [('Step', 'One sentence with its date (Rule 02.24): the title style at 112 px landscape, the section style at '
                        '82.5 px vertical'),
               ('Tagline', '“A country that answers to its people.”, broken after “answers”: 64 px landscape, 48.75 px '
@@ -1281,7 +1300,10 @@ R['23.12'] = {
               ('End screen', 'x 1,152 to 1,824, y 54 to 824, kept empty on a landscape frame'),
               ('On screen', 'Three seconds or more, and a second for every three words'),
               ('Spoken', 'Every word on the frame, and the step’s place and way before it'),
-              ('Address and handle', 'In the description, in words; none on the frame')],
+              ('Address and handle', 'In the description, in words; none on the frame'),
+              ('Flashes', 'None: no two cuts between a light full frame, Newsprint or White, and a dark one, Charcoal, '
+                          'inside one second, counting the cut where a Short or a TikTok loops from the end frame back to '
+                          'the title frame')],
     'builders': ['Read the end frame aloud at the cut’s pace, and time it.'],
     'correct_caption': ('The wide end frame: the step with its date and the tagline, each word spoken, and the right part '
                         'left to YouTube’s end screen.' + ' The video is not yet made, so its script is Illustrative.'),
@@ -1303,7 +1325,7 @@ R['23.13'] = {
              'with the source line in a column 660 px wide on the band.'],
     'why': 'A figure without its source is a claim a viewer cannot check, and a video offers no page to scroll to. A '
            'viewer who pauses on the chart finds where its figures come from on the same frame.',
-    'basis': 'Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criteria 1.1.1 and 1.4.3',
+    'basis': 'Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criterion 1.2.5',
     'specs': [('Chart', 'The chart kit’s own drawing, nothing redrawn; no title, measure line or notes on screen'),
               ('Landscape', 'Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px '
                             'exported, from x 96; its smallest word 31.2 px'),
@@ -1477,8 +1499,7 @@ R['23.19'] = {
              '5”, and sign off at 96 px clear of TikTok’s buttons.'],
     'why': 'A reader may stop on any photo, and TikTok gives a photo no alt text, so each photo has to make sense alone and '
            'say where its figures come from.',
-    'basis': 'Rules 02.24, 08.2, 14.141 and 23.7; TikTok for Developers, the photo post pages, read December 1, 2026; WCAG '
-             '2.2 success criterion 1.4.3',
+    'basis': 'Rules 02.24, 08.2, 14.141 and 23.7; TikTok for Developers, the photo post pages, read December 1, 2026',
     'specs': [('Photos', 'Five at 1,080 by 1,920 px, JPEG or WebP, 20 MB each at most'),
               ('Layout', '387 by 688 px drawn 2.7907 times, so 13 px words land at 36.3 px'),
               ('Chart', 'The chart kit’s own drawing at 236 px on the layout, nothing redrawn; its red line the photo’s one '
@@ -1704,8 +1725,10 @@ RELATED = {
     '23.10': (['14', '16'], ['14.141', '16.7']),
 }
 # chat 14 (DD-4e); the WCAG rows are the design director's suggestion, for the accessibility lead's word
-WCAG.update({'23.11': ['1.2.2'], '23.12': ['1.2.5', '2.3.1'], '23.13': ['1.1.1', '1.4.3'], '23.14': ['1.2.2'],
-             '23.16': ['1.1.1'], '23.19': ['1.4.3'], '23.20': ['1.1.1'], '23.21': ['1.1.1'], '23.22': ['1.1.1'],
+# chat 14b, the editor (AL14-3, AL14-8): each criterion a row names is one the rule's words state; 23.12's Flashes row states
+# 2.3.1, 23.13's Voice row states 1.2.5, and 23.19 states sizes only, so it names none
+WCAG.update({'23.11': ['1.2.2'], '23.12': ['1.2.5', '2.3.1'], '23.13': ['1.2.5'], '23.14': ['1.2.2'],
+             '23.16': ['1.1.1'], '23.20': ['1.1.1'], '23.21': ['1.1.1'], '23.22': ['1.1.1'],
              '23.23': ['1.1.1', '1.3.1', '1.3.2', '2.4.2', '3.1.1']})
 TOKENS.update({
     '23.11': ['oa.color.surface.newsprint', 'oa.color.surface.charcoal'], '23.12': ['oa.type.title', 'oa.type.h3'],
@@ -2769,6 +2792,13 @@ def check_limits():
              ('A34', PAGES['A34']['post'], L['instagram_post']), ('A35', PAGES['A35']['post'], L['threads_post']),
              ('A37', PAGES['A37']['post'], L['x_post'] - L['x_link'] - 1)]
     bad += [f'{w}: post words {len(t)} characters, over {n}' for w, t, n in posts if len(t) > n]
+    # AL13b-2: X's four-picture post, its words then its link alone on the last line, the link counted at 23 and its
+    # stand-in label left out, since a posted link carries none (DR-308 labels it here)
+    xw, _, xl = PAGES['A35']['x_post'].rpartition('\n')
+    if not xw or not xl.startswith(ADDRESS + '/') or xl.replace(' (Illustrative)', '').count(' '):
+        bad.append('A35 x_post: the link is not alone on the last line, with its Illustrative label')
+    elif len(xw) + 1 + L['x_link'] > L['x_post']:
+        bad.append(f'A35 x_post: {len(xw)} characters of words, a line break and a 23-character link, over X’s 280')
     alts = [('A33 x', PAGES['A33']['x'].get('alt')), ('A33 threads', PAGES['A33']['threads'].get('alt')),
             ('A34', PAGES['A34'].get('alt')), ('A35', PAGES['A35'].get('alt'))]
     bad += [f'{w}: alt {len(t)} characters, over 1,000 (AL-45)' for w, t in alts if t and len(t) > L['alt']]
