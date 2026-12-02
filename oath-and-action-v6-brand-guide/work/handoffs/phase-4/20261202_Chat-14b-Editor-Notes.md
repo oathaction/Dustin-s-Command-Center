@@ -52,13 +52,69 @@ For the engineer, who places them in the kit. Turn 2 (00:24 UTC on) supersedes t
 6. **CD-S1's legends**: each measure note moves into its frame's legend with its words unchanged. I add no new words.
 7. **CE9**: the stray space in "Table A-1 , reported voting" (13 manifest alts, two guide alts) comes from a join in the kit. Please close it.
 
+8. **Turn 3's kit words (drafted 00:40 UTC):**
+   - **Kinds 1 and 2 of AX-3.** After picking each view's alt, append "Its words: “run”; “run”." for every run the view draws that the alt does not carry (`alt_misses`' test), in drawing order. That covers our own labels and measure lines, the platform's part labels (FRAME's words), names, handles with "Illustrative", and post words in feed frames. Then run the check on every view as a build test.
+   - **A28's `1440` and `390` and A31's profiles.** The alt ends with the tag's words, the kit's numbers filled in ({{w}}, {{h}}), since the generator cannot know them.
+   - **A40.** `photo-2` takes `record_chart` for its record line (CD-M6). `photo-2-app-390`'s alt closes with photo 2's own words.
+   - **DF3.** The kit's stand-ins that say "our estimate, not measured" follow `FRAME['estimate']`.
+   - **CE9.** Join each run with ". " where it lacks a stop (A40, A43).
+
 ## Drafted for the generators
 
-Not placed this turn; for my next turn.
+Turn 3's words, drafted 00:40 UTC while the design director holds both generators. They go in first when the design director writes "Turn 2 done". Code drafts, tested by loading each generator in memory with the draft applied: `/tmp/claude-0/-home-user-Dustin-s-Command-Center/720e708c-26eb-5d5b-9f1c-9889b1d2f4f0/scratchpad/c14b/editor/t3/draft_ch22.py` and `/tmp/claude-0/-home-user-Dustin-s-Command-Center/720e708c-26eb-5d5b-9f1c-9889b1d2f4f0/scratchpad/c14b/editor/t3/draft_ch23.py`.
 
-- `phase4_ch23_build.py`, `PAGES['A35']['view_alts']['x-grid']`, once R-5 draws the post over the grid: "X’s four-picture post at X’s column: the name, the handle labeled Illustrative and the post’s words, “{the words of `x_post`}”, with the link labeled Illustrative, then the four squares as a two by two grid, each cut to its centered 2:1 band, our assumption: each cell keeps the tracker row, with steps 1, 4, 5 and 6 done and steps 2 and 3 never happened, and the step’s name, number, date and what happened." Then AX-1's label follows, as now.
-- AX-3 (54 frames' alts against their words) and AX-4 (eleven failure alts, "Its words: …" in chat 14's form): not drafted this turn. They need a word-by-word pass over each frame's printed words against its alt, which I start next turn from the accessibility reader's `out/altcheck.txt`.
-- AX-5: the rows' lines take the existing `frame_line` words ("Open the {size} frame at true size"); no new words, unless the design director's layout needs a page line.
+**First, the three fixes the kit's checks asked for (00:44 UTC):**
+1. `phase4_ch23_build.py`, A33's two headlines that leave the live box. The X card becomes `['Fewest laws in', 'ten Congresses.']` (705 and 804 px at 110 px). The LinkedIn card becomes `['Individuals gave', 'the most money.']` (783 and 815 px). I measured with Inter Tight ExtraBold and the title style's −0.03em tracking. The old widest line, "House campaigns", measures 880 px and fitted; "in ten Congresses." measures 909, and both LinkedIn lines measure over 1,000.
+2. `PAGES['A38']['cues']`, three cues over 20 characters a second, each lengthened from the cue after it. "Citizens 18 to 24 reported voting" becomes 8.0 to 9.7 s, and "at 47.7 percent," 9.7 to 10.8. "Among citizens 25 to 44, the rate" becomes 15.0 to 16.7, and "fell 2.4 points, to 60.2 percent." 16.7 to 18.5. "The Bureau runs another survey," becomes 50.0 to 51.6, and "the American Community Survey," 51.6 to 53.2. Every cue then reads at 19.4 characters a second or fewer.
+3. CD-M6, photo 2's record line: a new key, `PAGES['A40']['record_chart']`, reads "Record: Census Bureau, Housing Vacancy Survey". It measures 852 px in Inter at 36.3 px, two lines at 550 px, against 1,125 for today's line. The years go, since the chart's own column heads print 2015 and 2025. It is read through `phrases_in()` against S20's whole line. Photo 2's row in `photos` and its paragraph in `post_description` take it. The engineer wires photo 2's `rec()` to the key ("Words for" 8).
+
+**NB-1, sent back by the evidence reader:** `_WELCOME_FINDING` in `phase4_ch22_build.py` gains S20's note 1, first sentence, after the title. It is read from the spec: "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence." Rule 22.3's builders line ends: "… Check the step’s date each month, and replace the finding when the Bureau publishes a newer year."
+
+**DF3, the evidence reader's method sentence:**
+- Both openings take: "A place or size labeled our estimate is our drawing of something we could not measure and no platform page states; where we had a basis, its rule or legend names it, and we replace it once we can measure it." In chapter 23 it replaces "and a size we could not measure is labeled our estimate"; in chapter 22 it closes intro[1] before the plate sentence.
+- Then `FRAME['estimate']` becomes "our estimate" in both generators, and every literal "our estimate, not measured" in the rules' words and legends becomes "our estimate". Instagram's grid keeps "reported".
+
+**CE6, the evidence reader's titles:** chapter 22's first source line becomes: "Source: Substack, help center articles “What are the optimal image dimensions for my Substack publication?” (4408381685268), “How do I set a custom theme for my Substack?” (360055169471), “How do I edit email headers and footers on Substack?” (360056142311), “How do I embed media in my post (e.g. images, video, GIFs)?” (360037832971), “Can I use custom fonts on Substack?” (360037833231), “How do I send a test email of a post on Substack?” (360037832371), “How do I set up welcome emails on Substack?” (24034796625428) and “How do I crop my post thumbnail on Substack?” (55331495866772), retrieved November 25, 2026 and read again November 28, 2026, unchanged. Behind every Substack size, setting and welcome email in this chapter."
+
+**AX-4, the eleven failure alts plus Rule 23.10's** (each `R[...]['failure_alt']` gains its words; `FAIL_WORDS` in the drafts reads them from the keys the pictures draw):
+- 22.4 adds "Its words: “Explainer · Taking part”; “Civic groups with paid staff, 1998 to 2023”."
+- 22.6 adds S28's source line. It changes with the design director's CD-M8 redraw: the chart kit's own alt follows.
+- 22.7 adds "Its words, cut at both sides: “What a special district does”."
+- 22.8 adds the email's kicker, headline and deck.
+- 23.2 adds the X card's kicker, headline, figure and source.
+- 23.4 adds the tagline.
+- 23.5 adds the four steps with their dates.
+- 23.6 adds the counts and context lines.
+- 23.7 adds the split sentence.
+- 23.8 adds the Threads card's kicker, headline and figure.
+- 23.9 adds S95's title.
+- 23.10 adds "“96 and 652”; “Instagram’s reply bar”".
+
+**AX-3, the frames whose words fill a page (kind 3), written in the generator:**
+- A26's `1440-screen`, `390-screen` and `390-end` quote every word the frame shows, from the post's keys.
+- A26's two chart frames quote the evidence line, title, measure, the chart's own alt, the source line and the table link.
+- A28's four welcome email frames quote the heading, every paragraph and the sign-off, with the signup place labeled Illustrative.
+- A29's eight frames add: "Every word in it is as in the working email’s HTML file and its plain-text part, which the lines under the plate open."
+- These guide alts run to about 1,100 to 1,900 characters. AL-45's 1,000 is for posted alts, and none of these is posted.
+
+**AX-3, our labels, platform labels and post words drawn inside frames (kinds 1 and 2):** the kit appends them ("Words for" 8), since it knows every run it draws. The words are the generator's keys as drawn. A33's three feed frames, A34's feed, A35's grid, A37's link frames, A30 to A32's profiles, A22's six sizes rows, A23's headers, A27's crops, A39's channel and banner rows, and A40's `photo-2-app-390` close with "Its words: “…”; “…”." Each holds the runs the alt lacks, in drawing order, tested as `alt_misses` tests A38.
+
+**AL14-9, the engineer's three short alts:**
+- `PAGES['A39']['view_alts_short']['channel-1440']`: "Oath & Action’s YouTube channel at a 1440 px window, as we drew it, with the tagline on its banner."
+- `PAGES['A41']['view_alts_short']['company-1440']`: "Oath & Action’s LinkedIn company page at a 1440 px window, with the tagline on its cover."
+- `PAGES['A41']['view_alts_short']['personal-1440']`: "Dustin Cathcart’s LinkedIn profile at a 1440 px window, as we drew it, with the tagline on its cover."
+
+**PR-M1 part 3, a second builders line in five rules:** the README (`work/build/app-kit/README.md`) is not written yet (00:39 UTC), so each `{section}` takes its section's title once Engineer T writes it, and each command is checked against the README.
+- 22.6: "To make a still for another chart, run the application kit as its README’s section “{section}” sets out (`work/build/app-kit/README.md`)."
+- 23.2: "To make a card for another finding, write its content file and run the application kit as its README’s section “{section}” sets out."
+- 23.13: "To make the frames for another video, give its content file its own words and chart, and run the application kit as its README’s section “{section}” sets out."
+- 23.19: "To make a carousel for another chart, run the application kit as its README’s section “{section}” sets out."
+- 23.22: "To make a card for LinkedIn, use Rule 23.2’s recipe in the kit’s README, section “{section}”."
+- Each chapter's files extra gains a caption sentence: "The application kit’s README, `work/build/app-kit/README.md`, says how to make each file again."
+
+**Also for turn 3:**
+- `PAGES['A38']['transcript']['label']` becomes `['illustrative']`, the key the engineer wired.
+- A35's `x-grid` alt (above) is placed once R-5 draws the post.
 
 ## Done
 
@@ -130,6 +186,10 @@ For the evidence reader: every word placed this turn that states or frames a cha
 | A38's cues, 0:08 to 0:40 | S04 | "at 47.7 percent, / down 3.7 points from 2020."; "Among citizens 25 to 44, the rate / fell 2.4 points, to 60.2 percent."; "For those 45 to 64, / a fall of 1.0 point / is too close to call."; "We worked out each margin of error / from figures the Bureau publishes."; "People report voting in the survey / more often than ballots show." |
 | A38's cues at 0:50, the description and the transcript | FU1 | "The Bureau runs another survey, / the American Community Survey, / and asks what you think / of its questions."; `_STEP_WAY` |
 | Chapter 22's FDA source line; Rule 22.10's quotation | Federal Register; 16 CFR 316.2(p) | ST-5's line; the definition quoted whole |
+| A33 `x` and `linkedin`: the width fixes (turn 3) | S17, S76 | "Fewest laws in ten Congresses."; "Individuals gave the most money." |
+| A40 photo 2's record line (CD-M6, turn 3) | S20 | "Record: Census Bureau, Housing Vacancy Survey" |
+| A28's welcome emails (NB-1, as sent back) | S20 | S20's note 1, first sentence, after the title |
+| A38's three retimed cues (turn 3) | S04, FU1 | Words unchanged; times only |
 
 ## Requests
 
@@ -138,8 +198,10 @@ For the evidence reader: every word placed this turn that states or frames a cha
 3. **Design director, a question only:** `PAGES['A35']['x_post']` holds X's four-picture post. If Rule 23.3's table or Rule 23.5's plate should show it, that is your layout call; I wrote no words for a new row.
 
 4. **Engineer (turn 2):** "Words for" 1 to 7, then the kit's rebuild of A25, A27 and A30 to A43, then both generators again.
-5. **Research lead:** the titles of Substack's eight help articles (CE6) and one sentence on how chapters 22 and 23 made their estimates (DF3), so the labels can shorten to "our estimate".
+5. **Research lead** (answered by the evidence reader, SB-1, 00:38 UTC; drafted for turn 3): the titles of Substack's eight help articles (CE6) and one sentence on how chapters 22 and 23 made their estimates (DF3), so the labels can shorten to "our estimate".
 6. **Design director:** the widths of the new headlines (named place 2): A27's three lines at 80 px, A33's three cards, A35's slide 1, A36's story, A43's page 1 at 110 px, and A40's photo 1. Also the fit of slide 3 and square 2's longer step, photo 4's two notes (ST-7) and photo 5's longer step, and Rule 22.4's token row (CE10).
+
+7. **Design director (turn 2):** `s-23-2-failure` and `s-23-8-failure` still draw the card's two lines with "and" between them. With the plain headlines they read "The fewest laws and in ten Congresses." (CD-S8 with CE1). Also, where the PR-M1 lines sit, and the widths of A33's two new headlines (turn 3, item 1).
 
 ## Not fixed
 
