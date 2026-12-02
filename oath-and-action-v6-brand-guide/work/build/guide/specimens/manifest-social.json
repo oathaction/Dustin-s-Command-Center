@@ -15,7 +15,7 @@
   "chapter": "23",
   "rule": "23.1",
   "width_px": null,
-  "alt": "Failure case: do not publish. A Charcoal circle with the monogram O and A cut off at both sides.",
+  "alt": "Failure case: do not publish. The monogram L8 on a Charcoal square, with the dashed circle an app cuts drawn over it: the circle cuts off its O and its A at both sides.",
   "illustrative": false,
   "notes": "A drawing of a fault: L8 set across a circle, which cuts its O and A.",
   "surface": "charcoal",
@@ -38,7 +38,7 @@
   "chapter": "23",
   "rule": "23.10",
   "width_px": null,
-  "alt": "Failure case: do not publish. A tall story whose figures sit low, under an outlined box marked as the reply bar.",
+  "alt": "Failure case: do not publish. A tall story whose figures sit low, under an outlined box marked as the reply bar. Its words: “96 and 652”; “Instagram’s reply bar”.",
   "illustrative": false,
   "notes": "A drawing of a fault: a story drawn to its frame’s scale (cqi), its figures in the bottom zone under the reply bar.",
   "check_exempt": [
@@ -285,7 +285,7 @@
   "chapter": "23",
   "rule": "23.2",
   "width_px": null,
-  "alt": "Failure case: do not publish. A card whose small source line runs past the dashed edge of the grid’s crop. Its words: “Explainer · Congress”; “The fewest laws in ten Congresses.”; “274”; “public laws from the 118th Congress, 2023 to 2024”; “The fewest of the ten Congresses from 2005 to 2024.”; “Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long.”.",
+  "alt": "Failure case: do not publish. The X card drawn whole, its source line set at 24 px across the band’s whole width, past the dashed 3:4 box at both sides. Its words: “Explainer · Congress”; “Fewest laws in ten Congresses.”; “274”; “public laws from the 118th Congress, 2023 to 2024”; “The fewest of the ten Congresses from 2005 to 2024.”; “Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long.”.",
   "illustrative": false,
   "notes": "A drawing of a fault: the correct X card redrawn whole to its frame’s scale (cqi, CD-S8), its one fault the source line at 24 px of 1,080 across the card’s whole width, past the dashed 3:4 box.",
   "check_exempt": [
@@ -444,7 +444,7 @@
   "chapter": "23",
   "rule": "23.4",
   "width_px": null,
-  "alt": "Failure case: do not publish. A header whose tagline is covered by a Charcoal avatar circle at the lower left.",
+  "alt": "Failure case: do not publish. A header whose tagline is covered by a Charcoal avatar circle at the lower left. Its words: “A country that answers to its people.”",
   "illustrative": false,
   "notes": "A drawing of a fault: the header drawn to its frame’s scale (cqi), the tagline at its lower left under the avatar’s circle.",
   "check_exempt": [
@@ -469,7 +469,7 @@
   "chapter": "23",
   "rule": "23.5",
   "width_px": null,
-  "alt": "Failure case: do not publish. A two by two grid of squares whose words are cut at the cells’ edges.",
+  "alt": "Failure case: do not publish. A two by two grid of squares whose words are cut at the cells’ edges. Its words: “Filed January 16, 2025”; “First chamber February 13, 2025”; “Second chamber April 28, 2025”; “President May 19, 2025”.",
   "illustrative": false,
   "notes": "A drawing of a fault: four squares drawn to their cells’ scale (cqi), their words set to the squares’ edges and cut by the grid’s 2:1 cells.",
   "check_exempt": [
@@ -493,7 +493,7 @@
   "chapter": "23",
   "rule": "23.6",
   "width_px": null,
-  "alt": "Failure case: do not publish. A wide card shown small, its words too small to read.",
+  "alt": "Failure case: do not publish. A wide card shown small, its words too small to read. Its words: “states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010.”",
   "illustrative": false,
   "notes": "A drawing of a fault: a 1,600 by 900 card drawn at 318 px (cqi), its words at about 10 px, off the type scale.",
   "check_exempt": [
@@ -517,7 +517,7 @@
   "chapter": "23",
   "rule": "23.7",
   "width_px": null,
-  "alt": "Failure case: do not publish. Two slides side by side, a sentence broken across them.",
+  "alt": "Failure case: do not publish. Two slides side by side, a sentence broken across them. Its words, split across the two slides: “The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting.”",
   "illustrative": false,
   "notes": "A drawing of a fault: two slides drawn to their frames’ scale (cqi), one sentence split between them.",
   "check_exempt": [
@@ -541,7 +541,7 @@
   "chapter": "23",
   "rule": "23.8",
   "width_px": null,
-  "alt": "Failure case: do not publish. A card with a dashed 3:4 box inside it, its headline cut at both sides. Its words: “Explainer · Wages”; “More states top the federal $7.25.”; “30”; “states and DC with a minimum wage above the federal $7.25 on January 1, 2024”; “Up from 14 states and DC on January 1, 2010.”; “U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers.”.",
+  "alt": "Failure case: do not publish. The Threads card, its words starting 8 px from the left edge and its counts line running to the right edge, with the dashed 3:4 box cutting both ends. Its words: “Explainer · Wages”; “More states top the federal $7.25.”; “30”; “states and DC with a minimum wage above the federal $7.25 on January 1, 2024”; “Up from 14 states and DC on January 1, 2010.”; “U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers.”.",
   "illustrative": false,
   "notes": "A drawing of a fault: the correct Threads card redrawn whole to its frame’s scale (cqi, CD-S8), its one fault the words’ 64 px margin dropped to 8 px, so the grid’s dashed 3:4 box cuts their ends.",
   "check_exempt": [
@@ -566,7 +566,7 @@
   "chapter": "23",
   "rule": "23.9",
   "width_px": null,
-  "alt": "Failure case: do not publish. A small chart in a feed, its labels too small to read.",
+  "alt": "Failure case: do not publish. A small chart in a feed, its labels too small to read. Its words: “State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.”",
   "illustrative": false,
   "notes": "A drawing of a fault: a page chart drawn at a feed’s scale (cqi), its words at about 5 px, off the type scale.",
   "check_exempt": [

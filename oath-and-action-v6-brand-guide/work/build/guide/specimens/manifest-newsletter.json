@@ -134,7 +134,7 @@
   "chapter": "22",
   "rule": "22.4",
   "width_px": null,
-  "alt": "Failure case: do not publish. A phone column with a picture of a headline whose small kicker is too small to read.",
+  "alt": "Failure case: do not publish. A phone column with a picture of a headline whose small kicker is too small to read. Its words: “Explainer · Taking part”; “Civic groups with paid staff, 1998 to 2023”.",
   "illustrative": false,
   "notes": "A drawing of a fault: a 728 px title card drawn at a 358 px phone column’s scale (cqi), so its kicker sits off the type scale at about 7 px.",
   "check_exempt": [
@@ -179,7 +179,7 @@
   "chapter": "22",
   "rule": "22.6",
   "width_px": null,
-  "alt": "Failure case: do not publish. A small chart in a phone column, its labels too small to read.",
+  "alt": "Failure case: do not publish. A small chart in a phone column, its labels too small to read. Its words: “Source: U.S. Census Bureau, County Business Patterns, civic and social organizations (NAICS 813410), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March.”",
   "illustrative": false,
   "notes": "A drawing of a fault: a still made for the 728 px column drawn at a phone’s 358 px, so its source line sits off the type scale at about 6.4 px (cqi).",
   "check_exempt": [
@@ -204,7 +204,7 @@
   "chapter": "22",
   "rule": "22.7",
   "width_px": null,
-  "alt": "Failure case: do not publish. A card whose headline is sliced at both edges by a square crop box.",
+  "alt": "Failure case: do not publish. A card whose headline is sliced at both edges by a square crop box. Its words, cut at both sides: “What a special district does”.",
   "illustrative": false,
   "notes": "A drawing of a fault: chapter 20’s card drawn to its frame’s scale (cqi), with the square crop’s box over it; the headline runs past both sides of the square.",
   "check_exempt": [
@@ -229,7 +229,7 @@
   "chapter": "22",
   "rule": "22.8",
   "width_px": null,
-  "alt": "Failure case: do not publish. An email shrunk on a phone screen, its words too small to read.",
+  "alt": "Failure case: do not publish. An email shrunk on a phone screen, its words too small to read. Its words: “Explainer · Newspapers”; “Newspaper publishers employed fewer than a quarter as many people in 2023 as in 1998”; “The Census Bureau counted 401,373 paid employees at newspaper publishers, print and online, in March 1998, and 91,350 in March 2023.”",
   "illustrative": false,
   "notes": "A drawing of a fault: a fixed 600 px email drawn at a 375 px phone’s scale (cqi), its 17 px body at about 10 px and its 13 px kicker at about 8 px, off the type scale.",
   "check_exempt": [
@@ -306,7 +306,7 @@
   "chapter": "22",
   "rule": null,
   "width_px": null,
-  "alt": "Two first screens: a Substack post at 1440 px under a Charcoal header bar with the wordmark, and the working email on a 375 px phone under its Charcoal masthead.",
+  "alt": "Two first screens on a phone: a Substack post at 390 px under a Charcoal header bar with the wordmark, and the working email at 375 px under its Charcoal masthead.",
   "illustrative": false,
   "notes": "Drawn by the application kit: the post at 390 px beside the working email at 375 px (CD-S3).",
   "readable": true,

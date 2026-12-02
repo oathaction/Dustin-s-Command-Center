@@ -238,11 +238,15 @@ W = {
         'elsewhere we give our estimate and label it so.',
         'One card at 1,080 by 1,350 px posts whole on X, Threads, Instagram and LinkedIn, so most posts are drawn once, '
         'and one video runs in two shapes, 1,920 by 1,080 and 1,080 by 1,920. Every statistic in our posts and frames is '
-        'real and carries its source, and a size we could not measure is labeled our estimate. Our handle, our web address '
+        'real and carries its source. A place or size labeled our estimate is our drawing of something we could not '
+        'measure and no platform page states; where we had a basis, its rule or legend names it, and we replace it once we '
+        'can measure it. Our handle, our web address '
         'and the video’s script are stand-ins, each labeled Illustrative beside it. Each plate’s switch, such as Show the '
         'safe areas, draws numbered boxes over the picture for the sizes this chapter gives, among them the safe area, the '
         'part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of '
-        'one application, so a view’s legend can start past 1.'],
+        'one application, so a view’s legend can start past 1. A dashed edge marks where our words and marks stay, the '
+        'ground dimmed outside an edge shows what a platform cuts away, a solid edge marks a size, a hatched box marks a '
+        'platform’s own controls, captions or marks, and a dashed circle is the circle an app cuts from the avatar.'],
     'groups': [
         ('23.1', 'What the platforms share', 'One avatar on all seven, one card size for X, Threads and Instagram, and two '
                                               'alts for every picture, with its words carried again in the post.'),
@@ -332,11 +336,11 @@ FRAME = {
     'instagram_buttons': 'Instagram’s buttons and counts',
     'instagram_name': 'Typed by Instagram',
     'reply_bar': 'Instagram’s reply bar',
-    'estimate': 'our estimate, not measured',
+    'estimate': 'our estimate',
     'measured': 'measured on a public Threads profile, November 25 and 28, 2026',
     'illustrative': 'Illustrative',
     'overlay': {
-        'A30': {'crop': 'X may crop 60 px', 'footprint': 'The avatar’s footprint, our estimate, not measured',
+        'A30': {'crop': 'X may crop 60 px', 'footprint': 'The avatar’s footprint, our estimate',
                 'box': 'The footprint box'},
         'A34': {'grid': 'Profile grid crop, 3:4, centered', 'cell': 'What a 3:4 grid cell would keep'},
         'A35': {'grid': 'Profile grid crop, 3:4, centered', 'margin': 'Margin, 64 px',
@@ -358,7 +362,7 @@ PROFILE = {
 # The one-figure cards (A33): every word the card prints, then what it draws (AL-45)
 # LinkedIn's card (chat 14, the editor; DL14-7, and the data lead's band line of SO-8, EV14-3), each phrase checked
 _L_KICK = ['Explainer', ' · Campaign money']      # CE1: Rule 01.21 keeps "Finding" off a kicker
-_L_HEAD = ['Individuals gave House', 'campaigns the most.']
+_L_HEAD = ['Individuals gave', 'the most money.']      # turn 3: each line inside the card's live box at 110 px
 _L_COUNTS = 'given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024'
 _L_CONTEXT = '61 percent of all they took in, more than any other source.'
 _L_SRC = ('Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath '
@@ -533,6 +537,9 @@ _A40_HEADS = {'photo-3': 'What the rise means', 'photo-4': 'About the two years'
 _A40_MEASURE = 'Homeownership rate, percent of households, by age of the householder'
 _A40_REC = phrases_in('Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025', S20['source'], 'A40 record')
 _A40_NOTE4 = S20['spec']['notes'][1] + ' ' + S20['spec']['notes'][2]
+# CD-M6 (turn 3): photo 2's record line fits two lines below the chart's whole box; the chart's own column heads print the
+# years, so its line names the publisher and the record alone
+_A40_REC_CHART = phrases_in('Record: Census Bureau, Housing Vacancy Survey', S20['source'], 'A40 record_chart')
 _A40_STEP = (f'Comment on the {STEP["survey"]}, a different {STEP["agency"]} survey, by {STEP["closes"]}: email '
              f'{STEP["email"]} or go to Regulations.gov, docket {STEP["docket"]}.')
 
@@ -585,12 +592,12 @@ PAGES = {
     'A33': {
         'x': {
             'kicker': ['Explainer', ' · Congress'],
-            'headline': ['The fewest laws', 'in ten Congresses.'],
+            'headline': ['Fewest laws in', 'ten Congresses.'],
             'figure': str(LAWS_118),
             'counts': _X_COUNTS,
             'context': _X_CONTEXT,
             'source': _X_SRC,
-            'alt': _card_alt(['Explainer', ' · Congress'], ['The fewest laws', 'in ten Congresses.'], str(LAWS_118), _X_COUNTS,
+            'alt': _card_alt(['Explainer', ' · Congress'], ['Fewest laws in', 'ten Congresses.'], str(LAWS_118), _X_COUNTS,
                              _X_CONTEXT, _X_SRC),
             'alt_short': f'The 118th Congress, which sat in 2023 and 2024, produced {LAWS_118} public laws, the '
                          'fewest of the ten from 2005 to 2024.',
@@ -615,7 +622,7 @@ PAGES = {
         },
         'view_alts': {
             'x-feed': 'The laws card in X’s feed at a 390 px phone width, under the post’s words, with X’s own parts as '
-                      'labeled boxes: ' + _card_alt(['Explainer', ' · Congress'], ['The fewest laws', 'in ten Congresses.'],
+                      'labeled boxes: ' + _card_alt(['Explainer', ' · Congress'], ['Fewest laws in', 'ten Congresses.'],
                                                     str(LAWS_118), _X_COUNTS, _X_CONTEXT, _X_SRC),
             'threads-feed': 'The minimum wage card in Threads’ feed at a 390 px phone width, under the post’s words, with '
                             'Threads’ own parts as labeled boxes: ' + _card_alt(
@@ -737,13 +744,13 @@ PAGES = {
             {'start': 4.6, 'end': 6.2, 'text': 'of citizens whether they voted', 'frame': 'host'},
             {'start': 6.2, 'end': 8.0, 'text': 'after each federal election.', 'frame': 'host'},
             # RP2 (chat 14b, the editor): each cue ends at a phrase's end, the speech's times kept; CE8 and CE5's words
-            {'start': 8.0, 'end': 9.6, 'text': 'Citizens 18 to 24 reported voting', 'frame': 'chart'},
-            {'start': 9.6, 'end': 10.8, 'text': f'at {_Y24} percent,', 'frame': 'chart'},
+            {'start': 8.0, 'end': 9.7, 'text': 'Citizens 18 to 24 reported voting', 'frame': 'chart'},
+            {'start': 9.7, 'end': 10.8, 'text': f'at {_Y24} percent,', 'frame': 'chart'},
             {'start': 10.8, 'end': 12.4, 'text': f'down {_D24} points from 2020.', 'frame': 'chart'},
             {'start': 12.4, 'end': 13.4, 'text': 'Those 65 and over', 'frame': 'chart'},
             {'start': 13.4, 'end': 15.0, 'text': 'stayed near 75 percent.', 'frame': 'chart'},
-            {'start': 15.0, 'end': 16.6, 'text': 'Among citizens 25 to 44, the rate', 'frame': 'chart'},
-            {'start': 16.6, 'end': 18.5, 'text': f'fell {_D44} points, to {_Y44} percent.', 'frame': 'chart'},
+            {'start': 15.0, 'end': 16.7, 'text': 'Among citizens 25 to 44, the rate', 'frame': 'chart'},
+            {'start': 16.7, 'end': 18.5, 'text': f'fell {_D44} points, to {_Y44} percent.', 'frame': 'chart'},
             {'start': 18.5, 'end': 19.6, 'text': 'For those 45 to 64,', 'frame': 'chart'},
             {'start': 19.6, 'end': 21.0, 'text': f'a fall of {_D64} point', 'frame': 'chart'},
             {'start': 21.0, 'end': 23.0, 'text': 'is too close to call.', 'frame': 'chart'},
@@ -758,8 +765,8 @@ PAGES = {
             {'start': 41.7, 'end': 43.5, 'text': 'of the survey’s voting supplement,', 'frame': 'chart'},
             {'start': 43.5, 'end': 45.5, 'text': 'November 2020 and 2024.', 'frame': 'chart'},
             # RP1: the step's survey said to be a different one
-            {'start': 50.0, 'end': 51.5, 'text': 'The Bureau runs another survey,', 'frame': 'host'},
-            {'start': 51.5, 'end': 53.2, 'text': f'the {STEP["survey"]},', 'frame': 'host'},
+            {'start': 50.0, 'end': 51.6, 'text': 'The Bureau runs another survey,', 'frame': 'host'},
+            {'start': 51.6, 'end': 53.2, 'text': f'the {STEP["survey"]},', 'frame': 'host'},
             {'start': 53.2, 'end': 54.5, 'text': 'and asks what you think', 'frame': 'host'},
             {'start': 54.5, 'end': 55.5, 'text': 'of its questions.', 'frame': 'host'},
             {'start': 55.5, 'end': 56.8, 'text': 'Send yours by email', 'frame': 'host'},
@@ -819,7 +826,8 @@ PAGES = {
             'table_link': f'https://{ADDRESS}/charts/reported-voting-by-age#table',
             'table_words': 'The table behind the chart of reported voting by age, 2020 and 2024',
             # CE3 and ST-3: the label under the transcript's title, and the caption files' NOTE block (the engineer's)
-            'label': 'The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced.',
+            'illustrative': ('The video is not yet made, so its script is Illustrative. Every figure in it is real and '
+                             'sourced.'),
             # RP2: what plays where no one speaks
             'pauses': [{'at': '0:27', 'words': 'No speech for three seconds; the chart stays on screen.'},
                        {'at': '0:45', 'words': 'No speech for four seconds; the chart stays on screen.'},
@@ -842,8 +850,8 @@ PAGES = {
             'title_safe': ('The safe area: 96 px in from each side and 54 px from the top and foot, the graphics-safe area '
                            'of EBU R 95, the broadcast standard.'),
             'caption_zone_landscape': 'The caption zone, x 96 to 1,824, y 848 to 972, for the player’s captions alone.',
-            'controls': 'The player’s controls, y 972 to 1,080: our estimate, not measured.',
-            'watermark': 'YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate, not measured.',
+            'controls': 'The player’s controls, y 972 to 1,080: our estimate.',
+            'watermark': 'YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate.',
             'end_screen': ('The part we keep for YouTube’s end screen, x 1,152 to 1,824, y 54 to 824: our choice, since YouTube '
                            'lets a creator place its elements anywhere.'),
             'shared_safe': ('The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px '
@@ -917,6 +925,7 @@ PAGES = {
         'heads': _A40_HEADS,
         'chart_measure': _A40_MEASURE,
         'record': _A40_REC,
+        'record_chart': _A40_REC_CHART,
         'source_short': phrases_in('Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 '
                                    'and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out '
                                    'October; margins of the changes computed by Oath & Action.', S20['source'],
@@ -930,7 +939,7 @@ PAGES = {
         # CD-M7); the description carries every one of them
         'photos': [
             [f'{S20["label"]} · {S20["grade"]}', _A40_HEAD, S20['title'], _A40_REC, '1 of 5'],
-            [f'{S20["label"]} · {_A40_MEASURE}', f'{_S20_FROM} and {_S20_TO}', _S20_CHART, _A40_REC, '2 of 5'],
+            [f'{S20["label"]} · {_A40_MEASURE}', f'{_S20_FROM} and {_S20_TO}', _S20_CHART, _A40_REC_CHART, '2 of 5'],
             [_A40_HEADS['photo-3'], S20['spec']['notes'][0], _A40_REC, '3 of 5'],
             [_A40_HEADS['photo-4'], _A40_NOTE4, _A40_REC, '4 of 5'],
             ['Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, '
@@ -939,7 +948,7 @@ PAGES = {
         ],
         'post_description': '\n\n'.join([
             f'Photo 1 of 5. {S20["label"]} · {S20["grade"]}. {_A40_HEAD} {S20["title"]} {_A40_REC}.',
-            f'Photo 2 of 5. {S20["label"]} · {_A40_MEASURE}, {_S20_FROM} and {_S20_TO}: {_S20_CHART}. {_A40_REC}.',
+            f'Photo 2 of 5. {S20["label"]} · {_A40_MEASURE}, {_S20_FROM} and {_S20_TO}: {_S20_CHART}. {_A40_REC_CHART}.',
             f'Photo 3 of 5. {_A40_HEADS["photo-3"]}. {S20["spec"]["notes"][0]} {_A40_REC}.',
             f'Photo 4 of 5. {_A40_HEADS["photo-4"]}. {_A40_NOTE4} {_A40_REC}.',
             f'Photo 5 of 5. {S20["source"]} {_A40_STEP}',
@@ -1025,6 +1034,13 @@ for _app, _views, _tag in [('A30', ('profile-1440', 'profile-390'), 'profile'),
     for _v in _views:
         PAGES[_app]['view_alts'][_v] = f"{PAGES[_app]['view_alts'][_v]} {PAGES[_app]['tags'][_tag]}."
 
+# AL14-9 (turn 3, the engineer's request): the page PNGs' short alts
+PAGES['A39'].setdefault('view_alts_short', {})['channel-1440'] = ('Oath & Action’s YouTube channel at a 1440 px window, as '
+                                                                  'we drew it, with the tagline on its banner.')
+PAGES['A41'].setdefault('view_alts_short', {}).update({
+    'company-1440': 'Oath & Action’s LinkedIn company page at a 1440 px window, with the tagline on its cover.',
+    'personal-1440': 'Dustin Cathcart’s LinkedIn profile at a 1440 px window, as we drew it, with the tagline on its cover.'})
+
 R = {}
 
 # ---- Group 1, what the three share
@@ -1060,7 +1076,8 @@ R['23.1'] = {
                    'and as a square for LinkedIn.',
     'failure_caption': '<strong>Fails Rule 23.1.</strong> L8, the monogram, as an avatar: the circle cuts its O and its A, '
                        'and Rule 03.7 keeps L8 for squares where the name must show.',
-    'failure_alt': 'A Charcoal circle with the monogram O and A cut off at both sides.',
+    'failure_alt': 'The monogram L8 on a Charcoal square, with the dashed circle an app cuts drawn over it: the circle cuts off '
+                   'its O and its A at both sides.',
 }
 R['23.2'] = {
     'title': 'Draw a post at 1,080 by 1,350 px, its words inside the 3:4 box and over the 36 px floor, signed off at 96 px.',
@@ -1085,7 +1102,8 @@ R['23.2'] = {
                    'Charcoal foot band with the source and the lockmark, shown large and in a phone’s feed.',
     'failure_caption': '<strong>Fails Rule 23.2.</strong> The source line sets at 24 px and runs to the card’s edge, '
                        'where the grid cuts it and a phone draws it at 9 px.',
-    'failure_alt': 'A card whose small source line runs past the dashed edge of the grid’s crop.',
+    'failure_alt': ('The X card drawn whole, its source line set at 24 px across the band’s whole width, past the dashed '
+                    '3:4 box at both sides.'),
 }
 R['23.3'] = {
     'title': 'Give every picture two alts, and carry its words again in the post.',
@@ -1227,9 +1245,10 @@ R['23.8'] = {
     'correct_caption': 'The Instagram profile on a desktop and a phone, with four of our posts in its grid.',
     'correct_alt': 'An Instagram profile with the B avatar and a grid of four of our posts, each cut to 3:4: the '
                    'carousel’s first slide, the prison rates card, the laws card and the minimum wage card.',
-    'failure_caption': '<strong>Fails Rule 23.8.</strong> A card’s words reach its sides, and the grid’s 3:4 cut takes '
-                       'their ends.',
-    'failure_alt': 'A card with a dashed 3:4 box inside it, its headline cut at both sides.',
+    'failure_caption': '<strong>Fails Rule 23.8.</strong> The card’s words start 8 px from its left edge and its counts '
+                       'line runs to its right, so the grid’s 3:4 cut takes both ends.',
+    'failure_alt': ('The Threads card, its words starting 8 px from the left edge and its counts line running to the right '
+                    'edge, with the dashed 3:4 box cutting both ends.'),
 }
 R['23.9'] = {
     'title': 'Post a chart as the kit’s social card, the portrait on Instagram.',
@@ -1299,7 +1318,7 @@ R['23.11'] = {
              'December 1, 2026, which we use for organic posts; WCAG 2.2 success criterion 1.2.2',
     'specs': [('Landscape safe area', 'x 96 to 1,824, y 54 to 1,026; our words above the caption zone, to y 824'),
               ('Landscape caption zone', 'x 96 to 1,824, y 848 to 972, captions alone'),
-              ('Player’s controls', 'y 972 to 1,080, our estimate, not measured'),
+              ('Player’s controls', 'y 972 to 1,080, our estimate'),
               ('YouTube’s watermark', 'x 1,632 to 1,824, y 780 to 972, kept clear, our estimate'),
               ('Vertical safe area', 'x 120 to 888, y 288 to 1,248; below y 840, x 120 to 780'),
               ('Vertical caption zone', 'x 120 to 780, y 1,128 to 1,248, captions alone'),
@@ -1614,7 +1633,7 @@ R['23.21'] = {
     'specs': [('Company cover', '1,512 by 256 px; the tagline at 77.5 px, right-aligned to x 1,440; a 40 px strip'),
               ('Logo’s footprint', 'x 55 to 564, y 111 to 256, measured at 1440 and 390 px windows'),
               ('Personal cover', '1,584 by 396 px; the tagline at 81.2 px, right-aligned to x 1,512; a 56 px strip'),
-              ('Photo’s box', 'x 0 to 600, y 180 to 396, our estimate, not measured'),
+              ('Photo’s box', 'x 0 to 600, y 180 to 396, our estimate'),
               ('Logo', 'The avatar’s drawing at 400 by 400 px, opaque'),
               ('Page text', 'The tagline field repeats the tagline, in 120 characters or fewer, the limit a LinkedIn Learning course gives; '
                             'the About text gives our mission and voice line'),
@@ -1716,6 +1735,23 @@ R['23.24'] = {
     'fail_box': 'No picture',
 }
 
+# AX-4 (chat 14b, the editor, turn 3): a failure picture's alt ends with every word it shows, in chat 14's form (AL-63);
+# Rules 23.2 and 23.8's cards take theirs from _card_fail_alt()
+def _q(*runs, lead='Its words: '):
+    rs = [r.strip() for r in runs if r and r.strip()]
+    return lead + '; '.join(f'“{r}”' for r in rs) + ('' if rs and rs[-1][-1] in '.?!' else '.')
+
+
+for _rid, _w in {
+        '23.4': _q(TAGLINE),
+        '23.5': _q(*[f'{s["name"]} {s["date"]}' for s in _A35_STEPS]),
+        '23.6': _q(f'{_T_COUNTS}. {_T_CONTEXT}'),
+        '23.7': _q(' '.join(R['23.7']['fail_words']), lead='Its words, split across the two slides: '),
+        '23.9': _q(S95['title']),
+        '23.10': _q(f'{_STORY_LINES[0][0]} and {_STORY_LINES[1][0]}', FRAME['reply_bar']),
+}.items():
+    R[_rid]['failure_alt'] = f"{R[_rid]['failure_alt']} {_w}"
+
 VIEW_WORDS = {'x-sizes': 'X, estimated', 'threads-sizes': 'Threads, measured', 'instagram-sizes': 'Instagram, estimated',
               'header': '1,500 by 500 px, the file', 'profile-1440': '1440 px, the profile', 'profile-390': '390 px, the profile',
               'x': 'X, 1,080 by 1,350 px', 'x-feed': 'X, in a 390 px feed', 'threads': 'Threads, 1,080 by 1,350 px',
@@ -1749,7 +1785,7 @@ VIEW_WORDS.update({
     # chat 14b (AX-5): a post's line names the file, since a plate may hold two of one size (the design director's drafts)
     'post_line': 'Open {name}, {size}, at true size',
     # CD-M7 (chat 14b): Rule 23.20's table, where a photo draws S20 (the design director's draft)
-    'chart_block': 'S20’s chart, drawn by the chart kit',
+    'chart_block': 'Chart S20, the homeownership rate by age in 2015 and 2025, as our chart kit draws it',
     'line_names': {'A30 header': 'X’s header', 'A33 x': 'the card for X', 'A33 threads': 'the card for Threads',
                    'A33 linkedin': 'the card for LinkedIn', 'A34 portrait': 'the portrait card',
                    'A34 square': 'the square card', 'A36 story': 'the story', 'A37 x-card': 'the share image',
@@ -2776,7 +2812,8 @@ def s23_captions():
 
 EXTRA_FILES = {
     'label': 'The pictures and files',
-    'caption': 'Each picture and file this chapter shows, as a file in our exports, with its size.',
+    'caption': 'Each picture and file this chapter shows, as a file in our exports, with its size, the avatar files for '
+               'its platforms among them.',
     'head': ['Application', 'File', 'Size'],
     'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
     # CD-M4 and CD-S11 (chat 14b): A22's avatar files for chapter 23's platforms; version B's still marked as waiting

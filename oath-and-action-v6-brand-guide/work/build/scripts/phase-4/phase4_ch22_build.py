@@ -177,9 +177,13 @@ W = {
         'carries a count of newspaper publishers’ paid employees and ends on the FDA’s proposed rule on NAC, open for '
         'comment until ' + DOCKET['closes'] + '. The welcome emails carry a Census Bureau finding on homeownership by '
         'age. Our Substack address, the postal address and the email’s merge fields, the slots a sending service fills in '
-        'for each reader, are stand-ins, each labeled Illustrative beside it. Each plate’s switch, Show the safe areas, draws numbered boxes over the picture for the sizes this chapter '
+        'for each reader, are stand-ins, each labeled Illustrative beside it. A place or size labeled our estimate is our '
+        'drawing of something we could not measure and no platform page states; where we had a basis, its rule or legend '
+        'names it, and we replace it once we can measure it. Each plate’s switch, Show the safe areas, draws numbered boxes over the picture for the sizes this chapter '
         'measures, among them the safe area, the part no app cuts or covers, and the legend under the plate names each '
-        'box. The numbers run across every view of one application, so a view’s legend can start past 1.'],
+        'box. The numbers run across every view of one application, so a view’s legend can start past 1. A dashed edge marks where our words and marks stay, the ground dimmed outside '
+        'an edge shows what a platform cuts away, a solid edge marks a size, a hatched box marks a platform’s own controls, '
+        'captions or marks, and a dashed circle is the circle an app cuts from the avatar.'],
     'groups': [
         ('22.1', 'The publication on Substack',
          'What a reader meets before a post: the colors, the name in the header, the logo, the banner on every email and '
@@ -190,10 +194,10 @@ W = {
         ('22.8', 'The working email',
          'One email any sender can send, readable with images off, in a dark mail app and as plain text.'),
     ],
-    'opener_alt': 'Two first screens: a Substack post at 1440 px under a Charcoal header bar with the wordmark, and the '
-                  'working email on a 375 px phone under its Charcoal masthead.',
-    'opener_caption': 'A Substack post and our working email open the same way, under a Charcoal band with our name drawn '
-                      'from its master, and the story follows on Newsprint.',
+    'opener_alt': 'Two first screens on a phone: a Substack post at 390 px under a Charcoal header bar with the wordmark, '
+                  'and the working email at 375 px under its Charcoal masthead.',
+    'opener_caption': 'On a phone, a post on Substack and our working email open the same way, under a Charcoal band with '
+                      'our name drawn from its master, and the story follows on Newsprint.',
     'related_chapters': [
         ('01', 'Content labels and the spread of examples across issues and places.'),
         ('02', 'The brand lines and their places, and Rule 02.24’s one step at the end.'),
@@ -210,8 +214,12 @@ W = {
         ('23', 'The same avatar and cards on X, Threads and Instagram.'),
     ],
     'sources': [
-        'Source: Substack, help center articles 4408381685268, 360055169471, 360056142311, 360037832971, 360037833231, '
-        '360037832371, 24034796625428 and 55331495866772, retrieved November 25, 2026 and read again November 28, 2026, '
+        'Source: Substack, help center articles “What are the optimal image dimensions for my Substack publication?” '
+        '(4408381685268), “How do I set a custom theme for my Substack?” (360055169471), “How do I edit email headers and '
+        'footers on Substack?” (360056142311), “How do I embed media in my post (e.g. images, video, GIFs)?” '
+        '(360037832971), “Can I use custom fonts on Substack?” (360037833231), “How do I send a test email of a post on '
+        'Substack?” (360037832371), “How do I set up welcome emails on Substack?” (24034796625428) and “How do I crop my '
+        'post thumbnail on Substack?” (55331495866772), retrieved November 25, 2026 and read again November 28, 2026, '
         'unchanged. Behind every Substack size, setting and welcome email in this chapter.',
         'Source: our measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window '
         'and 358 px in a 390 px window, November 25 and 28, 2026; the header, logo, title, cover and welcome image on live '
@@ -246,7 +254,7 @@ FRAME = {
     'substack_form': 'Substack’s subscribe form',
     'substack_footer': 'Substack’s footer: the mailing address and the unsubscribe link',
     'substack_ground': 'Substack’s standard ground',
-    'estimate': 'our estimate, not measured',
+    'estimate': 'our estimate',
     'illustrative': 'Illustrative',
     'measured_live': 'measured on a live Classic publication, November 28, 2026',
     'overlay': {
@@ -288,9 +296,12 @@ _PILLARS = ('Our work follows four pillars in order: Explain, Track, Connect and
             'work, track where they stand and connect you with the offices that make them, and every issue ends on one '
             'step you can take before its date passes.')
 # NB-1: S20's finding, its note on the 2015 start and its whole source line, each read above
+_S20_MARGIN = _S20_NOTES[0].split('. ')[0] + '.'
+if _S20_MARGIN != 'The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence.':
+    raise SystemExit('s20.json: note 1 no longer opens on the rise’s margin of error; reread the welcome emails’ words')
 _WELCOME_FINDING = ('Every explainer starts from a public record and names it. One of our charts finds that '
-                    + WELCOME_CHART['title'][0].lower() + WELCOME_CHART['title'][1:] + ' ' + _S20_NOTES[1] + ' '
-                    + WELCOME_CHART['source'])
+                    + WELCOME_CHART['title'][0].lower() + WELCOME_CHART['title'][1:] + ' ' + _S20_MARGIN + ' '
+                    + _S20_NOTES[1] + ' ' + WELCOME_CHART['source'])
 
 
 def _email_alt(w, mode):
@@ -573,6 +584,47 @@ PAGES = {
 for _v in ('email-600', 'email-375'):
     PAGES['A25']['view_alts'][_v] = f"{PAGES['A25']['view_alts'][_v]} {PAGES['A25']['tags']['email']}."
 
+# AX-3 (chat 14b, the editor, turn 3): a frame whose words fill a page carries them in its alt, or, for the whole
+# email, says the files the lines under the plate open hold every word (AL-63)
+def _q(*runs, lead='Its words: '):
+    """AX-3 and AX-4: the words a picture shows, in its order, each in quotation marks; no stop doubled after a quote"""
+    rs = [r.strip() for r in runs if r and r.strip()]
+    return lead + '; '.join(f'“{r}”' for r in rs) + ('' if rs and rs[-1][-1] in '.?!' else '.')
+
+_A26 = PAGES['A26']
+PAGES['A26']['view_alts']['1440-screen'] = (
+    'A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box '
+    f'labeled “{FRAME["substack_buttons"]}”, then ' + _q(_POST_TITLE, _A26['subtitle'], lead='its words: ') + ' Then Substack’s byline as a box '
+    f'labeled “{FRAME["substack_byline"]}”, and ' + _q(_POST_KICKER, *_A26['lead'], lead='the words: ') + ' Under it: '
+    + _A26['tags']['screen'] + '.')
+PAGES['A26']['view_alts']['390-screen'] = (
+    'A Substack post’s first window at 390 px: the Charcoal header bar with the wordmark, then '
+    + _q(_POST_TITLE, _A26['subtitle'], lead='its words: ') + f' Then Substack’s byline as a box labeled “{FRAME["substack_byline"]}”, and '
+    + _q(_POST_KICKER, _A26['lead'][0], lead='the words: '))
+PAGES['A26']['view_alts']['390-end'] = (
+    'The end of a Substack post at 390 px: ' + _q(_POST_HEAD, *_A26['body'], lead='the section head and its words, ') + ' Substack’s divider, then the step in '
+    'bold, one Charcoal button and the tagline: ' + _q(_A26['step'], _POST_ASK, TAGLINE, lead='')
+    + f' Substack’s buttons as a box labeled “{FRAME["substack_buttons"]}”.')
+for _w in ('1440', '390'):
+    PAGES['A26']['view_alts'][f'{_w}-chart'] = (
+        f'The chart block of a Substack post at {_w} px: the evidence line “{POST_CHART["label"]} · {POST_CHART["grade"]}”, '
+        f'the chart’s title as a heading, “{POST_CHART["title"]}”, the measure line, “{POST_CHART["measure"]}”, and the '
+        f'still of the chart at the column’s width. The chart: {POST_CHART["alt"]} Its caption gives the source line, '
+        f'“{POST_CHART["source"]}”, and the link “{_A26["table_link"]}”, and the note on what the count leaves out follows.')
+# A29: an alt cannot hold an email (AX-3, kind 3); the lines under the plate open its HTML and plain-text files at every width
+for _v in ('600-light', '375-light', '600-dark', '375-dark', '600-images-off', '375-images-off', '375-end',
+           '375-light-screen'):
+    PAGES['A29']['view_alts'][_v] += (' Every word in it is as in the working email’s HTML file and its plain-text part, '
+                                      'which the lines under the plate open.')
+# A28's welcome emails: every word, in order
+for _k, _w in (('free', '600'), ('free', '375'), ('imported', '600'), ('imported', '375')):
+    _e = PAGES['A28'][_k]
+    _body = [b.replace('{{signup_place}}', PAGES['A28']['imported']['signup_place'] + ' (Illustrative)') for b in _e['body']]
+    PAGES['A28']['view_alts'][f'{_k}-{_w}'] = (
+        f'The {_k} welcome email at {_w} px, in Substack’s template on its standard White ground: the Charcoal banner '
+        'with our name and mark. ' + _q(_e['heading'], *_body, _e['signoff'])
+        + f' Substack’s footer as a box labeled “{FRAME["substack_footer"]}”.')
+
 R = {}
 
 # ---- Group 1, the publication on Substack
@@ -668,7 +720,8 @@ R['22.3'] = {
               ('Step', 'One, with its date and place; change it when its date passes'),
               ('Paid and founding emails', 'Not used')],
     'builders': ['Edit both welcome email templates before the first import, since Substack adds its new-reader survey to '
-                 'a template no one has edited. Check the step’s date each month.'],
+                 'a template no one has edited. Check the step’s date each month, and replace the finding when the Bureau '
+                 'publishes a newer year.'],
     'correct_caption': 'The welcome page on a desktop and a phone, and the free and the imported welcome emails.',
     'correct_alt': 'A welcome page with our wordmark in Newsprint on a wide Charcoal band over the reader promise, at 1440 '
                    'and 390 px, and two welcome emails under the Charcoal banner.',
@@ -901,6 +954,16 @@ R['22.11'] = {
     'fail_lines': ['Newspaper publishers employed', 'fewer than a quarter as many', 'people in 2023 as in 1998',
                    '==========================', 'Read more'],
 }
+
+# AX-4 (chat 14b, the editor, turn 3): a failure picture's alt ends with every word it shows, in chat 14's form
+FAIL_WORDS = {
+    '22.4': _q(_POST_KICKER, _POST_TITLE),
+    '22.6': _q(POST_CHART['source']),            # until CD-M8 redraws it from the chart kit; then the drawing's own alt
+    '22.7': 'Its words, cut at both sides: “What a special district does”.',
+    '22.8': _q(' · '.join(PAGES['A29']['lead']['kicker']), _EMAIL_HEADLINE, PAGES['A29']['lead']['dek']),
+}
+for _rid, _w in FAIL_WORDS.items():
+    R[_rid]['failure_alt'] = f"{R[_rid]['failure_alt']} {_w}"
 
 EXTRA_COVER = {
     'label': 'The cover’s place',

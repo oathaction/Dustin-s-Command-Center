@@ -167,6 +167,28 @@ Bytes (strict build at 00:32:24 UTC, the kit's plates as they stood): chapter 22
 phase4_ch22_build.py: done, design director's now, 00:34 UTC
 phase4_ch23_build.py: done, design director's now, 00:34 UTC
 
+### Turn 3, 00:49 to 00:54 UTC (my clock; the turn began on the main session’s message)
+
+Placed in both generators, the kit's three failing checks first, then the rest of "Drafted for the generators", then the design director's turn 2 "Words for".
+
+- **The kit's checks:** A33's X card reads "Fewest laws in ten Congresses." and its LinkedIn card "Individuals gave the most money." Three cues are retimed, so no cue reads over 20 characters a second (checked in memory). A40's `record_chart`, "Record: Census Bureau, Housing Vacancy Survey", is placed, with photo 2's table row and paragraph; the engineer wires photo 2's record line to it.
+- **NB-1 as sent back:** the welcome paragraph carries S20's margin-of-error sentence, read from note 1 with a stop. Rule 22.3's builders line now says to replace the finding when the Bureau publishes a newer year.
+- **DF3:** the evidence reader's method sentence is in both openings. "our estimate, not measured" becomes "our estimate" in both generators, in seven places with `FRAME['estimate']` in each among them; none is left.
+- **CE6:** chapter 22's first source line names the eight articles by title, each with its number.
+- **CR-12:** the five overlay forms, stated once in each opening beside the switch and legend sentence.
+- **AX-3, kind 3:** A26's five frames quote every word they show; A28's four welcome-email frames quote their heading, paragraphs and sign-off; A29's eight frames point to the files the lines under the plate open.
+- **AX-4:** the failure alts of Rules 22.4, 22.6, 22.7, 22.8, 23.4, 23.5, 23.6, 23.7, 23.9 and 23.10 end with their words. Rules 23.2 and 23.8 take theirs from the design director's `_card_fail_alt()`, and their alts and Rule 23.8's caption now describe the redrawn cards. Rule 23.1's alt names the dashed circle.
+- **AL14-9:** the three page PNGs' short alts. The transcript's key is renamed `illustrative`, the one the engineer wired.
+- **The design director's Words for:** chapter 22's opener alt and caption (the post at 390 px beside the email at 375 px); the two opener labels and `post_line` stand as drafted. `chart_block` reads "Chart S20, the homeownership rate by age in 2015 and 2025, as our chart kit draws it". The files table's caption names the avatar files, and A22's `Avatar` and the `waiting` words stand. `line_names` stand.
+- **Not placed:** PR-M1's five builders lines, which keep their README placeholders until Engineer T's README exists; A35's `x-grid` alt, waiting on R-5. AX-3's kinds 1 and 2 and the rest of AX-1 are the kit's ("Words for" 8).
+
+Runs, under the lock: `phase4_ch22_build.py` at 00:51:24 UTC (exit 0; 11 rules, 25 specimens) and `phase4_ch23_build.py` at 00:51:37 UTC (exit 0; 24 rules, 51 specimens). `git status` of the guide's files before the runs was empty. `git diff --stat` after: the two chapter JSONs, both manifests and `s-23-2-failure`, `s-23-20-correct` and `s-23-3-correct`, with the two generators. No other file in the repository moved.
+
+Bytes (strict build, 00:51:43 to 00:54:29 UTC): chapter 22 358,472 of 386,000; chapter 23 764,729 of 875,000; the page 14,670,312 bytes. Exit 1 with 92 warnings, every one a plate from A22 to A43 older than the two chapters' words, for the engineer's rebuild.
+
+phase4_ch22_build.py: done, design director's now, 00:54 UTC
+phase4_ch23_build.py: done, design director's now, 00:54 UTC
+
 ## For sign-off
 
 For the evidence reader: every word placed this turn that states or frames a chart's figure.
@@ -209,9 +231,9 @@ For the evidence reader: every word placed this turn that states or frames a cha
 |---|---|---|---|---|---|---|
 | AL13b-8 (A01) | Fix brief 3.3, item 2 | `work/build/app-kit/specs/a01-instagram-portrait.json`, `alt` | A01's approved alt ends "…, retrieved November 12, 2026, and the lockmark.", a studio word in an alt a platform posts | End it "…, retrieved November 12, 2026. Signed Oath & Action at the lower right." | Chapter 16 is approved (DR-329) | For Phase 4 board 2, by name |
 | ED14b-1 | My read of the kit's built alts, this turn | A40's five photo alts and A43's six page alts (`renderers/social.mjs`, `app_a40()`; `renderers/document.mjs`, `render()`) | Each alt joins the drawn blocks with spaces, so a screen reader hears "2015 and 2025 1 of 5" and "Household income The top fifth" as one run | A period after each block whose words lack one ("Words for" 2 and 3) | Renderer code, the engineer's | Requested of the engineer this turn |
-| CE6 (part) | Words and readers, CE6 | Chapter 22's first source line | Substack's help articles are named by number only (H11) | Each article's title, with its number after it | The record holds no title, and I do not invent one | Requested of the research lead |
-| DF3 | Words and readers, DF3 | `FRAME['estimate']` in both generators, and 41 labels | "our estimate, not measured" is the "X, not Y" shape and gives no method (chapter 13) | One sentence on the method in each opening, then "our estimate" alone | I cannot vouch one method for every estimate | Requested of the research lead |
-| AX-3, AX-4 | Accessibility, AX-3 and AX-4 | 54 frames' alts; eleven failure alts in chapters 22 and 23 | Alts leave out words their pictures show | Each alt carries every word, or for a whole email or page a line that opens the file | Not reached this turn | For my next turn |
+| CE6 (part) | Words and readers, CE6 | Chapter 22's first source line | Substack's help articles are named by number only (H11) | Each article's title, with its number after it | The record holds no title, and I do not invent one | Closed in turn 3: the evidence reader's titles (SB-1), placed |
+| DF3 | Words and readers, DF3 | `FRAME['estimate']` in both generators, and 41 labels | "our estimate, not measured" is the "X, not Y" shape and gives no method (chapter 13) | One sentence on the method in each opening, then "our estimate" alone | I cannot vouch one method for every estimate | Closed in turn 3: the evidence reader's sentence (SB-1), placed, and the labels shortened |
+| AX-3, AX-4 | Accessibility, AX-3 and AX-4 | 54 frames' alts; eleven failure alts in chapters 22 and 23 | Alts leave out words their pictures show | Each alt carries every word, or for a whole email or page a line that opens the file | Kinds 1 and 2 need the runs the kit draws | Turn 3 placed kind 3 and AX-4; kinds 1 and 2 are the kit's ("Words for" 8) |
 | CE5 (part) | Words and readers, CE5 | TikTok's photo 3 | "at 90 percent confidence" is unexplained in public words | Drop the phrase from the photo | The note is S20's own, word for word, in the approved chart kit | For the evidence reader, or Dustin with S20 |
 
 ## Tested
@@ -231,6 +253,9 @@ For the evidence reader: every word placed this turn that states or frames a cha
 - The FDA rule's title against `work/research/20261121_Act-Page-Docket.md`, and the CFR definition's last words against the chat 13b research lead's notes, line 89.
 - The strict build at 00:32:24 UTC, as under turn 2.
 
+- Turn 3: both drafts loaded with each generator in memory before placing; after placing, both `--check` runs exit 0; a sweep of W, PAGES, R, FRAME and VIEW_WORDS in both generators found no em or en dash, listed word, "not measured", README placeholder or doubled stop after a quotation; the cues' speeds, by script, all at 20 characters a second or fewer; the headline widths measured with Inter Tight ExtraBold at 110 px with the title style's tracking (PIL), against the old widest line that fitted.
+- The strict build at 00:51:43 UTC, as under turn 3.
+
 ## Not tested
 
 - The strict build at 0 warnings: it waits for the engineer's rebuild of A31 to A40.
@@ -240,3 +265,4 @@ For the evidence reader: every word placed this turn that states or frames a cha
 - Turn 2's words in the kit's pictures, until the engineer rebuilds: widths, fits and the new headlines' lines.
 - AX-1's labels against the kit's printed labels after the rebuild (the word-by-word check AX-3 asks for).
 - The cue timings spoken aloud.
+- Turn 3's headline widths in the kit's own drawing (my measure is PIL's, against the old line that fitted); the kit's fit checks run at the engineer's rebuild.

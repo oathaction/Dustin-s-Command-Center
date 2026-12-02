@@ -10,7 +10,7 @@
   "instruction": "Size each post and video frame for its platform, with text clear of the app’s buttons.",
   "intro": [
     "This chapter sets how Oath & Action posts on X, Threads, Instagram, YouTube, TikTok and LinkedIn, and how our video frames sit inside each app. Each platform shows a post inside its own buttons and crops, so every rule here starts from where a platform cuts or covers a picture. Where a public page opened to us we measured it, and elsewhere we give our estimate and label it so.",
-    "One card at 1,080 by 1,350 px posts whole on X, Threads, Instagram and LinkedIn, so most posts are drawn once, and one video runs in two shapes, 1,920 by 1,080 and 1,080 by 1,920. Every statistic in our posts and frames is real and carries its source, and a size we could not measure is labeled our estimate. Our handle, our web address and the video’s script are stand-ins, each labeled Illustrative beside it. Each plate’s switch, such as Show the safe areas, draws numbered boxes over the picture for the sizes this chapter gives, among them the safe area, the part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of one application, so a view’s legend can start past 1."
+    "One card at 1,080 by 1,350 px posts whole on X, Threads, Instagram and LinkedIn, so most posts are drawn once, and one video runs in two shapes, 1,920 by 1,080 and 1,080 by 1,920. Every statistic in our posts and frames is real and carries its source. A place or size labeled our estimate is our drawing of something we could not measure and no platform page states; where we had a basis, its rule or legend names it, and we replace it once we can measure it. Our handle, our web address and the video’s script are stand-ins, each labeled Illustrative beside it. Each plate’s switch, such as Show the safe areas, draws numbered boxes over the picture for the sizes this chapter gives, among them the safe area, the part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of one application, so a view’s legend can start past 1. A dashed edge marks where our words and marks stay, the ground dimmed outside an edge shows what a platform cuts away, a solid edge marks a size, a hatched box marks a platform’s own controls, captions or marks, and a dashed circle is the circle an app cuts from the avatar."
   ],
   "groups": [
     {
@@ -553,7 +553,7 @@
       },
       "failure": {
         "specimen": "s-23-8-failure",
-        "caption": "<strong>Fails Rule 23.8.</strong> A card’s words reach its sides, and the grid’s 3:4 cut takes their ends."
+        "caption": "<strong>Fails Rule 23.8.</strong> The card’s words start 8 px from its left edge and its counts line runs to its right, so the grid’s 3:4 cut takes both ends."
       },
       "specs": [
         {
@@ -742,7 +742,7 @@
         },
         {
           "label": "Player’s controls",
-          "value": "y 972 to 1,080, our estimate, not measured"
+          "value": "y 972 to 1,080, our estimate"
         },
         {
           "label": "YouTube’s watermark",
@@ -1390,7 +1390,7 @@
         },
         {
           "label": "Photo’s box",
-          "value": "x 0 to 600, y 180 to 396, our estimate, not measured"
+          "value": "x 0 to 600, y 180 to 396, our estimate"
         },
         {
           "label": "Logo",
@@ -1616,7 +1616,7 @@
       "after_rule": "23.24",
       "specimen": "s-23-files",
       "label": "The pictures and files",
-      "caption": "Each picture and file this chapter shows, as a file in our exports, with its size."
+      "caption": "Each picture and file this chapter shows, as a file in our exports, with its size, the avatar files for its platforms among them."
     }
   ],
   "related_chapters": [

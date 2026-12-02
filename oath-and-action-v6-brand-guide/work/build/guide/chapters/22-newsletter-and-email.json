@@ -5,12 +5,12 @@
   "part": "applications",
   "opener": {
     "specimen": "s-22-opener",
-    "caption": "A Substack post and our working email open the same way, under a Charcoal band with our name drawn from its master, and the story follows on Newsprint."
+    "caption": "On a phone, a post on Substack and our working email open the same way, under a Charcoal band with our name drawn from its master, and the story follows on Newsprint."
   },
   "instruction": "Set up our Substack from our tokens and masters, and build an email that reads well with images off and web fonts unavailable.",
   "intro": [
     "This chapter sets how Oath & Action appears on Substack, the platform that publishes our newsletter, and in a working email that any other sending service can send. Substack draws its own pages and emails, so the first two groups cover the parts it lets a publisher set: the colors and fonts, the pictures that carry our name, the welcome a new reader meets, and a post from its title to its last step. The third group is the working email, built for mail apps that block images, drop web fonts or repaint colors for a dark mode, with a plain-text part beside it.",
-    "The charts and the steps here are real. The post carries a Census Bureau count of civic and social organizations with paid staff and ends on AmeriCorps’ request for comments, open until December 29, 2026. The email carries a count of newspaper publishers’ paid employees and ends on the FDA’s proposed rule on NAC, open for comment until January 19, 2027. The welcome emails carry a Census Bureau finding on homeownership by age. Our Substack address, the postal address and the email’s merge fields, the slots a sending service fills in for each reader, are stand-ins, each labeled Illustrative beside it. Each plate’s switch, Show the safe areas, draws numbered boxes over the picture for the sizes this chapter measures, among them the safe area, the part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of one application, so a view’s legend can start past 1."
+    "The charts and the steps here are real. The post carries a Census Bureau count of civic and social organizations with paid staff and ends on AmeriCorps’ request for comments, open until December 29, 2026. The email carries a count of newspaper publishers’ paid employees and ends on the FDA’s proposed rule on NAC, open for comment until January 19, 2027. The welcome emails carry a Census Bureau finding on homeownership by age. Our Substack address, the postal address and the email’s merge fields, the slots a sending service fills in for each reader, are stand-ins, each labeled Illustrative beside it. A place or size labeled our estimate is our drawing of something we could not measure and no platform page states; where we had a basis, its rule or legend names it, and we replace it once we can measure it. Each plate’s switch, Show the safe areas, draws numbered boxes over the picture for the sizes this chapter measures, among them the safe area, the part no app cuts or covers, and the legend under the plate names each box. The numbers run across every view of one application, so a view’s legend can start past 1. A dashed edge marks where our words and marks stay, the ground dimmed outside an edge shows what a platform cuts away, a solid edge marks a size, a hatched box marks a platform’s own controls, captions or marks, and a dashed circle is the circle an app cuts from the avatar."
   ],
   "groups": [
     {
@@ -257,7 +257,7 @@
         "03.2"
       ],
       "builders": [
-        "Edit both welcome email templates before the first import, since Substack adds its new-reader survey to a template no one has edited. Check the step’s date each month."
+        "Edit both welcome email templates before the first import, since Substack adds its new-reader survey to a template no one has edited. Check the step’s date each month, and replace the finding when the Bureau publishes a newer year."
       ]
     },
     {
@@ -875,7 +875,7 @@
     }
   ],
   "sources": [
-    "Source: Substack, help center articles 4408381685268, 360055169471, 360056142311, 360037832971, 360037833231, 360037832371, 24034796625428 and 55331495866772, retrieved November 25, 2026 and read again November 28, 2026, unchanged. Behind every Substack size, setting and welcome email in this chapter.",
+    "Source: Substack, help center articles “What are the optimal image dimensions for my Substack publication?” (4408381685268), “How do I set a custom theme for my Substack?” (360055169471), “How do I edit email headers and footers on Substack?” (360056142311), “How do I embed media in my post (e.g. images, video, GIFs)?” (360037832971), “Can I use custom fonts on Substack?” (360037833231), “How do I send a test email of a post on Substack?” (360037832371), “How do I set up welcome emails on Substack?” (24034796625428) and “How do I crop my post thumbnail on Substack?” (55331495866772), retrieved November 25, 2026 and read again November 28, 2026, unchanged. Behind every Substack size, setting and welcome email in this chapter.",
     "Source: our measures of published Substack pages: a post’s text column, 728 px wide in a 1440 px window and 358 px in a 390 px window, November 25 and 28, 2026; the header, logo, title, cover and welcome image on live Classic publications, November 28, 2026, from Substack’s own markup and stylesheet, since its image server refused the browser. Behind Rules 22.1 to 22.6.",
     "Source: Substack’s own web code, the script its pages load, read November 28, 2026, for the fonts its Classic theme offers; no help page lists them. Behind Rule 22.1.",
     "Source: CAN-SPAM Act of 2003, 15 U.S.C. 7704(a)(5)(A)(iii), and the Federal Trade Commission’s rule, 16 CFR 316.2(p), read at govinfo.gov, the eCFR and Cornell’s Legal Information Institute, November 25, 2026. Behind Rule 22.10. The guide quotes the law’s text and gives no legal advice.",
