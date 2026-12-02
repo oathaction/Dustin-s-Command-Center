@@ -1,6 +1,6 @@
 # Handoff for the next session: Oath & Action Edition 06 (thirty-ninth handoff, December 2)
 
-Written December 2, 2026, at the close of chat 14b. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261201_Next-Session-Handoff_V38.md`. V5's sections 3 to 5, section 3 of V8 to V38, and section 3 below hold together. This chat logged DR-353 to DR-364 and the calls 15a-1 to 15a-120 and D4-842 on (CLERK_RANGE); the change ledger runs to CLERK_LAST_C. The next chat is chat 14c (work tracker row `c13c`).
+Written December 2, 2026, at the close of chat 14b. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261201_Next-Session-Handoff_V38.md`. V5's sections 3 to 5, section 3 of V8 to V38, and section 3 below hold together. This chat logged DR-353 to DR-364 and the calls 15a-1 to 15a-120 and D4-842 to D4-943 (the main session's opening D4-842 to D4-851, the owners' D4-852 to D4-923, the main session's D4-924 to D4-940 and the close's D4-941 to D4-943); the change ledger runs to C-237 (C-238 is next). The next chat is chat 14c (work tracker row `c13c`).
 
 ## 1. Where things stand
 

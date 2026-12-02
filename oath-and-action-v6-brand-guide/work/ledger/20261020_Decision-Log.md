@@ -8841,7 +8841,7 @@ From `work/handoffs/phase-4/20261202_Chat-14b-Design-Director-Notes.md`: "Routin
 
 ### Engineer R, chat 14b
 
-From `work/handoffs/phase-4/20261202_Chat-14b-Engineer-Notes.md` (the fix pass's first engineer, Engineer R from Addendum 5 on), "Routine calls": the specifications file's one write (D4-899 to D4-902), then the fix pass (D4-903 to D4-909). D4-909 names the placement's attribute `data-oa-app-switch-name`; the notes' "Done", the editor's turn 5 and `tools/app_plates.py` itself name it `data-oa-app-name`. Its second pass for DR-191 (the section "DR-191's second pass") held no call when the clerk read it at 02:31 UTC.
+From `work/handoffs/phase-4/20261202_Chat-14b-Engineer-Notes.md` (the fix pass's first engineer, Engineer R from Addendum 5 on), "Routine calls": the specifications file's one write (D4-899 to D4-902), then the fix pass (D4-903 to D4-909). D4-909 names the placement's attribute `data-oa-app-switch-name`; the notes' "Done", the editor's turn 5 and `tools/app_plates.py` itself name it `data-oa-app-name`. Its second pass for DR-191 (the section "DR-191's second pass", done at 02:30 UTC) holds no call, read at 02:39 UTC; the design director's second pass (R-10) holds none either.
 
 | # | Decision | Reason |
 |---|---|---|
@@ -8880,7 +8880,7 @@ From `work/handoffs/phase-4/20261202_Chat-14b-Engineer-T-Notes.md`, "Routine cal
 
 ### Main session, the review and the fix pass
 
-From the main session's own list of its calls after D4-851 (`c14b/main-calls.md` in this session's scratch), read to its last line at 02:31 UTC. Three rows record in the main session's words what an owner also logged: D4-931 the switch names' opt-in (D4-909), D4-932 Engineer R's two slips (D4-907 and D4-908) and D4-934 the container's restart (D4-902). Each is kept, since each states its owner's own decision.
+From the main session's own list of its calls after D4-851 (`c14b/main-calls.md` in this session's scratch), read to its 17th and last line at 02:39 UTC. Three rows record in the main session's words what an owner also logged: D4-931 the switch names' opt-in (D4-909), D4-932 Engineer R's two slips (D4-907 and D4-908) and D4-934 the container's restart (D4-902). Each is kept, since each states its owner's own decision.
 
 | # | Decision | Reason |
 |---|---|---|
@@ -8900,3 +8900,4 @@ From the main session's own list of its calls after D4-851 (`c14b/main-calls.md`
 | D4-937 | The quick check runs on a clean worktree of commit 5a2a6c73 (strict build 02:17:49 to 02:18:07 UTC: exit 0, 0 warnings, 14,646,895 bytes) as an early read while the rescore and the second pass run; the closing checks run again on the final commit | V38's working note: check a clean worktree; the second pass moves two plates |
 | D4-938 | The clerk starts beside the second pass on the bulk of the ledgers and is resumed for the second pass's last lines | Saves the main session's context; V27's clerk at the close |
 | D4-939 | One more hand-written time: the main session's R-10 relay said 02:27 UTC when the clock read 02:26:38; under a minute, recorded with the earlier slip | V31's rule |
+| D4-940 | The early quick check on 5a2a6c73 is stopped at 02:31 UTC, never counted, since the second pass replaced that tree; the four-width guide check without screenshots starts at 02:31 UTC on a clean worktree of the final commit 6f01e99c (strict build 02:31:23 to 02:31:42 UTC: exit 0, 0 warnings, 14,646,893 bytes, 444 rules, 842 specimens; chapter 22 340,329 of 386,000, chapter 23 759,356 of 875,000; projection 15.76 MB) | A check reports one tree (V21); the four widths include 1440 and 390 |
