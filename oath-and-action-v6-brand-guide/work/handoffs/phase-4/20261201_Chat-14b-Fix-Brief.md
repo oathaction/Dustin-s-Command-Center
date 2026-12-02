@@ -96,3 +96,29 @@ Read each item in full in its report: `work/handoffs/phase-4/20261202_Chat-14b-R
 | ST-4 to ST-8 | The business applications post names its release; chapter 22's FDA source line whole; Rule 22.10's quoted definition marked where it is cut; A40's photo 4 and description carry S20's note on the 2015 start (design director checks the fit at the 36 px floor); chapter 23's opening sentence on what is real. | Editor; design director (ST-7's fit); engineer (A40) |
 | NB-1 | Chapter 22 counted alone breaks Rule 01.9's one-in-four limit: S20's finding joins a welcome email, as D4-573 planned, counting steps as examples as chat 13b did. No example is swapped to even a side. | Editor (words); design director (if a plate moves) |
 | CE4 onward, DF and RP's other rows | The report's Should fix items, each with its owner as the report names it. | As named |
+
+### Addendum 2, 00:17 UTC December 2: the creative director (CD-M1 to CD-M9, CD-S1 to CD-S12)
+
+Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-CD-Review.md` ("Required changes"). 3 of 14 items pass today; every Must here lifts an item under 4. Where a CD item and an earlier item name one fault (CD-M1 and BB13b-1; CD-M5 and BB13b-2; CD-M6 and BB14-2; CD-M7 and CE2's Rule 23.20; CD-S2 and CE2's Rule 22.7), fix it once and name both codes. The evidence reader, resumed, signs off CD-M6 and CD-M8's chart drawings.
+
+| Code | What | Owner |
+|---|---|---|
+| CD-M1, CD-M2, CD-M3 | Three correct plates show the fault their rule teaches: the standard-ground label over the email's words (`substack.mjs`, `est_tag`); `s-22-7-correct`'s landscape crop cut (`sb-sizes` at 640 px); `s-22-10-correct`'s crop through the hinge divider's B (`email.mjs`, `settle()`) | Engineer |
+| CD-M4 | `s-22-files` one row a file; chapter 23's avatars move to `s-23-files` (with CD-S11) | Design director (engineer if the manifest's `carried_by` causes it) |
+| CD-M5 | "119-12" kept together by a no-wrap span on A35 `x-4` and slide 5, lines rebalanced (D4-650) | Editor (words); engineer (A35) |
+| CD-M6 | A40 photo 2's record line below the chart's whole box, 14 px or more from the sign-off | Engineer |
+| CD-M7 | Photo 1's kicker settled once; `s-23-20`'s rows and the description built from the renderer's word list in order, record lines included | Editor, then design director; engineer for the word list |
+| CD-M8 | `s-22-6-failure`, `s-23-9-failure`, `s-23-19-failure`, `s-23-13-failure` drawn from the chart kit's own drawings (S28 at the 728 px column, S95, S20 at 722 px, S04 without its source line), each with its one fault; the kit is called, never edited | Design director |
+| CD-M9 | Under 48em the carousel's slides one a line, as D4-816 does for the upright frames | Design director |
+| CD-S1 | Measure notes out of drawn pages into their legends (`s-22-opener`, `s-22-1`, `s-22-3`, `s-22-4`, `s-23-15`, `s-23-21`) | Engineer; editor for words |
+| CD-S2 | Rule 22.7's title (with CE2) | Editor |
+| CD-S3 | One opening sentence for chapter 22; the opener as the post at 390 px beside the email at 375 px | Editor; design director |
+| CD-S4 | Docket numbers in no-wrap spans in the working email | Engineer |
+| CD-S5 | Carousel slides 2 to 5 and TikTok photos 3 and 4 set each step in the title style; photos 3 and 4 gain a short head | Design director; editor |
+| CD-S6 | "Step 4 · February 13, 2025" on the slide | Editor |
+| CD-S7 | One upright band across the stills and A38's frames | Design director |
+| CD-S8 | `s-23-2-failure` and `s-23-8-failure` redrawn from their correct cards with one fault; the circle drawn on `s-23-1-failure` | Design director |
+| CD-S9 | Avatar labels off their frames' bottom rules in `s-23-1-correct` (with BB13b-4) | Engineer |
+| CD-S10 | `s-23-10`'s caption says the scale it shows | Editor |
+| CD-S11 | Version B's frame marked as waiting on Dustin; Inter's contextual alternates off on file names ("1080x1350" drew as "1080×1350") | Design director; engineer |
+| CD-S12 | `twin_lines` draws both inks whatever the stage | Engineer |

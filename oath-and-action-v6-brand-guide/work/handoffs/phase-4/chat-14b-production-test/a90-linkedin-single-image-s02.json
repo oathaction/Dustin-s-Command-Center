@@ -1,0 +1,21 @@
+{
+ "id": "A90",
+ "export_date": "20261202",
+ "type": "social-post",
+ "platform": "linkedin.image_portrait",
+ "label": "Production test (chat 14b), simulated producer",
+ "spec_source": "Chapter 23, Rules 23.2, 23.3 and 23.22, read as a producer; chart S02's spec for every figure and the source",
+ "export_name": "Production-Test-LinkedIn-Child-Poverty-S02-1080x1350",
+ "kicker": ["Finding", " · Child poverty"],
+ "headline": ["Child poverty", "one low year."],
+ "hinge_job": "the one point the headline names",
+ "figure": "5.1%",
+ "counts": "of children were poor in 2021 under the Census Bureau’s Supplemental Poverty Measure, the lowest since 2009",
+ "context": "The rate rose to 12.0 percent in 2022 and stood at 13.4 percent in 2025.",
+ "source": "Source: Census Bureau, Poverty in the United States: 2025, Supplemental Poverty Measure, children under 18, 2009 to 2025. A survey; 2019 to 2024 corrected in August 2026.",
+ "alt_short": "Child poverty and one low year: 5.1 percent of children were poor in 2021 under the Supplemental Poverty Measure, the lowest since 2009.",
+ "alt": "A Newsprint card headed Finding, Child poverty. Headline: Child poverty and one low year. The figure 5.1%: of children were poor in 2021 under the Census Bureau’s Supplemental Poverty Measure, the lowest since 2009. The rate rose to 12.0 percent in 2022 and stood at 13.4 percent in 2025. A dark band at the foot gives the source, “Source: Census Bureau, Poverty in the United States: 2025, Supplemental Poverty Measure, children under 18, 2009 to 2025. A survey; 2019 to 2024 corrected in August 2026.”, and the lockmark.",
+ "post_text": "Under the Census Bureau’s Supplemental Poverty Measure, which counts tax credits and other aid, 5.1 percent of children were poor in 2021, the lowest since the series began in 2009. The rate rose to 12.0 percent in 2022 and stood at 13.4 percent in 2025. These are survey estimates; their margins of error run from 0.4 to 0.9 points. Source: U.S. Census Bureau, Poverty in the United States: 2025 (P60-290), children under 18, 2009 to 2025.\nThe chart and its table: oathandaction.org/charts/s02 (Illustrative address)",
+ "plate_head": "Production test · LinkedIn single image, 1080 by 1350 px",
+ "plate_line": "Drawn by the application kit in a scratch copy for chat 14b's production test. The figures are S02's."
+}
