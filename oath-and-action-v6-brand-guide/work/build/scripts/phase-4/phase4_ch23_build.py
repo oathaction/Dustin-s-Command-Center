@@ -1269,7 +1269,7 @@ R['23.9'] = {
     'correct_alt': 'Two Newsprint cards, portrait and square, each with a dot chart of state imprisonment rates and its '
                    'source line, and the portrait card in a phone’s feed.',
     'failure_caption': '<strong>Fails Rule 23.9.</strong> The chart’s page drawing posted as it is: its words land at about '
-                       '5 px in a feed.',
+                       '7 px in a feed.',
     'failure_alt': 'A small chart in a feed, its labels too small to read.',
 }
 R['23.10'] = {
@@ -1407,7 +1407,8 @@ R['23.13'] = {
                     'its source line on the Charcoal band, each with captions at the foot.'),
     'failure_caption': ('<strong>Fails Rule 23.13.</strong> The chart shows with no source line, so a viewer who pauses on '
                         'it cannot tell where its figures come from.'),
-    'failure_alt': 'A wide frame with a box standing for chart S04 and a caption band, and no source line anywhere.',
+    'failure_alt': ('A wide frame with chart S04 drawn across it, L8 at the top right and the captions on a Charcoal band '
+                    'at the foot, and no source line anywhere.'),
     'fail_caption': 'Citizens 18 to 24 reported voting',
     'fail_chart': 'Chart S04, drawn by the chart kit',
 }
@@ -1747,7 +1748,6 @@ for _rid, _w in {
         '23.5': _q(*[f'{s["name"]} {s["date"]}' for s in _A35_STEPS]),
         '23.6': _q(f'{_T_COUNTS}. {_T_CONTEXT}'),
         '23.7': _q(' '.join(R['23.7']['fail_words']), lead='Its words, split across the two slides: '),
-        '23.9': _q(S95['title']),
         '23.10': _q(f'{_STORY_LINES[0][0]} and {_STORY_LINES[1][0]}', FRAME['reply_bar']),
 }.items():
     R[_rid]['failure_alt'] = f"{R[_rid]['failure_alt']} {_w}"

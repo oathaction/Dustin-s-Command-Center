@@ -40,7 +40,15 @@ Checks, per file:
           row's formats (mp4, mov) name the video file, not the still; a "max" row whose aspect names two shapes
           ("16:9 or 9:16", linkedin.video) takes either orientation
   JPG/WEBP (chat 14) a photo for a row that takes JPEG or WebP (tiktok.photo): checked as a PNG is
+  RATIO   (chat 14b, PR-S3) a "min" row keeps its ratio, as the table's contract says ("this size or larger, same ratio"):
+          where the row names an aspect, the export's width to height is checked against it, whatever sides the row sets. A
+          min row that names no aspect states no ratio (substack.welcome_image's "600×600 px or larger", substack.cover),
+          and the research lead leaves its aspect empty for that reason, so its ratio is not checked
 A file the manifest names that is missing, a row id the table lacks, or a format the row does not list, fails.
+Chat 14b (PR-S3): each line names the row's status and basis after its size (read, search-result, not-found or measured;
+platform or studio-choice), so a pass against a figure the studio chose, or could not find, reads as one; the last line counts
+them. A fault a decision has set aside waits in WAIVERS below, named by the row, the file and the decision: the file prints
+"PASS with waiver" and the waiver's words, and fails on any other fault.
 Exit 0 when every file passes, 1 otherwise.
 """
 import argparse
@@ -55,6 +63,13 @@ EXPORTS = ROOT / "work/build/exports/phase-4"
 SPECS = ROOT / "work/research/20261121_Platform-Specifications.json"
 PT = 72.0
 TOL_IN = 0.01
+
+# Chat 14b (PR-S3): faults a decision has set aside, each named. "fault" is the start of the fault's words it waives; any other
+# fault still fails the file.
+WAIVERS = [
+    {"platform": "substack.wordmark", "file": "*_Substack-Wordmark-3180x288.png", "fault": "the ratio is",
+     "why": "D4-717: the 3,180 by 288 px shape design director 2 ruled waits on RL13b2-4's upload test at Phase 4 board 2"},
+]
 
 
 def ratio(s):
@@ -100,9 +115,10 @@ def check_png(path, row):
     if m == "max" and row.get("width") and row.get("width") == row.get("height") and h > w:
         faults.append(f"{w} by {h} px is taller than wide; the row keeps a picture no taller than wide")
     r = ratio(row.get("aspect"))
-    if r and (m == "ratio" or row.get("width") is None or row.get("height") is None):
+    # chat 14b (PR-S3): a min row keeps the ratio it names (the contract: "this size or larger, same ratio")
+    if r and (m in ("ratio", "min") or row.get("width") is None or row.get("height") is None):
         if abs(w / h - r) > 0.01 * r:
-            faults.append(f"the ratio is {w}:{h} ({w / h:.3f}); the row wants {row.get('aspect')} ({r:.3f})")
+            faults.append(f"the ratio is {w}:{h} ({w / h:.3f}); the row wants {row.get('aspect')} ({r:.3f})" + (", the same ratio at any size past its least" if m == "min" else ""))
     return faults, facts
 
 
@@ -399,7 +415,21 @@ def newest_manifest(d):
     return ms[-1] if ms else None
 
 
-def run(exports, specs_path, out=None):
+def waived(ent, faults, waivers):
+    """The faults a waiver sets aside for this entry, and the waivers that did: (kept faults, [(fault, why)])."""
+    from fnmatch import fnmatch
+    out, gone = [], []
+    for x in faults:
+        w = next((w for w in waivers if w["platform"] == ent.get("platform") and fnmatch(ent["file"], w["file"]) and x.startswith(w["fault"])), None)
+        if w:
+            gone.append((x, w["why"]))
+        else:
+            out.append(x)
+    return out, gone
+
+
+def run(exports, specs_path, out=None, waivers=None):
+    waivers = WAIVERS if waivers is None else waivers
     table = json.loads(Path(specs_path).read_text())
     rows = {r["id"]: r for r in table["rows"]}
     man_path = newest_manifest(exports)
@@ -448,14 +478,17 @@ def run(exports, specs_path, out=None):
             facts["bytes"] = size
             if row.get("max_bytes") and size > row["max_bytes"]:
                 faults.append(f"{size:,} bytes, over the row's {row['max_bytes']:,}")
+        faults, gone = waived(ent, faults, waivers)
         ok = not faults
         bad += not ok
         results.append({"file": ent["file"], "platform": ent["platform"], "pass": ok, "faults": faults, "facts": facts,
-                        "row": {k: row.get(k) for k in ("width", "height", "unit", "aspect", "match", "bleed", "status")} if row else None})
+                        **({"waived": [{"fault": x, "why": y} for x, y in gone]} if gone else {}),
+                        "row": {k: row.get(k) for k in ("width", "height", "unit", "aspect", "match", "bleed", "status", "basis")} if row else None})
         want = ""
         if row:
             want = f"{row.get('width')} x {row.get('height')} {row.get('unit')}" + (f", {row.get('match')}" if row.get("match") not in (None, "exact") else "") \
-                   + (f", bleed {row.get('bleed')} in" if row.get("bleed") else "")
+                   + (f", bleed {row.get('bleed')} in" if row.get("bleed") else "") \
+                   + f"; {row.get('status') or 'no status'}, {row.get('basis') or 'no basis'}"
         got = (f"captions, {facts['cues']} cues, {facts['length_s']} s" if "cues" in facts else
                f"{facts['pages']} pages of {facts.get('page_px')} px" if "page_px" in facts else
                f"sizes {facts['sizes']} px" if "sizes" in facts else f"viewBox {facts['viewBox']}" if "viewBox" in facts else
@@ -464,10 +497,19 @@ def run(exports, specs_path, out=None):
                f"{facts.get('width')} x {facts.get('height')} px" if "width" in facts else
                (f"trim {facts['page 1']['trim_in'][0]} x {facts['page 1']['trim_in'][1]} in, media {facts['page 1']['media_in'][0]} x {facts['page 1']['media_in'][1]} in"
                 if "page 1" in facts else ""))
-        print(f"{'PASS' if ok else 'FAIL'} {ent['file']}  [{ent['platform']}: {want}]  {got}")
+        print(f"{'FAIL' if not ok else 'PASS with waiver' if gone else 'PASS'} {ent['file']}  [{ent['platform']}: {want}]  {got}")
         for x in faults:
             print(f"  - {x}")
+        for x, y in gone:
+            print(f"  ~ waived: {x} ({y})")
     print(f"{len(results) - bad} of {len(results)} exports pass ({man_path.name}; {Path(specs_path).name}, checked {table.get('checked')})")
+    # chat 14b (PR-S3): which passes stand on a figure the platform states, and which on the studio's choice or a figure not found
+    stated = sum(1 for r in results if r["row"] and r["row"].get("basis") == "platform" and r["row"].get("status") in ("read", "measured", "search-result"))
+    ours = sum(1 for r in results if r["row"] and (r["row"].get("basis") != "platform" or r["row"].get("status") not in ("read", "measured", "search-result")))
+    nf = sum(1 for r in results if r["row"] and r["row"].get("status") == "not-found")
+    nw = sum(1 for r in results if r.get("waived"))
+    print(f"  of them, {stated} against a size the platform states (read, measured or a search result) and {ours} against the studio's "
+          f"choice or a figure not found ({nf} of them on rows marked not-found); {nw} with a waiver")
     if out:
         Path(out).write_text(json.dumps({"manifest": str(man_path), "specs": str(specs_path), "results": results}, indent=1))
     return (1 if bad else 0), results
@@ -551,6 +593,13 @@ def self_test():
                           {"id": "reel", "width": 1080, "height": 1920, "unit": "px", "match": "exact", "formats": ["mp4"], "basis": "platform"},
                           {"id": "lv", "width": 1920, "height": 1080, "unit": "px", "aspect": "16:9 or 9:16", "match": "max", "formats": ["mp4"]}]
         Image.new("RGB", (1080, 1920), "white").save(d / "y.png")
+        # chat 14b (PR-S3): a min row's ratio: a wide file past its least size passes at 21:4, fails at 11 to 1, and the
+        # same file passes with a waiver named for it (and fails on the size under its waiver)
+        Image.new("RGB", (2688, 512), "white").save(d / "w1.png")
+        Image.new("RGB", (3180, 288), "white").save(d / "w2.png")
+        Image.new("RGB", (3180, 288), "white").save(d / "w3.png")
+        Image.new("RGB", (1000, 240), "white").save(d / "w4.png")
+        specs["rows"] += [{"id": "wm", "width": 1344, "height": 256, "unit": "px", "aspect": "21:4", "match": "min", "formats": ["png"], "status": "read", "basis": "platform"}]
         (d / "specs.json").write_text(json.dumps(specs))
         man["files"] += [{"file": "s.vtt", "platform": "vid", "format": "vtt", "chars": 34, "pair": "s.srt"},
                          {"file": "s.srt", "platform": "vid", "format": "srt", "chars": 34, "pair": "s.vtt"},
@@ -559,19 +608,24 @@ def self_test():
                          {"file": "v.pdf", "platform": "doc", "format": "pdf", "tagged": True, "title": "A document", "pages": 1},
                          {"file": "x.webp", "platform": "photo", "format": "webp"},
                          {"file": "y.png", "platform": "reel", "still": True}, {"file": "y.png", "platform": "reel"},
-                         {"file": "y.png", "platform": "lv", "still": True}, {"file": "c.png", "platform": "lv", "still": True}]
+                         {"file": "y.png", "platform": "lv", "still": True}, {"file": "c.png", "platform": "lv", "still": True},
+                         {"file": "w1.png", "platform": "wm"}, {"file": "w2.png", "platform": "wm"}, {"file": "w3.png", "platform": "wm"},
+                         {"file": "w4.png", "platform": "wm"}]
         (d / "20260101_Phase-4-Exports-Manifest.json").write_text(json.dumps(man))
-        code, res = run(d, d / "specs.json")
+        tw = [{"platform": "wm", "file": "w3.png", "fault": "the ratio is", "why": "a test waiver"},
+              {"platform": "wm", "file": "w4.png", "fault": "the ratio is", "why": "a test waiver"}]
+        code, res = run(d, d / "specs.json", waivers=tw)
         want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False,
-                True, True, False, True, False, True, True, False, True, False]
+                True, True, False, True, False, True, True, False, True, False, True, False, True, False]
         got = [r["pass"] for r in res]
-        ok = got == want and code == 1
+        ok = got == want and code == 1 and bool(res[28].get("waived")) and bool(res[29].get("waived"))
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
               f"an ICO of 16, 32 and 48, one without 32, a square SVG with title and desc, one not square and bare, a working page, "
               f"a plain-text part, one with a line of symbols and a wrapped paragraph, a chart taller than wide, "
               f"a caption pair that agrees (both files), a pair with a cue setting, a long line, a short cue and a time that differs, "
               f"a tagged PDF in px, an untagged one, a WebP photo, a video's still on a row of video formats, the same with no still mark, "
-              f"a vertical still on a max row of two shapes, and a still past its limits: {got}")
+              f"a vertical still on a max row of two shapes, a still past its limits, and a min row's ratio (21:4 kept, 11 to 1 not, "
+              f"11 to 1 under a waiver, and a file under its least size whose waiver sets aside its ratio alone): {got}")
         bad += not ok
     return bad
 

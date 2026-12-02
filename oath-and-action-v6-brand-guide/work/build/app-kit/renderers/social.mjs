@@ -789,7 +789,10 @@ async function a40_photos() {
   const H34 = W.heads || {};
   // the head sits 16 px down, so the title style's line box (taller than its 0.95 leading) stays inside the words box
   const head_of = (k) => (H34[k] ? `<p class="so-hl" data-fit="head" style="margin-top:16px;font-size:110px;width:840px;text-wrap:balance">${esc(H34[k])}</p>` : '');
-  const note_of = (t, after_head) => `<p class="so-t" data-fit="note" style="font-size:${k40(17)}px;line-height:64px${after_head ? ';margin-top:32px' : ''};width:660px">${esc(t)}</p>`;
+  // the design director's turn 3 (R-8 amended): under the 110 px head, the note sets at the 36.56 px floor on 47 px
+  const note_of = (t, after_head) => (after_head
+    ? `<p class="so-t" data-fit="note" style="font-size:${k40(13)}px;line-height:47px;margin-top:32px;width:660px">${esc(t)}</p>`
+    : `<p class="so-t" data-fit="note" style="font-size:${k40(17)}px;line-height:64px;width:660px">${esc(t)}</p>`);
   const body = [
     `<p class="so-t" style="font-size:${k40(13)}px;line-height:47px"><span style="font-family:var(--oa-type-h3-font-family);font-weight:800;color:var(--oa-color-text-primary-on-newsprint)">${esc(s.evidence_label)}</span> · <span style="color:var(--oa-color-text-secondary-on-newsprint)">${esc(s.grade_line)}</span></p>`
       // R-8 with CR-10 and CD-M7 (the design director, chat 14b): the editor's short headline in the title style at 110 px,

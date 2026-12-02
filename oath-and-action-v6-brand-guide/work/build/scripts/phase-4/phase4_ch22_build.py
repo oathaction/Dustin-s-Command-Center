@@ -958,7 +958,6 @@ R['22.11'] = {
 # AX-4 (chat 14b, the editor, turn 3): a failure picture's alt ends with every word it shows, in chat 14's form
 FAIL_WORDS = {
     '22.4': _q(_POST_KICKER, _POST_TITLE),
-    '22.6': _q(POST_CHART['source']),            # until CD-M8 redraws it from the chart kit; then the drawing's own alt
     '22.7': 'Its words, cut at both sides: “What a special district does”.',
     '22.8': _q(' · '.join(PAGES['A29']['lead']['kicker']), _EMAIL_HEADLINE, PAGES['A29']['lead']['dek']),
 }
