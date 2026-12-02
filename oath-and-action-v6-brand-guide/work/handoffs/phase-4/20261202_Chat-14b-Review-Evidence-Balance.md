@@ -170,3 +170,31 @@ Also seen while reading, outside the list: ST-2's four places and ST-8's sentenc
 | 55331495866772 | How do I crop my post thumbnail on Substack? | November 5, 2026 |
 
 No article has been edited since November 12, so chapter 22's "read again November 28, 2026, unchanged" still holds; the help center's "updated" stamps moved after that without an edit. The titles go in chapter 22's first source line in the order it lists the numbers.
+
+## 9. Sign-off SB-2
+
+Written December 2, 2026, 02:04 UTC, after the fix pass (commit 9d442a64). I read the final plates (`work/build/app-kit/plates/a22.json` to `a43.json`), the specimens, the exports and their manifest in `work/build/exports/phase-4/`, and the built page `/tmp/claude-0/-home-user-Dustin-s-Command-Center/720e708c-26eb-5d5b-9f1c-9889b1d2f4f0/scratchpad/c14b/final/guide.html`.
+
+| Item | Words or drawing | Verdict | Reason |
+|---|---|---|---|
+| A33 `x`, S17 | Headline "Fewest laws in ten Congresses." | Holds | 274 is the least of the 109th to 118th Congresses; the card's counts line under it gives the Congress and its years |
+| A33 `linkedin`, S76 | Headline "Individuals gave the most money." | Holds | $1,384.1 million from individuals, more than any other source (PACs and other committees next at $429.9 million); the figure, its 61 percent and the cycle sit under it on the card |
+| A40 photo 2, S20 | Record line "Record: Census Bureau, Housing Vacancy Survey", the years in the chart's column heads | Holds | The photo saved alone still shows its source and both years: the chart draws "2015" and "2025" over its columns, and the record line names the publisher and the survey |
+| A28's two welcome emails, NB-1 | "… up 2.0 points from 2015 and still the lowest of five age groups. The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. The rate … so 2015 sits near its low." then S20's source line; Rule 22.3's builders line adds "replace the finding when the Bureau publishes a newer year" | Holds | DR-64's "says so" is met, read from S20's own note; the sentence matches Table B-5's margins (0.6 and 0.5, combined 0.78). SB-1's send-back closes |
+| CD-M8, `s-22-6-failure` | S28 drawn by the chart kit for the 728 px column, shown at a phone's 358 px | Holds | Every figure and the whole source line are the kit's own and match County Business Patterns; the plate's one fault is its size |
+| CD-M8, `s-23-9-failure` | S19 drawn by the kit at 656 px in a feed, for S95's figures | Holds | All 50 state rates on the plate match BJS Table 7 for 2023, checked by script; the "all states" line (318) and the jail-system note are BJS's; the fault is its size |
+| CD-M8, `s-23-13-failure` | A38's wide chart frame with S04 by the kit and no source line | Holds | Every value matches Table A-1; the missing source line is the fault Rule 23.13 teaches, and the plate carries the "Failure case: do not publish" bar |
+| CD-M8, `s-23-19-failure` | TikTok's photo 2 with S20 drawn for 722 px | Holds | Every value matches HVS Table 17; the record line keeps its years; the fault is its size |
+| A37, S24 | Short alt "Applications to start a business rose in every state and DC from 2019 to 2025, by 62 percent nationwide: the share image of our chart page on business applications." | Holds | Exact for the September 2026 release the post words name. The picture itself prints no figure, so whether a short alt may carry one is the accessibility reader's call |
+
+### My items on the built page and the exports
+
+- **ST-1:** holds. The page, the plates and the manifest print "public laws from the 118th Congress, 2023 to 2024" and "which sat in 2023 and 2024"; "enacted 274 … in 2023 and 2024" remains once, in S17's own title in chapter 14 (`fig-s-14-s17`), For Dustin item 1.
+- **ST-2:** holds. A39's legend and Rule 23.15 give YouTube's 1,235 by 338 px and our scaling; A38's legend 5 and Rule 23.12 call the end-screen part our choice; Rule 23.5's row says "our estimate"; A38's vertical legend and Rule 23.11 say the margins come from ads.
+- **ST-3:** holds. Both WebVTT files open on a `NOTE` with the Illustrative label, the transcript prints it under its title, and the manifest's notes on all five files carry it.
+- **ST-4:** holds. Both posts name the September 2026 release, and Rule 23.3's builders line asks that the release still be the latest.
+- **ST-5:** holds. Chapter 22's FDA line on the page carries the agency, the rule's title and 91 FR 73717.
+- **ST-6:** holds. Rule 22.10 quotes 16 CFR 316.2(p) whole.
+- **ST-7:** holds. Photo 4 and its export's alt carry S20's note on the 2015 start beside the October gap.
+- **ST-8:** holds. Chapter 23's opening reads "Every statistic in our posts and frames is real …".
+- **NB-1:** holds as far as this pass can take it. Chapter 22 now carries S20 (D09) in its welcome emails and its opening, so it holds four domains under chat 13b's count; how Rule 01.9 counts steps stays For Dustin, item 3. For Dustin items 1 (S17's title) and 2 (S95's card qualification) are unchanged, as they should be in a fix pass.

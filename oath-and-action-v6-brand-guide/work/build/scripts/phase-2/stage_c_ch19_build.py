@@ -220,7 +220,7 @@ MAP = {
     '1.3.3': ('met', ['19.3'], ''),
     '1.3.4': ('met', ['19.6'], ''),
     '1.3.5': ('met', ['18.17'], ''),
-    '1.4.1': ('met', ['05.4', '17.8', '17.10', '18.2', '18.5', '18.7', '19.3', '11.2', '11.17', '12.6', '22.1'], ''),  # chat 13b: Rule 22.1, links underlined in a post
+    '1.4.1': ('met', ['05.4', '17.8', '17.10', '18.2', '18.5', '18.7', '19.3', '11.2', '11.17', '12.6', '22.1', '22.9'], ''),  # chat 13b: Rule 22.1, links underlined in a post; chat 14b: Rule 22.9, links underlined in both of the email's treatments (AL13b-10)
     '1.4.2': ('none', ['17.3'], 'No product plays sound; chapter 23 if a page ever does.'),
     '1.4.3': ('met', ['05.2', '26.7', '22.9', '23.2'], ''),  # chat 13b: Rules 22.9 and 23.2
     '1.4.4': ('met', ['19.6', '07.5', '06.2', '22.8'], ''),  # chat 13b: Rule 22.8
@@ -234,7 +234,7 @@ MAP = {
     '2.1.4': ('met', ['19.5'], ''),
     '2.2.1': ('none', [], 'No product sets a time limit today; the chapter that adds one owes it. A loop a reader plays holds each step at least six seconds, and Pause stops it (Rule 18.22).'),
     '2.2.2': ('met', ['17.3', '17.4', '18.22'], ''),
-    '2.3.1': ('part', ['17.1', '17.3'], 'Motion plays only on request; chapter 23 owes the flash test for video.'),
+    '2.3.1': ('met', ['17.1', '17.3', '23.12'], 'Motion plays only on request, and a video holds no two cuts between a light and a dark full frame inside one second.'),  # chat 14b: Rule 23.12's Flashes row states the limit (AL14-3, AL-62)
     '2.4.1': ('met', ['18.5', '18.6'], ''),
     '2.4.2': ('met', ['20.4', '22.8', '23.23'], ''),  # chat 11: Rule 20.4; chat 13b: Rule 22.8, the email’s title (WCAG2ICT); chat 14: Rule 23.23, the PDF's title
     '2.4.3': ('met', ['20.1', '21.1', '20.2', '18.6', '18.16', '18.17', '18.21', '18.22', '18.23', '21.13'], 'Focus follows the page from the skip link to the footer, and each component says where focus goes.'),  # chat 12
