@@ -753,6 +753,7 @@ function app_a41() {
 // drawn 2.7907 times (DL14-6), set here at 1,080 px with every size the layout's times 2.7907, as A43's pages are, so the
 // chart kit's 13 px words land at 36.3 px (a 387 px feed, which kit-frame states from the floor)
 const K40 = 1080 / 387, k40 = (n) => +(n * K40).toFixed(3);
+const R10_MT = 0;   // R-10: photo 2's record line margin under S20's box (the design director, chat 14b's second pass)
 const S20_SHORT = 'Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action.';
 // DL14-10 with EV14-3 (the data lead's ruling, 21:29 UTC): each phrase of a short or record line runs whole in the chart's source line
 export function phrases_faults(short, whole, where) {
@@ -808,7 +809,10 @@ async function a40_photos() {
       // 4 px taller in the export and about 1.7 px taller again in the guide's frame, and the record line under it moved
       + `<div style="margin-top:12px;width:${k40(236)}px">${svg.replace('<svg ', '<svg style="display:block" ')}</div>`
       // CD-M6 (chat 14b): with the editor's shorter record_chart, the record line stands under the drawing's whole box
-      + (W.record_chart ? T(esc(W.record_chart), 13, 47, ';margin-top:16px;width:590px;text-wrap:balance;color:var(--oa-color-text-secondary-on-newsprint)') : rec(ink_gap)),
+      // R-10 (the design director, the second pass): the record line starts where the drawing's box ends (that box holds
+      // 20 px of empty ground under the axis rules) and sets on 44 px lines, as the place line does; R10_MT is the margin,
+      // 0, or -2 where the script finds "2 of 5" under 24 px below the record line's ink
+      + (W.record_chart ? T(esc(W.record_chart), 13, 44, `;margin-top:${R10_MT}px;width:590px;text-wrap:balance;color:var(--oa-color-text-secondary-on-newsprint)`) : rec(ink_gap)),
     // R-8 with CD-S5, CR-7 and ST-7 (chat 14b): photos 3 and 4 open on the editor's short head in the title style at 110 px,
     // 840 px wide and balanced, then 32 px and the note; the fit pass steps the note to 36.56 px on 47, then the head to 96,
     // if the record line would pass y 1,140
