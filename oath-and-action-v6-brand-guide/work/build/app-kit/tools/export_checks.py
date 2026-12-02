@@ -18,6 +18,15 @@ Per view (each PNG export with its facts):
             A21's frames, which record a word count, are checked by their renderer and skipped here
   feed      the post only (Rule 08.2's feed test, dark card): reduced with Lanczos to 432 and 360 px wide, each of the
             sign-off's eight nodes keeps a 2 by 2 block with every channel over 155, and the lever at least four red pixels
+  source    (chat 14b, PR-S9) the generic one-figure card (social-post): its short source line in the band sets in three
+            lines or fewer (Rule 23.2), counted from the line boxes the page drew
+  twins     (chat 14b, PR-S10) a frame's safe-area twin (A38's overlay exports): the frame's words, and each overlay key's
+            numeral on its chip, measured on the twin's own pixels, so no overlay layer hides a word or draws a faint key
+  captures  (chat 14b, PR-S10) the working email's full captures (A29: 600 and 375 px, light, dark and images off): each
+            read as a view with the words of the frame of the same key, which the email's renderer proves are placed as
+            the file places them; a capture whose size is not its frame's fails, since its words would not sit on it
+  kit       (chat 14b, PR-M2) an application the kit faulted (facts.json's kit_faults) fails here too, and its views are not
+            read: its exports stayed in the kit's staging folder, and the exports folder holds the last good ones
 """
 import json
 import re
@@ -187,6 +196,38 @@ def check_view(view, exports, kind):
     return res
 
 
+def source_lines(view, cls="sp-src"):
+    """Chat 14b (PR-S9): the line boxes the card's short source line set in, from the words' rects (one a line)."""
+    tops = {round(r[1]) for w in view["words"] if str(w.get("cls") or "").split(" ")[0] == cls for r in w["rects"]}
+    return len(tops)
+
+
+def check_twin(view, exports):
+    """Chat 14b (PR-S10): a frame's safe-area twin read on its own pixels: the frame's words (exported px) and each key."""
+    res = {"png": view["overlay_png"], "faults": [], "twin_of": view.get("png")}
+    px = np.asarray(Image.open(exports / view["overlay_png"]).convert("RGB")).astype(int)
+    rows = []
+    for w in view["words"]:
+        c = word_contrast(px, w)
+        if c:
+            rows.append({"text": w["text"], "size": w["size"], "weight": w["weight"], "need": need(w), **c})
+    keys = []
+    # a key's place ("at", its chip's top left) is in the frame's layout page, which the export draws at the view's scale;
+    # its size ("size_px") is in the export's own pixels. A key read at the wrong place finds no numeral and fails.
+    for k in view.get("keys") or []:
+        sc = view.get("scale") or 1
+        x, y = k["at"][0] * sc, k["at"][1] * sc
+        size = k.get("size_px") or 0
+        c = word_contrast(px, {"rects": [[x, y, size, size]]}) if size else None
+        if c:
+            keys.append({"n": k["n"], "need": 3.0, **c})
+    low = [r for r in rows if r["ratio"] < r["need"]] + [r for r in keys if r["ratio"] < r["need"]]
+    res["contrast"] = {"words": len(rows), "keys": len(keys), "min": min((r["ratio"] for r in rows + keys), default=None), "under": low}
+    if low:
+        res["faults"].append(f"{len(low)} word run(s) or key(s) under their contrast ratio on the twin")
+    return res
+
+
 def check_icons(facts, exports):
     """Chat 11 (contract C6): the favicon set. The SVG favicon's viewBox is square and it names itself; the ICO holds 16, 32
     and 48 px PNGs; each app icon's B, measured on its pixels against its tile, holds 3 to 1 (Rule 04.7's 4.49 for signature
@@ -248,6 +289,13 @@ def main(out_dir, exports, report=None):
     all_res, bad = {}, 0
     for fp in sorted(out_dir.glob("a*/facts.json")):
         facts = json.loads(fp.read_text())
+        if facts.get("kit_faults"):
+            # chat 14b (PR-M2): the kit faulted this application; its exports stayed in its staging folder
+            key = f"{facts['id']} (the kit's build)"
+            all_res[key] = {"faults": [f"the kit faulted {facts['id']} ({len(facts['kit_faults'])} fault(s), first: {facts['kit_faults'][0]}); its exports were not moved"]}
+            bad += 1
+            print(f"FAIL {key}: {all_res[key]['faults'][0]}")
+            continue
         if facts["type"] == "favicon-set":
             for k, r in check_icons(facts, exports).items():
                 all_res[k] = r
@@ -274,6 +322,12 @@ def main(out_dir, exports, report=None):
                 nsh = r["shares"]["newsprint"]
                 if v["sign_off"].get("ground", "newsprint") == "newsprint" and not 60 <= nsh <= 85:
                     r["faults"].append(f"Newsprint covers {nsh} percent, outside Rule 05.1's 60 to 85")
+            if facts["type"] == "social-post":
+                # chat 14b (PR-S9): Rule 23.2's short source line, in three lines or fewer
+                n = source_lines(v)
+                r["source_lines"] = n
+                if n > 3:
+                    r["faults"].append(f"the short source line sets in {n} lines; Rule 23.2 asks three or fewer")
             if facts["type"] == "video-frame" and v.get("rule_05_1"):
                 # chat 14 (A38): the renderer judged Rule 05.1 on the frame (a host frame is footage, judged as information)
                 r["rule_05_1"] = v["rule_05_1"]
@@ -294,6 +348,42 @@ def main(out_dir, exports, report=None):
                   + (f"; feed test {', '.join(f'{k} px {x['nodes_kept']} of 8 nodes, {x['lever_red_pixels']} red' for k, x in r['feed'].items())}" if r.get("feed") else ""))
             for scr in r.get("screens") or []:
                 print("  " + screen_shares.line(f"{v.get('width')} {v.get('theme')}", scr))
+            for f in r["faults"]:
+                print("  - " + f)
+            if v.get("overlay_png") and isinstance(v.get("words"), list):
+                # chat 14b (PR-S10): the frame's safe-area twin, on its own pixels
+                t = check_twin(v, exports)
+                all_res[t["png"]] = t
+                bad += bool(t["faults"])
+                c = t["contrast"]
+                print(f"{'PASS' if not t['faults'] else 'FAIL'} {t['png']}: the twin of {t['twin_of']}; {c['words']} word runs and {c['keys']} keys, lowest contrast {c['min']}")
+                for f in t["faults"]:
+                    print("  - " + f)
+        # chat 14b (PR-S10): the working email's full captures, each with the words of the frame of its key
+        for k, cap in sorted(((facts.get("file") or {}).get("captures") or {}).items()):
+            if not cap.get("png"):
+                continue
+            view = next((x for x in facts["views"] if x.get("key") == k and isinstance(x.get("words"), list)), None)
+            if view is None:
+                all_res[cap["png"]] = {"faults": [f"no frame of key {k} to read its words from"]}
+                bad += 1
+                print(f"FAIL {cap['png']}: no frame of key {k} to read its words from")
+                continue
+            with Image.open(exports / cap["png"]) as im:
+                size = im.size
+            doc = cap.get("doc") or {}
+            if (round(view.get("w") or 0), round(view.get("h") or 0)) != size or (doc and (doc.get("w"), doc.get("h")) != size):
+                all_res[cap["png"]] = {"faults": [f"the capture is {size[0]} by {size[1]} px and its frame {view.get('w')} by {view.get('h')}: the frame's words would not sit on it"]}
+                bad += 1
+                print(f"FAIL {cap['png']}: {all_res[cap['png']]['faults'][0]}")
+                continue
+            r = check_view({**view, "png": cap["png"]}, exports, facts["type"])
+            r["capture_of"] = k
+            all_res[cap["png"]] = r
+            bad += bool(r["faults"])
+            c = r["contrast"]
+            print(f"{'PASS' if not r['faults'] else 'FAIL'} {cap['png']}: the file at {k}, read with its frame's words; {c['words']} word runs, lowest contrast {c['min']}; "
+                  f"Newsprint {r['shares']['newsprint']}%, Charcoal {r['shares']['charcoal']}%, red {r['shares']['red']}%; reds {r['red']['working']} working, {r['red']['signature']} signature")
             for f in r["faults"]:
                 print("  - " + f)
     if report:
