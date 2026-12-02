@@ -6,6 +6,13 @@ Written December 2, 2026 by the engineer of chat 14b's fix pass, from 23:57 UTC 
 
 00:10 UTC. Items 1 to 7 written in a scratch copy of the kit (`c14b/engineer/root/`, its `work/build/app-kit` a copy, every other folder a link to the repository, its exports a copy), with the editor's "Words for" 1 to 5 (read 00:08 UTC). Nothing written into the repository's kit yet. Next: scratch builds and proofs as the browser gate allows (it has read WAIT since about 00:09 UTC), then one write into the repository and the run orders under the lock. Item 8 stops: it can be made only in `app_plates.py` (Not fixed).
 
+## The review's items for me (addenda 1 to 3, read 00:18 UTC)
+
+Queued for after items 1 to 8, unless done with them (each moves to "Done" or "Not fixed" when made):
+- Addendum 1: CE3 with ST-3 (Illustrative under the transcript's title, a `NOTE` block in each WebVTT file, the manifest's note on the five caption and transcript files; the words the editor's); RP1 with AL14-7 (the transcript's step line: done by item 2's key); CE2 with CD-M7 (A40's word list from the renderer); the rebuilds the editor's new words need (A32, A33, A38, A39, A40).
+- Addendum 2: CD-M1 (A28's standard-ground label into the legend, the crop ending at a paragraph), CD-M2 (`sb-sizes` at 640 px cuts the landscape crop), CD-M3 (`settle()`'s crop through the hinge divider's B), CD-M6 with BB14-2 (A40 photo 2's record line), CD-S1 (measure notes into legends), CD-S4 (docket numbers kept whole in the email; the file's own check bars `white-space:nowrap`, AL-30 e, so this needs another way), CD-S9 (avatar labels off the bottom rules, with BB13b-4), CD-S11 (contextual alternates off on file names), CD-S12 (`twin_lines` both inks), A35's rebuild for CD-M5.
+- Addendum 3: BR-1 (the lockmark's `crispEdges` in scaled views, chapters 22 and 23 only), CR-2 (A38's keys clear of every layer, A21 unchanged), CR-5 (A38's title leading), CR-9 (each frame's own inks on any stage), CR-11 (A43's Type 3 fonts, only if `document.mjs` can without an install), CR-12's engineer half once the design director rules.
+
 ## Routine calls
 
 - D4-xxx | I write and test every kit change in a scratch copy of the kit and write the changed files into the repository once | `kit-frame.mjs` imports `video-frame.mjs`, so items 1 and 2 stale A21 to A43; one write gives one stale window and one round of run orders, as Engineer V did in chat 14

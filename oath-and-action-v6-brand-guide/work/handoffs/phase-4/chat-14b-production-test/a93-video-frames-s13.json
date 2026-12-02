@@ -1,0 +1,410 @@
+{
+ "id": "A93",
+ "export_date": "20261202",
+ "type": "video-frame",
+ "guide": false,
+ "dd4": true,
+ "spec_source": "Production test (chat 14b): specs/a38-video-frames.json copied, the chart set to S13; chapter 23, Rules 23.11 to 23.14",
+ "chart": "s13",
+ "charts": {
+  "s13": [
+   720,
+   408,
+   286
+  ]
+ },
+ "words_generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
+ "zones": {
+  "landscape": {
+   "words": [
+    96,
+    54,
+    1728,
+    770
+   ],
+   "caption_zone": [
+    96,
+    848,
+    1728,
+    124
+   ],
+   "controls": [
+    0,
+    972,
+    1920,
+    108
+   ],
+   "watermark": [
+    1632,
+    780,
+    192,
+    192
+   ],
+   "end_screen": [
+    1152,
+    54,
+    672,
+    770
+   ],
+   "title_safe": [
+    96,
+    54,
+    1728,
+    972
+   ],
+   "band_top": 848,
+   "lines_foot": 956
+  },
+  "vertical": {
+   "words": [
+    120,
+    288,
+    768,
+    960
+   ],
+   "below": 840,
+   "below_right": 780,
+   "caption_zone": [
+    120,
+    1128,
+    660,
+    120
+   ],
+   "tiktok_buttons": [
+    780,
+    840,
+    180,
+    420
+   ],
+   "shared_safe": [
+    120,
+    288,
+    768,
+    960
+   ],
+   "band_foot": 1248,
+   "lines_foot": 1232
+  }
+ },
+ "views": [
+  {
+   "zones": "landscape",
+   "safe_row": "video.landscape_graphics_safe",
+   "platform": "video.landscape",
+   "also": [
+    "youtube.video",
+    "linkedin.video"
+   ],
+   "scale": 2,
+   "min_draw": 262,
+   "key": "1920-title",
+   "kind": "title",
+   "moment": "0:00",
+   "question": {
+    "x": 96,
+    "w": 1440,
+    "foot": 776,
+    "size": 56,
+    "style": "title"
+   },
+   "export_name": "Production-Test-Video-Title-Frame-1920x1080",
+   "overlay_name": "Production-Test-Video-Title-Frame-Safe-Areas-1920x1080"
+  },
+  {
+   "zones": "vertical",
+   "safe_row": "video.vertical_shared",
+   "platform": "video.vertical_shared",
+   "also": [
+    "youtube.shorts",
+    "tiktok.video",
+    "instagram.reel",
+    "linkedin.video"
+   ],
+   "scale": 1.875,
+   "min_draw": 270,
+   "key": "1080-title",
+   "kind": "title",
+   "moment": "0:00",
+   "question": {
+    "x": 120,
+    "w": 660,
+    "foot": 912,
+    "size": 44,
+    "style": "section"
+   },
+   "band_top": 960,
+   "export_name": "Production-Test-Video-Title-Frame-1080x1920",
+   "overlay_name": "Production-Test-Video-Title-Frame-Safe-Areas-1080x1920"
+  },
+  {
+   "zones": "landscape",
+   "safe_row": "video.landscape_graphics_safe",
+   "platform": "video.landscape",
+   "also": [
+    "youtube.video",
+    "linkedin.video"
+   ],
+   "scale": 2.4,
+   "min_draw": 262,
+   "key": "1920-s04",
+   "kind": "chart",
+   "moment": "0:08",
+   "chart": {
+    "px": 720,
+    "x": 96,
+    "y": 54
+   },
+   "source": {
+    "gap": 24,
+    "x": 96,
+    "w": 1632
+   },
+   "band": {
+    "full": true,
+    "top": 848,
+    "lines_foot": 956,
+    "size": 40,
+    "lh": 46
+   },
+   "export_name": "Production-Test-Video-Frame-S13-Title-Safe-Width-1920x1080",
+   "overlay_name": "Production-Test-Video-Frame-S13-Title-Safe-Width-Safe-Areas-1920x1080"
+  },
+  {
+   "zones": "vertical",
+   "safe_row": "video.vertical_shared",
+   "platform": "video.vertical_shared",
+   "also": [
+    "youtube.shorts",
+    "tiktok.video",
+    "instagram.reel",
+    "linkedin.video"
+   ],
+   "scale": 1.875,
+   "min_draw": 270,
+   "key": "1080-s04-whole",
+   "kind": "chart",
+   "moment": "0:08",
+   "chart": {
+    "px": 408,
+    "x": 120,
+    "y": 288
+   },
+   "source": {
+    "in_band": true
+   },
+   "band": {
+    "full": true,
+    "from_ink": 16,
+    "foot": 1248,
+    "src_top": 24,
+    "gap": 24,
+    "pad_foot": 16,
+    "x": 120,
+    "w": 660,
+    "size": 37.5,
+    "lh": 43.125,
+    "align": "left"
+   },
+   "export_name": "Production-Test-Video-Frame-S13-Vertical-Whole-Source-Line-1080x1920",
+   "overlay_name": "Production-Test-Video-Frame-S13-Vertical-Whole-Source-Line-Safe-Areas-1080x1920"
+  },
+  {
+   "zones": "vertical",
+   "safe_row": "video.vertical_shared",
+   "platform": "video.vertical_shared",
+   "also": [
+    "youtube.shorts",
+    "tiktok.video",
+    "instagram.reel",
+    "linkedin.video"
+   ],
+   "scale": 2.3077,
+   "min_draw": 270,
+   "key": "1080-s04-short",
+   "kind": "chart",
+   "moment": "0:08",
+   "layout": [
+    468,
+    832
+   ],
+   "board2": true,
+   "source_short": true,
+   "chart": {
+    "px": 286,
+    "x": 120,
+    "y": 288
+   },
+   "source": {
+    "in_band": true
+   },
+   "band": {
+    "full": true,
+    "from_ink": 16,
+    "foot": 1248,
+    "src_top": 24,
+    "gap": 24,
+    "pad_foot": 16,
+    "x": 120,
+    "w": 660,
+    "size": 37.5,
+    "lh": 43.125,
+    "align": "left"
+   },
+   "export_name": "Production-Test-Video-Frame-S13-Vertical-Short-Source-Line-1080x1920",
+   "overlay_name": "Production-Test-Video-Frame-S13-Vertical-Short-Source-Line-Safe-Areas-1080x1920"
+  },
+  {
+   "zones": "landscape",
+   "safe_row": "video.landscape_graphics_safe",
+   "platform": "video.landscape",
+   "also": [
+    "youtube.video",
+    "linkedin.video"
+   ],
+   "scale": 2,
+   "min_draw": 262,
+   "key": "1920-host",
+   "kind": "host",
+   "moment": "0:04",
+   "name_plate": {
+    "x": 96,
+    "foot": 800,
+    "size": 24,
+    "lines": 1
+   },
+   "band": {
+    "fitted": true,
+    "lines_foot": 956,
+    "pad_y": 16,
+    "pad_x": 24,
+    "size": 40,
+    "lh": 46,
+    "center": true
+   },
+   "export_name": "Production-Test-Video-Host-Frame-Name-Plate-1920x1080",
+   "overlay_name": "Production-Test-Video-Host-Frame-Name-Plate-Safe-Areas-1920x1080"
+  },
+  {
+   "zones": "vertical",
+   "safe_row": "video.vertical_shared",
+   "platform": "video.vertical_shared",
+   "also": [
+    "youtube.shorts",
+    "tiktok.video",
+    "instagram.reel",
+    "linkedin.video"
+   ],
+   "scale": 1.875,
+   "min_draw": 270,
+   "key": "1080-host",
+   "kind": "host",
+   "moment": "0:04",
+   "name_plate": {
+    "x": 120,
+    "foot": 1080,
+    "size": 20,
+    "lines": 2
+   },
+   "band": {
+    "fitted": true,
+    "lines_foot": 1232,
+    "pad_y": 16,
+    "pad_x": 24,
+    "size": 37.5,
+    "lh": 43.125,
+    "x": 120
+   },
+   "export_name": "Production-Test-Video-Host-Frame-Name-Plate-1080x1920",
+   "overlay_name": "Production-Test-Video-Host-Frame-Name-Plate-Safe-Areas-1080x1920"
+  },
+  {
+   "zones": "landscape",
+   "safe_row": "video.landscape_graphics_safe",
+   "platform": "video.landscape",
+   "also": [
+    "youtube.video",
+    "linkedin.video"
+   ],
+   "scale": 2,
+   "min_draw": 262,
+   "key": "1920-end",
+   "kind": "end",
+   "moment": "end",
+   "step": {
+    "x": 96,
+    "w": 1008,
+    "top": 54,
+    "size": 56,
+    "style": "title"
+   },
+   "tagline": {
+    "size": 32,
+    "gap": 48,
+    "foot_max": 776
+   },
+   "export_name": "Production-Test-Video-End-Frame-1920x1080",
+   "overlay_name": "Production-Test-Video-End-Frame-Safe-Areas-1920x1080"
+  },
+  {
+   "zones": "vertical",
+   "safe_row": "video.vertical_shared",
+   "platform": "video.vertical_shared",
+   "also": [
+    "youtube.shorts",
+    "tiktok.video",
+    "instagram.reel",
+    "linkedin.video"
+   ],
+   "scale": 1.875,
+   "min_draw": 270,
+   "key": "1080-end",
+   "kind": "end",
+   "moment": "end",
+   "step": {
+    "x": 120,
+    "w": 660,
+    "top": 288,
+    "size": 44,
+    "style": "section"
+   },
+   "tagline": {
+    "size": 26,
+    "gap": 48,
+    "foot_max": 912
+   },
+   "band_top": 960,
+   "export_name": "Production-Test-Video-End-Frame-1080x1920",
+   "overlay_name": "Production-Test-Video-End-Frame-Safe-Areas-1080x1920"
+  }
+ ],
+ "captions": {
+  "landscape": {
+   "chars": 42,
+   "name": "Production-Test-Video-S13-Captions-Landscape"
+  },
+  "vertical": {
+   "chars": 34,
+   "name": "Production-Test-Video-S13-Captions-Vertical"
+  }
+ },
+ "transcript": {
+  "name": "Production-Test-Video-S13-Transcript"
+ },
+ "exports": {
+  "rows_landscape": [
+   "video.landscape",
+   "youtube.video",
+   "linkedin.video"
+  ],
+  "rows_vertical": [
+   "video.vertical_shared",
+   "youtube.shorts",
+   "tiktok.video",
+   "instagram.reel",
+   "linkedin.video"
+  ]
+ },
+ "alt_carried_by": "The video's captions file, its description and its transcript (AL-56, AL-59, AL-69)",
+ "plate_head": "Video frames for YouTube, TikTok, Instagram's Reels and LinkedIn, 1920 by 1080 and 1080 by 1920 px",
+ "plate_line": "Drawn by the application kit at build, each laid out as a page at its pixels over its device scale and exported at that scale. The captions drawn on a frame stand for the player's own closed captions."
+}

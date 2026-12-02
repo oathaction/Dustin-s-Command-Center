@@ -41,7 +41,35 @@ My drafts sit in each field, under chapter 02's rules, for the editor to rewrite
 
 ## Done
 
+Turn 1, from 00:08 UTC (the main session's word that both generators were mine; the editor wrote both done at 00:07 UTC).
+
+1. **AL13b-4, chapter 22's DR-332 treatment** (`phase4_ch22_build.py`): the manifest reader (`_manifest`, `export_of`, `views_of`), `page_line()`, `file_line()`, `email_lines()`, `NARROW` and `NARROW_STYLE`, and `rows()`, `kit_correct()` (a `tail` for lines after the rows) and `s_opener()` rewritten to place them; each plate that links an export now hashes the exports manifest (`plate_inputs`). Placed today: the file lines under A23 `3180` and A25 `1100` (Rule 22.2) and A27 `1200` (Rule 22.7), shown under 48em; the working email's two lines under Rules 22.8, 22.9 and 22.11 at every width. Waiting on the kit: the page lines of A26 `1440-screen` (the opener, Rule 22.4) and A28 `1440` (Rule 22.3), which the generator writes with no change once the PNGs exist (R-4). Proved in memory with two stand-in manifest rows: those rows take `rw2 wln` and their lines name their pages.
+2. **AL13b-4 in chapter 23's chat 13b plates** (`phase4_ch23_build.py`): Rule 23.4's plate through `kit_correct2` and `frows`, with `header` in `WIDE_KEYS`, so X's header file gains its line under 48em. `wide_line()` reads `VIEW_WORDS['page_lines']` first, so Rules 23.15 and 23.21's page lines name their pages. `NARROW`: the rows before the lines keep 32 px under 48em. `NARROW_STYLE` after `LG_STYLE` in `kit_correct2`.
+3. **AL14-6, the transcript's line**: a fifth line in `s23_captions()`, after the four caption files', opening `20261201_Video-S04-Transcript.html` at every width (stops with `Waiting` if the kit has not exported it).
+4. **BB13b-3, the hinge headlines' widths, AL13b-6:** ruled above, no file changed.
+5. **BB13b-1, BB13b-2, BB13b-4 and the x_post question:** ruled above; the changes are the kit's (R-1, R-2, R-3, R-5).
+
+Runs, each under the lock: `--check` of chapter 22 at 00:10:44 and of chapter 23 at 00:11:29 and 00:11:54 UTC (exit 0); both generators written at 00:12:08, 00:13:22 and 00:14:20 UTC (exit 0; 11 rules, 25 specimens; 24 rules, 51 specimens). Against my record of every guide file's SHA-256 taken at 00:08:51 UTC and `git status` after the last write, the files that moved are chapter 22's `s-22-2-correct`, `s-22-7-correct`, `s-22-8-correct`, `s-22-9-correct`, `s-22-11-correct` and `manifest-newsletter.json`, and chapter 23's `s-23-4-correct`, `s-23-11-correct` to `s-23-17-correct`, `s-23-19-correct`, `s-23-21-correct`, `s-23-23-correct`, `s-23-captions` and `manifest-social.json`. Neither chapter file moved, and no other chapter's file moved.
+
+Bytes on the page (strict builds to scratch under the lock): the editor's build at 00:05 UTC, chapter 22 354,691 and chapter 23 765,933 of 386,000 and 875,000; mine at 00:14:20 to 00:16:04 UTC, chapter 22 356,844 (+2,153, the lines) and chapter 23 749,395 (−16,538: the chat 14 plates' rows block drawn once again by C1's step 3a); the page 14,653,274 bytes, 444 rules, 842 specimens. Exit 1, 41 warnings, every one a plate of A31 to A40 older than the editor's chapter 23 words, which the engineer is redrawing; none is mine.
+
 ## Requests
+
+To the engineer, through the main session:
+
+- **R-1 (BB13b-1, CD-M1), `renderers/substack.mjs`, `welcome()`'s `email()`:** end the email's words at the last whole line whose foot sits 16 px or more above the "Substack’s standard ground" label's box, in `free-375`, `imported-375` and `imported-600` (and `free-600` by the same rule, where nothing changes); the label stays where it is. Please have the kit's overlap check read the label's box against the view's word boxes, so it fails if they meet. Then A28's rebuild and chapter 22's generator.
+- **R-2 (BB13b-2, CD-M5), `renderers/social.mjs`, `slide()` and `square()`:** after escaping `st.what`, wrap each `Public Law \d+-\d+` in `<span style="white-space:nowrap">`, so slide 5 and square 4 read "The President signed it, and it became / Public Law 119-12." No word or alt changes; the hyphen stays ASCII (D2-975). Then A35's rebuild; please prove that only `slide-5`, `x-4` and the views that place them moved.
+- **R-3 (BB13b-4, CD-S9), `renderers/substack.mjs`, `sizes_view()`:** the view's height from its tallest item as drawn (the label measured, as `x-grid`'s `measure: true` does), with 32 px under it as above it, for every sizes view. Then A22's rebuild and both chapters' generators (Rules 22.2 and 23.1).
+- **R-4 (AL13b-4):** PNG exports of A26 `1440-screen` (1,440 by 900, the post's first screen) and A28 `1440` (1,440 by 900, the welcome page), each in the manifest with `spec`, `view`, `format: png`, `theme: light` and a note as Engineer V's three page PNGs carry. Chapter 22's generator then writes their lines with no change.
+- **R-5 (the editor's question; AL13b-2), `renderers/social.mjs`, A35's `x-grid`:** draw X's post as X's feed shows it, the handle row and `x_post` above the grid, as A33's X feed view draws its card's post (`feed()`); the editor writes the view's alt. Then A35's rebuild and chapter 23's generator.
+
+To the editor: "Words for" above.
+
+## For turn 2 (the review's addenda, after the editor's words land)
+
+- Addendum 1: CE1's widths (measure the new card headlines again at export size, with DR-330's keyline, once the editor's words and the engineer's rebuild land; my turn 1 measures above are of today's headlines); ST-7's fit (A40's photo 4 with S20's note at the 36 px floor); NB-1 if a plate moves.
+- Addendum 2: CD-M4 (the files extras one row a file; the avatars to `s-23-files`; read in turn 1: `s22_files()` lists the manifest's 29 rows for chapter 22's applications, 23 files, the 1,080 px avatar six times, once a platform, and the working email's HTML twice, and A22's YouTube and LinkedIn avatars, 800 and 400 px, are chapter 23's; the fix is in both generators, one row a file, A22's Substack rows in chapter 22 and its other platforms' in chapter 23), CD-M7's second half (`s-23-20`'s rows from the renderer's word list), CD-M8 (four failure plates from the chart kit's own drawings), CD-M9 (the carousel one slide a line under 48em), CD-S3's opener (the post at 390 beside the email at 375), CD-S5 with CR-7 (step type on slides 2 to 5 and photos 3 and 4), CD-S7 (one upright band), CD-S8 (three failure plates redrawn from their correct cards), CD-S11 (version B's frame marked as waiting on Dustin).
+- Addendum 3: CR-12 (one overlay vocabulary, as a ruling for the engineer), CR-10's layout with the editor (TikTok photo 1). BB13b-3: confirmed closed in turn 1 (above), as the craft reader recommends.
 
 ## Not fixed
 
@@ -50,4 +78,22 @@ My drafts sit in each field, under chapter 02's rules, for the editor to rewrite
 
 ## Tested
 
+- BB13b-3: my rasterizer of the 24 px master at 2x (pixel-centre sampling) against both divider PNGs, at nine offsets; the master path's bounds read from its own coordinates (`bb13b3/raster.py` in scratch).
+- The hinge headlines: ink extents and the keyline's continuity read from the pixels of `20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png` and of the LinkedIn PDF's page 1 drawn by `pdftoppm` at 96 and 384 dpi (`keyline_check.py` in scratch).
+- AL13b-6: the chip's box read from `plates/a30.json`; the tagline's ink read from `20261128_X-Header-1500x500.png`.
+- BB13b-1, BB13b-2, BB13b-4 seen in the review's shared captures (`c14b/captures/`, newsprint 2x at 1440: `s-22-3-correct`, `s-23-1-correct`; the review's 1x 390 capture of `s-23-21-correct` for the 8 px gap) and in the A35 exports (slide 5, square 4).
+- Each generator's `--check` and write under the lock, exit 0; every guide file's SHA-256 before my runs against `git status` after; the specimens dumped to scratch (`dump22/`, `dump23/`) and each line's address and words read there; the page lines' markup with two stand-in manifest rows, in memory (`dump_pages.py`).
+- Strict builds to scratch under the lock at 00:12:15, 00:13:22 and 00:14:20 UTC; C1's record read from the build report (`specimens_kept_whole_by_the_cascade_check`: 15 of my plates in the second build, none in the third; `s-07-2-failure` and `s-07-3-failure`, chapter 07's, in all three).
+- One browser on the gate's "OK to open one" (00:16 UTC; 1 open, 13.5 GB free, load 2.07), one tab, closed at 00:21 UTC (`lines.cjs` in scratch), on my strict build of 00:14:20 UTC: nine plates at 390, 360 and 1,440 px. Every line opens a file that exists in `work/build/exports/phase-4/`; no sideways scroll at any width (scroll width 390, 360, 1,440); under 48em every `fl` and `wl` line shows, each link 24 px tall or more (48 px where it wraps to two lines), 8 px between lines and 32 px from a frame's line to the next row's label (Rules 22.2, 22.7, 23.4, 23.15, 23.21); at 1,440 px every `fl` and `wl` line is hidden and the working email's and the caption extra's lines show. Looked at the 390 px captures of Rules 22.2, 22.8, 23.4, 23.15, 23.21 and the captions extra (`shots/` in scratch).
+
 ## Not tested
+
+- The page lines of A26 `1440-screen` and A28 `1440` on the page: they wait for R-4's PNGs; only their markup was read, from stand-in manifest rows in memory.
+- The welcome emails, the slides and the sizes views after R-1 to R-3: the kit's changes are not made yet.
+- The charcoal theme and 1,024 px; the guide check (the main session's); a screen reader on the lines.
+- The A43 headline on LinkedIn's own document viewer, which draws the PDF at its own scale.
+
+Turn 1 done, 00:21 UTC. The editor's turn: "Words for" above, and its addenda words; turn 2 is listed under "For turn 2".
+
+- `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the editor's now, 00:21 UTC.
+- `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 00:21 UTC.
