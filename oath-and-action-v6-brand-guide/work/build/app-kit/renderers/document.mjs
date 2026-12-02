@@ -21,7 +21,8 @@ import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, type_css } from '../lib.mjs';
-import { GEN23, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
+import { GEN23, ROW_MIN, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
+// the pages key their overlay for ROW_MIN, the 262 px a page draws alone in its row at a 360 px window (the four-width check)
 import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words } from './social.mjs';
 
 export const type = 'document';
@@ -173,7 +174,7 @@ export async function render(spec) {
     // the sign-off in words (AL13b-8) unless the page's words already name Oath & Action
     const words = block_words(h.replace(/<span class="dc-ill">([^<]*)<\/span>/g, '($1)')) + (i === 1 ? ` The chart: ${D.s.alt}` : '');
     const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `Page ${i + 1} of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: ${words} A Charcoal band at the foot holds the page’s place.${/Oath & Action/.test(words) ? '' : ' Signed at the lower right with the Oath & Action mark.'}`);
-    return { key, w: 1080, h: 1350, theme: 'light', html: h, alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: 270,
+    return { key, w: 1080, h: 1350, theme: 'light', html: h, alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: ROW_MIN,
       live: [M, M, 1080 - 2 * M, 1350 - 2 * M], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(((W.legend || {}).margin), 'A43 legend.margin', 'The margin, 64 px on every side') },
         { kind: 'solid', x: 0, y: 1350 - BAND, w: 1080, h: BAND, sw, ls, label: pick(((W.legend || {}).band), 'A43 legend.band', 'The Charcoal band, 224 px, holding the page’s place and the sign-off') }] };

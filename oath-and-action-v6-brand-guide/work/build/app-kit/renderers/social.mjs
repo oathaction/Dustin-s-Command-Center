@@ -680,12 +680,12 @@ function app_a39() {
       + `<div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:0 12px">${avatar(36)}<div style="display:grid;gap:4px">${typed(esc(q), 16, 22, { cls: 'nm' })}${typed(`${esc(P.name)}`, 13, 18, { cls: 'hd' })}</div></div>`
       + `<div style="padding:0 12px;display:grid;gap:6px">${est_tag(pick(TG(W, 'feed'), 'A39 thumbnail-feed-360', `YouTube’s title and channel line at the sizes we estimate; the question draws ${r2(433.2 * 360 / 3840)} px a line`), { ground: 'white' })}</div></div></div>`,
     alt: pick(VA(W, 'thumbnail-feed-360'), 'A39 thumbnail-feed-360 alt', `The thumbnail in a 360 px phone feed, under it the avatar, the video’s title, “${q}”, and the channel’s name, as YouTube types them.`) });
-  views.push({ key: 'shorts-cover', w: 2160, h: 3840, theme: 'light', html: shorts, floor_px: 112, feed_w: 390, live: [128, 570, 1904, 2700], judge: true, alt_words: true, min_draw: 270,
+  views.push({ key: 'shorts-cover', w: 2160, h: 3840, theme: 'light', html: shorts, floor_px: 112, feed_w: 390, live: [128, 570, 1904, 2700], judge: true, alt_words: true, min_draw: ROW_MIN,
     alt: pick(VA(W, 'shorts-cover'), 'A39 shorts-cover alt', `The Short’s cover, 2,160 by 3,840 px, on Newsprint: the question “${q}” in large type, inside the centered 4:5 box, over a Charcoal band at the foot.`),
     layers: [{ x: 0, y: 570, w: 2160, h: 2700, sw: chip(2160).sw, label: lg('box_4x5', 'The centered 4:5 box YouTube may cut a vertical video’s thumbnail to, our reading of its help page') },
       { kind: 'solid', x: 0, y: 2760, w: 2160, h: 1080, sw: chip(2160).sw, label: lg('shorts_band', 'The Charcoal band, 1,080 px of the 3,840 px file') }],
     export: { name: 'YouTube-Shorts-Cover-Which-Age-Groups-2160x3840', platform: 'youtube.shorts_thumbnail', alt_short: q, carried_by: 'The Short’s title and description (AL-64)' } });
-  views.push({ key: 'shorts-cover-4x5', w: 1080, h: 1350, theme: 'light', judge: true, min_draw: 270, alt_words: true,
+  views.push({ key: 'shorts-cover-4x5', w: 1080, h: 1350, theme: 'light', judge: true, min_draw: ROW_MIN, alt_words: true,
     html: `<div class="so" style="width:1080px;height:1350px">${pic(shorts, 2160, 3840, 1080, { top: -570, h: 1350, outline: false })}</div>`,
     alt: pick(VA(W, 'shorts-cover-4x5'), 'A39 shorts-cover-4x5 alt', `The Short’s cover cut to 4:5, as we read YouTube’s help page on vertical videos: the question “${q}” whole, and the top of the Charcoal band.`) });
   return { views, words_records: [...REC23('A39', 'A38'), { generator: GEN23, id: 'A30' }] };
@@ -753,6 +753,8 @@ function app_a41() {
 // drawn 2.7907 times (DL14-6), set here at 1,080 px with every size the layout's times 2.7907, as A43's pages are, so the
 // chart kit's 13 px words land at 36.3 px (a 387 px feed, which kit-frame states from the floor)
 const K40 = 1080 / 387, k40 = (n) => +(n * K40).toFixed(3);
+// the four-width check (chat 14b, 03:31 UTC): the design director's phone layout under 48em draws a 1,080 px still alone in
+// its row at a 360 px window, 262 px wide (ROW_MIN), so the views once keyed for 270 px key for ROW_MIN
 const R10_MT = 0;   // R-10: photo 2's record line margin under S20's box (the design director, chat 14b's second pass)
 const S20_SHORT = 'Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action.';
 // DL14-10 with EV14-3 (the data lead's ruling, 21:29 UTC): each phrase of a short or record line runs whole in the chart's source line
@@ -849,7 +851,7 @@ async function app_a40() {
     const words = blocks(h, { chart: false }).map((b) => (b === null ? A.pairs : b)).filter(Boolean).map((b) => (/[.?!]$/.test(b) ? b : b + '.')).join(' ')
       + (n === 2 ? ` The chart: ${s.alt}` : '');
     const alt = pick(VA(W, key), `A40 ${key} alt`, `Photo ${n} of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: ${words}${/Oath & Action/.test(words) ? ' A Charcoal band at the foot, where TikTok draws its caption.' : ' Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.'}`);
-    views.push({ key, w: 1080, h: 1920, theme: 'light', html: h, alt, alt_words: true, floor_px: k40(13), live: [120, 240, 840, 1020], judge: true, min_draw: 270,
+    views.push({ key, w: 1080, h: 1920, theme: 'light', html: h, alt, alt_words: true, floor_px: k40(13), live: [120, 240, 840, 1020], judge: true, min_draw: ROW_MIN,
       sign_off: { x: 684, y: 1164, size: SIGN, ground: 'newsprint' },
       layers: [{ x: 120, y: 240, w: 840, h: 1020, sw: c.sw, label: lg('safe', 'TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side') },
         { kind: 'hatch-in', x: 780, y: 840, w: 180, h: 420, sw: c.sw, label: lg('buttons', 'TikTok’s buttons, x 780 to 960 from y 840') },
@@ -858,7 +860,7 @@ async function app_a40() {
   });
   // the chart's photo as a 390 px phone shows it full screen, TikTok's own parts as labeled boxes over the bottom zone
   const k = 390 / 1080;
-  views.push({ key: 'photo-2-app-390', w: 390, h: 693, theme: 'light', judge: false, min_draw: 270,
+  views.push({ key: 'photo-2-app-390', w: 390, h: 693, theme: 'light', judge: false, min_draw: ROW_MIN,
     html: `<div class="so so--white" style="width:390px;height:693px">${pic(A.html[1], 1080, 1920, 390, { outline: false })}`
       + part_box(PLAT(F, 'tiktok_buttons', 'TikTok’s buttons'), { ground: 'white', style: `position:absolute;left:${r2(780 * k)}px;top:${r2(840 * k)}px;width:${r2(180 * k)}px;height:${r2(420 * k)}px` })
       + part_box(PLAT(F, 'tiktok_caption', 'TikTok’s caption and the post’s name'), { ground: 'white', style: `position:absolute;left:${r2(120 * k)}px;top:${r2(1290 * k)}px;width:${r2(660 * k)}px;height:${r2(200 * k)}px` }) + `</div>`,
