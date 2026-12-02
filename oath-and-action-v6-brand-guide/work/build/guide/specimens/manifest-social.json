@@ -30,7 +30,8 @@
   "notes": "Drawn by the application kit (A36), with Meta’s safe areas in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a36.json": "fcd57249d2bbd049d0110668e93939c75ff6416d07f42efa0ebe28298955e01b"
+   "work/build/app-kit/plates/a36.json": "fcd57249d2bbd049d0110668e93939c75ff6416d07f42efa0ebe28298955e01b",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477"
   }
  },
  "s-23-10-failure": {
@@ -276,16 +277,17 @@
   "notes": "Drawn by the application kit (A33, A01’s layout with chapter 23’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "15c70ff4abe28bff442a7691bd794fad9d4894eb344fd9acfca2a466f0209822"
+   "work/build/app-kit/plates/a33.json": "15c70ff4abe28bff442a7691bd794fad9d4894eb344fd9acfca2a466f0209822",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477"
   }
  },
  "s-23-2-failure": {
   "chapter": "23",
   "rule": "23.2",
   "width_px": null,
-  "alt": "Failure case: do not publish. A card whose small source line runs past the dashed edge of the grid’s crop.",
+  "alt": "Failure case: do not publish. A card whose small source line runs past the dashed edge of the grid’s crop. Its words: “Explainer · Congress”; “The fewest laws in ten Congresses.”; “274”; “public laws from the 118th Congress, 2023 to 2024”; “The fewest of the ten Congresses from 2005 to 2024.”; “Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long.”.",
   "illustrative": false,
-  "notes": "A drawing of a fault: a card drawn to its frame’s scale (cqi), its source line at 24 px of 1,080 and past the dashed 3:4 box, off the type scale.",
+  "notes": "A drawing of a fault: the correct X card redrawn whole to its frame’s scale (cqi, CD-S8), its one fault the source line at 24 px of 1,080 across the card’s whole width, past the dashed 3:4 box.",
   "check_exempt": [
    "scale",
    "size"
@@ -297,8 +299,11 @@
   "width_px": null,
   "alt": "A table of five rows, each photo’s words in order, and a last row with the post’s description, which carries every one of them, the whole source line and the way to the chart’s page.",
   "illustrative": false,
-  "notes": "Written by this generator from A40’s words; the photos are the kit’s, in Rule 23.19’s plate.",
-  "readable": true
+  "notes": "Written by this generator from the words the kit drew on each photo (its manifest), or A40’s words until the kit records them; the photos are the kit’s, in Rule 23.19’s plate.",
+  "readable": true,
+  "kit_inputs": {
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477"
+  }
  },
  "s-23-20-failure": {
   "chapter": "23",
@@ -343,7 +348,8 @@
   "notes": "Drawn by the application kit (A33, A01’s layout with S76’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "15c70ff4abe28bff442a7691bd794fad9d4894eb344fd9acfca2a466f0209822"
+   "work/build/app-kit/plates/a33.json": "15c70ff4abe28bff442a7691bd794fad9d4894eb344fd9acfca2a466f0209822",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477"
   }
  },
  "s-23-22-failure": {
@@ -535,9 +541,9 @@
   "chapter": "23",
   "rule": "23.8",
   "width_px": null,
-  "alt": "Failure case: do not publish. A card with a dashed 3:4 box inside it, its headline cut at both sides.",
+  "alt": "Failure case: do not publish. A card with a dashed 3:4 box inside it, its headline cut at both sides. Its words: “Explainer · Wages”; “More states top the federal $7.25.”; “30”; “states and DC with a minimum wage above the federal $7.25 on January 1, 2024”; “Up from 14 states and DC on January 1, 2010.”; “U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers.”.",
   "illustrative": false,
-  "notes": "A drawing of a fault: a card drawn to its frame’s scale (cqi) whose headline runs past the dashed 3:4 box at both sides.",
+  "notes": "A drawing of a fault: the correct Threads card redrawn whole to its frame’s scale (cqi, CD-S8), its one fault the words’ 64 px margin dropped to 8 px, so the grid’s dashed 3:4 box cuts their ends.",
   "check_exempt": [
    "scale",
    "size"
@@ -552,7 +558,8 @@
   "notes": "Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a34.json": "cf199d9f954824dbd4d82e09af14e45e0beb53e348ef9bdf092ff8a7cf6e8d59"
+   "work/build/app-kit/plates/a34.json": "cf199d9f954824dbd4d82e09af14e45e0beb53e348ef9bdf092ff8a7cf6e8d59",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477"
   }
  },
  "s-23-9-failure": {

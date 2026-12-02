@@ -1748,6 +1748,8 @@ VIEW_WORDS.update({
     'frame_line': 'Open the {size} frame at true size',
     # chat 14b (AX-5): a post's line names the file, since a plate may hold two of one size (the design director's drafts)
     'post_line': 'Open {name}, {size}, at true size',
+    # CD-M7 (chat 14b): Rule 23.20's table, where a photo draws S20 (the design director's draft)
+    'chart_block': 'S20’s chart, drawn by the chart kit',
     'line_names': {'A30 header': 'X’s header', 'A33 x': 'the card for X', 'A33 threads': 'the card for Threads',
                    'A33 linkedin': 'the card for LinkedIn', 'A34 portrait': 'the portrait card',
                    'A34 square': 'the square card', 'A36 story': 'the story', 'A37 x-card': 'the share image',
@@ -2011,10 +2013,11 @@ CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);
         '.cd .sg{position:absolute;left:85.185cqi;top:110.185cqi;width:8.889cqi;line-height:0}.cd .sg img{width:100%;height:auto}'
         '.cd .box{position:absolute;left:3.125cqi;top:0;width:93.75cqi;height:100%;'
         'outline:2px dashed var(--oa-color-text-primary-on-newsprint);outline-offset:-2px}'
-        # the faults: the source line at 24 px across the card's whole width (Rule 23.2), the top block's 64 px margin
-        # dropped to 8 px (Rule 23.8)
-        '.cd .src24{width:auto;margin:0 -5.37cqi;font-size:2.222cqi;line-height:2.87cqi}'
-        '.cd .tp8{left:0.741cqi;width:98.519cqi}')
+        # the faults: the source line at 24 px across the card's whole width, at the top of a band as tall as the correct X
+        # card's (269 px, read from its export), so it stays clear of the sign-off (Rule 23.2); the top block's 64 px margin
+        # dropped to 8 px, its lines run to that width (Rule 23.8)
+        '.cd .bd24{height:24.907cqi}.cd .src24{width:auto;margin:0 -5.37cqi;font-size:2.222cqi;line-height:2.87cqi}'
+        '.cd .tp8{left:0.741cqi;width:98.519cqi}.cd .tp8 .wh,.cd .tp8 .cx{text-wrap:wrap}')
 LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg'
 
 
@@ -2037,7 +2040,7 @@ def card_html(c, fault=None, box=True):
             f'<p class="h"><span class="ln">{_esc(a["headline"][0])}</span><span class="ln">{_esc(a["headline"][1])}</span></p>'
             f'<p class="f">{_esc(a["figure"])}</p><p class="wh">{_esc(a["counts"])}</p><p class="cx">{_esc(a["context"])}</p></div>'
             # DQ-5 (chat 14): the source line sits inside the band it is drawn on, so its ground is the band's Charcoal
-            f'<div class="bd"><p class="{src}">{_esc(a["source"])}</p></div>'
+            f'<div class="{"bd bd24" if fault == "source" else "bd"}"><p class="{src}">{_esc(a["source"])}</p></div>'
             f'<span class="sg">{master(LOCK48, 96, 96, INK_CHAR)}</span>'
             + ('<div class="box"></div>' if box else '') + '</div>')
 
@@ -2478,10 +2481,23 @@ def s23_19_correct():
     return kit_correct2('s-23-19-correct', '23.19', body, ['A40'], 'Drawn by the application kit (A40), S20 by the chart kit.')
 
 
+
+def _photo_words():
+    rows = []
+    for i in range(1, 6):
+        f = next((x for x in _manifest() if x.get('spec') == 'A40' and x.get('view') == f'photo-{i}' and x.get('words')), None)
+        if not f:
+            return None
+        blocks = [VIEW_WORDS['chart_block'] if b is None else str(b).strip() for b in f['words']]
+        rows.append(' '.join(b if b[-1:] in '.:?!' else b + '.' for b in blocks if b))
+    return rows
+
 def s23_20_correct():
     r = R['23.20']
     a = PAGES.get('A40', {})
-    photos, desc = a.get('photos'), a.get('post_description')
+    # CD-M7 (chat 14b): the photos' words as the renderer drew them, from each photo's manifest entry (its `words`, the drawn
+    # blocks in order, the chart as null where it stands), once the kit records them; until then the editor's list
+    photos, desc = _photo_words() or a.get('photos'), a.get('post_description')
     if not photos or not desc:
         raise Waiting('the editor has not written A40’s photo words and description yet (PAGES[\'A40\'])')
     h = r['table_head']
@@ -2491,8 +2507,9 @@ def s23_20_correct():
     body += f'<tr><td data-k="{h[0]}">{_esc(r["fail_label"])}</td><td data-k="{h[1]}">{_esc(desc)}</td></tr>'
     html = (css(TABLE) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{body}</tbody></table></div>')
-    return spec('s-23-20-correct', html, '23.20', r['correct_alt'],
-                notes='Written by this generator from A40’s words; the photos are the kit’s, in Rule 23.19’s plate.')
+    return spec('s-23-20-correct', html, '23.20', r['correct_alt'], kit_inputs=_MAN_FILE if _photo_words() else (),
+                notes='Written by this generator from the words the kit drew on each photo (its manifest), or A40’s words '
+                      'until the kit records them; the photos are the kit’s, in Rule 23.19’s plate.')
 
 
 def s23_21_correct():

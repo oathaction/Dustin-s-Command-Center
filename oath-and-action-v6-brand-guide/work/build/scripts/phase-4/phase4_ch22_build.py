@@ -945,6 +945,9 @@ VIEW_WORDS = {'1080': '1,080 px, the file', 'substack-sizes': 'the sizes Substac
               'page_line': {'A26': 'Open the post’s first screen, 1440 px wide, at true size',
                             'A28': 'Open the welcome page, 1440 px wide, at true size'},
               'file_line': 'Open the {size} file at true size',
+              # CD-S3 (chat 14b): the opener's two labels (the design director's drafts)
+              'opener': {'A26': 'A post on Substack, 390 px, its first screen',
+                         'A29': 'The working email, 375 px, its first screen'},
               'email_line': 'Open the working email, the HTML file a sending service takes',
               'plain_line': 'Open the working email’s plain-text part'}
 
@@ -1271,11 +1274,25 @@ def kit_correct(sid, rid, parts, notes, switch_on=(), tail=''):
 
 
 # ------------------------------------------------------------------------------------------------ the plates
+# CD-S3 (chat 14b): the opener shows the chapter's two forms as a phone meets them, the post at 390 px beside the email at
+# 375 px, at one scale for both (each item grows by its true width, as the kit's row does); each a view the kit crops at a
+# paragraph's end once it draws one (`390-opener`, `375-opener`), its first screen until then. Under 48em they stack
+OPENER = [('A26', ('390-opener', '390-screen')), ('A29', ('375-opener', '375-light-screen'))]
+OP = ('.op{display:flex;flex-wrap:wrap;gap:32px 16px;align-items:flex-start}.op>.rw2{min-width:min(100%,16rem)}'
+      '.op>.rw2+.rw2{margin-top:0}')
+
+
 def s_opener():
-    body = rows('A26', [['1440-screen']]) + rows('A29', [['375-light-screen']])
-    html = css(ROWS_CSS) + LG_STYLE + NARROW_STYLE + f'<div class="w">{body}</div>'
+    pair = [(a, next((k for k in keys if k in views_of(a)), keys[-1])) for a, keys in OPENER]
+    ws = [views_of(a)[k]['w'] for a, k in pair]
+    sc = min(1.0, (STAGE_1440 - 16 * (len(pair) - 1) - 2 * len(pair)) / sum(ws))
+    sw = VIEW_WORDS['true'] if sc >= 0.995 else VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
+    body = '<div class="op">' + ''.join(
+        f'<div class="rw2" style="flex:{w} 1 0"><p class="lab sec">{VIEW_WORDS["opener"][a]}, {sw}</p>{app(a, k)}'
+        f'{legend(a, [k])}</div>' for (a, k), w in zip(pair, ws)) + '</div>'
+    html = css(ROWS_CSS + OP) + LG_STYLE + f'<div class="w">{body}</div>'
     return spec('s-22-opener', html, None, W['opener_alt'], kit_inputs=plate_inputs(['A26', 'A29'], body),
-                notes='Drawn by the application kit: A26’s first screen at 1440 px and A29’s at 375 px.')
+                notes='Drawn by the application kit: the post at 390 px beside the working email at 375 px (CD-S3).')
 
 
 def s22_1_correct():

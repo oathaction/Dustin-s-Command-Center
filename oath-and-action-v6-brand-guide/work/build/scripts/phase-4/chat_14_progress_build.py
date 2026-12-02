@@ -1042,8 +1042,10 @@ def sec_board2(k):
              'figures without the chart. The chart kit draws one margin on all four edges, and Meta’s story zones differ at the '
              'top, the foot and the sides. So the data lead drew S95’s card at 1,072 by 1,107 px, the story’s safe box with the '
              'card’s own 64 px margin, and placed it whole in the story at true size.</p>')
-    prop = EXP / f'{DAY}_Instagram-Story-S95-Card-Proposal-1080x1920.png'
-    prop_sa = EXP / f'{DAY}_Instagram-Story-S95-Card-Proposal-Safe-Areas-1080x1920.png'
+    # PR-S8 (chat 14b): DR-351's proposal lives beside its JSON, out of the exports folder Phase 5 packages
+    PROP = ROOT / 'work/boards/phase-4/chat-14/dr-351-proposal'
+    prop = PROP / f'{DAY}_Instagram-Story-S95-Card-Proposal-1080x1920.png'
+    prop_sa = PROP / f'{DAY}_Instagram-Story-S95-Card-Proposal-Safe-Areas-1080x1920.png'
     pb, pw, ph = save_webp(prop, 'Instagram-Story-S95-Card-Proposal-1080x1920')
     po, _, _ = save_webp(prop_sa, 'Instagram-Story-S95-Card-Proposal-Safe-Areas-1080x1920')
     palt = ('The proposed story, 1,080 by 1,920 px, on Newsprint: chart S95’s card as the chart kit draws it at 1,072 by 1,107 '

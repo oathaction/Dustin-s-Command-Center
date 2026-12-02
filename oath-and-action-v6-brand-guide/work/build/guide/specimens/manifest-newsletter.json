@@ -280,8 +280,6 @@
   "kit_inputs": {
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477",
    "work/build/exports/phase-4/20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png": "da03d1f7cef6b0005bb0d8e87b4b71358165d5bf430c04437560ad0f21b519d2",
-   "work/build/exports/phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png": "90e0857e0620d959ec921659a207d1f9d96db26851708a5da731a8b9dee4bd56",
-   "work/build/exports/phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png": "1185c58a10ec95826521ec5cf1b9816dcb0226719211d7339d113d7c6d6cf656",
    "work/build/exports/phase-4/20261128_Substack-Wordmark-3180x288.png": "dc6def1fb30503e1a215e9cfc88d6f84c4043f0b3ab48e0e0d676dc312246833",
    "work/build/exports/phase-4/20261128_Substack-Email-Banner-1100x220.png": "37ff851c319e687e6f205f852e1e638bee741beb8f56f1f8b75dbbf1e6cac1d6",
    "work/build/exports/phase-4/20261128_Substack-Post-Chart-S28-1456x1309.png": "a2f94b4f63912b12d17a5ce39c39234bc7210a7f97a68f488f553e8ca6a5c0c7",
@@ -310,12 +308,11 @@
   "width_px": null,
   "alt": "Two first screens: a Substack post at 1440 px under a Charcoal header bar with the wordmark, and the working email on a 375 px phone under its Charcoal masthead.",
   "illustrative": false,
-  "notes": "Drawn by the application kit: A26’s first screen at 1440 px and A29’s at 375 px.",
+  "notes": "Drawn by the application kit: the post at 390 px beside the working email at 375 px (CD-S3).",
   "readable": true,
   "kit_inputs": {
    "work/build/app-kit/plates/a26.json": "6053305019188a867240705b60644f0a58cc08b28bf17843aee23bba2bd69b75",
-   "work/build/app-kit/plates/a29.json": "5c793a12802627ad69b0f15917ad67ea32be763922f4b04857ac09bc4c10cc9f",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "a77ba283cd56e6ceeb1dbcff16bd885d2e65dc16bbb5f36b3899dd1135f69477"
+   "work/build/app-kit/plates/a29.json": "5c793a12802627ad69b0f15917ad67ea32be763922f4b04857ac09bc4c10cc9f"
   }
  }
 }

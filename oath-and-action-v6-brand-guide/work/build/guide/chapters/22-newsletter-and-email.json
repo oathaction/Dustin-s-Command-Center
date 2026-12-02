@@ -267,9 +267,7 @@
         "Type the headline in the title field and the deck, the line under the headline, in the subtitle. Only our masters draw B, so a hinge headline takes the word “and” in a typed title. Make the kicker the first line of the body, in bold.",
         "Leave every word as live text. A screen reader meets a picture of a headline only through its alt text, the words it reads in a picture’s place (Rule 16.7), and a phone shrinks the picture to half its size."
       ],
-      "tokens": [
-        "oa.type.label"
-      ],
+      "tokens": [],
       "why": {
         "text": [
           "Substack sets the title, subtitle and byline itself and offers no field above the title. A screen reader, a search engine and a phone’s text-size setting all read live text, so every word above the first picture stays typed."

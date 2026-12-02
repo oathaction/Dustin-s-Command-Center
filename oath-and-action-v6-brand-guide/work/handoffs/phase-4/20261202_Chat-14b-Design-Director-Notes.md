@@ -97,3 +97,85 @@ Turn 1 done, 00:21 UTC. The editor's turn: "Words for" above, and its addenda wo
 
 - `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the editor's now, 00:21 UTC.
 - `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 00:21 UTC.
+
+## Turn 2 (from 00:35 UTC; the main session's word at 00:35 that the editor wrote both generators done at 00:34 UTC)
+
+### Routine calls (turn 2)
+
+- D4-xxx | AX-5: under 48em the files we post that a phone shows at about a quarter of their size keep their frame and gain a line that names the file and opens it at true size: X's header, the three cards (A33), S95's portrait and square (A34) and the story (A36); A37's link cards open the share image they draw once the kit exports it (R-9) | DR-332, AL-71 and D4-817's form; each line names its file ("Open the card for X, 1,080 by 1,350 px, at true size"), since Rule 23.9's plate holds two files and AX-2 showed what two lines that read alike cost
+- D4-xxx | CD-M9: under 48em a row of two posts stands one under another, each as wide as the column: the carousel's three rows and Rule 23.9's portrait and square | The slides drew 139 px wide at 390 px (AX-5); stacked, each draws at the column's width, about 290 px, as a phone's feed shows one; from 48em nothing moves. The slides take no line, as AX-5's fix allows
+- D4-xxx | CD-M4: each files extra lists a file once; A22's logo file is chapter 22's for Substack, and its rows for X, Threads, Instagram, YouTube, TikTok and LinkedIn are chapter 23's | Chapter 22 listed 29 rows for 23 files (the 1,080 px avatar six times, the working email's HTML twice) and chapter 23 none of its avatars
+- D4-xxx | CD-S11: a file name prints with Inter's contextual alternates off (`font-variant-ligatures: no-contextual`), and version B's still is marked in chapter 23's files as waiting on Dustin's choice | Inter drew "1080x1350" as "1080×1350", a name no file has; DR-350
+- D4-xxx | CD-S8: Rules 23.2 and 23.8's failure cards are the correct cards redrawn whole in A01's layout (kicker, headline, figure, counts line, context, band, source line, sign-off), each with one fault: the source line at 24 px across the card's width (23.2), the words' 64 px margin dropped to 8 px (23.8); each alt carries every word the card shows | The sketches typed "and" for a B the cards no longer draw (CE1) and dropped half the card; a failure teaches one fault
+- D4-xxx | CD-S8: Rule 23.1's failure draws the circle the app cuts as a dashed edge | On the Charcoal stage the circle was invisible, so the cut letters read as a drawing fault of our own
+- D4-xxx | CD-S3: chapter 22's opener shows the post at 390 px beside the working email at 375 px, at one scale for both (90 percent at a 1440 px window), stacked under 48em; each a view the kit crops at a paragraph's end once it draws one (R-6), its first screen until then | The chapter is about both forms as a phone meets them; the 1440 px post frame drew at 0.20 on a phone
+- D4-xxx | CD-M7: Rule 23.20's table reads each photo's words from the kit's manifest (`words`, the blocks the renderer drew, in order, the chart named where it stands), falling back to the editor's list while the kit records none | The table then says what each photo shows, record lines included, and cannot drift from the drawing
+- D4-xxx | AX-9: Rule 22.1's failure drawing is `inert` as well as hidden | As every kit frame is (D4-136); a tool's plain axe run then skips its three red labels
+- D4-xxx | CE10: Rule 22.4's token row leaves the rule | Substack sets the kicker in its own bold body type, and no token of ours draws it
+- D4-xxx | CR-12: one overlay vocabulary for chapters 22 and 23 (the table below), applied by Engineer R to A27, A38 and A39, the three views that broke it | A27 drew its crops dashed and its keep-square solid while A38 drew its safe area dashed and a platform's boxes solid
+- D4-xxx | CD-S7: each upright frame keeps one Charcoal band, placed by its job: a video frame's band under its captions, above the 672 px the apps keep (A38, Rule 23.11); a still's at its foot, under TikTok's own caption (A40, Rule 23.18) | Measured on the exports: A38's upright frames hold 74 to 79 percent Newsprint and A40's photo 1 62 percent; A38's band run to the foot would leave 39 to 44 percent (Rule 05.1 asks 60 to 85), and A40's photos with no band would pass 85
+
+### Rulings (turn 2)
+
+- **CR-12, the overlay vocabulary (for the specs as DD-5, and for Engineer R).** Every overlay layer in chapters 22 and 23 takes one of five forms, each one meaning:
+
+  | Form | Means | Kit kind |
+  |---|---|---|
+  | Dashed edge, no fill | Where our words and marks stay: a margin, a safe area, the word box, the square every crop keeps | `edge` |
+  | The ground dimmed outside an edge | What a platform cuts away, where a view shows one cut: the grid's 3:4, X's 2:1 band, the band every screen shows of a banner | `shade` |
+  | Solid edge, no fill | A size: one of several crops in a view (A27), a platform's limit (Substack's 1:1), or a measured part of our own drawing (B, the capitals, a band, the email's width, a phone's first screen) | `solid` |
+  | Hatched box with a solid edge | A platform's own controls, captions or marks, which cover what lies under them: buttons, player controls, the watermark, the end screen, the caption zone, an avatar's or logo's footprint, X's cut bands, LinkedIn's trims, a story's kept-clear zones | `hatch-in` |
+  | Dashed circle | The circle an app cuts from the avatar | `circle` |
+
+  Three views break it today; Engineer R changes their kinds, legend words unchanged (R-7): A27 `1200` (the landscape, thumbnail and portrait crops to `solid`, the square every crop keeps to `edge`); A38's dd4 frames (the caption zone in both shapes, the watermark box and the end-screen box to `hatch-in`; the safe areas stay `edge`, the controls and TikTok's buttons `hatch-in`; A21 untouched, D4-734); A39 `banner` (the band every screen shows to `shade`, the word box to `edge`). No change to `lib.mjs`. The editor states the vocabulary once in each chapter's opening, where CE4 already says how a plate's switch and legend read.
+- **CR-10 with CD-M7, TikTok's photo 1 (for Engineer R, `social.mjs`, `a40_photos()`).** From the words box's top (x 120, y 240, 840 px wide): S20's evidence line as now (36.56 px); 24 px; `PAGES['A40']['headline']` in the title style (Inter Tight 800, line height 0.95, tracking −0.03 em) at 110 px, 840 px wide, `text-wrap: balance`, ending above y 840 (three lines, about y 311 to 625); 32 px; S20's title in the reading style at 36.56 px (13 px on the 384 px feed), line height 47 px, 660 px wide, `text-wrap: pretty`; 24 px; the record line as now (590 px, balanced, the secondary ink). If the headline needs a fourth line, it steps to 96 px, then 88; the kit's ink guard (14 px from the sign-off, EV14-2) and TikTok's column (x 780 to 960 from y 840) hold. The floats that let the old title run 840 px wide go.
+- **CD-S5 with CR-7, the step type (for Engineer R).** Carousel slides 2 to 5 (`slide()`): the step's name in the title style at 110 px (line height 0.95), then 16 px, "Step n · date" as now, then 32 px, the step's sentence at the card scale's larger step, 48 px with line height 60 px, 952 px wide, balanced; the tracker leaves the top and stands as the slide's exhibit across the width (952 px, as drawn now), its foot 80 px above the band, every state as signed off (DQ-6). X's four squares keep their layout, since their words must stay inside the centered 2:1 band (Rule 23.5). TikTok's photos 3 and 4: `PAGES['A40']['heads']` in the title style at 110 px, 840 px wide, balanced, then 32 px, the note as now (47.8 px, line height 64, 660 px wide), then the record line; if photo 4's two notes and record line would cross y 1,140 (24 px above the place line's 1,164 guard), its notes step to 36.56 px with line height 47 (ST-7's floor), and if they still cross, the head to 96 px.
+- **CD-S7, the upright band:** ruled above (routine call); no change. For the creative director's second pass.
+- **CD-S11, version B:** chapter 23's files table marks its still "version B, which waits on Dustin’s choice" (the editor's words to settle); the frame itself is placed on no plate (Rule 23.13's plate shows version A only, as DR-350 has it).
+
+### Done (turn 2)
+
+- `phase4_ch22_build.py`: AX-9 (`inert` on Rule 22.1's failure drawing); CE10 (Rule 22.4's token row out); CD-M4 and CD-S11 (`s22_files()` one row a file, A22's Substack rows only, file names with contextual alternates off); CD-S3 (`s_opener()`, `OPENER`, `OP`: the post at 390 px beside the email at 375 px).
+- `phase4_ch23_build.py`: AX-5 (`POST_FILES`, `frame_line()` naming each file, Rules 23.2, 23.4, 23.9, 23.10 and 23.22 through `frows()`, Rule 23.5 and 23.24's link cards ready for R-9); CD-M9 (`frows(stack=True)` and the `cs` rule under 48em: Rules 23.7 and 23.9); CD-M4 and CD-S11 (`s23_files()` with A22's other platforms, `EXTRA_FILES['waiting']` for version B, `FN`); CD-S8 (`CARD`, `card_words()`, `card_html()` and `_card_fail_alt()`: Rules 23.2 and 23.8's failure cards redrawn whole with one fault each; `CIRC` draws Rule 23.1's circle); CD-M7 (`_photo_words()`: Rule 23.20's rows from the kit's manifest, which already holds each photo's `words`, so the table now prints what each photo draws, with S20's chart named where it stands).
+- Runs, each under the lock: `--check` after each batch (exit 0); both generators written at 00:42:47 and 00:47:35 UTC (11 rules, 25 specimens; 24 rules, 51 specimens). Against my record of every guide file's SHA-256 taken at 00:35 UTC, the files that moved are `chapters/22-newsletter-and-email.json` (the token row), `manifest-newsletter.json`, `manifest-social.json`, `s-22-opener`, `s-22-1-failure`, `s-22-files`, `s-23-1-failure`, `s-23-2-correct`, `s-23-2-failure`, `s-23-4-correct`, `s-23-7-correct`, `s-23-8-failure`, `s-23-9-correct`, `s-23-10-correct`, `s-23-20-correct`, `s-23-22-correct` and `s-23-files`. No other chapter's file moved.
+- Bytes (strict build at 00:47:35 to 00:48:14 UTC, the kit's plates as they stood): chapter 22 356,589 of 386,000 (the editor's turn 2 build 357,854: the opener's 390 px frame in place of the 1440 px one, one row a file); chapter 23 763,032 of 875,000 (753,504: the two whole failure cards, 1,453 and 1,695 bytes more with the sign-off drawn from its master, the new lines and the avatars' seven rows); the page 14,666,732 bytes, 444 rules, 842 specimens. Exit 1 with 53 warnings, every one a kit plate (A25 to A41) older than our words, for the engineers' rebuild; C1 keeps every plate of mine shared.
+
+### Requests (turn 2), to Engineer R through the main session
+
+- **R-6 (CD-S3):** two views for chapter 22's opener: A26 `390-opener` and A29 `375-opener`, each the phone's first screen ended 24 px under the last whole paragraph above the screen's foot, at the same width. The generator places them in place of the full screens with no change.
+- **R-7 (CR-12):** the overlay kinds in A27 `1200`, A38's dd4 frames and A39 `banner`, as the table in "Rulings (turn 2)" sets them; legend words unchanged; A21 untouched.
+- **R-8 (CR-10, CD-S5 with CR-7, ST-7):** TikTok's photo 1, the carousel's slides 2 to 5 and TikTok's photos 3 and 4, laid out as "Rulings (turn 2)" sets them, with the kit's fit checks and ink guard holding.
+- **R-9 (AX-5):** an export of the share image A37's link cards draw, S24's chart page card at 1,200 by 630 px, in the manifest with `spec: 'A37'`, `view: 'share'` and its alt pair. The generator then writes both link cards' lines with no change.
+- R-1 to R-5 of turn 1 stand where the engineer's notes do not close them (R-5: X's post words over A35's grid).
+
+### Words for (turn 2)
+
+My drafts sit in each field, for the editor to rewrite in place.
+
+- `phase4_ch22_build.py`: `VIEW_WORDS['opener']` (`A26`, `A29`, the two labels); `W['opener_alt']` and `W['opener_caption']`, which still describe the 1440 px post and must describe the post at 390 px beside the email at 375 px (and CD-S3's one opening sentence).
+- `phase4_ch23_build.py`: `VIEW_WORDS['post_line']` and `VIEW_WORDS['line_names']` (nine names, AX-5); `VIEW_WORDS['chart_block']` (Rule 23.20's table, CD-M7); `EXTRA_FILES['apps']['A22']` and `EXTRA_FILES['waiting']` (CD-S11), and `EXTRA_FILES['caption']` if it should say the avatars now list here.
+- `R['23.2']['failure_alt']` and `failure_caption`: the card is now the correct card with its source line at 24 px across the whole width; `R['23.8']['failure_alt']` and `failure_caption`: the words start 8 px from the left edge and the counts line runs to the right edge, so the dashed 3:4 box cuts both ends (the headline itself no longer passes the box); `R['23.1']['failure_alt']`: the circle is drawn as a dashed edge. The generator appends every word each card shows ("Its words: …").
+- Both chapters' openings: CR-12's vocabulary, once, beside CE4's words on the switch and legend.
+- Turn 1's `x-grid` alt waits on R-5, as your notes say.
+
+### For turn 3
+
+- **CD-M8** (four failure plates drawn from the chart kit's own drawings: S28 at the 728 px column shown at a phone's 358 px, S95's page chart at a feed's scale, S20 at 722 px in a photo, S04 with no source line): not started. The generator would call the chart kit as `oa-chart.mjs` does (`kit.js`'s draw at the named width, through `node`), never editing it, and embed each drawing; the evidence reader signs off. About 30 to 60 KB across the two chapters, inside both allowances.
+- **CE1's widths, ST-7's fit and the editor's request 6** (slide 3 and square 2's longer step, photo 4's two notes, photo 5's longer step, A27's three lines at 80 px, the cards, slide 1, the story, A43's page 1 and photo 1): measured on the exports once Engineer R rebuilds with the editor's turn 2 and turn 3 words; turn 1's measures were of the old hinge headlines.
+- **NB-1:** no plate of mine moves; the welcome emails' new paragraph runs inside A28's frames, which R-1 ends at a whole line.
+
+### Tested (turn 2)
+
+- Each `--check` and write under the lock; the guide files' SHA-256 before and after; `git status`; two strict builds (00:42:56 to 00:43:14 and 00:47:35 to 00:48:14 UTC) with C1's record read.
+- One browser on the gate's "OK to open one" (00:43 UTC; 0 open, 14.2 GB free), one tab, closed by 00:47 UTC (`t2/look.cjs`), on the 00:43 strict build: at 390 px the carousel's six slides each 294 px wide (139 before), Rule 23.9's portrait and square 294 px, the opener's two frames 294 px stacked; at 1440 px the opener's frames 360 and 346 px side by side (one scale, 90 percent as the label says); no sideways scroll at either width; every new line shows under 48em and opens a file in the exports folder. Looked at the 1440 px captures of Rules 23.1, 23.2 and 23.8's failures and the opener; the 23.2 card's faulty line then ran under the sign-off, so its band now keeps the correct card's height (fixed and rebuilt at 00:47 UTC; that last change was not seen in a browser).
+- Upright frames' shares by pixel (A38's 1080 by 1,920 px stills, A40's photo 1), for CD-S7.
+
+### Not tested (turn 2)
+
+- Rule 23.2's failure card after the band fix, in a browser; the charcoal theme; 360 and 1,024 px.
+- The page lines of A26 and A28 and the link cards' lines: they wait for R-4 and R-9.
+
+Turn 2 done, 00:49 UTC. CD-M8 and the measures that wait on the kit's rebuild are listed under "For turn 3".
+
+- `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the editor's now, 00:49 UTC.
+- `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 00:49 UTC.
