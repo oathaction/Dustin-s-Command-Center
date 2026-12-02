@@ -122,3 +122,18 @@ Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-CD-Review.md` ("Re
 | CD-S10 | `s-23-10`'s caption says the scale it shows | Editor |
 | CD-S11 | Version B's frame marked as waiting on Dustin; Inter's contextual alternates off on file names ("1080x1350" drew as "1080×1350") | Design director; engineer |
 | CD-S12 | `twin_lines` draws both inks whatever the stage | Engineer |
+
+### Addendum 3, 00:18 UTC December 2: craft and brand (CR, BR)
+
+Read each in full in `work/handoffs/phase-4/20261202_Chat-14b-Review-Craft-Brand.md`. Shared faults, fixed once under both codes: CR-1 with CD-M2; CR-3 with BB13b-1 and CD-M1; CR-4 with BB13b-2 and CD-M5; CR-6 with BB14-2 and CD-M6; CR-7 with CD-S5; CR-8 with BB13b-4 and CD-S9; CR-9 with CD-S12.
+
+| Code | What | Owner |
+|---|---|---|
+| BR-1 (Must) | The sign-off lockmark loses its links wherever a card draws below true size at 1x: `shape-rendering="crispEdges"` on the 48 px master (`social-post.mjs` line 27; `share-image.mjs` lines 38 and 86). Keep it only where the mark draws at 96 px on whole pixels (the exports, which must not move); drop it in scaled views, or draw a scaled view from the exported PNG. The fix reaches chapters 22 and 23's views only: approved chapters 16 and 20 use these renderers, so any change to their plates goes under "Not fixed" for board 2 by name (D4-734) | Engineer |
+| CR-2 (Must) | A38's numbered keys sit under the player's-controls hatch or the watermark box on the four landscape plates and their safe-areas exports: place each key clear of every layer | Engineer (`video-frame.mjs`, A38 only; A21 unchanged) |
+| CR-5 | The landscape title frame's lines touch ("age" over "reported"): open A38's title leading | Engineer (A38's style only) |
+| CR-9 | Kit frames take their inks from the stage around them: on a Charcoal stage S95's card loses its dark ink and the host frames their keyline; each chapter 22 and 23 frame carries its own inks | Engineer (`kit-frame.mjs`) |
+| CR-10 | TikTok photo 1 sets a 27-word sentence in the display face: a short headline with the figure, the rest in the 36 px reading style | Editor; design director |
+| CR-11 | A43's PDF embeds Inter as Type 3 glyphs: embed it as a CID TrueType font as Inter Tight already is, if `document.mjs` can without a new install; otherwise "Not fixed" with chat 15's PDF work (15a-MS-2) | Engineer |
+| CR-12 | One overlay line, two meanings: A27's dashed crop edge and solid safe square against A38's dash-dot safe area, dashed caption zone and solid watermark box. Rule one vocabulary for chapters 22 and 23's overlays and apply it | Design director (ruling); engineer |
+| BB13b-3 | The reader recommends closing it: the flat top and foot are drawn into the 24 px master itself. Confirm and close | Design director |

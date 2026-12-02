@@ -16,11 +16,21 @@ A note for the main session, not a finding about the chapters: at 23:59:42 UTC s
 
 ## 2. Must fix
 
-(pending)
+(Draft, 00:20 UTC; ranked when the checks finish.)
+
+- AX-1 draft: 19 frames print "our estimate, not measured" (or a measured date) beside a size or place, and the frame's alt states the size without it. List in Tested item 3.
 
 ## 3. Should fix
 
-(pending)
+(Draft, 00:20 UTC.)
+
+- Frames' alts miss words they show: 54 of 96 frames (AL-63, D4-211).
+- Chat 13b's eleven failure pictures carry short alts without their words; chat 14's carry every word.
+- AL13b-7 grown: 15 plates hold 41 switches with the same name.
+- Chapter 23's chat 13b plates and A37's and A33's LinkedIn frames have no DR-332 line at 390 px.
+- A40's alts run words together ("2015 and 2025 1 of 5"); A38's alts print "Table A-1 , reported" and "the L8 monogram".
+- The transcript's "On screen" lines sit after the transcript, not at their times (AL-59), with AL14-2.
+- The PDF splits the locked tagline into two untagged runs and breaks the address at its own hyphen.
 
 ## 4. The named places
 
