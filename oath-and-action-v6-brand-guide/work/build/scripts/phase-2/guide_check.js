@@ -151,6 +151,15 @@
 //                      whose size at the feed's width is a phone floor size; a fluid token counts only where the page
 //                      restates it in cqi. stateWords counts no mark inside a frame's page; typeScale leaves a keyed numeral
 //                      to overlayKeys
+// Changed in chat 14b (December 2, 2026, the production review's PR-S2), so each narrowed test checks where its mark sits:
+//   DQ-1  our own label "Illustrative" inside a platform box is ours, marked or not: it keeps D2-254 (typeScale)
+//   DQ-3  imageMarks: a data-oa-image mark that names a file must name one in the exports manifest, and only such a mark
+//         leaves its words to the kit's checks of that file; a bare mark's words keep the 13 px floor at their own size
+//         (the size the file sets them, before the box's scale), and its HTML words the contrast test
+//   DQ-4  typeScale leaves only a keyed numeral (digits alone) to overlayKeys; overlayKeys fails a keyed word that is not a
+//         numeral, and an unkeyed overlay word outside chapters 16, 20 and 21 (EQ14-2 kept that allowance for them alone)
+//   DQ-6  a tracker drawn in a frame's page is read against the frame's alt, and a shortfall is listed with statePictures;
+//         "steps 2 and 3, the hearing and the committee vote, never happened" counts both steps (an aside between commas)
 // Added in chat 10 (November 21, 2026, P4-5):
 //   photoDrawn         every photograph request (<img data-oa-photo>, no src) draws the one copy of its photograph the
 //                      page carries in <style id="oa-photos"> (its computed content is the image)
@@ -170,6 +179,15 @@ const ROOT = path.resolve(__dirname, '../../../..');
 const AXE_CANDIDATES = [process.env.AXE_PATH, path.join(ROOT, 'work/build/node_modules/axe-core/axe.min.js'),
   path.join(process.env.TMPDIR || os.tmpdir(), 'oa-axe/node_modules/axe-core/axe.min.js')].filter(Boolean);
 const AXE = AXE_CANDIDATES.find((p) => fs.existsSync(p)) || null;
+// chat 14b (PR-S2, DQ-3): every file the application kit exported, from its newest manifest, for a data-oa-image mark that
+// names the file its box draws
+const EXPORT_FILES = (() => {
+  try {
+    const d = path.join(ROOT, 'work/build/exports/phase-4');
+    const m = fs.readdirSync(d).filter((f) => /^\d{8}_Phase-4-Exports-Manifest\.json$/.test(f)).sort().pop();
+    return m ? [...new Set(JSON.parse(fs.readFileSync(path.join(d, m), 'utf8')).files.map((x) => x.file))] : [];
+  } catch (e) { return []; }
+})();
 const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const RED = [230, 57, 70];
 const PRUSSIAN = [31, 45, 90];
@@ -226,7 +244,7 @@ const RETIRED_CLASSES = ['oai-grid', 'oai-lg', 'oai-st', 'oai-gl', 'oai-gl-d', '
 
 // ------------------------------------------------------------------------------------------------ in-page audit
 function audit(page) {
-  return page.evaluate(({ RED, PRUSSIAN, LOCKED, ALIASES, CLOSERS, HEADING_PLATES, SCALE_FLOOR, SCALE_CEIL, TYPE_STYLES, CHART_SIZES, CODE_PATTERNS, RETIRED_WORDS, RETIRED_CLASSES }) => {
+  return page.evaluate(({ RED, PRUSSIAN, LOCKED, ALIASES, CLOSERS, HEADING_PLATES, SCALE_FLOOR, SCALE_CEIL, TYPE_STYLES, CHART_SIZES, CODE_PATTERNS, RETIRED_WORDS, RETIRED_CLASSES, EXPORT_FILES }) => {
     const parse = (c) => { const m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(',').map(parseFloat); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
     const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
     const lum = (c) => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
@@ -258,7 +276,21 @@ function audit(page) {
     // data-oa-type="platform" are set in the platform's own sizes, read against the floor and contrast but not D2-254,
     // except the kit's own labels there (data-kit-label), which are ours. Neither mark counts outside a well-formed page
     const inImage = (el, art) => { const b = el.closest('[data-oa-image]'); return !!b && !!art && art.contains(b); };
-    const platformType = (el, art) => { const b = el.closest('[data-oa-type="platform"]'); return !!b && !!art && art.contains(b) && !el.closest('[data-kit-label]'); };
+    // chat 14b (PR-S2, DQ-3): a mark that names a file the kit exported (the manifest's) leaves its words to the kit's checks
+    // of that file; a bare mark leaves them only D2-254 (the file's own sizes), not the floor or contrast
+    const FILES = new Set(EXPORT_FILES || []);
+    const namedImage = (el, art) => { const b = el.closest('[data-oa-image]'); return !!b && !!art && art.contains(b) && FILES.has(b.getAttribute('data-oa-image')); };
+    // a word's own size in the file its box draws: an HTML word's computed size; an SVG word's by its own drawing's scale
+    // (its svg's width attribute over its viewBox), before any transform the page sets around the file
+    const ownSize = (el) => {
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      if (el instanceof SVGElement) { const s = el.closest('svg'); const vb = s && s.viewBox && s.viewBox.baseVal; const w = s && s.width && s.width.baseVal ? s.width.baseVal.value : 0; if (vb && vb.width && w) size = size * w / vb.width; }
+      return +size.toFixed(2);
+    };
+    // chat 14b (PR-S2, DQ-1): "Illustrative" is our own label wherever it sits, marked with data-kit-label or not
+    const OUR_LABEL = /^[(\[]?\s*illustrative\s*[)\].]?$/i;
+    const ownText = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').trim();
+    const platformType = (el, art) => { const b = el.closest('[data-oa-type="platform"]'); return !!b && !!art && art.contains(b) && !el.closest('[data-kit-label]') && !OUR_LABEL.test(ownText(el)); };
     const frameScale = new Map();
     const scaleOf = (art) => {
       if (!frameScale.has(art)) { const s = art.closest('svg'); const vb = s && s.viewBox && s.viewBox.baseVal; frameScale.set(art, vb && vb.width ? s.getBoundingClientRect().width / vb.width || 1 : 1); }
@@ -539,7 +571,8 @@ function audit(page) {
         const r = el.getBoundingClientRect(); if (r.width <= 1 && r.height <= 1) return;
         // chat 14 (DQ-4): a keyed overlay's numeral is drawn at the frame's scale, so its size follows the window; the overlay
         // keys test holds it to the 13 px floor instead
-        if (el.closest('.oa-app-safe [data-oa-keyed]')) return;
+        // chat 14b (PR-S2): a numeral alone; a keyed word is read as any word is
+        if (el.closest('.oa-app-safe [data-oa-keyed]') && /^\d+$/.test(own.trim())) return;
         const fart = pageArt(el);
         if (fart && (inImage(el, fart) || platformType(el, fart))) return;   // chat 14, DQ-1 and DQ-3
         const size = drawnSize(el, fart);
@@ -676,18 +709,25 @@ function audit(page) {
       if (!own || !visible(el) || (el.closest('[aria-hidden="true"]:not([data-oa-picture])') && !(el instanceof SVGElement))) continue;
       // 22:07 call: a word inside a frame's page is read at the frame's own width, as its page sets it
       const cs = getComputedStyle(el); const art = pageArt(el); const size = drawnSize(el, art);
-      if (art && inImage(el, art)) { tx.skipped++; continue; }   // chat 14 (DQ-3): an image's words are the file's
+      if (art && namedImage(el, art)) { tx.skipped++; continue; }   // chat 14 (DQ-3): an image's words are the file's
       const isSvg = el instanceof SVGElement;
       const fg = parse(isSvg ? cs.fill : cs.color); if (!fg) continue;
       tx.texts++; if (el.closest('[data-oa-picture]')) tx.inPictures++; if (art) tx.inFrames++;
-      if (!exempt(el, 'size')) { tx.minSize = Math.min(tx.minSize, size); if (size < 12.95) tx.under13.push({ text: own.slice(0, 40), size, where: where(el) }); } else tx.skipped++;
-      if (!exempt(el, 'contrast')) {
-        const cr = ratio(fg, bgOf(el, art ? scaleOf(art) : 1)); const large = size >= 24 || (size >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
+      // chat 14b (PR-S2, DQ-3): inside a bare image mark, a word keeps the floor at the size the file sets it
+      const fsize = art && inImage(el, art) ? ownSize(el) : size;
+      if (!exempt(el, 'size')) { tx.minSize = Math.min(tx.minSize, fsize); if (fsize < 12.95) tx.under13.push({ text: own.slice(0, 40), size: fsize, where: where(el), ...(fsize !== size ? { drawn: size, image: true } : {}) }); } else tx.skipped++;
+      // a bare mark's SVG words (a chart drawn at a fraction of its size) keep their skip: the ground under them is a shape
+      // too small on screen to read here, and the chart kit checks each label on its own ground
+      if (!exempt(el, 'contrast') && !(isSvg && art && inImage(el, art))) {
+        const cr = ratio(fg, bgOf(el, art ? scaleOf(art) : 1)); const large = fsize >= 24 || (fsize >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
         if (cr < (large ? 3 : 4.5) - 0.005) tx.lowContrast.push({ text: own.slice(0, 50), size, ratio: +cr.toFixed(2), where: where(el) });
       }
     }
     tx.under13 = tx.under13.slice(0, 20); tx.lowContrast = tx.lowContrast.slice(0, 20);
     out.text = tx;
+    // chat 14b (PR-S2, DQ-3): a mark that names a file names one the kit exported
+    out.imageMarks = [...document.querySelectorAll('[data-oa-image]')].filter((b) => { const v = b.getAttribute('data-oa-image'); return v && !FILES.has(v); })
+      .map((b) => ({ file: b.getAttribute('data-oa-image').slice(0, 80), where: where(b) })).slice(0, 20);
 
     // ---------------- overlay keys with every switch on (chat 14, DQ-4)
     // A plate's overlay shows only when a reader turns its switch on, so the text check above meets it only where the switch
@@ -695,18 +735,22 @@ function audit(page) {
     // keyed overlay (data-oa-keyed: numerals on the drawing, the words in a live legend) must draw each numeral at 13 px or
     // more; the words of an overlay drawn before the keys are listed, not failed (CL12b-1 stays open for chapter 16)
     {
-      const ov = { switches: 0, labels: 0, under13: [], unkeyed: 0, unkeyedUnder13: 0 };
+      const ov = { switches: 0, labels: 0, under13: [], unkeyed: 0, unkeyedUnder13: 0, keyedWords: [], unkeyedOutside: [] };
+      // chat 14b (PR-S2, DQ-4): the chapter a specimen belongs to, from its id (s-16-...); EQ14-2's allowance for unkeyed
+      // overlays holds in chapters 16, 20 and 21 alone
+      const chapterOf = (el) => { const s = el.closest('[data-specimen]'); const m = s && /^s-(\d+)-/.exec(s.getAttribute('data-specimen') || ''); return m ? +m[1] : null; };
       const sws = [...document.querySelectorAll('.oa-app-switch input[type="checkbox"]')];
       const was = sws.map((i) => i.checked); sws.forEach((i) => { i.checked = true; }); ov.switches = sws.length;
       for (const t of document.querySelectorAll('.oa-app-safe text')) {
         if (!norm(t.textContent) || !visible(t) || exempt(t, 'size')) continue;
         const sv = t.closest('svg'); const vb = sv && sv.viewBox && sv.viewBox.baseVal; if (!vb || !vb.width) continue;
         const size = +(parseFloat(getComputedStyle(t).fontSize) * sv.getBoundingClientRect().width / vb.width).toFixed(2);
-        if (t.closest('[data-oa-keyed]')) { ov.labels++; if (size < 12.95) ov.under13.push({ text: norm(t.textContent).slice(0, 40), size, where: where(t) }); }
-        else { ov.unkeyed++; if (size < 12.95) ov.unkeyedUnder13++; }
+        if (t.closest('[data-oa-keyed]')) { ov.labels++; if (size < 12.95) ov.under13.push({ text: norm(t.textContent).slice(0, 40), size, where: where(t) });
+          if (!/^\d+$/.test(norm(t.textContent))) ov.keyedWords.push({ text: norm(t.textContent).slice(0, 40), size, where: where(t) }); }
+        else { ov.unkeyed++; if (size < 12.95) ov.unkeyedUnder13++; if (![16, 20, 21].includes(chapterOf(t))) ov.unkeyedOutside.push({ text: norm(t.textContent).slice(0, 40), size, where: where(t) }); }
       }
       sws.forEach((i, n) => { i.checked = was[n]; });
-      ov.count = ov.under13.length; ov.under13 = ov.under13.slice(0, 20);
+      ov.count = ov.under13.length; ov.under13 = ov.under13.slice(0, 20); ov.keyedWords = ov.keyedWords.slice(0, 20); ov.unkeyedOutside = ov.unkeyedOutside.slice(0, 20);
       out.overlayKeys = ov;
     }
 
@@ -796,7 +840,7 @@ function audit(page) {
     out.height = document.documentElement.scrollHeight;
     out.fonts = [...new Set([...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')))];
     return out;
-  }, { RED, PRUSSIAN, LOCKED, ALIASES, CLOSERS, HEADING_PLATES, SCALE_FLOOR, SCALE_CEIL, TYPE_STYLES, CHART_SIZES, CODE_PATTERNS, RETIRED_WORDS, RETIRED_CLASSES });
+  }, { RED, PRUSSIAN, LOCKED, ALIASES, CLOSERS, HEADING_PLATES, SCALE_FLOOR, SCALE_CEIL, TYPE_STYLES, CHART_SIZES, CODE_PATTERNS, RETIRED_WORDS, RETIRED_CLASSES, EXPORT_FILES });
 }
 
 function failuresFrom(a, width) {
@@ -848,6 +892,9 @@ function failuresFrom(a, width) {
   if (a.codes.count) add('codes', `${a.codes.count} decision code(s) or studio word(s) in reader text, in ${a.codes.where.slice(0, 25).join(', ')}${a.codes.where.length > 25 ? ' and more' : ''}; first: ${JSON.stringify(a.codes.hits[0])}`);
   if (a.text.under13.length) add('under13', `${a.text.under13.length} text item(s) under 13 px, first: ${JSON.stringify(a.text.under13[0])}`);
   if (a.overlayKeys && a.overlayKeys.count) add('overlayKeys', `${a.overlayKeys.count} overlay key(s) drawn under 13 px with the plate's switch on (DQ-4), first: ${JSON.stringify(a.overlayKeys.under13[0])}`);
+  if (a.overlayKeys && a.overlayKeys.keyedWords && a.overlayKeys.keyedWords.length) add('overlayKeys', `${a.overlayKeys.keyedWords.length} keyed overlay word(s) that are not a numeral (DQ-4 keys numerals alone), first: ${JSON.stringify(a.overlayKeys.keyedWords[0])}`);
+  if (a.overlayKeys && a.overlayKeys.unkeyedOutside && a.overlayKeys.unkeyedOutside.length) add('overlayKeys', `${a.overlayKeys.unkeyedOutside.length} unkeyed overlay word(s) outside chapters 16, 20 and 21 (EQ14-2), first: ${JSON.stringify(a.overlayKeys.unkeyedOutside[0])}`);
+  if (a.imageMarks && a.imageMarks.length) add('imageMarks', `${a.imageMarks.length} data-oa-image mark(s) naming a file the exports manifest does not hold (DQ-3), first: ${JSON.stringify(a.imageMarks[0])}`);
   if (a.text.lowContrast.length) add('contrast', `${a.text.lowContrast.length} text item(s) under contrast, first: ${JSON.stringify(a.text.lowContrast[0])}`);
   if (a.overflow.scrollWidth > a.overflow.clientWidth + 1) add('overflow', `sideways scroll (${a.overflow.scrollWidth} > ${a.overflow.clientWidth}), first: ${JSON.stringify(a.overflow.overflowing[0] || null)}`);
   const r = a.red;
@@ -1279,10 +1326,13 @@ async function sbAudit(page) {
     const said = (text, re) => {
       let n = 0;
       for (const m of text.matchAll(re)) {
-        const before = text.slice(Math.max(0, m.index - 40), m.index);
-        const r = before.match(/steps?\s+(\d+)\s+(?:to|through)\s+(\d+)\D{0,24}$/i);
+        // chat 14b (PR-S2, DQ-6): an aside between commas may sit between the steps and their state ("steps 2 and 3, the
+        // hearing and the committee vote, never happened"), so the window reaches 140 characters back
+        const before = text.slice(Math.max(0, m.index - 140), m.index);
+        const tail = '(?:\\D{0,24}|,\\s[^\\d.;:]{1,90},\\s*)$';
+        const r = before.match(new RegExp('steps?\\s+(\\d+)\\s+(?:to|through)\\s+(\\d+)' + tail, 'i'));
         // round 1 (chapter 17's maker, item 3): "steps 1 and 2 done" and "steps 1, 3 and 5 done" count each step named
-        const l = r ? null : before.match(/steps\s+((?:\d+\s*,\s*)*\d+)\s+and\s+\d+\D{0,24}$/i);
+        const l = r ? null : before.match(new RegExp('steps\\s+((?:\\d+\\s*,\\s*)*\\d+)\\s+and\\s+\\d+' + tail, 'i'));
         n += r ? Math.max(1, +r[2] - +r[1] + 1) : l ? l[1].split(',').length + 1 : 1;
       }
       return n;
@@ -1307,6 +1357,22 @@ async function sbAudit(page) {
       const short = Object.entries(count).filter(([k, n]) => said(text, WORDS[k]) < n).map(([k, n]) => `${k} ${said(text, WORDS[k])} of ${n}`);
       if (!short.length) continue;
       (st.getAttribute('role') === 'img' ? out.statePictures : out.stateWords).push({ where: st.getAttribute('data-specimen'), short: short.join(', ') });
+    }
+    // chat 14b (PR-S2, DQ-6): a tracker drawn in a frame's page is the picture's; the frame's alt must say each mark's state,
+    // and a shortfall is listed with the image stages', for the plate's owner
+    for (const fr of document.querySelectorAll('[data-oa-page-frame]')) {
+      if (fr.closest('.plate--failure')) continue;
+      const marks = [...fr.querySelectorAll('svg')].filter((s) => window.__sb.framePage(s))
+        .map((s) => [...s.querySelectorAll('[data-icon-family="status"][data-icon]')].filter((m) => rendered(m)))
+        .filter((ms) => ms.length >= 3).flat().filter((m) => WORDS[m.getAttribute('data-icon')]);
+      if (!marks.length) continue;
+      out.stateStages++;
+      const sv = fr.querySelector('svg[role="img"]');
+      const text = ((sv && sv.getAttribute('aria-label')) || '').replace(/\s+/g, ' ');
+      const count = {}; for (const m of marks) { const k = m.getAttribute('data-icon'); count[k] = (count[k] || 0) + 1; }
+      const short = Object.entries(count).filter(([k, n]) => said(text, WORDS[k]) < n).map(([k, n]) => `${k} ${said(text, WORDS[k])} of ${n}`);
+      const st = fr.closest('[data-specimen]');
+      if (short.length) out.statePictures.push({ where: `${st ? st.getAttribute('data-specimen') : '?'} frame ${fr.getAttribute('data-oa-page-frame')}`, short: short.join(', ') });
     }
     const probe = document.createElement('div'); probe.style.position = 'absolute'; probe.style.visibility = 'hidden'; document.body.append(probe);
     const val = (expr) => { probe.style.width = expr; return parseFloat(getComputedStyle(probe).width); };
@@ -3014,12 +3080,32 @@ const PLANTS = [
   { key: 'typeScale', fault: 'a 390 px page frame whose word takes the title token as the guide\'s window computes it, 110 px at 1440, off the phone floor (chat 14)', js: tokenPlant('noCqi') },
   { key: 'typeScale', expect: false, fault: 'the same word where the page restates the title token in cqi, 56 px at the frame\'s width (chat 14; allowed: must not be flagged)', js: tokenPlant('cqi') },
   { key: 'overlayKeys', fault: 'a keyed overlay numeral at 13 px of a 1,080 px frame drawn at the column\'s width, about 8 px, its switch off at load (chat 14, DQ-4)', js: overlayPlant('keyed') },
-  { key: 'overlayKeys', expect: false, fault: 'the same small word in an overlay drawn before the keys: listed, not failed (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('unkeyed'),
+  { key: 'overlayKeys', expect: false, fault: 'the same small word in an overlay drawn before the keys, in a chapter 16 plate: listed, not failed (chat 14, DQ-4; EQ14-2; allowed: must not be flagged)', js: overlayPlant('unkeyed'),
     verify: (r) => r.runs[0].overlayKeys && r.runs[0].overlayKeys.unkeyedUnder13 >= 1 },
   { key: 'overlayKeys', expect: false, fault: 'a keyed numeral at 26 px of a 300 px frame drawn at the column\'s width, about 17 px (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('keyedBig'),
     verify: (r) => r.runs[0].overlayKeys && r.runs[0].overlayKeys.labels >= 1 },
   { key: 'typeScale', expect: false, fault: 'a keyed overlay numeral shown at load, 52 px on screen, off D2-254: left to the overlay keys test (chat 14, DQ-4; allowed: must not be flagged)', js: overlayPlant('keyedOn') },
   { key: 'typeScale', fault: 'an older overlay\'s word shown at load, 52 px on screen, off D2-254 (chat 14: unkeyed overlays still read)', js: overlayPlant('unkeyedOn') },
+  // chat 14b (PR-S2, the production review's reach plants PR-1 to PR-7, and one for each new reading)
+  { key: 'under13', fault: 'PR-1: words at 12 px under data-oa-type="platform" in a page frame (DQ-1 keeps the floor) (chat 14b)', js: prPlant('platSmall') },
+  { key: 'contrast', fault: 'PR-2: faint words under data-oa-type="platform" in a page frame (DQ-1 keeps contrast) (chat 14b)', js: prPlant('platFaint') },
+  { key: 'typeScale', fault: 'PR-3: our Illustrative label at 18 px inside a platform box, unmarked (span.so-illus): ours, so it keeps D2-254 (chat 14b, DQ-1)', js: prPlant('platIllus') },
+  { key: 'under13', fault: 'PR-4: a bare data-oa-image box holding 9 px words that no file draws at a scale: they keep the floor at their own size (chat 14b, DQ-3)', js: prPlant('imageAny') },
+  { key: 'contrast', fault: 'PR-5: a bare data-oa-image box holding faint words: they keep the contrast test (chat 14b, DQ-3)', js: prPlant('imageFaint') },
+  { key: 'imageMarks', fault: 'a data-oa-image mark naming a file the exports manifest does not hold (chat 14b, DQ-3)', js: prPlant('imageNamedWrong') },
+  { key: 'imageMarks', expect: false, fault: 'a data-oa-image mark naming a file the exports manifest holds (chat 14b, DQ-3; allowed: must not be flagged)', js: prPlant('imageNamed') },
+  { key: 'under13', expect: false, fault: 'the same named mark\'s 9 px words: the kit checks the file it names on its pixels (chat 14b, DQ-3; allowed: must not be flagged)', js: prPlant('imageNamed') },
+  { key: 'contrast', expect: false, fault: 'the same named mark\'s faint words, left to the kit\'s check of its file (chat 14b, DQ-3; allowed: must not be flagged)', js: prPlant('imageNamed') },
+  { key: 'typeScale', fault: 'PR-6: a whole word, not a numeral, inside a keyed overlay group, 52 px on screen with its switch on (chat 14b, DQ-4)', js: prOverlay('keyedWord') },
+  { key: 'overlayKeys', fault: 'the same keyed word: a keyed overlay holds numerals alone (chat 14b, DQ-4)', js: prOverlay('keyedWord') },
+  { key: 'overlayKeys', fault: 'PR-7: an unkeyed overlay word about 8 px, its switch off, in a chapter 23 plate (chat 14b, DQ-4; EQ14-2 allows it in chapters 16, 20 and 21 alone)', js: prOverlay('unkeyed23') },
+  { key: 'stateWords', expect: false, fault: 'a page frame whose page draws a three-step tracker and whose alt says no state: listed with statePictures, not failed (chat 14b, DQ-6; allowed: must not be flagged)', js: frameTrackerPlant('A fixture web page at 1,024 px, on Newsprint, with a tracker of three steps.'),
+    verify: (r) => r.runs[0].stageB.statePictures.some((x) => / frame A93 /.test(x.where)) },
+  { key: 'stateWords', expect: false, fault: 'the same frame whose alt says each step\'s state: not listed (chat 14b, DQ-6; allowed: must not be flagged)', js: frameTrackerPlant('A fixture web page at 1,024 px, on Newsprint, with a tracker: step 1 done, step 2 now, step 3 not yet.'),
+    verify: (r) => !r.runs[0].stageB.statePictures.some((x) => / frame A93 /.test(x.where)) },
+  { key: 'stateWords', expect: false, fault: 'a live tracker whose words say "steps 2 and 3, the hearing and the committee vote, never happened" for two marks (chat 14b, DQ-6; allowed: must not be flagged)', js: asidePlant(true),
+    verify: (r) => r.runs[0].stageB.stateStages >= 1 },
+  { key: 'stateWords', fault: 'the same tracker whose words give one of its two never-happened marks ("step 2, the hearing, never happened") (chat 14b, DQ-6)', js: asidePlant(false) },
   { key: 'stateWords', fault: 'a picture of a tracker whose alt describes shapes only: listed for its owner, not failed (allowed: must not be flagged)', expect: false, js: () => {
     const st = document.querySelector('.plate--correct [data-specimen][role="img"]'); st.setAttribute('aria-label', 'A bill at true size, on a line of three steps: a filled circle, a heavy ring and a fine ring.');
     st.insertAdjacentHTML('beforeend', '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>'); },
@@ -3342,14 +3428,68 @@ function overlayPlant(variant) {
   const on = /On$/.test(variant);
   const W = variant === 'keyedBig' || on ? 300 : 1080, ls = variant === 'keyedBig' || on ? 26 : 13;
   const keyed = /^unkeyed/.test(variant) ? '' : ' data-oa-keyed';
+  // chat 14b (PR-S2): an unkeyed overlay is allowed in chapters 16, 20 and 21 alone, so the allowance sits in chapter 16
+  const sid = variant === 'unkeyed' ? 's-16-90-correct' : 's-demo-ov';
   const html = '<style>.oa-app-safe{display:none}.oa-app-plate:has(.oa-app-switch input:checked) .oa-app-safe{display:inline}</style>'
-    + '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-ov" role="group" aria-label="A plate with an overlay, a fixture, specimen">'
+    + `<div class="plate-stage oa-surface-newsprint" data-specimen="${sid}" role="group" aria-label="A plate with an overlay, a fixture, specimen">`
     + `<div class="oa-app-plate" data-oa-app-switch="A92"><label class="oa-app-switch"><input type="checkbox" name="s-demo-ov-safe"${on ? ' checked' : ''}>Show the safe areas</label>`
     + `<div class="oa-app-row" data-oa-app="A92"><div class="oa-app-frame" style="${on ? 'width:600px;flex:none;' : ''}max-width:none" data-oa-page-frame="A92 ${W}-light" data-oa-app-type="social" data-w="${W}" data-h="300">`
     + `<svg class="oa-app-scale" viewBox="0 0 ${W} 300" role="img" aria-label="A fixture card with an overlay key." style="display:block;width:100%;height:auto">`
     + `<foreignObject x="0" y="0" width="${W}" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:${W}px;height:300px"><div style="background:var(--oa-color-surface);height:300px"></div></div></foreignObject>`
     + `<g class="oa-app-safe" aria-hidden="true"><g class="oa-surface-newsprint" data-oa-theme="light"${keyed}><rect class="chip" x="16" y="16" width="${Math.round(ls * 1.48)}" height="${Math.round(ls * 1.6)}"/><text x="${16 + ls * 0.4}" y="${16 + ls * 1.12}" font-size="${ls}">1</text></g></g>`
     + '</svg></div></div></div></div>';
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
+// chat 14b (PR-S2): the production review's reach plants (PR-1 to PR-7), on pageFramePlant's and overlayPlant's fixtures
+function prPlant(variant) {
+  const named = variant === 'imageNamed' ? (EXPORT_FILES.find((f) => /\.png$/.test(f)) || 'none.png') : variant === 'imageNamedWrong' ? '20991231_No-Such-Export-1080x1350.png' : '';
+  const inner = variant === 'platSmall' ? '<div data-oa-type="platform"><p style="font-size:12px;margin:0">The platform sets these words at 12 px.</p></div>'
+    : variant === 'platFaint' ? '<div data-oa-type="platform"><p style="font-size:17px;margin:0;color:#C9C6BF">Faint words the platform sets.</p></div>'
+    : variant === 'platIllus' ? '<p data-oa-type="platform" style="font-size:14px;margin:0">@oathandaction <span class="so-illus" style="font-size:18px">Illustrative</span></p>'
+    : variant === 'imageAny' ? '<div data-oa-image><p style="font-size:9px;margin:0">Words no export carries, at 9 px.</p></div>'
+    : variant === 'imageFaint' ? '<div data-oa-image><p style="font-size:17px;margin:0;color:#C9C6BF">Faint words in a marked box.</p></div>'
+    : `<div data-oa-image="${named}"><p style="font-size:9px;margin:0;color:#C9C6BF">The named file\'s words, faint at 9 px.</p></div>`;
+  const W = 1024;
+  const html = '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-app" role="group" aria-label="A web page fixture, specimen">'
+    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="flex:1024 1 0;max-width:1024px" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="social" data-w="${W}" data-h="600">`
+    + `<svg class="oa-app-scale" viewBox="0 0 ${W} 600" role="img" aria-label="A fixture page at 1,024 px, on Newsprint." style="display:block;width:100%;height:auto">`
+    + `<foreignObject x="0" y="0" width="${W}" height="600"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:${W}px;height:600px">`
+    + '<div style="background:var(--oa-color-surface);color:var(--oa-color-text-primary)">'
+    + `<p style="font-size:17px;margin:0">Words of the page.</p>${inner}</div></div></foreignObject></svg></div></div></div>`;
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
+function prOverlay(variant) {
+  const on = variant === 'keyedWord';
+  const W = on ? 300 : 1080, ls = on ? 26 : 13;
+  const keyed = on ? ' data-oa-keyed' : '';
+  const word = on ? 'Profile crop' : 'Crop';
+  const html = '<style>.oa-app-safe{display:none}.oa-app-plate:has(.oa-app-switch input:checked) .oa-app-safe{display:inline}</style>'
+    + '<div class="plate-stage oa-surface-newsprint" data-specimen="s-23-99-correct" role="group" aria-label="A plate with an overlay, a fixture, specimen">'
+    + `<div class="oa-app-plate" data-oa-app-switch="A92"><label class="oa-app-switch"><input type="checkbox" name="s-23-99-safe"${on ? ' checked' : ''}>Show the safe areas</label>`
+    + `<div class="oa-app-row" data-oa-app="A92"><div class="oa-app-frame" style="${on ? 'width:600px;flex:none;' : ''}max-width:none" data-oa-page-frame="A92 ${W}-light" data-oa-app-type="social" data-w="${W}" data-h="300">`
+    + `<svg class="oa-app-scale" viewBox="0 0 ${W} 300" role="img" aria-label="A fixture card with an overlay." style="display:block;width:100%;height:auto">`
+    + `<foreignObject x="0" y="0" width="${W}" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:${W}px;height:300px"><div style="background:var(--oa-color-surface);height:300px"></div></div></foreignObject>`
+    + `<g class="oa-app-safe" aria-hidden="true"><g class="oa-surface-newsprint" data-oa-theme="light"${keyed}><text x="20" y="${20 + ls}" font-size="${ls}">${word}</text></g></g>`
+    + '</svg></div></div></div></div>';
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
+// chat 14b (PR-S2, DQ-6): a page frame (A93) whose page draws a three-step tracker, named by the alt given
+function frameTrackerPlant(alt) {
+  const tracker = '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g><g data-icon="S-now" data-icon-family="status"><circle cx="48" cy="15" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/></g><g data-icon="S-not-yet" data-icon-family="status"><circle cx="83" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>';
+  const html = '<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-tr" role="group" aria-label="A page frame with a tracker, a fixture, specimen">'
+    + '<div class="oa-app-row" data-oa-app="A93"><div class="oa-app-frame" style="flex:1024 1 0;max-width:1024px" data-oa-page-frame="A93 1024-light" data-oa-app-type="web-page" data-w="1024" data-h="300">'
+    + `<svg class="oa-app-scale" viewBox="0 0 1024 300" role="img" aria-label="${alt}" style="display:block;width:100%;height:auto">`
+    + '<foreignObject x="0" y="0" width="1024" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" inert aria-hidden="true" data-oa-picture style="width:1024px;height:300px">'
+    + `<div style="background:var(--oa-color-surface);color:var(--oa-color-text-primary)"><p style="font-size:17px;margin:0">A bill.</p>${tracker}</div></div></foreignObject></svg></div></div></div>`;
+  return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
+}
+// chat 14b (PR-S2, DQ-6): a live tracker of one done and two never-happened marks; said() reads an aside between commas
+function asidePlant(both) {
+  const words = both ? 'Step 1, the bill filed, done. Steps 2 and 3, the hearing and the committee vote, never happened.' : 'Step 1, the bill filed, done. Step 2, the hearing, never happened.';
+  const ring = (cx) => `<g data-icon="S-never-happened" data-icon-family="status"><circle cx="${cx}" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></g>`;
+  const html = `<div data-specimen="s-demo-live" role="group" aria-label="A bill"><p>A bill. <span class="vh">${words}</span></p>`
+    + '<svg class="sx-mk" width="96" height="30" viewBox="0 0 96 30" aria-hidden="true" focusable="false"><g data-icon="S-done" data-icon-family="status"><circle cx="13" cy="15" r="13" fill="currentColor"/></g>'
+    + ring(48) + ring(83) + '</svg></div>';
   return new Function(`document.querySelector('.rule .why').insertAdjacentHTML('beforeend', ${JSON.stringify(html)});`);
 }
 function headingPlant(variant) {
@@ -3382,15 +3522,21 @@ function psPlant(variant) {
 async function selfTest() {
   const outDir = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'oa-guide-check-'));
   const page = path.join(outDir, 'Guide-Check-Demo.html');
-  execFileSync('python3', ['-I', path.join(__dirname, 'guide_build.py'), '--demo', '--quiet', '--out', page,
-    '--chapters', path.join(outDir, 'no-chapters'), '--specimens', path.join(outDir, 'no-specimens')]);
+  // chat 14b: OA_BUILD_LOCK names a lock file the demo build waits on (flock), as every page build in a shared session does
+  const demo = ['-I', path.join(__dirname, 'guide_build.py'), '--demo', '--quiet', '--out', page,
+    '--chapters', path.join(outDir, 'no-chapters'), '--specimens', path.join(outDir, 'no-specimens')];
+  if (process.env.OA_BUILD_LOCK) execFileSync('flock', [process.env.OA_BUILD_LOCK, 'python3', ...demo]);
+  else execFileSync('python3', demo);
   const browser = await chromium.launch();
   const result = { checked: new Date().toISOString(), page: 'demo build (guide_build.py --demo), in a temporary folder', axe: AXE ? 'found' : 'not found', clean: null, plants: [] };
   // the clean demo: no structural, text, red or writing failure, and the exempt failure plate's 12 px gray text is skipped
   const clean = await checkPage(browser, page, [1440, 390], { skipFocus: false, hiDpi: [[1440, 2], [390, 3]] });
   result.clean_keys = clean.keys; result.clean_motion = clean.motion;
   result.clean = { pass: clean.pass, failures: clean.failures.map((f) => f.msg), exemptions: clean.runs[0].specimens.exemptions, skippedTexts: clean.runs[0].text.skipped };
-  for (const p of PLANTS) {
+  // OA_PLANTS (a regular expression on the plants' words) runs some plants alone, while working; a self-test of record runs all
+  const only = process.env.OA_PLANTS ? new RegExp(process.env.OA_PLANTS) : null;
+  if (only) result.only = process.env.OA_PLANTS;
+  for (const p of PLANTS.filter((q) => !only || only.test(q.fault))) {
     const r = await checkPage(browser, page, p.widths || [1440], { mutate: p.js, skipAxe: true, skipFocus: !p.focus, plant: true, hiDpi: p.hiDpi || [],
       keys: p.key === 'keyPath', motion: p.key === 'motionPlay', redPrussian: p.key === 'redTouchesPrussian', fontsLocal: p.key === 'fontsLocal', start: /^start/.test(p.key) });
     const caught = r.failures.filter((f) => f.key === p.key);

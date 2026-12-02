@@ -1,5 +1,5 @@
 {
- "written": "2026-12-02T01:00:11.568Z",
+ "written": "2026-12-02T01:34:27.591Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -749,7 +749,7 @@
    "size": "1,440 by 900 px",
    "view": "1440-screen",
    "alt": "A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”; “The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.” Under it: The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026.",
-   "alt_short": "Our Substack post’s first screen, as we drew it at a 1,440 px window.",
+   "alt_short": "The first screen of our Substack post, “Civic groups with paid staff, 1998 to 2023”, at 1440 px.",
    "expect": {
     "width": 1440,
     "height": 900
@@ -785,7 +785,7 @@
    "size": "1,440 by 900 px",
    "view": "1440",
    "alt": "Substack’s welcome page at 1440 px, on Newsprint: the welcome image, our wordmark on a wide Charcoal band, over the reader promise “We explain how a decision is made and give you a practical way to take part.”, Substack’s subscribe form as a labeled box, and the skip link “Not now”.",
-   "alt_short": "Our Substack welcome page, as we drew it at a 1,440 px window.",
+   "alt_short": "Our Substack welcome page at 1440 px, with the reader promise under our wordmark.",
    "expect": {
     "width": 1440,
     "height": 900
@@ -1255,7 +1255,7 @@
    "size": "1,200 by 630 px",
    "view": "share",
    "alt": "Explainer, Business applications: Applications rose in every state. Oath & Action.",
-   "alt_short": "Applications rose in every state.",
+   "alt_short": "Applications to start a business rose in every state and DC from 2019 to 2025, by 62 percent nationwide: the share image of our chart page on business applications.",
    "note": "the chart page’s share image, which the link cards draw (DR-332, AX-5)"
   },
   {
@@ -1931,7 +1931,7 @@
     },
     {
      "n": 4,
-     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate; hidden while the end screen shows."
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972, hidden while the end screen shows: our estimate."
     },
     {
      "n": 5,

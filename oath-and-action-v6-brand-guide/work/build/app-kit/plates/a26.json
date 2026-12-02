@@ -3,14 +3,14 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-02T00:59:41.998Z",
+ "written": "2026-12-02T01:32:42.185Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A26",
-   "sha256": "e143fa583111140c41fc5911eca4a8fccd103b143502cb2d8fd3838fdcb96537"
+   "sha256": "08ab12e68eba3218cd01a56a62ee25c987ef7ceb7d31d1a2acbd830542ddd6a3"
   }
  ],
  "symbols": {
@@ -68,7 +68,7 @@
    "w": 390,
    "h": 702,
    "theme": "light",
-   "alt": "A Substack post’s first window at 390 px: the Charcoal header bar with the wordmark, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”, to its last whole paragraph on a phone’s first screen.",
+   "alt": "A Substack post’s first window at 390 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”; “The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.” Under it: The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026.",
    "screens": [
     {
      "screen": "first 702 px",
@@ -78,7 +78,7 @@
      "panels": 1
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A26 390-opener\" data-oa-app-type=\"substack\" data-w=\"390\" data-h=\"702\"><svg class=\"oa-app-scale\" viewBox=\"0 0 390 702\" role=\"img\" aria-label=\"A Substack post’s first window at 390 px: the Charcoal header bar with the wordmark, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”, to its last whole paragraph on a phone’s first screen.\"><foreignObject x=\"0\" y=\"0\" width=\"390\" height=\"702\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:390px;height:702px\"><div class=\"sb\" style=\"width:390px;height:702px\"><div class=\"sb-head oa-surface-charcoal\" style=\"height:56px;padding:0 12px\"><div style=\"position:absolute;left:12px;top:18px\"><div class=\"sb-wmi\" style=\"width:220.83px;height:20px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Wordmark-24px-Master\" class=\"sb-on-ch\" width=\"184.17\" height=\"20\" style=\"position:absolute;left:18.33px;top:0\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 221 24\"><use href=\"#oa-app-id-20261028-wordmark-24px-master\" x=\"0\" y=\"0\" width=\"221\" height=\"24\"/></svg></div></div><div class=\"kf-part kf-part--charcoal\" data-kit-label=\"platform\" style=\"position:absolute;right:12px;top:12px;width:150px;height:32px;border-radius:8px\"><span>Substack’s buttons</span></div></div><div class=\"sb-col sb-body\" data-oa-type=\"platform\" style=\"left:16px;top:80px;width:358px\"><p class=\"kf-est kf-est--newsprint\" data-kit-label=\"estimate\" style=\"margin-bottom:8px\">The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026</p><p class=\"sb-title\" style=\"font-size:32px;line-height:1.125\">Civic groups with paid staff, 1998 to 2023</p><p class=\"sb-sub\" style=\"margin-top:12px;font-size:18px;line-height:24px\">The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.</p><div class=\"kf-part kf-part--newsprint\" data-kit-label=\"platform\" style=\"margin-top:20px;width:358px;height:56px\"><span>Substack’s byline: author, date and buttons</span></div><p class=\"b\" style=\"margin-top:28px;font-size:18px;line-height:28.8px\">Explainer · Taking part</p><p style=\"margin-top:17.28px;font-size:18px;line-height:28.8px\">The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.</p><p style=\"margin-top:17.28px;font-size:18px;line-height:28.8px\">The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.</p></div></div></div></foreignObject></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A26 390-opener\" data-oa-app-type=\"substack\" data-w=\"390\" data-h=\"702\"><svg class=\"oa-app-scale\" viewBox=\"0 0 390 702\" role=\"img\" aria-label=\"A Substack post’s first window at 390 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”; “The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.” Under it: The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026.\"><foreignObject x=\"0\" y=\"0\" width=\"390\" height=\"702\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:390px;height:702px\"><div class=\"sb\" style=\"width:390px;height:702px\"><div class=\"sb-head oa-surface-charcoal\" style=\"height:56px;padding:0 12px\"><div style=\"position:absolute;left:12px;top:18px\"><div class=\"sb-wmi\" style=\"width:220.83px;height:20px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Wordmark-24px-Master\" class=\"sb-on-ch\" width=\"184.17\" height=\"20\" style=\"position:absolute;left:18.33px;top:0\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 221 24\"><use href=\"#oa-app-id-20261028-wordmark-24px-master\" x=\"0\" y=\"0\" width=\"221\" height=\"24\"/></svg></div></div><div class=\"kf-part kf-part--charcoal\" data-kit-label=\"platform\" style=\"position:absolute;right:12px;top:12px;width:150px;height:32px;border-radius:8px\"><span>Substack’s buttons</span></div></div><div class=\"sb-col sb-body\" data-oa-type=\"platform\" style=\"left:16px;top:80px;width:358px\"><p class=\"kf-est kf-est--newsprint\" data-kit-label=\"estimate\" style=\"margin-bottom:8px\">The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026</p><p class=\"sb-title\" style=\"font-size:32px;line-height:1.125\">Civic groups with paid staff, 1998 to 2023</p><p class=\"sb-sub\" style=\"margin-top:12px;font-size:18px;line-height:24px\">The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.</p><div class=\"kf-part kf-part--newsprint\" data-kit-label=\"platform\" style=\"margin-top:20px;width:358px;height:56px\"><span>Substack’s byline: author, date and buttons</span></div><p class=\"b\" style=\"margin-top:28px;font-size:18px;line-height:28.8px\">Explainer · Taking part</p><p style=\"margin-top:17.28px;font-size:18px;line-height:28.8px\">The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.</p><p style=\"margin-top:17.28px;font-size:18px;line-height:28.8px\">The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.</p></div></div></div></foreignObject></svg></div>"
   },
   {
    "key": "1440-chart",
@@ -159,17 +159,24 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
+  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "8be0940bfd271a4c373101cd1d68c898aa9efc777972b149e1e7d16b60668e3d",
+  "work/build/app-kit/renderers/kit-frame.mjs": "11ce3d15d6133a703cca9cfb592cdc84c5bc12154e4dd4a6c6429ae206bcbf16",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
-  "work/build/app-kit/renderers/substack.mjs": "a5a72fb5a1408af5aa6ae449528aa2f4569836c31669bd4f58683dd64176c06c",
+  "work/build/app-kit/renderers/substack.mjs": "18a46b0b5ce628a94362c37767c81a8360e2f082d88b10f9db37295c269256e8",
   "work/build/app-kit/renderers/video-frame.mjs": "2ed7af64a669983700f02c135dc79337d8ffe52c14df05fd607c3a1baf155597",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a26-substack-post.json": "44bf36e1d1a77975a546e25492c8c0acfdb17b4b54239fedf71198f4a539d84b",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
   "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
   "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",
   "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
@@ -286,6 +293,6 @@
   "work/build/data/census-cbp-civic-organizations.meta.json": "094a89fc11ba8126ca43b8245357dcd0a8b3de48ee8e6774066c130d6f3b6bdd",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
-  "work/research/20261121_Platform-Specifications.json": "dcaf0f937f787ab056e86ed00f28dd145e6397b57eab19057f97172dccf82326"
+  "work/research/20261121_Platform-Specifications.json": "adf05055f67ed8b71dd7efe27a20e7003aab55be5583ae48f182ea1e86c80285"
  }
 }

@@ -149,12 +149,17 @@ export function frame({ w, h, html, alt, layers = [], cls = '', art_attrs = '', 
 
 // Chat 11 (contract C4): every file the kit reads while it draws an application, so the guide build can tell when a plate is
 // older than its inputs. track() starts a record; the kit's modules all read through fs.readFileSync, the chart kit's too.
+// Chat 14b (PR-S1): a module that keeps what it read (a cache) reads a file once a process, so a record is whole only when
+// its process draws one application and the record opens before anything is read for it: oa-app.mjs draws each
+// application in a process of its own and calls track() before it reads the fonts, tokens.css or the renderer's modules.
+// Installed packages (node_modules), which a require() may read while the record is open, are no plate's input.
 const READS = { on: null };
 const _read = fs.readFileSync;
+const PACKAGES = path.sep + 'node_modules' + path.sep;
 fs.readFileSync = function (p, ...rest) {
   if (READS.on && (typeof p === 'string' || p instanceof URL)) {
     const abs = path.resolve(p instanceof URL ? fileURLToPath(p) : p);
-    if (abs.startsWith(ROOT + path.sep)) READS.on.add(path.relative(ROOT, abs));
+    if (abs.startsWith(ROOT + path.sep) && !abs.includes(PACKAGES)) READS.on.add(path.relative(ROOT, abs));
   }
   return _read.call(fs, p, ...rest);
 };

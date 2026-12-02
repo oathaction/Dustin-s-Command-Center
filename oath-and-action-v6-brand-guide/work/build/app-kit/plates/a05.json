@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "What a special district does | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-01T20:34:42.457Z",
+ "written": "2026-12-02T01:28:50.172Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -56,14 +56,22 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
+  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a05-web-footer.json": "e9367728732e55c0075ccf773cbe793cfb4df1331418bbc61d158763042d3d3e",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
   "work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg": "f8a2aedcea4e135009cc75e50db6b55c5fc1246a77502d8ef6edca3072a0617d",
   "work/build/assets/identity/ampersand/20261109_Amp-B-14px-End-Mark-Fit-B.svg": "42d921bf1ec95c5e587afbb1dbc5338488a8028718e50e3bebeac537354eeccd",
+  "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",
   "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg": "209ec533cd490ee4c7047c9b22a2a4169b64593fb4c2dad32a66c96f526dbc8a",
   "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg": "90034ceaf3998a2d91217e452b5cbc054bfc4a56e668fd267849ba4fd6f1fef1",
   "work/build/chart-kit/checks.js": "2bf2ea7127e6d41a8f2e3319e172b14174723433b3a340376abf38bace2fa9b3",
@@ -169,7 +177,9 @@
   "work/build/chart-kit/metrics.js": "a7d02c1599de24e5ac1ad24b667b4ce9bea20f5737b2f47eaaabb2159636ae35",
   "work/build/chart-kit/oa-chart.mjs": "67afd6b8c670be25f4ceadf8f9afe9865644c698a3ac851b79dfe6aa0aa93444",
   "work/build/chart-kit/parts.js": "040f6f7fcd81051218f813eb6e4810538ebd8b6ab1c19c218141da5e96dfb50c",
+  "work/build/chart-kit/plate-share.json": "d731a9f1c6d2717775550c306cab5cfb80f9cd3d3b960256adb0c9a4b2a16bc8",
   "work/build/chart-kit/specs/s86.json": "28b94818ca2210a02d4b0b4872f8fbff5b4105f0121413f618803f386fcf6df2",
+  "work/build/chart-kit/tools/minify.mjs": "cda9c40c6eaefe23487e16482fd87e00b6fbb474417e6e6f2d0a8636b149e0af",
   "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
   "work/build/data/census-cog-2022-governments-by-type.csv": "d0e7885a58e18e5c6bd431995f3f5141603212f36e6c5f5d95ab960eb0f66aaf",
   "work/build/data/census-cog-2022-governments-by-type.meta.json": "bf876ea836268c8f5bd26d0fb1cf7bd3d131b39f74cc3a5abf6ea28e42337ba7",
@@ -181,6 +191,7 @@
   "work/build/guide/code/c-18-theme-switch.html": "e2fa99bafbc540966d4c2d4a7ff34d7043bc9605209c99fa332613b6bb7e5f37",
   "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
   "work/build/guide/shell/guide-shell.css": "2c702c3b2c11ef3d79c29d2b9e392e6e12b4c04b888b342b044fca665cd74080",
-  "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d"
+  "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
+  "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2"
  }
 }

@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "The sheet for Domain D10, Taking part, trust and shared norms | The Register | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-01T20:37:26.093Z",
+ "written": "2026-12-02T01:31:28.917Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -60,8 +60,8 @@
   "work/boards/phase-2/atlas-editorial/01-times-explainer/build_system.py": "d2e305429df32e8eeff73ed187524786a1e9be8e8baef2595ff659521d555e7f",
   "work/boards/phase-2/atlas-editorial/shared/20261105_Atlas-Editorial-Data.json": "e8e36a9fbe6100c3a88bfaad14038a2f8797ef5de0e864b465eb1ba538a2f74c",
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
-  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
+  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
   "work/build/app-kit/renderers/atlas-page.mjs": "7f3513f92c80c405790086b81287295cb7d710f8d00ab32d50a6c9fc87aa688f",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
@@ -70,6 +70,13 @@
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "db5754cac8ddda90b9c2d6976c02abe9bb01997412e5ac4af3c2ee20b07fffa1",
   "work/build/app-kit/tools/atlas_test.py": "52728addd31a10af673614cf19879f003b5b3af4ca4b892e001790c583edfc27",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
   "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg": "209ec533cd490ee4c7047c9b22a2a4169b64593fb4c2dad32a66c96f526dbc8a",
   "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg": "90034ceaf3998a2d91217e452b5cbc054bfc4a56e668fd267849ba4fd6f1fef1",
   "work/build/data/v7-reconciliation-rows.json": "f26e82455bdd0da82b7b7f597cde02c5521ab0beca559469a11e22a4012dcd66",
@@ -112,7 +119,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-01T20:38:20.103Z",
+  "ran": "2026-12-02T01:32:13.531Z",
   "pass": 80,
   "fail": 0,
   "first_fail": null,

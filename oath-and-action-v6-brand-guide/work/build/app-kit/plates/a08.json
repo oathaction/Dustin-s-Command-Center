@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "How to comment on the FDA’s proposed rule on NAC | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-01T20:35:26.604Z",
+ "written": "2026-12-02T01:29:28.248Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -446,13 +446,21 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
+  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a08-web-act.json": "69b95232321fec5eeba59bc20c38132f052f4243d9939d7f48e4bf33167b8764",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
   "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg": "78e237c09788d3c7ffdbedebb4b282d91850134c230b1eba39725cb87885b938",
+  "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",
   "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg": "209ec533cd490ee4c7047c9b22a2a4169b64593fb4c2dad32a66c96f526dbc8a",
   "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg": "90034ceaf3998a2d91217e452b5cbc054bfc4a56e668fd267849ba4fd6f1fef1",
   "work/build/chart-kit/checks.js": "2bf2ea7127e6d41a8f2e3319e172b14174723433b3a340376abf38bace2fa9b3",
@@ -558,7 +566,9 @@
   "work/build/chart-kit/metrics.js": "a7d02c1599de24e5ac1ad24b667b4ce9bea20f5737b2f47eaaabb2159636ae35",
   "work/build/chart-kit/oa-chart.mjs": "67afd6b8c670be25f4ceadf8f9afe9865644c698a3ac851b79dfe6aa0aa93444",
   "work/build/chart-kit/parts.js": "040f6f7fcd81051218f813eb6e4810538ebd8b6ab1c19c218141da5e96dfb50c",
+  "work/build/chart-kit/plate-share.json": "d731a9f1c6d2717775550c306cab5cfb80f9cd3d3b960256adb0c9a4b2a16bc8",
   "work/build/chart-kit/specs/s66.json": "ff126e12106830302b88cc104f4d3cdac33a1657f8b3fe78aefda08d5bd9ac05",
+  "work/build/chart-kit/tools/minify.mjs": "cda9c40c6eaefe23487e16482fd87e00b6fbb474417e6e6f2d0a8636b149e0af",
   "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
   "work/build/data/govinfo-federal-rulemaking-steps.csv": "866ce62a14ce5c67a2fc7921e75ebb8c354221899f91a49519c56d81b733f3de",
   "work/build/data/govinfo-federal-rulemaking-steps.meta.json": "d1c6b225f3f41ae417afc8a2b22422126330c20132e8b51ebb82e9ad27cb4ded",
@@ -571,6 +581,7 @@
   "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
   "work/build/guide/shell/guide-shell.css": "2c702c3b2c11ef3d79c29d2b9e392e6e12b4c04b888b342b044fca665cd74080",
   "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
-  "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d"
+  "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
+  "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2"
  }
 }

@@ -3,7 +3,7 @@
  "type": "video-frame",
  "title": null,
  "css": "video-frame.css",
- "written": "2026-12-02T00:59:25.223Z",
+ "written": "2026-12-02T01:28:32.148Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -87,10 +87,17 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
+  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
+  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
   "work/build/app-kit/renderers/video-frame.mjs": "2ed7af64a669983700f02c135dc79337d8ffe52c14df05fd607c3a1baf155597",
   "work/build/app-kit/specs/a21-video-s04.json": "9f38e9ebca532f2fa5094a65d85bb0e5efaeebee2d90b7e8ad7d941c193e8efd",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
   "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",
   "work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg": "a0ace766bef9f75fdaf20c33271a33b75a1562802bd0753e4fa6bf3e0780bb6e",
   "work/build/chart-kit/checks.js": "2bf2ea7127e6d41a8f2e3319e172b14174723433b3a340376abf38bace2fa9b3",
@@ -206,6 +213,6 @@
   "work/build/data/census-cps-voting-age-gap-moe.meta.json": "a701ab98862c16393dea008c4b69ada789809f48c29a6a8bf649c0e0b4700101",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
-  "work/research/20261121_Platform-Specifications.json": "dcaf0f937f787ab056e86ed00f28dd145e6397b57eab19057f97172dccf82326"
+  "work/research/20261121_Platform-Specifications.json": "adf05055f67ed8b71dd7efe27a20e7003aab55be5583ae48f182ea1e86c80285"
  }
 }

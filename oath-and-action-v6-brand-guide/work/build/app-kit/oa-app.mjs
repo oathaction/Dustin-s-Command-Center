@@ -3,7 +3,9 @@
 // static markup, with the guide's own fonts and tokens, and writes its exports, its plate and its checks' inputs.
 //
 //   node work/build/app-kit/oa-app.mjs build [ID...] [--all] [--out DIR] [--exports DIR] [--date YYYYMMDD] [--no-export]
-//   (OUT defaults to $TMPDIR/oa-app-out; the exports' date to each content file's export_date, else today; --date overrides)
+//                                        [--plates DIR | --no-plates] [--spec-dir DIR]
+//   (OUT defaults to $TMPDIR/oa-app-out; the exports' date to each content file's export_date, else today; --date overrides;
+//   PLATES to plates/ beside this file; --spec-dir reads the content files from another folder; README.md has the recipes)
 //
 // For each content file (specs/<id>-*.json, or --all):
 //   1. the renderer for its type (renderers/<type>.mjs) draws it at true size;
@@ -18,6 +20,14 @@
 // A renderer that exports build() (chat 12b: video-frame, A21) does steps 2 to 5 itself and hands back its plates.
 // Then run tools/export_checks.py on OUT for the pixel checks, and check-dimensions.py on EXPORTS.
 // It never writes into the repository except the exports folder.
+// Chat 14b (PR-S1): each application is drawn in a process of its own; with more than one content file the command starts
+// one process for each, in turn, and gathers their results. A plate's record of its inputs then holds every file its
+// drawing read (the fonts, tokens.css, its renderers' and the chart kit's cached reads), whatever was drawn before it.
+// Chat 14b (PR-M2): each application writes its exports into OUT/<id>/staged-exports/ first; the command moves them into
+// EXPORTS, with their manifest entries, only when the application ends with 0 faults. An application that faults keeps its
+// files there for a reader to see, and leaves EXPORTS, the exports manifest and its plate as they were. An application whose
+// words come from a chapter generator faults unless that generator writes words for its id (or the "of" it is a state of),
+// and a content file read with --spec-dir faults if it names another chart than the guide's own content file of its id.
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -44,6 +54,11 @@ function args(argv) {
     else if (a === '--plates') o.plates = path.resolve(argv[++i]);
     else if (a === '--no-plates') o.plates = null;
     else if (a === '--spec-dir') o.spec_dir = path.resolve(argv[++i]);
+    // chat 14b (PR-S1), internal: the per-application process takes its one content file by name, the build's date
+    // (--today, so a midnight between two processes changes no name) and writes its results to --child FILE
+    else if (a === '--spec-file') o.spec_file = argv[++i];
+    else if (a === '--today') o.date = argv[++i];
+    else if (a === '--child') o.child = path.resolve(argv[++i]);
     else o._.push(a);
   }
   return o;
@@ -52,8 +67,10 @@ function args(argv) {
 function specs(o) {
   const dir = o.spec_dir || path.join(KIT, 'specs');
   const all = fs.readdirSync(dir).filter((f) => /^a\d+-.*\.json$/.test(f)).sort();
-  const pick = o.all || !o._.length ? all : all.filter((f) => o._.some((x) => f.toLowerCase().startsWith(x.toLowerCase())));
-  return pick.map((f) => Object.defineProperty(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), '__dir', { value: dir, enumerable: false }));
+  const pick = o.spec_file ? all.filter((f) => f === o.spec_file)
+    : o.all || !o._.length ? all : all.filter((f) => o._.some((x) => f.toLowerCase().startsWith(x.toLowerCase())));
+  return pick.map((f) => Object.defineProperties(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')),
+    { __dir: { value: dir, enumerable: false }, __file: { value: f, enumerable: false } }));
 }
 
 async function renderer(t) { return import(path.join(KIT, 'renderers', `${t}.mjs`)); }
@@ -382,24 +399,88 @@ function write_plate(dir, gp, read, R, spec) {
   console.log(`  plate ${spec.id}: ${gp.views.length} frame(s), ${Object.keys(inputs).length} inputs -> ${path.relative(ROOT, path.join(dir, spec.id.toLowerCase() + '.json'))}`);
 }
 
-async function main() {
-  const o = args(process.argv.slice(2));
+// PR-M2 (chat 14b): a chapter generator writes words for the applications it names (its --page-words all). A renderer's
+// words record that names another application's entry (a bare id such as "A38", not a shared part such as "A30:frame")
+// is a fault unless the generator also writes words for this content file's own id, or for the application it is a state
+// of ("of"): the guide's own applications borrow words by design (A31 takes A33's, A40 takes A38's), and a copy of A38's
+// content file under a new id cannot draw A38's question, cues and transcript under the new id's names.
+// A content file read from another folder (--spec-dir) that keeps a guide application's id must name the chart the guide's
+// own content file of that id names, since the generator wrote that application's words for that chart.
+const GEN_IDS = {};
+function gen_ids(generator) {
+  if (!(generator in GEN_IDS)) {
+    const r = spawnSync('python3', ['-I', path.join(ROOT, generator), '--page-words', 'all'], { encoding: 'utf8', cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+    let ids = null;
+    try { ids = r.status === 0 ? new Set(Object.keys(JSON.parse(r.stdout))) : null; } catch (e) { ids = null; }
+    GEN_IDS[generator] = ids;
+  }
+  return GEN_IDS[generator];
+}
+function words_faults(spec, recs, own_dir = path.join(KIT, 'specs')) {
+  const out = [];
+  if (!recs || !recs.length) return out;
+  const mine = [spec.id, spec.of].filter(Boolean);
+  const others = recs.filter((w) => w.generator && fs.existsSync(path.join(ROOT, w.generator)))
+    .flatMap((w) => String(w.id).includes(':') ? [] : String(w.id).split(',').map((x) => ({ id: x.trim(), generator: w.generator })))
+    .filter((w) => w.id && !mine.includes(w.id));
+  const gens = [...new Set(others.map((w) => w.generator))];
+  if (others.length && !gens.some((g) => { const ids = gen_ids(g); return ids && mine.some((x) => ids.has(x)); })) {
+    out.push(`its words were written for ${[...new Set(others.map((w) => w.id))].join(', ')} in ${gens.join(' and ')}, which writes none for ${mine.join(' or ')}: `
+      + 'an application that is not one of the guide\'s carries its own words in its content file (README.md, "Content files")');
+  }
+  if (spec.__dir && path.resolve(spec.__dir) !== path.resolve(own_dir) && fs.existsSync(own_dir)) {
+    for (const x of mine) {
+      const f = fs.readdirSync(own_dir).find((n) => n.toLowerCase().startsWith(x.toLowerCase() + '-') && n.endsWith('.json'));
+      if (!f) continue;
+      const guide = JSON.parse(fs.readFileSync(path.join(own_dir, f), 'utf8'));
+      const a = [guide.chart || null, ...Object.keys(guide.charts || {}).sort()].join(' '), b = [spec.chart || null, ...Object.keys(spec.charts || {}).sort()].join(' ');
+      if (a !== b) out.push(`its words are ${x}'s, written for ${guide.chart || 'no chart'}; this content file draws ${spec.chart || 'no chart'} (README.md, "Content files")`);
+    }
+  }
+  return out;
+}
+
+function move_file(a, b) {
+  try { fs.renameSync(a, b); } catch (e) { if (e.code !== 'EXDEV') throw e; fs.copyFileSync(a, b); fs.unlinkSync(a); }
+}
+
+// One application, drawn in this process (PR-S1). Its exports go to its staging folder (PR-M2), its plate to PLATES only at
+// 0 faults; it returns what the folder's steps need: its faults, its manifest entries and staging folder, its measurement
+// plate, its share of the measurement page and the plate's time before this build.
+async function draw_one(o0, spec0) {
   const { chromium } = require('playwright');
-  fs.mkdirSync(o.out, { recursive: true });
-  if (o.export) fs.mkdirSync(o.exports, { recursive: true });
-  const manifest = { written: new Date().toISOString(), by: 'work/build/app-kit/oa-app.mjs', specs: 'work/research/20261121_Platform-Specifications.json', files: [] };
+  fs.mkdirSync(o0.out, { recursive: true });
+  const stage = path.join(o0.out, spec0.id.toLowerCase(), 'staged-exports');
+  fs.rmSync(stage, { recursive: true, force: true });
+  if (o0.export) fs.mkdirSync(stage, { recursive: true });
+  const o = { ...o0, exports: stage };   // every renderer writes into the staging folder
+  const manifest = { files: [] };
   const plates = [], guide_plates = [];
-  const extra_page = { sprite: [], kit_css: null };
+  const extra_page = { sprite: [], kit_css: null, kit_css_set: null };
+  const faults = [];
   const browser = await chromium.launch();
+  // PR-S1 (chat 14b): the record opens before the fonts, tokens.css and the renderer's modules are read, so every cache this
+  // process fills counts for the one application it draws
+  track();
   const fonts = font_css(), tokens = tokens_css();
   try {
-    for (const spec of specs(o)) {
+    for (const spec of [spec0]) {   // one application a process (the loop keeps the drawing's code as it was)
       const R = await renderer(spec.type);
-      const reads = track();   // contract C4: every file read while this application is drawn
       let r = await R.render(spec);
       const dir = path.join(o.out, spec.id.toLowerCase());
       fs.mkdirSync(dir, { recursive: true });
       const facts = { id: spec.id, type: spec.type, views: [] };
+      // PR-M2 (chat 14b): words written for another application fail before anything is drawn
+      const wf = words_faults(spec, r.words_records);
+      if (wf.length) {
+        faults.push(...wf);
+        untrack();
+        facts.kit_faults = faults;
+        fs.writeFileSync(path.join(dir, 'facts.json'), JSON.stringify(facts, null, 1));
+        console.log(`  ~ ${spec.id}: ${faults.length} fault(s); nothing drawn, no export written, no plate placed`);
+        faults.forEach((x) => console.log('    ' + x));
+        continue;
+      }
       const miss = missing_tokens((r.css || '') + (r.html || '') + (typeof r.page === 'function' ? r.page({}) : '') + (r.body ? r.body({ pid: 'x', theme: 'light' }) : ''),
         ((r.fig && r.fig.css) || '') + (r.kit_css || ''));
       facts.missing_tokens = miss;
@@ -414,11 +495,8 @@ async function main() {
         plates.push(...(out.plates || []));
         if (out.kit_css) extra_page.kit_css = extra_page.kit_css || out.kit_css;
         if (out.sprite) extra_page.sprite.push(out.sprite);
-        if (out.faults && out.faults.length) {
-          console.log(`  ~ ${spec.id}: ${out.faults.length} fault(s); no plate placed`);
-          out.faults.slice(0, 20).forEach((x) => console.log('    ' + x));
-          process.exitCode = 1;
-        } else if (spec.guide && out.guide) guide_plates.push({ spec, ...out.guide });
+        if (out.faults && out.faults.length) faults.push(...out.faults);
+        else if (spec.guide && out.guide) guide_plates.push({ spec, ...out.guide });
       } else if (spec.type === 'social-post' || spec.type === 'report-page' || spec.type === 'share-image') {
         const html = export_page({ title: r.title || spec.plate_head, w: r.w, h: r.h, html: r.html, css: r.css, page: r.print || null });
         const pf = path.join(dir, 'export.html');
@@ -428,6 +506,24 @@ async function main() {
         await p.evaluate(() => document.fonts.ready);
         const f = await p.evaluate(page_facts);
         f.live = r.live; f.floor_px = r.floor_px; f.sign_off = r.sign_off || null; f.w = r.w; f.h = r.h;
+        if (spec.type === 'social-post') {
+          // PR-S9 (chat 14b): the generic card's short source line sets in three lines or fewer (Rule 23.2), counted by the
+          // line boxes the page drew; and where the content file names its chart ("chart"), each phrase of the line is a run
+          // of that chart's whole source line, as social.mjs checks A33's
+          const tops = new Set(f.words.filter((x) => String(x.cls || '').split(' ')[0] === 'sp-src').flatMap((x) => x.rects.map((q) => Math.round(q[1]))));
+          f.source_lines = tops.size;
+          if (tops.size > 3) faults.push(`its short source line sets in ${tops.size} lines at ${r.w} px; Rule 23.2 asks three or fewer`);
+          if (spec.chart) {
+            const cf = path.join(ROOT, 'work/build/chart-kit/specs', `${String(spec.chart).toLowerCase()}.json`);
+            if (!fs.existsSync(cf)) faults.push(`its content file names chart ${spec.chart}, and the chart kit has no ${path.relative(ROOT, cf)}`);
+            else {
+              const n = (x) => String(x).toLowerCase().replace(/[’']/g, "'").replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+              const whole = n(JSON.parse(fs.readFileSync(cf, 'utf8')).source_line || '');
+              for (const ph of n(spec.source).replace(/^(source|record):\s*/, '').split(/(?:,\s|;\s|\.\s)/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean))
+                if (!whole.includes(ph)) faults.push(`its short source line's phrase "${ph}" is not a run of ${spec.chart}'s whole source line (Rule 23.2)`);
+            }
+          }
+        }
         for (const ex of r.exports) {
           if (!o.export) continue;
           if (ex.kind === 'png') {
@@ -906,6 +1002,7 @@ ${r.head_links || ''}
       } else if (spec.type === 'web-page') {
         extra_page.sprite.push(r.sprite);
         extra_page.kit_css = r.fig.css;
+        extra_page.kit_css_set = r.fig.css;   // the folder's measurement page takes a web page's chart style over the others'
         facts.chart_faults = r.fig.faults;
         const heights = {};
         for (const wv of r.widths) {
@@ -981,15 +1078,101 @@ ${r.head_links || ''}
         if (spec.guide) guide_plates.push({ spec, type: spec.type, css: r.css, views });   // contract C4: a plate for the guide
       }
       const read = untrack();
+      // the kit's own output folder (OUT) is scratch, never an input, even when it sits inside the project
+      for (const x of [...read]) if (path.resolve(ROOT, x).startsWith(path.resolve(o0.out) + path.sep)) read.delete(x);
+      // a renderer that draws without a build() of its own may name faults too (r.faults)
+      if (typeof R.build !== 'function' && r.faults && r.faults.length) faults.push(...r.faults);
+      // PR-M2 (chat 14b): every file in the staging folder is an export a manifest entry names, and every entry's file is there
+      if (o.export) {
+        const wrote = new Set(fs.readdirSync(stage));
+        const named = new Set(manifest.files.map((f) => f.file));
+        for (const f of wrote) if (!named.has(f)) faults.push(`it wrote ${f} into its exports, and no manifest entry names it`);
+        for (const f of named) if (!wrote.has(f)) faults.push(`a manifest entry names ${f}, which it did not write`);
+      }
+      if (faults.length) {
+        console.log(`  ~ ${spec.id}: ${faults.length} fault(s); no plate placed${o.export ? `, and its exports stay in ${stage}` : ''}`);
+        faults.slice(0, 20).forEach((x) => console.log('    ' + x));
+        facts.kit_faults = faults;
+      }
       const gp = guide_plates.find((x) => x.spec === spec);
-      if (gp && o.plates) write_plate(o.plates, gp, read, R, spec);
+      if (gp && o.plates && !faults.length) write_plate(o.plates, gp, read, R, spec);
       fs.writeFileSync(path.join(dir, 'facts.json'), JSON.stringify(facts, null, 1));
       console.log(`${spec.id} ${spec.type}: ${facts.views.length} view(s)${facts.missing_tokens.length ? ', ' + facts.missing_tokens.length + ' unknown token(s)' : ''}`);
     }
-    // chat 11c (DD11C-Q7): the atlas plates' style in the guide holds only the rules some drawn frame uses
-    if (o.plates && specs(o).some((x) => x.type === 'atlas-page')) await prune_atlas_css(browser, o, fonts, tokens, extra_page.sprite.join(''));
   } finally {
+    untrack();
     await browser.close();
+  }
+  return { id: spec0.id, type: spec0.type, faults, stage: o0.export ? stage : null, files: manifest.files, plates, extra_page, prev_plate: PREV_PLATE[spec0.id] || null };
+}
+
+// PR-S1 (chat 14b): one process for one application; its results come back as JSON. A process that stops before it writes
+// them (a renderer's error) counts as a fault of that application, and the build goes on to the next.
+function draw_in_child(o, spec) {
+  const res = path.join(o.out, spec.id.toLowerCase(), 'kit-process.json');
+  fs.mkdirSync(path.dirname(res), { recursive: true });
+  fs.rmSync(res, { force: true });
+  const argv = [process.argv[1], 'build', '--spec-file', spec.__file, '--child', res, '--out', o.out, '--exports', o.exports, '--today', o.date,
+    ...(o.date_set ? ['--date', o.date] : []), ...(o.export ? [] : ['--no-export']), ...(o.plates ? ['--plates', o.plates] : ['--no-plates']),
+    ...(o.spec_dir ? ['--spec-dir', o.spec_dir] : [])];
+  const run = spawnSync(process.execPath, [...process.execArgv, ...argv], { stdio: 'inherit', env: process.env });
+  if (fs.existsSync(res)) return JSON.parse(fs.readFileSync(res, 'utf8'));
+  return { id: spec.id, type: spec.type, faults: [`its process stopped (exit ${run.status}${run.signal ? ', ' + run.signal : ''}) before it finished; nothing of it was moved or placed`],
+    stage: null, files: [], plates: [], extra_page: { sprite: [], kit_css: null, kit_css_set: null }, prev_plate: null };
+}
+
+async function main() {
+  const o = args(process.argv.slice(2));
+  fs.mkdirSync(o.out, { recursive: true });
+  const list = specs(o);
+  if (o.child) {
+    // the per-application process: draw, write the results, and leave the folder's steps to the command that started it
+    let res;
+    try { res = list.length ? await draw_one(o, list[0]) : null; } catch (e) {
+      console.error(e);
+      res = { id: list[0] ? list[0].id : '?', type: list[0] ? list[0].type : '?', faults: [`the kit stopped: ${e.message}`], stage: null, files: [], plates: [], extra_page: { sprite: [], kit_css: null, kit_css_set: null }, prev_plate: null };
+    }
+    if (res) fs.writeFileSync(o.child, JSON.stringify(res));
+    if (res && res.faults.length) process.exitCode = 1;
+    return;
+  }
+  const results = [];
+  if (list.length === 1) results.push(await draw_one(o, list[0]));
+  else for (const spec of list) results.push(draw_in_child(o, spec));
+  await finish(o, list, results);
+}
+
+// The folder's steps, once every application is drawn: each application's exports moved from its staging folder at 0 faults,
+// the exports manifest, the atlas plates' shared style, the atlas test and the measurement page.
+async function finish(o, list, results) {
+  if (o.export) fs.mkdirSync(o.exports, { recursive: true });
+  const manifest = { written: new Date().toISOString(), by: 'work/build/app-kit/oa-app.mjs', specs: 'work/research/20261121_Platform-Specifications.json', files: [] };
+  const plates = [], extra_page = { sprite: [], kit_css: null };
+  let kept = 0;
+  for (const res of results) {
+    plates.push(...res.plates);
+    extra_page.sprite.push(...res.extra_page.sprite);
+    extra_page.kit_css = res.extra_page.kit_css_set || extra_page.kit_css || res.extra_page.kit_css;
+    if (res.prev_plate) PREV_PLATE[res.id] = res.prev_plate;
+    if (res.faults.length) {
+      kept++;
+      const held = res.stage && fs.existsSync(res.stage) && fs.readdirSync(res.stage).length;
+      console.log(`  ~ ${res.id}: ${res.faults.length} fault(s); ${held ? `its exports stay in ${res.stage}; ` : ''}the exports folder and its manifest keep what they held for ${res.id}`);
+      continue;
+    }
+    if (o.export && res.stage && fs.existsSync(res.stage)) {
+      for (const f of fs.readdirSync(res.stage)) move_file(path.join(res.stage, f), path.join(o.exports, f));
+      fs.rmSync(res.stage, { recursive: true, force: true });
+    }
+    manifest.files.push(...res.files);
+  }
+  if (kept) process.exitCode = 1;
+  const fonts = font_css(), tokens = tokens_css();
+  // chat 11c (DD11C-Q7): the atlas plates' style in the guide holds only the rules some drawn frame uses
+  if (o.plates && list.some((x) => x.type === 'atlas-page')) {
+    const { chromium } = require('playwright');
+    const browser = await chromium.launch();
+    try { await prune_atlas_css(browser, o, fonts, tokens, extra_page.sprite.join('')); } finally { await browser.close(); }
   }
   if (o.export && manifest.files.length) {
     // chat 11: one manifest for the folder; a build of some applications replaces their entries and keeps the others'.
@@ -1012,7 +1195,7 @@ ${r.head_links || ''}
   // chat 11c (contract C9, Rule 21.16): the atlas test on every atlas page this build drew, its working page and its plate's
   // frames, and its self-test; each atlas plate carries its result, which the strict guide build reads, and a FAIL stops
   // this build (exit 1) once every file is written
-  const atlas_ids = specs(o).filter((x) => x.type === 'atlas-page').map((x) => x.id);
+  const atlas_ids = results.filter((x) => x.type === 'atlas-page' && !x.faults.length).map((x) => x.id);
   if (atlas_ids.length && o.plates) {
     const T = path.join(KIT, 'tools/atlas_test.py');
     const rep = path.join(o.out, 'atlas-test.json');

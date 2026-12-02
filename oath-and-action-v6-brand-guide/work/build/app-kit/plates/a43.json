@@ -3,7 +3,7 @@
  "type": "document",
  "title": null,
  "css": "document.css",
- "written": "2026-12-02T01:02:51.226Z",
+ "written": "2026-12-02T01:34:27.540Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the margin and the band",
  "words": [
@@ -42,7 +42,7 @@
      "words": "The Charcoal band, 224 px, holding the page’s place and the sign-off."
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A43 page-1\" data-oa-app-type=\"document\" data-w=\"1080\" data-h=\"1350\" data-feed-w=\"384\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1350\" role=\"img\" aria-label=\"Page 1 of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: Explainer · Household income. Household income by fifth, 2025. Finding · Documented: a Census Bureau survey. The highest-income fifth of households received 51.6 percent of all household income in 2025, and the lowest fifth received 3.0 percent. Record: Census Bureau, American Community Survey, 2025. 1 of 6. A Charcoal band at the foot holds the page’s place. Signed at the lower right with the Oath &amp; Action mark.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1350\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1350px\"><section class=\"dc\" data-oa-application=\"A43\" data-oa-view=\"page-1\"><div class=\"dc-top\"><p class=\"so-k\">Explainer<span class=\"s\"> · Household income</span></p><h1 class=\"so-hl\" style=\"margin-top:40px;font-size:110px;white-space:nowrap\">Household income <br>by fifth, 2025.</h1><p class=\"dc-ev\" style=\"margin-top:64px\"><b>Finding</b> · Documented: a Census Bureau survey</p><p class=\"dc-body\" style=\"margin-top:22.5px\">The highest-income fifth of households received 51.6 percent of all household income in 2025, and the lowest fifth received 3.0 percent.</p><p class=\"dc-rec\" style=\"margin-top:32px\">Record: Census Bureau, American Community Survey, 2025</p></div><div class=\"dc-band\"><p class=\"dc-place\">1 of 6</p></div><svg role=\"img\" aria-label=\"Oath &amp; Action\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"geometricPrecision\" style=\"position:absolute;left:920px;top:1190px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg></section></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"63.25\" y=\"63.25\" width=\"953.5\" height=\"1223.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"63.25\" y=\"63.25\" width=\"953.5\" height=\"1223.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"solid\" x=\"0.75\" y=\"1125.25\" width=\"1078.5\" height=\"224\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1123.75\" width=\"1081.5\" height=\"227\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"208\" y=\"481\" width=\"78\" height=\"85\"/><text x=\"229.2\" y=\"540.36\" font-size=\"53\">1</text><rect class=\"chip\" x=\"78\" y=\"1144\" width=\"78\" height=\"85\"/><text x=\"99.2\" y=\"1203.36\" font-size=\"53\">2</text></g></g></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A43 page-1\" data-oa-app-type=\"document\" data-w=\"1080\" data-h=\"1350\" data-feed-w=\"384\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1080 1350\" role=\"img\" aria-label=\"Page 1 of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: Explainer · Household income. Household income by fifth, 2025. Finding · Documented: a Census Bureau survey. The highest-income fifth of households received 51.6 percent of all household income in 2025, and the lowest fifth received 3.0 percent. Record: Census Bureau, American Community Survey, 2025. 1 of 6. A Charcoal band at the foot holds the page’s place. Signed at the lower right with the Oath &amp; Action mark.\"><foreignObject x=\"0\" y=\"0\" width=\"1080\" height=\"1350\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1080px;height:1350px\"><section class=\"dc\" data-oa-application=\"A43\" data-oa-view=\"page-1\"><div class=\"dc-top\"><p class=\"so-k\">Explainer<span class=\"s\"> · Household income</span></p><h1 class=\"so-hl\" style=\"margin-top:40px;font-size:110px;white-space:nowrap\">Household income&nbsp;<br>by fifth, 2025.</h1><p class=\"dc-ev\" style=\"margin-top:64px\"><b>Finding</b> · Documented: a Census Bureau survey</p><p class=\"dc-body\" style=\"margin-top:22.5px\">The highest-income fifth of households received 51.6 percent of all household income in 2025, and the lowest fifth received 3.0 percent.</p><p class=\"dc-rec\" style=\"margin-top:32px\">Record: Census Bureau, American Community Survey, 2025</p></div><div class=\"dc-band\"><p class=\"dc-place\">1 of 6</p></div><svg role=\"img\" aria-label=\"Oath &amp; Action\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-48px-Master-Outline\" class=\"so-sign\" width=\"96\" height=\"96\" data-red=\"signature\" data-oa-sign-off=\"lockmark-48-at-96\" shape-rendering=\"geometricPrecision\" style=\"position:absolute;left:920px;top:1190px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\"><use href=\"#oa-app-id-20261109-lockmark-48px-master-outline\" x=\"0\" y=\"0\" width=\"48\" height=\"48\"/></svg></section></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"63.25\" y=\"63.25\" width=\"953.5\" height=\"1223.5\" stroke-width=\"1.5\" stroke-dasharray=\"9 6\"/><rect x=\"63.25\" y=\"63.25\" width=\"953.5\" height=\"1223.5\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5;stroke-dasharray:6 9;stroke-dashoffset:6\"/><rect class=\"solid\" x=\"0.75\" y=\"1125.25\" width=\"1078.5\" height=\"224\" stroke-width=\"1.5\"/><rect x=\"-0.75\" y=\"1123.75\" width=\"1081.5\" height=\"227\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.5\"/><rect class=\"chip\" x=\"208\" y=\"481\" width=\"78\" height=\"85\"/><text x=\"229.2\" y=\"540.36\" font-size=\"53\">1</text><rect class=\"chip\" x=\"78\" y=\"1144\" width=\"78\" height=\"85\"/><text x=\"99.2\" y=\"1203.36\" font-size=\"53\">2</text></g></g></svg></div>"
   },
   {
    "key": "page-2",
@@ -181,19 +181,27 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
-  "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
-  "work/build/app-kit/renderers/document.mjs": "a9cadbb4ec7f58326dfbe3b7d0cb1fb4810868645a53e675f92d229a7e37ac50",
+  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
+  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
+  "work/build/app-kit/renderers/document.mjs": "0209ef34ab47291db4e4c3ff0323ff99c302478a4c884109db55fad5317deaea",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "8be0940bfd271a4c373101cd1d68c898aa9efc777972b149e1e7d16b60668e3d",
+  "work/build/app-kit/renderers/kit-frame.mjs": "11ce3d15d6133a703cca9cfb592cdc84c5bc12154e4dd4a6c6429ae206bcbf16",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "37a0e93686e058c7570af08f00fcca170142c44eb386052d330a061675271e4c",
-  "work/build/app-kit/renderers/social.mjs": "445d4bf96dd89bbd6c64387aa1fd05fa3d89f016caed5b34d18c9a899d2b03d3",
+  "work/build/app-kit/renderers/social.mjs": "ba50ddc82cd781d33bf065e48c7f10ebe2c16f24a56f03b9443f9ef0d1da22dc",
   "work/build/app-kit/renderers/video-frame.mjs": "2ed7af64a669983700f02c135dc79337d8ffe52c14df05fd607c3a1baf155597",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a43-linkedin-document.json": "92e4d4a79689a2aa83a6e22553b000e4f812c8be0923b3fb499ef1903e58e7d0",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
+  "work/build/assets/identity/lockmark/20261028_Lockmark-16px-Master.svg": "a7edf0fa5b764e38321aa28e96d9cf6c0e2c0a366d8380dd8a8d94927e46db8b",
   "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
   "work/build/chart-kit/checks.js": "2bf2ea7127e6d41a8f2e3319e172b14174723433b3a340376abf38bace2fa9b3",
   "work/build/chart-kit/forms/adjacency-matrix.js": "d0baaf6d0c38fcba6e7104bb7f2b3cc6b3fe4d9c1b9c92fb5f9cff86c1cd8665",
@@ -298,9 +306,13 @@
   "work/build/chart-kit/metrics.js": "a7d02c1599de24e5ac1ad24b667b4ce9bea20f5737b2f47eaaabb2159636ae35",
   "work/build/chart-kit/oa-chart.mjs": "67afd6b8c670be25f4ceadf8f9afe9865644c698a3ac851b79dfe6aa0aa93444",
   "work/build/chart-kit/parts.js": "040f6f7fcd81051218f813eb6e4810538ebd8b6ab1c19c218141da5e96dfb50c",
+  "work/build/chart-kit/plate-share.json": "d731a9f1c6d2717775550c306cab5cfb80f9cd3d3b960256adb0c9a4b2a16bc8",
   "work/build/chart-kit/specs/s18.json": "e2098f5bf232782d6d935d48894ab71a397bb8d2e0b3f94c9c6a653c1c91084c",
+  "work/build/chart-kit/tools/minify.mjs": "cda9c40c6eaefe23487e16482fd87e00b6fbb474417e6e6f2d0a8636b149e0af",
   "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
   "work/build/data/census-acs-income-shares-by-quintile.csv": "0b9a56fbd5c8bdaecf375c864b6506a3b483b85cb89e58312d6f7fa9f5397e30",
-  "work/build/data/census-acs-income-shares-by-quintile.meta.json": "5d287a15408d44d61f774aeeae901e9dc5eb24d0fd6e63d7271d6c996fcbbe01"
+  "work/build/data/census-acs-income-shares-by-quintile.meta.json": "5d287a15408d44d61f774aeeae901e9dc5eb24d0fd6e63d7271d6c996fcbbe01",
+  "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
+  "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2"
  }
 }
