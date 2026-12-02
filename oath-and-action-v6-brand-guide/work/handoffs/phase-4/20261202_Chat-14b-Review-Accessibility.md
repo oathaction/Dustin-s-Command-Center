@@ -178,3 +178,67 @@ All in my scratch; Chromium through Playwright 1.63.0 with axe-core 4.10.2, one 
 - A keyboard walk of the working email and the transcript: both carry only links, measured above; no Tab walk run.
 - Real mail apps' own dark modes and image blocking: Chromium's color-scheme emulation and refused image requests stand in.
 - The guide check (never run by readers).
+
+## Second pass
+
+Started December 2, 2026, 02:02 UTC, on the main session's word (read with `date -u`); done 02:14 UTC. Read the fixed page (`scratchpad/c14b/final/guide.html`, commit 9d442a64, 14,646,798 bytes), the exports and manifest at 9d442a64 and both generators' `--page-words all` (run read only at 02:05 UTC). Three browser batches, each after the gate read "OK to open one", one browser, closed after: 02:05:27 to 02:07:34 (1440 px), 02:08:11 to 02:11:18 (390 and 360 px, forced colors, text spacing), 02:11:47 to 02:12:42 (the email, the transcript, the overlays, Rule 23.21's lines). Scripts and results in my scratch, `review/accessibility/p2/`.
+
+### My findings
+
+- AX-1 holds as fixed: no frame shows "our estimate" or "not measured" that its alt leaves out (0 of 96 frames).
+- AX-2 holds as fixed: Rule 23.21's lines read "Open the company page, 1440 px wide, at true size" and "Open the founder’s profile, 1440 px wide, at true size" (seen in that order at 390 px), Rule 23.15's "Open the channel page, 1440 px wide, at true size"; no figure holds two export links with the same words.
+- AX-3 holds in part: 12 of 96 frames now miss words, down from 54. The seven email frames say every word is as in the email's HTML and plain-text files, and lines open both, so they pass. Five small gaps remain in chapter 22, each a label or note the alt leaves out: A28 `1440` and `390` (the image's size "measured on a live Classic …"), A26 `390-screen` (two labels), and A26 `1440-chart` and `390-chart` (the reading guide, the credit "Chart: Oath & Action" and the note on what the count leaves out). Low; the editor's.
+- AX-4 holds as fixed: all 26 pictures outside frames carry every word they show.
+- AX-5 holds as fixed: X's, Threads' and LinkedIn's cards, X's header, the portrait and square cards, the story and both share images each have a line at 390 px, and A35's slides now draw one to a row at the column's width. A32's `profile-1440` page frame still draws at 0.314 at 390 px with no line, as D4-817 allows while that page has no export.
+- AX-6 holds as fixed: A40's alts are sentences, with photo 2's values in pairs ("Under 35, 35.0 in 2015 and 37.0 in 2025; …").
+- AX-7 holds as fixed: the transcript runs one paragraph a frame with its time, each "On screen" line under its frame, the name twice in the file, no "L8".
+- AX-8 holds as fixed: the tagline sits in one `P`; the address breaks after its slashes ("oathandaction.org/" "charts/" "household-income-by-fifth"), and `pdftotext` reads it whole.
+- AX-9 holds as fixed: axe finds 0 violations in chapter 22 and chapter 23 at 1440 and 390 px.
+- AX-10 holds as fixed: A22 `1080`, A23, A25, A27, A28's welcome image, A30's header and A36's story each carry `carried_by`.
+- AX-11 holds as fixed: the landscape end frame's legend runs 1 to 5, layer 4 "hidden while the end screen shows".
+- AX-12 holds as fixed: A29's content line now sits about 3 px left of the text in the 375 px frames, clear of every letter (seen at twice size in `s-22-8-correct` and `s-22-10-correct`).
+
+### Named place 1's AL rows
+
+- AL13b-2 closed: `PAGES['A35']['x_post']`, 230 characters before the link line, the link on its own line.
+- AL13b-3 still holds (closed in chat 14): overlay pixels at 3 to 1 or more over dark grounds 91 to 95 percent on A22, A23 and A25.
+- AL13b-4 closed for chapter 22's export frames: the email's HTML and `.txt` lines in `s-22-8`, `s-22-9` and `s-22-11`, the welcome page's line, the three file lines in `s-22-2` and `s-22-7`; A28 `1440` and A26 `1440-screen` give way under 48em. Two wide frames still draw small at 390 px with no line, since their pages have no export (D4-817): A23 `header-1440` at 0.204 and A26 `1440-chart` at 0.364.
+- AL13b-5 closed: at 800 px with a dark color scheme the gutter is #121212 like the column; the body takes Charcoal in the dark scheme. The email still passes everything: axe 0 in eight cases, the same 3,005 characters with images on and off, no sideways scroll at 375, 320 or 300 px, nothing under 13 px.
+- AL13b-6 closed (unchanged since the first pass).
+- AL13b-7 closed: 51 switches, none sharing a name inside its plate ("Show the safe areas: the logo file"); each switches only its own row, by keyboard.
+- AL13b-8 closed for every public alt: no export alt in the manifest says "lockmark" or a code such as L3 or L8, and the transcript says "monogram". The guide's own email frame alts still say "the lockmark" and A25's legend "L3", both terms the guide defines (chapters 03 and 08).
+- AL13b-9 closed: A34 `square` carries the alt pair.
+- AL13b-10 closed: Rule 22.9's row names 1.4.1 and its Links row says "Underlined in both treatments"; Rule 22.6's row names 1.1.1 only; Rule 22.8's adds 2.4.2.
+- AL14-2 closed (as AX-7).
+- AL14-3 closed: Rule 23.12's Flashes row states the limit, the seam of a loop included; chapter 19's map now reads Met (below).
+- AL14-4 closed: page 5 reads "… United States. Retrieved November 11, 2026. Survey estimates …".
+- AL14-5 closed: each value drawn once ("3.0%"); `pdftotext` reads the heads in their own case with U+2019 ("Each fifth’s share of income, 2025"). `pypdf`'s text extraction still returns the heads in capitals; a screen reader reading the tags may do either, so this goes to the device script with the PDF.
+- AL14-6 closed: "Open the video’s transcript" in the captions extra (`s-23-captions`).
+- AL14-7 closed: the transcript's step gives the email address and Regulations.gov, docket USBC-2026-0760.
+- AL14-8 closed: Rule 23.13's row names 1.2.5 only; Rule 23.19 carries no WCAG row.
+- AL14-9 closed: the three page PNGs carry alt pairs and both avatar files `carried_by`.
+
+Also on the fixed page, in the same runs: no document wider than its window at 390 and 360 px; no live word under 13 px; tab walks of 160 and 247 stops at 1440 px and 161 and 259 at 390 px, every stop with its ring, none covered or entirely hidden; 37 export links, each opening a file that exists; the transcript axe 0 at both widths.
+
+### Chapter 19's map (fix brief 3.4)
+
+- **File changed:** `work/build/scripts/phase-2/stage_c_ch19_build.py`, two rows of `MAP`, edited 02:03 UTC:
+  - 1.4.1 gains Rule 22.9 (its Links row, "Underlined in both treatments"), marked "# chat 14b".
+  - 2.3.1 moves from part to met, with Rule 23.12 added after 17.1 and 17.3; its words now read "Motion plays only on request, and a video holds no two cuts between a light and a dark full frame inside one second." Rule 23.12 is the only rule whose WCAG row names 2.3.1 (searched across every chapter file), and its Flashes row holds.
+  - No other row moves: Rules 22.6, 22.8, 23.13 and 23.19's aligned rows name only criteria the map already lists them under (22.6 under 1.1.1; 22.8 under 1.3.1, 1.3.2, 1.4.4, 1.4.10, 2.4.2 and 3.1.1; 23.13 under 1.2.5), and 23.19 names none.
+- **Run:** under the lock at 02:03:39 UTC: exit 0, "chapter 19: 9 rules, 19 specimens, 101,223 bytes of specimens"; `--check` then printed "chapter 19: current".
+- **What moved, by `git diff --stat`:** five files, eight lines, not the two the main session expected. The status move changes the map's counts, which chapter 19 prints in three more places, so they moved with it:
+  - the generator, 2 lines;
+  - `s-19-criteria.html`, the two rows (47,792 to 47,891 bytes);
+  - `s-19-opener.html`, the tiles 45 to 46 met and 3 to 2 in part (1,627 bytes, unchanged);
+  - `19-accessibility.json`, the same counts in Rule 19.1's words and the specifications (22,777 to 22,775 bytes);
+  - `manifest-accessibility.json`, the opener's alt counts (19,921 bytes, unchanged).
+  Nothing outside chapter 19 moved. The generator rewrote its 21 own files by their times; only these four outputs differ.
+- **Strict build** to my scratch under the lock, 02:03:51 to 02:04:10 UTC: exit 0, no warnings, 14,646,895 bytes (97 more than the fixed page), 444 rules, 842 specimens.
+- The main session's commit cad0f965 (02:04:24 UTC) took these five files with the evidence reader's sign-off. I committed nothing.
+- **Left for the main session, outside the fix brief:** 1.4.2's words still read "No product plays sound; chapter 23 if a page ever does", and chapter 23's video has sound, which on our pages waits for Play (Rule 16.13). New words there change chapter 19's prose, so I left them.
+
+### Not tested in the second pass
+
+- Screen readers, real mail apps, Windows High Contrast, a PDF/UA validator and the live platforms, as in the first pass.
+- Contrast on the rebuilt exports' pixels: not run again. The fixes I checked touched alts, words, lines, the PDF's text and the email's dark gutter, not inks.
