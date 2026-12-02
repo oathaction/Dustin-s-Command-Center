@@ -1696,6 +1696,11 @@ VIEW_WORDS.update({
     'drawn': 'drawn 278 px wide on a 1440 px screen',
     'frame_line': 'Open the {size} frame at true size',
     'wide_line': 'Open the {w} px page in the {theme} theme at true size',
+    # chat 14b (AL13b-4): a page's line names its page, since Rule 23.21's plate gives way to two lines that read alike
+    # and their rows' labels hide under 48em (2.4.4); the design director's drafts, for the editor to write
+    'page_lines': {'channel-1440': 'Open the channel page at 1440 px, at true size',
+                   'company-1440': 'Open the company page at 1440 px, at true size',
+                   'personal-1440': 'Open the founder’s profile at 1440 px, at true size'},
     'pdf_line': 'Open the LinkedIn document, a tagged PDF of {n} pages',
 })
 
@@ -2039,8 +2044,10 @@ def s23_3_failure():
 
 
 def s23_4_correct():
-    return kit_correct('s-23-4-correct', '23.4', [('A30', [['header'], ['profile-1440'], ['profile-390']])],
-                       'Drawn by the application kit (A30); every position on X’s page is our estimate.')
+    # chat 14b (AL13b-4): the header file's frame gains its line under 48em; X's profile at 1440 is a column of a page, a
+    # part with no file of its own, so it stays a frame (D4-557)
+    return kit_correct2('s-23-4-correct', '23.4', frows('A30', [['header'], ['profile-1440'], ['profile-390']]), ['A30'],
+                        'Drawn by the application kit (A30); every position on X’s page is our estimate.')
 
 
 HEAD = ('.hd{position:relative;container-type:inline-size;width:min(100%,37.5rem);aspect-ratio:3/1;overflow:hidden;'
@@ -2234,7 +2241,9 @@ def appv(aid, keys, switch=None):
 # a wide page frame gives way to its line under 48em, its phone frames first (DR-332, chapter 20's form); A43's PDF has
 # its line at every width (AL-71). Vertical frames sit in items 280 px wide, so a frame draws 278 px at every width, over
 # the 270 px its overlay keys are sized for (DD-4a, DQ-4), and the items wrap to one a line on a phone.
-WIDE_KEYS = {'1920-title', '1920-s04', '1920-host', '1920-end', 'banner', 'thumbnail', 'company-cover', 'personal-cover'}
+# chat 14b (AL13b-4, D4-720): X's header file (A30 `header`, 1,500 by 500 px) takes its line as the other files do
+WIDE_KEYS = {'1920-title', '1920-s04', '1920-host', '1920-end', 'banner', 'thumbnail', 'company-cover', 'personal-cover',
+             'header'}
 NARROW = ('.fl{display:none}.wl{display:none}'
           '.pl{margin:8px 0 0;font:var(--oa-type-body-small)}'
           '.pl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
@@ -2242,11 +2251,16 @@ NARROW = ('.fl{display:none}.wl{display:none}'
           '.vp .rw2+.rw2{margin-top:0}.vp+.rw2,.rw2+.vp,.vp+.vp{margin-top:32px}'
           '@media (max-width:47.99em){.fl{display:block;margin:8px 0 0;font:var(--oa-type-body-small)}'
           '.fl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
-          '.w:has(>.wln){display:flex;flex-direction:column;row-gap:8px}.w:has(>.wln)>.rw2{margin-top:0}'
-          '.w:has(>.wln)>.wph{margin-bottom:24px}.w>.wln{order:1}'
+          # chat 14b: every row before the lines keeps 32 px to the next (24 px under it and the 8 px gap), so a wide
+          # frame's own line never sits 8 px over the next row's label (s-23-15, s-23-21 at 390 px)
+          '.w:has(>.wln){display:flex;flex-direction:column;row-gap:8px}'
+          '.w:has(>.wln)>.rw2{margin-top:0;margin-bottom:24px}.w:has(>.wln)>.wln{margin-bottom:0}.w>.wln{order:1}'
           '.w>.wln>:not(.wl){display:none}.w>.wln>.wl{display:block;margin:0;font:var(--oa-type-body-small)}'
           '.wl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}}')
 
+# chat 14b: the lines' style in a block of its own after the legend's, so the rows' and the legend's blocks stay
+# the ones C1's step 3a draws once, in the order its cascade check keeps; pruning empties it where a plate has no line
+NARROW_STYLE = f'<style>{NARROW}</style>'
 
 def _line(cls, f, words):
     return f'<p class="{cls}"><a href="{EXPORT_HREF.format(file=f["file"])}">{_esc(words)}</a></p>'
@@ -2264,7 +2278,8 @@ def _page_w(key):
 
 def wide_line(aid, key):
     f = export_of(aid, key) if (_page_w(key) or 0) >= 1024 else None
-    return _line('wl', f, VIEW_WORDS['wide_line'].format(w=_page_w(key), theme='light')) if f else ''
+    words = VIEW_WORDS.get('page_lines', {}).get(key) or VIEW_WORDS['wide_line'].format(w=_page_w(key), theme='light')
+    return _line('wl', f, words) if f else ''
 
 
 def frows(aid, layout, switch=None):
@@ -2306,7 +2321,7 @@ def pdf_line(aid):
 
 def kit_correct2(sid, rid, body, apps, notes, manifest=False):
     r = R[rid]
-    html = css(ROWS_CSS + NARROW) + LG_STYLE + '<div class="w">' + body + '</div>'
+    html = css(ROWS_CSS) + LG_STYLE + NARROW_STYLE + '<div class="w">' + body + '</div>'
     inputs = [KIT_PLATES / f'{a.lower()}.json' for a in apps] + (_MAN_FILE if manifest or 'href="exports/' in body else [])
     return spec(sid, html, rid, r['correct_alt'], kit_inputs=inputs, notes=notes)
 
@@ -2591,6 +2606,8 @@ EXTRA_CAPTIONS = {
     'file_line': 'Open the caption file for the {cut} video, {fmt}',
     'cuts': {'Landscape': 'wide', 'Vertical': 'upright'},
     'formats': {'vtt': 'WebVTT', 'srt': 'SubRip'},
+    # chat 14b (AL14-6): the transcript's line after the caption files' (the design director's draft, AL14-6's words)
+    'transcript_line': 'Open the video’s transcript',
 }
 
 def _vtt_cues(path):
@@ -2625,6 +2642,12 @@ def s23_captions():
                    f'<td data-k="{h[2]}">{_esc(c["text"])}</td></tr>' for c in lst)
     cut = lambda f: next((v for k, v in e['cuts'].items() if k in f['file']), '')
     links = ''.join(_line('pl', f, e['file_line'].format(cut=cut(f), fmt=e['formats'][f['format']])) for f in files)
+    # AL14-6: the transcript, the video's words as one page, opens from the same place as its caption files (AL-63, AL-71)
+    tr = next((f for f in _manifest() if f.get('spec') == 'A38' and f.get('format') == 'html'
+               and (EXPORTS / f['file']).exists()), None)
+    if not tr:
+        raise Waiting('the kit has not exported A38’s transcript yet')
+    links += _line('pl', tr, e['transcript_line'])
     html = (css(TABLE + NARROW) + '<div class="w"><table class="tb"><thead><tr>'
             + ''.join(f'<th scope="col">{x}</th>' for x in h) + f'</tr></thead><tbody>{body}</tbody></table>{links}</div>')
     return spec('s-23-captions', html, None, e['alt'], kit_inputs=_MAN_FILE + [EXPORTS / wide['file']],

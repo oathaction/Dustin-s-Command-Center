@@ -1,0 +1,945 @@
+{
+ "title": "Creative director’s scores for Phase 4, chat 14b review (first pass): chapters 22 and 23 by rule group and whole, and the application kit with its exports A22 to A43",
+ "date": "2026-12-02",
+ "author": "Creative director (oa-creative-director), subagent of the main session",
+ "basis": "work/handoffs/phase-4/20261201_Chat-14b-Review-Brief.md, creative director’s lens; Master Brief section 6 rubric; the shared capture set (scratchpad c14b/captures: newsprint-1x at 1440 px for all 76 plates in contact sheets at 0.8 scale, 11 plates at 390 px at 1x, newsprint-2x crops of six plates where a picture raised a question, 7 plates on the Charcoal stage, one rule capture whole); the kit’s exports read at true size, half size and a 390 px phone’s scale (A27, A33, A35’s four squares, A36 and its proposal, A38’s upright frames, A40’s five photos, the A43 PDF by pdftotext); the chapter files 22-newsletter-and-email.json and 23-social-and-video.json read whole; the generators and renderers read where a plate raised a question. Scored without reading the five readers’ reports.",
+ "review": "work/handoffs/phase-4/20261202_Chat-14b-CD-Review.md",
+ "first_pass_of_review": "chat 14b",
+ "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "items": [
+  {
+   "key": "C22-S",
+   "name": "Chapter 22, Rules 22.1 to 22.3: the publication on Substack",
+   "anchor": "#rule-22-1 to #rule-22-3; s-22-1-* to s-22-3-*; A22, A23, A25, A28",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "In s-22-3-correct the label \"Substack’s standard ground\" prints over the imported email’s line \"which would let products containing it be sold\" at 375 px (seen at 2x), on a correct plate.",
+    "clarity": "Each rule says plainly what to set and why, but measure notes sit inside the drawn pages (\"The image 358 by 165.84 px in Substack’s box\"), where a newcomer reads them as page content.",
+    "brand_fidelity": "B on the Charcoal tile, the name drawn from the masters with an opaque ground, a Charcoal accent that keeps red off every button, and the reader promise quoted exactly.",
+    "usefulness": "Seven colors with their tokens and hex values, the four fonts with a fallback, every file’s size, the wordmark size of 24 px with its ceiling of 29, and Substack’s own draw sizes give a producer every setting.",
+    "evidence_honesty": "Every Substack size says whether it was measured or estimated, with its date, and the invented Alder County carries its Illustrative label beside it.",
+    "accessibility": "Opaque grounds survive a dark mail app and no button label sits at 2.96 to 1; on a phone the 1440 px frames draw at about a fifth of their size until AL13b-4’s lines land."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-22-3-correct"
+   ],
+   "must_fix": [
+    "CD-M1"
+   ],
+   "should_fix": [
+    "CD-S1",
+    "CD-S3"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 2,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M1 (engineer): move the ground label out of the page and end the crop at a paragraph’s end."
+   }
+  },
+  {
+   "key": "C22-P",
+   "name": "Chapter 22, Rules 22.4 to 22.7: a post",
+   "anchor": "#rule-22-4 to #rule-22-7; s-22-4-* to s-22-7-*; A26, A27",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 3,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "s-22-7-correct, the plate that teaches keeping words whole in every crop, clips its own landscape crop at the frame’s edge (\"their payroll\", \"our estim\"), seen at 1x and 2x.",
+    "clarity": "The post’s first screen, its end and the chart block read at a glance, though Rule 22.7’s title promises a square \"every crop keeps\" while its plate shows the 9:16 crop cutting the headline.",
+    "brand_fidelity": "Typed titles take \"and\" as the rule requires, the share card’s B carries its keyline on Newsprint, and the post spends no working red.",
+    "usefulness": "The 728, 358 and 328 px columns, the 327 px drawing exported at 1,456 px, Substack’s heading sizes and the four crops are exact enough to act on.",
+    "evidence_honesty": "S28 carries its whole source line in the picture and the caption, but s-22-6-failure draws a line from a formula (`30 + (i * 7 % 11) + i * 1.6`) over S28’s real source line, an invented chart shape presented as the chart.",
+    "accessibility": "Every word above the first picture stays live text, sections take real headings, and the 13 px floor is worked out for each column a phone draws."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 3,
+    "accessibility": 4
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-22-7-correct",
+    "s-22-6-failure"
+   ],
+   "must_fix": [
+    "CD-M2",
+    "CD-M8"
+   ],
+   "should_fix": [
+    "CD-S1",
+    "CD-S2"
+   ],
+   "must_fix_count": 2,
+   "should_fix_count": 2,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M2 (engineer): size A27’s crops view so both crops and their lines stay whole.",
+    "evidence_honesty": "CD-M8 (design director; data lead): draw s-22-6-failure from S28’s own drawing."
+   }
+  },
+  {
+   "key": "C22-E",
+   "name": "Chapter 22, Rules 22.8 to 22.11: the working email",
+   "anchor": "#rule-22-8 to #rule-22-11; s-22-8-* to s-22-11-*; A29",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The email is the best-made piece in the two chapters, but s-22-10-correct’s crop starts through the hinge divider’s B, cutting the mark in half (seen at 2x), and docket numbers break at their hyphens (\"FDA-2025-N-\" / \"2699.\").",
+    "clarity": "The images-off view, the dark treatment and the plain-text part each show one condition a reader can recognize from a mail app.",
+    "brand_fidelity": "The Charcoal masthead with L3, the docket panel, the keylined red ask and the lockmark with the tagline carry it, though below the masthead the system-font headlines read less as ours than our site does.",
+    "usefulness": "Table structure, inline styles, fonts, four type sizes, the byte budget, the title, the slots and the law’s quoted address rule give a builder all a sending service needs.",
+    "evidence_honesty": "The CAN-SPAM text is quoted with its citation and the guide says it gives no legal advice; slots are labeled Illustrative; the FDA quotations give their page numbers.",
+    "accessibility": "Alt text, set image sizes, lang on both elements, 44 px link rows, the dark twins and the plain-text part are all there; no real mail app has opened it (DR-279)."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-22-10-correct"
+   ],
+   "must_fix": [
+    "CD-M3"
+   ],
+   "should_fix": [
+    "CD-S4"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M3 (engineer): start the end view’s crop clear of the hinge divider’s B; CD-S4 lifts it further."
+   }
+  },
+  {
+   "key": "C22",
+   "name": "Chapter 22 whole, with its opener, the cover’s place and the files extra",
+   "anchor": "#newsletter-and-email; s-22-opener, s-22-cover, s-22-files",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 3,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The opener’s 1440 px frame draws its words near 6 px and its email crop ends mid-line (\"Paid employees of newspaper publishers, print and\"), and the files table repeats rows.",
+    "clarity": "The intro says what the chapter covers, but the opening instruction (\"Build an email that reads well with images off and web fonts unavailable.\") speaks for only one of its three groups.",
+    "brand_fidelity": "One family with chapters 18 and 20: Newsprint, one Charcoal band, the name drawn from masters, and red kept for the ask and the marks.",
+    "usefulness": "s-22-files lists the 1,080 px avatar six times and the working email’s HTML twice, and lists chapter 23’s 400 and 800 px avatars, so the producer’s index of files is wrong.",
+    "evidence_honesty": "The intro names every stand-in as Illustrative and dates every step, and the sources block separates measured from read; one failure plate draws an invented chart line (CD-M8).",
+    "accessibility": "The chapter carries its WCAG rows and its alt pairs; the phone treatment for its wide frames (AL13b-4) is the one open condition."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 3,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-22-files"
+   ],
+   "must_fix": [
+    "CD-M1",
+    "CD-M2",
+    "CD-M3",
+    "CD-M4",
+    "CD-M8"
+   ],
+   "should_fix": [
+    "CD-S1",
+    "CD-S2",
+    "CD-S3",
+    "CD-S4",
+    "CD-S11"
+   ],
+   "must_fix_count": 5,
+   "should_fix_count": 5,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M1 to CD-M4 and CD-M8, then CD-S3’s opener at true size.",
+    "usefulness": "CD-M4 (design director): one row a file in s-22-files, chapter 23’s avatars in chapter 23’s table."
+   }
+  },
+  {
+   "key": "C23-A",
+   "name": "Chapter 23, Rules 23.1 to 23.3: what the platforms share",
+   "anchor": "#rule-23-1 to #rule-23-3; s-23-1-* to s-23-3-*; A22, A33",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "The avatars and the one-figure cards are drawn cleanly, though the size labels’ last lines sit on their frames’ bottom rules (YouTube, Threads, LinkedIn frames, seen at 2x).",
+    "clarity": "One avatar, one card size and two alts are each shown plainly; s-23-1-failure draws L8 on a Charcoal stage with no circle, so the cut reads as the frame’s.",
+    "brand_fidelity": "B on the Charcoal tile on all seven platforms, the 96 px sign-off on the Charcoal band and the keyline on B in every hinge headline.",
+    "usefulness": "Each platform’s avatar size, labeled measured or estimated, the 36 px floor, the 1,012 px safe box and each platform’s alt and post limits.",
+    "evidence_honesty": "Measured and estimated sizes are kept apart on every row, with dates.",
+    "accessibility": "Two alts a picture, every card word carried again in the post, and a floor set so card words read at 13 px in a feed."
+   },
+   "first_reading_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S8",
+    "CD-S9"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 2,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C23-X",
+   "name": "Chapter 23, Rules 23.4 and 23.5: X",
+   "anchor": "#rule-23-4, #rule-23-5; s-23-4-*, s-23-5-*; A30, A35 (x-1 to x-4), A37",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "X’s fourth square breaks \"Public Law 119-12\" at its hyphen and leaves \"12.\" alone on the last line, in the export and the plate, against D4-650’s rule for card lines.",
+    "clarity": "The header’s crop bands and the avatar’s box read clearly, but each square carries two counters (\"Step 4 of 6\" and \"2 of 4\").",
+    "brand_fidelity": "The avatar, the tagline header over its Charcoal strip and the hinge-headline link card read as ours; the header alone carries no mark of ours.",
+    "usefulness": "The 60 px crop bands, the 400 by 200 px avatar box, y 270 to 810 for four squares and the 1,200 by 600 link card cut are exact.",
+    "evidence_honesty": "Every X position is labeled our estimate, not measured, since X refused a capture.",
+    "accessibility": "The tagline repeats in the bio because the header takes no alt; the four squares’ words read near 8 px in X’s grid (AL13b-2)."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-23-5-correct"
+   ],
+   "must_fix": [
+    "CD-M5"
+   ],
+   "should_fix": [
+    "CD-S6"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M5 (editor, engineer): keep “119-12” together and rebalance the line."
+   }
+  },
+  {
+   "key": "C23-T",
+   "name": "Chapter 23, Rule 23.6: Threads",
+   "anchor": "#rule-23-6; s-23-6-*; A31",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The profile at both widths sits on the measured column with its parts in clean outline.",
+    "clarity": "A short rule with one plain point: no banner, and the Instagram card posts unchanged.",
+    "brand_fidelity": "The avatar and the minimum wage card carry the system.",
+    "usefulness": "The measured avatar sizes and column, the card size and the post and alt limits.",
+    "evidence_honesty": "Threads is the one platform measured at both widths, and the plate says so with dates.",
+    "accessibility": "The 500-character post carries the finding and its source; the failure shows the 10 px words of a wide card."
+   },
+   "first_reading_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C23-I",
+   "name": "Chapter 23, Rules 23.7 to 23.10: the carousel, Instagram’s grid, the chart card and the story",
+   "anchor": "#rule-23-7 to #rule-23-10; s-23-7-* to s-23-10-*; A32, A34, A35, A36",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "Slides 2 to 5 fill their top third and leave about half the field empty, slide 5 breaks \"Public Law 119-12\", and s-23-9-failure is a drawn zigzag of dots.",
+    "clarity": "One step a slide reads, though \"Step 4 of 6\" beside \"Slide 3 of 6\" asks a reader to hold two counts, and the story’s caption says \"at true size\" over a frame shown at 65 percent.",
+    "brand_fidelity": "The hinge headline, the guide’s own tracker and the Charcoal bands with the sign-off hold the set together; S95’s card has no band, so the grid’s row reads uneven.",
+    "usefulness": "The tracker’s scale, the 224 px band, the story’s zones and both crops are given; the slides give no sizes beyond the floor.",
+    "evidence_honesty": "s-23-9-failure’s dots come from a formula, not S95, and its caption calls them \"the chart’s page drawing posted as it is\".",
+    "accessibility": "On a 390 px phone the six slides sit two to a row at about 138 px, their words near 5 px, where chapter 23’s upright frames go one to a line (D4-816)."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 3
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-23-7-correct",
+    "s-23-9-failure"
+   ],
+   "must_fix": [
+    "CD-M5",
+    "CD-M8",
+    "CD-M9"
+   ],
+   "should_fix": [
+    "CD-S5",
+    "CD-S6",
+    "CD-S8",
+    "CD-S10"
+   ],
+   "must_fix_count": 3,
+   "should_fix_count": 4,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M5 and CD-M8; CD-S5 lifts it further.",
+    "evidence_honesty": "CD-M8 (design director; data lead): draw s-23-9-failure from S95’s own page drawing.",
+    "accessibility": "CD-M9 (design director): one slide a line under 48em."
+   }
+  },
+  {
+   "key": "C23-V",
+   "name": "Chapter 23, Rules 23.11 to 23.14 and the caption files",
+   "anchor": "#rule-23-11 to #rule-23-14; s-23-11-* to s-23-14-*, s-23-captions; A38",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "The wide frames are well made, but the upright frames put their Charcoal band mid-frame with Newsprint under the apps’ own words while every upright still ends in a Charcoal foot band, and s-23-13-failure is a box that says \"Chart S04, drawn by the chart kit\".",
+    "clarity": "The numeral keys with their legends and the cue table make each zone and each caption easy to follow.",
+    "brand_fidelity": "L8 at the top right, the Charcoal band, the Newsprint name plate and the tagline exact on the end frame.",
+    "usefulness": "Every zone in pixels for both shapes, the caption sizes, the end screen box, the hold time and the files in two formats.",
+    "evidence_honesty": "Unmeasured controls and the watermark are labeled our estimate, the script Illustrative, and S04 keeps its whole source line on screen.",
+    "accessibility": "The upright chart frame sets S04’s words at 24.4 px, 8.8 px on a 390 px phone as Rule 23.13 says, and the transcript names the host 35 times (AL14-2)."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 3
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-23-13-failure"
+   ],
+   "must_fix": [
+    "CD-M8"
+   ],
+   "should_fix": [
+    "CD-S7",
+    "CD-S11"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 2,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M8 (design director): S04 drawn in s-23-13-failure, not a box; CD-S7 settles the upright band.",
+    "accessibility": "AL14-2 and AL14-3 as the register sets them (engineer, editor), and board 2’s choice on DR-350 with each version’s smallest word measured at a 390 px phone (Dustin)."
+   }
+  },
+  {
+   "key": "C23-Y",
+   "name": "Chapter 23, Rules 23.15 to 23.17: YouTube",
+   "anchor": "#rule-23-15 to #rule-23-17; s-23-15-* to s-23-17-*; A39",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "The banner, thumbnail and Shorts cover are bold and clean at true size and in their crops.",
+    "clarity": "The web band drawn at three window widths teaches the banner at a glance; the Shorts cover’s legend starts at 7 (EQ14-1).",
+    "brand_fidelity": "Inter Tight 800 over a Charcoal band reads as ours beside the avatar; with the avatar covered the banner and thumbnail are type alone.",
+    "usefulness": "The web band at y 514 to 926, the word box, the sizes and the file limits are exact.",
+    "evidence_honesty": "The band is measured at three widths with its date, and the TV is labeled not measured.",
+    "accessibility": "The thumbnail says only the title’s words, and the description repeats the banner’s tagline."
+   },
+   "first_reading_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 5
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C23-K",
+   "name": "Chapter 23, Rules 23.18 to 23.20: TikTok",
+   "anchor": "#rule-23-18 to #rule-23-20; s-23-18-* to s-23-20-*; A40",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "On photo 2 both of S20’s axis rules run down through the record line \"Record: Census Bureau, Housing\" (true size), photos 3 and 4 have no head, and s-23-19-failure draws a staircase of bars.",
+    "clarity": "s-23-20-correct gives photo 1’s words as \"Finding · Housing …\", which the photo does not show, and leaves out the record lines photos 1, 3 and 4 print.",
+    "brand_fidelity": "One working red on the chart, the sign-off and the Charcoal foot band; the grid shows the upright video cover and a photo with different bands side by side.",
+    "usefulness": "The 387 by 688 px layout at 2.7907, the chart at 236 px and the UTF-16 counts are exact, but the words table would mislead a producer about the description.",
+    "evidence_honesty": "s-23-19-failure’s bars are widths from a formula captioned as S20’s page drawing, and S20 is a slope chart.",
+    "accessibility": "The description is a blind reader’s only way in, and the demonstration of it drops words its photos print, against Rule 23.20’s own row."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 3,
+    "accessibility": 3
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [
+    "s-23-19-correct",
+    "s-23-20-correct",
+    "s-23-19-failure"
+   ],
+   "must_fix": [
+    "CD-M6",
+    "CD-M7",
+    "CD-M8"
+   ],
+   "should_fix": [
+    "CD-S5",
+    "CD-S7"
+   ],
+   "must_fix_count": 3,
+   "should_fix_count": 2,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M6 (engineer; data lead) and CD-M8 (design director).",
+    "clarity": "CD-M7 (editor, then design director).",
+    "evidence_honesty": "CD-M8: S20’s own 722 px drawing on s-23-19-failure.",
+    "accessibility": "CD-M7: the description demonstrated with every word its photos print."
+   }
+  },
+  {
+   "key": "C23-L",
+   "name": "Chapter 23, Rules 23.21 to 23.24: LinkedIn",
+   "anchor": "#rule-23-21 to #rule-23-24; s-23-21-* to s-23-24-*; A33 linkedin, A41, A43",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "The covers, the House campaigns card and the six document pages are set with care, one form across all six pages.",
+    "clarity": "Each rule has one point, and the document’s six pages each hold one thought with their place in words.",
+    "brand_fidelity": "The hinge headlines on the card and on page 1 carry B with its keyline, and the covers repeat the headers’ form.",
+    "usefulness": "Both cover footprints, the ALT field’s 4,086 characters, the PDF’s page size and its tags list are exact.",
+    "evidence_honesty": "FEC sums say \"Summed by Oath & Action\", the ACS margins are stated, and the personal profile is labeled our estimate.",
+    "accessibility": "The PDF’s text repeats page 2’s values (\"3.0%\" twice, by `pdftotext -raw`) and drops the ampersand from page 1’s headline (\"The top fifth / the bottom fifth.\"), as its alt does (BB14-1, AL14-5)."
+   },
+   "first_reading_scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 5,
+    "accessibility": 3
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": false,
+   "to_lift": {
+    "accessibility": "AL14-5 and AL14-4 as the register sets them, and BB14-1 widened to the PDF’s text: page 1’s B carries “&” as its actual text, so the tags read “The top fifth & the bottom fifth.” (engineer, `renderers/document.mjs`)."
+   }
+  },
+  {
+   "key": "C23",
+   "name": "Chapter 23 whole, with its opener and the files extra",
+   "anchor": "#social-and-video; s-23-opener, s-23-files",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "The opener is the strongest page in the two chapters, but the group faults (the broken law number, the axis rules through the record line, three failure plates drawn as stand-ins) carry into the whole.",
+    "clarity": "The opener, the intro and eight group lines tell a newcomer what the chapter covers and that estimates are labeled.",
+    "brand_fidelity": "Covered by eye, the cards with hinge headlines pass the wall test strongly; the channel headers and the thumbnail pass only beside the avatar.",
+    "usefulness": "Exact throughout, but s-23-files leaves out Rule 23.1’s avatar files and lists version B’s frame, which waits on Dustin (DR-350).",
+    "evidence_honesty": "The chapter’s labeling of measured and estimated sizes is exemplary; two failure plates draw invented chart shapes.",
+    "accessibility": "Phone legibility fails in the carousel and the upright chart frame, and the PDF and transcript faults stand until AL14-2, AL14-4 and AL14-5 land."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [],
+   "must_fix": [
+    "CD-M5",
+    "CD-M6",
+    "CD-M7",
+    "CD-M8",
+    "CD-M9"
+   ],
+   "should_fix": [
+    "CD-S5",
+    "CD-S7",
+    "CD-S11"
+   ],
+   "must_fix_count": 5,
+   "should_fix_count": 3,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M5 to CD-M8.",
+    "accessibility": "CD-M9, AL14-2, AL14-4, AL14-5, BB14-1 widened, and board 2’s DR-350 choice."
+   }
+  },
+  {
+   "key": "AK2",
+   "name": "The application kit’s exports A22 to A43",
+   "anchor": "work/build/exports/phase-4/ (2026112* and 20261201_* files), work/build/app-kit/",
+   "stage": "Phase 4, chat 14b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "Most exports hold up at true size, but A35’s x-4 and slide 5 break \"119-12\", A40’s photo 2 runs chart rules through words, and A38’s upright frames and the upright stills use two band layouts.",
+    "clarity": "File names carry date, application and size, and the manifest carries alts and carried_by rows.",
+    "brand_fidelity": "Every export uses the masters, the keyline on B on Newsprint and the 96 px sign-off; one share card holds three signature reds, as the approved share preview does.",
+    "usefulness": "Caption files in two formats from one cue list, overlay twins, a tagged PDF and dimension checks; FU2’s four limits are not yet in the specifications JSON.",
+    "evidence_honesty": "Source and record lines travel inside the pictures; version B’s board-only frame sits among the exports unmarked.",
+    "accessibility": "Known faults stand until the fix pass: the PDF’s doubled values and missing ampersand, the transcript’s 35 name lines and three page PNGs without alt pairs (AL14-2, AL14-5, AL14-9, BB14-1)."
+   },
+   "first_reading_scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "changed_after_other_reports": {},
+   "specimens_under_the_bar": [],
+   "must_fix": [
+    "CD-M3",
+    "CD-M5",
+    "CD-M6"
+   ],
+   "should_fix": [
+    "CD-S4",
+    "CD-S7"
+   ],
+   "must_fix_count": 3,
+   "should_fix_count": 2,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M3, CD-M5 and CD-M6, rerun with each application’s run order.",
+    "accessibility": "AL14-2, AL14-5, AL14-9 and BB14-1 widened to the PDF’s text (engineer)."
+   }
+  }
+ ],
+ "totals": {
+  "must_fix": 9,
+  "should_fix": 12,
+  "under_4": [
+   "C22-S.craft",
+   "C22-P.craft",
+   "C22-P.evidence_honesty",
+   "C22-E.craft",
+   "C22.craft",
+   "C22.usefulness",
+   "C23-X.craft",
+   "C23-I.craft",
+   "C23-I.evidence_honesty",
+   "C23-I.accessibility",
+   "C23-V.craft",
+   "C23-V.accessibility",
+   "C23-K.craft",
+   "C23-K.clarity",
+   "C23-K.evidence_honesty",
+   "C23-K.accessibility",
+   "C23-L.accessibility",
+   "C23.craft",
+   "C23.accessibility",
+   "AK2.craft",
+   "AK2.accessibility"
+  ],
+  "ready": [
+   "C23-A",
+   "C23-T",
+   "C23-Y"
+  ],
+  "not_ready": [
+   "C22-S",
+   "C22-P",
+   "C22-E",
+   "C22",
+   "C23-X",
+   "C23-I",
+   "C23-V",
+   "C23-K",
+   "C23-L",
+   "C23",
+   "AK2"
+  ],
+  "specimens_under_the_bar": [
+   "s-22-10-correct",
+   "s-22-3-correct",
+   "s-22-6-failure",
+   "s-22-7-correct",
+   "s-22-files",
+   "s-23-13-failure",
+   "s-23-19-correct",
+   "s-23-19-failure",
+   "s-23-20-correct",
+   "s-23-5-correct",
+   "s-23-7-correct",
+   "s-23-9-failure"
+  ]
+ },
+ "lowest_score_by_item": {
+  "C22-S": 3,
+  "C22-P": 3,
+  "C22-E": 3,
+  "C22": 3,
+  "C23-A": 4,
+  "C23-X": 3,
+  "C23-T": 4,
+  "C23-I": 3,
+  "C23-V": 3,
+  "C23-Y": 4,
+  "C23-K": 3,
+  "C23-L": 3,
+  "C23": 3,
+  "AK2": 3
+ },
+ "must_fix": {
+  "CD-M1": {
+   "title": "A label prints over the imported welcome email’s body text.",
+   "what_and_fix": "Where: s-22-3-correct, A28’s imported email at 375 px; `work/build/app-kit/renderers/substack.mjs` places `W.frame.substack_ground` with `est_tag(..., bottom:16px)` inside the cropped frame. What: \"Substack’s standard ground\" overprints \"which would let products containing it be sold\" (seen at 1x and 2x, 1440 and 390 px), and the crop ends mid-sentence. Fix: set the ground label in the frame’s legend under the page (DQ-4’s pattern) or below the crop in clear space, and end the crop at a paragraph’s end; rerun A28 and check the plate at 1440 and 390 px.",
+   "owner": "engineer",
+   "items": [
+    "C22-S",
+    "C22"
+   ]
+  },
+  "CD-M2": {
+   "title": "Rule 22.7’s correct plate clips its own landscape crop.",
+   "what_and_fix": "Where: s-22-7-correct, A27’s crops view; `renderers/substack.mjs`, the `sb-sizes` view at `width:640px` holding a 160 px and a 360 px crop. What: \"& their payroll\" and the line \"The landscape crop at 360 px: our estim\" are cut at the frame’s right edge, the very fault the rule teaches, while the view’s alt says \"every word and mark stays whole in both\". Fix: size the view to hold both crops and their lines whole, or stack them; rerun A27 and check at 1440, 1024 and 390 px.",
+   "owner": "engineer",
+   "items": [
+    "C22-P",
+    "C22"
+   ]
+  },
+  "CD-M3": {
+   "title": "The email’s end crop cuts the hinge divider’s B in half.",
+   "what_and_fix": "Where: s-22-10-correct, A29 `375-end`; `renderers/email.mjs` `settle()` starts the crop 16 px above `[data-part=\"step\"]`. What: the frame’s top edge runs through the divider’s B (seen at 2x). Fix: start the crop above the divider with its clear space, or below it, so no mark is cut; rerun A29’s plates.",
+   "owner": "engineer",
+   "items": [
+    "C22-E",
+    "C22",
+    "AK2"
+   ]
+  },
+  "CD-M4": {
+   "title": "Chapter 22’s files table repeats rows.",
+   "what_and_fix": "Where: s-22-files; the files extra in `phase4_ch22_build.py` (from the manifest’s carried_by rows). What: `20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png` six times and `20261128_Email-Working-Issue.html` twice; chapter 23’s 400 and 800 px avatars are listed here and not in s-23-files. Chapter 20’s table has no repeats. Fix: one row a file; the 1,080 px avatar once in each chapter, the 400 and 800 px files in chapter 23’s table.",
+   "owner": "design director (generator); engineer if the manifest’s carried_by rows are the cause",
+   "items": [
+    "C22"
+   ]
+  },
+  "CD-M5": {
+   "title": "\"Public Law 119-12\" breaks at its hyphen on two cards.",
+   "what_and_fix": "Where: A35 `x-4` (`20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png`) and carousel slide 5, in s-23-5-correct and s-23-7-correct; `renderers/social.mjs` and the editor’s A35 words. What: \"it became Public Law 119-\" / \"12.\", a broken identifier and a one-word last line (D4-650). Fix: keep the number together (a no-wrap span, or U+2011 if Inter draws it) and rebalance the lines; rerun A35 and its plates.",
+   "owner": "editor (words), engineer (renderer and exports)",
+   "items": [
+    "C23-X",
+    "C23-I",
+    "C23",
+    "AK2"
+   ]
+  },
+  "CD-M6": {
+   "title": "S20’s axis rules run through the record line on TikTok photo 2.",
+   "what_and_fix": "Where: A40 `photo-2` (`20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp`) and s-23-19-correct; `renderers/social.mjs`, A40’s layout. What: both vertical axis rules continue through \"Record: Census Bureau, Housing\" (seen at true size); BB14-2’s band is the same place. Fix: set the record line below the chart drawing’s whole box, never inside it, 14 px or more from the sign-off; rerun A40; the data lead signs off.",
+   "owner": "engineer; data visualization lead signs off",
+   "items": [
+    "C23-K",
+    "C23",
+    "AK2"
+   ]
+  },
+  "CD-M7": {
+   "title": "Rule 23.20’s demonstration does not match the photos it describes.",
+   "what_and_fix": "Where: s-23-20-correct; `phase4_ch23_build.py`, A40’s photo words and description (the rows that hard-code 'Finding · Housing'). What: the table and the description give photo 1 as \"Finding · Housing The homeownership rate … Documented: a Census Bureau survey\", while the photo draws \"Finding · Documented: a Census Bureau survey\" then the headline and a record line; the record lines of photos 1, 3 and 4 are missing from both. Fix: the editor settles photo 1’s kicker once; then the table rows and the description are built from the same word list the renderer draws, in its order, record lines included.",
+   "owner": "editor (words), design director (generator)",
+   "items": [
+    "C23-K",
+    "C23"
+   ]
+  },
+  "CD-M8": {
+   "title": "Four failure plates draw invented or empty charts.",
+   "what_and_fix": "Where: s-22-6-failure in `phase4_ch22_build.py` (`s22_6_failure`), and s-23-9-failure, s-23-19-failure and s-23-13-failure in `phase4_ch23_build.py` (`s23_9_failure`, `s23_19_failure`, `s23_13_failure`). What: s-22-6-failure’s line comes from `30 + (i * 7 % 11) + i * 1.6` under S28’s real source line; s-23-9-failure’s 50 dots come from `cy = 20 + (i * 13 % 37)` and are captioned \"The chart’s page drawing posted as it is\"; s-23-19-failure’s bars are widths `20 + 4 * i` where S20 is a slope chart; s-23-13-failure is a box reading \"Chart S04, drawn by the chart kit\", the grey box Master Brief section 6 rules out. Fix: draw each failure from the chart kit’s own drawing (S28 drawn for the 728 px column and shown at 358 px, S95’s page drawing scaled into the feed card, S20’s 722 px drawing on the photo, S04 in the wide frame without its source line), as the correct plates already place them; the data lead signs off.",
+   "owner": "design director; data visualization lead signs off",
+   "items": [
+    "C22-P",
+    "C22",
+    "C23-I",
+    "C23-K",
+    "C23-V",
+    "C23"
+   ]
+  },
+  "CD-M9": {
+   "title": "On a phone the carousel’s slides draw their words near 5 px.",
+   "what_and_fix": "Where: s-23-7-correct at 390 and 360 px; `phase4_ch23_build.py` layout (D4-657 set two slides a row at 32 percent). What: two slides a row at about 138 px, so 36 px card words land near 4.6 px, where chapter 23’s upright frames go one a line under 48em (D4-816) and named place 9 asks for words a reader can read. Fix: one slide a line under 48em, each at the column’s width, as D4-816 does; keep two a row from 48em.",
+   "owner": "design director",
+   "items": [
+    "C23-I",
+    "C23"
+   ]
+  }
+ },
+ "should_fix": {
+  "CD-S1": "Measure notes sit inside the drawn pages and, in frames shown at 50 percent, draw at 3 to 6 px (s-22-opener, s-22-1, s-22-3, s-22-4; s-23-15 and s-23-21’s 1440 px frames). Move each to the frame’s legend under the page, as DQ-4 did for overlay labels. Owner: engineer (`substack.mjs`, `social.mjs` est_tag), editor for the words.",
+  "CD-S2": "Rule 22.7’s title says the square \"every crop keeps\" while its plate shows the 9:16 crop cutting the headline. Say \"each crop in Substack’s lists keeps\" and add that the Share Center’s 9:16 crop cuts the sides. Owner: editor.",
+  "CD-S3": "Chapter 22’s opening instruction speaks for the email alone; write one sentence for the chapter, such as \"Set up our Substack from our tokens, and build an email that reads with images off, in a dark mail app and as plain text.\" Redraw the opener as the post’s first screen at 390 px beside the email’s at 375 px, both at true size and each cropped at a paragraph’s end. Owners: editor, design director.",
+  "CD-S4": "Docket numbers break at their hyphens in the working email (\"FDA-2025-N-\" / \"2699.\") at 375 and 600 px. Wrap each in a no-wrap span in `email.mjs`; Substack’s own wrap of \"CNCS-2026-0364\" in s-22-5 is Substack’s and stays. Owner: engineer.",
+  "CD-S5": "Carousel slides 2 to 5 and TikTok photos 3 and 4 fill a third of their field. Set each slide’s step name in the title style with the date under it, and give photos 3 and 4 a short head in the section style, the editor’s words, so each slide fills its field as A33’s cards do; keep the floor and the safe boxes. Owner: design director, editor.",
+  "CD-S6": "Two counters on one picture: \"Step 4 of 6\" with \"Slide 3 of 6\" on the carousel and \"2 of 4\" on X. Write the step line \"Step 4 · February 13, 2025\", since the tracker draws all six steps. Owner: editor.",
+  "CD-S7": "Two upright grammars: the stills (A36, the Shorts cover, TikTok’s photos) end in a Charcoal band from y 1,380 to 1,920, while A38’s upright frames hold the band at y 1,128 to 1,248 with Newsprint under the apps’ own white words, and s-23-18’s grid shows both side by side. The design director rules one form, measured against Rule 05.1 on the area the apps leave visible, or Rule 23.11 says why video differs. Owner: design director.",
+  "CD-S8": "s-23-2-failure and s-23-8-failure type \"and\" for B and drop the kicker’s topic and the figure lines, so each shows more than its one fault; s-23-1-failure shows no circle on its Charcoal stage. Draw each from its correct card with only the one fault (DR-347’s principle), and draw the circle’s edge on s-23-1-failure. Owner: design director.",
+  "CD-S9": "The avatar size labels sit on their frames’ bottom rules in s-23-1-correct (YouTube, Threads, LinkedIn). Give each frame the labels’ height and 16 px more. Owner: engineer (`social.mjs`, A22’s views).",
+  "CD-S10": "s-23-10-correct’s caption says \"at true size with its safe zones\" over a frame shown at 65 percent with its switch off. Match the caption to the plate, or load the switch on. Owner: editor.",
+  "CD-S11": "s-23-files leaves out Rule 23.1’s avatar files and lists version B’s frame, which waits on Dustin (DR-350); mark it for board 2 or leave it out until he chooses. In the files tables, Inter’s contextual alternates draw \"1080x1350\" as \"1080×1350\", so a builder reading the table types a name that does not exist: set `font-feature-settings: \"calt\" 0` on file names in chapters 22 and 23 (chapter 20’s table, approved, goes to board 2 by name). Owners: design director, engineer.",
+  "CD-S12": "With the plate stage set to Charcoal, as in the capture set’s dark-surface test, the overlay lines take the stage’s light ink and vanish over the light frames (s-22-7, s-23-11). No reader meets a Charcoal stage in today’s page; draw both inks of `twin_lines` whatever the stage. Owner: engineer. Low."
+ },
+ "named_places": {
+  "15_board_2": "See board_2_must_show.",
+  "1_register_rows": "Not my lens; in passing I sharpen BB14-1: the PDF’s own text drops the ampersand too (pdftotext reads “The top fifth / the bottom fifth.”), and AL14-5 stands (`pdftotext -raw` gives “3.0%” twice on page 2).",
+  "2_hinge_headline_widths": "By eye at export size both headlines sit inside their boxes with B keylined on Newsprint; I measured nothing (CR measures).",
+  "9_phone": "Chapter 22’s wide frames draw at about a fifth of their size at 390 px (AL13b-4 stands); the carousel draws its words near 5 px (CD-M9); chapter 23’s wide frames take DR-332’s lines.",
+  "11_identity": "B on the Charcoal tile everywhere, the 96 px sign-off on every card band, the keyline on B on Newsprint on A27 and A33 at true size, the tagline exact on every header and end frame.",
+  "14_weight": "Yes: the 1440 px Substack and profile frames shown at 50 percent carry measure notes at 3 to 6 px no reader can read, and on a phone the carousel’s 2-up slides carry words near 5 px. Nothing should be cut (DR-271); CD-S1 and CD-M9 turn those bytes into words a reader meets."
+ },
+ "chapters_22_23_finished": "Not yet. Chapter 22’s working email and its Substack settings are work the best firms would sign once three correct plates stop showing the faults their rules teach (CD-M1 to CD-M3), the files table is mended (CD-M4) and s-22-6-failure draws S28 itself (CD-M8). Chapter 23 is the most thorough social chapter I have seen in a brand guide, exact and honest about what was measured, and its opener is the strongest page of the two; it is not signable while three failure plates draw invented or empty charts, a TikTok demonstration misstates its own photos, and two exports run rules or breaks through words (CD-M5 to CD-M9). After those, I would sign both with the Should fixes listed, and I would ask the design director for CD-S5 and CD-S7 before Phase 5: the carousel slides and TikTok’s text photos are correct templates, not yet signature work, and the upright video frames and stills should share one band.",
+ "board_2_must_show": [
+  "Every channel’s applications at true size with their overlays and export sizes, after the fix pass, with each Must fix that touched a correct plate or an export shown before and after at true size (s-22-3, s-22-7, s-22-10, A35 x-4, A40 photo 2).",
+  "DR-350, versions A and B side by side at a 390 px phone’s true scale (not the guide’s 278 px drawing), each with its smallest chart word and its source line’s size measured: by eye A’s chart words land near 9 px and its whole line near 8 px, B’s near 11 px. With version B, its caption file under AL-73’s options and the editor’s line under the second frame. My recommendation: B, with the whole line in the description and on the chart’s page and the source spoken, because a line no phone can read is not a source a viewer meets; whichever he chooses, a later pass can draw the chart by Rule 23.19’s method so its words reach 13 px.",
+  "DR-351: today’s story (A36) beside the S95 crop proposal at true size and in a phone with Instagram’s reply bar. My recommendation: keep A36 and leave S95’s spec as it is; the proposal’s words run to the 65 px side zones with no margin inside them, and a story with no alt is a pointer to the post, where the chart already is.",
+  "ED14-1 by name: chapter 16’s storyboard at 0:00 to 0:03 beside A38’s held title frame, and the two endings (chapter 16’s registration step, A38’s American Community Survey step) with the voice line that bridges a voting video to a comment on the ACS.",
+  "Chapter 16 by name: DD14-NF1 with EQ14-2, DL14-NF1 and AL14-1 with RL14-2, each original beside the proposal at true size.",
+  "The Substack questions: the wordmark upload test (RL13b2-4) with A23 and a 21:4 fallback drawn, so his answer can be either; the welcome emails’ cadence (ED2-NF4); the post’s Newsprint share under Substack’s layout (DD2-NF1); Instagram’s 3:4 beside our 4:5 (DD2-NF4).",
+  "The screenshots only his accounts can take (RL13b-1, RL13b-2, RL14-1, RL14-3, and the live sizes still unread), listed as a short checklist with the place each answer lands in the specifications file.",
+  "DD14-NF2 with RL14-5 and EQ14-1 and EQ14-3, low; and Inter’s × in file names in chapter 20’s approved table (CD-S11), by name.",
+  "The rescore table after the fix pass, with every item still under 4 named with its reason."
+ ],
+ "distinctiveness_test": [
+  {
+   "view": "A33’s cards and A27’s share image, marks covered by eye",
+   "verdict": "Read as ours at once: the hinge headline’s red B with its keyline and the Charcoal foot band."
+  },
+  {
+   "view": "The working email at 600 px, masthead covered by eye",
+   "verdict": "Reads as ours by the Charcoal docket panel, the hinge divider and the keylined red ask; the system-font headlines carry less."
+  },
+  {
+   "view": "X, YouTube and LinkedIn headers and the YouTube thumbnail, avatar covered by eye",
+   "verdict": "Narrow: Inter Tight 800 over a Charcoal strip, no B, no red, no sign-off."
+  },
+  {
+   "view": "A38’s video frames",
+   "verdict": "Read as ours by L8 at the corner and the Charcoal band."
+  }
+ ],
+ "risks_for_dustin": [
+  "The channel headers carry the tagline alone (D4-810). Beside the avatar they read as ours; covered, they read as any publication’s. A sign-off would need a taller strip, so I would judge them on board 2 with the avatar in place and change nothing now.",
+  "A chart still in a Substack post sets its words 1.6 times the post’s body on a desktop, and its source line prints twice, once in the picture and once in the caption. Both follow from one picture serving every width and from Rule 13.6; I would keep them.",
+  "The video’s step asks a viewer of a voting video to comment on the American Community Survey (RL14-11). It is real, national and dated, but the voice needs a line that says why it follows."
+ ],
+ "questions_for_dustin": [],
+ "questions_note": "None new from my lens; DR-350 and DR-351 carry my recommendations in board_2_must_show.",
+ "weight": {
+  "page_bytes": 14666602,
+  "chapter_22_bytes": 354442,
+  "chapter_22_allocation": 386000,
+  "chapter_23_bytes": 765805,
+  "chapter_23_allocation": 875000,
+  "projection": "15.76 MB",
+  "note": "Figures from the brief; I measured none myself."
+ },
+ "decisions": [
+  "- D4-xxx | The creative director scores the brief’s items as it defines them, C23-I as Rules 23.7 to 23.10, though the chapter places 23.7 in its Threads group | The brief names the items; the chapter’s grouping changes no score"
+ ],
+ "tested": [
+  "Read CLAUDE.md, my role file, Master Brief sections 1 to 7, 11, 16, 18 and 22, the review brief whole, the decision log from chat 13b on (headings, Dustin’s answers, the design director’s and engineers’ rows, chat 14b’s opening), the register’s rows from line 946 on, and V38’s section 2C.",
+  "Read chapters 22 and 23’s words whole from their JSON files.",
+  "Looked at all 76 plates at 1440 px Newsprint in contact sheets at 0.8 scale, 11 of them at 390 px at 1x, 7 on the Charcoal stage at 0.5, and crops of s-22-3, s-22-7, s-22-10, s-23-1, s-23-9-failure and s-23-19-failure at 2x; one rule capture (22.1) at 1x.",
+  "Looked at exports at true size or a known scale: A27, A33’s LinkedIn card, A35’s four squares, A36 and its proposal, A38’s four upright frames and both S04 versions at a 390 px phone’s scale, A40’s five photos and photo 2 at true size, chapter 20’s share preview for comparison.",
+  "Read the A43 PDF with pdfinfo and pdftotext (layout and raw) for pages 1, 2 and 5.",
+  "Counted the files tables’ rows by script (s-20, s-22, s-23) and read the generator code for three failure plates and the A40 words, and the renderer lines for A27’s crops view, the ground label and A29’s end crop."
+ ],
+ "not_tested": [
+  "No browser opened; every judgment comes from the shared capture set and the exports.",
+  "No pixel measurement of contrast, Newsprint shares or headline widths; sizes quoted at phone scale are by eye unless a spec states them.",
+  "`tools/pdf_tags.py` would not run with the PDF alone (it asks for more arguments), so the PDF’s tag tree is not checked by me.",
+  "The wall test was made by eye, without covered copies.",
+  "The 1024 and 360 px captures, the rule captures but 22.1, 65 of the 76 plates at 390 px and 69 on Charcoal were not looked at.",
+  "No figure was checked against its source; the evidence reader owns that."
+ ]
+}

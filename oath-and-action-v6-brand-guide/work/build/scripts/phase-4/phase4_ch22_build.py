@@ -907,7 +907,14 @@ VIEW_WORDS = {'1080': '1,080 px, the file', 'substack-sizes': 'the sizes Substac
               '600-light': '600 px, light', '375-light': '375 px, light', '600-dark': '600 px, dark',
               '375-dark': '375 px, dark', '600-images-off': '600 px, images off', '375-images-off': '375 px, images off',
               '375-light-screen': '375 px, first screen', '375-end': '375 px, the end', 'plain-text': 'the plain-text part',
-              'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen'}
+              'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen',
+              # chat 14b (AL13b-4, DR-332): the lines under 48em and the working email's lines at every width; the design
+              # director's drafts, for the editor to write (each page line names its page, since a plate may show two)
+              'page_line': {'A26': 'Open the post’s first screen at 1440 px, at true size',
+                            'A28': 'Open the welcome page at 1440 px, at true size'},
+              'file_line': 'Open the {size} file at true size',
+              'email_line': 'Open the working email, the HTML file a sending service takes',
+              'plain_line': 'Open the working email’s plain-text part'}
 
 WCAG = {
     '22.4': ['1.3.1', '1.4.5', '2.4.6'],
@@ -1122,26 +1129,120 @@ def scale_words(aid, keys):
     return ', ' + VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
 
 
+# chat 14b (AL13b-4, D4-720, D4-846): DR-332's phone treatment, as chapter 23 takes it (AL-71, D4-817, DD-4f). Under 48em a
+# page or its first screen at 1440 px gives way to a line that opens the kit's PNG of that page, once the kit exports one
+# (until then it stays a frame); a frame of a landscape file over 1,000 px wide keeps its frame and gains a line that
+# opens the file; a frame of a part with no file of its own stays a frame (D4-557: the header at 1440, the post's chart at
+# 1440). The working email's HTML and plain-text files have their lines at every width under each plate that draws the
+# email at 600 px, which a phone shows at about half size. The links are relative: the exports go up beside the published
+# page, as chapters 20 and 23's lines open them.
+EXPORT_HREF = 'exports/{file}'
+PAGE_KEYS = {('A26', '1440-screen'), ('A28', '1440')}
+_MAN = []
+_MAN_FILE = []
+
+
+def _manifest():
+    if not _MAN and not _MAN_FILE:
+        man = sorted(EXPORTS.glob('*_Phase-4-Exports-Manifest.json'))
+        _MAN_FILE.extend(man[-1:])
+        _MAN.extend(json.loads(man[-1].read_text())['files'] if man else [])
+    return _MAN
+
+
+def export_of(aid, key, fmt='png'):
+    """The export a view stands for, from the kit's manifest: its own file, never an overlay twin."""
+    for f in _manifest():
+        if (f.get('spec') == aid and f.get('view') == key and f.get('format') == fmt and not f.get('overlay')
+                and (EXPORTS / f['file']).exists()):
+            return f
+    return None
+
+
+def views_of(aid):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    return {v['key']: v for v in json.loads(f.read_text()).get('views', [])} if f.exists() else {}
+
+
+def _line(cls, f, words):
+    return f'<p class="{cls}"><a href="{EXPORT_HREF.format(file=f["file"])}">{_esc(words)}</a></p>'
+
+
+def page_line(aid, key):
+    """Under 48em, the line a page's row gives way to, in words that name the page (a plate may show two applications)."""
+    f = export_of(aid, key) if (aid, key) in PAGE_KEYS else None
+    return _line('wl', f, VIEW_WORDS['page_line'][aid]) if f else ''
+
+
+def file_line(aid, key):
+    """Under 48em, the line under a frame of a landscape file over 1,000 px wide, opening the file at true size."""
+    v = views_of(aid).get(key)
+    if (aid, key) in PAGE_KEYS or not v or v['w'] <= 1000 or v['w'] <= v.get('h', 0):
+        return ''
+    f = export_of(aid, key)
+    return _line('fl', f, VIEW_WORDS['file_line'].format(size=f['size'])) if f else ''
+
+
+def email_lines():
+    """The working email's HTML and its plain-text part, opened at every width (AL13b-4)."""
+    m = _manifest()
+    one = lambda fmt: next((f for f in m if f.get('spec') == 'A29' and f.get('format') == fmt
+                            and (EXPORTS / f['file']).exists()), None)
+    html, txt = one('html'), one('txt')
+    if not html or not txt:
+        raise Waiting('the kit has not exported the working email’s HTML and plain-text files yet')
+    return _line('pl', html, VIEW_WORDS['email_line']) + _line('pl', txt, VIEW_WORDS['plain_line'])
+
+
+# Under 48em a plate with a page's line is a flex column: every other row first, 32 px apart (24 px under each and the
+# 8 px gap), then the lines, 8 px apart, each a link 24 px tall or more in the small body style (D4-560, AL-71). One class
+# a selector step, since the chapters' sx- prefix reaches no chained class (D4-560)
+NARROW = ('.fl{display:none}.wl{display:none}'
+          '.pl{margin:8px 0 0;font:var(--oa-type-body-small)}'
+          '.pl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
+          '@media (max-width:47.99em){.fl{display:block;margin:8px 0 0;font:var(--oa-type-body-small)}'
+          '.fl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}'
+          '.w:has(>.wln){display:flex;flex-direction:column;row-gap:8px}'
+          '.w:has(>.wln)>.rw2{margin-top:0;margin-bottom:24px}.w:has(>.wln)>.wln{margin-bottom:0}.w>.wln{order:1}'
+          '.w>.wln>:not(.wl){display:none}.w>.wln>.wl{display:block;margin:0;font:var(--oa-type-body-small)}'
+          '.wl a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-minimum)}}')
+# chat 14b: the lines' style in a block of its own after the legend's, so the rows' and the legend's blocks stay
+# the ones C1's step 3a draws once, in the order its cascade check keeps; pruning empties it where a plate has no line
+NARROW_STYLE = f'<style>{NARROW}</style>'
+
+
 def rows(aid, layout, switch_on=()):
     """One placeholder a row, each under a line naming its views and its scale. A view that shows a size a reader meets
     (sizes, crops, phones, the email at 600 and 375 px) takes a row of its own or a row of views its own width, so the row's
-    one scale (contract C4) leaves it at true size (DD-3). A row whose first view is in switch_on opens with its overlay on."""
-    return ''.join(f'<div class="rw2"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}{scale_words(aid, r)}</p>'
-                   f'{app(aid, " ".join(r), "on" if r[0] in switch_on else None)}{legend(aid, r)}</div>' for r in layout)
+    one scale (contract C4) leaves it at true size (DD-3). A row whose first view is in switch_on opens with its overlay on.
+    Under 48em a page's row gives way to its line, and a wide file's frame keeps a line under it (DR-332, AL-71)."""
+    out = ''
+    for r in layout:
+        each = [page_line(aid, k) for k in r]
+        wl = ''.join(each) if all(each) else ''
+        out += (f'<div class="{"rw2 wln" if wl else "rw2"}"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}'
+                f'{scale_words(aid, r)}</p>{app(aid, " ".join(r), "on" if r[0] in switch_on else None)}{legend(aid, r)}'
+                f'{wl}{"".join(file_line(aid, k) for k in r)}</div>')
+    return out
 
 
-def kit_correct(sid, rid, parts, notes, switch_on=()):
-    """A correct plate: the kit's frames, row by row, for one or more applications."""
+def plate_inputs(apps, body):
+    return [KIT_PLATES / f'{a.lower()}.json' for a in apps] + (_MAN_FILE if 'href="exports/' in body else [])
+
+
+def kit_correct(sid, rid, parts, notes, switch_on=(), tail=''):
+    """A correct plate: the kit's frames, row by row, for one or more applications, and any lines that follow them."""
     r = R[rid]
-    html = css(ROWS_CSS) + LG_STYLE + '<div class="w">' + ''.join(rows(aid, layout, switch_on) for aid, layout in parts) + '</div>'
-    return spec(sid, html, rid, r['correct_alt'], kit_inputs=[KIT_PLATES / f'{a.lower()}.json' for a, _ in parts],
-                notes=notes)
+    body = ''.join(rows(aid, layout, switch_on) for aid, layout in parts) + tail
+    html = css(ROWS_CSS) + LG_STYLE + NARROW_STYLE + '<div class="w">' + body + '</div>'
+    return spec(sid, html, rid, r['correct_alt'], kit_inputs=plate_inputs([a for a, _ in parts], body), notes=notes)
 
 
 # ------------------------------------------------------------------------------------------------ the plates
 def s_opener():
-    html = css(ROWS_CSS) + LG_STYLE + f'<div class="w">{rows("A26", [["1440-screen"]])}{rows("A29", [["375-light-screen"]])}</div>'
-    return spec('s-22-opener', html, None, W['opener_alt'], kit_inputs=[KIT_PLATES / 'a26.json', KIT_PLATES / 'a29.json'],
+    body = rows('A26', [['1440-screen']]) + rows('A29', [['375-light-screen']])
+    html = css(ROWS_CSS) + LG_STYLE + NARROW_STYLE + f'<div class="w">{body}</div>'
+    return spec('s-22-opener', html, None, W['opener_alt'], kit_inputs=plate_inputs(['A26', 'A29'], body),
                 notes='Drawn by the application kit: A26’s first screen at 1440 px and A29’s at 375 px.')
 
 
@@ -1342,7 +1443,7 @@ def s22_7_failure():
 
 def s22_8_correct():
     return kit_correct('s-22-8-correct', '22.8', [('A29', [['600-light'], ['375-light']])],
-                       'Drawn by the application kit (A29, the whole email at both widths).')
+                       'Drawn by the application kit (A29, the whole email at both widths).', tail=email_lines())
 
 
 SHRUNK = ('.sh{container-type:inline-size;width:min(100%,15rem);border:1px solid var(--oa-color-border-hairline-on-newsprint);'
@@ -1366,7 +1467,7 @@ def s22_8_failure():
 
 def s22_9_correct():
     return kit_correct('s-22-9-correct', '22.9', [('A29', [['600-images-off'], ['375-dark']])],
-                       'Drawn by the application kit (A29, images off and the dark treatment).')
+                       'Drawn by the application kit (A29, images off and the dark treatment).', tail=email_lines())
 
 
 DARK = ('.dm{display:flex;align-items:center;height:88px;padding:0 24px;max-width:37.5rem;'
@@ -1404,7 +1505,7 @@ def s22_10_failure():
 
 def s22_11_correct():
     return kit_correct('s-22-11-correct', '22.11', [('A29', [['plain-text']])],
-                       'Drawn by the application kit (A29, the plain-text part).')
+                       'Drawn by the application kit (A29, the plain-text part).', tail=email_lines())
 
 
 PLAIN = ('.pt{max-width:24rem;padding:16px 20px;background:var(--oa-color-surface-white);'

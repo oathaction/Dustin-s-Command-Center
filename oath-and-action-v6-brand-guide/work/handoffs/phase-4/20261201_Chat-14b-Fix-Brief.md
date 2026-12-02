@@ -80,3 +80,19 @@ The editor's turn in both generators first (items 1 to 6, about 30 minutes), the
 ## 6. The review's addendum
 
 The main session appends each reader's Must and Should items here by code, with the owner, as each report lands. Read this section again whenever the main session tells you it grew.
+
+### Addendum 1, 00:15 UTC December 2: words and readers (CE, DF, RP) and evidence and balance (ST, NB)
+
+Read each item in full in its report: `work/handoffs/phase-4/20261202_Chat-14b-Review-Words-Readers.md` and `20261202_Chat-14b-Review-Evidence-Balance.md`. The sign-off of any word that states or frames a chart's figure (card headlines, post words, cues under S04, A40's photos) comes from the evidence reader, resumed, in place of a new data lead run; write each such change under "For sign-off" in your notes.
+
+| Code | What | Owner |
+|---|---|---|
+| CE1 (Must) | Six card hinge headlines and A33 `linkedin`'s kicker break approved Rules 02.27, 01.19 and 01.21. For each card, either a hinge headline in Rule 02.27's form (its first half a rule a reader could look up) or a plain headline from the chart's finding with no B, as Rule 14.141's social data card does; the report's drafts are a start. Every alt, short alt, post and table that quotes a headline follows (BB14-1's alt included). | Editor (words); design director (widths: named place 2 moves with the words); engineer (rebuilds) |
+| CE2 (Must) | Rule 23.4's rule sentence, Rule 22.7's title and Crops row, and Rule 23.20's table and model description against their own plates; read A40's words from the renderer's word record if that can be done simply. | Editor; engineer for a word record |
+| CE3 and ST-3 (Must) | The video's script carries "Illustrative" in the captions extra's caption, under the transcript's title, in a `NOTE` block in each WebVTT file and in the manifest's note for all five caption and transcript files; the extra's caption says "each line 34 characters or fewer". | Editor (words); engineer (`video-frame.mjs`, manifest) |
+| RP1 (Must) | The cues and the description say the step's survey is a different one ("The Bureau runs another survey, / the American Community Survey, …"); the transcript's step line gives the email address and the docket (with AL14-7); TikTok's photo 5 gains "a different Census Bureau survey". | Editor; engineer (A38, A40 rebuilt) |
+| ST-1 (Must) | "274 laws in 2023 and 2024": name the Congress and its years without tying the laws to the calendar, on the card, its alts and its post (A32, A33). S17's approved title is for Dustin on board 2. | Editor; engineer (A32, A33 rebuilt) |
+| ST-2 | Four platform facts print our numbers under a platform's name (YouTube's safe area, the end-screen zone, X's link card crop, Meta's ad zones used for organic posts). | Editor; engineer (A38, A39) |
+| ST-4 to ST-8 | The business applications post names its release; chapter 22's FDA source line whole; Rule 22.10's quoted definition marked where it is cut; A40's photo 4 and description carry S20's note on the 2015 start (design director checks the fit at the 36 px floor); chapter 23's opening sentence on what is real. | Editor; design director (ST-7's fit); engineer (A40) |
+| NB-1 | Chapter 22 counted alone breaks Rule 01.9's one-in-four limit: S20's finding joins a welcome email, as D4-573 planned, counting steps as examples as chat 13b did. No example is swapped to even a side. | Editor (words); design director (if a plate moves) |
+| CE4 onward, DF and RP's other rows | The report's Should fix items, each with its owner as the report names it. | As named |

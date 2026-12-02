@@ -430,7 +430,8 @@
   "notes": "Drawn by the application kit (A30); every position on X’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a30.json": "ff700c7f4d68a8f0442922a772b639047f0e05120e07c6721d97b1024fffe5f3"
+   "work/build/app-kit/plates/a30.json": "ff700c7f4d68a8f0442922a772b639047f0e05120e07c6721d97b1024fffe5f3",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c90e75d0a36b4277acfcf5a2b8a51427ee0f8a6b4c9b64fc6092850ce7372462"
   }
  },
  "s-23-4-failure": {
