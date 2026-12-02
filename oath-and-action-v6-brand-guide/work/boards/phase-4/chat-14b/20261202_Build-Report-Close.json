@@ -1,6 +1,6 @@
 {
- "page": "/tmp/claude-0/-home-user-Dustin-s-Command-Center/720e708c-26eb-5d5b-9f1c-9889b1d2f4f0/scratchpad/c14b/close/guide.html",
- "built": "2026-12-02T02:31:42",
+ "page": "/tmp/claude-0/-home-user-Dustin-s-Command-Center/720e708c-26eb-5d5b-9f1c-9889b1d2f4f0/scratchpad/c14b/close2/guide.html",
+ "built": "2026-12-02T03:46:44",
  "chapters": [
   "01",
   "02",
@@ -32,9 +32,9 @@
  "specimens_placed": 842,
  "tokens": "tokens.css",
  "demo": false,
- "bytes": 14646893,
+ "bytes": 14646880,
  "weight": {
-  "bytes": 14646893,
+  "bytes": 14646880,
   "budget_page": 15500000.0,
   "limit": 16000000,
   "parts": {
@@ -137,7 +137,7 @@
     "budget": 386000
    },
    "23": {
-    "bytes": 759356,
+    "bytes": 759343,
     "budget": 875000
    },
    "26": {
@@ -394,7 +394,7 @@
    }
   },
   "pass": {
-   "before": 15719671,
+   "before": 15719658,
    "css": {
     "bytes_saved": 59802,
     "blocks": 1115
@@ -404,11 +404,11 @@
     "images": 9,
     "shown_pngs": 13
    },
-   "after": 15659313,
+   "after": 15659300,
    "bytes_saved": 60358
   },
   "c1": {
-   "before": 15659313,
+   "before": 15659300,
    "steps": [
     "3a",
     "3b",
@@ -912,7 +912,7 @@
     "text": 37711,
     "attribute_values": 1037
    },
-   "after": 14646893,
+   "after": 14646880,
    "bytes_saved": 1012420
   },
   "sprites": {
@@ -923,7 +923,7 @@
   },
   "fonts_files": 255920,
   "projection": {
-   "page_bytes": 14646893,
+   "page_bytes": 14646880,
    "unbuilt": {
     "24": 338000,
     "25": 214000,
@@ -932,7 +932,7 @@
    },
    "held_to_allocation": {
     "22": 45671,
-    "23": 115644
+    "23": 115657
    },
    "projected_bytes": 15760208,
    "budget": 15500000.0,
@@ -972,9 +972,9 @@
      "room": 45671
     },
     "23": {
-     "bytes": 759356,
+     "bytes": 759343,
      "allocation": 875000,
-     "room": 115644
+     "room": 115657
     }
    },
    "chapter_14_rules": {
@@ -1031,7 +1031,7 @@
     "room_under_16mb": 239792,
     "room_under_15_5mb": -260208,
     "built_chapters_median": 343965,
-    "built_chapters_mean": 444142,
+    "built_chapters_mean": 444141,
     "built_chapters_counted": 23
    },
    "past_15_5mb": true
@@ -1332,7 +1332,7 @@
    },
    "projection": 15760208,
    "projection_with_forecast": {
-    "low": 15400788,
+    "low": 15400775,
     "mid": 15731780,
     "high": 17280912
    }
@@ -2335,12 +2335,12 @@
   "chapter 20: weighs 786,585 bytes against its allocation of 757,000 (104 percent), over it, reported (DR-271)",
   "chapter 21: weighs 1,258,000 bytes against its allocation of 655,000 (192 percent), over it, reported (DR-271)",
   "chapter 22: weighs 340,329 bytes against its allocation of 386,000 (88 percent), 45,671 bytes to spare",
-  "chapter 23: weighs 759,356 bytes against its allocation of 875,000 (87 percent), 115,644 bytes to spare",
+  "chapter 23: weighs 759,343 bytes against its allocation of 875,000 (87 percent), 115,657 bytes to spare",
   "chapter 14: with the chart kit weighs 2,855,902 bytes (2.856 MB), over its stop of 2,803,941 bytes (DR-227, raised by DR-238), reported; the studio raises it and logs the raise (DR-271)",
   "chapter 14: round 5's plates as placed, with their frames: s-14-selection-guide 152,269 bytes; s-14-palette-spec 84,937 bytes; Rule 14.142 34,757 bytes; Rule 14.143 45,653 bytes; Rule 14.144 69,866 bytes",
-  "page weight: Phase 4's 2 chapters still to build are projected at their own allocations (24: 338,000; 25: 214,000), 552,000 bytes in all; for the page to stay under 16 MB they may average 395,896 bytes each, and 145,896 to stay under the 15.5 MB warning; today's 23 built chapters other than 14 weigh 343,965 bytes at the median and 444,142 on average (ST-S10)",
+  "page weight: Phase 4's 2 chapters still to build are projected at their own allocations (24: 338,000; 25: 214,000), 552,000 bytes in all; for the page to stay under 16 MB they may average 395,896 bytes each, and 145,896 to stay under the 15.5 MB warning; today's 23 built chapters other than 14 weigh 343,965 bytes at the median and 444,141 on average (ST-S10)",
   "page weight: early warning: the projected page weighs 15.76 MB (today's 14.65 MB plus 0.95 MB for the chapters not yet built and 0.16 MB still to come in chapters being built), past the 15.5 MB line, 260,208 bytes over it and 239,792 under the 16 MB limit; reported, not failed (Gate 3 report, section 9; DR-271)",
-  "page weight: 1b's forecast beside the projection (DR-331): chapters 22 to 25, 27 and 28 from units measured on this page come to low 1,724,638, mid 2,184,572 and high 3,733,704 bytes against 2,213,000 allocated; with them in place of the allocations the page projects to low 15,400,788 (599,212 under 16 MB), mid 15,731,780 (268,220 under 16 MB) and high 17,280,912 (1,280,912 past 16 MB), beside the build's 15,760,208. Mid by chapter: 22 380,700; 23 869,785; 24 302,345; 25 231,742; 27 200,000; 28 200,000. Units (low / mid / high): a rule's words and frames 6,726 / 7,774 / 8,994; a failure plate 3,879 / 4,393 / 5,113; a web page frame 14,498 / 24,152 / 29,016; a renderer's style 2,011 / 19,389 / 75,909; a detail plate 9,109 / 20,566 / 43,457",
+  "page weight: 1b's forecast beside the projection (DR-331): chapters 22 to 25, 27 and 28 from units measured on this page come to low 1,724,638, mid 2,184,572 and high 3,733,704 bytes against 2,213,000 allocated; with them in place of the allocations the page projects to low 15,400,775 (599,225 under 16 MB), mid 15,731,780 (268,220 under 16 MB) and high 17,280,912 (1,280,912 past 16 MB), beside the build's 15,760,208. Mid by chapter: 22 380,700; 23 869,785; 24 302,345; 25 231,742; 27 200,000; 28 200,000. Units (low / mid / high): a rule's words and frames 6,726 / 7,774 / 8,994; a failure plate 3,879 / 4,393 / 5,113; a web page frame 14,498 / 24,152 / 29,016; a renderer's style 2,011 / 19,389 / 75,909; a detail plate 9,109 / 20,566 / 43,457",
   "chapter 14's plates: all 95 finished specimens are placed, none still to come; -199,308 bytes of room under its 2,803,941 byte stop, after the renderer grown to 97 forms, 571,236, the parts that are not plates, 280,464, and the chapter as built, 2,151,549",
   "chart s-14-s05 weighs 30,312 bytes, over three times its tier's average of 8,192; approved on board 1 at up to 31,961 bytes, so listed here and not failed",
   "chart s-14-s13 weighs 33,488 bytes, over three times its tier's average of 8,192; approved on board 1 at up to 47,212 bytes, so listed here and not failed"

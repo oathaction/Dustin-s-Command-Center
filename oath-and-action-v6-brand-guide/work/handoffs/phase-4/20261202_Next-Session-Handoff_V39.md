@@ -35,7 +35,7 @@ The evidence reader signed off every word that states or frames a chart (SB-1, 1
 
 **The page of record:** the strict build of commit c1f320f7, 14,646,880 bytes, 24 chapters, 444 rules, 842 specimens, exit 0, 0 warnings. Chapter 22 340,329 against 386,000; chapter 23 759,343 against 875,000; chapters 16, 20 and 21 at 285,534, 786,585 and 1,258,000. The projection is 15.76 MB, about 240,000 bytes under 16 MB. 194 of 194 exports pass `check-dimensions.py`.
 
-**The closing check:** CLOSING_CHECK
+**The closing check:** the four-width guide check without screenshots on a clean worktree of c1f320f7 passed, 03:46:47 to 04:47:48 UTC: 1440, 1024, 390 and 360 px, 444 rules, 898 specimens, 5,381 same-page links, 0 failures, and every other test passed (D4-942). The first run, on 6f01e99c, failed at 360 px on 29 overlay keys drawn at 12.86 px in three chapter 23 plates (D4-941); it is kept but not counted. Both runs' results and build reports are in `work/boards/phase-4/chat-14b/`.
 
 **A container restart** at about 01:12 UTC stopped both engineers mid-run; what was on disk was committed first, the Python packages reinstalled, and both resumed by ID with nothing lost.
 
@@ -138,6 +138,7 @@ How to work with me:
 **Created**
 - `work/handoffs/phase-4/20261201_Chat-14b-Review-Brief.md`, `20261201_Chat-14b-Fix-Brief.md`; the reports `20261202_Chat-14b-Review-Evidence-Balance.md`, `-Review-Accessibility.md`, `-Review-Words-Readers.md`, `-Review-Craft-Brand.md`, `-Review-Production.md`, `20261202_Chat-14b-CD-Review.md`, `-CD-Scores.json`, `-CD-Rescore.md`, `-CD-Rescore.json`; the owners' notes `20261202_Chat-14b-Editor-Notes.md`, `-Design-Director-Notes.md`, `-Engineer-Notes.md`, `-Engineer-T-Notes.md`, `-Clerk-Notes.md`; the producer's files in `work/handoffs/phase-4/chat-14b-production-test/`; this handoff
 - `work/build/app-kit/README.md`; `work/build/scripts/phase-4/review_capture.cjs` and `browsers_gate.sh`
+- `work/boards/phase-4/chat-14b/`: `20261202_Guide-Check-Four-Widths-Results.json` and `20261202_Build-Report-Close.json` (the closing check), `20261202_Guide-Check-Four-Widths-Results-Failed.json` and `20261202_Build-Report-Close-Failed.json` (the failed first run)
 - From chat 15a's merge: 35 files (C-227)
 
 **Modified**
