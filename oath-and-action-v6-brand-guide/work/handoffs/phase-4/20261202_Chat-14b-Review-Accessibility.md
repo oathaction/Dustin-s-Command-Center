@@ -4,46 +4,170 @@ Started December 1, 2026, 23:56 UTC (read with `date -u`). Reader: oa-ux-accessi
 
 ## Where I am
 
-00:02 UTC (December 2). Read the brief, CLAUDE.md, the role file, AL-25 to AL-74, the fix brief and the register's rows. Snapshot of commit 195d7506's exports, kit, generators and chapter 19's generator taken into my scratch by `git archive` at 23:57 UTC, and both generators' `--page-words all` dumped at 00:01 UTC while they still matched HEAD, so every check reads the page of record's inputs even while the fix pass edits the live files. Done so far: caption files, transcript, the PDF's tags and text (no browser). Browser checks next.
+00:20 UTC (December 2). Draft written from the checks run so far: the caption files, the transcript, the PDF, both generators' words, every frame's alt against its words, contrast on 41 export views and the PDF's pages, the guide at 1440, 390, 360, 320 and 720 px, forced colors and text spacing. Still to run: the working email in the browser, the overlays of A22, A23, A25 and A29, and a check of Rule 23.21's lines at 390 px. Every finding below may still be re-ranked.
 
-00:12 UTC. The 1440 px browser batch ran 00:03:04 to 00:05:08 UTC (gate read "OK to open one" first; closed after). Interim findings below are drafts until the phone batch, the email and the export contrast are done.
+How I read the page of record's inputs while the fix pass edits the live files: at 23:57 UTC I took commit 195d7506's exports, kit, generators, chapter JSON files and chapter 19's generator into my scratch by `git archive`, and at 00:01 UTC I dumped both generators' `--page-words all` while they still matched HEAD.
 
-A note for the main session, not a finding about the chapters: at 23:59:42 UTC someone ran `tools/pdf_tags.py` on the repository's A43 PDF. `git status` shows `20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf` modified (same size, 693 bytes differ: the tool renumbers the metadata object, 409 to 408, on a second pass). I ran the tool only on copies in my scratch; my copy's output is byte for byte the repository's file now, so the change is that tool's rewrite. The brief's section 5 tells readers to run `pdf_tags.py <pdf>`, and the tool rewrites the file it reads.
+A note for the main session, not a finding about the chapters: at 23:59:42 UTC someone ran `tools/pdf_tags.py` on the repository's A43 PDF. `git status` shows `work/build/exports/phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf` modified (same size; 693 bytes differ, because the tool renumbers the metadata object, 409 to 408, on a second pass). I ran the tool only on copies in my scratch; my copy's output is byte for byte the repository's file now, so the change is that tool's own rewrite. The brief's section 5 tells readers to run `pdf_tags.py <pdf>`, and the tool rewrites the file it reads. The engineer's rebuild of A43 (AL14-4, AL14-5) replaces the file anyway; until then the main session may want it restored.
 
 ## 1. Score
 
-(pending)
+**3 of 5.** Every word on every export I measured passes contrast, the caption files and the PDF's tags are sound, and the keyboard path through both chapters is clean; but a screen reader still hears 19 sizes stated as facts that the picture labels "our estimate, not measured", two links with the same words open two different pages, and most of the AL rows the fix pass holds are still open on the page of record.
 
 ## 2. Must fix
 
-(Draft, 00:20 UTC; ranked when the checks finish.)
+### AX-1. Nineteen frames tell a sighted reader a size is our estimate, and their alts state it as fact
 
-- AX-1 draft: 19 frames print "our estimate, not measured" (or a measured date) beside a size or place, and the frame's alt states the size without it. List in Tested item 3.
+- **Where:** the frames' alts, `PAGES[...]['view_alts']` and the frame words in `work/build/scripts/phase-4/phase4_ch22_build.py` and `phase4_ch23_build.py` (the editor's word fields); the labels themselves come from `kit-frame.mjs`'s `kf-est` lines.
+- **What is wrong:** each of these frames prints a label inside the picture, such as "Every place and size here: our estimate, not measured", and the frame's alt, the only words a screen reader gets, gives the sizes and places with no word of estimate or measure. A reader who cannot see the picture takes our guesses for measurements. That fails 1.1.1 (the alt does not serve the equivalent purpose), AL-63's "an alt that carries every word it shows" (D4-211), and CLAUDE.md's honesty rule. The 19, read by script from the page of record at 1440 px:
+  - `s-22-2-correct`: A25 `email-600` and `email-375` ("The banner drawn at the email’s width: our estimate, not measured").
+  - `s-23-opener` and `s-23-8-correct`: A32 `profile-1440` and `profile-390` ("The grid’s 3:4 cut and every size here: our estimate, not measured").
+  - `s-23-opener` and `s-23-4-correct`: A30 `profile-1440` and `profile-390` ("Every place and size here: our estimate, not measured").
+  - `s-23-5-correct`: A35 `x-grid` ("Each square cut to 2:1 in X’s grid: our estimate, not measured") and A37 `x-card` ("The card cut to 2:1 at X’s column, 506 px: our estimate, not measured").
+  - `s-23-6-correct`: A31 `profile-1440` and `profile-390` ("A portrait card 430 px tall: our estimate, not measured").
+  - `s-23-16-correct`: A39 `thumbnail-feed-360` ("The title’s and the channel line’s sizes: our estimate, not measured").
+  - `s-23-18-correct`: A40 `profile-390` ("… the grid’s 3:4 cut: our estimate, not measured").
+  - `s-23-21-correct`: A41 `company-390`, `company-1440`, `personal-390`, `personal-1440` (two labels, "measured December 1, 2026" and "our estimate, not measured").
+  - `s-23-24-correct`: A37 `linkedin-card` ("The card whole at 1.91:1, at 552 px and 390 px: our estimate, not measured").
+  The plates' live text around these frames carries the label in three plates only (`s-23-4-correct`'s legend, `s-23-16-correct`'s legend, `s-23-21-correct`'s row labels).
+- **Fix:** each alt ends with the frame's label words, as printed ("Every place and size here is our estimate, not measured."). Then the alt check below (AX-4) finds no `kf-est` line missing from any alt.
+- **Owner:** the editor.
+
+### AX-2. Two lines with the same words open two different pages (Rule 23.21)
+
+- **Where:** `s-23-21-correct`; the line template for wide page frames in `phase4_ch23_build.py` (D4-564's form, filled from width and theme), with the editor's words.
+- **What is wrong:** the plate holds two links, each reading "Open the 1440 px page in the light theme at true size". One opens `20261201_LinkedIn-Company-Page-1440x485.png`, the other `20261201_LinkedIn-Personal-Profile-1440x555.png`. Both sit in the same figure under the same heading, and under 48em the row labels that name the company page and the founder's profile hide with their frames (D4-560), so a phone reader sees and hears the same line twice. A list of links shows two identical names. That fails 2.4.4 (Level A): neither the link's words nor its programmatically determined context say where it goes. D4-564's form works in chapters 20 and 21 because each page plate shows one page; here one plate shows two pages at the same width and theme. Rule 23.15's one page line ("Open the 1440 px page in the light theme at true size", YouTube's channel page) passes 2.4.4 on its own but tells the reader nothing about which page. (390 px check: see Tested.)
+- **Fix:** name the page in the line: "Open the company page, 1440 px, light theme, at true size" and "Open Dustin Cathcart’s profile, 1440 px, light theme, at true size"; Rule 23.15's line names the YouTube channel page the same way.
+- **Owner:** the editor (words) and the design director (the template in `phase4_ch23_build.py`).
 
 ## 3. Should fix
 
-(Draft, 00:20 UTC.)
+### AX-3. Most frames' alts leave out words the frame shows (AL-63)
 
-- Frames' alts miss words they show: 54 of 96 frames (AL-63, D4-211).
-- Chat 13b's eleven failure pictures carry short alts without their words; chat 14's carry every word.
-- AL13b-7 grown: 15 plates hold 41 switches with the same name.
-- Chapter 23's chat 13b plates and A37's and A33's LinkedIn frames have no DR-332 line at 390 px.
-- A40's alts run words together ("2015 and 2025 1 of 5"); A38's alts print "Table A-1 , reported" and "the L8 monogram".
-- The transcript's "On screen" lines sit after the transcript, not at their times (AL-59), with AL14-2.
-- The PDF splits the locked tagline into two untagged runs and breaks the address at its own hyphen.
+- **Where:** the view alts in both generators (the editor's fields); A40's alts in `work/build/app-kit/renderers/social.mjs`, line 735.
+- **What is wrong:** 54 of the 96 frames in chapters 22 and 23 show words their alt does not carry (script: every text run in a frame, compared word by word with the frame's `aria-label`; `out/altcheck.txt`). Beyond AX-1's estimate labels, they fall in three kinds:
+  1. Our own part labels and measurement notes drawn in the frame, such as A22 `threads-sizes` ("84 px: Threads’ profile at 1440, measured on a public Threads profile, November 25 and 28, 2026", where the alt says only "the sizes measured on Threads"), A23 `header-1440`, A28 `1440` and `390`, A39 `channel-1440`, A41's pages.
+  2. Words of our own export shown inside a platform frame, where the alt names the export but not its words: A40 `photo-2-app-390` ("The chart’s photo full screen on a 390 px phone in TikTok … every word of the photo clear of them": none of the photo's 21 runs, values, record line or "2 of 5"), A35 `x-grid`, A34 `feed`, A33 `x-feed`, `threads-feed` and `linkedin-feed`.
+  3. Whole pages of words (the working email's frames A29 `600-light`, `375-light`, `375-dark`, `600-images-off`, `375-light-screen`; Substack's post screens A26 `1440-screen`, `390-screen`, `390-end`, `1440-chart`, `390-chart`; A28's welcome emails). An alt cannot hold an email. AL-51 sends the reader to the export by a line, and chapter 22 has no such line yet (AL13b-4).
+- **Fix:** kind 1, the alt ends with the label words; kind 2, the alt adds "Its words: …" from the export's own full alt (the same words A40 `photo-2`'s alt already has); kind 3, the alt says the frame shows the working email's (or the post's) first screen, "every word as in the email file", and AL13b-4's line opens that file at every width. Then run the same word-by-word check as a build test, as `alt_misses` already does for A38.
+- **Owner:** the editor; the engineer for A40's alt join (AX-7).
+
+### AX-4. Chat 13b's eleven failure pictures carry short alts without their words
+
+- **Where:** `phase4_ch22_build.py` and `phase4_ch23_build.py`, the failure alts of `s-22-4`, `s-22-6`, `s-22-7`, `s-22-8`, `s-23-2` and `s-23-4` to `s-23-10`.
+- **What is wrong:** each is a `role="img"` picture (D4-211, D4-299: "a picture's alt says all its words"), and each alt describes the fault without the words the picture shows. Example, `s-22-8-failure`: the alt reads "Failure case: do not publish. An email shrunk on a phone screen, its words too small to read.", and the picture shows "Explainer · Newspapers", the headline "Newspaper publishers employed fewer than a quarter as many people in 2023 as in 1998" and its deck. Chapter 23's chat 14 failures (`s-23-11` to `s-23-24`) all end "Its words: …" and pass the same check, so the two halves of the chapter now differ.
+- **Fix:** each of the eleven alts ends "Its words: “…”; “…”." in chat 14's form.
+- **Owner:** the editor.
+
+### AX-5. Chapter 23's X, Threads and Instagram plates and its LinkedIn link frames shrink on a phone with no line to their files
+
+- **Where:** layout in `phase4_ch23_build.py` (the design director), line words (the editor).
+- **What is wrong:** D4-720 and D4-846 give chapters 22 and 23 DR-332's phone treatment "wherever they show a wide frame". Chapter 23's chat 14 plates have it (D4-817: eight frame lines, three page lines, the PDF's line and four caption-file lines). Chapter 23's chat 13b plates and two chat 14 LinkedIn frames have none. At 390 px, measured: A35's six slides draw 139 px wide (scale 0.129; the tracker's numerals at 1.7 px, the kicker at 4.6 px), A34 `portrait` and `square` 139 px (0.129), A32 `profile-1440` at 0.314 (4.1 px words), A30 `header` at 0.196, A36 `story` and A33's cards at 0.272, A37 `linkedin-card` and A33 `linkedin-feed` at 0.292 (3.8 px). AL-71 names "LinkedIn's … link card" among the wide frames that take a line. No criterion fails (each is a named picture), so this is the guide's own standard, as AL13b-4 was.
+- **Fix:** under 48em, a line under each of these rows that opens its export at true size (A30's header, A33's three cards, A34's two files, A35's six slides and four squares, A36's story; for A37's link card, the share image it draws), in D4-817's form; or stack A35's slides one to a row at phone width, so each draws at the column's width.
+- **Owner:** the design director (layout) and the editor (words).
+
+### AX-6. AL13b-7 has grown: 15 plates hold 41 switches with the same name
+
+- **Where:** `kit-frame.mjs` or the chapters' placement (fix brief 3.1 item 8; D4-846).
+- **What is wrong:** chat 13b counted 27 "Show the safe areas" switches in 9 plates; the page of record has 53 switches in chapters 22 and 23, and 41 of them sit two to six to a plate with the same name: `s-23-23-correct` 6, `s-23-19-correct` 5, `s-22-2-correct`, `s-23-4-correct`, `s-23-7-correct` and `s-23-11-correct` 3 each, and nine plates 2 each. Six are "Show the margin and the band". Each switches only its own row (checked by keyboard, all 53), so 4.1.2 passes; 2.4.6 (Level AA) asks labels to describe purpose, and six identical labels in one figure do not.
+- **Fix:** as the fix brief says, each switch names its picture ("Show the safe areas: page 3 of the LinkedIn document").
+- **Owner:** the engineer.
+
+### AX-7. A40's alts run the photo's words together
+
+- **Where:** `work/build/app-kit/renderers/social.mjs`, line 735: `words = strip(h)` joins every text run with a space.
+- **What is wrong:** photo 1's alt reads "Finding · Documented: a Census Bureau survey The homeownership rate …" and "… 2015 and 2025 1 of 5."; photo 2's lists its labels in drawing order, "2015 2025 35.0 58.5 70.0 75.4 78.9 37.0 Under 35 60.8 35 to 44 …", values parted from their groups. A screen reader hears "2025 1 of 5" as one figure. The guide's frames read these alts (TikTok gives a photo no alt field, so the guide is where they are read).
+- **Fix:** join runs with ". " where a run ends without a stop, and for photo 2 give the chart's labels in pairs ("Under 35, 35.0 in 2015 and 37.0 in 2025; …") or leave them to the chart's own alt that follows ("The chart: …").
+- **Owner:** the engineer (the join), the editor if a written alt replaces it.
+
+### AX-8. The transcript sets its "On screen" lines after the words, not at their times
+
+- **Where:** `renderers/video-frame.mjs` (the transcript writer), `20261201_Video-S04-Transcript.html`; with AL14-2.
+- **What is wrong:** AL-59 asks "in order every spoken word …, an 'On screen:' line for every word a frame shows that nobody says". The file prints the 34 cues as a list, then an "On screen" heading with three lines (0:00, 0:03, 0:08). A reader meets the chart's values and its source line 26 cues after the voice reaches the chart. The 0:00 line also names "The Oath & Action monogram, L8", a studio code (AL13b-8's kind).
+- **Fix:** in AL14-2's rewrite (one paragraph a frame, with its start time), each frame's "On screen" line closes that frame's paragraph; "L8" goes ("The Oath & Action monogram at the top right of every frame").
+- **Owner:** the engineer (the writer) and the editor (`PAGES['A38']['transcript']['on_screen']`).
+
+### AX-9. The PDF's last page breaks the locked tagline and the address
+
+- **Where:** `renderers/document.mjs`, A43 page 6.
+- **What is wrong:** the tagline "A country that answers to its people." reaches the structure tree as two `NonStruct` runs outside any `P` ("A country that answers" / "to its people."), so it reads as two fragments. The address breaks after its own hyphen, "oathandaction.org/charts/household-" over "income-by-fifth", so a reader cannot tell whether the hyphen belongs to the address; `pdftotext` already reads it as "householdincome-by-fifth".
+- **Fix:** the tagline as one `P` (the line break by layout only); the address broken after a slash, never at its own hyphen.
+- **Owner:** the engineer.
+
+### AX-10. Rule 22.1's failure picture is aria-hidden but not inert, so a plain axe run still fails it
+
+- **Where:** `phase4_ch22_build.py`, `s22_1_failure()`.
+- **What is wrong:** axe 4.10.2 on chapter 22 reports 3 color-contrast violations at 1440 and 390 px, the three red buttons (2.95 to 1). AL13b-1 asked for the drawing to be `inert` and `aria-hidden`; the fix (commit 885dde09) set `aria-hidden` only. With `inert` added in the browser, axe finds 0 (tested). The guide check exempts the plate, so nothing fails there, but any reviewer's tool will report it.
+- **Fix:** `inert` on the drawing's wrapper, as on every kit frame (D4-136).
+- **Owner:** the design director.
+
+### AX-11. Exports with no alt field carry no `carried_by` in the manifest (AL14-9, widened)
+
+- **Where:** the exports manifest, written by the kit.
+- **What is wrong:** AL14-9 names the three page PNGs and A22's 400 and 800 px avatars. Chat 13b's exports for fields that take no alt carry neither an alt nor `carried_by` either: A22 `1080` (the avatar), A23 (the wordmark), A25 (the email banner), A27 (the share image), A28 (the welcome image), A30 (X's header) and A36 (the story). AL-69 asks `carried_by` wherever a platform gives no alt field, so a builder knows which text must carry the picture's words.
+- **Fix:** `carried_by` on each, from AL-43, AL-45a and AL-49's words (for example A30: "the bio, which repeats the tagline word for word").
+- **Owner:** the engineer.
+
+### AX-12. A38's landscape end frame numbers its legend 1, 2, 3, 5
+
+- **Where:** A38 `1920-end`'s overlay legend.
+- **What is wrong:** layer 4 (YouTube's watermark) is left out because YouTube hides it during end screens, so the key jumps from 3 to 5; a reader looks for a 4.
+- **Fix:** number the end frame's layers 1 to 4, or keep the watermark's box with the words "hidden while the end screen shows".
+- **Owner:** the engineer and the editor.
 
 ## 4. The named places
 
-(pending)
+1. **The register's AL rows.**
+   - AL13b-2 stands: `PAGES['A35']` has no `x_post`; the one post runs 444 characters.
+   - AL13b-4 stands for chapter 22 (no line at any width; at 390 px A26's, A23's and A28's 1440 px frames draw at 0.204 of size, 2.7 px words; A23's 3,180 px wordmark at 0.092). Sharpened: chapter 23's chat 13b plates and A37's link card need the same (AX-5).
+   - AL13b-5 stands: the outer table carries `background-color:#DCD9D2` inline and no `e-np` class (read in the file; the 800 px dark render is under Tested).
+   - AL13b-6 closed: DQ-4's numeral "2" sits inside the footprint box at the lower left and the words sit in the legend under the frame ("The avatar’s footprint, our estimate, not measured"); the tagline is clear (seen in the forced-colors capture of `s-23-4-correct` and the capture set).
+   - AL13b-7 stands and has grown (AX-6).
+   - AL13b-8 stands, sharpened: "the lockmark" appears 31 times in the generators' words, in 16 export alts (A33's three cards, A34, A35's six slides and four squares) and A40's five photos; A38's nine frame alts say "the L8 monogram", and those alts serve the video's poster on our pages (AL-69); the transcript says "L8"; A23 and A25's alts say "L3". Each is a studio code a reader outside the studio does not know. A38's three chart-frame alts also print "Table A-1 , reported" with a space before the comma.
+   - AL13b-9 stands: the manifest's A34 `square` entry has no alt pair.
+   - AL13b-10 stands on all three counts: Rule 22.9's row names 1.4.1 and its words say nothing of underlined links; Rule 22.6's names 1.4.3 and 1.4.11 and its words state no contrast; Rule 22.8's leaves out 2.4.2.
+   - AL14-2 stands (34 cues, each a list item opening "Dustin Cathcart:"), sharpened by AX-8.
+   - AL14-3 stands: no rule in chapter 23 holds the word "flash"; Rule 23.12's row still names 2.3.1.
+   - AL14-4 stands: page 5's sentences reach the text as "United States.Retrieved" and "2026.Survey".
+   - AL14-5 stands: page 2's Figure holds "3.0%3.0%" to "51.6%51.6%"; heads reach the text in capitals ("EACH FIFTHʼS SHARE OF INCOME, 2025" through pypdf).
+   - AL14-6 stands: chapter 23's export links open the four caption files, the PDF, eight frames and three pages, and none opens the transcript.
+   - AL14-7 stands: "The step: Comment on the American Community Survey by January 4, 2027." with no docket or address.
+   - AL14-8 stands: Rule 23.13's row names 1.1.1 and 1.4.3, Rule 23.19's 1.4.3.
+   - AL14-9 stands, widened (AX-11).
+7. **The video frames and their files.** Pass, with AL14-2, AL14-6, AL14-7 and AX-8 open. Both caption formats hold the same 34 cues, words and times; UTF-8, no BOM; one line a cue at 34 characters or fewer; 1.0 to 2.7 s a cue; 19.4 characters a second at most; no overlap, no cue settings, no `STYLE` or `::cue`; "Dustin Cathcart:" and the voice tag on cue 1 only (AL-72). The title frame's question and the end frame's step set large (112 px landscape, 82.5 px upright, bold) at 13.29 to 1; every word on all nine frames and their safe-area twins passes (Tested 4); captions sit on the opaque Charcoal band.
+8. **LinkedIn's document post (A43).** Pass, with AL14-4, AL14-5 and AX-9 open. `pdf_tags.py` on a scratch copy: marked, `/Lang en-US`, the title in the info dictionary and XMP, `DisplayDocTitle true`, not encrypted, 6 pages, 8 Figures all with alts, one H1 and five H2, a table with `TH` (scope) and `TD` (headers). The tree's order is the page's order on all six pages; nothing untagged. Every one of the 303 words passes contrast (lowest 5.49 to 1).
+9. **The phone.** No page scrolls sideways at 390, 360 or 320 px, nor at 720 px (200 percent of 1440). Every live word outside a picture is 13 px or more. Chapter 22 has no line under any wide frame (AL13b-4). Chapter 23's new plates carry their lines and hide the three wide page frames under 48em; its chat 13b plates and the link card do not (AX-5); Rule 23.21's two page lines read the same (AX-2). Plates wider than the column (`s-22-2`, `s-22-3`, `s-22-9`, `s-22-11` failures, the files tables, `s-23-3-correct`, the captions extra, `s-23-20-correct` at 320) scroll inside their frame, each with `tabindex="0"` and its hint shown.
+13. **Chapter 19's map.** The rows chats 13b and 14 added are in `MAP` as their notes say (C-212, C-223). 2.3.1 still reads "part", "chapter 23 owes the flash test for video" (AL14-3). For my chapter 19 turn (fix brief 3.4), once the owners' rows land: 23.12 joins 2.3.1, which then reads Met; 22.9 joins 1.4.1 if its row gains the underline; 22.6 joins 1.4.3 and 1.4.11 if its row gains its inks' contrast; 23.13 and 23.19 as AL14-8's fix lands. Two things the map already says that the chapters now contradict: 1.4.2's reason reads "No product plays sound; chapter 23 if a page ever does", and chapter 23's video has sound, which on our pages waits for Play (Rule 16.13), so the reason needs new words; and 2.4.2's row already lists 22.8, while Rule 22.8's own row leaves 2.4.2 out (AL13b-10).
 
 ## 5. For Dustin
 
-(pending)
+- **Forced colors repaint the kit's frames.** In Chromium's forced-colors emulation the plate stage keeps its Newsprint, but every kit frame inside it takes system colors, because the surface classes set `forced-color-adjust: auto`: a frame's Newsprint ground and its Charcoal band both turn black, so the band its alt names no longer shows. The words stay readable and the overlays, numerals and switches stay visible. The same CSS draws the approved chapters' frames (16, 20 and 21). Recommendation: at the next shared kit change, `forced-color-adjust: none` on `.oa-app-art`, so a frame shows as drawn, as an image does; board 2 by name, since it touches approved chapters' plates.
+- **A01's approved alt** names the sign-off "the lockmark" (AL13b-8). Recommendation: board 2 shows it beside the fixed alts of chapters 22 and 23, so one word serves every card.
+- **DR-350 (S04 on a phone):** board 2 shows version B's caption file without the whole source line beside AL-73's three options (description and transcript only; a WebVTT `NOTE`; the voice reading the line, with its length). Version A's captions pass every check above.
+- **DR-351 (S95's story crop):** Instagram takes no alt text on a story (AL-45a), so board 2 should say beside the proposal that every word on it also sits in the S95 post's words and alt.
 
 ## 6. Tested
 
-(pending)
+(Draft; completed when the last batch is in.)
+
+All in my scratch; Chromium through Playwright 1.63.0 with axe-core 4.10.2, one browser at a time after the gate read "OK to open one", one context at a time, closed after each batch.
+
+1. **Caption files** (script, 00:00 UTC): both `.vtt` and both `.srt` parsed; the results under named place 7.
+2. **Transcript** (read and parsed): `lang="en"`, `h1` the question, `h2` "Transcript" and "On screen", 34 list items each opening "Dustin Cathcart:", three "On screen" lines after the list, the table link labeled "(Illustrative address)", the step line without its docket.
+3. **Frame alts against their words** (browser at 1440 px, 00:03 to 00:05 UTC; script after): 96 frames, every visible text run inside each frame's drawing compared word by word with the frame's accessible name; 54 frames miss words; 19 miss an estimate or measure label (AX-1). 26 top-level pictures outside frames: chat 14's 15 failure pictures miss no word; chat 13b's 11 miss theirs (AX-4); `s-22-1-failure` misses none.
+4. **Contrast on the exports' pixels:** word boxes measured in the guide's frames at 1440 px and scaled to each export, ground the box's most common colour, ink the 90th percentile of the differing pixels: 446 runs, 335 distinct word and export pairs, on 41 export views (A27, A30, A33 x3, A35 slides 1 to 6, A36, A38's nine frames and their nine safe-area twins, A39 banner, channel page, Shorts cover and thumbnail, A40's five photos, A41's two covers and two pages), Newsprint, White and Charcoal grounds, the Charcoal bands included. 0 under threshold; lowest 5.49 to 1 (Deep Stone on Newsprint); Charcoal-band runs 7.26 and 13.29. A43's six pages rendered at 1,080 px by `pdftoppm`, word boxes from `pdftotext -bbox`: 303 words, 0 under 4.5, lowest 5.49. Identity images (A22, A23, A25, A27, A28, the email's five pictures): opaque RGB, letters 13.29 to 1 on their own ground, red 4.49 on Charcoal.
+5. **The guide at 1440 px** (00:03 to 00:05 UTC): axe on each chapter, chapter 22 3 color-contrast violations (AX-10), chapter 23 0; 20 and 60 incomplete color-contrast items, the most common "only non-text characters" (the plate glyphs) and "background could not be determined". No landmark inside any plate (six unnamed `section` elements inside A43's hidden frame drawing). 1,218 and 2,019 live text runs, none under 13 px. Tab walk from each chapter's heading: 156 and 240 stops, none inside a frame, none covered, every one with its ring. All 53 switches 44 px tall (label), each toggled by Space only its own row's overlay and legend, and back.
+6. **The guide at 390, 360, 320 and 720 px** (00:08 to 00:11 UTC): no document wider than its window; 0 live words under 13 px; frames' drawn scale and smallest drawn word per frame; every export line's address resolves to a file in the exports folder; axe at 390 px as at 1440; tab walk at 390 px: 153 and 243 stops, none entirely hidden by the masthead (1 and 3 partly under it at the moment of focus), all with a ring. The inert test for AX-10.
+7. **Forced colors** (emulated, 1440 px, 00:12 to 00:13 UTC): six plates captured with every switch on and looked at (`s-22-2`, `s-22-9`, `s-23-4`, `s-23-11`, `s-23-23` correct and `s-23-19-failure`).
+8. **Text spacing** (1.4.12's four values on both chapters' live text, 1440 px): no clipped element, no sideways scroll.
+9. **The working email, static:** `lang="en"` on `html` and the wrapper; the title equals the subject; 12 layout tables, all `role="presentation"`, no `th`, `scope` or `summary`; no `outline:none`, `nowrap`, `text-size-adjust:none`, `@font-face` or `<link>`; every image with alt, width and height, decoration `alt=""`; 7 links, each named by its words; the plain-text part holds every address the HTML links, each web address labeled Illustrative, no line of symbols; no zero-width character.
 
 ## 7. Not tested
 
-(pending)
+- Screen readers (VoiceOver, NVDA, JAWS), Safari, Firefox and real mail apps (DR-279): the accessibility tree's text stands in (`out/aria-*.yaml`, `out/transcript-*.yaml`).
+- Windows High Contrast itself: Chromium's forced-colors emulation only.
+- A PDF/UA validator (veraPDF is not installed) and the PDF in a real reader.
+- YouTube, TikTok, LinkedIn, X, Threads, Instagram and Substack live with our files.
+- The finished video: no cut exists, so no flash analysis and no captions against a cut.
+- The caption zones and safe-area boxes by script on the video frames' word records: chat 14's check, not re-run; I read the frames' pixels for contrast only.
+- The guide check (never run by readers).
