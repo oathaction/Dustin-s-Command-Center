@@ -122,7 +122,9 @@ async function pages_of(spec) {
   const P = [];
   // page 1: the kicker, the document's title as a hinge headline (an h1), S18's title with its evidence label and grade line
   P.push(kicker(kick).replace('<p class="so-k">', '<p class="so-k">')
-    + `<h1 class="so-hl" style="margin-top:40px;font-size:110px"><span class="ln">${esc(head[0])}</span> <span class="ln">${hinge_b(110, 'a43-b')}&nbsp;${esc(head[1]).replace(/ /g, '&nbsp;')}</span></h1>`
+    // CE1 (chat 14b): the headline as the editor writes it, B only where a line holds {B} (none today); PR-S6: the lines
+    // part by a space and a <br>, so the PDF's bookmark and its H1 read the words with their spaces
+    + `<h1 class="so-hl" style="margin-top:40px;font-size:110px;white-space:nowrap">${head.map((l) => (/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', hinge_b(110, 'a43-b')) : esc(l))).join(' <br>')}</h1>`
     + `<p class="dc-ev" style="margin-top:64px"><b>${esc(s.evidence_label)}</b> · ${esc(s.grade_line)}</p>`
     + `<p class="dc-body" style="margin-top:${px(8)}px">${esc(s.title)}</p>` + rec(32));
   // page 2: a one-line heading, S18 drawn by the chart kit at 338 layout px, nothing redrawn, a figure with S18's alt; the record line
@@ -142,8 +144,10 @@ async function pages_of(spec) {
   P.push(`<h2 class="dc-h2">${esc(heads[4])}</h2><p class="dc-small" style="margin-top:16px">${esc(src_text)}</p>`);
   // page 6: the tagline, and where to read the chart and its table on our site, in words
   P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
-    + `<p class="dc-tag" style="margin-top:32px"><span class="ln">${esc(tag[0])}</span> <span class="ln">${esc(tag[1])}</span></p>`
-    + `<p class="dc-body" style="margin-top:48px">${esc(site[0])} ${esc(site[1])} <span class="dc-ill">${esc(site[2])}</span></p>`);
+    // AX-8 (chat 14b): the locked tagline one paragraph, its line broken by a <br>; the address broken only after a slash,
+    // each of its parts that holds a hyphen kept whole
+    + `<p class="dc-tag" style="margin-top:32px">${esc(tag[0])} <br>${esc(tag[1])}</p>`
+    + `<p class="dc-body" style="margin-top:48px">${esc(site[0])} ${esc(site[1]).split('/').map((x) => (/-/.test(x) ? `<span style="white-space:nowrap">${x}</span>` : x)).join('/<wbr>')} <span class="dc-ill">${esc(site[2])}</span></p>`);
   const n = P.length;
   const html = P.map((body, i) => {
     const pl = place.replace('{n}', i + 1).replace('{total}', n);
@@ -167,13 +171,15 @@ export async function render(spec) {
     // alone left "The top fifth the bottom fifth."; each drawn block ending with a stop; the Illustrative chip in brackets;
     // the sign-off in words (AL13b-8) unless the page's words already name Oath & Action
     const words = block_words(h.replace(/<span class="dc-ill">([^<]*)<\/span>/g, '($1)')) + (i === 1 ? ` The chart: ${D.s.alt}` : '');
-    const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `Page ${i + 1} of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: ${words} A Charcoal band at the foot holds the page’s place.${/Oath & Action/.test(words) ? '' : ' Signed Oath & Action at the lower right.'}`);
+    const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `Page ${i + 1} of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: ${words} A Charcoal band at the foot holds the page’s place.${/Oath & Action/.test(words) ? '' : ' Signed at the lower right with the Oath & Action mark.'}`);
     return { key, w: 1080, h: 1350, theme: 'light', html: h, alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: 270,
       live: [M, M, 1080 - 2 * M, 1350 - 2 * M], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(((W.legend || {}).margin), 'A43 legend.margin', 'The margin, 64 px on every side') },
         { kind: 'solid', x: 0, y: 1350 - BAND, w: 1080, h: BAND, sw, ls, label: pick(((W.legend || {}).band), 'A43 legend.band', 'The Charcoal band, 224 px, holding the page’s place and the sign-off') }] };
   });
-  return { id: spec.id, type, css: css(), kit_css: D.d.css, place_kit_css: true, views, faults: D.faults,
+  // PR-S5 (chat 14b): the plate no longer carries the chart kit's style again (about 30,000 bytes the head's own
+  // data-oa-chart-kit style already applies); the PDF's page and the export pages still take it from kit_css
+  return { id: spec.id, type, css: css(), kit_css: D.d.css, place_kit_css: false, views, faults: D.faults,
     words_records: D.W && Object.keys(D.W).length ? [{ generator: GEN23, id: 'A43' }] : [{ generator: GEN23, id: 'A30:tagline' }],
     words_from: GEN23, switch_words: spec.switch_words || 'Show the margin and the band', plate: { head: spec.plate_head, line: spec.plate_line }, doc: D };
 }

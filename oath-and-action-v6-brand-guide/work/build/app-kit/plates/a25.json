@@ -3,14 +3,14 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-02T00:30:36.126Z",
+ "written": "2026-12-02T00:59:38.146Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A25",
-   "sha256": "4714721ba739b25ac42125b86024fe4530b4aca9adf0ee284f885d5a5c6aff1d"
+   "sha256": "1065573b9e889d28889b908796023c34843d2a1ee7789cd6b0eb9f45130d6c9e"
   }
  ],
  "symbols": {
@@ -22,7 +22,7 @@
    "w": 1100,
    "h": 220,
    "theme": "light",
-   "alt": "The email banner file, 1,100 by 220 px: L3, the Oath & Action wordmark with the lockmark, in Newsprint with a red ampersand and lever, on Charcoal.",
+   "alt": "The email banner file, 1,100 by 220 px: our name, Oath & Action, with our mark at its right, in Newsprint with a red ampersand and lever, on Charcoal.",
    "screens": [
     {
      "screen": "the whole view",
@@ -42,14 +42,14 @@
      "words": "L3’s 196 px minimum, as a 343 px column draws the banner"
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 1100\" data-oa-app-type=\"substack\" data-w=\"1100\" data-h=\"220\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1100 220\" role=\"img\" aria-label=\"The email banner file, 1,100 by 220 px: L3, the Oath &amp; Action wordmark with the lockmark, in Newsprint with a red ampersand and lever, on Charcoal.\"><foreignObject x=\"0\" y=\"0\" width=\"1100\" height=\"220\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1100px;height:220px\"><div class=\"sb\" style=\"width:1100px;height:220px\"><div class=\"sb-bni\" style=\"width:1100px;height:220px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"660\" height=\"114.6\" style=\"position:absolute;left:56px;top:53px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"2.74\" y=\"0.77\" width=\"766.53\" height=\"218.47\" stroke-width=\"1.53\" stroke-dasharray=\"9.18 6.12\"/><rect x=\"2.74\" y=\"0.77\" width=\"766.53\" height=\"218.47\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53;stroke-dasharray:6.12 9.18;stroke-dashoffset:6.12\"/><rect class=\"chip\" x=\"784.5\" y=\"16\" width=\"83\" height=\"90\"/><text x=\"806.9\" y=\"78.72\" font-size=\"56\">1</text><rect class=\"solid\" x=\"55.24\" y=\"52.24\" width=\"630.1\" height=\"116.13\" stroke-width=\"1.53\"/><rect x=\"53.71\" y=\"50.71\" width=\"633.16\" height=\"119.19\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53\"/><rect class=\"chip\" x=\"70\" y=\"67\" width=\"83\" height=\"90\"/><text x=\"92.4\" y=\"129.72\" font-size=\"56\">2</text></g></g></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 1100\" data-oa-app-type=\"substack\" data-w=\"1100\" data-h=\"220\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1100 220\" role=\"img\" aria-label=\"The email banner file, 1,100 by 220 px: our name, Oath &amp; Action, with our mark at its right, in Newsprint with a red ampersand and lever, on Charcoal.\"><foreignObject x=\"0\" y=\"0\" width=\"1100\" height=\"220\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1100px;height:220px\"><div class=\"sb\" style=\"width:1100px;height:220px\"><div class=\"sb-bni\" style=\"width:1100px;height:220px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"660\" height=\"114.6\" style=\"position:absolute;left:56px;top:53px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div></div></foreignObject><g class=\"oa-app-safe\" aria-hidden=\"true\"><g class=\"oa-surface-newsprint\" data-oa-theme=\"light\" data-oa-keyed><rect class=\"edge\" x=\"2.74\" y=\"0.77\" width=\"766.53\" height=\"218.47\" stroke-width=\"1.53\" stroke-dasharray=\"9.18 6.12\"/><rect x=\"2.74\" y=\"0.77\" width=\"766.53\" height=\"218.47\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53;stroke-dasharray:6.12 9.18;stroke-dashoffset:6.12\"/><rect class=\"solid\" x=\"55.24\" y=\"52.24\" width=\"630.1\" height=\"116.13\" stroke-width=\"1.53\"/><rect x=\"53.71\" y=\"50.71\" width=\"633.16\" height=\"119.19\" style=\"fill:none;stroke:var(--oa-color-surface-newsprint);stroke-width:1.53\"/><rect class=\"chip\" x=\"784.5\" y=\"16\" width=\"83\" height=\"90\"/><text x=\"806.9\" y=\"78.72\" font-size=\"56\">1</text><rect class=\"chip\" x=\"70\" y=\"67\" width=\"83\" height=\"90\"/><text x=\"92.4\" y=\"129.72\" font-size=\"56\">2</text></g></g></svg></div>"
   },
   {
    "key": "email-600",
    "w": 600,
    "h": 284,
    "theme": "light",
-   "alt": "The top of a Substack email at 600 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box.",
+   "alt": "The top of a Substack email at 600 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box. The banner drawn at the email’s width: our estimate. Its words: “Substack’s byline: author, date and buttons”; “Substack’s standard ground”.",
    "screens": [
     {
      "screen": "the whole view",
@@ -59,14 +59,14 @@
      "panels": 1
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 email-600\" data-oa-app-type=\"substack\" data-w=\"600\" data-h=\"284\"><svg class=\"oa-app-scale\" viewBox=\"0 0 600 284\" role=\"img\" aria-label=\"The top of a Substack email at 600 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box.\"><foreignObject x=\"0\" y=\"0\" width=\"600\" height=\"284\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:600px;height:284px\"><div class=\"sb sb--white\" style=\"width:600px;height:284px\"><div style=\"position:absolute;left:0px;top:0\"><div class=\"sb-bni\" style=\"width:600px;height:120px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"360\" height=\"62.51\" style=\"position:absolute;left:30.55px;top:28.91px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:24px;top:136px\">The banner drawn at the email’s width: our estimate, not measured</p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:24px;top:178px;width:552px;height:48px\"><span>Substack’s byline: author, date and buttons</span></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:24px;bottom:16px\">Substack’s standard ground</p></div></div></foreignObject></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 email-600\" data-oa-app-type=\"substack\" data-w=\"600\" data-h=\"284\"><svg class=\"oa-app-scale\" viewBox=\"0 0 600 284\" role=\"img\" aria-label=\"The top of a Substack email at 600 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box. The banner drawn at the email’s width: our estimate. Its words: “Substack’s byline: author, date and buttons”; “Substack’s standard ground”.\"><foreignObject x=\"0\" y=\"0\" width=\"600\" height=\"284\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:600px;height:284px\"><div class=\"sb sb--white\" style=\"width:600px;height:284px\"><div style=\"position:absolute;left:0px;top:0\"><div class=\"sb-bni\" style=\"width:600px;height:120px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"360\" height=\"62.51\" style=\"position:absolute;left:30.55px;top:28.91px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:24px;top:136px\">The banner drawn at the email’s width: our estimate</p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:24px;top:178px;width:552px;height:48px\"><span>Substack’s byline: author, date and buttons</span></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:24px;bottom:16px\">Substack’s standard ground</p></div></div></foreignObject></svg></div>"
   },
   {
    "key": "email-375",
    "w": 375,
    "h": 233,
    "theme": "light",
-   "alt": "The top of a Substack email at 375 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box.",
+   "alt": "The top of a Substack email at 375 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box. The banner drawn at the email’s width: our estimate. Its words: “Substack’s byline: author, date and buttons”; “Substack’s standard ground”.",
    "screens": [
     {
      "screen": "the whole view",
@@ -76,18 +76,18 @@
      "panels": 1
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 email-375\" data-oa-app-type=\"substack\" data-w=\"375\" data-h=\"233\"><svg class=\"oa-app-scale\" viewBox=\"0 0 375 233\" role=\"img\" aria-label=\"The top of a Substack email at 375 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box.\"><foreignObject x=\"0\" y=\"0\" width=\"375\" height=\"233\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:375px;height:233px\"><div class=\"sb sb--white\" style=\"width:375px;height:232.6px\"><div style=\"position:absolute;left:16px;top:0\"><div class=\"sb-bni\" style=\"width:343px;height:68.6px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"205.8\" height=\"35.74\" style=\"position:absolute;left:17.46px;top:16.53px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:16px;top:84.6px\">The banner drawn at the email’s width: our estimate, not measured</p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:16px;top:126.6px;width:343px;height:48px\"><span>Substack’s byline: author, date and buttons</span></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:16px;bottom:16px\">Substack’s standard ground</p></div></div></foreignObject></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A25 email-375\" data-oa-app-type=\"substack\" data-w=\"375\" data-h=\"233\"><svg class=\"oa-app-scale\" viewBox=\"0 0 375 233\" role=\"img\" aria-label=\"The top of a Substack email at 375 px, on Substack’s standard White ground: the Charcoal banner with L3 across the email, then Substack’s byline as a labeled box. The banner drawn at the email’s width: our estimate. Its words: “Substack’s byline: author, date and buttons”; “Substack’s standard ground”.\"><foreignObject x=\"0\" y=\"0\" width=\"375\" height=\"233\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:375px;height:233px\"><div class=\"sb sb--white\" style=\"width:375px;height:232.6px\"><div style=\"position:absolute;left:16px;top:0\"><div class=\"sb-bni\" style=\"width:343px;height:68.6px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Print-Master\" class=\"sb-on-ch\" width=\"205.8\" height=\"35.74\" style=\"position:absolute;left:17.46px;top:16.53px\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -55.09 1256.49 218.18\"><use href=\"#oa-app-id-20261110-l3-horizontal-print-master\" x=\"0\" y=\"-55.09\" width=\"1256.49\" height=\"218.18\"/></svg></div></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:16px;top:84.6px\">The banner drawn at the email’s width: our estimate</p><div class=\"kf-part kf-part--white\" data-kit-label=\"platform\" style=\"position:absolute;left:16px;top:126.6px;width:343px;height:48px\"><span>Substack’s byline: author, date and buttons</span></div><p class=\"kf-est kf-est--white\" data-kit-label=\"estimate\" style=\"position:absolute;left:16px;bottom:16px\">Substack’s standard ground</p></div></div></foreignObject></svg></div>"
   }
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "846b7680f4351b0dfcea7141e407f9ce3c1c4a333c757c10ced115e39497dcb6",
   "work/build/app-kit/oa-app.mjs": "75383026f66ac39343f75d9d0cd7e5c74454fca8dde823afe90a5b389b588526",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "9c654382653e1a4f5836fb448b794750c6941cec9b44cbdf81c012a48bbf63aa",
+  "work/build/app-kit/renderers/kit-frame.mjs": "8be0940bfd271a4c373101cd1d68c898aa9efc777972b149e1e7d16b60668e3d",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
-  "work/build/app-kit/renderers/substack.mjs": "9e8096f94e3bfc1ef051ba0a549c2f928d45ad5ab9ef8a41e927279fe185e230",
-  "work/build/app-kit/renderers/video-frame.mjs": "7cedb793ea38780ce9600deda173f0d2bc2ce4655a54db567412f36498590cf6",
+  "work/build/app-kit/renderers/substack.mjs": "a5a72fb5a1408af5aa6ae449528aa2f4569836c31669bd4f58683dd64176c06c",
+  "work/build/app-kit/renderers/video-frame.mjs": "2ed7af64a669983700f02c135dc79337d8ffe52c14df05fd607c3a1baf155597",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a25-substack-email-banner.json": "ddbc3c17e9cfaa8a2c14fe90755a7bae11c0ddc41a7269e377d850a87618b318",

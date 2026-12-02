@@ -179,13 +179,18 @@
   "chapter": "22",
   "rule": "22.6",
   "width_px": null,
-  "alt": "Failure case: do not publish. A small chart in a phone column, its labels too small to read. Its words: “Source: U.S. Census Bureau, County Business Patterns, civic and social organizations (NAICS 813410), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March.”",
+  "alt": "Failure case: do not publish. A small chart in a phone column, its labels too small to read. Its words: “Civic and social organizations with paid staff ran 32,054 locations in 1998”; “and 24,698 in 2023.”; “They paid 314,723 employees in 1998”; “and 201,423 in 2023, after a low of”; “166,962 in 2021.”; “Source: U.S. Census Bureau, County Business Patterns, civic and social organizations (NAICS 813410), 1998 to 2023, United States. Retrieved November 11, 2026. Establishments with paid employees only; employees counted in mid-March.”; “Chart: Oath & Action”.",
   "illustrative": false,
-  "notes": "A drawing of a fault: a still made for the 728 px column drawn at a phone’s 358 px, so its source line sits off the type scale at about 6.4 px (cqi).",
+  "notes": "A drawing of a fault: the chart kit’s own drawing of S28 for the 728 px column (CD-M8), with its source block, set in a phone’s 358 px column, so its words draw at 8.4 px and its source line at 6.4 px, off the type scale. The kit is called, never edited.",
   "check_exempt": [
    "scale",
    "size"
-  ]
+  ],
+  "kit_inputs": {
+   "work/build/chart-kit/specs/s28.json": "2812eddf9532990aaf27ad1413d8978019605dee33aee8af2743bb8f9f419f17",
+   "work/build/data/census-cbp-civic-organizations.csv": "3be4f220f404ad21186a7ef4709043034e25740fc9e129e6eddebec0cdc351fd",
+   "work/build/data/census-cbp-civic-organizations.meta.json": "094a89fc11ba8126ca43b8245357dcd0a8b3de48ee8e6774066c130d6f3b6bdd"
+  }
  },
  "s-22-7-correct": {
   "chapter": "22",

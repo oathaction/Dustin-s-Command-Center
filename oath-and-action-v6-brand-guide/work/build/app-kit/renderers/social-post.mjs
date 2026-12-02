@@ -44,7 +44,11 @@ export function render(spec) {
   const html = `<div class="sp" data-oa-application="${esc(spec.id)}">`
     + `<div class="sp-top">`
     + `<p class="sp-k">${esc(spec.kicker[0])}<span class="s">${esc(spec.kicker[1])}</span></p>`
-    + `<p class="sp-hl"><span class="ln">${esc(spec.headline[0])}</span><span class="ln">${B}&nbsp;${esc(spec.headline[1]).replace(/ /g, '&nbsp;')}</span></p>`
+    // CE1 (chat 14b): a content file that says b_where "braces" sets B only where a line holds {B}, so a plain headline draws
+    // with no B; without it (A01, chat 10's sample, approved) B joins the two lines as before
+    + (spec.b_where === 'braces'
+      ? `<p class="sp-hl">${spec.headline.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', B) : esc(l)}</span>`).join('')}</p>`
+      : `<p class="sp-hl"><span class="ln">${esc(spec.headline[0])}</span><span class="ln">${B}&nbsp;${esc(spec.headline[1]).replace(/ /g, '&nbsp;')}</span></p>`)
     + `<p class="sp-fig">${esc(spec.figure)}</p>`
     + `<p class="sp-what">${esc(spec.counts)}</p>`
     + `<p class="sp-ctx">${esc(spec.context)}</p>`

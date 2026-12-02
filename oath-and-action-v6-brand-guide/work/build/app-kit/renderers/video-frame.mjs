@@ -487,7 +487,7 @@ ${r.css}${extra}</style>
       rec.reds = await p.evaluate(() => [...document.querySelectorAll('.vf21 [data-red]')].map((e) => e.getAttribute('data-red')));
       const kf = []; legend = [];
       const marks = await p.evaluate(dd4_marks);
-      v.layers = KF.key_layers(v.layers, { W, H, words: f.words, marks, min_draw: v.min_draw, nums: NUMS[v.ori], legend, faults: kf });
+      v.layers = KF.key_layers(v.layers, { W, H, words: f.words, marks, min_draw: v.min_draw, nums: NUMS[v.ori], legend, faults: kf, clear_layers: !!v.dd4 });
       vf.push(...kf);
       rec.keys = v.layers.map((x) => ({ n: x.label, at: [x.lx, x.ly], size_px: +(x.ls * v.scale).toFixed(1), drawn_px: +(x.ls * v.min_draw / W).toFixed(1) }));
       rec.legend = legend;
@@ -502,7 +502,7 @@ ${r.css}${extra}</style>
       if (v.overlay_name) {
         await p.addStyleTag({ content: L.PLATE_CSS + '.oa-app-safe{display:inline}' });
         let ov = overlay_two_inks(L.overlay(W, H, v.layers).replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
-        if (v.dd4) ov = KF.twin_lines(ov);
+        if (v.dd4) ov = KF.chips_last(KF.twin_lines(ov));   // CR-2 (chat 14b): the keys draw last
         await p.evaluate(({ svg }) => { document.querySelector('.oa-app-art').insertAdjacentHTML('beforeend', svg); }, { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="position:absolute;left:0;top:0" aria-hidden="true">${ov}</svg>` });
         const of = stem(v.overlay_name) + '.png';
         await p.screenshot({ path: path.join(o.exports, of), clip: { x: 0, y: 0, width: W, height: H } });
@@ -518,8 +518,10 @@ ${r.css}${extra}</style>
     // plate style's .hatch rule in the head, so a hatched box names its pattern inline (an inline style beats that rule)
     let fr = overlay_two_inks(L.frame({ w: W, h: H, html: v.html, alt: v.alt, layers: v.layers, page: { id: spec.id, key: v.key, type: spec.type } })
       .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
-    if (v.dd4) fr = KF.twin_lines(fr).replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${spec.id.toLowerCase()}-${v.key}$3`)
-      .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>');
+    if (v.dd4) fr = KF.chips_last(KF.twin_lines(fr).replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${spec.id.toLowerCase()}-${v.key}$3`))
+      .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>')
+      // CR-9 (chat 14b): A38's frame holds its own ground's inks on any stage
+      .replace('<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"', '<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art oa-surface-newsprint"');
     frames.push(fr);
     views.push({ key: v.key, w: W, h: H, theme: 'light', alt: v.alt, html: fr, ...(legend && legend.length ? { legend } : {}), ...(rec.rule_05_1 ? { screens: [{ screen: 'the whole frame', ...rec.rule_05_1 }] } : {}) });
     const r5 = rec.rule_05_1 || {};
@@ -668,9 +670,14 @@ async function render_dd4(spec) {
   const KF = await kitframe();
   let all = {};
   try { all = KF.page_words(spec.words_generator || GEN23); } catch (e) { all = {}; }
-  const W = all.A38 || {};
+  // PR-M1 part 2 and PR-M2's renderer half (chat 14b): a content file may carry its own words (spec.words, the keys
+  // PAGES['A38'] holds), so a producer's video draws its own question, cues and transcript; without them only A38 itself
+  // reads chapter 23's words, and any other id faults rather than drawing A38's words under its own name
+  const own = spec.words && typeof spec.words === 'object' ? spec.words : null;
+  const W = own || (spec.id === 'A38' ? (all.A38 || {}) : {});
+  const words_fault = !own && spec.id !== 'A38' ? [`${spec.id}: its content file holds no words and chapter 23's generator prints none for it; A38's question, cues and transcript are not drawn under another id (PR-M2)`] : [];
   const shared = all.A30 || {};
-  const from_gen = !!all.A38;
+  const from_gen = !own && spec.id === 'A38' && !!all.A38;
   const Z = spec.zones;
   const question = said(W, 'A38 question', W.question, SAID.question);
   const step = said(W, 'A38 step', W.step, SAID.step);
@@ -683,7 +690,7 @@ async function render_dd4(spec) {
   const np_name = said(W, 'A38 name_plate.name', np.name, SAID.name), np_role = said(W, 'A38 name_plate.role', np.role, SAID.role);
   const views = [], symbols = {};
   let kit_css = '';
-  const chart_faults = [];
+  const chart_faults = [...words_fault];
   const { spec: cs } = await run_of(spec.chart);
   const src_line = cs.source_line;
   const short = said(W, 'A38 source_short', W.source_short, SAID.source_short);
@@ -724,7 +731,7 @@ async function render_dd4(spec) {
       const Q = v.kind === 'title' ? v.question : v.step, text = v.kind === 'title' ? question : step;
       const pos = v.kind === 'title' ? `bottom:${r2(h - q(Q.foot))}px` : `top:${q(Q.top)}px`;
       anchor = v.kind === 'title' ? { part: 'question', el: 'question', edge: 'bottom', at: Q.foot } : { part: 'step', el: 'end-words', edge: 'top', at: Q.top };
-      if (v.kind === 'title') parts.push(`<p class="vf38-q ${Q.style}" data-vf21-part="question" style="left:${q(Q.x)}px;${pos};width:${q(Q.w)}px;font-size:${Q.size}px">${esc(text)}</p>`);
+      if (v.kind === 'title') parts.push(`<p class="vf38-q ${Q.style}" data-vf21-part="question" style="left:${q(Q.x)}px;${pos};width:${q(Q.w)}px;font-size:${Q.size}px${Q.lh ? `;line-height:${Q.lh}` : ''}">${esc(text)}</p>`);
       else {
         const T = v.tagline;
         parts.push(`<div data-vf21-part="end-words" style="position:absolute;left:${q(Q.x)}px;${pos};width:${q(Q.w)}px">`
@@ -792,9 +799,14 @@ async function render_dd4(spec) {
     // the overlay's layers (DQ-4), each with its legend words; the build keys them once the frame's words are measured
     const L = (key, b, kind) => ({ x: q(b[0]), y: q(b[1]), w: q(b[2]), h: q(b[3]), kind, sw: q(2), label: leg(key), key });
     const layers = ori === 'landscape'
-      ? [L('title_safe', z.title_safe, 'edge'), L('caption_zone_landscape', z.caption_zone, 'solid'), L('controls', z.controls, 'hatch-in'),
-        ...(v.kind === 'end' ? [L('end_screen', z.end_screen, 'edge')] : [L('watermark', z.watermark, 'solid')])]
-      : [L('shared_safe', z.shared_safe, 'edge'), L('tiktok_buttons', z.tiktok_buttons, 'hatch-in'), L('caption_zone_vertical', z.caption_zone, 'solid')];
+      // R-7 with CR-12 (chat 14b): the safe areas a dashed edge; the caption zone, the controls, the watermark and the end
+      // screen, a platform's own parts that cover what lies under them, each a hatched box
+      ? [L('title_safe', z.title_safe, 'edge'), L('caption_zone_landscape', z.caption_zone, 'hatch-in'), L('controls', z.controls, 'hatch-in'),
+        // AX-11 (chat 14b): the end frame keeps the watermark's box, named as hidden while the end screen shows, so its legend
+        // runs 1 to 5 in order with the other frames' numbers
+        ...(v.kind === 'end' ? [{ ...L('watermark', z.watermark, 'hatch-in'), num_key: 'watermark', label: said(W, 'A38 legend.watermark_end', (W.legend || {}).watermark_end, `${leg('watermark').replace(/\.$/, '')}; hidden while the end screen shows.`) }, L('end_screen', z.end_screen, 'hatch-in')]
+          : [{ ...L('watermark', z.watermark, 'hatch-in'), num_key: 'watermark' }])]
+      : [L('shared_safe', z.shared_safe, 'edge'), L('tiktok_buttons', z.tiktok_buttons, 'hatch-in'), L('caption_zone_vertical', z.caption_zone, 'hatch-in')];
     const sign = [PW - edge - sw, edge, sw, sh];
     views.push({ key: v.key, w, h, px: [PW, PH], scale: k, theme: 'light', platform: row.id, also: v.also || [], moment: fw.time || (cue ? ts(cue.start, '.').slice(3, 8).replace(/^0/, '') : v.moment),
       html: sym.html, raw, alt: fw.alt || null, alt_lead, layers, live: zones.words, exclude: [], zones, sign, floor_px: null, dd4: true, kind: v.kind, ori, board2: !!v.board2,
@@ -856,7 +868,8 @@ function dd4_marks() {
 }
 // a stand-in alt (the editor's frames.<key>.alt replaces it): the lead, then every word the frame shows, part by part
 function dd4_alt(v, words, r) {
-  const by = (p) => words.filter((x) => x.part === p).map((x) => x.text).join(' ').replace(/\s+/g, ' ').trim();
+  // CE9 (chat 14b): runs parted by a span ("Table A-1" kept whole) join without a space before their punctuation
+  const by = (p) => words.filter((x) => x.part === p).map((x) => x.text).join(' ').replace(/\s+/g, ' ').replace(/ ([,.;:])/g, '$1').trim();
   const cap = v.caption.join(' ');
   const capw = v.kind === 'host' || v.kind === 'chart' || v.kind === 'title' || v.kind === 'end'
     ? ` A Charcoal band holds the player’s closed captions, drawn to show where they land: “${cap}”` : '';
@@ -895,7 +908,7 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   // CE3 and ST-3 (chat 14b): the script is Illustrative (Dustin has not said these words); the editor's sentence under the
   // transcript's title, in a NOTE block in each WebVTT file and in the manifest's note on all five files
   const T0 = (r.frame_words || {}).transcript || {};
-  const ill = T0.illustrative || (r.composed.push({ where: 'A38 transcript.illustrative', words: '(the script’s Illustrative line, below)' }),
+  const ill = T0.label || T0.illustrative || (r.composed.push({ where: 'A38 transcript.label', words: '(the script’s Illustrative line, below)' }),
     'Illustrative: the video is not yet made, and this script is a sample; every figure in it is real.');
   if (!o.export) return faults;
   const row = { landscape: 'video.landscape', vertical: 'video.vertical_shared' };
@@ -921,16 +934,20 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   // the host, the chart, the host again for the step, the end frame), each with its start time; a change of voice inside a
   // frame starts a paragraph too. The speaker is named at the first paragraph and again only where the voice changes
   // (AL-72). Every spoken word stays, in order.
+  // AX-7 and the editor's pauses (chat 14b): a stretch with no speech (transcript.pauses) stands at its time as its own
+  // line and parts the frame's paragraph around it; each "On screen" line closes the paragraph whose frame shows at its time
+  const secs = (x) => String(x).split(':').reduce((a, n) => a * 60 + +n, 0);
+  const pauses = (Array.isArray(T.pauses) ? T.pauses : []).map((x) => ({ ...x, t: secs(x.at) })).sort((a, b) => a.t - b.t);
   const paras = [];
-  let speaker = null, named = null;
+  let speaker = null, named = null, prev = null;
   for (const c of cues) {
     const who = c.speaker || speaker || 'Dustin Cathcart'; speaker = who;
     const t = cue_text(c).replace(new RegExp(`^${who}:\\s*`), '');
     const last = paras[paras.length - 1];
-    if (last && last.frame === c.frame && last.who === who) last.words.push(t); else paras.push({ frame: c.frame, who, start: c.start, words: [t] });
+    const paused = prev && pauses.some((x) => x.t >= Math.floor(prev.end + 1e-6) - 1e-6 && x.t <= c.start + 1e-6);
+    if (last && !paused && last.frame === c.frame && last.who === who) last.words.push(t); else paras.push({ frame: c.frame, who, start: c.start, words: [t] });
+    prev = c;
   }
-  const lines = paras.map((p) => { const name = p.who !== named; named = p.who;
-    return `<p class="tp"><span class="tc">${ts(p.start, '.').slice(3, 8)}</span> ${name ? `<b>${esc(p.who)}:</b> ` : ''}${esc(p.words.join(' '))}</p>`; });
   // AL14-7 (chat 14b): the step's last paragraph with the ways to take it, in the editor's words (transcript.step, whole,
   // "The step: " included); until they exist, the end frame's step with the record's ways, listed as a stand-in
   const SR = W.step_record || {};
@@ -940,11 +957,17 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   // with the table's link after the entry that names it (link: "table"); a stand-in until the editor writes them
   const table_p = `<p><a href="${esc(table)}">${esc(T.table_words || 'The table behind chart S04, reported voting by age, 2020 and 2024')}</a> (Illustrative address).</p>`;
   if (!T.table_words) r.composed.push({ where: 'A38 transcript.table_words', words: 'The table behind chart S04, reported voting by age, 2020 and 2024' });
-  const secs = (x) => String(x).split(':').reduce((a, n) => a * 60 + +n, 0);
-  const on_screen = Array.isArray(T.on_screen) && T.on_screen.length
-    ? [...T.on_screen].sort((a, b) => secs(a.at) - secs(b.at)).map((e) => `<p>On screen at ${esc(e.at)}: ${esc(e.words)}</p>` + (e.link === 'table' ? '\n' + table_p : '')).join('\n')
-      + (T.on_screen.some((e) => e.link === 'table') ? '' : '\n' + table_p)
-    : (r.composed.push({ where: 'A38 transcript.on_screen', words: '(the stand-in paragraph)' }), `<p>On screen: the Oath &amp; Action monogram at the top right of every frame; on the chart frames, chart S04 with its labels, as the chart kit draws it, and its source line.</p>\n${table_p}`);
+  const OS = Array.isArray(T.on_screen) && T.on_screen.length ? T.on_screen
+    : (r.composed.push({ where: 'A38 transcript.on_screen', words: '(the stand-in line)' }), [{ at: '0:08', link: 'table', words: 'The Oath & Action monogram at the top right of every frame; on the chart frames, chart S04 with its labels, as the chart kit draws it, and its source line.' }]);
+  // one timeline: each paragraph at its start, each "On screen" line after the paragraph it closes, each pause at its time
+  const line_of = (p) => { const name = p.who !== named; named = p.who;
+    return `<p class="tp"><span class="tc">${ts(p.start, '.').slice(3, 8)}</span> ${name ? `<b>${esc(p.who)}:</b> ` : ''}${esc(p.words.join(' '))}</p>`; };
+  const timeline = [...paras.map((p) => ({ t: p.start, k: 0, html: () => line_of(p) })),
+    ...OS.map((e) => ({ t: secs(e.at), k: 1, html: () => `<p class="tp">On screen at ${esc(e.at)}: ${esc(e.words)}</p>` + (e.link === 'table' ? '\n' + table_p : '') })),
+    ...pauses.map((x) => ({ t: x.t, k: 2, html: () => `<p class="tp"><span class="tc">${ts(x.t, '.').slice(3, 8)}</span> ${esc(x.words)}</p>` }))]
+    .sort((a, b) => a.t - b.t || a.k - b.k);
+  const lines = timeline.map((x) => x.html());
+  if (!OS.some((e) => e.link === 'table')) lines.push(table_p);
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -963,8 +986,6 @@ main{max-width:40rem;margin:0 auto;padding:24px 16px}h1{font:var(--oa-type-h3)}.
 <p>A video of ${esc(mmss)}, published ${esc(T.date || 'December 2026')}. ${esc(finding)}</p>
 <h2>Transcript</h2>
 ${lines.join('\n')}
-<h2>On screen</h2>
-${on_screen}
 <p>${esc(step_p)}</p>
 </main>
 </body>

@@ -113,13 +113,20 @@
   "chapter": "23",
   "rule": "23.13",
   "width_px": null,
-  "alt": "Failure case: do not publish. A wide frame with a box standing for chart S04 and a caption band, and no source line anywhere. Its words: “Chart S04, drawn by the chart kit”; “Citizens 18 to 24 reported voting”.",
+  "alt": "Failure case: do not publish. A wide frame with a box standing for chart S04 and a caption band, and no source line anywhere. Its words: “40”; “50”; “60”; “70”; “80%”; “18 to 24”; “Down 3.7 points”; “47.7”; “51.4”; “2020”; “2024”; “25 to 44”; “Down 2.4 points”; “60.2”; “62.6”; “45 to 64”; “Too close to call (−1.0)”; “70.0”; “71.0”; “65 and over”; “No clear change (+0.2)”; “74.5”; “74.7”; “Citizens 18 to 24 reported voting”.",
   "illustrative": false,
-  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a wide chart frame with the chart and its captions and no source line under the chart.",
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: the kit’s wide chart frame with S04 drawn by the chart kit (CD-M8), L8 and the caption band, and no source line under the chart. The kit is called, never edited.",
   "check_exempt": [
    "scale",
    "size"
-  ]
+  ],
+  "kit_inputs": {
+   "work/build/chart-kit/specs/s04.json": "0ea33e0fb7372fbe8a530763e7937cb818e2559a6cb6aab202feec1e38f8ef47",
+   "work/build/data/census-cps-reported-voting.csv": "dee27a62085e889b08c048f0911fe176e4856e69f53c8ce2cd9cd9bae249504f",
+   "work/build/data/census-cps-reported-voting.meta.json": "832f91efeb8ba5422e2ba11f5de41d22edfced1dce189e233b57d576d5583f75",
+   "work/build/data/census-cps-voting-age-gap-moe.csv": "da8c5de6412b8bdb06052e2aa976082cd5e2bdf233a4ccf3d0f4c37921b05594",
+   "work/build/data/census-cps-voting-age-gap-moe.meta.json": "a701ab98862c16393dea008c4b69ada789809f48c29a6a8bf649c0e0b4700101"
+  }
  },
  "s-23-14-correct": {
   "chapter": "23",
@@ -260,13 +267,20 @@
   "chapter": "23",
   "rule": "23.19",
   "width_px": null,
-  "alt": "Failure case: do not publish. A tall photo with a wide chart shrunk across its middle, its labels too small to read. Its words: “2015”; “2025”; “Under 35”; “35 to 44”; “45 to 54”; “55 to 64”; “65 and over”.",
+  "alt": "Failure case: do not publish. A tall photo with a wide chart shrunk across its middle, its labels too small to read. Its words: “Finding · Homeownership rate, percent of households, by age of the householder”; “2015”; “2025”; “35.0”; “58.5”; “70.0”; “75.4”; “78.9”; “37.0”; “Under 35”; “60.8”; “35 to 44”; “69.8”; “45 to 54”; “75.9”; “55 to 64”; “78.6”; “65 and over”; “Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025”; “2 of 5”.",
   "illustrative": false,
-  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a photo holding a chart drawn for the guide’s wide column, its labels at about 5 px on a phone.",
+  "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: TikTok’s photo 2 with S20 drawn by the chart kit for the guide’s 722 px column (CD-M8) in place of its phone form, its labels at about 5.5 px on a 390 px phone. The kit is called, never edited.",
   "check_exempt": [
    "scale",
    "size"
-  ]
+  ],
+  "kit_inputs": {
+   "work/build/chart-kit/specs/s20.json": "36ae9722d6f7f3afb17a449c215163bf7a7e1fcd7fa29e1c98aaeb2aa4feb039",
+   "work/build/data/census-hvs-homeownership-by-age.csv": "dd9dc5a31d048fe55b19772bcfe235449a6c36c0c6c51acfef073fe20939d4b5",
+   "work/build/data/census-hvs-homeownership-by-age.meta.json": "8c631d2eb5ca6e8e02d26777e6f57db1bca5ea123aaca65a5fe51d5efdc8de5b",
+   "work/build/data/census-hvs-homeownership-by-age-moe.csv": "860c4deda689f7d3d047c0d8edf1a55264c76700bca1f9feb3cb2f0069db13c0",
+   "work/build/data/census-hvs-homeownership-by-age-moe.meta.json": "0509ff6d634df50e3b0534872d198fce35bd97d33572e46492c5a9fbfed67d55"
+  }
  },
  "s-23-2-correct": {
   "chapter": "23",
@@ -566,13 +580,18 @@
   "chapter": "23",
   "rule": "23.9",
   "width_px": null,
-  "alt": "Failure case: do not publish. A small chart in a feed, its labels too small to read. Its words: “State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.”",
+  "alt": "Failure case: do not publish. A small chart in a feed, its labels too small to read. Its words: “Prisons and jails form one system, so the rate includes jail populations”; “All states together: 318”; “Mississippi”; “652”; “Louisiana”; “617”; “Arkansas”; “596”; “Oklahoma”; “545”; “Idaho”; “490”; “Texas”; “477”; “Georgia”; “449”; “Arizona”; “448”; “Montana”; “438”; “Kentucky”; “423”; “South Dakota”; “405”; “Alabama”; “394”; “Ohio”; “394”; “Missouri”; “385”; “Florida”; “382”; “Wyoming”; “378”; “Indiana”; “351”; “Wisconsin”; “346”; “Tennessee”; “341”; “Michigan”; “328”; “West Virginia”; “328”; “Nevada”; “327”; “Virginia”; “314”; “Kansas”; “305”; “Pennsylvania”; “300”; “South Carolina”; “299”; “Nebraska”; “295”; “Oregon”; “291”; “Colorado”; “290”; “Delaware”; “275”; “North Carolina”; “275”; “Iowa”; “274”; “Maryland”; “261”; “New Mexico”; “259”; “California”; “246”; “North Dakota”; “240”; “Illinois”; “238”; “Alaska”; “202”; “Utah”; “186”; “Connecticut”; “183”; “Washington”; “181”; “New York”; “167”; “Hawaii”; “165”; “Minnesota”; “152”; “New Hampshire”; “151”; “New Jersey”; “125”; “Vermont”; “124”; “Rhode Island”; “122”; “Maine”; “119”; “Massachusetts”; “96”; “0”; “200”; “400”; “600”; “Source: Bureau of Justice Statistics, Prisoners in 2023, Table 7, imprisonment rates of sentenced prisoners, year-end 2023, 50 states. Retrieved November 11, 2026. Sentences of more than one year; six states with combined prison and jail systems include jail populations.”; “Chart: Oath & Action”.",
   "illustrative": false,
-  "notes": "A drawing of a fault: a page chart drawn at a feed’s scale (cqi), its words at about 5 px, off the type scale.",
+  "notes": "A drawing of a fault: the chart kit’s own page drawing of S95’s figures (S19 at 656 px, CD-M8), with its source block, shown at a feed’s 358 px, its words at about 7 px, off the type scale. The kit is called, never edited.",
   "check_exempt": [
    "scale",
    "size"
-  ]
+  ],
+  "kit_inputs": {
+   "work/build/chart-kit/specs/s19.json": "a8f2bc753c0247239faa0aaefea3e2f3ca3b3873ff67be2fbee318bec26cf746",
+   "work/build/data/bjs-imprisonment-rate-by-state.csv": "2035071f160a6f6966fc49911a8b2d539b8a22fe0845aa2578cbd0b88f1fcce5",
+   "work/build/data/bjs-imprisonment-rate-by-state.meta.json": "53b944a96cd0433d01c887da0fa45f832e83f9c7e63340e7be681d72fef1e792"
+  }
  },
  "s-23-captions": {
   "chapter": "23",

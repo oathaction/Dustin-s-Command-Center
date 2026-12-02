@@ -80,6 +80,9 @@ function email(W, mode, o) {
   // an image: the file's <img> with its alt styled for the images-off case (AL-28); in a frame, the master or the chart
   // kit's drawing at the image's size, or with images refused, the alt where the image stood
   const img = (key, alt, alt_style, cls = '', extra = '') => {
+    // PR-S5 (chat 14b): a guide frame leaves out the twin its treatment hides (display:none, no space), about 30,000 bytes
+    // of chapter 22 no reader meets; the file keeps both, for the reader's own mail app to choose
+    if (!F && cls === (o.dark ? 'oa-l' : 'oa-d')) return '';
     const im = o.images[key];
     if (F) return `<img src="${esc(im.file)}" width="${im.w}" height="${im.h}" alt="${esc(alt)}"${at(`img ${alt_style}`, `width:100%;max-width:${im.w}px${extra}`, cls)}>`;
     if (o.off) return alt ? `<span${at(`img ${alt_style}`, `width:100%;max-width:${im.w}px;aspect-ratio:${im.w}/${im.h}${extra}`, cls)}>${esc(alt)}</span>` : `<span${at('img', `width:${im.w}px;max-width:100%;aspect-ratio:${im.w}/${im.h}${extra}`, cls)}></span>`;
@@ -326,13 +329,15 @@ export async function build(args) {
   const frame_html = (w, mode) => {
     const phone = w < 480, cw = phone ? w - 32 : 552;
     return `<div class="em${mode === 'dark' ? ' em--dark' : ''}${phone ? ' em--phone' : ''}" style="width:${w}px;height:HEIGHTpx"><div data-measure="block">`
-      + email(W, 'frame', { images, urls: S.urls, cw, off: mode === 'images-off', guide: S.light.spec.reading_guide }) + `</div></div>`;
+      + email(W, 'frame', { images, urls: S.urls, cw, off: mode === 'images-off', dark: mode === 'dark', guide: S.light.spec.reading_guide }) + `</div></div>`;
   };
   const alt = (w, mode, extra = '', key = `${w}-${mode}`) => pick(VA(W, key), `A29 ${key} alt`, `The working email at ${w} px, ${mode === 'dark' ? 'in its dark treatment' : mode === 'images-off' ? 'with every image refused, each alt where its image stood' : 'in the light'}${extra}: the date and a link to the web version, the Charcoal masthead with Oath & Action, the lead story “${W.lead.headline}” with S29’s chart, a hairline, the last story with the docket’s deadline in a Charcoal panel, the hinge divider and the ask “${W.last.ask}” in red, then the Charcoal footer with the tagline and the lines the law asks for.`);
   const lay = (w, H, screen = false) => {
     const { ls, sw } = chip(w);
-    const out = w < 480 ? [{ x: 16, y: 0, w: w - 32, h: H, sw, ls, label: pick(OV(W, 'A29', 'content'), 'A29 overlay', `Content, ${w - 32} px`, { w: w - 32 }), lx: 20, ly: 4 }]
-      : [{ kind: 'solid', x: 0, y: 0, w, h: H, sw, ls, label: pick(OV(W, 'A29', 'body'), 'A29 overlay', 'Email body, 600 px'), lx: 4, ly: 4 }, { x: 24, y: 0, w: 552, h: H, sw, ls, label: pick(OV(W, 'A29', 'content'), 'A29 overlay', 'Content, 552 px', { w: 552 }), lx: 28, ly: 44 }];
+    // AX-12 (chat 14b): the content line drawn 2 px outside the content box, in the padding, so it never runs through the
+    // first letter of a line; its words still name the content's own width
+    const out = w < 480 ? [{ x: 14, y: 0, w: w - 28, h: H, sw, ls, label: pick(OV(W, 'A29', 'content'), 'A29 overlay', `Content, ${w - 32} px`, { w: w - 32 }), lx: 20, ly: 4 }]
+      : [{ kind: 'solid', x: 0, y: 0, w, h: H, sw, ls, label: pick(OV(W, 'A29', 'body'), 'A29 overlay', 'Email body, 600 px'), lx: 4, ly: 4 }, { x: 22, y: 0, w: 556, h: H, sw, ls, label: pick(OV(W, 'A29', 'content'), 'A29 overlay', 'Content, 552 px', { w: 552 }), lx: 28, ly: 44 }];
     if (screen) out.push({ kind: 'solid', x: 0, y: 0, w, h: 667, sw, ls, label: pick(OV(W, 'A29', 'screen'), 'A29 overlay', 'First screen on a 375 by 667 phone'), lx: 20, ly: 667 - Math.round(ls * 1.6) - 6 });
     return out;
   };
@@ -343,6 +348,10 @@ export async function build(args) {
   // the first window at 375 by 667 (Rule 05.1's measure), and the last story's step to the footer's last line (Rule 22.10)
   views.push({ key: '375-light-screen', w: 375, h: 667, theme: 'light', html: frame_html(375, 'light').replace('height:HEIGHTpx', 'height:667px'), judge: true, screen_vh: 667,
     alt: alt(375, 'light', ', its first screen of 667 px', '375-light-screen'), layers: lay(375, 667, true), prepare: true, sections: false });
+  // R-6 with CD-S3 (the design director, chat 14b): the phone's first screen ended 24 px under its last whole paragraph, for
+  // chapter 22's opener beside the post's (A26 390-opener)
+  views.push({ key: '375-opener', w: 375, h: 667, theme: 'light', html: frame_html(375, 'light').replace('height:HEIGHTpx', 'height:667px'), judge: false, sections: false, prepare: true, crop_para: true,
+    alt: pick(VA(W, '375-opener'), 'A29 375-opener alt', alt(375, 'light', ', its first screen to the last whole paragraph', '375-opener')), layers: [] });
   views.push({ key: '375-end', w: 375, h: 0, theme: 'light', html: frame_html(375, 'light'), end_crop: true, judge: false, sections: false,
     alt: pick(VA(W, '375-end'), 'A29 375-end alt', `The end of the working email at 375 px: the step “${W.last.step}”, the ask “${W.last.ask}” in red, then the Charcoal footer with the lockmark and the tagline, why the reader gets the email, the sender’s name and postal address labeled Illustrative, and the links to unsubscribe, to choose which emails come, and to read the email on the web.`) });
   views.push({ key: 'plain-text', w: 600, h: 0, theme: 'light', measure: true, pad_bottom: 0, judge: false,
@@ -396,7 +405,7 @@ async function settle(browser, args, views, S) {
       v.h = m.H - m.step;
       v.html = `<div class="em" style="width:${v.w}px;height:${v.h}px">${m.html.replace(/^<div class="em([^"]*)" style="[^"]*"/, `<div class="em$1" style="width:${v.w}px;margin-top:-${m.step}px"`)}</div>`;
       const { ls, sw } = chip(v.w);
-      v.layers = [{ x: 16, y: 0, w: v.w - 32, h: v.h, sw, ls, label: pick(OV(S.W, 'A29', 'content'), 'A29 overlay', `Content, ${v.w - 32} px`, { w: v.w - 32 }), lx: 20, ly: 4 }];
+      v.layers = [{ x: 14, y: 0, w: v.w - 28, h: v.h, sw, ls, label: pick(OV(S.W, 'A29', 'content'), 'A29 overlay', `Content, ${v.w - 32} px`, { w: v.w - 32 }), lx: 20, ly: 4 }];
     }
   }
 }

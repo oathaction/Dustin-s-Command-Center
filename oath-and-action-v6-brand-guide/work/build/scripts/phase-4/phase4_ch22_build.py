@@ -1517,16 +1517,119 @@ TINY = ('.ti{container-type:inline-size;width:min(100%,22.375rem);padding:8px;ba
         '.ti .l{font-family:var(--oa-font-family-reading);font-size:1.8cqi;color:var(--oa-color-text-secondary-on-newsprint)}')
 
 
+# CD-M8 (chat 14b): a failure plate's chart is the chart kit's own drawing, made as kit-frame.mjs's chart_still() makes it
+# (the kit's run_spec and draw, called through node, the kit never edited); each plate then shows it at the size that is its
+# one fault. The kit's own style comes with it, and the generator's pruning keeps the rules its drawing uses
+CK_JS = r"""
+import path from 'path'; import fs from 'fs'; import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const [ROOT, id, px] = process.argv.slice(1);
+const CK = path.join(ROOT, 'work/build/chart-kit');
+const m = await import(path.join(CK, 'oa-chart.mjs'));
+const K = m.load_kit(), C = require(path.join(CK, 'checks.js'));
+const sp = path.join(CK, 'specs', `${id}.json`);
+const spec = JSON.parse(fs.readFileSync(sp, 'utf8'));
+const res = m.run_spec(spec, { grounds: ['newsprint'], widths: [1440, 390], spec_path: sp, sweep: false, no_narrow: true });
+const d = K.draw(spec, res.rows, { width: +px, ground: 'newsprint', tokens: m.TOK.newsprint, extra: m.extra_rows({ datasets: res.datasets }) });
+const vb = d.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+const fig = K.figure(spec, res.rows, { id: `ks-${id}`, svg: '<!--ks-->', guide: true });
+const pick = (cls) => (fig.match(new RegExp(`<p class="${cls}"[^>]*>([\\s\\S]*?)</p>`)) || [null, null])[1];
+const faults = [...res.faults, ...C.check_drawing(spec, d, m.TOK.newsprint, `${px} px on newsprint`)];
+process.stdout.write(JSON.stringify({ svg: d.svg, w: vb ? +vb[1] : +px, h: vb ? +vb[2] : d.height, src: pick('oac-source'),
+  credit: pick('oac-credit'), faults, css: m.kit_parts().css, data: spec.dataset }));
+"""
+_DRAWN = {}
+
+
+def kit_drawing(cid, px):
+    """The chart kit's drawing of a spec at px wide on Newsprint, with its source line, its credit and the kit's style"""
+    import subprocess
+    if (cid, px) not in _DRAWN:
+        out = subprocess.run(['node', '--input-type=module', '-e', CK_JS, str(ROOT), cid, str(px)], capture_output=True,
+                             text=True, cwd=str(ROOT))
+        if out.returncode:
+            raise SystemExit(f'the chart kit did not draw {cid} at {px} px: {out.stderr.strip()[-400:]}')
+        d = json.loads(out.stdout)
+        if d['faults']:
+            raise SystemExit(f'the chart kit drew {cid} at {px} px with faults: {"; ".join(d["faults"][:3])}')
+        _DRAWN[(cid, px)] = d
+    return _DRAWN[(cid, px)]
+
+
+def kit_inputs_of(cid):
+    """The files a failure plate's chart reads: the spec and its data file with its sidecar"""
+    ds = kit_drawing_spec(cid).get('dataset')
+    ds = ds if isinstance(ds, list) else [ds]
+    return ([ROOT / 'work/build/chart-kit/specs' / f'{cid}.json']
+            + [ROOT / 'work/build/data' / f'{x}{e}' for x in ds for e in ('.csv', '.meta.json')
+               if (ROOT / 'work/build/data' / f'{x}{e}').exists()])
+
+
+def kit_drawing_spec(cid):
+    return json.loads((ROOT / 'work/build/chart-kit/specs' / f'{cid}.json').read_text())
+
+
+def bare_svg(svg):
+    """The drawing as a picture's part: no title, description or role of its own (the plate's alt carries its words), and
+    no fixed size, so it draws at its box's width"""
+    svg = re.sub(r'<title>[\s\S]*?</title>|<desc>[\s\S]*?</desc>', '', svg)
+    head, rest = svg.split('>', 1)
+    head = re.sub(r'\s(?:role|aria-[a-z]+|width|height)="[^"]*"', '', head)
+    return head + ' aria-hidden="true" focusable="false">' + rest
+
+
+def svg_words(svg):
+    """Every word the drawing prints, in the order it writes them"""
+    out = []
+    for t in re.findall(r'<text\b[^>]*>([\s\S]*?)</text>', svg):
+        w = re.sub(r'<[^>]+>', '', t).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').strip()
+        if w:
+            out.append(w)
+    return out
+
+
+def plain(h):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h or '')).replace('&amp;', '&').strip()
+
+
+def kit_fail_alt(alt, words):
+    """The editor's alt, then every word the picture shows (AL-63, D4-299)"""
+    return alt.split(' Its words: ')[0] + ' Its words: ' + '; '.join(f'“{w}”' for w in words) + '.'
+
+
+# the chart's box in a failure plate: the drawing fills the box's width, so a drawing made at w px draws at the box's
+# width over w; its source block's words take the same scale (cqi of the box, 1,000 / w per kit px)
+KS = ('.ks{position:relative;container-type:inline-size;background:var(--oa-color-surface-newsprint);'
+      'color:var(--oa-color-text-primary-on-newsprint)}.ks>svg{display:block;width:100%;height:auto}'
+      '.ksb{border-top:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+      '.ksl{margin:0;font-family:var(--oa-font-family-reading);color:var(--oa-color-text-secondary-on-newsprint)}'
+      '.ksl b{font-weight:var(--oa-font-weight-semibold);color:var(--oa-color-text-primary-on-newsprint)}')
+
+
+def kit_block(d, scale_w=None):
+    """The kit's source block under its drawing (its hairline, the source line with its label, the credit), at the kit's
+    own sizes on the drawing's scale: 13 px words on 18 px lines, 20 px above and 10 px inside the hairline"""
+    k = 100 / (scale_w or d['w'])
+    src = re.sub(r'<span class="oac-src-k">([\s\S]*?)</span>', r'<b>\1</b>', d['src'] or '')
+    return (f'<div class="ksb" style="margin-top:{20 * k:.3f}cqi;padding-top:{10 * k:.3f}cqi">'
+            f'<p class="ksl" style="font-size:{13 * k:.3f}cqi;line-height:{18 * k:.3f}cqi">{src}</p>'
+            f'<p class="ksl" style="font-size:{13 * k:.3f}cqi;line-height:{18 * k:.3f}cqi;margin-top:{4 * k:.3f}cqi">'
+            f'{d["credit"] or ""}</p></div>')
+
+
 def s22_6_failure():
     r = R['22.6']
-    # a sparkline in the chart's own ink at the size a phone gives a drawing made for 728 px: the words at about 6.4 px
-    pts = ' '.join(f'{12 + i * 13.5},{30 + (i * 7 % 11) + i * 1.6}' for i in range(26))
-    html = (css(TINY) + '<div class="w"><div class="ti"><svg viewBox="0 0 364 90" aria-hidden="true">'
-            f'<polyline points="{pts}" fill="none" stroke="var(--oa-color-graphic-essential-on-newsprint)" stroke-width="1"/>'
-            '</svg><p class="l">' + POST_CHART['source'] + '</p></div></div>')
-    return spec('s-22-6-failure', html, '22.6', r['failure_alt'], exempt=['scale', 'size'], readable=False,
-                notes='A drawing of a fault: a still made for the 728 px column drawn at a phone’s 358 px, so its '
-                      'source line sits off the type scale at about 6.4 px (cqi).')
+    # CD-M8: S28 as the chart kit draws it for the post's 728 px column, with the kit's source block, set as one still in a
+    # phone's 358 px column, so its 17 px words draw at 8.4 px and its source line at 6.4 px: the one fault
+    d = kit_drawing('s28', 728)
+    html = (css(KS + '.ks{width:min(100%,22.375rem);border:1px solid var(--oa-color-border-hairline-on-newsprint)}')
+            + f'<style>{d["css"]}</style><div class="w"><div class="ks">{bare_svg(d["svg"])}{kit_block(d)}</div></div>')
+    words = svg_words(d['svg']) + [plain(d['src']), plain(d['credit'])]
+    return spec('s-22-6-failure', html, '22.6', kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'],
+                readable=False, kit_inputs=kit_inputs_of('s28'),
+                notes='A drawing of a fault: the chart kit’s own drawing of S28 for the 728 px column (CD-M8), with its '
+                      'source block, set in a phone’s 358 px column, so its words draw at 8.4 px and its source line at '
+                      '6.4 px, off the type scale. The kit is called, never edited.')
 
 
 def s22_7_correct():

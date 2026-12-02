@@ -98,7 +98,7 @@ def expand(src, sid, warn):
     def repl(m):
         attrs = dict(ATTR.findall(m.group(2) or ""))
         app_id, views = m.group(1), attrs.get("views", "").split()
-        unknown_attrs = sorted(set(attrs) - {"views", "title", "switch"})
+        unknown_attrs = sorted(set(attrs) - {"views", "title", "switch", "name"})
         # chat 12b (DD12b-Q3): data-oa-app-switch="none" places the frames without their overlays and with no switch (a frame
         # too small for one, whose overlay is in the exports); "on" starts the plate's switch checked, so the overlay shows
         # when the page loads and a reader can still switch it off
@@ -175,6 +175,11 @@ def expand(src, sid, warn):
             # contract C3: a frame with an overlay takes the plate's switch, a native checkbox that shows it by keyboard
             # with scripts off (PLATE_CSS's :has() rule reads it inside .oa-app-plate)
             words_ = html.escape(data.get("switch_words") or "Show the safe areas")
+            # AL13b-7 (chat 14b): a placement that names its picture (data-oa-app-name, written by chapters 22 and 23's
+            # generators where a plate holds more than one switch) gives its switch that name; a placement without it keeps
+            # the plate's words alone, so chapters 16, 20 and 21's switches read as before
+            if attrs.get("name"):
+                words_ = f'{words_}: {html.escape(attrs["name"])}'
             on = " checked" if sw == "on" else ""
             return (f'<div class="oa-app-plate" data-oa-app-switch="{html.escape(app_id)}">{title}<label class="oa-app-switch">'
                     f'<input type="checkbox" name="{html.escape(sid)}-safe"{on}>{words_}</label>{row}</div>')
@@ -411,6 +416,11 @@ def self_test():
         check('data-oa-app-switch="on" starts the switch checked', '-safe" checked>' in out and ov in out and not any("switch" in x for x in w))
         expand('<div data-oa-app="A99" data-oa-app-switch="off"></div>', "s-16-x", w.append)
         check("a switch value the hook does not read warns", any('data-oa-app-switch="off"' in x for x in w))
+        w = []
+        out = expand('<div data-oa-app="A99" data-oa-app-views="390-light" data-oa-app-name="the title frame, 1,080 by 1,920"></div>', "s-23-x", w.append)
+        check("data-oa-app-name names the switch for its picture (AL13b-7)", '>Show the safe areas: the title frame, 1,080 by 1,920</label>' in out and not any("data-oa-app-name" in x for x in w))
+        out = expand('<div data-oa-app="A99" data-oa-app-views="390-light"></div>', "s-16-x", w.append)
+        check("a placement with no name keeps the plate's switch words alone", '>Show the safe areas</label>' in out)
         hs_kept = head_styles()
         # the words: a plate whose generator now prints other words for it is stale; another page's words do not touch it
         gen = d / "gen.py"

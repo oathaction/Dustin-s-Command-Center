@@ -193,8 +193,21 @@ const meets = (a, b, pad = 2) => a[0] < b[0] + b[2] + pad && b[0] < a[0] + a[2] 
 export function key_layers(layers, o) {
   const ls = Math.max(13, Math.ceil(13.2 * o.W / o.min_draw));
   const avoid = [...o.words.flatMap((x) => x.rects), ...o.marks.filter((m) => m.rect[2] * m.rect[3] < 0.25 * o.W * o.H && !/oac-svg/.test(m.cls)).map((m) => m.rect)];
+  // CR-2 (chat 14b): a key stays clear of every layer's line and of every other layer's hatch or shade as well, so no line
+  // crosses its chip and no hatch covers its numeral (the chips also draw last, chips_last())
+  const strokes = layers.flatMap((L, i) => {
+    const t = Math.max(2, (L.sw || 2)) + 2;
+    if (L.kind === 'circle') return [{ i, r: [L.cx - L.r - t, L.cy - L.r - t, 2 * (L.r + t), 2 * (L.r + t)], ring: true }];
+    if (!(L.w > 0 && L.h > 0)) return [];
+    const area = /hatch|shade/.test(L.kind || '') ? [{ i, r: [L.x, L.y, L.w, L.h], area: true }] : [];
+    return [...area, { i, r: [L.x - t, L.y - t, L.w + 2 * t, 2 * t] }, { i, r: [L.x - t, L.y + L.h - t, L.w + 2 * t, 2 * t] },
+      { i, r: [L.x - t, L.y - t, 2 * t, L.h + 2 * t] }, { i, r: [L.x + L.w - t, L.y - t, 2 * t, L.h + 2 * t] }];
+  });
   const chips = [];
+  let li = -1;
   return layers.map((L0) => {
+    li += 1;
+    const me = li;
     const L = { ...L0 };
     const sw = L.sw || 2, hw = sw / 2;
     if (!L.kind || L.kind === 'edge' || L.kind === 'solid') {
@@ -203,7 +216,8 @@ export function key_layers(layers, o) {
     }
     if (L.kind === 'circle') L.r = r2(L.r + hw);
     if (!L.label) return L;
-    const kw = String(L.label).replace(/\d[\d.,]*/g, '#');
+    // AX-11 (chat 14b): a layer may name the key it shares with its kin in other views (num_key), whatever its words
+    const kw = L0.num_key ? `key:${L0.num_key}` : String(L.label).replace(/\d[\d.,]*/g, '#');
     if (!o.nums.has(kw)) o.nums.set(kw, o.nums.size + 1);
     const n = o.nums.get(kw);
     if (!o.legend.some((e) => e.n === n && e.words === L.label)) o.legend.push({ n, words: L.label });
@@ -214,19 +228,36 @@ export function key_layers(layers, o) {
     if (b.w > 0 && b.h > 0) cands.push([b.x + m, b.y + m], [b.x + b.w - cw - m, b.y + m], [b.x + m, b.y + b.h - ch - m], [b.x + b.w - cw - m, b.y + b.h - ch - m],
       [b.x, b.y - ch - m], [b.x + b.w - cw, b.y - ch - m], [b.x, b.y + b.h + m], [b.x + b.w - cw, b.y + b.h + m],
       [b.x - cw - m, b.y], [b.x + b.w + m, b.y], [b.x - cw - m, b.y + b.h - ch], [b.x + b.w + m, b.y + b.h - ch]);
-    const ok = ([x, y]) => x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r)) && !chips.some((c) => meets([x, y, cw, ch], c, m));
-    let at = cands.find(ok);
-    if (!at) {
-      // else the free place nearest the layer's corner, on a grid a quarter of the chip apart
-      const [ax, ay] = cands[0] || [b.x, b.y], st = m;
-      let best = null;
-      for (let y = 0; y + ch <= o.H; y += st) for (let x = 0; x + cw <= o.W; x += st) { if (!ok([x, y])) continue; const d = (x - ax) ** 2 + (y - ay) ** 2; if (!best || d < best[2]) best = [x, y, d]; }
-      if (best) at = [best[0], best[1]];
+    const crosses = (c) => strokes.some((st) => !st.ring && (st.area ? st.i !== me : true) && meets(c, st.r, 0));
+    // CR-2: first a place clear of every layer as well; where a crowded frame has none, the old rule (clear of words, marks
+    // and other keys), since the chip draws last and covers a line under it
+    let at = null;
+    for (const strict of o.clear_layers ? [true, false] : [false]) {
+      const ok = ([x, y]) => x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r)) && !chips.some((c) => meets([x, y, cw, ch], c, m))
+        && (!strict || !crosses([x, y, cw, ch]));
+      at = cands.find(ok);
+      if (!at) {
+        // else the free place nearest the layer's corner, on a grid a quarter of the chip apart
+        const [ax, ay] = cands[0] || [b.x, b.y], st = m;
+        let best = null;
+        for (let y = 0; y + ch <= o.H; y += st) for (let x = 0; x + cw <= o.W; x += st) { if (!ok([x, y])) continue; const d = (x - ax) ** 2 + (y - ay) ** 2; if (!best || d < best[2]) best = [x, y, d]; }
+        if (best && (!strict || best[2] <= (4 * Math.max(cw, ch)) ** 2)) at = [best[0], best[1]];
+      }
+      if (at) break;
     }
     if (!at) { o.faults.push(`the overlay's key ${n} ("${String(L.label).slice(0, 40)}") finds no place clear of the frame's words`); at = cands[0] || [Math.max(0, b.x), Math.max(0, b.y)]; }
     chips.push([at[0], at[1], cw, ch]);
     return { ...L, label: String(n), ls, lx: r2(at[0]), ly: r2(at[1]) };
   });
+}
+
+// CR-2 (chat 14b): every key's chip and numeral draw last in the overlay, above every layer's lines and hatch
+export function chips_last(svg) {
+  const keys = [];
+  const out = svg.replace(/<rect class="chip"[^>]*\/><text\b[^>]*>[^<]*<\/text>/g, (m) => { keys.push(m); return ''; });
+  if (!keys.length) return svg;
+  const at = out.lastIndexOf('</g></g>');
+  return at < 0 ? svg : out.slice(0, at) + keys.join('') + out.slice(at);
 }
 
 // AL-63 with DQ-4: a solid box's line and a circle take their Newsprint twin, as overlay_two_inks() gives an edge and a
@@ -300,6 +331,26 @@ ${r.css}</style>
       v.html = self_close(m.html); v.h = m.H;
       if (v.layers_fn) v.layers = v.layers_fn(m.H, m.img_top);
     }
+    if (v.crop_para) {
+      // R-6 (the design director, chat 14b): a phone's first screen ended 24 px under the last whole paragraph above the
+      // screen's foot, at the same width (chapter 22's opener)
+      fs.writeFileSync(pf, head + `<body><div class="oa-app-art">${v.html}</div></body>\n</html>\n`);
+      const pc = await browser.newPage({ viewport: { width: W, height: Math.round(v.h) }, deviceScaleFactor: 1 });
+      await pc.goto('file://' + pf, { waitUntil: 'load' });
+      await pc.evaluate(() => document.fonts.ready);
+      const foot = await pc.evaluate((h) => {
+        const top = document.querySelector('.oa-app-art').getBoundingClientRect().top;
+        const blocks = [...document.querySelectorAll('.oa-app-art p, .oa-app-art h1, .oa-app-art h2, .oa-app-art li')].filter((e) => e.textContent.trim())
+          .map((e) => e.getBoundingClientRect()).filter((b) => b.height > 0 && b.bottom - top <= h + 0.01);
+        return blocks.length ? Math.max(...blocks.map((b) => b.bottom - top)) : null;
+      }, v.h);
+      await pc.close();
+      if (foot != null) {
+        const nh = Math.ceil(foot + 24);
+        v.html = v.html.replace(new RegExp(`height:\\s*${Math.round(v.h)}px`), `height:${nh}px`);
+        v.h = nh;
+      }
+    }
     const H_ = Math.round(v.h), PH_ = Math.round(H_ * k);
     if (v.export && v.export.name) v.export.name = v.export.name.replace('HEIGHT', String(PH_));
     const head2 = head.replace(`height:${H}px}`, `height:${H_}px}`);
@@ -322,8 +373,22 @@ ${r.css}</style>
     if (v.live) for (const x of ours) for (const rr of x.rects) if (!inside(rr, v.live, Math.max(0.75, 0.12 * x.size))) { vf.push(`"${x.text.slice(0, 40)}" leaves the live box at [${rr.map(Math.round)}]`); break; }
     if (v.live) for (const mk of f.marks) { const rr = X(mk.rect); if (!/oac-svg/.test(mk.cls) && !inside(rr, v.live, 1)) vf.push(`a mark (${mk.cls || 'svg'}) leaves the live box at [${rr.map(Math.round)}]`); }
     for (const x of words) { if (x.svg) continue; const cr = ratio(x.color, x.bg); if (cr !== null && cr < (x.size >= 24 || (x.size >= 18.66 && +x.weight >= 700) ? 3 : 4.5)) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1 (${x.color} on ${x.bg})`); }
+    // R-1 (the design director, chat 14b): an estimate's label never meets a word of the frame it sits in
+    for (const tg of words.filter((x) => x.label === 'estimate')) {
+      const hit = ours.find((x) => x.rects.some((a) => tg.rects.some((b) => a[0] < b[0] + b[2] - 0.5 && b[0] < a[0] + a[2] - 0.5 && a[1] < b[1] + b[3] - 0.5 && b[1] < a[1] + a[3] - 0.5)));
+      if (hit) vf.push(`the label "${tg.text.slice(0, 40)}" meets the words "${hit.text.slice(0, 40)}"`);
+    }
     const working = f.red_marks.filter((x) => x.red === 'working');
     if (working.length > 1 && !v.same_card) vf.push(`${working.length} working reds in one view (${working.map((x) => x.job).join('; ')})`);
+    // AX-3 (chat 14b, the editor's "Words for" 8): a framed view's alt ends with every run it draws that the alt does not
+    // carry yet, in drawing order ("Its words: “run”; “run”."): our labels and measure lines, the platform's part labels,
+    // names, handles and post words; the whole-page frames of A26, A28 and A29 take the editor's own alts
+    if (v.frame !== false && v.alt && !['A26', 'A28', 'A29'].includes(spec.id)) {
+      const miss = alt_misses(words, v.alt);
+      if (miss.length) v.alt = `${String(v.alt).trim().replace(/([^.?!”’)])$/, '$1.')} Its words: ${miss.map((x) => `“${x}”`).join('; ')}.`;
+      const still = alt_misses(words, v.alt);
+      if (still.length) vf.push(`the alt still lacks ${still.length} of the view's words (AX-3): ${still.slice(0, 4).map((x) => `"${x.slice(0, 40)}"`).join(', ')}`);
+    }
     if (v.alt_words) { const am = alt_misses(ours, v.alt); if (am.length) vf.push(`the alt lacks ${am.length} of the view's words: ${am.slice(0, 6).map((x) => `"${x.slice(0, 40)}"`).join(', ')}`); }
     if (v.frame !== false && (!v.alt || String(v.alt).trim().length < 15)) vf.push('no alt of 15 characters or more');
     // Rule 05.1 on the view's pixels (its first screen where it names one), by tools/screen_shares.py
@@ -383,12 +448,18 @@ ${r.css}</style>
     const hsfx = `${spec.id.toLowerCase()}-${v.key}`;
     // DQ-4 (chat 14): each overlay label becomes a numeral keyed to a live legend the chapter prints under the frame
     const legend = [];
-    const layers = key_layers(v.layers || [], { W, H: H_, words: f.words, marks: f.marks, min_draw: v.min_draw || Math.min(W, ROW_MIN), nums, legend, faults: kf });
+    const layers = key_layers(v.layers || [], { W, H: H_, words: f.words, marks: f.marks, min_draw: v.min_draw || Math.min(W, ROW_MIN), nums, legend, faults: kf, clear_layers: true });
     faults.push(...kf.splice(0).map((x) => `${v.key}: ${x}`));
     const feed = v.feed_w || (v.floor_px ? Math.round(13 * W / v.floor_px) : null);
-    const fr = twin_lines(overlay_two_inks(frame({ w: W, h: H_, html: frame_marks(sym.html, v), alt: v.alt, layers, page: { id: spec.id, key: v.key, type: spec.type } })
+    // BR-1 (chat 14b): the sign-off's crisp edges hold only at its export's whole pixels; a frame the guide scales draws it
+    // with its geometry, so its links never snap away (the exports keep crispEdges)
+    const fhtml = frame_marks(sym.html, v).replace(/(data-oa-sign-off="[^"]*") shape-rendering="crispEdges"/g, '$1 shape-rendering="geometricPrecision"');
+    const fr = chips_last(twin_lines(overlay_two_inks(frame({ w: W, h: H_, html: fhtml, alt: v.alt, layers, page: { id: spec.id, key: v.key, type: spec.type } })
       .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" ')))
-      .replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${hsfx}$3`)
+      .replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${hsfx}$3`))
+      // CR-9 with CD-S12 (chat 14b): the frame's page takes its own ground's surface, so its words, marks and the overlay
+      // keep their inks on any stage the guide sets around it
+      .replace('<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"', `<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art ${v.theme === 'dark' ? 'oa-surface-charcoal' : 'oa-surface-newsprint'}"`)
       // DQ-4: the overlay's numerals are keys to the chapter's legend; the guide check holds a keyed overlay to the floor
       .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>')
       // DQ-2 (chat 14): a card made for a phone's feed states the width the feed draws it at, so the guide check reads its

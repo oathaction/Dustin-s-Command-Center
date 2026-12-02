@@ -1,5 +1,5 @@
 {
- "written": "2026-12-02T00:31:09.583Z",
+ "written": "2026-12-02T01:00:11.568Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -643,7 +643,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "1080"
+   "view": "1080",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
@@ -652,7 +653,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "1080"
+   "view": "1080",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
@@ -661,7 +663,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "1080"
+   "view": "1080",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
@@ -670,7 +673,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "1080"
+   "view": "1080",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
@@ -679,7 +683,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "1080"
+   "view": "1080",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
@@ -688,7 +693,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,080 px",
-   "view": "1080"
+   "view": "1080",
+   "carried_by": "The account’s name, Oath & Action (AL-69)"
   },
   {
    "file": "20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png",
@@ -721,7 +727,8 @@
    "format": "png",
    "theme": "light",
    "size": "3,180 by 288 px",
-   "view": "3180"
+   "view": "3180",
+   "carried_by": "The publication’s name, Oath & Action, which Substack prints as text beside it (AL-43)"
   },
   {
    "file": "20261128_Substack-Email-Banner-1100x220.png",
@@ -730,7 +737,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,100 by 220 px",
-   "view": "1100"
+   "view": "1100",
+   "carried_by": "The publication’s name, Oath & Action, which each email carries as text (AL-43)"
   },
   {
    "file": "20261202_Substack-Post-First-Screen-1440x900.png",
@@ -740,7 +748,7 @@
    "theme": "light",
    "size": "1,440 by 900 px",
    "view": "1440-screen",
-   "alt": "A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, the typed title “Civic groups with paid staff, 1998 to 2023”, the subtitle, Substack’s byline as a labeled box, the kicker “Explainer · Taking part” in bold, and the first two paragraphs.",
+   "alt": "A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.” Then Substack’s byline as a box labeled “Substack’s byline: author, date and buttons”, and the words: “Explainer · Taking part”; “The industry codes the Census Bureau uses define civic and social organizations as groups that promote “the civic and social interests of their members”, such as alumni associations, parent-teacher associations, fraternal lodges and veterans’ membership organizations.”; “The Bureau’s County Business Patterns, its yearly count of employers, counts their locations. A location, which the Bureau calls an establishment, is one place where an organization does business with paid employees, and one organization can run several.” Under it: The bar, the wordmark and the title’s size: measured on a live Classic publication, November 28, 2026.",
    "alt_short": "Our Substack post’s first screen, as we drew it at a 1,440 px window.",
    "expect": {
     "width": 1440,
@@ -765,7 +773,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,200 by 630 px",
-   "view": "1200"
+   "view": "1200",
+   "carried_by": "The post’s title, which a feed shows as text beside the image (AL-43)"
   },
   {
    "file": "20261202_Substack-Welcome-Page-1440x900.png",
@@ -790,7 +799,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,360 by 630 px",
-   "view": "welcome-image"
+   "view": "welcome-image",
+   "carried_by": "The publication’s name and the welcome page’s own text, which Substack prints beside it (AL-43)"
   },
   {
    "file": "20261128_Email-Masthead-L3-564x96.png",
@@ -989,7 +999,8 @@
    "format": "png",
    "theme": "light",
    "size": "1,500 by 500 px",
-   "view": "header"
+   "view": "header",
+   "carried_by": "The bio, which repeats the tagline word for word (AL-49)"
   },
   {
    "file": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
@@ -999,7 +1010,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "x",
-   "alt": "Explainer · Congress. The fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Signed at the lower right with the Oath & Action mark.",
+   "alt": "Explainer · Congress. Fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Signed at the lower right with the Oath & Action mark.",
    "alt_short": "The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten from 2005 to 2024."
   },
   {
@@ -1021,7 +1032,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "linkedin",
-   "alt": "Explainer · Campaign money. Individuals gave House campaigns the most. $1,384.1 million: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. In the dark band at the foot, the source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.",
+   "alt": "Explainer · Campaign money. Individuals gave the most money. $1,384.1 million: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. In the dark band at the foot, the source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.",
    "alt_short": "Individuals gave the campaigns of all 1,926 House candidates $1,384.1 million in 2023 and 2024, 61 percent of all they took in and more than any other source.",
    "carried_by": "LinkedIn’s ALT field takes the full alt (AL-69); the post’s words carry the finding and its source"
   },
@@ -1232,7 +1243,20 @@
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,920 px",
-   "view": "story"
+   "view": "story",
+   "carried_by": "The post the story points to, with its words, its alt text and its source (AL-45a)"
+  },
+  {
+   "file": "20261202_Share-Image-Business-Applications-S24-1200x630.png",
+   "spec": "A37",
+   "platform": "website.share_preview",
+   "format": "png",
+   "theme": "light",
+   "size": "1,200 by 630 px",
+   "view": "share",
+   "alt": "Explainer, Business applications: Applications rose in every state. Oath & Action.",
+   "alt_short": "Applications rose in every state.",
+   "note": "the chart page’s share image, which the link cards draw (DR-332, AX-5)"
   },
   {
    "file": "20261201_Video-Title-Frame-1920x1080.png",
@@ -1298,11 +1322,11 @@
     },
     {
      "n": 3,
-     "words": "The player’s controls, y 972 to 1,080: our estimate, not measured."
+     "words": "The player’s controls, y 972 to 1,080: our estimate."
     },
     {
      "n": 4,
-     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate, not measured."
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate."
     }
    ]
   },
@@ -1412,7 +1436,7 @@
    "view": "1920-s04",
    "device_scale": 2.4,
    "still": true,
-   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1426,7 +1450,7 @@
    "view": "1920-s04",
    "device_scale": 2.4,
    "still": true,
-   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1440,7 +1464,7 @@
    "view": "1920-s04",
    "device_scale": 2.4,
    "still": true,
-   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1466,11 +1490,11 @@
     },
     {
      "n": 3,
-     "words": "The player’s controls, y 972 to 1,080: our estimate, not measured."
+     "words": "The player’s controls, y 972 to 1,080: our estimate."
     },
     {
      "n": 4,
-     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate, not measured."
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate."
     }
    ]
   },
@@ -1484,7 +1508,7 @@
    "view": "1080-s04-whole",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1498,7 +1522,7 @@
    "view": "1080-s04-whole",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1512,7 +1536,7 @@
    "view": "1080-s04-whole",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1526,7 +1550,7 @@
    "view": "1080-s04-whole",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1540,7 +1564,7 @@
    "view": "1080-s04-whole",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1 , reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1580,7 +1604,7 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1 , November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
    "board2": "DR-350 version B, for board 2 only"
@@ -1595,7 +1619,7 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1 , November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
    "board2": "DR-350 version B, for board 2 only"
@@ -1610,7 +1634,7 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1 , November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
    "board2": "DR-350 version B, for board 2 only"
@@ -1625,7 +1649,7 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1 , November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
    "board2": "DR-350 version B, for board 2 only"
@@ -1640,7 +1664,7 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1 , November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
    "board2": "DR-350 version B, for board 2 only"
@@ -1735,11 +1759,11 @@
     },
     {
      "n": 3,
-     "words": "The player’s controls, y 972 to 1,080: our estimate, not measured."
+     "words": "The player’s controls, y 972 to 1,080: our estimate."
     },
     {
      "n": 4,
-     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate, not measured."
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate."
     }
    ]
   },
@@ -1903,7 +1927,11 @@
     },
     {
      "n": 3,
-     "words": "The player’s controls, y 972 to 1,080: our estimate, not measured."
+     "words": "The player’s controls, y 972 to 1,080: our estimate."
+    },
+    {
+     "n": 4,
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate; hidden while the end screen shows."
     },
     {
      "n": 5,
@@ -2015,7 +2043,7 @@
    "chars": 42,
    "cues": 35,
    "pair": "20261201_Video-S04-Captions-Landscape.srt",
-   "note": "closed captions for the landscape cut (YouTube, LinkedIn). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
+   "note": "closed captions for the landscape cut (YouTube, LinkedIn). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
   {
    "file": "20261201_Video-S04-Captions-Landscape.srt",
@@ -2025,7 +2053,7 @@
    "chars": 42,
    "cues": 35,
    "pair": "20261201_Video-S04-Captions-Landscape.vtt",
-   "note": "closed captions for the landscape cut (YouTube, LinkedIn). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
+   "note": "closed captions for the landscape cut (YouTube, LinkedIn). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
   {
    "file": "20261201_Video-S04-Captions-Vertical.vtt",
@@ -2035,7 +2063,7 @@
    "chars": 34,
    "cues": 35,
    "pair": "20261201_Video-S04-Captions-Vertical.srt",
-   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
+   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
   {
    "file": "20261201_Video-S04-Captions-Vertical.srt",
@@ -2045,7 +2073,7 @@
    "chars": 34,
    "cues": 35,
    "pair": "20261201_Video-S04-Captions-Vertical.vtt",
-   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
+   "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
   {
    "file": "20261201_Video-S04-Transcript.html",
@@ -2054,7 +2082,7 @@
    "format": "html",
    "width": 1440,
    "size": "the transcript, at any width",
-   "note": "the video’s transcript (AL-59), live HTML for the video’s page on our site. Illustrative: the video is not yet made, and this script is a sample; every figure in it is real."
+   "note": "the video’s transcript (AL-59), live HTML for the video’s page on our site. The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
   {
    "file": "20261201_YouTube-Banner-2560x1440.png",
@@ -2076,8 +2104,8 @@
    "theme": "light",
    "size": "1,440 by 763 px",
    "view": "channel-1440",
-   "alt": "Oath & Action’s YouTube channel at a 1440 px window, as we drew it: the banner’s middle band in a rounded box across the top with the tagline at its right; under it the B avatar in a 160 px circle; the name typed by YouTube, the handle labeled Illustrative and the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then our thumbnail in YouTube’s grid, its size our estimate.",
-   "alt_short": "Oath & Action’s YouTube channel page, as we drew it at a 1,440 px window.",
+   "alt": "Oath & Action’s YouTube channel at a 1440 px window, as we drew it: the banner’s middle band in a rounded box across the top with the tagline at its right; under it the B avatar in a 160 px circle; the name typed by YouTube, the handle labeled Illustrative and the description’s first line, the tagline; YouTube’s buttons and tabs as labeled boxes; then our thumbnail in YouTube’s grid, its size our estimate. Its words: “YouTube’s top bar”; “YouTube’s menu”; “A country that answers”; “to its people.”; “@oathandaction”; “A country that answers to its people.”; “YouTube’s tabs”; “Which age groups reported voting in 2024?”; “The thumbnail’s size in YouTube’s grid: our estimate”.",
+   "alt_short": "Oath & Action’s YouTube channel at a 1440 px window, as we drew it, with the tagline on its banner.",
    "expect": {
     "width": 1440,
     "height": 763
@@ -2116,16 +2144,17 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-1",
-   "alt": "Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Documented: a Census Bureau survey. The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 1 of 5. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Documented: a Census Bureau survey. Homeownership under 35: 37.0 percent. The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 1 of 5. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
     "Finding · Documented: a Census Bureau survey",
+    "Homeownership under 35: 37.0 percent.",
     "The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.",
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "1 of 5"
    ],
-   "bytes": 37058
+   "bytes": 38292
   },
   {
    "file": "20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2135,16 +2164,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-2",
-   "alt": "Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership rate, percent of households, by age of the householder. 2015 2025 35.0 58.5 70.0 75.4 78.9 37.0 Under 35 60.8 35 to 44 69.8 45 to 54 75.9 55 to 64 78.6 65 and over. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership rate, percent of households, by age of the householder. Under 35, 35.0 in 2015 and 37.0 in 2025; 35 to 44, 58.5 in 2015 and 60.8 in 2025; 45 to 54, 70.0 in 2015 and 69.8 in 2025; 55 to 64, 75.4 in 2015 and 75.9 in 2025; 65 and over, 78.9 in 2015 and 78.6 in 2025. Record: Census Bureau, Housing Vacancy Survey. 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "A slope chart of the homeownership rate by age, 2015 and 2025: Under 35, 35.0 and 37.0; 35 to 44, 58.5 and 60.8; 45 to 54, 70.0 and 69.8; 55 to 64, 75.4 and 75.9; 65 and over, 78.9 and 78.6.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
     "Finding · Homeownership rate, percent of households, by age of the householder",
     null,
-    "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
+    "Record: Census Bureau, Housing Vacancy Survey",
     "2 of 5"
    ],
-   "bytes": 35420
+   "bytes": 33816
   },
   {
    "file": "20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2154,15 +2183,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-3",
-   "alt": "Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 3 of 5. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: What the rise means. The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 3 of 5. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
+    "What the rise means",
     "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.",
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "3 of 5"
    ],
-   "bytes": 37426
+   "bytes": 36562
   },
   {
    "file": "20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2172,15 +2202,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-4",
-   "alt": "Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 4 of 5. Signed Oath & Action at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: About the two years. The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 4 of 5. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
    "alt_short": "The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
+    "About the two years",
     "The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "4 of 5"
    ],
-   "bytes": 34570
+   "bytes": 35084
   },
   {
    "file": "20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2232,8 +2263,8 @@
    "theme": "light",
    "size": "1,440 by 485 px",
    "view": "company-1440",
-   "alt": "Oath & Action’s company page on LinkedIn at a 1440 px window: the cover, 782 px wide, with the tagline at its right; the logo, ampersand B on the Charcoal tile, a square tile over the cover’s lower left; the page’s name typed by LinkedIn; its tagline field, “A country that answers to its people.”; LinkedIn’s buttons and counts as a labeled box.",
-   "alt_short": "Oath & Action’s company page on LinkedIn, as we drew it at a 1,440 px window.",
+   "alt": "Oath & Action’s company page on LinkedIn at a 1440 px window: the cover, 782 px wide, with the tagline at its right; the logo, ampersand B on the Charcoal tile, a square tile over the cover’s lower left; the page’s name typed by LinkedIn; its tagline field, “A country that answers to its people.”; LinkedIn’s buttons and counts as a labeled box. Its words: “LinkedIn’s top bar”; “LinkedIn’s right column”; “The cover, the logo and their places: measured December 1, 2026; the column’s parts: our estimate”.",
+   "alt_short": "Oath & Action’s LinkedIn company page at a 1440 px window, with the tagline on its cover.",
    "expect": {
     "width": 1440,
     "height": 485
@@ -2248,8 +2279,8 @@
    "theme": "light",
    "size": "1,440 by 555 px",
    "view": "personal-1440",
-   "alt": "Dustin Cathcart’s profile on LinkedIn at a 1440 px window, as we drew it: the cover with the tagline at its right; over its lower left, a placeholder in LinkedIn’s circle for his photograph, “Placeholder, Dustin Cathcart’s photograph”; his name and headline, “Founder and Editor, Oath & Action”, typed by LinkedIn; LinkedIn’s buttons as a labeled box.",
-   "alt_short": "Dustin Cathcart’s profile on LinkedIn, as we drew it at a 1,440 px window.",
+   "alt": "Dustin Cathcart’s profile on LinkedIn at a 1440 px window, as we drew it: the cover with the tagline at its right; over its lower left, a placeholder in LinkedIn’s circle for his photograph, “Placeholder, Dustin Cathcart’s photograph”; his name and headline, “Founder and Editor, Oath & Action”, typed by LinkedIn; LinkedIn’s buttons as a labeled box. Its words: “LinkedIn’s top bar”; “A country that answers”; “to its people.”; “LinkedIn’s right column”; “LinkedIn’s buttons and counts”; “Every place and size here: our estimate”.",
+   "alt_short": "Dustin Cathcart’s LinkedIn profile at a 1440 px window, as we drew it, with the tagline on its cover.",
    "expect": {
     "width": 1440,
     "height": 555

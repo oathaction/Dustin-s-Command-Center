@@ -105,7 +105,9 @@
     "w": 1440,
     "foot": 776,
     "size": 56,
-    "style": "title"
+    "style": "title",
+    "lh": 1.0,
+    "lh_why": "CR-5 (chat 14b): at the title style's 0.95 the bowl of the g in 'age' met the d of 'reported' below it"
    },
    "export_name": "Video-Title-Frame-1920x1080",
    "overlay_name": "Video-Title-Frame-Safe-Areas-1920x1080"

@@ -2046,7 +2046,7 @@ CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);
         '.cd .bd{position:absolute;left:0;right:0;bottom:0;padding:5.926cqi;background:var(--oa-color-surface-charcoal)}'
         '.cd .src{width:76.296cqi;font-family:var(--oa-type-body-font-family);font-size:3.333cqi;line-height:4.352cqi;'
         'color:var(--oa-color-text-secondary-on-charcoal)}'
-        '.cd .sg{position:absolute;left:85.185cqi;top:110.185cqi;width:8.889cqi;line-height:0}.cd .sg img{width:100%;height:auto}'
+        '.cd .sg{position:absolute;left:85.185cqi;top:110.185cqi;width:8.889cqi;line-height:0}.cd .sg svg{display:block;width:100%;height:auto}'
         '.cd .box{position:absolute;left:3.125cqi;top:0;width:93.75cqi;height:100%;'
         'outline:2px dashed var(--oa-color-text-primary-on-newsprint);outline-offset:-2px}'
         # the faults: the source line at 24 px across the card's whole width, at the top of a band as tall as the correct X
@@ -2284,15 +2284,120 @@ TINY = ('.ti{container-type:inline-size;width:min(100%,22.375rem);padding:8px;ba
         '.ti .l{font-family:var(--oa-font-family-reading);font-size:1.45cqi;color:var(--oa-color-text-secondary-on-newsprint)}')
 
 
+# CD-M8 (chat 14b): a failure plate's chart is the chart kit's own drawing, made as kit-frame.mjs's chart_still() makes it
+# (the kit's run_spec and draw, called through node, the kit never edited); each plate then shows it at the size that is its
+# one fault. The kit's own style comes with it, and the generator's pruning keeps the rules its drawing uses
+CK_JS = r"""
+import path from 'path'; import fs from 'fs'; import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const [ROOT, id, px] = process.argv.slice(1);
+const CK = path.join(ROOT, 'work/build/chart-kit');
+const m = await import(path.join(CK, 'oa-chart.mjs'));
+const K = m.load_kit(), C = require(path.join(CK, 'checks.js'));
+const sp = path.join(CK, 'specs', `${id}.json`);
+const spec = JSON.parse(fs.readFileSync(sp, 'utf8'));
+const res = m.run_spec(spec, { grounds: ['newsprint'], widths: [1440, 390], spec_path: sp, sweep: false, no_narrow: true });
+const d = K.draw(spec, res.rows, { width: +px, ground: 'newsprint', tokens: m.TOK.newsprint, extra: m.extra_rows({ datasets: res.datasets }) });
+const vb = d.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+const fig = K.figure(spec, res.rows, { id: `ks-${id}`, svg: '<!--ks-->', guide: true });
+const pick = (cls) => (fig.match(new RegExp(`<p class="${cls}"[^>]*>([\\s\\S]*?)</p>`)) || [null, null])[1];
+const faults = [...res.faults, ...C.check_drawing(spec, d, m.TOK.newsprint, `${px} px on newsprint`)];
+process.stdout.write(JSON.stringify({ svg: d.svg, w: vb ? +vb[1] : +px, h: vb ? +vb[2] : d.height, src: pick('oac-source'),
+  credit: pick('oac-credit'), faults, css: m.kit_parts().css, data: spec.dataset }));
+"""
+_DRAWN = {}
+
+
+def kit_drawing(cid, px):
+    """The chart kit's drawing of a spec at px wide on Newsprint, with its source line, its credit and the kit's style"""
+    import subprocess
+    if (cid, px) not in _DRAWN:
+        out = subprocess.run(['node', '--input-type=module', '-e', CK_JS, str(ROOT), cid, str(px)], capture_output=True,
+                             text=True, cwd=str(ROOT))
+        if out.returncode:
+            raise SystemExit(f'the chart kit did not draw {cid} at {px} px: {out.stderr.strip()[-400:]}')
+        d = json.loads(out.stdout)
+        if d['faults']:
+            raise SystemExit(f'the chart kit drew {cid} at {px} px with faults: {"; ".join(d["faults"][:3])}')
+        _DRAWN[(cid, px)] = d
+    return _DRAWN[(cid, px)]
+
+
+def kit_inputs_of(cid):
+    """The files a failure plate's chart reads: the spec and its data file with its sidecar"""
+    ds = kit_drawing_spec(cid).get('dataset')
+    ds = ds if isinstance(ds, list) else [ds]
+    return ([ROOT / 'work/build/chart-kit/specs' / f'{cid}.json']
+            + [ROOT / 'work/build/data' / f'{x}{e}' for x in ds for e in ('.csv', '.meta.json')
+               if (ROOT / 'work/build/data' / f'{x}{e}').exists()])
+
+
+def kit_drawing_spec(cid):
+    return json.loads((ROOT / 'work/build/chart-kit/specs' / f'{cid}.json').read_text())
+
+
+def bare_svg(svg):
+    """The drawing as a picture's part: no title, description or role of its own (the plate's alt carries its words), and
+    no fixed size, so it draws at its box's width"""
+    svg = re.sub(r'<title>[\s\S]*?</title>|<desc>[\s\S]*?</desc>', '', svg)
+    head, rest = svg.split('>', 1)
+    head = re.sub(r'\s(?:role|aria-[a-z]+|width|height)="[^"]*"', '', head)
+    return head + ' aria-hidden="true" focusable="false">' + rest
+
+
+def svg_words(svg):
+    """Every word the drawing prints, in the order it writes them"""
+    out = []
+    for t in re.findall(r'<text\b[^>]*>([\s\S]*?)</text>', svg):
+        w = re.sub(r'<[^>]+>', '', t).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').strip()
+        if w:
+            out.append(w)
+    return out
+
+
+def plain(h):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h or '')).replace('&amp;', '&').strip()
+
+
+def kit_fail_alt(alt, words):
+    """The editor's alt, then every word the picture shows (AL-63, D4-299)"""
+    return alt.split(' Its words: ')[0] + ' Its words: ' + '; '.join(f'“{w}”' for w in words) + '.'
+
+
+# the chart's box in a failure plate: the drawing fills the box's width, so a drawing made at w px draws at the box's
+# width over w; its source block's words take the same scale (cqi of the box, 1,000 / w per kit px)
+KS = ('.ks{position:relative;container-type:inline-size;background:var(--oa-color-surface-newsprint);'
+      'color:var(--oa-color-text-primary-on-newsprint)}.ks>svg{display:block;width:100%;height:auto}'
+      '.ksb{border-top:1px solid var(--oa-color-border-hairline-on-newsprint)}'
+      '.ksl{margin:0;font-family:var(--oa-font-family-reading);color:var(--oa-color-text-secondary-on-newsprint)}'
+      '.ksl b{font-weight:var(--oa-font-weight-semibold);color:var(--oa-color-text-primary-on-newsprint)}')
+
+
+def kit_block(d, scale_w=None):
+    """The kit's source block under its drawing (its hairline, the source line with its label, the credit), at the kit's
+    own sizes on the drawing's scale: 13 px words on 18 px lines, 20 px above and 10 px inside the hairline"""
+    k = 100 / (scale_w or d['w'])
+    src = re.sub(r'<span class="oac-src-k">([\s\S]*?)</span>', r'<b>\1</b>', d['src'] or '')
+    return (f'<div class="ksb" style="margin-top:{20 * k:.3f}cqi;padding-top:{10 * k:.3f}cqi">'
+            f'<p class="ksl" style="font-size:{13 * k:.3f}cqi;line-height:{18 * k:.3f}cqi">{src}</p>'
+            f'<p class="ksl" style="font-size:{13 * k:.3f}cqi;line-height:{18 * k:.3f}cqi;margin-top:{4 * k:.3f}cqi">'
+            f'{d["credit"] or ""}</p></div>')
+
+
 def s23_9_failure():
     r = R['23.9']
-    dots = ''.join(f'<circle cx="{14 + i * 6.8}" cy="{20 + (i * 13 % 37)}" r="2" '
-                   'fill="var(--oa-color-graphic-essential-on-newsprint)"/>' for i in range(50))
-    html = (css(TINY) + f'<div class="w"><div class="ti"><svg viewBox="0 0 364 64" aria-hidden="true">{dots}</svg>'
-            f'<p class="l">{S95["title"]}</p></div></div>')
-    return spec('s-23-9-failure', html, '23.9', r['failure_alt'], exempt=['scale', 'size'], readable=False,
-                notes='A drawing of a fault: a page chart drawn at a feed’s scale (cqi), its words at about 5 px, off '
-                      'the type scale.')
+    # CD-M8: S95's figures as the chart kit draws them for a page (S19, the same dataset's page chart, at the guide's 656 px
+    # column), with the kit's source block, posted as they are: a feed shows the picture 358 px wide, so its 13 px words
+    # draw at 7.1 px: the one fault. The kit's social card (Rule 23.9's correct plate) redraws them at card scale
+    d = kit_drawing('s19', 656)
+    html = (css(KS + '.ks{width:min(100%,22.375rem);border:1px solid var(--oa-color-border-hairline-on-newsprint)}')
+            + f'<style>{d["css"]}</style><div class="w"><div class="ks">{bare_svg(d["svg"])}{kit_block(d)}</div></div>')
+    words = svg_words(d['svg']) + [plain(d['src']), plain(d['credit'])]
+    return spec('s-23-9-failure', html, '23.9', kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'],
+                readable=False, kit_inputs=kit_inputs_of('s19'),
+                notes='A drawing of a fault: the chart kit’s own page drawing of S95’s figures (S19 at 656 px, CD-M8), '
+                      'with its source block, shown at a feed’s 358 px, its words at about 7 px, off the type scale. The kit '
+                      'is called, never edited.')
 
 
 def s23_10_correct():
@@ -2627,12 +2732,22 @@ def s23_12_failure():
 
 def s23_13_failure():
     r = R['23.13']
-    body = (f'<div class="fh"><p class="pb" style="{_st(left=5, top=2.81, width=60, height=26, font_size=2.5)}">'
-            f'{R["23.13"]["fail_chart"]}</p>'
-            f'<div class="bd2" style="{_st(top=44.17, height=12.08)}"><p class="ab cp" style="{_st(left=5, top=2.4, font_size=2.08)}">'
-            f'{r["fail_caption"]}</p></div></div>')
-    return _fail('s-23-13-failure', '23.13', body, [r['fail_chart'], r['fail_caption']],
-                 'a wide chart frame with the chart and its captions and no source line under the chart.')
+    # CD-M8: A38's wide chart frame as the kit draws it (800 by 450 layout px, drawn 2.4 times): S04 by the chart kit at
+    # 720 layout px from x 40, y 22.5, L8 at the top right, the Charcoal band from y 353.3 with the cue's caption, and no
+    # source line under the chart: the one fault (Rule 23.13)
+    d = kit_drawing('s04', 720)
+    cap = r['fail_caption']
+    l8 = master(L8, 40, 14.416, 'width:100%;height:auto;color:var(--oa-color-text-primary-on-newsprint);'
+                '--amp:var(--oa-color-identity-signature-on-newsprint)')
+    body = (f'<div class="fh"><div class="ks" style="position:absolute;left:5cqi;top:2.813cqi;width:90cqi;background:none">'
+            f'{bare_svg(d["svg"])}</div><span class="ab" style="{_st(right=1.25, top=1.25, width=5)};line-height:0">{l8}</span>'
+            f'<div class="bd2" style="{_st(top=44.167, height=12.083)}"><p class="ab cp" style="{_st(left=5, width=90, bottom=6.458, font_size=2.083)};'
+            f'text-align:center;line-height:2.396cqi">{cap}</p></div></div>')
+    words = svg_words(d['svg']) + [cap]
+    return spec('s-23-13-failure', css(FV + KS) + f'<style>{d["css"]}</style><div class="w">{body}</div>', '23.13',
+                kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'], readable=False, kit_inputs=kit_inputs_of('s04'),
+                notes=_CQI + 'the kit’s wide chart frame with S04 drawn by the chart kit (CD-M8), L8 and the caption band, '
+                      'and no source line under the chart. The kit is called, never edited.')
 
 
 def s23_14_failure():
@@ -2686,15 +2801,29 @@ def s23_18_failure():
 
 
 def s23_19_failure():
-    rows_ = ''.join(f'<p class="ab" style="{_st(left=30, top=60 + 4 * i, font_size=1.3)}">{g}</p>'
-                    f'<p class="tile" style="{_st(left=48, top=60.6 + 4 * i, width=20 + 4 * i, height=0.4)}"></p>'
-                    for i, g in enumerate(S20_GROUPS))
-    yrs = (f'<p class="ab dim" style="{_st(left=48, top=56, font_size=1.3)}">{S20["spec"]["labels"]["from"]}</p>'
-           f'<p class="ab dim" style="{_st(left=80, top=56, font_size=1.3)}">{S20["spec"]["labels"]["to"]}</p>')
-    body = (f'<div class="fv">{yrs}{rows_}<div class="bd2" style="{_st(top=127.78, height=50)}"></div></div>')
-    words = [S20['spec']['labels']['from'], S20['spec']['labels']['to']] + S20_GROUPS
-    return _fail('s-23-19-failure', '23.19', body, words,
-                 'a photo holding a chart drawn for the guide’s wide column, its labels at about 5 px on a phone.')
+    # CD-M8: TikTok's photo 2 as the kit draws it (Rule 23.19's correct plate), its one fault the chart: S20 as the chart
+    # kit draws it for the guide's 722 px column, set across the photo's 840 px words box in place of its 236 px phone
+    # form, so on a 390 px phone its 13 px labels draw at about 5.5 px
+    r = R['23.19']
+    a = PAGES['A40']
+    d = kit_drawing('s20', 722)
+    kick = f'{S20["spec"]["evidence_label"]} · {a["chart_measure"]}'
+    place = a['place'].replace('{n}', '2').replace('{total}', '5')
+    sign = master(LOCK48, 96, 96, 'width:100%;height:auto;color:var(--oa-color-text-primary-on-newsprint);'
+                  '--link:var(--oa-color-text-primary-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint)')
+    body = (f'<div class="fv"><div class="ab" style="{_st(left=11.111, top=22.222, width=77.778)}">'
+            f'<p class="cp" style="margin:0;font-size:3.385cqi;line-height:4.352cqi;font-weight:800">{_esc(kick)}</p>'
+            f'<div class="ks" style="margin-top:1.111cqi;background:none">{bare_svg(d["svg"])}</div>'
+            f'<p class="dim" style="margin:2.222cqi 0 0;width:54.63cqi;font-family:var(--oa-font-family-reading);'
+            f'font-size:3.385cqi;line-height:4.352cqi;text-wrap:balance">{_esc(a["record"])}</p></div>'
+            f'<p class="ab dim" style="{_st(left=11.111, top=112.593, font_size=3.385)};font-family:var(--oa-font-family-reading)">'
+            f'{_esc(place)}</p><span class="ab" style="{_st(left=63.333, top=107.778, width=8.889)};line-height:0">{sign}</span>'
+            f'<div class="bd2" style="{_st(top=127.778, height=50)}"></div></div>')
+    words = [kick] + svg_words(d['svg']) + [a['record'], place]
+    return spec('s-23-19-failure', css(FV + KS) + f'<style>{d["css"]}</style><div class="w">{body}</div>', '23.19',
+                kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'], readable=False, kit_inputs=kit_inputs_of('s20'),
+                notes=_CQI + 'TikTok’s photo 2 with S20 drawn by the chart kit for the guide’s 722 px column (CD-M8) in place '
+                      'of its phone form, its labels at about 5.5 px on a 390 px phone. The kit is called, never edited.')
 
 
 def s23_20_failure():

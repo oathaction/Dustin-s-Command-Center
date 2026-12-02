@@ -1,10 +1,20 @@
 """A tagged PDF's last step and its report (chat 14, Engineer V; AL-67): LinkedIn's document post (A43).
 
-Usage: python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf "Document title" [WIDTH_PX HEIGHT_PX] [--write] [--actual JSON] [--halo-paths]
+Usage:
+  python3 -I work/build/app-kit/tools/pdf_tags.py [--report] FILE.pdf ["Document title"] [--manifest MANIFEST.json]
+      reads the file and reports on it as it is, and never writes it (the default). The title it checks is the one given,
+      else the title of FILE's entry in the exports manifest beside it (the newest *_Phase-4-Exports-Manifest.json in
+      FILE's folder, or --manifest). A file whose /Title is not that title, a title given that is not the manifest's,
+      no title to check, or a file the run changed is a fault: the report lists each under "faults" and the exit is 1.
+  python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf "Document title" [WIDTH_PX HEIGHT_PX] --write [--actual JSON]
+      [--halo-paths] [--date YYYYMMDD]
+      the PDF's last step, which document.mjs runs on the file Chromium just wrote: the steps below, then the report.
 
-Chat 14b (the accessibility reader's finding): the file is rewritten only with --write, which document.mjs passes as the
-PDF's last step; without it the tool reads the file and reports, and leaves it byte for byte (it once rewrote the
-repository's export on a report run).
+Chat 14b (PR-S4): the file is rewritten only with --write; a report run reads it and leaves it byte for byte, proved by its
+SHA-256 before and after (it once rewrote the repository's export on a report run, and once took any title it was given).
+Chat 14b (PR-S7): Chromium stamps /CreationDate and /ModDate with the clock, so the same drawing gave other bytes on every
+build. --write sets both to midnight UTC of the export's date (--date, else the date the file's name starts with, as every
+export's name does), so a rebuild of an unchanged document writes the same bytes.
 
 Chromium's PDF writer (page.pdf({ tagged: true })) writes the structure tree, /MarkInfo, /Lang and /Title from the HTML; it
 does not set the viewer to show the title. This sets /ViewerPreferences /DisplayDocTitle true (PDF18) and, where the file
@@ -263,7 +273,102 @@ def walk(node, out, depth=0):
             walk(x, out, depth + 1)
 
 
-def main(path, title, size=None, own=None, halo=False, write=False):
+def manifest_title(path, manifest=None):
+    """The title of FILE's entry in the exports manifest: (title or None, the manifest's path or None)."""
+    from pathlib import Path
+    f = Path(path).resolve()
+    ms = [Path(manifest)] if manifest else sorted(f.parent.glob("*_Phase-4-Exports-Manifest.json"))
+    for m in reversed(ms):
+        try:
+            man = json.loads(m.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for e in man.get("files", []):
+            if e.get("file") == f.name:
+                return e.get("title"), str(m)
+    return None, (str(ms[-1]) if ms else None)
+
+
+def sha(path):
+    import hashlib
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def pdf_date(path, date=None):
+    """The export's date as a PDF date, midnight UTC: --date, else the YYYYMMDD the file's name starts with; else None."""
+    import os
+    d = date or (re.match(r"(\d{8})_", os.path.basename(path)) or [None, None])[1]
+    if not d or not re.fullmatch(r"\d{8}", d):
+        return None
+    return f"D:{d}000000+00'00'"
+
+
+def report_of(rd, title):
+    root = rd.trailer["/Root"]
+    els = []
+    if root.get("/StructTreeRoot") is not None:
+        walk(root["/StructTreeRoot"], els)
+    kinds = [e["s"] for e in els]
+    figs = [e for e in els if e["s"] == "/Figure"]
+    xmp = root.get("/Metadata")
+    meta = rd.metadata or {}
+    return {
+        "marked": bool(root.get("/MarkInfo") and root["/MarkInfo"].get_object().get("/Marked")),
+        "lang": str(root.get("/Lang") or ""),
+        "title": meta.get("/Title"),
+        "display_doc_title": bool(root.get("/ViewerPreferences") and root["/ViewerPreferences"].get_object().get("/DisplayDocTitle")),
+        "xmp_title": bool(xmp and title and title.encode("utf-8") in xmp.get_object().get_data()),
+        "encrypted": rd.is_encrypted,
+        "pages": len(rd.pages),
+        "page_pt": sorted({(round(float(p.mediabox.width), 2), round(float(p.mediabox.height), 2)) for p in rd.pages}),
+        "figures": [len(figs), sum(1 for e in figs if e["alt"])],
+        "figure_alts": [e["alt"] for e in figs],
+        "headings": [k[1:] for k in kinds if k in ("/H1", "/H2", "/H3", "/H4", "/H5", "/H6")],
+        "table": "/Table" in kinds and "/TH" in kinds,
+        "kinds": sorted(set(kinds)),
+        "outline": len(rd.outline) if rd.outline else 0,
+        "dates": [str(meta.get("/CreationDate") or ""), str(meta.get("/ModDate") or "")],
+    }
+
+
+def report(path, title=None, manifest=None, size=None):
+    """PR-S4 (chat 14b): read the file, report on it as it is, write nothing; faults for a title that is not the manifest's."""
+    before = sha(path)
+    rd = PdfReader(path)
+    want, man = manifest_title(path, manifest)
+    faults = []
+    if title and want and title != want:
+        faults.append(f"the title given, {title!r}, is not the manifest's {want!r} ({man})")
+    expect = title or want
+    rep = report_of(rd, expect)
+    if not expect:
+        faults.append("no title to check it against: give one, or keep the file beside the exports manifest that lists it")
+    elif rep["title"] != expect:
+        faults.append(f"/Title is {rep['title']!r}, not {expect!r}")
+    if not rep["marked"]:
+        faults.append("not tagged: no /MarkInfo /Marked true (AL-67)")
+    if not rep["lang"].lower().startswith("en"):
+        faults.append(f"/Lang is {rep['lang']!r}, not en-US (AL-67)")
+    if not rep["display_doc_title"]:
+        faults.append("no /DisplayDocTitle true, so a viewer shows the file's name, not its title (PDF18)")
+    if rep["encrypted"]:
+        faults.append("the file is encrypted")
+    if rep["figures"][1] < rep["figures"][0]:
+        faults.append(f"{rep['figures'][0] - rep['figures'][1]} of {rep['figures'][0]} Figures carry no /Alt (AL-67)")
+    if size:
+        off = [p for p in rep["page_pt"] if abs(p[0] - size[0] * 0.75) > 0.5 or abs(p[1] - size[1] * 0.75) > 0.5]
+        if off:
+            faults.append(f"page sizes {off} pt, not {size[0] * 0.75:g} by {size[1] * 0.75:g} pt ({size[0]:g} by {size[1]:g} px)")
+    after = sha(path)
+    if after != before:
+        faults.append("the file changed while it was read")
+    rep.update({"mode": "report", "title_checked": expect, "manifest": man, "file_unchanged": after == before, "sha256": after, "faults": faults})
+    print(json.dumps(rep, ensure_ascii=False))
+    return 1 if faults else 0
+
+
+def main(path, title, size=None, own=None, halo=False, write=False, date=None):
     from pypdf.generic import RectangleObject
     rd = PdfReader(path)
     w = PdfWriter(clone_from=rd)
@@ -288,6 +393,10 @@ def main(path, title, size=None, own=None, halo=False, write=False):
     root[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})
     if (rd.metadata or {}).get("/Title") != title:
         w.add_metadata({"/Title": title})
+    # PR-S7 (chat 14b): the dates are the export's own, not the clock's, so an unchanged document keeps its bytes
+    when = pdf_date(path, date)
+    if when:
+        w.add_metadata({"/CreationDate": when, "/ModDate": when})
     if "/Metadata" not in root:
         x = ('<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF '
              'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" '
@@ -298,55 +407,49 @@ def main(path, title, size=None, own=None, halo=False, write=False):
         st.set_data(x)
         st.update({NameObject("/Type"): NameObject("/Metadata"), NameObject("/Subtype"): NameObject("/XML")})
         root[NameObject("/Metadata")] = w._add_object(st)
-    if write:
-        with open(path, "wb") as f:
-            w.write(f)
-        rd = PdfReader(path)
-    else:
-        import io
-        buf = io.BytesIO()
-        w.write(buf)
-        buf.seek(0)
-        rd = PdfReader(buf)
-    root = rd.trailer["/Root"]
-    els = []
-    if root.get("/StructTreeRoot") is not None:
-        walk(root["/StructTreeRoot"], els)
-    kinds = [e["s"] for e in els]
-    figs = [e for e in els if e["s"] == "/Figure"]
-    xmp = root.get("/Metadata")
-    rep = {
-        "marked": bool(root.get("/MarkInfo") and root["/MarkInfo"].get_object().get("/Marked")),
-        "lang": str(root.get("/Lang") or ""),
-        "title": (rd.metadata or {}).get("/Title"),
-        "display_doc_title": bool(root.get("/ViewerPreferences") and root["/ViewerPreferences"].get_object().get("/DisplayDocTitle")),
-        "xmp_title": bool(xmp and title.encode("utf-8") in xmp.get_object().get_data()),
-        "encrypted": rd.is_encrypted,
-        "pages": len(rd.pages),
-        "page_pt": sorted({(round(float(p.mediabox.width), 2), round(float(p.mediabox.height), 2)) for p in rd.pages}),
-        "figures": [len(figs), sum(1 for e in figs if e["alt"])],
-        "figure_alts": [e["alt"] for e in figs],
-        "headings": [k[1:] for k in kinds if k in ("/H1", "/H2", "/H3", "/H4", "/H5", "/H6")],
-        "table": "/Table" in kinds and "/TH" in kinds,
-        "kinds": sorted(set(kinds)),
-        "outline": len(rd.outline) if rd.outline else 0,
-        **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0)} if halo else {}),
-        **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {}),
-    }
+    # --write only: main() is the PDF's last step; a report run never reaches here (report() reads and writes nothing)
+    assert write
+    with open(path, "wb") as f:
+        w.write(f)
+    rd = PdfReader(path)
+    rep = report_of(rd, title)
+    rep.update({"mode": "write",
+                **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0)} if halo else {}),
+                **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {})})
     print(json.dumps(rep, ensure_ascii=False))
+    return 0
+
+
+def cli(argv):
+    a = list(argv)
+    opt = {}
+    for flag in ("--actual", "--manifest", "--date"):
+        if flag in a:
+            k = a.index(flag)
+            if k + 1 >= len(a):
+                print(f"{flag} needs a value", file=sys.stderr)
+                return 2
+            opt[flag] = a[k + 1]
+            del a[k:k + 2]
+    flags = {f: f in a for f in ("--write", "--report", "--halo-paths")}
+    a = [x for x in a if x not in flags]
+    unknown = [x for x in a if x.startswith("--")]
+    if unknown or not a or len(a) == 3 or len(a) > 4 or (flags["--write"] and flags["--report"]):
+        print(__doc__.split("\n\n")[1], file=sys.stderr)
+        return 2
+    path, title = a[0], (a[1] if len(a) > 1 else None)
+    size = (float(a[2]), float(a[3])) if len(a) == 4 else None
+    if not flags["--write"]:
+        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date"):
+            print("--actual, --halo-paths and --date change the file, so they need --write", file=sys.stderr)
+            return 2
+        return report(path, title, opt.get("--manifest"), size)
+    if not title:
+        print("--write needs the document's title", file=sys.stderr)
+        return 2
+    own = json.loads(opt["--actual"]) if opt.get("--actual") else None
+    return main(path, title, size, own, flags["--halo-paths"], True, opt.get("--date"))
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    own, halo = None, False
-    if "--actual" in a:
-        k = a.index("--actual")
-        own = json.loads(a[k + 1])
-        del a[k:k + 2]
-    if "--halo-paths" in a:
-        halo = True
-        a.remove("--halo-paths")
-    write = "--write" in a
-    if write:
-        a.remove("--write")
-    main(a[0], a[1], (float(a[2]), float(a[3])) if len(a) > 3 else None, own, halo, write)
+    sys.exit(cli(sys.argv[1:]))

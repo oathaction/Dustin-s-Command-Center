@@ -179,3 +179,58 @@ Turn 2 done, 00:49 UTC. CD-M8 and the measures that wait on the kit's rebuild ar
 
 - `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the editor's now, 00:49 UTC.
 - `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the editor's now, 00:49 UTC.
+
+## Turn 3 (from 00:55 UTC; the editor wrote both generators done at 00:54 UTC)
+
+CD-M8 was prepared in scratch from 00:49 UTC while the editor held the generators (`m8/apply.py`, a patch tested on scratch copies of both generators with `--check`), then applied to the real files at 00:55:49 UTC; the patched files match the tested copies byte for byte.
+
+### Routine calls (turn 3)
+
+- D4-xxx | CD-M8: four failure plates draw the chart kit's own drawings, made as `kit-frame.mjs`'s `chart_still()` makes them (the kit's `run_spec` and `draw` through `node`, the kit never edited), with the kit's style pruned to the rules each drawing uses; each plate's one fault is the size it shows the drawing at, or the part it leaves out | CD-M8; a grey box or a hand-drawn sparkline stood for the kit's charts
+- D4-xxx | Rule 23.9's failure draws S19, the page chart of S95's figures (the same Bureau of Justice Statistics dataset), at the guide's 656 px column | S95 is a social card form with no page drawing; "the chart's page drawing posted as it is" is S19
+- D4-xxx | The sign-off in turn 2's failure cards is sized by its box as an svg | The build inlines a master as an svg, so turn 2's `.cd .sg img` rule reached nothing and the mark drew 96 px wide in a 384 px card; now 34 px, 96 of 1,080
+- D4-xxx | R-8 amended: TikTok's photos 3 and 4 set their notes at the 36.56 px floor (13 px on the 384 px feed) under a 110 px head | Measured in the guide's fonts: with the head, photo 3's note runs 12 lines at 47.8 px and photo 4's 10, past the place line's guard; at 36.56 px they end at y 1,022 and 928
+
+### Done (turn 3)
+
+- `phase4_ch22_build.py` and `phase4_ch23_build.py`: the CD-M8 helpers (`CK_JS`, `kit_drawing()`, `kit_inputs_of()`, `bare_svg()`, `svg_words()`, `kit_fail_alt()`, `kit_block()`, `KS`), and the plates: `s22_6_failure()` (S28 drawn for the 728 px column with the kit's source block, in a phone's 358 px column: words 8.3 px, source line 6.4 px, measured in the browser), `s23_9_failure()` (S19 at 656 px with its source block at a feed's 358 px: smallest word 7.05 px), `s23_13_failure()` (A38's wide chart frame: S04 by the kit at 720 layout px, L8, the caption band, no source line), `s23_19_failure()` (TikTok's photo 2 with S20 drawn for 722 px across its 840 px words box: about 5.5 px on a 390 px phone; 3.33 px in the plate's 240 px frame). Each plate hashes its chart's spec and data files, and each alt ends with every word its picture shows.
+- The card sign-off fix in `CARD` (chapter 23).
+- Runs under the lock: both generators at 00:55:49 UTC (exit 0; 11 rules, 25 specimens; 24 rules, 51 specimens). The files that moved, against my record of every guide file's SHA-256 at 00:55 UTC: `manifest-newsletter.json`, `manifest-social.json`, `s-22-6-failure`, `s-23-2-failure`, `s-23-8-failure`, `s-23-9-failure`, `s-23-13-failure` and `s-23-19-failure`. No chapter file moved.
+- Bytes (strict build at 00:56:50 to 00:57:42 UTC): chapter 22 361,641 of 386,000 (356,589 at turn 2); chapter 23 799,867 of 875,000 (763,032 at turn 2: S19's 50-state drawing is 20.7 KB of it, S04's 5.7 and S20's 4.3, each plate's pruned kit style about 1 KB); the page 14,708,619 bytes, 444 rules, 842 specimens. Exit 1 with 92 warnings, every one a kit plate (A22 to A43) older than its inputs, for the engineers' rebuild; C1 keeps every plate of mine shared.
+
+### CE1's widths, ST-7 and the editor's request 6 (measured before Engineer R's rebuild)
+
+The exports still hold the words of 00:30 UTC, so I measured each new line in the guide's own fonts and type tokens on my strict build's page (one browser, 00:59 to 01:00 UTC), against each words box. Each fits; a check on the rebuilt exports stays for the review's second pass.
+
+| Where | Lines (width in px) | Box | Spare |
+|---|---|---|---|
+| A33 `x`, title style 110 px | "Fewest laws in" 705; "ten Congresses." 804 | 952 | 148 |
+| A33 `threads` | "More states top" 756; "the federal $7.25." 841 | 952 | 111 |
+| A33 `linkedin` | "Individuals gave" 783; "the most money." 815 | 952 | 137 |
+| A35 slide 1 | 712; 737 | 952 | 215 |
+| A36 story | 579; 731 | 950 | 219 |
+| A43 page 1 | "Household income" 914; "by fifth, 2025." 683 | 952 | 38 |
+| A27, section style 80 px | 448; 528; 498 (three lines, y 115 to 362, band at 444) | 582, inside the 630 px square | 54 |
+| A40 photo 1, 110 px balanced | three lines, the widest 815, 314 px tall (y 311 to 625) | 840 above y 840 | 25 |
+
+- ST-7 and request 6 (photo frame words from y 240; my guard 24 px above the place line, y 1,140): photo 4 with its 110 px head, two lines, then the two notes at 36.56 px, 7 lines, and the record line ends at y 928 (at 47.8 px it would end at 1,239); photo 3 the same way ends at 1,022 (1,367 at 47.8 px); photo 5's short line, 7 lines at 42.19 px, and its step, 7 lines at 47.8 px, end at 1,112, 28 px inside the guard. Slide 3's longer step, 6 lines at 48 px in R-8's layout, ends at y 624, clear of the tracker at 957. Square 2's, 5 lines at 36 px in today's layout, ends at y 779, 31 px inside the 2:1 band's foot at 810.
+
+### For sign-off (turn 3)
+
+For the evidence reader: the four drawings CD-M8 places are the chart kit's own, each drawn with no fault from the kit (`faults` empty), at 728 px (S28), 656 px (S19), 720 px (S04) and 722 px (S20); no figure, label or source line is written by the generator. S04's source line is left out on purpose: it is Rule 23.13's fault.
+
+### Words for (turn 3)
+
+- `R['23.9']['failure_caption']`: "about 5 px" is about 7 px as drawn (7.05 px at a 358 px feed); the plate now shows S19, the page chart of S95's figures.
+- `R['23.13']['failure_alt']`: the frame now draws chart S04 itself, L8 and the caption band; "a box standing for chart S04" no longer holds. `R['23.13']['fail_chart']` is no longer printed.
+- The generator appends every word each of the four pictures shows ("Its words: …"); the first sentence of each `failure_alt` is the editor's.
+
+### Not tested (turn 3)
+
+- The rebuilt exports: every measure above was taken in the guide's fonts on my page, not on the kit's PNGs, which still hold the words of 00:30 UTC.
+- The four CD-M8 plates at 390 px and in the charcoal theme.
+
+Turn 3 done, 01:01 UTC.
+
+- `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the main session's to assign, 01:01 UTC.
+- `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the main session's to assign, 01:01 UTC.
