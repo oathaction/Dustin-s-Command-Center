@@ -8,6 +8,11 @@ Written December 2, 2026 by the engineer of chat 14b's fix pass, from 23:57 UTC 
 
 01:15 UTC. **Item 9 done:** the one write of `work/research/20261121_Platform-Specifications.json` at **01:12:24 UTC** (`date -u` before and after: 01:12:24.451 to 01:12:24.480), and its `.md` in step at 01:14:51 UTC (one more sentence at 01:15:02). The container restarted while I was writing (the main session's word, 01:13 UTC): the JSON had been written whole and committed (3bd02ea2); the Markdown had not been touched, so I wrote it after the restart. The final rebuild waits for Engineer T's `oa-app.mjs` and `lib.mjs` and the editor's last turn (the main session's word); every plate that hashes the JSON (A09, A10, A21, A22 to A41) reads stale until then.
 
+## DR-191's second pass (from 02:24 UTC, the main session's word)
+
+- **C22 (the creative director's rescore):** A29's `375-opener` cut the measure line ("Paid employees of newspaper publishers, print and") at the frame's foot: the crop sat 24 px under the chart's title, and the next paragraph's first line starts within those 24 px. Now the crop is made in `email.mjs`'s own settle step (so only A29 moves; `kit-frame.mjs`, which every plate hashes, is untouched): 24 px under the last whole paragraph above the 667 px screen foot, and never past the top of the next line of words. A scratch build (02:25:45 to 02:25:56 UTC): the view is 375 by 651 px, ends after the chart's title, 0 faults; looked at.
+- **TikTok photo 2's record line (R-10):** waits on the design director's ruling.
+
 ## The review's items for me (addenda 1 to 3, read 00:18 UTC)
 
 Queued for after items 1 to 8, unless done with them (each moves to "Done" or "Not fixed" when made):

@@ -234,3 +234,19 @@ Turn 3 done, 01:01 UTC.
 
 - `work/build/scripts/phase-4/phase4_ch22_build.py`: done, the main session's to assign, 01:01 UTC.
 - `work/build/scripts/phase-4/phase4_ch23_build.py`: done, the main session's to assign, 01:01 UTC.
+
+## Second pass (DR-191), 02:26 UTC
+
+The creative director's rescore keeps C23-K and AK2 at 3 on craft: TikTok's photo 2's record line ends 5 px above "2 of 5".
+
+### Measured (the export `20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp`, written 01:34 UTC, by script)
+
+- The kicker's two lines, ink y 244 to 318. S20's drawing: its box from y 330.5 (240 + 79 + 12) to 1,118.5 (the kit draws S20 280 layout px tall at any width, 787.5 px here); its ink ends at y 1,098 (the slope's axis rules, about 40 px under the Under 35 label). The kit's drawing is 280 px tall at 236, 300 and every width I tried, and narrower than 236 the kit faults ("the slope has under 60 px between its axes"), so a shorter chart layout would mean editing S20's spec, which this pass does not do (G3-02).
+- The record line ("Record: Census Bureau, Housing Vacancy Survey", the editor's `record_chart`, signed off) sets 16 px under the drawing's box in two balanced lines on 47 px: ink y 1,137 to 1,170 and 1,183 to 1,218, x 123 to 547. "2 of 5" starts at y 1,223. The sign-off sits at x 686 to 777, y 1,166 to 1,257.
+- One line will not do: the words run about 840 px at 36.56 px, so the line would fill the whole 840 px box and cross TikTok's button column (x 780 to 960 below y 840) and the sign-off.
+
+### Ruling: R-10, for Engineer R (`renderers/social.mjs`, `a40_photos()`, photo 2's record line only)
+
+- The record line starts where the drawing's box ends (margin-top 0 in place of 16), since that box already holds 20 px of empty ground under the axis rules, and sets on 44 px lines, as the place line does, in place of 47. Its size stays 36.56 px (13 px on the 384 px feed), its width 590 px, balanced, its words as signed off.
+- Expected, from the measures above: ink y about 1,119.5 to 1,197.5, so about 21.5 px under the axis rules' ink and 25.5 px above "2 of 5"'s ink; x 123 to 547, 137 px clear of the sign-off (EV14-2 asks 14). Please measure the export by script: if "2 of 5" sits less than 24 px under the record line's ink, take the margin to −2 px, which still keeps the line clear of the axis rules' ink by about 20 px.
+- Photos 1, 3, 4 and 5, the chart and every word stay as they are. No generator edit: no plate's layout moves; chapter 23's generator runs again after A40's rebuild for the plate hashes alone.

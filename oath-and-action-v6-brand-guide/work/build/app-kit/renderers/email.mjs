@@ -350,7 +350,7 @@ export async function build(args) {
     alt: alt(375, 'light', ', its first screen of 667 px', '375-light-screen'), layers: lay(375, 667, true), prepare: true, sections: false });
   // R-6 with CD-S3 (the design director, chat 14b): the phone's first screen ended 24 px under its last whole paragraph, for
   // chapter 22's opener beside the post's (A26 390-opener)
-  views.push({ key: '375-opener', w: 375, h: 667, theme: 'light', html: frame_html(375, 'light').replace('height:HEIGHTpx', 'height:667px'), judge: false, sections: false, prepare: true, crop_para: true,
+  views.push({ key: '375-opener', w: 375, h: 667, theme: 'light', html: frame_html(375, 'light').replace('height:HEIGHTpx', 'height:667px'), judge: false, sections: false, prepare: true, opener_crop: true,
     alt: pick(VA(W, '375-opener'), 'A29 375-opener alt', alt(375, 'light', ', its first screen to the last whole paragraph', '375-opener')), layers: [] });
   views.push({ key: '375-end', w: 375, h: 0, theme: 'light', html: frame_html(375, 'light'), end_crop: true, judge: false, sections: false,
     alt: pick(VA(W, '375-end'), 'A29 375-end alt', `The end of the working email at 375 px: the step “${W.last.step}”, the ask “${W.last.ask}” in red, then the Charcoal footer with the lockmark and the tagline, why the reader gets the email, the sender’s name and postal address labeled Illustrative, and the links to unsubscribe, to choose which emails come, and to read the email on the web.`) });
@@ -395,12 +395,27 @@ async function settle(browser, args, views, S) {
       document.querySelectorAll('[data-scale-wrap]').forEach((w) => { const k = +w.getAttribute('data-scale-wrap'); w.style.height = `${+(w.firstElementChild.offsetHeight * k).toFixed(3)}px`; });
       const root = document.querySelector('.oa-app-art').firstElementChild;
       const step = document.querySelector('[data-part="step"]');
+      // the opener's crop (R-6, and the creative director's C22 in the second pass): 24 px under the last whole paragraph above
+      // the first screen's foot (667 px), and never past the top of the next line of words, so no line is cut through
+      const top = root.getBoundingClientRect().top;
+      const blocks = [...root.querySelectorAll('p, h1, h2, li')].filter((e) => e.textContent.trim() && getComputedStyle(e).display !== 'none')
+        .map((e) => e.getBoundingClientRect()).filter((b) => b.height > 0 && b.bottom - top <= 667 + 0.01);
+      const foot = blocks.length ? Math.max(...blocks.map((b) => b.bottom - top)) : null;
+      let next = null;
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        if (!n.textContent.trim() || getComputedStyle(n.parentElement).display === 'none') continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const r of rg.getClientRects()) { const t = r.top - top; if (r.height > 0.5 && foot != null && t >= foot - 0.5 && (next == null || t < next)) next = t; }
+      }
       // CD-M3 (chat 14b): the crop starts at the step's own box, under the hinge divider, never 16 px up through its B
-      return { html: root.outerHTML, H: Math.ceil(root.getBoundingClientRect().height), step: step ? Math.floor(step.getBoundingClientRect().top) : 0 };
+      return { html: root.outerHTML, H: Math.ceil(root.getBoundingClientRect().height), step: step ? Math.floor(step.getBoundingClientRect().top) : 0,
+        opener: foot == null ? null : (next != null ? Math.min(Math.ceil(foot + 24), Math.floor(next)) : Math.ceil(foot + 24)) };
     });
     await p.close();
     m.html = self_close(m.html);
-    if (v.prepare) v.html = m.html.replace(/height:\s*auto;?/, 'height:667px;');
+    if (v.prepare) v.html = m.html.replace(/height:\s*auto;?/, `height:${v.opener_crop && m.opener ? m.opener : 667}px;`);
+    if (v.opener_crop && m.opener) v.h = m.opener;
     if (v.end_crop) {
       v.h = m.H - m.step;
       v.html = `<div class="em" style="width:${v.w}px;height:${v.h}px">${m.html.replace(/^<div class="em([^"]*)" style="[^"]*"/, `<div class="em$1" style="width:${v.w}px;margin-top:-${m.step}px"`)}</div>`;
