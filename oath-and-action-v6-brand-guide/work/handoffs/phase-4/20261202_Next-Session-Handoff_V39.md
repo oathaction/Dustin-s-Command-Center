@@ -33,7 +33,7 @@ The evidence reader signed off every word that states or frames a chart (SB-1, 1
 
 **Approved chapters stayed as approved.** Engineer T's landing of `oa-app.mjs` and `lib.mjs` (01:28:17 UTC) and every chapter's run order proved chapters 16, 20 and 21's 155 exports byte for byte; their plates moved only in write time and input record. Fixes that belong in approved chapters are listed for board 2 (section 2C), unmade.
 
-**The page of record:** the strict build of commit 6f01e99c, 14,646,893 bytes, 24 chapters, 444 rules, 842 specimens, exit 0, 0 warnings. Chapter 22 340,329 against 386,000; chapter 23 759,356 against 875,000; chapters 16, 20 and 21 at 285,534, 786,585 and 1,258,000. The projection is 15.76 MB, about 240,000 bytes under 16 MB. 194 of 194 exports pass `check-dimensions.py`.
+**The page of record:** the strict build of commit c1f320f7, 14,646,880 bytes, 24 chapters, 444 rules, 842 specimens, exit 0, 0 warnings. Chapter 22 340,329 against 386,000; chapter 23 759,343 against 875,000; chapters 16, 20 and 21 at 285,534, 786,585 and 1,258,000. The projection is 15.76 MB, about 240,000 bytes under 16 MB. 194 of 194 exports pass `check-dimensions.py`.
 
 **The closing check:** CLOSING_CHECK
 
@@ -81,7 +81,7 @@ New from this chat (details in the register's chat 14b section and the reports' 
 The creative director scores the board (DR-293's pattern); a progress note and handoff V40 follow Dustin's answers.
 
 ### D. Then chat 15
-Chapter 24 (the report) and chapter 25 (print and presentation), built from chat 15a's specifications (its closing note, `work/handoffs/phase-4/20261201_Chat-15a-Handoff-For-Chat-15.md`, section 5), their review, the fix pass and Phase 4 board 3. The platform specifications already hold chat 15a's print and slide rows. The bytes are tight there (15a-MS-3): chapter 23 now leaves 115,644 of its allocation unspent.
+Chapter 24 (the report) and chapter 25 (print and presentation), built from chat 15a's specifications (its closing note, `work/handoffs/phase-4/20261201_Chat-15a-Handoff-For-Chat-15.md`, section 5), their review, the fix pass and Phase 4 board 3. The platform specifications already hold chat 15a's print and slide rows. The bytes are tight there (15a-MS-3): chapter 23 now leaves 115,657 of its allocation unspent.
 
 ## 3. Working notes added this chat
 
@@ -93,6 +93,7 @@ Chapter 24 (the report) and chapter 25 (print and presentation), built from chat
 - **A reader can sign off chart words in place of a new data lead run.** The evidence reader, resumed, signed every changed word that states or frames a chart (two batches).
 - **Rescore before the second pass** (V34 again): the rescore left three items at 3, each one spacing slip, and the second pass took two small fixes.
 - **Times, again.** The main session wrote times by hand in messages for about 45 minutes, up to six minutes ahead of the clock, and once sent a time in the same batch as the clock read that should have set it. Read `date -u` in its own call, then write.
+- **Run the four-width check, not only the quick check, after a phone layout changes.** The fix pass's new stacking under 48em drew twelve keyed frames at 262 px at 360 px, under the 270 px their keys were sized for; the quick check (1440 and 390) could not see it, and the four-width check failed on it once (D4-941) before Engineer R sized every key for the 262 px row.
 - **A kit check is stricter than a word count.** Three of the editor's words passed its own measures and failed the kit's checks (a headline past its live box, cues over 20 characters a second); run the kit before a word turn ends when it can.
 - **`pdf_tags.py` used to rewrite the PDF it read;** it now reports only, and writes with `--write`.
 - **Context.** This chat ran 11 agent runs (six readers, four fix owners, a clerk) with about 45 resumed turns, a container restart, and the main session's relays; it hands off before board 2 so the board gets a fresh context.
