@@ -1989,31 +1989,57 @@ def kit_correct(sid, rid, parts, notes):
 
 
 # A card drawn to its frame's scale (cqi), for the failure plates: 1,080 px wide is 100cqi, so 36 px is 3.333cqi
+# CD-S8 (chat 14b): a card for a failure plate is the correct card redrawn whole, with A01's layout (social-post.mjs) in its
+# frame's scale: 1,080 px wide is 100cqi, so 64 px is 5.926cqi and 36 px 3.333cqi. Each failure changes one thing. Every word
+# is the correct card's, read from PAGES['A33'], and the sign-off is the lockmark's 48 px master at 96 px, Rule 08.2's place
 CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);aspect-ratio:1080/1350;overflow:hidden;'
         'background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);'
         'border:1px solid var(--oa-color-border-hairline-on-newsprint)}'
-        '.cd .k{position:absolute;left:5.93cqi;top:5.93cqi;font-family:var(--oa-type-h3-font-family);'
-        'font-weight:var(--oa-type-h3-font-weight);font-size:3.333cqi}'
-        '.cd .h{position:absolute;left:5.93cqi;top:13.2cqi;width:88cqi;font-family:var(--oa-type-title-font-family);'
-        'font-weight:var(--oa-type-title-font-weight);font-size:10.19cqi;line-height:var(--oa-type-title-line-height);'
-        'letter-spacing:var(--oa-type-title-letter-spacing)}'
-        '.cd .f{position:absolute;left:5.93cqi;top:40cqi;font-family:var(--oa-type-figure-font-family);'
-        'font-weight:var(--oa-type-figure-font-weight);font-size:9.63cqi}'
-        '.cd .bd{position:absolute;left:0;right:0;bottom:0;height:33.6cqi;background:var(--oa-color-surface-charcoal)}'
-        '.cd .src{position:absolute;left:0.6cqi;right:0.6cqi;bottom:3cqi;font-family:var(--oa-font-family-reading);'
-        'font-size:2.22cqi;color:var(--oa-color-text-secondary-on-charcoal)}'
+        '.cd .tp{position:absolute;left:5.926cqi;top:5.926cqi;width:88.148cqi}'
+        '.cd .k{font-family:var(--oa-type-h3-font-family);font-weight:800;font-size:3.333cqi;line-height:1.08;'
+        'letter-spacing:-0.01em}.cd .ks{color:var(--oa-color-text-secondary-on-newsprint)}'
+        '.cd .h{margin-top:3.704cqi;font-family:var(--oa-type-title-font-family);font-weight:var(--oa-type-title-font-weight);'
+        'font-size:10.185cqi;line-height:var(--oa-type-title-line-height);letter-spacing:var(--oa-type-title-letter-spacing)}'
+        '.cd .ln{display:block;white-space:nowrap}'
+        '.cd .f{margin-top:7.407cqi;font-family:var(--oa-type-figure-font-family);font-weight:var(--oa-type-figure-font-weight);'
+        'font-size:9.63cqi;line-height:var(--oa-type-figure-line-height);letter-spacing:var(--oa-type-figure-letter-spacing)}'
+        '.cd .wh,.cd .cx{font-family:var(--oa-type-body-font-family);font-size:3.333cqi;line-height:4.352cqi;text-wrap:balance}'
+        '.cd .wh{margin-top:1.481cqi;font-weight:600}.cd .cx{margin-top:0.741cqi;font-weight:400}'
+        '.cd .bd{position:absolute;left:0;right:0;bottom:0;padding:5.926cqi;background:var(--oa-color-surface-charcoal)}'
+        '.cd .src{width:76.296cqi;font-family:var(--oa-type-body-font-family);font-size:3.333cqi;line-height:4.352cqi;'
+        'color:var(--oa-color-text-secondary-on-charcoal)}'
+        '.cd .sg{position:absolute;left:85.185cqi;top:110.185cqi;width:8.889cqi;line-height:0}.cd .sg img{width:100%;height:auto}'
         '.cd .box{position:absolute;left:3.125cqi;top:0;width:93.75cqi;height:100%;'
-        'outline:2px dashed var(--oa-color-text-primary-on-newsprint);outline-offset:-2px}')
+        'outline:2px dashed var(--oa-color-text-primary-on-newsprint);outline-offset:-2px}'
+        # the faults: the source line at 24 px across the card's whole width (Rule 23.2), the top block's 64 px margin
+        # dropped to 8 px (Rule 23.8)
+        '.cd .src24{width:auto;margin:0 -5.37cqi;font-size:2.222cqi;line-height:2.87cqi}'
+        '.cd .tp8{left:0.741cqi;width:98.519cqi}')
+LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg'
 
 
-def card_html(c, src=True, box=True, extra=''):
+def card_words(c):
+    """Every word a failure card shows, in reading order, for its alt (AL-63)."""
     a = PAGES['A33'][c]
-    return (f'<div class="cd"><p class="k">{a["kicker"][0]}</p><p class="h">{a["headline"][0]}<br>and {a["headline"][1]}</p>'
-            # DQ-5 (chat 14): the source line sits inside the band it is drawn on, so its ground is the band's Charcoal; the
-            # band spans the card's padding box at left, right and bottom, so the line's place and size do not move
-            f'<p class="f">{a["figure"]}</p><div class="bd">'
-            + (f'<p class="src">{a["source"]}</p>' if src else '') + '</div>' + ('<div class="box"></div>' if box else '')
-            + extra + '</div>')
+    return [a['kicker'][0] + a['kicker'][1], ' '.join(a['headline']), a['figure'], a['counts'], a['context'], a['source']]
+
+
+def _card_fail_alt(r, c):
+    """A redrawn failure card's alt: the editor's words, then every word the card shows (AL-63, D4-299)."""
+    return f'{r["failure_alt"]} Its words: ' + '; '.join(f'“{w}”' for w in card_words(c)) + '.'
+
+
+def card_html(c, fault=None, box=True):
+    a = PAGES['A33'][c]
+    tp = 'tp tp8' if fault == 'margin' else 'tp'
+    src = 'src src24' if fault == 'source' else 'src'
+    return (f'<div class="cd"><div class="{tp}"><p class="k">{_esc(a["kicker"][0])}<span class="ks">{_esc(a["kicker"][1])}</span></p>'
+            f'<p class="h"><span class="ln">{_esc(a["headline"][0])}</span><span class="ln">{_esc(a["headline"][1])}</span></p>'
+            f'<p class="f">{_esc(a["figure"])}</p><p class="wh">{_esc(a["counts"])}</p><p class="cx">{_esc(a["context"])}</p></div>'
+            # DQ-5 (chat 14): the source line sits inside the band it is drawn on, so its ground is the band's Charcoal
+            f'<div class="bd"><p class="{src}">{_esc(a["source"])}</p></div>'
+            f'<span class="sg">{master(LOCK48, 96, 96, INK_CHAR)}</span>'
+            + ('<div class="box"></div>' if box else '') + '</div>')
 
 
 # ------------------------------------------------------------------------------------------------ the plates
@@ -2034,7 +2060,10 @@ def s23_1_correct():
 
 
 CIRC = ('.ci{display:flex;align-items:center;justify-content:center;width:12rem;aspect-ratio:1;border-radius:50%;'
-        'overflow:hidden;background:var(--oa-color-surface-charcoal)}.ci .mk{width:15rem;flex:none}'
+        # CD-S8 (chat 14b): the circle the app cuts, drawn as a dashed edge, as A22's overlay draws it, so on the Charcoal
+        # stage the reader sees where the cut falls
+        'overflow:hidden;background:var(--oa-color-surface-charcoal);'
+        'border:2px dashed var(--oa-color-text-primary-on-charcoal)}.ci .mk{width:15rem;flex:none}'
         '.ci img{width:100%;height:auto}')
 
 
@@ -2053,10 +2082,10 @@ def s23_2_correct():
 
 def s23_2_failure():
     r = R['23.2']
-    html = css(CARD) + f'<div class="w">{card_html("x")}</div>'
-    return spec('s-23-2-failure', html, '23.2', r['failure_alt'], exempt=['scale', 'size'], readable=False,
-                notes='A drawing of a fault: a card drawn to its frame’s scale (cqi), its source line at 24 px of 1,080 '
-                      'and past the dashed 3:4 box, off the type scale.')
+    html = css(CARD) + f'<div class="w">{card_html("x", fault="source")}</div>'
+    return spec('s-23-2-failure', html, '23.2', _card_fail_alt(r, 'x'), exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: the correct X card redrawn whole to its frame’s scale (cqi, CD-S8), its one '
+                      'fault the source line at 24 px of 1,080 across the card’s whole width, past the dashed 3:4 box.')
 
 
 TABLE = (f'.tb{{border-collapse:collapse;width:100%;{ty("bodySmall")}}}'
@@ -2199,11 +2228,10 @@ def s23_8_correct():
 
 def s23_8_failure():
     r = R['23.8']
-    wide = '<style>.cd .h{left:1cqi;width:110cqi;white-space:nowrap}</style>'
-    html = css(CARD) + wide + f'<div class="w">{card_html("threads", src=False)}</div>'
-    return spec('s-23-8-failure', html, '23.8', r['failure_alt'], exempt=['scale', 'size'], readable=False,
-                notes='A drawing of a fault: a card drawn to its frame’s scale (cqi) whose headline runs past the dashed '
-                      '3:4 box at both sides.')
+    html = css(CARD) + f'<div class="w">{card_html("threads", fault="margin")}</div>'
+    return spec('s-23-8-failure', html, '23.8', _card_fail_alt(r, 'threads'), exempt=['scale', 'size'], readable=False,
+                notes='A drawing of a fault: the correct Threads card redrawn whole to its frame’s scale (cqi, CD-S8), its '
+                      'one fault the words’ 64 px margin dropped to 8 px, so the grid’s dashed 3:4 box cuts their ends.')
 
 
 def s23_9_correct():
