@@ -94,3 +94,17 @@ The first pass's nine items stand, with these changes:
 - I did not look at the 1024 and 360 px captures, the rule captures, or most plates at 390 px and on Charcoal.
 - I did not measure the headline widths myself. I took them from the design director's table and checked them by eye.
 - I checked no figure against its source. That is SB-2's job.
+
+## Second pass
+
+Written December 2, 2026, 02:35 UTC, after DR-191's short second pass (commit 6f01e99c; closing page 14,646,893 bytes). **14 of 14 items now ship.**
+
+| Item | Craft | What I saw |
+|---|---|---|
+| C22 | 3 to 4 | The email's view in the opener now ends 24 px under its last whole paragraph ("… 401,373 they employed in 1998."), and no part of a later line shows. I captured `s-22-opener` from the closing page at 1440 and 390 px at 2x, in one browser opened after the gate said "OK to open one" (02:32 to 02:33 UTC) and closed after. |
+| C23-K | 3 to 4 | Photo 2's record line now runs from y 1,120 to 1,198. That leaves 22 px under S20's axis rules and 25 px of clear space above "2 of 5" (ink rows measured by script on the rebuilt export, and seen at true size). |
+| AK2 | 3 to 4 | The same export. CR-11 stays with chat 15. |
+
+I accept the engineer's reasons for moving the record line within today's layout. A shorter chart would change S20's approved spec, and a one-line record line would cross TikTok's buttons. No other criterion changes.
+
+**Verdict:** I sign chapters 22 and 23 and the exports A22 to A43 as finished. CD2-S1 to CD2-S3 stay open as low items, and board 2 carries Dustin's choices.
