@@ -7,7 +7,7 @@ Usage:
       FILE's folder, or --manifest). A file whose /Title is not that title, a title given that is not the manifest's,
       no title to check, or a file the run changed is a fault: the report lists each under "faults" and the exit is 1.
   python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf "Document title" [WIDTH_PX HEIGHT_PX] --write [--actual JSON]
-      [--halo-paths] [--date YYYYMMDD]
+      [--halo-paths] [--date YYYYMMDD] [--outline JSON]
       the PDF's last step, which document.mjs runs on the file Chromium just wrote: the steps below, then the report.
 
 Chat 14b (PR-S4): the file is rewritten only with --write; a report run reads it and leaves it byte for byte, proved by its
@@ -15,6 +15,10 @@ SHA-256 before and after (it once rewrote the repository's export on a report ru
 Chat 14b (PR-S7): Chromium stamps /CreationDate and /ModDate with the clock, so the same drawing gave other bytes on every
 build. --write sets both to midnight UTC of the export's date (--date, else the date the file's name starts with, as every
 export's name does), so a rebuild of an unchanged document writes the same bytes.
+Chat 14b (PR-S6, Engineer R's request): Chromium writes the bookmarks (the outline) from the headings' drawn text, so a
+heading set in capitals by a style arrives in capitals and a line break joins two words ("FIFTH OFHOUSEHOLDS"). With --write,
+each bookmark whose letters and digits are those of one of the own-case words given (--actual's and --outline's, an
+ampersand read as "and") takes those words as its title.
 
 Chromium's PDF writer (page.pdf({ tagged: true })) writes the structure tree, /MarkInfo, /Lang and /Title from the HTML; it
 does not set the viewer to show the title. This sets /ViewerPreferences /DisplayDocTitle true (PDF18) and, where the file
@@ -256,6 +260,43 @@ def actual_text(page, own, rep):
     return len(edits)
 
 
+def _letters(t):
+    return re.sub(r"[^0-9a-z]", "", str(t).casefold().replace("&", "and"))
+
+
+def outline_items(root):
+    """Every bookmark of the file, in order, as its dictionary."""
+    out = []
+    ol = root.get("/Outlines")
+
+    def run(node, depth=0):
+        n = 0
+        while node is not None and depth < 50 and n < 10000:
+            it = node.get_object()
+            out.append(it)
+            if "/First" in it:
+                run(it["/First"], depth + 1)
+            node = it.get("/Next")
+            n += 1
+    if ol is not None and "/First" in ol.get_object():
+        run(ol.get_object()["/First"])
+    return out
+
+
+def outline_titles(root, own, rep):
+    """PR-S6 (chat 14b): each bookmark whose letters are one of own's takes own's words as its title."""
+    want = {_letters(x): x for x in own if _letters(x)}
+    done = []
+    for it in outline_items(root):
+        t = it.get("/Title")
+        k = _letters(t) if t is not None else None
+        if k in want and str(t) != want[k]:
+            it[NameObject("/Title")] = TextStringObject(want[k])
+            done.append(want[k])
+    rep["outline_titles"] = done
+    return len(done)
+
+
 def walk(node, out, depth=0):
     if depth > 80:
         return
@@ -328,6 +369,7 @@ def report_of(rd, title):
         "table": "/Table" in kinds and "/TH" in kinds,
         "kinds": sorted(set(kinds)),
         "outline": len(rd.outline) if rd.outline else 0,
+        "bookmarks": [str(it.get("/Title")) for it in outline_items(root)],
         "dates": [str(meta.get("/CreationDate") or ""), str(meta.get("/ModDate") or "")],
     }
 
@@ -368,7 +410,7 @@ def report(path, title=None, manifest=None, size=None):
     return 1 if faults else 0
 
 
-def main(path, title, size=None, own=None, halo=False, write=False, date=None):
+def main(path, title, size=None, own=None, halo=False, write=False, date=None, outline=None):
     from pypdf.generic import RectangleObject
     rd = PdfReader(path)
     w = PdfWriter(clone_from=rd)
@@ -390,6 +432,8 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None):
                 pg.mediabox = box
                 pg.cropbox = box
     root = w._root_object
+    if own or outline:
+        outline_titles(root, list(outline or []) + list(own or []), steps)
     root[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})
     if (rd.metadata or {}).get("/Title") != title:
         w.add_metadata({"/Title": title})
@@ -415,7 +459,8 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None):
     rep = report_of(rd, title)
     rep.update({"mode": "write",
                 **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0)} if halo else {}),
-                **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {})})
+                **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {}),
+                **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {})})
     print(json.dumps(rep, ensure_ascii=False))
     return 0
 
@@ -423,7 +468,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None):
 def cli(argv):
     a = list(argv)
     opt = {}
-    for flag in ("--actual", "--manifest", "--date"):
+    for flag in ("--actual", "--manifest", "--date", "--outline"):
         if flag in a:
             k = a.index(flag)
             if k + 1 >= len(a):
@@ -440,15 +485,16 @@ def cli(argv):
     path, title = a[0], (a[1] if len(a) > 1 else None)
     size = (float(a[2]), float(a[3])) if len(a) == 4 else None
     if not flags["--write"]:
-        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date"):
-            print("--actual, --halo-paths and --date change the file, so they need --write", file=sys.stderr)
+        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date") or opt.get("--outline"):
+            print("--actual, --halo-paths, --date and --outline change the file, so they need --write", file=sys.stderr)
             return 2
         return report(path, title, opt.get("--manifest"), size)
     if not title:
         print("--write needs the document's title", file=sys.stderr)
         return 2
     own = json.loads(opt["--actual"]) if opt.get("--actual") else None
-    return main(path, title, size, own, flags["--halo-paths"], True, opt.get("--date"))
+    outline = json.loads(opt["--outline"]) if opt.get("--outline") else None
+    return main(path, title, size, own, flags["--halo-paths"], True, opt.get("--date"), outline)
 
 
 if __name__ == "__main__":
