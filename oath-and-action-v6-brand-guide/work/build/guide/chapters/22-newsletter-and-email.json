@@ -460,7 +460,8 @@
         "14.141"
       ],
       "builders": [
-        "Before you export, check the drawing’s height with its source line against its width."
+        "Before you export, check the drawing’s height with its source line against its width.",
+        "For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A chart still for a post”, says how the still is drawn today."
       ]
     },
     {
@@ -817,7 +818,7 @@
       "after_rule": "22.11",
       "specimen": "s-22-files",
       "label": "The pictures and files",
-      "caption": "Each picture and file this chapter shows, as a file in our exports, with its size."
+      "caption": "Each picture and file this chapter shows, as a file in our exports, with its size. The application kit’s README, <code>work/build/app-kit/README.md</code>, says how each kind of file is made."
     }
   ],
   "related_chapters": [

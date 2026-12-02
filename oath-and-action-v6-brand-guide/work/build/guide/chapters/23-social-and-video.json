@@ -214,7 +214,8 @@
         "14.141"
       ],
       "builders": [
-        "Check the card at 390 px wide, the size a phone’s feed draws it, before you post it."
+        "Check the card at 390 px wide, the size a phone’s feed draws it, before you post it.",
+        "To make a card for another finding, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A one-figure card”, which names the content file’s keys, the command and both checks."
       ]
     },
     {
@@ -913,7 +914,8 @@
         "16.10"
       ],
       "builders": [
-        "Pause the cut on each chart frame at a phone’s width and read the source line."
+        "Pause the cut on each chart frame at a phone’s width and read the source line.",
+        "To make the frames for another video, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “Video frames, captions and a transcript”, which gives the video its own words and chart."
       ]
     },
     {
@@ -1287,7 +1289,8 @@
         "23.7"
       ],
       "builders": [
-        "Read each photo alone at 390 px wide, then read the description without the photos."
+        "Read each photo alone at 390 px wide, then read the description without the photos.",
+        "For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, says how the photos are drawn today."
       ]
     },
     {
@@ -1474,7 +1477,8 @@
         "23.2"
       ],
       "builders": [
-        "Paste the full alt, then preview the post at a phone’s width and check the card is whole."
+        "Paste the full alt, then preview the post at a phone’s width and check the card is whole.",
+        "For another finding, follow the same recipe in the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A one-figure card”."
       ]
     },
     {
@@ -1616,7 +1620,7 @@
       "after_rule": "23.24",
       "specimen": "s-23-files",
       "label": "The pictures and files",
-      "caption": "Each picture and file this chapter shows, as a file in our exports, with its size, the avatar files for its platforms among them."
+      "caption": "Each picture and file this chapter shows, as a file in our exports, with its size, the avatar files for its platforms among them. The application kit’s README, <code>work/build/app-kit/README.md</code>, says how each kind of file is made."
     }
   ],
   "related_chapters": [

@@ -625,6 +625,17 @@ for _k, _w in (('free', '600'), ('free', '375'), ('imported', '600'), ('imported
         'with our name and mark. ' + _q(_e['heading'], *_body, _e['signoff'])
         + f' Substack’s footer as a box labeled “{FRAME["substack_footer"]}”.')
 
+# R-4 and R-6 (turn 5): the opener's two views, and the short alts of the two page PNGs
+PAGES['A26']['view_alts']['390-opener'] = PAGES['A26']['view_alts']['1440-screen'].replace('at 1440 px', 'at 390 px', 1)
+PAGES['A29']['view_alts']['375-opener'] = (
+    'The working email at 375 px, its first screen, cut at the last whole paragraph above the phone screen’s foot: the date '
+    'and a link to the web version, the Charcoal masthead with our name and the lead story’s first words. Every word in it '
+    'is as in the working email’s HTML file and its plain-text part, which the lines under the plate open.')
+PAGES['A26'].setdefault('view_alts_short', {})['1440-screen'] = (f'The first screen of our Substack post, “{_POST_TITLE}”, '
+                                                                 'at 1440 px.')
+PAGES['A28'].setdefault('view_alts_short', {})['1440'] = ('Our Substack welcome page at 1440 px, with the reader promise '
+                                                          'under our wordmark.')
+
 R = {}
 
 # ---- Group 1, the publication on Substack
@@ -808,7 +819,9 @@ R['22.6'] = {
               ('After it', 'The chart’s note on what the count leaves out, word for word'),
               ('Alt text', 'The chart’s own alt, with the values it names'),
               ('Never', 'Large or full width, cropped in Substack’s editor, or set as the post’s share image')],
-    'builders': ['Before you export, check the drawing’s height with its source line against its width.'],
+    'builders': ['Before you export, check the drawing’s height with its source line against its width.',
+                 'For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A chart still for a post”, says how '
+                 'the still is drawn today.'],
     'correct_caption': 'The chart block on a desktop and a phone: the evidence line, the title, the measure line, the '
                        'reading guide, the still, its caption and the note on what the count leaves out.',
     'correct_alt': 'A Substack chart block at 1440 and 390 px: a bold Finding line, the chart’s title as a heading, the '
@@ -979,7 +992,8 @@ EXTRA_COVER = {
 
 EXTRA_FILES = {
     'label': 'The pictures and files',
-    'caption': 'Each picture and file this chapter shows, as a file in our exports, with its size.',
+    'caption': ('Each picture and file this chapter shows, as a file in our exports, with its size. The application '
+                'kit’s README, <code>work/build/app-kit/README.md</code>, says how each kind of file is made.'),
     'head': ['Application', 'File', 'Size'],
     'alt': 'A table of the chapter’s export files: each application, its file name and its pixel size.',
     'apps': {'A22': 'Logo and avatar', 'A23': 'Wordmark', 'A25': 'Email banner', 'A26': 'Chart in a post',
@@ -1012,6 +1026,23 @@ VIEW_WORDS = {'1080': '1,080 px, the file', 'substack-sizes': 'the sizes Substac
                          'A29': 'The working email, 375 px, its first screen'},
               'email_line': 'Open the working email, the HTML file a sending service takes',
               'plain_line': 'Open the working email’s plain-text part'}
+
+# AL13b-7 (chat 14b, the editor's turn 5): where a plate holds more than one switch, each names its picture; the kit's
+# app_plates.py writes "Show the safe areas: {name}" from the placement's data-oa-app-name
+SWITCH_NAMES = {
+    'A22 1080': 'the logo file', 'A22 substack-sizes': 'the logo at Substack’s sizes', 'A23 3180': 'the wordmark file',
+    'A23 header-1440': 'the header at 1440 px', 'A23 header-390': 'the header at 390 px',
+    'A25 1100': 'the banner file', 'A25 email-600': 'the banner in an email at 600 px',
+    'A25 email-375': 'the banner in an email at 375 px',
+    'A26 1440-screen': 'the post’s first screen at 1440 px', 'A26 390-screen': 'the post’s first screen at 390 px',
+    'A26 1440-chart': 'the chart block at 1440 px', 'A26 390-chart': 'the chart block at 390 px',
+    'A26 390-opener': 'the post at 390 px', 'A27 1200': 'the share image', 'A27 crops': 'the share image’s crops',
+    'A28 1440': 'the welcome page at 1440 px', 'A28 390': 'the welcome page at 390 px',
+    'A28 free-600': 'the free welcome email at 600 px', 'A28 imported-375': 'the imported welcome email at 375 px',
+    'A29 600-light': 'the email at 600 px', 'A29 375-light': 'the email at 375 px',
+    'A29 600-images-off': 'the email at 600 px with images off', 'A29 375-dark': 'the email at 375 px, dark',
+    'A29 375-opener': 'the email at 375 px',
+}
 
 WCAG = {
     '22.4': ['1.3.1', '1.4.5', '2.4.6'],
@@ -1169,7 +1200,9 @@ def app(aid, views=None, switch=None):
     kit_plate(aid)
     v = f' data-oa-app-views="{views}"' if views else ''
     sw = f' data-oa-app-switch="{switch}"' if switch else ''
-    return f'<div data-oa-app="{aid}"{v}{sw}></div>'
+    nm = SWITCH_NAMES.get(f'{aid} {views}')
+    nm = f' data-oa-app-name="{_esc(nm)}"' if nm else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}{nm}></div>'
 
 
 ROWS_CSS_0 = '.rw2+.rw2{margin-top:32px}'

@@ -200,6 +200,26 @@ phase4_ch23_build.py: done, design director's now, 00:54 UTC
 phase4_ch22_build.py: done, 01:03 UTC
 phase4_ch23_build.py: done, 01:03 UTC
 
+### Turn 5, 01:23 to 01:27 UTC (my clock), the last turn
+
+- **FU2's four limits** join `LIMITS`: a LinkedIn post 3,000 characters, a company Page's tagline 120, a YouTube channel description 1,000 and a TikTok bio 80. `check_limits()` reads each against its words: A33's LinkedIn post (422), A37's LinkedIn post, A43's post (535), A41's tagline field (37), A39's channel description (213) and A40's bio (72). All pass.
+- **The engineer's words:**
+  - `PAGES['A38']['legend']['watermark_end']` (AX-11).
+  - `PAGES['A37']['card_alt_short']` (R-9), S24's title read up to its national figure.
+  - A26's `390-opener` alt, the first screen's words at 390 px, since the view draws the same runs as the 1440 px screen.
+  - A29's `375-opener` alt, which points to the files for every word.
+  - The short alts of A26's `1440-screen` and A28's `1440` page PNGs.
+- **AL13b-7's opt-in:**
+  - `SWITCH_NAMES` in both generators names the picture of every placement on a plate that draws more than one switch, for example "the title frame, 1,080 by 1,920".
+  - `app()` writes it as `data-oa-app-name`, and `app_plates.py` turns it into "Show the safe areas: {name}".
+  - 28 specimens now carry names.
+- **PR-M1 part 3:** one more builders line in each of Rules 22.6, 23.2, 23.13, 23.19 and 23.22, by the README's own section names. The still and the carousel lines say how each "is drawn today" and promise no command, as the README has none for a new chart. Each chapter's files extra adds that the README says how each kind of file is made.
+- **A35's `x-grid` alt (R-5 landed):** the name, the handle labeled Illustrative, the post's words and its link labeled Illustrative, then the grid. AX-1's label follows it.
+- **Runs, under the lock:** both generators from 01:26:43 to 01:26:44 UTC, exit 0. The guide's files were unmodified before. `git diff --stat` after: both chapter JSONs, 28 specimens (`s-22-*` and `s-23-*`, the switch names) and the two generators; no other file.
+
+phase4_ch22_build.py: done, 01:27 UTC
+phase4_ch23_build.py: done, 01:27 UTC
+
 ## For sign-off
 
 For the evidence reader: every word placed this turn that states or frames a chart's figure.
@@ -223,6 +243,7 @@ For the evidence reader: every word placed this turn that states or frames a cha
 | A40 photo 2's record line (CD-M6, turn 3) | S20 | "Record: Census Bureau, Housing Vacancy Survey" |
 | A28's welcome emails (NB-1, as sent back) | S20 | S20's note 1, first sentence, after the title |
 | A38's three retimed cues (turn 3) | S04, FU1 | Words unchanged; times only |
+| A37's share image short alt (turn 5) | S24 | S24's title to "by 62 percent nationwide", read, then ": the share image of our chart page on business applications." |
 
 ## Requests
 

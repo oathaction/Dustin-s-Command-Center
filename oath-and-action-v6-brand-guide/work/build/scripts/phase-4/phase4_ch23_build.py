@@ -699,6 +699,9 @@ PAGES = {
         'card_kicker': _A37_KICKER,
         'card_headline': _A37_HEAD,
         'card_alt': f'{_A37_KICKER[0]}, {_A37_KICKER[1]}: {_A37_HEAD[0]} {_A37_HEAD[1]} Oath & Action.',
+        # R-9 (turn 5): the share image's short alt, S24's finding as its title gives it, read
+        'card_alt_short': (S24['title'].split(' and most in Wyoming')[0] + ': the share image of our chart page on business '
+                           'applications.'),
         'view_alts': {
             'x-card': 'A post linking to our chart page on business applications, as X’s large card draws it, cut to '
                       f'2:1: the post’s words, then the page’s share image, “{_A37_KICKER[0]} · {_A37_KICKER[1]}” over '
@@ -852,6 +855,9 @@ PAGES = {
             'caption_zone_landscape': 'The caption zone, x 96 to 1,824, y 848 to 972, for the player’s captions alone.',
             'controls': 'The player’s controls, y 972 to 1,080: our estimate.',
             'watermark': 'YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate.',
+            # AX-11 (turn 5): the same box on the end frame, numbered with its kin
+            'watermark_end': ('YouTube’s watermark, x 1,632 to 1,824, y 780 to 972, hidden while the end screen shows: our '
+                              'estimate.'),
             'end_screen': ('The part we keep for YouTube’s end screen, x 1,152 to 1,824, y 54 to 824: our choice, since YouTube '
                            'lets a creator place its elements anywhere.'),
             'shared_safe': ('The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px '
@@ -1024,6 +1030,15 @@ PAGES = {
     },
 }
 
+# R-5 with AL13b-2 (turn 5): X's four-picture post draws the name, the handle and the post's words over its grid
+_XW, _, _XL = PAGES['A35']['x_post'].rpartition('\n')
+PAGES['A35']['view_alts']['x-grid'] = (
+    f'X’s four-picture post at X’s column, as we drew it: the name, {PROFILE["name"]}, typed by X; the handle {HANDLE}, '
+    f'labeled Illustrative; the post’s words, “{_XW}”, and its link, {_XL.replace(" (Illustrative)", "")}, labeled '
+    'Illustrative; then the four squares as a two by two grid, each cut to its centered 2:1 band, our assumption: each '
+    'cell keeps the tracker row, with steps 1, 4, 5 and 6 done and steps 2 and 3 never happened, and the step’s name, '
+    'number, date and what happened.')
+
 # AX-1 (chat 14b, the editor): a frame that prints our estimate says so in its alt too, in the label's own words, so a reader
 # who cannot see the picture never takes an estimate for a measure (1.1.1, AL-63). A31's label holds the card's height,
 # which only the kit knows, and the kit's alts for A40's profile and A41's pages are the engineer's ("Words for")
@@ -1096,7 +1111,9 @@ R['23.2'] = {
               ('Short source line', 'The publisher, the record, the period and the one qualification that matters, in '
                                     'three lines or fewer'),
               ('B on Newsprint', 'A 1 px Charcoal keyline inside the mark')],
-    'builders': ['Check the card at 390 px wide, the size a phone’s feed draws it, before you post it.'],
+    'builders': ['Check the card at 390 px wide, the size a phone’s feed draws it, before you post it.',
+                 'To make a card for another finding, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A one-figure '
+                 'card”, which names the content file’s keys, the command and both checks.'],
     'correct_caption': 'The one-figure cards for X and Threads, each at true size and in the 390 px feed a phone draws.',
     'correct_alt': 'Two Newsprint cards, each with a kicker, a two-line headline, a large figure and a '
                    'Charcoal foot band with the source and the lockmark, shown large and in a phone’s feed.',
@@ -1399,7 +1416,9 @@ R['23.13'] = {
                            'exported, from x 120; its smallest word 24.4 px, 8.8 px on a 390 px phone'),
               ('Source line', 'The whole line, all six parts of Rule 13.6, under the chart'),
               ('Voice', 'Reads each figure, what it measures and whose source it is (Rule 16.12)')],
-    'builders': ['Pause the cut on each chart frame at a phone’s width and read the source line.'],
+    'builders': ['Pause the cut on each chart frame at a phone’s width and read the source line.',
+                 'To make the frames for another video, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “Video '
+                 'frames, captions and a transcript”, which gives the video its own words and chart.'],
     'correct_caption': ('Chart S04, reported voting by age, across the whole safe area of the wide frame and at the top of '
                         'the upright one, each with its whole source line on screen and the captions in their zone.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('Two video frames of chart S04, reported voting by age in 2020 and 2024: the wide frame with the chart '
@@ -1579,7 +1598,9 @@ R['23.19'] = {
               ('Place', '“2 of 5”, in the label style, at the safe area’s foot'),
               ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing'),
               ('Sign-off', 'The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons')],
-    'builders': ['Read each photo alone at 390 px wide, then read the description without the photos.'],
+    'builders': ['Read each photo alone at 390 px wide, then read the description without the photos.',
+                 'For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, says how the '
+                 'photos are drawn today.'],
     'correct_caption': ('Five photos on homeownership for householders under 35, each at a quarter of its size, and the '
                         'chart’s photo full screen on a phone with TikTok’s buttons and caption over it.'),
     'correct_alt': ('Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of '
@@ -1664,7 +1685,9 @@ R['23.22'] = {
                       'short alt serves only if the field refuses the full one'),
               ('Post words', 'The finding, its qualification, the publisher and the period, the link last; 3,000 '
                              'characters at most')],
-    'builders': ['Paste the full alt, then preview the post at a phone’s width and check the card is whole.'],
+    'builders': ['Paste the full alt, then preview the post at a phone’s width and check the card is whole.',
+                 'For another finding, follow the same recipe in the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A '
+                 'one-figure card”.'],
     'correct_caption': 'The House campaigns card at true size, and in LinkedIn’s feed at 552 px and at 390 px, the feed’s '
                        'widths our estimate.',
     'correct_alt': ('A Newsprint card with a headline, the figure ' + _S76_FIG + ' and what it counts, and a '
@@ -1798,6 +1821,39 @@ VIEW_WORDS.update({
                    'personal-1440': 'Open the founder’s profile, 1440 px wide, at true size'},
     'pdf_line': 'Open the LinkedIn document, a tagged PDF of {n} pages',
 })
+
+# AL13b-7 (chat 14b, the editor's turn 5): where a plate holds more than one switch, each names its picture; the kit's
+# app_plates.py writes "Show the safe areas: {name}" from the placement's data-oa-app-name
+SWITCH_NAMES = {
+    'A22 threads-sizes': 'the avatar’s sizes on Threads', 'A22 x-sizes': 'the avatar’s sizes on X',
+    'A22 instagram-sizes': 'the avatar’s sizes on Instagram', 'A22 youtube-sizes': 'the avatar’s sizes on YouTube',
+    'A22 tiktok-sizes': 'the avatar’s sizes on TikTok', 'A22 linkedin-sizes': 'the avatar’s sizes on LinkedIn',
+    'A30 header': 'X’s header, 1,500 by 500', 'A30 profile-1440': 'the X profile at 1440 px',
+    'A30 profile-390': 'the X profile at 390 px', 'A31 profile-1440': 'the Threads profile at 1440 px',
+    'A31 profile-390': 'the Threads profile at 390 px', 'A32 profile-1440': 'the Instagram profile at 1440 px',
+    'A32 profile-390': 'the Instagram profile at 390 px',
+    'A33 x': 'the card for X', 'A33 x-feed': 'the card in X’s feed', 'A33 threads': 'the card for Threads',
+    'A33 threads-feed': 'the card in Threads’ feed', 'A33 linkedin': 'the card for LinkedIn',
+    'A33 linkedin-feed': 'the card in LinkedIn’s feed',
+    'A34 portrait square': 'the portrait and square cards', 'A34 feed': 'the card in Instagram’s feed',
+    'A35 slide-1 slide-2': 'slides 1 and 2', 'A35 slide-3 slide-4': 'slides 3 and 4', 'A35 slide-5 slide-6': 'slides 5 and 6',
+    'A35 x-grid': 'X’s grid of four', 'A37 x-card': 'the link on X',
+    'A38 1920-title': 'the title frame, 1,920 by 1,080', 'A38 1080-title': 'the title frame, 1,080 by 1,920',
+    'A38 1080-end': 'the end frame, 1,080 by 1,920', 'A38 1920-s04': 'the chart frame, 1,920 by 1,080',
+    'A38 1080-s04-whole': 'the chart frame, 1,080 by 1,920', 'A38 1920-host': 'the host frame, 1,920 by 1,080',
+    'A38 1080-host': 'the host frame, 1,080 by 1,920',
+    'A39 banner': 'the banner, 2,560 by 1,440', 'A39 banner-devices': 'the banner’s band in three windows',
+    'A39 channel-390': 'the channel at 390 px', 'A39 channel-1440': 'the channel at 1440 px',
+    'A39 thumbnail': 'the thumbnail, 3,840 by 2,160', 'A39 thumbnail-feed-360': 'the thumbnail in a phone’s feed',
+    'A39 shorts-cover': 'the Shorts cover, 2,160 by 3,840', 'A39 shorts-cover-4x5': 'the Shorts cover cut to 4:5',
+    'A40 photo-1': 'photo 1', 'A40 photo-2': 'photo 2', 'A40 photo-3': 'photo 3', 'A40 photo-4': 'photo 4',
+    'A40 photo-5': 'photo 5', 'A40 photo-2-app-390': 'photo 2 in TikTok on a phone',
+    'A41 company-cover': 'the company cover', 'A41 personal-cover': 'the profile cover',
+    'A41 company-390': 'the company page at 390 px', 'A41 personal-390': 'the founder’s profile at 390 px',
+    'A41 company-1440': 'the company page at 1440 px', 'A41 personal-1440': 'the founder’s profile at 1440 px',
+    'A43 page-1': 'page 1', 'A43 page-2': 'page 2', 'A43 page-3': 'page 3', 'A43 page-4': 'page 4', 'A43 page-5': 'page 5',
+    'A43 page-6': 'page 6',
+}
 
 WCAG = {'23.2': ['1.4.3'], '23.3': ['1.1.1'], '23.7': ['1.3.2'], '23.10': ['1.1.1']}
 TOKENS = {
@@ -1957,7 +2013,9 @@ def app(aid, views=None, switch=None):
     kit_plate(aid)
     v = f' data-oa-app-views="{views}"' if views else ''
     sw = f' data-oa-app-switch="{switch}"' if switch else ''
-    return f'<div data-oa-app="{aid}"{v}{sw}></div>'
+    nm = SWITCH_NAMES.get(f'{aid} {views}')
+    nm = f' data-oa-app-name="{_esc(nm)}"' if nm else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}{nm}></div>'
 
 
 ROWS_CSS_0 = '.rw2+.rw2{margin-top:32px}'
@@ -2942,7 +3000,8 @@ def s23_captions():
 EXTRA_FILES = {
     'label': 'The pictures and files',
     'caption': 'Each picture and file this chapter shows, as a file in our exports, with its size, the avatar files for '
-               'its platforms among them.',
+               'its platforms among them. The application kit’s README, <code>work/build/app-kit/README.md</code>, says how each kind of file is '
+               'made.',
     'head': ['Application', 'File', 'Size'],
     'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
     # CD-M4 and CD-S11 (chat 14b): A22's avatar files for chapter 23's platforms; version B's still marked as waiting
@@ -3086,7 +3145,10 @@ def check_words():
 
 # R-6 (research lead 2, November 28, 2026) and F4 to F6: the lengths a platform takes, so the editor's words always fit
 LIMITS = {'bio': 150, 'bio_x': 160, 'name': 50, 'handle': 15, 'x_post': 280, 'x_link': 23, 'threads_post': 500,
-          'instagram_post': 2200, 'alt': 1000}
+          'instagram_post': 2200, 'alt': 1000,
+          # FU2 (chat 14's research lead; the specifications file's one write, chat 14b): LinkedIn's post, its company
+          # Page's tagline (a LinkedIn Learning lesson, RL14-10), YouTube's channel description and TikTok's bio
+          'linkedin_post': 3000, 'linkedin_tagline': 120, 'youtube_description': 1000, 'tiktok_bio': 80}
 
 
 def check_limits():
@@ -3114,6 +3176,14 @@ def check_limits():
     alts = [('A33 x', PAGES['A33']['x'].get('alt')), ('A33 threads', PAGES['A33']['threads'].get('alt')),
             ('A34', PAGES['A34'].get('alt')), ('A35', PAGES['A35'].get('alt'))]
     bad += [f'{w}: alt {len(t)} characters, over 1,000 (AL-45)' for w, t in alts if t and len(t) > L['alt']]
+    # FU2's four limits (chat 14b, the editor's turn 5)
+    longs = [('A33 linkedin post', PAGES['A33']['linkedin']['post'], L['linkedin_post']),
+             ('A37 linkedin post', PAGES['A37']['linkedin']['post'], L['linkedin_post']),
+             ('A43 post', PAGES['A43']['post'], L['linkedin_post']),
+             ('A41 tagline field', PAGES['A41']['company']['tagline_field'], L['linkedin_tagline']),
+             ('A39 channel description', PAGES['A39']['channel_description'], L['youtube_description']),
+             ('A40 bio', PAGES['A40']['profile']['bio']['tiktok'], L['tiktok_bio'])]
+    bad += [f'{w}: {len(t)} characters, over {n} (FU2)' for w, t, n in longs if len(t) > n]
     if bad:
         raise SystemExit('; '.join(bad))
 
