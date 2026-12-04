@@ -2198,6 +2198,52 @@ def l8_measures(tag):
     return out
 
 
+def kit_s95():
+    """CB-M2: S95's card with W5b's line, drawn by the chart kit from scratch copies of s95.json (today's, to prove the
+    run, and W5b's), and A36 drawn by the application kit with its cut extended to "Chart:" in the scratch copy's
+    social.mjs and s95.json. Each folder is the board builder's scratch; the repository's kits are never written."""
+    s95 = json.loads((ROOT / 'work/build/chart-kit/specs/s95.json').read_text())
+    w5b = json.loads(json.dumps(s95))
+    w5b['labels']['card_source'] = W['W5_card']
+    w5b['card']['post'] = s95['card']['post'] + ' ' + W['W5_post']
+    rc = 0
+    for tag, spec in (('today', s95), ('w5b', w5b)):
+        d = BB / f'chart-specs-{tag}'
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True)
+        (d / 's95.json').write_text(json.dumps(spec, indent=1, ensure_ascii=False))
+        out = BB / f'chart-out-{tag}'
+        shutil.rmtree(out, ignore_errors=True)
+        cmd = ['flock', str(LOCK), 'node', 'work/build/chart-kit/oa-chart.mjs', 'build', str(d / 's95.json'), '--grounds', 'newsprint',
+               '--no-sweep', '--out', str(out)]
+        print(' '.join(cmd))
+        rc |= subprocess.run(cmd, cwd=PROJ, env=dict(os.environ, TMPDIR=str(BB / 'tmp'))).returncode
+    # A36: the scratch copy's s95.json takes W5b's card, and app_a36() cuts the card's line up to "Chart:"
+    (PROJ / 'work/build/chart-kit/specs/s95.json').write_text(json.dumps(w5b, indent=1, ensure_ascii=False))
+    f = PROJ / 'work/build/app-kit/renderers/social.mjs'
+    t = f.read_text()
+    old, new = "card_text.match(/Every state’s rate:.*?Table 7\\./)", "card_text.match(/Every state’s rate:.*?(?=\\s*Chart:)/)"
+    if new not in t:
+        if t.count(old) != 1:
+            sys.exit('social.mjs: the A36 cut matches %d times' % t.count(old))
+        f.write_text(t.replace(old, new))
+    d = BB / 'kit-specs-a36'
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    a36 = json.loads((ROOT / 'work/build/app-kit/specs/a36-instagram-story.json').read_text())
+    a36['export_date'] = DAY
+    (d / 'a36-instagram-story.json').write_text(json.dumps(a36, indent=1, ensure_ascii=False))
+    out, exp = BB / 'kit-out-a36', BB / 'kit-exports-a36'
+    for x in (out, exp):
+        shutil.rmtree(x, ignore_errors=True)
+        x.mkdir(parents=True)
+    cmd = ['flock', str(LOCK), 'node', 'work/build/app-kit/oa-app.mjs', 'build', 'A36', '--spec-dir', str(d), '--exports', str(exp),
+           '--no-plates', '--out', str(out), '--date', DAY]
+    print(' '.join(cmd))
+    rc |= subprocess.run(cmd, cwd=PROJ, env=dict(os.environ, TMPDIR=str(BB / 'tmp'))).returncode
+    return rc
+
+
 def kit(args):
     if not (PROJ / 'work/build/app-kit/oa-app.mjs').exists():
         sys.exit(f'no scratch copy at {PROJ}: cp -r work CLAUDE.md into it first')
@@ -2218,6 +2264,8 @@ def kit(args):
     for d in ((KIT_EXP, KIT_OUT) if args.only != 'A23-today' else ()):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
+    if args.only == 's95':
+        sys.exit(kit_s95())
     if args.only in ('l8', 'l8-moved'):
         rc = kit_l8(args.only == 'l8-moved')
         (BB / f'{args.only}-measures.json').write_text(json.dumps(l8_measures(args.only), indent=1, ensure_ascii=False))
