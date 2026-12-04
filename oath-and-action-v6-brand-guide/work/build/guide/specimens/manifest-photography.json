@@ -21,7 +21,7 @@
   "chapter": "16",
   "rule": "16.10",
   "width_px": null,
-  "alt": "A storyboard of six video frames with their times and words: the title frame with the question at 0:00; Dustin on camera with his name plate at 0:02; at 0:08 and 0:30, chart S04 with its source line under it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; the step at 0:50; the end frame at 1:00.",
+  "alt": "A storyboard of six video frames with their times and words: the title frame with the question at 0:00; Dustin on camera with his name plate at 0:03; at 0:08 and 0:30, chart S04 with its source line under it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; the step at 0:50; the end frame at 1:00.",
   "illustrative": true,
   "notes": "The video is not made, so the plate carries the Illustrative label at its head; every figure is chart S04’s (work/build/chart-kit/specs/s04.json). The 0:08 and 0:30 cells are the application kit’s A21 frames at 1920 by 1080 (views 1920-light-chart and 1920-light-gap), shown at 10 percent. The step frame holds the view’s one working red.",
   "readable": true

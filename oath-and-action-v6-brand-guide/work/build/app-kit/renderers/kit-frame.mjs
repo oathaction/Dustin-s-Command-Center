@@ -237,6 +237,20 @@ export function key_layers(layers, o) {
       const ok = ([x, y]) => x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r)) && !chips.some((c) => meets([x, y, cw, ch], c, m))
         && (!strict || !crosses([x, y, cw, ch]));
       at = cands.find(ok);
+      if (!at && o.edge_slide && strict && b.w > 0 && b.h > 0) {
+        // CD2-S2 (DR-390, chat 14d; the video frames alone pass edge_slide): where no corner holds the key, it sits on its own
+        // box's edge, centered on the line, slid along the top edge from the left, then the foot, then the left and right
+        // sides from the top; it may cover its own line (it draws last), never another layer's, and keeps m clear of words
+        const xs = [], ys = [];
+        for (let x = b.x + m; x + cw <= b.x + b.w - m + 1e-6; x += m) xs.push(x);
+        for (let y = b.y + m; y + ch <= b.y + b.h - m + 1e-6; y += m) ys.push(y);
+        const slide = [...xs.map((x) => [x, b.y - ch / 2]), ...xs.map((x) => [x, b.y + b.h - ch / 2]),
+          ...ys.map((y) => [b.x - cw / 2, y]), ...ys.map((y) => [b.x + b.w - cw / 2, y])];
+        const others = strokes.filter((st) => st.i !== me);
+        const fits = ([x, y]) => x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r, m))
+          && !chips.some((c) => meets([x, y, cw, ch], c, m)) && !others.some((st) => !st.ring && meets([x, y, cw, ch], st.r, 0));
+        at = slide.find(fits) || null;
+      }
       if (!at) {
         // else the free place nearest the layer's corner, on a grid a quarter of the chip apart
         const [ax, ay] = cands[0] || [b.x, b.y], st = m;

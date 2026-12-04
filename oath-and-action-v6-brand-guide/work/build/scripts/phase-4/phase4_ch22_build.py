@@ -580,6 +580,14 @@ PAGES = {
     },
 }
 
+# DR-378 (board 2, A8; W3): each note a frame shown below true size draws becomes a line under the frame, its own words
+# with the period, in the order the frame draws them (the design director's contract L); the kit drops the note from the
+# guide's frame alone, and every export keeps it. A28's line fills the tag's size with the box the 1440 px frame draws.
+PAGES['A23']['legend_lines'] = {'header-1440': [PAGES['A23']['tags']['header-1440'] + '.']}
+PAGES['A26']['legend_lines'] = {'390-opener': [PAGES['A26']['tags']['screen'] + '.'],
+                                '1440-screen': [PAGES['A26']['tags']['screen'] + '.']}
+PAGES['A28']['legend_lines'] = {'1440': [PAGES['A28']['tags']['page'].format(w=680, h=315) + '.']}
+
 # AX-1 (chat 14b, the editor): the banner's frames print our estimate, and their alts say so in the label's own words
 for _v in ('email-600', 'email-375'):
     PAGES['A25']['view_alts'][_v] = f"{PAGES['A25']['view_alts'][_v]} {PAGES['A25']['tags']['email']}."
@@ -689,8 +697,10 @@ R['22.2'] = {
              'measure of live Classic publications, November 28, 2026',
     'specs': [('Logo', '1,080 by 1,080 px: B on the Charcoal tile, 58 percent of its height. Substack asks for 256 px or '
                        'larger and draws it 40 px with 8 px corners in a desktop header and 32 px on a phone'),
+              # PR-S3 (board 2, C1; DR-390): a clause naming Substack's 21:4 and the upload test (RL13b2-4)
               ('Wordmark', '3,180 by 288 px on Charcoal: the 24 px master filling the file’s height, with Charcoal at '
-                           'each side as wide as the capitals are tall'),
+                           'each side as wide as the capitals are tall; Substack asks for 1,344 by 256 px or larger, a '
+                           '21:4 shape, so a test upload to our publication decides whether this wider file stands'),
               ('Wordmark size', '24 px, and at most 29, since a taller one leaves a desktop bar less than 1.0x of clear '
                                 'space. Substack draws it 24 px tall on a desktop, capitals 22 px, and caps it at 20 px on '
                                 'a phone, capitals 18.3 px, inside the 24 px master’s range'),
@@ -998,6 +1008,9 @@ EXTRA_FILES = {
     'alt': 'A table of the chapter’s export files: each application, its file name and its pixel size.',
     'apps': {'A22': 'Logo and avatar', 'A23': 'Wordmark', 'A25': 'Email banner', 'A26': 'Chart in a post',
              'A27': 'Share image', 'A28': 'Welcome image', 'A29': 'Working email'},
+    # CD2-S1 (board 2, C1; DR-390): two files named for what they show, in place of their application's label
+    'file_apps': {'20261202_Substack-Post-First-Screen-1440x900.png': 'A post’s first screen',
+                  '20261202_Substack-Welcome-Page-1440x900.png': 'Welcome page'},
     'size_words': {'px': '{w} by {h} px', 'html': 'A working email', 'txt': 'Its plain-text part'},
 }
 
@@ -1810,7 +1823,7 @@ def s22_files():
     if not files:
         raise Waiting('the exports manifest lists no chapter 22 file yet')
     h = EXTRA_FILES['head']
-    body = ''.join(f'<tr><td data-k="{h[0]}">{EXTRA_FILES["apps"][f["spec"]]}</td><td class="fn" data-k="{h[1]}">{f["file"]}</td>'
+    body = ''.join(f'<tr><td data-k="{h[0]}">{EXTRA_FILES["file_apps"].get(f["file"], EXTRA_FILES["apps"][f["spec"]])}</td><td class="fn" data-k="{h[1]}">{f["file"]}</td>'
                    f'<td class="n" data-k="{h[2]}">{_size_words(f["file"])}</td></tr>' for f in files)
     html = (css(FILES) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{body}</tbody></table></div>')

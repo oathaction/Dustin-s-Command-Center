@@ -3,29 +3,28 @@
  "export_date": "20261124",
  "type": "video-frame",
  "guide": true,
- "spec_source": "work/handoffs/phase-4/20261124_Chat-12b-Design-Director-Notes.md, DD12b-R1 and DD12b-R1a; contracts W-C1 to W-C4 in 20261124_Chat-12b-Engineer-W-Notes.md",
+ "spec_source": "work/handoffs/phase-4/20261124_Chat-12b-Design-Director-Notes.md, DD12b-R1 and DD12b-R1a; contracts W-C1 to W-C4 in 20261124_Chat-12b-Engineer-W-Notes.md; chat 14d (DR-381, DR-382): DQ-4's numbered keys (keys), S04 at scale 2.4 across EBU R 95's graphics-safe box as A38's 1920-s04 draws it, the upright frames inside video.vertical_shared's shared zone, L8 off the upright frames and from y 18 on the landscape ones",
  "chart": "s04",
  "charts": {
   "s04": [
-   420,
-   452
+   408,
+   720
   ]
  },
  "words_generator": "work/build/scripts/phase-4/phase4_ch16_build.py",
  "views": [
   {
    "key": "1080-light",
-   "platform": "video.vertical",
+   "platform": "video.vertical_shared",
    "scale": 1.875,
    "moment": "0:08",
    "safe_basis": "platform",
-   "basis_key": "vertical",
    "export_name": "Video-Frame-S04-Vertical-1080x1920",
    "overlay_name": "Video-Frame-S04-Vertical-Safe-Areas-1080x1920",
    "chart": {
-    "px": 448,
+    "px": 408,
     "x": 120,
-    "y": 269
+    "y": 288
    },
    "source": {
     "in_band": true
@@ -43,24 +42,59 @@
     "lh": 43.125,
     "align": "left"
    },
-   "sign": {
-    "w": 96,
-    "edge": 24
-   },
-   "overlay_label": 57
+   "sign": false,
+   "ori": "vertical",
+   "min_draw": 270,
+   "keys": [
+    [
+     "shared_safe",
+     [
+      120,
+      288,
+      768,
+      960
+     ],
+     "edge"
+    ],
+    [
+     "tiktok_buttons",
+     [
+      780,
+      840,
+      180,
+      420
+     ],
+     "hatch-in"
+    ],
+    [
+     "caption_zone_vertical",
+     [
+      120,
+      1128,
+      660,
+      120
+     ],
+     "hatch-in"
+    ]
+   ],
+   "caption_zone": [
+    120,
+    1128,
+    660,
+    120
+   ]
   },
   {
    "key": "1080-light-misheard",
-   "platform": "video.vertical",
+   "platform": "video.vertical_shared",
    "scale": 1.875,
    "moment": "0:08",
    "safe_basis": "platform",
-   "basis_key": "vertical",
    "export_name": "Video-Frame-S04-Vertical-Misheard-Caption-1080x1920",
    "chart": {
-    "px": 448,
+    "px": 408,
     "x": 120,
-    "y": 269
+    "y": 288
    },
    "source": {
     "in_band": true
@@ -78,19 +112,54 @@
     "lh": 43.125,
     "align": "left"
    },
-   "sign": {
-    "w": 96,
-    "edge": 24
-   },
-   "overlay_label": 57
+   "sign": false,
+   "ori": "vertical",
+   "min_draw": 270,
+   "keys": [
+    [
+     "shared_safe",
+     [
+      120,
+      288,
+      768,
+      960
+     ],
+     "edge"
+    ],
+    [
+     "tiktok_buttons",
+     [
+      780,
+      840,
+      180,
+      420
+     ],
+     "hatch-in"
+    ],
+    [
+     "caption_zone_vertical",
+     [
+      120,
+      1128,
+      660,
+      120
+     ],
+     "hatch-in"
+    ]
+   ],
+   "caption_zone": [
+    120,
+    1128,
+    660,
+    120
+   ]
   },
   {
    "key": "1920-light-chart",
    "platform": "video.landscape",
-   "scale": 2,
+   "scale": 2.4,
    "moment": "0:08",
    "safe_basis": "studio",
-   "basis_key": "landscape",
    "safe": {
     "type": "insets",
     "top": 54,
@@ -109,14 +178,14 @@
    "export_name": "Video-Frame-S04-Storyboard-0-08-1920x1080",
    "overlay_name": "Video-Frame-S04-Storyboard-0-08-Safe-Areas-1920x1080",
    "chart": {
-    "px": 452,
+    "px": 720,
     "x": 96,
     "y": 54
    },
    "source": {
     "gap": 24,
     "x": 96,
-    "w": 1360
+    "w": 1632
    },
    "band": {
     "full": true,
@@ -127,17 +196,66 @@
    },
    "sign": {
     "w": 96,
-    "edge": 24
+    "right": 24,
+    "top": 18
    },
-   "overlay_label": 28
+   "ori": "landscape",
+   "min_draw": 262,
+   "keys": [
+    [
+     "title_safe",
+     [
+      96,
+      54,
+      1728,
+      972
+     ],
+     "edge"
+    ],
+    [
+     "caption_zone_landscape",
+     [
+      96,
+      848,
+      1728,
+      124
+     ],
+     "hatch-in"
+    ],
+    [
+     "controls",
+     [
+      0,
+      972,
+      1920,
+      108
+     ],
+     "hatch-in"
+    ],
+    [
+     "watermark",
+     [
+      1632,
+      780,
+      192,
+      192
+     ],
+     "hatch-in"
+    ]
+   ],
+   "caption_zone": [
+    96,
+    848,
+    1728,
+    124
+   ]
   },
   {
    "key": "1920-light-gap",
    "platform": "video.landscape",
-   "scale": 2,
+   "scale": 2.4,
    "moment": "0:30",
    "safe_basis": "studio",
-   "basis_key": "landscape",
    "safe": {
     "type": "insets",
     "top": 54,
@@ -156,14 +274,14 @@
    "export_name": "Video-Frame-S04-Storyboard-0-30-1920x1080",
    "overlay_name": "Video-Frame-S04-Storyboard-0-30-Safe-Areas-1920x1080",
    "chart": {
-    "px": 452,
+    "px": 720,
     "x": 96,
     "y": 54
    },
    "source": {
     "gap": 24,
     "x": 96,
-    "w": 1360
+    "w": 1632
    },
    "band": {
     "full": true,
@@ -174,11 +292,62 @@
    },
    "sign": {
     "w": 96,
-    "edge": 24
+    "right": 24,
+    "top": 18
    },
-   "overlay_label": 28
+   "ori": "landscape",
+   "min_draw": 262,
+   "keys": [
+    [
+     "title_safe",
+     [
+      96,
+      54,
+      1728,
+      972
+     ],
+     "edge"
+    ],
+    [
+     "caption_zone_landscape",
+     [
+      96,
+      848,
+      1728,
+      124
+     ],
+     "hatch-in"
+    ],
+    [
+     "controls",
+     [
+      0,
+      972,
+      1920,
+      108
+     ],
+     "hatch-in"
+    ],
+    [
+     "watermark",
+     [
+      1632,
+      780,
+      192,
+      192
+     ],
+     "hatch-in"
+    ]
+   ],
+   "caption_zone": [
+    96,
+    848,
+    1728,
+    124
+   ]
   }
  ],
  "plate_head": "Video frames on chart S04, 1080 by 1920 and 1920 by 1080 px",
- "plate_line": "Drawn by the application kit at build, each laid out at half its pixels and exported at twice."
+ "plate_line": "Drawn by the application kit at build, each laid out as a page at its pixels over its device scale and exported at that scale.",
+ "keys": true
 }

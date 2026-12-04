@@ -4,12 +4,11 @@
  "type": "video-frame",
  "guide": true,
  "dd4": true,
- "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4a (ready December 1, 2026, 20:23 UTC); AL-55 to AL-63; DL14-3 to DL14-5",
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4a (ready December 1, 2026, 20:23 UTC); AL-55 to AL-63; DL14-3 to DL14-5; chat 14d (DR-382, DR-393): L8 off the upright frames and from y 18 on the landscape ones; version B the upright chart frame, version A's view gone",
  "chart": "s04",
  "charts": {
   "s04": [
    720,
-   408,
    286
   ]
  },
@@ -110,7 +109,11 @@
     "lh_why": "CR-5 (chat 14b): at the title style's 0.95 the bowl of the g in 'age' met the d of 'reported' below it"
    },
    "export_name": "Video-Title-Frame-1920x1080",
-   "overlay_name": "Video-Title-Frame-Safe-Areas-1920x1080"
+   "overlay_name": "Video-Title-Frame-Safe-Areas-1920x1080",
+   "sign": {
+    "right": 24,
+    "top": 18
+   }
   },
   {
    "zones": "vertical",
@@ -136,7 +139,8 @@
    },
    "band_top": 960,
    "export_name": "Video-Title-Frame-1080x1920",
-   "overlay_name": "Video-Title-Frame-Safe-Areas-1080x1920"
+   "overlay_name": "Video-Title-Frame-Safe-Areas-1080x1920",
+   "sign": false
   },
   {
    "zones": "landscape",
@@ -169,46 +173,11 @@
     "lh": 46
    },
    "export_name": "Video-Frame-S04-Title-Safe-Width-1920x1080",
-   "overlay_name": "Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080"
-  },
-  {
-   "zones": "vertical",
-   "safe_row": "video.vertical_shared",
-   "platform": "video.vertical_shared",
-   "also": [
-    "youtube.shorts",
-    "tiktok.video",
-    "instagram.reel",
-    "linkedin.video"
-   ],
-   "scale": 1.875,
-   "min_draw": 270,
-   "key": "1080-s04-whole",
-   "kind": "chart",
-   "moment": "0:08",
-   "chart": {
-    "px": 408,
-    "x": 120,
-    "y": 288
-   },
-   "source": {
-    "in_band": true
-   },
-   "band": {
-    "full": true,
-    "from_ink": 16,
-    "foot": 1248,
-    "src_top": 24,
-    "gap": 24,
-    "pad_foot": 16,
-    "x": 120,
-    "w": 660,
-    "size": 37.5,
-    "lh": 43.125,
-    "align": "left"
-   },
-   "export_name": "Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920",
-   "overlay_name": "Video-Frame-S04-Vertical-Whole-Source-Line-Safe-Areas-1080x1920"
+   "overlay_name": "Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080",
+   "sign": {
+    "right": 24,
+    "top": 18
+   }
   },
   {
    "zones": "vertical",
@@ -253,7 +222,8 @@
     "align": "left"
    },
    "export_name": "Video-Frame-S04-Vertical-Short-Source-Line-1080x1920",
-   "overlay_name": "Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920"
+   "overlay_name": "Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920",
+   "sign": false
   },
   {
    "zones": "landscape",
@@ -284,7 +254,11 @@
     "center": true
    },
    "export_name": "Video-Host-Frame-Name-Plate-1920x1080",
-   "overlay_name": "Video-Host-Frame-Name-Plate-Safe-Areas-1920x1080"
+   "overlay_name": "Video-Host-Frame-Name-Plate-Safe-Areas-1920x1080",
+   "sign": {
+    "right": 24,
+    "top": 18
+   }
   },
   {
    "zones": "vertical",
@@ -317,7 +291,8 @@
     "x": 120
    },
    "export_name": "Video-Host-Frame-Name-Plate-1080x1920",
-   "overlay_name": "Video-Host-Frame-Name-Plate-Safe-Areas-1080x1920"
+   "overlay_name": "Video-Host-Frame-Name-Plate-Safe-Areas-1080x1920",
+   "sign": false
   },
   {
    "zones": "landscape",
@@ -345,7 +320,11 @@
     "foot_max": 776
    },
    "export_name": "Video-End-Frame-1920x1080",
-   "overlay_name": "Video-End-Frame-Safe-Areas-1920x1080"
+   "overlay_name": "Video-End-Frame-Safe-Areas-1920x1080",
+   "sign": {
+    "right": 24,
+    "top": 18
+   }
   },
   {
    "zones": "vertical",
@@ -376,7 +355,8 @@
    },
    "band_top": 960,
    "export_name": "Video-End-Frame-1080x1920",
-   "overlay_name": "Video-End-Frame-Safe-Areas-1080x1920"
+   "overlay_name": "Video-End-Frame-Safe-Areas-1080x1920",
+   "sign": false
   }
  ],
  "captions": {

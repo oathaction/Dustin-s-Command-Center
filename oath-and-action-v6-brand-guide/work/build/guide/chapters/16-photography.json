@@ -726,7 +726,7 @@
       "title": "Make each video answer one question, from its title frame to its step.",
       "rule": [
         "Each video answers one question a viewer could ask, such as “Which age groups reported voting in 2024?” It takes one of two forms, Dustin on camera as host or his voice over charts and atlas views, and it may move between them. The first sentence spoken asks the question or answers it. Every chart on screen carries its source line for as long as it shows.",
-        "The video ends on a step a viewer can take, then the end frame. The first time Dustin appears, his name plate reads “Dustin Cathcart, Founder and Editor”. L8, the monogram, signs a top corner (Rule 12.3). Chapter 23 draws the title frame, the end frame, the name plate and each platform’s safe areas."
+        "The video ends on a step a viewer can take, then the end frame. The first time Dustin appears, his name plate reads “Dustin Cathcart, Founder and Editor”. L8, the monogram, signs a landscape frame’s top corner (Rule 12.3). Chapter 23 draws the title frame, the end frame, the name plate and each platform’s safe areas."
       ],
       "tokens": [
         "oa.color.surface.charcoal",
@@ -742,7 +742,7 @@
       },
       "correct": {
         "specimen": "s-16-10-correct",
-        "caption": "A storyboard for a one-minute video on chart S04. The question comes in the first two seconds and the step at 0:50. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source line and the captions, and our exports keep them at that size. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
+        "caption": "A storyboard for a one-minute video on chart S04. Dustin asks the question over the title frame from 0:00 to 0:03, and the step comes at 0:50. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source line and the captions, and our exports keep them at that size. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
       },
       "failure": {
         "specimen": "s-16-10-failure",
@@ -771,7 +771,7 @@
         },
         {
           "label": "Signature",
-          "value": "L8, the monogram, 24 px in from the frame’s top and side edges (Rule 12.3)"
+          "value": "L8, the monogram, on a landscape frame, 24 px in from the side and wholly above the graphics-safe area; an upright frame carries none (Rule 12.3)"
         },
         {
           "label": "Ending",
@@ -822,7 +822,7 @@
       },
       "correct": {
         "specimen": "s-16-11-correct",
-        "caption": "A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform that takes no caption file and draws no captions of its own. We burned its captions in from the checked WebVTT file beside it, inside the caption-safe area on a Charcoal band, and left closed captions off. Until chapter 23 sets each platform’s safe area, the frame keeps to the larger of TikTok’s and Instagram’s margins and clear of TikTok’s buttons. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
+        "caption": "A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform that takes no caption file and draws no captions of its own. We burned its captions in from the checked WebVTT file beside it, inside the caption-safe area on a Charcoal band, and left closed captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
       },
       "failure": {
         "specimen": "s-16-11-failure",

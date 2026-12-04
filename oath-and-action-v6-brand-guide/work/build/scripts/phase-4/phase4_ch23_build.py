@@ -275,7 +275,8 @@ W = {
         ('11', 'The step tracker the carousel carries.'),
         ('14', 'The social data card (Rule 14.141) and the charts the posts quote.'),
         ('02', 'One step with its date at the end of every piece (Rule 02.24), and the tagline word for word.'),
-        ('12', 'L8, the monogram that signs a corner of every video frame (Rule 12.3).'),
+        # DR-392 (Q14d-1): L8 signs landscape frames alone (DR-382)
+        ('12', 'L8, the monogram that signs a corner of every landscape video frame (Rule 12.3).'),
         ('16', 'The video’s question, captions, transcript and card (Rules 16.10 to 16.13), and the generated-image labels '
                'each platform takes.'),
         ('19', 'The WCAG map this chapter adds to.'),
@@ -437,7 +438,9 @@ def _slide_alts():
 _A35_FULL, _A35_SHORT = _slide_alts()
 
 # S95's card (A34), its own words as the chart kit prints them on both crops, then what it draws (AL-45, DL13b-5)
-_S95_SIGN = 'Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action'
+# DR-386 (board 2, W5b; E1 PASS): the card's line gains its qualification after "Table 7."
+_S95_SIGN = ('Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in '
+             'different ways. Chart: Oath & Action')
 # the all-states line the card labels, read with the two figures (DL13b-11), and checked against the card's post words
 RATE_STATES = [r['rate_2023'] for r in csv.DictReader(open(DATA / 'bjs-imprisonment-rate-by-state.csv'))
                if r['code'] == 'STATE'][0]
@@ -690,7 +693,8 @@ PAGES = {
         'figures': _STORY_LINES,
         'view_alts': {'story': f'Explainer · Prisons. Prison rates by state, 2023. {_STORY_LINES[0][0]}: '
                                f'{_STORY_LINES[0][1]}. {_STORY_LINES[1][0]}: {_STORY_LINES[1][1]}. Every state’s rate: '
-                               'Bureau of Justice Statistics, Prisoners in 2023, Table 7. Signed with the Oath & Action mark '
+                               'Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different '
+                               'ways. Signed with the Oath & Action mark '  # DR-386 (W5b)
                                'under the words, over a Charcoal band where Instagram draws its reply bar.'},
     },
     'A37': {
@@ -758,7 +762,11 @@ PAGES = {
             {'start': 19.6, 'end': 21.0, 'text': f'a fall of {_D64} point', 'frame': 'chart'},
             {'start': 21.0, 'end': 23.0, 'text': 'is too close to call.', 'frame': 'chart'},
             {'start': 23.0, 'end': 25.0, 'text': 'We worked out each margin of error', 'frame': 'chart'},
-            {'start': 25.0, 'end': 27.0, 'text': 'from figures the Bureau publishes.', 'frame': 'chart'},
+            # DR-390 (S04's two labels): what each label means, against each group's own margin (s04.json notes[2]);
+            # the cue before ends 0.2 s sooner, at 18.9 characters a second, so the run fits before 0:30
+            {'start': 25.0, 'end': 26.8, 'text': 'from figures the Bureau publishes.', 'frame': 'chart'},
+            {'start': 26.8, 'end': 28.5, 'text': 'Too close to call: at its margin.', 'frame': 'chart'},
+            {'start': 28.5, 'end': 30.0, 'text': 'No clear change: inside it.', 'frame': 'chart'},
             {'start': 30.0, 'end': 31.7, 'text': 'So the gap between the youngest', 'frame': 'chart'},
             {'start': 31.7, 'end': 32.7, 'text': 'and the oldest', 'frame': 'chart'},
             {'start': 32.7, 'end': 35.0, 'text': f'grew from {_GAP_2020} points to {GAP_2024}.', 'frame': 'chart'},
@@ -767,13 +775,13 @@ PAGES = {
             {'start': 40.0, 'end': 41.7, 'text': 'The figures come from Table A-1', 'frame': 'chart'},
             {'start': 41.7, 'end': 43.5, 'text': 'of the survey’s voting supplement,', 'frame': 'chart'},
             {'start': 43.5, 'end': 45.5, 'text': 'November 2020 and 2024.', 'frame': 'chart'},
-            # RP1: the step's survey said to be a different one
-            {'start': 50.0, 'end': 51.6, 'text': 'The Bureau runs another survey,', 'frame': 'host'},
-            {'start': 51.6, 'end': 53.2, 'text': f'the {STEP["survey"]},', 'frame': 'host'},
-            {'start': 53.2, 'end': 54.5, 'text': 'and asks what you think', 'frame': 'host'},
-            {'start': 54.5, 'end': 55.5, 'text': 'of its questions.', 'frame': 'host'},
-            {'start': 55.5, 'end': 56.8, 'text': 'Send yours by email', 'frame': 'host'},
-            {'start': 56.8, 'end': 58.2, 'text': 'or at Regulations.gov.', 'frame': 'host'},
+            # DR-380 (board 2, B1): W1's voice line, the step tied to the video through the Bureau and the act of asking
+            {'start': 50.0, 'end': 51.6, 'text': 'The Bureau that ran this survey', 'frame': 'host'},
+            {'start': 51.6, 'end': 52.7, 'text': 'asks what you think', 'frame': 'host'},
+            {'start': 52.7, 'end': 54.2, 'text': 'of the questions on another,', 'frame': 'host'},
+            {'start': 54.2, 'end': 55.8, 'text': f'the {STEP["survey"]}.', 'frame': 'host'},
+            {'start': 55.8, 'end': 57.0, 'text': 'Send yours by email', 'frame': 'host'},
+            {'start': 57.0, 'end': 58.2, 'text': 'or at Regulations.gov.', 'frame': 'host'},
             {'start': 59.0, 'end': 60.0, 'text': 'Comment on the', 'frame': 'end'},
             {'start': 60.0, 'end': 61.5, 'text': STEP['survey'], 'frame': 'end'},
             {'start': 61.5, 'end': 62.8, 'text': f'by {STEP["closes"]}.', 'frame': 'end'},
@@ -789,8 +797,9 @@ PAGES = {
                                    'player’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age '
                                    'groups”.')},
             '1080-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups'],
-                           'alt': ('The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 '
-                                   f'monogram at its top right; the question “{_QUESTION}” in large type; and under it a '
+                           # DR-392: an upright frame carries no L8 (DR-382)
+                           'alt': ('The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: '
+                                   f'the question “{_QUESTION}” in large type; and under it a '
                                    'Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin '
                                    'Cathcart: Which age groups”.')},
             '1920-s04': {'time': '0:08', 'caption': ['Citizens 18 to 24 reported voting']},
@@ -805,7 +814,7 @@ PAGES = {
             '1080-host': {'time': '0:03', 'caption': ['The Census Bureau asks a sample'],
                           'alt': ('A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with '
                                   'corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, '
-                                  'from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A '
+                                  'from the chest up” and “9:16, the whole frame”. A '
                                   'Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a '
                                   'Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau '
                                   'asks a sample”.')},
@@ -816,8 +825,8 @@ PAGES = {
                                  f'closed captions: “{STEP["survey"]}”. The right part stays empty for YouTube’s end '
                                  'screen.')},
             '1080-end': {'time': '1:00', 'caption': [STEP['survey']],
-                         'alt': ('The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 '
-                                 f'monogram at its top right; the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” '
+                         'alt': ('The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: '
+                                 f'the step “Comment on the {STEP["survey"]} by {STEP["closes"]}.” '
                                  f'in large type, and under it the tagline “{TAGLINE}”; under them a Charcoal band with the '
                                  f'app’s closed captions: “{STEP["survey"]}”.')},
         },
@@ -832,15 +841,15 @@ PAGES = {
             'illustrative': ('The video is not yet made, so its script is Illustrative. Every figure in it is real and '
                              'sourced.'),
             # RP2: what plays where no one speaks
-            'pauses': [{'at': '0:27', 'words': 'No speech for three seconds; the chart stays on screen.'},
-                       {'at': '0:45', 'words': 'No speech for four seconds; the chart stays on screen.'},
+            # DR-390: the run on S04's labels fills the pause at 0:27
+            'pauses': [{'at': '0:45', 'words': 'No speech for four seconds; the chart stays on screen.'},
                        {'at': '0:58', 'words': 'No speech for a second, before the end frame.'}],
             # AL14-7: the transcript's last paragraph, whole, in place of "The step: " and the end frame's short step
             'step': _STEP_WAY,
             # AL-59 and AL-73: an "On screen" line for every word a frame shows that nobody says, at its time, with S04's
             # whole source line word for word from s04.json at 0:08 and the table's link beside it (the data lead, SO-8)
             'on_screen': [
-                {'at': '0:00', 'words': 'The Oath & Action monogram at the top right of every frame.'},
+                {'at': '0:00', 'words': 'The Oath & Action monogram at the top right of every landscape frame.'},  # DR-392
                 {'at': '0:03', 'words': 'The name plate: Dustin Cathcart, Founder and Editor.'},
                 {'at': '0:08', 'words': ('The chart of reported voting by age, 2020 and 2024, as our chart kit draws it '
                                          + _S04_SCALE.replace('the scale runs from', 'on a scale from') + ': '
@@ -1055,6 +1064,19 @@ PAGES['A39'].setdefault('view_alts_short', {})['channel-1440'] = ('Oath & Action
 PAGES['A41'].setdefault('view_alts_short', {}).update({
     'company-1440': 'Oath & Action’s LinkedIn company page at a 1440 px window, with the tagline on its cover.',
     'personal-1440': 'Dustin Cathcart’s LinkedIn profile at a 1440 px window, as we drew it, with the tagline on its cover.'})
+
+# DR-378 (board 2, A8; W3): each note a frame shown below true size draws becomes a line under the frame, its own words
+# with the period, in the order the frame draws them (the design director's contract L); a note that names no part gains
+# the part's name before its words. The kit drops the note from the guide's frame alone, and every export keeps it.
+_A39T, _A41T = PAGES['A39']['tags'], PAGES['A41']['tags']
+PAGES['A39']['legend_lines'] = {
+    'banner-devices': ['The web band ' + _A39T[k][0].lower() + _A39T[k][1:] + '.'
+                       for k in ('devices-1070', 'devices-856', 'devices-374')],
+    'channel-1440': [f'The channel’s name, {PROFILE["name"]}: typed by YouTube.', _A39T['grid'] + '.']}
+PAGES['A41']['legend_lines'] = {
+    'company-1440': [f'The page’s name, {PAGES["A41"]["company"]["name"]}: typed by LinkedIn.', _A41T['company-1440'] + '.'],
+    'personal-1440': [f'The profile’s name, {PAGES["A41"]["personal"]["name"]}: typed by LinkedIn.',
+                      _A41T['personal-1440'] + '.']}
 
 R = {}
 
@@ -1327,8 +1349,10 @@ R['23.11'] = {
              'Shorts and Instagram calls them Reels. The margins are 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the '
              'right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.',
              'Leave the caption zone, the caption-safe area Rule 16.11 names, where a player’s or an app’s captions land, to the captions alone, and lay '
-             'the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 '
-             'signs the top right corner, the one mark outside the safe area.'],
+             'the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. '
+             # DR-392 (Q14d-1): the L8 sentence in its approved words (DR-392 says "Rule 23.12's"; the words are this rule's)
+             'L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame '
+             'carries none, since each app shows our avatar and handle beside it (Rule 12.3).'],
     'why': 'A feed plays a video muted and lays its buttons and words over the frame’s edges. Captions cover whatever sits '
            'under them, and a viewer who reads captions needs every other word on the frame too.',
     'basis': 'Rules 12.3 and 16.11; EBU R 95, version 1.1, June 2017; Google’s, TikTok’s and Meta’s ad safe areas, read '
@@ -1343,15 +1367,17 @@ R['23.11'] = {
                        'with Newsprint under it'),
               ('Captions', 'Inter 600 in Newsprint, two lines at most: 40 px on 46 px landscape, 37.5 px on 43.125 px '
                            'vertical (Rule 16.11)'),
-              ('Signature', 'L8, 96 px wide, 24 px in from the top and right edges (Rule 12.3)')],
+              # DR-392 (Q14d-1): the Signature row in its approved words
+              ('Signature', 'Landscape: L8, 96 px wide, 24 px in from the right edge, from y 18; upright: none (Rule 12.3)')],
     'builders': ['Switch the safe areas on over each frame before you export it, then play the cut on a phone with '
                  'captions on.'],
     'correct_caption': ('The title frame in both shapes, and the upright end frame, with their safe areas showing: every '
                         'word inside the area every app leaves clear, and the captions alone in their zone on the Charcoal '
                         'band.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('Two upright frames and one wide one on Newsprint: the title frames with the question ' + _Q + ' in '
-                    'large type, and the upright end frame with the step and the tagline, each with L8 at the top right '
-                    'and captions on a Charcoal band at the foot. The safe areas show: a dashed safe area, a solid caption '
+                    'large type, and the upright end frame with the step and the tagline, each with captions on a '
+                    'Charcoal band at the foot, and L8 at the top right of the wide one. The safe areas show: a dashed '
+                    'safe area, a solid caption '
                     'zone, and on the upright frames a hatched box for TikTok’s buttons.'),
     'failure_caption': ('<strong>Fails Rule 23.11.</strong> The question sits low, so its last lines fall in the caption '
                         'zone, where the app’s captions cover them, and under TikTok’s buttons.'),
@@ -1401,29 +1427,44 @@ R['23.12'] = {
 }
 R['23.13'] = {
     'title': 'Show a chart with its whole source line on screen, across the width the frame allows.',
+    # DR-373 (board 2, A3): version B on the upright frame, the short line on screen, the source spoken, S04's whole line
+    # in the description, the transcript and the chart's page (W8's facts)
     'rule': ['Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or '
-             'notes on screen, since the voice reads the finding. Set the chart’s whole source line under it for as long as '
-             'the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px '
-             'frame the chart spans the safe area’s whole 1,728 px; on a 1,080 by 1,920 px frame it runs 765 px wide, '
-             'with the source line in a column 660 px wide on the band.'],
+             'notes on screen, since the voice reads the finding. Set a source line under the chart for as long as the '
+             'chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame '
+             'the chart spans the safe area’s whole 1,728 px over its whole source line. On a 1,080 by 1,920 px frame it '
+             'runs 660 px wide, over a short source line that keeps the publisher, the table, the period and the '
+             'qualification, set in a column 660 px wide on the band; the voice names the source, and the whole line runs '
+             'word for word in the video’s description, in its transcript and on the chart’s page.'],
     'why': 'A figure without its source is a claim a viewer cannot check, and a video offers no page to scroll to. A '
            'viewer who pauses on the chart finds where its figures come from on the same frame.',
     'basis': 'Rules 13.6, 14.141 and 16.10; EBU R 95; WCAG 2.2 success criterion 1.2.5',
     'specs': [('Chart', 'The chart kit’s own drawing, nothing redrawn; no title, measure line or notes on screen'),
               ('Landscape', 'Laid out at 800 by 450 px and drawn 2.4 times: the chart 720 px wide on the layout, 1,728 px '
                             'exported, from x 96; its smallest word 31.2 px'),
-              ('Vertical', 'Laid out at 576 by 1,024 px and drawn 1.875 times: the chart 408 px wide on the layout, 765 px '
-                           'exported, from x 120; its smallest word 24.4 px, 8.8 px on a 390 px phone'),
-              ('Source line', 'The whole line, all six parts of Rule 13.6, under the chart'),
+              # DR-373: version B's figures (specs/a38-video-frames.json, 1080-s04-short: layout 468 by 832, scale
+              # 2.3077, the chart 286 layout px from x 120); the chart kit's smallest word, 13 px, drawn 2.3077 times
+              ('Vertical', 'Laid out at 468 by 832 px and drawn 2.31 times: the chart 286 px wide on the layout, 660 px '
+                           'exported, from x 120; its smallest word 30 px, 10.8 px on a 390 px phone'),
+              ('Source line', 'Landscape: the whole line, all six parts of Rule 13.6, under the chart. Upright: a short line '
+                              'on the band with four of them, the publisher, the table, the period and the qualification; '
+                              'the voice names the source, and the whole line runs in the video’s description, its '
+                              'transcript and the chart’s page'),
               ('Voice', 'Reads each figure, what it measures and whose source it is (Rule 16.12)')],
     'builders': ['Pause the cut on each chart frame at a phone’s width and read the source line.',
                  'To make the frames for another video, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “Video '
                  'frames, captions and a transcript”, which gives the video its own words and chart.'],
-    'correct_caption': ('Chart S04, reported voting by age, across the whole safe area of the wide frame and at the top of '
-                        'the upright one, each with its whole source line on screen and the captions in their zone.' + ' The video is not yet made, so its script is Illustrative.'),
+    # DR-373: the caption and alt follow version B's upright frame
+    'correct_caption': ('Chart S04, reported voting by age, across the whole safe area of the wide frame over its whole '
+                        'source line, and at the top of the upright one over a short source line, with the captions in '
+                        'their zone.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('Two video frames of chart S04, reported voting by age in 2020 and 2024: the wide frame with the chart '
                     'across its width and four lines of source under it, the upright frame with the chart at the top and '
-                    'its source line on the Charcoal band, each with captions at the foot.'),
+                    'a short source line on the Charcoal band, each with captions at the foot.'),
+    # DR-373 (W8): the line under the upright frame; the design director places it
+    'upright_line': ('This upright frame shows a shorter source line, and the voice names the source. The chart’s whole '
+                     'source line runs word for word in the video’s description, in its transcript and on the chart’s '
+                     'page.'),
     'failure_caption': ('<strong>Fails Rule 23.13.</strong> The chart shows with no source line, so a viewer who pauses on '
                         'it cannot tell where its figures come from.'),
     'failure_alt': ('A wide frame with chart S04 drawn across it, L8 at the top right and the captions on a Charcoal band '
@@ -1450,7 +1491,8 @@ R['23.14'] = {
     'correct_caption': ('The host frames in both shapes, a placeholder where the footage will go: the name plate on '
                         'Newsprint above the captions.' + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('Two video frames, each filled by a placeholder with crop marks that reads Placeholder and Dustin '
-                    'Cathcart on camera, from the chest up; L8 at the top right; a Newsprint name plate reading Dustin '
+                    'Cathcart on camera, from the chest up; L8 at the top right of the wide one; a Newsprint name plate '
+                    'reading Dustin '
                     'Cathcart, Founder and Editor; and captions on a fitted Charcoal band.'),
     'failure_caption': ('<strong>Fails Rule 23.14.</strong> The name plate sits in the caption zone, and the player’s '
                         'captions cover the host’s title.'),
@@ -1791,6 +1833,7 @@ VIEW_WORDS.update({
     '1920-title': 'The title frame, 1,920 by 1,080 px', '1080-title': 'The title frame, 1,080 by 1,920 px',
     '1920-end': 'The end frame, 1,920 by 1,080 px', '1080-end': 'The end frame, 1,080 by 1,920 px',
     '1920-s04': 'At 0:08, 1,920 by 1,080 px', '1080-s04-whole': 'At 0:08 with the whole source line, 1,080 by 1,920 px',
+    '1080-s04-short': 'At 0:08 with a short source line, 1,080 by 1,920 px',  # DR-373: version B, the upright cut
     '1920-host': 'The host frame, 1,920 by 1,080 px', '1080-host': 'The host frame, 1,080 by 1,920 px',
     'banner': 'The banner, 2,560 by 1,440 px', 'banner-devices': 'The web band in three windows',
     'channel-1440': '1440 px, the channel', 'channel-390': '390 px, the channel',
@@ -1842,6 +1885,7 @@ SWITCH_NAMES = {
     'A38 1080-end': 'the end frame, 1,080 by 1,920', 'A38 1920-s04': 'the chart frame, 1,920 by 1,080',
     'A38 1080-s04-whole': 'the chart frame, 1,080 by 1,920', 'A38 1920-host': 'the host frame, 1,920 by 1,080',
     'A38 1080-host': 'the host frame, 1,080 by 1,920',
+    'A38 1080-s04-short': 'the chart frame, 1,080 by 1,920',  # DR-373: version B, the upright cut
     'A39 banner': 'the banner, 2,560 by 1,440', 'A39 banner-devices': 'the banner’s band in three windows',
     'A39 channel-390': 'the channel at 390 px', 'A39 channel-1440': 'the channel at 1440 px',
     'A39 thumbnail': 'the thumbnail, 3,840 by 2,160', 'A39 thumbnail-feed-360': 'the thumbnail in a phone’s feed',
@@ -3004,12 +3048,13 @@ EXTRA_FILES = {
                'made.',
     'head': ['Application', 'File', 'Size'],
     'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
-    # CD-M4 and CD-S11 (chat 14b): A22's avatar files for chapter 23's platforms; version B's still marked as waiting
+    # CD-M4 and CD-S11 (chat 14b): A22's avatar files for chapter 23's platforms
     'apps': {'A22': 'Avatar', 'A30': 'X', 'A31': 'Threads', 'A32': 'Instagram', 'A33': 'One-figure cards', 'A34': 'Chart card',
              'A35': 'A sequence of steps', 'A36': 'Story', 'A37': 'Link cards', 'A38': 'Video frames', 'A39': 'YouTube',
              'A40': 'TikTok', 'A41': 'LinkedIn pages', 'A43': 'LinkedIn document'},
     'formats': {'vtt': 'WebVTT captions', 'srt': 'SubRip captions', 'pdf': 'A tagged PDF', 'html': 'A transcript page'},
-    'waiting': {'1080-s04-short': '{size}; version B, which waits on Dustin’s choice'},
+    # DR-373 and DR-390: version B is the upright cut, so no file waits on Dustin's choice
+    'waiting': {},
 }
 
 def s23_files():

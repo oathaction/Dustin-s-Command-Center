@@ -319,9 +319,10 @@ async function app_a36() {
   const W = page_words(GEN23).A36;
   const s95 = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs/s95.json'), 'utf8'));
   // S95's card source line less its credit (DL13b-8): the card's own words, read from its figure
+  // DR-386: the cut runs to the credit, "Chart:", so a sentence the card's line gains after "Table 7." comes with it
   const card = await chart_card('s95');
   const card_text = card.crops['1080x1350'].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-  const src_m = card_text.match(/Every state’s rate:.*?Table 7\./);
+  const src_m = card_text.match(/Every state’s rate:.*?\.(?= Chart:)/);
   const faults = src_m ? [] : ['S95’s card prints no source line beginning “Every state’s rate:” to carry onto the story (DL13b-8)'];
   const source = src_m ? src_m[0] : '';
   // the title's order, each figure with its measure, state and date (DL13b-8), where the draft lines lack them

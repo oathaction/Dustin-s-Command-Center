@@ -188,7 +188,7 @@
    "source": "s03.json"
   },
   {
-   "example": "The 118th Congress enacted 274 public laws in 2023 and 2024, the fewest of the ten Congresses charted.",
+   "example": "The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten Congresses charted.",
    "domain": "D04",
    "states": [],
    "rule": "14.16",

@@ -712,7 +712,7 @@
       "title": "Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.",
       "rule": [
         "Set every word and mark of a video frame inside its safe area, the part of the frame no app’s buttons or crops cover. On a 1,920 by 1,080 px frame, that is the graphics-safe area of EBU R 95, the broadcast standard: 96 px in from each side and 54 px from the top and foot. On a 1,080 by 1,920 px frame, it takes on each side the largest margin YouTube, TikTok or Instagram publishes for its vertical video ads, which we use for organic posts too; YouTube calls its vertical videos Shorts and Instagram calls them Reels. The margins are 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.",
-        "Leave the caption zone, the caption-safe area Rule 16.11 names, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs the top right corner, the one mark outside the safe area."
+        "Leave the caption zone, the caption-safe area Rule 16.11 names, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame carries none, since each app shows our avatar and handle beside it (Rule 12.3)."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -767,7 +767,7 @@
         },
         {
           "label": "Signature",
-          "value": "L8, 96 px wide, 24 px in from the top and right edges (Rule 12.3)"
+          "value": "Landscape: L8, 96 px wide, 24 px in from the right edge, from y 18; upright: none (Rule 12.3)"
         },
         {
           "label": "WCAG 2.2",
@@ -860,7 +860,7 @@
       "id": "23.13",
       "title": "Show a chart with its whole source line on screen, across the width the frame allows.",
       "rule": [
-        "Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or notes on screen, since the voice reads the finding. Set the chart’s whole source line under it for as long as the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame the chart spans the safe area’s whole 1,728 px; on a 1,080 by 1,920 px frame it runs 765 px wide, with the source line in a column 660 px wide on the band."
+        "Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or notes on screen, since the voice reads the finding. Set a source line under the chart for as long as the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame the chart spans the safe area’s whole 1,728 px over its whole source line. On a 1,080 by 1,920 px frame it runs 660 px wide, over a short source line that keeps the publisher, the table, the period and the qualification, set in a column 660 px wide on the band; the voice names the source, and the whole line runs word for word in the video’s description, in its transcript and on the chart’s page."
       ],
       "tokens": [
         "oa.color.surface.charcoal"
@@ -873,7 +873,7 @@
       },
       "correct": {
         "specimen": "s-23-13-correct",
-        "caption": "Chart S04, reported voting by age, across the whole safe area of the wide frame and at the top of the upright one, each with its whole source line on screen and the captions in their zone. The video is not yet made, so its script is Illustrative."
+        "caption": "Chart S04, reported voting by age, across the whole safe area of the wide frame over its whole source line, and at the top of the upright one over a short source line, with the captions in their zone. The video is not yet made, so its script is Illustrative."
       },
       "failure": {
         "specimen": "s-23-13-failure",
@@ -890,11 +890,11 @@
         },
         {
           "label": "Vertical",
-          "value": "Laid out at 576 by 1,024 px and drawn 1.875 times: the chart 408 px wide on the layout, 765 px exported, from x 120; its smallest word 24.4 px, 8.8 px on a 390 px phone"
+          "value": "Laid out at 468 by 832 px and drawn 2.31 times: the chart 286 px wide on the layout, 660 px exported, from x 120; its smallest word 30 px, 10.8 px on a 390 px phone"
         },
         {
           "label": "Source line",
-          "value": "The whole line, all six parts of Rule 13.6, under the chart"
+          "value": "Landscape: the whole line, all six parts of Rule 13.6, under the chart. Upright: a short line on the band with four of them, the publisher, the table, the period and the qualification; the voice names the source, and the whole line runs in the video’s description, its transcript and the chart’s page"
         },
         {
           "label": "Voice",
@@ -1658,7 +1658,7 @@
     },
     {
       "chapter": "12",
-      "reason": "L8, the monogram that signs a corner of every video frame (Rule 12.3)."
+      "reason": "L8, the monogram that signs a corner of every landscape video frame (Rule 12.3)."
     },
     {
       "chapter": "16",

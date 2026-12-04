@@ -7,7 +7,8 @@
 // vertical frame, 960 by 540 for the storyboard's) and shown at that scale, so every part keeps the type tokens' proportions
 // to the others: the export is that page captured at the device scale, and the guide's frame is that page, which the plate
 // scales to its wrapper. Top to bottom, as the ruling orders them:
-//   L8, the monogram, top right, 24 px in from the frame's top and right edges (Rule 12.3), the one mark outside the safe area;
+//   L8, the monogram, top right, 24 px in from the frame's right edge (Rule 12.3), the one mark outside the safe area; DR-382
+//     (chat 14d): from y 18 on a landscape frame, wholly above the graphics-safe area, and none on an upright frame (sign false);
 //   the chart, drawn by the chart kit's own code (K.draw on work/build/chart-kit/specs/<id>.json and its rows) at the
 //     view's width on the layout page: the drawing K.draw returns, nothing redrawn, no title, measure line or notes;
 //   the chart's source line, the kit's own element (K.figure's p.oac-source) in the kit's source-line type, under the chart;
@@ -21,7 +22,10 @@
 // plate's chart inputs), words_generator (default chapter 16's), views [{key, platform, scale, moment, export_name,
 // safe (insets with exclude, for a row that has none), safe_basis ("platform" or "studio"), basis_key (the safe_labels key
 // naming the basis), chart {px (on the layout page), x, y}, source {gap, x, w}, band {x, w | center, max_w; bottom, size,
-// lh, pad_y, pad_x}, sign {w, edge}, name_plate (bool), floor_px}], plate_head, plate_line.
+// lh, pad_y, pad_x}, sign {w, edge, right, top} or false, name_plate (bool), floor_px}], plate_head, plate_line.
+// DR-381 (chat 14d): a content file with keys: true draws DQ-4's numbered keys, as A38 does: each view's keys [[legend key, box
+// in exported px, kind]], its caption_zone (captions alone; no other word may meet it), its orientation (ori) and the narrowest
+// width the guide draws it (min_draw); the words of each key are the generator's legend.<key>
 // Words (W-C2): `phase4_ch16_build.py --page-words all`, entry "A21": frames.<key>.caption, frames.<key>.alt,
 // frames.<key>.time, source, name_plate, signature, safe_labels {vertical, landscape, buttons, controls}, switch. Until the
 // generator prints them, the file OA_PAGE_WORDS_A21 names (a stand-in), and the plate records provisional_words.
@@ -113,6 +117,17 @@ const VF21_CSS = `
 .vf21-sign{position:absolute;display:block;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint)}
 `;
 
+// DR-381 (chat 14d): a key's legend words, the generator's legend.<key>, else A38's stand-in (SAID, below), listed as composed
+const COMPOSED21 = [];
+function said21(W, key) {
+  const own = (W.legend || {})[key];
+  if (own) return own;
+  const x = SAID.legend[key];
+  if (!x) throw new Error(`${W.__id}: no legend words for the key ${key}, and no stand-in`);
+  COMPOSED21.push({ where: `${W.__id} legend.${key}`, words: x });
+  return x;
+}
+
 export async function render(spec) {
   if (spec.dd4) return render_dd4(spec);   // chat 14, DD-4a: A38 (below); A21 never sets dd4
   const css = VF21_CSS + VF38_CSS;
@@ -181,10 +196,11 @@ export async function render(spec) {
     let sign = null;
     const sg = v.sign === false ? null : (v.sign || {});
     if (sg) {
-      const sw = sg.w || 96, edge = sg.edge ?? 24, sh = r2(sw * L8_RATIO);
+      // DR-382 (chat 14d): right and top, where a view gives them, else the edge on both
+      const sw = sg.w || 96, edge = sg.edge ?? 24, sh = r2(sw * L8_RATIO), sr = sg.right ?? edge, st = sg.top ?? edge;
       parts.push(mark(L8, { cls: 'vf21-sign', width: q(sw), height: q(sh), label: W.signature || 'Oath & Action', red: 'signature',
-        attrs: `data-vf21-part="sign" style="right:${q(edge)}px;top:${q(edge)}px"` }));
-      sign = [PW - edge - sw, edge, sw, sh];
+        attrs: `data-vf21-part="sign" style="right:${q(sr)}px;top:${q(st)}px"` }));
+      sign = [PW - sr - sw, st, sw, sh];
     }
     const raw = `<div class="vf21 oa-surface-newsprint" data-oa-theme="light" data-oa-application="${esc(spec.id)}" data-oa-view="${esc(v.key)}" style="width:${w}px;height:${h}px">`
       + parts.join('') + `</div>`;
@@ -193,6 +209,19 @@ export async function render(spec) {
     // the overlay, on the layout page: the safe area's outline (2 px dashed at the exported size), each excluded box
     // hatched, each inset's figure in exported px, and the basis the page words name
     const L = W.safe_labels || {};
+    if (spec.keys) {
+      // DR-381 (chat 14d): DQ-4's layers, as A38 draws them (render_dd4): the safe box a dashed edge, the platform's own
+      // parts and the caption zone hatched boxes, each with its legend words; the build keys them once the words are measured
+      const layers = (v.keys || []).map(([key, bx, kind]) => ({ x: q(bx[0]), y: q(bx[1]), w: q(bx[2]), h: q(bx[3]), kind, sw: q(2),
+        label: said21(W, key), key, ...(key === 'watermark' ? { num_key: 'watermark' } : {}) }));
+      const clear = (v.keys || []).filter(([key, , kind]) => kind !== 'edge' && !/^caption_zone/.test(key)).map(([, bx]) => bx);
+      views.push({ key: v.key, w, h, px: [PW, PH], scale: k, theme: 'light', platform: row.id, moment: fw.time || v.moment || null,
+        html: sym.html, raw, alt: fw.alt, layers, live: safe, exclude: clear, caption_zone: v.caption_zone || null, sign, floor_px: v.floor_px || null,
+        chart_px: dr.w, chart_h: dr.h, export_name: v.export_name, overlay_name: v.overlay_name || null, caption: cap, safe_basis: v.safe_basis || 'platform',
+        source_gap: q(s.gap ?? 24), min_gap_band: v.min_gap_band ?? 16, band_from_ink: b.full && s.in_band ? q(b.from_ink ?? 16) : null, gap_src_cap: b.gap ?? 24,
+        keyed: true, ori: v.ori || (PW > PH ? 'landscape' : 'vertical'), min_draw: v.min_draw || 262 });
+      continue;
+    }
     // the chips' words at overlay_label exported px (DD12b-Q3: a plate that opens with its overlay shown keeps them at 13 px
     // or more at its scale, so 16.11's frame, placed at half its layout page, sets them at 52 exported px, 26 on the page)
     const ls = q(v.overlay_label || 28);
@@ -238,7 +267,8 @@ export async function render(spec) {
   const from_gen = WORDS.__from === gen;
   const { spec: cs } = await run_of(spec.chart);
   return {
-    id: spec.id, type, css, kit_css, views, symbols, chart_faults, source: W.source, chart_source: cs.source_line,
+    id: spec.id, type, css, kit_css, views, symbols, chart_faults, source: W.source, chart_source: cs.source_line, keyed: !!spec.keys,
+    composed: COMPOSED21.splice(0),
     switch_words: W.switch || 'Show the safe areas', words_from: WORDS.__from,
     ...(from_gen ? { words_records: [{ generator: gen, id: spec.id }] } : {}),
     plate: { head: spec.plate_head, line: spec.plate_line },
@@ -350,8 +380,10 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
   const sprite = L.identity_sprite(r.symbols);
   const views = [], frames = [];
   facts.views = facts.views || [];
-  // chat 14 (DD-4a, DQ-4): A38's keys and twins come from kit-frame.mjs; one numbering for each shape's views
-  const KF = r.dd4 ? await kitframe() : null;
+  // chat 14 (DD-4a, DQ-4): A38's keys and twins come from kit-frame.mjs; one numbering for each shape's views; DR-381
+  // (chat 14d): A21's too
+  const KF = r.dd4 || r.keyed ? await kitframe() : null;
+  if (r.composed && r.composed.length) facts.composed = r.composed;
   const NUMS = { landscape: new Map(), vertical: new Map() };
   for (const v of r.views) {
     const vf = [];
@@ -432,8 +464,12 @@ ${r.css}${extra}</style>
       if (x.part === 'sign') continue;
       if (v.dd4) { vf.push(...dd4_word_faults(v, x)); if (!x.svg) { const cr = ratio(x.color, x.bg); if (cr !== null && cr < 4.5) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1`); } continue; }
       for (const rr of x.rects) {
+        // DR-381 (chat 14d): where a view names its caption zone, the captions stand for the player's own and are judged by
+        // that zone alone, and the zone holds nothing else (AL-58, as A38's frames keep it)
+        if (v.caption_zone && x.part === 'captions') { if (!inside(rr, v.caption_zone)) { vf.push(`"${x.text.slice(0, 40)}" (captions) leaves the caption zone at [${rr.map(Math.round)}]`); break; } continue; }
         if (!inside(rr, live)) { vf.push(`"${x.text.slice(0, 40)}" leaves the safe area at [${rr.map(Math.round)}]`); break; }
         if (v.exclude.some((e) => hits(rr, e))) { vf.push(`"${x.text.slice(0, 40)}" sits in an excluded box at [${rr.map(Math.round)}]`); break; }
+        if (v.caption_zone && hits(rr, v.caption_zone)) { vf.push(`"${x.text.slice(0, 40)}" sits in the caption zone at [${rr.map(Math.round)}] (AL-58)`); break; }
       }
       if (v.floor_px && x.size * v.scale < v.floor_px - 0.01) vf.push(`"${x.text.slice(0, 40)}" at ${x.size * v.scale} px, under the ${v.floor_px} px floor`);
       if (!x.svg) { const cr = ratio(x.color, x.bg); if (cr !== null && cr < 4.5) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1`); }
@@ -446,8 +482,10 @@ ${r.css}${extra}</style>
     }
     if (v.dd4) vf.push(...dd4_part_faults(v, parts));
     for (const k of pnames.filter((x) => x !== 'ink' && !v.dd4)) {
+      if (k === 'captions' && v.caption_zone) { if (!inside(parts[k], v.caption_zone, 1)) vf.push('the captions leave the caption zone'); continue; }
       if (!inside(parts[k], live)) vf.push(`the ${k} leaves the safe area`);
       if (v.exclude.some((e) => hits(parts[k], e))) vf.push(`the ${k} meets an excluded box`);
+      if (v.caption_zone && hits(parts[k], v.caption_zone)) vf.push(`the ${k} meets the caption zone`);
     }
     const from_ink = v.band_from_ink != null ? v.band_from_ink * v.scale : 16;   // exported px
     if (parts.band && parts.ink && parts.band[1] < parts.ink[1] + parts.ink[3] + from_ink - 0.5) vf.push(`the band starts ${(parts.band[1] - parts.ink[1] - parts.ink[3]).toFixed(1)} px under the chart's ink, under ${from_ink}`);
@@ -479,6 +517,19 @@ ${r.css}${extra}</style>
       if (!(v.dd4 && v.kind === 'host')) vf.push(...scr.faults.map((x) => `Rule 05.1: ${x}`));
     }
     let legend = null;
+    if (v.keyed) {
+      // DR-381 (chat 14d): A21's words for tools/export_checks.py and its keys, as A38's below
+      rec.words = words.map((x) => ({ text: x.text, size: +(x.size * v.scale).toFixed(2), weight: x.weight, part: x.part, svg: x.svg, rects: x.rects }));
+      rec.marks = [];
+      rec.reds = await p.evaluate(() => [...document.querySelectorAll('.vf21 [data-red]')].map((e) => e.getAttribute('data-red')));
+      if (v.caption_zone) rec.caption_zone = v.caption_zone;
+      const kf = []; legend = [];
+      const marks = await p.evaluate(dd4_marks);
+      v.layers = KF.key_layers(v.layers, { W, H, words: f.words, marks, min_draw: v.min_draw, nums: NUMS[v.ori], legend, faults: kf, clear_layers: true, edge_slide: true });
+      vf.push(...kf);
+      rec.keys = v.layers.filter((x) => x.label).map((x) => ({ n: x.label, at: [x.lx, x.ly], size_px: +(x.ls * v.scale).toFixed(1), drawn_px: +(x.ls * v.min_draw / W).toFixed(1) }));
+      rec.legend = legend;
+    }
     if (v.dd4) {
       // chat 14: A38's words for tools/export_checks.py, which measures each word's contrast on the export's pixels
       rec.words = words.map((x) => ({ text: x.text, size: +(x.size * v.scale).toFixed(2), weight: x.weight, part: x.part, svg: x.svg, rects: x.rects }));
@@ -487,7 +538,8 @@ ${r.css}${extra}</style>
       rec.reds = await p.evaluate(() => [...document.querySelectorAll('.vf21 [data-red]')].map((e) => e.getAttribute('data-red')));
       const kf = []; legend = [];
       const marks = await p.evaluate(dd4_marks);
-      v.layers = KF.key_layers(v.layers, { W, H, words: f.words, marks, min_draw: v.min_draw, nums: NUMS[v.ori], legend, faults: kf, clear_layers: !!v.dd4 });
+      // CD2-S2 (DR-390, chat 14d): a key the corners cannot hold seeks a place on its own box's edge before the nearest free place
+      v.layers = KF.key_layers(v.layers, { W, H, words: f.words, marks, min_draw: v.min_draw, nums: NUMS[v.ori], legend, faults: kf, clear_layers: !!v.dd4, edge_slide: true });
       vf.push(...kf);
       rec.keys = v.layers.map((x) => ({ n: x.label, at: [x.lx, x.ly], size_px: +(x.ls * v.scale).toFixed(1), drawn_px: +(x.ls * v.min_draw / W).toFixed(1) }));
       rec.legend = legend;
@@ -502,12 +554,12 @@ ${r.css}${extra}</style>
       if (v.overlay_name) {
         await p.addStyleTag({ content: L.PLATE_CSS + '.oa-app-safe{display:inline}' });
         let ov = overlay_two_inks(L.overlay(W, H, v.layers).replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
-        if (v.dd4) ov = KF.chips_last(KF.twin_lines(ov));   // CR-2 (chat 14b): the keys draw last
+        if (v.dd4 || v.keyed) ov = KF.chips_last(KF.twin_lines(ov));   // CR-2 (chat 14b): the keys draw last
         await p.evaluate(({ svg }) => { document.querySelector('.oa-app-art').insertAdjacentHTML('beforeend', svg); }, { svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="position:absolute;left:0;top:0" aria-hidden="true">${ov}</svg>` });
         const of = stem(v.overlay_name) + '.png';
         await p.screenshot({ path: path.join(o.exports, of), clip: { x: 0, y: 0, width: W, height: H } });
         manifest.files.push({ file: of, spec: spec.id, platform: v.platform, format: 'png', theme: 'light', size: `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`,
-          view: v.key, device_scale: v.scale, overlay: 'safe areas', ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}), ...(v.dd4 ? { still: true, legend } : {}) });
+          view: v.key, device_scale: v.scale, overlay: 'safe areas', ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}), ...(v.dd4 ? { still: true, legend } : v.keyed ? { legend } : {}) });
         rec.overlay_png = of;
       }
     }
@@ -518,7 +570,7 @@ ${r.css}${extra}</style>
     // plate style's .hatch rule in the head, so a hatched box names its pattern inline (an inline style beats that rule)
     let fr = overlay_two_inks(L.frame({ w: W, h: H, html: v.html, alt: v.alt, layers: v.layers, page: { id: spec.id, key: v.key, type: spec.type } })
       .replace(/<rect class="hatch" /g, '<rect class="hatch" style="fill:url(#oa-app-hatch)" '));
-    if (v.dd4) fr = KF.chips_last(KF.twin_lines(fr).replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${spec.id.toLowerCase()}-${v.key}$3`))
+    if (v.dd4 || v.keyed) fr = KF.chips_last(KF.twin_lines(fr).replace(/(id="|url\(#)(oa-app-hatch(?:-nc)?)([")])/g, `$1$2-${spec.id.toLowerCase()}-${v.key}$3`))
       .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>')
       // CR-9 (chat 14b): A38's frame holds its own ground's inks on any stage
       .replace('<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"', '<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art oa-surface-newsprint"');
@@ -663,7 +715,7 @@ export function stand_in_cues(W38, src_line, step) {
 }
 
 async function kitframe() { return import('./kit-frame.mjs'); }
-export function code_inputs(spec) { return spec.dd4 ? ['work/build/app-kit/renderers/kit-frame.mjs'] : []; }
+export function code_inputs(spec) { return spec.dd4 || spec.keys ? ['work/build/app-kit/renderers/kit-frame.mjs'] : []; }
 
 const box_in = (b, k) => b.map((x) => r2(x / k));
 async function render_dd4(spec) {
@@ -727,6 +779,10 @@ async function render_dd4(spec) {
       return `<div class="vf38-band oa-surface-charcoal" data-vf21-part="band" style="left:0;top:${q(top)}px;width:${w}px;height:${r2(q(foot) - q(top))}px">${cap.length ? capp('position:absolute;' + cstyle.replace(/left:([\d.]+)px/, (m0, x) => `left:${x}px`)) : ''}</div>`;
     };
     let alt_lead = '', src_html = null, chart = null, anchor = null;
+    // DR-382 (chat 14d): L8 on a landscape frame 24 px from the side and from y 18, wholly above the graphics-safe area; none
+    // on an upright frame, which each app signs with our avatar and handle (sign false)
+    const sg = v.sign === false ? null : { right: 24, top: 24, ...(v.sign || {}) };
+    const l8 = sg ? ', with the L8 monogram at its top right' : '';
     if (v.kind === 'title' || v.kind === 'end') {
       const Q = v.kind === 'title' ? v.question : v.step, text = v.kind === 'title' ? question : step;
       const pos = v.kind === 'title' ? `bottom:${r2(h - q(Q.foot))}px` : `top:${q(Q.top)}px`;
@@ -739,8 +795,8 @@ async function render_dd4(spec) {
           + `<p class="vf38-tag" data-vf21-part="tagline" style="margin-top:${q(T.gap)}px;font-size:${T.size}px"><span class="ln">${esc(tag_lines[0])}</span> <span class="ln">${esc(tag_lines[1])}</span></p></div>`);
       }
       parts.push(full_band(v.band_top || z.band_top));
-      alt_lead = v.kind === 'title' ? `The video’s title frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint, with the L8 monogram at its top right.`
-        : `The video’s end frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint, with the L8 monogram at its top right.`;
+      alt_lead = v.kind === 'title' ? `The video’s title frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint${l8}.`
+        : `The video’s end frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint${l8}.`;
     } else if (v.kind === 'host') {
       // Rule 16.8's placeholder over the whole picture: a 1 px keyline 24 px in from each edge, its crop marks, live words
       const ph = SAID.placeholder[ori].map((x, i) => (W.placeholder && W.placeholder[ori] && W.placeholder[ori][i]) || x);
@@ -759,7 +815,7 @@ async function render_dd4(spec) {
         parts.push(`<div class="vf38-band oa-surface-charcoal" data-vf21-part="band" style="${place};padding:${q(B.pad_y)}px ${q(B.pad_x)}px">`
           + capp(`position:static;text-align:${B.center ? 'center' : 'left'}`) + `</div>`);
       }
-      alt_lead = `A host frame from the video, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, with the L8 monogram at its top right. The camera picture is a placeholder frame with corner crop marks and no fill.`;
+      alt_lead = `A host frame from the video, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px${l8}. The camera picture is a placeholder frame with corner crop marks and no fill.`;
     } else {
       // the chart frames: A21's structure (DD12b-R1, DD12b-R1a) with A38's figures (DL14-3, DL14-4)
       const c = v.chart, s = v.source || {}, b = v.band || {};
@@ -784,10 +840,10 @@ async function render_dd4(spec) {
         parts.push(full_band(b.top));
       }
       chart = { w: dr.w, h: dr.h, in_band: !!s.in_band, from_ink: s.in_band ? q(b.from_ink ?? 16) : null, gap: q(s.gap ?? 24) };
-      alt_lead = `A still from the video at ${fw.time || v.moment}, a ${ori} frame ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, with the L8 monogram at its top right.`;
+      alt_lead = `A still from the video at ${fw.time || v.moment}, ${ori === 'landscape' ? 'a landscape' : 'an upright'} frame ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px${l8}.`;
     }
-    const sw = 96, edge = 24, sh = r2(sw * L8_RATIO);
-    parts.push(mark(L8, { cls: 'vf21-sign', width: q(sw), height: q(sh), label: 'Oath & Action', red: 'signature', attrs: `data-vf21-part="sign" style="right:${q(edge)}px;top:${q(edge)}px"` }));
+    const sw = 96, sh = r2(sw * L8_RATIO);
+    if (sg) parts.push(mark(L8, { cls: 'vf21-sign', width: q(sw), height: q(sh), label: 'Oath & Action', red: 'signature', attrs: `data-vf21-part="sign" style="right:${q(sg.right)}px;top:${q(sg.top)}px"` }));
     const raw = `<div class="vf21 vf38${v.kind === 'host' ? ' host' : ''} oa-surface-newsprint" data-oa-theme="light" data-oa-application="${esc(spec.id)}" data-oa-view="${esc(v.key)}" style="width:${w}px;height:${h}px">`
       + parts.join('') + `</div>`;
     const sym = symbolize(raw);
@@ -807,12 +863,12 @@ async function render_dd4(spec) {
         ...(v.kind === 'end' ? [{ ...L('watermark', z.watermark, 'hatch-in'), num_key: 'watermark', label: said(W, 'A38 legend.watermark_end', (W.legend || {}).watermark_end, `${leg('watermark').replace(/\.$/, '')}; hidden while the end screen shows.`) }, L('end_screen', z.end_screen, 'hatch-in')]
           : [{ ...L('watermark', z.watermark, 'hatch-in'), num_key: 'watermark' }])]
       : [L('shared_safe', z.shared_safe, 'edge'), L('tiktok_buttons', z.tiktok_buttons, 'hatch-in'), L('caption_zone_vertical', z.caption_zone, 'hatch-in')];
-    const sign = [PW - edge - sw, edge, sw, sh];
+    const sign = sg ? [PW - sg.right - sw, sg.top, sw, sh] : null;
     views.push({ key: v.key, w, h, px: [PW, PH], scale: k, theme: 'light', platform: row.id, also: v.also || [], moment: fw.time || (cue ? ts(cue.start, '.').slice(3, 8).replace(/^0/, '') : v.moment),
       html: sym.html, raw, alt: fw.alt || null, alt_lead, layers, live: zones.words, exclude: [], zones, sign, floor_px: null, dd4: true, kind: v.kind, ori, board2: !!v.board2,
       chart_px: chart ? chart.w : null, chart_h: chart ? chart.h : null, export_name: v.export_name, overlay_name: v.overlay_name || null, caption: cap,
       safe_basis: 'platform', source_gap: chart ? chart.gap : q(24), min_gap_band: 16, band_from_ink: chart && chart.in_band ? chart.from_ink : null, gap_src_cap: 24,
-      min_draw: v.min_draw, source_html: src_html, anchor });
+      min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null });
   }
   return {
     id: spec.id, type, dd4: true, css: VF21_CSS + VF38_CSS, kit_css, views, symbols, chart_faults: [...chart_faults, ...short_faults], source: src_line, chart_source: src_line,
@@ -858,11 +914,15 @@ function dd4_part_faults(v, parts) {
   if (parts.captions && !inside(parts.captions, Z.caption, 1)) out.push(`the captions [${parts.captions.map(Math.round)}] leave the caption zone`);
   return out;
 }
-// the frame's marks a key's chip keeps clear of, in layout px: the chart's dots and lines, L8, the name plate's edge
+// the frame's marks a key's chip keeps clear of, in layout px: the chart's dots and lines, L8, the name plate's edge; and
+// (CD2-S2, chat 14d) a caption band fitted to its lines, so a key set on the caption zone's edge keeps off the band's end
 function dd4_marks() {
   const out = [];
-  document.querySelectorAll('.vf21 [data-vf21-part="chart"] svg circle, .vf21 [data-vf21-part="chart"] svg line, .vf21 [data-vf21-part="chart"] svg path, .vf21 [data-vf21-part="sign"], .vf21 [data-vf21-part="name-plate"], .vf21 .cm').forEach((e) => {
-    const b = e.getBoundingClientRect(); if (b.width || b.height) out.push({ cls: '', rect: [b.left, b.top, Math.max(1, b.width), Math.max(1, b.height)] });
+  const fw = document.querySelector('.vf21').getBoundingClientRect().width;
+  document.querySelectorAll('.vf21 [data-vf21-part="chart"] svg circle, .vf21 [data-vf21-part="chart"] svg line, .vf21 [data-vf21-part="chart"] svg path, .vf21 [data-vf21-part="sign"], .vf21 [data-vf21-part="name-plate"], .vf21 .cm, .vf21 [data-vf21-part="band"]').forEach((e) => {
+    const b = e.getBoundingClientRect();
+    if (e.getAttribute('data-vf21-part') === 'band' && b.width >= 0.9 * fw) return;
+    if (b.width || b.height) out.push({ cls: '', rect: [b.left, b.top, Math.max(1, b.width), Math.max(1, b.height)] });
   });
   return out;
 }
@@ -887,7 +947,7 @@ function dd4_alt(v, words, r) {
 }
 function dd4_manifest(v, r) {
   return { still: true, alt: v.alt, alt_short: v.kind === 'chart' ? `A still from the video: ${r.question.replace(/\?$/, '')}, chart S04 with its source line.` : `The video’s ${v.kind} frame: ${v.kind === 'end' ? r.step : r.question}`,
-    carried_by: 'The video’s captions file, its description and its transcript', ...(v.board2 ? { board2: 'DR-350 version B, for board 2 only' } : {}) };
+    carried_by: 'The video’s captions file, its description and its transcript', ...(v.board2 ? { board2: 'DR-350 version B, for board 2 only' } : {}), ...(v.note ? { note: v.note } : {}) };
 }
 // AL-57 and AL-59: the caption files, one cue list written as WebVTT and SubRip for each cut's line width, and the
 // transcript as live HTML; each enters the manifest and is checked by check-dimensions.py
