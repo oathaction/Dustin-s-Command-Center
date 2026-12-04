@@ -1,23 +1,246 @@
 # Chat 14c editor notes
 
-Editor: oa-editor, chat 14c, December 4, 2026. Brief: `work/handoffs/phase-4/20261204_Chat-14c-Brief.md`, section 5.1. These are proposals for Phase 4 board 2. No generator, chapter, renderer, spec or export changes in this chat.
+Editor: oa-editor, chat 14c, December 4, 2026. Brief: `work/handoffs/phase-4/20261204_Chat-14c-Brief.md`, section 5.1. Everything below is a proposal for Phase 4 board 2. I changed no generator, chapter, renderer, spec, plate or export; my kit runs used scratch copies of two chart specs and wrote nothing (section "Tested").
 
 ## Where I am
 
-16:05 UTC: started. Read the brief, my role file and chapter 02's writing rules. Next: V39 sections 1 and 2C, V38 section 2C, the decision log from chat 14b on, the creative director's review and rescore, the readers' "For Dustin" sections, the register from line 1032, then W1 to W8.
+- 16:05 UTC: started; read the brief, my role file and chapter 02's writing rules, then V39 sections 1 and 2C, V38 section 2C, the decision log from chat 14b on, the creative director's review and rescore, the five readers' "For Dustin" sections and the register from line 1032.
+- By 16:21 UTC (clock read 16:20:58): W1 to W8 drafted, with the kit's checks run on W4 and W5 in scratch and W1's cues checked by a script that applies the renderer's cue rules.
+- 16:24 UTC (clock read 16:24:24): W1 to W8 written below, with the script sweep. Waiting for the main session to resume me for the read of the board's text.
 
 ## Words for the board
 
-(Not written yet.)
+Each item gives the words (in quote blocks, the exact text to place), where they go if Dustin approves, what I read them against, and the facts behind them. Curly quotes and apostrophes in the quote blocks are the ones to place.
+
+### W1. A38's voice line at 0:50 to 0:58 (item B1, with ED14-1; register row "A voice line for the step")
+
+The words, spoken as one run:
+
+> The Bureau that ran this survey asks what you think of the questions on another, the American Community Survey. Send yours by email or at Regulations.gov.
+
+As cues, in place of today's six cues from 50.0 to 58.2 s (`frame: 'host'` on each):
+
+| Start | End | Cue | Characters | Seconds | Characters a second |
+|---|---|---|---|---|---|
+| 50.0 | 51.6 | The Bureau that ran this survey | 31 | 1.6 | 19.4 |
+| 51.6 | 52.7 | asks what you think | 19 | 1.1 | 17.3 |
+| 52.7 | 54.2 | of the questions on another, | 28 | 1.5 | 18.7 |
+| 54.2 | 55.8 | the American Community Survey. | 30 | 1.6 | 18.8 |
+| 55.8 | 57.0 | Send yours by email | 19 | 1.2 | 15.8 |
+| 57.0 | 58.2 | or at Regulations.gov. | 22 | 1.2 | 18.3 |
+
+Today's six cues: "The Bureau runs another survey, / the American Community Survey, / and asks what you think / of its questions. / Send yours by email / or at Regulations.gov."
+
+**Counts against the caption limits** (the cue rules in `renderers/video-frame.mjs`, `dd4_files()`: each cue 1 to 7 s, 20 characters a second or fewer, two lines at most of 42 characters for the landscape cut and 34 for the vertical, no overlap; `check_limits()` in the generator holds no cue rule). The whole list of 35 cues with W1 in place: 0 faults. Every cue in the block is one line of 34 characters or fewer, chat 14's own form (AL-57), so it sets in one line in all four caption files and splits no name. The fastest cue is 19.4 characters a second, the same as today's first cue. The block runs 149 characters and 26 words in 8.2 s, 18.2 characters a second on average and about 190 words a minute (today: 142 characters, 24 words, 17.3 and about 176). The chart's cues at 0:08 to 0:12 run at about 190 words a minute too. The video stays 1:05 long, the one-second pause at 0:58 (58.2 to 59.0 s) and the end frame's cues stay as they are, and each cue ends where a phrase ends, as today's do.
+
+**Why these words.** FU1 (`20261201_Chat-14-Research-Lead-Notes.md`) found that the Census Bureau's notice names no voting question, and that the honest tie is the agency and the act: a viewer can tell the Bureau what they think of the questions it asks households. So the line ties the step to the video through the Bureau that ran the voting survey the video just named at 0:40, and claims no voting use for the American Community Survey. "another" keeps RP1's point that the step concerns a different survey, and the second sentence keeps Rule 23.12's "the step's place and the way to take it in the voice". "of the questions on another survey," would run 35 characters, one past the vertical cut's 34, so "survey" stays understood.
+
+**Read by eye:** the actor comes first and acts ("The Bureau ... asks"); no reveal, contrast, slogan or hedge; the run ends on the way to take the step. "this survey" points back to "the survey's voting supplement" at 0:40 to 0:43.5.
+
+**Where it goes if Dustin approves B1:** `PAGES['A38']['cues']` in `work/build/scripts/phase-4/phase4_ch23_build.py`, the six cues from 50.0 to 58.2. The transcript's 0:50 paragraph follows from the cues; the description and the transcript's last paragraph (`_STEP_WAY`) keep their words, which already say the survey is a different one. The four caption files and A38's exports are rebuilt by the kit.
+
+**On the board's sketch:** W1 plays over the host frame from 0:50 to 0:58. The end frame (0:59 to 1:05) keeps its own cues, the dated step and the tagline. So on B1's sketch W1's first cue is the caption on A38's 0:50 frame; brief section 4, item 2, says "as the caption on A38's end frame".
+
+**What B1 would also change in chapter 16** (for the apply pass only, if Dustin approves B1; `R['16.10']` in `work/build/scripts/phase-4/phase4_ch16_build.py`):
+
+- `frames`, the 0:02 row becomes `('0:03', 'host', 'Placeholder: Dustin Cathcart on camera', 'The Census Bureau asks a sample of citizens whether they voted after each federal election.')`, A38's host line.
+- `frames`, the 0:50 row becomes `('0:50', 'step', 'Comment on the American Community Survey by January 4, 2027.', <W1's words above>)`; the design director checks the label's width in its cell.
+- `correct_caption`: "The question comes in the first two seconds and the step at 0:50." becomes:
+
+> Dustin asks the question over the title frame from 0:00 to 0:03, and the step comes at 0:50.
+
+- `correct_alt`: "Dustin on camera with his name plate at 0:02" becomes "Dustin on camera with his name plate at 0:03".
+
+### W2. Chapter 19's 1.4.2 words (item B6; register row "Chapter 19's 1.4.2 words")
+
+Today: "No product plays sound; chapter 23 if a page ever does."
+
+> No page of ours plays sound by itself. The video’s voice and music wait until a reader presses Play (Rule 16.13).
+
+**Where it goes:** `MAP['1.4.2']`, its third item, in `work/build/scripts/phase-2/stage_c_ch19_build.py`. The status stays `none` ("Not used today"), and `NONE_WHAT`'s "sound that plays itself" stays true, so the opener's counts and Rule 19.1's lists do not move.
+
+**Facts:** Rule 16.13 says "The platform’s player loads only when a reader presses Play, and the video never plays by itself, with sound or without it." Rule 16.10's specifications give the video music ("Under the voice, and silent while a figure is read"), so the sentence names the voice and the music. "No page of ours" holds the sentence to what WCAG 2.2's 1.4.2 covers, audio on a web page. TikTok, Reels and Shorts start a video in their own feeds by themselves (my knowledge of the apps, not measured); that is the platform's player, and the sentence claims nothing about it.
+
+**Read:** 8 and 13 words. The negative opening follows the map's other "Not used today" rows ("No product streams live today", "No form has more than one step today"), and the second sentence gives the fact with no "not this, but that" turn.
+
+**A matching change, for the same answer:** the row's rule list is `['17.3']`. Rule 16.13 names 1.4.2 in its basis, and chapter 16's own WCAG rows map Rule 16.13 to 1.4.2. If Dustin takes W2, the list becomes `['16.13', '17.3']`, the rule that states it most fully first, as the map's comment asks, so the row links the rule its words name.
+
+### W3. CD-S1's legend line (item A8; register row "CD-S1 (CD2-S3)")
+
+**The form.** A measure note drawn inside a frame shown below true size leaves the frame and becomes a line of its own under it, after the frame's numbered legend lines, in the legend's type. It takes no numeral, since no box in the frame keys it. Its words are the note's own, ending in a period: the part and its figures, then, after a colon, where the figures come from, the way the numbered lines already end ("measured December 1, 2026" or "our estimate"). A note that names no part, such as "Typed by YouTube" beside our name, gains the part's name before the colon. The line describes the frame itself, so it shows whether or not the safe areas are switched on; how the generators print a legend for a frame whose overlay is off is the design director's contract (the register's row).
+
+**Worked example: `s-22-1`, the frame "1440 px, the header, shown at 50 percent on a 1440 px screen".** Today the note sits inside the frame at 13 px in its markup, shown at half size:
+
+"The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026"
+
+As the line under that frame:
+
+> The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026.
+
+The 390 px frame beside it shows at true size, so its note stays where it is.
+
+**If the board builder uses `s-23-15` instead:** the frame "1440 px, the channel, shown at 50 percent on a 1440 px screen" holds two notes, "Typed by YouTube" (beside "Oath & Action") and "The thumbnail’s size in YouTube’s grid: our estimate". As lines under it:
+
+> The channel’s name, Oath & Action: typed by YouTube.
+>
+> The thumbnail’s size in YouTube’s grid: our estimate.
+
+**Where it goes if Dustin approves A8:** the apply pass after board 2, in every frame CD-S1 names (`s-22-opener`, `s-22-1`, `s-22-3`, `s-22-4`, `s-23-15`, `s-23-21`), through `est_tag` in `renderers/substack.mjs` and `social.mjs` and the generators' `legend()`; each line keeps its note's words, with the period, and a part's name where the note gave none.
+
+### W4. S17's title (item B7; the evidence reader's "For Dustin" 1)
+
+> The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten Congresses charted.
+
+Today: "The 118th Congress enacted 274 public laws in 2023 and 2024, the fewest of the ten Congresses charted."
+
+**Read against chapter 02 and chapter 14:** it passes, and I suggest no change.
+- Rule 14.2: one full sentence. H08: the grade is Documented, and "produced" states the record's count with no causal verb; the chart kit's word check passes it (below).
+- The fix holds: the years now say when the Congress sat and no longer date the laws, 65 of which became law in January 2025 (ST-1). "which sat in 2023 and 2024" matches the measure line's "the 118th (2023 to 2024)".
+- Rule 14.6: the title still names the 118th, the column `labels.named` lights, so no ink moves.
+- W20: "the fewest of the ten Congresses charted" holds (274 is the minimum of the ten rows, per the spec's own check note).
+- "ten" stays a word, as in the approved title and in Rule 01.9's "ten domains"; H06 asks words only for one to nine.
+- One finding in both chapters: chapter 23's alt and post say "the fewest of the ten Congresses from 2005 to 2024", where no chart sits beside the words; "charted" fits a title printed on its chart.
+
+**Where it goes:** `title` in `work/build/chart-kit/specs/s17.json` (the approved chart kit, G3-02). Chapter 14's generator (`phase3_ch14_build.py`) then rewrites the example log, `work/build/guide/entries/14-example-log.json`, whose line 191 holds today's title. On the page of record the title prints once, S17's own figure in chapter 14.
+
+### W5. S95's qualification (item B7; the evidence reader's "For Dustin" 2)
+
+The evidence reader's words: "Sentences of more than one year; in six states the rate includes jail populations". Against chapter 02 they read well as the last part of a source line: H04's own example ends the same way, a phrase, a semicolon and a clause.
+
+**Joined to the card's line, they do not fit the card.** I measured the card's source line with the chart kit's own metrics and wrap, at 36 px in the 824 px the sign-off leaves (`forms/social-data-card.js`), and ran the kit's check on scratch copies of `s95.json`:
+
+| Card line (`labels.card_source`) | Lines at 36 px | Kit check |
+|---|---|---|
+| Today: "Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action" | 2 | PASS, 0 faults |
+| The evidence reader's: "… Table 7. Sentences of more than one year; in six states the rate includes jail populations. Chart: Oath & Action" | 4 | FAIL, 6 faults: on the square crop, Newsprint and Charcoal, the dot plot's axis numbers 0, 200, 400 and 600 overlap |
+| Proposed: "… Table 7. Sentences of more than one year. Chart: Oath & Action" | 3 | PASS, 0 faults, both crops and both grounds |
+
+Rule 23.2 asks the card's short source line to set "in three lines or fewer", so four lines fail there too. Shorter wordings of both halves ("six states include jail populations", "six states include jails") still set in four lines.
+
+The card already prints the second half. Its key, over the dots on both crops, reads "Prisons and jails form one system, so the rate includes jail populations" (`labels.key_open`; seen on the 1,080 by 1,350 export and in its alt). So I recommend the card's line take only the first half:
+
+> Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Sentences of more than one year. Chart: Oath & Action
+
+This changes the evidence reader's words in form, and the reader signs off any word that states or frames a figure, so it needs that sign-off or the main session's call (Requests).
+
+**The post words** (`card.post`) are prose, so the qualification goes in as a full sentence, after "… Table 7, gives every state’s rate.":
+
+> The rates count prisoners serving sentences of more than one year, and in six states they include jail populations.
+
+It joins the measure line's "prisoners serving sentences of more than one year" to the key's "the rate includes jail populations". The post runs 267 characters today and 383 with it, inside Instagram's 2,200 (`LIMITS`).
+
+**Where it goes:** `labels.card_source` and `card.post` in `work/build/chart-kit/specs/s95.json` (the approved chart kit). A34 follows by itself for its post, which is `card.post`, but its alt quotes a typed copy of the card's line, `_S95_SIGN` in `phase4_ch23_build.py`, which has to change with it. A36 does not follow by itself: `app_a36()` in `renderers/social.mjs` cuts the story's line from the card with `/Every state’s rate:.*?Table 7\./`, which stops before any qualification, and A36's view alt in the generator types the same line. The story's line box, 822 px wide, needs the kit's fit check once it grows. Chapter 23's plates that quote the card's line in their alts (`s-23-opener`, `s-23-3`, `s-23-8`, `s-23-9`) follow from those two sources.
+
+**For the evidence reader:** the story names Massachusetts and Mississippi, and neither is among the six combined systems (Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont), so the jail half does not bear on its two figures. Massachusetts, the card's low end, carries its own reporting difference in S95's table, footnote "d,f": "Includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails". Neither wording of the qualification names it.
+
+### W6. Rule 01.9's sentence on a step (item B8)
+
+> A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one.
+
+**Where it goes:** Rule 01.9's rule paragraph in `work/build/scripts/phase-2/guide_editor_ch01.py`, after "Count them within one unit: a chapter of this guide, a report, or a month of newsletter issues." The rule's specifications (`SPECS01["01.9"]`) gain a row:
+
+> A step | An example; one example with the post or email it ends when the two share a domain
+
+**Facts:** this is chat 13b's count as the evidence reader corrected it under SB-1, and D4-926 reads the rule this way until Dustin answers. Chapter 22's post, S28 with AmeriCorps' step, both in D10, counts once; the email's chart S29 (D01) and its FDA step (D04) count twice; the welcome's S20 (D09) once: four examples in four domains.
+
+**B8's other half** ("hold every chapter to the limits") needs no new words, since the rule's words already hold every unit to them. Two consequences the board should state plainly: under one in four, a unit with fewer than four examples cannot pass, and under one in five, a unit with fewer than five examples cannot name any state. Chapter 22 names none.
+
+**Chapter 23's count:** chat 14's research lead counted charts only for chapter 23 (FU1: "a step is not a chart example"). Under W6 its step joins the tally: the American Community Survey comment, which ends the video and TikTok's photos (chapter 23's sources list: "The step in the video and in TikTok’s photos"). Its domain is not recorded in the files I read. By my count chapter 23 passes whichever domain it takes: it holds nine charts in nine domains, so with the step counted once or twice no domain holds more than two of ten or eleven examples, under one in four.
+
+**Read:** one sentence, 25 words, active, no hedge. It counts by domain only, as the record states the method; how a step that names a state is counted is not in the record.
+
+### W7. Rule 05.1's sentence on an approved chart placed whole (item B9, with DD2-NF1)
+
+> The three limits bind the layouts we compose. Where a view places one of the chart kit’s approved drawings whole, such as a chart card, or sits inside a platform’s own layout, such as Substack’s plain ground beside a post, we measure its Newsprint share and report it as it stands.
+
+**Where it goes:** Rule 05.1's second rule paragraph in `work/build/scripts/phase-2/stage_a_systems_ch05.py`, after "A single view may fall outside them.", where DR-310 and DR-312 placed the rule's last additions. The specification "Newsprint in each view" gains, after its value:
+
+> ; an approved chart placed whole, or a platform’s own layout, measured and reported as it stands
+
+**Facts:** S95's card at 88.6 percent Newsprint, its square at 89.0 and Substack's S28 still at 89.1, each a chart kit drawing approved at G3-02 (register row "The 4:5 chart cards over 85 percent Newsprint"); A26's frames at 85.9, 88.1 and 88.3 percent under Substack's own layout, which sets a post in a 728 px column with plain ground each side (DD2-NF1). The first clause answers B9, the second DD2-NF1, which the board's item names.
+
+**Read:** 8 and 44 words. "as it stands" says the drawing is not redrawn to meet the limits, without a "not" turn. The rule's first sentence, "Every view keeps three limits.", stays; the new sentence narrows "view" to the layouts we compose, so the two read together.
+
+### W8. The line under DR-350's second upright frame (item A3; register row "A line under DR-350's second tall frame")
+
+The register's draft needs a change: "A second tall frame, with a shorter line on screen and the whole line in the caption file and the description, is drawn for our founder and editor to choose between the two."
+- It states one of AL-73's options as settled. Under the recommendation and D4-794, version B's caption file carries the source as the voice says it, and S04's whole line goes in the description, the transcript and the chart's page.
+- "is drawn" hides who acts (W02).
+- The chapter's term is "upright frame" (nine uses in chapter 23's generator, none of "tall frame").
+- "for our founder and editor to choose between the two" goes stale once he chooses, and the board says it already.
+
+With the recommendation (the source spoken; the whole line in the description, the transcript and on the chart's page):
+
+> This upright frame shows a shorter source line, and the voice names the source. The chart’s whole source line runs word for word in the video’s description, in its transcript and on the chart’s page.
+
+If Dustin takes another of AL-73's options, the second sentence becomes one of these:
+
+> The voice reads the chart’s whole source line, which adds about 25 seconds, so the caption file carries it too.
+
+> The chart’s whole source line runs word for word in the video’s description, in its transcript, on the chart’s page and in a note inside the caption file, which players leave off the screen.
+
+**Facts:** the short line on screen is DL14-4's, "Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action." The voice names the source at 0:40 to 0:45.5, "The figures come from Table A-1 of the survey’s voting supplement, November 2020 and 2024." A39's description prints S04's whole line (`video_description` holds `S04["source"]`), and the transcript's "On screen" line at 0:08 prints it word for word. The chart's page is labeled Illustrative until relaunch (DR-365).
+
+**Where it goes:** under version B's upright frame on board 2 (A3); if Dustin picks version B, under the upright frame in Rule 23.13's plate (`R['23.13']` in `phase4_ch23_build.py`), placed by the design director. If he picks B, Rule 23.13's rule sentence ("Set the chart’s whole source line under it for as long as the chart shows") and its "Source line" row need words for the upright frame too; I have not drafted them while the choice is open.
+
+### The script sweep
+
+`/tmp/claude-0/s/555877857922/scratchpad/c14c/editor/py/sweep.py` reads every quote block in this section (the words to place: 15 blocks, 379 words) and checks them. Results under "Tested".
+
+## Facts the board should know
+
+1. W5: the evidence reader's whole qualification sets S95's card line in four lines, past Rule 23.2's three, and fails the chart kit's check on the square crop. The first half alone fits (three lines, kit PASS), and the card already prints the second half as its key.
+2. W5: A36's story does not take a change to the card's line by itself (`social.mjs` stops at "Table 7."), and A34's alt quotes a typed copy (`_S95_SIGN`). Massachusetts, the card's low end, has its own reporting difference in S95's table.
+3. W1: FU1 found the survey's notice names no voting question, so the line ties the step to the video through the Bureau and the act of being asked. W1 plays over the 0:50 host frame, not the end frame.
+4. W6: chapter 23's count left its step out; under W6 it joins, and chapter 23 still passes. Holding every unit to the limits means a unit needs four examples, and five before it names a state.
+5. W8: choosing version B also changes Rule 23.13's rule sentence and its "Source line" row.
+6. W2: Rule 16.13 names 1.4.2, but chapter 19's 1.4.2 row lists only Rule 17.3.
 
 ## Routine calls
 
+- D4-xxx | W1 ties the step to the video through the agency and the act of being asked, not through the survey's subject | FU1: the American Community Survey's notice names no voting question; a tie by subject would need a sourced fact first
+- D4-xxx | W1 says "on another," and leaves "survey" understood | "of the questions on another survey," runs 35 characters, past the one line of 34 every A38 cue keeps (AL-57)
+- D4-xxx | W5's card line takes "Sentences of more than one year." alone, recommended over the evidence reader's whole qualification, pending its sign-off | The whole qualification sets in four lines (Rule 23.2 asks three) and fails the kit's square crop; the card's key already prints the jail half
+- D4-xxx | W5's post words take the qualification as a full sentence | Post words are prose, and chapter 02's scope line asks a full sentence of every line that is not a heading, label, caption or chart key
+- D4-xxx | W8 says "upright frame" | Chapter 23's term (H02 keeps one term)
+- D4-xxx | W2 keeps the 1.4.2 row's status and chapter 19's counts | "No page of ours plays sound by itself" keeps "Not used today" true
+- D4-xxx | W6 counts by domain only | The record states the method for domains (SB-1, D4-926); a step that names a state is Dustin's to settle if it ever arises
+
 ## Done
+
+- W1 to W8 written above, each with where it goes, its read and its facts; W1's counts, W4's and W5's kit checks and the script sweep run.
 
 ## Requests
 
+- **Main session:** W5's card line changes the evidence reader's words in form. With no evidence reader in this chat, the call is yours: take the short form to the board as the recommendation with the reason above, or show both. The post sentence keeps both halves whole.
+- **Main session, for the board builder:** B1's sketch shows W1's first cue on A38's 0:50 host frame (brief section 4, item 2, says the end frame).
+
 ## Not fixed
+
+| Code | Where | What is wrong | Suggested fix | Why not made |
+|---|---|---|---|---|
+| ED14c-1 | `chart-kit/specs/s95.json`, `labels.card_source` | The evidence reader's whole qualification sets the card's source line in four lines and fails the kit's check on the square crop | The card's line takes "Sentences of more than one year." (W5); the key carries the jail half | The chart kit is approved; B7 waits for Dustin and the evidence reader's sign-off |
+| ED14c-2 | `renderers/social.mjs` `app_a36()`; `phase4_ch23_build.py` `_S95_SIGN` and A36's `view_alts.story` | A36's story and A34's alt do not take a change to S95's card line by themselves | Change the regex and both typed copies with W5, then run A34, A36 and chapter 23's generator | No file changes in this chat (DR-367) |
+| ED14c-3 | S95's table, Massachusetts, footnote "d,f" | The card names Massachusetts at 96; its own reporting difference reaches neither the card nor the qualification | The evidence reader rules whether it is the one qualification that matters for the card | Not mine to settle; a figure's framing is the evidence reader's |
+| ED14c-4 | `phase4_ch23_build.py`, `R['23.13']` | If version B is chosen, the rule sentence and the "Source line" row still ask the whole line under the chart | Words for the upright frame in the apply pass | DR-350 is open |
+| ED14c-5 | `stage_c_ch19_build.py`, `MAP['1.4.2']` | The row lists Rule 17.3 only, though Rule 16.13 names 1.4.2 | `['16.13', '17.3']` with W2 | Approved chapter; Dustin's word with B6 |
 
 ## Tested
 
+- W1: the 35 cues with W1 in place, by `py/w1_cues.py` in my scratch, which applies the cue rules of `dd4_files()` in `renderers/video-frame.mjs` (1 to 7 s, 20 characters a second or fewer, two lines at most of 42 and 34 characters, no overlap) to the cue list `phase4_ch23_build.py --page-words A38` printed (run under the lock before 16:21 UTC; `git status` showed nothing of mine after it): 0 faults today, 0 with W1; every W1 cue one line of 34 or fewer; counts as in the table.
+- W4: `oa-chart.mjs check` on a scratch copy of `s17.json` with the new title (its sweep included): PASS, 0 faults; the repository's S17: PASS, 0 faults.
+- W5: `oa-chart.mjs check --no-sweep` on scratch copies of `s95.json`: today PASS 0 faults; the whole qualification FAIL, 6 faults (axis numbers overlap on the square crop, both grounds); the short form PASS, 0 faults. The card line's lines measured with the kit's `K.wrap` and `K.measure` (`js/card_wrap.cjs`, `js/card_try.cjs`): 2 today, 4 with the whole qualification and with two shorter wordings, 3 with the short form.
+- W5: the card's key seen on `20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png` (viewed at half size) and read in its manifest alt; the footnotes of Massachusetts, Mississippi and the six combined systems read from `bjs-imprisonment-rate-by-state.csv`.
+- W8: the chapter's term counted in `phase4_ch23_build.py` (nine "upright frame", no "tall frame"); the description's whole line read in the generator; DL14-4's short line read in `PAGES['A38']['source_short']`.
+- W3: both specimens' notes, labels and legends read from the page of record (`c14c/main/guide.html`) by script.
+- The sweep (`py/sweep.py`), on the 15 quote blocks above (379 words), 16:24 UTC: em dashes 0, en dashes 0, straight apostrophes 0, straight double quotes 0, filler intensifiers 0 (genuinely, really, truly, actually, simply, just and eleven more), corporate verbs 0 (leverage, underscore, reflect and sixteen more), exclamation marks 0, hedges 0 (perhaps, might, could, may, can and eleven more).
+- Read by eye from the sweep's lists: 1 negative, W2's "No page of ours", the map's own pattern for its "Not used today" rows; 12 nominalization hits, all concrete nouns or names (questions, Community, Regulations.gov, publications, sentences, populations, description, caption), none hiding a verb; 5 three-item hits, of which two are real lists of places (W8: three places, and four with the note), as many as the facts hold (W12), and three are false hits.
+- By eye, every block, for antithesis, corrective negation, contrasting pairs, triplets, setup and payoff, slogan endings, hedges and nominalizations: none found. The whole notes file: 0 em dashes, 0 en dashes, and none of the listed filler or corporate words in my prose.
+
 ## Not tested
+
+- I did not run the application kit's A38 build, which opens a browser; W1's cue checks are the renderer's rules applied by my own script.
+- I did not draw S95's card with the short form or look at it; the kit's check passed it, and the story's fit is not measured.
+- I did not run chapter 01, 05, 14, 16, 19 or 23's generators with any of these words in place, so no guide check has read them.
+- How the words sound aloud, and W1's pace in a real voice.
+- That TikTok, Reels and Shorts play a video with sound in their feeds by themselves (W2's note), from my knowledge of the apps.
