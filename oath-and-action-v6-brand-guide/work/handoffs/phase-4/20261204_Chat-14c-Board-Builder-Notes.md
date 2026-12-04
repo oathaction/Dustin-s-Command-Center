@@ -4,7 +4,7 @@ Board builder (oa-design-director), chat 14c, December 4, 2026. Brief: `work/han
 
 ## Where I am
 
-17:05 UTC, the fix turn: the main session's brief (the editor's 46 rows, the creative director's CB-M1 to CB-M4 and CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1). Part (a) done: "## L8 measures" and "## Rule 01.9 counts" below. Part (b) next.
+17:05 UTC, the fix turn: the main session's brief (the editor's 46 rows, the creative director's CB-M1 to CB-M4 and CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1). Part (a) done: "## L8 measures" and "## Rule 01.9 counts" below (main session told at 17:05). 17:20 UTC: parts (b) and (c) done, rebuilt and checked; replying.
 
 16:05 UTC: started. 16:09 UTC (clock read in the same command as the write; a first write said 16:36 by hand and is corrected here): read everything section 1 names (CLAUDE.md, my role file, chapter 02's rules, V39 sections 1 and 2C, V38 2C, the log from line 8748, the rescore and first pass, the five "For Dustin" sections, the register from line 1032) and board 1's script. Writing `board2_build.py` next.
 
@@ -36,6 +36,16 @@ Plan, in order:
 - D4-xxx | The S95 card's new line (W5b) shows as words with the editor's table of what was tried, beside today's card at true size in A1, with no drawn card | The chart kit is approved; the editor's scratch check covers the fit, and the words go to an evidence reading first (the main session's word)
 - D4-xxx | Each scrolling box's label names its file and says when the same file shows again | axe's landmark-unique rule (first full check: 3, then 5 duplicate labels)
 
+
+- D4-xxx | CB-M1's sketches: the kit drew L8 at the shared safe area's top right on A38's five upright frame kinds and A21's chart frame on the shared row (`--kit --only l8`), and again with S04 59 px lower (`l8-moved`), which faults all three chart frames | The measures behind "## L8 measures"; the board shows each frame's top right, today beside the sketch
+- D4-xxx | A slip, recorded: my first `--only` kit runs (l8, s95, a01) cleared the main sketch folders (`kit-exports`, `kit-out`), since the clearing ran for every run but A23-today; the main run was made again in this turn (version B again byte for byte the export), and each run now keeps its own folders | Found when the 21:4 file and the landscape L8 sketch were missing
+- D4-xxx | CB-M2: the chart kit drew S95 from scratch copies of `s95.json` (today's matched A34's portrait and square byte for byte; W5b's passed, 0 faults), and the application kit drew A36 with the scratch copy's `s95.json` and its cut extended to "Chart:" in the scratch `social.mjs` (0 faults) | The chart kit is approved, so its scratch copy is the only place W5b can be drawn
+- D4-xxx | CB-S3: the kit drew A01 from a scratch copy of its content file: today's copy faults once, "its short source line sets in 5 lines at 1080 px; Rule 23.2 asks three or fewer", and its staged PNG matches the export byte for byte; with the editor's line it draws with 0 faults | PR-S9's fault, measured by the kit itself
+- D4-xxx | B3's pairs show each upright frame's top right, x 540 to 1,080 and y 0 to 960, at true size, today beside the sketch, so a pair fits the 1440 px column; the whole frames are in A1 | At 1,080 px each, a whole-frame pair needs sideways scrolling to reach the sketch's L8
+- D4-xxx | B8's card keeps Rule 01.9's opening sentence and "Until you answer…" around the editor's facts, and drops "Chapter 22 holds four domains only if a step counts…", which the editor's facts restate | One statement of chapter 22's count
+- D4-xxx | The scrolling rows and boxes take `position: relative` | The visually hidden stops after each label are absolutely placed and escaped the rows, widening the page to 2,241 px (the check's first run after CB-S2)
+- D4-xxx | A2's A43 page 1 before keeps an alt written from its words (pdftotext), with the hinge headline as the file draws it; A27's and A36's befores take alts written from the files, the before manifest holding none for them | CB-M4
+- D4-xxx | The wordmark test's two header pairs stay in a wrapping row | CB-S2 did not name them, and each view is a 1,440 px frame
 
 ## L8 measures
 
@@ -73,6 +83,7 @@ Chapters that draw no chart: 01 to 13, 15, 17, 18, 19, 21 and 26. Several hold o
 
 ## Done
 
+- 17:20 UTC, the fix turn: the editor's 46 rows (28 replaced by CB-M3), CB-M1 to CB-M4, CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1, and the editor's five new items (A34's alt, A01's line, A3's sentence, B8, B3) placed. A1's gallery now follows the items and the information; fitted views stop at 85 percent of the window; every original and proposal named in CB-S2 sits in one row that scrolls sideways; A43 draws at 96 dpi with its words in each alt. Board: 304,527 bytes, 165 pictures, 166 files, 6,062,841 bytes; 203,357 px tall at 1440 px, from 252,093.
 - 16:44 UTC: first full draft built and checked: `work/boards/phase-4/board-2/20261204_Phase-4-Board-2.html` (268,799 bytes) and 151 lossless WebP pictures, 152 files, 5,634,503 bytes. Every item of section 3 in its group and order (A1 to A9, B1 to B10, C1), the reply line in board 1's form, the information section (handles, the relaunch checklist with the wordmark test, CD-S7 with Newsprint shares, the weight table, the specifications write), A1's every channel at true size with twins and size checks, the email's eight captures, the Must fix befores and afters, the rescore table and the README's contents. W1 to W8 placed, W5 as W5b; no slot open.
 - Sketches (DR-367), all in scratch: the kit drew A23 at 1,344 by 256 px (21:4), A21's storyboard at scale 2.4 and its upright frame on the shared row, and L8's two places on A38's frames, each with 0 faults; the browser drew B2's keys, B4's BR-1, B5, B6's 1.4.2 row, B7's S17 title, B10's forced colors, A8's legend line and W1's 0:50 frame. The kit's runs of today's A23, A38 version A and version B matched the exports byte for byte.
 
@@ -85,12 +96,14 @@ Chapters that draw no chart: 01 to 13, 15, 17, 18, 19, 21 and 26. Several hold o
 | Code | Where | What is wrong | Suggested fix | Why not made |
 |---|---|---|---|---|
 | BB14c-1 | A4's phones | Instagram's viewer (status band, reply bar) is drawn at places I estimate | A screenshot from Dustin's account at relaunch (DR-366) | No measured layout on record |
-| BB14c-2 | B7, S95's card | The card with W5b's line is shown in words, not drawn | A chart kit run of a scratch copy of `s95.json` with the new `labels.card_source`, PNG export, both crops | Waits on the evidence reading the main session asked for; can be drawn in my resumed turn |
-| BB14c-3 | B4, A01 and AL13b-7 | A01's three-line source line and the approved chapters' switch names have no sketch | The editor's words in the apply pass | Section 4 asks no sketch for them; the words are not written |
-| BB14c-4 | The board's length | 252,093 px tall at 1440 px, since every file shows at true size | A collapsed details per channel, if the creative director asks | The brief asks every file at true size |
+| BB14c-3 | B4, AL13b-7 | The approved chapters' switch names have no sketch | The editor's words in the apply pass | Section 4 asks no sketch, and no names are written |
+| BB14c-4 | The board's length | 203,357 px tall at 1440 px after CB-S1 and CB-S2 (A1's gallery last) | Closed details per channel, the creative director's next step | The brief asks every file at true size |
 
 ## Tested
 
+- Fix turn: the build's text check (0 dashes, filler, straight apostrophes, slots; headings in order; ids unique); the board in Chromium at 1440, 1024, 390 and 360 px, light and dark (`check/run6`, 17:19:37 to 17:20:04 UTC): document width equals the window at all eight, 206 pictures, 0 broken, axe 0 violations; a script sweep of the page for "studio’s choice", "None" as a size, "png.,", "grey", "1The", "72 dpi", "Rule 20’s" and "(W5),": none left.
+- The kit runs in scratch, each under the lock after its own gate call: l8 (0 faults), l8-moved (6 faults, the source line in the caption zone), s95 (today's two PNGs = A34's byte for byte; W5b PASS, 0 faults), A36 (0 faults), A01 (today faults once as PR-S9 records, staged PNG = export byte for byte; three-line 0 faults), the main sketch run again (version B = export byte for byte).
+- L8's ink measured by script on the exports and sketches (pixels over 60 levels from Newsprint): today y 25 to 57 on both frames, the landscape sketch y 20 to 52.
 - `python3 -I work/build/scripts/phase-4/board2_build.py` (its text check on every word, alt and aria-label outside code and pre blocks): 0 em or en dashes, 0 filler or corporate words, 0 straight apostrophes between letters, 0 slots open, headings in order, ids unique, every picture with alt text of 12 or more characters, every referenced picture written.
 - The board in Chromium at 1440, 1024, 390 and 360 px, light and dark (`check/board_check.cjs` in my scratch, 16:43:34 to 16:44:05 UTC, after the gate's "OK to open one"): document width equals the window at all eight, 0 elements past the right edge outside the scrolling boxes and code blocks, 203 pictures and 0 broken, axe-core 0 violations at all eight.
 - Review shots of the decisions, information, A3, A4, B1, B2, B3, B4, B7, A6, A8 and the rescore at 1440 px and some at 390 px, read by eye; fixes made (phones side by side, labels, B5's file name, text).
