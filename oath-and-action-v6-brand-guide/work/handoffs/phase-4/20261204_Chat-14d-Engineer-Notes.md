@@ -9,6 +9,13 @@ Scratch: `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/`.
 - 19:10 UTC (clock read 19:10:32): item 1's chart kit part done (default folder, W4, W5b, check, exports, chapter 14's log). Next: A36's cut, `geometricPrecision`, forced colors, then A21's and A38's drawing in `renderers/video-frame.mjs`. A34 and A36 build once the editor's `_S95_SIGN` lands in `phase4_ch23_build.py` (item 12).
 - 19:28 UTC (clock read 19:28:41): A36's cut, `geometricPrecision` and forced colors are in; A21's and A38's drawings are in `video-frame.mjs`, `kit-frame.mjs` and the two specs, built in scratch only (0 faults each, not yet into the repository). A21's "Contracts" below are written for the editor. Next: the legend lines (item 4, contract L3, R1's three views joined at the main session's word), which need one line in `oa-app.mjs` (routine call below); then A21's repository build for E5.
 - 19:39 UTC (clock read 19:39:21): items 1, 4, 5, 6 and 7 are done. A21 is built into the repository with stand-in words (item 2). A38 is drawn and its manifest notes are in (items 3 and 8). A38's and A40's repository build waits on R2, and A21's words wait on the editor's item 5. The final rebuild (item 9) waits on the main session's word. I ran no generator.
+- 20:16 UTC (clock read 20:16:29): the main session's last turn (20:04 UTC) is done:
+  - A21 and chapter 16's generator;
+  - A38 and A40, with version A's two files removed;
+  - item 9's run orders;
+  - the checks and the strict build;
+  - the answer on chapter 05.
+  Every item is in "Done". Nothing was committed.
 
 ## Routine calls
 
@@ -89,33 +96,65 @@ The kit's composed alts for `1920-s04` and `1080-s04-short` are stand-ins until 
 
    - Each of these frames holds its blank boxes and no note words.
    - Every other view's markup is identical to the baseline plate's. A32 is the exception: both of its views draw S95's card in the grid, so W5b's line reaches them (DR-386; A32 writes no export).
-2. **A21 (DR-381, DR-382), drawn; its words wait.**
+2. **A21 (DR-381, DR-382).**
    - `renderers/video-frame.mjs`, `renderers/kit-frame.mjs` (`edge_slide`) and `specs/a21-video-s04.json` hold the routine calls above. Built into the repository at 19:37 UTC under the lock, so E5 can read it: 0 faults, 4 views, 7 files changed (all A21's, DR-381 and DR-382).
-   - The plate holds each view's legend, its keys and the newsprint art class, with L8 on the landscape views only. The legend and the four alts are still the kit's stand-ins (composed), until the editor's item 5. It builds again at the final rebuild.
-3. **A38 (DR-373, DR-380, DR-382, DR-390, DR-393), drawn in scratch.**
+   - The plate holds each view's legend, its keys and the newsprint art class, with L8 on the landscape views only.
+   - 20:04 UTC, after the editor's item 5: A21 again under the lock, then `phase4_ch16_build.py`. The kit read the generator's `legend` (seven keys) and the four `frames.<view>.alt`, so nothing is composed.
+     - The plate's four legends and alts are the editor's words.
+     - The seven PNGs kept the 19:37 bytes, since the keys draw numerals only.
+     - The manifest's two safe-areas entries took the new legend words.
+     - `s-16-11-correct` and `s-16-11-failure` now print the legend. They are the only specimens the generator moved.
+3. **A38 (DR-373, DR-380, DR-382, DR-390, DR-393).**
    - In `specs/a38-video-frames.json` and `renderers/video-frame.mjs`, at 0 faults:
      - L8 is off the upright frames and from y 18 on the landscape ones;
      - version A's view is gone;
      - key 2 is placed by the edge slide;
      - the caption files hold the source as spoken, with no whole-line note.
    - The editor's item 9 is in: `dd4_alt()` quotes the caption as it shows and closes the sentence after the quotation, adding no period of its own.
-   - The repository build waits on R2.
-8. **The manifest (DR-390, DR-393), in part.** `1080-s04-short` now carries the editor's two notes, `note` and `overlay_note`, in place of `board2`. `video-frame.mjs` writes `overlay_note` on the safe-areas file's entry.
-   - Version A's two files go at A38's repository build, with `rm`. A38's entries in the manifest are replaced whole, so version A's entries leave with them:
+   - 20:05 UTC, once Rule 23.13's plate named version B: `oa-app.mjs build A38 A40` under the lock, 0 faults.
+     - The 19:41 run (D4-1020) had already written A38's 21 files with these same bytes, so nothing in the exports moved.
+     - A40's plate changed and its exports did not: its `profile-390` view places A38's upright title frame, which no longer draws L8 (DR-382).
+8. **The manifest (DR-390, DR-393).** `1080-s04-short` carries the editor's two notes, `note` and `overlay_note`, in place of `board2`. `video-frame.mjs` writes `overlay_note` on the safe-areas file's entry.
+   - Version A's two files were removed with `rm` at 20:05 UTC (DR-393):
      - `20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png`
      - `20261201_Video-Frame-S04-Vertical-Whole-Source-Line-Safe-Areas-1080x1920.png`
+   - The manifest names neither file. It lists 152 files in 188 entries (194 before: the five rows and the safe-areas entry of version A went), and every file it lists is on disk.
+   - Two old board scripts still name version A's files, and nothing in the guide's build reads them: `scripts/phase-4/board2_build.py` and `chat_14_progress_build.py`.
+9. **The final rebuild.**
+   - 20:05 to 20:10 UTC, by `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/final/run_final.sh`. Each command ran under the lock, and each kit process waited for "OK to open one". Every step exited 0, in this order:
+     1. chapter 16: generator, `build A21`, generator;
+     2. chapter 20: generator, `build A04 … A10`, generator;
+     3. chapter 21: generator, `build A11 … A20`, generator (atlas test: 1,408 pass, 0 fail);
+     4. chapter 22: generator, `build A22 A23 A25 … A29`, generator;
+     5. chapter 23: generator, S95's chart kit build, `build A30 … A37`, `build A38 A39 A40 A41 A43`, generator;
+     6. chapter 20's generator last of all (DD14d-2).
+   - Every kit view had 0 faults, and nothing was staged. Chapters 22 and 23 had 0 waiting and 0 not placed.
+   - What the rebuild moved, beyond the earlier builds:
+     - the plates of A04 to A20 and `atlas-test.json` (their recorded inputs, and markup only by `PLATE_CSS`);
+     - A40's plate (item 3);
+     - the hash records in four specimen manifests: `manifest-web`, `-atlas`, `-newsletter` and `-social`.
+   - No chapter file or specimen fragment of chapters 20 to 23 moved in this run.
+   - Since `cd0e7d3b`, `s-16-11-correct` and `s-16-11-failure` are the only fragments that changed (item 2).
+10. **The main session's question on chapter 05 (247,591 bytes against 248,527).**
+   - Chapter 05's files did not move: neither `05-color.json` nor any `s-05-*` fragment changed. What moved is a merged style at the head of chapter 05's section, written by C1's step 3a (DR-331, `work/build/scripts/phase-4/weight/c1.py`), not by any generator. That block is `@scope (…){@media (max-width:47.99em){.sx-inset{padding-inline:…}}}`, the phone inset every plate carries, drawn once where it first appears.
+   - Its scope list lost 27 specimens: `s-16-11-failure`, eight of chapter 22's and eighteen of chapter 23's. Each entry is about 35 bytes, so the list is 936 bytes shorter. Chapter 20's merged `.sx-w` block lost 868 bytes the same way.
+   - The cause is the design director's legend under Rule 16.11's plates (item 4, DR-381). It brings the numbered legend's `.sx-lg` style, the same body chapters 22 and 23 carry, into chapter 16. Merged at its new first place, chapter 16, that block would come before the `.sx-w` block those plates merge into chapter 20. Their scoped rules would then run in another order. So C1's cascade check keeps all 29 of these specimens' blocks whole and in place: the 27 above, `s-07-2-failure` and `s-07-3-failure`, the two kept before.
+   - The rendering is the same: the rule's body and its reach did not change, only where it is written.
+   - It is covered as a by-product of DR-381, the answer that puts the legend in chapter 16. No answer names the cost, which is in "Not fixed".
 
 ## Requests
 
 - R1 | Editor (your R-4) | A21's frames are under "Contracts" (19:28 UTC). The kit reads a new `legend` object from `--page-words A21`, with seven keys.
 - R3 | Design director (L4) | The plates now carry `lines` for the 11 views (19:36 UTC): A23, A26 and A28 in chapter 22's run order; A32, A33 and A37 in chapter 23's first batch; A39 and A41 in its second. Each frame leaves its note boxes blank. The generators have not run since, so the strict build lists PR-S5 notices for chapters 22 and 23.
 - R4 | Evidence reader (E5) | A21 is rebuilt in the repository (19:37 UTC). Its seven files are in `work/build/exports/phase-4/`, and the scratch facts are in `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/oa-app-out/a21/facts.json`. A38's chart frames are not rebuilt in the repository yet (R2).
+- 20:16 UTC: R1 to R4 are answered. The editor's legend and alts are in (R1). The design director's L4 placed the lines (R3). Snapshot `b524bd39` records the evidence reader's E5 as PASS (R4). Rule 23.13's plate places `1080-s04-short` (R2).
 - R2 | Design director, `phase4_ch23_build.py` | Rule 23.13's plate still places `vrows('A38', ['1080-s04-whole'])` (line 2696). Version A leaves A38's plate at its build into the repository, so the plate needs `1080-s04-short`, as the editor's answer to your R2 says. Line 806's `1080-s04-whole` frame words and line 1843's and 1894's labels for it are no longer read by the kit. I build A38 into the repository once the plate names version B, so the generator does not lose Rule 23.13 to a `Waiting`.
 
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| NF-1 | Main session's question (item 10 above) | `work/build/scripts/phase-4/weight/c1.py` step 3a, with chapter 16's Rule 16.11 plates | C1's saving fell from 1,012,420 bytes (19:22 UTC page) to 973,332 (20:12 UTC strict build), 39,088 bytes more on the page, with nothing a reader sees. Chapter 16's two plates now hold the `.sx-lg` legend style first, so the cascade check keeps 27 later specimens' blocks whole (548 blocks dropped against 636) | Let 3a keep only the earlier holder's own block when merging would reorder a later specimen's rules, so the later specimens still merge. Or have chapter 16's two plates carry the legend style in a body of their own, so C1 groups them apart | C1 is the page build's weight step, outside the brief's items for the engineer; the page stays under the 15.5 MB line (14,697,968 bytes) | Open, for the main session |
 
 ## Tested
 
@@ -142,10 +181,48 @@ The kit's composed alts for `1920-s04` and `1080-s04-short` are stand-ins until 
   - stale plates: chapters 20 and 21 (A04 to A20, from `lib.mjs` and `oa-app.mjs`), and A38 and A40 (their words, `lib.mjs`, `oa-app.mjs`), which wait on R2;
   - PR-S5 notices that chapters 22 and 23's specimens printed plates and the manifest from before this pass's builds, so the generators run again.
   No other fault.
+- **The final rebuild (item 9)** ran from 20:05 to 20:11 UTC (`final/run_final.sh`, log `final/final.log`). Every step exited 0. The checks below ran from 20:11 to 20:16 UTC.
+  - **Exports against `000bb90f`** (20:11 UTC). Every file in `work/build/exports/phase-4/` was compared with its `git show` copy.
+    - The baseline holds 155 files and the folder now 153: version A's two are gone and no file is new.
+    - 120 files keep their bytes. 33 changed: 32 exports, each named in section 2, and the manifest that lists them. The 32:
+      - A01: 1 (DR-383);
+      - A21: 7 (DR-381, DR-382);
+      - A34: 2 and A36: 1 (DR-386);
+      - A38: 21 (DR-373, DR-380, DR-382, DR-390). That is 16 PNGs, 4 caption files and the transcript.
+    - Every other application's exports keep their bytes, every file of chapters 20 and 21 among them. A40's five keep theirs too, though its plate moved.
+  - **The manifest** lists 152 files in 188 entries. It names no version A file, and every file it lists is on disk.
+  - **The checks:**
+    - `check-dimensions.py` (20:11 UTC): 188 of 188 exports pass, 1 of them with its waiver (D4-717).
+    - `tools/export_checks.py $TMPDIR/oa-app-out work/build/exports/phase-4` (20:13 UTC): 131 of 131 views pass, 0 FAIL. Every application's facts come from this run, apart from A01's, which date from its 19:36 UTC build.
+  - **Strict build**, `guide_build.py --strict --out` to scratch, ran 20:15 to 20:16 UTC: exit 0, 0 warnings and 0 stale plates.
+    - Report: `strict2/guide-Build-Report.json`.
+    - It prints 53 notes, all reported and none failed. They cover:
+      - the four application chapters' openers over 16 KB;
+      - the chart kit at 571,236 bytes against its 560,000 budget;
+      - chapter 14 over its stop;
+      - chapters 20 and 21 over their allocations;
+      - the early warning that the projected page passes the 15.5 MB line;
+      - two charts approved on board 1.
+  - **Page weights** at the strict build, against the 19:09 UTC baseline build:
+
+    | Part | Bytes now | Allocation | 19:09 UTC |
+    |---|---|---|---|
+    | The page | 14,697,968 | 15,500,000 line; 16,000,000 limit | 14,649,037 |
+    | Chapter 16 | 288,298 | 300,000 | 285,534 |
+    | Chapter 22 | 352,945 | 386,000 | 340,329 |
+    | Chapter 23 | 794,022 | 875,000 | 759,343 |
+    | Chapter 05 | 247,591 | 450,000 | 248,527 |
+    | Chapter 20 | 786,190 | 757,000 | 787,058 |
+    | Chapter 21 | 1,258,000 | 655,000 | 1,258,000 |
+
+    Chapters 20 and 21 stood over their allocations before this pass, as they still do.
+  - **Chapter 05's question:** compared the chapter 05 sections of the editor's two page builds, `editor/page/guide.html` (19:23) and `editor/page2/guide.html` (20:01), block by block, with the C1 records in their build reports (item 10).
 
 ## Not tested
 
 - Forced colors (item 6): no page was opened in a forced-colors mode or its emulation; the rule's presence in `PLATE_CSS` is all I checked.
 - `geometricPrecision` (item 5): not looked at in a scaled frame in a browser; the rule's selector matches A09's sign-off, the one plate that still carries `crispEdges`.
 - The legend-line frames were not viewed by eye. The element-box comparison (0.01 px) and the word check prove the layout and the blank boxes. The design director's L5 probe of the page is not run.
-- A38's and A40's repository build, and the generators after any of my builds.
+- `guide_check.js` was not run, as the brief asks, and no browser probe of the built page was made.
+- The final rebuild's exports were checked by bytes and by the two check tools, not by eye. I looked at A21's, A36's and A01's views before 19:40 UTC and at none since.
+- C1's `--no-c1` proof page was not built to confirm the chapter 05 finding. It rests on the two pages' blocks and C1's own records.
