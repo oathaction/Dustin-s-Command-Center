@@ -79,3 +79,47 @@ The least change: move A1’s gallery to the end, after the items’ pictures an
 - I did not rerun axe or the builder’s text check.
 - I did not count Rule 01.9’s examples for any chapter.
 - I checked no figure against its source.
+
+## Rescore
+
+Written December 4, 2026, 17:25 UTC (clock read at 17:24:11), on commit 16da67e8: the board after the fix turn, 166 files, 6,062,841 bytes, 203,357 px tall at 1440 px (the builder’s figures), with the builder’s “## L8 measures” and “## Rule 01.9 counts” and the editor’s “## Words for the CD’s fixes”.
+
+| Criterion | Score | Reason |
+|---|---|---|
+| Craft | 3 | A43 now draws at 1,080 by 1,350 px, every pair sits side by side in a row that scrolls sideways, and fitted views stop at 85 percent of the window, but B1’s new sketch of Rule 16.10’s plate cuts the step’s label after “Community” at the foot of its red cell (CB-M5). |
+| Clarity | 4 | The decisions, the reply and the items’ pictures now come first, A1’s gallery last as the reference, and each changed card says what it changes and what it costs. |
+| Brand fidelity | 4 | B3’s new answer keeps L8 in its corner on landscape frames and leaves upright frames to the app’s avatar, ampersand B on the Charcoal tile, as DR-116 sets avatars, with the cost stated. |
+| Usefulness | 4 | B3 now shows L8’s place on every upright frame kind with what it meets, B7 draws the card, the square and A36 with W5b’s line, B4 draws A01’s three-line line, and B8 counts every chapter under four examples. |
+| Evidence honesty | 4 | Every measure on B3 matches mine (80% at x 807 to 856, y 303 to 320; version B’s row ending at x 745), the before alts quote the before files, and the costs of B3 and B8 are on their cards; CB-M5’s alt and CB2-S2 remain. |
+| Accessibility | 4 | The file-name, generic, cut and wrong alts are gone (0 of 206 found by my script), A43’s alts carry each page’s words, 59 links all resolve, and the builder’s axe run reads 0 violations at eight views. |
+
+### My items
+
+All closed: CB-M1 to CB-M4, CB-S1 to CB-S3 and CB-S5 to CB-S7. CB-S4 is drawn and reopens as CB-M5. The open board now puts the decisions, the items’ pictures and the information in roughly its first 60,000 px, by my estimate, so its length serves him; A1 follows as the reference.
+
+### The two changed recommendations, against section 2
+
+- **B3.** Leaving L8 off upright frames changes approved Rule 12.3 and Rule 16.10 and A21, and the card names all three by name, with Rule 12.3’s new sentence and row in full. It touches no locked element in Master Brief section 3, and it agrees with DR-116, which gives every avatar ampersand B. The measures support it: inside the shared zone L8 sits on “80%” in version A and A21, reads as one more axis label in version B, and floats on the other frames; moving S04 down 59 px puts the source line into the caption zone on all three chart frames. I accept it.
+- **B8.** The new sentence relaxes approved Rule 01.9 for units of one to three examples and keeps one in four from four on. It is by name, swaps no example (DR-93), and the board names the state gap with an optional sentence. Chapter 20 passes only because S10 counts toward no domain, a reading the builder’s notes say the record does not hold (CB2-S2).
+
+### Still open
+
+- **CB-M5 (board builder).** Where: B1, “Chapter 16’s storyboard, today and with B1’s rows”, the sketch. What: the 0:50 cell’s red step box clips “Comment on the American Community Survey by January 4, 2027.” after “Community”, while the alt says the whole step reads; the changed rows also print in bold, which today’s plate does not use, with no word saying the bold marks a change. Fix: let the cell grow to hold the whole label, or set the label at the size that fits four lines, redraw the sketch, say in its caption what the plate would need, and say the bold marks the changed rows or drop it.
+- **CB2-S1 (board builder, low).** Where: B3’s pictures. What: the recommended answer, an upright frame with no L8, is not drawn; every sketch shows the rejected place. Fix: A38’s upright title frame today beside the same frame with L8 off, at true size, since the card says that frame then carries nothing of ours but the question.
+- **CB2-S2 (editor).** Where: B8’s facts. What: “S10 … spans all ten domains and so counts toward none” is written as fact; the builder’s notes say the record does not settle it, and chapter 20 passes only under that reading. Fix: say the studio reads S10 that way and that the reading is part of the answer.
+
+### Risk to weigh, added
+
+- With L8 off upright frames, a re-posted upright cut carries our tagline on its end frame and our name only in the chart’s source line. If Dustin wants a mark there, the kit measured nothing within 24 px of L8 inside the zone on the end frame alone.
+
+### Tested, this pass
+
+- Read the builder’s notes from “## L8 measures” on and the editor’s “## Words for the CD’s fixes” whole.
+- Extracted the rebuilt board’s text by script and read the decision cards, A2, A3, B1, B3, B4, B7 and B8 with their pictures’ alts; counted alt faults by kind, the 11 markers, the links and dashes.
+- Looked at B7’s portrait, square and A36 sketches, A01’s three-line sketch, B3’s five sketch crops and one today crop, and B1’s plate sketch with its 0:50 cell at full size.
+- Read the board’s CSS for `.pairs` and `.fitted img`, and estimated each section’s drawn height at 1440 px from the pictures’ sizes.
+
+### Not tested, this pass
+
+- I opened no browser: the 203,357 px and the axe result are the builder’s; I did not see the dark theme or the phone widths.
+- I did not rerun the kit, the chart kit or any count of Rule 01.9.
