@@ -8,6 +8,7 @@ Scratch: `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/`.
 - 18:59 UTC: reading the brief, the role file, the kit's README and the contracts. No file changed yet.
 - 19:10 UTC (clock read 19:10:32): item 1's chart kit part done (default folder, W4, W5b, check, exports, chapter 14's log). Next: A36's cut, `geometricPrecision`, forced colors, then A21's and A38's drawing in `renderers/video-frame.mjs`. A34 and A36 build once the editor's `_S95_SIGN` lands in `phase4_ch23_build.py` (item 12).
 - 19:28 UTC (clock read 19:28:41): A36's cut, `geometricPrecision` and forced colors are in; A21's and A38's drawings are in `video-frame.mjs`, `kit-frame.mjs` and the two specs, built in scratch only (0 faults each, not yet into the repository). A21's "Contracts" below are written for the editor. Next: the legend lines (item 4, contract L3, R1's three views joined at the main session's word), which need one line in `oa-app.mjs` (routine call below); then A21's repository build for E5.
+- 19:39 UTC (clock read 19:39:21): items 1, 4, 5, 6 and 7 are done. A21 is built into the repository with stand-in words (item 2). A38 is drawn and its manifest notes are in (items 3 and 8). A38's and A40's repository build waits on R2, and A21's words wait on the editor's item 5. The final rebuild (item 9) waits on the main session's word. I ran no generator.
 
 ## Routine calls
 
@@ -60,10 +61,55 @@ The kit's composed alts for `1920-s04` and `1080-s04-short` are stand-ins until 
    - `specs/s95.json` `labels.card_source` and `card.post`: W5b, typed after E1 PASS; the post grows from 267 to 635 characters.
    - `oa-chart.mjs check s17 s95` (with its sweep), under the lock: PASS, 0 faults each. `oa-chart.mjs build s17 s95` into the new default, `$TMPDIR/oa-chart-out`: PASS, 0 faults, 4 drawings each; S95's card line sets in three lines on both crops.
    - `phase3_ch14_build.py` under the lock: 0 faults, 1 file written, `work/build/guide/entries/14-example-log.json`, whose S17 row now quotes W4 (the one line that moved). `s-14-s95.html` kept its bytes (the guide's hook draws the chart from the spec at build time).
+   - 19:34 UTC, after the editor's `_S95_SIGN` (item 12): chapter 23's S95 build, `oa-chart.mjs build s95 --grounds newsprint --no-sweep --out $TMPDIR/oa-chart-s95` (PASS, 51 rows, 2 drawings, 0 faults), then `oa-app.mjs build A30 A31 A32 A33 A34 A35 A36 A37` under the lock: 0 faults. A34's two files change (DR-386, W5b's line on the card).
+7. **A36 (DR-386).** `renderers/social.mjs` `app_a36()`: the cut is `/Every state’s rate:.*?\.(?= Chart:)/`, so it runs to the credit and keeps the sentence W5b adds after "Table 7.". The kit's fit check holds it: the story's source line sets in three lines, y 1,108 to 1,246, inside the 1,248 px foot, 0 faults. `20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png` changes (DR-386).
+6. **Forced colors (DR-389).** `lib.mjs` `PLATE_CSS`: `.oa-app-art{forced-color-adjust:none}`. No export loads `PLATE_CSS`, and every plate restales.
+5. **A01 (DR-383).** `PLATE_CSS` also holds `.oa-app-scale [data-oa-sign-off][shape-rendering=crispEdges]{shape-rendering:geometricPrecision}`, which covers `social-post.mjs` and `share-image.mjs` in every scaled frame. The exports keep `crispEdges`. A01 was rebuilt at 19:37 UTC after the editor handed back its spec (`source` and `alt`, DR-383's words): 0 faults. `20261121_Studio-Sample-Instagram-Portrait-1080x1350.png` changes, as DR-383 names.
+4. **The legend lines (DR-378, contract L3, with R1's three views).**
+   - `renderers/kit-frame.mjs` `build_views()` reads `PAGES[aid]['legend_lines']` from the generator whose entry the application records. For each view with lines it:
+     - measures each note (`est_tag`'s paragraph) on the capture page;
+     - writes the guide's frame with each note's box kept at that width and height, with no words and no ink (`data-oa-legend-line="n"`);
+     - lays that frame out again and compares every element's box with the export's, to 0.01 px;
+     - adds `lines` to the plate's view record.
+   - It faults on a count that differs (L3d), on a note box that moves, on a note that keeps words, and on lines for a view the application does not draw or frame. A test run with a preload that gave A23 two lines and a missing view raised both faults.
+   - `oa-app.mjs` `write_plate()` passes `lines` (routine call). `renderers/social.mjs`: A32's words record gains `A32`, its own entry. Until now its plate recorded A30's, A33's and A35's entries but not its own, so its tags, alts and lines were outside its words hash.
+   - `est_tag()` and its eleven call sites are unchanged.
+   - Built into the repository under the lock: chapter 22's run order at 19:36 UTC (A22 to A29) and A39, A41 and A43 at 19:36 UTC, each 0 faults. The 20 lines sit in 11 views' records:
+
+     | Application | Views (lines) |
+     |---|---|
+     | A23 | `header-1440` (1) |
+     | A26 | `390-opener` (1), `1440-screen` (1) |
+     | A28 | `1440` (1) |
+     | A32 | `profile-1440` (2) |
+     | A33 | `linkedin-feed` (2) |
+     | A37 | `linkedin-card` (3) |
+     | A39 | `banner-devices` (3), `channel-1440` (2) |
+     | A41 | `company-1440` (2), `personal-1440` (2) |
+
+   - Each of these frames holds its blank boxes and no note words.
+   - Every other view's markup is identical to the baseline plate's. A32 is the exception: both of its views draw S95's card in the grid, so W5b's line reaches them (DR-386; A32 writes no export).
+2. **A21 (DR-381, DR-382), drawn; its words wait.**
+   - `renderers/video-frame.mjs`, `renderers/kit-frame.mjs` (`edge_slide`) and `specs/a21-video-s04.json` hold the routine calls above. Built into the repository at 19:37 UTC under the lock, so E5 can read it: 0 faults, 4 views, 7 files changed (all A21's, DR-381 and DR-382).
+   - The plate holds each view's legend, its keys and the newsprint art class, with L8 on the landscape views only. The legend and the four alts are still the kit's stand-ins (composed), until the editor's item 5. It builds again at the final rebuild.
+3. **A38 (DR-373, DR-380, DR-382, DR-390, DR-393), drawn in scratch.**
+   - In `specs/a38-video-frames.json` and `renderers/video-frame.mjs`, at 0 faults:
+     - L8 is off the upright frames and from y 18 on the landscape ones;
+     - version A's view is gone;
+     - key 2 is placed by the edge slide;
+     - the caption files hold the source as spoken, with no whole-line note.
+   - The editor's item 9 is in: `dd4_alt()` quotes the caption as it shows and closes the sentence after the quotation, adding no period of its own.
+   - The repository build waits on R2.
+8. **The manifest (DR-390, DR-393), in part.** `1080-s04-short` now carries the editor's two notes, `note` and `overlay_note`, in place of `board2`. `video-frame.mjs` writes `overlay_note` on the safe-areas file's entry.
+   - Version A's two files go at A38's repository build, with `rm`. A38's entries in the manifest are replaced whole, so version A's entries leave with them:
+     - `20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png`
+     - `20261201_Video-Frame-S04-Vertical-Whole-Source-Line-Safe-Areas-1080x1920.png`
 
 ## Requests
 
 - R1 | Editor (your R-4) | A21's frames are under "Contracts" (19:28 UTC). The kit reads a new `legend` object from `--page-words A21`, with seven keys.
+- R3 | Design director (L4) | The plates now carry `lines` for the 11 views (19:36 UTC): A23, A26 and A28 in chapter 22's run order; A32, A33 and A37 in chapter 23's first batch; A39 and A41 in its second. Each frame leaves its note boxes blank. The generators have not run since, so the strict build lists PR-S5 notices for chapters 22 and 23.
+- R4 | Evidence reader (E5) | A21 is rebuilt in the repository (19:37 UTC). Its seven files are in `work/build/exports/phase-4/`, and the scratch facts are in `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/oa-app-out/a21/facts.json`. A38's chart frames are not rebuilt in the repository yet (R2).
 - R2 | Design director, `phase4_ch23_build.py` | Rule 23.13's plate still places `vrows('A38', ['1080-s04-whole'])` (line 2696). Version A leaves A38's plate at its build into the repository, so the plate needs `1080-s04-short`, as the editor's answer to your R2 says. Line 806's `1080-s04-whole` frame words and line 1843's and 1894's labels for it are no longer read by the kit. I build A38 into the repository once the plate names version B, so the generator does not lose Rule 23.13 to a `Waiting`.
 
 ## Not fixed
@@ -74,5 +120,32 @@ The kit's composed alts for `1920-s04` and `1080-s04-short` are stand-ins until 
 ## Tested
 
 - Baseline strict build at 19:09 UTC, after the chart kit's edit and before any kit build: exit 1, every warning a stale plate whose input `oa-chart.mjs` changed (A04 to A08, A21, A26, A29, A32, A34, A36, A38, A40, A43; A32, A34 and A36 also `s95.json`). Each goes at its chapter's rebuild.
+- Scratch builds of A21 and A38 (`--no-plates`, scratch exports) at 0 faults; the drawings checked by eye against the repository's files: A21's S04 at 2.4, the shared zone, the keys, L8 on and off; A38's host-frame key 2 on the caption zone's edge.
+- Scratch build of the eight legend-line applications against a copy of the plates: 0 faults. Its 17 exports were the baseline's bytes (compared with `git show 000bb90f`).
+- After the repository builds (19:34 to 19:37 UTC), exports against `000bb90f`, every file in `work/build/exports/`: 11 changed, all named in section 2, plus the manifest:
+  - A01: 1 file (DR-383);
+  - A21: 7 files (DR-381, DR-382);
+  - A34: 2 files (DR-386);
+  - A36: 1 file (DR-386).
+  The manifest (compared entry by entry) changes in:
+  - A21's entries: the upright files' row is now `video.vertical_shared` in place of `video.vertical`, each file's device scale changes, and the safe-areas files carry their legends;
+  - A34's two alts (CB-M2);
+  - its time stamp.
+  A01's entry is unchanged. Every export of chapters 22 and 23 that I rebuilt and that no answer names (A22 to A33, A35, A37, A39, A41, A43) kept its bytes.
+- 19:39 UTC, a scratch build of A38 after the last edits (`--no-plates`, scratch exports): 8 views, 0 faults.
+  - Version B's two entries carry the editor's notes, and neither keeps `board2`.
+  - No `Whole` file is written.
+  - The caption files hold 37 cues, with the Illustrative NOTE and the source as spoken ("The figures come from Table A-1").
+  - The two composed chart alts end “Citizens 18 to 24 reported voting”.
+- `check-dimensions.py`: 194 of 194 exports pass. `tools/export_checks.py $TMPDIR/oa-app-out work/build/exports/phase-4`: 63 of 63 views pass.
+- Strict build at 19:38 UTC (`--out` in scratch): exit 1. The warnings fall into two kinds, both expected until the final rebuild:
+  - stale plates: chapters 20 and 21 (A04 to A20, from `lib.mjs` and `oa-app.mjs`), and A38 and A40 (their words, `lib.mjs`, `oa-app.mjs`), which wait on R2;
+  - PR-S5 notices that chapters 22 and 23's specimens printed plates and the manifest from before this pass's builds, so the generators run again.
+  No other fault.
 
 ## Not tested
+
+- Forced colors (item 6): no page was opened in a forced-colors mode or its emulation; the rule's presence in `PLATE_CSS` is all I checked.
+- `geometricPrecision` (item 5): not looked at in a scaled frame in a browser; the rule's selector matches A09's sign-off, the one plate that still carries `crispEdges`.
+- The legend-line frames were not viewed by eye. The element-box comparison (0.01 px) and the word check prove the layout and the blank boxes. The design director's L5 probe of the page is not run.
+- A38's and A40's repository build, and the generators after any of my builds.

@@ -1241,9 +1241,46 @@ def legend(aid, keys):
         for e in by.get(k, {}).get('legend', []):
             if (e['n'], e['words']) not in seen:
                 seen.append((e['n'], e['words']))
-    if not seen:
-        return ''
-    return '<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0])) + '</ul>'
+    lg = ('<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0]))
+          + '</ul>') if seen else ''
+    return lg + measure_lines(aid, keys, by)
+
+
+# DR-378 (W3; the design director's contract L, chat 14d): a measure note drawn inside a frame shown below true size leaves
+# the frame, where the kit keeps its box blank, and prints as a line under it: the editor's words in
+# PAGES[aid]['legend_lines'][view], carried by the kit into the plate's view as `lines`, so a line shows exactly when its
+# frame has dropped the note. The legend's type and ink with no numeral, since no box in the frame keys it, and no display
+# rule: the line describes the frame, so it shows with the safe areas on or off. Its style is a block of its own, which the
+# pruning drops from every plate without a line, so the numbered legend's shared block stays as it is
+LM_CSS = (f'.lgm{{margin:8px 0 0;padding:0;list-style:none;{ty("caption")};color:var(--oa-color-text-secondary)}}'
+          '.lgm li{margin:4px 0 0}')
+LM_STYLE = f'<style>{LM_CSS}</style>'
+REPORT = []
+_NOTE = re.compile(r'data-kit-label="estimate"[^>]*>([^<]+)<')
+
+
+def measure_lines(aid, keys, by):
+    want = (PAGES.get(aid) or {}).get('legend_lines') or {}
+    out = []
+    for k in keys:
+        got = by.get(k, {}).get('lines')
+        if k in want and got is None:
+            REPORT.append(f'{aid} {k}: the kit has not drawn it with its legend lines yet, so its notes stay in the frame')
+        elif got is not None and list(got) != list(want.get(k) or []):
+            REPORT.append(f'{aid} {k}: the plate’s legend lines differ from the generator’s; rebuild {aid}')
+        out += list(got or [])
+    return ('<ul class="lgm">' + ''.join(f'<li>{_esc(w)}</li>' for w in out) + '</ul>') if out else ''
+
+
+def note_report(aid, keys, sc):
+    """Contract L4e: every frame placed below true size whose plate still draws a note inside it."""
+    if sc is None or sc >= 0.995:
+        return
+    by = {v['key']: v for v in json.loads((KIT_PLATES / f'{aid.lower()}.json').read_text()).get('views', [])}
+    for k in keys:
+        n = [x for x in _NOTE.findall(by.get(k, {}).get('html', '')) if x.strip()]
+        if n:
+            REPORT.append(f'{aid} {k}: shown at {round(sc * 100)} percent with {len(n)} note(s) inside the frame (DR-378)')
 
 # the legend's style in a block of its own, so the rows' block stays the one chapters 20 and 21 share (C1's step 3a draws
 # it once for every plate that carries it), and the generator's pruning drops it where a plate has no legend
@@ -1363,6 +1400,7 @@ def rows(aid, layout, switch_on=()):
     for r in layout:
         each = [page_line(aid, k) for k in r]
         wl = ''.join(each) if all(each) else ''
+        note_report(aid, r, row_scale(aid, r))
         out += (f'<div class="{"rw2 wln" if wl else "rw2"}"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}'
                 f'{scale_words(aid, r)}</p>{app(aid, " ".join(r), "on" if r[0] in switch_on else None)}{legend(aid, r)}'
                 f'{wl}{"".join(file_line(aid, k) for k in r)}</div>')
@@ -1377,7 +1415,7 @@ def kit_correct(sid, rid, parts, notes, switch_on=(), tail=''):
     """A correct plate: the kit's frames, row by row, for one or more applications, and any lines that follow them."""
     r = R[rid]
     body = ''.join(rows(aid, layout, switch_on) for aid, layout in parts) + tail
-    html = css(ROWS_CSS) + LG_STYLE + NARROW_STYLE + '<div class="w">' + body + '</div>'
+    html = css(ROWS_CSS) + LG_STYLE + LM_STYLE + NARROW_STYLE + '<div class="w">' + body + '</div>'
     return spec(sid, html, rid, r['correct_alt'], kit_inputs=plate_inputs([a for a, _ in parts], body), notes=notes)
 
 
@@ -1395,10 +1433,12 @@ def s_opener():
     ws = [views_of(a)[k]['w'] for a, k in pair]
     sc = min(1.0, (STAGE_1440 - 16 * (len(pair) - 1) - 2 * len(pair)) / sum(ws))
     sw = VIEW_WORDS['true'] if sc >= 0.995 else VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
+    for a, k in pair:
+        note_report(a, [k], sc)
     body = '<div class="op">' + ''.join(
         f'<div class="rw2" style="flex:{w} 1 0"><p class="lab sec">{VIEW_WORDS["opener"][a]}, {sw}</p>{app(a, k)}'
         f'{legend(a, [k])}</div>' for (a, k), w in zip(pair, ws)) + '</div>'
-    html = css(ROWS_CSS + OP) + LG_STYLE + f'<div class="w">{body}</div>'
+    html = css(ROWS_CSS + OP) + LG_STYLE + LM_STYLE + f'<div class="w">{body}</div>'
     return spec('s-22-opener', html, None, W['opener_alt'], kit_inputs=plate_inputs(['A26', 'A29'], body),
                 notes='Drawn by the application kit: the post at 390 px beside the working email at 375 px (CD-S3).')
 
@@ -1920,6 +1960,8 @@ def main():
     B.check_chapter(ch)
     for w in waiting:
         print(f'  waiting: {w}')
+    for w in dict.fromkeys(REPORT):
+        print(f'  legend lines: {w}')
     used = {ch['opener']['specimen']} | {x['specimen'] for x in ch['extras']}
     for rr in ch['rules']:
         used |= {rr['correct']['specimen'], rr['failure']['specimen']}

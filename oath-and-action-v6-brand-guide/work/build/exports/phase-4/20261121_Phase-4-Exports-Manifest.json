@@ -1,5 +1,5 @@
 {
- "written": "2026-12-04T19:35:12.154Z",
+ "written": "2026-12-04T19:36:54.769Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -562,7 +562,7 @@
   {
    "file": "20261124_Video-Frame-S04-Vertical-1080x1920.png",
    "spec": "A21",
-   "platform": "video.vertical",
+   "platform": "video.vertical_shared",
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,920 px",
@@ -572,18 +572,32 @@
   {
    "file": "20261124_Video-Frame-S04-Vertical-Safe-Areas-1080x1920.png",
    "spec": "A21",
-   "platform": "video.vertical",
+   "platform": "video.vertical_shared",
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "1080-light",
    "device_scale": 1.875,
-   "overlay": "safe areas"
+   "overlay": "safe areas",
+   "legend": [
+    {
+     "n": 1,
+     "words": "The area every app leaves clear: 288 px in at the top, 192 at the right, 672 at the foot and 120 at the left, the larger of YouTube Shorts’, TikTok’s, Reels’ and LinkedIn’s on each side"
+    },
+    {
+     "n": 2,
+     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+    },
+    {
+     "n": 3,
+     "words": "The caption zone, x 120 to 780 and y 1,128 to 1,248, where the app’s captions land: captions and nothing else"
+    }
+   ]
   },
   {
    "file": "20261124_Video-Frame-S04-Vertical-Misheard-Caption-1080x1920.png",
    "spec": "A21",
-   "platform": "video.vertical",
+   "platform": "video.vertical_shared",
    "format": "png",
    "theme": "light",
    "size": "1,080 by 1,920 px",
@@ -598,7 +612,7 @@
    "theme": "light",
    "size": "1,920 by 1,080 px",
    "view": "1920-light-chart",
-   "device_scale": 2,
+   "device_scale": 2.4,
    "safe_basis": "studio"
   },
   {
@@ -609,9 +623,27 @@
    "theme": "light",
    "size": "1,920 by 1,080 px",
    "view": "1920-light-chart",
-   "device_scale": 2,
+   "device_scale": 2.4,
    "overlay": "safe areas",
-   "safe_basis": "studio"
+   "safe_basis": "studio",
+   "legend": [
+    {
+     "n": 1,
+     "words": "The title-safe area, EBU R 95’s graphics-safe box: 96 px in at each side, 54 px at the top and the foot"
+    },
+    {
+     "n": 2,
+     "words": "The caption zone, x 96 to 1,824 and y 848 to 972, where the player’s captions land: captions and nothing else"
+    },
+    {
+     "n": 3,
+     "words": "The player’s controls, the bottom 108 px: our estimate, not measured"
+    },
+    {
+     "n": 4,
+     "words": "YouTube’s watermark, 192 by 192 px at the lower right of the title-safe area: our estimate, not measured"
+    }
+   ]
   },
   {
    "file": "20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png",
@@ -621,7 +653,7 @@
    "theme": "light",
    "size": "1,920 by 1,080 px",
    "view": "1920-light-gap",
-   "device_scale": 2,
+   "device_scale": 2.4,
    "safe_basis": "studio"
   },
   {
@@ -632,9 +664,27 @@
    "theme": "light",
    "size": "1,920 by 1,080 px",
    "view": "1920-light-gap",
-   "device_scale": 2,
+   "device_scale": 2.4,
    "overlay": "safe areas",
-   "safe_basis": "studio"
+   "safe_basis": "studio",
+   "legend": [
+    {
+     "n": 1,
+     "words": "The title-safe area, EBU R 95’s graphics-safe box: 96 px in at each side, 54 px at the top and the foot"
+    },
+    {
+     "n": 2,
+     "words": "The caption zone, x 96 to 1,824 and y 848 to 972, where the player’s captions land: captions and nothing else"
+    },
+    {
+     "n": 3,
+     "words": "The player’s controls, the bottom 108 px: our estimate, not measured"
+    },
+    {
+     "n": 4,
+     "words": "YouTube’s watermark, 192 by 192 px at the lower right of the title-safe area: our estimate, not measured"
+    }
+   ]
   },
   {
    "file": "20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png",
