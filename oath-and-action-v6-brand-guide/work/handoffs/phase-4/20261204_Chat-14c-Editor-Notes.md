@@ -7,6 +7,7 @@ Editor: oa-editor, chat 14c, December 4, 2026. Brief: `work/handoffs/phase-4/202
 - 16:05 UTC: started; read the brief, my role file and chapter 02's writing rules, then V39 sections 1 and 2C, V38 section 2C, the decision log from chat 14b on, the creative director's review and rescore, the five readers' "For Dustin" sections and the register from line 1032.
 - By 16:21 UTC (clock read 16:20:58): W1 to W8 drafted, with the kit's checks run on W4 and W5 in scratch and W1's cues checked by a script that applies the renderer's cue rules.
 - 16:24 UTC (clock read 16:24:24): W1 to W8 written below, with the script sweep. Waiting for the main session to resume me for the read of the board's text.
+- 16:28 UTC (clock read 16:28:33): W5b written at the coordinator's request, with its kit checks and the sweep; W5 kept as the record of what was tried.
 
 ## Words for the board
 
@@ -133,6 +134,34 @@ It joins the measure line's "prisoners serving sentences of more than one year" 
 
 **For the evidence reader:** the story names Massachusetts and Mississippi, and neither is among the six combined systems (Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont), so the jail half does not bear on its two figures. Massachusetts, the card's low end, carries its own reporting difference in S95's table, footnote "d,f": "Includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails". Neither wording of the qualification names it.
 
+### W5b. S95's qualification in a form that holds for every state the card names (item B7; the coordinator's request, 16:27 UTC)
+
+W5 above stays as the record of what was tried. The main session's reading holds: the card prints its title ("sentenced prisoners") and its key (the six combined systems) but not its measure line, and Massachusetts, named at 96, carries footnote "d,f" in S95's own table, "Includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails". So W5's "Sentences of more than one year." would be untrue of the one named state it bears on. These words frame a figure, so they go to an evidence reading in the apply pass before anything changes.
+
+**1. The card's line** (`labels.card_source`):
+
+> Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action
+
+It holds for every state, Massachusetts included: S95's table gives each state's "Reporting difference" (jail populations in the six combined systems; a few sentences of one year or less; people waiting in county jail; people serving 1 to 2.5 years in local jails; a state's own prisoners held elsewhere, or people in residential confinement, left out), and the card's grade line already says the counts are the ones "the states report". It names no exception, so it claims none for Mississippi, whose row has no footnote.
+
+| Card line | Lines at 36 px in 824 px | Chart kit check, both crops, both grounds (with its width sweep) |
+|---|---|---|
+| Today | 2 | PASS, 0 faults |
+| "… Table 7. States count prisoners in different ways. Chart: Oath & Action" | 3 | PASS, 0 faults |
+| The second choice, "… Table 7. States differ in who they count. Chart: Oath & Action" | 3 | PASS, 0 faults |
+
+Other wordings measured: "Each state reports in its own way." and "Reporting differs by state." set in three lines; "Some states also count people in jail." sets in three but leaves out Massachusetts' shorter sentences; "States differ in which prisoners they count." sets in four. A true wording does fit in three lines, so the card can keep a qualification.
+
+**2. The post words** (`card.post`), after today's "… Table 7, gives every state’s rate.":
+
+> The rates count prisoners serving sentences of more than one year under each state’s authority. Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form one system, so their rates include jail populations.
+
+Where each fact comes from, in its source's words: the first sentence is S95's measure line ("prisoners serving sentences of more than one year under each state’s authority"), recast as a sentence; the second is the table's words for footnote "d,f", after "Massachusetts’ rate"; the third is S19's approved note 2 word for word (S95 is S19's chart redrawn as a card, and the card's open dots mark the same six). The post runs 267 characters today and 635 with these, inside Instagram's 2,200 (`LIMITS['instagram_post']`).
+
+**3. Where each goes:** both in `work/build/chart-kit/specs/s95.json` (the approved chart kit, G3-02). A34's post is `card.post` and follows by itself; A34's alt quotes the card's line through `_S95_SIGN` in `phase4_ch23_build.py`, a typed copy that has to take the same words. A36's story cuts its line from the card with `/Every state’s rate:.*?Table 7\./` in `app_a36()`, `renderers/social.mjs`, which stops before the new sentence: extend it to stop before "Chart:", and change the typed copy in A36's `view_alts.story` in the generator. Measured with the chart kit's metrics at the story's 36 px in its 822 px box, the story's line grows from two lines to three, 47 px taller, rising toward the figures; the application kit's fit check decides it. Chapter 23's plates that quote the card's line in their alts (`s-23-opener`, `s-23-3`, `s-23-8`, `s-23-9`) follow from those sources; chapter 14's S95 figure draws the card from the spec.
+
+**Read:** the card's sentence is 6 words, active, with the actor first. The post's three sentences run 16, 21 and 24 words, each on its own frame. Sweep results under "Tested".
+
 ### W6. Rule 01.9's sentence on a step (item B8)
 
 > A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one.
@@ -231,6 +260,8 @@ If Dustin takes another of AL-73's options, the second sentence becomes one of t
 - W4: `oa-chart.mjs check` on a scratch copy of `s17.json` with the new title (its sweep included): PASS, 0 faults; the repository's S17: PASS, 0 faults.
 - W5: `oa-chart.mjs check --no-sweep` on scratch copies of `s95.json`: today PASS 0 faults; the whole qualification FAIL, 6 faults (axis numbers overlap on the square crop, both grounds); the short form PASS, 0 faults. The card line's lines measured with the kit's `K.wrap` and `K.measure` (`js/card_wrap.cjs`, `js/card_try.cjs`): 2 today, 4 with the whole qualification and with two shorter wordings, 3 with the short form.
 - W5: the card's key seen on `20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png` (viewed at half size) and read in its manifest alt; the footnotes of Massachusetts, Mississippi and the six combined systems read from `bjs-imprisonment-rate-by-state.csv`.
+- W5b (16:27 to 16:28 UTC): the card's line measured with the kit's `K.wrap` for six wordings (three lines for five of them, four for one); `oa-chart.mjs check` with its width sweep on scratch copies of `s95.json` with "States count prisoners in different ways." and with "States differ in who they count.", each with the new post words: PASS, 0 faults, 4 drawings each (both crops on Newsprint and Charcoal). The post's facts asserted by script against `s95.json` (the measure line's phrase, footnote "d,f"'s words, the key) and `s19.json` (note 2, word for word) before the copies were written; post length 267 to 635. The story's line measured with the chart kit's metrics at 36 px in 822 px: two lines today, three with the sentence.
+- The sweep again with W5b in place (16:28 UTC): 17 quote blocks, 460 words; em dashes, en dashes, straight apostrophes, straight double quotes, filler, corporate verbs, exclamation marks and hedges all 0; W5b's new hits by eye: "sentences", "authority" and "populations" are the source's own nouns, and the one list is the six states S19's note names.
 - W8: the chapter's term counted in `phase4_ch23_build.py` (nine "upright frame", no "tall frame"); the description's whole line read in the generator; DL14-4's short line read in `PAGES['A38']['source_short']`.
 - W3: both specimens' notes, labels and legends read from the page of record (`c14c/main/guide.html`) by script.
 - The sweep (`py/sweep.py`), on the 15 quote blocks above (379 words), 16:24 UTC: em dashes 0, en dashes 0, straight apostrophes 0, straight double quotes 0, filler intensifiers 0 (genuinely, really, truly, actually, simply, just and eleven more), corporate verbs 0 (leverage, underscore, reflect and sixteen more), exclamation marks 0, hedges 0 (perhaps, might, could, may, can and eleven more).

@@ -93,16 +93,43 @@ def listed(xs):
 # Copied by hand from work/handoffs/phase-4/20261204_Chat-14c-Editor-Notes.md, "Words for the board", once the main
 # session says they have landed. None prints a slot.
 W = {
-    'W1': None,   # A38's voice line at 0:50 to 0:58 (cues), with its counts
-    'W2': None,   # chapter 19's 1.4.2 sentence
-    'W3': None,   # CD-S1's legend line: the form, and one worked example from s-22-1 or s-23-15
-    'W3_example': None,
-    'W4': None,   # S17's title as the editor reads it
-    'W5': None,   # S95's qualification as the editor reads it, with the card line and post words it joins
+    # W1: A38's voice line at 0:50 to 0:58, spoken as one run, and its six cues (start, end, words) with the editor's counts
+    'W1': ('The Bureau that ran this survey asks what you think of the questions on another, the American Community '
+           'Survey. Send yours by email or at Regulations.gov.'),
+    'W1_cues': [(50.0, 51.6, 'The Bureau that ran this survey', 31, 19.4), (51.6, 52.7, 'asks what you think', 19, 17.3),
+                (52.7, 54.2, 'of the questions on another,', 28, 18.7), (54.2, 55.8, 'the American Community Survey.', 30, 18.8),
+                (55.8, 57.0, 'Send yours by email', 19, 15.8), (57.0, 58.2, 'or at Regulations.gov.', 22, 18.3)],
+    'W1_first': 'The Bureau that ran this survey',
+    'W1_today': ('The Bureau runs another survey, / the American Community Survey, / and asks what you think / of its '
+                 'questions. / Send yours by email / or at Regulations.gov.'),
+    'W1_16_caption': 'Dustin asks the question over the title frame from 0:00 to 0:03, and the step comes at 0:50.',
+    # W2: chapter 19's 1.4.2 sentence; the row's rule list becomes 16.13 and 17.3
+    'W2': 'No page of ours plays sound by itself. The video’s voice and music wait until a reader presses Play (Rule 16.13).',
+    # W3: the form, and the worked example from s-22-1's 1440 px header frame
+    'W3': ('A measure note drawn inside a frame shown below true size leaves the frame and becomes a line of its own under '
+           'it, after the frame’s numbered legend lines, in the legend’s type. It takes no numeral, since no box in the '
+           'frame keys it. Its words are the note’s own, ending in a period: the part and its figures, then, after a colon, '
+           'where the figures come from. A note that names no part gains the part’s name before the colon.'),
+    'W3_example': ('The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus '
+                   '52 px, measured on two live Classic publications, November 28, 2026.'),
+    # W4: S17's title, which the editor reads as passing with no change
+    'W4': 'The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten Congresses charted.',
+    'W5': None,   # S95's qualification: W5b, a qualification true for Massachusetts too, is still being written
     'W5_card': None,
-    'W6': None,   # Rule 01.9's sentence
-    'W7': None,   # Rule 05.1's sentence
-    'W8': None,   # the line under DR-350's second tall frame, if the register's draft changes
+    # W6: Rule 01.9's sentence, and its specifications row
+    'W6': 'A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one.',
+    'W6_row': ('A step', 'An example; one example with the post or email it ends when the two share a domain'),
+    # W7: Rule 05.1's sentence, and the words its specification "Newsprint in each view" gains
+    'W7': ('The three limits bind the layouts we compose. Where a view places one of the chart kit’s approved drawings whole, '
+           'such as a chart card, or sits inside a platform’s own layout, such as Substack’s plain ground beside a post, we '
+           'measure its Newsprint share and report it as it stands.'),
+    'W7_spec': '; an approved chart placed whole, or a platform’s own layout, measured and reported as it stands',
+    # W8: the line under version B's upright frame, with the recommendation, and the second sentence for AL-73's other options
+    'W8': ('This upright frame shows a shorter source line, and the voice names the source. The chart’s whole source line '
+           'runs word for word in the video’s description, in its transcript and on the chart’s page.'),
+    'W8_voice': 'The voice reads the chart’s whole source line, which adds about 25 seconds, so the caption file carries it too.',
+    'W8_note': ('The chart’s whole source line runs word for word in the video’s description, in its transcript, on the '
+                'chart’s page and in a note inside the caption file, which players leave off the screen.'),
 }
 W_WHAT = {
     'W1': 'the editor’s voice line for A38 at 0:50 to 0:58, which tells a viewer why a video about voting ends on the American Community Survey step, with its caption counts',
@@ -578,7 +605,7 @@ def capture(args):
     CAPS.mkdir(parents=True, exist_ok=True)
     js = CAPS / 'board2_capture.cjs'
     js.write_text(CAPTURE_JS)
-    cfg = dict(CAPTURE_CFG, out=str(CAPS), now=str(NOW), before=str(BEFORE),
+    cfg = dict(CAPTURE_CFG, out=str(CAPS), now=str(NOW), before=str(BEFORE), kitout=str(KIT_OUT),
                email=str(EXP / '20261128_Email-Working-Issue.html'), words=W)
     if args.only:
         cfg['only'] = args.only.split(',')
@@ -760,6 +787,73 @@ const el = (sel) => `return [document.querySelector(${JSON.stringify(sel)})];`;
         await shotBox(page, js, 'files20-sketch', 6, { dpr: 2 });
       }
       await ctx.close();
+    }
+    // ------------------------------------------------------------ the sketches that carry the editor's words (W1 to W4)
+    if (want('wsketch')) {
+      const W = cfg.words;
+      const ins = (t) => `<ins style="font-weight:700;text-decoration:none">${t}</ins>`;
+      const { ctx, page } = await open(browser, cfg.now, 1440, 900, 2);
+      // W2 with B6: chapter 19's 1.4.2 row with the editor's sentence and the rule list 16.13 and 17.3
+      if (W.W2) {
+        const js = `const f=document.querySelector('#fig-s-19-criteria'); const c=[...f.querySelectorAll('tr, li')].filter(r=>[...r.querySelectorAll('th,td,p,span,dt,dd,b,strong')].some(x=>x.textContent.trim()==='1.4.2')); return [c[c.length-1]];`;
+        const done = await page.evaluate(({ js, w2 }) => {
+          const r = (new Function(js))()[0];
+          const t = [...r.querySelectorAll('*')].find((x) => [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes('No product plays sound')));
+          if (!t) return false;
+          const a = t.querySelector('a');
+          const href = a ? a.getAttribute('href').replace(/17-3/, '16-13') : '#rule-16-13';
+          t.innerHTML = t.innerHTML.replace(/Rule(\s*<a[^>]*>17\.3<\/a>)/, '<ins style="font-weight:700;text-decoration:none">Rules <a class="xref" href="' + href + '">16.13</a> and</ins>$1')
+            .replace(/\.\s*No product plays sound; chapter 23 if a page ever does\./, '. <ins style="font-weight:700;text-decoration:none">' + w2 + '</ins>');
+          return true;
+        }, { js, w2: W.W2 });
+        meta['w2-edit'] = done; save();
+        await page.waitForTimeout(150);
+        await shotBox(page, js, 'ch19-sketch-1-4-2', 6, { dpr: 2 });
+      }
+      // W3 with A8: the 1440 px header frame of Rule 22.1 with its measure note as a line under the frame
+      if (W.W3_example) {
+        const js = `return [document.querySelector('#fig-s-22-1-correct .sx-rw2')];`;
+        await shotBox(page, js, 'a8-frame-today', 6, { dpr: 2 });
+        await page.evaluate((line) => {
+          const blk = document.querySelector('#fig-s-22-1-correct .sx-rw2');
+          const est = blk.querySelector('.oa-app-frame .kf-est');
+          if (est) est.style.visibility = 'hidden';
+          const p = document.createElement('p');
+          p.setAttribute('style', 'font:var(--oa-type-body-small);letter-spacing:var(--oa-type-body-small-letter-spacing);margin:12px 0 0;max-width:46rem;color:var(--oa-color-text-primary)');
+          p.innerHTML = '<ins style="text-decoration:none">' + line + '</ins>';
+          blk.appendChild(p);
+        }, W.W3_example);
+        await page.waitForTimeout(150);
+        await shotBox(page, js, 'a8-frame-sketch', 6, { dpr: 2 });
+      }
+      // W4 with B7: S17's figure with the editor's title
+      if (W.W4) {
+        await page.evaluate((t) => { const e = document.querySelector('#oac-s-14-s17-t'); if (e) e.innerHTML = '<ins style="text-decoration:none">' + t + '</ins>'; }, W.W4);
+        await page.waitForTimeout(150);
+        await shotBox(page, el('#fig-s-14-s17'), 's17-sketch', 0, { dpr: 2 });
+      }
+      await ctx.close();
+      // W1 with B1: A38's host frame at 0:50 with W1's first cue as its caption, drawn from the scratch kit's own page
+      if (W.W1_first) {
+        for (const [key, vw, vh, dpr] of [['1920-host', 960, 540, 2], ['1080-host', 576, 1024, 1.875]]) {
+          const f = path.join(cfg.kitout, 'a38', `export-${key}.html`);
+          if (!fs.existsSync(f)) continue;
+          const c2 = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: dpr, reducedMotion: 'reduce' });
+          const p2 = await c2.newPage();
+          await p2.goto('file://' + f, { waitUntil: 'load' });
+          await p2.evaluate(() => document.fonts.ready);
+          await p2.screenshot({ path: path.join(OUT, `w1-${key}-today.png`), clip: { x: 0, y: 0, width: vw, height: vh } });
+          await p2.evaluate((cue) => {
+            const np = document.querySelector('[data-vf21-part="name-plate"]'); if (np) np.style.visibility = 'hidden';
+            const cap = document.querySelector('[data-vf21-part="captions"]');
+            cap.innerHTML = '<span class="ln">' + cue + '</span>';
+          }, W.W1_first);
+          await p2.waitForTimeout(150);
+          await p2.screenshot({ path: path.join(OUT, `w1-${key}-sketch.png`), clip: { x: 0, y: 0, width: vw, height: vh } });
+          meta[`w1-${key}`] = { w: Math.round(vw * dpr), h: Math.round(vh * dpr), dpr: 1 }; save();
+          await c2.close();
+        }
+      }
     }
     // ------------------------------------------------------------ B6's before: chapter 19 on chat 14's page
     if (want('ch19')) {
