@@ -8,6 +8,18 @@ Written December 4, 2026 by the evidence reader (brief section 3.1). I write onl
 
 19:07 UTC (clock read 19:07:51): handed back to the main session. Neither the editor's notes nor the engineer's held E4's cue or A21's contracts at this time; I resume E4 and E5 on the main session's message.
 
+19:40 UTC (clock read 19:40:27): resumed on the main session's message for E4 and E5.
+
+**19:41 UTC (clock read 19:41:43), a fault of mine, for the main session first.** To read A38's cues I ran `node work/build/app-kit/oa-app.mjs --page-words A38` (TMPDIR set to my scratch), as the message offered. It did not print words: it built A38. Between 19:40:55 and 19:41:00 UTC it rendered A38's eight views in a browser and wrote 23 files in the repository, without the build lock and without the browser gate. Every one differs from commit 6ae95c3c (19:40:30), which holds the state before my run:
+
+- 16 PNGs in `work/build/exports/phase-4/`: `20261201_Video-Title-Frame-*` (4), `20261201_Video-Frame-S04-Title-Safe-Width-*` (2), `20261201_Video-Frame-S04-Vertical-Short-Source-Line-*` (2), `20261201_Video-Host-Frame-Name-Plate-*` (4), `20261201_Video-End-Frame-*` (4);
+- the four caption files (`20261201_Video-S04-Captions-Landscape.srt` and `.vtt`, `-Vertical.srt` and `.vtt`) and `20261201_Video-S04-Transcript.html`;
+- `work/build/app-kit/plates/a38.json`;
+- `work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json`: 154 entries to 152 (version A's two `20261201_Video-Frame-S04-Vertical-Whole-Source-Line-*` entries gone; the two PNG files themselves are still on disk), new alts on five A38 PNGs, new notes on version B's two, new cues in the four caption entries, and a new `written` stamp.
+- `work/build/app-kit/plates/video-frame.css` was rewritten with the same bytes.
+
+The build reported 0 faults on all eight views. I have not touched any of these files since, and I will not restore them, since the brief forbids me `git checkout --`. Whether to keep this A38 build or put back 6ae95c3c's files is the main session's and the engineer's call.
+
 ## Sign-offs
 
 In chat 14b's form (SB-1): each item, the words, the source read, and PASS or a fault with the smallest fix.

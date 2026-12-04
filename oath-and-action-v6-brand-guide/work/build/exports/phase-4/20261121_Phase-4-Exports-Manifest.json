@@ -1,5 +1,5 @@
 {
- "written": "2026-12-04T19:36:54.769Z",
+ "written": "2026-12-04T19:41:00.803Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -1390,7 +1390,7 @@
    "view": "1080-title",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
+   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
    "alt_short": "The video’s title frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1404,7 +1404,7 @@
    "view": "1080-title",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
+   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
    "alt_short": "The video’s title frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1418,7 +1418,7 @@
    "view": "1080-title",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
+   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
    "alt_short": "The video’s title frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1432,7 +1432,7 @@
    "view": "1080-title",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
+   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
    "alt_short": "The video’s title frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1446,7 +1446,7 @@
    "view": "1080-title",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
+   "alt": "The video’s title frame at 0:00, an upright frame 1,080 by 1,920 px, on Newsprint: the question “Which age groups reported voting in 2024?” in large type; and under it a Charcoal band with the app’s closed captions, drawn to show where they land: “Dustin Cathcart: Which age groups”.",
    "alt_short": "The video’s title frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1486,7 +1486,7 @@
    "view": "1920-s04",
    "device_scale": 2.4,
    "still": true,
-   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1500,7 +1500,7 @@
    "view": "1920-s04",
    "device_scale": 2.4,
    "still": true,
-   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1514,7 +1514,7 @@
    "view": "1920-s04",
    "device_scale": 2.4,
    "still": true,
-   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, a landscape frame 1,920 by 1,080 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1549,102 +1549,6 @@
    ]
   },
   {
-   "file": "20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png",
-   "spec": "A38",
-   "platform": "video.vertical_shared",
-   "format": "png",
-   "theme": "light",
-   "size": "1,080 by 1,920 px",
-   "view": "1080-s04-whole",
-   "device_scale": 1.875,
-   "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
-   "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
-   "carried_by": "The video’s captions file, its description and its transcript"
-  },
-  {
-   "file": "20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png",
-   "spec": "A38",
-   "platform": "youtube.shorts",
-   "format": "png",
-   "theme": "light",
-   "size": "1,080 by 1,920 px",
-   "view": "1080-s04-whole",
-   "device_scale": 1.875,
-   "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
-   "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
-   "carried_by": "The video’s captions file, its description and its transcript"
-  },
-  {
-   "file": "20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png",
-   "spec": "A38",
-   "platform": "tiktok.video",
-   "format": "png",
-   "theme": "light",
-   "size": "1,080 by 1,920 px",
-   "view": "1080-s04-whole",
-   "device_scale": 1.875,
-   "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
-   "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
-   "carried_by": "The video’s captions file, its description and its transcript"
-  },
-  {
-   "file": "20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png",
-   "spec": "A38",
-   "platform": "instagram.reel",
-   "format": "png",
-   "theme": "light",
-   "size": "1,080 by 1,920 px",
-   "view": "1080-s04-whole",
-   "device_scale": 1.875,
-   "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
-   "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
-   "carried_by": "The video’s captions file, its description and its transcript"
-  },
-  {
-   "file": "20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png",
-   "spec": "A38",
-   "platform": "linkedin.video",
-   "format": "png",
-   "theme": "light",
-   "size": "1,080 by 1,920 px",
-   "view": "1080-s04-whole",
-   "device_scale": 1.875,
-   "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
-   "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
-   "carried_by": "The video’s captions file, its description and its transcript"
-  },
-  {
-   "file": "20261201_Video-Frame-S04-Vertical-Whole-Source-Line-Safe-Areas-1080x1920.png",
-   "spec": "A38",
-   "platform": "video.vertical_shared",
-   "format": "png",
-   "theme": "light",
-   "size": "1,080 by 1,920 px",
-   "view": "1080-s04-whole",
-   "device_scale": 1.875,
-   "overlay": "safe areas",
-   "still": true,
-   "legend": [
-    {
-     "n": 1,
-     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
-    },
-    {
-     "n": 2,
-     "words": "TikTok’s buttons, x 780 to 960 from y 840."
-    },
-    {
-     "n": 3,
-     "words": "The caption zone, x 120 to 780, y 1,128 to 1,248, for the app’s captions alone."
-    }
-   ]
-  },
-  {
    "file": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
    "spec": "A38",
    "platform": "video.vertical_shared",
@@ -1654,10 +1558,10 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
-   "board2": "DR-350 version B, for board 2 only"
+   "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page."
   },
   {
    "file": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
@@ -1669,10 +1573,10 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
-   "board2": "DR-350 version B, for board 2 only"
+   "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page."
   },
   {
    "file": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
@@ -1684,10 +1588,10 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
-   "board2": "DR-350 version B, for board 2 only"
+   "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page."
   },
   {
    "file": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
@@ -1699,10 +1603,10 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
-   "board2": "DR-350 version B, for board 2 only"
+   "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page."
   },
   {
    "file": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
@@ -1714,10 +1618,10 @@
    "view": "1080-s04-short",
    "device_scale": 2.3076923076923075,
    "still": true,
-   "alt": "A still from the video at 0:08, a vertical frame 1,080 by 1,920 px, with the L8 monogram at its top right. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting.”",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read 40, 50, 60, 70, 80%, 18 to 24, Down 3.7 points, 47.7, 51.4, 2020, 2024, 25 to 44, Down 2.4 points, 60.2, 62.6, 45 to 64, Too close to call (−1.0), 70.0, 71.0, 65 and over, No clear change (+0.2), 74.5, 74.7. Under it, the source line: “Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.” A Charcoal band holds the player’s closed captions, drawn to show where they land: “Citizens 18 to 24 reported voting”.",
    "alt_short": "A still from the video: Which age groups reported voting in 2024, chart S04 with its source line.",
    "carried_by": "The video’s captions file, its description and its transcript",
-   "board2": "DR-350 version B, for board 2 only"
+   "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page."
   },
   {
    "file": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920.png",
@@ -1743,7 +1647,8 @@
      "n": 3,
      "words": "The caption zone, x 120 to 780, y 1,128 to 1,248, for the app’s captions alone."
     }
-   ]
+   ],
+   "note": "The upright cut’s chart frame with its safe areas drawn (DR-373)."
   },
   {
    "file": "20261201_Video-Host-Frame-Name-Plate-1920x1080.png",
@@ -1827,7 +1732,7 @@
    "view": "1080-host",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
+   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
    "alt_short": "The video’s host frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1841,7 +1746,7 @@
    "view": "1080-host",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
+   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
    "alt_short": "The video’s host frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1855,7 +1760,7 @@
    "view": "1080-host",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
+   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
    "alt_short": "The video’s host frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1869,7 +1774,7 @@
    "view": "1080-host",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
+   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
    "alt_short": "The video’s host frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1883,7 +1788,7 @@
    "view": "1080-host",
    "device_scale": 1.875,
    "still": true,
-   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. The L8 monogram sits at the top right. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
+   "alt": "A still from the video at 0:03, an upright frame 1,080 by 1,920 px. A placeholder with corner crop marks fills the picture and reads “Placeholder”, “Dustin Cathcart on camera, from the chest up” and “9:16, the whole frame”. A Newsprint name plate reads “Dustin Cathcart, Founder and Editor” in two lines, and a Charcoal band fitted to its line holds the app’s closed captions: “The Census Bureau asks a sample”.",
    "alt_short": "The video’s host frame: Which age groups reported voting in 2024?",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -1999,7 +1904,7 @@
    "view": "1080-end",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
+   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
    "alt_short": "The video’s end frame: Comment on the American Community Survey by January 4, 2027.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -2013,7 +1918,7 @@
    "view": "1080-end",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
+   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
    "alt_short": "The video’s end frame: Comment on the American Community Survey by January 4, 2027.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -2027,7 +1932,7 @@
    "view": "1080-end",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
+   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
    "alt_short": "The video’s end frame: Comment on the American Community Survey by January 4, 2027.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -2041,7 +1946,7 @@
    "view": "1080-end",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
+   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
    "alt_short": "The video’s end frame: Comment on the American Community Survey by January 4, 2027.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -2055,7 +1960,7 @@
    "view": "1080-end",
    "device_scale": 1.875,
    "still": true,
-   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the L8 monogram at its top right; the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
+   "alt": "The video’s end frame at 1:00, an upright frame 1,080 by 1,920 px, on Newsprint: the step “Comment on the American Community Survey by January 4, 2027.” in large type, and under it the tagline “A country that answers to its people.”; under them a Charcoal band with the app’s closed captions: “American Community Survey”.",
    "alt_short": "The video’s end frame: Comment on the American Community Survey by January 4, 2027.",
    "carried_by": "The video’s captions file, its description and its transcript"
   },
@@ -2091,7 +1996,7 @@
    "platform": "video.landscape",
    "format": "vtt",
    "chars": 42,
-   "cues": 35,
+   "cues": 37,
    "pair": "20261201_Video-S04-Captions-Landscape.srt",
    "note": "closed captions for the landscape cut (YouTube, LinkedIn). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
@@ -2101,7 +2006,7 @@
    "platform": "video.landscape",
    "format": "srt",
    "chars": 42,
-   "cues": 35,
+   "cues": 37,
    "pair": "20261201_Video-S04-Captions-Landscape.vtt",
    "note": "closed captions for the landscape cut (YouTube, LinkedIn). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
@@ -2111,7 +2016,7 @@
    "platform": "video.vertical_shared",
    "format": "vtt",
    "chars": 34,
-   "cues": 35,
+   "cues": 37,
    "pair": "20261201_Video-S04-Captions-Vertical.srt",
    "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
@@ -2121,7 +2026,7 @@
    "platform": "video.vertical_shared",
    "format": "srt",
    "chars": 34,
-   "cues": 35,
+   "cues": 37,
    "pair": "20261201_Video-S04-Captions-Vertical.vtt",
    "note": "closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56). The video is not yet made, so its script is Illustrative. Every figure in it is real and sourced."
   },
