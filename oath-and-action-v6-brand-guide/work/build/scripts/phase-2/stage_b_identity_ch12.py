@@ -230,23 +230,25 @@ def s_12_signature_correct():
     body = (f'<div class="oai-pad">{head_label()}<div class="oai-stack" style="gap:20px">'
             f'<div class="oai-cell">{running_head(l8w)}<span class="oai-tag">A report’s running head on White: L8 at 48 px wide, opaque</span></div>'
             # ED14d-1 (D4-1014): the drawing now shows a frame's corner at half size, so the tag says so
-            f'<div class="oai-cell">{video_frame(l8c, corner=True)}<span class="oai-tag">The top right quarter of a 1,920 by 1,080 px frame from an explainer video, at half size: L8 at 96 px wide, 24 px in from the side and from y 18, above the dashed line where the graphics-safe area starts</span></div>'
+            f'<div class="oai-cell">{video_frame(l8c, corner=True)}<span class="oai-tag">The top right quarter of a 1,920 by 1,080 px frame from an explainer video, at half size: L8 at 96 px wide, 24 px in from the right edge and from y 18, above the dashed line where the graphics-safe area starts</span></div>'
             '</div></div>')
-    # ED14d-1 (D4-1014): the alt follows the drawing (the video still's corner at half size)
+    # ED14d-1 (D4-1014): the alt follows the drawing (the video still's corner at half size); the editor's turn names
+    # the right edge for both of its measures from that side, as Rule 23.11's Signature row does
     alt = ("Two Illustrative pieces. At true size, a report's running head on White: the L8 monogram, O & A with a red "
            "ampersand, 48 pixels wide and opaque, then Report 3, How state committees record their votes, and the page "
            "number 7. Then the top right quarter of a still from an explainer video, a 1,920 by 1,080 pixel frame on "
            "Charcoal shown at half size: a bill's six numbered steps with the fourth current, the words Step 4 of 6: First "
            "chamber, a dashed line where the graphics-safe area starts, 54 pixels from the top and 96 from the right edge, "
-           "and above that line L8 in Newsprint with its red ampersand, 96 pixels wide, 24 pixels in from the side and 18 "
-           "from the top.")
+           "and above that line L8 in Newsprint with its red ampersand, 96 pixels wide, 24 pixels in from the right edge "
+           "and 18 from the top.")
     return rec("s-12-signature-correct", "12.3", W, alt, body, illustrative=True,
                notes="L8 (lockups/20261028_L8-Monogram-Master.svg) at its 48 px minimum (Rule 03.4), in Rule 03.5's colors: "
                      "Charcoal with signature red on White, Newsprint with signature red on Charcoal. Our fifth edition's quiet "
                      "signatures sent small headers and video corners to an opaque compact signature; L8 is the one monogram "
                      "(D2-193). The steps are chapter 11's at 360 px (S.99002's states), on Charcoal. The report title is "
                      "chapter 01's invented Report example. The video still is the top right quarter of a 1,920 by 1,080 px "
-                     "frame at half size: L8 at 96 px wide, as chapter 23's frames draw it (A38), 24 px in and from y 18, "
+                     "frame at half size: L8 at 96 px wide, as chapter 23's frames draw it (A38), 24 px in from the right edge "
+                     "and from y 18, "
                      "above the graphics-safe area's dashed edge at y 54 and x 1,824 (DR-382, D4-1014).")
 
 

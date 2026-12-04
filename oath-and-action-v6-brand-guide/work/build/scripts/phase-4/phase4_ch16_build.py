@@ -714,13 +714,14 @@ R['16.10'] = {
     # A21's storyboard frames (CD-S7, DD12b-R1): the captions on screen at each moment, two lines broken at a phrase
     'frame_captions': {'0:08': CUE_0_08, '0:30': CUE_0_30},
     # each frame's alt carries every word it shows, since the cell shows it at a tenth (D4-211)
+    # DR-381 and DR-382 (board 2, B2 and B3): S04 drawn across the graphics-safe width; L8 at the top right, from y 18
     'frame_alts': {
         '1920-light-chart': 'A still from the video at 0:08, a frame 1920 by 1080 px, with the L8 monogram at its top '
-                            f'right. At the left, chart S04 shows {S04_DRAWN}. Under the chart, its source line reads '
+                            f'right. Across the frame, chart S04 shows {S04_DRAWN}. Under the chart, its source line reads '
                             f'“{S04_SOURCE}” Across the foot of the frame, a Charcoal band holds the captions, '
                             f'“{CUE_0_08[0]} {CUE_0_08[1]}”.',
         '1920-light-gap': 'A still from the video at 0:30, a frame 1920 by 1080 px, with the L8 monogram at its top '
-                          f'right. At the left, chart S04 shows {S04_DRAWN}. Under the chart, its source line reads '
+                          f'right. Across the frame, chart S04 shows {S04_DRAWN}. Under the chart, its source line reads '
                           f'“{S04_SOURCE}” Across the foot of the frame, a Charcoal band holds the captions, '
                           f'“{CUE_0_30[0]} {CUE_0_30[1]}”',
     },
@@ -768,14 +769,14 @@ R['16.11'] = {
                        'TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.11.</strong> Nobody checked the automatic caption, so a fall of 3.7 points '
                        'reads as 37.',
+    # DR-381 and DR-382 (board 2, B2 and B3): the frame inside the shared safe area, its keys numbered, and no L8
     'correct_alt': 'A vertical video frame at a quarter of 1080 by 1920, for a platform that takes no caption file and '
-                   'draws no captions of its own: chart S04 near the top, the L8 monogram at the top right, and under the '
-                   'chart a Charcoal band that holds the chart’s source line and two caption lines burned into the '
+                   'draws no captions of its own: chart S04 near the top, and under the chart a Charcoal band that holds '
+                   'the chart’s source line and two caption lines burned into the '
                    f'picture, {CUE_0_08[0]} {CUE_0_08[1]}. The safe areas show when the page loads, and a switch hides '
-                   'them. A '
-                   'dashed outline runs 269 px in from the top, 120 px from each side and 672 px from the bottom, from '
-                   'TikTok’s and Instagram’s ad guides, and a hatched box marks TikTok’s button column at the right. '
-                   'Beside the frame, the checked WebVTT file the captions come from, with these two lines, the next two '
+                   'them, each numbered as the legend under the frame names it: 1, a dashed outline for the safe area '
+                   'every app leaves clear; 2, a hatched box for TikTok’s buttons at the right; 3, a hatched box for the '
+                   'caption zone. Beside the frame, the checked WebVTT file the captions come from, with these two lines, the next two '
                    'and their times.',
     'failure_alt': f'The same frame, where the automatic captions read {CUE_0_08[0]} at 47.7 percent, down 37 points.',
     'lines': CUE_0_08,
@@ -788,21 +789,32 @@ R['16.11'] = {
     'scale_note': 'Shown at a quarter of 1080 by 1920',
     # A21's vertical frames (CD-S7, DD12b-R1), by view key: each alt carries every word the frame shows (D4-211)
     'frame_alts': {
-        '1080-light': 'A still from the video at 0:08, a vertical frame 1080 by 1920 px, with the L8 monogram at its top '
-                      f'right. Near the top, chart S04 shows {S04_DRAWN}. Under the chart, a Charcoal band holds the '
+        # DR-382 (board 2, B3): a vertical frame carries no L8
+        '1080-light': 'A still from the video at 0:08, a vertical frame 1080 by 1920 px. Near the top, chart S04 '
+                      f'shows {S04_DRAWN}. Under the chart, a Charcoal band holds the '
                       f'chart’s source line and then the captions. The source line reads “{S04_SOURCE}” The captions '
                       f'read “{CUE_0_08[0]} {CUE_0_08[1]}”.',
-        '1080-light-misheard': 'A still from the video at 0:08, a vertical frame 1080 by 1920 px, with the L8 monogram at '
-                               f'its top right. Near the top, chart S04 shows {S04_DRAWN}. Under the chart, a Charcoal '
+        '1080-light-misheard': 'A still from the video at 0:08, a vertical frame 1080 by 1920 px. Near the top, chart '
+                               f'S04 shows {S04_DRAWN}. Under the chart, a Charcoal '
                                'band holds the chart’s source line and then the automatic captions. The source line '
                                f'reads “{S04_SOURCE}” The automatic captions read “{CUE_0_08[0]} at 47.7 percent, down '
                                '37 points”.',
     },
-    # the overlay's words (lib.mjs overlay, W-C2): the basis of each safe area, the app's buttons, the player's controls
-    'safe_labels': {'vertical': 'TikTok’s and Instagram’s ad guides, retrieved November 21, 2026',
-                    'landscape': 'Our margin until chapter 23 sets one',
-                    'buttons': 'TikTok’s buttons',
-                    'controls': 'The player’s controls'},
+    # DR-381 (board 2, B2): the words of A21's numbered keys (DQ-4), one line a key, the kit's legend under each frame.
+    # A21's boxes are A38's (specs/a21-video-s04.json, its views' keys), so the lines are chapter 23's legend words for
+    # A38, word for word; the kit no longer reads safe_labels
+    'legend': {
+        'shared_safe': ('The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from '
+                        'the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical '
+                        'video ad, which we use for organic posts.'),
+        'tiktok_buttons': 'TikTok’s buttons, x 780 to 960 from y 840.',
+        'caption_zone_vertical': 'The caption zone, x 120 to 780, y 1,128 to 1,248, for the app’s captions alone.',
+        'title_safe': ('The safe area: 96 px in from each side and 54 px from the top and foot, the graphics-safe area '
+                       'of EBU R 95, the broadcast standard.'),
+        'caption_zone_landscape': 'The caption zone, x 96 to 1,824, y 848 to 972, for the player’s captions alone.',
+        'controls': 'The player’s controls, y 972 to 1,080: our estimate.',
+        'watermark': 'YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate.',
+    },
     'switch': 'Show the safe areas',
     'signature': 'Oath & Action',                             # L8's name, the name of what it signs
 }
@@ -1543,7 +1555,7 @@ def s16_13_failure():
 # this file through --page-words, as chapter 20's pages do (contract W-C2 in 20261124_Chat-12b-Engineer-W-Notes.md;
 # ruling DD12b-R1 in 20261124_Chat-12b-Design-Director-Notes.md). Every word is the editor's, from R['16.10'] and
 # R['16.11']. Where the editor has not yet written a frame's own words (R['16.10']['frame_captions'] by time,
-# R[...]['frame_alts'] by view key; R['16.11']['safe_labels'], ['switch'] and ['signature'] pass through when written), the
+# R[...]['frame_alts'] by view key; R['16.11']['legend'], ['switch'] and ['signature'] pass through when written), the
 # layout composes them from the words
 # already stored, and the entry lists each composed key under 'composed', so nothing passes as written.
 S04_SPEC = json.loads((ROOT / 'work/build/chart-kit/specs/s04.json').read_text())
@@ -1602,7 +1614,8 @@ def a21_alt(key, lines, composed):
     rows = '; '.join(f'{lab["categories"][k]}, {rates[(k, y0)]} in {y0} and {rates[(k, y1)]} in {y1}, {lab["row_words"][k]}'
                      for k in lab['categories'])
     kind = 'A vertical video frame, 1080 by 1920,' if key.startswith('1080') else 'A video frame, 1920 by 1080,'
-    return (f'{kind} at {t}, L8 in its top right corner. Chart S04: {S04_SPEC["alt"]} Its rows: {rows}. '
+    sign = '' if key.startswith('1080') else ', L8 in its top right corner'       # DR-382: none on a vertical frame
+    return (f'{kind} at {t}{sign}. Chart S04: {S04_SPEC["alt"]} Its rows: {rows}. '
             f'{S04_SPEC["measure_line"]}. On screen under the chart: {S04_SPEC["source_line"]} '
             f'The caption band reads: {" ".join(lines)}')
 
@@ -1617,7 +1630,7 @@ def page_words(aid):
         lines = a21_caption(key, composed)
         frames[key] = {'time': t, 'caption': lines, 'alt': a21_alt(key, lines, composed)}
     out = {'frames': frames, 'source': S04_SPEC['source_line'], 'name_plate': None}
-    for k in ('safe_labels', 'switch', 'signature'):          # the kit's defaults stand until the editor writes these
+    for k in ('legend', 'switch', 'signature'):               # the kit's defaults stand until the editor writes these
         if R['16.11'].get(k):
             out[k] = R['16.11'][k]
     out['composed'] = composed
