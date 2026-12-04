@@ -85,10 +85,10 @@ Read from `work/build/app-kit/plates/a21.json` (written 19:36:54 UTC, in commit 
 
 ## Routine calls
 
-- D4-xxx | E2 passes with the Congress's years as Congress.gov gives them (startYear 2023, endYear 2024), though the Record shows the 118th sat on January 2 and 3, 2025 | The clause stays true, and holding it to the day would fault every Congress label on the approved chart by the same standard
-- D4-xxx | E1 passes with nine unnamed states' reporting differences left to the card's line and Table 7 | No word in the post is untrue of any state, and the post follows Table 7's own form, a definition and then footnotes
-- D4-xxx | E4 reads "at its margin" as true of a 1.0 fall against a 0.96 margin | S04's notes[2] calls the same pair "about 1.0" and too close to call because the rates are rounded to a tenth; the cue says no more than the note
-- D4-xxx | E5 judges A38's chart words from the files on disk and the generator's source, not the pictures | The main session's 19:41 and 19:44 messages: A38's exports rebuild later, and no kit or build command
+- D4-1075 | E2 passes with the Congress's years as Congress.gov gives them (startYear 2023, endYear 2024), though the Record shows the 118th sat on January 2 and 3, 2025 | The clause stays true, and holding it to the day would fault every Congress label on the approved chart by the same standard
+- D4-1076 | E1 passes with nine unnamed states' reporting differences left to the card's line and Table 7 | No word in the post is untrue of any state, and the post follows Table 7's own form, a definition and then footnotes
+- D4-1077 | E4 reads "at its margin" as true of a 1.0 fall against a 0.96 margin | S04's notes[2] calls the same pair "about 1.0" and too close to call because the rates are rounded to a tenth; the cue says no more than the note
+- D4-1078 | E5 judges A38's chart words from the files on disk and the generator's source, not the pictures | The main session's 19:41 and 19:44 messages: A38's exports rebuild later, and no kit or build command
 
 ## Done
 
