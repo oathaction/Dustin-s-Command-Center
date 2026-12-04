@@ -205,14 +205,22 @@ def running_head(l8):
             f'<span class="oai-num" style="margin-left:auto;{ty("caption")};color:{ink2("white")}">7</span></div>')
 
 
-def video_frame(sig):
+def video_frame(sig, corner=False):
     """A still from an explainer video, 480 by 270 px, on Charcoal: a bill's six steps with the step in words, and the
-    signature in the top right corner, 24 px in from each edge."""
+    signature in the top right corner, 24 px in from each edge.
+
+    corner=True (ED14d-1, D4-1014): the cell is the top right quarter of a 1,920 by 1,080 px frame at half size. L8 at
+    96 px wide in the frame, as chapter 23's frames draw it (A38), is drawn 48 px wide, 12 px in and from y 9 (24 px and
+    y 18 in the frame, DR-382), so it ends at y 26.3, above the dashed line at y 27 and x 432 that marks the
+    graphics-safe area's top and right edges (54 px down and 96 px in, EBU R 95, Rule 23.11)."""
     trk = steps(["done", "done", "done", "now", "notyet", "notyet"], 328, 26, surface="charcoal", flush=True, tag=True)
+    pos = "right:12px;top:9px" if corner else "right:24px;top:24px"
+    safe = (f'<span aria-hidden="true" style="position:absolute;left:0;top:27px;width:433px;bottom:0;box-sizing:border-box;'
+            f'border-top:1px dashed {ink2("charcoal")};border-right:1px dashed {ink2("charcoal")}"></span>') if corner else ""
     return (f'<div class="oai-s-charcoal" style="position:relative;width:480px;height:270px;display:flex;flex-direction:column;'
             f'justify-content:center;align-items:center;gap:16px">{trk}'
             f'<p style="{ty("body", size=17)};color:{ink("charcoal")};margin:0"><b>Step 4 of 6: First chamber.</b></p>'
-            f'<span style="position:absolute;right:24px;top:24px;line-height:0">{sig}</span></div>')
+            f'{safe}<span style="position:absolute;{pos};line-height:0">{sig}</span></div>')
 
 
 @spec
@@ -221,19 +229,25 @@ def s_12_signature_correct():
     l8c = mark(L8["today"], w=48, surface="charcoal", decorative=True)
     body = (f'<div class="oai-pad">{head_label()}<div class="oai-stack" style="gap:20px">'
             f'<div class="oai-cell">{running_head(l8w)}<span class="oai-tag">A report’s running head on White: L8 at 48 px wide, opaque</span></div>'
-            f'<div class="oai-cell">{video_frame(l8c)}<span class="oai-tag">A frame from an explainer video: L8 at 48 px wide in the top right corner</span></div>'
+            # ED14d-1 (D4-1014): the drawing now shows a frame's corner at half size, so the tag says so
+            f'<div class="oai-cell">{video_frame(l8c, corner=True)}<span class="oai-tag">The top right quarter of a 1,920 by 1,080 px frame from an explainer video, at half size: L8 at 96 px wide, 24 px in from the side and from y 18, above the dashed line where the graphics-safe area starts</span></div>'
             '</div></div>')
-    alt = ("Two Illustrative pieces at true size. A report's running head on White: the L8 monogram, O & A with a red "
+    # ED14d-1 (D4-1014): the alt follows the drawing (the video still's corner at half size)
+    alt = ("Two Illustrative pieces. At true size, a report's running head on White: the L8 monogram, O & A with a red "
            "ampersand, 48 pixels wide and opaque, then Report 3, How state committees record their votes, and the page "
-           "number 7. Then a still from an explainer video, 480 by 270 pixels on Charcoal: a bill's six numbered steps with "
-           "the fourth current, the words Step 4 of 6: First chamber, and L8 in Newsprint with its red ampersand, 48 pixels "
-           "wide, in the top right corner.")
+           "number 7. Then the top right quarter of a still from an explainer video, a 1,920 by 1,080 pixel frame on "
+           "Charcoal shown at half size: a bill's six numbered steps with the fourth current, the words Step 4 of 6: First "
+           "chamber, a dashed line where the graphics-safe area starts, 54 pixels from the top and 96 from the right edge, "
+           "and above that line L8 in Newsprint with its red ampersand, 96 pixels wide, 24 pixels in from the side and 18 "
+           "from the top.")
     return rec("s-12-signature-correct", "12.3", W, alt, body, illustrative=True,
                notes="L8 (lockups/20261028_L8-Monogram-Master.svg) at its 48 px minimum (Rule 03.4), in Rule 03.5's colors: "
                      "Charcoal with signature red on White, Newsprint with signature red on Charcoal. Our fifth edition's quiet "
                      "signatures sent small headers and video corners to an opaque compact signature; L8 is the one monogram "
                      "(D2-193). The steps are chapter 11's at 360 px (S.99002's states), on Charcoal. The report title is "
-                     "chapter 01's invented Report example.")
+                     "chapter 01's invented Report example. The video still is the top right quarter of a 1,920 by 1,080 px "
+                     "frame at half size: L8 at 96 px wide, as chapter 23's frames draw it (A38), 24 px in and from y 18, "
+                     "above the graphics-safe area's dashed edge at y 54 and x 1,824 (DR-382, D4-1014).")
 
 
 @spec
