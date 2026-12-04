@@ -858,7 +858,7 @@
     },
     {
       "id": "23.13",
-      "title": "Show a chart with its whole source line on screen, across the width the frame allows.",
+      "title": "Show a chart with its source line on screen, across the width the frame allows.",
       "rule": [
         "Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or notes on screen, since the voice reads the finding. Set a source line under the chart for as long as the chart shows, and keep both clear of the caption zone and YouTube’s watermark. On a 1,920 by 1,080 px frame the chart spans the safe area’s whole 1,728 px over its whole source line. On a 1,080 by 1,920 px frame it runs 660 px wide, over a short source line that keeps the publisher, the table, the period and the qualification, set in a column 660 px wide on the band; the voice names the source, and the whole line runs word for word in the video’s description, in its transcript and on the chart’s page."
       ],

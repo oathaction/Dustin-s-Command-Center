@@ -1434,7 +1434,8 @@ R['23.12'] = {
     'fail_element': 'A video YouTube suggests',
 }
 R['23.13'] = {
-    'title': 'Show a chart with its whole source line on screen, across the width the frame allows.',
+    # DR-397 (chat 14d, the batch's Q14d-3): "whole" leaves the title, since version B shows a short line (ED14d-3)
+    'title': 'Show a chart with its source line on screen, across the width the frame allows.',
     # DR-373 (board 2, A3): version B on the upright frame, the short line on screen, the source spoken, S04's whole line
     # in the description, the transcript and the chart's page (W8's facts)
     'rule': ['Draw a chart in a video with the chart kit, as wide as the safe area allows, with no title, measure line or '
@@ -3081,8 +3082,14 @@ def s23_captions():
     if not lst:
         stop(wide['file'], 'the WebVTT file holds no cue')
     h = e['head']
-    body = ''.join(f'<tr><td data-k="{h[0]}">{c["start"]}</td><td data-k="{h[1]}">{c["end"]}</td>'
-                   f'<td data-k="{h[2]}">{_esc(c["text"])}</td></tr>' for c in lst)
+    # DR-399 (chat 14d, Q14d-6): on a phone the table's box is 264 to 332 px and its content could not go under 348 px,
+    # since a time such as 00:00:01.700 and the word Regulations.gov. had no place to break. A time may now break before
+    # its milliseconds and a web address before its domain, as break_code() breaks a token between segments; no
+    # character changes, so the cells still read as the file holds them (DD14d-4)
+    tbrk = lambda x: re.sub(r'\.(?=\d)', '<wbr>.', x)
+    wbrk = lambda x: re.sub(r'(?<=[A-Za-z])\.(?=[a-z])', '<wbr>.', x)
+    body = ''.join(f'<tr><td data-k="{h[0]}">{tbrk(c["start"])}</td><td data-k="{h[1]}">{tbrk(c["end"])}</td>'
+                   f'<td data-k="{h[2]}">{wbrk(_esc(c["text"]))}</td></tr>' for c in lst)
     cut = lambda f: next((v for k, v in e['cuts'].items() if k in f['file']), '')
     links = ''.join(_line('pl', f, e['file_line'].format(cut=cut(f), fmt=e['formats'][f['format']])) for f in files)
     # AL14-6: the transcript, the video's words as one page, opens from the same place as its caption files (AL-63, AL-71)

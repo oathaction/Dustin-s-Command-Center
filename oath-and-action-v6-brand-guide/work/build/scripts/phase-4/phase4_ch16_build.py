@@ -1369,7 +1369,7 @@ SB_PCT = int(5 * round((SB_CELL - 2) / 1920 * 100 / 5))
 
 def frame(t, kind, label, said, r, grow=False):
     """One storyboard frame at 16:9: its start time above, its picture in type and tokens, the words said below. grow:
-    a cell drawn in type takes its content's height where that runs past 16:9 (DR-380, the correct plate)"""
+    a cell drawn in type takes its content's height where that runs past 16:9 (DR-380 and DR-396, both plates)"""
     if kind in A21_KEYS:
         words = f'<p class="said sm">{said}</p>' if said else ''
         return (f'<div><p class="lab num">{t}</p><div class="mt8">{a21(A21_KEYS[kind], switch="none")}</div>'
@@ -1409,7 +1409,9 @@ def s16_10_correct():
 
 def s16_10_failure():
     r = R['16.10']
-    cells = ''.join(frame(t, k, lab, s, r) for t, k, lab, s in r['fail_frames'])
+    # DR-396 (chat 14d, the batch's Q14d-2): the failure plate's cells grow with their words as the correct plate's do, so
+    # the host cells' words are not cut at a 1,024 px window (DD14d-1)
+    cells = ''.join(frame(t, k, lab, s, r, grow=True) for t, k, lab, s in r['fail_frames'])
     html = css(VF) + f'<div class="w"><p style="margin-bottom:16px">{ILLUS}</p><div class="sb">{cells}</div></div>'
     return spec('s-16-10-failure', html, '16.10', r['failure_alt'], illustrative=True)
 
