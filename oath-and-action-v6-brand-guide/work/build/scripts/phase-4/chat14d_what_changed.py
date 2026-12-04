@@ -95,6 +95,7 @@ src = open(STYLE_SRC, encoding='utf-8').read()
 style = src[src.find('<style>') + 7:src.find('</style>')]
 facts = ''.join(f'<div class="fact"><b>{escape(f[0])}</b><span>{escape(f[1])}</span></div>' for f in FACTS['facts'])
 toc = ''.join(f'<li><a href="#{it["id"]}">{escape(it["short"])}</a></li>' for it in ITEMS)
+toc += ''.join(f'<li><a href="#{x["id"]}">{escape(x["title"])}</a></li>' for x in FACTS['sections'])
 extra = ''.join(f'<h2 id="{s["id"]}">{escape(s["title"])}</h2>' + ''.join(f'<p>{escape(p)}</p>' for p in s['words'])
                 + ('<ul>' + ''.join(f'<li>{escape(li)}</li>' for li in s.get('list', [])) + '</ul>' if s.get('list') else '')
                 for s in FACTS['sections'])
