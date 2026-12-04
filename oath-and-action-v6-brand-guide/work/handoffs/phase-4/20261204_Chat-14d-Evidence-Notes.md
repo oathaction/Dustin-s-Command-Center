@@ -20,6 +20,10 @@ Written December 4, 2026 by the evidence reader (brief section 3.1). I write onl
 
 The build reported 0 faults on all eight views. I have not touched any of these files since, and I will not restore them, since the brief forbids me `git checkout --`. Whether to keep this A38 build or put back 6ae95c3c's files is the main session's and the engineer's call.
 
+19:44 UTC, the main session's ruling (relayed to me): `--page-words` belongs to the chapter generators, not to `oa-app.mjs`; the A38 build stays, since its 21 export files match the engineer's 19:39 scratch build byte for byte (D4-1020). I ran no kit, build or generator command after that, and read A38's words from the files on disk and from the generator's source.
+
+19:45 UTC (clock read 19:45:21): E4 and E5 signed below, both **PASS**, with one finding outside the sign-off (Rule 23.13's title). Handing back.
+
 ## Sign-offs
 
 In chat 14b's form (SB-1): each item, the words, the source read, and PASS or a fault with the smallest fix.
@@ -53,26 +57,50 @@ E3 matches chat 14's FU1 on every point. One thing stays unread, as in FU1 (RL14
 
 ## E4, the cue for S04's two labels (DR-390)
 
-Waiting for the editor's cue (`20261204_Chat-14d-Editor-Notes.md`).
+Read from `PAGES['A38']['cues']` in `phase4_ch23_build.py` and from the vertical caption file on disk (`20261201_Video-S04-Captions-Vertical.vtt`), against `s04.json`'s `labels.row_words` and `notes[2]`, `census-cps-voting-age-gap-moe.csv` and its meta, and `census-cps-reported-voting.csv`.
 
-## E5, A21's S04 at scale 2.4 (DR-381)
+| Item | Words | Verdict | Source read, and the reason |
+|---|---|---|---|
+| E4, A38's cues 26.8 to 28.5 and 28.5 to 30.0, after "We worked out each margin of error / from figures the Bureau publishes." | "Too close to call: at its margin." / "No clear change: inside it." | **PASS** | "Too close to call (−1.0)" labels 45 to 64 only: 71.0 in 2020 to 70.0 in 2024, a fall of 1.0 against a 90 percent margin of 0.9556 (the moe file's `change_2020_to_2024_45_to_64`), which notes[2] calls "a margin of about 1.0, too close to call because the published rates are rounded to a tenth". The change sits at its margin, so "at its margin" says what the label means. "No clear change (+0.2)" labels 65 and over only: 74.5 to 74.7, a rise of 0.2 against a margin of 1.0523, which notes[2] gives as 1.1, "within the margin"; "inside it" says the same. "its" and "it" refer back to "each margin of error" in the cue before, the group's own margin, as notes[2]'s first sentence frames it ("Each label tests a group’s change against its own 90 percent margin of error"). Neither cue claims a direction or a cause. The cue rules hold: 33 characters in 1.7 s (19.4 a second) and 27 in 1.5 s (18.0); the cue before now 34 in 1.8 s (18.9); 37 cues, none overlapping, none over 34 characters a line, each 1 to 7 s, 0 faults (script on the vertical caption file). The transcript carries both cues |
 
-Waiting for the engineer's A21 rebuild (`20261204_Chat-14d-Engineer-Notes.md`).
+## E5, A21's S04 at scale 2.4 (DR-381), and A38's changed chart words
+
+Read from `work/build/app-kit/plates/a21.json` (written 19:36:54 UTC, in commit 6ae95c3c), A21's seven exports and their manifest entries, the renderer's chart code (`renderers/video-frame.mjs`, `chart_parts()`), and for A38, `specs/a38-video-frames.json`, `plates/a38.json` as now on disk, the transcript and caption files on disk, and `R['23.13']` and `PAGES['A39']` in `phase4_ch23_build.py`. I viewed four of A21's seven PNGs: the 0:08 storyboard, the 0:30 storyboard with its safe areas, the upright frame and the upright frame with the misheard caption. A21's legend lines and alts are the kit's stand-ins until the editor's item 5, and I did not judge them.
+
+| Item | Words or drawing | Verdict | Reason |
+|---|---|---|---|
+| E5a, A21's four frames: the chart's values and labels | Ticks 40, 50, 60, 70, 80%; "2024" and "2020"; 18 to 24, 47.7 and 51.4, "Down 3.7 points"; 25 to 44, 60.2 and 62.6, "Down 2.4 points"; 45 to 64, 70.0 and 71.0, "Too close to call (−1.0)"; 65 and over, 74.7 and 74.5, "No clear change (+0.2)" | **PASS** | Every figure matches `census-cps-reported-voting.csv`'s citizen rows for 2020 and 2024, and every label is `s04.json`'s `row_words`; the scale is the measure line's 40 to 80 percent. Read in the plate's markup (script) and by eye on the PNGs; the same on all four frames |
+| E5b, nothing redrawn | The chart in each frame | **PASS** | The renderer takes the drawing from the chart kit's own `K.draw(spec, rows, {width: px})` and the source line from the kit's `K.figure` (`chart_parts()`); the plate's SVG carries the kit's marks (`data-oa-form="dumbbell"`, `data-oa-width` 408 on the upright frames, 720 on the landscape ones). The two landscape frames' chart SVG is identical, character for character, to A38's approved `1920-s04` (commit 6ae95c3c), the S04 at 720 px that DR-381 names |
+| E5c, the source line | S04's whole line on all four frames | **PASS** | Identical to `s04.json`'s `source_line` on every frame (script, tags removed): "Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose." Four lines under the chart on the landscape frames, eight on the Charcoal band on the upright ones |
+| E5d, the chart's words at their floor | The smallest chart word, and the source line | **PASS** | The kit's smallest chart word and its source line are 13 px (`kit.css`, `.oac-source` 13px/18px; the plate's chart text 13 and 14 or 15 px). Drawn 2.4 times on the landscape frames, 31.2 px, and 1.875 times on the upright ones, 24.4 px: the renderer's own floor for a chart word, "the chart kit’s 13 px at the frame’s scale", and none under it. The engineer reports the build at 0 faults (19:37 UTC); I did not rerun it |
+| E5e, the captions on A21's frames | 0:08 "Citizens 18 to 24 reported voting / at 47.7 percent, down 3.7 points"; 0:30 "So the gap between the youngest and the oldest / grew from 23 points to 27."; the misheard frame "… at 47.7 percent, down 37 points" | **PASS** | 47.7 and 3.7 match the data; the gap is 23.1 in 2020 and 27.0 in 2024 (S04's notes[0]), so "23 points to 27" holds. "down 37 points" is Rule 16.11's failure example, the automatic caption's mishearing (`R['16.11']['bad_lines']`), drawn on purpose |
+| E5f, A38's version B short source line (`1080-s04-short`, `source_short`) | "Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action." | **PASS** | Each phrase is in S04's whole line (the generator's `phrases_in` stop, and read by me); A38's plate on disk draws exactly these words on the upright chart frame. It keeps the four parts Rule 23.13's row names: the publisher, the table (Table A-1 is the Current Population Survey's voting supplement table), the period and the qualification, which bears on the chart's two margin labels. The chart on that frame is the kit's at 286 px, with the same values and labels as E5a |
+| E5g, the spec's notes for version B's two files | "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page." and "The upright cut’s chart frame with its safe areas drawn (DR-373)." | **PASS** | The same facts as W8, checked in the next row |
+| E5h, W8's line (`R['23.13']['upright_line']`) | "This upright frame shows a shorter source line, and the voice names the source. The chart’s whole source line runs word for word in the video’s description, in its transcript and on the chart’s page." | **PASS** | The voice names the source: "The Census Bureau asks a sample of citizens …" at 0:03 and "The figures come from Table A-1 / of the survey’s voting supplement, / November 2020 and 2024." at 0:40 to 0:45.5. The description: `PAGES['A39']['video_description']` prints `S04["source"]`, which is `s04.json`'s `source_line`. The transcript on disk holds the whole line word for word (script). The chart's page: the chart kit's S04 figure, which prints the spec's `source_line` (the same `K.figure` that writes A21's line). The caption files on disk hold no whole line, as DR-373 sets, and W8 does not claim they do |
+| E5i, Rule 23.13's figures for the two frames (`specs`, "Landscape" and "Vertical") | "… the chart 720 px wide on the layout, 1,728 px exported, from x 96; its smallest word 31.2 px"; "Laid out at 468 by 832 px and drawn 2.31 times: the chart 286 px wide on the layout, 660 px exported, from x 120; its smallest word 30 px, 10.8 px on a 390 px phone" | **PASS** | From `a38-video-frames.json`: 720 × 2.4 = 1,728 and 13 × 2.4 = 31.2; 468 × 2.3077 = 1,080 and 832 × 2.3077 = 1,920; 286 × 2.3077 = 660.0; 13 × 2.3077 = 30.0, and 30 × 390 ÷ 1,080 = 10.8 |
+
+**A finding outside the sign-off, for the main session.** Rule 23.13's title still reads "Show a chart with its whole source line on screen, across the width the frame allows." Its rule sentence, its "Source line" row and W8 now say the upright frame shows a short line and puts the whole line in the description, the transcript and the chart's page. So the title no longer holds for the upright frame. DR-373 names the rule sentence and the row, not the title. Smallest fix, if the main session counts the title as part of the rule sentence DR-373 changes: "Show a chart with its source line on screen, across the width the frame allows." Otherwise it goes to Dustin. It is the editor's file; I changed nothing.
+
+**A figure for the record, with no change asked.** A21's upright frame draws the chart at 408 px, 1.875 times, so its smallest chart word exports at 24.4 px, about 8.8 px on a 390 px phone. A38's version B draws its smallest at 30 px, 10.8 px on that phone. Both sit at the kit's floor as the renderer defines it, and DR-381 sets A21's upright frame only by the shared zone.
 
 ## Routine calls
 
 - D4-xxx | E2 passes with the Congress's years as Congress.gov gives them (startYear 2023, endYear 2024), though the Record shows the 118th sat on January 2 and 3, 2025 | The clause stays true, and holding it to the day would fault every Congress label on the approved chart by the same standard
 - D4-xxx | E1 passes with nine unnamed states' reporting differences left to the card's line and Table 7 | No word in the post is untrue of any state, and the post follows Table 7's own form, a definition and then footnotes
+- D4-xxx | E4 reads "at its margin" as true of a 1.0 fall against a 0.96 margin | S04's notes[2] calls the same pair "about 1.0" and too close to call because the rates are rounded to a tenth; the cue says no more than the note
+- D4-xxx | E5 judges A38's chart words from the files on disk and the generator's source, not the pictures | The main session's 19:41 and 19:44 messages: A38's exports rebuild later, and no kit or build command
 
 ## Done
 
 - E1: S95's card line, the post's three sentences and A34's alt, PASS (19:06 UTC).
 - E2: S17's title, PASS (19:06 UTC).
 - E3: W1's facts, PASS on the agency, the survey, the two ways and the date (19:06 UTC).
+- E4: the label run, "Too close to call: at its margin." and "No clear change: inside it.", PASS (19:45 UTC).
+- E5: A21's four frames (values, labels, source line, the kit's own drawing, the floor, the captions), PASS; A38's version B short source line, its manifest notes, W8's line and Rule 23.13's figures, PASS (19:45 UTC).
 
 ## Requests
 
-None.
+- Main session (for the editor's file, `phase4_ch23_build.py`, `R['23.13']['title']`): the title "Show a chart with its whole source line on screen, across the width the frame allows." no longer holds for the upright frame under DR-373. Smallest fix, if DR-373's change to the rule sentence covers the title: "Show a chart with its source line on screen, across the width the frame allows." Otherwise, a question for Dustin.
 
 ## Not fixed
 
@@ -89,9 +117,15 @@ None.
 - The Federal Register record, the GPO HTML and PDF of FR Doc. 2026-22322: title, agency, citation, dates, addresses, the questions passage, no correction, no word starting "vot".
 - Census.gov's CPS page and its voting "About" page on who sponsors and who conducts the CPS.
 - BJS's jurisdiction notes on Massachusetts' county prisoners.
+- E4: the two cues against `s04.json`'s notes[2] and `row_words`, the moe file's change rows and the rates file; the whole cue list in the vertical caption file on disk by script (37 cues, 0 faults on duration, rate, line length and overlap); the transcript holds both cues.
+- E5: A21's plate by script (chart words and sizes on all four frames, the source line against `s04.json`, the landscape chart SVG against A38's `1920-s04` in commit 6ae95c3c), the renderer's `chart_parts()` by reading, the seven exports' sizes from their PNG headers and their manifest entries, and four PNGs by eye. A38's `1080-s04-short` and `1920-s04` source lines in `plates/a38.json` on disk by script; the transcript and four caption files on disk for the whole line; `PAGES['A39']['video_description']` and `R['23.13']` read in the generator; Rule 23.13's figures by arithmetic from `a38-video-frames.json`.
 
 ## Not tested
 
 - The Regulations.gov docket page and API (403 and 429).
 - Whether the card line sets in three lines and passes the kit's check: the editor measured it in chat 14c (W5b's table); the engineer's kit check after the edit decides it, and I did not rerun it.
 - A36's story line and `view_alts.story` as placed: they take the same sentence, which E1a covers; I have not read the typed copies, which the editor writes in item 12.
+- A21's legend lines and alts, and A38's alts: stand-ins until the editor's words land, not judged, as the main session asked.
+- A21's and A38's builds and checks: I ran neither after 19:41 (my one A38 run, above, was a fault). The 0-fault results are the engineer's and that run's own report.
+- A38's pictures for version B against the final rebuild: the exports on disk are from my 19:41 run, which the main session says match the engineer's scratch build; I judged the words only.
+- A21's 0:08 safe-areas file, its plain 0:30 file and its upright safe-areas file: I viewed four of the seven PNGs; these three share the plate's chart and source markup, checked by script.
