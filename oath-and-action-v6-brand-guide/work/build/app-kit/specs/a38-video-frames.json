@@ -198,7 +198,6 @@
     468,
     832
    ],
-   "board2": true,
    "source_short": true,
    "chart": {
     "px": 286,
@@ -223,7 +222,9 @@
    },
    "export_name": "Video-Frame-S04-Vertical-Short-Source-Line-1080x1920",
    "overlay_name": "Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920",
-   "sign": false
+   "sign": false,
+   "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page.",
+   "overlay_note": "The upright cut’s chart frame with its safe areas drawn (DR-373)."
   },
   {
    "zones": "landscape",

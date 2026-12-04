@@ -1335,6 +1335,12 @@ VF = (f'.sb{{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 16px;alig
       f'flex-direction:column;justify-content:space-between;gap:4px;overflow:hidden;{ty("label")};text-transform:none;letter-spacing:0}}'
       '.vf.dkf{background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal);border-color:var(--oa-color-surface-charcoal)}'
       '.vf .slot{color:var(--oa-color-text-secondary-on-charcoal)}'
+      # DR-380 (board 2, B1; CB-M5): on the correct plate each cell drawn in type keeps 16:9 as its least height and grows
+      # to hold its words at their own sizes: the step's label five lines at 19 px in a 200 px cell, as board 2's sketch
+      # drew it (set inside the 16:9 box it would fall to 12.5 px, under the 13 px floor), and at a 1024 px window the
+      # title and host cells, whose words ran 6 and 10 px past their boxes and were cut. With its overflow visible the box
+      # is no scroll container, so its ratio's automatic minimum height is its content's (CSS Box Sizing 4)
+      '.vfs{overflow:visible}'
       '.np{align-self:flex-start;padding:2px 6px;background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal)}'
       f'.ask{{align-self:flex-start;padding:6px 10px;{ty("ask")};background:var(--oa-color-action-ask-fill-on-newsprint);'  # quick check: the ask's own type, as Rule 18.2's button
       f'color:var(--oa-color-action-ask-label-on-newsprint);box-shadow:inset 0 0 0 1px var(--oa-component-button-ask-keyline-on-newsprint)}}'
@@ -1349,8 +1355,9 @@ SB_CELL = 200
 SB_PCT = int(5 * round((SB_CELL - 2) / 1920 * 100 / 5))
 
 
-def frame(t, kind, label, said, r):
-    """One storyboard frame at 16:9: its start time above, its picture in type and tokens, the words said below."""
+def frame(t, kind, label, said, r, grow=False):
+    """One storyboard frame at 16:9: its start time above, its picture in type and tokens, the words said below. grow:
+    a cell drawn in type takes its content's height where that runs past 16:9 (DR-380, the correct plate)"""
     if kind in A21_KEYS:
         words = f'<p class="said sm">{said}</p>' if said else ''
         return (f'<div><p class="lab num">{t}</p><div class="mt8">{a21(A21_KEYS[kind], switch="none")}</div>'
@@ -1368,13 +1375,15 @@ def frame(t, kind, label, said, r):
         box = f'<div class="vf dkf"><span>{label}</span></div>'
     else:
         box = f'<div class="vf"><span>{label}</span></div>'
+    if grow:
+        box = box.replace('<div class="vf', '<div class="vf vfs', 1)
     words = f'<p class="said sm">{said}</p>' if said else ''
     return f'<div><p class="lab num">{t}</p><div class="mt8">{box}</div>{words}</div>'
 
 
 def s16_10_correct():
     r = R['16.10']
-    cells = ''.join(frame(t, k, lab, s, r) for t, k, lab, s in r['frames'])
+    cells = ''.join(frame(t, k, lab, s, r, grow=True) for t, k, lab, s in r['frames'])
     # E12b-2 (editor, chat 12b): the scale once, over the cells, so each cell's label holds its time alone (CR-22)
     scale = r.get('frame_scale', 'at {pct} percent').format(pct=SB_PCT)
     html = (css(VF) + f'<div class="w"><p style="margin-bottom:16px">{ILLUS}</p>'
@@ -1401,14 +1410,50 @@ CAPF = ('.v9{width:270px;max-width:100%;flex:none}'
         'font-variant-numeric:tabular-nums;overflow-x:auto;max-width:100%}')
 
 
+# DR-381 (board 2, B2): A21's overlays take DQ-4's numbered keys, and each of Rule 16.11's frames its live legend under
+# it, as chapter 23 places A38's: the kit's words for each key (the editor's, from this file) in the caption style, each
+# numeral in the label style, shown and hidden with the plate's switch. The style is chapter 23's block word for word, so
+# the guide draws it once for both chapters (C1's step 3a); the legend sits inside the frame's 270 px wrapper, so its
+# lines wrap at the frame's width
+LG_CSS = (f'.lg{{display:none;margin:8px 0 0;padding:0;list-style:none;{ty("caption")};color:var(--oa-color-text-secondary)}}'
+          '.lg li{margin:4px 0 0}.rw2:has(input:checked) .lg{display:block}'
+          f'.lgn{{display:inline-block;min-width:1.5em;{ty("label")};color:var(--oa-color-text-primary)}}')
+LG_STYLE = f'<style>{LG_CSS}</style>'
+
+
+def lg_style(body):
+    """The legend's block where the plate places a legend: this file's pruning keeps an emptied block"""
+    return LG_STYLE if 'class="lg"' in body else ''
+
+
+def _esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def a21_legend(key):
+    """The kit's legend for one A21 view: each key's numeral and words, in the numerals' order."""
+    if not A21_PLATE.exists():
+        return ''
+    v = next((x for x in json.loads(A21_PLATE.read_text()).get('views', []) if x.get('key') == key), {})
+    seen = []
+    for e in v.get('legend', []):
+        if (e['n'], e['words']) not in seen:
+            seen.append((e['n'], e['words']))
+    if not seen:
+        return ''
+    return '<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(w)}</li>' for n, w in sorted(seen, key=lambda x: x[0])) + '</ul>'
+
+
 def vertical(r, key, bad=False):
-    return (f'<div><p class="lab">{r["scale_note"]}</p><div class="v9 mt8">{a21(key, switch="on")}</div>'
+    lg = a21_legend(key)
+    return (f'<div{" class=\"rw2\"" if lg else ""}><p class="lab">{r["scale_note"]}</p><div class="v9 mt8">{a21(key, switch="on")}{lg}</div>'
             + (f'<p class="mt8">{ILLUS}</p>' if bad else '') + '</div>')
 
 
 def s16_11_correct():
     r = R['16.11']
-    html = (css(CAPF) + '<div class="w"><div class="row">' + vertical(r, '1080-light')
+    v = vertical(r, '1080-light')
+    html = (css(CAPF) + lg_style(v) + '<div class="w"><div class="row">' + v
             + f'<div style="min-width:0;max-width:26rem"><p class="lab">{r["file_head"]}</p><pre class="code mt8" tabindex="0" role="group" aria-label="{r["file_head"]}"><code>{r["vtt"]}</code></pre></div>'
             '</div></div>')
     return spec('s-16-11-correct', html, '16.11', r['correct_alt'], illustrative=True,
@@ -1419,7 +1464,8 @@ def s16_11_correct():
 
 def s16_11_failure():
     r = R['16.11']
-    html = css(CAPF) + '<div class="w">' + vertical(r, '1080-light-misheard', bad=True) + '</div>'
+    v = vertical(r, '1080-light-misheard', bad=True)
+    html = css(CAPF) + lg_style(v) + '<div class="w">' + v + '</div>'
     return spec('s-16-11-failure', html, '16.11', r['failure_alt'], illustrative=True,
                 notes='The same A21 frame with the automatic caption (view 1080-light-misheard), so the caption is the '
                       'one fault.')

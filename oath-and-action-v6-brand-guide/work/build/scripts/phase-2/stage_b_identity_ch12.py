@@ -431,9 +431,11 @@ def _rules():
                  SP_("Size", "From 48 px wide (Rule 03.4)"),
                  SP_("Color", "Rule 03.5: Charcoal with its red ampersand on Newsprint and White, Newsprint with it on "
                               "Charcoal, all White on Prussian"),
-                 # DR-382: the "In a video" row in CB-M1's words
+                 # DR-382: the "In a video" row in CB-M1's words; D4-1013 (ED14d-2): the row defines the graphics-safe
+                 # area, since board 2 printed the sentence word for word
                  SP_("In a video", "Landscape: 24 px in from the side, from y 18 at 1,920 by 1,080 px, wholly above the "
-                                   "graphics-safe area; upright: none, the app's avatar and handle sign it"),
+                                   "graphics-safe area, the EBU R 95 box 96 px in from each side and 54 px from the top "
+                                   "and foot (Rule 23.11); upright: none, the app's avatar and handle sign it"),
                  SP_("Never", "At a watermark's opacity, or as an avatar or a favicon")],
           files=[A + L8["today"], A + "prussian/20261028_L8-Monogram-Master-Prussian-White.svg"],
           related=["03", "23", "24"],

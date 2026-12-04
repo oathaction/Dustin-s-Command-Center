@@ -1,5 +1,5 @@
 {
- "written": "2026-12-02T02:29:02.721Z",
+ "written": "2026-12-04T19:35:12.154Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -1044,7 +1044,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "portrait",
-   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action.",
+   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action.",
    "alt_short": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
    "note": "the chart kit’s own PNG, copied byte for byte (DL13b-5)"
   },
@@ -1056,7 +1056,7 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "square",
-   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action.",
+   "alt": "Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action.",
    "alt_short": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
    "note": "the chart kit’s own PNG, copied byte for byte; the approved second crop, which Instagram does not post (DL13b-5)"
   },

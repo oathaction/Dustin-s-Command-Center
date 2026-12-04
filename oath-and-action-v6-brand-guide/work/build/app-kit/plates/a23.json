@@ -3,14 +3,14 @@
  "type": "substack",
  "title": null,
  "css": "substack.css",
- "written": "2026-12-02T01:32:36.791Z",
+ "written": "2026-12-04T19:35:49.669Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch22_build.py",
    "id": "A23",
-   "sha256": "3d2aa7922e08563e6de7053c868e6a14aac56dbe73ed7d5250df31826b601e6c"
+   "sha256": "671c69a5f08c8081bbee5c2e61ff05dfe6412db16b1d92d360b9c7317df213e0"
   }
  ],
  "symbols": {
@@ -59,7 +59,10 @@
      "panels": 1
     }
    ],
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A23 header-1440\" data-oa-app-type=\"substack\" data-w=\"1440\" data-h=\"172\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1440 172\" role=\"img\" aria-label=\"Substack’s header at a 1440 px window: a Charcoal bar 76 px tall with the Oath &amp; Action wordmark at its left, 24 px tall, and Substack’s buttons as labeled boxes. Its words: “Substack’s navigation”; “The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026”.\"><foreignObject x=\"0\" y=\"0\" width=\"1440\" height=\"172\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1440px;height:172px\"><div class=\"sb\" style=\"width:1440px;height:172px\"><div class=\"sb-head oa-surface-charcoal\" style=\"height:76px;padding:0 25px\"><div style=\"position:absolute;left:25px;top:26px\"><div class=\"sb-wmi\" style=\"width:265px;height:24px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Wordmark-24px-Master\" class=\"sb-on-ch\" width=\"221\" height=\"24\" style=\"position:absolute;left:22px;top:0\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 221 24\"><use href=\"#oa-app-id-20261028-wordmark-24px-master\" x=\"0\" y=\"0\" width=\"221\" height=\"24\"/></svg></div></div><div class=\"kf-part kf-part--charcoal\" data-kit-label=\"platform\" style=\"position:absolute;right:25px;top:18px;width:220px;height:40px;border-radius:8px\"><span>Substack’s buttons</span></div></div><div class=\"sb-nav\" style=\"height:48px\"><div class=\"kf-part kf-part--newsprint\" data-kit-label=\"platform\" style=\"width:480px;height:32px\"><span>Substack’s navigation</span></div></div><p class=\"kf-est kf-est--newsprint\" data-kit-label=\"estimate\" style=\"position:absolute;left:24px;bottom:16px\">The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026</p></div></div></foreignObject></svg></div>"
+   "lines": [
+    "The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026."
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A23 header-1440\" data-oa-app-type=\"substack\" data-w=\"1440\" data-h=\"172\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1440 172\" role=\"img\" aria-label=\"Substack’s header at a 1440 px window: a Charcoal bar 76 px tall with the Oath &amp; Action wordmark at its left, 24 px tall, and Substack’s buttons as labeled boxes. Its words: “Substack’s navigation”; “The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026”.\"><foreignObject x=\"0\" y=\"0\" width=\"1440\" height=\"172\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art oa-surface-newsprint\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1440px;height:172px\"><div class=\"sb\" style=\"width:1440px;height:172px\"><div class=\"sb-head oa-surface-charcoal\" style=\"height:76px;padding:0 25px\"><div style=\"position:absolute;left:25px;top:26px\"><div class=\"sb-wmi\" style=\"width:265px;height:24px\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Wordmark-24px-Master\" class=\"sb-on-ch\" width=\"221\" height=\"24\" style=\"position:absolute;left:22px;top:0\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 221 24\"><use href=\"#oa-app-id-20261028-wordmark-24px-master\" x=\"0\" y=\"0\" width=\"221\" height=\"24\"/></svg></div></div><div class=\"kf-part kf-part--charcoal\" data-kit-label=\"platform\" style=\"position:absolute;right:25px;top:18px;width:220px;height:40px;border-radius:8px\"><span>Substack’s buttons</span></div></div><div class=\"sb-nav\" style=\"height:48px\"><div class=\"kf-part kf-part--newsprint\" data-kit-label=\"platform\" style=\"width:480px;height:32px\"><span>Substack’s navigation</span></div></div><p class=\"kf-est kf-est--newsprint\" data-kit-label=\"estimate\" data-oa-legend-line=\"1\" style=\"position:absolute;left:24px;bottom:16px;width:1066.90625px;height:16.890625px;flex:none\"></p></div></div></foreignObject></svg></div>"
   },
   {
    "key": "header-390",
@@ -80,14 +83,14 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "5ccb97a256202f4d01426ee0365fe2f97a266f6971fcd480edf9f9663d272b46",
-  "work/build/app-kit/oa-app.mjs": "8195df7d8ac98f64f57e25e4eb27481643e3ee90c0c7ad090e6844589b9b9d31",
+  "work/build/app-kit/lib.mjs": "0dcf05ec87c9b8217bc87efab7e3359606e91c221b0a3a952ba551efb9d25765",
+  "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "11ce3d15d6133a703cca9cfb592cdc84c5bc12154e4dd4a6c6429ae206bcbf16",
+  "work/build/app-kit/renderers/kit-frame.mjs": "cdd13ca9fe5244dbbedd336c47a5c8b93612f6442f52884f085b942b46ce454c",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/substack.mjs": "18a46b0b5ce628a94362c37767c81a8360e2f082d88b10f9db37295c269256e8",
-  "work/build/app-kit/renderers/video-frame.mjs": "2ed7af64a669983700f02c135dc79337d8ffe52c14df05fd607c3a1baf155597",
+  "work/build/app-kit/renderers/video-frame.mjs": "724becc1d3aeaa0d2cf54d44dd55adeba1c044c6c0e08ab6db9715a8919a06e3",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a23-substack-wordmark.json": "3262cf178f139242d3f0bef4210f553ff3ec526cc2a1d59ab5bc91a9fb8e5617",

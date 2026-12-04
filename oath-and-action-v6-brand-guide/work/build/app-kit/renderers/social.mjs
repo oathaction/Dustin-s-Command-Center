@@ -433,7 +433,8 @@ async function app_a32() {
     return { key: `profile-${w}`, w: colw, h: 0, measure: true, pad_bottom: 0, theme: 'light', html, judge: false, same_card: true,
       alt: pick(VA(W32, `profile-${w}`), `A32 profile-${w} alt`, `Oath & Action’s profile on Instagram at a ${w} px window, as we drew it: the avatar in a ${av} px circle, the handle and the address labeled Illustrative, the name typed by Instagram, the bio, Instagram’s buttons as a labeled box, then the grid of four posts, each cut to its centered 3:4: the carousel’s first slide, the prison rates card, the laws card and the minimum wage card.`) };
   };
-  return { views: [prof(1440), prof(390)], kit_css: card.css, words_records: [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A35' }] };
+  // DR-378 (chat 14d): A32's own entry (its tags, alts and legend lines) joins the words its plate is checked against
+  return { views: [prof(1440), prof(390)], kit_css: card.css, words_records: [{ generator: GEN23, id: 'A32' }, { generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:profile' }, { generator: GEN23, id: 'A33' }, { generator: GEN23, id: 'A35' }] };
 }
 // A37 (DD-3 10.3, 11; DL13b-9): the link card for S24's own chart page, A09's layout drawn by share-image.mjs's render()
 // with S24's words (A09's own plate does not change), as X's large card and Threads' preview draw it, the post's words beside it

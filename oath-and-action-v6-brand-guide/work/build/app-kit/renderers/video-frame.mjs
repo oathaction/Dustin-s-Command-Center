@@ -559,7 +559,9 @@ ${r.css}${extra}</style>
         const of = stem(v.overlay_name) + '.png';
         await p.screenshot({ path: path.join(o.exports, of), clip: { x: 0, y: 0, width: W, height: H } });
         manifest.files.push({ file: of, spec: spec.id, platform: v.platform, format: 'png', theme: 'light', size: `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`,
-          view: v.key, device_scale: v.scale, overlay: 'safe areas', ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}), ...(v.dd4 ? { still: true, legend } : v.keyed ? { legend } : {}) });
+          view: v.key, device_scale: v.scale, overlay: 'safe areas', ...(v.safe_basis === 'studio' ? { safe_basis: 'studio' } : {}), ...(v.dd4 ? { still: true, legend } : v.keyed ? { legend } : {}),
+          // DR-390, DR-393 (chat 14d): the safe-areas file's own note, the editor's words, where the content file gives one
+          ...(v.overlay_note ? { note: v.overlay_note } : {}) });
         rec.overlay_png = of;
       }
     }
@@ -868,7 +870,7 @@ async function render_dd4(spec) {
       html: sym.html, raw, alt: fw.alt || null, alt_lead, layers, live: zones.words, exclude: [], zones, sign, floor_px: null, dd4: true, kind: v.kind, ori, board2: !!v.board2,
       chart_px: chart ? chart.w : null, chart_h: chart ? chart.h : null, export_name: v.export_name, overlay_name: v.overlay_name || null, caption: cap,
       safe_basis: 'platform', source_gap: chart ? chart.gap : q(24), min_gap_band: 16, band_from_ink: chart && chart.in_band ? chart.from_ink : null, gap_src_cap: 24,
-      min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null });
+      min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null, overlay_note: v.overlay_note || null });
   }
   return {
     id: spec.id, type, dd4: true, css: VF21_CSS + VF38_CSS, kit_css, views, symbols, chart_faults: [...chart_faults, ...short_faults], source: src_line, chart_source: src_line,
@@ -941,7 +943,10 @@ function dd4_alt(v, words, r) {
     const chart = words.filter((x) => x.svg).map((x) => x.text).join(', ');
     body = ` Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read ${chart}. Under it, the source line: “${by('source')}”`;
   }
-  const alt = `${v.alt_lead}${body}${/[.”]$/.test(body) ? '' : '.'}${capw ? capw + '.' : ''}`.replace(/”\./g, '.”').replace(/\?”\./g, '?”');
+  // the editor's item 9 (chat 14d): the caption is quoted as it shows, and the sentence closes after the quotation, so the
+  // alt adds no period the caption never shows ("…: “Citizens 18 to 24 reported voting”.")
+  const alt = `${v.alt_lead}${body}${/[.”]$/.test(body) ? '' : '.'}`.replace(/”\./g, '.”').replace(/\?”\./g, '?”')
+    + (capw ? capw + (/[.?!]$/.test(cap) ? '' : '.') : '');
   r.composed.push({ where: `A38 frames.${v.key}.alt`, words: alt });
   return alt;
 }
