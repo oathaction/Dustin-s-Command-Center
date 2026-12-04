@@ -212,7 +212,8 @@ DECISIONS = [
         'codes': 'DR-350; the register’s rows Version B’s captions file, ED14-3, DD14-NF3 and A line under DR-350’s second tall frame',
         'what': None,   # filled from the phones' measures (sec_a3_words)
         'rec': 'Version B, with the source spoken, and S04’s whole source line in the description, the transcript and the chart’s page.',
-        'why': 'A source line no phone can read is not one a viewer meets; the creative director recommends B.',
+        'why': ('Version B draws S04’s words at 10.8 px where A draws 8.8, and its whole line still reaches every viewer in '
+                'the description, the transcript and the chart’s page; the creative director recommends B.'),
         'see': 'x-a3',
     },
     {
@@ -331,10 +332,11 @@ DECISIONS = [
         'see': 'x-b4',
     },
     {
-        'id': 'B5', 'grp': 'B', 'byname': True, 'title': 'Chapter 20’s files table draws “1080x1350” as “1080×1350”',
+        'id': 'B5', 'grp': 'B', 'byname': True, 'title': 'Chapter 20’s files table draws “1200x630” as “1200×630”',
         'codes': 'CD-S11 (chapter 20)',
         'what': ('Inter’s contextual alternates turn the x between two numbers into a multiplication sign, so the table '
-                 'prints a file name no file has. Chapters 22 and 23 set file names with them off.'),
+                 'prints the share preview’s file name as one no file has. The register names the same fault as it showed in '
+                 'chapters 22 and 23 (“1080x1350”), which now set file names with them off.'),
         'rec': 'The same setting on file names in chapter 20’s table, font-variant-ligatures: no-contextual.',
         'why': 'A producer who types the name from the table then finds the file.',
         'see': 'x-b5',
@@ -383,16 +385,16 @@ DECISIONS = [
                  'whole. Substack’s post page measures 85.9 to 88.3 percent under Substack’s own layout.'),
         'rec': ('Rule 05.1 binds the layouts we compose, and an approved chart placed whole is measured as information; '
                 'Rule 05.1 gains the editor’s sentence (W7).'),
-        'why': 'A chart’s ground is set by its data, and the approved kit already passed its own review.',
+        'why': 'Each share follows from an approved chart’s drawing, which passed its own review at Gate 3 (G3-02).',
         'see': 'x-b9',
     },
     {
         'id': 'B10', 'grp': 'B', 'byname': True, 'title': 'Forced colors repaint every kit frame',
         'codes': 'The accessibility reader’s “For Dustin”; the register’s row Forced colors in the kit’s frames',
         'what': ('In a forced-colors mode, which Windows’ contrast themes use, the browser repaints every kit frame in system '
-                 'colors, the approved chapters’ frames included. A frame’s Newsprint ground and its Charcoal band both '
-                 'turn black, so the band its alt names no longer shows. The words, overlays, numerals and switches stay '
-                 'readable.'),
+                 'colors, the approved chapters’ frames included. A frame’s Newsprint ground and its Charcoal band both take '
+                 'the theme’s one background color, black in the accessibility reader’s run and white in this board’s light '
+                 'one, so the band its alt names no longer shows. The words, overlays, numerals and switches stay readable.'),
         'rec': 'forced-color-adjust: none on .oa-app-art at the next shared kit change, so a frame shows as drawn, as an image does.',
         'why': 'A frame stands for a picture we post, and a picture keeps its colors in that mode.',
         'see': 'x-b10',
@@ -448,7 +450,10 @@ def load_inputs():
         if m:
             I['dims'].setdefault(m.group(2), []).append({'verdict': m.group(1), 'row': m.group(3), 'measured': m.group(4).strip()})
     tail = [ln for ln in r.stdout.splitlines() if re.match(r'^\d+ of \d+ exports pass', ln.strip())]
-    I['dims_summary'] = tail[-1].strip() if tail else ''
+    m = re.match(r'^(\d+) of (\d+) exports pass', tail[-1].strip()) if tail else None
+    waived = len([1 for v in I['dims'].values() for r in v if 'waiver' in r['verdict']])
+    I['dims_summary'] = (f'{m.group(1)} of {m.group(2)} manifest entries pass, one of them under a named waiver (D4-916)' if m else 'no summary line')
+    I['dims_waived'] = waived
     caps = CAPS / 'caps.json'
     I['caps'] = json.loads(caps.read_text()) if caps.exists() else {}
     kitf = BB / 'kit-facts.json'
@@ -506,6 +511,7 @@ def dims_line(file):
 # ================================================================ pictures
 
 SAVED = {}
+REGIONS = {}   # each scrolling box's label is unique (axe: landmark-unique)
 
 
 def save_webp(src, name, crop=None, scale=None):
@@ -548,7 +554,9 @@ def wide_fig(fn, pw, ph, alt, cap, dpr=1):
     """A file wider than the column: at true size in a box that scrolls sideways, with a fitted view beside it."""
     w, h = round(pw / dpr), round(ph / dpr)
     short = re.sub(r'\s+', ' ', alt.split(':')[0])[:120]
-    return (f'<figure class="pic widefile"><div class="scrollbox" tabindex="0" role="region" aria-label="{e(short)}, at true size; '
+    REGIONS[fn] = REGIONS.get(fn, 0) + 1
+    again = f', shown here a {["", "", "second", "third", "fourth", "fifth"][min(REGIONS[fn], 5)]} time' if REGIONS[fn] > 1 else ''
+    return (f'<figure class="pic widefile"><div class="scrollbox" tabindex="0" role="region" aria-label="{e(short)}, {n(pw)} by {n(ph)} px ({e(fn)}){again}, at true size; '
             f'scroll sideways to see all of it"><img src="img/{fn}" width="{w}" height="{h}" loading="lazy" decoding="async" '
             f'alt="{e(alt)}"></div><div class="fitted"><img src="img/{fn}" width="{w}" height="{h}" loading="lazy" decoding="async" '
             f'alt="The same file fitted to the column: {e(short)}."></div><figcaption>{cap} <span class="note">At true size in the box, '
@@ -601,6 +609,1121 @@ def cap_fig(key, name, alt, cap, dpr=1, tag=None, link=True):
 
 def row(*figs, cls='cmp'):
     return f'<div class="{cls}">' + ''.join(figs) + '</div>'
+
+
+# ================================================================ measures the board makes itself
+
+def newsprint_share(src):
+    """Share of a file's pixels within 12 levels of Newsprint on every channel (this board's own measure)."""
+    import numpy as np
+    a = np.asarray(Image.open(src).convert('RGB')).astype(int)
+    return 100 * float((np.abs(a - np.array([0xDC, 0xD9, 0xD2])).max(axis=2) <= 12).mean())
+
+
+def pdf_pages(pdf, tag):
+    """A43's pages as PNGs at 72 dpi (1,080 by 1,350 px), into scratch; returns their paths."""
+    d = BB / f'pdf-{tag}'
+    d.mkdir(parents=True, exist_ok=True)
+    if not list(d.glob('page-*.png')):
+        subprocess.run(['pdftoppm', '-r', '72', '-png', str(pdf), str(d / 'page')], check=True, stderr=subprocess.DEVNULL)   # poppler warns on A43's Type 3 Inter (CR-11)
+    return sorted(d.glob('page-*.png'), key=lambda p: int(re.search(r'(\d+)\.png$', p.name).group(1)))
+
+
+def kit_words(key):
+    """The smallest word in exported px by part, from the scratch kit's facts for A38 (the run that matched the exports)."""
+    f = KIT_OUT / 'a38/facts.json'
+    if not f.exists():
+        return None
+    v = [x for x in json.loads(f.read_text())['views'] if x['key'] == key]
+    if not v:
+        return None
+    out = {}
+    for x in v[0]['words']:
+        k = 'chart' if x.get('svg') else x.get('part')
+        out[k] = min(out.get(k, 1e9), x['size'])
+    return out
+
+
+def phone_px(px):
+    return round(px * 390 / 1080, 1)
+
+
+# ================================================================ the decisions
+
+def sec_decisions():
+    a3 = next(d for d in DECISIONS if d['id'] == 'A3')
+    A, B = kit_words('1080-s04-whole'), kit_words('1080-s04-short')
+    if A and B:
+        a3['what'] = (f'Rule 23.13 sets chart S04 in an upright video frame with its whole source line on screen. On a 390 px '
+                      f'phone, version A draws S04’s words and its source line at {phone_px(A["chart"])} px and its captions '
+                      f'at {phone_px(A["captions"])} px. Version B draws the chart larger under a short source line, so its '
+                      f'smallest word reaches {phone_px(B["chart"])} px, and S04’s whole line moves to the description, the '
+                      'transcript and the chart’s page. Version B’s caption file carries the source as the voice says it, '
+                      'so a viewer who reads captions alone never meets the whole line; AL-73 gives three ways to carry it. '
+                      'Choosing version B also changes Rule 23.13’s rule sentence and its “Source line” row.')
+    else:
+        a3['what'] = slot('The smallest words of versions A and B, from the scratch kit’s facts.')
+    b7 = next(d for d in DECISIONS if d['id'] == 'B7')
+    b7['rec'] = ('S17’s title in the evidence reader’s words as the editor reads them (W4). S95’s card line takes '
+                 '“States count prisoners in different ways.” and its post words take three sentences from S95’s measure '
+                 'line, its table’s footnote and S19’s note (W5), for an evidence reading in the apply pass before anything '
+                 'changes; A34 and A36 follow. The default folder becomes $TMPDIR, which changes no chart.')
+    plain_ = [d['id'] for d in DECISIONS if not d.get('byname')]
+    named = [d['id'] for d in DECISIONS if d.get('byname')]
+    reply = f'Board 2: items {listed(plain_)} as recommended; and by name, items {listed(named)} as recommended.'
+    out = []
+    for g, gname, gid in GROUPS:
+        items = []
+        for d in [x for x in DECISIONS if x['grp'] == g]:
+            lines = ''
+            if d.get('lines'):
+                lines = ('<table class="stack defaults"><thead><tr><th scope="col">Codes</th><th scope="col">What it is</th>'
+                         '<th scope="col">Default</th></tr></thead><tbody>' + ''.join(
+                             f'<tr><th scope="row">{e(c)}</th><td data-k="What it is">{e(wt)}</td><td data-k="Default">{e(df)}</td></tr>'
+                             for c, wt, df in d['lines']) + '</tbody></table>')
+            what = d['what'] if d['what'] and d['what'].startswith('<div') else (f'<p>{e(d["what"])}</p>' if d['what'] else '')
+            items.append(
+                f'<li class="dec" id="d-{d["id"].lower()}"><div class="dec-n" aria-hidden="true">{d["id"]}</div><div class="dec-b">'
+                f'<h4 class="dec-h"><span class="vh">Item {d["id"]}: </span>{e(d["title"])}</h4><p class="code">{e(d["codes"])}</p>'
+                + ('<p><span class="label">Settled work: needs your answer by name</span></p>' if d.get('byname') else '')
+                + what + lines +
+                f'<p class="rec"><strong>The studio recommends:</strong> {e(d["rec"])}</p>'
+                f'<p class="why">{e(d["why"])}</p>'
+                f'<p class="seelink"><a href="#{d["see"]}">See item {d["id"]}’s pictures and figures</a></p></div></li>')
+        intro = {
+            'A': 'Your answer approves chapters 22 and 23 and settles the questions they leave open.',
+            'B': ('Each item here changes work you have already approved: chapter 16, 19 or 20, chapter 01 or 05’s rules, or the '
+                  'chart kit. Each needs your answer by name, so the reply line names them.'),
+            'C': 'One item with a default on each line; the low items change nothing a reader meets today.',
+        }[g]
+        out.append(f'<section class="grp" aria-labelledby="h-{gid}"><h3 id="h-{gid}" class="grp-h">Group {g}: {e(gname)}</h3>'
+                   f'<p>{e(intro)}</p><ol class="decs">{"".join(items)}</ol></section>')
+    return (
+        '<section aria-labelledby="h-decide" id="decide"><h2 id="h-decide">What you decide</h2>'
+        f'<p>{n(len(DECISIONS))} items in three groups (DR-368): chapters 22 and 23 first, then the settled work they touch, '
+        'then the low items gathered into one. Each gives its register codes, the facts, the studio’s recommendation and '
+        'its reason; its pictures sit further down the board, with the original beside the proposal at true size. Every '
+        'proposal picture is a studio sketch: no file in the guide or the kit has changed.</p>'
+        + ''.join(out) +
+        '<div class="reply" id="reply"><p class="reply-k">One reply that takes every recommendation</p>'
+        f'<p class="reply-t">“{e(reply)}”</p>'
+        f'<p class="note">Items {listed(named)} change settled work: an approved chapter or rule, or the chart kit, or, for A2, '
+        'how the brand’s hinge shows on social. Each needs your answer by name, so the reply names them.</p>'
+        '<p class="note">To answer an item another way, name it and your answer, as in “A3: version A”.</p></div></section>')
+
+
+# ================================================================ information, no answer asked
+
+CHECKLIST = [
+    ('RL13b-1', 'X’s profile: where the profile photo sits over the header, and its shown size', ['x.header', 'x.avatar'], 'Rule 23.4'),
+    ('RL13b-2', 'Instagram’s profile and grid: the avatar’s size and the grid’s crop', ['instagram.avatar', 'instagram.grid'], 'Rules 23.1 and 23.8'),
+    ('RL14-1', 'LinkedIn’s personal cover: where the profile photo sits over it, at a desktop and a phone width', ['linkedin.banner_personal', 'linkedin.avatar_personal'], 'Rule 23.21'),
+    ('RL14-3', 'YouTube’s player: where its controls, captions and watermark land on an organic video', ['youtube.video', 'video.landscape'], 'Rule 23.11'),
+    ('RL13b2-4', 'The Substack wordmark upload: whether Substack keeps the 3,180 by 288 px file whole; the 21:4 fallback is drawn below', ['substack.wordmark'], 'Rule 22.2'),
+    ('RL14-4', 'TikTok’s support center, read in the app: the organic avatar size, the cover and caption files', ['tiktok.avatar', 'tiktok.cover'], 'Rules 23.1 and 23.18'),
+    ('RL14-7', 'The LinkedIn company page as members see it: where the logo sits over the cover', ['linkedin.page_cover', 'linkedin.page_logo'], 'Rule 23.21'),
+    ('RL14-9', 'The regulations.gov page for docket USBC-2026-0760, opened by hand before a post goes out; the step closes January 4, 2027', ['FU1, the video’s step'], 'Rule 23.12'),
+]
+
+
+def sec_info():
+    rows = {r['id']: r for r in I['specs']['rows']}
+    trs = []
+    for code, what, ids, rule in CHECKLIST:
+        for i_ in ids:
+            if '.' in i_ and i_ not in rows:
+                sys.exit(f'the checklist names a specifications row that does not exist: {i_}')
+        cell = ', '.join(f'<code>{e(i_)}</code>' if i_ in rows else e(i_) for i_ in ids)
+        trs.append(f'<tr><th scope="row">{e(code)}</th><td data-k="What your account shows">{e(what)}</td>'
+                   f'<td data-k="Specifications row">{cell}</td><td data-k="The rule it changes">{e(rule)}</td></tr>')
+    nf = [r for r in I['specs']['rows'] if r['status'] == 'not-found' and r['channel'] in ('substack', 'email', 'x', 'threads', 'instagram', 'youtube', 'tiktok', 'linkedin')]
+    trs.append(f'<tr><th scope="row">The live sizes still unread</th><td data-k="What your account shows">The {num(len(nf))} '
+               'platform rows no page of the platform states, each now the studio’s choice</td><td data-k="Specifications row">'
+               + ', '.join(f'<code>{e(r["id"])}</code>' for r in nf) + '</td><td data-k="The rule it changes">The rule that '
+               'cites each row</td></tr>')
+    # CD-S7: the upright frames and stills side by side at a quarter of their size, with their Newsprint shares
+    ups = ['20261201_Video-Title-Frame-1080x1920.png', '20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png',
+           '20261201_Video-Host-Frame-Name-Plate-1080x1920.png', '20261201_Video-End-Frame-1080x1920.png']
+    stills = [f'20261201_TikTok-Photo-{k}-Of-5-Homeownership-Under-35-1080x1920.webp' for k in range(1, 6)] + ['20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png']
+    figs = []
+    for f in ups + stills:
+        fn, pw, ph = save_webp(EXP / f, stem(f))
+        share = newsprint_share(EXP / f)
+        figs.append(fig(fn, 270, 480, export_alt(f) or f, f'<span class="fname">{e(f)}</span>, shown at a quarter of its size. '
+                        f'Newsprint {share:.1f} percent.', cls='quarter'))
+    weight = sec_weight()
+    return (
+        '<section aria-labelledby="h-info" id="info"><h2 id="h-info">For your information: no answer asked</h2>'
+        '<h3 id="h-handles">The handles and the web address</h3>'
+        '<p>The handles and the web address oathandaction.org stay labeled Illustrative until you relaunch the newsletter '
+        'and the website (DR-365). Once you name them, each goes into one line of its chapter’s generator: the handle into '
+        'chapter 23’s <code>HANDLE</code>; the web address into chapters 20, 22 and 23’s <code>ADDRESS</code>, which '
+        'Rule 20’s masthead and the cards’ links print; and the Substack address into chapter 22’s '
+        '<code>SUBSTACK_ADDRESS</code>. The kit then redraws the content files that print them.</p>'
+        '<h3 id="h-checklist">The checklist for relaunch</h3>'
+        '<p>Screenshots only your accounts can take, and one upload test (DR-366). Until then the chapters keep each figure '
+        'labeled our estimate, and nothing in Phase 4 waits on them. Each line names the specifications row its answer '
+        'changes and the chapter rule that row sets.</p>'
+        '<div class="tablewrap"><table class="stack"><thead><tr><th scope="col">Code</th><th scope="col">What your account shows</th>'
+        '<th scope="col">Specifications row</th><th scope="col">The rule it changes</th></tr></thead><tbody>'
+        + ''.join(trs) + '</tbody></table></div>'
+        + sec_wordmark() +
+        '<h3 id="h-cds7">One band for each upright picture (CD-S7)</h3>'
+        '<p>The creative director accepted the design director’s ruling: a video frame keeps its Charcoal band under its '
+        'captions, above the 672 px the apps keep, and a still keeps its band at its foot. Run to the foot, the band would '
+        'leave A38’s frames at 39 to 44 percent Newsprint, under Rule 05.1’s 60. A38’s four upright frames, then TikTok’s '
+        'five photos and the story, each at a quarter of its size; each opens at true size. The Newsprint shares are this '
+        'board’s own measure, the share of pixels within 12 levels of Newsprint; the design director’s measure gave A38’s '
+        'upright frames 74 to 79 percent and photo 1 62 percent (D4-894).</p>'
+        f'<div class="quarters">{"".join(figs)}</div>'
+        + weight +
+        '<h3 id="h-specwrite">The platform specifications</h3>'
+        f'<p>Chat 14b made the specifications file’s one write this phase: 80 rows became 110 (C-233), with four word limits '
+        f'and chat 15a’s print and slide rows, and no size, safe area or limit moved on the rows it did not name. The file '
+        f'now holds {n(len(I["specs"]["rows"]))} rows. {e(I["dims_summary"])}.</p></section>')
+
+
+def sec_wordmark():
+    """RL13b2-4 with DR-366: today's 3,180 by 288 px wordmark beside the 21:4 fallback the kit drew in scratch, and each in
+    Substack's header at 1440 and 390 px as the kit draws the header (the bar and the wordmark sizes measured by the research
+    lead; Substack's parts as labeled boxes)."""
+    today = BB / 'kit-out-a23-today/a23'
+    fall = KIT_OUT / 'a23'
+    out = ['<h3 id="h-wordmark">The wordmark upload test: today’s file and the 21:4 fallback (RL13b2-4)</h3>'
+           '<p>Substack asks for a wordmark “1344×256 px or larger (a wide, horizontal image)”, and none of the 382 wordmarks '
+           'in its public lists is wider than 21:4. Our file is 11:1, so whether Substack keeps it whole is seen only on your '
+           'account’s first upload. The fallback is ready either way: the application kit drew it in a scratch copy, from a '
+           'copy of A23’s content file at the <code>substack.wordmark</code> row’s 1,344 by 256 px, the 24 px master drawn five '
+           'times with Charcoal around it.</p>', sketch_note(),
+           exp_fig('20261128_Substack-Wordmark-3180x288.png', 'Today’s file, A23.', tag=['Today']),
+           kit_fig(f'{DAY}_Substack-Wordmark-Fallback-21x4-1344x256.png', 'Substack-Wordmark-Fallback-21x4-1344x256',
+                   'The fallback wordmark file, 1,344 by 256 px, 21:4: the Oath & Action wordmark in Newsprint letters with a red '
+                   'ampersand, 1,105 by 120 px, centered on Charcoal, with 119 and 120 px at its sides and 68 px above and below.',
+                   'The 21:4 fallback, drawn by the kit in scratch; 0 faults in its checks.')]
+    pairs = []
+    for w_ in (1440, 390):
+        a, b = today / f'frame-header-{w_}.png', fall / f'frame-header-{w_}.png'
+        if a.exists() and b.exists():
+            hs = 24 if w_ == 1440 else 20
+            fa = cap_fig_path(a, f'Substack-Header-{w_}-Today-Wordmark', f'Substack’s header at a {w_} px window with today’s wordmark file drawn {hs} px tall, so the wordmark’s letters fill it, on the Charcoal bar, with Substack’s buttons and navigation as labeled boxes and the measure note under them.',
+                              labels('Today') + f'The header at {w_} px: the file {hs} px tall, the wordmark {hs} px tall.')
+            fb = cap_fig_path(b, f'Substack-Header-{w_}-Fallback-Wordmark', f'Substack’s header at a {w_} px window with the 21:4 file drawn {hs} px tall, so the wordmark inside it draws about {round(hs * 120 / 256, 1)} px tall, on the Charcoal bar, with Substack’s buttons and navigation as labeled boxes.',
+                              labels('The fallback', 'Studio sketch') + f'The file {hs} px tall, the wordmark inside it about {round(hs * 120 / 256, 1)} px tall.')
+            pairs.append(row(fa, fb))
+    out.append('<p>Each file in Substack’s header, as the kit draws the header at the size we set, 24 px on a desktop and Substack’s 20 px '
+               'cap on a phone. The fallback’s wordmark draws at under half the height unless the publication’s wordmark size is set '
+               'larger.</p>' + ''.join(pairs))
+    return ''.join(out)
+
+
+def cap_fig_path(path_, name, alt, cap):
+    fn, pw, ph = save_webp(path_, name)
+    return wide_fig(fn, pw, ph, alt, cap) if pw > COL else fig(fn, pw, ph, alt, cap)
+
+
+def sec_weight():
+    w, wb = I['now']['weight'], I['before']['weight']
+    pr = w['projection']
+    rows = []
+    for ch, name in (('16', 'Photography, illustration and video'), ('20', 'Web'), ('21', 'The atlas'),
+                     ('22', 'Newsletter and email'), ('23', 'Social and video')):
+        b = pr['phase_4_built'][ch]
+        before = wb['chapters'][ch]['bytes']
+        rows.append(f'<tr><th scope="row">{ch}, {e(name)}</th><td class="num" data-k="Chat 14’s page">{n(before)}</td>'
+                    f'<td class="num" data-k="Page of record">{n(b["bytes"])}</td><td class="num" data-k="Allocation">{n(b["allocation"])}</td>'
+                    f'<td class="num" data-k="Room">{"−" + n(-b["room"]) if b["room"] < 0 else n(b["room"])}</td></tr>')
+    un = pr['unbuilt']
+    return (
+        '<h3 id="h-weight">The page’s weight</h3>'
+        f'<p>The page of record weighs {n(w["bytes"])} bytes, against {n(wb["bytes"])} on chat 14’s page before the review. '
+        f'With chapters {listed(sorted(un))} at their allocations and chapters 22 and 23 held to theirs, the build projects '
+        f'{n(pr["projected_bytes"])} bytes, {n(w["limit"] - pr["projected_bytes"])} under the page’s 16 MB limit '
+        f'({n(w["limit"])} bytes), the one figure that stops a build (DR-271). From the strict build’s report.</p>'
+        '<div class="tablewrap"><table class="narrow stack"><thead><tr><th scope="col">Chapter</th><th scope="col" class="num">Chat 14’s page</th>'
+        '<th scope="col" class="num">Page of record</th><th scope="col" class="num">Allocation</th><th scope="col" class="num">Room</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+        '<p class="note">The projection counts chapters 20 and 21 as built, over their allocations.</p>')
+
+
+# ================================================================ A1: every channel at true size
+
+CHANNELS = [
+    ('ch-substack', 'Substack', 'Chapter 22, Rules 22.1 to 22.7', [
+        ('20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png', 'A22, the logo: B on the Charcoal tile, the one avatar every platform takes (Rule 23.1).'),
+        ('20261128_Substack-Wordmark-3180x288.png', 'A23, the wordmark that takes the place of the publication’s typed name in Substack’s header.'),
+        ('20261128_Substack-Email-Banner-1100x220.png', 'A25, the banner at the head of every email Substack sends.'),
+        ('20261202_Substack-Post-First-Screen-1440x900.png', 'A26, a post’s first screen as a reader meets it at a 1,440 px window.'),
+        ('20261128_Substack-Post-Chart-S28-1456x1309.png', 'A26, chart S28 as a still for a post, drawn at twice the 728 px column.'),
+        ('20261128_Substack-Share-Image-1200x630.png', 'A27, the share image a feed shows beside a post’s link.'),
+        ('20261202_Substack-Welcome-Page-1440x900.png', 'A28, the welcome page at a 1,440 px window.'),
+        ('20261128_Substack-Welcome-Image-1360x630.png', 'A28, the welcome image.'),
+    ]),
+    ('ch-email', 'The working email', 'Chapter 22, Rules 22.8 to 22.11', None),
+    ('ch-x', 'X', 'Chapter 23, Rules 23.4 and 23.5', [
+        ('20261128_X-Header-1500x500.png', 'A30, X’s header.'),
+        ('20261128_X-Post-Laws-By-Congress-1080x1350.png', 'A33, a one-figure card for X.'),
+        ('20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png', 'A35, the four-picture post, picture 1.'),
+        ('20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png', 'A35, picture 2.'),
+        ('20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png', 'A35, picture 3.'),
+        ('20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png', 'A35, picture 4.'),
+    ]),
+    ('ch-threads', 'Threads', 'Chapter 23, Rule 23.6', [
+        ('20261128_Threads-Post-Minimum-Wage-1080x1350.png', 'A33, a one-figure card for Threads. Threads also posts the six carousel slides shown under Instagram.'),
+    ]),
+    ('ch-instagram', 'Instagram', 'Chapter 23, Rules 23.7 to 23.10', [
+        ('20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png', 'A34, chart S95 as the chart kit’s social card, the portrait.'),
+        ('20261128_Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080.png', 'A34, the card’s square crop.'),
+    ] + [(f'20261128_Carousel-Take-It-Down-Act-Slide-{k}-1080x1350.png', f'A35, the carousel, slide {k} of 6.') for k in range(1, 7)] + [
+        ('20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png', 'A36, the story that points to S95’s post.'),
+    ]),
+    ('ch-youtube', 'YouTube', 'Chapter 23, Rules 23.15 to 23.17', [
+        ('20261201_YouTube-Banner-2560x1440.png', 'A39, the channel banner.'),
+        ('20261201_YouTube-Channel-Page-1440x763.png', 'A39, the channel page as we drew it at a 1,440 px window.'),
+        ('20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png', 'A39, the video’s thumbnail.'),
+        ('20261201_YouTube-Shorts-Cover-Which-Age-Groups-2160x3840.png', 'A39, the Short’s cover.'),
+        ('20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png', 'A22, the avatar at YouTube’s 800 px.'),
+    ]),
+    ('ch-tiktok', 'TikTok', 'Chapter 23, Rules 23.18 to 23.20', [
+        (f'20261201_TikTok-Photo-{k}-Of-5-Homeownership-Under-35-1080x1920.webp', f'A40, photo {k} of 5.') for k in range(1, 6)
+    ]),
+    ('ch-linkedin', 'LinkedIn', 'Chapter 23, Rules 23.21 to 23.24', [
+        ('20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png', 'A33, a one-figure card for LinkedIn.'),
+        ('20261201_LinkedIn-Company-Cover-1512x256.png', 'A41, the company page’s cover.'),
+        ('20261201_LinkedIn-Personal-Cover-1584x396.png', 'A41, the founder’s personal cover.'),
+        ('20261201_LinkedIn-Company-Page-1440x485.png', 'A41, the company page as we drew it at a 1,440 px window.'),
+        ('20261201_LinkedIn-Personal-Profile-1440x555.png', 'A41, the founder’s profile as we drew it at a 1,440 px window.'),
+        ('20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png', 'A22, the avatar at LinkedIn’s 400 px.'),
+        ('20261202_Share-Image-Business-Applications-S24-1200x630.png', 'A37, the chart page’s share image, which LinkedIn and X draw as the link card.'),
+    ]),
+    ('ch-video', 'The video frames, captions and transcript', 'Chapter 23, Rules 23.11 to 23.14', None),
+    ('ch-document', 'A43, the LinkedIn document', 'Chapter 23, Rule 23.23', None),
+]
+
+VIDEO_FRAMES = [
+    ('20261201_Video-Title-Frame-1920x1080.png', 'A38, the title frame, 0:00 to 0:03, landscape.'),
+    ('20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png', 'A38, chart S04 at 0:08, landscape, across the graphics-safe width.'),
+    ('20261201_Video-Host-Frame-Name-Plate-1920x1080.png', 'A38, the host with his name plate at 0:03, landscape.'),
+    ('20261201_Video-End-Frame-1920x1080.png', 'A38, the end frame with the step, landscape.'),
+    ('20261201_Video-Title-Frame-1080x1920.png', 'A38, the title frame, upright.'),
+    ('20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png', 'A38, chart S04 at 0:08, upright, version A: the whole source line on screen.'),
+    ('20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png', 'A38, chart S04 at 0:08, upright, version B: the short source line (DR-350, board 2 only).'),
+    ('20261201_Video-Host-Frame-Name-Plate-1080x1920.png', 'A38, the host with his name plate, upright.'),
+    ('20261201_Video-End-Frame-1080x1920.png', 'A38, the end frame, upright.'),
+]
+
+
+def twin_of(f):
+    t = re.sub(r'-(1920x1080|1080x1920)\.png$', r'-Safe-Areas-\1.png', f)
+    return t if (EXP / t).exists() else None
+
+
+def vtt_text(f):
+    return (EXP / f).read_text()
+
+
+def transcript_text():
+    h = (EXP / '20261201_Video-S04-Transcript.html').read_text()
+    body = re.sub(r'<(style|script|svg|head)\b.*?</\1>', ' ', h, flags=re.S)
+    paras = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', p))).strip() for p in re.findall(r'<(?:p|h1|h2|li)\b[^>]*>(.*?)</(?:p|h1|h2|li)>', body, flags=re.S)]
+    return [p for p in paras if p]
+
+
+def sec_a1():
+    toc = ''.join(f'<li><a href="#{cid}">{e(name)}</a></li>' for cid, name, _, _ in CHANNELS)
+    heads = [h.replace("'", '’') for h in re.findall(r'^## (.+)$', I['readme'], flags=re.M)]   # typographic apostrophes, as board 1 set the specification rows
+    readme = ''.join(f'<li>{e(h)}</li>' for h in heads)
+    S = [
+        '<section aria-labelledby="h-a1" id="x-a1"><h2 id="h-a1">A1. Chapters 22 and 23 as built</h2>'
+        '<p>Every file the application kit exports for chapters 22 and 23, at true size: one pixel of the file to one pixel '
+        'of the board, so a 1,080 px card shows 1,080 px wide on a desktop and fits the screen on a phone. A file wider than '
+        'the board’s column shows at true size in a box that scrolls sideways, with a fitted view under it. Each video frame '
+        'shows beside its safe-area twin, the same frame with the platforms’ zones drawn and numbered. Under each file: its '
+        'name, its size, and what <code>check-dimensions.py</code> found against its platform row, run for this board '
+        f'({e(I["dims_summary"])}).</p>'
+        '<div class="twocol toc2"><nav aria-label="The channels"><h3 id="h-channels">The channels</h3><ol>' + toc + '</ol></nav>'
+        '<div class="readmebox"><h3 id="h-readme">The kit’s README, its contents</h3>'
+        '<p>The recipe for each kind of application a producer makes, in <code>work/build/app-kit/README.md</code>:</p>'
+        f'<ol class="readme">{readme}</ol></div></div>']
+    for cid, name, rules, items in CHANNELS:
+        S.append(f'<section class="chan" aria-labelledby="h-{cid}" id="{cid}"><h3 id="h-{cid}">{e(name)}</h3><p class="code">{e(rules)}</p>')
+        if cid == 'ch-email':
+            S.append(sec_email())
+        elif cid == 'ch-video':
+            S.append(sec_video())
+        elif cid == 'ch-document':
+            pages = pdf_pages(EXP / '20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf', 'now')
+            alt = export_alt('20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf') or ''
+            figs = []
+            for k, pth in enumerate(pages, 1):
+                fn, pw, ph = save_webp(pth, f'LinkedIn-Document-Page-{k}-Of-{len(pages)}-1080x1350')
+                figs.append(fig(fn, pw, ph, f'A43’s page {k} of {len(pages)}, drawn from the tagged PDF at 72 dpi. ' + (alt if k == 1 else ''),
+                                f'Page {k} of {len(pages)}, {n(pw)} by {n(ph)} px.'))
+            S.append('<p>The tagged PDF LinkedIn posts as a document, six pages of 1,080 by 1,350 px, each drawn here from the PDF at '
+                     f'72 dots an inch, one PDF point to one pixel. {dims_line("20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf")}</p>')
+            S.append(row(*figs))
+        else:
+            S.append(row(*[exp_fig(f, c) for f, c in items]))
+        S.append('</section>')
+    S.append(sec_mustfix())
+    S.append(sec_rescore())
+    S.append('</section>')
+    return ''.join(S)
+
+
+def sec_email():
+    caps = I['caps']
+    figs = []
+    for w_ in (600, 375):
+        for scheme in ('light', 'dark'):
+            for img in ('on', 'off'):
+                key = f'email-{w_}-{scheme}-images-{img}'
+                m = caps.get(key, {})
+                alt = (f'The working email at {w_} px in a {scheme} color scheme with images {img}: the date and a link to the '
+                       'web version, the Charcoal masthead with Oath & Action, the lead story with chart S29, the last story with '
+                       'the docket’s deadline in a Charcoal panel, the hinge divider and the ask, then the Charcoal footer with the '
+                       'tagline and the lines the law asks for.' + (' Every image is refused, so each alt stands where its image stood.' if img == 'off' else ''))
+                cap = (f'{w_} px, {scheme} color scheme, images {img}. {n(m.get("w", w_))} by {n(m.get("h", 0))} px; the page is '
+                       f'{n(m.get("sw", w_))} px wide; smallest word {m.get("smallest", "?")} px; set in {e(", ".join(m.get("fonts", [])))}.')
+                figs.append(cap_fig(key, f'Email-Working-Issue-{w_}-{scheme.title()}-Images-{img.title()}', alt, cap))
+    imgs = ['20261128_Email-Masthead-L3-564x96.png', '20261128_Email-Hinge-Divider-B-96x48.png', '20261128_Email-Hinge-Divider-B-Charcoal-96x48.png',
+            '20261128_Email-Footer-Lockmark-48x48.png', '20261128_Email-Footer-Lockmark-Charcoal-48x48.png',
+            '20261128_Email-Chart-S29-1104x1624.png', '20261128_Email-Chart-S29-Charcoal-1104x1624.png']
+    alts = {'Masthead': 'The email’s masthead image: Oath & Action in Newsprint letters with a red ampersand, and the mark at its right, on Charcoal.',
+            'Divider-B-96x48': 'The hinge divider: ampersand B in red on Newsprint, between two short rules.',
+            'Divider-B-Charcoal': 'The hinge divider for a dark mail app: ampersand B in red on Charcoal.',
+            'Lockmark-48x48': 'The footer’s mark, the lockmark, on Newsprint.', 'Lockmark-Charcoal': 'The footer’s mark on Charcoal.'}
+    ifigs = []
+    for f in imgs:
+        a = export_alt(f)
+        if not a:
+            a = next((v for k, v in alts.items() if k in f), None)
+        if not a and 'Chart-S29' in f:
+            a = ('Chart S29 as the email’s image, ' + ('on Charcoal for a dark mail app' if 'Charcoal' in f else 'on Newsprint')
+                 + ': an area chart of paid employees at newspaper publishers each March, with its title, its source line and its notes.')
+        ifigs.append(exp_fig(f, 'An image of the working email, exported at twice the size the email draws it.', alt=a))
+    plain_txt = (EXP / '20261128_Email-Working-Issue.txt').read_text()
+    m6 = caps.get('email-600-light-images-on', {})
+    return ('<p>The email file itself, <span class="fname">20261128_Email-Working-Issue.html</span>, opened in Chromium for this '
+            'board at 600 and 375 px wide, in a light and a dark color scheme, with its images loaded and with every image '
+            f'refused. {dims_line("20261128_Email-Working-Issue.html")}</p>'
+            + row(*figs, cls='cmp emails') +
+            '<h4>Its images, at the size each file holds</h4>' + row(*ifigs) +
+            '<details class="txt"><summary>The plain-text part, every word in order (Rule 22.11)</summary>'
+            f'<pre tabindex="0">{e(plain_txt)}</pre></details>')
+
+
+def sec_video():
+    S = ['<p>Each frame beside its safe-area twin. The frames are stills of a video not yet made, so its script is Illustrative; '
+         'every figure in it is real and sourced.</p>']
+    for f, c in VIDEO_FRAMES:
+        t = twin_of(f)
+        S.append(row(exp_fig(f, c), *( [exp_fig(t, 'Its safe-area twin.')] if t else [])))
+    vtt = vtt_text('20261201_Video-S04-Captions-Vertical.vtt')
+    paras = transcript_text()
+    S.append('<h4>The caption files and the transcript</h4>'
+             f'<p>Four caption files, WebVTT and SRT for each cut. {dims_line("20261201_Video-S04-Captions-Vertical.vtt")} '
+             'The upright cut’s WebVTT file, whole:</p>'
+             f'<pre class="vtt" tabindex="0">{e(vtt)}</pre>'
+             '<details class="txt"><summary>The transcript, every paragraph in order</summary>'
+             + ''.join(f'<p>{e(p)}</p>' for p in paras) + '</details>')
+    return ''.join(S)
+
+
+MUSTFIX = [
+    ('s-22-3-correct', 'CD-M1', 'Rule 22.3’s correct plate: the label “Substack’s standard ground” no longer prints over the imported email’s words.'),
+    ('s-22-7-correct', 'CD-M2', 'Rule 22.7’s correct plate: both crops and their lines now show whole.'),
+    ('s-22-10-correct', 'CD-M3', 'Rule 22.10’s correct plate: the crop now starts clear of the hinge divider’s B.'),
+    ('s-22-6-failure', 'CD-M8', 'Rule 22.6’s failure, now drawn from the chart kit’s S28 at the 728 px column.'),
+    ('s-23-9-failure', 'CD-M8', 'Rule 23.9’s failure, now S19, the page chart of S95’s figures, drawn by the chart kit.'),
+    ('s-23-19-failure', 'CD-M8', 'Rule 23.19’s failure, now S20 drawn by the chart kit at 722 px.'),
+    ('s-23-13-failure', 'CD-M8', 'Rule 23.13’s failure, now S04 drawn by the chart kit without its source line, where a grey box stood.'),
+]
+
+
+def sec_mustfix():
+    S = ['<section aria-labelledby="h-mustfix" id="mustfix"><h3 id="h-mustfix">Each Must fix that touched a correct plate or a file, before and after</h3>'
+         '<p>Before: chat 14’s page of record (commit 195d7506) and its exports, built again in scratch from <code>git archive</code>. '
+         'After: the page of record and today’s exports. Each plate at 1440 px, as the guide draws it.</p>']
+    for sid, code, what in MUSTFIX:
+        S.append(f'<h4>{e(code)}: {e(sid)}</h4><p>{e(what)}</p>')
+        S.append(row(
+            cap_fig(f'plate-before-{sid}', f'Plate-{sid}-Before', f'The plate {sid} as chat 14’s page drew it, before the fix pass.',
+                    f'{labels("Before")}Chat 14’s page.'),
+            cap_fig(f'plate-now-{sid}', f'Plate-{sid}-After', f'The plate {sid} as the page of record draws it, after the fix pass.',
+                    f'{labels("After")}The page of record.')))
+    for f, code, what in (('20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png', 'CD-M5',
+                           'A35’s fourth square: “Public Law 119-12.” now stays whole on one line.'),
+                          ('20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp', 'CD-M6',
+                           'A40’s photo 2: the record line now clears S20’s axis rules and keeps 25 px above “2 of 5”.')):
+        S.append(f'<h4>{e(code)}: {e(stem(f))}</h4><p>{e(what)}</p>')
+        S.append(row(exp_fig(f, '', before=True, alt=f'{stem(f)} as chat 14 exported it, before the fix pass.'), exp_fig(f, '', tag=['After'])))
+    S.append('</section>')
+    return ''.join(S)
+
+
+def sec_rescore():
+    rs = I['rescore']
+    first = {it['key']: it for it in I['first'].get('items', [])}
+    crit = [('craft', 'Craft'), ('clarity', 'Clarity'), ('brand_fidelity', 'Brand'), ('usefulness', 'Useful'),
+            ('evidence_honesty', 'Evidence'), ('accessibility', 'Access')]
+    rows = []
+    for it in rs['items']:
+        sc = it['scores']
+        f = first.get(it['key'], {}).get('scores', {})
+        low = [h for k, h in crit if f.get(k, 5) < 4]
+        cells = ''.join(f'<td class="num" data-k="{h}">{sc[k]}</td>' for k, h in crit)
+        rows.append(f'<tr><th scope="row">{e(it["key"])}<span class="iname">{e(it["name"])}</span></th>{cells}'
+                    f'<td data-k="First pass">{e(", ".join(low) + " at 3" if low else "Passed")}</td></tr>')
+    th = ''.join(f'<th scope="col" class="num">{h}</th>' for _, h in crit)
+    sp = rs['second_pass']['items']
+    return ('<section aria-labelledby="h-rescore" id="rescore"><h3 id="h-rescore">The creative director’s rescore</h3>'
+            '<p>Each item scored from 1 to 5 on six criteria; an item ships at 4 or more on all six. Three items passed at the '
+            'first pass, 11 after the fix pass, and all 14 after DR-191’s short second pass, which lifted '
+            f'{listed(sorted(sp))} from 3 to 4 on craft. C stands for chapter, then its number and its group of rules; AK2 '
+            'is the application kit’s exports A22 to A43.</p>'
+            f'<div class="tablewrap"><table class="scores"><thead><tr><th scope="col">Item</th>{th}<th scope="col">First pass</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            '<p>The creative director’s verdict, from the rescore: “' + e(re.sub(r'^Yes\.\s*', '', rs['chapters_22_23_finished'])) + '”</p></section>')
+
+
+# ================================================================ the items' pictures, A2 to C1
+
+def art(did, title, body):
+    return (f'<article class="xitem" id="x-{did.lower()}" aria-labelledby="h-x-{did.lower()}"><h3 id="h-x-{did.lower()}">{e(did)}. {e(title)}</h3>'
+            + body + f'<p class="back"><a href="#d-{did.lower()}">Back to item {did}</a></p></article>')
+
+
+def sketch_note():
+    return f'<p class="sketchnote">{labels("Studio sketch")}{e(SKETCH)}</p>'
+
+
+def quote(t, cls='w'):
+    return f'<blockquote class="{cls}"><p>{t}</p></blockquote>'
+
+
+def phone(src, name, reply_bar=False):
+    """A 1,080 by 1,920 frame at a 390 px phone's true scale, drawn at twice for detail (780 px, shown 390 CSS px wide).
+    With reply_bar, the story sits in Instagram's viewer on an 844 px tall screen, its reply bar drawn as boxes (our estimate)."""
+    im = Image.open(src).convert('RGB')
+    fw, fh = 780, round(1920 * 780 / 1080)
+    fr = im.resize((fw, fh), Image.LANCZOS)
+    if not reply_bar:
+        return save_img(fr, name)
+    H = 844 * 2
+    c = Image.new('RGB', (780, H), (0, 0, 0))
+    top = 96                                  # the status bar, 48 px, our estimate
+    c.paste(fr, (0, top))
+    d = ImageDraw.Draw(c)
+    y0 = top + fh + 24                         # the reply bar: a message field and two buttons, each an outlined box
+    d.rounded_rectangle((32, y0, 560, y0 + 88), radius=44, outline=(220, 217, 210), width=3)
+    for x in (600, 690):
+        d.rounded_rectangle((x, y0 + 8, x + 72, y0 + 80), radius=12, outline=(220, 217, 210), width=3)
+    return save_img(c, name)
+
+
+def dashed_box(d, box, dash=16, gap=10, w=4):
+    """A dashed edge in Charcoal with a Newsprint twin inside it, so it shows on a light or a dark ground."""
+    x0, y0, x1, y1 = box
+    for inset, col in ((0, (18, 18, 18)), (w, (220, 217, 210))):
+        a0, b0, a1, b1 = x0 + inset, y0 + inset, x1 - inset, y1 - inset
+        for t in range(a0, a1, dash + gap):
+            d.line((t, b0, min(t + dash, a1), b0), fill=col, width=w)
+            d.line((t, b1, min(t + dash, a1), b1), fill=col, width=w)
+        for t in range(b0, b1, dash + gap):
+            d.line((a0, t, a0, min(t + dash, b1)), fill=col, width=w)
+            d.line((a1, t, a1, min(t + dash, b1)), fill=col, width=w)
+
+
+def shared_zone(src, name):
+    """A frame with the four platforms' shared zone drawn over it: the dashed safe area (x 120 to 888, y 288 to 1,248) and
+    TikTok's buttons (x 780 to 960 from y 840) hatched, as chapter 23's overlays draw them (the board's own drawing)."""
+    im = Image.open(src).convert('RGB')
+    d = ImageDraw.Draw(im)
+    dashed_box(d, (120, 288, 888, 1248))
+    hatch = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    hd = ImageDraw.Draw(hatch)
+    for k in range(-420, 180, 16):
+        hd.line((780 + k, 840, 780 + k + 420, 1260), fill=(18, 18, 18, 110), width=5)
+    mask = Image.new('L', im.size, 0)
+    ImageDraw.Draw(mask).rectangle((780, 840, 960, 1260), fill=255)
+    im.paste(Image.alpha_composite(im.convert('RGBA'), hatch).convert('RGB'), (0, 0), mask)
+    d = ImageDraw.Draw(im)
+    d.rectangle((780, 840, 960, 1260), outline=(18, 18, 18), width=3)
+    return save_img(im, name)
+
+
+def sec_items():
+    S = []
+    # ---- A2
+    pairs = [('20261128_X-Post-Laws-By-Congress-1080x1350.png', 'A33, X’s card'), ('20261128_Threads-Post-Minimum-Wage-1080x1350.png', 'A33, Threads’ card'),
+             ('20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png', 'A33, LinkedIn’s card'), ('20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png', 'A35, slide 1'),
+             ('20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png', 'A36, the story'), ('20261128_Substack-Share-Image-1200x630.png', 'A27, Substack’s share image')]
+    body = ['<p>Each card as chat 14 exported it, with its hinge headline and B, beside the same card after CE1, at true size. '
+            'The befores come from chat 14’s tree (commit 195d7506), built again in scratch.</p>']
+    for f, what in pairs:
+        body.append(f'<h4>{e(what)}</h4>' + row(exp_fig(f, '', before=True, alt=f'{what} as chat 14 exported it, with its hinge headline: ' + (export_alt(f) or '')),
+                                                exp_fig(f, '', tag=['After, the plain headline'])))
+    pb, pn = pdf_pages(BEFORE_EXP / '20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf', 'before')[0], pdf_pages(EXP / '20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf', 'now')[0]
+    fb, bw, bh = save_webp(pb, 'LinkedIn-Document-Page-1-Of-6-Before')
+    fa, aw, ah = save_webp(pn, 'LinkedIn-Document-Page-1-Of-6-1080x1350')
+    body.append('<h4>A43, the document’s page 1</h4>' + row(
+        fig(fb, bw, bh, 'A43’s page 1 as chat 14 exported it, with its hinge headline and B.', labels('Before, chat 14’s file') + 'Page 1, 1,080 by 1,350 px.'),
+        fig(fa, aw, ah, 'A43’s page 1 today, headed “Household income by fifth, 2025.”', labels('After, the plain headline') + 'Page 1, 1,080 by 1,350 px.')))
+    S.append(art('A2', 'Every social card takes a plain headline', ''.join(body)))
+    # ---- A3
+    A, B = kit_words('1080-s04-whole') or {}, kit_words('1080-s04-short') or {}
+    fa_, wa, ha = phone(EXP / '20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png', 'A3-Version-A-On-A-390-Px-Phone')
+    fb_, wb, hb = phone(EXP / '20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png', 'A3-Version-B-On-A-390-Px-Phone')
+    alt_a = export_alt('20261201_Video-Frame-S04-Vertical-Whole-Source-Line-1080x1920.png')
+    alt_b = export_alt('20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png')
+    meas = lambda X: (f'Smallest words on the phone: S04’s {phone_px(X.get("chart", 0))} px, the source line '
+                      f'{phone_px(X.get("source", 0))} px, the captions {phone_px(X.get("captions", 0))} px, from the kit’s own word '
+                      f'list ({X.get("chart", 0)}, {X.get("source", 0)} and {X.get("captions", 0)} px in the 1,080 px file).')
+    vtt = vtt_text('20261201_Video-S04-Captions-Vertical.vtt')
+    blocks = vtt.split('\n\n')
+    keep = [b for b in blocks if not re.match(r'^(\d\d):(\d\d):(\d\d)', b) or int(b[3:5]) * 60 + int(b[6:8]) < 46]
+    vtt_part = '\n\n'.join(keep).rstrip()
+    body = ['<p>Both upright frames at a 390 px phone’s true scale: 390 px wide on this board, as a phone draws a 1,080 px frame. '
+            'The kit drew both; its run in scratch matched both exports byte for byte, so its word list gives the sizes.</p>',
+            row(fig(fa_, 390, round(ha / 2), alt_a, labels('Version A') + 'The whole source line on screen. ' + meas(A), cls='phonefig'),
+                fig(fb_, 390, round(hb / 2), alt_b, labels('Version B', 'Recommended') + 'The short source line on screen. ' + meas(B), cls='phonefig')),
+            '<h4>Version B’s caption file, beside AL-73’s three options</h4>'
+            '<p>The upright cut’s caption file, which both versions share, 0:00 to 0:46: the voice names the source at 0:40, and '
+            'S04’s whole line is in no cue, so a viewer who reads captions alone never meets it. AL-73 gives three ways to carry it:</p>'
+            f'<pre class="vtt" tabindex="0">{e(vtt_part)}</pre>'
+            '<ol class="opts"><li><strong>The description and the transcript, with the chart’s page</strong>, and the source '
+            'spoken (the recommendation).</li><li><strong>A note inside the caption file</strong> (a WebVTT NOTE), which players '
+            'leave off the screen.</li><li><strong>The voice reads the whole line</strong>, about 25 seconds more, so the caption '
+            'file carries it too.</li></ol>'
+            '<h4>The line under version B’s upright frame (W8)</h4>'
+            f'<p>The register’s draft read: “{e(W8_DRAFT)}” The editor’s line, with the recommendation:</p>' + quote(w('W8')) +
+            '<p>With AL-73’s other options, its second sentence becomes one of these:</p>' + quote(e(W['W8_voice'] or '')) + quote(e(W['W8_note'] or '')) +
+            '<p>Choosing version B also changes Rule 23.13’s rule sentence (“Set the chart’s whole source line under it for as '
+            'long as the chart shows”) and its “Source line” row, which need words for the upright frame; the editor writes them '
+            'once you choose.</p>']
+    S.append(art('A3', 'S04 on a phone: version A or version B', ''.join(body)))
+    # ---- A4
+    story = EXP / '20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png'
+    prop = P351 / '20261201_Instagram-Story-S95-Card-Proposal-1080x1920.png'
+    f1, w1_, h1 = phone(story, 'A4-Story-Today-In-Instagram-390', reply_bar=True)
+    f2, w2_, h2 = phone(prop, 'A4-Story-Proposal-In-Instagram-390', reply_bar=True)
+    reply = (' Under it, Instagram’s reply bar drawn as outlined boxes, a message field and two buttons, on the viewer’s black '
+             'ground; their places are our estimate.')
+    body = ['<p>Both stories in Instagram’s viewer on a 390 by 844 px phone, at its true scale.</p>',
+            row(fig(f1, 390, 844, 'Today’s story, A36, in a phone: ' + (export_alt(story.name) or '') + reply,
+                    labels('Today, A36', 'Recommended') + 'The figures in words; the post carries the chart.', cls='phonefig'),
+                fig(f2, 390, 844, 'The proposal in a phone: the chart kit’s S95 card cropped to 1,072 by 1,107 px, placed at x 4, y 205 '
+                    'in the story, its dot plot, title and source line running near the story’s edges, with the sign-off under it.' + reply,
+                    labels('The proposal (DR-351)') + 'S95’s card in the story; its words run to the 65 px side zones.', cls='phonefig')),
+            '<p><strong>Instagram takes no alt text on a story</strong> (AL-45a), so every word on either version must also sit in '
+            'S95’s post words and alt. The proposal at true size with its safe areas, as chat 14 drew it:</p>',
+            row(fig(*save_webp(prop, 'Instagram-Story-S95-Card-Proposal-1080x1920')[:1], 1080, 1920,
+                    'The proposal at true size: the chart kit’s S95 card cropped to 1,072 by 1,107 px in the 1,080 by 1,920 px story.',
+                    '<span class="fname">20261201_Instagram-Story-S95-Card-Proposal-1080x1920.png</span>, chat 14’s drawing for DR-351.'),
+                fig(*save_webp(P351 / '20261201_Instagram-Story-S95-Card-Proposal-Safe-Areas-1080x1920.png', 'Instagram-Story-S95-Card-Proposal-Safe-Areas-1080x1920')[:1], 1080, 1920,
+                    'The proposal with Meta’s safe zones drawn: 269 px at the top, 672 px at the foot and 65 px at each side; the card’s words reach the side zones.',
+                    'Its safe areas: Meta’s zones at the top, the foot and each side.'))]
+    S.append(art('A4', 'S95’s story crop beside today’s story', ''.join(body)))
+    # ---- A5
+    welcome = next((t for t in re.findall(r'Our work follows four pillars[^“”"]*', json.dumps(I['w22']['A28'], ensure_ascii=False))), '')
+    S.append(art('A5', 'What the welcome promises', '<p>The pillars paragraph of both welcome emails, as chapter 22 prints it:</p>'
+                 + quote(e(welcome.strip())) + '<p>The emails name no schedule. Once you set one at relaunch, a line on how often an '
+                 'issue comes goes after this paragraph (ED2-NF4).</p>'))
+    # ---- A6
+    card = EXP / '20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png'
+    im = Image.open(card).convert('RGB')
+    marked = im.copy()
+    d = ImageDraw.Draw(marked)
+    dashed_box(d, (34, 0, 1046, 1349))
+    f1, a1, b1 = save_img(marked, 'A6-S95-Card-4x5-With-The-3x4-Cut')
+    f2, a2, b2 = save_img(im.crop((34, 0, 1046, 1350)), 'A6-S95-Card-The-3x4-Cut-1012x1350')
+    S.append(art('A6', 'Instagram’s 3:4 posts beside our 4:5', sketch_note() + row(
+        fig(f1, a1, b1, 'S95’s card at 1,080 by 1,350 px with a dashed box over its centered 1,012 by 1,350 px, the 3:4 cut Instagram’s grid is reported to take. ' + (export_alt(card.name) or ''),
+            labels('Ours, 4:5') + '1,080 by 1,350 px, with the grid’s 3:4 cut dashed.'),
+        fig(f2, a2, b2, 'The same card cut to 3:4, 1,012 by 1,350 px: every word stays whole, and 34 px of the card’s ground goes at each side.',
+            labels('The 3:4 cut', 'Studio sketch') + '1,012 by 1,350 px: what the grid shows.'))
+        + '<p>A 3:4 card would be 1,080 by 1,440 px, 90 px taller, and would need the approved card layout and S95’s crops redrawn (DR-268).</p>'))
+    # ---- A7
+    S.append(art('A7', 'The email’s type', f'<p>The working email in A1 sets every word in {e(", ".join(I["caps"].get("email-600-light-images-on", {}).get("fonts", ["Helvetica"])))} '
+                 'as Chromium draws it here; the masthead is an image of our wordmark and mark. <a href="#ch-email">See the email at 600 and 375 px</a>.</p>'))
+    # ---- A8
+    body = ['<p>Rule 22.1’s 1440 px header frame, shown at 50 percent, today and as a sketch with its note as a line under the frame. '
+            'Both at the size the guide draws them on a 1440 px screen.</p>', sketch_note(),
+            row(cap_fig('a8-frame-today', 'A8-Rule-22-1-Header-Frame-Today', 'Rule 22.1’s 1440 px header frame shown at 50 percent: the Charcoal bar with the wordmark and Substack’s buttons as a box, Substack’s navigation as a box, and inside the frame, at about 6 px, the note: The wordmark 24 px tall, the size we set, in a bar 76 px tall: Substack’s bar runs the wordmark size plus 52 px, measured on two live Classic publications, November 28, 2026',
+                        'The note inside the frame prints at about 6 px.', dpr=2, tag=['Today']),
+                cap_fig('a8-frame-sketch', 'A8-Rule-22-1-Header-Frame-Sketch', 'The same frame with the note taken out of it, and under the frame, at the text size, the line: ' + (W['W3_example'] or ''),
+                        'The note as a line under the frame, in the legend’s type.', dpr=2, tag=['Proposed', 'Studio sketch'])),
+            '<h4>The form, in the editor’s words (W3)</h4>' + quote(w('W3')) + '<p>The worked example, under the frame above:</p>' + quote(w('W3_example')),
+            '<p class="note">The same change reaches the notes in <code>s-22-opener</code>, <code>s-22-1</code>, <code>s-22-3</code>, '
+            '<code>s-22-4</code>, <code>s-23-15</code> and <code>s-23-21</code>, in the apply pass.</p>']
+    S.append(art('A8', 'Measure notes as legend lines', ''.join(body)))
+    # ---- A9
+    S.append(art('A9', 'Content files for the carousel and the Substack still', '<p>The kit’s README lists a recipe for each kind of '
+                 'application (<a href="#h-readme">its contents</a>); its sections “A chart still for a post” and “A photo carousel” '
+                 'send a producer to the engineer for another chart today.</p>'))
+    # ---- B1
+    land = ['20261201_Video-Title-Frame-1920x1080.png', '20261201_Video-Host-Frame-Name-Plate-1920x1080.png', '20261201_Video-End-Frame-1920x1080.png']
+    cues = W['W1_cues'] or []
+    ctab = ''.join(f'<tr><td class="num" data-k="Start">{a:.1f}</td><td class="num" data-k="End">{b:.1f}</td><th scope="row">{e(t)}</th>'
+                   f'<td class="num" data-k="Characters">{c}</td><td class="num" data-k="Characters a second">{r}</td></tr>' for a, b, t, c, r in cues)
+    body = ['<h4>Chapter 16’s storyboard, as approved</h4><p>Rule 16.10’s plate: the title frame, the host at 0:02, the chart, '
+            'and an undated registration step at 0:50.</p>',
+            cap_fig('ch16-s-16-10-correct', 'B1-Rule-16-10-Storyboard', 'Rule 16.10’s correct plate as the guide draws it: a storyboard for a one-minute video on chart S04, with the question in the first two seconds, the host at 0:02, the chart’s frames at 0:08 and 0:30, and the step at 0:50.',
+                    labels('Chapter 16 today') + 'Rule 16.10’s plate at 1440 px.', dpr=2),
+            '<h4>A38’s opening and ending, chapter 23</h4><p>The title frame holds 0:00 to 0:03 with its question spoken, the host comes '
+            'in at 0:03, and the video ends on the dated step.</p>',
+            *[exp_fig(f, c) for f, c in zip(land, ['The opening: the title frame, 0:00 to 0:03.', 'The host at 0:03, with his name plate.', 'The ending: the dated step, 0:59 to 1:05.'])],
+            '<h4>The voice line at 0:50 to 0:58 (W1)</h4>'
+            '<p>W1 plays over A38’s host frame from 0:50 to 0:58; the end frame keeps its own cues. Spoken as one run:</p>' + quote(w('W1')) +
+            f'<p>Today’s six cues: “{e(W["W1_today"] or "")}”. W1’s six cues, each one line of 34 characters or fewer, at 20 characters '
+            'a second or fewer, as the kit’s caption rules ask; the editor checked all 35 cues with W1 in place, 0 faults:</p>'
+            '<div class="tablewrap"><table class="narrow stack"><thead><tr><th scope="col" class="num">Start, s</th><th scope="col" class="num">End, s</th>'
+            '<th scope="col">Cue</th><th scope="col" class="num">Characters</th><th scope="col" class="num">A second</th></tr></thead>'
+            f'<tbody>{ctab}</tbody></table></div>', sketch_note(),
+            row(cap_fig('w1-1920-host-sketch', 'B1-A38-Host-Frame-0-50-W1-Sketch-1920x1080', f'A38’s landscape host frame at 0:50: the placeholder for Dustin Cathcart on camera, the L8 monogram at the top right, and the caption “{W["W1_first"]}” on a Charcoal band at the foot.',
+                        'The host frame at 0:50, 1,920 by 1,080 px, with W1’s first cue as its caption. The name plate shows once, at 0:03 (Rule 23.14), so this frame draws none.', tag=['Proposed', 'Studio sketch']),
+                cap_fig('w1-1080-host-sketch', 'B1-A38-Host-Frame-0-50-W1-Sketch-1080x1920', f'A38’s upright host frame at 0:50 with the caption “{W["W1_first"]}”.',
+                        'The upright host frame at 0:50, 1,080 by 1,920 px.', tag=['Proposed', 'Studio sketch'])),
+            '<p>If you take B1, chapter 16’s storyboard takes A38’s host line at 0:03 and W1 at 0:50, and its caption’s second sentence becomes:</p>'
+            + quote(e(W['W1_16_caption'] or ''))]
+    S.append(art('B1', 'The video’s opening and its ending', ''.join(body)))
+    # ---- B2
+    a21v = EXP / '20261124_Video-Frame-S04-Vertical-1080x1920.png'
+    skv = KIT_EXP / f'{DAY}_Video-Frame-S04-Vertical-Shared-Zone-Sketch-1080x1920.png'
+    body = ['<h4>DD14-NF1 with EQ14-2: numbered keys and a legend on Rule 16.11’s plate</h4>'
+            '<p>Rule 16.11’s correct plate as the guide draws it, at 1440 px, and the sketch: each hand-sized label becomes a numeral '
+            'clear of every word, and its words move to a legend under the frame, as chapter 23’s frames draw them.</p>', sketch_note(),
+            row(cap_fig('keys-today', 'B2-Rule-16-11-Overlay-Today', 'A21’s upright frame in Rule 16.11’s plate with its safe areas on: chart S04, its source line and captions on a Charcoal band, a dashed safe area labeled 120 px, 269 px and 672 px, a hatched box labeled TikTok’s buttons, and the labels TikTok’s and Instagram’s ad guides, retrieved November 21, 2026, in capitals, the largest words in the frame.',
+                        'The labels sized by hand, in capitals.', dpr=2, tag=['Chapter 16 today']),
+                cap_fig('keys-sketch', 'B2-Rule-16-11-Overlay-Keys-Sketch', 'The same frame with two numerals in place of the labels, 1 above the dashed safe area and 2 on the hatched box, and under the frame a legend: ' + I['caps'].get('keys-legend', {}).get('legend', ''),
+                        'Numbered keys and a legend under the frame.', dpr=2, tag=['Proposed', 'Studio sketch'])),
+            '<h4>DL14-NF1: A21’s storyboard with S04 at scale 2.4</h4><p>Today S04 draws 452 layout px wide at scale 2, ending at x 1,000 of '
+            '1,920. The sketch is drawn by the application kit in a scratch copy, from a copy of A21’s content file with A38’s chart '
+            'settings: scale 2.4, S04 720 layout px wide from x 96 to 1,824, the whole source line at 680 layout px.</p>',
+            exp_fig('20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png', 'A21’s storyboard frame at 0:08 today.', tag=['Chapter 16 today']),
+            kit_fig(f'{DAY}_Video-Frame-S04-Storyboard-0-08-Scale-2-4-Sketch-1920x1080.png', 'B2-A21-Storyboard-0-08-Scale-2-4-Sketch-1920x1080',
+                    'A21’s storyboard frame at 0:08 redrawn at scale 2.4: chart S04 across the frame from x 96 to 1,824, its whole source line under it in four lines, and the captions Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points on a Charcoal band at the foot.',
+                    'Drawn by the application kit in scratch, 1,920 by 1,080 px; 0 faults in the kit’s checks.'),
+            '<h4>AL14-1 with RL14-2: A21’s upright frame under the shared zone</h4><p>The four platforms’ shared zone drawn over each '
+            'frame by this board: the dashed safe area from x 120 to 888 and y 288 to 1,248, and TikTok’s buttons hatched, x 780 to 960 '
+            'from y 840. Today S04’s right-hand labels end at x 960, past the zone’s right edge at 888. The sketch is A21’s frame drawn by '
+            'the kit on the shared row, <code>video.vertical_shared</code>, with S04 at A38’s 408 layout px from y 288.</p>', sketch_note()]
+    if a21v.exists() and skv.exists():
+        fa, aw, ah = shared_zone(a21v, 'B2-A21-Vertical-Today-Under-The-Shared-Zone')
+        fb, bw2, bh2 = shared_zone(skv, 'B2-A21-Vertical-Shared-Zone-Sketch')
+        body.append(row(fig(fa, aw, ah, 'A21’s upright frame today, 1,080 by 1,920 px, with the shared zone drawn over it: S04’s right-hand labels Down 3.7 points, Down 2.4 points, Too close to call (−1.0) and No clear change (+0.2) end at x 960, past the dashed edge at x 888, and the chart starts at y 269, above the edge at 288.',
+                            labels('Chapter 16 today') + 'A21’s frame, with the shared zone drawn by this board.'),
+                        fig(fb, bw2, bh2, 'The sketch, 1,080 by 1,920 px: S04 drawn 765 px wide from x 120, its labels ending inside the dashed edge at 888, the chart from y 288, and the band with the whole source line and the captions under it, clear of the hatched buttons.',
+                            labels('Proposed', 'Studio sketch') + 'Drawn by the kit in scratch on the shared row; 0 faults in its checks.')))
+    else:
+        body.append(slot('The scratch kit’s upright frame on the shared zone.'))
+    S.append(art('B2', 'Chapter 16’s video frames', ''.join(body)))
+    # ---- B3
+    up_today, up_sk = EXP / '20261201_Video-Title-Frame-1080x1920.png', KIT_EXP / f'{DAY}_Video-Title-Frame-L8-Sketch-1080x1920.png'
+    la_today, la_sk = EXP / '20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png', KIT_EXP / f'{DAY}_Video-Frame-S04-Title-Safe-Width-L8-Sketch-1920x1080.png'
+    body = ['<p>Each corner at true size, today and as the sketch, then the whole frames. The sketches are drawn by the application kit in a '
+            'scratch copy, with L8’s place set in a copy of A38’s content file and its size unchanged, 96 px wide.</p>', sketch_note()]
+    if up_sk.exists() and la_sk.exists():
+        c1 = save_webp(up_today, 'B3-Upright-Corner-Today', crop=(560, 0, 1080, 420))
+        c2 = save_webp(up_sk, 'B3-Upright-Corner-Sketch', crop=(560, 0, 1080, 420))
+        c3 = save_webp(la_today, 'B3-Landscape-Corner-Today', crop=(1400, 0, 1920, 160))
+        c4 = save_webp(la_sk, 'B3-Landscape-Corner-Sketch', crop=(1400, 0, 1920, 160))
+        body.append('<h4>The upright frame’s top right corner</h4>' + row(
+            fig(c1[0], c1[1], c1[2], 'The top right corner of A38’s upright title frame, x 560 to 1,080 and y 0 to 420: L8 sits 24 px from the top and the right, at y 24 to 59, above the shared safe area’s top edge at y 288.', labels('Today') + 'L8 24 px in from the edges.'),
+            fig(c2[0], c2[1], c2[2], 'The same corner in the sketch: L8 at the shared safe area’s top right, x 792 to 888 from y 288.', labels('Proposed', 'Studio sketch') + 'L8 inside the shared safe area’s top right.')))
+        body.append('<h4>The landscape frame’s top right corner</h4>' + row(
+            fig(c3[0], c3[1], c3[2], 'The top right corner of A38’s landscape chart frame, x 1,400 to 1,920 and y 0 to 160: L8 at y 24 to 59, its foot past the safe area’s top edge at y 54.', labels('Today') + 'L8’s foot crosses y 54.'),
+            fig(c4[0], c4[1], c4[2], 'The same corner in the sketch: L8 at y 18 to 53, wholly above y 54, 24 px from the right.', labels('Proposed', 'Studio sketch') + 'L8 wholly above y 54.')))
+        body.append('<h4>The whole frames</h4>' + row(exp_fig(up_today.name, 'Today.'), kit_fig(up_sk.name, 'B3-Upright-Title-Frame-L8-Sketch-1080x1920',
+                    'A38’s upright title frame with L8 at the shared safe area’s top right, x 792 to 888 from y 288, over the question Which age groups reported voting in 2024? and the captions band.', 'The sketch, drawn by the kit in scratch.'))
+                    + exp_fig(la_today.name, 'Today.') + kit_fig(la_sk.name, 'B3-Landscape-S04-Frame-L8-Sketch-1920x1080',
+                    'A38’s landscape chart frame with L8 at y 18 to 53, wholly above the safe area’s top edge at y 54, over chart S04, its source line and the captions band.', 'The sketch, drawn by the kit in scratch.'))
+    else:
+        body.append(slot('The scratch kit’s L8 sketches.'))
+    S.append(art('B3', 'L8 in a video frame’s top right corner', ''.join(body)))
+    # ---- B4
+    a01 = I['a01']
+    new_alt = re.sub(r',? and the lockmark\.$', '. Signed at the lower right with the Oath & Action mark.', a01['alt'])
+    body = ['<h4>A01’s alt and source line (AL13b-8, PR-S9)</h4>',
+            row(exp_fig('20261121_Studio-Sample-Instagram-Portrait-1080x1350.png', 'Chat 10’s approved sample card, the one chapter 16 shows. Its source line sets in five lines.',
+                        alt=a01['alt'])),
+            '<p>Its alt today:</p>' + quote(e(a01['alt'])) + '<p>With the words chapters 22 and 23’s posted alts end in (DF5):</p>' + quote(e(new_alt)) +
+            f'<p>Its short source line, five lines at the card’s size, where Rule 23.2 asks three or fewer: “{e(a01["source"])}” A shorter '
+            'line, with its alt, is written in the apply pass and read against the law’s own words.</p>',
+            '<h4>The scaled lockmark (BR-1)</h4><p>The sign-off of the share card Rule 20.10’s correct plate draws below true size, '
+            'captured at 1x as a desktop screen draws it. Today the mark keeps crisp edges; the sketch sets smooth edges in this '
+            'scaled view alone. Shown at true size, then four times larger with each pixel kept square.</p>', sketch_note(),
+            row(cap_fig('br1-today', 'B4-BR-1-Lockmark-Crisp-Today', 'The lockmark at about 58 px on a 1x screen, drawn with crisp edges: some of its links between the nodes break or thin to a single pixel.', 'Today, crisp edges, true size.', tag=['Today']),
+                cap_fig('br1-sketch', 'B4-BR-1-Lockmark-Smooth-Sketch', 'The same lockmark drawn with smooth edges: its links run whole between the nodes.', 'Smooth edges, true size.', tag=['Proposed', 'Studio sketch'])),
+            zoom_row([('br1-today', 'B4-BR-1-Lockmark-Crisp-Today'), ('br1-sketch', 'B4-BR-1-Lockmark-Smooth-Sketch')], 4),
+            '<h4>The safe-area switches (AL13b-7)</h4><p>In the approved chapters a plate with more than one switch gives each the same '
+            'words; Rule 20.11’s correct plate, for one, holds two that both read “Show the safe areas”. Chapters 22 and 23 name each '
+            'switch after its picture, as in “Show the safe areas: X’s header, 1,500 by 500”. The same opt-in names the approved '
+            'chapters’ switches, and their pictures stay as they are.</p>']
+    S.append(art('B4', 'Chapter 16’s leftovers', ''.join(body)))
+    # ---- B5
+    S.append(art('B5', 'Chapter 20’s file names', sketch_note() + row(
+        cap_fig('files20-today', 'B5-Chapter-20-Files-Row-Today', 'A row of chapter 20’s files table: Share preview, 20261121_Web-Share-Preview-Special-Districts-1200×630.png with a multiplication sign, 1,200 by 630 px.',
+                'Inter turns the x into ×.', dpr=2, tag=['Today']),
+        cap_fig('files20-sketch', 'B5-Chapter-20-Files-Row-Sketch', 'The same row with contextual alternates off: 20261121_Web-Share-Preview-Special-Districts-1200x630.png, the file’s own name.',
+                'The file’s own name, with contextual alternates off.', dpr=2, tag=['Proposed', 'Studio sketch']))))
+    # ---- B6
+    body = ['<h4>2.3.1, moved from part to Met (information)</h4>',
+            row(cap_fig('ch19-before-2-3-1', 'B6-Chapter-19-2-3-1-Before', '2.3.1 Three Flashes or Below Threshold on chat 14’s page: Met in part, Rules 17.1 and 17.3. Motion plays only on request; chapter 23 owes the flash test for video.', 'Chat 14’s page.', dpr=2, tag=['Before']),
+                cap_fig('ch19-now-2-3-1', 'B6-Chapter-19-2-3-1-Now', '2.3.1 on the page of record: Met, Rules 17.1, 17.3 and 23.12. Motion plays only on request, and a video holds no two cuts between a light and a dark full frame inside one second.', 'The page of record.', dpr=2, tag=['After'])),
+            row(cap_fig('ch19-before-opener', 'B6-Chapter-19-Opener-Before', 'Chapter 19’s opener on chat 14’s page: 45 met, 3 met in part, 2 gaps and 5 not used today, of WCAG 2.2’s 55 criteria at levels A and AA.', 'The opener’s counts before.', dpr=2, tag=['Before']),
+                cap_fig('ch19-now-opener', 'B6-Chapter-19-Opener-Now', 'Chapter 19’s opener on the page of record: 46 met, 2 met in part, 2 gaps and 5 not used today.', 'The opener’s counts after.', dpr=2, tag=['After'])),
+            '<h4>1.4.2’s words (W2)</h4>', sketch_note(),
+            row(cap_fig('ch19-now-1-4-2', 'B6-Chapter-19-1-4-2-Today', '1.4.2 Audio Control on the page of record: Not used today, Rule 17.3. No product plays sound; chapter 23 if a page ever does.', 'Today.', dpr=2, tag=['Today']),
+                cap_fig('ch19-sketch-1-4-2', 'B6-Chapter-19-1-4-2-Sketch', '1.4.2 in the sketch: Not used today, Rules 16.13 and 17.3. ' + (W['W2'] or ''), 'The editor’s sentence, and Rule 16.13 joins the row’s rules.', dpr=2, tag=['Proposed', 'Studio sketch'])),
+            quote(w('W2')),
+            '<p>The row stays “Not used today”, so the opener’s counts and Rule 19.1’s lists do not move.</p>']
+    S.append(art('B6', 'Chapter 19’s map', ''.join(body)))
+    # ---- B7
+    tried = ''.join(f'<tr><th scope="row">{e(a)}</th><td class="num" data-k="Lines at 36 px">{b}</td><td data-k="Chart kit check">{e(c)}</td></tr>'
+                    for a, b, c in (W['W5_tried'] or []))
+    body = ['<h4>S17’s title (W4)</h4>', sketch_note(),
+            row(cap_fig('s17-today', 'B7-S17-Today', 'Chart S17 in chapter 14 as approved, titled: The 118th Congress enacted 274 public laws in 2023 and 2024, the fewest of the ten Congresses charted.', 'Chapter 14’s S17 today.', dpr=2, tag=['Today']),
+                cap_fig('s17-sketch', 'B7-S17-Title-Sketch', 'The same chart with the title: ' + (W['W4'] or ''), 'The title in the editor’s reading; no ink moves in the chart.', dpr=2, tag=['Proposed', 'Studio sketch'])),
+            quote(w('W4')),
+            '<p>65 of the 274 laws became law in January 2025, so the years now say when the Congress sat. Chapter 23’s alt and post '
+            'already say the same (ST-1).</p>',
+            '<h4>S95’s card line and post words (W5)</h4>',
+            '<p><strong>For an evidence reading in the apply pass before anything changes.</strong> Today the card, shown in A1 at true '
+            'size, carries no qualification in its short source line. What was tried, measured with the chart kit’s own metrics in the '
+            '824 px the sign-off leaves, and checked by the kit on both crops and both grounds:</p>'
+            '<div class="tablewrap"><table class="stack"><thead><tr><th scope="col">Card line</th><th scope="col" class="num">Lines at 36 px</th>'
+            f'<th scope="col">Chart kit check</th></tr></thead><tbody>{tried}</tbody></table></div>'
+            '<p>The card’s line, with the recommendation:</p>' + quote(w('W5_card')) +
+            '<p>The post words gain three sentences, from S95’s measure line, its table’s footnote “d,f” and S19’s note 2:</p>' + quote(w('W5_post')) +
+            '<p>A34 and A36 follow: A34’s alt quotes the card’s line, and A36’s story line grows from two lines to three, which the '
+            'kit’s fit check decides.</p>',
+            '<h4>The chart kit’s default folder</h4><p>A chart kit build run without <code>--out</code> writes to a scratch folder of a '
+            'session in Phase 3 (<code>work/build/chart-kit/oa-chart.mjs</code>, line 28). The application kit already defaults to '
+            '<code>$TMPDIR</code> (chat 12); the same one-line change here moves no chart.</p>']
+    S.append(art('B7', 'The chart kit', ''.join(body)))
+    # ---- B8
+    rw = W['W6_row'] or ('', '')
+    S.append(art('B8', 'Rule 01.9’s count', '<p>Rule 01.9 today: “Draw no more than one example in four from any one of our systems '
+                 'atlas’s ten domains, and no more than one in five from any one state. Count them within one unit: a chapter of this '
+                 'guide, a report, or a month of newsletter issues.” The editor’s sentence goes after it (W6):</p>' + quote(w('W6')) +
+                 f'<p>Its specifications gain a row: <strong>{e(rw[0])}</strong>: {e(rw[1])}.</p>'
+                 '<p>Counted this way, chapter 22 holds four examples in four domains: the post with S28 and its AmeriCorps step, both '
+                 'in D10, count once; the email’s chart S29 (D01) and its FDA step (D04) count twice; the welcome’s S20 (D09) once. '
+                 'Chapter 23’s step, the comment on the American Community Survey, now joins its count, and chapter 23 still passes: '
+                 'nine charts in nine domains, so no domain holds more than two of ten or eleven examples.</p>'
+                 '<p>Holding every unit to the limits has two plain consequences: a unit needs four examples to pass one in four, and '
+                 'five before it names any state under one in five. Chapter 22 names none.</p>'))
+    # ---- B9
+    shares = [(f, newsprint_share(EXP / f)) for f in ('20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png',
+              '20261128_Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080.png', '20261128_Substack-Post-Chart-S28-1456x1309.png')]
+    sh = ''.join(f'<li><span class="fname">{e(f)}</span>: {s:.1f} percent by this board’s measure</li>' for f, s in shares)
+    S.append(art('B9', 'Rule 05.1 and the approved chart cards', '<p>The three chart kit drawings, each shown at true size in A1, '
+                 f'measured again for this board (pixels within 12 levels of Newsprint):</p><ul class="plain">{sh}</ul>'
+                 '<p>The craft reader measured 88.6, 89.0 and 89.1 percent. The editor’s sentence for Rule 05.1 (W7):</p>' + quote(w('W7'))
+                 + f'<p>Its specification “Newsprint in each view” gains, after its value: “{w("W7_spec")}”.</p>'))
+    # ---- B10
+    body = ['<p>A21’s frame in Rule 16.11’s plate, and Rule 23.13’s plate, in Chromium with forced colors on, as a contrast theme sets '
+            'them, beside the same frames as drawn. The sketch adds one line to the browser’s copy of the page, '
+            '<code>.oa-app-art{forced-color-adjust:none}</code>.</p>', sketch_note(),
+            row(cap_fig('forced-off', 'B10-Rule-16-11-Frame-As-Drawn', 'A21’s upright frame as drawn: Newsprint ground, chart S04, and the Charcoal band holding the source line and the captions.', 'As drawn, forced colors off.', dpr=2, tag=['As drawn']),
+                cap_fig('forced-today', 'B10-Rule-16-11-Frame-Forced-Colors-Today', 'The same frame with forced colors on: the ground and the band both take the system’s background, so the Charcoal band no longer shows; the words, the overlay and the switch stay readable.', 'Forced colors on, today: the band is gone.', dpr=2, tag=['Today']),
+                cap_fig('forced-sketch', 'B10-Rule-16-11-Frame-Forced-Colors-Sketch', 'The same frame with forced colors on and the frame kept as drawn: Newsprint ground and the Charcoal band, as in the picture as drawn.', 'Forced colors on, the frame kept as drawn.', dpr=2, tag=['Proposed', 'Studio sketch'])),
+            row(cap_fig('forced-today-23', 'B10-Rule-23-13-Forced-Colors-Today', 'Rule 23.13’s plate with forced colors on: each frame’s ground and band take the system’s background.', 'Rule 23.13’s plate, forced colors on, today.', dpr=2, tag=['Today']),
+                cap_fig('forced-sketch-23', 'B10-Rule-23-13-Forced-Colors-Sketch', 'Rule 23.13’s plate with forced colors on and the frames kept as drawn.', 'The frames kept as drawn.', dpr=2, tag=['Proposed', 'Studio sketch']))]
+    S.append(art('B10', 'Forced colors in the kit’s frames', ''.join(body)))
+    # ---- C1
+    S.append(art('C1', 'Low and information-only items', '<p>The six lines and their defaults are in the list above. None needs a picture '
+                 'to answer; CD2-S1’s two labels sit in chapter 22’s files table, and A38’s key 2 in its landscape title frame’s twin in A1.</p>'))
+    return ''.join(S)
+
+
+def kit_fig(file, name, alt, cap):
+    src = KIT_EXP / file
+    if not src.exists():
+        return slot(f'The scratch kit’s {e(file)}.')
+    fn, pw, ph = save_webp(src, name)
+    c = labels('Proposed', 'Studio sketch') + f'{n(pw)} by {n(ph)} px. {cap}'
+    return wide_fig(fn, pw, ph, alt, c) if pw > COL else fig(fn, pw, ph, alt, c)
+
+
+def zoom_row(items, k):
+    figs = []
+    for key, name in items:
+        p = CAPS / f'{key}.png'
+        if not p.exists():
+            continue
+        fn, pw, ph = save_webp(p, name)
+        figs.append(f'<figure class="pic"><img class="px" src="img/{fn}" width="{pw * k}" height="{ph * k}" loading="lazy" decoding="async" '
+                    f'alt="The {"crisp" if "today" in key else "smooth"} lockmark from the picture before, drawn {num(k)} times larger with each pixel kept square, so its links show.">'
+                    f'<figcaption>{labels("Four times") + ("Crisp edges." if "today" in key else "Smooth edges.")}</figcaption></figure>')
+    return row(*figs)
+
+
+def sec_tested():
+    return ('<section aria-labelledby="h-tested" id="tested"><h2 id="h-tested">What the studio checked for this board</h2>'
+            '<div class="twocol"><div><h3>Tested</h3><ul class="plain">'
+            f'<li>The page of record’s strict build report: {len(I["now"]["warnings"])} warnings, {n(I["now"]["weight"]["bytes"])} bytes. '
+            'Every plate from the guide on this board comes from that page, and every before from chat 14’s page, built again in '
+            'scratch from <code>git archive</code> of commit 195d7506, with no checkout.</li>'
+            f'<li><code>check-dimensions.py</code>, run for this board: {e(I["dims_summary"])}.</li>'
+            '<li>The working email opened in Chromium at 600 and 375 px, light and dark, with images on and off: each page as wide as '
+            'its window, its smallest word 13 px.</li>'
+            '<li>The application kit run in a scratch copy of the project folder, under the build lock: A23 at 1,344 by 256 px, A21’s '
+            'two proposals and L8’s two places drew with 0 faults, and its run of A38 matched versions A and B byte for byte.</li>'
+            '<li>The board itself, opened at 1440, 1024, 390 and 360 px in both themes: no sideways scroll, and axe found no violation. '
+            'The script that writes it stops on an em or en dash, chapter 02’s filler and corporate words, a straight apostrophe '
+            'between letters, a picture without alt text, and a slot left open.</li></ul></div>'
+            '<div><h3>Not tested</h3><ul class="plain">'
+            '<li>Real screen readers, Safari, Firefox and real mail apps were not tried (DR-279).</li>'
+            '<li>Each proposal is a sketch: its code, its contrast in every place it appears and its effect on the guide check are '
+            'tested when the change is made.</li>'
+            '<li>Instagram’s reply bar and status bar in A4’s phones are drawn as boxes at places we estimate.</li></ul></div></div></section>')
+
+
+# ================================================================ page
+
+CSS = r'''
+:root {
+  --ground: {newsprint};   /* oa.color.palette.newsprint */
+  --ink: {charcoal};       /* oa.color.palette.charcoal */
+  --quiet: {deep_stone};   /* oa.color.derived.deep-stone */
+  --rule: {stone};         /* oa.color.palette.stone */
+  --red: {red};            /* oa.color.palette.pillar-red: the wordmark's ampersand only */
+  --card: {tint_white};    /* oa.color.tint.white-n55 */
+  --panel: {charcoal};
+  --on-panel: {newsprint};
+  --focus: {verdigris};    /* oa.color.palette.verdigris */
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: {charcoal}; --ink: {newsprint}; --quiet: {dim_newsprint}; --rule: {prussian_n56}; --card: #1E1F21;
+  --panel: #1E1F21; --on-panel: {newsprint}; --focus: #7FB3A9; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: {charcoal}; --ink: {newsprint}; --quiet: {dim_newsprint}; --rule: {prussian_n56}; --card: #1E1F21;
+  --panel: #1E1F21; --on-panel: {newsprint}; --focus: #7FB3A9; color-scheme: dark }
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--text); overflow-wrap: break-word; font-variant-ligatures: no-contextual }   /* Inter draws 1080x1350 as 1080×1350 otherwise (CD-S11) */
+.wrap { max-width: 1504px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)) }
+a { color: inherit; text-underline-offset: 3px }
+a:focus-visible, summary:focus-visible, .scrollbox:focus-visible, pre:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.mast { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-bottom: 1px solid var(--rule); padding-bottom: 12px }
+.word { font: 800 22px/1 var(--display); letter-spacing: -0.01em }
+.word .amp { color: var(--red) }
+.kick { font: 700 13px/1.3 var(--text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet) }
+.themes { display: flex; gap: 8px; align-items: center; font-size: 14px }
+.themes button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--rule); padding: 6px 10px; min-height: 32px; cursor: pointer }
+.themes button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink) }
+h1 { font: 800 clamp(34px, 6vw, 60px)/1.03 var(--display); letter-spacing: -0.02em; margin: 32px 0 16px; text-wrap: balance; max-width: 22ch }
+h2 { font: 800 clamp(26px, 3.6vw, 36px)/1.1 var(--display); letter-spacing: -0.015em; margin: 72px 0 12px; padding-top: 16px; border-top: 3px solid var(--ink); text-wrap: balance }
+h3 { font: 800 clamp(20px, 2.2vw, 24px)/1.2 var(--display); letter-spacing: -0.01em; margin: 40px 0 8px; text-wrap: balance }
+h4 { font: 700 15px/1.35 var(--text); margin: 28px 0 8px; max-width: 46rem }
+p { margin: 0 0 12px; max-width: 46rem }
+.lede { font-size: 19px; line-height: 1.5 }
+.note { font-size: 14px; color: var(--quiet) }
+code { font: 400 0.9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere }
+.fname { font-variant-ligatures: no-contextual; overflow-wrap: anywhere; font-weight: 600 }
+nav.toc ol { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px }
+.grp-h { margin-top: 48px }
+.decs { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 16px; max-width: 60rem }
+.dec { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; background: var(--card); padding: 20px 20px 16px; border-left: 3px solid var(--ink) }
+.dec-n { font: 800 28px/1 var(--display); font-variant-numeric: tabular-nums }
+.dec-h { font: 800 21px/1.25 var(--display); margin: 0 0 4px }
+.dec .code { font: 700 13px/1.4 var(--text); letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); margin-bottom: 10px }
+.dec .rec { padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--rule) 50%, transparent) }
+.dec .why { font-size: 15px }
+.dec .seelink { margin: 0; font-size: 14px }
+@media (max-width: 480px) { .dec { grid-template-columns: minmax(0, 1fr); padding: 16px } .dec-n { font-size: 22px; margin-bottom: 6px } }
+.reply { background: var(--panel); color: var(--on-panel); padding: 24px; margin-top: 24px; max-width: 60rem }
+.reply .reply-k { font: 700 13px/1.3 var(--text); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px }
+.reply .reply-t { font: 800 clamp(19px, 2.4vw, 24px)/1.3 var(--display); margin: 0 0 12px }
+.reply .note { color: inherit; opacity: 0.85; margin: 0 0 8px }
+.xitem { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--rule) }
+.chan { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--rule) }
+.chan > .code, .xitem .code { font: 700 13px/1.4 var(--text); letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet) }
+figure { margin: 0; min-width: 0 }
+.pic img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); background: #DCD9D2 }
+.pic img.px { image-rendering: pixelated }
+.pic .imglink { display: block; width: fit-content; max-width: 100% }
+figcaption { font-size: 14px; color: var(--quiet); margin-top: 8px; max-width: 46rem }
+.label { display: inline-block; font: 700 12px/1 var(--text); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid currentColor; padding: 3px 6px; margin: 0 6px 4px 0; color: var(--ink) }
+.cmp { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; margin: 20px 0 8px }
+.cmp > .pic { flex: 0 1 auto; max-width: 100% }
+.cmp > .widefile { flex: 1 1 100% }
+.widefile { margin: 20px 0 8px }
+.scrollbox { overflow-x: auto; max-width: 100%; border: 1px solid var(--rule) }
+.scrollbox img { display: block; max-width: none; border: 0 }
+.fitted { margin-top: 8px }
+.fitted img { width: 100%; height: auto }
+.quarters { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0 }
+.quarters .pic { flex: 0 1 270px }
+.quarters figcaption { max-width: 270px }
+.cmp > .phonefig, .phonefig { flex: 0 1 390px; max-width: 390px }
+blockquote { margin: 12px 0 16px; padding: 4px 0 4px 16px; border-left: 3px solid var(--ink); max-width: 46rem }
+blockquote p { margin: 0 }
+.sketchnote { margin: 16px 0 0 }
+.wslot { display: inline; border: 2px dashed var(--rule); padding: 0 4px }
+.wslot-k { font-weight: 700 }
+.slot { border: 2px dashed var(--rule); padding: 16px 20px; margin: 16px 0; max-width: 46rem }
+.slot .slot-k { font: 700 13px/1.3 var(--text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); margin-bottom: 6px }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 8px 40px }
+.toc2 ol { margin: 0; padding-left: 22px } .toc2 li { margin-bottom: 4px }
+.readme li { margin-bottom: 4px }
+pre { font: 400 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; overflow: auto; max-width: 100%; max-height: 28rem; padding: 12px; border: 1px solid var(--rule); background: var(--card) }
+details.txt { margin: 16px 0; max-width: 60rem } details.txt summary { cursor: pointer; font-weight: 700; padding: 8px 0 }
+.opts li { margin-bottom: 6px; max-width: 44rem }
+table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 16px }
+table.narrow { max-width: 44rem }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--rule) 45%, transparent); vertical-align: top }
+thead th { font: 700 12px/1.3 var(--text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); border-bottom: 1px solid var(--rule) }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap }
+tbody th { font-weight: 600 }
+.iname { display: block; font-weight: 400; font-size: 13px; color: var(--quiet) }
+@media (max-width: 760px) {
+  table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; width: 100% }
+  table.stack thead { display: none }
+  table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--rule) }
+  table.stack th, table.stack td { border: 0; padding: 2px 0; text-align: left; white-space: normal }
+  table.stack td[data-k]::before { content: attr(data-k) ": "; font-weight: 700 }
+  table.scores thead { display: none }
+  table.scores, table.scores tbody { display: block }
+  table.scores tr { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule) }
+  table.scores th { grid-column: 1 / -1; border: 0; padding: 0 0 4px }
+  table.scores td { border: 0; padding: 0; text-align: left; font-size: 14px; white-space: normal }
+  table.scores td[data-k]::before { content: attr(data-k) " "; color: var(--quiet); font-weight: 400 }
+  table.scores td[data-k="First pass"] { grid-column: 1 / -1 }
+}
+@media (max-width: 480px) { table { font-size: 14px } th, td { padding-right: 8px } }
+.tablewrap { max-width: 100% }
+ul.plain { padding-left: 20px; margin: 0 0 12px } ul.plain li { margin-bottom: 6px; max-width: 44rem }
+.back { font-size: 14px; margin-top: 16px }
+.foot { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--quiet) }
+'''
+
+THEME_JS = r'''(function(){var r=document.documentElement,b=document.querySelectorAll('.themes button');function set(t){if(t==='auto'){r.removeAttribute('data-theme')}else{r.setAttribute('data-theme',t)}b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.t===t))});try{localStorage.setItem('oa-board-theme',t)}catch(e){}}var s='auto';try{s=localStorage.getItem('oa-board-theme')||'auto'}catch(e){}set(s);b.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.t)})})})();'''
+
+
+def tokens():
+    css = (ROOT / 'work/build/tokens/tokens.css').read_text()
+
+    def tok(name):
+        m = re.search(r'--' + re.escape(name) + r':\s*(#[0-9A-Fa-f]{6})', css)
+        if not m:
+            sys.exit(f'token --{name} not found in tokens.css')
+        return m.group(1)
+    return {
+        'newsprint': tok('oa-color-palette-newsprint'), 'charcoal': tok('oa-color-palette-charcoal'),
+        'red': tok('oa-color-palette-pillar-red'), 'stone': tok('oa-color-palette-stone'),
+        'verdigris': tok('oa-color-palette-verdigris'), 'deep_stone': tok('oa-color-derived-deep-stone'),
+        'dim_newsprint': tok('oa-color-derived-dim-newsprint'), 'prussian_n56': tok('oa-color-tint-prussian-n56'),
+        'tint_white': tok('oa-color-tint-white-n55'),
+    }
+
+
+def page(body):
+    css = CSS
+    for k, v in tokens().items():
+        css = css.replace('{' + k + '}', v)
+    na = sum(1 for d in DECISIONS if d['grp'] == 'A')
+    nb = sum(1 for d in DECISIONS if d['grp'] == 'B')
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Phase 4 Board 2</title>\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap">\n'
+            f'<style>{css}</style>\n</head>\n<body>\n<div class="wrap">'
+            '<header class="mast"><span class="word" role="img" aria-label="Oath &amp; Action">OATH<span class="amp">&amp;</span>ACTION</span>'
+            '<span class="kick">Edition 06, Phase 4 board 2, December 4, 2026</span>'
+            '<div class="themes" role="group" aria-label="The board’s theme"><button type="button" data-t="auto" aria-pressed="true">Match my device</button>'
+            '<button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></header><main>'
+            '<p class="kick" style="margin-top:32px">For Dustin Cathcart, Founder and Editor</p>'
+            '<h1>Phase 4 board 2: chapters 22 and 23, and the settled work they touch</h1>'
+            '<p class="lede">Chats 14 and 14b built and reviewed two chapters: our newsletter and email on Substack, and our social '
+            'and video channels. This board shows every file they export at true size and asks you to decide '
+            f'{n(len(DECISIONS))} items in three groups: {num(na)} on chapters 22 and 23, {num(nb)} on approved work, and one '
+            'gathering the low items. One reply at the end of the list takes every recommendation.</p>'
+            '<nav class="toc" aria-label="On this board"><ol>'
+            '<li><a href="#decide">What you decide</a></li><li><a href="#reply">The reply</a></li><li><a href="#info">For your information</a></li>'
+            '<li><a href="#x-a1">A1: every channel at true size</a></li><li><a href="#mustfix">Before and after</a></li>'
+            '<li><a href="#rescore">The rescore</a></li><li><a href="#items">The items’ pictures</a></li><li><a href="#tested">Checked</a></li></ol></nav>'
+            + body +
+            '</main><footer class="foot"><p>Built by <code>work/build/scripts/phase-4/board2_build.py</code> from the exports, the page of '
+            f'record’s strict build ({n(I["now"]["weight"]["bytes"])} bytes), chat 14’s page built again in scratch, and the studio’s '
+            'notes. Board builder’s notes: <code>work/handoffs/phase-4/20261204_Chat-14c-Board-Builder-Notes.md</code>.</p></footer></div>\n'
+            f'<script>{THEME_JS}</script>\n</body>\n</html>\n')
+
+
+# ================================================================ checks on the written page
+
+BANNED = (r'\b(genuinely|really|truly|actually|simply|just|leverage[sd]?|leveraging|underscores?|underscored|reflects?|reflected|very|'
+          r'extremely|incredibly|seamless(ly)?|robust|delve|utilize[sd]?|crucial|vital|pivotal|showcases?|empowers?)\b')
+
+
+def page_text(page_html):
+    text = re.sub(r'<(style|script)\b.*?</\1>', ' ', page_html, flags=re.S)
+    text = re.sub(r'<code>.*?</code>', ' ', text, flags=re.S)
+    text = re.sub(r'<pre\b.*?</pre>', ' ', text, flags=re.S)
+    alts = ' '.join(html.unescape(a) for a in re.findall(r'\b(?:alt|aria-label)="([^"]*)"', text))
+    return html.unescape(re.sub(r'<[^>]+>', ' ', text)) + ' ' + alts
+
+
+def check(page_html, draft):
+    report = {}
+    if re.search(r'\{\{|\{[a-z_]+\}', re.sub(r'<(style|script)\b.*?</\1>', '', page_html, flags=re.S)):
+        sys.exit('an unfilled placeholder is on the page')
+    report['dashes'] = len(re.findall('[—–]', page_html))
+    text = page_text(page_html)
+    bad = re.findall(BANNED, text, re.I)
+    report['filler'] = sorted(set(b[0] if isinstance(b, tuple) else b for b in bad))
+    report['straight'] = [text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"[A-Za-z]'[A-Za-z]", text)][:5]
+    report['straight_quotes'] = len(re.findall(r'(?<![=\w])"[A-Za-z]', re.sub(r'<[^>]+>', ' ', text)))
+    for m in re.finditer(r'<img\b[^>]*>', page_html):
+        if not re.search(r'\balt="[^"]{12,}"', m.group(0)):
+            sys.exit(f'an image without real alt text: {m.group(0)[:160]}')
+    refs = set(re.findall(r'(?:src|href)="img/([^"]+)"', page_html))
+    files = {p.name for p in IMG.iterdir()}
+    missing, unused = refs - files, files - refs
+    if missing:
+        sys.exit(f'pictures referenced but not written: {sorted(missing)[:5]}')
+    for f in unused:
+        (IMG / f).unlink()
+    report['unused_removed'] = len(unused)
+    report['slots'] = sorted(set(SLOTS_OPEN))
+    hs = [int(h) for h in re.findall(r'<h([1-6])\b', page_html)]
+    report['heading_skips'] = [(a, b) for a, b in zip(hs, hs[1:]) if b > a + 1]
+    report['ids_dup'] = [k for k in set(re.findall(r'\bid="([^"]+)"', page_html)) if len(re.findall(rf'\bid="{re.escape(k)}"', page_html)) > 1]
+    print('text check:', json.dumps(report, ensure_ascii=False))
+    fails = [k for k in ('dashes', 'filler', 'straight', 'heading_skips', 'ids_dup') if report[k]]
+    if report['slots'] and not draft:
+        fails.append('slots')
+    if fails:
+        sys.exit(f'the text check fails: {fails}')
+    return report
+
+
+def build(args):
+    global I
+    I = load_inputs()
+    OUT.mkdir(parents=True, exist_ok=True)
+    if IMG.exists():
+        shutil.rmtree(IMG)
+    IMG.mkdir(parents=True)
+    body = (sec_decisions() + sec_info() + sec_a1()
+            + '<section aria-labelledby="h-items" id="items"><h2 id="h-items">The items’ pictures and figures</h2>'
+            '<p>Item A1’s pictures are above. For each other item: its original beside the proposal at true size, where something '
+            'would change, and the words or figures it rests on.</p>' + sec_items() + '</section>' + sec_tested())
+    out = page(body)
+    rep = check(out, args.draft)
+    PAGE.write_text(out)
+    files = [p for p in OUT.rglob('*') if p.is_file()]
+    size = sum(p.stat().st_size for p in files)
+    if size > LIMIT_BYTES or len(files) > LIMIT_FILES:
+        sys.exit(f'the board folder holds {len(files)} files and {size:,} bytes, past {LIMIT_FILES} files or {LIMIT_BYTES:,} bytes')
+    (BB / 'build-report.json').write_text(json.dumps({'files': len(files), 'bytes': size, 'page_bytes': len(out.encode()), 'check': rep}, indent=1))
+    print('wrote', PAGE.relative_to(ROOT), f'{len(out.encode()):,} bytes;', f'{len(list(IMG.iterdir()))} pictures;',
+          f'folder {len(files)} files, {size:,} bytes')
 
 
 # ================================================================ capture (the browser, on the gate's words)
@@ -1009,9 +2132,24 @@ def kit(args):
     kit_specs()
     if not gate_ok():
         sys.exit('the browser gate says wait; run again later')
-    for d in (KIT_EXP, KIT_OUT):
+    (BB / 'tmp').mkdir(exist_ok=True)
+    for d in ((KIT_EXP, KIT_OUT) if args.only != 'A23-today' else ()):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
+    if args.only == 'A23-today':
+        # today's A23, its content file copied unchanged, so the header views of both files come from the same kit
+        d = BB / 'kit-specs-a23-today'
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir(parents=True)
+        shutil.copy(ROOT / 'work/build/app-kit/specs/a23-substack-wordmark.json', d / 'a23-substack-wordmark.json')
+        out, exp = BB / 'kit-out-a23-today', BB / 'kit-exports-a23-today'
+        for x in (out, exp):
+            shutil.rmtree(x, ignore_errors=True)
+            x.mkdir(parents=True)
+        cmd = ['flock', str(LOCK), 'node', 'work/build/app-kit/oa-app.mjs', 'build', 'A23', '--spec-dir', str(d),
+               '--exports', str(exp), '--no-plates', '--out', str(out), '--date', DAY]
+        print(' '.join(cmd))
+        sys.exit(subprocess.run(cmd, cwd=PROJ, env=dict(os.environ, TMPDIR=str(BB / 'tmp'))).returncode)
     ids = args.only.split(',') if args.only else ['A23', 'A21', 'A38']
     cmd = ['flock', str(LOCK), 'node', 'work/build/app-kit/oa-app.mjs', 'build', *ids, '--spec-dir', str(KIT_SPECS),
            '--exports', str(KIT_EXP), '--no-plates', '--out', str(KIT_OUT), '--date', DAY]
