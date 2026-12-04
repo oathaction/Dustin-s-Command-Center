@@ -1228,3 +1228,57 @@ Rows from chat 14b's six readings and its fix pass. The sources: the five reader
 | Item 4's exports beside the published page | Chapter 22's new lines open its files too (A23's, A25's and A27's PNGs, the email's HTML and `.txt`, A26's and A28's new page PNGs), and chapter 23's new lines open the posted cards, the story and the share images; the second pass counted 37 export links on the page, each opening a file in the exports folder | Open, for DR-364's republication of the chapters page |
 | Version B's captions file | The simulated deaf reader never met S04's whole line in version B's caption file; the accessibility reader asks board 2 to show AL-73's three options, and the creative director recommends version B with the source spoken and the whole line in the description and on the chart's page | For Phase 4 board 2 (DR-350) |
 | DL14-NF2 | The creative director recommends keeping A36's story as drawn, since the proposal's words run to the 65 px side zones with no margin inside them and a story only points to the post, which carries the chart; the accessibility reader asks board 2 to say that every word on the proposal sits in S95's post words and alt (the row "DR-351 and the story's alt") | For Phase 4 board 2 (DR-351) |
+
+## Chat 14c: the chapters page as version 17 and Phase 4 board 2 (December 4, 2026)
+
+Rows from chat 14c's notes (`work/handoffs/phase-4/20261204_Chat-14c-Board-Builder-Notes.md` and `-Editor-Notes.md`, "Not fixed"; the creative director's `20261204_Chat-14c-CD-Board-Review.md`, every item closed at its second pass) and from Dustin's board 2 answers, DR-371 to DR-390, each of which sets work for the apply pass. No chapter, specimen, generator, renderer, spec, plate or export changed in this chat; the apply pass is chat 14d (D4-1002).
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| BB14c-1 | The board builder's notes, "Not fixed" | Board 2's A4 phones | Instagram's viewer (status band, reply bar) is drawn where the builder estimates it | A screenshot from Dustin's account at relaunch | No measured layout on record | For relaunch (DR-366) |
+| BB14c-4 | The same | Board 2's length | 203,357 px at 1440 px, since every file shows at true size | Closed details per channel | The creative director's rescore found the decisions and their pictures in the first 60,000 px, and the length serving Dustin | Closed with no change |
+| ED14c-1, ED14c-3 | The editor's notes, "Not fixed" | `work/build/chart-kit/specs/s95.json`, `labels.card_source` and `card.post` | The evidence reader's whole qualification set the card line in four lines; "Sentences of more than one year." is untrue of Massachusetts (footnote "d,f") | W5b: the card line takes "States count prisoners in different ways." and the post words three sentences from S95's measure line, its table and S19's note | The chart kit is approved; words that frame a figure take an evidence reading first | For the apply pass (DR-386), the evidence reading before any change |
+| ED14c-2 | The same | `renderers/social.mjs`, `app_a36()` (its cut stops at "Table 7."); `phase4_ch23_build.py`, `_S95_SIGN` and A36's `view_alts.story` | A36 and A34's alt do not take S95's new line by themselves | Extend the cut to stop before "Chart:", change both typed copies, rerun A34, A36 and chapter 23's generator; the story's line grows to three lines, which the kit's fit check decides | No file changes in this chat | For the apply pass (DR-386) |
+| ED14c-4 | The same | `phase4_ch23_build.py`, `R['23.13']` | With version B chosen, Rule 23.13's sentence and its "Source line" row still ask the whole line under the chart | Words for the upright frame, and W8's line under it | DR-350 was open | For the apply pass (DR-373) |
+| ED14c-5, BB14c-3 | The editor's and the board builder's notes | `stage_c_ch19_build.py`, `MAP['1.4.2']`; the approved chapters' switch names | 1.4.2's row lists Rule 17.3 alone; chapters 16, 20 and 21's switches carry no names, and no words for them are written | The row's list becomes 16.13 and 17.3 with W2's words; the editor writes the switch names | Approved chapters | For the apply pass (DR-385, DR-383) |
+| DR-373 | Board 2, A3 | A38's version B, `1080-s04-short`, and its caption files (`renderers/video-frame.mjs`; `PAGES['A38']`); Rule 23.13's plate | Version B becomes the upright cut | Place version B in Rule 23.13's plate, its captions carrying the source as spoken; S04's whole line in the description, the transcript and the chart's page; version A's frame leaves the plate | Board answer | For the apply pass |
+| DR-378 | Board 2, A8 | `est_tag` in `renderers/substack.mjs` and `social.mjs`; the generators' `legend()`; `s-22-opener`, `s-22-1`, `s-22-3`, `s-22-4`, `s-23-15`, `s-23-21` | Measure notes draw at 3 to 6 px inside frames shown at 50 percent | Each note a legend line under its frame, in W3's form | Board answer | For the apply pass |
+| DR-380 | Board 2, B1 | `phase4_ch16_build.py`, `R['16.10']` (frames, caption, alt); `phase4_ch23_build.py`, `PAGES['A38']['cues']` 50.0 to 58.2 s | Chapter 16's storyboard and A38 read two ways at their opening and end | W1's six cues; chapter 16's 0:03 host row, 0:50 step row and caption as W1 sets out; A38's caption files and transcript rebuilt by the kit | Board answer | For the apply pass |
+| DR-381 | Board 2, B2 | `specs/a21-video-s04.json`; `renderers/video-frame.mjs` (A21); `phase4_ch16_build.py`, Rule 16.11's plates | A21 draws hand-sized overlay labels, S04 at scale 2 and its upright frame outside the shared zone | DQ-4's numbered keys and legend; S04 at scale 2.4 across EBU R 95's graphics-safe box; the upright frame inside the shared zone; A21's exports and chapter 16's plates rebuilt | Board answer | For the apply pass |
+| DR-382 | Board 2, B3 | Rule 12.3 (`stage_b_identity_ch12.py`, which owns Rules 12.1 to 12.4); `renderers/video-frame.mjs` (A21, A38) | L8 sits in the top 14 percent of upright frames and crosses the landscape safe area by 3 px | Rule 12.3's video sentence as board 2 prints it; L8 off upright frames; L8 from y 18 on landscape frames | Board answer | For the apply pass |
+| DR-383 | Board 2, B4 | `specs/a01-instagram-portrait.json` (alt, source); chapters 16, 20 and 21's generators (`data-oa-app-name`); `renderers/social-post.mjs` line 27, `share-image.mjs` lines 38 and 86 | A01's alt and five-line source line; unnamed switches; crisp-edged lockmark in scaled views | DF5's alt words; the three-line line; switch names; `geometricPrecision` in scaled views, exports unchanged | Board answer | For the apply pass |
+| DR-384 | Board 2, B5 | Chapter 20's files table (`phase4_ch20_build.py`) | "1200x630" draws as "1200×630" | `font-variant-ligatures: no-contextual` on file names | Board answer | For the apply pass |
+| DR-386 | Board 2, B7 | `chart-kit/specs/s17.json` (title, then `phase3_ch14_build.py` for the example log); `s95.json` (see ED14c-1); `oa-chart.mjs` line 28 | S17's title dates 65 laws signed in January 2025 to 2023 and 2024; S95 lacks its qualification; the default folder names an old scratch path | The approved words; `$TMPDIR` | Board answer; S95's words after the evidence reading | For the apply pass |
+| DR-387 | Board 2, B8 | `guide_editor_ch01.py`, Rule 01.9 and `SPECS01["01.9"]`, then `stage_b_identity_ch01.py` | Rule 01.9 says nothing on steps or on units under four examples | W6's sentences and the editor's sentence for units under four examples | Board answer | For the apply pass |
+| DR-388 | Board 2, B9 | `stage_a_systems_ch05.py`, Rule 05.1 and its "Newsprint in each view" row | Rule 05.1 reads as binding an approved chart placed whole | W7's sentence and specification words | Board answer | For the apply pass |
+| DR-389 | Board 2, B10 | The kit's surface classes and `.oa-app-art` (`renderers/kit-frame.mjs`, `lib.mjs`) | Forced colors repaint every kit frame | `forced-color-adjust: none` on `.oa-app-art` | Board answer, at the next shared kit change | For the apply pass |
+| DR-390 | Board 2, C1 | `s22_files()` (CD2-S1); `kit-frame.mjs` `key_layers` for A38 (CD2-S2); `PAGES['A38']['cues']` (S04's two labels); Rule 22.2's "Wordmark" row (PR-S3); version B's files in the exports manifest (CD-S11) | Low items | Each as C1's line sets it | Board answer | For the apply pass; DD14-NF2 at relaunch; EQ14-1, EQ14-3 and DF3 in Phase 5; CR-11 with chat 15 |
+| DR-377, DR-379 | Board 2, A7 and A9 | Rule 22.8 (`renderers/email.mjs`); PR-M1 part 2 (`social.mjs` `app_a40()`, `substack.mjs`) | Inter for the email; content files for the carousel and the Substack still | As the answers set | Later by answer | For Phase 5 (A7) and chat 16 (A9) |
+
+### Outcomes of earlier rows
+
+| Code | Outcome | Status |
+|---|---|---|
+| Item 4's exports beside the published page | Version 17 carries the 50 files the page's lines open, under `exports/`, each matching its file's SHA-256 (C-238) | Closed |
+| CE1 by name, and B on no card | DR-372: the plain headlines stay; a hinge card per series is a Phase 5 option | Closed |
+| Version B's captions file; ED14-3; DD14-NF3; S04's words on a phone; A line under DR-350's second tall frame | DR-373: version B, the source spoken, the whole line in the description, the transcript and the chart's page; W8's line | For the apply pass |
+| DL14-NF2; DR-351 and the story's alt | DR-374: A36 stays; S95's spec takes no story crop | Closed |
+| CE7, the welcome's promise (with ED2-NF4) | DR-375: no change until Dustin sets a cadence at relaunch | Closed |
+| DD2-NF4 | DR-376: posts stay 4:5 | Closed |
+| The email's type | DR-377: Phase 5 | For Phase 5 |
+| CD-S1 (CD2-S3) | DR-378: legend lines | For the apply pass |
+| PR-M1 part 2 | DR-379: chat 16 | For chat 16 |
+| ED14-1; A voice line for the step | DR-380 | For the apply pass |
+| DD14-NF1; EQ14-2; DL14-NF1; AL14-1; RL14-2 | DR-381 | For the apply pass |
+| L8 in a vertical video's corner | DR-382 | For the apply pass |
+| AL13b-8 (A01); PR-S9 (A01); AL13b-7 (the approved chapters); BR-1 (the approved chapters) | DR-383 | For the apply pass |
+| CD-S11 (chapter 20) | DR-384 | For the apply pass |
+| Chapter 19's 2.3.1 move; Chapter 19's 1.4.2 words | DR-385: the move stands; 1.4.2 takes W2 | Closed (the move); for the apply pass (1.4.2) |
+| ST (For Dustin 1), S17's title; ST (For Dustin 2), S95's card qualification; The chart kit's default output folder | DR-386 | For the apply pass (S95 after the evidence reading) |
+| NB-1 (the count's method) | DR-387 | For the apply pass |
+| The 4:5 chart cards over 85 percent Newsprint (DD2-NF1) | DR-388 | For the apply pass |
+| Forced colors in the kit's frames | DR-389 | For the apply pass |
+| CD2-S1; CD2-S2; CD-S11 (version B's file); S04's two labels in the voice; PR-S3 (chapter 22's Wordmark row) | DR-390 | For the apply pass |
+| DD14-NF2 with RL14-5; EQ14-1; EQ14-3; DF3 (the kit's stand-ins); CR-11 | DR-390's defaults | For relaunch (DD14-NF2), Phase 5 (EQ14-1, EQ14-3, DF3) and chat 15 (CR-11) |
+| RL13b-1; RL13b-2; RL14-1; RL14-3; RL14-4; RL14-7; RL14-9; RL13b2-4; Live platform sizes still unread | DR-366: board 2's relaunch checklist names where each answer lands; the 21:4 wordmark fallback is drawn in scratch by the kit (`specs/a23` copy) and lands only if the upload test needs it | For relaunch |
+| The handles (DR-302) and the web address (DR-308) | DR-365: labeled Illustrative until relaunch | For relaunch |
