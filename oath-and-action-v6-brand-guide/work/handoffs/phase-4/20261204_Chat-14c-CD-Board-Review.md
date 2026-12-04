@@ -123,3 +123,22 @@ All closed: CB-M1 to CB-M4, CB-S1 to CB-S3 and CB-S5 to CB-S7. CB-S4 is drawn an
 
 - I opened no browser: the 203,357 px and the axe result are the builder’s; I did not see the dark theme or the phone widths.
 - I did not rerun the kit, the chart kit or any count of Rule 01.9.
+
+## Second pass
+
+Written December 4, 2026, 17:30 UTC (clock read at 17:30:30, just before this write), on commit 1da1a63c, the board builder’s short second pass: 167 files.
+
+| Criterion | Score | Reason |
+|---|---|---|
+| Craft | 4 | B1’s sketch now shows the whole step, “Comment on the American Community Survey by January 4, 2027.”, in five lines at the label’s own size, its cell taller than the row, in the plate’s own weights, and the caption says what the plate would need. |
+| Clarity | 4 | Unchanged: decisions first, A1 last as the reference, each changed card stating what it changes and costs. |
+| Brand fidelity | 4 | B3 now shows its recommended answer: A38’s upright title frame with L8 off beside today’s at true size, the cost stated beside it. |
+| Usefulness | 4 | Every item can be answered from the board, B3 and B8 included. |
+| Evidence honesty | 4 | B8 now calls S10’s reading the studio’s and says Dustin’s answer settles it, the recommendation adds “chapter 20 under that reading of S10”, and B1’s alt now matches its picture. |
+| Accessibility | 4 | The two new or changed alts carry their pictures’ words; nothing else moved. |
+
+**Checked:** CB-M5, CB2-S1 and CB2-S2 are closed. The board’s text differs from the fix turn’s in those three places alone, by script diff. `git diff --stat 16da67e8 1da1a63c` lists the board, B1’s sketch, the one new picture, the script and the notes. The L8-off frame differs from the export only inside L8’s box (x 960 to 1,056, y 25 to 58). I looked at B1’s sketch whole and its 0:50 cell at full size.
+
+**Not tested:** I opened no browser and did not rerun axe; those results remain the builder’s.
+
+**Verdict:** every criterion stands at 4. The board goes to Dustin.
