@@ -8,7 +8,7 @@
   "notes": "Drawn by the application kit (A22, chapter 23’s views).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a22.json": "051f2248f5a772bc366cf1e45f9117ec76f16b7fb350cc8b1aafa3bc9e2519f9"
+   "work/build/app-kit/plates/a22.json": "fce21747e40a275f157a2d7e2f3b893e4d74d7f1a2275b575a1c1e3e00439d45"
   }
  },
  "s-23-1-failure": {
@@ -30,7 +30,7 @@
   "notes": "Drawn by the application kit (A36), with Meta’s safe areas in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a36.json": "89927397de7579ecc811fc1362e542e06b105eba2f0f55ea531e8dfb6aa02462",
+   "work/build/app-kit/plates/a36.json": "f81265b49210474439ad8818443375b71beb504407cf94926cf882231a113c09",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -55,7 +55,7 @@
   "notes": "Drawn by the application kit (A38); the safe areas show at load, since the rule teaches them.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "11c3d8f0c28dad5eae238f5c8ee9af7c0130aa796f8b39251345a23dd5ebd557",
+   "work/build/app-kit/plates/a38.json": "340697ff98579dcc07e8eae911867675385853c7821fa6b44d4928c7dd041bda",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -80,7 +80,7 @@
   "notes": "Drawn by the application kit (A38), with YouTube’s end screen box in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "11c3d8f0c28dad5eae238f5c8ee9af7c0130aa796f8b39251345a23dd5ebd557",
+   "work/build/app-kit/plates/a38.json": "340697ff98579dcc07e8eae911867675385853c7821fa6b44d4928c7dd041bda",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -105,7 +105,7 @@
   "notes": "Drawn by the application kit (A38): S04 by the chart kit; the upright frame is version B, with a short source line on screen and the source spoken (DR-373).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "11c3d8f0c28dad5eae238f5c8ee9af7c0130aa796f8b39251345a23dd5ebd557",
+   "work/build/app-kit/plates/a38.json": "340697ff98579dcc07e8eae911867675385853c7821fa6b44d4928c7dd041bda",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -137,7 +137,7 @@
   "notes": "Drawn by the application kit (A38).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "11c3d8f0c28dad5eae238f5c8ee9af7c0130aa796f8b39251345a23dd5ebd557",
+   "work/build/app-kit/plates/a38.json": "340697ff98579dcc07e8eae911867675385853c7821fa6b44d4928c7dd041bda",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -162,7 +162,7 @@
   "notes": "Drawn by the application kit (A39); the banner’s band shows at load, since the rule teaches it.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "d0d9a421a99f7d986caa3b69e3442799eef9721b157af33ec32885efffd0591e",
+   "work/build/app-kit/plates/a39.json": "1fdd74501fcbdb18d1a98e569266309f682a2991e021b17dc669d7958b850e6c",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -187,7 +187,7 @@
   "notes": "Drawn by the application kit (A39).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "d0d9a421a99f7d986caa3b69e3442799eef9721b157af33ec32885efffd0591e",
+   "work/build/app-kit/plates/a39.json": "1fdd74501fcbdb18d1a98e569266309f682a2991e021b17dc669d7958b850e6c",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -212,7 +212,7 @@
   "notes": "Drawn by the application kit (A39); the 4:5 box shows at load, since the rule teaches it.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "d0d9a421a99f7d986caa3b69e3442799eef9721b157af33ec32885efffd0591e"
+   "work/build/app-kit/plates/a39.json": "1fdd74501fcbdb18d1a98e569266309f682a2991e021b17dc669d7958b850e6c"
   }
  },
  "s-23-17-failure": {
@@ -236,7 +236,7 @@
   "notes": "Drawn by the application kit (A40), the cover A38’s title frame.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a40.json": "71d91f87db125086780cdea84b958ed62ff7ff20d6e479de2fbf4c2fa6c4d7e9"
+   "work/build/app-kit/plates/a40.json": "14900f9b293a0daedf96b2247adf790d08ebc3a1072a1e96db023a3a60f8a0a5"
   }
  },
  "s-23-18-failure": {
@@ -260,7 +260,7 @@
   "notes": "Drawn by the application kit (A40), S20 by the chart kit.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a40.json": "71d91f87db125086780cdea84b958ed62ff7ff20d6e479de2fbf4c2fa6c4d7e9"
+   "work/build/app-kit/plates/a40.json": "14900f9b293a0daedf96b2247adf790d08ebc3a1072a1e96db023a3a60f8a0a5"
   }
  },
  "s-23-19-failure": {
@@ -291,7 +291,7 @@
   "notes": "Drawn by the application kit (A33, A01’s layout with chapter 23’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "bd8a0e141ac3b9408851d837479fce346696b886426f3c61b0d7a4122fecc0a9",
+   "work/build/app-kit/plates/a33.json": "baf0dbb7a7c78dedce26b3c4d56e946e45868cabd89d9413dcf3502273c54e45",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -337,7 +337,7 @@
   "notes": "Drawn by the application kit (A41); the personal page is our estimate throughout.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a41.json": "c72d5919c90c4e5d7968497043a69888c2cfc70c8be5a7e2078a544905121abf",
+   "work/build/app-kit/plates/a41.json": "88023bc6620b17459730200babe4b54bbdaed04fd7384819602c07376d87d2b9",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -362,7 +362,7 @@
   "notes": "Drawn by the application kit (A33, A01’s layout with S76’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "bd8a0e141ac3b9408851d837479fce346696b886426f3c61b0d7a4122fecc0a9",
+   "work/build/app-kit/plates/a33.json": "baf0dbb7a7c78dedce26b3c4d56e946e45868cabd89d9413dcf3502273c54e45",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -387,7 +387,7 @@
   "notes": "Drawn by the application kit (A43) from the HTML its tagged PDF is written from.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a43.json": "228201085699e8ab97bd11d4f03f5ba4bc9039163bd2b853fac28926f84cf3e3",
+   "work/build/app-kit/plates/a43.json": "2ead7b749aacfb5d632231c06a836b432dafdd4e8eb4482cf5ef7b91843aabb7",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -412,7 +412,7 @@
   "notes": "Drawn by the application kit (A37), A09’s layout with S24’s words.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a37.json": "482bcf8230aba11d0236d56f3bbb4f69f2a8411f77c960abd5b5de863ee147de",
+   "work/build/app-kit/plates/a37.json": "4ec949cb42182601bfc80a9b5e415f1f70ba8596ec47866c2c5b9e9b5a50ae98",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -451,7 +451,7 @@
   "notes": "Drawn by the application kit (A30); every position on X’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a30.json": "b95f05c941e6234fe2835ac5abb824e6f97294c349c7c6ab1d766e44273fa04d",
+   "work/build/app-kit/plates/a30.json": "1728b084bb44bc96e5b570f669522e90128ceec2446b3ea2bd957b0437b4c951",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -476,8 +476,8 @@
   "notes": "Drawn by the application kit (A35’s four squares in X’s grid, and A37).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "af8c49044a5b9d17606a8f58764fe1df89376e2501dbf1b8f20b52e595ce8491",
-   "work/build/app-kit/plates/a37.json": "482bcf8230aba11d0236d56f3bbb4f69f2a8411f77c960abd5b5de863ee147de",
+   "work/build/app-kit/plates/a35.json": "c7168b36ff0fb8f5439ea9d0479160e5eb588f89e1101599dfe01b257f656508",
+   "work/build/app-kit/plates/a37.json": "4ec949cb42182601bfc80a9b5e415f1f70ba8596ec47866c2c5b9e9b5a50ae98",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -502,7 +502,7 @@
   "notes": "Drawn by the application kit (A31) from the research lead’s measures of a Threads profile.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a31.json": "3273c880d91a3b7f44ef39c1330f0d1c04181cc4444553ca590c2b9479775d1f"
+   "work/build/app-kit/plates/a31.json": "da3f5c34da7a9004b6963dcfc9d00ce5d174ae9ff07f45d8d46183b0725e5b49"
   }
  },
  "s-23-6-failure": {
@@ -526,7 +526,7 @@
   "notes": "Drawn by the application kit (A35, the six slides).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "af8c49044a5b9d17606a8f58764fe1df89376e2501dbf1b8f20b52e595ce8491"
+   "work/build/app-kit/plates/a35.json": "c7168b36ff0fb8f5439ea9d0479160e5eb588f89e1101599dfe01b257f656508"
   }
  },
  "s-23-7-failure": {
@@ -550,7 +550,7 @@
   "notes": "Drawn by the application kit (A32); every position on Instagram’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "f6034be0b932c5d20a41a324c68713324117f68f34f84d5ab51b92cd4989bc93"
+   "work/build/app-kit/plates/a32.json": "6234ddfeee32cddca98acbdeb0fae0f3a2f598fcdeb970639766d8d090a12465"
   }
  },
  "s-23-8-failure": {
@@ -574,7 +574,7 @@
   "notes": "Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a34.json": "a4ff3e2ab935618c13ec615f52010a846046845bd1ddb983265461cf6baa3fd2",
+   "work/build/app-kit/plates/a34.json": "7e7155b59a61e20604a15ee2f7b5bdf3caa7cd71e891d805855ad0317a667f92",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "c7e04866b34b8398e1a5e1e7555f7104451f57f5c842d950c772aa56d80df860"
   }
  },
@@ -629,8 +629,8 @@
   "notes": "Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "f6034be0b932c5d20a41a324c68713324117f68f34f84d5ab51b92cd4989bc93",
-   "work/build/app-kit/plates/a30.json": "b95f05c941e6234fe2835ac5abb824e6f97294c349c7c6ab1d766e44273fa04d"
+   "work/build/app-kit/plates/a32.json": "6234ddfeee32cddca98acbdeb0fae0f3a2f598fcdeb970639766d8d090a12465",
+   "work/build/app-kit/plates/a30.json": "1728b084bb44bc96e5b570f669522e90128ceec2446b3ea2bd957b0437b4c951"
   }
  }
 }

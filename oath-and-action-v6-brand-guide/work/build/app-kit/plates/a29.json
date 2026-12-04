@@ -3,7 +3,7 @@
  "type": "email",
  "title": null,
  "css": "email.css",
- "written": "2026-12-04T19:36:11.641Z",
+ "written": "2026-12-04T21:33:42.985Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -343,7 +343,7 @@
   "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
   "work/build/app-kit/renderers/email.mjs": "af8f7be297f5dbf4c538efe2f9f6a5de3b8f2e090f739c8ddf0de93c9d9b1305",
   "work/build/app-kit/renderers/kit-frame.mjs": "cdd13ca9fe5244dbbedd336c47a5c8b93612f6442f52884f085b942b46ce454c",
-  "work/build/app-kit/renderers/video-frame.mjs": "724becc1d3aeaa0d2cf54d44dd55adeba1c044c6c0e08ab6db9715a8919a06e3",
+  "work/build/app-kit/renderers/video-frame.mjs": "883fa8aa30048544c8e794d10aebf19a4fe44e5ac82668e57da94c7ca04d3f9e",
   "work/build/app-kit/specs/a29-email-working.json": "2d82201f27204e8a271edc75d2507bfefd9a8ddb7c8b85cea38cb1557c3fca29",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

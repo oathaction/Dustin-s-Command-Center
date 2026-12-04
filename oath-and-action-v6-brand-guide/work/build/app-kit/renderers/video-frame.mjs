@@ -158,7 +158,9 @@ export async function render(spec) {
     const b = v.band || {};
     const cap = fw.caption || [];
     if (cap.length > 2) throw new Error(`${spec.id} ${v.key}: ${cap.length} caption lines; Rule 16.11 allows two`);
-    const capp = `<p class="vf21-cap" data-vf21-part="captions" STYLE>${cap.map((l) => `<span class="ln">${esc(l)}</span>`).join('')}</p>`;
+    // D4-1033 (chat 14d): A21's captions are the platform's words, marked as A38's are (DQ-1), so the guide reads their size
+    // against the floor and contrast, as it reads A38's
+    const capp = `<p class="vf21-cap" data-vf21-part="captions" data-oa-type="platform" STYLE>${cap.map((l) => `<span class="ln">${esc(l)}</span>`).join('')}</p>`;
     const cap_type = `font-size:${q(b.size || 32)}px;line-height:${q(b.lh || 44)}px`;
     if (b.full && s.in_band) {
       // the vertical frame (DD12b-R1a): one full-bleed Charcoal band from 16 px under the chart's last ink to the safe foot,

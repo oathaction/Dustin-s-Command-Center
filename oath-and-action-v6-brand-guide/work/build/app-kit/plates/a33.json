@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-04T19:34:59.452Z",
+ "written": "2026-12-04T21:33:55.222Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -170,7 +170,7 @@
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "37a0e93686e058c7570af08f00fcca170142c44eb386052d330a061675271e4c",
   "work/build/app-kit/renderers/social.mjs": "63028e83ab7cfb131fe4ee3ba37f2b3824d6cd661b1e696bf24600ba94fa0fe5",
-  "work/build/app-kit/renderers/video-frame.mjs": "724becc1d3aeaa0d2cf54d44dd55adeba1c044c6c0e08ab6db9715a8919a06e3",
+  "work/build/app-kit/renderers/video-frame.mjs": "883fa8aa30048544c8e794d10aebf19a4fe44e5ac82668e57da94c7ca04d3f9e",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a33-one-figure-cards.json": "0561ef7aaa5a3e6e9c020d8ad4c54c9da70304d64ce1bd57c5d5cff29252e98a",
