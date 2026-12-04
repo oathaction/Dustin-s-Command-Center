@@ -9,6 +9,7 @@ Editor: oa-editor, chat 14c, December 4, 2026. Brief: `work/handoffs/phase-4/202
 - 16:24 UTC (clock read 16:24:24): W1 to W8 written below, with the script sweep. Waiting for the main session to resume me for the read of the board's text.
 - 16:28 UTC (clock read 16:28:33): W5b written at the coordinator's request, with its kit checks and the sweep; W5 kept as the record of what was tried.
 - 16:53 UTC (clock read 16:53:36): the board's first draft read ("## Board text read"): 46 fixes for the board builder, two notes for the apply pass. Waiting.
+- 17:03 UTC (clock read 17:03:32): CB-M2, CB-S3 and CB-S6's words written under "## Words for the CD's fixes"; CB-S5 and CB-M1 wait for the board builder's "## Rule 01.9 counts" and "## L8 measures".
 
 ## Words for the board
 
@@ -275,6 +276,46 @@ The fixes, in board order. "Today" quotes the board as built. Where one fault re
 **Not for the board builder; for the apply pass.** Two words in chapter 23's export alts, read on the board: A38's upright chart frame's alt says "a vertical frame" where every other alt and the chapter say "upright frame" (H02; the kit's composed alt in `renderers/video-frame.mjs`); and the same alt quotes the caption as "“Citizens 18 to 24 reported voting.”", with a period the caption on screen does not have.
 
 **What passes and stays:** the panel's opening and counts, the reply line in DR-368's form, every recommendation's substance against brief section 2, the A3, A4, A6, B2, B3, B5 and B10 facts I checked against their register rows, the weight table against V39, W1 to W8 and W5b as placed, and the Tested and Not tested lists.
+
+## Words for the CD's fixes
+
+From `work/handoffs/phase-4/20261204_Chat-14c-CD-Board-Review.md`, at the coordinator's request (clock read 17:01:42 UTC). Items 1 to 3 written 17:01 to 17:03 UTC (clock read 17:03:32), swept by script: 4 quote blocks, 296 words, no dash, straight quote, filler, corporate verb, hedge or exclamation mark. Items 4 and 5 wait on the board builder's notes ("## Rule 01.9 counts" and "## L8 measures"), which were not there at 17:03 UTC.
+
+### 1. CB-M2: A34's alt with W5b's card line
+
+> Finding · Documented: counts the states report to the Bureau of Justice Statistics. State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. A dot for each of the 50 states on a scale of sentenced prisoners per 100,000 marked 0, 200, 400 and 600, highest at the left: Mississippi 652 and Massachusetts 96 are labeled, and a dashed line marks All states together: 318. Open dots mark states where prisons and jails form one system, so the rate includes jail populations. Each dot is a state, highest at the left. Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action.
+
+Today's alt (the manifest's, for both crops) with W5b's sentence after "Table 7."; nothing else moves. 734 characters, inside the 1,000 AL-45 allows (`check_limits()`).
+
+**Where:** on the board, under the scratch card with W5b's line in B7's "S95’s card line and post words". In the apply pass, `_S95_SIGN` in `phase4_ch23_build.py` takes W5b's line, and `_A34_ALT` builds this alt from it; A34's `view_alts.feed` follows, since it ends with `_A34_ALT`.
+
+### 2. CB-S3: A01's short source line, three lines or fewer
+
+Today (`work/build/app-kit/specs/a01-instagram-portrait.json`, `source`), five lines: "Source: Freedom of Information Act, 5 U.S.C. 552(a)(6), United States Code, 2024 edition, federal agencies. Retrieved November 12, 2026. Times are the law’s limits; state records laws differ."
+
+> Source: Freedom of Information Act, 5 U.S.C. 552(a)(6), United States Code, 2024 edition. Times are the law’s limits.
+
+It keeps what Rule 23.2 asks of a short source line, in today's words: the publisher (United States Code), the record (the Freedom of Information Act, 5 U.S.C. 552(a)(6)), the period (2024 edition) and the qualification that bears on the card's figure, a federal limit ("Times are the law’s limits"). It leaves off "federal agencies", which the card already says ("for a federal agency"), the retrieval date and "state records laws differ", since the card names no state.
+
+**Measured** with the chart kit's metrics at 36 px in the 824 px `social-post.mjs` gives `.sp-src` (1,080 less two 64 px margins, the 96 px sign-off and the 32 px gap), the method I used for S95: today's line sets in five lines, as the review found, which checks the method; the new line sets in three ("Source: Freedom of Information Act, 5 U.S.C." / "552(a)(6), United States Code, 2024 edition." / "Times are the law’s limits."). Keeping both qualifications runs to four lines; "state laws differ" in place of "state records laws differ" fits three but changes the law's words, so I left it. The builder's scratch draw of A01 decides the fit.
+
+**A01's alt follows,** since today's says "retrieved November 12, 2026", which the card would no longer print. With B4's DF5 ending:
+
+> A Newsprint card headed Explainer, Public records. Headline: The records law and your answer. The figure 20: working days for a federal agency to decide on your records request under the Freedom of Information Act. Unusual circumstances can add up to 10 more. A dark band at the foot gives the source, the Freedom of Information Act, 5 U.S.C. 552(a)(6), United States Code, 2024 edition, and says the times are the law’s limits. Signed at the lower right with the Oath & Action mark.
+
+483 characters.
+
+**So no part is lost,** A01's post words (`post_text`) could end with today's whole line, as chapter 23's posts carry their source (Rule 23.3); that keeps the retrieval date and "state records laws differ" in public. That is a suggestion for Dustin's answer on B4, not a fix the board needs.
+
+**Where:** on B4's card, A01's line beside today's, with the builder's scratch draw; in the apply pass, `source` and `alt` in `a01-instagram-portrait.json`, then A01's run order.
+
+### 3. CB-S6: one sentence for A3's card
+
+> DR-350 described version B with the whole line in the captions file and the video’s description; the recommended B puts it in the description, the transcript and the chart’s page, with none in the captions file, and its short line on screen keeps four of H04’s six parts (the publisher, the table, the period and the qualification), the kind of short source line approved Rule 14.141 gives a card.
+
+**Facts:** DR-350's words, "a shorter line on screen with the whole line in the captions file and the video's description"; version B's line, DL14-4's, "Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.", holds H04's publisher, table, period and qualification and leaves out the geography and the retrieval date. Rule 14.141 gives a card "a short source line that says where every value is" and sets no count of parts, so I wrote "the kind of short source line" in place of the review's "as approved Rule 14.141’s short card line does", which would claim a count the rule does not state.
+
+**Where:** A3's card, the last sentence of its facts, after "Choosing version B also changes Rule 23.13’s rule sentence and its “Source line” row."
 
 ## Facts the board should know
 

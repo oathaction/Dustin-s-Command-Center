@@ -2116,6 +2116,88 @@ def kit_specs():
     (KIT_SPECS / 'a38-video-frames-sketch.json').write_text(json.dumps(a38, indent=1, ensure_ascii=False))
 
 
+L8_IN = {'right': 192, 'top': 288}     # CB-M1: L8 at the shared safe area's top right, x 792 to 888 from y 288
+L8_DROP = 59                             # the chart moved down by L8's 35 px and a 24 px gap, where L8 meets S04's top row
+
+
+def kit_l8(moved):
+    """CB-M1: L8 inside the shared safe area on every upright frame kind, A38's five and A21's chart frame on the shared
+    row; with moved, the chart frames' S04 starts 59 px lower, under L8. Writes its own spec, out and export folders."""
+    tag = 'l8-moved' if moved else 'l8'
+    d = BB / f'kit-specs-{tag}'
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    specs = ROOT / 'work/build/app-kit/specs'
+    a38 = json.loads((specs / 'a38-video-frames.json').read_text())
+    views = []
+    for v in a38['views']:
+        if not v['key'].startswith('1080-'):
+            continue
+        if moved and 's04' not in v['key']:
+            continue
+        v = dict(v, sign_at=L8_IN, export_name=v['export_name'].replace('-1080x1920', f'-{tag.title()}-Sketch-1080x1920'),
+                 overlay_name=v['overlay_name'].replace('-Safe-Areas', f'-{tag.title()}-Sketch-Safe-Areas'))
+        if moved and v.get('chart'):
+            v['chart'] = dict(v['chart'], y=v['chart']['y'] + L8_DROP)
+        views.append(v)
+    a38.update({'export_date': DAY, 'views': views})
+    (d / 'a38-video-frames-l8.json').write_text(json.dumps(a38, indent=1, ensure_ascii=False))
+    a21 = json.loads((specs / 'a21-video-s04.json').read_text())
+    keep = []
+    for v in a21['views']:
+        if v['key'] == '1080-light':
+            v = dict(v, platform='video.vertical_shared', chart={'px': 408, 'x': 120, 'y': 288 + (L8_DROP if moved else 0)},
+                     sign=dict(v.get('sign') or {}, **L8_IN),
+                     export_name=f'Video-Frame-S04-Vertical-Shared-Zone-{tag.title()}-Sketch-1080x1920',
+                     overlay_name=f'Video-Frame-S04-Vertical-Shared-Zone-{tag.title()}-Sketch-Safe-Areas-1080x1920')
+            keep.append(v)
+    a21.update({'export_date': DAY, 'views': keep})
+    (d / 'a21-video-s04-l8.json').write_text(json.dumps(a21, indent=1, ensure_ascii=False))
+    out, exp = BB / f'kit-out-{tag}', BB / f'kit-exports-{tag}'
+    for x in (out, exp):
+        shutil.rmtree(x, ignore_errors=True)
+        x.mkdir(parents=True)
+    cmd = ['flock', str(LOCK), 'node', 'work/build/app-kit/oa-app.mjs', 'build', 'A38', 'A21', '--spec-dir', str(d),
+           '--exports', str(exp), '--no-plates', '--out', str(out), '--date', DAY]
+    print(' '.join(cmd))
+    return subprocess.run(cmd, cwd=PROJ, env=dict(os.environ, TMPDIR=str(BB / 'tmp'))).returncode
+
+
+def l8_measures(tag):
+    """What L8 meets on each frame: the words whose boxes come within 24 px of L8's box, from the kit's own word list."""
+    out = {}
+    for app in ('a38', 'a21'):
+        f = BB / f'kit-out-{tag}' / app / 'facts.json'
+        if not f.exists():
+            continue
+        for v in json.loads(f.read_text())['views']:
+            sg = v['parts'].get('sign')
+            if not sg:
+                continue
+            x0, y0, x1, y1 = sg[0], sg[1], sg[0] + sg[2], sg[1] + sg[3]
+            near = []
+            words = v['words']
+            if isinstance(words, int):    # A21's facts count its words; its chart is A38's version A drawing at the same place
+                a38 = json.loads((BB / f'kit-out-{tag}' / 'a38' / 'facts.json').read_text())['views']
+                words = [w_ for x in a38 if x['key'] == '1080-s04-whole' for w_ in x['words'] if w_.get('part') == 'chart' or w_.get('svg')]
+            for wd in words:
+                if wd.get('part') == 'sign':
+                    continue
+                for r in wd['rects']:
+                    gx = max(r[0] - x1, x0 - (r[0] + r[2]), 0)
+                    gy = max(r[1] - y1, y0 - (r[1] + r[3]), 0)
+                    gap = max(gx, gy)
+                    if gap < 24:
+                        near.append({'text': wd['text'][:40], 'part': wd.get('part'), 'gap': round(gap, 1), 'rect': [round(c) for c in r]})
+                        break
+            ink = v['parts'].get('ink')
+            out[f'{app.upper()} {v["key"]}'] = {'sign': [round(c, 1) for c in sg], 'near': near, 'faults': v.get('faults', []),
+                                                'ink_top': round(ink[1], 1) if ink else None,
+                                                'caption_top': round(v['parts']['captions'][1], 1) if v['parts'].get('captions') else None,
+                                                'source_end': v.get('source_end')}
+    return out
+
+
 def kit(args):
     if not (PROJ / 'work/build/app-kit/oa-app.mjs').exists():
         sys.exit(f'no scratch copy at {PROJ}: cp -r work CLAUDE.md into it first')
@@ -2136,6 +2218,10 @@ def kit(args):
     for d in ((KIT_EXP, KIT_OUT) if args.only != 'A23-today' else ()):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
+    if args.only in ('l8', 'l8-moved'):
+        rc = kit_l8(args.only == 'l8-moved')
+        (BB / f'{args.only}-measures.json').write_text(json.dumps(l8_measures(args.only), indent=1, ensure_ascii=False))
+        sys.exit(rc)
     if args.only == 'A23-today':
         # today's A23, its content file copied unchanged, so the header views of both files come from the same kit
         d = BB / 'kit-specs-a23-today'
