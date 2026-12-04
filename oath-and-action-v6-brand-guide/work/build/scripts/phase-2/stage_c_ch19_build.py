@@ -221,7 +221,7 @@ MAP = {
     '1.3.4': ('met', ['19.6'], ''),
     '1.3.5': ('met', ['18.17'], ''),
     '1.4.1': ('met', ['05.4', '17.8', '17.10', '18.2', '18.5', '18.7', '19.3', '11.2', '11.17', '12.6', '22.1', '22.9'], ''),  # chat 13b: Rule 22.1, links underlined in a post; chat 14b: Rule 22.9, links underlined in both of the email's treatments (AL13b-10)
-    '1.4.2': ('none', ['17.3'], 'No product plays sound; chapter 23 if a page ever does.'),
+    '1.4.2': ('none', ['16.13', '17.3'], 'No page of ours plays sound by itself. The video’s voice and music wait until a reader presses Play (Rule 16.13).'),  # DR-385 (board 2, B6): W2's words and Rule 16.13 first
     '1.4.3': ('met', ['05.2', '26.7', '22.9', '23.2'], ''),  # chat 13b: Rules 22.9 and 23.2
     '1.4.4': ('met', ['19.6', '07.5', '06.2', '22.8'], ''),  # chat 13b: Rule 22.8
     '1.4.5': ('met', ['19.4', '22.4'], ''),  # chat 13b: Rule 22.4

@@ -660,7 +660,7 @@ R['16.10'] = {
              'between them. The first sentence spoken asks the question or answers it. Every chart on screen carries its '
              'source line for as long as it shows.',
              'The video ends on a step a viewer can take, then the end frame. The first time Dustin appears, his name plate '
-             'reads “Dustin Cathcart, Founder and Editor”. L8, the monogram, signs a top corner (Rule 12.3). Chapter 23 '
+             'reads “Dustin Cathcart, Founder and Editor”. L8, the monogram, signs a landscape frame’s top corner (Rule 12.3). Chapter 23 '
              'draws the title frame, the end frame, the name plate and each platform’s safe areas.'],
     'why': 'A viewer scrolling a feed decides fast whether to stay, so the question comes first. A video that answers one '
            'question can be captioned, described and summed up in one sentence, which its card needs (Rule 16.13).',
@@ -670,19 +670,21 @@ R['16.10'] = {
               ('First sentence', 'Asks or answers the question'),
               ('Charts', 'From the chart kit, each with its source line on screen while it shows (Rule 13.6)'),
               ('Name plate', '“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it in the lower third, clear of each platform’s buttons and the captions'),
-              ('Signature', 'L8, the monogram, 24 px in from the frame’s top and side edges (Rule 12.3)'),
+              # DR-392 (Q14d-1): the Signature row in its approved words
+              ('Signature', 'L8, the monogram, on a landscape frame, 24 px in from the side and wholly above the graphics-safe area; an upright frame carries none (Rule 12.3)'),
               ('Ending', 'The step, then the end frame. A process piece names the step and leaves the position to the viewer (Rule 01.22); a position piece shows its label before the ask (Rule 01.23)'),
               ('Title and end frames', 'Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its caption-safe area, the part no app button or crop covers (Rule 16.11)'),
               ('Music', 'Under the voice, and silent while a figure is read')],
     'builders': 'Write the question first, then the one sentence that answers it, and build the script from that '
                 'sentence outward.',
-    'correct_caption': 'A storyboard for a one-minute video on chart S04. The question comes in the first two seconds and '
-                       'the step at 0:50. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source '
+    # DR-380 (board 2, B1): W1's caption sentence, the alt's 0:03 and the 0:03 and 0:50 rows below
+    'correct_caption': 'A storyboard for a one-minute video on chart S04. Dustin asks the question over the title frame '
+                       'from 0:00 to 0:03, and the step comes at 0:50. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source '
                        'line and the captions, and our exports keep them at that size. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.10.</strong> The question arrives at 0:21, after an animated logo and a '
                        'greeting, so a viewer who scrolls on never learns what the video answers.',
     'correct_alt': 'A storyboard of six video frames with their times and words: the title frame with the question at 0:00; '
-                   'Dustin on camera with his name plate at 0:02; at 0:08 and 0:30, chart S04 with its source line under '
+                   'Dustin on camera with his name plate at 0:03; at 0:08 and 0:30, chart S04 with its source line under '
                    'it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; the '
                    'step at 0:50; the end frame at 1:00.',
     'failure_alt': 'The same storyboard with the logo animating to music at 0:00, a greeting at 0:08 and the question only '
@@ -693,12 +695,13 @@ R['16.10'] = {
     # frame_captions and frame_alts below
     'frames': [
         ('0:00', 'title', 'Title frame', ''),
-        ('0:02', 'host', 'Placeholder: Dustin Cathcart on camera',
-         'Which age groups told the Census Bureau they voted in 2024?'),
+        ('0:03', 'host', 'Placeholder: Dustin Cathcart on camera',
+         'The Census Bureau asks a sample of citizens whether they voted after each federal election.'),
         ('0:08', 'chart', '', ' '.join(SAID_0_08)),
         ('0:30', 'gap', '', ' '.join(SAID_0_30)),
-        ('0:50', 'step', 'Check your registration',
-         'Your state’s election office can tell you whether you are registered.'),
+        ('0:50', 'step', 'Comment on the American Community Survey by January 4, 2027.',
+         'The Bureau that ran this survey asks what you think of the questions on another, the American Community Survey. '
+         'Send yours by email or at Regulations.gov.'),
         ('1:00', 'end', 'End frame', ''),
     ],
     'name_plate': 'Dustin Cathcart, Founder and Editor',
@@ -761,8 +764,8 @@ R['16.11'] = {
     'correct_caption': 'A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform '
                        'that takes no caption file and draws no captions of its own. We burned its captions in from the '
                        'checked WebVTT file beside it, inside the caption-safe area on a Charcoal band, and left closed '
-                       'captions off. Until chapter 23 sets each platform’s safe area, the frame keeps to the larger of '
-                       'TikTok’s and Instagram’s margins and clear of TikTok’s buttons. ' + S04_FIGURES,
+                       'captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, '
+                       'TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.11.</strong> Nobody checked the automatic caption, so a fall of 3.7 points '
                        'reads as 37.',
     'correct_alt': 'A vertical video frame at a quarter of 1080 by 1920, for a platform that takes no caption file and '

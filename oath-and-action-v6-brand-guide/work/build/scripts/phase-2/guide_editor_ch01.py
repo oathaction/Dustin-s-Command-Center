@@ -566,6 +566,9 @@ SPECS01 = {
     "01.9": [{"label": "One domain", "value": "One example in four at most, counted by the atlas’s ten domains"},
              {"label": "One state", "value": "One example in five at most"},
              {"label": "Unit", "value": "A chapter of this guide, a report or a month of newsletter issues"},
+             # DR-387: W6's row and CB-S5 (b)'s row, in the rule paragraph's order
+             {"label": "A step", "value": "An example; one example with the post or email it ends when the two share a domain"},
+             {"label": "Fewer than four examples", "value": "Each from a different domain"},
              {"label": "Count from", "value": "The rotation log, Rule 01.12"}],
     "01.10": [{"label": "Levels", "value": "Federal; state; county or city; school district"},
               {"label": "Regions", "value": "Northeast, Midwest, South and West"},
@@ -1043,8 +1046,12 @@ def build(book):
                + "".join(f'<tr><th scope="row">{e(a)}</th><td class="c" data-k="Examples">{b} of 5</td><td class="c" data-k="From Massachusetts">{["3", "0", "0"][i]}</td></tr>' for i, (a, b) in enumerate(bad)) + "</tbody></table></div>")
     rules.append({
         "id": "01.9", "title": "Limit how many examples come from one domain or one state.",
+        # DR-387 (board 2, B8): W6's sentence on a step, then CB-S5 (b)'s sentence for a unit under four examples
         "rule": ["Draw no more than one example in four from any one of our systems atlas’s ten domains, and no more than one in five "
-                 "from any one state. Count them within one unit: a chapter of this guide, a report, or a month of newsletter issues."],
+                 "from any one state. Count them within one unit: a chapter of this guide, a report, or a month of newsletter issues. "
+                 "A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one. "
+                 "In a unit with fewer than four examples, take each from a different domain; from four examples on, the one-in-four "
+                 "limit holds."],
         "why": {"text": ["A run of examples from one subject or one state tells readers whose problems we care about. Rotation keeps a reader in "
                          "Texas and a reader in Maine in view of the same chapter."],
                 "basis": "Design judgment"},

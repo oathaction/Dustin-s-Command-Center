@@ -1036,7 +1036,11 @@ def build(ctx):
                          'screens of running text between them may hold more Newsprint. '
                          'The other shares in the palette sheet below, carried from our fifth edition, set the balance '
                          'across a body of work, such as a month of stories or a whole report. A single view may fall '
-                         'outside them.'],
+                         'outside them. '
+                         # DR-388 (board 2, B9): W7's sentence on an approved chart placed whole or a platform's own layout
+                         'The three limits bind the layouts we compose. Where a view places one of the chart kit’s '
+                         'approved drawings whole, such as a chart card, or sits inside a platform’s own layout, such as '
+                         'Substack’s plain ground beside a post, we measure its Newsprint share and report it as it stands.'],
                 'tokens': [P(k) for k in PAL],
                 'why': {'text': ['A warm, light page keeps long reading calm, and readers come to know Newsprint as ours '
                                  'before they read a word. A dark panel works as a signal only while it stays rare. Each one '
@@ -1055,8 +1059,10 @@ def build(ctx):
                                        f'much of the view is dark.'},
                 # DR-312 (ED11-1): a long page's running-text screens between the opening screens may hold more Newsprint
                 'specs': [{'label': 'Newsprint in each view',
+                           # DR-388: W7's specification words after the value
                            'value': '60 to 85 percent; on a long page, screens of running text between the opening screens '
-                                    'may hold more',
+                                    'may hold more; an approved chart placed whole, or a platform’s own layout, measured and '
+                                    'reported as it stands',
                            'token': P('newsprint')},
                           {'label': 'Dark panels in each section', 'value': 'One at most, in Charcoal or Prussian', 'token': 'oa.color.surface.prussian'},
                           {'label': 'Pillar Red in each view', 'value': 'Within 5 percent, signature red included', 'token': P('pillarRed')}] +

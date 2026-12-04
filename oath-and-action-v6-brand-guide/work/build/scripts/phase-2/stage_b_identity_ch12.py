@@ -416,8 +416,10 @@ def _rules():
                    "rest of the letter."),
         R("12.3", "Sign a small header or a video's corner with L8 at full strength.",
           "Where a page or a frame has room only for a small mark, such as a report's running head or the corner of a video, "
-          "sign it with L8, the monogram, opaque, from its 48 px minimum, in its colors for the surface (Rule 03.5). In a "
-          "video, set it 24 px in from the frame's edges.",
+          "sign it with L8, the monogram, opaque, from its 48 px minimum, in its colors for the surface (Rule 03.5). "
+          # DR-382 (board 2, B3): the video sentence board 2 printed
+          "In a landscape video, set it 24 px in from the frame's side and wholly above the graphics-safe area, from y 18 "
+          "on a 1,920 by 1,080 px frame, and leave it off an upright video, which the app signs with our avatar and handle.",
           "A watermark shrunk to a corner falls under what an eye, or a compressed video, can hold, and it stops signing "
           "anything. At full strength and at its minimum, L8 keeps every letter and the ampersand's two counters (Rule 03.4).",
           DJ + ", from our fifth edition's quiet signatures",
@@ -429,7 +431,9 @@ def _rules():
                  SP_("Size", "From 48 px wide (Rule 03.4)"),
                  SP_("Color", "Rule 03.5: Charcoal with its red ampersand on Newsprint and White, Newsprint with it on "
                               "Charcoal, all White on Prussian"),
-                 SP_("In a video", "24 px in from the frame's top and side edges"),
+                 # DR-382: the "In a video" row in CB-M1's words
+                 SP_("In a video", "Landscape: 24 px in from the side, from y 18 at 1,920 by 1,080 px, wholly above the "
+                                   "graphics-safe area; upright: none, the app's avatar and handle sign it"),
                  SP_("Never", "At a watermark's opacity, or as an avatar or a favicon")],
           files=[A + L8["today"], A + "prussian/20261028_L8-Monogram-Master-Prussian-White.svg"],
           related=["03", "23", "24"],

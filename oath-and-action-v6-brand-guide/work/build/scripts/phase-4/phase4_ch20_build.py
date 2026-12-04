@@ -1592,6 +1592,9 @@ FILES = (f'.tb{{border-collapse:collapse;width:100%;{ty("bodySmall")}}}'
          'border-bottom:2px solid var(--oa-color-border-strong)}'
          '.tb td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--oa-color-border-hairline);'
          'overflow-wrap:anywhere}.tb td.n{font-variant-numeric:tabular-nums;white-space:nowrap}'
+         # DR-384 (CD-S11): a file name as typed, as chapters 22 and 23 set it: Inter's contextual alternates draw the x in
+         # 1200x630 as a times sign
+         '.tb td.fn{font-variant-ligatures:no-contextual}'
          '@media (max-width:47.99em){.tb,.tb tbody,.tb tr,.tb td{display:block;width:100%}.tb thead{display:none}'
          '.tb tr{padding:10px 0;border-bottom:1px solid var(--oa-color-border-strong)}.tb td{border:0;padding:2px 0}'
          '.tb td[data-k]::before{content:attr(data-k) ": ";font-weight:700}}')
@@ -1627,7 +1630,7 @@ def s20_files():
         raise Waiting('the exports manifest lists no chapter 20 file yet')
     files.sort(key=lambda f: (f['spec'], not f['file'].endswith('.html'), f['file']))
     h = EXTRA_FILES['head']
-    rows = ''.join(f'<tr><td data-k="{h[0]}">{EXTRA_FILES["apps"][f["spec"]]}</td><td data-k="{h[1]}">{f["file"]}</td>'
+    rows = ''.join(f'<tr><td data-k="{h[0]}">{EXTRA_FILES["apps"][f["spec"]]}</td><td class="fn" data-k="{h[1]}">{f["file"]}</td>'
                    f'<td class="n" data-k="{h[2]}">{_size_words(f["file"])}</td></tr>' for f in files)
     html = (css(FILES) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{rows}</tbody></table></div>')

@@ -15,7 +15,7 @@
       "title": "Cover most of every view in Newsprint.",
       "rule": [
         "Every view keeps three limits. Newsprint covers 60 to 85 percent of it, each section holds one dark panel at most, in Charcoal or Prussian, and Pillar Red stays within 5 percent, signature red included.",
-        "On a long page the limits hold for the first screen and for each section’s opening screen; screens of running text between them may hold more Newsprint. The other shares in the palette sheet below, carried from our fifth edition, set the balance across a body of work, such as a month of stories or a whole report. A single view may fall outside them."
+        "On a long page the limits hold for the first screen and for each section’s opening screen; screens of running text between them may hold more Newsprint. The other shares in the palette sheet below, carried from our fifth edition, set the balance across a body of work, such as a month of stories or a whole report. A single view may fall outside them. The three limits bind the layouts we compose. Where a view places one of the chart kit’s approved drawings whole, such as a chart card, or sits inside a platform’s own layout, such as Substack’s plain ground beside a post, we measure its Newsprint share and report it as it stands."
       ],
       "tokens": [
         "oa.color.palette.newsprint",
@@ -43,7 +43,7 @@
       "specs": [
         {
           "label": "Newsprint in each view",
-          "value": "60 to 85 percent; on a long page, screens of running text between the opening screens may hold more",
+          "value": "60 to 85 percent; on a long page, screens of running text between the opening screens may hold more; an approved chart placed whole, or a platform’s own layout, measured and reported as it stands",
           "token": "oa.color.palette.newsprint"
         },
         {
