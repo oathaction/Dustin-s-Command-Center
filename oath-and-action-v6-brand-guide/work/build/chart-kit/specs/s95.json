@@ -91,7 +91,7 @@
       "MS",
       "MA"
     ],
-    "card_source": "Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action",
+    "card_source": "Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action",
     "card_inner": {
       "label": "named",
       "ranks": "across"
@@ -119,7 +119,7 @@
         1080
       ]
     ],
-    "post": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. All states together held 318 per 100,000. The Bureau of Justice Statistics’ Prisoners in 2023, Table 7, gives every state’s rate."
+    "post": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. All states together held 318 per 100,000. The Bureau of Justice Statistics’ Prisoners in 2023, Table 7, gives every state’s rate. The rates count prisoners serving sentences of more than one year under each state’s authority. Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form one system, so their rates include jail populations."
   },
   "notes_internal": [
     "Infographics maker, round 4. Data plan row 127, rule 14.141: S19's chart and finding redrawn as a social card at 1080 by 1350 and 1080 by 1080 (DR-268), from S19's frozen file (P7-003). Title, grade line, measure line, table and key words are S19's (data lead (a): the card keeps S19's title, finding and marks).",

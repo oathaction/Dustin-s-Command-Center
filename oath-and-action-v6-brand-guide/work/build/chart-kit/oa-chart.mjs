@@ -18,6 +18,7 @@
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
+import os from 'os';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 import { minify } from './tools/minify.mjs';
@@ -25,7 +26,8 @@ import { minify } from './tools/minify.mjs';
 const require = createRequire(import.meta.url);
 const KIT = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(KIT, '../../..');
-const SCRATCH = '/tmp/claude-0/-home-user-Dustin-s-Command-Center/31ab6fca-308a-5402-b22c-b6bfd31a97ee/scratchpad/phase-3/round-0/engineer/kit-out';
+// DR-386: the default output folder sits under the session's temp folder, as oa-app.mjs's does
+const SCRATCH = path.join(process.env.TMPDIR || os.tmpdir(), 'oa-chart-out');
 const TOKENS_CSS = path.join(ROOT, 'work/build/tokens/tokens.css');
 const FONTS = path.join(ROOT, 'work/build/assets/fonts');
 
