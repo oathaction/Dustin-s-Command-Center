@@ -114,8 +114,20 @@ W = {
                    '52 px, measured on two live Classic publications, November 28, 2026.'),
     # W4: S17's title, which the editor reads as passing with no change
     'W4': 'The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten Congresses charted.',
-    'W5': None,   # S95's qualification: W5b, a qualification true for Massachusetts too, is still being written
-    'W5_card': None,
+    # W5 (W5b, 16:28 UTC): S95's card line and post words, for an evidence reading in the apply pass before anything changes
+    'W5': 'States count prisoners in different ways.',
+    'W5_card': ('Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in '
+                'different ways. Chart: Oath & Action'),
+    'W5_post': ('The rates count prisoners serving sentences of more than one year under each state’s authority. '
+                'Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local '
+                'jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form '
+                'one system, so their rates include jail populations.'),
+    # what was tried before W5b (the editor's W5 table): card line, lines at 36 px, the chart kit's check
+    'W5_tried': [('Today: “Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. Chart: Oath & Action”', '2', 'Passes'),
+                 ('The evidence reader’s whole wording, “Sentences of more than one year; in six states the rate includes jail populations.”', '4',
+                  'Fails: the axis numbers 0, 200, 400 and 600 overlap on the square crop, on both grounds; Rule 23.2 also allows three lines at most'),
+                 ('The first half alone, “Sentences of more than one year.”', '3', 'Passes, but Massachusetts, the card’s low end at 96, carries the table’s footnote “d,f”: its rate includes a few sentences of one year or less'),
+                 ('W5b, “States count prisoners in different ways.”', '3', 'Passes, on both crops and both grounds')],
     # W6: Rule 01.9's sentence, and its specifications row
     'W6': 'A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one.',
     'W6_row': ('A step', 'An example; one example with the post or email it ends when the two share a domain'),
