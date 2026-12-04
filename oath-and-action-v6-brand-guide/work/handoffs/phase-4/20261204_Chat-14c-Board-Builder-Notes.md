@@ -4,6 +4,8 @@ Board builder (oa-design-director), chat 14c, December 4, 2026. Brief: `work/han
 
 ## Where I am
 
+17:05 UTC, the fix turn: the main session's brief (the editor's 46 rows, the creative director's CB-M1 to CB-M4 and CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1). Part (a) done: "## L8 measures" and "## Rule 01.9 counts" below. Part (b) next.
+
 16:05 UTC: started. 16:09 UTC (clock read in the same command as the write; a first write said 16:36 by hand and is corrected here): read everything section 1 names (CLAUDE.md, my role file, chapter 02's rules, V39 sections 1 and 2C, V38 2C, the log from line 8748, the rescore and first pass, the five "For Dustin" sections, the register from line 1032) and board 1's script. Writing `board2_build.py` next.
 
 Plan, in order:
@@ -33,6 +35,40 @@ Plan, in order:
 - D4-xxx | The email at 600 and 375 px is my own Chromium run of the export (eight captures, both color schemes, images on and off, PNG requests refused for off); the six that match an export's mode are byte for byte the kit's captures, and the two dark images-off ones are new | The brief asks the email in a browser in both schemes with images on and off; the kit exported six of the eight
 - D4-xxx | The S95 card's new line (W5b) shows as words with the editor's table of what was tried, beside today's card at true size in A1, with no drawn card | The chart kit is approved; the editor's scratch check covers the fit, and the words go to an evidence reading first (the main session's word)
 - D4-xxx | Each scrolling box's label names its file and says when the same file shows again | axe's landmark-unique rule (first full check: 3, then 5 duplicate labels)
+
+
+## L8 measures
+
+Written 17:05 UTC, for CB-M1. Drawn by the application kit in a scratch copy (`--kit --only l8`, then `l8-moved`), from copies of A38's and A21's content files with L8 at the shared safe area's top right (`sign_at` / `sign` right 192, top 288: L8's box x 792 to 888, y 288 to 322.6, 96 by 34.6 px). What L8 meets comes from the kit's own word list (`facts.json`, word boxes in exported px; any word within 24 px of L8's box) and, for ink that is not a word, from the exports by script (pixels more than 40 levels from Newsprint inside L8's box; version B's top row by its ink).
+
+| Frame | What L8 meets in that place | Kit faults |
+|---|---|---|
+| A38 upright title frame | Nothing: the question starts far below (its foot at y 912), so L8 stands alone about 370 px above it | 0 |
+| A38 upright chart frame, version A (whole source line) | S04's top row: "80%" inks x 807 to 856, y 303 to 320, under L8; L8 sits on it | 0 (the kit checks no word against L8, Rule 12.3's own place) |
+| A38 upright chart frame, version B (short source line) | No word under it: S04's top row ends at x 745 (ink y 306 to 328), so L8 stands 47 px past "80%" on the same line and reads as one more axis label | 0 |
+| A38 upright host frame | Nothing within 24 px; the placeholder's words end about 50 px to its left and below | 0 |
+| A38 upright end frame | Nothing within 24 px; the step's lines end left of x 780 | 0 |
+| A21's chart frame on the shared row (B2's sketch) | The same as version A: S04 at 408 layout px from y 288, "80%" under L8 | 0 |
+
+**What would have to move.** On the chart frames S04's top row would have to start under L8: 59 px lower (L8's 35 px and a 24 px gap, chart from y 347). Drawn that way (`l8-moved`), the kit faults all three chart frames: version A's source line ends at y 1,148 and B's at 1,157, inside the caption zone that starts at 1,128 (AL-58), and A21's source line runs 4 px into its captions. So the chart would also have to draw smaller (a smaller scale, which lowers the smallest word on a phone below today's 8.8 px for A, or 10.8 for B), or the source line would have to lose a line, which version A cannot. On the title, host and end frames nothing moves, but L8 floats well inside the frame, away from the corner Rule 12.3 names.
+
+**Recommendation.** On upright frames, the craft reader's second option: no L8, and the platform's avatar and name sign the frame. TikTok, Reels and Shorts draw the account's avatar and name beside every upright video, and our avatar is B on the Charcoal tile (A22), so each upright frame is still signed by our mark, by the app. L8 inside the shared safe area either sits on or beside S04's top row, or forces the chart smaller to keep the source line out of the caption zone; on the other three frames it floats. The cost: a file downloaded and posted elsewhere carries no mark of ours on its upright cut. On landscape frames, keep L8 and move it wholly above y 54, as drawn (ink y 18 to 52.6). Both halves change approved Rule 12.3 and A21, so B3 stays by name. The editor writes B3's words.
+
+## Rule 01.9 counts
+
+Written 17:05 UTC, for CB-S5. Counted as the evidence reader counted (NB-1): the charts each chapter draws or names, each by the `domain` field of its chart kit spec (`work/build/chart-kit/specs/s*.json`), within the chapter as its unit. Sources: each chapter's JSON (`work/build/guide/chapters/*.json`, chart ids by script), the page of record's chart drawings (each chart's title matched to its spec), the application kit's content files (`chart` keys), and, for chapters 22 and 23, the evidence reader's own counts.
+
+Chapters with one to three examples today, so none can pass one in four:
+
+| Chapter | Examples today, by domain | Note |
+|---|---|---|
+| 16, Photography, illustration and video (approved) | S04 (D10): one | Every video plate (A21, Rules 16.10 to 16.13) draws S04; no other chart |
+| 20, Web (approved) | S10 (all ten domains), S66 (D05), S86 (D04): three | The home page, the Act page and the article page; S10 is the atlas's own summary across domains, so whether it counts as a domain example is not in the record |
+| 22, Newsletter and email | S28 (D10) and S29 (D01): two charts | Four examples in four domains once a step counts with what it ends and S20 (D09) in the welcome emails is counted (W6; D4-926) |
+
+Chapters that pass: 14 (96 charts, no domain over 14, 15 percent) and 23 (nine charts in nine domains, by the evidence reader).
+
+Chapters that draw no chart: 01 to 13, 15, 17, 18, 19, 21 and 26. Several hold other examples, such as chapter 21's atlas records (register D04 and D10, reform R-23, loop R18), chapter 13's evidence claims and the Illustrative mocks in chapters 02 and 20; the record states no count for non-chart examples, so I count none.
 
 
 ## Done
