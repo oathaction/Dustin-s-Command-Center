@@ -161,8 +161,8 @@ W = {
     'B8_facts': ('Counted by their charts, as the evidence reader counted, three chapters hold fewer than four examples. Approved '
                  'chapter 16 holds one, S04, reported voting by age (D10, Taking part, trust and shared norms). Approved chapter 20 '
                  'holds three: S66, how a federal agency makes a rule (D05, Checks on power and equal justice), S86, governments by '
-                 'type (D04, Congress, agencies and public services), and S10, the atlas’s claims by evidence grade, which spans all '
-                 'ten domains and so counts toward none. Chapter 22 holds two charts, S28 (D10) and S29 (D01), and four examples in '
+                 'type (D04, Congress, agencies and public services), and S10, the atlas’s claims by evidence grade, spans all ten '
+                 'domains; the studio reads it as counting toward none, and your answer to B8 settles that reading too. Chapter 22 holds two charts, S28 (D10) and S29 (D01), and four examples in '
                  'four domains once a step counts with the post or email it ends, with S20 (D09) in its welcome emails. Under one in '
                  'four, a unit of one, two or three examples fails however its subjects are chosen.'),
     'B8_sentence': 'In a unit with fewer than four examples, take each from a different domain; from four examples on, the one-in-four limit holds.',
@@ -171,7 +171,7 @@ W = {
                  'no state supply more than one; past those counts, the two limits hold as written.'),
     'B8_rec': ('Count a step as an example, and in a unit with fewer than four examples, take each from a different domain; from four '
                'examples on, the one-in-four limit holds. Rule 01.9 gains the editor’s two sentences (W6), and chapters 16, 20 and 22 '
-               'pass as they stand, with no example added or swapped.'),
+               'pass as they stand, chapter 20 under that reading of S10, with no example added or swapped.'),
     'B8_why': ('A unit of one to three examples cannot meet one in four by arithmetic, and taking each from a different domain keeps '
                'what the rule is for, no run of examples from one subject.'),
     'B3_facts': ('Rule 12.3 sets L8, our monogram, 24 px in from a video frame’s edges. On the upright frames of A21 and A38 its ink '
@@ -1294,6 +1294,17 @@ def shared_zone(src, name):
     return save_img(im, name)
 
 
+def b1_cap():
+    """CB-M5: what Rule 16.10's plate would need, from the sketch's own measure."""
+    m = I['caps'].get('b1-1610-edit') or {}
+    if not isinstance(m, dict) or 'to_h' not in m:
+        return 'The plate with the editor’s rows.'
+    return (f'The plate with the editor’s rows, set in the plate’s own weights. The step’s label keeps its {n(round(m["size"]))} px and runs to '
+            f'{num(m["lines"])} lines, so the 0:50 cell grows from {m["from_h"]} to {m["to_h"]} px tall, past the 16:9 its other frames '
+            'keep; set inside the 16:9 cell, the label would fall to 12.5 px, under the 13 px floor. The plate would need that taller '
+            'cell, or the label alone on the frame with its date under it.')
+
+
 def sec_items():
     S = []
     PDF = '20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf'
@@ -1417,8 +1428,8 @@ def sec_items():
             'host at 0:03 with A38’s host line, the dated step at 0:50 with W1, and the caption’s new sentence.</p>', sketch_note(),
             pair(cap_fig('ch16-s-16-10-correct', 'B1-Rule-16-10-Storyboard', 'Rule 16.10’s correct plate as the guide draws it: a storyboard for a one-minute video on chart S04, with the question in the first two seconds, the host at 0:02, the chart’s frames at 0:08 and 0:30, and the step “Check your registration” at 0:50.',
                          'Rule 16.10’s plate at 1440 px.', dpr=2, tag=['Chapter 16 today'], plain_=True),
-                 cap_fig('b1-1610-sketch', 'B1-Rule-16-10-Storyboard-Sketch', 'The same plate with B1’s rows: the host at 0:03 saying “The Census Bureau asks a sample of citizens whether they voted after each federal election.”, the step at 0:50 reading “Comment on the American Community Survey by January 4, 2027.” with W1 spoken under it, and the caption: ' + W['W1_16_caption'],
-                         'The plate with the editor’s rows.', dpr=2, tag=['Proposed', 'Studio sketch'], plain_=True), name='Rule 16.10’s plate, today and with B1’s rows'),
+                 cap_fig('b1-1610-sketch', 'B1-Rule-16-10-Storyboard-Sketch', 'The same plate with B1’s rows: the host at 0:03 saying “The Census Bureau asks a sample of citizens whether they voted after each federal election.”, the step at 0:50 in a red box reading “Comment on the American Community Survey by January 4, 2027.” in five lines, its cell grown taller than the other frames to hold it, with W1 spoken under it, and the caption: ' + W['W1_16_caption'],
+                         b1_cap(), dpr=2, tag=['Proposed', 'Studio sketch'], plain_=True), name='Rule 16.10’s plate, today and with B1’s rows'),
             '<h4>A38’s opening and ending, chapter 23</h4><p>The title frame holds 0:00 to 0:03 with its question spoken, the host comes '
             'in at 0:03, and the video ends on the dated step.</p>',
             *[exp_fig(f, c) for f, c in zip(land, ['The opening: the title frame, 0:00 to 0:03.', 'The host at 0:03, with his name plate.', 'The ending: the dated step, 0:59 to 1:05.'])],
@@ -1517,6 +1528,15 @@ def sec_items():
             fig(c3[0], c3[1], c3[2], 'The top right corner of A38’s landscape chart frame, x 1,400 to 1,920 and y 0 to 160: L8’s ink at y 24 to 57, its foot past the safe area’s top edge at y 54.', labels('Today') + 'L8’s foot crosses y 54.'),
             fig(c4[0], c4[1], c4[2], 'The same corner in the sketch: L8 placed from y 18, its ink at y 20 to 52, wholly above y 54, 24 px from the right.', labels('Proposed', 'Studio sketch') + 'L8 wholly above y 54.'),
             name='The landscape corner, today and the sketch'))
+    if (CAPS / 'l8off-1080-title-sketch.png').exists():
+        body.append('<h4>The recommended answer on the upright title frame</h4><p>A38’s upright title frame today beside the same frame '
+                    'with L8 off, both at true size; with L8 off, the frame carries nothing of ours but the question, and the app’s '
+                    'avatar and handle sign the video beside it.</p>' + sketch_note() + pair(
+            exp_fig('20261201_Video-Title-Frame-1080x1920.png', 'A38’s upright title frame today, L8 at its top right.', tag=['Today'], plain_=True),
+            cap_fig('l8off-1080-title-sketch', 'B3-A38-Upright-Title-Frame-L8-Off-Sketch-1080x1920',
+                    'A38’s upright title frame with L8 off: Newsprint, the question “Which age groups reported voting in 2024?” in large type, and the Charcoal band with the caption “Dustin Cathcart: Which age groups”; no mark at the top right.',
+                    'L8 off; drawn from the scratch kit’s own page of the frame, the mark hidden, every other pixel the export’s.', tag=['Recommended', 'Studio sketch'], plain_=True),
+            name='A38’s upright title frame, today and with L8 off'))
     body.append('<h4>If you take the recommendation</h4><p>Rule 12.3’s “In a video” row would read:</p>' + quote(e(W['B3_row']))
                 + '<p>' + e(W['B3_ch16']) + '</p>')
     S.append(art('B3', 'L8 in a video frame’s top right corner', ''.join(body)))
@@ -2210,23 +2230,50 @@ const el = (sel) => `return [document.querySelector(${JSON.stringify(sel)})];`;
       const { ctx, page } = await open(browser, cfg.now, 1440, 900, 2);
       const done = await page.evaluate((W) => {
         const f = document.querySelector('#fig-s-16-10-correct');
-        const ins = (t) => '<ins style="text-decoration:none;font-weight:700">' + t + '</ins>';
+        const ins = (t) => '<ins style="text-decoration:none">' + t + '</ins>';
         const cells = [...f.querySelectorAll('.sx-num')];
         const at = (t) => cells.find((c) => c.textContent.trim() === t);
         const c2 = at('0:02'), c50 = at('0:50');
         if (!c2 || !c50) return false;
         c2.innerHTML = ins('0:03');
         const said2 = c2.parentElement.querySelector('.sx-said'); if (said2) said2.innerHTML = ins(W.host03);
-        const ask = c50.parentElement.querySelector('.sx-ask'); if (ask) ask.innerHTML = ins(W.step);
+        const ask = c50.parentElement.querySelector('.sx-ask');
+        let fit = null;
+        if (ask) {
+          ask.innerHTML = ins(W.step);
+          // CB-M5: the label keeps its size (set to fit the 16:9 cell it would fall to 12.5 px, under the 13 px floor), and
+          // the cell grows to hold the whole step
+          const cell = ask.closest('.sx-vf');
+          const h0 = Math.round(cell.getBoundingClientRect().height);
+          cell.style.aspectRatio = 'auto'; cell.style.minHeight = h0 + 'px'; cell.style.overflow = 'visible';
+          const lh = parseFloat(getComputedStyle(ask).lineHeight) || parseFloat(getComputedStyle(ask).fontSize) * 1.2;
+          fit = { size: parseFloat(getComputedStyle(ask).fontSize), from_h: h0, to_h: Math.round(cell.getBoundingClientRect().height),
+                  lines: Math.round((ask.getBoundingClientRect().height - 12) / lh), w: Math.round(cell.getBoundingClientRect().width) };
+        }
         const said50 = c50.parentElement.querySelector('.sx-said'); if (said50) said50.innerHTML = ins(W.W1);
         const cap = f.querySelector('figcaption');
         cap.innerHTML = cap.innerHTML.replace('The question comes in the first two seconds and the step at 0:50.', ins(W.W1_16_caption));
-        return true;
+        return fit || true;
       }, Object.assign({}, W, { host03: 'The Census Bureau asks a sample of citizens whether they voted after each federal election.', step: 'Comment on the American Community Survey by January 4, 2027.' }));
       meta['b1-1610-edit'] = done; save();
       await page.waitForTimeout(200);
       await shotBox(page, el('#fig-s-16-10-correct'), 'b1-1610-sketch', 0, { dpr: 2 });
       await ctx.close();
+      {
+        const f = path.join(cfg.kitout, 'a38', 'export-1080-title.html');
+        if (fs.existsSync(f)) {
+          const c2 = await browser.newContext({ viewport: { width: 576, height: 1024 }, deviceScaleFactor: 1.875, reducedMotion: 'reduce' });
+          const p2 = await c2.newPage();
+          await p2.goto('file://' + f, { waitUntil: 'load' });
+          await p2.evaluate(() => document.fonts.ready);
+          await p2.screenshot({ path: path.join(OUT, 'l8off-1080-title-today.png'), clip: { x: 0, y: 0, width: 576, height: 1024 } });
+          await p2.evaluate(() => document.querySelectorAll('[data-vf21-part="sign"]').forEach((e) => { e.style.visibility = 'hidden'; }));
+          await p2.waitForTimeout(100);
+          await p2.screenshot({ path: path.join(OUT, 'l8off-1080-title-sketch.png'), clip: { x: 0, y: 0, width: 576, height: 1024 } });
+          meta['l8off'] = { w: 1080, h: 1920 }; save();
+          await c2.close();
+        }
+      }
       for (const [tag, file] of [['now', cfg.now], ['before', cfg.before]]) {
         const { ctx, page } = await open(browser, file, 1440, 900, 1);
         const js = `const fr=document.querySelector('#fig-s-22-3-correct [data-oa-page-frame="A28 imported-375"]'); const l=[...fr.querySelectorAll('.kf-est, [data-kit-label="estimate"]')].find(x=>/standard ground/.test(x.textContent)) || fr; const r=l.getBoundingClientRect(), R=fr.getBoundingClientRect(); return [{getBoundingClientRect(){return new DOMRect(R.left, Math.max(R.top, r.top-260), R.width, Math.min(R.bottom, r.bottom+120)-Math.max(R.top, r.top-260));}}];`;

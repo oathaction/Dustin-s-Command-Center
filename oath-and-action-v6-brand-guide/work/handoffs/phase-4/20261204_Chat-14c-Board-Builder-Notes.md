@@ -4,7 +4,7 @@ Board builder (oa-design-director), chat 14c, December 4, 2026. Brief: `work/han
 
 ## Where I am
 
-17:05 UTC, the fix turn: the main session's brief (the editor's 46 rows, the creative director's CB-M1 to CB-M4 and CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1). Part (a) done: "## L8 measures" and "## Rule 01.9 counts" below (main session told at 17:05). 17:20 UTC: parts (b) and (c) done, rebuilt and checked; replying.
+17:05 UTC, the fix turn: the main session's brief (the editor's 46 rows, the creative director's CB-M1 to CB-M4 and CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1). Part (a) done: "## L8 measures" and "## Rule 01.9 counts" below (main session told at 17:05). 17:20 UTC: parts (b) and (c) done, rebuilt and checked. 17:29 UTC: DR-191's short second pass done (CB-M5, CB2-S1, CB2-S2); replying.
 
 16:05 UTC: started. 16:09 UTC (clock read in the same command as the write; a first write said 16:36 by hand and is corrected here): read everything section 1 names (CLAUDE.md, my role file, chapter 02's rules, V39 sections 1 and 2C, V38 2C, the log from line 8748, the rescore and first pass, the five "For Dustin" sections, the register from line 1032) and board 1's script. Writing `board2_build.py` next.
 
@@ -47,6 +47,10 @@ Plan, in order:
 - D4-xxx | A2's A43 page 1 before keeps an alt written from its words (pdftotext), with the hinge headline as the file draws it; A27's and A36's befores take alts written from the files, the before manifest holding none for them | CB-M4
 - D4-xxx | The wordmark test's two header pairs stay in a wrapping row | CB-S2 did not name them, and each view is a 1,440 px frame
 
+- D4-xxx | CB-M5: Rule 16.10's sketch keeps the step label at its 19 px and lets the 0:50 cell grow from 113 to 170 px tall (five lines), and the changed rows print in the plate's own weights, with no bold | Set inside the 16:9 cell the label falls to 12.5 px, under the 13 px floor (measured in the sketch's first run); the caption says what the plate would need
+- D4-xxx | CB2-S1: A38's upright title frame with L8 off is drawn from the scratch kit's own page of the frame with the mark hidden; it differs from the export only inside L8's box, x 960 to 1,055, y 25 to 57 (1,833 pixels, by script) | The recommended answer drawn beside today's frame at true size
+- D4-xxx | CB2-S2: B8's facts and recommendation take the main session's words for S10 exactly | The record does not settle how S10 counts, and chapter 20 passes only under that reading
+
 ## L8 measures
 
 Written 17:05 UTC, for CB-M1. Drawn by the application kit in a scratch copy (`--kit --only l8`, then `l8-moved`), from copies of A38's and A21's content files with L8 at the shared safe area's top right (`sign_at` / `sign` right 192, top 288: L8's box x 792 to 888, y 288 to 322.6, 96 by 34.6 px). What L8 meets comes from the kit's own word list (`facts.json`, word boxes in exported px; any word within 24 px of L8's box) and, for ink that is not a word, from the exports by script (pixels more than 40 levels from Newsprint inside L8's box; version B's top row by its ink).
@@ -83,6 +87,7 @@ Chapters that draw no chart: 01 to 13, 15, 17, 18, 19, 21 and 26. Several hold o
 
 ## Done
 
+- 17:29 UTC, DR-191's short second pass: CB-M5 (Rule 16.10's sketch redrawn, its cell grown, no bold, its caption saying what the plate needs), CB2-S1 (the L8-off title frame beside today's) and CB2-S2 (B8's words for S10). Board: 307,910 bytes, 166 pictures, 167 files, 6,078,290 bytes.
 - 17:20 UTC, the fix turn: the editor's 46 rows (28 replaced by CB-M3), CB-M1 to CB-M4, CB-S1 to CB-S7, B7's W5b and PR-S3's line in C1, and the editor's five new items (A34's alt, A01's line, A3's sentence, B8, B3) placed. A1's gallery now follows the items and the information; fitted views stop at 85 percent of the window; every original and proposal named in CB-S2 sits in one row that scrolls sideways; A43 draws at 96 dpi with its words in each alt. Board: 304,527 bytes, 165 pictures, 166 files, 6,062,841 bytes; 203,357 px tall at 1440 px, from 252,093.
 - 16:44 UTC: first full draft built and checked: `work/boards/phase-4/board-2/20261204_Phase-4-Board-2.html` (268,799 bytes) and 151 lossless WebP pictures, 152 files, 5,634,503 bytes. Every item of section 3 in its group and order (A1 to A9, B1 to B10, C1), the reply line in board 1's form, the information section (handles, the relaunch checklist with the wordmark test, CD-S7 with Newsprint shares, the weight table, the specifications write), A1's every channel at true size with twins and size checks, the email's eight captures, the Must fix befores and afters, the rescore table and the README's contents. W1 to W8 placed, W5 as W5b; no slot open.
 - Sketches (DR-367), all in scratch: the kit drew A23 at 1,344 by 256 px (21:4), A21's storyboard at scale 2.4 and its upright frame on the shared row, and L8's two places on A38's frames, each with 0 faults; the browser drew B2's keys, B4's BR-1, B5, B6's 1.4.2 row, B7's S17 title, B10's forced colors, A8's legend line and W1's 0:50 frame. The kit's runs of today's A23, A38 version A and version B matched the exports byte for byte.
@@ -101,6 +106,7 @@ Chapters that draw no chart: 01 to 13, 15, 17, 18, 19, 21 and 26. Several hold o
 
 ## Tested
 
+- Second pass: the build's text check (0 dashes, filler, straight apostrophes, slots); the board in Chromium at four widths, light and dark (`check/run7`, 17:29:13 to 17:29:40 UTC): document width equals the window at all eight, 208 pictures, 0 broken, axe 0 violations.
 - Fix turn: the build's text check (0 dashes, filler, straight apostrophes, slots; headings in order; ids unique); the board in Chromium at 1440, 1024, 390 and 360 px, light and dark (`check/run6`, 17:19:37 to 17:20:04 UTC): document width equals the window at all eight, 206 pictures, 0 broken, axe 0 violations; a script sweep of the page for "studio’s choice", "None" as a size, "png.,", "grey", "1The", "72 dpi", "Rule 20’s" and "(W5),": none left.
 - The kit runs in scratch, each under the lock after its own gate call: l8 (0 faults), l8-moved (6 faults, the source line in the caption zone), s95 (today's two PNGs = A34's byte for byte; W5b PASS, 0 faults), A36 (0 faults), A01 (today faults once as PR-S9 records, staged PNG = export byte for byte; three-line 0 faults), the main sketch run again (version B = export byte for byte).
 - L8's ink measured by script on the exports and sketches (pixels over 60 levels from Newsprint): today y 25 to 57 on both frames, the landscape sketch y 20 to 52.
