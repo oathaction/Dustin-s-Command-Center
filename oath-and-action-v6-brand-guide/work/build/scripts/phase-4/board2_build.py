@@ -1990,6 +1990,38 @@ const el = (sel) => `return [document.querySelector(${JSON.stringify(sel)})];`;
         }
       }
     }
+    // ------------------------------------------------------------ the fix turn: Rule 16.10's plate with B1's rows (CB-S4), and
+    // s-22-3's 375 px view around the label, before and after (CB-S2)
+    if (want('fix2')) {
+      const W = cfg.words;
+      const { ctx, page } = await open(browser, cfg.now, 1440, 900, 2);
+      const done = await page.evaluate((W) => {
+        const f = document.querySelector('#fig-s-16-10-correct');
+        const ins = (t) => '<ins style="text-decoration:none;font-weight:700">' + t + '</ins>';
+        const cells = [...f.querySelectorAll('.sx-num')];
+        const at = (t) => cells.find((c) => c.textContent.trim() === t);
+        const c2 = at('0:02'), c50 = at('0:50');
+        if (!c2 || !c50) return false;
+        c2.innerHTML = ins('0:03');
+        const said2 = c2.parentElement.querySelector('.sx-said'); if (said2) said2.innerHTML = ins(W.host03);
+        const ask = c50.parentElement.querySelector('.sx-ask'); if (ask) ask.innerHTML = ins(W.step);
+        const said50 = c50.parentElement.querySelector('.sx-said'); if (said50) said50.innerHTML = ins(W.W1);
+        const cap = f.querySelector('figcaption');
+        cap.innerHTML = cap.innerHTML.replace('The question comes in the first two seconds and the step at 0:50.', ins(W.W1_16_caption));
+        return true;
+      }, Object.assign({}, W, { host03: 'The Census Bureau asks a sample of citizens whether they voted after each federal election.', step: 'Comment on the American Community Survey by January 4, 2027.' }));
+      meta['b1-1610-edit'] = done; save();
+      await page.waitForTimeout(200);
+      await shotBox(page, el('#fig-s-16-10-correct'), 'b1-1610-sketch', 0, { dpr: 2 });
+      await ctx.close();
+      for (const [tag, file] of [['now', cfg.now], ['before', cfg.before]]) {
+        const { ctx, page } = await open(browser, file, 1440, 900, 1);
+        const js = `const fr=document.querySelector('#fig-s-22-3-correct [data-oa-page-frame="A28 imported-375"]'); const l=[...fr.querySelectorAll('.kf-est, [data-kit-label="estimate"]')].find(x=>/standard ground/.test(x.textContent)) || fr; const r=l.getBoundingClientRect(), R=fr.getBoundingClientRect(); return [{getBoundingClientRect(){return new DOMRect(R.left, Math.max(R.top, r.top-260), R.width, Math.min(R.bottom, r.bottom+120)-Math.max(R.top, r.top-260));}}];`;
+        await page.locator('#fig-s-22-3-correct').first().scrollIntoViewIfNeeded();
+        await shotBox(page, js, `crop223-${tag}`, 0, { dpr: 1 });
+        await ctx.close();
+      }
+    }
     // ------------------------------------------------------------ B6's before: chapter 19 on chat 14's page
     if (want('ch19')) {
       const { ctx, page } = await open(browser, cfg.before, 1440, 900, 2);

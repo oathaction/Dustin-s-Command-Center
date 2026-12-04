@@ -10,6 +10,7 @@ Editor: oa-editor, chat 14c, December 4, 2026. Brief: `work/handoffs/phase-4/202
 - 16:28 UTC (clock read 16:28:33): W5b written at the coordinator's request, with its kit checks and the sweep; W5 kept as the record of what was tried.
 - 16:53 UTC (clock read 16:53:36): the board's first draft read ("## Board text read"): 46 fixes for the board builder, two notes for the apply pass. Waiting.
 - 17:03 UTC (clock read 17:03:32): CB-M2, CB-S3 and CB-S6's words written under "## Words for the CD's fixes"; CB-S5 and CB-M1 wait for the board builder's "## Rule 01.9 counts" and "## L8 measures".
+- 17:08 UTC (clock read 17:08:07): CB-S5 (B8, under the coordinator's new recommendation) and CB-M1 (B3's card) written from the builder's sections and swept by script: 10 quote blocks, 677 words, no dash, straight quote, filler, corporate verb, hedge or exclamation mark; each negative read by eye ("counts toward none", "no run of examples", "no mark of ours", "not measured", "No place … without", "upright: none"), none a "not this, but that" turn.
 
 ## Words for the board
 
@@ -316,6 +317,60 @@ It keeps what Rule 23.2 asks of a short source line, in today's words: the publi
 **Facts:** DR-350's words, "a shorter line on screen with the whole line in the captions file and the video's description"; version B's line, DL14-4's, "Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024. Self-reported voting; margins of error computed by Oath & Action.", holds H04's publisher, table, period and qualification and leaves out the geography and the retrieval date. Rule 14.141 gives a card "a short source line that says where every value is" and sets no count of parts, so I wrote "the kind of short source line" in place of the review's "as approved Rule 14.141’s short card line does", which would claim a count the rule does not state.
 
 **Where:** A3's card, the last sentence of its facts, after "Choosing version B also changes Rule 23.13’s rule sentence and its “Source line” row."
+
+### 4. CB-S5: B8, from the builder's "## Rule 01.9 counts" and the coordinator's new recommendation
+
+Written from 17:07 UTC (clock read 17:07:35). The builder's table (17:05 UTC) and the atlas's domain titles (`work/extract/atlas-v7-data.json`); every chart in the three chapters names no state (the specs' `states` fields, read by script).
+
+**(a) B8's facts, in place of today's "Counted as five separate examples, … the chapter holds three." sentence and the board's later line "Holding every unit to the limits has two plain consequences: …":**
+
+> Counted by their charts, as the evidence reader counted, three chapters hold fewer than four examples. Approved chapter 16 holds one, S04, reported voting by age (D10, Taking part, trust and shared norms). Approved chapter 20 holds three: S66, how a federal agency makes a rule (D05, Checks on power and equal justice), S86, governments by type (D04, Congress, agencies and public services), and S10, the atlas’s claims by evidence grade, which spans all ten domains and so counts toward none. Chapter 22 holds two charts, S28 (D10) and S29 (D01), and four examples in four domains once a step counts with the post or email it ends, with S20 (D09) in its welcome emails. Under one in four, a unit of one, two or three examples fails however its subjects are chosen.
+
+**(b) Rule 01.9's added sentence,** after W6's, so the rule's paragraph ends: "… or a month of newsletter issues. A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one." and then:
+
+> In a unit with fewer than four examples, take each from a different domain; from four examples on, the one-in-four limit holds.
+
+The rule's specifications gain a row:
+
+> Fewer than four examples | Each from a different domain
+
+**One gap the same arithmetic leaves, for the board to name:** under one in five, a unit with fewer than five examples cannot name a state even once. No chapter is caught today, since chapters 16, 20 and 22 name no state, so the recommendation needs no state clause now. If Dustin wants the rule whole for later units, this sentence takes the place of the one above:
+
+> In a unit with fewer than four examples, take each from a different domain, and in one with fewer than five, let no state supply more than one; past those counts, the two limits hold as written.
+
+**(c) B8's recommendation:**
+
+> Count a step as an example, and in a unit with fewer than four examples, take each from a different domain; from four examples on, the one-in-four limit holds. Rule 01.9 gains the editor’s two sentences (W6), and chapters 16, 20 and 22 pass as they stand, with no example added or swapped.
+
+**B8's reason:**
+
+> A unit of one to three examples cannot meet one in four by arithmetic, and taking each from a different domain keeps what the rule is for, no run of examples from one subject.
+
+"bring chapter 22 to four domains with S20’s finding" is gone, since S20 is already in the welcome emails. The rule's own "why" reads "A run of examples from one subject or one state tells readers whose problems we care about."; the reason uses its first half.
+
+### 5. CB-M1: B3's card, from the builder's "## L8 measures"
+
+The builder's measures (17:05 UTC) and recommendation; approved Rule 12.3 read from `12-graphic-devices.json`; what identifies us on each upright frame read from the manifest's alts for A38's four upright frames and both chart versions (by script: "Oath & Action", "L8", the tagline, the name plate).
+
+**B3's facts:**
+
+> Rule 12.3 sets L8, our monogram, 24 px in from a video frame’s edges. On the upright frames of A21 and A38 its ink runs from y 24 to 57, inside the top 14 percent Meta’s ad guide asks to keep free of logos, where the apps draw their own top icons (the craft reader’s knowledge, not measured); on the landscape frames its foot crosses the safe area’s top edge by 3 px, at y 57 against 54. Drawn by the kit inside the shared safe area’s top right, from y 288, L8 sits on S04’s “80%” in version A and in A21’s chart frame, stands 47 px past S04’s top row in version B like one more label, and floats about 370 px above the question on the title frame. Moving S04 down to clear it pushes the source line into the caption zone on all three chart frames, unless the chart draws smaller. With L8 off the upright frames, a video file saved and posted elsewhere carries no mark of ours on its upright cut: our name shows only in the chart frames’ source line, “margins of error computed by Oath & Action”, the end frame carries the tagline, the host frame Dustin’s name plate, and the title frame nothing of ours but the question.
+
+**B3's recommendation**, the craft reader's second option for upright frames:
+
+> On upright frames, leave L8 off and let each app sign the video with our avatar, B on the Charcoal tile, and our handle (the apps’ own layout, not measured); on landscape frames, keep L8 24 px from the side and wholly above y 54. Rule 12.3’s video sentence would then read: “In a landscape video, set it 24 px in from the frame’s side and wholly above the graphics-safe area, from y 18 on a 1,920 by 1,080 px frame, and leave it off an upright video, which the app signs with our avatar and handle.”
+
+**B3's reason:**
+
+> No place inside the shared safe area holds L8 on every upright frame without sitting on S04 or shrinking it, and each app already shows our avatar and handle beside an upright video; on landscape frames L8 moves up 6 px and keeps its corner.
+
+**Where, if Dustin approves:** Rule 12.3's second sentence ("In a video, set it 24 px in from the frame’s edges.") in `work/build/scripts/phase-2/stage_b_identity_ch12.py` takes the quoted sentence, and its "In a video" row reads:
+
+> Landscape: 24 px in from the side, from y 18 at 1,920 by 1,080 px, wholly above the graphics-safe area; upright: none, the app’s avatar and handle sign it
+
+Approved chapter 16 follows, and the board should say so on B3: Rule 16.10 says "L8, the monogram, signs a top corner (Rule 12.3)" and its "Signature" row "L8, the monogram, 24 px in from the frame’s top and side edges (Rule 12.3)"; both take "a landscape frame’s top corner". A21's upright frame and A38's upright frames drop L8, and every alt that names "the L8 monogram at its top right" on an upright frame changes with them (chapter 23's generator and `renderers/video-frame.mjs`).
+
+**Numbers checked against the builder's notes:** L8's box at the shared zone, x 792 to 888 and y 288 to 322.6; "80%" ink x 807 to 856, y 303 to 320; version B's top row ends at x 745, 47 px short of 792; the question's foot at y 912, with L8 about 370 px above the question, as the builder measured it; the source lines end at y 1,148 (A) and 1,157 (B) against the caption zone's 1,128; landscape L8's ink from y 18 to 52.6, 6 px higher than today's y 24.
 
 ## Facts the board should know
 
