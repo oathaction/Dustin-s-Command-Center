@@ -103,6 +103,7 @@ html = f'''<!DOCTYPE html>
 <title>{escape(FACTS["title"])}</title>
 <style>{style}
 ul {{ max-width: 46rem; padding-left: 1.2em }} li {{ margin: 0 0 6px }}
+.scroll {{ overflow-x: auto }}
 table.sc {{ border-collapse: collapse; font-size: 15px; margin: 16px 0; font-variant-numeric: tabular-nums }}
 table.sc th, table.sc td {{ border-bottom: 1px solid var(--rule); padding: 6px 10px; text-align: right }}
 table.sc th:first-child, table.sc td:first-child {{ text-align: left }}
