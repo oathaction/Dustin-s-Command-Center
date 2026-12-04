@@ -7,16 +7,50 @@ Scratch: `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/`.
 
 - 18:59 UTC: reading the brief, the role file, the kit's README and the contracts. No file changed yet.
 - 19:10 UTC (clock read 19:10:32): item 1's chart kit part done (default folder, W4, W5b, check, exports, chapter 14's log). Next: A36's cut, `geometricPrecision`, forced colors, then A21's and A38's drawing in `renderers/video-frame.mjs`. A34 and A36 build once the editor's `_S95_SIGN` lands in `phase4_ch23_build.py` (item 12).
+- 19:28 UTC (clock read 19:28:41): A36's cut, `geometricPrecision` and forced colors are in; A21's and A38's drawings are in `video-frame.mjs`, `kit-frame.mjs` and the two specs, built in scratch only (0 faults each, not yet into the repository). A21's "Contracts" below are written for the editor. Next: the legend lines (item 4, contract L3, R1's three views joined at the main session's word), which need one line in `oa-app.mjs` (routine call below); then A21's repository build for E5.
 
 ## Routine calls
 
 - D4-xxx | The forced-colors rule goes in `lib.mjs`'s `PLATE_CSS`, the one style the guide's frames and no export carry | DR-389 asks it wherever the kit styles `.oa-app-art`; `export_page()` does not load `PLATE_CSS`, so no export can change, and every plate restales as the brief foresees (item 6)
-- D4-xxx | `geometricPrecision` goes in the two renderers' own style, scoped to `.oa-app-scale` (the guide's scaled frame), and the lockmark's `shape-rendering="crispEdges"` attribute stays | A CSS property beats the presentation attribute, so the guide's scaled frames draw the lockmark smooth while every export, drawn at true pixels outside `.oa-app-scale`, keeps its bytes (DR-383, "its exports unchanged"); no edit to `oa-app.mjs` or `lib.mjs` for it
+- D4-xxx | `geometricPrecision` goes in `lib.mjs`'s `PLATE_CSS` beside the forced-colors rule, as `.oa-app-scale [data-oa-sign-off][shape-rendering=crispEdges]{shape-rendering:geometricPrecision}`, and the lockmark's `shape-rendering="crispEdges"` attribute stays (corrected 19:28 UTC; I first planned it in the renderers' own style) | A CSS property beats the presentation attribute, so the guide's scaled frames draw the lockmark smooth while every export, drawn at true pixels with no `PLATE_CSS`, keeps its bytes (DR-383, "its exports unchanged"); A09's is the one plate whose sign-off still carries `crispEdges` (chapters 22 and 23 already rewrite it, BR-1); the forced-colors edit restales every plate already, so one shared file takes both
 - D4-xxx | The baseline for "the same bytes" is commit `000bb90f` (chat 14d's opening, before any owner's edit), read with `git show`, never by checking files out | The main session snapshots the owners' work in progress as commits during the pass, so `HEAD` is not the approved state
+- D4-xxx | A21's spec sets `keys: true` and gives each view its layers as `[key, box, kind]` and its `caption_zone`; `render()` builds DQ-4's layers from them and the build keys them with chapter 23's `key_layers()`, as A38's are | One numbering rule for both video applications (DR-381); A21's chips (`overlay_label`, `basis_key`, and the generator's `safe_labels`, which the kit no longer reads) leave, and the export names and A21's switches stay
+- D4-xxx | A21's legend words come from the generator's `legend.<key>` (`--page-words A21`); until they land, the kit sets A38's stand-in words for the same rows and lists each under the plate's `composed` | The brief puts A21's words in chapter 16's generator (the editor's item 5); a stand-in never passes as written
+- D4-xxx | Where a view gives `caption_zone`, the build judges the captions by that zone alone, and every other word and part must stay out of it, as A38's checks do | The captions' paragraph box spans the safe width and met the watermark box on A21's landscape frames, while the captions' ink sits inside the zone
+- D4-xxx | `key_layers()` gains `edge_slide`: after the corners, a key may slide along its own layer's edges, centred on the line, clear of every other layer's line, before the grid search; only the video frames ask for it | CD2-S2 asks key 2 nearer the caption zone it keys. It also moves A38's keys 1 and 3 on some landscape frames from grid places to their own edges; A38's exports are named (DR-373, DR-380, DR-382), so the move is allowed
+- D4-xxx | `dd4_marks()` counts a caption band narrower than 90 percent of the frame as a mark the keys avoid | Without it, key 2 on the host frames sat on the fitted caption band
+- D4-xxx | On a landscape frame the controls' key (key 3) has no place clear of every other line, and takes DQ-4's fallback at the lower right, as A38's `1920-s04` key 3 does | The band is 108 px deep, the key 155 px at 13.2 px drawn, and the band's top is the caption zone's foot; a smaller key would fall under DQ-4's drawn floor
+- D4-xxx | The legend lines (contract L3) take one edit in `oa-app.mjs`: `write_plate()` passes a view's `lines` into the plate as it passes `legend` (a shared file, said here before the edit) | `write_plate()` keeps only the view keys it names, so without it L3c's record cannot reach the generators; every plate restales on this pass already (`lib.mjs`), so the edit adds no rebuild
+- D4-xxx | The legend lines need no edit to `est_tag()` or to the renderers that call it: `build_views()` in `kit-frame.mjs` blanks each note in the guide's frame only, keeping the note's box at its measured width and height, and proves every other element of the frame sits where the export draws it | The exports and their HTML pages keep their markup and bytes (L3b) with no branch in eleven call sites, and A32, A33 and A37 (R1's three) join by the editor's words alone
 
 ## Contracts
 
-(A21's frames, for the editor's alts: written here once the drawings are settled.)
+### A21's frames (DR-381, DR-382), for the editor's alts and legend (item 5) and the design director's plates (item 4)
+
+Each frame is on Newsprint. Chart S04 is the chart kit's own drawing, with no title, measure line or notes on the frame (DD12b-R1): the scale's ends 40 and 80% with 50, 60 and 70 between; four rows, 18 to 24, 25 to 44, 45 to 64 and 65 and over, each with its 2024 dot (filled, its figure bold) and its 2020 dot (open), and the row's words at the right (Down 3.7 points; Down 2.4 points; Too close to call (−1.0); No clear change (+0.2)); "2024" and "2020" under the first row's dots. The figures: 47.7 and 51.4; 60.2 and 62.6; 70.0 and 71.0; 74.7 and 74.5. The source line is S04's `source_line`, whole. Nothing else is printed on any frame.
+
+1. **`1080-light`**, 1,080 by 1,920, at 0:08 (exports `20261124_Video-Frame-S04-Vertical-1080x1920.png` and, with the safe areas, `…-Safe-Areas-1080x1920.png`).
+   - S04 at 408 px, scale 1.875: 765 px wide from x 120, y 288 to 800, inside `video.vertical_shared`'s shared zone (288 px in at the top, 192 at the right, 672 at the foot, 120 at the left: the box x 120 to 888, y 288 to 1,248).
+   - A Charcoal band the frame's full width, y 797 to 1,248. In it, the source line whole, left-aligned from x 120, 660 px wide, in eight lines (y 821 to 1,089); under it the caption's two lines, left-aligned in the caption zone (x 120 to 780, y 1,128 to 1,248): `R['16.11']['lines']`.
+   - No L8 (DR-382).
+   - With the safe areas: key 1, the shared zone (a dashed edge; its key above the box's top left); key 2, TikTok's buttons (a hatched box, x 780 to 960, y 840 to 1,260; its key inside the box's top); key 3, the caption zone (a hatched box; its key under the box's left end). The legend under the frame reads 1 to 3.
+2. **`1080-light-misheard`**: the same frame with the automatic caption, `R['16.11']['bad_lines']` ("Citizens 18 to 24 reported voting / at 47.7 percent, down 37 points"). One export, `20261124_Video-Frame-S04-Vertical-Misheard-Caption-1080x1920.png`, with no safe-areas file; a plate that shows its switch draws the same three keys.
+3. **`1920-light-chart`**, 1,920 by 1,080, at 0:08 (exports `20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png` and `…-Safe-Areas-1920x1080.png`).
+   - S04 at 720 px, scale 2.4: 1,728 px wide across EBU R 95's graphics-safe box, x 96 to 1,824, y 54 to 536, as A38's `1920-s04` draws it.
+   - The source line under it on Newsprint, 24 px below the chart, from x 96, in four lines (y 544 to 717).
+   - A Charcoal band the frame's full width from y 848 to the foot; in it the caption's two lines centred, at 40 px: the 0:08 caption ("Citizens 18 to 24 reported voting / at 47.7 percent, down 3.7 points").
+   - L8 at the top right, 96 px wide, 24 px in from the right side, from y 18 (its ink ends at y 52.6, above the graphics-safe box).
+   - With the safe areas: key 1, the title-safe box (a dashed edge; its key on the box's right edge); key 2, the caption zone (x 96 to 1,824, y 848 to 972, hatched; its key at the zone's top left); key 3, the player's controls (the bottom 108 px, hatched; its key at the lower right); key 4, YouTube's watermark (192 by 192 px at the lower right of the title-safe box, hatched; its key left of the box). The legend reads 1 to 4.
+4. **`1920-light-gap`**, at 0:30 (exports `20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png` and its safe-areas file): the same drawing, with the 0:30 caption ("So the gap between the youngest and the oldest / grew from 23 points to 27.").
+
+The words the kit reads from `phase4_ch16_build.py --page-words A21`:
+- `legend`, a new object: one line in DQ-4's form for each key, `shared_safe`, `tiktok_buttons`, `caption_zone_vertical` (the upright frames), and `title_safe`, `caption_zone_landscape`, `controls`, `watermark` (the landscape frames). A38's legend in `phase4_ch23_build.py` is the model. Until they land, the kit sets A38's words for the same rows (in `video-frame.mjs`, `SAID.legend`) and lists all seven as composed.
+- `frames.<view>.alt` as today. The generator's composed alt still says "L8 in its top right corner" on all four frames; the two upright frames no longer draw it, and the landscape ones draw it from y 18.
+- `switch` as today. `safe_labels` is no longer read.
+
+### A38's alts (DR-382, DR-393), for the editor
+
+The kit's composed alts for `1920-s04` and `1080-s04-short` are stand-ins until `frames.<view>.alt` lands. They now drop L8 on the upright frames and call them "upright frames". Version A, `1080-s04-whole`, has left the spec. Its view leaves the plate, and its two files leave the exports folder and the manifest, at A38's build into the repository (item 8).
 
 ## Done
 
@@ -28,6 +62,9 @@ Scratch: `/tmp/claude-0/s/047358340150/scratchpad/c14d/engineer/`.
    - `phase3_ch14_build.py` under the lock: 0 faults, 1 file written, `work/build/guide/entries/14-example-log.json`, whose S17 row now quotes W4 (the one line that moved). `s-14-s95.html` kept its bytes (the guide's hook draws the chart from the spec at build time).
 
 ## Requests
+
+- R1 | Editor (your R-4) | A21's frames are under "Contracts" (19:28 UTC). The kit reads a new `legend` object from `--page-words A21`, with seven keys.
+- R2 | Design director, `phase4_ch23_build.py` | Rule 23.13's plate still places `vrows('A38', ['1080-s04-whole'])` (line 2696). Version A leaves A38's plate at its build into the repository, so the plate needs `1080-s04-short`, as the editor's answer to your R2 says. Line 806's `1080-s04-whole` frame words and line 1843's and 1894's labels for it are no longer read by the kit. I build A38 into the repository once the plate names version B, so the generator does not lose Rule 23.13 to a `Waiting`.
 
 ## Not fixed
 

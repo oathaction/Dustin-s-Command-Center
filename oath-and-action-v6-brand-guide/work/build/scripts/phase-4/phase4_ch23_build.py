@@ -1077,6 +1077,14 @@ PAGES['A41']['legend_lines'] = {
     'company-1440': [f'The page’s name, {PAGES["A41"]["company"]["name"]}: typed by LinkedIn.', _A41T['company-1440'] + '.'],
     'personal-1440': [f'The profile’s name, {PAGES["A41"]["personal"]["name"]}: typed by LinkedIn.',
                       _A41T['personal-1440'] + '.']}
+# the main session's ruling on the design director's R1 (19:27 UTC): DR-378 reaches the three frames the brief left out;
+# A33's and A37's frames each draw two posts, at 552 px and 390 px, left to right, each with LinkedIn's typed name
+_NAME_IG = FRAME['instagram_name'][0].lower() + FRAME['instagram_name'][1:]
+PAGES['A32']['legend_lines'] = {
+    'profile-1440': [f'The profile’s name, {PROFILE["name"]}: {_NAME_IG}.', PAGES['A32']['tags']['profile'] + '.']}
+_LI_POSTS = [f'The page’s name at {w} px, {PROFILE["name"]}: typed by LinkedIn.' for w in (552, 390)]
+PAGES['A33']['legend_lines'] = {'linkedin-feed': list(_LI_POSTS)}
+PAGES['A37']['legend_lines'] = {'linkedin-card': _LI_POSTS + [PAGES['A37']['tags']['linkedin-card'] + '.']}
 
 R = {}
 

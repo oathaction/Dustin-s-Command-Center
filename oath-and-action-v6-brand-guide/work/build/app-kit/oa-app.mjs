@@ -382,8 +382,9 @@ function write_plate(dir, gp, read, R, spec) {
     ...(gp.styles ? { styles: gp.styles } : {}),
     ...(gp.atlas ? { atlas: gp.atlas } : {}),
     ...(gp.symbols && Object.keys(gp.symbols).length ? { symbols: gp.symbols } : {}),
-    // DQ-4 (chat 14): a view's legend (the overlay's numerals with their words) rides with the view for the chapter to print
-    views: gp.views.map(({ key, w, h, theme, alt, screens, contrast, legend, html }) => ({ key, w, h, theme, alt, ...(screens ? { screens } : {}), ...(contrast ? { contrast } : {}), ...(legend ? { legend } : {}), html })), inputs };
+    // DQ-4 (chat 14): a view's legend (the overlay's numerals with their words) rides with the view for the chapter to print;
+    // DR-378 (chat 14d, contract L3c): so do its legend lines, the notes the guide's frame no longer draws
+    views: gp.views.map(({ key, w, h, theme, alt, screens, contrast, legend, lines, html }) => ({ key, w, h, theme, alt, ...(screens ? { screens } : {}), ...(contrast ? { contrast } : {}), ...(legend ? { legend } : {}), ...(lines ? { lines } : {}), html })), inputs };
   // PR-S1 (chat 12): a plate keeps its time while what it holds is the same, so a rerun of a run order is a clean git diff;
   // the atlas test's record (added after the drawing) is kept aside for the same comparison below
   const pfile = path.join(dir, `${spec.id.toLowerCase()}.json`);

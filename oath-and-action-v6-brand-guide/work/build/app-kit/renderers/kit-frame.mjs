@@ -299,9 +299,29 @@ export function frame_marks(html, v = {}) {
 }
 
 // ------------------------------------------------------------------------------------------------------------- build
+// DR-378 (chat 14d, the design director's contract L): a view the chapter's generator gives legend lines
+// (PAGES[aid]['legend_lines'][view], read through --page-words all) is placed in the guide without its notes. Each note
+// (est_tag's paragraph) keeps its box at the width and height it draws, with no words and no ink, so every other part of
+// the frame sits where the export draws it; the export, its page and its manifest entry keep their notes (L3a, L3b)
+function legend_lines(r, spec) {
+  const out = {};
+  for (const g of new Set((r.words_records || []).filter((x) => x.id === spec.id).map((x) => x.generator))) {
+    Object.assign(out, ((page_words(g)[spec.id] || {}).legend_lines) || {});
+  }
+  return out;
+}
+const NOTE_RE = /<p class="(kf-est[^"]*)" data-kit-label="estimate"(?: style="([^"]*)")?>[\s\S]*?<\/p>/g;
+// every element's box in the frame, in layout px, document order
+const GEO = () => [...document.querySelectorAll('.oa-app-art *')].map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map((x) => +x.toFixed(2)); });
+
 export async function build_views({ r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens }) {
   const faults = [...(r.faults || [])];
   const views = [], frames = [], symbols = {};
+  const LL = legend_lines(r, spec);
+  for (const key of Object.keys(LL)) {
+    const rv = r.views.find((x) => x.key === key);
+    if (!rv || rv.frame === false) faults.push(`${key}: the generator gives legend lines for a view ${spec.id} ${rv ? 'places in no frame' : 'does not draw'}`);
+  }
   // DQ-4 (chat 14): one numeral a layer's words across the application's views, so a row of views keys alike
   const nums = new Map(), kf = [];
   facts.views = facts.views || [];
@@ -378,7 +398,42 @@ ${r.css}</style>
     const words = f.words.map((x) => ({ ...x, size: +(x.size * k).toFixed(2), rects: x.rects.map(X) }));
     const shot = path.join(dir, `frame-${v.key}.png`);
     await p.screenshot({ path: shot, clip: { x: 0, y: 0, width: W, height: H_ } });
+    // DR-378 (contract L3): the notes' drawn boxes and every element's place, for the guide's frame without the notes
+    const lines = v.frame !== false && Array.isArray(LL[v.key]) ? LL[v.key] : null;
+    // the browser lays out in 64ths of a pixel and prints a computed length rounded, so each is taken back to its 64th
+    const notes = lines ? await p.evaluate(() => [...document.querySelectorAll('.oa-app-art [data-kit-label="estimate"]')].map((e) => { const c = getComputedStyle(e); return [c.width, c.height].map((x) => Math.round(parseFloat(x) * 64) / 64); })) : null;
+    const geo = lines ? await p.evaluate(GEO) : null;
     await p.close();
+    let blank = null;
+    if (lines) {
+      const lf = [];
+      // L3d: one line a note
+      if (lines.length !== notes.length) lf.push(`${lines.length} legend line(s) for the ${notes.length} note(s) the frame draws`);
+      let i = 0;
+      blank = v.html.replace(NOTE_RE, (m, cls, st) => {
+        const [nw, nh] = notes[i] || [NaN, NaN];
+        i += 1;
+        if (!Number.isFinite(nw) || !Number.isFinite(nh)) { lf.push(`note ${i} has no drawn box`); return m; }
+        return `<p class="${cls}" data-kit-label="estimate" data-oa-legend-line="${i}" style="${st ? st.replace(/;?\s*$/, ';') : ''}width:${nw}px;height:${nh}px;flex:none"></p>`;
+      });
+      if (i !== notes.length) lf.push(`${i} note(s) found in the markup, ${notes.length} drawn`);
+      // L3a: with the notes taken out, every element of the frame (each note's own box included) sits where it did
+      const bf = path.join(dir, `export-${v.key}-lines.html`);
+      fs.writeFileSync(bf, head2 + `<body><div class="oa-app-art">${blank}</div></body>\n</html>\n`);
+      const pb = await browser.newPage({ viewport: { width: W, height: H_ }, deviceScaleFactor: 1 });
+      await pb.goto('file://' + bf, { waitUntil: 'load' });
+      await pb.evaluate(() => document.fonts.ready);
+      const geo2 = await pb.evaluate(GEO);
+      const left = await pb.evaluate(() => [...document.querySelectorAll('.oa-app-art [data-kit-label="estimate"]')].filter((e) => e.textContent.trim()).length);
+      await pb.close();
+      if (geo2.length !== geo.length) lf.push(`the frame without its notes holds ${geo2.length} elements, the export ${geo.length}`);
+      else {
+        const moved = geo.findIndex((a, j) => a.some((x, n) => Math.abs(x - geo2[j][n]) > 0.01));
+        if (moved >= 0) lf.push(`without its notes, element ${moved + 1} moves from [${geo[moved]}] to [${geo2[moved]}]`);
+      }
+      if (left) lf.push(`${left} note(s) keep words in the frame`);
+      vf.push(...lf.map((x) => `legend lines: ${x}`));
+    }
     // the checks: the floor and the live box (our words only: a label on a platform's own part is the frame's, not ours),
     // contrast of each live word on its ground, the alt, one working red
     const ours = words.filter((x) => !x.label);
@@ -455,7 +510,7 @@ ${r.css}</style>
     faults.push(...vf.map((x) => `${v.key}: ${x}`));
     if (v.frame === false) { console.log(`  ${spec.id} ${v.key}: ${W} by ${H_} px${k !== 1 ? ` at ${+k.toFixed(4)} (${PW} by ${PH_})` : ''}, no frame; ${rec.png || ''}; ${vf.length} fault(s)`); continue; }
     // the guide's frame: each identity master by <use> of one symbol (step 4), the overlay in two inks
-    const sym = symbolize(uniq_ids(v.html, `${spec.id.toLowerCase()}-${v.key}`));
+    const sym = symbolize(uniq_ids(blank || v.html, `${spec.id.toLowerCase()}-${v.key}`));
     Object.assign(symbols, sym.symbols);
     // QC13b-3 (chat 14): each frame's hatch patterns take the view's suffix, id and every url(#…), as uniq_ids() gives the
     // page's own ids, so a plate that places two or three views of one application never repeats a pattern id; the fills
@@ -482,11 +537,11 @@ ${r.css}</style>
       .replace(` data-w="${W}" data-h="${H_}"`, ` data-w="${W}" data-h="${H_}"${feed ? ` data-feed-w="${feed}"` : ''}`);
     frames.push(fr);
     const r5 = rec.rule_05_1 || {};
-    views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr, ...(legend.length ? { legend } : {}),
+    views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr, ...(legend.length ? { legend } : {}), ...(lines ? { lines: [...lines] } : {}),
       ...(rec.screens ? { screens: rec.screens.map(({ faults, ...x }) => x) } : rec.rule_05_1 ? { screens: [{ screen: r5.screen, newsprint: r5.newsprint, dark: r5.dark, red: r5.red, panels: r5.panels }] } : {}) });
     console.log(`  ${spec.id} ${v.key}: ${W} by ${H_} px${k !== 1 ? ` at ${+k.toFixed(4)} (${PW} by ${PH_})` : ''}; words ${rec.sizes.length ? `${rec.sizes[0]} to ${rec.sizes[rec.sizes.length - 1]} px` : 'none'}; `
       + `Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s)${r5.faults && r5.faults.length && !v.judge ? ' (not judged here)' : ''}`
-      + `${rec.screens ? '; ' + rec.screens.slice(1).map((x) => `${x.screen}: Newsprint ${x.newsprint}, red ${x.red}${x.faults.length ? ' (' + x.faults.join('; ') + ')' : ''}`).join('; ') : ''}; ${rec.png ? rec.png + '; ' : ''}${vf.length} fault(s)`);
+      + `${rec.screens ? '; ' + rec.screens.slice(1).map((x) => `${x.screen}: Newsprint ${x.newsprint}, red ${x.red}${x.faults.length ? ' (' + x.faults.join('; ') + ')' : ''}`).join('; ') : ''}; ${rec.png ? rec.png + '; ' : ''}${lines ? `${lines.length} legend line(s) for ${notes.length} note(s), the frame without them; ` : ''}${vf.length} fault(s)`);
   }
   // DD2-NF2: a master drawn by another plate on the page takes that plate's own string for its symbol, where the two differ
   // only in how an empty SVG element is closed (the browser writes <path></path>, lib.mark() <path/>), so the page carries
