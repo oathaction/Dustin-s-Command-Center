@@ -1,5 +1,5 @@
 {
- "written": "2026-12-04T19:41:00.803Z",
+ "written": "2026-12-04T20:04:05.175Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -582,15 +582,15 @@
    "legend": [
     {
      "n": 1,
-     "words": "The area every app leaves clear: 288 px in at the top, 192 at the right, 672 at the foot and 120 at the left, the larger of YouTube Shorts’, TikTok’s, Reels’ and LinkedIn’s on each side"
+     "words": "The safe area: 288 px from the top, 672 px from the foot, 120 px from the left and 192 px from the right, the largest margin YouTube, TikTok or Instagram publishes for each side of a vertical video ad, which we use for organic posts."
     },
     {
      "n": 2,
-     "words": "TikTok’s buttons, x 780 to 960 from y 840"
+     "words": "TikTok’s buttons, x 780 to 960 from y 840."
     },
     {
      "n": 3,
-     "words": "The caption zone, x 120 to 780 and y 1,128 to 1,248, where the app’s captions land: captions and nothing else"
+     "words": "The caption zone, x 120 to 780, y 1,128 to 1,248, for the app’s captions alone."
     }
    ]
   },
@@ -629,19 +629,19 @@
    "legend": [
     {
      "n": 1,
-     "words": "The title-safe area, EBU R 95’s graphics-safe box: 96 px in at each side, 54 px at the top and the foot"
+     "words": "The safe area: 96 px in from each side and 54 px from the top and foot, the graphics-safe area of EBU R 95, the broadcast standard."
     },
     {
      "n": 2,
-     "words": "The caption zone, x 96 to 1,824 and y 848 to 972, where the player’s captions land: captions and nothing else"
+     "words": "The caption zone, x 96 to 1,824, y 848 to 972, for the player’s captions alone."
     },
     {
      "n": 3,
-     "words": "The player’s controls, the bottom 108 px: our estimate, not measured"
+     "words": "The player’s controls, y 972 to 1,080: our estimate."
     },
     {
      "n": 4,
-     "words": "YouTube’s watermark, 192 by 192 px at the lower right of the title-safe area: our estimate, not measured"
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate."
     }
    ]
   },
@@ -670,19 +670,19 @@
    "legend": [
     {
      "n": 1,
-     "words": "The title-safe area, EBU R 95’s graphics-safe box: 96 px in at each side, 54 px at the top and the foot"
+     "words": "The safe area: 96 px in from each side and 54 px from the top and foot, the graphics-safe area of EBU R 95, the broadcast standard."
     },
     {
      "n": 2,
-     "words": "The caption zone, x 96 to 1,824 and y 848 to 972, where the player’s captions land: captions and nothing else"
+     "words": "The caption zone, x 96 to 1,824, y 848 to 972, for the player’s captions alone."
     },
     {
      "n": 3,
-     "words": "The player’s controls, the bottom 108 px: our estimate, not measured"
+     "words": "The player’s controls, y 972 to 1,080: our estimate."
     },
     {
      "n": 4,
-     "words": "YouTube’s watermark, 192 by 192 px at the lower right of the title-safe area: our estimate, not measured"
+     "words": "YouTube’s watermark, x 1,632 to 1,824, y 780 to 972: our estimate."
     }
    ]
   },
