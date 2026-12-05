@@ -1,0 +1,67 @@
+# Chat 15b fix brief: chapters 24 and 25
+
+Written December 5, 2026 by the main session. Phase 4 is active. Dustin approved this chat's plan (DR-409 to DR-413): six readers review chapters 24 and 25 under `work/handoffs/phase-4/20261205_Chat-15b-Review-Brief.md`, and four owners fix what they find, starting now on the items already known. Each reader's report reaches you as an addendum in section 6, by code and owner. Every path is relative to the project folder `oath-and-action-v6-brand-guide/`. Write your calls as `- D4-xxx | decision | reason`; the clerk numbers them.
+
+## 1. Read first, every owner
+
+1. Your role file in `.claude/agents/` (Engineers R and P read `oa-engineer.md`), `CLAUDE.md`, and chapter 02's writing rules, `work/handoffs/phase-2/20261106_Voice-Writing-Rules.md`.
+2. The review brief's sections 1, 3 and 8 (`20261205_Chat-15b-Review-Brief.md`): what is under review, what is settled, who owns which file.
+3. The decision log from "## Chat 15, December 5, 2026 (Phase 4)" to the end of `work/ledger/20261020_Decision-Log.md` (line 9177 on); never read the whole log.
+4. Your own chat 15 predecessor's notes: `work/handoffs/phase-4/20261205_Chat-15-<Role>-Notes.md` (Design-Director, Editor, Engineer-R, Engineer-P), its "Contracts", "Done" and "Not fixed". They tell you how the files work. The register's chat 15 section (`work/ledger/20261116_Deferred-Fixes-Register.md`, "## Chat 15") lists what stayed open.
+5. Your section below, section 5 and section 6.
+
+## 2. Settled
+
+Everything in the review brief's section 3. Chapters 01 to 23 and 26, the approved charts S01 to S98 and locked identity do not move: a diff that touches any of them is a fault to stop on and report. Every change goes through its generator, words module, renderer, spec or tool, never into an output file.
+
+## 3. Owners
+
+| File | Owner |
+|---|---|
+| `work/build/scripts/phase-4/phase4_ch24_build.py`, `phase4_ch25_build.py` (outside their words), their outputs (`chapters/24-reports.json`, `25-print.json`, `specimens/s-24-*`, `s-25-*`, the two manifests); `20261205_Chapter-24-Twenty-Page-Specs.md`, `20261201_Chapter-24-25-Specs.md` (corrections in place, each marked "(chat 15b)") | Design director |
+| `work/build/scripts/phase-4/phase4_ch24_words.py`, `phase4_ch25_words.py` (every word a reader meets) | Editor |
+| `work/build/app-kit/renderers/report-page.mjs`, `plates/report-page.css`, `specs/a03-*`, `specs/a44-*`, `plates/a44.json`, `plates/a03.json`, `work/build/guide/code/c-24-report-reader.*`; the kit's shared `oa-app.mjs`, `lib.mjs`, `check-dimensions.py`, `tools/export_checks.py`, `tools/app_plates.py`, the exports manifest | Engineer R (tell Engineer P and the main session before a shared-file edit) |
+| `work/build/app-kit/renderers/print-piece.mjs`, `slide-deck.mjs`, `print-parts.mjs`, `plates/print-piece.css`, `slide-deck.css`, `specs/a45-*` to `a49-*`, `plates/a45.json` to `a49.json`, `tools/press_pdf.py`, `print_fonts.py`, `pdf_tags.py`, `work/build/app-kit/color/`; the chart kit's code and specs S99 to S110 through `work/build/scripts/phase-4/ch24_25_chart_specs.py` | Engineer P |
+| `guide_build.py`, `guide_check.js`, the shell, `guide_charts.py`, the ledgers | Main session |
+
+One writer per file. A need in another owner's file goes in your notes under "Requests" (file, key, what to do); the main session relays. Hand-over lines read "<file>: done, <owner>'s now, HH:MM UTC".
+
+## 4. The items known now
+
+### 4.1 Editor
+1. **DR-409 in Rule 24.4.** Rule 24.4 (`R['24.4']`) gains the print reading of Rule 05.1 that Dustin approved by name: the cover meets the three limits on its own; each part's dark opener is that part's one dark panel; spreads are measured and reported; the twenty pages together hold Newsprint at 60 to 85 percent. One sentence in the rule and one specification row (for example "Color in print"), in chapter 02's register; chapter 05 keeps its words. Quote the measured figures only if Engineer R's build prints them (73.9 percent across the twenty pages on the build of record).
+2. **15-CD-1, page 3.** The first finding's head "Open while Maria T. is free" breaks before "free", alone on its line. Recast it to one line or break it by sense, inside the slot's fitted length.
+3. **15-MS-1, slide 2's foot.** It reads "Oath & Action · 02 Who it leaves out" with no position, where slide 3's reads "02 Who it leaves out · 5 of 12". Give slide 2 the same form (`phase4_ch25_words.py`), then tell Engineer P.
+4. **ED15-3, the alts.** Read each page's and piece's alt against its proof in `work/build/exports/phase-4/` and fix any sentence the build made untrue. The words reader may send more.
+
+### 4.2 Engineer R
+1. **DR-409 in the build.** In `report-page.mjs` and A44's and A03's content files: drop `"shares": "report"`; fail the build if page 1 (the cover) leaves any of the three limits (Newsprint 60 to 85, one dark panel, red within 5), if a part holds more than one dark page, if any page passes 5 percent red, or if the twenty pages together leave Newsprint 60 to 85; print every page's and every spread's shares and the booklet's, as facts, never as faults. A03 (page 3 drawn alone) is a page of running text: measured and reported. Write the contract under "Contracts" so the editor can name what the build prints.
+2. **DD15-8 with the design director:** the renderer places a soft hyphen only where the editor's `HYPHENATION` list allows, read from `--page-words A44`; confirm the key it reads once the design director's generator prints it, and that pages 1 to 20 then break as the list allows (and never two hyphenated lines in a row).
+
+### 4.3 Engineer P
+1. **Pin the print tools' build stamps (D4-1170).** fontTools' `head.modified` and any `created` stamp in `print_fonts.py`; Ghostscript's subset tags and the PDF's dates and IDs in `press_pdf.py`; the `.pptx`'s zip entry times and core properties in `slide-deck.mjs` or its Python step; the reading PDFs' dates. Set each from one fixed value (the content file's date, or `SOURCE_DATE_EPOCH`), so a rebuild with the same text, fonts and pixels writes the same bytes. Prove it with two builds of A43 and A45 to A49 into your scratch (`--out` and `--exports`), byte for byte. A43's PDF is approved chapter 23's (CR-11 changed it, DR-390): its bytes change once more to the pinned stamps, then hold; say so and prove its pages draw the same (pdftoppm at 96 and 288 dpi, pdftotext's words).
+2. **15-MS-2, the poster's "Bring a question" block.** Hold for the craft reader's ruling (your predecessor measured the label on "Meeting Room"'s baseline).
+3. Then the readers' items for your files.
+
+### 4.4 Design director
+1. **DD15-8:** add `"hyphenation": HYPHENATION` to A44's entry in `phase4_ch24_build.py`'s `--page-words`, then tell Engineer R.
+2. **DD15-7:** record in the twenty-page specs whether page 13's offset is declined, since S110 runs across the page on one axis.
+3. Then the readers' items for your files, and the generators' runs after each kit change (section 5's run orders).
+
+## 5. Shared rules
+
+- **Hold builds into the repository until the readers finish.** Six readers are reading the exports and plates now. Build into your scratch (`oa-app.mjs build <IDs> --out <scratch>/out --exports <scratch>/exports`, which keeps both the plates and the exports out of the repository; generators with their scratch options, or not at all) until the main session writes "Readers done" in section 6. After that, run each chapter's run order under the lock: the generator, `node work/build/app-kit/oa-app.mjs build <IDs>`, the generator again. Chapter 24: A44 and A03. Chapter 25: A45, A46, A47, A48, A49. Engineer R's chat 15 notes ("Final kit run") hold the exact order.
+- **Scratch:** `/tmp/claude-0/s/674283239149/scratchpad/c15b/fix/<your-role>/`, by absolute path; set `TMPDIR` there.
+- **Lock:** wrap every generator run, kit build, chart kit build and page build in `flock /tmp/claude-0/s/674283239149/scratchpad/c15b/build.lock <command>`.
+- **Strict build:** `python3 -I work/build/scripts/phase-2/guide_build.py --strict --out <your scratch>/guide.html`: exit 0, 0 warnings, 0 stale plates. The page of record: 15,343,218 bytes, 466 rules, 888 specimens.
+- **Browsers:** 4 cores, 15 GB. Run `bash /tmp/claude-0/s/674283239149/scratchpad/c15b/browsers.sh` on its own call, never chained into another command, and open one only on its words "OK to open one" (it always exits 0). One tab at a time. A kit build without `--no-png` opens a browser. Never run `guide_check.js`; the main session runs it.
+- **Tools:** Ghostscript 10.02.1, veraPDF 1.30.4 (`/opt/verapdf/verapdf --flavour ua1`), `pdffonts`, `pdfinfo`, `pdftotext`, `pdftoppm`, python-pptx, pypdf, LibreOffice headless.
+- **Words:** the editor's modules hold every word a reader meets. Anyone else who needs a word writes it under "Words for" and leaves a ⟦key⟧ stand-in, which the build fails on.
+- **Times** only from `date -u` read in its own call. **Git:** never commit, push, stash or run `git checkout --`; the main session commits. Check `git status` for stray files you made. Python that reads downloaded files runs with `-I`. No installs without asking the main session.
+- **Bytes:** report each changed plate's bytes as placed. Nothing is cut to meet a figure (DR-271).
+- **Notes:** `work/handoffs/phase-4/20261205_Chat-15b-<Role>-Notes.md` (Design-Director, Editor, Engineer-R, Engineer-P), with "Where I am", "Routine calls", "Contracts" or "Words for" where you have them, "Done" (each item with what changed), "Requests", "Not fixed" (rows `| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |`), "Tested" and "Not tested". Every item assigned to you ends in "Done" or "Not fixed". Never describe a check you did not run. Write the notes early; the container can restart, and the notes are what survives.
+- **Hand back** a summary of no more than 15 lines when your items are done, then wait: the readers' addenda resume you.
+
+## 6. Addenda
+
+The main session appends each reader's items here by code and owner, with its rulings. Read this section again whenever the main session tells you it grew.
