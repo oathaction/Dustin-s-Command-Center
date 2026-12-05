@@ -470,10 +470,35 @@ def failure(rid):
                 exempt=['red', 'contrast'], notes='A drawing of a fault, set as a picture and heard once by its alt.')
 
 
+# CD-S10 (chat 15b, the main session's ruling: all five, 33,432 bytes of views): chapter 25's family on one stage at one
+# physical scale, each piece named with its size (the editor's W['opener_pieces'], keyed by application). Widths in
+# inches: the kit draws print at 96 px an inch (A45, A46, A48 and A49's views); the slides are drawn 1,920 px wide for a
+# 13.333 in deck (the .pptx), so the slide takes 13.333 in. Row one holds the explainer, the letterhead and the slide,
+# row two the poster and the tent, which together set the scale (--k: px of stage for each kit px at 96 an inch).
+# If the strict build's projection leaves under 50,000 bytes under 16 MB, OPENER_FOUR drops the explainer's front.
+OPENER = [('A45', 'front', None), ('A46', 'letter', None), ('A47', 'cover', 13.333), ('A48', 'poster', None),
+          ('A49', 'standing', None)]
+OPENER_FOUR = False
+FAM = ('.fam{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 24px}'
+       '.fam>.pc{--k:calc((100cqi - 32px) / 4448);width:calc(var(--k) * var(--w))}'
+       f'.fam .pn{{{ctx.ty("caption")};color:var(--oa-color-text-secondary);margin-top:8px}}')
+
+
 def s_opener():
-    body = app('A45', ['front']) + app('A48', ['poster'])
-    return spec('s-25-opener', css() + f'<div class="w">{body}</div>', None, w('W.opener_alt'),
-                notes='Drawn by the application kit: the explainer’s front beside the poster.')
+    names = w('W.opener_pieces', None)
+    cells = ''
+    for aid, key, inch in OPENER:
+        if OPENER_FOUR and aid == 'A45':
+            continue
+        v = {x['key']: x for x in kit_plate(aid).get('views', [])}.get(key)
+        if v is None:
+            raise Waiting(f'{aid} has no view {key} yet')
+        wpx = round(inch * 96) if inch else int(v['w'])
+        name = names.get(aid, f'⟦W.opener_pieces.{aid}⟧') if isinstance(names, dict) else f'⟦W.opener_pieces.{aid}⟧'
+        cells += (f'<div class="pc" style="--w:{wpx}">{app(aid, [key])}'
+                  f'<p class="pn">{_esc(name)}</p></div>')
+    return spec('s-25-opener', css(FAM) + f'<div class="w"><div class="fam">{cells}</div></div>', None, w('W.opener_alt'),
+                notes='Drawn by the application kit: the five pieces at one physical scale, each named with its size.')
 
 
 def build_chapter():

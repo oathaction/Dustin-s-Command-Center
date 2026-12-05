@@ -54,7 +54,7 @@
   "chapter": "25",
   "rule": "25.3",
   "width_px": null,
-  "alt": "Failure case: do not publish. A bar chart whose title names one bar as the largest while another bar is longer.",
+  "alt": "Failure case: do not publish. A bar chart titled Closed primaries are the largest group., while another bar is longer than the one the title names.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -75,7 +75,7 @@
   "chapter": "25",
   "rule": "25.4",
   "width_px": null,
-  "alt": "Failure case: do not publish. A letterhead whose head prints a street address and an email address under the wordmark.",
+  "alt": "Failure case: do not publish. A letterhead whose head prints, under the wordmark, Oath & Action, the street address 14 Elm Street, Wrenfield, Massachusetts, Illustrative, and the email address hello@oathandaction.org.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -108,7 +108,7 @@
   "chapter": "25",
   "rule": "25.6",
   "width_px": null,
-  "alt": "A light slide with a two-line title on the gap in reported voting by age, a dumbbell chart of four age groups and a short source line.",
+  "alt": "A light slide with the one-line title The age gap in reported voting grew., a dumbbell chart of four age groups and a short source line.",
   "illustrative": false,
   "notes": "Drawn by the application kit.",
   "readable": true
@@ -117,7 +117,7 @@
   "chapter": "25",
   "rule": "25.6",
   "width_px": null,
-  "alt": "Failure case: do not publish. A line chart with a red line and a blue line, each named for a party.",
+  "alt": "Failure case: do not publish. A line chart with a red line named Party A and a blue line named Party B.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -138,7 +138,7 @@
   "chapter": "25",
   "rule": "25.7",
   "width_px": null,
-  "alt": "Failure case: do not publish. A poster date in heavy type with letters nearly touching.",
+  "alt": "Failure case: do not publish. The poster’s date, Thursday, November 5, Illustrative, set twice: above in heavy display type with its letters nearly touching, and under it in bold type with room between its letters.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -180,7 +180,7 @@
   "chapter": "25",
   "rule": "25.9",
   "width_px": null,
-  "alt": "Failure case: do not publish. A preflight report with one row marked as failed: a font embedded as Type 3.",
+  "alt": "Failure case: do not publish. A preflight report with one row marked as failed: Explainer, press file: Inter embedded as Type 3. Fails.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -192,7 +192,7 @@
   "chapter": "25",
   "rule": null,
   "width_px": null,
-  "alt": "Seven printed and presented pieces side by side at small size: a two-sided explainer, a letterhead, three slides, a tall poster and a folded table tent.",
+  "alt": "The printed and presented pieces side by side at one small scale, each named with its size: a two-sided explainer and a letterhead on Letter sheets, three slides at 16:9, a poster of 24 by 36 in and a folded table tent.",
   "illustrative": false,
   "notes": "Drawn by the application kit: the explainer’s front beside the poster.",
   "readable": true

@@ -60,6 +60,8 @@ def reset(plates_dir=None):
     STATE["words"].clear()
     STATE["symbols"].clear()
     STATE.pop("atlas_self_test", None)
+    STATE.pop("clash", None)
+    STATE.pop("classes_by_type", None)
     STATE["dir"] = Path(plates_dir) if plates_dir else PLATES
 
 
@@ -70,6 +72,75 @@ def _load(app_id):
     data = json.loads(p.read_text()) if p.exists() else None
     STATE["plates"][app_id] = data
     return data
+
+
+# PR-1 (chat 15b, Engineer R): the hook scopes each type's style to ":where(.oa-app-art *)", which every plate shares, so a
+# rule of one type's style reaches another type's markup wherever that markup carries every class the rule's selector
+# names (print-piece.css's ".pp" made chapter 21's 52 effect-size glyphs, <svg class="pp">, into Newsprint boxes of 816 by
+# 1,056 px). A selector anchored to its own type's root class (".ws .b") reaches no other type's plate; one whose classes
+# another type's plate carries all of fails the build. Classes inside :not() are not required.
+CLASS_ATTR = re.compile(r'\bclass="([^"]*)"')
+CLASS_SEL = re.compile(r"\.(-?[A-Za-z_][\w-]*)")
+
+
+def css_selectors(css):
+    """Each selector of a stylesheet (at-rule preludes, declarations, comments and strings left out)."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\"[^\"]*\"|'[^']*'", "", css)
+    out = []
+    for m in re.finditer(r"([^{};]+)\{", css):
+        pre = m.group(1).strip()
+        if pre and not pre.startswith("@"):
+            out.extend(x.strip() for x in _split_top(pre) if x.strip())
+    return out
+
+
+def markup_classes():
+    """Each type's classes as its plates' views carry them: {type: {class: plate id}}, read once a run."""
+    if "classes_by_type" not in STATE:
+        out = {}
+        for f in sorted(STATE["dir"].glob("a*.json")):
+            try:
+                d = json.loads(f.read_text())
+            except (OSError, ValueError):
+                continue
+            if not d.get("type"):
+                continue
+            seen = out.setdefault(d["type"], {})
+            for v in d.get("views") or []:
+                for c in CLASS_ATTR.findall(v.get("html") or ""):
+                    for k in c.split():
+                        seen.setdefault(k, d.get("id") or f.stem.upper())
+        STATE["classes_by_type"] = out
+    return STATE["classes_by_type"]
+
+
+# The overlaps approved chapters 16 to 23 carry by design on December 5, 2026 (a component one type embeds from another and
+# styles the same way: the website's masthead in the atlas pages, the share image and the video frames inside social posts,
+# the key-figure parts across social, Substack and email; and atlas-page.css's ".ln", registered for review): the pair of
+# types (the style's, the plate's), each passing. Any other pair fails, so no new type's style reaches another type's plate.
+APPROVED_SHARING = {
+    ("atlas-page", "share-image"), ("atlas-page", "social"), ("atlas-page", "substack"), ("atlas-page", "video-frame"),
+    ("email", "social"), ("email", "substack"), ("share-image", "social"), ("social", "document"), ("social", "share-image"),
+    ("social", "substack"), ("social", "video-frame"), ("substack", "email"), ("substack", "social"), ("substack", "web-site"),
+    ("video-frame", "social"), ("web-site", "atlas-page"), ("web-site", "video-frame"),
+}
+
+
+def class_clashes(t, css_file):
+    """Each selector of type t's style whose classes another type's plate carries all of: [(selector, type, plate id)]."""
+    p = STATE["dir"] / css_file
+    if t == "plate" or not p.exists():
+        return []
+    out = []
+    for sel in css_selectors(p.read_text()):
+        need = set(CLASS_SEL.findall(re.sub(r":not\([^()]*\)", "", sel)))
+        if not need:
+            continue
+        for u, ids in markup_classes().items():
+            if u != t and need <= set(ids):
+                out.append((sel, u, ids[sorted(need)[0]]))
+    return sorted(set(out))
 
 
 def stale(data):
@@ -119,6 +190,15 @@ def expand(src, sid, warn):
         if old:
             warn(f"{sid}: the kit's plate {app_id} is older than {len(old)} of its inputs ({', '.join(old[:3])}); "
                  f"run node work/build/app-kit/oa-app.mjs build {app_id} (contract C4)")
+        # PR-1 (chat 15b): once a run for each type the page places
+        t_ = data.get("type")
+        if t_ and t_ not in STATE.setdefault("clash", set()):
+            STATE["clash"].add(t_)
+            for sel, u, pid in class_clashes(t_, data.get("css") or f"{t_}.css"):
+                if (t_, u) in APPROVED_SHARING:
+                    continue
+                warn(f"{sid}: the {t_} style's selector \"{sel[:60]}\" reaches the {u} plate {pid}, which carries its classes "
+                     f"(PR-1); give the {t_} markup a root class no other type uses")
         by_key = {v["key"]: v for v in data["views"]}
         # chat 15 (Engineer R, R15-C3): data-oa-app-mode="reader" places the plate's reader view whole, a report reader the kit
         # drew with every page frame inside it (A44), with its type's style and symbols as a plate's; no wrapper, switch or row

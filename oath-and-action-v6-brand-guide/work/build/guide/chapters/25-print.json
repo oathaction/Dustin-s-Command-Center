@@ -5,12 +5,12 @@
   "part": "applications",
   "opener": {
     "specimen": "s-25-opener",
-    "caption": "The pieces that travel with a report: the explainer’s two faces, the letterhead, three slides, the poster and the tent."
+    "caption": "The pieces that travel with a report, drawn at one scale, each named with its size: the explainer’s two faces, the letterhead, three slides, the poster and the tent."
   },
   "instruction": "Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.",
   "intro": [
     "This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each shares the report’s print scale, its 10 pt floor and its 0.125 in bleed, and prints in four-color process through the GRACoL 2013 uncoated profile.",
-    "These pieces set real records beside invented examples. A real count, such as the Election Assistance Commission’s count of primary types, carries its full source, and each invented bill, date, place and web address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be proofed on press before a run."
+    "These pieces set real records beside invented examples. A real count, such as our count of primary types from the Election Assistance Commission’s table, carries its full source, and each invented bill, date, place and web address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be proofed on press before a run."
   ],
   "groups": [
     {
@@ -99,7 +99,7 @@
       "id": "25.2",
       "title": "Print the brand in its CMYK values through GRACoL 2013 uncoated, to be proofed.",
       "rule": [
-        "Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token converts from its own screen value through the GRACoL 2013 uncoated profile, by relative colorimetric intent with black point compensation, and each value is marked to be proofed until a press proof measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal."
+        "Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token converts from its own screen value through the GRACoL 2013 uncoated profile by relative colorimetric intent with black point compensation, a conversion that keeps each color the press can reach, measured against the paper’s white, moves any other to the nearest one it can print and sets our darkest black at the darkest the paper holds. Each value is marked to be proofed until a press proof measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal."
       ],
       "tokens": [
         "oa.color.palette.newsprint",
@@ -114,7 +114,7 @@
         "text": [
           "A screen color sent to press unconverted prints dull or wrong. The secondary text inks fall under 4.5 to 1 once printed on uncoated paper, so print sets hierarchy by size and weight."
         ],
-        "basis": "The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer of December 1, 2026 (DR-356); the accessibility lead’s print ruling (AL15a-13)"
+        "basis": "The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer of December 1, 2026, on print values marked to be proofed; our accessibility lead’s ruling of December 1, 2026, on contrast in print"
       },
       "correct": {
         "specimen": "s-25-2-correct",
@@ -165,7 +165,7 @@
       "id": "25.3",
       "title": "Explain one rule on one sheet: the rule and the step on the front, the evidence on the back.",
       "rule": [
-        "A one-page explainer prints on both sides of one Letter sheet. The front gives the rule now, who it leaves out and the bill that would change it, then the step in the one ask form, with its date; a line sends the reader to the back. The back carries the whole chart: its evidence label, title, measure line, reading guide, bars, table, notes and source line. An invented bill takes a number from Rule 11.1’s range and its label, and the piece explains the rule and takes no side on the bill."
+        "A one-page explainer prints on both sides of one Letter sheet. The front gives the rule now, whom it affects and the bill that would change it, then the step in the one ask card, with its date; a line sends the reader to the back. The back carries the whole chart: its evidence label, title, measure line, reading guide, bars with their values on them or in a table beside them, notes and source line. An invented bill takes a number from Rule 11.1’s range and its label, and the piece explains the rule and takes no side on the bill."
       ],
       "tokens": [
         "oa.color.action.ask.fill.onNewsprint"
@@ -174,11 +174,11 @@
         "text": [
           "A reader who keeps only the front still has the rule, the bill and the step. Anyone who doubts a count can turn the sheet and find its source."
         ],
-        "basis": "Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer on the explainer’s bill (DR-357)"
+        "basis": "Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer of December 1, 2026, on the explainer’s subject and its invented bill"
       },
       "correct": {
         "specimen": "s-25-3-correct",
-        "caption": "The explainer’s two faces, the front and the back, at true size."
+        "caption": "The explainer’s two faces, the front and the back, at about two-fifths of true size."
       },
       "failure": {
         "specimen": "s-25-3-failure",
@@ -191,7 +191,7 @@
         },
         {
           "label": "Back",
-          "value": "The chart in its anatomy, with the table beside the bars"
+          "value": "The chart in its anatomy, its values printed on the bars or in a table beside them"
         },
         {
           "label": "Red",
@@ -199,7 +199,7 @@
         },
         {
           "label": "Labels",
-          "value": "Beside each invented item: the bill, its hearing, the check date and the web address"
+          "value": "One at the head of a block or card whose every item is invented; elsewhere one beside each invented item, such as the bill, the check date and the web address"
         }
       ],
       "related": [
@@ -218,7 +218,7 @@
       "id": "25.4",
       "title": "Write on the letterhead with the office app’s margins, and print no address until it is settled.",
       "rule": [
-        "The letterhead prints on bare white stock with no bleed, so an office printer and a pen work on it. The wordmark heads it, the web address with its label sits at the right, and the footer carries the lockmark, the tagline and our editorial commitment, word for word. A letter typed in an office app takes its margins from the sheet’s text area. No street address or email address prints until the contact is settled (DR-102)."
+        "The letterhead prints on bare white stock with no bleed, so an office printer and a pen work on it. The wordmark heads it, the web address with its label sits at the right, and the footer carries the lockmark, the tagline and our editorial commitment, word for word. A letter typed in an office app takes its margins from the sheet’s text area. No street address or email address prints until our founder and editor settles the contact."
       ],
       "tokens": [
         "oa.color.palette.white"
@@ -227,11 +227,11 @@
         "text": [
           "A letter is often the first thing an office reads from us, and it has to print on any office’s machine."
         ],
-        "basis": "Rule 08.2; our founder and editor’s answers DR-102 and DR-308"
+        "basis": "Rule 08.2; our founder and editor’s answers of November 6, 2026, on the colophon’s contact, and of November 21, 2026, on the web address"
       },
       "correct": {
         "specimen": "s-25-4-correct",
-        "caption": "The letterhead with a letter set in its text area, at true size."
+        "caption": "The letterhead with a letter set in its text area, a little under true size."
       },
       "failure": {
         "specimen": "s-25-4-failure",
@@ -271,7 +271,7 @@
       "id": "25.5",
       "title": "Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.",
       "rule": [
-        "A slide is 1920 by 1080 px, 13.333 by 7.5 in in the .pptx. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes carry what the slide has no room for."
+        "A slide is 1920 by 1080 px, 13.333 by 7.5 inches in the .pptx file. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the presenter reads and a screen reader reaches, carry what the slide has no room for."
       ],
       "tokens": [
         "oa.color.surface.prussian"
@@ -280,7 +280,7 @@
         "text": [
           "A slide is read from across a room, then often sent on as a file. Titles that each say what a slide holds let a screen reader list the deck."
         ],
-        "basis": "Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; the accessibility lead’s slide floors (AL15a-10)"
+        "basis": "Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; our accessibility lead’s floors for slides, December 1, 2026"
       },
       "correct": {
         "specimen": "s-25-5-correct",
@@ -309,7 +309,7 @@
         },
         {
           "label": "File",
-          "value": "A .pptx with live text, titles in their placeholders, speaker notes and embedded fonts, and PNGs and a tagged PDF from the same file"
+          "value": "A .pptx with live text, titles in their placeholders and speaker notes, naming its fonts, which embed when the file is saved from PowerPoint; PNGs and a tagged PDF from the same file"
         }
       ],
       "related": [
@@ -319,14 +319,14 @@
         "05.3"
       ],
       "builders": [
-        "Open the .pptx in a second app before sending it, and check that its fonts and titles hold."
+        "Save the .pptx from PowerPoint with its fonts embedded, then open it in a second app before sending it and check that its fonts and titles hold."
       ]
     },
     {
       "id": "25.6",
       "title": "Put a real chart on a data slide, its short source on the slide and its whole source in the notes.",
       "rule": [
-        "A data slide draws an approved chart from the chart kit at the area’s width divided by 2.8, with its evidence label, grade line and measure line. Its title takes two lines and states the finding. A short source line naming the publisher and the survey sits on the slide, and the chart’s whole source line, its own title and its notes go into the speaker notes and the reading file’s text. An election chart never pairs a red line with a blue one."
+        "A data slide draws an approved chart from the chart kit at its width on the slide divided by 2.8, so its smallest labels print at 36 px or more, with its evidence label, grade line and measure line. Its title states the finding in a line or two, and its section names what the chart measures. A short source line naming the publisher and the survey sits on the slide. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own title, its notes and its whole source line. An election chart never pairs a red line with a blue one."
       ],
       "tokens": [
         "oa.chart.color.chip.fill.onNewsprint"
@@ -335,11 +335,11 @@
         "text": [
           "People in the room read the title and the bars, and anyone who opens the file later needs the whole source, so the speaker notes carry it."
         ],
-        "basis": "Rules 13.6, 14.7 and 23.13; our founder and editor’s answers DR-64 and DR-373; the data lead’s ruling DV15a-12"
+        "basis": "Rules 13.6, 14.7 and 23.13; our founder and editor’s answers of November 6, 2026, on party colors, and of December 4, 2026, on a chart’s whole source line; our data lead’s ruling of December 1, 2026, on the chart a data slide draws"
       },
       "correct": {
         "specimen": "s-25-6-correct",
-        "caption": "The data slide with S04, the gap in reported voting by age, at a quarter of true size."
+        "caption": "The data slide with our chart of the gap in reported voting by age, at a quarter of true size."
       },
       "failure": {
         "specimen": "s-25-6-failure",
@@ -348,11 +348,15 @@
       "specs": [
         {
           "label": "Chart",
-          "value": "An approved spec, drawn by the kit at the area’s width ÷ 2.8"
+          "value": "An approved spec, drawn by the kit at its width on the slide divided by 2.8: the age-gap chart spans 1,680 px of slide and draws at 600 kit px"
         },
         {
           "label": "Title",
-          "value": "Two lines, stating the finding"
+          "value": "A line or two, stating the finding"
+        },
+        {
+          "label": "Section",
+          "value": "Named for what the chart measures"
         },
         {
           "label": "On the slide",
@@ -360,7 +364,7 @@
         },
         {
           "label": "In the notes",
-          "value": "The chart’s own title, its notes and its whole source line"
+          "value": "The chart’s scope first, then its own title, its notes and its whole source line"
         }
       ],
       "related": [
@@ -377,7 +381,7 @@
       "id": "25.7",
       "title": "Size a poster’s lines for the distance they are read from.",
       "rule": [
-        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign scale by the distance it is read from: the headline from about 16 ft, the date, time and place from about 9 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt."
+        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign scale by the distance it is read from: the headline from about 16 ft, the date from about 9 ft, the time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt."
       ],
       "tokens": [
         "oa.type.title"
@@ -390,11 +394,11 @@
       },
       "correct": {
         "specimen": "s-25-7-correct",
-        "caption": "The poster with its distance table: each line’s size and the distance it reads from."
+        "caption": "The poster at about a third of true size, with its distance table: each line’s size and the distance it reads from."
       },
       "failure": {
         "specimen": "s-25-7-failure",
-        "caption": "<strong>Fails Rule 25.7.</strong> The date sets in the display face at −0.03 em, and its letters crowd under the benchmark’s spacing."
+        "caption": "<strong>Fails Rule 25.7.</strong> The date above sets in the display face at −0.03 em, and its letters crowd under the benchmark’s spacing; under it, the same date in Inter 700 at +0.03 em, as the rule sets it."
       },
       "specs": [
         {
@@ -411,7 +415,7 @@
         },
         {
           "label": "Date, time and place",
-          "value": "Inter 700 at +0.03 em, 96 and 64 pt"
+          "value": "Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and place 64 pt, from about 6 ft"
         },
         {
           "label": "Smallest",
@@ -437,7 +441,7 @@
       "id": "25.8",
       "title": "Fold a tent from one 11 by 17 in sheet, so both faces stand upright.",
       "rule": [
-        "A table tent prints on one 11 by 17 in sheet, scored and folded at 8.5 in, with the score at its top. On the flat sheet the face toward the room reads upright and the face toward arrivals is set upside down, so both stand upright once folded. Every word keeps 1 in from the fold and 0.5 in from the other edges, and each face carries its kicker, its message, the venue and the wordmark, with the lockmark in its sign-off place."
+        "A table tent prints on one 11 by 17 in sheet, scored and folded at 8.5 in, with the score at its top. On the flat sheet face B, toward the room, reads upright and face A, toward arrivals, is set upside down, so both stand upright once folded. Every word keeps 1 in from the fold and 0.5 in from the other edges, and each face carries its kicker, its message, the venue and the wordmark, with the lockmark in its sign-off place."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
@@ -490,7 +494,7 @@
     },
     {
       "id": "25.9",
-      "title": "Preflight every file, the press file and the reading file, before it leaves the studio.",
+      "title": "Preflight every file, the press file and the reading file, before it goes to the printer or online.",
       "rule": [
         "Every printed piece goes to press as a PDF/X-4 file in CMYK with the GRACoL 2013 uncoated profile as its output intent, with its trim and bleed boxes, its fonts embedded and never as Type 3, and its images at 300 pixels per inch at printed size. Charcoal type and fine rules print from the black plate alone and overprint. The same piece goes to screen as a tagged PDF at trim, with its title, language, bookmarks and reading order. Check each against the list below and record the result."
       ],
@@ -501,7 +505,7 @@
         "text": [
           "Each line on the list is a reason a printer rejects a file or a screen reader can’t read one."
         ],
-        "basis": "The Library of Congress pages on PDF/X-4 and PDF/UA, and the Government Publishing Office’s page on image resolution, read December 1, 2026; the accessibility lead’s ruling on the two files (AL15a-8)"
+        "basis": "The Library of Congress pages on PDF/X-4 and PDF/UA, and the Government Publishing Office’s page on image resolution, read December 1, 2026; our accessibility lead’s ruling of December 1, 2026, on the two files"
       },
       "correct": {
         "specimen": "s-25-9-correct",
@@ -509,7 +513,7 @@
       },
       "failure": {
         "specimen": "s-25-9-failure",
-        "caption": "<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s preflight rejects it and its type prints without hinting."
+        "caption": "<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s preflight rejects it."
       },
       "specs": [
         {
