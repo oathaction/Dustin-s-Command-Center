@@ -537,16 +537,16 @@ def simulate(cmyks):
 def sec_a3():
     today = EXP / '20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png'
     sk = KIT / 'nophoto/exp/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png'
-    k = 1 / 3
-    left = scaled(today, 'A3-Poster-Today-Third', k, export_alt(today.name) or 'Today’s poster.',
-                  labels('Today, A48') + 'The poster with its labeled photograph placeholder, at one third of true size (24 by 36 in at 96 px to the inch is 2,304 by 3,456 px).')
+    k = 1 / 4
+    left = scaled(today, 'A3-Poster-Today-Quarter', k, export_alt(today.name) or 'Today’s poster.',
+                  labels('Today, A48') + 'The poster with its labeled photograph placeholder, at a quarter of true size (24 by 36 in at 96 px to the inch is 2,304 by 3,456 px).')
     if sk.exists():
-        right = scaled(sk, 'A3-Poster-No-Photograph-Third', k,
+        right = scaled(sk, 'A3-Poster-No-Photograph-Quarter', k,
                        ('The same poster with no photograph: the headline The hearing & the vote. at 288 pt across the top, the '
                         'line on what the workshop is under it, a pause, then the date Thursday, November 5, the time 6:30 to 8 '
                         'p.m., free, Wrenfield Public Library, Meeting Room, Bring a question, the three agenda items and the '
                         'card to save a seat, each invented item labeled Illustrative.'),
-                       labels('Proposal, studio sketch') + 'No photograph: the headline at the sign scale’s 288 pt, at one third of true size. ' + SKETCH)
+                       labels('Proposal, studio sketch') + 'No photograph: the headline at the sign scale’s 288 pt, at a quarter of true size. ' + SKETCH)
         crop_t = save_webp(today, 'A3-Poster-Today-Top', crop=(0, 0, 2304, 1600))
         crop_s = save_webp(sk, 'A3-Poster-No-Photograph-Top', crop=(0, 0, 2304, 1600))
         truesize = pair(fig(crop_t[0], crop_t[1], crop_t[2], 'The top of today’s poster at true size: masthead, kicker, the headline at 192 pt, the line under it and the placeholder’s upper part.',
@@ -626,18 +626,35 @@ def sec_b1():
                     labels('Today') + 'One arrow and its neighbours at 8x.', dpr=1),
             cap_fig('b1-shell-inter-8x', 'B1-Shell-Arrow-Inter-8x', 'One arrow with Inter’s glyph at eight times.',
                     labels('Proposal, studio sketch') + 'The same at 8x with Inter’s arrow. ' + SKETCH, dpr=1)]
+    # page 20 (M2): today's proof, and the kit's own page 20 drawn at the proof's 2x with Inter's arrows on its separators
+    # (caps/p20-inter.png; caps/p20-today.png from the same page matches the proof pixel for pixel)
     p20 = EXP / '20261205_Research-Brief-01-Page-20-Proof-1632x2112.png'
-    crop = (70, 1840, 760, 1920)
-    p20f = proof(p20.name, 'Page 20’s pillar line, cropped from its proof at true size.', alt='Page 20’s pillar line on Charcoal: EXPLAIN, TRACK, CONNECT, ACT with small arrows between.',
-                 crop=crop, name='B1-Page-20-Pillars-Today', tag=['Today'])
-    fn, w, h = save_webp(p20, 'B1-Page-20-Pillars-Today-8x', crop=(220, 1860, 330, 1900), scale=4)
-    p20x = fig(fn, w, h, 'An arrow of page 20’s pillar line at eight times, between TRACK and the letters around it.', labels('Today') + 'One arrow of page 20 at 8x.')
+    p20s = CAPS / 'p20-inter.png'
+    crop, crop8 = (70, 1840, 760, 1920), (220, 1860, 330, 1900)
+    t1 = save_webp(p20, 'B1-Page-20-Pillars-Today', crop=crop)
+    t8 = save_webp(p20, 'B1-Page-20-Pillars-Today-8x', crop=crop8, scale=4)
+    p20_today = fig(t1[0], t1[1] // 2, t1[2] // 2, 'Page 20’s pillar line on Charcoal today: EXPLAIN, TRACK, CONNECT, ACT with small arrows between.',
+                    labels('Today') + 'Page 20’s pillar line from its proof, at true size.')
+    p20_today8 = fig(t8[0], t8[1] // 2, t8[2] // 2, 'An arrow of page 20’s pillar line at eight times today, thin and short beside the capitals.',
+                     labels('Today') + 'One arrow of page 20 at 8x.')
+    if p20s.exists():
+        s1 = save_webp(p20s, 'B1-Page-20-Pillars-Inter', crop=crop)
+        s8 = save_webp(p20s, 'B1-Page-20-Pillars-Inter-8x', crop=crop8, scale=4)
+        p20_inter = fig(s1[0], s1[1] // 2, s1[2] // 2, 'Page 20’s pillar line with Inter’s arrows: EXPLAIN, TRACK, CONNECT, ACT, the arrows drawn in our face.',
+                        labels('Proposal, studio sketch') + 'The same line with Inter’s arrows, at true size. ' + SKETCH)
+        p20_inter8 = fig(s8[0], s8[1] // 2, s8[2] // 2, 'An arrow of page 20’s pillar line at eight times with Inter’s glyph, its stroke the weight of the capitals around it.',
+                         labels('Proposal, studio sketch') + 'The same arrow at 8x with Inter’s glyph. ' + SKETCH)
+    else:
+        p20_inter = p20_inter8 = slot('Page 20 with Inter’s arrows (the browser form, on the gate’s words).')
     return ('<section class="xitem" id="x-b1" aria-labelledby="h-x-b1"><h3 id="h-x-b1">B1: the arrow</h3>'
             '<p class="code">BR-S1</p><p>Today’s arrow comes from the reader’s system, so its weight and height follow '
             'that face. The sketch loads Inter’s own arrows for this picture only.</p>'
             + pair(figs[0], figs[1], name='The shell’s pillar row today and with Inter’s arrow')
             + pair(figs[2], figs[3], name='One arrow at 8x today and with Inter’s')
-            + row(p20f, p20x) + '</section>')
+            + '<p>Page 20, where the arrow sits between tracked capitals on Charcoal: the kit’s own page drawn again with Inter’s '
+            'arrows on its separators (the same page drawn without them matches the proof pixel for pixel).</p>'
+            + pair(p20_today, p20_inter, name='Page 20’s pillar line today and with Inter’s arrow')
+            + pair(p20_today8, p20_inter8, name='Page 20’s arrow at 8x today and with Inter’s') + '</section>')
 
 
 def sec_b2():
@@ -660,6 +677,9 @@ def sec_items():
 
 
 # ================================================================ information
+
+PRESS_NAMES = {'A44': 'Research brief 01', 'A45': 'Explainer', 'A46': 'Letterhead', 'A48': 'Poster', 'A49': 'Table tent'}   # the editor's, 07:59 UTC
+
 
 def sec_info():
     parts = []
@@ -724,7 +744,7 @@ def sec_info():
     for r_ in P.get('rows', []):
         ink = r_[4]
         if ink:
-            pr += (f'<tr><th scope="row">{e(r_[0])}</th><td class="num">{ink["tac_max"]}</td><td class="num">{ink.get("tac_max_page") or ""}</td>'
+            pr += (f'<tr><th scope="row">{e(PRESS_NAMES.get(r_[0], r_[0]))}</th><td class="num">{ink["tac_max"]}</td><td class="num">{ink.get("tac_max_page") or ""}</td>'
                    f'<td class="num">{ink.get("black_plate_overprinting", "")}</td><td>{"Passes" if ink.get("passes") else "Fails"}</td></tr>')
     p8 = BB / 'press/page-08.png'
     p14 = BB / 'press/page-14.png'
@@ -822,8 +842,8 @@ def sec_a1():
         slides.append(scaled(f, f'Slide-{i}-{nm}-Half', 0.5, export_alt(f.name) or f'Slide {i}.', f'Slide {i}, {nm.lower()}, at half of its 1,920 by 1,080 px. {dims_line(f.name)}'))
     s3 = EXP / '20261205_Slides-Open-Primaries-Briefing-3-Data-1920x1080.png'
     fn, w, h = save_webp(s3, 'Slide-3-Head-True-Size', crop=(0, 0, 1440, 420))
-    slides_true = fig(fn, w, h, 'Slide 3’s head at true size: the section label, the evidence chip Finding and its grade line, the title The age gap in reported voting grew. and the measure line.',
-                      'Slide 3’s head at true size, 1,440 by 420 px of its 1,920.')
+    slides_true = wide_fig(fn, w, h, 'Slide 3’s head at true size: the section label, the evidence chip Finding and its grade line, the title The age gap in reported voting grew. and the measure line.',
+                           'Slide 3’s head at true size, 1,440 by 420 px of its 1,920.', 'Slide 3’s head')
     poster = EXP / '20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png'
     pst = row(scaled(poster, 'Poster-Third', 1 / 3, export_alt(poster.name) or 'The poster.', f'The poster at one third of true size. {dims_line(poster.name)}'))
     fn1, w1, h1 = save_webp(poster, 'Poster-Headline-True-Size', crop=(0, 250, 2304, 1000))
@@ -839,7 +859,57 @@ def sec_a1():
             '<h3>The reader</h3>' + reader +
             '<h3>Chapter 25’s pieces</h3>' + pieces +
             '<h4>The slides</h4>' + row(*slides) + slides_true +
-            '<h4>The poster</h4>' + pst + sec_scores() + sec_readme() + '</section>')
+            '<h4>The poster</h4>' + pst + sec_scores() + sec_musts() + sec_readme() + '</section>')
+
+
+PRE = BB / 'pre15b/exp'   # the review's exports, from commit 3e45fc43 (git show), before chat 15b's fix pass
+
+
+def sec_musts():
+    """What the reviews changed, before and after at true size (the creative director's "What board 3 must show", item 2)."""
+    def ex(file, tag, name, alt, crop=None, before=False):
+        src = (PRE if before else EXP) / file
+        if not src.exists():
+            return slot(f'{e(file)} before chat 15b’s fix pass.')
+        fn, w, h = save_webp(src, name, crop=crop)
+        return fig(fn, w // 2, h // 2, alt, labels(tag) + ('Before, the build chat 15b’s readers reviewed (commit 3e45fc43).' if before else 'Now.'))
+
+    def cp(id_, alt_b, alt_a):
+        return pair(cap_fig(f'must-before-{id_}', f'Must-{id_}-Before', alt_b, labels('Before') + f'{id_} on the page the review read, at 1,440 px.'),
+                    cap_fig(f'must-after-{id_}', f'Must-{id_}-Now', alt_a, labels('Now') + f'{id_} on the page of record, at 1,440 px.'),
+                    name=f'{id_} before and now')
+    p3 = '20261205_Research-Brief-01-Page-03-Proof-1632x2112.png'
+    p7 = '20261205_Research-Brief-01-Page-07-Proof-1632x2112.png'
+    bk = '20261205_Explainer-Open-Primaries-Back-Proof-1632x2112.png'
+    c7 = (100, 1240, 1100, 1730)
+    return ('<h3 id="musts">What the reviews changed, before and now</h3><p>Chat 15b’s Musts that moved a page, a piece or a '
+            'plate, at true size: the review’s build on the left, the page of record on the right.</p>'
+            '<h4>Page 3 (CD-M2): the middle head breaks by sense and the three bodies start on one baseline</h4>'
+            + pair(ex(p3, 'Before', 'Must-Page-03-Before', 'Page 3 before: key findings, the middle head ending on “free” alone and its body a line higher than the others.', before=True),
+                   ex(p3, 'Now', 'Must-Page-03-Now', 'Page 3 now: key findings, the head “Open while Maria T. is free” in two lines and the three bodies on one baseline.'),
+                   name='Page 3 before and now') +
+            '<h4>Page 7’s chart (CD-M3): each span labeled in words</h4>'
+            + pair(ex(p7, 'Before', 'Must-Page-07-Chart-Before', 'Page 7’s chart before: the service’s open hours and Maria T.’s two free hours as squares, with no words on them.', crop=c7, before=True),
+                   ex(p7, 'Now', 'Must-Page-07-Chart-Now', 'Page 7’s chart now: 9 a.m. to 5 p.m. beside the open hours and 7 to 9 p.m. beside her free hours.', crop=c7),
+                   name='Page 7’s chart before and now') +
+            '<h4>Rule 24.8’s correct plate (CD-M1): no type over type</h4>'
+            + cp('s-24-8-correct', ('Rule 24.8’s correct plate before: page 5’s photograph form, where the first column’s head, '
+                                    '“The hours a service keeps shape her day”, runs its second line over the body under it.'),
+                 'Rule 24.8’s correct plate now: the first column’s head, “Who sets the hours”, on one line with its body under it.') +
+            '<h4>The explainer’s back (CD-M4): each citation whole</h4>'
+            + pair(ex(bk, 'Before', 'Must-Explainer-Back-Before', 'The explainer’s back before: the sources in two columns, a citation broken across them.', before=True),
+                   ex(bk, 'Now', 'Must-Explainer-Back-Now', 'The explainer’s back now: the note and the sources at the full measure, each citation whole.'),
+                   name='The explainer’s back before and now') +
+            '<h4>Rules 25.6 and 25.7’s failures (CD-M8): the fault shown whole</h4>'
+            + cp('s-25-6-failure', ('Rule 25.6’s failure plate before: a red line and a blue line cross, and their labels print as '
+                                    '“PART” and “PART”, clipped at the frame. Fails Rule 25.6. An election chart draws one party’s line in red and the other’s in blue.'),
+                 ('Rule 25.6’s failure plate now: the same lines with their labels whole, Party A and Party B. Fails Rule 25.6. An election '
+                  'chart draws one party’s line in red and the other’s in blue.'))
+            + cp('s-25-7-failure', ('Rule 25.7’s failure plate before: the date broken mid-word in a narrow box, “Thursd”, “ay,”, '
+                                    '“Novem”, “ber 5”. Fails Rule 25.7. The date sets in the display face at −0.03 em, and its letters crowd under the benchmark’s spacing.'),
+                 ('Rule 25.7’s failure plate now: Thursday, November 5 in the display face, its letters crowded, and under it the same date '
+                  'in Inter 700. Fails Rule 25.7. The date above sets in the display face at −0.03 em, and its letters crowd under the '
+                  'benchmark’s spacing; under it, the same date in Inter 700 at +0.03 em, as the rule sets it.')))
 
 
 def sec_scores():
@@ -934,7 +1004,7 @@ def page(body):
             '<p class="kick" style="margin-top:32px">For Dustin Cathcart, Founder and Editor</p>'
             '<h1>Phase 4 board 3: chapters 24 and 25, and the settled work they touch</h1>'
             '<p class="lede">Chats 15, 15b and 15c built, reviewed and finished two chapters: our research report in twenty pages, '
-            'and the pieces that travel with it in print and on a screen. This board shows every page and piece and asks you '
+            'and the pieces that travel with it in print and on a screen. This board shows every page and piece and '
             f'sets out {num(len(DECISIONS))} items in three groups: {num(na)} on chapters 24 and 25, three on approved work, and '
             f'one that gathers the low items. {num(sum(1 for d in DECISIONS if not d.get("info"))).capitalize()} ask for your answer, '
             'and one reply at the end of the list takes every recommendation.</p>'
@@ -1032,7 +1102,39 @@ async function shotOf(page, sel, file) {
 (async () => {
   const browser = await chromium.launch();
   try {
-    for (const w of (cfg.only.includes('b1') ? [1440] : [1440, 390])) {
+    if (cfg.only.includes('p20')) {
+      // B1 on page 20 (M2): the kit's own page 20 (the engineer's build of record's page HTML, copied to scratch), drawn at
+      // device scale 2 as its proof is, today and with Inter's arrows set on its separator spans (a studio sketch)
+      for (const [tag, inter] of [['today', false], ['inter', true]]) {
+        const c = await browser.newContext({ viewport: { width: 816, height: 1056 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+        const q = await c.newPage();
+        await q.goto('file://' + cfg.p20, { waitUntil: 'load', timeout: 300000 });
+        if (inter) {
+          const fam = await q.evaluate(() => getComputedStyle(document.querySelector('.rp-sep')).fontFamily);
+          await q.addStyleTag({ content: cfg.inter.map(([wt, file]) => `@font-face{font-family:"OA Inter Arrows";src:url("${file}") format("opentype");font-weight:${wt}}`).join('') + '.rp-sep{font-family:"OA Inter Arrows",' + fam + '}' });
+        }
+        await q.evaluate(() => document.fonts.ready);
+        await q.waitForTimeout(300);
+        await q.screenshot({ path: path.join(out, `p20-${tag}.png`), animations: 'disabled' });
+        caps[`p20-${tag}`] = { dpr: 2 };
+        await c.close();
+      }
+    }
+    if (cfg.only.includes('musts')) {
+      // chat 15b's Musts before and after (the creative director's "What board 3 must show", item 2): three plates from the
+      // page the review read (built in scratch from commit 3e45fc43) and from the page of record, at 1,440 px
+      for (const [tag, pg] of [['before', cfg.before_page], ['after', cfg.page]]) {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' });
+        const q = await c.newPage();
+        await q.goto('file://' + pg, { waitUntil: 'load', timeout: 300000 });
+        await q.addStyleTag({ content: CALM });
+        await q.evaluate(() => document.fonts.ready);
+        await q.waitForTimeout(400);
+        for (const id of cfg.plates) caps[`must-${tag}-${id}`] = await shotOf(q, '#fig-' + id, path.join(out, `must-${tag}-${id}.png`));
+        await c.close();
+      }
+    }
+    for (const w of (cfg.only.length && !cfg.only.includes('reader') ? (cfg.only.includes('b1') ? [1440] : []) : [1440, 390])) {
       const ctx = await browser.newContext({ viewport: { width: w, height: 1000 }, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: 'light' });
       const p = await ctx.newPage();
       await p.goto('file://' + cfg.page, { waitUntil: 'load', timeout: 300000 });
@@ -1090,6 +1192,9 @@ async function shotOf(page, sel, file) {
 '''
 
 
+MUST_PLATES = ['s-24-8-correct', 's-25-6-failure', 's-25-7-failure']
+
+
 def capture(args):
     if not gate_ok():
         sys.exit('the browser gate says wait; run again later')
@@ -1104,7 +1209,9 @@ def capture(args):
         f = BB / f'arrows/arrows-{w}.otf'
         inter.append((w, 'data:font/otf;base64,' + base64.b64encode(f.read_bytes()).decode()))
     cf = CAPS / 'board3_capture.json'
-    cf.write_text(json.dumps({'out': str(CAPS), 'page': str(NOW), 'inter': inter, 'only': args.only.split(',') if args.only else []}, indent=1))
+    cf.write_text(json.dumps({'out': str(CAPS), 'page': str(NOW), 'inter': inter, 'only': args.only.split(',') if args.only else [],
+                              'p20': str(BB / 'page-p20.html'), 'before_page': str(BB / 'pre15b/page/guide.html'),
+                              'plates': MUST_PLATES}, indent=1))
     tmp = BB / 'tmp'
     tmp.mkdir(exist_ok=True)
     r = subprocess.run(['node', str(js), str(cf)], cwd=ROOT / 'work/build', env=dict(os.environ, TMPDIR=str(tmp)))
