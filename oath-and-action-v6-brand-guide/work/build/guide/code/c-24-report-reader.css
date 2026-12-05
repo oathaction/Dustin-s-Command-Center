@@ -48,8 +48,10 @@
   .oa-spreads[data-oa-ready] .oa-spreads-page {
     flex-basis: 50%;
   }
-  .oa-spreads-view[data-oa-alone="right"] .oa-spreads-sheet {
-    justify-content: flex-end;
+  /* a page alone (the cover, the back cover) sits centred in the opening's frame (CD-S11) */
+  .oa-spreads-view[data-oa-alone="right"] .oa-spreads-sheet,
+  .oa-spreads-view[data-oa-alone="left"] .oa-spreads-sheet {
+    justify-content: center;
   }
 }
 /* Full size: each page at 816 px, the trim of a Letter page at 96 px to the inch; the view scrolls
@@ -62,8 +64,9 @@
   flex: 0 0 816px;
   width: 816px;
 }
-.oa-spreads-view[data-oa-size="full"][data-oa-alone="right"] .oa-spreads-sheet {
-  padding-left: 816px;
+.oa-spreads-view[data-oa-size="full"][data-oa-alone="right"] .oa-spreads-sheet,
+.oa-spreads-view[data-oa-size="full"][data-oa-alone="left"] .oa-spreads-sheet {
+  padding: 0 408px;
 }
 /* A page drawn as a box of its own (the pages here); a report's own pages are pictures */
 .oa-spreads-paper {

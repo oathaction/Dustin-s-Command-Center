@@ -8,6 +8,10 @@ Engineer R (oa-engineer), chat 15b fix pass, Phase 4. Owns `work/build/app-kit/r
 - 04:20 UTC: addendum 6.1 adds CE-4 (page 9's band draws four labels), CE-9 (page 7's table and reading guide if they fit, with the design director) and CE-16 (the reading PDF's lowercased "record"). Found that `oa-app.mjs build A44 --out X --exports Y` still writes `plates/a44.json` into the repository (`--plates` defaults to `work/build/app-kit/plates/`), so every scratch build here also passes `--plates $ER/plates`, a copy of the plates folder.
 - 04:22 UTC: edits made in `report-page.mjs` and the two content files, not yet built: DR-409's check (R15b-C1 under Contracts), DD15-8's soft hyphens, CE-4, CE-16, CR-M2, CR-M3, CR-S1, CR-S4, CR-S16. Addenda 6.2 to 6.5 add ST-12 (waits on the design director's template), CR-S3 (waits on the design director's size), BR-S1, CD-M1, CD-M2, CD-M6, CD-S1, CD-S5, CD-S9, CD-S11, AX-2, AX-3, AX-5, AX-7, AX-8 and AX-9. One scratch build after the next batch.
 
+## Shared-file edits (announced before each)
+
+- 04:52 UTC: **`tools/app_plates.py`** (PR-1): a check that fails the guide's placement when one application type's style names a class that another type's plate markup carries (the kit's shared frame classes, `oa-app-*`, excepted). No placement changes; proof: the strict build's page before and after, byte for byte, and the check's report on today's plates. Engineer P and the main session told here.
+
 ## Routine calls
 
 ## Contracts

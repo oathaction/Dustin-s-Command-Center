@@ -505,7 +505,7 @@ _PAGES = {
             {'date': 'October 26, 2026', 'who': 'Oath & Action',
              'text': 'We publish this brief and ask the town for the service’s counter log.'},
             {'date': 'November 10, 2026', 'who': 'Council',
-             'text': 'The council meets at 7\u00a0p.m. Public comment opens the meeting, and the question is on the agenda.'},
+             'text': 'The council meets at 7 p.m. Public comment opens the meeting, and the question is on the agenda.'},
             {'date': 'January 12, 2027', 'who': 'Oath & Action',
              'text': 'We report what the council decided and what the counter log shows.'},
         ],

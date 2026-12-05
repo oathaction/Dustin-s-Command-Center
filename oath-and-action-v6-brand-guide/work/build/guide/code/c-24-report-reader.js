@@ -1,6 +1,6 @@
 // Report reader, spreads. Each reader with data-oa-spreads shows facing pages as the booklet opens
-// from 48em (a page with an odd number alone at the right, as the cover sits; an even one alone at
-// the left, as the back cover sits) and one page under it. Only Previous page and Next page turn,
+// from 48em (a page alone, the cover or the back cover, centred in the opening's frame) and one page
+// under it. Only Previous page and Next page turn,
 // and a turn is instant. One status line names the pages shown. At either end the button keeps its
 // place and focus, takes aria-disabled and points to the line that says why. Fit width or Full
 // size, and the words disclosure's open state, hold across turns. Crossing 48em keeps the lowest
@@ -23,6 +23,7 @@
     var why = box.querySelector('.oa-spreads-why');
     var hint = box.querySelector('.oa-spreads-hint');
     var sum = box.querySelector('.oa-spreads-words-sum');
+    var strip = box.getAttribute('data-oa-strip') ? document.querySelector('[data-oa-pacing="' + box.getAttribute('data-oa-strip') + '"]') : null;
     var wide = window.matchMedia('(min-width: 48em)');
     var N = pages.length;
     var total = +box.getAttribute('data-oa-total') || N;
@@ -68,6 +69,11 @@
       words.forEach(function (w, i) { w.hidden = cur.indexOf(i) < 0; });
       trues.forEach(function (w, i) { w.hidden = cur.indexOf(i) < 0; });
       view.setAttribute('data-oa-alone', wide.matches && !two ? (num[cur[0]] % 2 ? 'right' : 'left') : '');
+      // a pacing strip the reader names (data-oa-strip) shows a bar under the view that holds the pages shown
+      if (strip) strip.querySelectorAll('[data-oa-pages]').forEach(function (b) {
+        var on = b.getAttribute('data-oa-pages').split(' ').some(function (n) { return cur.some(function (i) { return String(num[i]) === n; }); });
+        if (on) b.setAttribute('data-oa-current', ''); else b.removeAttribute('data-oa-current');
+      });
       status.textContent = two
         ? fill(t('status-two'), { a: num[cur[0]], b: num[cur[1]], N: total, name_a: name(cur[0]), name_b: name(cur[1]) })
         : fill(t('status-one'), { n: num[cur[0]], N: total, name: name(cur[0]) });

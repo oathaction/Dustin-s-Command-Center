@@ -1190,6 +1190,8 @@ ${style_css()}
 .rp-pacing .rp-pc-ink-pr{fill:var(--oa-color-palette-white)}
 .rp-pacing .rp-pc-mark-lt{fill:var(--oa-color-tint-stone-n55)}
 .rp-pacing .rp-pc-mark-dk,.rp-pacing .rp-pc-mark-pr{fill:none}
+.rp-pacing .rp-pc-cur{fill:var(--oa-color-text-primary-on-newsprint);visibility:hidden}
+.rp-pacing .rp-pc-cur[data-oa-current]{visibility:visible}
 .rp-pacing .rp-pc-n{font-family:var(--oa-type-caption-font-family);font-size:13px;fill:var(--oa-color-text-primary-on-newsprint);text-anchor:middle;font-variant-numeric:tabular-nums}
 .rp-system .rp-sys-bleed{fill:url(#rp-sys-hatch)}
 .rp-system .rp-sys-hatchline{fill:var(--oa-color-tint-stone-n70)}
@@ -1334,7 +1336,7 @@ function reader_html(spec, pages, total) {
   const check = '<svg class="oa-spreads-check" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-selected-check" data-icon-family="utility"><path d="M4 12.5 L9 17.5 L20 6.5"/></svg>';
   const first = pages[0];
   const kb = (b) => `${Math.round(b / 1024).toLocaleString('en-US')} KB`;
-  const attrs = { 'status-one': w('status_one'), 'status-two': w('status_spread'), 'full-one': w('full_one'), 'full-two': w('full_spread'), 'words-one': w('words_one'), 'words-two': w('words_spread'), first: w('first_reason'), last: w('last_reason'), total };
+  const attrs = { 'status-one': w('status_one'), 'status-two': w('status_spread'), 'full-one': w('full_one'), 'full-two': w('full_spread'), 'words-one': w('words_one'), 'words-two': w('words_spread'), first: w('first_reason'), last: w('last_reason'), total, ...(spec.parts && spec.parts.pacing ? { strip: spec.id } : {}) };
   const own = set_named() ? '' : `<style>${fs.readFileSync(path.join(ROOT, READER_SET + '.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`
     + `<script>${fs.readFileSync(path.join(ROOT, READER_SET + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n')}</script>`;
   return `<div class="oa-spreads" data-oa-spreads ${Object.entries(attrs).map(([k, v]) => `data-oa-${k}="${esc(v)}"`).join(' ')}>`
@@ -1979,11 +1981,14 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     const PW = 48, k = PW / W_PX, PH = Math.round(H_PX * k), GAP = 8;
     let x = 0, prev = null, g = '';
     const ord = (words_all().order || []).filter((o) => facts.views.some((v) => v.page === o.n));
+    const spans = {};   // CD-S11 (chat 15b): each view's pages and its x span, for the current-view bar under it
     for (const o of ord) {
       const v = facts.views.find((q) => q.page === o.n);
       const view = Math.floor(o.n / 2);
       if (prev !== null && view !== prev) x += GAP;
       prev = view;
+      (spans[view] = spans[view] || { x0: x, x1: x, pages: [] }).pages.push(o.n);
+      spans[view].x1 = x + PW;
       const dark = o.tone !== 'light', ground = o.tone === 'prussian' ? 'pr' : dark ? 'dk' : 'lt';
       const lines = v.words.flatMap((w) => w.rects.map((q) => [q[0] / 2, q[1] / 2, q[2] / 2, q[3] / 2, w.size / 2]));
       const r1 = (t) => Math.round(t * 10) / 10;
@@ -1993,8 +1998,11 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
         + `<text class="rp-pc-n" x="${r3(x + PW / 2)}" y="${PH + 17}">${o.n}</text>`;
       x += PW;
     }
-    const Wd = Math.ceil(x), Hd = PH + 22;
-    const html = `<svg class="rp-pacing" viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}" aria-hidden="true" style="display:block">${g}</svg>`;
+    // CD-S11 (chat 15b): a 3 px bar under each view's numbers, shown by the reader's script (c-24-report-reader.js) under the
+    // view the reader has open, so the strip marks where the reader stands
+    for (const sp of Object.values(spans)) g += `<rect class="rp-pc-cur" data-oa-pages="${sp.pages.join(' ')}" x="${r3(sp.x0)}" y="${PH + 22}" width="${r3(sp.x1 - sp.x0)}" height="3"/>`;
+    const Wd = Math.ceil(x), Hd = PH + 26;
+    const html = `<svg class="rp-pacing" data-oa-pacing="${esc(spec.id)}" viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}" aria-hidden="true" style="display:block">${g}</svg>`;
     const alt = view_alt('pacing');
     const fr = frame({ w: Wd, h: Hd, html, alt, layers: [], page: { id: spec.id, key: 'pacing', type } });
     views.push({ key: 'pacing', w: Wd, h: Hd, theme: 'light', alt, html: fr });

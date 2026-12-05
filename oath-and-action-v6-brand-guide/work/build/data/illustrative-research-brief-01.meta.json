@@ -105,12 +105,12 @@
  "printed_source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s month. Every figure, place, record and date is invented for this example.",
  "source_line_variants": {
   "rail": "Source: pages 6, 7 and 9 of this brief, which name their invented records.",
-  "route_now": "Source: Town clerk, public comment procedure, section 3.",
-  "allocation": "Source: Town budget, table 4.",
+  "route_now": "Source: Town clerk, public comment procedure, section 3, revised March 2026.",
+  "allocation": "Source: Town budget for fiscal 2026, table 4.",
   "routes": "Source: Town clerk, public comment procedure, section 3, before and after its March 2026 revision.",
   "timeline": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027.",
   "day": "Source: Town website, the service’s posted hours, October 2026; her work schedule, October 2026.",
-  "household": "Source: Her household’s budget, one month."
+  "household": "Source: Her household’s budget, October 2026."
  },
  "ledger_row": "none: invented data (DR-353, DR-360), told to the research lead through the data lead’s chat 15 notes",
  "domain": "D04",

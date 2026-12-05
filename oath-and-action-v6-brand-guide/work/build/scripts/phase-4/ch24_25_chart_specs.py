@@ -333,7 +333,7 @@ specs.append(spec(
         {'field': 'states', 'label': bk['table']['head'][1], 'format': 'integer'},
         {'field': 'state_list', 'label': proposed('S106.col_states'), 'format': 'text'}]},
     domain='D02', states=['MA', 'NM', 'LA'],
-    notes_internal=['Chat 15, data lead: DV15a-11, DV15a-15, DV15-3. The six types in their own order, most closed to most open, multi-party last; Massachusetts’s type in the subject ink (labels.named), the others in the light fill, no red (the explainer’s step holds it). Counts as of October 1, 2026 from the derived file.'],
+    notes_internal=['Chat 15, data lead: DV15a-11, DV15a-15, DV15-3. The six types in their own order, most closed to most open, multi-party last; Massachusetts’s type in the subject ink (labels.named), the others in the light fill, no red (the explainer’s step holds it). Counts as of December 1, 2026 from the derived file; chat 15b (ST-1): Louisiana’s note follows Act 7 of the 2026 Regular Session, and the counts do not change.'],
 ))
 
 # ------------------------------------------------------------------------------------------- S107, P01's tracker

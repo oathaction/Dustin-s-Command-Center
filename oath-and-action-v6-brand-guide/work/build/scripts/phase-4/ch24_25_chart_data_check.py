@@ -96,7 +96,9 @@ try:
     ev = W('S110')['events']
     fmt = lambda d: datetime.date.fromisoformat(d).strftime('%B %-d, %Y')
     steps_tl = [r for r in tl if r['kind'] == 'step']
-    ok([(e['date'], e['who'], e['text']) for e in ev] == [(fmt(r['date']), r['owner'], r['name']) for r in steps_tl], 'words, timeline: every event’s date, who and words equal the data file’s rows')
+    # chat 15b: a no-break space is the typesetter's (DD15a-1.7.5, "7\u00a0p.m."), not another word, so it reads as a space here
+    nb = lambda x: str(x).replace('\u00a0', ' ')
+    ok([tuple(nb(x) for x in (e['date'], e['who'], e['text'])) for e in ev] == [(fmt(r['date']), r['owner'], r['name']) for r in steps_tl], 'words, timeline: every event’s date, who and words equal the data file’s rows (no-break spaces read as spaces)')
     brief = [r for r in tl if r['kind'] == 'brief_date']
     ok(len(brief) == 1 and fmt(brief[0]['date']) in json.dumps(W('S110'), ensure_ascii=False), 'words, timeline: the editor’s words name this brief’s date')
     c9 = W('S109')

@@ -7,6 +7,8 @@ Started 04:10 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 04:10 UTC: read the role file, the fix brief, the review brief's sections 1, 3 and 8, the log from chat 15 on (searched) and chat 15's design director's notes. Starting DD15-8, then DD15-7.
 - 04:12 UTC: DD15-8 and DD15-7 done (Done). Nothing written into the chapter, specimens or manifests: the readers are still reading. Waiting for the readers' addenda in the fix brief's section 6.
 - `phase4_ch24_build.py --page-words A44`'s `hyphenation`: done, Engineer R's now, 04:12 UTC.
+- 04:31 UTC: chapter 24 written into the repository under the lock (the generator's first run of the run order): `24-reports.json`, 27 specimens, `manifest-reports.json`; 18 files moved, all chapter 24's. The editor's words for CD-M5 and CD-M7 landed in my contract's shape by 04:31. Waiting on: Engineer R's A44 and A03 kit build (then the generator's second run), and for chapter 25 the editor's `R['25.7']['scale_*']` words and Engineer P's PR-1 (then its run order).
+- Fix pass: my code and specification items done at 04:31 UTC, except the runs and items that wait on other owners (Not fixed). Not "done" until chapter 25 is written and both second runs are made.
 - 04:27 UTC: "Words for" holds the keys the generators now wait on (CD-M5, CD-M7, CR-M4); readers done (6.7).
 - 04:13 UTC: addendum 6.1 (CE-4, CE-9, DF-1) taken; 04:16 UTC: CE-4 and CE-9 recorded in the twenty-page specs, DF-1 answered under "Words for". Addenda 6.2 (ST-12) and 6.3 (CR-M1, CR-M4, CR-M5, CR-M6, CR-S2, CR-S3, CR-S9, CR-S10, CR-S11, CR-S13) taken at 04:17 UTC; working through them, generators run into scratch only.
 
@@ -85,6 +87,11 @@ Twenty-page specs, pages 10 to 13, corrected in place and marked "(chat 15b)". O
 - Page 10 (no headline): its evidence line moves to 82.5 and the drawing to 99 only if S100 stands at most 577.5 pt (735 kit px); it stands 583 pt (742 kit px) on the build of record, so 66 holds until then (Requests, Engineer P; Not fixed).
 - **For Engineer R:** draw the four pages so; `report-page.mjs` places these slots.
 
+### Chapter 24 written, 04:31 UTC
+
+- `flock ... phase4_ch24_build.py` (no option), 04:31 UTC: exit 0, "13 rules, 27 specimens built (48,821 bytes before the kit's frames), 0 waiting, 0 words not written yet"; wrote `work/build/guide/chapters/24-reports.json`, 27 specimens and `manifest-reports.json`. `git diff --stat work/build/guide/`: 18 files, all chapter 24's (the chapter, the manifest, 13 failures on their cards, `s-24-3-correct`, `s-24-5-correct`, `s-24-12-correct`); no other chapter moved. The specimens grew 11,264 bytes before the kit's frames (37,557 to 48,821), most of it Rule 24.12's two tables.
+- `t_lengths()` reads the editor's `R['24.12']['lengths']` and `['templates']` in this contract's shape (the editor briefly held a flat shape, 04:29 UTC, then moved to this one).
+
 ### Chapter 24's generator: CR-M5, CD-M5, CD-M7 and PR-4, CD-S9, by 04:29 UTC
 
 - **CR-M5:** every failure drawing and Rule 24.3's spreads sit on their own Newsprint card (`.nc`: the Newsprint surface token, Charcoal text token, 16 px padding), so on the Charcoal stage `s-24-3-correct` keeps its page numbers and dark pages, `s-24-4-failure` its two facing dark pages and `s-24-7-failure` its opener's edge. All thirteen failure drawings take the card, so the chapter's drawings read alike on both stages; on Newsprint the card adds only its padding.
@@ -124,8 +131,19 @@ Twenty-page specs, pages 10 to 13, corrected in place and marked "(chat 15b)". O
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| DD15b-1 | CR-S13 | Page 10 | The evidence line still sits one unit under the kicker (66), its two chips under the kicker's | S100 at most 577.5 pt (735 kit px), then the evidence line on 82.5 and the drawing from 99 | S100 stands 583 pt; its height is Engineer P's spec | Open, with Engineer P |
+| DD15b-2 | CD-S10 | `s-25-opener` | The opener stacks two pieces | The family on one stage at one scale, each named with its size | Bytes first (Done): 33,432 for five, 20,875 for four; one physical scale needs the kit | Open, the main session rules; Engineer P |
+| DD15b-3 | CD-S9 | `s-24-9-correct` | The crop of page 11 stops above the drawing | `p11-head` down to the bars and the source line | Engineer R's view | Open, with Engineer R |
+| DD15b-4 | CR-M4, PR-1 | Chapter 25 | Not written yet | Run its order once the editor's `R['25.7']['scale_*']` words and Engineer P's PR-1 land | Other owners' files | Open |
+| DD15b-5 | Run order | Chapter 24 | The generator's second run after the kit | Run it after Engineer R's A44 and A03 build | The kit build is Engineer R's, after the renderer changes asked under Requests | Open |
 
 ## Tested
+
+- Every generator run under the lock. Chapter 24 `--check` at 04:11 (37,557 bytes, 0 stand-ins), then after each change; the write at 04:31 (exit 0, 48,821 bytes, 0 stand-ins, 18 files, all chapter 24's). Chapter 25 `--check` after each change, last by 04:31: 31,854 bytes, 4 words not written (`R.25.7.scale_*`), exit 1 on their stand-ins; nothing written.
+- `stand_ins()` in both generators on a planted fragment: it found both planted stand-ins and none in a clean one.
+- `phase4_ch25_build.py --page-words all` (04:21 UTC): `hyphenation` with 15 words in A45 to A49.
+- The sign scale's figures: `print-piece.mjs`'s SIGN read by the generator's regex (word-bounded after it first caught "splay" inside "tdisplay"); cap heights and ADA distances checked by hand against the 15a specs' table (1.94 in 16.5 ft, 0.97 in 8.8 ft, 0.65 in 6.2 ft).
+- Page 9's glosses, page 7's words and page 18's dates measured with fontTools advance widths of a static Inter 400 instance of the guide's own face (the accessibility reader's scratch copy), greedy line breaks; not the browser's.
 
 - `flock ... python3 -I work/build/scripts/phase-4/phase4_ch24_build.py --page-words A44` (04:11 UTC): exit 0; the JSON's keys are hyphenation, locked, order, pacing_alt, pages, reader, report, series, view_alts; `hyphenation` equals the editor's 15-word dict.
 - `flock ... phase4_ch24_build.py --check` (04:11 UTC): exit 0, 13 rules, 27 specimens, 0 waiting, 0 stand-ins; it writes nothing.
@@ -134,5 +152,6 @@ Twenty-page specs, pages 10 to 13, corrected in place and marked "(chat 15b)". O
 
 ## Not tested
 
-- A44 built with the break list (Engineer R's item 4.2.2): which narrow blocks take a soft hyphen, and whether pages 1 to 20 still pass the line check.
-- The strict guide build: no chapter output changed, so I did not run it.
+- No kit build, PNG or browser view of any changed plate: the cards on the Charcoal stage (CR-M5), the widened `s-25-6-failure`, the one-line date in `s-25-7-failure` at 390 and 360 px, the color table's sideways scroll (CR-S11) and Rule 24.12's tables on a phone are unseen.
+- The strict guide build: not run, since A44's plates are stale until Engineer R rebuilds them with the new `--page-words`; the main session's quick check and four-width check are its.
+- A44 built with the break list (Engineer R's item 4.2.2): which narrow blocks take a soft hyphen, and whether pages 1 to 20 still pass the line check. Read from the renderer, not run: `rag_fails()` tests only running text (body, intro, or a caption six columns or wider), so rail notes and other narrow captions never take a soft hyphen; the list can reach only body and intro blocks under 40 characters a line (for Engineer R to confirm).

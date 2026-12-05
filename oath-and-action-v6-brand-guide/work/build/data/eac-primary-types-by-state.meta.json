@@ -14,7 +14,7 @@
  "unit": "one primary type per state, in the commission’s words; citations as the file prints them, line breaks joined by \"; \"",
  "date_retrieved": "2026-12-05",
  "vintage": "The commission’s April 2024 file, downloaded December 5, 2026 at 01:20:36 UTC by chat 15’s data lead (SHA-256 ec075b26737fb6c59006487ff6101887b7928de8c89776341c3e7f6652481fd8); the research lead read the same address on December 1, 2026 at 20:46:57 UTC, and chat 15a’s counts of their copy match this file’s",
- "qualification": "The commission compiles state laws; it does not make them. Two states changed type by law after the file: New Mexico (Senate Bill 16 of 2025, in effect July 1, 2025) and Louisiana (Act 1 of the 2024 First Extraordinary Session, closed party primaries for some offices from 2026). The derived file eac-primary-types-2026-counts applies them",
+ "qualification": "The commission compiles state laws; it does not make them. Two states changed type by law after the file: New Mexico (Senate Bill 16 of 2025, in effect July 1, 2025) and Louisiana (Act 1 of the 2024 First Extraordinary Session, party primaries for some offices from 2026, which voters in no party may choose; Act 7 of the 2026 Regular Session returned the U.S. House to the open primary). The derived file eac-primary-types-2026-counts applies them",
  "columns": {
   "state": {
    "type": "text",

@@ -241,7 +241,7 @@ write_meta(EAC, {
     'unit': 'one primary type per state, in the commission’s words; citations as the file prints them, line breaks joined by "; "',
     'date_retrieved': '2026-12-05',
     'vintage': f'The commission’s April 2024 file, downloaded December 5, 2026 at 01:20:36 UTC by chat 15’s data lead (SHA-256 {sha}); the research lead read the same address on December 1, 2026 at 20:46:57 UTC, and chat 15a’s counts of their copy match this file’s',
-    'qualification': 'The commission compiles state laws; it does not make them. Two states changed type by law after the file: New Mexico (Senate Bill 16 of 2025, in effect July 1, 2025) and Louisiana (Act 1 of the 2024 First Extraordinary Session, closed party primaries for some offices from 2026). The derived file eac-primary-types-2026-counts applies them',
+    'qualification': 'The commission compiles state laws; it does not make them. Two states changed type by law after the file: New Mexico (Senate Bill 16 of 2025, in effect July 1, 2025) and Louisiana (Act 1 of the 2024 First Extraordinary Session, party primaries for some offices from 2026, which voters in no party may choose; Act 7 of the 2026 Regular Session returned the U.S. House to the open primary). The derived file eac-primary-types-2026-counts applies them',
     'columns': {
         'state': {'type': 'text', 'description': 'the state, as the file names it'},
         'primary_type': {'type': 'category', 'description': 'the commission’s primary type: Closed, Partially Closed, Partially Open, Open to Unaffiliated, Open or Multi-Party'},
@@ -297,8 +297,8 @@ write_meta(CNT, {
     'universe_or_base': 'Each state counted once, by its primary type for its whole system',
     'unit': 'states',
     'date_retrieved': '2026-12-05',
-    'vintage': 'Counted December 5, 2026 from eac-primary-types-by-state, which matches the copy the research lead read on December 1, 2026; the two laws as the research lead read them on December 1, 2026',
-    'qualification': 'Louisiana is counted as multi-party: from 2026 its primaries for Congress, its Supreme Court, its Public Service Commission and its Board of Elementary and Secondary Education are closed party primaries, and its other offices keep one ballot for every party; counted by its congressional primaries, open to unaffiliated voters would be 9 and multi-party 4. Parties set some of these rules, and a state’s type can change between elections',
+    'vintage': 'Counted December 5, 2026 from eac-primary-types-by-state, which matches the copy the research lead read on December 1, 2026; the two laws as the research lead read them on December 1, 2026; Act 7 of Louisiana’s 2026 Regular Session as its Secretary of State’s Types of Elections page and release of May 14, 2026 describe it, read December 5, 2026 (chat 15b, ST-1)',
+    'qualification': 'Louisiana is counted as multi-party: from 2026 its primaries for the U.S. Senate, its Supreme Court, its Public Service Commission and its Board of Elementary and Secondary Education are party primaries, in which voters in no party may choose one, and its other offices, the U.S. House among them since Act 7 of the 2026 Regular Session, keep one ballot for every party; counted by its Senate primaries, open to unaffiliated voters would be 9 and multi-party 4. Parties set some of these rules, and a state’s type can change between elections',
     'columns': {
         'order': {'type': 'integer', 'description': 'the type’s place, from the most closed to the most open, multi-party last'},
         'primary_type': {'type': 'text', 'description': 'the type, as the explainer prints it (P01.17)'},
