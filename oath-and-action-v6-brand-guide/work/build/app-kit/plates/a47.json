@@ -3,7 +3,7 @@
  "type": "slide-deck",
  "title": null,
  "css": "slide-deck.css",
- "written": "2026-12-05T05:14:11.788Z",
+ "written": "2026-12-05T05:46:27.624Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the slide grid",
  "words": [
@@ -92,7 +92,7 @@
   "work/build/app-kit/lib.mjs": "0dcf05ec87c9b8217bc87efab7e3359606e91c221b0a3a952ba551efb9d25765",
   "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
   "work/build/app-kit/renderers/kit-frame.mjs": "cdd13ca9fe5244dbbedd336c47a5c8b93612f6442f52884f085b942b46ce454c",
-  "work/build/app-kit/renderers/print-parts.mjs": "6c627f8c64e6fcc7e154839ed840a5519b44c2777335a2c97202aaf634030ac3",
+  "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
   "work/build/app-kit/renderers/slide-deck.mjs": "2976ab7a9b0ef0a8267944df5a4fa602110e2a0960d7b18caf74a6dfefdd1860",
   "work/build/app-kit/renderers/video-frame.mjs": "883fa8aa30048544c8e794d10aebf19a4fe44e5ac82668e57da94c7ca04d3f9e",
   "work/build/app-kit/specs/a47-slides.json": "50f5478f146f49ed748fce6c32bce7474849536b4f1de27943128730ccdceeb7",

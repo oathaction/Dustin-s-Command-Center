@@ -387,7 +387,7 @@
   "notes": "Drawn by the application kit (A43) from the HTML its tagged PDF is written from.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a43.json": "e28eda3734053dda35e6a545358f2777c3f8387cd70f3be52fec90e1ec000d3b",
+   "work/build/app-kit/plates/a43.json": "cc8d88ea3b5bcc9f09956603a0d2f1960a002a0eb97d46eeccfc43ac9a587bf8",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
   }
  },

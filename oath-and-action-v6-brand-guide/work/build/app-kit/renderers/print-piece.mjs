@@ -327,8 +327,11 @@ async function p01_back(spec, W0, faults) {
   h += T('body', 54, U(11), 504, tx(F('reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
   const d = spec.chart_back ? await kit_chart(spec.chart_back, 641, faults) : null;
   let foot_y = 462;
-  if (d) { const c = place_chart(d, 54, U(15), B.chart_alt || d.spec.alt); h += c.html; foot_y = U(15) + c.h; }
-  else h += stand(spec.chart_back || 'S106', 54, U(15), 504, 198, 'the six primary types, from the data lead');
+  // the second pass (chat 15b, DR-414): the Question 3 record's own line needs a unit, so S106 starts on U 14 (was U 15), one
+  // unit under the reading guide's third line (the collision check faults it if the guide ever takes a fourth)
+  const CT = U(14);
+  if (d) { const c = place_chart(d, 54, CT, B.chart_alt || d.spec.alt); h += c.html; foot_y = CT + c.h; }
+  else h += stand(spec.chart_back || 'S106', 54, CT, 504, 198, 'the six primary types, from the data lead');
   // the creative director's change 7 (addendum 7.3): the types' definitions as a two-column glossary, columns 1 to 6 and
   // 7 to 12, each term in bold (the bars' own names, as the editor's notes open each definition with them); then the
   // Louisiana note and the sources in two balanced columns. One flow from the first unit 33 pt under the drawing's foot, so
@@ -355,7 +358,9 @@ async function p01_back(spec, W0, faults) {
     // chat 15b (ST-2, CR-S6): the definitions stay one band across both columns; the Louisiana note and then the source line
     // follow it at the full measure, one block each, so the source reads in one order and each retrieved date stays with
     // its record (the balanced columns split the source mid-sentence under the note)
-    + glossary + `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div></div>`;
+    // DR-414 (chat 15b, the second pass): the front's Question 3 record on its own line after the source line
+    + glossary + `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p>`
+    + (B.front_source_line ? `<p>${tx(B.front_source_line)}</p>` : '') + `</div></div>`;
   // DD15a-4.1: the back's foot is face A's
   h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
   return h;
