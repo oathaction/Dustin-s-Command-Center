@@ -1495,6 +1495,14 @@ function words_block(base) {
 // running text: a block whose lines the words break themselves (a list, or lines set with <br>) is never rag-tested
 const running = (b) => !b.brk && (/\brp-(body|intro)\b/.test(b.cls) || (/\brp-caption\b/.test(b.cls) && !/rp-figcap|rp-source/.test(b.cls) && b.w >= SPAN(6) * PX - 1));
 const clean = (t) => t.replace(/\s+$/, '');
+// the word a line ending on a soft hyphen breaks, where it breaks it, and whether the editor's list gives that break
+function hyph_word(L, i) {
+  const a = (clean(L[i].text).replace(/­$/, '').match(/[\p{L}­]+$/u) || [''])[0].replace(/­/g, '');
+  const b = (L[i + 1] ? (L[i + 1].text.match(/^[\p{L}­]+/u) || [''])[0] : '').replace(/­/g, '');
+  const word = (a + b).toLowerCase(), at = a.length;
+  return { word, at, allowed: (hyph_breaks()[word] || []).includes(at), shown: `${a}-${b}` };
+}
+const hyphenated = (blocks) => blocks.flatMap((b) => b.lines.map((l, i) => (/­$/.test(clean(l.text)) ? hyph_word(b.lines, i).shown : null)).filter(Boolean));
 function rag_fails(b) { return running(b) && b.lines.length > 1 && b.lines.slice(0, -1).some((l) => l.w < 0.6 * b.w); }
 function craft(blocks) {
   const out = [];
@@ -1649,7 +1657,7 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     const X2 = (q) => q.map((v) => +(v * 2).toFixed(2));
     facts.views.push({ key, png: exporting ? png : null, w: W_PX * 2, h: H_PX * 2, page: n, live: X2(live), floor_px: +(10 * PX * 2).toFixed(2),
       words: f.words.map((x) => ({ ...x, size: +(x.size * 2).toFixed(2), rects: x.rects.map(X2) })), marks: f.marks.map((m) => ({ ...m, rect: X2(m.rect) })), reds: f.reds,
-      baselines: f.baselines, craft: cr, faults: vf, shares });
+      baselines: f.baselines, craft: cr, faults: vf, shares, hyphens: hyphenated(f.blocks) });
     const alt = (PG(n) || {}).alt || `⟦A44.${n}.alt⟧`;
     const sym = symbolize(pg.html);
     Object.assign(symbols, sym.symbols);
@@ -1657,7 +1665,7 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     views.push({ key, w: W_PX, h: H_PX, theme: 'light', alt, html: fr });
     reader_pages.push({ n, name: name_of(n), tone: /rp-prussian/.test(pg.html.slice(0, 200)) ? 'prussian' : /rp-dark/.test(pg.html.slice(0, 200)) ? 'charcoal' : 'newsprint', frame: fr, words: pg.words || '', png, bytes: fs.existsSync(dest) ? fs.statSync(dest).size : 0 });
     frames.push(fr);
-    console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}`);
+    console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}; soft hyphens: ${hyphenated(f.blocks).join(', ') || 'none'}`);
   }
   // ---- Rule 05.1 in print (DR-409, chat 15b; contract R15b-C1): the cover meets the three limits on its own; each part's
   // dark opener is that part's one dark panel; spreads are measured and reported; the twenty pages together hold Newsprint
