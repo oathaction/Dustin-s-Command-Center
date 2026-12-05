@@ -180,3 +180,8 @@ Left as they are: A4's "(an estimate, not measured)" states a limit honestly. ER
 "board 3 words updated: A1_why and fix 2, 07:58 UTC"
 
 "board 3 words updated: A4_why, 08:00 UTC"
+
+### After the creative director's board review (07:59 UTC)
+
+- **M1, the opening paragraph** (the builder's opening text): the first build joined two versions of my fix 1 ("asks you sets out"). The paragraph should read: "Chats 15, 15b and 15c built, reviewed and finished two chapters: our research report in twenty pages, and the pieces that travel with it in print and on a screen. This board shows every page and piece and sets out nine items in three groups: five on chapters 24 and 25, three on approved work, and one that gathers the low items. Seven ask for your answer, and one reply at the end of the list takes every recommendation." I read it whole: each sentence parses, and the counts match the items (five, three and one) and the reply line (seven answers).
+- **The Should, the press readings table** (the row heads `board3_build.py` prints from the preflight rows): name each press file by its piece, as the DR-416 table does. `PRESS_NAMES`: `{'A44': 'Research brief 01', 'A45': 'Explainer', 'A46': 'Letterhead', 'A48': 'Poster', 'A49': 'Table tent'}`. The head "Piece" stays. My fix 8 for the head "Black-plate paints overprinting" ("Black-only marks printed over") still stands if it has not been placed.
