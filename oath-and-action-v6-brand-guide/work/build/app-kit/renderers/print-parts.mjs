@@ -16,6 +16,7 @@
 //                           In the HTML Chromium prints, hide the running foot, the folio and decoration with
 //                           aria-hidden="true": Chromium leaves them out of the tags, and this step marks them as artifacts.
 //                           Returns { ok, report, faults }.
+//   heading_words(page)     (chat 15b, AX-6) each heading's own words, lines joined by a space, for reading_pdf's o.outline.
 //   verapdf(file)           veraPDF's PDF/UA-1 report (/opt/verapdf/verapdf --flavour ua1): { ok, failed: [{rule, clause,
 //                           test, description, count}] }.
 import fs from 'fs';
@@ -76,6 +77,19 @@ export function verapdf(file) {
   };
   walk(j);
   return { ok: !failed.length, failed };
+}
+
+// AX-6 (chat 15b): each heading's words as the page holds them, in their own case, its lines joined by a space and a label
+// chip set off by one: Chromium's bookmark joins a heading's lines with nothing ("the primarythat decides") and takes a
+// style's capitals. Pass the list to reading_pdf() as o.outline, and pdf_tags.py gives each bookmark whose letters match
+// these words as its title (chat 14b's PR-S6 step). Call it on the page Chromium prints the reading file from.
+export async function heading_words(page) {
+  return page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map((h) => {
+    const c = h.cloneNode(true);
+    c.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
+    c.querySelectorAll('[class*="chip"]').forEach((x) => x.replaceWith(' ' + x.textContent + ' '));
+    return c.textContent.replace(/\s+/g, ' ').trim();
+  }).filter(Boolean));
 }
 
 export const exists = (p) => fs.existsSync(p);

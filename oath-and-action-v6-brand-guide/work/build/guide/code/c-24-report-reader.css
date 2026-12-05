@@ -252,9 +252,9 @@
   display: block;
 }
 
-/* Each page as text: one disclosure under the view, its summary naming the pages shown; a page's
-   headings set as styled text (.oa-spreads-wh, .oa-spreads-wh2), so the reader adds none to the
-   page around it */
+/* Each page as text: one disclosure under the view, its summary naming the pages shown; under the
+   reader's own heading (.oa-spreads-h, an h3), each page's head is an h4 (.oa-spreads-wh) and its
+   subheads h5 (.oa-spreads-wh2); lists as lists, the quote as a blockquote with its speaker (AX-2) */
 .oa-spreads-words-box {
   margin-top: var(--oa-space-300);
 }
@@ -310,6 +310,17 @@
 }
 .oa-spreads-aside {
   margin-left: var(--oa-space-300);
+}
+.oa-spreads-quote blockquote,
+.oa-spreads-quote figcaption {
+  margin: 0;
+}
+.oa-spreads-quote figcaption {
+  margin-top: var(--oa-space-050);
+  font: var(--oa-type-body-small);
+}
+.oa-spreads-words ul {
+  padding-left: 1.25em;
 }
 
 /* Under 48em, a line that opens the page at true size; from 48em the pages are large enough */

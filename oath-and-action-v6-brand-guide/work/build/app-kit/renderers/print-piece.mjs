@@ -21,7 +21,7 @@ import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { STYLES, blo } from './report-page.mjs';
-import { print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
+import { heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'print-piece';
 export const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
@@ -390,12 +390,14 @@ async function p06_poster(spec, W, faults) {
   h += T('sinfol', 96, 1680, PS6(12), runs(wd(W, id, 'date'), 'pp-chip-s'), { attrs: 'data-part="date"' });
   h += T('sinfo', 96, 1776, PS6(12), tx(wd(W, id, 'time')), { attrs: 'data-part="time"' });
   h += T('sinfo', 96, 1848, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s'), { attrs: 'data-part="place"' });
-  // chat 15b (CR-S7, 15-MS-2): the room keeps columns 1 to 4 and "Bring a question" stands on column 5, the agenda's second
-  // block's edge, its label on the room's baseline, one 24 pt gutter at least after the room's words (a build fault)
-  h += T('sinfo', 96, 1920, PS6(4), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
+  // chat 15b (15-MS-2; CR-S7 as the main session ruled it with CD-S8): "Bring a question" starts at the third agenda
+  // column's edge (column 9, 1,136 pt) over columns 9 to 12, its label on the room's baseline, its line wrapping to two
+  // lines (1968 and 2016); the room keeps columns 1 to 8, and their words stand 24 pt apart at least (a build fault)
+  h += T('sinfo', 96, 1920, PS6(8), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
   const br = W.bring || {};
-  h += T('slabel', PX6(5), 1920, PS6(8), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
-  h += T('sbring', PX6(5), 1968, PS6(8), tx(br.line || wd(W, id, 'bring.line')), { attrs: 'data-part="bring"', style: 'white-space:nowrap' });
+  h += T('slabel', PX6(9), 1920, PS6(4), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
+  h += T('sbring', PX6(9), 1968, PS6(4), tx(br.line || wd(W, id, 'bring.line')), { k: 'bring', attrs: 'data-part="bring"' });
+  CHECKS.push({ sel: '[data-k="bring"]', last_max: 2016, what: 'the "Bring a question" line' });
   GUTTERS.push({ left: '[data-part="room"]', right: '[data-part="bring"]', min: 24, what: 'the room and "Bring a question"' });
   const ag = Array.isArray(W.agenda) ? W.agenda : [0, 1, 2].map((i) => ({ time: `⟦${id}.agenda.${i}.time⟧`, head: `⟦${id}.agenda.${i}.head⟧`, text: `⟦${id}.agenda.${i}.text⟧` }));
   ag.forEach((a, i) => {
@@ -780,6 +782,7 @@ export async function build(args) {
     await p.evaluate(() => document.fonts.ready);
     const raw = path.join(dir, `chromium-${kind}.pdf`);
     await p.pdf({ path: raw, width: `${(pw + 2 * bleed) / 72}in`, height: `${(ph + 2 * bleed) / 72}in`, printBackground: true, tagged: kind === 'reading', outline: kind === 'reading', preferCSSPageSize: true });
+    const heads = kind === 'reading' ? await heading_words(p) : null;   // AX-6 (chat 15b): the bookmarks' own words
     await p.close();
     if (kind === 'reading') {
       const letter = tw === 612 && th === 792;
@@ -787,7 +790,7 @@ export async function build(args) {
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       fs.copyFileSync(raw, dest);
       // AL15a-8: the PDF/UA-1 step (pdf_tags.py --ua); the foot zone is the band under the foot's hairline (726 pt), 74 pt
-      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0 });
+      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0, outline: heads });
       const tags = ur.report;
       faults.push(...ur.faults.map((x) => `reading PDF: ${x}`));
       const vp = verapdf(dest);

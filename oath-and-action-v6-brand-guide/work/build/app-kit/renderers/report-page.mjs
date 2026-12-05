@@ -564,10 +564,12 @@ TEMPLATES.summary = async (n, P, ctx) => {
     const cx = CX(n, cols[i][0]), w = SPAN(cols[i][1]), G = geo[i];
     const unit = pt.unit || (figs[i] || {}).unit;
     if (!unit) ctx.faults.push(`page ${n}: finding ${i + 1}'s figure has no unit line (a figure names its quantity)`);
+    // AX-7 (chat 15b): the head comes first in the markup, so the reading PDF's tags and the words block read the heading,
+    // then its figure; every block keeps its drawn place (each is placed by its baseline)
     return `<div class="rp-grp" data-part="finding-${i}">` + RULE(cx, U(17) + dy, w, 1.5, '--oa-color-border-strong-on-newsprint')
+      + T('h4', cx, G.head_bl, w, tx(pt.head), { tag: 'h3', k: `parts.${i}.head` })
       + T('figxl', cx - SB * 99, U(23) + dy, w + SB * 99, tx((figs[i] || {}).figure || `⟦A44.${n}.findings.${i}.figure⟧`), { cls: 'rp-fig' })
       + T('caption', cx, G.unit_bl, w, tx(unit || `⟦A44.${n}.findings.${i}.unit⟧`), { k: `unit.${i}`, cls: 'rp-figcap' })
-      + T('h4', cx, G.head_bl, w, tx(pt.head), { tag: 'h3', k: `parts.${i}.head` })
       + T('body', cx, G.text_bl, w, tx(pt.text), { k: `parts.${i}` })
       + T('caption', cx, acts_bl, w, tx(acts[i] || `⟦A44.${n}.findings.${i}.pages⟧`), { k: `acts.${i}`, cls: 'rp-figcap' }) + `</div>`;
   }).join('');
@@ -663,10 +665,8 @@ TEMPLATES['case-study'] = async (n, P, ctx) => {
   data_check(n, 'the figure', [fig], P.figure_part || 'household', 'value', ctx);
   // (first look) the figure on 429 with its unit line one unit under it; its caption (the chart title) at the figure's foot,
   // 24 pt after the figure's ink (measured), never left of column 4, its last line on the figure's baseline
-  h += T('figxxl', x - SB * 198, U(26), SPAN(6) + SB * 198, tx(fig), { cls: 'rp-fig', k: 'figure', attrs: 'data-part="figure"' });
-  const unit = opt(n, 'unit');
-  if (!unit) ctx.faults.push(`page ${n}: the figure has no unit line (a figure names its quantity)`);
-  h += T('caption', x, U(27), SPAN(6), tx(unit || `⟦A44.${n}.unit⟧`), { k: 'unit', cls: 'rp-figcap', attrs: 'data-part="unit"' });
+  // AX-7 (chat 15b): the chart title (the figure's heading) comes first in the markup, then the figure and its unit line, so
+  // the tags and the words block read the heading first; each keeps its drawn place
   const ct = opt(n, 'chart_title');
   if (ct) {
     const lines = Array.isArray(ct) ? ct : [ct];
@@ -674,6 +674,10 @@ TEMPLATES['case-study'] = async (n, P, ctx) => {
     const cx_ = Math.max(CX(n, 4), ink_r + 24), cl = LN('chart_title', lines.length);
     h += T('h3', cx_, U(26) - (cl - 1) * 22, x + LIVE_W - cx_, lines_html(lines), { tag: 'h3', k: 'chart_title', attrs: 'data-part="chart-title"' });
   }
+  h += T('figxxl', x - SB * 198, U(26), SPAN(6) + SB * 198, tx(fig), { cls: 'rp-fig', k: 'figure', attrs: 'data-part="figure"' });
+  const unit = opt(n, 'unit');
+  if (!unit) ctx.faults.push(`page ${n}: the figure has no unit line (a figure names its quantity)`);
+  h += T('caption', x, U(27), SPAN(6), tx(unit || `⟦A44.${n}.unit⟧`), { k: 'unit', cls: 'rp-figcap', attrs: 'data-part="unit"' });
   // the chart band: the measure line on 478.5, the chart label on 511.5, the drawing from 528 to 676.5, the source on 693
   h += T('caption', mx, U(29), MAIN_W, tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
   h += chart_chip(n, mx, U(31));
@@ -1109,7 +1113,9 @@ TEMPLATES['back-cover'] = async (n, P, ctx) => {
   h += mk(AMPB, right - 93.29 * bk, U(21) - 101.34 * bk, 93.29 * bk, 102.69 * bk, { cls: 'rp-b-red', red: 'signature', part: 'ampersand' });
   h += T('display', x, U(27), LIVE_W, lines_html(wd(n, 'tagline', 'lines')), { tag: 'p', cls: 'rp-tagline', attrs: 'data-part="tagline"' });
   h += T('intro', x, U(38), SPAN(8), tx(wd(n, 'promise')), { attrs: 'data-part="promise"' });
-  h += T('label', x, U(43), LIVE_W, (wd(n, 'pillars', 'list') || []).map(tx).join('<span class="rp-sep" aria-hidden="true"> · </span>'), { attrs: 'data-part="pillars"' });
+  // BR-S1 (chat 15b): the locked line's arrows give the order ("Explain → Track → Connect → Act"); AX-9: each arrow is hidden
+  // from the tags and the words block, with a plain space kept outside it, so the four words never run together
+  h += T('label', x, U(43), LIVE_W, (wd(n, 'pillars', 'list') || []).map(tx).join(' <span class="rp-sep" aria-hidden="true">\u2192</span> '), { attrs: 'data-part="pillars"' });
   return h;
 };
 
@@ -1201,7 +1207,7 @@ ${style_css()}
 .oa-spreads-page .oa-app-scale{display:block;width:100%;height:auto}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
-.rp-actnum{margin-right:9pt;vertical-align:baseline}
+.rp-actnum{margin-right:9pt;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .rp-entry-p{text-align:right;font-variant-numeric:tabular-nums}
 .rp-right{text-align:right}
 .rp-fig{white-space:nowrap}
@@ -1317,7 +1323,7 @@ function reader_html(spec, pages, total) {
   const own = set_named() ? '' : `<style>${fs.readFileSync(path.join(ROOT, READER_SET + '.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`
     + `<script>${fs.readFileSync(path.join(ROOT, READER_SET + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n')}</script>`;
   return `<div class="oa-spreads" data-oa-spreads ${Object.entries(attrs).map(([k, v]) => `data-oa-${k}="${esc(v)}"`).join(' ')}>`
-    + `<p class="oa-spreads-h">${tx(w('heading'))}</p><p class="oa-spreads-above">${tx(w('above'))}</p>`
+    + `<h3 class="oa-spreads-h">${tx(w('heading'))}</h3><p class="oa-spreads-above">${tx(w('above'))}</p>`
     + `<div class="oa-spreads-view" data-oa-size="fit" aria-describedby="${id}-hint"><div class="oa-spreads-sheet">`
     + pages.map((pg) => `<div class="oa-spreads-page" data-oa-page="${pg.n}" data-oa-title="${esc(pg.name)}">${pg.frame}</div>`).join('')
     + `</div></div><p class="oa-spreads-hint" id="${id}-hint" hidden>${tx(w('scroll_hint'))}</p>`
@@ -1432,7 +1438,7 @@ function page_facts() {
         cur.text += n.data[i]; cur.right = Math.max(cur.right, b.right);
       }
     }
-    return { k: el.getAttribute('data-k'), cls: el.className, brk: !!el.querySelector('br, li'), size: getComputedStyle(el).fontSize, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
+    return { k: el.getAttribute('data-k'), cls: el.className, brk: !!el.querySelector('br, li'), size: getComputedStyle(el).fontSize, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, top: l.top, w: Math.round((l.right - l.left) * 100) / 100 })) };
   });
   // every run of words a style sets in capitals (text-transform), each text node as Chromium marks it, in its own case: the
   // reading PDF gives each its own words as /ActualText (pdf_tags.py --actual), so a screen reader hears "Key findings"
@@ -1495,12 +1501,19 @@ function words_block(base) {
       if (svg) out.push(`<p>${esc(svg.getAttribute('aria-label') || '')}</p>`);
     } else if (el.classList.contains('rp-ph')) {
       out.push(`<p>${[...el.querySelectorAll('p')].map((q) => esc(q.textContent.trim())).join(' ')}</p>`);
-    // the guide's heading rule (map section 5): a specimen adds no heading to the guide's outline, so a page's headings read
-    // here as styled text, in their order and words
-    } else if (tag === 'H1' || tag === 'H2') out.push(`<p class="oa-spreads-wh">${text(el)}</p>`);
-    else if (tag === 'H3') out.push(`<p class="oa-spreads-wh2">${text(el)}</p>`);
-    else if (el.classList.contains('rp-railhead')) out.push(`<aside class="oa-spreads-aside"><p><b>${text(el)}</b>`);
-    else if (el.classList.contains('rp-railtext')) out.push(` ${text(el)}</p></aside>`);
+    // AX-2 (chat 15b; D4-1184, the main session opened s-24-opener to headings at levels 3 to 5): under the reader's own head
+    // (an h3), each page's head is an h4 and its subheads h5; a list is a list; the quote a blockquote with its speaker in
+    // the figure's caption; a rail note a div, never an aside
+    } else if (tag === 'H1' || tag === 'H2') out.push(`<h4 class="oa-spreads-wh">${text(el)}</h4>`);
+    else if (tag === 'H3') out.push(`<h5 class="oa-spreads-wh2">${text(el)}</h5>`);
+    else if (tag === 'BLOCKQUOTE') {
+      const att = page.querySelector('[data-part="attribution"]');
+      if (att) said.add(att);
+      out.push(`<figure class="oa-spreads-quote"><blockquote><p>${text(el)}</p></blockquote>${att ? `<figcaption>${text(att)}</figcaption>` : ''}</figure>`);
+    } else if (said.has(el)) continue;
+    else if (el.querySelector('li')) out.push(`<ul>${[...el.querySelectorAll('li')].map((li) => `<li>${text(li)}</li>`).join('')}</ul>`);
+    else if (el.classList.contains('rp-railhead')) out.push(`<div class="oa-spreads-aside"><p><b>${text(el)}</b>`);
+    else if (el.classList.contains('rp-railtext')) out.push(` ${text(el)}</p></div>`);
     else out.push(`<p>${text(el)}</p>`);
   }
   return out.join('').replace(/<p><\/p>/g, '');
@@ -1515,12 +1528,12 @@ const running = (b) => !b.brk && (/\brp-(body|intro)\b/.test(b.cls) || (/\brp-ca
 const clean = (t) => t.replace(/\s+$/, '');
 // the word a line ending on a soft hyphen breaks, where it breaks it, and whether the editor's list gives that break
 function hyph_word(L, i) {
-  const a = (clean(L[i].text).replace(/­$/, '').match(/[\p{L}­]+$/u) || [''])[0].replace(/­/g, '');
-  const b = (L[i + 1] ? (L[i + 1].text.match(/^[\p{L}­]+/u) || [''])[0] : '').replace(/­/g, '');
+  const a = (clean(L[i].text).replace(/\u00ad$/, '').match(/[\p{L}\u00ad]+$/u) || [''])[0].replace(/\u00ad/g, '');
+  const b = (L[i + 1] ? (L[i + 1].text.match(/^[\p{L}\u00ad]+/u) || [''])[0] : '').replace(/\u00ad/g, '');
   const word = (a + b).toLowerCase(), at = a.length;
   return { word, at, allowed: (hyph_breaks()[word] || []).includes(at), shown: `${a}-${b}` };
 }
-const hyphenated = (blocks) => blocks.flatMap((b) => b.lines.map((l, i) => (/­$/.test(clean(l.text)) ? hyph_word(b.lines, i).shown : null)).filter(Boolean));
+const hyphenated = (blocks) => blocks.flatMap((b) => b.lines.map((l, i) => (/\u00ad$/.test(clean(l.text)) ? hyph_word(b.lines, i).shown : null)).filter(Boolean));
 function rag_fails(b) { return running(b) && b.lines.length > 1 && b.lines.slice(0, -1).some((l) => l.w < 0.6 * b.w); }
 function craft(blocks) {
   const out = [];
@@ -1536,6 +1549,15 @@ function craft(blocks) {
       if (!h) return;
       const x = hyph_word(L, i);
       if (!x.allowed) out.push(`${head} breaks "${x.word}" after ${x.at} letters, a break the editor's list does not give`);
+    });
+    // the specs' DD15a-1.7.2: never the same word broken on the same line as the same word in a neighbouring column
+    hy.forEach((h, i) => {
+      if (!h) return;
+      const x = hyph_word(L, i);
+      for (const b2 of blocks) if (b2 !== b) b2.lines.forEach((l2, j) => {
+        if (/\u00ad$/.test(clean(l2.text)) && Math.abs((l2.top ?? -99) - (L[i].top ?? 99)) <= 2 && hyph_word(b2.lines, j).word === x.word && b2.k > (b.k || ''))
+          out.push(`${head} breaks "${x.word}" on the same line as the neighbouring column does`);
+      });
     });
     if (!running(b) || L.length < 2) continue;
     const last = clean(L[L.length - 1].text).trim();

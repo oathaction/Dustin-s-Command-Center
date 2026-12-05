@@ -17,7 +17,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
-import { print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
+import { heading_words, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'slide-deck';
 // the chart's own table, as the chart kit writes it in its figure (K.figure), for the data slide's notes page: the values
@@ -303,10 +303,11 @@ export async function build(args) {
   await p.goto('file://' + pf, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.pdf({ path: dest, width: `${W}px`, height: `${H}px`, printBackground: true, tagged: true, outline: true, preferCSSPageSize: true });
+  const heads = await heading_words(p);   // AX-6 (chat 15b): the bookmarks keep a space where a title breaks its line
   await p.close();
   const npages = +(((spawnSync('pdfinfo', [dest], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1] || 0);
   if (npages !== r.decks.length * 2) faults.push(`slide PDF: ${npages} pages; each slide and its notes page make ${r.decks.length * 2}`);
-  const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0 });
+  const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0, outline: heads });
   faults.push(...ur.faults.map((x) => `slide PDF: ${x}`));
   const vp = verapdf(dest);
   if (!vp.ok) faults.push(...(vp.failed.length ? vp.failed.map((x) => `slide PDF, veraPDF ua1: ${x.rule} (${x.count}) ${x.description}`) : [`slide PDF, veraPDF: ${vp.error || 'no report'}`]));
