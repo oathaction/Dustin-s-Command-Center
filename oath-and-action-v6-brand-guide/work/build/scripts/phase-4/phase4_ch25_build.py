@@ -193,7 +193,7 @@ BASE = (f'.w{{{ctx.ty("body")};color:var(--oa-color-text-primary);max-width:100%
         # runs past the column at 390 and 360 px (the four-width probe, 02:46 UTC)
         '@media (max-width:35.49em){.st,.st tbody,.st tr,.st td{display:block;width:100%}.st thead{display:none}'
         f'.st tr{{border-bottom:1px solid {ctx.v("oa.color.border.strong.onNewsprint")};padding:8px 0}}'
-        '.st td{border:0;padding:2px 0}.st td[data-k]::before{content:attr(data-k) ": ";font-weight:700}}')
+        '.st td{border:0;padding:2px 0}.st td.n{text-align:left}.st td[data-k]::before{content:attr(data-k) ": ";font-weight:700}}')
 SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
       f'.wh{{fill:{ctx.v("oa.color.palette.white")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
       f'.pr{{fill:{ctx.v("oa.color.surface.prussian")}}}.tx{{fill:{ctx.v("oa.color.tint.stoneN70")}}}'
@@ -339,6 +339,13 @@ def _pf_fields(col, c):
 PF_KEYS = ('size', 'fonts', 'images', 'ink', 'reading')
 
 
+def _whole(html):
+    """CD15c-S2 (chat 15c): a hyphenated term in a preflight cell ("PDF/X-4", "en-US") held whole in the shell's
+    <span class="nw"> with its ASCII hyphen, as the build writes IDs (D2-975: never U+2011, which the page's Inter does not
+    draw). Runs on escaped text, so it never meets a tag."""
+    return re.sub(r'(?<![\w/.-])[A-Za-z0-9/.]*[A-Za-z0-9]-[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?', lambda m: f'<span class="nw">{m.group(0)}</span>', html)
+
+
 def d_preflight():
     """Rule 25.9's table: each piece down the side, each check across, from Engineer P's preflight summary; each cell's
     words are the editor's templates (R['25.9']['cells']), filled with the summary's figures."""
@@ -362,7 +369,7 @@ def d_preflight():
                 txt = cells.get('none', '')
             else:
                 txt = cells.get(key, '').format_map(fl) + ' ' + cells.get('pass' if fl['ok'] else 'fail', '')
-            tds += f'<td data-k="{_esc(head[col + 1]) if col + 1 < len(head) else ""}">{_esc(txt.strip())}</td>'
+            tds += f'<td data-k="{_esc(head[col + 1]) if col + 1 < len(head) else ""}">{_whole(_esc(txt.strip()))}</td>'
         rows += f'<tr>{tds}</tr>'
     return ('<table class="tb st">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>'
             + f'<tbody>{rows}</tbody></table>')
@@ -429,12 +436,44 @@ def f_type3():
 
 
 FAILS = {k[2:]: v for k, v in globals().items() if k.startswith('f_')}
+def _poster_label_sizes(src):
+    """CD15c-M1 (chat 15c): the Illustrative label sizes the poster sets, read from the renderer's own poster function
+    (print-piece.mjs, p06_poster): each chip class it passes to runs() ('pp-chip-s' is the 30 pt chip, whose size is read
+    from its rule; 'pp-chip-sNN' is chip_sign(NN), which must be in SIGN_CHIPS), largest first."""
+    a = src.find('async function p06_poster(')
+    b = src.find('\n}\n', a)
+    if a < 0 or b < 0:
+        raise SystemExit('Rule 25.7: print-piece.mjs has no p06_poster function to read the poster\u2019s label sizes from')
+    body = src[a:b]
+    base = re.search(r"\.pp-chip-s\{[^}]*?font-size:(\d+(?:\.\d+)?)pt", src)
+    made = re.search(r"const SIGN_CHIPS = \[([\d, ]*)\]", src)
+    if not base or not made:
+        raise SystemExit('Rule 25.7: print-piece.mjs no longer sets .pp-chip-s or SIGN_CHIPS where this table reads them')
+    scaled = {int(x) for x in made.group(1).replace(' ', '').split(',') if x}
+    sizes = set()
+    for nn in re.findall(r"'pp-chip-s(\d*)'", body):
+        if not nn:
+            sizes.add(float(base.group(1)))
+        elif int(nn) in scaled:
+            sizes.add(int(nn))
+        else:
+            raise SystemExit(f'Rule 25.7: the poster sets pp-chip-s{nn}, which SIGN_CHIPS does not make')
+    if not sizes:
+        raise SystemExit('Rule 25.7: the poster sets no Illustrative label this table can read')
+    return sorted((int(x) if float(x).is_integer() else x for x in sizes), reverse=True)
+
+
 def d_signscale():
     """CR-M4 (chat 15b): the poster's sign scale as a table under the poster: each style's size and leading in points,
     read from Engineer P's renderer (print-piece.mjs, SIGN), so the table cannot drift from the poster; its cap height
     in inches at Inter's 0.7275 em; and the distance it reads from under ADA 703.5.5's table as a benchmark (5/8 in
     under 6 ft, then 1/8 in more for each foot). Every word is the editor's: R['25.7']['scale_head'] (four heads),
-    ['scale_rows'] {style key: name}, ['scale_close'] and ['scale_ft'] (with {ft})."""
+    ['scale_rows'] {style key: name}, ['scale_close'] and ['scale_ft'] (with {ft}).
+    CD15c-M1 (chat 15c): then one row for each Illustrative label size the poster sets (64, 48 and 30 pt since AX-12),
+    read from the renderer's poster function, never from SIGN.slabel; the label's size alone in the size cell, since a
+    label sits on its item's line and has no leading of its own; its name is the editor's R['25.7']['scale_labels']
+    {size as a string: name}. A size the poster sets with no name prints a stand-in, so the chapter is not written; a
+    name for a size the poster does not set stops the build."""
     src = (ROOT / 'work/build/app-kit/renderers/print-piece.mjs').read_text()
     sign = {k: (int(s), int(l)) for k, s, l in re.findall(r"\b(s[a-z]+): \['(?:it|inter)', \d+, (\d+), (\d+)", src)}
     head, names = w('R.25.7.scale_head', None), w('R.25.7.scale_rows', None)
@@ -444,14 +483,34 @@ def d_signscale():
     miss = [k for k in names if k not in sign]
     if miss:
         raise SystemExit(f'Rule 25.7: the sign scale names styles the poster renderer does not set: {miss}')
+
+    def dist(size):
+        cap = size * 0.7275 / 72
+        return cap, (str(close) if cap < 0.625 else str(ft).replace('{ft}', f'{6 + (cap - 0.625) / 0.125:.1f}'))
+    # chat 15c: the table stacks on phones as Rule 25.9's does (.st, each cell named by its head): its four columns held the
+    # plate at 317 px, past the column at 390 and 360 px (measured on the page of record, 89eb2585)
+    k_ = [_esc(h) for h in head] + [''] * 4
+
+    def row(name, size_cell, cap, d):
+        return (f'<tr><td data-k="{k_[0]}">{_esc(name)}</td><td class="n" data-k="{k_[1]}">{size_cell}</td>'
+                f'<td class="n" data-k="{k_[2]}">{cap:.2f}</td><td data-k="{k_[3]}">{_esc(d)}</td></tr>')
     rows = ''
     for k, name in names.items():
         size, lead = sign[k]
-        cap = size * 0.7275 / 72
-        dist = str(close) if cap < 0.625 else str(ft).replace('{ft}', f'{6 + (cap - 0.625) / 0.125:.1f}')
-        rows += (f'<tr><td>{_esc(name)}</td><td class="n">{size}/{lead}</td><td class="n">{cap:.2f}</td>'
-                 f'<td>{_esc(dist)}</td></tr>')
-    return ('<div class="mt24"><table class="tb">' + '<thead><tr>' + ''.join(f'<th scope="col">{_esc(h)}</th>' for h in head)
+        rows += row(name, f'{size}/{lead}', *dist(size))
+    labels = w('R.25.7.scale_labels', None)
+    labels = labels if isinstance(labels, dict) else {}
+    sizes = _poster_label_sizes(src)
+    extra = [k for k in labels if str(k) not in {str(x) for x in sizes}]
+    if extra:
+        raise SystemExit(f'Rule 25.7: scale_labels names label sizes the poster does not set: {extra} (it sets {sizes})')
+    for size in sizes:
+        name = labels.get(str(size))
+        if not name:
+            STANDS.append(f'R.25.7.scale_labels.{size}')
+            name = f'⟦R.25.7.scale_labels.{size}⟧'
+        rows += row(name, f'{size:g}', *dist(size))
+    return ('<div class="mt24"><table class="tb st">' + '<thead><tr>' + ''.join(f'<th scope="col">{_esc(h)}</th>' for h in head)
             + '</tr></thead>' + f'<tbody>{rows}</tbody></table></div>')
 
 

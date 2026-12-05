@@ -10,12 +10,16 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 - 06:36 UTC: AX-12, the engineer's question of 06:34 answered (Requests, Words for; DD15a-4.4's photograph and date rows). Next: DD15b-1's check when A44 lands, CR-S14's and AX-12's proofs when drawn.
 - 06:38 to 06:40 UTC: slide 3 (`engineer/b2`), the poster (`b5`) and page 10 (`b6`) checked against their rows on the engineer's scratch builds (Done); the keylines answered. All five items done; handing back. Left for the run orders: the repository's A44, A45, A47 and A48 and the rewritten preflight summary, which the creative director's look reads; I read them again when resumed for board 3.
 
+- 07:16 UTC: resumed for the second pass (DR-191) on the creative director's look: CD15c-M1 parts 1 to 3 and CD15c-S2. Code made in `phase4_ch25_build.py`; scales measured on the page of record; words asked for under "Words for" (second pass). Waiting on the editor's `R['25.7']['scale_labels']` before the generator's run under the lock.
+
 ## Routine calls
 
 - D4-xxx | Slide 3's evidence line moves left, under the section label, on baseline 192, with the title on 288 and the measure line on one line on 360; S04 keeps 408 to 970.8 | One place for the evidence line in every piece (CR-S14); a one-line measure line frees the 48 px the move needs, while moving S04 down would end it on 1,018.8, past 984; baseline 180 would put the chip 2.9 px under the lockmark
 
 - D4-xxx | Rule 25.9's ink cell prints the summary's `tac_max` (the separations' largest total, overprint simulated) and passes only where the summary's `passes` holds and `tac_max` is at or under `tac_limit` | PR-7: the largest single vector ink (261) understated A45's front (276.1); a cell never prints a figure over 280 beside "Passes."
 - D4-xxx | A48's date sets in two lines, "Thursday," on 1584 and "November 5" with its 64 pt label on 1680, and the photograph frame shortens to 1536 by 576 pt (864 to 1440) | AX-12's 64 pt label cannot follow the date on one line (1,734 pt against 1,536), the poster has no slack under the time (the ask's card ends on the bottom margin), and a label alone on its own line would start a line, which DD15a-2.1 forbids
+- D4-xxx | The opener keeps its scale formula (`--k` unchanged, no floor); its caption says the one scale holds on a wide screen and the letter-size pieces draw a little larger on a phone (the main session's ruling, 07:17 UTC, on 15c-DD-1) | V35: scale words say where they hold; a floor would change the plate the creative director scored for a phone view the caption can state
+- D4-xxx | Rule 25.7's distance table stacks on phones in Rule 25.9's form | Its four columns held the plate at 317 px, so it scrolled sideways at 390 and 360 px on the page of record
 - D4-xxx | A45's notes and sources keep the full measure (CD-S15 measured, not made) | The two columns need about two more units than the back holds; they would come from the reading guide's words or the glossary's band, and each citation already reads as its own paragraph
 
 ## Words for
@@ -23,6 +27,27 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 | Key | Where | What I need | Fit |
 |---|---|---|---|
 | AX-12, `PIECES['P06']['photograph']['lines'][2]` ("About 2:1, cropped from a 3:2 original · Black and white · Shot list, row 4") | A48, the photograph placeholder | The frame is now 1536 by 576 pt, about 8:3 (2.67:1), from the same 3:2 original; the file needs at least 6,400 by 2,400 px at 300 ppi. Any other place that gives the poster photograph's ratio or file size (the shot list's row 4, Rule 25.7's words, the poster's alt) changes with it | One line in the frame (about 1,440 pt at 30 pt) |
+
+### Words for, the second pass (07:16 UTC)
+
+| Key | Where | What I need | Fit |
+|---|---|---|---|
+| CD15c-M1 part 1, `R['25.7']['scale_labels']` (new; a dict) | Rule 25.7's distance table, `s-25-7-correct`, three new rows after the styles | `{'64': name, '48': name, '30': name}`: one row name for each Illustrative label size the poster sets (64 pt on the date, 48 pt on the venue, 30 pt on the kicker and the web address). The build reads the sizes from the poster renderer itself and prints a stand-in for a size with no name, so the chapter is not written until all three are named; a name for a size the poster does not set stops the build. The size cell prints the size alone (a label sits on its item's line and has no leading of its own); its cap height and distance come out as 0.65 in, about 6.2 ft (64); 0.49 in, close (48); 0.30 in, close (30) | One line a cell at 1,440, as the other rows |
+| CD15c-M1 part 1, `R['25.7']['scale_rows']['slabel']` ("Labels") | The same table | `slabel` (30/48) sets the pillars and the "Bring a question" label, not the Illustrative labels, so "Labels" now reads as the label rows' twin. A name for what it sets (such as the small capitals of the pillars and "Bring a question") | As now |
+| CD15c-M1 parts 2 and 3, the captions that name a scale | `R['25.1']`, `['25.3']` to `['25.7']` `correct_caption` (and their alts if they name a scale); `W['opener_caption']` | The scale each plate draws its piece at on the page of record (89eb2585), measured as the drawing's width inside its frame against the piece's true width at 96 px to the inch (a slide's true width is its 1,920 px; its .pptx page, 13.333 in, is 1,280 px). Table below. The plates are fluid, so a scale holds at one window only: the caption can name the desk scale ("at about half of true size on a desktop screen") or name none ("reduced to fit the column") | |
+
+| Plate | Caption now says | 1,440 px window | 390 px window |
+|---|---|---|---|
+| `s-25-opener` | "drawn at one scale" | One scale, 0.153 to 0.154 (about a seventh): explainer and letterhead 0.153, cover slide 0.154 of its 13.333 in page (0.102 of 1,920 px), poster 0.154, tent standing 0.154 | **Not one scale:** explainer and letterhead 0.081, cover slide 0.057 of its page (0.038 of 1,920 px), poster 0.058, tent 0.058 (Not fixed, below) |
+| `s-25-1-correct` | "the scale's styles set at true size beside it" | 0.495 (about half), the sheet and the styles beside it alike | 0.201 (about a fifth) |
+| `s-25-3-correct` | "about two-fifths of true size" | 0.431 (a little over two-fifths) | 0.168 (about a sixth) |
+| `s-25-4-correct` | "a little under true size" | 0.883 (about nine-tenths) | 0.358 (about a third) |
+| `s-25-5-correct` | "a quarter of true size" | 0.183 of 1,920 px (about a fifth); 0.274 of the 13.333 in page | 0.071 of 1,920 px; 0.107 of the page |
+| `s-25-6-correct` | "a quarter of true size" | 0.375 of 1,920 px (three-eighths); 0.563 of the page | 0.152 of 1,920 px; 0.228 of the page |
+| `s-25-7-correct` | "about a third of true size" | 0.313 (about a third) | 0.137 (about a seventh) |
+| `s-25-8-correct` | (names none) | 0.220 | 0.086 |
+
+The creative director's 0.496 (25.1) and 0.376 (25.6) are the frames' outer widths, their 1 px edges included; the figures above are the drawings inside them.
 
 ## Requests
 
@@ -63,16 +88,27 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 - On the engineer's scratch build `engineer/b6` (A44, 06:38 UTC): `report-page.mjs`'s full-page `system-map` sets the evidence line on 82.5 (U 5; its reading PDF's box 72.8 to 84.9, as the kicker's 39.8 to 51.9 sits on 49.5) and S100 from 99 (U 6), 575.9 pt tall, its foot on 674.9, by 676.5; the source line on 693; a new build fault if S100 passes 577.5 pt. The kicker and the evidence line now stand two units apart, so the three labels no longer crowd (CR-S13). Matches the row; the row stands as written.
 - Seen in passing on `b6`, page 12 (CD-S14, the engineer's): the wrapped "Illustrative data" chip now starts flush with the evidence chip, on 261.25; the two chips stand about 3.4 pt apart, one caption line, as DD15a-2.1's wrap rule sets. For the creative director's look, not a fault.
 
+### CD15c-M1 and CD15c-S2, the second pass, 07:16 UTC (code made; the generator's run waits on the editor's words)
+
+- **Part 1, the distance table** (`phase4_ch25_build.py`, `d_signscale` and the new `_poster_label_sizes`): after the styles, one row for each Illustrative label size the poster sets, read from `print-piece.mjs` itself: the chip classes `p06_poster` passes to `runs()` (`pp-chip-s` is the 30 pt chip, its size read from its rule; `pp-chip-sNN` must be one `SIGN_CHIPS` makes), never `SIGN.slabel`. Today it reads 64, 48 and 30. Names are the editor's `scale_labels` (Words for); a missing name prints a stand-in and the chapter is not written. Each row's cap height and distance use the styles' formula: 64 pt, 0.65 in, about 6.2 ft.
+- **Found while measuring, and fixed in the same table:** on the page of record `s-25-7-correct` scrolls sideways at 390 and 360 px (its scroll box 413 px wide): the distance table's four columns hold the plate at 317 px (found by squeezing the plate's box in the browser; the poster frame shrinks to 66 px). The table now takes Rule 25.9's phone form, class `st`, each cell named by its head (`data-k`), and a stacked figure sets left (`.st td.n`, in the chapter's shared table style; Rule 25.9's cells carry no `.n`). Not yet seen built.
+- **Parts 2 and 3:** the scales measured at 1,440 and 390 px (Words for, second pass). One browser at a time, each opened on browsers.sh's "OK to open one" and closed by its script.
+- **CD15c-S2:** each hyphenated term in a Rule 25.9 cell ("PDF/X-4", and "en-US" in the reading cells) is held in the shell's `<span class="nw">` with its ASCII hyphen (`_whole()`, on escaped text), as the build writes IDs (D2-975); no U+2011.
+- Ran: `phase4_ch25_build.py --check` under the lock (before 07:16 UTC and the editor's words): 0 waiting; the four keys of `scale_labels` reported unwritten and three stand-ins in `s-25-7-correct`, as designed. Not yet written into the repository.
+
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| 15c-DD-1 (the opener at 390 px) | My scale measure for CD15c-M1, page of record 89eb2585 | `s-25-opener`, `phase4_ch25_build.py` (`FAM`, `s_opener`) | At 390 px the explainer and the letterhead draw at 0.081 and the slide, poster and tent at 0.058, so "drawn at one scale" holds only at a desk. Each piece's width is `--k * --w` with `--k = (100cqi - 32px) / 4448`, but a flex item cannot shrink below its name's longest word ("explainer's", "Letterhead,"), which holds the two Letter pieces at about 68 px | A floor on `--k` so the smallest piece is at least its name's longest word wide (about 0.083 px a px at today's names): `--k: max(calc((100cqi - 32px) / 4448), 0.083px)`, and the pieces wrap to more rows on a phone, all at one scale; or the caption names the desk | Found in this pass; it changes the opener plate the creative director scored, so the main session decides | Ruled by the main session, 07:17 UTC: no change to `--k`; the editor's caption says where the one scale holds (Routine calls) |
 
 ## Tested
 
 - 06:40 UTC: page 10 from `engineer/b6`: the proof at half size, its head and foot at true size, the reading PDF's line boxes, S100's box in the scratch plate; page 12's evidence line at true size.
 - 06:39 UTC: A48 from the engineer's scratch build `b5` (the poster proof whole at a quarter size, its lower third at half size).
 - 06:38 UTC: slide 3 from the engineer's scratch build `b2`, read at true size (1,920 by 1,080) and its head cropped at true size.
+- Between 06:40 and 07:16 UTC (no clock read between): on the page of record `c15c/final/guide.html` (89eb2585), Playwright Chromium at 1,440 and 390 px, device scale 1: every chapter 25 correct plate's frames, drawn width against `data-w` (`js/scales.js`, `scales.json`); `s-25-7-correct`'s scroll box at 390 and 360 px and the element holding it wide (`js/wide4.js`); four browser runs, each after "OK to open one", one tab each.
+- 07:16 UTC: `d_signscale()` and `_whole()` called in Python on today's files: the label rows read 64, 48 and 30 with stand-in names; "PDF/X-4" and "en-US" wrapped, the full stop left outside.
 - 06:30 to 06:36 UTC: the poster's date, venue and ask lines with labels at 64, 48 and 30 pt (fontTools, Inter 4.0 static Bold); the placeholder's extent on the build of record's proof.
 - 06:30 to 06:36 UTC: A45's line positions from its reading PDF (`pdftotext -bbox-layout`), and S106's and S107's boxes from `plates/a45.json`.
 - 06:30 to 06:36 UTC: `phase4_ch25_build.py --check` under the lock; `_pf_fields(3, …)` on every row of today's preflight summary; the Rule 25.9 table's ink cells built in memory.
@@ -83,3 +119,4 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 - Slide 3, the poster and page 10 as the repository's run orders build them (checked only on the engineer's scratch builds `b2`, `b5`, `b6`).
 - Rule 25.9's table on the chapter page after `preflight_summary.py --write` (the engineer's item 8); the code is tested on today's summary only.
 - The .pptx's slide 3 (positions in pt) and the slide PDF: not opened.
+- The stacked distance table and the nowrap cells as built (the generator has not written the chapter; the page has not been rebuilt). Scales at 1,024 and 360 px: not measured.
