@@ -13,6 +13,12 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested).
 - 02:00 UTC: item 4, both generators in full, waiting on kit views and a few words (Contracts DD15-C3 and DD15-C4, Requests).
 - 02:01 UTC: item 5, the four-width probe of every plate built so far: 0 of 32 fail; the kit's frames' small words logged as DD15-2. All items done or in "Not fixed".
+- Reader set placed: done, 02:56 UTC.
+  - `24-reports.json`'s Rule 24.3 carries `"code": {"set": "c-24-report-reader", "name": "Report reader, spreads", "caption": ...}` from the editor's `W['reader_code']`. Written by the generator run under the lock at 02:55; `--check` rerun under the lock at 02:56: 13 rules, 27 specimens, 0 waiting.
+  - Addendum 7.4 is recorded as Engineer R landed it, replacing my 02:50 entries:
+    - page 9's callout 6 is level with the lowest bar whose value label ends inside the main field (the Access bar, 511.5), with leaders 6 pt clear of the main field;
+    - page 12 has no heads over the counts, and the cards keep their own names;
+    - page 3's source line sits 33 pt under the act-and-pages lines (643.5).
 - 02:55 UTC: reader code placed. Engineer R's set `c-24-report-reader` ("Reader code: done, 02:55 UTC", R15-C5) is named in Rule 24.3's block, `"code": {"set": "c-24-report-reader", "name", "caption"}`, with the editor's `W['reader_code']` words. `phase4_ch24_build.py` ran under the lock: 13 rules, 27 specimens, 0 waiting. `git diff --stat work/build/guide/` shows `24-reports.json` alone moved (+6 −1, the code entry); no specimen and no other chapter moved. Engineer R's next A44 build drops the set's style and script from the `reader` view (R15-C5).
 - 02:50 UTC, the second look's records (addendum 7.4), marked "(chat 15, second look)" in the twenty-page specs. **For Engineer R:**
   - Page 3's source line moves from 693 to one block space under the findings' block: the first unit 33 pt or more under the act-and-pages lines (643.5 when they sit on 610.5). The open space falls at the foot.

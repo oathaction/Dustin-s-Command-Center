@@ -437,7 +437,7 @@ if PATCHED:
         illustrative=c['chart_label'], alt=c['alt'], phone='differs', phone_note=proposed('S110.phone_note'),
         encode={'date': 'date', 'lane': 'kind', 'label': 'short', 'key': 'id'},
         labels={'lanes': [{'value': 'step', 'label': ''}], 'domain': ['2025-11-01', '2027-02-01'], 'axis_years': [2026, 2027],
-                'date_format': 'date', 'numbered': True},   # chat 15, Engineer P (second look): the events numbered 1 to 6
+                'date_format': 'date', 'numbered': True, 'compact': True},   # chat 15, Engineer P (second look): the events numbered 1 to 6; no band room above, page 13's 264 pt
         table={'caption': c['table_caption'], 'columns': [
             {'field': 'date', 'label': c['table_head'][0], 'format': 'date', 'row_header': True},
             {'field': 'owner', 'label': c['table_head'][1], 'format': 'text'},

@@ -7,7 +7,7 @@
   K.register_chart({
     form: 'timeline', name: 'Timeline', family: 'change-over-time',
     encode: { date: 'date', lane: 'category', label: 'text', key: 'id' },
-    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered'],
+    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact'],
     phone: 'differs',
     draw: function (c) {
       var rows = c.rows, ed = c.field('date'), el = c.field('lane'), et = c.field('label'), ek = c.field('key'), L = c.labels, W = c.width;
@@ -43,6 +43,8 @@
       lanes.forEach(function (ln) { lw = Math.max(lw, c.measure(ln.label, 'label', 700)); });
       var x0 = Math.min(Math.ceil(lw + 30), 120), x1 = W - 8, xs = K.scale.linear([lo, hi], [x0, x1]);
       var top = (L.bands || []).some(function (b) { return b.note; }) ? 42 : 26;
+      // chat 15 (S110 on page 13): labels.compact drops the room kept above the lanes for band labels where there are none
+      if (L.compact && !(L.bands || []).length) top = 10;
       // a band's label and note sit over its right end; one that would touch the band before it moves up a row
       var brow = [], rows_used = 1, prev = [];
       (L.bands || []).forEach(function (b, bi) {

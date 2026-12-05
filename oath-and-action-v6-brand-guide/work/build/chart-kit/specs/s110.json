@@ -61,7 +61,8 @@
       2027
     ],
     "date_format": "date",
-    "numbered": true
+    "numbered": true,
+    "compact": true
   },
   "table": {
     "caption": "The decision, date by date",
