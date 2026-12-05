@@ -125,7 +125,7 @@ Each entry is keyed as `board3_build.py`'s `EDITOR` reads it (`say(key, draft)`)
   - `A3_why`: "Rule 16.8 already says a published piece with no photograph runs without one and keeps placeholders to the guide, templates and drafts. The placeholder’s words are notes for a photographer, and a resident at the library door has no use for them."
 - **A4, The poster’s headline (W2).**
   - `A4_rec`: "Keep the headline in Inter Tight 800 at chapter 06’s spacing. The lines a reader acts on, the date, time and place, already set in Inter 700 and meet the benchmark."
-  - `A4_why`: "At 192 pt the headline’s capitals stand 1.94 in tall and read from about 16.5 ft. Set in Inter 700, it loses the display face that marks the poster as ours, and the change would rewrite Rules 06.1 and 06.4 for one kind of piece."
+  - `A4_why` (changed 08:00 UTC, the creative director's ask through the builder): "At 192 pt the headline’s capitals stand 1.94 in tall and read from about 16.5 ft. On the poster with no photograph that item A3 recommends, the headline sets at 288 pt, with capitals 2.91 in tall that read from about 24 ft. Set in Inter 700, it would lose the display face that marks the poster as ours, and the change would rewrite Rules 06.1 and 06.4 for one kind of piece." (288 × 0.7275 ÷ 72 = 2.91 in; 6 ft plus 1 ft for each 1/8 in over 5/8 in gives 24.3 ft, the benchmark the board's A4 table uses.)
 - **A5, The producer route.**
   - `A5_rec`: "Nothing to answer. A producer can now make a research brief, a print piece or a slide from the README’s recipes, and a new simulated producer tests the route again in chat 16."
   - `A5_why`: "The engineer built one explainer and one slide by the route, and both pass every check. Chat 16’s producer has never seen the kit, so its run tests the README on its own."
@@ -178,3 +178,5 @@ Left as they are: A4's "(an estimate, not measured)" states a limit honestly. ER
 "board 3 words and read done, 07:51 UTC"
 
 "board 3 words updated: A1_why and fix 2, 07:58 UTC"
+
+"board 3 words updated: A4_why, 08:00 UTC"
