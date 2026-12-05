@@ -268,6 +268,10 @@ Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brie
 
 **SO-22. The data slide (S04), on Engineer P's 02:35 UTC build: signed off.** S04 as the kit draws it at 600 kit px, 2.8 slide px a kit px (DV15a-3): the four age groups, 2020 open and 2024 filled, each value at its dot, the row words ("Down 3.7 points", "Too close to call (−1.0)", "No clear change (+0.2)") the kit's own from S04's margins; ticks and labels at 36 px or more; no red and no blue. The chart now ends about 950 px, clear of the short source line ("Source: U.S. Census Bureau, Current Population Survey.") and the footer. Finding with "Documented: a Census Bureau survey"; the slide's one-line title, "The age gap in reported voting grew.", states what S04 shows (the gap grew 3.9 points, past its margin of about 2.0). The .pptx's speaker notes carry S04's own title, its notes and its whole six-part source line, word for word (read with python-pptx, 02:35 UTC), as DR-373 sets.
 
+### S110 is on the timeline form (posted 02:44 UTC; the main session's relay of Engineer P's 02:43 note)
+
+`work/build/chart-kit/specs/s110.json` has been the timeline form since 02:37 UTC: `"form": "timeline"`, one lane, `labels.domain` ["2025-11-01", "2027-02-01"], `axis_years` [2026, 2027], `date_format` "date" (read back 02:44 UTC). It stands 314 kit px, 246.7 pt at 641 px; `oa-chart.mjs check s110`: PASS (02:44 UTC). Engineer R's build of about 02:40 UTC already draws it on page 13, one axis with six labeled events (SO-28, signed below). **Engineer R:** rebuild page 13 once more only for the no-break space in "7 p.m." (data file, 02:43 UTC); nothing else in S110 changed.
+
 ### Round 5, on Engineer R's build of about 02:40 UTC (read 02:41 to 02:44 UTC)
 
 **SO-14. Page 10's route (S100): signed off.** Four lanes equal to within 3 px, four numbered steps descending lane by lane, "You can take part" over steps 2 and 3 with the rest of each sentence under the step, no red, no icon; the evidence line ends with "Illustrative data"; the source line on 693 under a drawing that ends by 665.5.
