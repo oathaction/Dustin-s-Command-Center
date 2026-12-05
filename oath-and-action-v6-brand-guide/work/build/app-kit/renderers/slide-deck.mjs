@@ -160,21 +160,22 @@ async function data(s, deck, where, faults, spec) {
   const ev = `${tx(wd(s, 'evidence_label', where))}`, gl = tx(wd(s, 'grade_line', where));
   deck.push({ kind: 'text', style: 'caption', x: 1800 - SPAN(8), bl: 132, top: top_px('caption', 132), w: SPAN(8), runs: [{ text: plain(s.evidence_label), chip: true }, { text: '  ' + plain(s.grade_line) }], align: 'right', role: 'evidence', ...SREC('caption') });
   h += `<p class="sd-t sd-caption sd-ev" data-bl="132" style="left:${1800 - SPAN(8)}px;top:${top_px('caption', 132)}px;width:${SPAN(8)}px;text-align:right"><span class="sd-evchip sd-label">${ev}</span><span class="sd-evgrade">${gl}</span></p>`;
-  h += T(deck, 'title', 120, 264, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
-  h += T(deck, 'caption', 120, 432, SPAN(12), wd(s, 'measure_line', where), { role: 'measure' });
+  // "A47 fit" (the design director, 02:32 UTC): the title in one line on 240, the measure line on 312 and 360, S04 at its
+  // full 600 kit px from 408 (it stands 201 kit px at every width), ending 970.8, by 984
+  h += T(deck, 'title', 120, 240, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
+  h += T(deck, 'caption', 120, 312, SPAN(12), wd(s, 'measure_line', where), { role: 'measure' });
   const id = String(spec.chart || 's04').toLowerCase();
   // EP15-3 (the design director, chat 15): S04 at 498 kit px across columns 1 to 10 (1,396 px) from 504; if it passes 984,
   // the next narrower width that ends by 984, never under the desk arrangement's 480 kit px
-  let kpx = 498, d = await chart_still(id, kpx);
-  while (504 + d.h * S > 984 + 0.5 && kpx > 480) { kpx -= 2; d = await chart_still(id, kpx); }
+  const kpx = 600, d = await chart_still(id, kpx), TOP = 408;
   faults.push(...d.faults.map((x) => `${id} at ${kpx} kit px: ${x}`));
   const cw = r3(d.w * S), ch = r3(d.h * S);
-  if (504 + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall at ${kpx} kit px from 504, past 984 (EP15-3)`);
+  if (TOP + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall at ${kpx} kit px from ${TOP}, past 984 (A47 fit)`);
   let svg = d.svg.replace(/<svg\b/, `<svg style="width:${cw}px;height:${ch}px"`);
   svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
     .replace(/<svg\b/, `<svg role="img" aria-label="${esc(plain(wd(s, 'chart_alt', where)))}"`);
-  h += `<div class="sd-chart oa-surface-newsprint" data-part="chart" style="left:120px;top:504px;width:${cw}px;height:${ch}px">${svg}</div>`;
-  deck.push({ kind: 'chart', x: 120, y: 504, w: cw, h: ch, alt: plain(wd(s, 'chart_alt', where)), key: 'chart' });
+  h += `<div class="sd-chart oa-surface-newsprint" data-part="chart" style="left:120px;top:${TOP}px;width:${cw}px;height:${ch}px">${svg}</div>`;
+  deck.push({ kind: 'chart', x: 120, y: TOP, w: cw, h: ch, alt: plain(wd(s, 'chart_alt', where)), key: 'chart' });
   h += T(deck, 'caption', 120, 1032, SPAN(8), wd(s, 'source_line', where), { role: 'source', cls: 'sd-nowrap' });
   h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
   return { html: h, ground: 'newsprint', kit_css: d.css };
