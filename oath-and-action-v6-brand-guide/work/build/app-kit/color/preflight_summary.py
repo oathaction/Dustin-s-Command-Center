@@ -60,11 +60,25 @@ def press_cells(path):
              'all_embedded': all(f['emb'] for f in rep.get('fonts', [])), 'type3': sum(1 for f in rep.get('fonts', []) if f['type'].startswith('Type 3')),
              'names': sorted({f['name'].split('+')[-1] for f in rep.get('fonts', [])})}
     imgs = rep.get('images', [])
-    images = {'count': len(imgs), 'min_ppi': min((i['ppi'] for i in imgs), default=None), 'at_300_ppi_or_more': all(i['ppi'] >= 299.5 for i in imgs)}
+    # a file with no images passes the line (nothing under 300 ppi), and says so in its own field (the editor's item 10)
+    images = {'count': len(imgs), 'no_images': not imgs, 'min_ppi': min((i['ppi'] for i in imgs), default=None),
+              'at_300_ppi_or_more': all(i['ppi'] >= 299.5 for i in imgs), 'passes': all(i['ppi'] >= 299.5 for i in imgs)}
     paints = rep.get('overprint_paints', {})
     # each ink by its token name and CMYK (no screen hex: a plate may not print a literal color)
     tok = lambda n: re.sub(r'\s*\(#[0-9A-Fa-f]{6}\)', '', n) if n else n
-    ink = {'inks': [{'ink': tok(v['ink']), 'cmyk': v['cmyk'], 'total': v['total_ink']} for v in rep.get('vector_inks', []) if v['set_as'].endswith('fill')],
+    # each ink once, by its token and its print value on the inks table (the file holds it within 0.1 point), with its total
+    table = json.load(open(os.path.join(HERE, '20261205_Print-Inks.json'), encoding='utf8'))['inks']
+    by_tok = {t: row['cmyk'] for row in table.values() for t in row['tokens']}
+    seen, inks = set(), []
+    for v in rep.get('vector_inks', []):
+        name = tok(v['ink'])
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        cm = [0, 0, 0, 100] if name.startswith('K100') else by_tok.get(name, v['cmyk'])
+        inks.append({'ink': name, 'cmyk': cm, 'total': sum(cm), 'cmyk_in_file': v['cmyk']})
+    tac = max([x['total'] for x in inks] + [rep.get('vector_tac_max') or 0])
+    ink = {'inks': inks, 'count': len(inks), 'tac_max': tac, 'tac_limit': 280, 'passes': tac <= 280 and not any('RGB' in f for f in rep.get('faults', [])),
            'tac_max_vector': rep.get('vector_tac_max'), 'tac_limit': 280,
            'black_plate_overprinting': sum(n for k, n in paints.items() if k.startswith('black plate') and 'overprinting' in k),
            'black_plate_knocking_out': sum(n for k, n in paints.items() if k.startswith('black plate') and 'knocking out' in k),

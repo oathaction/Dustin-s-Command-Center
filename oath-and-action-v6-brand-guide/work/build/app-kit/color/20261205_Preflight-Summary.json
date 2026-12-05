@@ -46,84 +46,131 @@
    },
    {
     "count": 0,
+    "no_images": true,
     "min_ppi": null,
-    "at_300_ppi_or_more": true
+    "at_300_ppi_or_more": true,
+    "passes": true
    },
    {
     "inks": [
      {
       "ink": "K100, the black plate alone",
       "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        100.0
-      ],
-      "total": 100.0
+      ]
      },
      {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
+       14,
+       11,
+       14,
+       0
+      ],
+      "total": 39,
+      "cmyk_in_file": [
        14.0,
        11.0,
        14.0,
        0.0
-      ],
-      "total": 39.0
+      ]
      },
      {
       "ink": "oa.color.palette.charcoal",
       "cmyk": [
+       84,
+       58,
+       27,
+       92
+      ],
+      "total": 261,
+      "cmyk_in_file": [
        84.0,
        58.0,
        27.0,
        92.0
-      ],
-      "total": 261.0
+      ]
      },
      {
       "ink": "oa.color.tint.stoneN55",
       "cmyk": [
+       33,
+       25,
+       23,
+       10
+      ],
+      "total": 91,
+      "cmyk_in_file": [
        33.0,
        25.0,
        23.0,
        10.0
-      ],
-      "total": 91.0
+      ]
      },
      {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
+       0,
+       96,
+       80,
+       0
+      ],
+      "total": 176,
+      "cmyk_in_file": [
        0.0,
        96.1,
        80.1,
        0.0
-      ],
-      "total": 176.2
+      ]
      },
      {
       "ink": "oa.color.palette.stone",
       "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
        59.0,
        43.0,
        29.0,
        36.0
-      ],
-      "total": 167.0
+      ]
      },
      {
       "ink": "oa.color.palette.white",
       "cmyk": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "total": 0,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        0.0
-      ],
-      "total": 0.0
+      ]
      }
     ],
-    "tac_max_vector": 261.0,
+    "count": 7,
+    "tac_max": 261,
     "tac_limit": 280,
+    "passes": true,
+    "tac_max_vector": 261.0,
     "black_plate_overprinting": 151,
     "black_plate_knocking_out": 0,
     "rgb": 0,
@@ -191,74 +238,115 @@
    },
    {
     "count": 0,
+    "no_images": true,
     "min_ppi": null,
-    "at_300_ppi_or_more": true
+    "at_300_ppi_or_more": true,
+    "passes": true
    },
    {
     "inks": [
      {
       "ink": "oa.color.palette.charcoal",
       "cmyk": [
+       84,
+       58,
+       27,
+       92
+      ],
+      "total": 261,
+      "cmyk_in_file": [
        84.0,
        58.0,
        27.0,
        92.0
-      ],
-      "total": 261.0
+      ]
      },
      {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
+       0,
+       96,
+       80,
+       0
+      ],
+      "total": 176,
+      "cmyk_in_file": [
        0.0,
        96.1,
        80.1,
        0.0
-      ],
-      "total": 176.2
+      ]
      },
      {
       "ink": "K100, the black plate alone",
       "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        100.0
-      ],
-      "total": 100.0
+      ]
      },
      {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
+       14,
+       11,
+       14,
+       0
+      ],
+      "total": 39,
+      "cmyk_in_file": [
        14.0,
        11.0,
        14.0,
        0.0
-      ],
-      "total": 39.0
+      ]
      },
      {
       "ink": "oa.color.palette.white",
       "cmyk": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "total": 0,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        0.0
-      ],
-      "total": 0.0
+      ]
      },
      {
       "ink": "oa.color.palette.stone",
       "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
        59.0,
        43.0,
        29.0,
        36.0
-      ],
-      "total": 167.0
+      ]
      }
     ],
-    "tac_max_vector": 261.0,
+    "count": 6,
+    "tac_max": 261,
     "tac_limit": 280,
+    "passes": true,
+    "tac_max_vector": 261.0,
     "black_plate_overprinting": 24,
     "black_plate_knocking_out": 0,
     "rgb": 0,
@@ -346,54 +434,99 @@
    },
    {
     "count": 0,
+    "no_images": true,
     "min_ppi": null,
-    "at_300_ppi_or_more": true
+    "at_300_ppi_or_more": true,
+    "passes": true
    },
    {
     "inks": [
      {
       "ink": "oa.color.palette.charcoal",
       "cmyk": [
+       84,
+       58,
+       27,
+       92
+      ],
+      "total": 261,
+      "cmyk_in_file": [
        84.0,
        58.0,
        27.0,
        92.0
-      ],
-      "total": 261.0
+      ]
      },
      {
       "ink": "K100, the black plate alone",
       "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        100.0
-      ],
-      "total": 100.0
+      ]
      },
      {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
+       0,
+       96,
+       80,
+       0
+      ],
+      "total": 176,
+      "cmyk_in_file": [
        0.0,
        96.1,
        80.1,
        0.0
-      ],
-      "total": 176.2
+      ]
      },
      {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
+       14,
+       11,
+       14,
+       0
+      ],
+      "total": 39,
+      "cmyk_in_file": [
        14.0,
        11.0,
        14.0,
        0.0
+      ]
+     },
+     {
+      "ink": "oa.color.palette.stone",
+      "cmyk": [
+       59,
+       43,
+       29,
+       36
       ],
-      "total": 39.0
+      "total": 167,
+      "cmyk_in_file": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ]
      }
     ],
-    "tac_max_vector": 261.0,
+    "count": 5,
+    "tac_max": 261,
     "tac_limit": 280,
+    "passes": true,
+    "tac_max_vector": 261.0,
     "black_plate_overprinting": 41,
     "black_plate_knocking_out": 0,
     "rgb": 0,
@@ -458,64 +591,99 @@
    },
    {
     "count": 0,
+    "no_images": true,
     "min_ppi": null,
-    "at_300_ppi_or_more": true
+    "at_300_ppi_or_more": true,
+    "passes": true
    },
    {
     "inks": [
      {
       "ink": "oa.color.palette.charcoal",
       "cmyk": [
+       84,
+       58,
+       27,
+       92
+      ],
+      "total": 261,
+      "cmyk_in_file": [
        84.0,
        58.0,
        27.0,
        92.0
-      ],
-      "total": 261.0
+      ]
      },
      {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
+       0,
+       96,
+       80,
+       0
+      ],
+      "total": 176,
+      "cmyk_in_file": [
        0.0,
        96.1,
        80.1,
        0.0
-      ],
-      "total": 176.2
+      ]
      },
      {
       "ink": "K100, the black plate alone",
       "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        100.0
-      ],
-      "total": 100.0
+      ]
      },
      {
       "ink": "oa.color.palette.stone",
       "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
        59.0,
        43.0,
        29.0,
        36.0
-      ],
-      "total": 167.0
+      ]
      },
      {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
+       14,
+       11,
+       14,
+       0
+      ],
+      "total": 39,
+      "cmyk_in_file": [
        14.0,
        11.0,
        14.0,
        0.0
-      ],
-      "total": 39.0
+      ]
      }
     ],
-    "tac_max_vector": 261.0,
+    "count": 5,
+    "tac_max": 261,
     "tac_limit": 280,
+    "passes": true,
+    "tac_max_vector": 261.0,
     "black_plate_overprinting": 12,
     "black_plate_knocking_out": 0,
     "rgb": 0,
@@ -582,134 +750,227 @@
    },
    {
     "count": 0,
+    "no_images": true,
     "min_ppi": null,
-    "at_300_ppi_or_more": true
+    "at_300_ppi_or_more": true,
+    "passes": true
    },
    {
     "inks": [
      {
       "ink": "K100, the black plate alone",
       "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        100.0
-      ],
-      "total": 100.0
+      ]
      },
      {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
+       14,
+       11,
+       14,
+       0
+      ],
+      "total": 39,
+      "cmyk_in_file": [
        14.0,
        11.0,
        14.0,
        0.0
-      ],
-      "total": 39.0
+      ]
      },
      {
       "ink": "oa.color.palette.charcoal",
       "cmyk": [
+       84,
+       58,
+       27,
+       92
+      ],
+      "total": 261,
+      "cmyk_in_file": [
        84.0,
        58.0,
        27.0,
        92.0
-      ],
-      "total": 261.0
+      ]
      },
      {
       "ink": "oa.color.palette.stone",
       "cmyk": [
+       59,
+       43,
+       29,
+       36
+      ],
+      "total": 167,
+      "cmyk_in_file": [
        59.0,
        43.0,
        29.0,
        36.0
-      ],
-      "total": 167.0
+      ]
      },
      {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
+       0,
+       96,
+       80,
+       0
+      ],
+      "total": 176,
+      "cmyk_in_file": [
        0.0,
        96.1,
        80.1,
        0.0
+      ]
+     },
+     {
+      "ink": "oa.color.tint.stoneN70",
+      "cmyk": [
+       27,
+       20,
+       20,
+       5
       ],
-      "total": 176.2
+      "total": 72,
+      "cmyk_in_file": [
+       27.0,
+       20.0,
+       20.0,
+       5.0
+      ]
      },
      {
       "ink": "oa.color.palette.white",
       "cmyk": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "total": 0,
+      "cmyk_in_file": [
        0.0,
        0.0,
        0.0,
        0.0
-      ],
-      "total": 0.0
+      ]
      },
      {
       "ink": "oa.color.tint.verdigrisC35",
       "cmyk": [
+       74,
+       32,
+       46,
+       53
+      ],
+      "total": 205,
+      "cmyk_in_file": [
        74.0,
        32.0,
        46.0,
        52.9
-      ],
-      "total": 204.9
+      ]
      },
      {
       "ink": "oa.color.tint.stoneN88",
       "cmyk": [
+       20,
+       15,
+       17,
+       1
+      ],
+      "total": 53,
+      "cmyk_in_file": [
        20.0,
        15.0,
        17.0,
        1.0
-      ],
-      "total": 53.0
+      ]
      },
      {
       "ink": "oa.color.palette.prussian",
       "cmyk": [
+       100,
+       79,
+       2,
+       46
+      ],
+      "total": 227,
+      "cmyk_in_file": [
        100.0,
        78.9,
        2.0,
        46.0
-      ],
-      "total": 226.9
+      ]
      },
      {
       "ink": "oa.color.derived.dimNewsprint",
       "cmyk": [
+       32,
+       25,
+       27,
+       11
+      ],
+      "total": 95,
+      "cmyk_in_file": [
        32.0,
        25.0,
        27.0,
        11.0
-      ],
-      "total": 95.0
+      ]
      },
      {
       "ink": "oa.color.tint.stoneN55",
       "cmyk": [
+       33,
+       25,
+       23,
+       10
+      ],
+      "total": 91,
+      "cmyk_in_file": [
        33.0,
        25.0,
        23.0,
        10.0
-      ],
-      "total": 91.0
+      ]
      },
      {
       "ink": "oa.color.derived.deepStone",
       "cmyk": [
+       63,
+       47,
+       31,
+       48
+      ],
+      "total": 189,
+      "cmyk_in_file": [
        63.1,
        47.0,
        31.0,
        48.0
-      ],
-      "total": 189.1
+      ]
      }
     ],
-    "tac_max_vector": 261.0,
+    "count": 13,
+    "tac_max": 261,
     "tac_limit": 280,
+    "passes": true,
+    "tac_max_vector": 261.0,
     "black_plate_overprinting": 639,
     "black_plate_knocking_out": 0,
     "rgb": 0,

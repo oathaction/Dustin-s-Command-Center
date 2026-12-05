@@ -8,7 +8,7 @@
   "letter"
  ],
  "platform": "print.letterhead",
- "line_check": "report",
+ "line_check": "fault",
  "spec_source": "Chapter 25's letterhead, P02 (DD15a-4.2 with the design director's chat 15 corrections). Words: phase4_ch25_build.py --page-words A46. Bare white stock, no bleed.",
  "export_name": "Letterhead",
  "plate_head": "Letterhead",

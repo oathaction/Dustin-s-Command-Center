@@ -513,6 +513,70 @@ def ua_links(page, links, rep):
         rep.setdefault("link_contents", []).append(txt)
 
 
+def ua_lists(writer, rep):
+    """PDF/UA-1 7.2-20: an LI holds only Lbl and LBody. Chromium writes an item's words as NonStruct, P and bare marked
+    content under the LI; each LI's kids other than Lbl go into one new LBody, and the parent tree follows the moved marked
+    content."""
+    from pypdf.generic import IndirectObject, NumberObject
+    root = writer._root_object.get("/StructTreeRoot")
+    if root is None:
+        return
+    root = root.get_object()
+    nums = {}
+
+    def collect(node):
+        node = node.get_object()
+        if "/Nums" in node:
+            arr = node["/Nums"]
+            for i in range(0, len(arr), 2):
+                nums[int(arr[i])] = arr[i + 1].get_object()
+        for kid in node.get("/Kids", []):
+            collect(kid)
+    if root.get("/ParentTree") is not None:
+        collect(root["/ParentTree"])
+    page_sp = {}
+    for pg in writer.pages:
+        if "/StructParents" in pg:
+            page_sp[pg.indirect_reference.idnum] = int(pg["/StructParents"])
+    moved = 0
+
+    def walk(ref):
+        nonlocal moved
+        el = ref.get_object()
+        if not isinstance(el, DictionaryObject):
+            return
+        k = el.get("/K")
+        kids = list(k) if isinstance(k, ArrayObject) else ([k] if k is not None else [])
+        if el.get("/S") == "/LI":
+            is_lbl = lambda x: isinstance(x.get_object(), DictionaryObject) and x.get_object().get("/S") in ("/Lbl", "/LBody")
+            keep = [x for x in kids if is_lbl(x)]
+            move = [x for x in kids if not is_lbl(x)]
+            if move:
+                lb = DictionaryObject({NameObject("/Type"): NameObject("/StructElem"), NameObject("/S"): NameObject("/LBody"),
+                                       NameObject("/P"): ref, NameObject("/K"): ArrayObject(move)})
+                if "/Pg" in el:
+                    lb[NameObject("/Pg")] = el["/Pg"]
+                lb_ref = writer._add_object(lb)
+                for x in move:
+                    xo = x.get_object()
+                    if isinstance(xo, DictionaryObject) and xo.get("/Type") != "/MCR" and "/S" in xo:
+                        xo[NameObject("/P")] = lb_ref
+                    else:
+                        mcid = int(xo["/MCID"]) if isinstance(xo, DictionaryObject) else int(xo)
+                        pg = (xo.get("/Pg") if isinstance(xo, DictionaryObject) else None) or el.get("/Pg")
+                        sp = page_sp.get(pg.idnum) if pg is not None else None
+                        if sp is not None and sp in nums and mcid < len(nums[sp]):
+                            nums[sp][mcid] = lb_ref
+                el[NameObject("/K")] = ArrayObject(keep + [lb_ref])
+                moved += 1
+            return
+        for x in kids:
+            if isinstance(x, IndirectObject):
+                walk(x)
+    walk(writer._root_object.get("/StructTreeRoot").indirect_reference if hasattr(writer._root_object.get("/StructTreeRoot"), "indirect_reference") and writer._root_object.get("/StructTreeRoot").indirect_reference else writer._root_object.raw_get("/StructTreeRoot"))
+    rep["list_items_given_lbody"] = moved
+
+
 def ua_xmp(title, when):
     t = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     iso = ""
@@ -620,7 +684,10 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     for pg in w.pages:
         moved = False
         if halo:
-            moved = halo_paths(pg, steps, w) or moved
+            # with --ua (a reading file, chat 15), a halo whose run also holds CID glyphs is drawn as paths too, its CID
+            # glyphs left out under the fill's identical ones, so no Type 3 face stays and the text reads once; A43's
+            # document (no --ua) keeps the step exactly as it was
+            moved = halo_paths(pg, steps, w, mixed=ua) or moved
         if own:
             moved = bool(actual_text(pg, own, steps)) or moved
         if moved:
@@ -642,6 +709,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
             ua_artifacts(pg, w, foot_zone, ua_rep)
             ua_links(pg, list(links) if links else None, ua_rep)
             pg.compress_content_streams()
+        ua_lists(w, ua_rep)
         steps["ua"] = ua_rep
     if own or outline:
         outline_titles(root, list(outline or []) + list(own or []), steps)

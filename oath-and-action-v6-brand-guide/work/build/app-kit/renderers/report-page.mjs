@@ -275,7 +275,12 @@ async function kit_card(sp, kit_px, faults) {
   faults.push(...res.faults.map((x) => `${sp.id}: ${x}`));
   const html = K.html_card(sp, res.rows, { ground: 'newsprint', tokens: m.TOK.newsprint, id: `rp-${sp.id.toLowerCase()}` });
   KIT_CSS.css = KIT_CSS.css || m.kit_parts().css;
-  return { spec: sp, svg: typeof html === 'string' ? html : html.html, w: kit_px, h: 0, card: true };
+  // PDF/UA-1 7.2-20: a list item holds only Lbl and LBody, and Chromium tags a card's name paragraph inside its <li> as P.
+  // The name keeps its look (the kit's class) and is read as the item's own text: role="presentation" on the paragraphs
+  // inside each item (the kit's file is not this renderer's to edit)
+  let card = typeof html === 'string' ? html : html.html;
+  card = card.replace(/<li\b[^>]*>[\s\S]*?<\/li>/g, (li) => li.replace(/<p\b(?![^>]*\brole=)/g, '<p role="presentation"'));
+  return { spec: sp, svg: card, w: kit_px, h: 0, card: true };
 }
 function place_chart(d, x, top, alt) {
   if (!/^\s*<svg\b/.test(d.svg)) {
@@ -511,19 +516,29 @@ TEMPLATES.summary = async (n, P, ctx) => {
   if (!F.length) wd(n, 'findings', 'list');
   data_check(n, 'the findings\' figures', figs.map((f) => f.figure), '*', 'value', ctx);
   const cols = parts.length === 2 ? [[1, 6], [7, 6]] : [[1, 4], [5, 4], [9, 4]];
+  // (first look) each figure's unit line one unit under it (at most 2 lines); the head on the first unit 33 pt or more under
+  // the unit's last line; the text one unit under the head's last line; the act-and-pages lines level across the three, on
+  // the first unit 16.5 pt or more under the longest text's last line. A figure with no unit is a fault: a figure names its
+  // quantity
+  const geo = parts.slice(0, 3).map((pt, i) => {
+    const ul = LN(`unit.${i}`, 1), unit_bl = U(24) + dy;
+    const head_bl = Math.ceil((unit_bl + (ul - 1) * 13.75 + 33) / SYS.b - 1e-6) * SYS.b;
+    const text_bl = head_bl + LN(`parts.${i}.head`, 1) * SYS.b;
+    return { unit_bl, head_bl, text_bl, end: text_bl + (LN(`parts.${i}`, 6) - 1) * SYS.b };
+  });
+  const acts_bl = Math.ceil((Math.max(...geo.map((g) => g.end)) + SYS.b) / SYS.b - 1e-6) * SYS.b;
   h += parts.slice(0, 3).map((pt, i) => {
-    const cx = CX(n, cols[i][0]), w = SPAN(cols[i][1]);
-    const hl = LN(`parts.${i}.head`, 1);
-    // a unit line under the figure where the words carry one (the creative director's change 2; the design director's slot)
+    const cx = CX(n, cols[i][0]), w = SPAN(cols[i][1]), G = geo[i];
     const unit = pt.unit || (figs[i] || {}).unit;
-    const uy = unit ? SYS.b : 0;
+    if (!unit) ctx.faults.push(`page ${n}: finding ${i + 1}'s figure has no unit line (a figure names its quantity)`);
     return `<div class="rp-grp" data-part="finding-${i}">` + RULE(cx, U(17) + dy, w, 1.5, '--oa-color-border-strong-on-newsprint')
-      + T('figxl', cx - SB * 99, U(23) + dy, w + SB * 99, tx((figs[i] || {}).figure || `⟦A44.${n}.figures.${i}.figure⟧`), { cls: 'rp-fig' })
-      + (unit ? T('caption', cx, U(24) + dy, w, tx(unit), { k: `unit.${i}`, cls: 'rp-figcap' }) : '')
-      + T('h4', cx, U(25) + dy + uy, w, tx(pt.head), { tag: 'h3', k: `parts.${i}.head` })
-      + T('body', cx, U(27) + dy + uy, w, tx(pt.text), { k: `parts.${i}` })
-      + T('caption', cx, U(37) + dy + uy, w, tx(acts[i] || `⟦A44.${n}.acts.${i}⟧`), { k: `acts.${i}`, cls: 'rp-figcap' }) + `</div>`;
+      + T('figxl', cx - SB * 99, U(23) + dy, w + SB * 99, tx((figs[i] || {}).figure || `⟦A44.${n}.findings.${i}.figure⟧`), { cls: 'rp-fig' })
+      + T('caption', cx, G.unit_bl, w, tx(unit || `⟦A44.${n}.findings.${i}.unit⟧`), { k: `unit.${i}`, cls: 'rp-figcap' })
+      + T('h4', cx, G.head_bl, w, tx(pt.head), { tag: 'h3', k: `parts.${i}.head` })
+      + T('body', cx, G.text_bl, w, tx(pt.text), { k: `parts.${i}` })
+      + T('caption', cx, acts_bl, w, tx(acts[i] || `⟦A44.${n}.findings.${i}.pages⟧`), { k: `acts.${i}`, cls: 'rp-figcap' }) + `</div>`;
   }).join('');
+  if (acts_bl > U(40) && CTX.pass > 1) ctx.faults.push(`page ${n}: the findings' act-and-pages lines fall on ${acts_bl}, too near the source line on 693`);
   if (parts.some((_, i) => LN(`parts.${i}.head`, 1) > 2)) ctx.faults.push(`page ${n}: a finding's head takes more than two lines`);
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
@@ -607,14 +622,26 @@ TEMPLATES['case-study'] = async (n, P, ctx) => {
   h += evidence(n, U(16));
   const fig = wd(n, 'figure');
   data_check(n, 'the figure', [fig], P.figure_part || 'household', 'value', ctx);
-  h += T('figxxl', x - SB * 198, U(26), SPAN(6) + SB * 198, tx(fig), { cls: 'rp-fig', attrs: 'data-part="figure"' });
+  // (first look) the figure on 429 with its unit line one unit under it; its caption (the chart title) at the figure's foot,
+  // 24 pt after the figure's ink (measured), never left of column 4, its last line on the figure's baseline
+  h += T('figxxl', x - SB * 198, U(26), SPAN(6) + SB * 198, tx(fig), { cls: 'rp-fig', k: 'figure', attrs: 'data-part="figure"' });
+  const unit = opt(n, 'unit');
+  if (!unit) ctx.faults.push(`page ${n}: the figure has no unit line (a figure names its quantity)`);
+  h += T('caption', x, U(27), SPAN(6), tx(unit || `⟦A44.${n}.unit⟧`), { k: 'unit', cls: 'rp-figcap', attrs: 'data-part="unit"' });
   const ct = opt(n, 'chart_title');
-  if (ct) h += T('h3', CX(n, 7), U(18), SPAN(6), lines_html(Array.isArray(ct) ? ct : [ct]), { tag: 'h3', k: 'chart_title', attrs: 'data-part="chart-title"' });
-  h += T('caption', CX(n, 7), U(24), SPAN(6), tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
-  h += chart_chip(n, mx, U(29));
+  if (ct) {
+    const lines = Array.isArray(ct) ? ct : [ct];
+    const fw = CTX.widths && CTX.widths.figure != null ? CTX.widths.figure : 240;
+    const cx_ = Math.max(CX(n, 4), x + fw - SB * 198 + 24), cl = LN('chart_title', lines.length);
+    h += T('h3', cx_, U(26) - (cl - 1) * 22, x + LIVE_W - cx_, lines_html(lines), { tag: 'h3', k: 'chart_title', attrs: 'data-part="chart-title"' });
+  }
+  // the chart band: the measure line on 478.5, the chart label on 511.5, the drawing from 528 to 676.5, the source on 693
+  h += T('caption', mx, U(29), MAIN_W, tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
+  h += chart_chip(n, mx, U(31));
   const d = P.chart ? await kit_chart(P.chart, 422, ctx.faults) : null;
-  h += d ? place_chart(d, mx, U(30), opt(n, 'chart_alt')) : chart_stand(P.chart, mx, U(30), MAIN_W, U(41) - U(30), 'the data lead’s spec');
-  const src = opt(n, 'source_line');
+  if (d && d.h * K_PRINT > U(41) - U(32) + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 422 kit px, past the 148.5 pt from 528 to 676.5`);
+  h += d ? place_chart(d, mx, U(32), opt(n, 'chart_alt')) : chart_stand(P.chart, mx, U(32), MAIN_W, U(41) - U(32), 'the data lead’s spec');
+  const src = opt(n, 'source_line') || (d && d.src ? d.src.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim() : null);
   if (src) h += T('caption', mx, U(42), MAIN_W, tx(src), { cls: 'rp-source', attrs: 'data-part="source"' });
   const t = opt(n, 'table');
   let floor = U(29);
@@ -1442,9 +1469,9 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     await p.pdf({ path: dest, width: '8.5in', height: '11in', printBackground: true, tagged: true, outline: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
     await p.close();
     // Engineer P's last step (print-parts.mjs reading_pdf: pdf_tags.py --write --ua): content outside the tags becomes an
-    // artifact (the running foot and folio, which the page hides with aria-hidden, as pagination in the foot's 80 pt band),
+    // artifact (the running foot and folio, which the page hides with aria-hidden, as pagination in the 74 pt band under the foot's hairline at 726, Engineer P's contract),
     // the XMP says PDF/UA-1, links get their words; then veraPDF's PDF/UA-1 checks
-    const rp = reading_pdf(dest, { title, w: W_PX, h: H_PX, date: spec.export_date, actual: own.length ? own : null, foot_zone: 80 });
+    const rp = reading_pdf(dest, { title, w: W_PX, h: H_PX, date: spec.export_date, actual: own.length ? own : null, foot_zone: 74 });
     if (!rp.ok) faults.push(...rp.faults.map((x) => 'reading PDF, pdf_tags.py: ' + x));
     const tags = rp.report;
     const vr = verapdf(dest);

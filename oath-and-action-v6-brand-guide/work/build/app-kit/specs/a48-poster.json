@@ -8,7 +8,7 @@
   "poster"
  ],
  "platform": "print.poster",
- "line_check": "report",
+ "line_check": "fault",
  "spec_source": "Chapter 25's event poster, P06, 24 by 36 in, the photograph form (DD15a-4.4 with the design director's chat 15 corrections). Words: phase4_ch25_build.py --page-words A48.",
  "export_name": "Poster-Hearing-Workshop",
  "plate_head": "Event poster, 24 by 36 in",

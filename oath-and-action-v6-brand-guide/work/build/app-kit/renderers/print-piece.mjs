@@ -293,7 +293,7 @@ async function p01_back(spec, W0, faults) {
   const glossary = entries.length
     ? `<div class="pp-gloss"><div>${col(entries.slice(0, half))}</div><div>${col(entries.slice(half))}</div></div>`
     : `<p>${tx(notes)}</p>`;
-  h += `<div class="pp-t pp-caption pp-backflow" data-bl="${nb}" data-k="back-flow" data-part="notes" style="left:54pt;top:${top_px('caption', nb)}px;width:504pt">`
+  h += `<div class="pp-t pp-caption pp-backflow" data-bl="${nb}" data-part="notes" style="left:54pt;top:${top_px('caption', nb)}px;width:504pt">`
     + glossary + `<div class="pp-cols pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div></div>`;
   // DD15a-4.1: the back's foot is face A's
   h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
