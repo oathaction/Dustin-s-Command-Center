@@ -1,18 +1,19 @@
 {
   "kit": 1,
   "tier": "core",
-  "phone": "same",
+  "phone": "differs",
   "artboard": "reading",
   "credit": "Chart: Oath & Action",
   "typography": {
     "curl_quotes": true
   },
   "id": "S110",
-  "form": "implementation-timeline",
+  "form": "timeline",
   "family": "change-over-time",
   "dataset": "illustrative-research-brief-01",
   "where": {
     "part": "timeline",
+    "kind": "step",
     "id": {
       "not": [
         "timeline-5"
@@ -29,7 +30,7 @@
   "evidence": "illustration",
   "evidence_label": "Illustration",
   "grade_line": "From the town’s records, December 2025 to October 2026",
-  "title": "Eleven months separate the budget from the meeting.",
+  "title": "Eleven months pass from budget to meeting.",
   "measure_line": "The dated steps of one decision, December 2025 to January 2027; steps after October 26, 2026, the date of this brief, are scheduled",
   "notes": [
     "Dates after October 26, 2026 are scheduled, and the council can move them."
@@ -37,22 +38,29 @@
   "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027.",
   "illustrative": "Illustrative data",
   "alt": "A timeline of seven dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place on the agenda, this brief, the council meeting of November 10, 2026 and our report, with the dates after October 26, 2026 marked as scheduled.",
+  "phone_note": "On a phone the events run down the page as a dated list.",
   "encode": {
     "date": "date",
-    "title": "short",
-    "kind": "kind"
+    "lane": "kind",
+    "label": "short",
+    "key": "id"
   },
   "labels": {
-    "kinds": {
-      "step": "deadline",
-      "brief_date": "approved"
-    },
-    "end": "2027-02-01",
-    "approved": "This brief, {date}",
-    "row_title": "{date}: {short}"
-  },
-  "formats": {
-    "date": "date"
+    "lanes": [
+      {
+        "value": "step",
+        "label": ""
+      }
+    ],
+    "domain": [
+      "2025-11-01",
+      "2027-02-01"
+    ],
+    "axis_years": [
+      2026,
+      2027
+    ],
+    "date_format": "date"
   },
   "table": {
     "caption": "The decision, date by date",
@@ -78,6 +86,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-10, the editor’s ED15-R1. Each dated step a dot on a true time scale with its date and its short words on one line (the data file’s `short`; the editor’s full sentences print in the table), in date order; the brief’s own step is the dashed line, so its row is left out (where); this brief’s date, October 26, 2026, a dashed line down every row, so a scheduled step never reads as a done one. The implementation timeline is the kit’s form that prints whole dates; the timeline form prints years."
+    "Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b)."
   ]
 }

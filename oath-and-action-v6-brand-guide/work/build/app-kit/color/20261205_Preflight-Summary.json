@@ -378,7 +378,7 @@
    {
     "file": "20261205_Slides-Open-Primaries-Briefing.pdf",
     "tagged": true,
-    "title": "⟦A47.title⟧",
+    "title": "Who votes in the primary that decides the seat?",
     "lang": "en-US",
     "title_shown": true,
     "bookmarks": 6,
@@ -731,21 +731,18 @@
     ]
    },
    {
-    "count": 9,
+    "count": 5,
     "types": [
-     "CID TrueType",
-     "Type 3"
+     "CID TrueType"
     ],
     "all_embedded": true,
-    "type3": 2,
+    "type3": 0,
     "names": [
-     "DejaVuSans",
      "Inter-Bold",
      "Inter-Regular",
      "Inter-SemiBold",
      "InterTight-ExtraBold",
-     "Lora-Italic",
-     "[none]"
+     "Lora-Italic"
     ]
    },
    {
@@ -757,22 +754,6 @@
    },
    {
     "inks": [
-     {
-      "ink": "K100, the black plate alone",
-      "cmyk": [
-       0,
-       0,
-       0,
-       100
-      ],
-      "total": 100,
-      "cmyk_in_file": [
-       0.0,
-       0.0,
-       0.0,
-       100.0
-      ]
-     },
      {
       "ink": "oa.color.palette.newsprint",
       "cmyk": [
@@ -787,6 +768,22 @@
        11.0,
        14.0,
        0.0
+      ]
+     },
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
       ]
      },
      {
@@ -838,19 +835,19 @@
       ]
      },
      {
-      "ink": "oa.color.tint.stoneN70",
+      "ink": "oa.color.tint.stoneN55",
       "cmyk": [
-       27,
-       20,
-       20,
-       5
+       33,
+       25,
+       23,
+       10
       ],
-      "total": 72,
+      "total": 91,
       "cmyk_in_file": [
-       27.0,
-       20.0,
-       20.0,
-       5.0
+       33.0,
+       25.0,
+       23.0,
+       10.0
       ]
      },
      {
@@ -870,35 +867,35 @@
       ]
      },
      {
-      "ink": "oa.color.tint.verdigrisC35",
+      "ink": "oa.color.derived.dimNewsprint",
       "cmyk": [
-       74,
        32,
-       46,
-       53
+       25,
+       27,
+       11
       ],
-      "total": 205,
+      "total": 95,
       "cmyk_in_file": [
-       74.0,
        32.0,
-       46.0,
-       52.9
+       25.0,
+       27.0,
+       11.0
       ]
      },
      {
-      "ink": "oa.color.tint.stoneN88",
+      "ink": "oa.color.tint.stoneN70",
       "cmyk": [
+       27,
        20,
-       15,
-       17,
-       1
+       20,
+       5
       ],
-      "total": 53,
+      "total": 72,
       "cmyk_in_file": [
+       27.0,
        20.0,
-       15.0,
-       17.0,
-       1.0
+       20.0,
+       5.0
       ]
      },
      {
@@ -918,38 +915,6 @@
       ]
      },
      {
-      "ink": "oa.color.derived.dimNewsprint",
-      "cmyk": [
-       32,
-       25,
-       27,
-       11
-      ],
-      "total": 95,
-      "cmyk_in_file": [
-       32.0,
-       25.0,
-       27.0,
-       11.0
-      ]
-     },
-     {
-      "ink": "oa.color.tint.stoneN55",
-      "cmyk": [
-       33,
-       25,
-       23,
-       10
-      ],
-      "total": 91,
-      "cmyk_in_file": [
-       33.0,
-       25.0,
-       23.0,
-       10.0
-      ]
-     },
-     {
       "ink": "oa.color.derived.deepStone",
       "cmyk": [
        63,
@@ -966,19 +931,16 @@
       ]
      }
     ],
-    "count": 13,
+    "count": 11,
     "tac_max": 261,
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261.0,
-    "black_plate_overprinting": 639,
+    "black_plate_overprinting": 714,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
-    "faults": [
-     "font [none] is Type 3",
-     "font [none] is Type 3"
-    ]
+    "faults": []
    },
    {
     "file": "20261205_Research-Brief-01-Reading-Letter.pdf",
@@ -986,11 +948,10 @@
     "title": "Research brief 01: The decision behind the service",
     "lang": "en-US",
     "title_shown": true,
-    "bookmarks": 40,
+    "bookmarks": 44,
     "headings": [
      "H1",
      "H2",
-     "H2",
      "H3",
      "H3",
      "H3",
@@ -1000,20 +961,23 @@
      "H3",
      "H2",
      "H3",
-     "H2",
      "H3",
-     "H2",
-     "H2",
      "H3",
      "H2",
      "H3",
      "H2",
-     "H3",
      "H3",
      "H2",
      "H2",
      "H2",
      "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H2",
+     "H2",
+     "H2",
+     "H3",
      "H3",
      "H3",
      "H3",
@@ -1021,6 +985,8 @@
      "H3",
      "H3",
      "H2",
+     "H3",
+     "H3",
      "H3",
      "H2",
      "H3",
@@ -1030,11 +996,11 @@
      "H3"
     ],
     "figures_with_alt": [
-     7,
-     7
+     9,
+     9
     ],
     "pages": 20,
-    "verapdf_ua1": false
+    "verapdf_ua1": true
    }
   ]
  ]

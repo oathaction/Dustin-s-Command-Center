@@ -139,7 +139,7 @@
   K.register_chart({
     form: 'unit-chart', name: 'Unit Chart', family: 'composition',
     encode: { key: 'id', category: 'category', group: 'any?' },
-    labels: ['categories', 'bins', 'count_label', 'mirror', 'neither', 'groups', 'ring'],
+    labels: ['categories', 'bins', 'count_label', 'mirror', 'neither', 'groups', 'ring', 'counts'],
     phone: 'same',
     draw: function (c) {
       var rows = c.rows, ek = c.field('key'), ec = c.field('category'), eg = c.field('group', false), L = c.labels, W = c.width;
@@ -170,11 +170,15 @@
         c.text(c.phone ? 0 : 0, y + c.size('tick'), L.count_label, { role: 'tick' });
         y += c.phone ? c.size('tick') + 8 : 0;
       }
-      groups.forEach(function (g, gi) {
-        var n = rows.filter(function (r) { return gkey(r) === g; }).length;
-        c.text(x0 + gi * cw + cw / 2, y + c.size('tick'), K.fmt(n, 'integer'), { role: 'tick', anchor: 'middle', tnum: true });
-      });
-      y += c.size('tick') + 14;
+      // chat 15 (the data lead's request): labels.counts false leaves out the row of counts over the columns, where each
+      // column holds one unit or none (an hour on a clock)
+      if (L.counts !== false) {
+        groups.forEach(function (g, gi) {
+          var n = rows.filter(function (r) { return gkey(r) === g; }).length;
+          c.text(x0 + gi * cw + cw / 2, y + c.size('tick'), K.fmt(n, 'integer'), { role: 'tick', anchor: 'middle', tnum: true });
+        });
+        y += c.size('tick') + 14;
+      }
       cats.forEach(function (cat) {
         var st = STY[cat.style] || STY.solid, maxrows = 1;
         groups.forEach(function (g) { var m = (cell[g + '\u0000' + cat.value] || []).length; maxrows = Math.max(maxrows, Math.ceil(m / per)); });

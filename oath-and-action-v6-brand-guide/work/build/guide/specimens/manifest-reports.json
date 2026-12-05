@@ -1,0 +1,284 @@
+{
+ "s-24-1-correct": {
+  "chapter": "24",
+  "rule": "24.1",
+  "width_px": null,
+  "alt": "Two facing report pages under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at each outside edge and 48 pt at the fold, and twelve columns across each page.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: system).",
+  "readable": true
+ },
+ "s-24-1-failure": {
+  "chapter": "24",
+  "rule": "24.1",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two facing pages with equal margins, the gap between them at the fold twice as wide as the margin at either outside edge.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-10-correct": {
+  "chapter": "24",
+  "rule": "24.10",
+  "width_px": null,
+  "alt": "Two facing pages, a large 20 on the left over a flow of units and a large 0 on the right over a grid of the hours in one day.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: s06-figures).",
+  "readable": true
+ },
+ "s-24-10-failure": {
+  "chapter": "24",
+  "rule": "24.10",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two pages side by side, one printing the figure 4 and the other the figure 3 for the same route.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-11-correct": {
+  "chapter": "24",
+  "rule": "24.11",
+  "width_px": null,
+  "alt": "A card under a thin red band, with the day 10 set large beside Tuesday, November 2026 and 7 p.m., and the words “Sign in with the town clerk by 6:45 p.m. to speak during public comment.”",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p16-card).",
+  "readable": true
+ },
+ "s-24-11-failure": {
+  "chapter": "24",
+  "rule": "24.11",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A card with a red band that holds white words and has no dark edge.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-12-correct": {
+  "chapter": "24",
+  "rule": "24.12",
+  "width_px": null,
+  "alt": "Two lines of small type naming the issue, its date, the contact and the typefaces, over the wordmark, the tagline and the lockmark in one strip.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p19-strip).",
+  "readable": true
+ },
+ "s-24-12-failure": {
+  "chapter": "24",
+  "rule": "24.12",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A dark back cover with a tagline whose last words differ from the locked line.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-13-correct": {
+  "chapter": "24",
+  "rule": "24.13",
+  "width_px": null,
+  "alt": "The top of a table with two rows, each naming a record and its source.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p18-table).",
+  "readable": true
+ },
+ "s-24-13-failure": {
+  "chapter": "24",
+  "rule": "24.13",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A PDF page showing the back cover beside the cover, as a printer’s sheet lays them out.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-2-correct": {
+  "chapter": "24",
+  "rule": "24.2",
+  "width_px": null,
+  "alt": "A column of text with a narrow column of notes beside it and thin horizontal lines every 16.5 pt: each note starts on the same line as the sentence it explains.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p05-rail).",
+  "readable": true
+ },
+ "s-24-2-failure": {
+  "chapter": "24",
+  "rule": "24.2",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two columns of text under baseline lines; the right column’s lines sit between the grid’s lines by their fourth line.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-3-correct": {
+  "chapter": "24",
+  "rule": "24.3",
+  "width_px": null,
+  "alt": "Twenty small page outlines paired as a booklet opens, the cover and the back cover alone; one red mark falls on page 16.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: none).",
+  "readable": true
+ },
+ "s-24-3-failure": {
+  "chapter": "24",
+  "rule": "24.3",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two facing pages, each with a red mark: a red bar on the left and a red button on the right.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-4-correct": {
+  "chapter": "24",
+  "rule": "24.4",
+  "width_px": null,
+  "alt": "Twenty small page outlines in pairs, four filled dark, three of them on the left of a pair, with a bracket over each part’s pages.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p02-map).",
+  "readable": true
+ },
+ "s-24-4-failure": {
+  "chapter": "24",
+  "rule": "24.4",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A row of page outlines in which two dark pages sit side by side in one pair.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-5-correct": {
+  "chapter": "24",
+  "rule": "24.5",
+  "width_px": null,
+  "alt": "The top of a report cover with the Oath & Action masthead, the number 01 and a two-line title, beside a small cover with a large ampersand cut by its lower right corner.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p01-masthead, p01-crop).",
+  "readable": true
+ },
+ "s-24-5-failure": {
+  "chapter": "24",
+  "rule": "24.5",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A report cover with a photograph across its middle and a large ampersand cut by its corner.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-6-correct": {
+  "chapter": "24",
+  "rule": "24.6",
+  "width_px": null,
+  "alt": "A large 0 above the words “hours a week”, then the head “Open while Maria T. is free” and two sentences.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p03-finding).",
+  "readable": true
+ },
+ "s-24-6-failure": {
+  "chapter": "24",
+  "rule": "24.6",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A summary page of three paragraphs with no figures in them.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-7-correct": {
+  "chapter": "24",
+  "rule": "24.7",
+  "width_px": null,
+  "alt": "The words “Who do they answer to?” in large light type on a dark ground, over the numeral 01.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p04-numeral).",
+  "readable": true
+ },
+ "s-24-7-failure": {
+  "chapter": "24",
+  "rule": "24.7",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A dark page with a large question and a red line under it.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-8-correct": {
+  "chapter": "24",
+  "rule": "24.8",
+  "width_px": null,
+  "alt": "A narrative page with a wide frame marked Placeholder, its lines naming a kitchen table at night, the ratio, the focal point and the light.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p05-photo).",
+  "readable": true
+ },
+ "s-24-8-failure": {
+  "chapter": "24",
+  "rule": "24.8",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A narrative page with a plain gray rectangle where a photograph would go.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-9-correct": {
+  "chapter": "24",
+  "rule": "24.9",
+  "width_px": null,
+  "alt": "The top of an evidence page: a small label reading Illustration, a line naming the town’s budget, a two-line headline and a line naming the units counted.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit (A44: p11-head).",
+  "readable": true
+ },
+ "s-24-9-failure": {
+  "chapter": "24",
+  "rule": "24.9",
+  "width_px": null,
+  "alt": "Failure case: do not publish. Two facing pages with a bar chart running across the fold, one bar split by it.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-24-opener": {
+  "chapter": "24",
+  "rule": null,
+  "width_px": null,
+  "alt": "The 20 pages of Research brief 01 in a row, small, paired as the booklet opens, with the cover and the back cover alone. Four pages are dark: page 4 opens part one on Charcoal, page 8 opens part two on Prussian, our dark blue, page 14 opens part three on Charcoal and page 20, the back cover, closes the brief on Charcoal.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit: the pacing strip above the report reader (DD15a-3, R15-C3).",
+  "readable": true
+ }
+}

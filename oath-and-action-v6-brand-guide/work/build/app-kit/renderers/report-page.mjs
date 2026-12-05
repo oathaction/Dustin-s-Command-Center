@@ -285,7 +285,9 @@ async function kit_card(sp, kit_px, faults) {
 function place_chart(d, x, top, alt) {
   if (!/^\s*<svg\b/.test(d.svg)) {
     // a card form writes HTML at kit px: set at the print scale by zoom (1 kit px = 16.5 / 21 pt = 1.0476 px)
-    return `<div class="rp-chart rp-cards oa-surface-newsprint" data-part="chart" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(d.w)}px;zoom:${r3(K_PRINT * PX * 1000) / 1000}">${d.svg}</div>`;
+    // CSS zoom scales the element's own left and top as well, so they are given divided by it
+    const z = r3(K_PRINT * PX * 1000) / 1000;
+    return `<div class="rp-chart rp-cards oa-surface-newsprint" data-part="chart" style="left:${r3(x / z)}pt;top:${r3(top / z)}pt;width:${r3(d.w)}px;zoom:${z}">${d.svg}</div>`;
   }
   const wpt = r3(d.w * K_PRINT), hpt = r3(d.h * K_PRINT);
   let svg = d.svg.replace(/<svg\b/, `<svg style="width:${wpt}pt;height:${hpt}pt"`);
@@ -709,9 +711,11 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
   B[3] = Math.max(U(22), snap(B[2] + ul('spec.2', 2, 13.75) + 19.25));
   B[4] = Math.max(U(25), snap(B[3] + ul('spec.3', 2, 16.5) + 33));
   const top6 = B[4] + SYS.b;
-  const d = await kit_chart('S101', 422, ctx.faults);
+  // the data lead's fit (Chart fits, 02:34 UTC): S101 at 480 kit px draws page 11's own arrangement, 377.1 pt wide and 95.9
+  // pt tall, so it ends by 524.9; at 422 it draws its phone arrangement, 130.4 pt, past the slot
+  const d = await kit_chart('S101', 480, ctx.faults);
   const h6 = d ? d.h * K_PRINT : 115.5;
-  if (d && h6 > 115.5 + 0.01) ctx.faults.push(`page ${n}: S101 at 422 kit px stands ${r3(h6)} pt, past the specimen's 115.5 pt from 429 to 544.5`);
+  if (d && h6 > 115.5 + 0.01) ctx.faults.push(`page ${n}: S101 at 480 kit px stands ${r3(h6)} pt, past the specimen's 115.5 pt from 429 to 544.5`);
   B[6] = Math.max(U(35), snap(top6 + h6 + 33));
   B[7] = Math.max(U(37), snap(B[6] + ul('spec.6', 2, 13.75) + 19.25));
   const hl = ev('headline');
@@ -721,7 +725,7 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
   sp += T('caption', mx, B[2], MAIN_W, tx(ev('measure_line')), { k: 'spec.2' });
   sp += T('body', mx, B[3], MAIN_W, tx(ev('reading_guide')), { k: 'spec.3' });
   sp += `<p class="rp-t rp-caption rp-chartchip" data-bl="${B[4]}" style="left:${mx}pt;top:${top_px('caption', B[4])}px">${chip(ev('chart_label'), 'rp-chip rp-chip-alone')}</p>`;
-  sp += d ? place_chart(d, mx, top6, E.chart_alt || null) : chart_stand('S101', mx, top6, MAIN_W, 115.5, 'the budget’s bars at 422 kit px');
+  sp += d ? place_chart(d, mx, top6, E.chart_alt || null) : chart_stand('S101', mx, top6, MAIN_W, 115.5, 'the budget’s bars at 480 kit px');
   sp += T('caption', mx, B[6], MAIN_W, tx(ev('notes')), { k: 'spec.6' });
   sp += T('caption', mx, B[7], MAIN_W, tx(ev('source_line')), { cls: 'rp-source', k: 'spec.7' });
   h += sp + `</div>`;
@@ -731,10 +735,13 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
   const ptr = opt(n, 'invented_pointer');
   let next = 0, rh = `<aside class="rp-grp rp-rail" data-part="rail">`, calls = `<div class="rp-grp" data-part="callouts" aria-hidden="true">`;
   parts.slice(0, 8).forEach((pt, i) => {
-    const want = i === 5 ? top6 + SYS.b : B[i];
+    // part 6's callout: on the drawing's first unit, or, where the drawing runs into column 9 (wider than the main field), on
+    // the first unit under the drawing's foot, so the circle never sits on the drawing
+    const wide = d && d.w * K_PRINT > MAIN_W + 0.5;
+    const want = i === 5 ? (wide ? snap(top6 + h6 + SYS.b) : top6 + SYS.b) : B[i];
     const bl = Math.max(want, next);
     if (i !== 5 && bl > want + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: part ${i + 1}'s explanation falls to ${r3(bl)} pt, off its callout on ${r3(want)}: the entry above it runs ${LN(`parts.${i - 1}`, 2)} lines`);
-    if (i === 5 && bl > top6 + h6 - 3.5 && CTX.pass > 1) ctx.faults.push(`page ${n}: part 6's explanation falls to ${r3(bl)} pt, under the drawing's foot at ${r3(top6 + h6)}`);
+    if (i === 5 && !wide && bl > top6 + h6 - 3.5 && CTX.pass > 1) ctx.faults.push(`page ${n}: part 6's explanation falls to ${r3(bl)} pt, under the drawing's foot at ${r3(top6 + h6)}`);
     const more = i === 4 && ptr ? `<br>${tx(ptr)}` : '';
     rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${i + 1} ${tx(pt.name || '')}</b> ${tx(pt.explain || '')}${more}`, { k: `parts.${i}`, cls: 'rp-railtext' });
     // page 9's own rule (hand-over 3, run-in heads): no entry meets the next, so the next stands one caption line and 5.5 pt
@@ -820,17 +827,24 @@ TEMPLATES.comparison = async (n, P, ctx) => {
   h += chart_chip(n, x, U(15));
   const cards = wd(n, 'cards', 'list'), counts = opt(n, 'counts') || [];
   data_check(n, 'the counts', counts.map((c) => c.figure), 'routes', 'value', ctx);
-  const cw = counts.some((c) => c.words) ? SYS.b : 0;
+  // the main session's call (02:34 UTC, on the data lead's Chart fits): each card's note one unit under its count, on 478.5,
+  // and the cards from 495, so S103's cards (182.3 pt at 641 kit px) end by 677.3. The count words, where the editor sets
+  // them, stand beside the figure at its foot, 24 pt after its measured ink, their last line on the figure's baseline (the
+  // spread's own figure-caption form, pages 6 and 7), so nothing under the counts moves
   h += `<div class="rp-grp" data-part="counts">` + [0, 1].map((i) => {
     const cx = CX(n, 1 + 6 * i), c = cards[i] || {}, k = counts[i] || {};
     const note = ((c.fields || []).find((f) => f.note) || {}).note;
+    const ink_r = CTX.inks && CTX.inks[`count.${i}`] ? CTX.inks[`count.${i}`].r : cx + String(k.figure || '').length * 0.6 * 198;
+    const wx = ink_r + 24, ww = cx + SPAN(6) - wx, wl = LN(`count_words.${i}`, 1);
+    if (k.words && ww < 60 && CTX.pass > 1) ctx.faults.push(`page ${n}: count ${i + 1}'s words have ${r3(ww)} pt beside the figure`);
+    if (note && LN(`note.${i}`, 1) > 1 && CTX.pass > 1) ctx.faults.push(`page ${n}: card ${i + 1}'s note sets in ${LN(`note.${i}`, 1)} lines, over 1 (the cards start on 495)`);
     return T('h4', cx, U(17), SPAN(6), tx(c.name || `⟦A44.${n}.cards.${i}.name⟧`), { tag: 'h3' })
-      + T('figxxl', cx - SB * 198, U(28), SPAN(6) + SB * 198, tx(k.figure || ''), { cls: 'rp-fig' })
-      + (k.words ? T('caption', cx, U(30), SPAN(6), tx(k.words)) : '')
-      + (note ? T('caption', cx, U(30) + cw, SPAN(6), tx(note), { k: `note.${i}` }) : '');
+      + T('figxxl', cx - SB * 198, U(28), SPAN(6) + SB * 198, tx(k.figure || ''), { cls: 'rp-fig', k: `count.${i}` })
+      + (k.words ? T('caption', wx, U(28) - (wl - 1) * 13.75, ww, tx(k.words), { k: `count_words.${i}` }) : '')
+      + (note ? T('caption', cx, U(29), SPAN(6), tx(note), { k: `note.${i}` }) : '');
   }).join('') + `</div>`;
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
-  h += d ? place_chart(d, x, U(32) + cw, opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(32) + cw, LIVE_W, U(40) - U(32), 'the two routes, the kit’s comparison cards');
+  h += d ? place_chart(d, x, U(30), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(30), LIVE_W, U(41) - U(30), 'the two routes, the kit’s comparison cards');
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
 };
@@ -1323,7 +1337,7 @@ function page_facts() {
         cur.text += n.data[i]; cur.right = Math.max(cur.right, b.right);
       }
     }
-    return { k: el.getAttribute('data-k'), cls: el.className, size: getComputedStyle(el).fontSize, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
+    return { k: el.getAttribute('data-k'), cls: el.className, brk: !!el.querySelector('br, li'), size: getComputedStyle(el).fontSize, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
   });
   // every run of words a style sets in capitals (text-transform), each text node as Chromium marks it, in its own case: the
   // reading PDF gives each its own words as /ActualText (pdf_tags.py --actual), so a screen reader hears "Key findings"
@@ -1399,7 +1413,8 @@ function words_block(base) {
 // wider) passes the rag test (every line but the last fills 60 percent of the measure or more) and the widow test (the last
 // line holds two words and 12 characters); no block hyphenates two lines in a row, or more than once; a heading, label,
 // figure or source line never hyphenates
-const running = (b) => /\brp-(body|intro)\b/.test(b.cls) || (/\brp-caption\b/.test(b.cls) && !/rp-figcap|rp-source/.test(b.cls) && b.w >= SPAN(6) * PX - 1);
+// running text: a block whose lines the words break themselves (a list, or lines set with <br>) is never rag-tested
+const running = (b) => !b.brk && (/\brp-(body|intro)\b/.test(b.cls) || (/\brp-caption\b/.test(b.cls) && !/rp-figcap|rp-source/.test(b.cls) && b.w >= SPAN(6) * PX - 1));
 const clean = (t) => t.replace(/\s+$/, '');
 function rag_fails(b) { return running(b) && b.lines.length > 1 && b.lines.slice(0, -1).some((l) => l.w < 0.6 * b.w); }
 function craft(blocks) {

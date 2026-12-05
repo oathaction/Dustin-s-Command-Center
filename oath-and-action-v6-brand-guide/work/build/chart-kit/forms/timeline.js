@@ -7,7 +7,7 @@
   K.register_chart({
     form: 'timeline', name: 'Timeline', family: 'change-over-time',
     encode: { date: 'date', lane: 'category', label: 'text', key: 'id' },
-    labels: ['lanes', 'bands', 'axis_years', 'cut_at'],
+    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format'],
     phone: 'differs',
     draw: function (c) {
       var rows = c.rows, ed = c.field('date'), el = c.field('lane'), et = c.field('label'), ek = c.field('key'), L = c.labels, W = c.width;
@@ -23,8 +23,10 @@
           var y_first = y;
           evs.forEach(function (r) {
             c.circle(4, y + 6, c.t('dot-vertex-radius'), { fill: 'subject', data: { key: r[ek], field: ed, value: r[ed] } });
-            c.text(16, y + small, K.fmt(r[ed], 'year'), { role: 'tick', weight: 700 });
-            var b = c.text(58, y + small, r[et], { role: 'tick', max: W - 58 });
+            // chat 15: a whole date (labels.date_format) is wider than a year, so the words start after it
+            var dt = K.fmt(r[ed], L.date_format || 'year'), nx = L.date_format ? 16 + Math.ceil(c.measure(dt, 'tick', 700)) + 8 : 58;
+            c.text(16, y + small, dt, { role: 'tick', weight: 700 });
+            var b = c.text(nx, y + small, r[et], { role: 'tick', max: W - nx });
             y = b.y + b.h + 8;
           });
           if (evs.length) c.line(4, y_first + 6, 4, y - 14, { stroke: 'baseline', width: c.t('line-hairline'), mark: false });
@@ -34,7 +36,8 @@
         return;
       }
       var ts = rows.map(function (r) { return K.time(r[ed]); });
-      var lo = Math.floor(Math.min.apply(null, ts) / 25) * 25, hi = Math.ceil(Math.max.apply(null, ts));
+      // chat 15 (the data lead's request): labels.domain [from, to] (dates or years) sets the scale's ends, for a span of months
+      var lo = L.domain ? K.time(L.domain[0]) : Math.floor(Math.min.apply(null, ts) / 25) * 25, hi = L.domain ? K.time(L.domain[1]) : Math.ceil(Math.max.apply(null, ts));
       var lw = 0;
       lanes.forEach(function (ln) { lw = Math.max(lw, c.measure(ln.label, 'label', 700)); });
       var x0 = Math.min(Math.ceil(lw + 30), 120), x1 = W - 8, xs = K.scale.linear([lo, hi], [x0, x1]);
@@ -70,7 +73,7 @@
         // each label's words and box: the year prints once, in bold, before the name (E29), and a name that begins with
         // its own year drops it
         var items = evs.map(function (r) {
-          var nm = String(r[et]), yr = K.fmt(r[ed], 'year');
+          var nm = String(r[et]), yr = K.fmt(r[ed], L.date_format || 'year');   // chat 15: labels.date_format 'date' prints the whole date
           if (L.cut_at && nm.indexOf(L.cut_at) > 0) nm = nm.slice(0, nm.indexOf(L.cut_at)).replace(/\s+$/, '');
           if (nm.indexOf(yr + ' ') === 0) nm = nm.slice(yr.length + 1);
           // an abbreviation stays on the line with the word after it: "P.L. 119-21", "v. FEC" (CD KR4)

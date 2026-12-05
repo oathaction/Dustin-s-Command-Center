@@ -110,7 +110,6 @@
  "plate_head": "Research brief 01, the report on US Letter: twenty pages drawn by the application kit",
  "plate_line": "Each page drawn at 96 px to the inch on the report's page system: Letter trim, mirrored margins, twelve columns and a 16.5 pt baseline.",
  "craft": "warn",
- "press": "warn",
  "parts": {
   "pacing": {
    "kind": "pacing"

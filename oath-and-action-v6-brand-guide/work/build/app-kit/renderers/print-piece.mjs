@@ -220,7 +220,9 @@ async function p01_front(spec, W0, faults) {
   const blocks = Array.isArray(W.blocks) && W.blocks.length ? W.blocks : [0, 1, 2].map((i) => ({ label: `⟦${id}.front.blocks.${i}.label⟧`, text: `⟦${id}.front.blocks.${i}.text⟧` }));
   blocks.forEach((b, i) => {
     const x = SX(1 + 4 * i);
-    h += T('label', x, U(14), SPAN(4), tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
+    // the editor's block 03 (02:35 UTC): one Illustrative label for the whole block, its chip on the block label's line
+    // (`label_chip`), glued to the label's last word so it never starts a line alone (AL15a-11, DD15a-2.1)
+    h += T('label', x, U(14), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
     h += T('body', x, U(15), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
   });
   h += T('caption', 54, U(26), SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
