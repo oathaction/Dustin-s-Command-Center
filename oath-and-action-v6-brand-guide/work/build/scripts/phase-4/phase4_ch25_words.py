@@ -646,8 +646,8 @@ R['25.5'] = {
 }
 R['25.6'] = {
     'title': 'Put a real chart on a data slide, its short source on the slide and its whole source in the notes.',
-    'rule': ['A data slide draws an approved chart from the chart kit at the area’s width divided by 2.8, with its '
-             'evidence label, grade line and measure line. Its title states the finding in a line or two, and its '
+    'rule': ['A data slide draws an approved chart from the chart kit at its width on the slide divided by 2.8, so '
+             'its smallest labels print at 36 px or more, with its evidence label, grade line and measure line. Its title states the finding in a line or two, and its '
              'section names what the chart measures. A short source line naming the publisher and the survey sits on '
              'the slide. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own '
              'title, its notes and its whole source line. An election chart never pairs a red line with a blue one.'],
@@ -656,7 +656,8 @@ R['25.6'] = {
     'basis': ('Rules 13.6, 14.7 and 23.13; our founder and editor’s answers of November 6, 2026, on party colors, '
               'and of December 4, 2026, on a chart’s whole source line; our data lead’s ruling of December 1, 2026, on '
               'the chart a data slide draws'),
-    'specs': [('Chart', 'An approved spec, drawn by the kit at the area’s width ÷ 2.8'),
+    'specs': [('Chart', 'An approved spec, drawn by the kit at its width on the slide divided by 2.8: the age-gap '
+                        'chart spans 1,680 px of slide and draws at 600 kit px'),
               ('Title', 'A line or two, stating the finding'),
               ('Section', 'Named for what the chart measures'),
               ('On the slide', 'The publisher and the survey, in 60 characters or fewer'),
@@ -693,10 +694,20 @@ R['25.7'] = {
                         'distance it reads from.'),
     'correct_alt': ('A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place '
                     'in large type, a three-part agenda and a card under a red band, beside a table of sizes.'),
-    'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date sets in the display face at −0.03 em, and its '
-                        'letters crowd under the benchmark’s spacing.'),
-    'failure_alt': 'The poster’s date, Thursday, November 5, Illustrative, in heavy type with its letters nearly touching.',
+    'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date above sets in the display face at −0.03 em, and '
+                        'its letters crowd under the benchmark’s spacing; under it, the same date in Inter 700 at +0.03 '
+                        'em, as the rule sets it.'),
+    'failure_alt': ('The poster’s date, Thursday, November 5, Illustrative, set twice: above in heavy display type '
+                    'with its letters nearly touching, and under it in bold type with room between its letters.'),
     'fail_date': 'Thursday, November 5',
+    # CR-M4: the sign scale's distance table under the poster. The build computes each cap height (size times
+    # 0.7275, over 72) and its distance by the ADA standards' table 703.5.5, read as a benchmark.
+    'scale_head': ['Style', 'Size and leading, pt', 'Cap height, in', 'Read from'],
+    'scale_rows': {'sdisplay': 'Headline', 'sinfol': 'Date', 'sinfo': 'Time, place and room', 'sinfos': 'The step',
+                   'skicker': 'Kicker', 'sread': 'Line under the headline', 'sheads': 'Agenda heads',
+                   'stext': 'Agenda text', 'slabel': 'Labels'},
+    'scale_close': 'Close, under the 6 ft benchmark',
+    'scale_ft': 'About {ft} ft',
 }
 R['25.8'] = {
     'title': 'Fold a tent from one 11 by 17 in sheet, so both faces stand upright.',
