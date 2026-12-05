@@ -79,13 +79,13 @@ PIECES = {
                 {'label': '02 Who it leaves out',
                  'text': [_run('Where the general election is easy to predict, the primary decides the seat. A voter '
                                'enrolled in another party has no say in that primary.')]},
-                {'label': '03 The bill',
-                 'text': [_run('H.99011', LABEL),
-                          _run(' would let a voter enrolled in one party choose any party’s primary ballot, as the 15 '
-                               'states with open primaries do.'),
-                          # A no-break space keeps each date with its label; the line may break after the weekday.
-                          _run(' The committee hears it on Tuesday, December\u00a015.', LABEL),
-                          _run(' Written testimony is due by Monday, December\u00a014.', LABEL)]},
+                # Every item in block 03 is invented (the bill, its hearing, its deadline), so the block takes one
+                # Illustrative label at its head, on the block label's line, and its dates stand whole (the main
+                # session's ruling, 02:34 UTC, after DR-97 and DR-360); invented items elsewhere keep their own.
+                {'label': '03 The bill', 'label_chip': LABEL,
+                 'text': [_run('H.99011 would let a voter enrolled in one party choose any party’s primary ballot, as '
+                               'the 15 states with open primaries do. The committee hears it on '
+                               'Tuesday,\u00a0December\u00a015. Written testimony is due by Monday,\u00a0December\u00a014.')]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
             'tracker': {

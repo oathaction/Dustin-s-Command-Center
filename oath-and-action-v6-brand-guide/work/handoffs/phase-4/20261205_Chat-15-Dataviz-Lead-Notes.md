@@ -5,7 +5,7 @@ Started December 5, 2026 at 01:15:35 UTC by the data visualization lead (oa-data
 ## Where I am
 
 - 01:20 UTC: rulings DV15-1 to DV15-6 posted (numbers, widths, the words contract, the data file).
-- 02:34 UTC: Chart fits: done (S100 742 px, S108 130.4 pt, S101's specimen at 480 px, S103 needs the page to start its cards on 495). Request 1b's items 3 and 4 still open.
+- 02:34 UTC: Chart fits: done (S100 742 px, S108 130.4 pt, S101's specimen at 480 px, S103 needs the page to start its cards on 495; S106's source line is the editor's 717-character line, PASS). Request 1b's items 3 and 4 still open.
 - 02:23 UTC: Request 1 landed (Engineer P, 02:12); S103 sets one step a line; SO-13 and SO-18 signed on the kit's check. Request 1b's items 3 and 4 (S109's counts, S110's one axis) still open. Waiting on pages 3, 6, 7, 10, 12, 13, the explainer and the data slide to rebuild.
 - 02:12 UTC: the creative director's first-look charts posted (DV15-16): S108 and S109 and S100 landed, S110's one axis waits on Request 1b; S106 and S107 dated December 1 (DV15-17). S100's equal lanes need the source line on 709.5 (DD15-4 reopened).
 - 02:00 UTC: round 2 of the sign-offs on the 01:56 build: SO-14, SO-15, SO-16, SO-19 and SO-23 signed; SO-17, SO-26 to SO-29 wait on Request 4. Request 1 not yet applied.
@@ -133,7 +133,7 @@ The editor took DV15-10's day and dates at 01:40 UTC (ED15-R1) with one change: 
 
 S104 (the figure in context) and S99 (the four-figure rail) stay as the template's forms for shorter issues; no page of the twenty-page edition places them. S105 sets page 6's table (income, housing, other costs, left over under a hairline). The page's day table (blocks down, "Yes" or "No" across, "Blocks 4 and 1" as its total) is the editor's, checked against the data rows; S109's own table, for the alt and the export, lists the marked blocks.
 
-### Chart fits: done, 02:34 UTC (the main session's relay of 02:32 UTC; Engineer R's ER15-3)
+### Chart fits: done, 02:34 UTC (the main session's relays of 02:32 and 02:34 UTC; Engineer R's ER15-3; S106's source line at 02:34 UTC)
 
 Measured with `$DV/scripts/sizes.mjs` (as `chart_still` draws) and `oa-chart.mjs check` (sweep included): S100, S101, S103 and S108 PASS (02:34 UTC). No word changes and nothing under a floor (smallest chart text 13 kit px, 10.2 pt).
 
@@ -143,6 +143,8 @@ Measured with `$DV/scripts/sizes.mjs` (as `chart_still` draws) and `oa-chart.mjs
 | S108, page 6 (8 columns, 422 kit px; slot 148.5 pt) | 224 px, 176.0 pt | **166 px, 130.4 pt** | Three bars, the parts of the 100: housing 35, other costs 45, left over 20 in the subject ink. Income, the whole, prints in the measure line, the title and the rail's table (S105), so the drawing need not repeat it. From 528 it ends by 658.4 |
 | S101, page 9's specimen (slot 115.5 pt from 429) | 166 px, 130.4 pt at 422 px | **122 px, 95.9 pt at 480 px** | At 422 px the ranked bar draws its phone arrangement (each name over its bar); at 480 px or more it draws page 11's own arrangement. **Engineer R: draw the specimen at 480 kit px, 377.1 pt wide** (the 9-column field plus 2.1 pt of the 55 pt air beside it), and it ends by 524.9 and matches page 11. The spec does not change |
 | S103, page 12 | past 693 | **one field since 01:58 UTC, one step a line since 02:22 UTC: each card 232 kit px, 182.3 pt at 641 px** (the kit's own card, measured in Chromium) | That is the card's name, one field label and five or six lines at the kit's sizes; the spec has no smaller form left. From 528 it ends at 710.3, past 693. **Design director and Engineer R (R-g):** start the cards on 495 (the notes under the counts on the counts' foot line, 478.5), and they end by 677.3 with the source on 693; or set the card names once (the cards print their own names, so the H4 names above the counts can go, and the counts and notes move up a unit). Either fits without a word changed |
+
+**S106's source line (02:34 UTC):** the derived file's printed line is now the editor's cut P01 line, 717 characters, word for word (`make_data.py` reads it from `phase4_ch25_words.py`), and S106 copies it from the sidecar; it keeps all three publishers (the U.S. Election Assistance Commission, a secondary source; the New Mexico Legislature; the Louisiana Legislature), each record (Primary Types and Laws by State; Senate Bill 16 (2025), Laws 2025, chapter 54; Act 1 of the 2024 First Extraordinary Session as the Secretary of State describes it in Types of Elections), each period, place and retrieval date, the qualification and Massachusetts's statute. `data_round0_build.py --check`: 130 tables, 0 faults; `oa-chart.mjs check s106 s107`: PASS (02:34 UTC).
 
 **Earlier asks, for the main session's summary (all in the notes above):** S106 is in the kit (PASS) with December 1, 2026 throughout (DV15-17), for Engineer P to draw from its spec at 641 px; SO-20 on that build. S107's data carries the editor's December 15 hearing and December 14 deadline, with Room A-1 gone (DV15-17). S108 redrawn: the 20 in the subject ink, no Prussian (DV15-16, now three bars). S109 redrawn: one clock, hour squares, the service in the subject ink and the household in the light fill, no Verdigris (DV15-16); its count row goes with Request 1b. S110's one axis: drawn, measured (246.7 pt) and checked in my mirror; it lands with Request 1b's timeline part, and until then S110 is the six-track drawing (285.2 pt). S100: equal lanes and the run-in "You can take part" (DV15-16), fitted above.
 
@@ -260,6 +262,12 @@ Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brie
 **SO-13 (S99), SO-18 (S104), SO-21 (S107), SO-22 (S04 on the data slide):** each when its piece is built from the specs as they stand; S99 and S104 have no page in the twenty-page edition and are signed on the kit's check once Request 1 lands. SO-17, SO-26 to SO-29 are read again on the next build.
 
 ## Requests
+
+### Request 6, to Engineer R and the design director (posted 02:34 UTC; "Chart fits" above)
+
+- S100 (page 10) now 742 kit px, 583.0 pt; S108 (page 6) now 166 kit px at 422, 130.4 pt: rebuild from the specs as they stand.
+- Page 9's specimen: draw S101 at 480 kit px (377.1 pt), 122 px, 95.9 pt tall; at 422 it draws the phone arrangement, 130.4 pt.
+- Page 12 (R-g): S103's cards stand 182.3 pt each at 641 px with one field; start them on 495 (the notes under the counts on 478.5), or print the card names once, the cards' own.
 
 ### Request 1b, to Engineer P (posted 02:12 UTC; items 1 and 2 landed at 02:12 UTC as Request 1, items 3 and 4 still open): Request 1 grows by two form options; one patch for all four
 
