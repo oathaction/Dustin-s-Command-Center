@@ -69,7 +69,9 @@ def page_words(aid):
     pieces = APPS[aid]
     if len(pieces) == 1:
         return {aid: dict(piece=pieces[0], **WD.piece_words(pieces[0]))}
-    return {aid: {'pieces': list(pieces), 'slides': [dict(piece=p, **WD.piece_words(p)) for p in pieces]}}
+    deck = getattr(WD, 'DECK', None)
+    return {aid: dict({'pieces': list(pieces), 'slides': [dict(piece=p, **WD.piece_words(p)) for p in pieces]},
+                      **({'deck': deck, **deck} if isinstance(deck, dict) else {}))}   # DECK whole, and its title and switch at the top (ED15-R5)
 
 
 # ================================================================================================ helpers (as chapter 24's)
