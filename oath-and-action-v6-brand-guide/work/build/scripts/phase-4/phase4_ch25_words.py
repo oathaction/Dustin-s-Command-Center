@@ -255,7 +255,9 @@ PIECES = {
         'grade_line': S04['grade_line'],
         # DR-373's form, as Rule 23.13 sets it for S04: a two-line title and a short source line on the slide, with
         # S04's own title, its notes and its whole source line in the speaker notes and the reading PDF's text.
-        'title': ['The gap in reported voting between citizens', '18 to 24 and 65 and over grew to 27 points.'],
+        # One line of 38 characters at most (the design director's A47 fit, 02:32 UTC); S04's whole title opens the
+        # speaker notes, and its whole source line closes them (DR-373's form).
+        'title': ['The age gap in reported voting grew.'],
         'chart_alt': S04['alt'],
         'measure_line': S04['measure_line'],
         'source_line': _SHORT,

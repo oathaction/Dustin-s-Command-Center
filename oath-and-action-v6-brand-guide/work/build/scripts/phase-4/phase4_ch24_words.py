@@ -233,9 +233,9 @@ _PAGES = {
         },
         'rail': [
             {'kind': 'definition', 'head': 'Agenda', 'anchor': 'columns[1]',
-             'text': 'The list of business the council takes up at a meeting, which the town clerk sets.'},
+             'text': 'The council’s business for a meeting, which the clerk sets.'},
             {'kind': 'definition', 'head': 'Public comment', 'anchor': 'columns[1]',
-             'text': 'The time at a council meeting when residents speak. Here it opens every meeting.'},
+             'text': 'When residents speak at a council meeting. It opens each one.'},
             {'kind': 'see', 'head': 'See page {route}', 'anchor': 'columns[0]', 'text': 'every step and owner'},
         ],
     },
@@ -271,7 +271,8 @@ _PAGES = {
         'rail': [
             # The atlas glossary's words for the two terms (chat 15a's R09.13).
             {'kind': 'definition', 'head': 'Flow', 'anchor': 'intro', 'text': 'An amount arriving or leaving over a period.'},
-            {'kind': 'definition', 'head': 'Stock', 'anchor': 'intro', 'text': 'An amount built up over time.'},
+            # One line, so the rail ends by 693 (Engineer R, 02:28 UTC); the glossary's own words, shortened.
+            {'kind': 'definition', 'head': 'Stock', 'anchor': 'intro', 'text': 'Built up over time.'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 7, Case study, 2
@@ -339,8 +340,8 @@ _PAGES = {
         'label': LABEL,
         # Answers page 8's question across the spread (the creative director's Should 11).
         'headline': ['The record shows', 'what its label allows.'],
-        'intro': ('The next four pages draw the town’s record, each drawing with the same parts in the same order. Red '
-                  'marks one thing in this brief: the step you can take, on page {meeting}.'),
+        'intro': ('Every chart that follows has these parts in this order. Red marks one thing: the step on page '
+                  '{meeting}.'),
         'example': 'page {budget}',
         'parts': [
             {'name': 'Evidence line', 'explain': 'its kind and its record'},
@@ -402,8 +403,8 @@ _PAGES = {
         'grade_line': 'From the town’s budget for fiscal 2026',
         # The center spread's headline and reading guide, for both pages (hand-over 4; the creative director's Must 1).
         'headline': ['The council sets the hours', 'that 40 of 100 units buy.'],
-        'reading_guide': ('On the left, read the steps in number order; each lane names who acts, and you can take part '
-                          'at steps 2 and 3. On the right, public hours is the dark bar.'),
+        'reading_guide': ('The lanes name who acts at each step, and you can take part at steps 2 and 3. Public hours is '
+                          'the dark bar.'),
         'chart_title': 'Public hours get 40 of the service’s 100 units.',
         'measure_line': 'Units of the service’s budget, each one percent of the 100 units the town sets aside.',
         'chart_label': LABEL_DATA,
@@ -505,8 +506,7 @@ _PAGES = {
         'rail': [
             # The office's own account of its decision, as the invented record holds it (Rule 01.22; addendum 7.1).
             {'kind': 'note', 'head': 'Note', 'anchor': 'notes',
-             'text': ('The clerk’s reason, in the March 2026 procedure: the committee held no hearings on questions '
-                      'sent to it.')},
+             'text': 'The March 2026 procedure gives the clerk’s reason: the committee heard none of its questions.'},
             {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'source_line', 'text': 'the meeting'},
         ],
     },
@@ -605,12 +605,11 @@ _PAGES = {
                    'If the hours change, the service’s posted hours match the decision.'],
         # Chat 15a's R08.27 and R08.28, moved here from the comparison page (hand-over 4).
         'open_head': 'What the count leaves open',
-        'open_text': ('A count of steps can’t show whether more people reached the service, how long they waited or '
-                      'whether the answer helped them. To judge the change, we have asked the town for the service’s '
-                      'counter log, listed on page {sources}.'),
+        'open_text': ('A count of steps can’t show whether more people reached the service or whether the answer '
+                      'helped them. We have asked the town for its counter log, listed on page {sources}.'),
         'report_head': 'When we report',
-        'report_text': ('On January 12, 2027, we publish what we find, with the decision, the step and the counter '
-                        'log’s figures. If the town has not sent the log by then, we say so and ask again.'),
+        'report_text': ('On January 12, 2027, we publish the decision, the step and the counter log’s figures, or say '
+                        'the log has not come.'),
         'rail': [
             {'kind': 'see', 'head': 'See page {revised_route}', 'anchor': 'open_text', 'text': 'the two routes'},
             {'kind': 'see', 'head': 'See page {sources}', 'anchor': 'open_text', 'text': 'the counter log’s row'},
@@ -1315,8 +1314,8 @@ R['24.11'] = {
               ('No meeting', 'A brief with no dated step drops the card and the red with it')],
     'builders': ['Check the date’s day of the week against a calendar before the page prints.'],
     'correct_caption': 'Page 16’s ask card at true size: the band, the date and the step.',
-    'correct_alt': ('A card under a thin red band, with November 10 set large, the day, year and time, and the '
-                    'words “Sign in with the town clerk by 6:45 p.m. to speak during public comment.”'),
+    'correct_alt': ('A card under a thin red band, with the day 10 set large beside Tuesday, November 2026 and 7 p.m., '
+                    'and the words “Sign in with the town clerk by 6:45 p.m. to speak during public comment.”'),
     'failure_caption': ('<strong>Fails Rule 24.11.</strong> The red band carries the words “Save the date” and no '
                         'keyline, so the type sits on red and the band bleeds into the page.'),
     'failure_alt': 'A card with a red band that holds white words and has no dark edge.',
@@ -1511,6 +1510,37 @@ def pacing_alt():
 # The chapter's opener is the pacing strip above the reader (DD15a-3.4): its alt names the beats.
 W['opener_alt'] = pacing_alt()
 
+# Each rule plate's view (hand-over 2, 2.5, and Engineer R's views), named by its own alt (AL15a-1, addendum 7.2).
+VIEW_ALTS = {
+    'pacing': pacing_alt(),
+    'system': ('A verso and a recto of the report with the grid drawn over them: the trim and bleed, a 60 pt margin at '
+               'each outside edge and 48 pt at the fold, and twelve columns across each page.'),
+    'p05-rail': ('Page 5’s main column beside its margin rail at true size, under the baseline grid: each definition '
+                 'starts on the line of the sentence it explains.'),
+    'p02-map': ('The booklet map: Research brief 01’s twenty pages as small outlines in pairs, the four dark pages '
+                'filled, each part bracketed by its name over its pages, and the page numbers underneath.'),
+    'p01-masthead': ('The top of the cover at true size: the Oath & Action masthead, the issue number 01 at the right, '
+                     'the kicker Report · The Public Record and the title The decision behind the service.'),
+    'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the three '
+                 'parts and the date at the lower left, and a large Charcoal ampersand running off the lower right '
+                 'corner.'),
+    'p03-finding': ('Page 3’s first finding at true size: the figure 0 with its unit, hours a week, the head Open while '
+                    'Maria T. is free, two sentences and the line Part one, pages 4 to 7.'),
+    'p04-numeral': ('Page 4’s question and numeral on Charcoal at true size: Who do they answer to? in large light type '
+                    'with the numeral 01 and the Explain pillar icon.'),
+    'p05-photo': ('Page 5 in its photograph form: the headline, the quote, a 3:1 frame marked Placeholder with the shot '
+                  'written in it, and three short columns of text.'),
+    'p11-head': ('The head of page 11 at true size: the kicker, the evidence label Illustration with its grade line, the '
+                 'spread’s headline The council sets the hours that 40 of 100 units buy., and the measure line.'),
+    's06-figures': ('The case study spread’s two figures on one baseline: 20, units of 100 left after the bills, on the '
+                    'left, and 0, hours a week open while she is free, on the right, each beside its chart’s title.'),
+    'p16-card': ('Page 16’s ask card at true size: a thin red band across its top, the day 10 set large beside Tuesday, '
+                 'November 2026 and 7 p.m., the place, and the step to sign in with the town clerk by 6:45 p.m.'),
+    'p19-strip': ('The foot of page 19 at true size: the colophon’s five lines over our editorial signature, the '
+                  'wordmark and the tagline, with the lockmark at the right.'),
+    'p18-table': 'The top of page 18’s sources table at true size: two rows, each naming a record and its source.',
+}
+
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--page') + 1] if '--page' in sys.argv else 'all'
     out = page_words(arg) if arg not in ('A44', 'charts') else None
@@ -1518,7 +1548,7 @@ if __name__ == '__main__':
         out = {'series': SERIES, 'locked': LOCKED, 'pages': out, 'reader': dict(READER, **reader_lists()), 'a03': A03,
                'chapter': W, 'rules': R}
     if arg == 'A44':
-        out = {'A44': a44_words()}
+        out = {'A44': dict(a44_words(), view_alts=VIEW_ALTS)}
     if arg == 'charts':
         out = {sid: chart_words(sid) for sid in CHARTS}
     print(json.dumps(out, ensure_ascii=False, indent=1))
