@@ -1183,6 +1183,14 @@ R['24.5'] = {
     'failure_caption': ('<strong>Fails Rule 24.5.</strong> A photograph and the crop of B on one cover pull the eye '
                         'two ways, and the title loses to both.'),
     'failure_alt': 'A report cover with a photograph across its middle and a large ampersand cut by its corner.',
+    # Rule 24.5's plate holds two views, each named by its own alt (the same words as VIEW_ALTS below).
+    'view_alts': {
+        'p01-masthead': ('The top of the cover at true size: the Oath & Action masthead, the issue number 01 at the '
+                         'right, the kicker Report · The Public Record and the title The decision behind the service.'),
+        'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the '
+                     'three parts and the date at the lower left, and a large Charcoal ampersand running off the lower '
+                     'right corner.'),
+    },
 }
 R['24.6'] = {
     'title': 'Open with the contents and the key findings, one finding for each part.',

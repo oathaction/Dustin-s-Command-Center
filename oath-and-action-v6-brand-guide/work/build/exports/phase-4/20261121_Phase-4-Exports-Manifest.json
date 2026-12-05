@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05T02:04:15.093Z",
+ "written": "2026-12-05T02:34:03.293Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -2671,7 +2671,7 @@
    "format": "pdf",
    "tagged": true,
    "table": true,
-   "title": "⟦A47.title⟧",
+   "title": "Who votes in the primary that decides the seat?",
    "pages": 6,
    "expect": {
     "width": 1920,
