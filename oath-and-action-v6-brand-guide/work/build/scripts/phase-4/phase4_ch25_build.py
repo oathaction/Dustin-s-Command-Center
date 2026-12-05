@@ -28,6 +28,7 @@ import argparse
 import importlib.util
 import json
 import pathlib
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -71,9 +72,335 @@ def page_words(aid):
     return {aid: {'pieces': list(pieces), 'slides': [dict(piece=p, **WD.piece_words(p)) for p in pieces]}}
 
 
+# ================================================================================================ helpers (as chapter 24's)
+P2 = HERE.parent / 'phase-2'
+B = _load('stage_a_systems_build', P2)
+C = sys.modules['stage_a_systems_core']
+T = C.Tokens(C.TOKENS_JSON, C.TOKENS_CSS)
+ctx = B.Ctx(T, {}, 'final')
+KIT_PLATES = ROOT / 'work/build/app-kit/plates'
+INKS = ROOT / 'work/build/app-kit/color/20261205_Print-Inks.json'
+STANDS = []
+
+
+class Waiting(Exception):
+    """A plate whose frames come from the kit, or whose words come from the editor, and are not there yet."""
+
+
+def w(path, default=None):
+    """A word from the editor's module by key path (W.title, R.25.1.rule); a stand-in ⟦key⟧ until it is written."""
+    cur = {'W': getattr(WD, 'W', {}), 'R': getattr(WD, 'R', {})}
+    keys = path.split('.')
+    if keys[0] == 'R':
+        keys = ['R', '.'.join(keys[1:3])] + keys[3:]
+    for k in keys:
+        if isinstance(cur, dict) and k in cur and cur[k] is not None:
+            cur = cur[k]
+        else:
+            STANDS.append(path)
+            return default if default is not None else f'⟦{path}⟧'
+    return cur
+
+
+def _esc(x):
+    return str(x).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def kit_plate(aid):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    if not f.exists():
+        raise Waiting(f'the kit has not drawn {aid} yet (work/build/app-kit/plates/{aid.lower()}.json)')
+    return json.loads(f.read_text())
+
+
+def app(aid, keys, switch=None):
+    have = {v['key'] for v in kit_plate(aid).get('views', [])}
+    miss = [k for k in keys if k not in have]
+    if miss:
+        raise Waiting(f'{aid} has no view {", ".join(miss)} yet (the design director’s Contracts, DD15-C4)')
+    v = f' data-oa-app-views="{" ".join(keys)}"' if keys else ''
+    sw = f' data-oa-app-switch="{switch}"' if switch else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}></div>'
+
+
+def _split_top(sel):
+    parts, depth, cur = [], 0, ''
+    for c in sel:
+        depth += {'(': 1, '[': 1, ')': -1, ']': -1}.get(c, 0)
+        if c == ',' and depth == 0:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += c
+    return parts + [cur]
+
+
+def prune_css(css_, used):
+    out, i = [], 0
+    while i < len(css_):
+        j = css_.find('{', i)
+        if j < 0:
+            out.append(css_[i:])
+            break
+        sel = css_[i:j].strip()
+        depth, k = 0, j
+        while True:
+            if css_[k] == '{':
+                depth += 1
+            elif css_[k] == '}':
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        body = css_[j + 1:k]
+        if sel.startswith(('@media', '@container', '@supports')):
+            inner = prune_css(body, used)
+            if inner.strip():
+                out.append(f'{sel}{{{inner}}}')
+        elif sel.startswith('@'):
+            out.append(f'{sel}{{{body}}}')
+        else:
+            keep = [q for q in _split_top(sel) if all(c in used for c in re.findall(r'\.([A-Za-z][\w-]*)', q))]
+            if keep:
+                out.append(','.join(keep) + '{' + body + '}')
+        i = k + 1
+    return ''.join(out)
+
+
+def prune(html):
+    bare = re.sub(r'<style\b[^>]*>.*?</style>', '', html, flags=re.S)
+    used = {c for v in re.findall(r'class="([^"]*)"', bare) for c in v.split()}
+    out = re.sub(r'(<style\b[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + prune_css(m.group(2), used) + m.group(3),
+                 html, flags=re.S)
+    return out.replace('<style></style>', '')
+
+
+BASE = (f'.w{{{ctx.ty("body")};color:var(--oa-color-text-primary);max-width:100%}}:where(.w) :where(p){{margin:0}}'
+        '.w *{box-sizing:border-box}.mt24{margin-top:24px}'
+        f'.tb{{border-collapse:collapse;width:100%;{ctx.ty("bodySmall")}}}.tb th{{{ctx.ty("label")};text-align:left;'
+        f'padding:8px 12px 8px 0;border-bottom:2px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
+        f'.tb td{{padding:8px 12px 8px 0;border-bottom:1px solid {ctx.v("oa.color.border.hairline.onNewsprint")};'
+        'vertical-align:middle}.tb td.n{text-align:right;font-variant-numeric:tabular-nums}'
+        f'.sw{{display:inline-block;width:32px;height:32px;border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
+        '.sc svg{display:block;width:100%;max-width:40rem;height:auto}')
+SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
+      f'.wh{{fill:{ctx.v("oa.color.palette.white")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
+      f'.pr{{fill:{ctx.v("oa.color.surface.prussian")}}}.tx{{fill:{ctx.v("oa.color.tint.stoneN70")}}}'
+      f'.tx2{{fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}.st{{fill:{ctx.v("oa.color.palette.stone")}}}'
+      f'.rd{{fill:{ctx.v("oa.color.palette.pillarRed")}}}.rl{{stroke:{ctx.v("oa.color.palette.pillarRed")};stroke-width:3;fill:none}}'
+      f'.bl{{stroke:{ctx.v("oa.color.palette.prussian")};stroke-width:3;fill:none}}'
+      f'.fo{{{ctx.ty("label")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+      f'.fd{{{ctx.ty("figure", fixed="ceil")};letter-spacing:-0.08em;fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+WM = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
+
+
+def css(extra=''):
+    return f'<style>{BASE}{extra}</style>'
+
+
+def spec(sid, html, rule, alt, **kw):
+    kw.setdefault('readable', True)
+    ctx.spec(sid, prune(html), CH, rule, alt, **kw)
+    return sid
+
+
+def svg(vw, vh, body):
+    return (f'<div class="sc"><svg viewBox="0 0 {vw} {vh}" width="{vw}" height="{vh}" aria-hidden="true" focusable="false">'
+            f'{body}</svg></div>')
+
+
+def lines(x, y, w_, n, step=6, h=2.5, cls='tx'):
+    d = ''.join(f'M{x} {y + i * step:g}h{(w_ if i < n - 1 else w_ * 0.6):.1f}v{h}H{x}z' for i in range(n))
+    return f'<path class="{cls}" d="{d}"/>'
+
+
+PW, PH = 153, 198
+
+
+def page(x, y=1, cls='pg', w_=PW, h=PH):
+    return f'<rect class="{cls}" x="{x}" y="{y}" width="{w_}" height="{h}"/>'
+
+
+def wordmark(wpx, flip=False):
+    """The wordmark from its display master (the build inlines it), Charcoal with its signature-red ampersand."""
+    st = (f'color:{ctx.v("oa.color.text.primary.onNewsprint")};--amp:{ctx.v("oa.color.identity.signature.onNewsprint")}'
+          + (';transform:rotate(180deg)' if flip else ''))
+    return (f'<span class="mk" data-red="signature"><img data-inline src="{WM}" alt="" width="{wpx}" '
+            f'height="{wpx * 108 / 978.31:.1f}" style="{st}"></span>')
+
+
+SHEET = (f'.sh{{display:flex;gap:16px;flex-wrap:wrap}}.sh>div{{width:12rem;aspect-ratio:612/792;padding:16px;'
+         f'border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")};background:{ctx.v("oa.color.palette.white")}}}'
+         '.sh>div.ld{aspect-ratio:792/612;width:14rem}.mk{display:inline-block;line-height:0}.mk img{display:block}'
+         f'.sh .ln{{{ctx.ty("caption")};margin-top:8px;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+
+
+# ================================================================================================ the rule plan
+# Nine rules, on the editor's R['25.1'] to R['25.9'] (DD15a-6.2). Views are the kit's (Engineer P's renderers: A45 the
+# explainer, A46 the letterhead, A47 the slides, A48 the poster, A49 the tent); the names are this file's proposal
+# (Contracts, DD15-C4) and the build waits for each one.
+RULES = {
+    '25.1': dict(apps=[('A45', ['grid'])], fail='small_foot', related=(['06', '07'], ['06.2', '07.1'])),
+    '25.2': dict(apps=[], drawing='swatches', fail='screen_tint', related=(['05'], ['05.1', '05.2'])),
+    '25.3': dict(apps=[('A45', ['front', 'back'])], fail='wrong_title', related=(['13', '14'], ['13.2', '14.2'])),
+    '25.4': dict(apps=[('A46', ['letter'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
+    '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
+    '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
+    '25.7': dict(apps=[('A48', ['poster'])], fail='crowded_date', related=(['06'], ['06.1', '06.4'])),
+    '25.8': dict(apps=[('A49', ['flat', 'standing'])], fail='upside_down', related=(['03'], ['03.2'])),
+    '25.9': dict(apps=[], drawing='preflight', fail=None, related=(['19'], [])),
+}
+TOKENS = {'25.1': ['oa.type.body', 'oa.type.caption'], '25.2': ['oa.color.palette.newsprint', 'oa.color.palette.charcoal',
+          'oa.color.palette.pillarRed', 'oa.color.palette.prussian', 'oa.color.palette.stone',
+          'oa.color.palette.verdigris', 'oa.color.palette.white'],
+          '25.3': ['oa.color.action.ask.fill.onNewsprint'], '25.4': ['oa.color.palette.white'],
+          '25.5': ['oa.color.surface.prussian'], '25.6': ['oa.chart.color.chip.fill.onNewsprint'],
+          '25.7': ['oa.type.title'], '25.8': ['oa.color.surface.newsprint'], '25.9': ['oa.color.surface.newsprint']}
+BRAND = ['newsprint', 'charcoal', 'pillarRed', 'prussian', 'stone', 'verdigris', 'white']
+
+
+# ------------------------------------------------------------------------------------------------ drawings
+def d_swatches():
+    """Rule 25.2's table: the seven brand colors, each swatch by token, its screen value as R, G and B and its CMYK
+    read from Engineer P's print inks file (DD15a-5, to be proofed); the words (names, heads) are the editor's."""
+    if not INKS.exists():
+        raise Waiting('the print inks file (work/build/app-kit/color/20261205_Print-Inks.json) is not written yet')
+    inks = json.loads(INKS.read_text())['inks']
+    by_tok = {t: v for v in inks.values() for t in v['tokens']}
+    names = w('R.25.2.names', None)
+    head = w('R.25.2.table_head', None)
+    if not isinstance(names, dict) or not isinstance(head, (list, tuple)):
+        raise Waiting('Rule 25.2: the editor’s color names and table head (R["25.2"]["names"], ["table_head"]) are not written yet')
+    rows = ''
+    for k in BRAND:
+        tok = f'oa.color.palette.{k}'
+        hx = ctx.hx(tok).lstrip('#')
+        rgb = ', '.join(str(int(hx[i:i + 2], 16)) for i in (0, 2, 4))
+        cmyk = by_tok.get(tok, {}).get('cmyk', [0, 0, 0, 0] if k == 'white' else None)
+        if cmyk is None:
+            raise Waiting(f'the print inks file has no value for {tok}')
+        cm = ' '.join(f'{a}{b}' for a, b in zip('CMYK', cmyk))
+        rows += (f'<tr><td><span class="sw" style="background:{ctx.v(tok)}"></span></td><td>{_esc(names.get(k, k))}</td>'
+                 f'<td class="n">{rgb}</td><td class="n">{cm}</td></tr>')
+    return '<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>' + f'<tbody>{rows}</tbody></table>'
+
+
+def d_preflight():
+    """Rule 25.9's table: each piece down the side, each check across, from Engineer P's preflight reports."""
+    f = ROOT / 'work/build/app-kit/color/20261205_Preflight-Summary.json'
+    if not f.exists():
+        raise Waiting('Engineer P’s preflight summary (work/build/app-kit/color/20261205_Preflight-Summary.json, Requests) is not written yet')
+    d = json.loads(f.read_text())
+    head = w('R.25.9.table_head', None)
+    if not isinstance(head, (list, tuple)):
+        raise Waiting('Rule 25.9: the editor’s table head is not written yet')
+    rows = ''.join('<tr>' + ''.join(f'<td>{_esc(c)}</td>' for c in r) + '</tr>' for r in d.get('rows', []))
+    return '<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>' + f'<tbody>{rows}</tbody></table>'
+
+
+def f_small_foot():
+    return svg(PW + 2, PH + 2, page(1) + lines(14, 18, 110, 2, 9, 6, 'tx2') + lines(14, 44, 125, 16, 6) + lines(14, 166, 125, 7, 3.2, 1.2))
+
+
+def f_screen_tint():
+    dots = ''.join(f'<circle class="st" cx="{96 + (i % 9) * 6 + (3 if (i // 9) % 2 else 0)}" cy="{8 + (i // 9) * 6}" r="1.6"/>' for i in range(81))
+    return svg(160, 60, '<rect class="st" x="2" y="2" width="56" height="56"/>' + dots)
+
+
+def f_wrong_title():
+    t = w('R.25.3.fail_title')
+    bars = ''.join(f'<rect class="tx" x="14" y="{40 + i * 18}" width="{wd}" height="11"/>' for i, wd in enumerate((70, 130, 50, 40)))
+    return svg(PW + 2, 120, f'<rect class="pg" x="1" y="1" width="{PW}" height="118"/><text class="fo" x="14" y="24">{_esc(t)}</text>' + bars)
+
+
+def f_address():
+    """A letterhead whose head prints a street address and an email address under the wordmark (the editor's words)."""
+    ls = w('R.25.4.fail_lines', None)
+    ls = ls if isinstance(ls, (list, tuple)) else ['⟦R.25.4.fail_lines⟧']
+    return ('<div class="sh"><div>' + wordmark(130) + ''.join(f'<p class="ln">{_esc(x)}</p>' for x in ls) + '</div></div>')
+
+
+def f_red_on_prussian():
+    return svg(240, 136, '<rect class="pr" x="1" y="1" width="238" height="134"/><rect class="rd" x="176" y="104" width="50" height="18" rx="3"/>')
+
+
+def f_red_blue():
+    labels = w('R.25.6.fail_labels', None)
+    a, b = (labels[0], labels[1]) if isinstance(labels, (list, tuple)) and len(labels) == 2 else ('⟦R.25.6.fail_labels⟧', '')
+    return svg(240, 136, '<rect class="pg" x="1" y="1" width="238" height="134"/>'
+               + '<polyline class="rl" points="14,100 60,90 110,70 160,74 200,50"/><polyline class="bl" points="14,60 60,72 110,80 160,96 200,98"/>'
+               + f'<text class="fo" x="204" y="52">{_esc(a)}</text><text class="fo" x="204" y="102">{_esc(b)}</text>')
+
+
+def f_crowded_date():
+    d = w('R.25.7.fail_date')
+    return svg(PW + 2, 90, f'<rect class="pg" x="1" y="1" width="{PW}" height="88"/><text class="fd" x="10" y="60">{_esc(d)}</text>')
+
+
+def f_upside_down():
+    """A folded tent seen from its two sides: one face upright, the other upside down."""
+    return '<div class="sh"><div class="ld">' + wordmark(150) + '</div><div class="ld">' + wordmark(150, flip=True) + '</div></div>'
+
+
+
+FAILS = {k[2:]: v for k, v in globals().items() if k.startswith('f_')}
+DRAWINGS = {'swatches': d_swatches, 'preflight': d_preflight}
+
+
+def correct(rid):
+    r = RULES[rid]
+    parts = [app(a, keys) for a, keys in r['apps']]
+    if r.get('drawing'):
+        parts.append(DRAWINGS[r['drawing']]())
+    html = css(SC) + '<div class="w">' + ''.join(parts) + '</div>'
+    return spec(f's-25-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
+                notes='Drawn by the application kit.' if r['apps'] else 'A table this generator writes from the files it names.')
+
+
+def failure(rid):
+    r = RULES[rid]
+    if not r['fail']:
+        raise Waiting(f'Rule {rid}: no failure drawing is planned until the editor writes its failure caption')
+    html = css(SC + SHEET) + '<div class="w" inert>' + FAILS[r['fail']]() + '</div>'
+    return spec(f's-25-{rid.split(".")[1]}-failure', html, rid, w(f'R.{rid}.failure_alt'), readable=False,
+                exempt=['red', 'contrast'], notes='A drawing of a fault, set as a picture and heard once by its alt.')
+
+
+def s_opener():
+    body = app('A45', ['front']) + app('A48', ['poster'])
+    return spec('s-25-opener', css() + f'<div class="w">{body}</div>', None, w('W.opener_alt'),
+                notes='Drawn by the application kit: the explainer’s front beside the poster.')
+
+
 def build_chapter():
-    """Chapter 25's JSON, its specimens and manifest. Skeleton: not built yet."""
-    return None
+    waiting = []
+    for f in [s_opener] + [lambda rid=rid: correct(rid) for rid in RULES] + [lambda rid=rid: failure(rid) for rid in RULES]:
+        try:
+            f()
+        except Waiting as e:
+            waiting.append(str(e))
+    rules = []
+    for rid in RULES:
+        sid = 's-25-' + rid.split('.')[1]
+        rel, rr = RULES[rid]['related']
+        rules.append({
+            'id': rid, 'title': w(f'R.{rid}.title'), 'rule': w(f'R.{rid}.rule'), 'tokens': TOKENS[rid],
+            'why': {'text': [w(f'R.{rid}.why')], 'basis': w(f'R.{rid}.basis')},
+            'correct': {'specimen': sid + '-correct', 'caption': w(f'R.{rid}.correct_caption')},
+            'failure': {'specimen': sid + '-failure', 'caption': w(f'R.{rid}.failure_caption')},
+            'specs': [{'label': a, 'value': b} for a, b in w(f'R.{rid}.specs', [])],
+            'related': rel, 'related_rules': rr, 'builders': w(f'R.{rid}.builders', []),
+        })
+    ch = {
+        'number': CH, 'anchor': 'print', 'title': w('W.title'), 'part': 'applications',
+        'opener': {'specimen': 's-25-opener', 'caption': w('W.opener_caption')},
+        'instruction': w('W.instruction'), 'intro': w('W.intro', []),
+        'groups': [{'before_rule': b, 'number': i, 'title': t, 'line': l} for i, (b, t, l) in enumerate(w('W.groups', []), 1)],
+        'rules': rules, 'extras': [],
+        'related_chapters': [{'chapter': c, 'reason': t} for c, t in w('W.related_chapters', [])],
+        'sources': w('W.sources', []),
+    }
+    return ch, waiting
 
 
 def main():
@@ -84,8 +411,30 @@ def main():
     if a.page_words:
         print(json.dumps(page_words(a.page_words), ensure_ascii=False, indent=1))
         return
-    if build_chapter() is None:
-        print('chapter 25: the chapter is not built yet (skeleton), nothing written')
+    ch, waiting = build_chapter()
+    stands = sorted(set(STANDS))
+    total = sum(len(s_['html'].encode()) for s_ in ctx.specs.values())
+    print(f'chapter 25: {len(ch["rules"])} rules, {len(ctx.specs)} specimens built ({total:,} bytes before the kit’s frames), '
+          f'{len(waiting)} waiting, {len(stands)} words not written yet')
+    for x in waiting:
+        print(f'  waiting: {x}')
+    if stands:
+        print(f'  words not written yet (the editor’s W and R): {", ".join(stands[:12])}{" and more" if len(stands) > 12 else ""}')
+    if a.check:
+        return
+    if waiting or stands:
+        raise SystemExit('not written: the chapter waits for the kit’s views or the editor’s words')
+    B.check_chapter(ch)
+    OUT_CH.write_text(json.dumps(ch, indent=2, ensure_ascii=False) + '\n')
+    ours = set(ctx.specs)
+    for p_ in OUT_SP.glob('s-25-*.html'):
+        if p_.stem not in ours:
+            p_.unlink()
+    for sid, sp in ctx.specs.items():
+        (OUT_SP / f'{sid}.html').write_text(sp['html'])
+    MANIFEST.write_text(json.dumps(dict(sorted((k, v['meta']) for k, v in ctx.specs.items())), indent=1,
+                                   ensure_ascii=False) + '\n')
+    print(f'wrote {OUT_CH.relative_to(ROOT)}, {len(ctx.specs)} specimens, {MANIFEST.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

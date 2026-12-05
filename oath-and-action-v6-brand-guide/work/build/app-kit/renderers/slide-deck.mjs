@@ -20,6 +20,18 @@ import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'slide-deck';
+// the chart's own table, as the chart kit writes it in its figure (K.figure), for the data slide's notes page: the values
+// beside the chart's alt (AL15a-10, Rule 19.2); nothing redrawn
+async function kit_table(id) {
+  const CK = path.join(ROOT, 'work/build/chart-kit');
+  const m = await import(path.join(CK, 'oa-chart.mjs'));
+  const K = m.load_kit();
+  const sp = path.join(CK, 'specs', `${id}.json`);
+  const spec = JSON.parse(fs.readFileSync(sp, 'utf8'));
+  const res = m.run_spec(spec, { grounds: ['newsprint'], widths: [1440], spec_path: sp, sweep: false, no_narrow: true });
+  const fig = K.figure(spec, res.rows, { id: `sd-${id}`, svg: '<!--x-->', guide: true });
+  return (fig.match(/<table[\s\S]*?<\/table>/) || [''])[0];
+}
 const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
 const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
 const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
@@ -47,6 +59,8 @@ const top_px = (st, bl) => r3(bl - blo(st));
 const SREC = (st) => { const s = STY[st]; return { face: s.face, weight: s.w, size: s.size, lh: s.lh, track: s.track, caps: !!s.caps }; };
 
 const STANDS = [];
+const NOTES = [];
+const TABLE = { html: '' };   // layout faults a provisional build reports and places (content file "provisional": true)
 function wd(o, key, where) {
   const v = key.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
   if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v;
@@ -105,8 +119,12 @@ ${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-
 .sd-chart .oac-svg{display:block;max-width:none}
 .sd .sd-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
 .sd-notes{position:relative;box-sizing:border-box;width:${W}px;height:${H}px;padding:96px 120px;background:var(--oa-color-surface-white);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family)}
-.sd-notes h2{margin:0 0 24px;font-family:var(--oa-type-title-font-family);font-weight:800;font-size:48px;line-height:72px}
-.sd-notes p{margin:0 0 24px;font-size:32px;line-height:48px;max-width:1500px}
+.sd-notes h2,.sd-notes h3{margin:0 0 24px;font-family:var(--oa-type-title-font-family);font-weight:800;font-size:48px;line-height:72px}
+.sd-notes p{margin:0 0 16px;font-size:26px;line-height:36px;max-width:1680px}
+.sd-notes{min-height:${H}px;height:auto}
+.sd-table table{border-collapse:collapse;font-size:26px;line-height:36px;font-variant-numeric:tabular-nums}
+.sd-table caption{text-align:left;font-weight:700;padding-bottom:8px}
+.sd-table th,.sd-table td{padding:4px 32px 4px 0;text-align:left;border-bottom:1px solid var(--oa-color-border-hairline-on-newsprint)}
 `;
 }
 
@@ -148,7 +166,7 @@ async function data(s, deck, where, faults, spec) {
   const d = await chart_still(id, 600);
   faults.push(...d.faults.map((x) => `${id} at 600 kit px: ${x}`));
   const cw = r3(d.w * S), ch = r3(d.h * S);
-  if (504 + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall from 504, past 984`);
+  if (504 + ch > 984 + 0.5) (spec.provisional ? NOTES : faults).push(`data: ${id} draws ${ch} px tall at 600 kit px from 504, past 984 (DD15a-4.3)`);
   let svg = d.svg.replace(/<svg\b/, `<svg style="width:${cw}px;height:${ch}px"`);
   svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
     .replace(/<svg\b/, `<svg role="img" aria-label="${esc(plain(wd(s, 'chart_alt', where)))}"`);
@@ -162,6 +180,7 @@ async function data(s, deck, where, faults, spec) {
 const KEYS = ['cover', 'content', 'data'];
 export async function render(spec) {
   STANDS.length = 0;
+  NOTES.length = 0;
   let all = {};
   try { all = page_words(GEN25); } catch (e) { all = {}; }
   const Wd = all[spec.id] || {};
@@ -176,6 +195,7 @@ export async function render(spec) {
     html[key] = `<div class="sd${out.ground === 'prussian' ? ' sd-prussian' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${key}">${out.html}</div>`;
     const alt = s.alt || `⟦${where}.alt⟧`;
     if (!s.alt) STANDS.push(`⟦${where}.alt⟧`);
+    if (i === 2) TABLE.html = await kit_table(String(spec.chart || 's04').toLowerCase());
     decks.push({ key, ground: out.ground, title: plain(Array.isArray(s.title) ? s.title.join(' ') : s.title || `⟦${where}.title⟧`), notes: (s.speaker_notes || []).map(plain), shapes: deck, name: s.name || key });
     views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
       export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export' },
@@ -191,6 +211,8 @@ export async function build(args) {
   const out = await build_views(args);
   const faults = [...out.faults];
   if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} stand-in(s): ${r.stands.join(' ')}`);
+  facts.layout_notes = [...NOTES];
+  if (NOTES.length) { console.log(`  ${spec.id} provisional, layout notes: ${NOTES.length}`); NOTES.forEach((x) => console.log('    ' + x)); }
   facts.stands = r.stands;
   const date = o.date_set ? o.date : (spec.export_date || o.date);
   const title = plain(r.W.title || `⟦${spec.id}.title⟧`);
@@ -211,13 +233,13 @@ export async function build(args) {
       if (sh.kind !== 'mark' && sh.kind !== 'chart') continue;
       const sel = sh.kind === 'chart' ? '.sd-chart' : `.sd-mk[data-part]`;
       const file = path.join(pics, `${key}-${j}.png`);
+      // the picture keeps the slide's own ground behind it (opaque), so it sits on the .pptx's background as on the slide
       await p.evaluate(({ sel, x, y }) => {
-        document.querySelector('.sd').style.background = 'transparent';
         document.querySelectorAll('.sd > *').forEach((e) => { e.style.visibility = 'hidden'; });
         const el = [...document.querySelectorAll(sel)].find((e) => Math.abs(parseFloat(e.style.left) - x) < 0.5 && Math.abs(parseFloat(e.style.top) - y) < 0.5);
         if (el) el.style.visibility = 'visible';
       }, { sel, x: sh.x, y: sh.y });
-      await p.screenshot({ path: file, omitBackground: true, clip: { x: sh.x, y: sh.y, width: sh.w, height: sh.h } });
+      await p.screenshot({ path: file, clip: { x: sh.x, y: sh.y, width: sh.w, height: sh.h } });
       sh.png = file;
     }
     await p.close();
@@ -239,7 +261,9 @@ export async function build(args) {
     const fdir = path.join(home, '.fonts');
     fs.mkdirSync(fdir, { recursive: true });
     const fr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/print_fonts.py'), '--json'], { encoding: 'utf8' });
-    for (const x of JSON.parse(fr.stdout || '[]')) fs.copyFileSync(x.file, path.join(fdir, path.basename(x.file)));
+    // one file a face, the Latin subset (the words' every character): two subset files under one family name let fontconfig
+    // pick the Latin-Ext one, whose missing letters LibreOffice then draws from another face
+    for (const x of JSON.parse(fr.stdout || '[]')) if (!/Latin-Ext/.test(x.file)) fs.copyFileSync(x.file, path.join(fdir, path.basename(x.file)));
     const lo = path.join(dir, 'lo');
     fs.rmSync(lo, { recursive: true, force: true });
     fs.mkdirSync(lo, { recursive: true });
@@ -259,9 +283,11 @@ export async function build(args) {
     if (o.export) manifest.files.push({ file: pptx, spec: spec.id, platform: 'slides.powerpoint', format: 'pptx', slides: r.decks.length, note: 'live text, the faces named, titles in their placeholders, speaker notes (AL15a-10)' });
   }
   // the slide PDF: each slide, then its notes page, tagged (AL15a-10, AL15a-8)
-  const pdfbody = r.decks.map((d, i) => `<section aria-label="${esc(`Slide ${i + 1}`)}">${r.html[d.key].replace(/<h1 /g, '<h2 ').replace(/<\/h1>/g, '</h2>')}</section>`
-    + `<section class="sd-notes"><h2>${esc(`Notes for slide ${i + 1}`)}</h2>${d.notes.map((n) => `<p>${esc(n)}</p>`).join('') || `<p>${esc(`⟦${spec.id}.slides.${i}.speaker_notes⟧`)}</p>`}</section>`).join('');
-  const pdfhtml = `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fonts}</style><style>${tokens}</style><style>${r.kit_css}</style><style>@page{size:${W}px ${H}px;margin:0}html,body{margin:0;padding:0}section{break-after:page}section:last-child{break-after:auto}${r.css}</style></head><body><main><h1 class="sd-vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${esc(title)}</h1>${pdfbody}</main></body></html>`;
+  // headings: the cover's title is the file's one H1; each other slide's title an H2; each notes page's head one level under
+  // its slide's (veraPDF 7.4.2: H1 first, no level skipped)
+  const pdfbody = r.decks.map((d, i) => `<section aria-label="${esc(`Slide ${i + 1}`)}">${i ? r.html[d.key].replace(/<h1 /g, '<h2 ').replace(/<\/h1>/g, '</h2>') : r.html[d.key]}</section>`
+    + `<section class="sd-notes"><h${i ? 3 : 2}>${esc(`Notes for slide ${i + 1}`)}</h${i ? 3 : 2}>${d.notes.map((n) => `<p>${esc(n)}</p>`).join('') || `<p>${esc(`⟦${spec.id}.slides.${i}.speaker_notes⟧`)}</p>`}${d.key === 'data' && TABLE.html ? `<div class="sd-table">${TABLE.html}</div>` : ''}</section>`).join('');
+  const pdfhtml = `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fonts}</style><style>${tokens}</style><style>${r.kit_css}</style><style>@page{size:${W}px ${H}px;margin:0}html,body{margin:0;padding:0}section{break-after:page}section:last-child{break-after:auto}${r.css}</style></head><body><main>${pdfbody}</main></body></html>`;
   const pf = path.join(dir, 'slides-pdf.html');
   fs.writeFileSync(pf, pdfhtml);
   const file = stem(spec.export_name) + '.pdf';
@@ -271,6 +297,8 @@ export async function build(args) {
   await p.evaluate(() => document.fonts.ready);
   await p.pdf({ path: dest, width: `${W}px`, height: `${H}px`, printBackground: true, tagged: true, outline: true, preferCSSPageSize: true });
   await p.close();
+  const npages = +(((spawnSync('pdfinfo', [dest], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1] || 0);
+  if (npages !== r.decks.length * 2) faults.push(`slide PDF: ${npages} pages; each slide and its notes page make ${r.decks.length * 2}`);
   const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0 });
   faults.push(...ur.faults.map((x) => `slide PDF: ${x}`));
   const vp = verapdf(dest);
@@ -278,7 +306,7 @@ export async function build(args) {
   const pdff = spawnSync('pdffonts', [dest], { encoding: 'utf8' }).stdout || '';
   if (/Type 3/.test(pdff)) faults.push('slide PDF: a Type 3 font');
   facts.slide_pdf = { file, bytes: fs.statSync(dest).size, verapdf_ua1: vp.ok ? 'compliant' : vp.failed, tags: ur.report };
-  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, title, pages: r.decks.length * 2, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
+  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, table: true, title, pages: r.decks.length * 2, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
   console.log(`  ${spec.id} slide PDF: ${file}, ${facts.slide_pdf.bytes.toLocaleString('en-US')} bytes, ${r.decks.length * 2} pages; veraPDF PDF/UA-1 ${vp.ok ? 'compliant' : 'fails ' + vp.failed.length + ' rule(s)'}`);
   return { ...out, faults };
 }

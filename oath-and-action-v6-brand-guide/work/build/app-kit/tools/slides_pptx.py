@@ -140,6 +140,7 @@ def build(deck, out):
                     cnv.set('descr', sh['alt'])
                     pic.name = sh.get('key') or sh['kind']
                 else:
+                    cnv.set('descr', '')
                     mark_decorative(pic)
                     pic.name = (sh.get('key') or 'mark') + ' (decorative)'
         notes = slide.notes_slide.notes_text_frame

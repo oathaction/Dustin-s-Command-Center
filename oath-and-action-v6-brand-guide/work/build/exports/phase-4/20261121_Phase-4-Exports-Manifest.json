@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05T01:40:33.846Z",
+ "written": "2026-12-05T01:57:42.325Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -2264,6 +2264,19 @@
    "note": "proof of page 1 at 96 ppi, drawn at 2x, the trim without its bleed"
   },
   {
+   "file": "20261205_Research-Brief-01-Page-02-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 2 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
    "file": "20261205_Research-Brief-01-Page-03-Proof-1632x2112.png",
    "spec": "A44",
    "platform": null,
@@ -2275,6 +2288,84 @@
     "height": 2112
    },
    "note": "proof of page 3 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-04-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 4 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-05-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 5 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-06-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 6 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-07-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 7 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-08-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 8 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-09-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 9 at 96 ppi, drawn at 2x, the trim without its bleed"
   },
   {
    "file": "20261205_Research-Brief-01-Page-10-Proof-1632x2112.png",
@@ -2303,15 +2394,141 @@
    "note": "proof of page 11 at 96 ppi, drawn at 2x, the trim without its bleed"
   },
   {
+   "file": "20261205_Research-Brief-01-Page-12-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 12 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-13-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 13 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-14-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 14 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-15-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 15 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-16-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 16 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-17-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 17 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-18-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 18 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-19-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 19 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-20-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 20 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
    "file": "20261205_Research-Brief-01-Reading-Letter.pdf",
    "spec": "A44",
    "platform": "print.office_pdf",
    "format": "pdf",
    "tagged": true,
    "title": "Research brief 01: The decision behind the service",
-   "pages": 4,
+   "pages": 20,
    "size": "612 by 792 pt a page, the trim",
    "note": "the reading file: single Letter pages at trim, tagged, aiming at PDF/UA-1 (AL15a-8); also the office file"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Press-PDFX4.pdf",
+   "spec": "A44",
+   "platform": "print.pdf_x4",
+   "format": "pdf",
+   "pages": 20,
+   "size": "630 by 810 pt a page, TrimBox 9 9 621 801, BleedBox the page",
+   "note": "the press file: PDF/X-4, CMYK through GRACoL2013UNC_CRPC3.icc, black-plate type overprinting (Engineer P's tools/press_pdf.py)"
   },
   {
    "file": "20261205_Explainer-Open-Primaries-Front-Proof-1632x2112.png",

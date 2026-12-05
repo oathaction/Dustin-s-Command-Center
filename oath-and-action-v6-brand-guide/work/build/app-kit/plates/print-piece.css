@@ -1,5 +1,5 @@
 
-.pp{position:relative;box-sizing:border-box;width:816px;height:1056px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
+.pp{position:relative;box-sizing:border-box;width:816px;height:1056px;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
 .pp>*{position:absolute;margin:0}
 .pp p,.pp h1,.pp h2,.pp h3,.pp ol,.pp li{margin:0;padding:0}
 .pp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
@@ -24,8 +24,38 @@
 .pp-figxl{font-family:var(--oa-type-figure-font-family);font-style:normal;font-weight:800;font-size:99pt;line-height:99pt;letter-spacing:-0.03em;}
 .pp-headxl{font-family:var(--oa-type-section-font-family);font-style:normal;font-weight:800;font-size:44pt;line-height:49.5pt;letter-spacing:-0.03em;}
 .pp-quotexl{font-family:var(--oa-type-quote-font-family);font-style:italic;font-weight:400;font-size:33pt;line-height:38.5pt;letter-spacing:-0.02em;}
+.pp-quotexxl{font-family:var(--oa-type-quote-font-family);font-style:italic;font-weight:400;font-size:44pt;line-height:49.5pt;letter-spacing:-0.02em;}
 .pp-railhead{font-family:var(--oa-type-caption-font-family);font-style:normal;font-weight:600;font-size:10pt;line-height:13.75pt;letter-spacing:0em;}
+.pp-sdisplay{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:192pt;line-height:192pt;letter-spacing:-0.03em;}
+.pp-sinfol{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:96pt;line-height:96pt;letter-spacing:0.03em;font-variant-numeric:tabular-nums;}
+.pp-sinfo{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:64pt;line-height:72pt;letter-spacing:0.03em;}
+.pp-sinfos{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:48pt;line-height:72pt;letter-spacing:0.03em;}
+.pp-skicker{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:48pt;line-height:48pt;letter-spacing:0.06em;text-transform:uppercase;}
+.pp-sread{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:48pt;line-height:72pt;letter-spacing:0em;}
+.pp-sheads{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:40pt;line-height:48pt;letter-spacing:-0.005em;}
+.pp-stext{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:30pt;line-height:48pt;letter-spacing:0em;}
+.pp-slabel{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:30pt;line-height:48pt;letter-spacing:0.06em;text-transform:uppercase;}
+.pp-sbring{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:40pt;line-height:48pt;letter-spacing:0em;}
+.pp-sph{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:30pt;line-height:36pt;letter-spacing:0em;}
+.pp-tdisplay{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:90pt;line-height:90pt;letter-spacing:-0.025em;}
+.pp-tinfo{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:36pt;line-height:36pt;letter-spacing:0.03em;}
+.pp-tkicker{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:24pt;line-height:36pt;letter-spacing:0.06em;text-transform:uppercase;}
+.pp-ttext{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:24pt;line-height:36pt;letter-spacing:0em;}
+.pp-chip-s{display:inline-block;box-sizing:content-box;margin-left:18pt;padding:6pt 13.5pt 3pt;border:2pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:30pt;line-height:21.75pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
+.pp-chip-t{display:inline-block;box-sizing:content-box;margin-left:12pt;padding:3.5pt 8pt 2pt;border:1.25pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:18pt;line-height:13pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
+.pp-b{display:inline-block;vertical-align:baseline}
+.pp-ph{position:absolute;box-sizing:border-box;margin:0;border:2pt solid var(--oa-color-border-strong-on-newsprint)}
+.pp-ph p{margin:0}
+.pp-crop{position:absolute;display:block;background:var(--oa-color-border-strong-on-newsprint)}
+.pp-flip{transform:rotate(180deg);transform-origin:50% 50%}
+.pp-face{position:absolute;left:0;width:100%;overflow:hidden}
+.pp.pp-white{background:var(--oa-color-surface-white)}
 .pp-rule{position:absolute;display:block}
+.pp-flow p{margin:0}
+.pp-flow p+p{margin-top:16.5pt}
+.pp-flow .pp-close{margin-top:16.5pt}
+.pp-flow .pp-sig{margin-top:49.5pt;font-weight:600}
+.pp-flow .pp-sig+p{margin-top:0}
 .pp-glue{white-space:nowrap}
 .pp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .pp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}

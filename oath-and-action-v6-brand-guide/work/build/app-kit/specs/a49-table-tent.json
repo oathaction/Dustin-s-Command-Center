@@ -1,0 +1,14 @@
+{
+ "id": "A49",
+ "export_date": "20261205",
+ "type": "print-piece",
+ "guide": true,
+ "piece": "P07",
+ "faces": ["face_a", "face_b"],
+ "platform": "print.tent",
+ "line_check": "report",
+ "spec_source": "Chapter 25's table tent, P07: one 11 by 17 in sheet folded to two 11 by 8.5 in faces (DD15a-4.5 with the design director's chat 15 corrections; Q15a-3). Words: phase4_ch25_build.py --page-words A49.",
+ "export_name": "Table-Tent-Sign-In",
+ "plate_head": "Table tent",
+ "plate_line": "The two faces as each side of the table reads them; the press file is the flat sheet, face A turned."
+}

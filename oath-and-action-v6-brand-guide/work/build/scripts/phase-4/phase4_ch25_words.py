@@ -56,7 +56,14 @@ PIECES = {
     # ============================================================================== P01, the one-page explainer, two faces
     'P01': {
         'name': 'One-page explainer',
+        # The reading PDF's title (AL15a-8, item 3).
+        'title': 'Reform 101: Open primaries, explained',
         'front': {
+            'masthead': 'Explain',
+            'alt': ('The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, '
+                    'explained., three numbered blocks on the rule now, who it leaves out and the bill, a tracker for '
+                    'H.99011, an Illustrative bill, at step 2 of 6, and a card under a red band asking for testimony '
+                    'by October 27. Its words follow below.'),
             'masthead_read_aloud': 'Oath & Action, Explain',
             'series_line': 'Reform 101 · October 2026',
             'headline': 'Open primaries, explained.',
@@ -73,21 +80,22 @@ PIECES = {
                 {'label': '03 The bill',
                  'text': [_run('H.99011', LABEL),
                           _run(' would let a voter enrolled in one party choose any party’s primary ballot, as the 15 '
-                               'states with open primaries do. The committee hears it on October 28, and written '
-                               'testimony is due by October 27.')]},
+                               'states with open primaries do. The committee hears it on October 28. Written testimony '
+                               'is due by Tuesday, October 27.')]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
             'tracker': {
                 'bill': [_run('H.99011', LABEL)],
                 'step': 'Step 2 of 6: Hearing',
                 'hearing': ['The committee hears it on October 28 at 10 a.m. in Room A-1.',
-                            'Written testimony is due by October 27.'],
+                            'Written testimony is due by Tuesday, October 27.'],
                 'checked': [_run('Checked October 20, 2026', LABEL)],
             },
             'your_move': {
                 'label': 'Your move',
-                'text': [_run('Tell the committee what you think, for or against, in 90 seconds of testimony. Our script '
-                              'is at oathandaction.org/act/h99011.', LABEL)],
+                'text': [_run('Our script at oathandaction.org/act/h99011', LABEL),
+                         _run(' helps you tell the committee what you think, for or against, in 90 seconds of '
+                              'testimony.')],
                 'action': 'Send testimony by October 27',
             },
             # Rule 08.2's footer: the lockmark, then the tagline as live text, and the address at the right.
@@ -98,6 +106,9 @@ PIECES = {
             },
         },
         'back': {
+            'alt': ('The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on October 1, '
+                    '2026, with Massachusetts’s type the dark bar, what each type means and the sources. Its words '
+                    'follow below.'),
             'kicker': 'Primary types by state',
             'evidence_label': 'Finding',
             'grade_line': 'Documented: a federal table of state laws and two newer laws',
@@ -140,6 +151,9 @@ PIECES = {
                 'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
             'foot': None,   # as the front's
         },
+        # The plate's one overlay layer and its switch (chapter 23's form).
+        'switch': 'Show the live area',
+        'legend': 'Live area: every word sits 0.5 in or more inside the trim.',
     },
     # ============================================================================== P02, the letterhead
     'P02': {
@@ -275,6 +289,32 @@ PIECES = {
         },
     },
 }
+
+# ================================================================================================ hyphenation
+# The design director's rule (the 15a specs, 1.7, item 2, chat 15): a word breaks only in a measure under 40
+# characters whose block fails the rag test, only at a break listed here, in a word of eight letters or more with four
+# or more letters each side, never twice in a row and never in a figure, name, heading, label, quote or source line.
+# Each hyphen below marks an allowed break, at the word's dictionary syllables. Words of the narrow measures (the rail,
+# page 3's findings, the explainer's blocks and notes, the poster's agenda) with no such break are left out, so they
+# never break: arriving, committee, enrolled, evidence, invented, publishes, sentence, stronger, witnesses.
+HYPHENATION = {
+    'candidates': 'candi-dates',
+    'election': 'elec-tion',
+    'hearings': 'hear-ings',
+    'ordinary': 'ordi-nary',
+    'practice': 'prac-tice',
+    'primaries': 'prima-ries',
+    'procedure': 'proce-dure',
+    'question': 'ques-tion',
+    'questions': 'ques-tions',
+    'resident': 'resi-dent',
+    'residents': 'resi-dents',
+    'schedules': 'sched-ules',
+    'testimony': 'testi-mony',
+    'unaffiliated': 'unaf-fil-i-ated',
+    'unenrolled': 'unen-rolled',
+}
+
 
 # ================================================================================================ the charts' words
 # For the data lead's specs (DV15-4), keyed by spec id; the anatomy is the explainer's own, above.
@@ -417,8 +457,8 @@ R['25.3'] = {
              'sends the reader to the back. The back carries the whole chart: its evidence label, title, measure line, '
              'reading guide, bars, table, notes and source line. An invented bill takes a number from Rule 11.1’s '
              'range and its label, and the piece explains the rule and takes no side on the bill.'],
-    'why': ('A reader who keeps only the front still has the rule, the bill and the step. A reader who doubts a count '
-            'turns the sheet and finds its source.'),
+    'why': ('A reader who keeps only the front still has the rule, the bill and the step. Anyone who doubts a count '
+            'can turn the sheet and find its source.'),
     'basis': 'Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer on the explainer’s bill (DR-357)',
     'specs': [('Front', 'Three numbered blocks, the tracker, the ask card and the footer'),
               ('Back', 'The chart in its anatomy, with the table beside the bars'),
@@ -484,8 +524,8 @@ R['25.6'] = {
              'source line naming the publisher and the survey sits on the slide, and the chart’s whole source line, '
              'its own title and its notes go into the speaker notes and the reading file’s text. An election chart '
              'never pairs a red line with a blue one.'],
-    'why': ('A room reads the title and the bars; a reader of the file needs the whole source. Splitting them keeps '
-            'the slide readable and the record whole.'),
+    'why': ('People in the room read the title and the bars, and anyone who opens the file later needs the whole '
+            'source, so the speaker notes carry it.'),
     'basis': ('Rules 13.6, 14.7 and 23.13; our founder and editor’s answers DR-64 and DR-373; the data lead’s ruling '
               'DV15a-12'),
     'specs': [('Chart', 'An approved spec, drawn by the kit at the area’s width ÷ 2.8'),
@@ -555,7 +595,7 @@ R['25.9'] = {
              'at 300 pixels per inch at printed size. Charcoal type and fine rules print from the black plate alone '
              'and overprint. The same piece goes to screen as a tagged PDF at trim, with its title, language, '
              'bookmarks and reading order. Check each against the list below and record the result.'],
-    'why': 'A file that fails at the printer costs a day; a file a screen reader can’t read loses a reader for good.',
+    'why': 'Each line on the list is a reason a printer rejects a file or a screen reader can’t read one.',
     'basis': ('The Library of Congress pages on PDF/X-4 and PDF/UA, and the Government Publishing Office’s page on '
               'image resolution, read December 1, 2026; the accessibility lead’s ruling on the two files (AL15a-8)'),
     'specs': [('Size and boxes', 'Trim and bleed boxes on every page'),

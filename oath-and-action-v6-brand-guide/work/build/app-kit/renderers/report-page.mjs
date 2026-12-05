@@ -112,7 +112,7 @@ const at = (o, keys) => keys.reduce((v, k) => (v == null ? v : v[k]), o);
 function PG(n) {
   const ps = words_all().pages;
   const o = (words_all().order || []).find((x) => +x.n === +n);
-  if (Array.isArray(ps)) return (o && ps.find((p) => p.slug === o.slug)) || (!o && ps.find((p) => +p.number === +n)) || null;
+  if (Array.isArray(ps)) return (o && ps.find((p) => p.slug === o.slug)) || ps.find((p) => +p.number === +n) || null;
   return ps ? ps[String(n)] || null : null;
 }
 // a page's word by its key path; a stand-in where the editor has not written it yet
@@ -190,6 +190,7 @@ function head(n, P, o = {}) {
 // a wrapped grade line starts under its own first letter
 function evidence(n, bl, x = X0(n), w = LIVE_W, tail = '') {
   const lab = wd(n, 'evidence_label'), grade = opt(n, 'grade_line');
+  if (CTX.blocks) { CTX.blocks.evidence_label = bl; CTX.blocks.grade_line = bl; }
   return `<div class="rp-ev rp-caption" data-part="evidence" style="left:${r3(x)}pt;top:${top_px('caption', bl)}px;width:${r3(w)}pt" data-bl="${r3(bl)}">`
     + `<span class="rp-evchip rp-label">${tx(lab)}</span>${grade ? `<span class="rp-caption rp-evgrade">${tx(grade)}</span>` : ''}${tail}</div>`;
 }
@@ -253,13 +254,30 @@ async function kit_chart(id, kit_px, faults) {
     faults.push(`chart ${id || '(none named)'}: the chart kit has no spec for it yet`);
     return null;
   }
+  const sp = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/build/chart-kit/specs', `${String(id).toLowerCase()}.json`), 'utf8'));
+  if (/cards$|^step-by-step$|^calendar$|^by-the-numbers$/.test(sp.form)) return kit_card(sp, kit_px, faults);
   const d = await chart_still(String(id).toLowerCase(), kit_px);
   KIT_CSS.css = d.css;
   faults.push(...d.faults.map((x) => `${id} at ${kit_px} kit px: ${x}`));
   return d;
 }
 // a kit drawing placed at x, top in pt, at its print width; the drawing's own role and name kept (a figure in the PDF)
+// a card form (R4-3): the kit's own HTML for the cards, from K.html_card on the spec's rows, set at kit_px wide
+let KITM = null;
+async function kit_card(sp, kit_px, faults) {
+  if (!KITM) { const m = await import(path.join(ROOT, 'work/build/chart-kit/oa-chart.mjs')); KITM = { m, K: m.load_kit() }; }
+  const { m, K } = KITM;
+  const res = m.run_spec(sp, { grounds: ['newsprint'], widths: [1440], spec_path: path.join(ROOT, 'work/build/chart-kit/specs', `${sp.id.toLowerCase()}.json`), sweep: false, no_narrow: true });
+  faults.push(...res.faults.map((x) => `${sp.id}: ${x}`));
+  const html = K.html_card(sp, res.rows, { ground: 'newsprint', tokens: m.TOK.newsprint, id: `rp-${sp.id.toLowerCase()}` });
+  KIT_CSS.css = KIT_CSS.css || m.kit_parts().css;
+  return { spec: sp, svg: typeof html === 'string' ? html : html.html, w: kit_px, h: 0, card: true };
+}
 function place_chart(d, x, top, alt) {
+  if (!/^\s*<svg\b/.test(d.svg)) {
+    // a card form writes HTML at kit px: set at the print scale by zoom (1 kit px = 16.5 / 21 pt = 1.0476 px)
+    return `<div class="rp-chart rp-cards oa-surface-newsprint" data-part="chart" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(d.w)}px;zoom:${r3(K_PRINT * PX * 1000) / 1000}">${d.svg}</div>`;
+  }
   const wpt = r3(d.w * K_PRINT), hpt = r3(d.h * K_PRINT);
   let svg = d.svg.replace(/<svg\b/, `<svg style="width:${wpt}pt;height:${hpt}pt"`);
   svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/, '').replace(/<svg\b/, `<svg role="img" aria-label="${esc(alt || d.spec.alt)}"`);
@@ -625,6 +643,7 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
     const extra = i === 5 ? U(2) + 49.5 - U(1) : (LN(`spec.${i}`, 1) - 1) * LH[i];
     yy = Math.ceil((B[i] + extra + U(2)) / SYS.b - 1e-6) * SYS.b;
   });
+  CTX.blocks.example = B[0];
   let sp = `<div class="rp-grp" data-part="specimen">`;
   sp += num(1, B[0]) + `<p class="rp-t rp-ev rp-caption" data-bl="${B[0]}" style="left:${sx}pt;top:${top_px('caption', B[0])}px;width:${sw}pt"><span class="rp-evchip rp-label">${tx(ev('evidence_label'))}</span><span class="rp-caption rp-evgrade">${tx(ev('grade_line'))}</span></p>`;
   sp += num(2, B[1]) + T('h4', sx, B[1], sw, lines_html(Array.isArray(ev('headline')) ? ev('headline') : [ev('headline')]), { cls: 'rp-spec-title', k: 'spec.1' });
@@ -657,6 +676,227 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
       + T('caption', CX(n, 1 + 3 * i), U(39), SPAN(3), tx(L.gloss || L.text || ''));
   }).join('') + `</div>`;
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'invented_pointer')), { attrs: 'data-part="pointer"' });
+  return h + foot(n);
+};
+
+// ------------------------------------------------------------------------------------------------- hand-over 4: pages 10 to 19
+// R06, full-page form (page 10): the evidence line on 66 ending with the "Illustrative data" chip, the kit's route in its
+// four lanes from 82.5 across twelve columns, the source line on 693; no headline (page 11's is the spread's), no rail.
+// A page whose words carry a headline keeps chat 15a's one-page form
+const sysmap_one = TEMPLATES['system-map'];
+TEMPLATES['system-map'] = async (n, P, ctx) => {
+  if (opt(n, 'headline')) return sysmap_one(n, P, ctx);
+  const x = X0(n);
+  let h = head(n, P) + evidence(n, U(4), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+  const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  if (d && d.h * K_PRINT > U(41) - U(5) + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the 594 pt from 82.5 to 676.5 (hand-over 4)`);
+  h += d ? place_chart(d, x, U(5), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(5), LIVE_W, U(41) - U(5), 'the route in its four lanes');
+  h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  return h + foot(n);
+};
+
+// R07 raised (page 11): the spread's headline, its reading guide and the measure line; the bars across twelve columns; then
+// a rail band: notes, the source line and the aside in columns 1 to 8, the table and its definition in the rail
+TEMPLATES.evidence = async (n, P, ctx) => {
+  const x = X0(n);
+  let h = head(n, P) + evidence(n, U(4));
+  const hl = wd(n, 'headline', 'lines'), d2 = hl.length < 3 ? -U(2) : 0;
+  h += T('headline', x, U(7), SPAN(10), lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('body', x, U(13) + d2, SPAN(8), tx(wd(n, 'reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
+  h += T('caption', x, U(17) + d2, SPAN(8), tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
+  h += chart_chip(n, x, U(20) + d2);
+  const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  h += d ? place_chart(d, x, U(21) + d2, opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(21) + d2, LIVE_W, 96, 'the budget’s bars');
+  h += T('caption', x, U(29), MAIN_W, tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
+  h += T('caption', x, U(31), MAIN_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  const aside = opt(n, 'aside');
+  if (aside) h += `<div class="rp-grp" data-part="aside">` + T('h4', x, U(34), MAIN_W, tx(aside.head), { tag: 'h3' }) + T('body', x, U(35), MAIN_W, tx(aside.text), { k: 'aside' }) + `</div>`;
+  const t = opt(n, 'table');
+  let floor = U(29);
+  if (t && t.head) {
+    data_check(n, 'the table\'s figures', [...t.rows.map((r) => r[1]), t.total ? t.total[1] : null].filter((v) => v != null), 'allocation', 'value', ctx);
+    h += rail_table(n, U(29), t); floor = U(29) + (t.rows.length + 3) * SYS.b + U(2);
+  }
+  h += rail(n, ctx, floor, floor);
+  return h + foot(n);
+};
+
+// R08 raised (page 12): the head and intro; the chart label; the two card names and their counts at Figure XXL; the notes
+// under the counts; the kit's comparison cards (S103) from 528; the source line on 693
+TEMPLATES.comparison = async (n, P, ctx) => {
+  const x = X0(n);
+  let h = head(n, P);
+  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
+  h += chart_chip(n, x, U(15));
+  const cards = wd(n, 'cards', 'list'), counts = opt(n, 'counts') || [];
+  data_check(n, 'the counts', counts.map((c) => c.figure), 'routes', 'value', ctx);
+  const cw = counts.some((c) => c.words) ? SYS.b : 0;
+  h += `<div class="rp-grp" data-part="counts">` + [0, 1].map((i) => {
+    const cx = CX(n, 1 + 6 * i), c = cards[i] || {}, k = counts[i] || {};
+    const note = ((c.fields || []).find((f) => f.note) || {}).note;
+    return T('h4', cx, U(17), SPAN(6), tx(c.name || `⟦A44.${n}.cards.${i}.name⟧`), { tag: 'h3' })
+      + T('figxxl', cx - SB * 198, U(28), SPAN(6) + SB * 198, tx(k.figure || ''), { cls: 'rp-fig' })
+      + (k.words ? T('caption', cx, U(30), SPAN(6), tx(k.words)) : '')
+      + (note ? T('caption', cx, U(30) + cw, SPAN(6), tx(note), { k: `note.${i}` }) : '');
+  }).join('') + `</div>`;
+  const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  h += d ? place_chart(d, x, U(32) + cw, opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(32) + cw, LIVE_W, U(40) - U(32), 'the two routes, the kit’s comparison cards');
+  h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  return h + foot(n);
+};
+
+// T15 Timeline (page 13): the head and evidence line; Headline XL; the intro; the chart label and the kit's timeline across
+// twelve columns; then notes and the source line in columns 1 to 8 with the rail beside them. A three-line headline moves
+// what follows it down three units
+TEMPLATES.timeline = async (n, P, ctx) => {
+  const x = X0(n);
+  let h = head(n, P) + evidence(n, U(4));
+  const hl = wd(n, 'headline', 'lines'), dd = Math.max(0, hl.length - 2) * U(3);
+  h += T('headxl', x, U(7), LIVE_W, lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('intro', x, U(12) + dd, SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
+  const il = LN('intro', 2), top = U(12) + dd + (il - 1) * 22 + U(2);
+  const cl = Math.max(U(16) + dd, Math.ceil(top / SYS.b - 1e-6) * SYS.b);
+  h += chart_chip(n, x, cl);
+  const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  h += d ? place_chart(d, x, cl + SYS.b, opt(n, 'chart_alt')) : chart_stand(P.chart, x, cl + SYS.b, LIVE_W, U(33) - cl - SYS.b, 'the decision in time');
+  const below = d ? Math.ceil((cl + SYS.b + d.h * K_PRINT + U(2)) / SYS.b - 1e-6) * SYS.b : U(35);
+  const nb = Math.max(U(35), below);
+  if (nb > U(38) && CTX.pass > 1) ctx.faults.push(`page ${n}: the timeline ends at ${r3(cl + SYS.b + (d ? d.h * K_PRINT : 0))} pt, so the notes start on ${nb} past hand-over 4's 577.5 and crowd the foot`);
+  h += T('caption', x, nb, MAIN_W, tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
+  h += T('caption', x, Math.max(U(38), nb + U(3)), MAIN_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  h += rail(n, ctx, nb, nb);
+  return h + foot(n);
+};
+
+// R10 raised, no-card form (page 15): Headline XL; four moves in the main field, each led by its numeral at Figure M in
+// column 1, the head and text in columns 2 to 8; the hinge divider after the second; the rail's cross-references beside them
+const AMPB24 = 'work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg';   // viewBox 0 0 21 24
+TEMPLATES.action = async (n, P, ctx) => {
+  const x = X0(n), mx = MAIN_X(n), tx0 = mx + 43, tw = MAIN_W - 43;
+  let h = head(n, P);
+  h += T('headxl', x, U(7), LIVE_W, lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  const moves = wd(n, 'moves', 'list'), after = opt(n, 'hinge_after_move') || 2;
+  const HEADS = [U(14), U(20), U(28), U(34)];
+  h += `<div class="rp-grp" data-part="moves">` + moves.slice(0, 4).map((m, i) => {
+    const hb = HEADS[i] != null ? HEADS[i] : U(34) + (i - 3) * U(6);
+    return T('figm', mx - SB * 48, hb + 24.75, 43, tx(m.numeral || String(i + 1)), { cls: 'rp-fig', attrs: 'aria-hidden="true"' })
+      + T('h4', tx0, hb, tw, tx(m.head), { tag: 'h3', k: `moves.${i}.head` })
+      + T('body', tx0, hb + SYS.b, tw, tx(m.text), { k: `moves.${i}` });
+  }).join('') + `</div>`;
+  // Rule 04.4's hinge divider: B's 24 px master at 18 pt on a 0.75 pt Charcoal line across the main field, 9 pt clear each side
+  const ly = U(26), bw = 18 * 21 / 24, bx = mx + MAIN_W / 2 - bw / 2;
+  h += `<div class="rp-grp" data-part="hinge" aria-hidden="true">` + RULE(mx, ly, bx - 9 - mx, 0.75, '--oa-color-identity-hinge-divider-on-newsprint')
+    + RULE(bx + bw + 9, ly, mx + MAIN_W - (bx + bw + 9), 0.75, '--oa-color-identity-hinge-divider-on-newsprint')
+    + mk(AMPB24, bx, ly - 9, bw, 18, { cls: 'rp-hinge', part: 'hinge-b' }) + `</div>`;
+  if (after !== 2) ctx.faults.push(`page ${n}: the hinge divider after move ${after}; the template draws it after move 2`);
+  h += rail(n, ctx, U(14), U(14));
+  return h + foot(n);
+};
+
+// T16 The ask (page 16): Headline XL; the one ask card (keyline round it, the wordless red band one unit tall with its
+// Charcoal foot rule, 12 pt padding): the day at Figure XXL, the date and time at Headline, the place, the step; under the
+// card two parts side by side, what to bring and how public comment runs
+TEMPLATES.ask = async (n, P, ctx) => {
+  const x = X0(n), ix = x + 12, iw = LIVE_W - 24, rx = CX(n, 6);
+  let h = head(n, P);
+  h += T('headxl', x, U(7), LIVE_W, lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  const D = opt(n, 'date') || {};
+  const full = D.full || `⟦A44.${n}.date.full⟧`;
+  // the date's own words broken where its commas fall, after the weekday and after the year ("Tuesday," / "November 10,
+  // 2026," / "7 p.m.")
+  const parts_ = full.split(', ');
+  const date_lines = parts_.length >= 4 ? [parts_[0] + ',', `${parts_[1]}, ${parts_[2]},`, parts_.slice(3).join(', ')] : [full];
+  const day = (String(D.date || '').match(/\d+/) || [''])[0];
+  const step_l = LN('ask', 2), card_foot = U(29) + (step_l - 1) * 22 + 0.24 * 20 + 12;
+  h += `<div class="rp-grp rp-card" data-part="card">`
+    + `<i class="rp-cardbox" aria-hidden="true" style="left:${x}pt;top:${U(13)}pt;width:${LIVE_W}pt;height:${r3(card_foot - U(13))}pt"></i>`
+    + `<i class="rp-band" aria-hidden="true" data-red="working" data-red-job="the step a reader can take now" style="left:${x + 0.75}pt;top:${U(13) + 0.75}pt;width:${LIVE_W - 1.5}pt;height:${SYS.b - 0.75}pt"></i>`
+    + RULE(x, U(14), LIVE_W, 0.75, '--oa-color-border-strong-on-newsprint')
+    + (day ? T('figxxl', ix - SB * 198, U(27), rx - ix, tx(day), { cls: 'rp-fig', attrs: 'aria-hidden="true" data-part="day"' }) : '')
+    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(date_lines), { tag: 'p', cls: 'rp-tab', attrs: 'data-part="date"' })
+    + T('intro', rx, U(25), x + LIVE_W - 12 - rx, tx(wd(n, 'place')), { k: 'place', attrs: 'data-part="place"' })
+    + T('h3', ix, U(29), iw, tx(wd(n, 'ask')), { tag: 'p', k: 'ask', attrs: 'data-part="step"' })
+    + `</div>`;
+  // two parts under the card: what to bring (a list in the 12 pt hang) and how public comment runs
+  const bring = opt(n, 'bring') || {}, how = opt(n, 'how') || {};
+  h += `<div class="rp-grp" data-part="parts">`
+    + T('h4', x, U(34), SPAN(6), tx(bring.head || `⟦A44.${n}.bring.head⟧`), { tag: 'h3' })
+    + `<ul class="rp-t rp-body rp-list" data-bl="${U(35)}" style="left:${x}pt;top:${top_px('body', U(35))}px;width:${SPAN(6)}pt">${(bring.items || []).map((it) => `<li>${tx(it)}</li>`).join('')}</ul>`
+    + T('h4', CX(n, 7), U(34), SPAN(6), tx(how.head || `⟦A44.${n}.how.head⟧`), { tag: 'h3' })
+    + T('body', CX(n, 7), U(35), SPAN(6), tx(how.text || `⟦A44.${n}.how.text⟧`), { k: 'how' }) + `</div>`;
+  return h + foot(n);
+};
+
+// T17 Follow-through (page 17): Headline XL; the intro; the checklist (each item a 9 pt keyline box, its foot on the item's
+// first baseline, the text in a 21 pt hang); then two parts in the main field; the rail beside them
+TEMPLATES['follow-through'] = async (n, P, ctx) => {
+  const x = X0(n), mx = MAIN_X(n);
+  let h = head(n, P);
+  h += T('headxl', x, U(7), LIVE_W, lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('intro', x, U(12), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
+  const cl = opt(n, 'checklist') || {};
+  h += `<div class="rp-grp" data-part="checklist">` + T('h4', mx, U(16), MAIN_W, tx(cl.head || `⟦A44.${n}.checklist.head⟧`), { tag: 'h3' })
+    + `<ul class="rp-checks">` + (cl.items || []).map((it, i) => {
+      const bl = U(18 + 3 * i);
+      return `<li>` + `<i class="rp-box" aria-hidden="true" style="left:${mx}pt;top:${r3(bl - 9)}pt"></i>` + T('body', mx + 21, bl, MAIN_W - 21, tx(it), { tag: 'span', k: `checks.${i}` }) + `</li>`;
+    }).join('') + `</ul></div>`;
+  const parts = opt(n, 'parts') || [];
+  const PB = [U(28), U(36)];
+  h += `<div class="rp-grp" data-part="parts">` + parts.slice(0, 2).map((pt, i) => T('h4', mx, PB[i], MAIN_W, tx(pt.head), { tag: 'h3' })
+    + T('body', mx, PB[i] + SYS.b, MAIN_W, tx(pt.text), { k: `parts.${i}` })).join('') + `</div>`;
+  h += rail(n, ctx, U(16), U(16));
+  return h + foot(n);
+};
+
+// R11 raised (page 18): the sources table across twelve columns (records in Inter 600 in columns 1 to 3, sources in body in
+// 4 to 12, each row's lines a unit apart, a Stone hairline 16.5 pt under each row's last line); method and what is invented
+// in two halves from 528; no lockmark, no strip
+TEMPLATES.sources = async (n, P, ctx) => {
+  const x = X0(n), sx = CX(n, 4), sw = SPAN(9);
+  let h = head(n, P, { no_lockmark: true });
+  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  const t = opt(n, 'table') || { head: [], rows: [] };
+  // a real table on the grid: the head row 33 pt with its baseline on 181.5 over a 1.5 pt rule on 198; each row as tall as
+  // its lines plus one unit, its first baseline one unit under its top, a Stone hairline at its foot (measured line counts)
+  const pad = (st) => r3(SYS.b - blo(st) / PX);
+  let y = U(13), rows = '', rules = RULE(x, U(12), LIVE_W, 1.5, '--oa-color-border-strong-on-newsprint');
+  t.rows.forEach((r, i) => {
+    const ln = Math.max(LN(`src.${i}.r`, 1), LN(`src.${i}.s`, 1)), hgt = (ln + 1) * SYS.b;
+    rows += `<tr><th scope="row" class="rp-cell rp-strong" data-k="src.${i}.r" data-bl="${r3(y)}" style="height:${hgt}pt;padding-top:${pad('strong')}pt">${tx(r[0])}</th>`
+      + `<td class="rp-cell rp-body" data-k="src.${i}.s" style="padding-top:${pad('body')}pt">${tx(r[1])}</td></tr>`;
+    rules += RULE(x, y + ln * SYS.b, LIVE_W, 0.75, '--oa-color-border-hairline-on-newsprint');
+    y += hgt;
+  });
+  if (y - SYS.b > U(30) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the sources table's last rule falls on ${r3(y - SYS.b)} pt, past 495`);
+  h += `<table class="rp-srctbl" data-part="table" style="left:${x}pt;top:${U(10)}pt;width:${LIVE_W}pt"><colgroup><col style="width:${SPAN(3) + SYS.gut}pt"><col style="width:${sw}pt"></colgroup>`
+    + `<thead><tr><th scope="col" class="rp-cell rp-label" data-bl="${U(11)}" style="height:33pt;padding-top:${pad('label')}pt">${tx(t.head[0] || '')}</th><th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[1] || '')}</th></tr></thead>`
+    + `<tbody>${rows}</tbody></table><div class="rp-grp" aria-hidden="true">${rules}</div>`;
+  const m = opt(n, 'method') || {}, inv = opt(n, 'invented') || {};
+  h += `<div class="rp-grp" data-part="method">` + T('h4', x, U(32), SPAN(6), tx(m.head || ''), { tag: 'h3' }) + T('body', x, U(33), SPAN(6), tx(m.text || ''), { k: 'method' }) + `</div>`;
+  h += `<div class="rp-grp" data-part="invented">` + T('h4', CX(n, 7), U(32), SPAN(6), tx(inv.head || ''), { tag: 'h3' }) + T('body', CX(n, 7), U(33), SPAN(6), tx(inv.text || ''), { k: 'invented' }) + `</div>`;
+  return h + foot(n);
+};
+
+// T18 About this brief (page 19): how it was made, how to cite it, the colophon in the main field; the L6 editorial
+// signature across the foot, placed by its ink (the wordmark's ink on x 48, the lockmark's ending on x 552, its foot on
+// 693), from the parts s-03-l6.html composes at its minimum (884 by 189.4 px), drawn about 1.20 times that
+const LOCKD = 'work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg';
+const TAG1 = 'work/build/assets/identity/reexport/20261028_Tagline-1-Line-Reexported.svg';
+TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
+  const x = X0(n);
+  let h = head(n, P, { no_lockmark: true });
+  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  const made = opt(n, 'made') || {}, cite = opt(n, 'cite') || {};
+  h += `<div class="rp-grp" data-part="made">` + T('h4', x, U(12), MAIN_W, tx(made.head || `⟦A44.${n}.made.head⟧`), { tag: 'h3' }) + T('body', x, U(13), MAIN_W, tx(made.text || ''), { k: 'made' }) + `</div>`;
+  h += `<div class="rp-grp" data-part="cite">` + T('h4', x, U(21), MAIN_W, tx(cite.head || `⟦A44.${n}.cite.head⟧`), { tag: 'h3' }) + T('body', x, U(22), MAIN_W, tx(cite.text || ''), { k: 'cite' }) + `</div>`;
+  h += T('caption', x, U(29), MAIN_W, (wd(n, 'colophon', 'list') || []).map(tx).join('<br>'), { k: 'colophon', attrs: 'data-part="colophon"' });
+  // L6: s pt a minimum px, from the ink's span (wordmark left 50.5, lockmark right 832.55) onto x 48 to 552
+  const s_ = (552 - 48) / (739.1 + 93.45 - 50.5), x0 = 48 - 50.5 * s_, y0 = U(42) - (47.3 + 93.45) * s_;
+  h += `<div class="rp-grp rp-l6" data-part="strip" role="img" aria-label="${esc(wd(n, 'strip_read_aloud'))}">`
+    + mk(WMD, x0 + 50.5 * s_, y0 + 61.4 * s_, 290.56 * s_, 32.08 * s_, { cls: 'rp-l6-wm', red: 'signature', part: 'l6-wordmark' })
+    + mk(TAG1, x0 + 50.5 * s_, y0 + 116.9 * s_, 229.42 * s_, 12.63 * s_, { cls: 'rp-l6-tag', part: 'l6-tagline' })
+    + mk(LOCKD, x0 + 739.1 * s_, y0 + 47.3 * s_, 93.45 * s_, 93.45 * s_, { cls: 'rp-l6-lock', red: 'signature', part: 'l6-lockmark' }) + `</div>`;
   return h + foot(n);
 };
 
@@ -721,6 +961,21 @@ ${style_css()}
 .rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-num{text-align:right}
 .rp-chartchip{white-space:nowrap}
+.rp-cards{transform-origin:0 0}
+.rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
+.rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}
+.rp-tab{font-variant-numeric:tabular-nums}
+.rp-list{list-style:none;padding:0}
+.rp-list li{position:relative;padding-left:12pt}
+.rp-list li::before{content:"";position:absolute;left:0;top:7.5pt;width:4pt;height:0.75pt;background:currentColor}
+.rp-checks{list-style:none;margin:0;padding:0}
+.rp-box{position:absolute;display:block;box-sizing:border-box;width:9pt;height:9pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
+.rp-hinge{color:var(--oa-color-identity-hinge-divider-on-newsprint)}
+.rp-srctbl{position:absolute;margin:0;border:0;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.rp-srctbl th,.rp-srctbl td{box-sizing:border-box;text-align:left;vertical-align:top;padding:0;padding-right:12pt}
+.rp-srctbl td{padding-right:0}
+.rp-l6{position:absolute;left:0;top:0;width:100%;height:100%}
+.rp-l6 .rp-mk{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-keynum{font-variant-numeric:tabular-nums}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
@@ -875,6 +1130,8 @@ function page_facts() {
     if (!rects.length) continue;
     const svg = el.closest('svg');
     let size = parseFloat(cs.fontSize);
+    // a card form set by zoom (the kit's HTML cards): the size as drawn
+    for (let e = el; e && e !== page; e = e.parentElement) { const z = parseFloat(getComputedStyle(e).zoom || '1'); if (z && z !== 1) size *= z; }
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     out.words.push({ text: t, size: Math.round(size * 100) / 100, weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, cls: String(el.getAttribute('class') || ''), rects });
   }
@@ -894,7 +1151,7 @@ function page_facts() {
     pr.remove();
   });
   // each block's lines, for the craft checks: a line's text and its width, read character by character
-  out.blocks = [...page.querySelectorAll('.rp-t')].map((el) => {
+  out.blocks = [...page.querySelectorAll('.rp-t, .rp-cell')].map((el) => {
     const lines = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let cur = null;
@@ -997,6 +1254,9 @@ ${body_css}</style>
 
 export async function build({ r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens }) {
   const faults = [];   // each page's own, from its last setting
+  // "craft": "warn" (a draft while the words and specs settle): each page's layout and line faults are held, listed in the
+  // build's output and the facts, and the plate is marked a draft, so the guide build warns where a chapter places it
+  const held = [];
   if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} word(s) stand in as keys until the generator prints them: ${r.stands.slice(0, 6).join(', ')}${r.stands.length > 6 ? ', …' : ''}`);
   const kit_css = KIT_CSS.css || '';
   const views = [], frames = [], symbols = {};
@@ -1030,7 +1290,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
       ctx = { ...ctx, lines, hyph, anchors: f.anchors, pass: pass + 1 };
       if (same) break;
     }
-    faults.push(...pfaults);
+    (spec.craft === 'warn' ? held : faults).push(...pfaults);
     r.pages[r.pages.indexOf(pg0)] = pg;
     const vf = [];
     for (const b of f.baselines) if (Math.abs(b.got - b.want) > 0.1) vf.push(`a block's first baseline sits at ${b.got} pt, not ${b.want} ("${b.text}")`);
@@ -1063,7 +1323,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     if (light && shares.newsprint != null && (shares.newsprint < 60 || shares.newsprint > 85)) cr.push(`Newsprint covers ${shares.newsprint} percent of the page, outside Rule 05.1's 60 to 85 for a light view`);
     if (shares.red != null && shares.red > 5) vf.push(`red covers ${shares.red} percent of the page, over Rule 05.1's 5`);
     if (strict) vf.push(...cr);
-    faults.push(...vf.map((x) => `page ${n}: ${x}`));
+    (spec.craft === 'warn' ? held : faults).push(...vf.map((x) => `page ${n}: ${x}`));
     if (exporting) manifest.files.push({ file: png, spec: spec.id, platform: null, format: 'png', theme: 'light', size: '1,632 by 2,112 px', expect: { width: 1632, height: 2112 }, note: `proof of page ${n} at 96 ppi, drawn at 2x, the trim without its bleed` });
     const X2 = (q) => q.map((v) => +(v * 2).toFixed(2));
     facts.views.push({ key, png: exporting ? png : null, w: W_PX * 2, h: H_PX * 2, page: n, live: X2(live), floor_px: +(10 * PX * 2).toFixed(2),
@@ -1181,9 +1441,15 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     console.log(`  ${spec.id} reader: ${reader_pages.length} page(s), ${Buffer.byteLength(rh).toLocaleString('en-US')} bytes with every frame and words block; controls and words ${(Buffer.byteLength(rh) - reader_pages.reduce((a, x) => a + Buffer.byteLength(x.frame), 0)).toLocaleString('en-US')} bytes`);
   }
   facts.faults = faults;
+  facts.held = held;
+  if (held.length) {
+    console.log(`  ${spec.id}: ${held.length} page fault(s) held while the content file says "craft": "warn" (a draft plate):`);
+    held.forEach((x) => console.log('    held: ' + x));
+  }
+  const words_from = held.length ? `a draft: ${held.length} page fault(s) held ("craft": "warn" in ${spec.id}'s content file)` : r.words_from;
   return {
     faults, kit_css, sprite: identity_sprite(symbols),
     plates: [{ id: spec.id, html: plate({ id: spec.id.toLowerCase(), head: r.plate.head || spec.id, line: r.plate.line, css: r.css, frames }) }],
-    guide: spec.guide ? { type, css: r.css, views, words_from: r.words_from, symbols, switch_words: r.switch_words, ...(r.words_records.length ? { words_records: r.words_records } : {}) } : null,
+    guide: spec.guide ? { type, css: r.css, views, words_from, symbols, switch_words: r.switch_words, ...(r.words_records.length ? { words_records: r.words_records } : {}) } : null,
   };
 }

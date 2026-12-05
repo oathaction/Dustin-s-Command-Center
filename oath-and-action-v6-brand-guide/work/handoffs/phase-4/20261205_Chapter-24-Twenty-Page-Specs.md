@@ -196,23 +196,28 @@ A figure set as page type is the page's own sentence in figures, beside its word
 
 A small drawing of the twenty pages as they pair, so a reader sees the shape of the argument before reading it: each page an outline 17 by 22 pt (the Letter ratio), light pages as 0.75 pt Charcoal outlines with no fill, the Charcoal pages filled Charcoal, page 8 filled Prussian; spreads paired with no gap, 6 pt between views; page numbers under each in caption, tabular; each act bracketed above its pages by a 0.75 pt Charcoal hairline with its numeral and name in the label style, and "End matter" over 18 and 19. It is a diagram of the booklet, never a picture of its pages: it draws no page's content, so it costs a few hundred bytes. It is read as part of page 2's alt.
 
-### 2.5 Names for the rule plates' parts (for R15-C3)
+### 2.5 Names for the rule plates' parts (for R15-C3; revised 01:56 UTC to the editor's thirteen rules)
 
-Each rule plate shows a page's part drawn from its part alone (V33), never a whole page a second time. The kit's part views, keys `pNN-<part>`:
+Each rule plate shows a page's part drawn from its part alone (V33), never a whole page a second time. The kit's views for chapter 24, keys as `phase4_ch24_build.py` asks for them (its `RULES` table, which waits for each one):
 
 | Key | What it draws | Rule |
 |---|---|---|
-| `p01-masthead` | The cover's masthead, numeral, kicker and title, at true size | 24.5 |
-| `p02-map` | The booklet map | 24.4 |
-| `p03-finding` | Page 3's first finding: its rule, figure, head and text | 24.6 |
-| `p04-head` | Page 4's question and numeral on Charcoal | 24.7 |
-| `p05-rail` | Page 5's main column beside its rail, one entry on its anchor's line | 24.2 |
-| `p10-lanes` | The top of page 10's lanes with its evidence line | 24.9 |
+| `pacing` | The pacing strip (5.3), above the reader in the chapter's opener | Opener |
+| `system` | A verso and a recto as bare grids: the trim, the bleed, the live line, the mirrored margins, the twelve columns and the rail, no content | 24.1 |
+| `p05-rail` | Page 5's main column beside its rail at true size, from the first part's head to the foot; its switch shows the baseline grid, on at first | 24.2 |
+| `p02-map` | The booklet map at true size | 24.4 |
+| `p01-masthead` | The cover's masthead, issue numeral, kicker and title | 24.5 |
+| `p01-crop` | The cover's lower part in the crop-of-B form: the dek, the acts, the date and B | 24.5 |
+| `p03-finding` | Page 3's first finding: its rule, figure, head, text and pages | 24.6 |
+| `p04-numeral` | Page 4's numeral, icon, kicker and question on Charcoal (the key Engineer R drew from the first list) | 24.7 |
+| `p05-photo` | Page 5 in its photograph form, whole: it is the form the reader does not show, so it is drawn once, here | 24.8 |
+| `p11-head` | Page 11's head: the kicker, the evidence line, the spread's headline and the measure line | 24.9 |
+| `s06-figures` | The case study spread's figure band across pages 6 and 7 (from 264 to 429 pt on both): the figures 20 and 0 on one baseline, their titles and measure lines | 24.10 |
 | `p16-card` | Page 16's ask card | 24.11 |
-| `p18-table` | Page 18's first two sources rows | 24.13 |
 | `p19-strip` | Page 19's colophon and the L6 strip | 24.12 |
+| `p18-table` | Page 18's head and first two sources rows | 24.13 |
 
-The rule list is in my notes (item 4) until the generator writes it; the editor titles each rule.
+Rule 24.3's plate is a drawing the generator makes from the running order (the eleven views, their tones, folios, lockmarks and the one red), so the kit draws nothing for it.
 
 ---
 

@@ -24,13 +24,11 @@
   "reader_question": "When is the service open, and when is Maria T. free?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
-  "grade_line": "From the service’s posted hours and one household’s day",
+  "grade_line": "From the service’s posted hours and her work schedule",
   "title": "Open hours end before free hours begin.",
-  "measure_line": "One weekday from 7 a.m. to 11 p.m., in two-hour blocks: when the service is open, and when Maria T. is free.",
+  "measure_line": "One weekday, 7 a.m. to 11 p.m., in two-hour blocks: the service’s open hours and her free hours.",
   "reading_guide": "The top row marks the blocks when the service is open, and the row under it the blocks when she is free. No block holds both.",
-  "notes": [
-    "The 40 units for public hours keep the service open 40 hours a week, 9 a.m. to 5 p.m. on weekdays. Maria T. works weekdays and is free from 7 to 9 p.m."
-  ],
+  "notes": [],
   "source_line": "Source: Town website, the service’s posted hours, October 2026; the household’s work schedules, October 2026.",
   "illustrative": "Illustrative data",
   "alt": "A grid of one weekday in eight two-hour blocks from 7 a.m. to 11 p.m.: the service is open in the four blocks from 9 a.m. to 5 p.m. and Maria T. is free in the block from 7 to 9 p.m., so no block holds both.",

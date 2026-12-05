@@ -41,21 +41,8 @@
   "labels": {
     "fields": [
       {
-        "field": "value",
-        "label": "Recorded steps",
-        "format": "integer",
-        "notes": {
-          "routes-earlier": "One of them, a committee hearing, was never held.",
-          "routes-now": "Each step has a named owner, as page 10 shows."
-        }
-      },
-      {
         "field": "steps",
         "label": "The steps, with who acts"
-      },
-      {
-        "field": "never_held",
-        "label": "Steps never held"
       }
     ],
     "rows": true
@@ -89,6 +76,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-8, DV15-1. Comparison cards (Rule 14.137): one width, one height, hairline edge, no fill, no ink by option, the same three fields in the same order; the never-held hearing keeps its number in the earlier route’s list and is named in its own field. The counts 5 and 4 are the data file’s; the page sets them large above the cards from the same rows."
+    "Chat 15, data lead: DV15a-8, DV15-1. Comparison cards (Rule 14.137): one width, one height, hairline edge, no fill, no ink by option, one field, the same on both cards: the steps with who acts, the never-held hearing keeping its number and its words in the earlier route’s list (the design director’s hand-over 4, page 12: the counts, their notes and the step never held set above the cards as page type from the same rows, so the cards do not say them twice). The table keeps every field: route, recorded steps, the steps and the steps never held."
   ]
 }

@@ -148,6 +148,7 @@ class Inks:
         self.untokened = {}   # hex -> count
         self.k_runs = []      # (page, x0, y0, x1, y1) of black-plate type, in PDF points from the media's bottom left
         self.k_lines = 0
+        self.k_turned = 0
         self.rich = 0
 
     def cmyk(self, rgb):
@@ -385,7 +386,10 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             out.extend(emit(df, ds))
             if df and df[0] == 'k':
                 x0, y0 = apply(trm, 0, 0)
-                inks.k_runs.append((page_no, round(x0, 2), round(y0, 2), round(size, 2)))
+                if trm[0] > 0 and abs(trm[1]) < 1e-6 and abs(trm[2]) < 1e-6:
+                    inks.k_runs.append((page_no, round(x0, 2), round(y0, 2), round(size, 2)))
+                else:
+                    inks.k_turned += 1   # turned type (a tent's face A): the plate reading samples upright runs only
             elif df and df[0] == 'rich':
                 inks.rich += 1
             out.append((operands, op))
@@ -1099,7 +1103,8 @@ def main(argv=None):
     rep['untokened_colors'] = inks.untokened
     if inks.untokened:
         rep['notes'].append('vector colors that are no token, converted by the profile: ' + ', '.join(sorted(inks.untokened)))
-    rep['black_plate'] = {'type_runs': len(inks.k_runs), 'lines_and_rules': inks.k_lines, 'four_color_type_runs': inks.rich}
+    rep['black_plate'] = {'type_runs': len(inks.k_runs) + inks.k_turned, 'upright_runs_read': len(inks.k_runs), 'turned_runs': inks.k_turned,
+                          'lines_and_rules': inks.k_lines, 'four_color_type_runs': inks.rich}
     if not a.no_proof and inks.k_runs:
         kp = k_proof(a.dst, inks.k_runs, work)
         cyans = sorted({v for r in kp if r['cyan_under_k100'] for v in r['cyan_under_k100']})

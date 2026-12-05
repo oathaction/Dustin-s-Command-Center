@@ -10,7 +10,8 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 01:28 UTC: `--page-words` skeletons of both generators written and run (Contracts, DD15-C1).
 - Running order revised: done, 01:44 UTC. Hand-over 1 revised in place for the creative director's Musts 1 to 6 and hand-over 2 rewritten with the rail first (mirrored to the outside edge, addendum 7.1): `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-overs 1 and 2: done, Engineer R's and the editor's now, 01:44 UTC.
 - 01:48 UTC: hand-overs 3 (pages 1 to 9, rewritten for the revised order), 4 (pages 10 to 20) and 5 (lengths and production) written. `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-overs 3 to 5: done, Engineer R's and the editor's now, 01:48 UTC.
-- 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested). Next: item 4, the generators in full (rule plans for chapters 24 and 25), then the probes (item 5).
+- 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested).
+- 02:00 UTC: item 4, both generators in full, waiting on kit views and a few words (Contracts DD15-C3 and DD15-C4, Requests). Next: item 5, the probes.
 
 ## Routine calls
 
@@ -77,6 +78,18 @@ Agreed with Engineer R's R15-C2 as amended at 01:26 UTC and the editor's module 
 
 The new templates' slot names arrive in hand-overs 2 to 4 of the twenty-page specs, lower case with underscores (R15-C2's rule). `tone` takes a third value, `prussian`, for page 8.
 
+### DD15-C3. What the chapter generators read from the editor's modules (written 02:00 UTC)
+
+Both generators read `W` and `R` from `phase4_ch24_words.py` and `phase4_ch25_words.py` in chapter 22's shape, and print a stand-in `⟦W.key⟧` or `⟦R.24.n.key⟧` for a word not written; they write nothing while a stand-in or a kit view is missing (`--check` lists both).
+- `W`: `title`, `instruction`, `intro` (at most two paragraphs), `opener_caption`, **`opener_alt`** (the opener specimen's alt: for chapter 24 the pacing strip above the reader; for chapter 25 the explainer's front beside the poster), `groups` [(before_rule, title, line)], `related_chapters` [(chapter, reason)], `sources`.
+- `R['24.n']` and `R['25.n']`: `title`, `rule`, `why`, `basis`, `specs` [(label, value)], `builders`, `correct_caption`, `correct_alt`, `failure_caption`, `failure_alt`; and the words a failure drawing prints, where it prints any: `R['24.10']['fail_figures']` (the two counts, ["4", "3"]), `R['24.11']['fail_band_words']` ("Save the date"), `R['24.12']['fail_tagline']` (the wrong tagline's lines), `R['25.2']['names']` ({'newsprint': 'Newsprint', ...} for the seven colors) and `R['25.2']['table_head']` (four heads: swatch, color, screen value as R, G, B, print value in CMYK), `R['25.3']['fail_title']`, `R['25.4']['fail_lines']` (the unsettled street and email lines), `R['25.6']['fail_labels']` (two party names), `R['25.7']['fail_date']`, `R['25.9']['table_head']` and its failure caption and alt.
+- Figures in Rule 25.2's table come from Engineer P's `work/build/app-kit/color/20261205_Print-Inks.json` (CMYK) and `tokens.json` (screen R, G, B), never typed. Rule 24.3's drawing comes from the generator's running order (tones, folios, lockmarks, the red).
+
+### DD15-C4. The kit views the chapters place (written 02:00 UTC)
+
+- Chapter 24 (A44, Engineer R): `pacing`, `system`, `p05-rail` (switch on: the baseline grid), `p02-map`, `p01-masthead`, `p01-crop`, `p03-finding`, `p04-numeral`, `p05-photo`, `p11-head`, `s06-figures`, `p16-card`, `p19-strip`, `p18-table`, and the reader (`data-oa-app-mode="reader"`). Hand-over 2, 2.5 says what each draws. Drawn at 01:58 UTC: `p01-masthead`, `p02-map`, `p03-finding`, `p04-numeral`, `p05-rail`, `p11-head`, `reader`, and the twenty pages.
+- Chapter 25 (Engineer P): A45 `front`, `back` (drawn) and `grid` (the single-sheet grid on Letter with the scale's styles at true size beside it, Rule 25.1); A46 `letter`; A47 `cover`, `content`, `data`; A48 `poster`; A49 `flat`, `standing`; and Rule 25.9's preflight summary as `work/build/app-kit/color/20261205_Preflight-Summary.json`, `{"rows": [[piece, check results ...]]}`, one row a piece in the editor's column order. Engineer P may rename any of these under "Requests"; the generator follows.
+
 ## Words for
 
 Rows for the editor's modules (`phase4_ch24_words.py`, `phase4_ch25_words.py`). Keys are proposals; the editor's "Contracts" names the real ones.
@@ -120,6 +133,12 @@ Engineers R and P build from these numbers.
 
 Also corrected, the creative director's small misses (fault 10): the tent's lockmark box on both faces at y 504 to 540, its foot on the wordmark's baseline; the action card's foot 12 pt under its last descenders (about 603), measured by the builder; page 2's opener entry takes "01" in the label style. P02's recast of P02.5 is the editor's (Words for).
 
+### Item 4: the generators, 01:28 to 02:00 UTC
+
+- `work/build/scripts/phase-4/phase4_ch24_build.py`: the running order (20 pages, checked on every run), `--page-words A44|A03|all` (DD15-C1), and the chapter in full on the editor's thirteen rules: each rule's correct plate from the kit's A44 views (DD15-C4) or, for Rule 24.3, a live HTML drawing of the eleven views from the running order (tones, folios, the lockmark's place, the one red); thirteen failure drawings made from tokens to match the editor's failure captions and alts (equal margins, a caption off the grid, two reds on a spread, dark pages facing, a photograph with B, a summary with no figures, red on an opener, a gray box, a chart across the fold, two counts that disagree, a worded red band with no keyline, a wrong tagline, a reading file as an imposed spread); the opener as the pacing strip above the reader; the imposition checked (each printer's spread sums to 21, the center sheet's inside face is 10 and 11); CSS pruned to the classes each plate uses, text bars drawn as one path. It writes nothing while a kit view or an editor's word is missing. At 01:58 UTC: 18 specimens built, 32,471 bytes before the kit's frames; 9 waiting on kit views, 3 words not written.
+- `work/build/scripts/phase-4/phase4_ch25_build.py`: `--page-words A45..A49|all` and the chapter on the editor's nine rules: correct plates from Engineer P's views, Rule 25.2's swatch table from the print inks file and tokens.json, Rule 25.9's preflight table from Engineer P's summary; eight failure drawings (small type at the foot, a tint as a screen, a title the bars contradict, an unsettled address, red on Prussian, a red line and a blue line, a crowded date, a tent face upside down). At 01:57 UTC: 9 specimens built, 18,313 bytes; 10 waiting, 8 words not written.
+- Neither generator has written a chapter, a specimen or a manifest yet (Not fixed, until the kit's views and the editor's words land).
+
 ### Item 3: the new and raised templates, 01:35 to 01:48 UTC
 
 `20261205_Chapter-24-Twenty-Page-Specs.md`:
@@ -132,6 +151,9 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 
 | To | File, key | What to do | Written |
 |---|---|---|---|
+| Editor | `phase4_ch24_words.py`, `phase4_ch25_words.py` | The words DD15-C3 lists that the generators print as stand-ins: `W['opener_alt']` in both; `R['24.10']['fail_figures']`, `R['24.11']['fail_band_words']`, `R['24.12']['fail_tagline']`; `R['25.2']['names']` and `['table_head']`, `R['25.3']['fail_title']`, `R['25.4']['fail_lines']`, `R['25.6']['fail_labels']`, `R['25.7']['fail_date']`, `R['25.9']['table_head']`, `['failure_caption']`, `['failure_alt']`; and 25.9's failure: a reading file with no tags, or a press file with an RGB image (my suggestion), so I draw it | 02:00 UTC |
+| Engineer R | `report-page.mjs`, plate A44 | The views DD15-C4 lists that are not drawn yet: `pacing`, `system`, `p01-crop`, `p05-photo`, `s06-figures`, `p16-card`, `p19-strip`, `p18-table` (I took your `p04-numeral` for Rule 24.7) | 02:00 UTC |
+| Engineer P | renderers for A45 to A49, `color/` | The views DD15-C4 lists (A45 `grid`; A46 `letter`; A47 `cover`, `content`, `data`; A48 `poster`; A49 `flat`, `standing`) and the preflight summary file for Rule 25.9 | 02:00 UTC |
 | Editor | `phase4_ch24_words.py`, `ORDER` | Set the twenty slugs of DD15-C2 (my "Contracts") in that order, and the added pages' words from the twenty-page specs as each hand-over lands. Page 4's opener keeps "Who do they answer to?"; pages 8 and 14 need opener titles in the atlas's voice (working: "What does the record show?" and a title for the turn to action), each two lines of at most 15 characters at 69 pt | 01:29 UTC |
 | Editor | `phase4_ch24_words.py`, every page | `tone`: `prussian` for page 8 | 01:29 UTC |
 | Editor | `phase4_ch24_words.py` | After the revised order (01:44 UTC): page 19's slug is `about` ("About this brief"); page 7's template is `case-study`; the cover's `acts` and `date`; page 3's `findings` (three, one an act, each `figure`, `head`, `text`, `pages`); page 5 has no headline (its quote heads the page; the claim may become the first part's head); page 7's figure 0 and its words; page 9's headline answers page 8's question; page 11's headline names both halves of the spread; the recto feet's part names ("Part one: The question" and so on, "End matter" on 18 and 19); every note as a rail entry (`rail`: kind, head, text); page 13's rail entry with the clerk's stated reason for the March 2026 change, from the invented record | 01:45 UTC |

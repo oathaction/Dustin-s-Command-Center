@@ -15,11 +15,14 @@ Engineer R (oa-engineer), chat 15, Phase 4. Owns the report renderer `work/build
 
 - 01:47 UTC: the reading PDF now runs Engineer P's step (`print-parts.mjs` `reading_pdf`, `pdf_tags.py --write --ua --foot-zone 80`, the running foot and folio hidden from the tags so they become pagination artifacts): **veraPDF `--flavour ua1` passes** on the twelve pages built so far (scratch, 01:48 UTC). The press PDF runs Engineer P's tool with 0 preflight faults (largest total ink 261 percent). The reader is drawn (every page's frame once, its words block, the controls, the true-size lines) and walked at four widths in a scratch harness (under "Tested"). Templates drawn: cover (with the acts and date), contents (acts, front and end row, booklet map), key findings, opener (numeral, pillar icon and word), narrative, case study, feature chart, system map, evidence, back cover. Waiting on the revised hand-over 3 (the design director withdrew it at 01:44 to rewrite it for the mirrored rail) before setting their final positions.
 
+**First look pages: done, 01:58 UTC.** All twenty pages are built through the kit from the generator's words and the data lead's charts (S100, S101, S103, S108, S109, S110), on hand-overs 3 and 4 as written by 01:55 UTC: `work/build/app-kit/plates/a44.json` (views `p01` to `p20`, six rule-plate parts and the reader) and `work/build/exports/phase-4/20261205_Research-Brief-01-Page-NN-Proof-1632x2112.png`, with the twenty-page reading PDF (543,354 bytes) and press PDF (4,023,506 bytes). The first look's pages: the cover (p01), Key findings (p03), the center spread (p10 in its full-page form, p11 raised). The plate is a **draft** (`"craft": "warn"`): 21 page faults are held, every one a words or spec mismatch listed under "Requests" (rail anchors to slots no page draws, three overflows, page 16's date line past the card, page 12's cards showing every field), and the guide build warns where chapter 24 places it until they clear. **Bytes as placed** (each frame as the plate holds it): pages 1 to 20, 111,384 bytes in all (2,207 to 11,859 a page); the reader's controls and twenty words blocks, 27,897 more (141,741 with every frame); the six part views, 13,464; the report's style once, `report-page.css`, before the hook scopes it (size below under "Tested").
+
 ## Shared-file edits (announced before each)
 
 - 01:29 UTC: **the exports manifest** (`work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json`): the kit adds A44's page 3 entries (the proof PNG and the one-page reading PDF) and I take out A03's two chat 10 studio-sample entries and their two files (brief 4.3.7; git keeps them). No other application's entry or file moves; proved by diff below under "Tested".
 
 - 01:34 UTC: **the exports manifest** again: A44's entries become pages 1, 3, 10 and 11's proofs and the four-page reading PDF (the creative director's first look). No other application's entry moves.
+- 01:56 UTC: **the exports manifest** again: A44's entries become all twenty pages' proofs, the twenty-page reading PDF and the press PDF (a draft plate, `"craft": "warn"`). No other application's entry moves.
 
 ## Routine calls
 
@@ -96,6 +99,16 @@ Until a word lands, the renderer prints a stand-in `⟦A44.pages.3.headline⟧` 
 ## Done
 
 ## Requests
+
+Asked 01:58 UTC, from the twenty-page build (hand-overs 3 and 4; held page faults listed by the build):
+
+- **Data lead, S103 on page 12.** Hand-over 4 asks the cards to show only "The steps, with who acts", since the counts and notes above them carry the other two fields; S103's `labels.fields` lists all three, so at 641 kit px the cards run from 528 to past the foot (the source line and the folio sit under them). Please set the fields to the steps alone (or a `show` the kit honours).
+- **Data lead and design director, S110 on page 13.** The timeline stands 367.7 pt at 641 kit px (280.5 to 648.2) against hand-over 4's 264 pt (to 544.5), so the notes start on 693 and the rail's two entries run to 775.5 and 805.75. Either the drawing shortens (one row an event, fewer words in the drawing) or the page drops the intro to one line.
+- **Design director, page 16.** At hand-over 4's positions "November 10, 2026," at Headline 32 runs past the card's right edge (it needs about 285 pt; columns 6 to 12 inside the padding give 277), and the day "10" at Figure XXL (about 240 pt wide from x 72) runs under the date lines that start at x 275. Please move the date column to columns 7 to 12 and set the date lines at 28 pt, or the day at Figure XL; I build whichever you write.
+- **Design director, page 10.** S100 in its four lanes stands about 360 pt at 641 kit px, so the full-page form fills 82.5 to about 445 and leaves 230 pt open above the source line. A drawing at 641 px cannot grow; the band under it needs a part (the reading guide, or the two public doors called out) or the one-page form.
+- **Editor and design director, rail anchors.** Pages 6 and 7 anchor every entry to `notes`, which neither page draws; page 9's six entries anchor to `example` (now the specimen's first line) and run to 764.5, past 693. Page 11's anchor `grade_line` is now the evidence line's baseline.
+- **Engineer P, the press PDF.** On twenty pages the preflight finds three Type 3 fonts with no name ("font [none] is Type 3"), new since pages 6, 7, 12 and 13 took the kit's S108, S109, S103 and S110; a kit label drawn with a halo (`paint-order: stroke`) is the likely source, as `pdf_tags.py --halo-paths` found for A43. And "10 runs of black-plate type never reach K100" (the first on page 3's evidence line, as before). Source: `/tmp/claude-0/s/581598346887/scratchpad/c15/engineer-r/out/a44/press-src.pdf`.
+- **Engineer P, the reading PDF.** veraPDF passes every rule on twenty pages but 7.2-20 ("LI element may contain only Lbl and LBody", 2): page 16's list of what to bring and page 17's checklist are HTML lists, which Chromium tags as LI holding NonStruct. Please have `--ua` turn an LI's NonStruct into LBody.
 
 Asked 01:51 UTC, from the scratch build of pages 1 to 9, 10, 11, 14 and 20 on hand-over 3 as rewritten at 01:55 UTC (each measured by the build; the line check reads the rendered lines):
 

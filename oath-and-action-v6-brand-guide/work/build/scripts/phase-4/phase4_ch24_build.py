@@ -35,6 +35,7 @@ import argparse
 import importlib.util
 import json
 import pathlib
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -117,6 +118,429 @@ def order():
     return out
 
 
+# ================================================================================================ the stage A helpers
+P2 = HERE.parent / 'phase-2'
+B = _load('stage_a_systems_build', P2)
+C = sys.modules['stage_a_systems_core']
+T = C.Tokens(C.TOKENS_JSON, C.TOKENS_CSS)
+ctx = B.Ctx(T, {}, 'final')
+KIT_PLATES = ROOT / 'work/build/app-kit/plates'
+NB = C.NBSP
+
+
+class Waiting(Exception):
+    """A plate whose frames come from the kit, or whose words come from the editor, and are not there yet."""
+
+
+STANDS = []
+
+
+def w(path, default=None):
+    """A word from the editor's module by key path (W.title, R.24.1.rule). A word not written yet is a stand-in, ⟦key⟧,
+    recorded so the chapter is not written with it (V33's tripwire: this file never types a reader's word)."""
+    cur = {'W': getattr(WD, 'W', {}), 'R': getattr(WD, 'R', {})}
+    keys = path.split('.')
+    if keys[0] == 'R':
+        keys = ['R', '.'.join(keys[1:3])] + keys[3:]
+    for k in keys:
+        if isinstance(cur, dict) and k in cur:
+            cur = cur[k]
+        else:
+            STANDS.append(path)
+            return default if default is not None else f'⟦{path}⟧'
+    return cur
+
+
+def _esc(x):
+    return str(x).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+# ================================================================================================ the rule plan
+# Thirteen rules, on the editor's R['24.1'] to R['24.13'] (DD15a-6.1's plan as the twenty pages change it; the rail is
+# part of Rule 24.1's page). Each: the kit's part views its correct plate shows (A44, hand-over 2, 2.5), or a drawing this
+# file makes from the running order; the failure it draws (as the editor's failure caption and alt describe it); its
+# tokens and its related chapters and rules.
+RULES = {
+    '24.1': dict(views=['system'], fail='equal_margins',
+                 tokens=['oa.color.surface.newsprint', 'oa.color.border.hairline.onNewsprint'],
+                 related=(['06', '07'], ['06.2', '07.1'])),
+    '24.2': dict(views=['p05-rail'], switch='on', fail='off_grid',
+                 tokens=['oa.type.title', 'oa.type.section', 'oa.type.figure', 'oa.type.quote', 'oa.type.body',
+                         'oa.type.caption'],
+                 related=(['06', '07'], ['06.1', '06.2', '06.4', '07.1', '07.4'])),
+    '24.3': dict(views=[], drawing='spreads', fail='two_reds',
+                 tokens=['oa.color.action.ask.fill.onNewsprint', 'oa.color.identity.signature.onNewsprint'],
+                 related=(['05', '08'], ['05.3', '08.2'])),
+    '24.4': dict(views=['p02-map'], fail='dark_facing',
+                 tokens=['oa.color.surface.charcoal', 'oa.color.surface.prussian'],
+                 related=(['05'], ['05.1'])),
+    '24.5': dict(views=['p01-masthead', 'p01-crop'], fail='photo_and_b',
+                 tokens=['oa.type.title', 'oa.color.text.primary.onNewsprint'],
+                 related=(['04', '12', '16'], ['04.8', '12.4', '16.8'])),
+    '24.6': dict(views=['p03-finding'], fail='withheld',
+                 tokens=['oa.type.figure', 'oa.type.h4'],
+                 related=(['13', '14'], ['13.1', '14.2'])),
+    '24.7': dict(views=['p04-numeral'], fail='red_opener',
+                 tokens=['oa.color.surface.charcoal', 'oa.color.surface.prussian', 'oa.color.text.secondary.onCharcoal',
+                         'oa.color.text.primary.onPrussian'],
+                 related=(['05', '09'], ['05.1', '05.3', '09.4'])),
+    '24.8': dict(views=['p05-photo'], fail='gray_box',
+                 tokens=['oa.color.border.strong.onNewsprint'],
+                 related=(['16'], ['16.1', '16.5', '16.8'])),
+    '24.9': dict(views=['p11-head'], fail='across_fold',
+                 tokens=['oa.chart.color.chip.fill.onNewsprint', 'oa.color.tint.stoneN70'],
+                 related=(['14', '15'], ['14.2', '14.6'])),
+    '24.10': dict(views=['s06-figures'], fail='disagree',
+                  tokens=['oa.type.figure'],
+                  related=(['13', '14'], ['13.8', '14.14'])),
+    '24.11': dict(views=['p16-card'], fail='band_no_keyline',
+                  tokens=['oa.color.action.ask.fill.onNewsprint', 'oa.color.border.strong.onNewsprint'],
+                  related=(['05'], ['05.3', '05.5'])),
+    '24.12': dict(views=['p19-strip'], fail='wrong_tagline',
+                  tokens=['oa.color.identity.signature.onNewsprint', 'oa.color.surface.charcoal'],
+                  related=(['02', '03', '08'], ['03.2', '08.2'])),
+    '24.13': dict(views=['p18-table'], fail='imposed_reading',
+                  tokens=['oa.color.surface.newsprint'],
+                  related=(['05', '19'], ['05.2'])),
+}
+
+# The press sheets (the twenty-page specs, hand-over 5): each printer's spread sums to 21; the center sheet's inside face is
+# the center spread. Checked here so the running order and the imposition never drift apart.
+IMPOSITION = [((20, 1), (2, 19)), ((18, 3), (4, 17)), ((16, 5), (6, 15)), ((14, 7), (8, 13)), ((12, 9), (10, 11))]
+if any(a + b != 21 for sh in IMPOSITION for a, b in sh):
+    raise SystemExit('imposition: a printer’s spread does not sum to 21')
+if (10, 11) != IMPOSITION[-1][1] or CENTER != (10, 11):
+    raise SystemExit('imposition: the center sheet’s inside face is not pages 10 and 11')
+
+
+# ================================================================================================ the kit's plates
+def kit_plate(aid):
+    f = KIT_PLATES / f'{aid.lower()}.json'
+    if not f.exists():
+        raise Waiting(f'the kit has not drawn {aid} yet (work/build/app-kit/plates/{aid.lower()}.json)')
+    return json.loads(f.read_text())
+
+
+def views_of(aid):
+    try:
+        return {v['key']: v for v in kit_plate(aid).get('views', [])}
+    except Waiting:
+        return {}
+
+
+def app(aid, keys, switch=None, mode=None):
+    """The kit's placeholder (contract C4, R15-C3) for views the kit has drawn; Waiting until each one is in its plate."""
+    have = views_of(aid)
+    miss = [k for k in keys if k not in have]
+    if not have:
+        kit_plate(aid)
+    if miss:
+        raise Waiting(f'{aid} has no view {", ".join(miss)} yet (hand-over 2, 2.5)')
+    v = f' data-oa-app-views="{" ".join(keys)}"' if keys else ''
+    sw = f' data-oa-app-switch="{switch}"' if switch else ''
+    md = f' data-oa-app-mode="{mode}"' if mode else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}{md}></div>'
+
+
+# ================================================================================================ layout
+BASE = (f'.w{{{ctx.ty("body")};color:var(--oa-color-text-primary);max-width:100%}}:where(.w) :where(p){{margin:0}}'
+        '.w *{box-sizing:border-box}'
+        f'.cap{{{ctx.ty("caption")};color:var(--oa-color-text-secondary)}}.mt16{{margin-top:16px}}.mt24{{margin-top:24px}}'
+        f'.tb{{border-collapse:collapse;width:100%;{ctx.ty("bodySmall")}}}.tb th{{{ctx.ty("label")};text-align:left;'
+        f'padding:8px 12px 8px 0;border-bottom:2px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
+        f'.tb td{{padding:8px 12px 8px 0;border-bottom:1px solid {ctx.v("oa.color.border.hairline.onNewsprint")};'
+        'vertical-align:top}.tb td.n{text-align:right;font-variant-numeric:tabular-nums}'
+        '.sc svg{display:block;width:100%;max-width:40rem;height:auto}')
+# the schematic's inks, by token only (no literal color in a specimen)
+SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
+      f'.dk{{fill:{ctx.v("oa.color.surface.charcoal")};stroke:{ctx.v("oa.color.surface.charcoal")};stroke-width:1.5}}'
+      f'.pr{{fill:{ctx.v("oa.color.surface.prussian")};stroke:{ctx.v("oa.color.surface.prussian")};stroke-width:1.5}}'
+      f'.tx{{fill:{ctx.v("oa.color.tint.stoneN70")}}}.tx2{{fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+      f'.gl{{stroke:{ctx.v("oa.color.border.hairline.onNewsprint")};stroke-width:1;fill:none}}'
+      f'.rd{{fill:{ctx.v("oa.color.palette.pillarRed")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
+      f'.rdn{{fill:{ctx.v("oa.color.palette.pillarRed")}}}'
+      f'.st{{fill:{ctx.v("oa.color.palette.stone")}}}.ln{{stroke:{ctx.v("oa.color.border.strong.onNewsprint")};'
+      'stroke-width:1.5;fill:none}.fd{stroke-dasharray:6 4}'
+      f'.fo{{{ctx.ty("label")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+      f'.fg{{{ctx.ty("figure", fixed="ceil")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+
+
+def css(extra=''):
+    return f'<style>{BASE}{extra}</style>'
+
+
+def spec(sid, html, rule, alt, kit=(), **kw):
+    kw.setdefault('readable', True)
+    ctx.spec(sid, prune(html), CH, rule, alt, **kw)
+    return sid
+
+
+def svg(vw, vh, body, label=None):
+    return (f'<div class="sc"><svg viewBox="0 0 {vw} {vh}" width="{vw}" height="{vh}" aria-hidden="true" focusable="false">'
+            f'{body}</svg></div>')
+
+
+# Schematic pages: a Letter page 612 by 792 drawn at a quarter, so a spread is 306 by 198
+PW, PH = 153, 198
+
+
+def page(x, y=0, cls='pg'):
+    return f'<rect class="{cls}" x="{x}" y="{y}" width="{PW}" height="{PH}"/>'
+
+
+def lines(x, y, w_, n, step=6, h=2.5, cls='tx'):
+    """n lines of text as bars, one path (the last line shorter, as a paragraph's last line is)."""
+    d = ''.join(f'M{x} {y + i * step:g}h{(w_ if i < n - 1 else w_ * 0.6):.1f}v{h}H{x}z' for i in range(n))
+    return f'<path class="{cls}" d="{d}"/>'
+
+
+def _split_top(sel):
+    parts, depth, cur = [], 0, ''
+    for c in sel:
+        depth += {'(': 1, '[': 1, ')': -1, ']': -1}.get(c, 0)
+        if c == ',' and depth == 0:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += c
+    return parts + [cur]
+
+
+def prune_css(css_, used):
+    """Keep only the rules whose classes the fragment uses (chapter 22's pruning, so a plate carries no unused style)."""
+    out, i = [], 0
+    while i < len(css_):
+        j = css_.find('{', i)
+        if j < 0:
+            out.append(css_[i:])
+            break
+        sel = css_[i:j].strip()
+        depth, k = 0, j
+        while True:
+            if css_[k] == '{':
+                depth += 1
+            elif css_[k] == '}':
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        body = css_[j + 1:k]
+        if sel.startswith(('@media', '@container', '@supports')):
+            inner = prune_css(body, used)
+            if inner.strip():
+                out.append(f'{sel}{{{inner}}}')
+        elif sel.startswith('@'):
+            out.append(f'{sel}{{{body}}}')
+        else:
+            keep = [q for q in _split_top(sel) if all(c in used for c in re.findall(r'\.([A-Za-z][\w-]*)', q))]
+            if keep:
+                out.append(','.join(keep) + '{' + body + '}')
+        i = k + 1
+    return ''.join(out)
+
+
+def prune(html):
+    bare = re.sub(r'<style\b[^>]*>.*?</style>', '', html, flags=re.S)
+    used = {c for v in re.findall(r'class="([^"]*)"', bare) for c in v.split()}
+    out = re.sub(r'(<style\b[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + prune_css(m.group(2), used) + m.group(3),
+                 html, flags=re.S)
+    return out.replace('<style></style>', '')
+
+
+# ------------------------------------------------------------------------------------------------ the failure drawings
+def f_equal_margins():
+    """Two facing pages with equal margins: the gap at the fold twice the outside margin (the editor's 24.1 alt)."""
+    m = 13.5   # 54 pt of 612 at a quarter
+    blk = lambda x0: lines(x0, 16, PW - 2 * m, 26, 6.5)
+    return svg(2 * PW + 2, PH + 2, page(1, 1) + page(PW + 1, 1) + blk(1 + m) + blk(PW + 1 + m))
+
+
+def f_off_grid():
+    """Two columns under baseline lines; the right column on 12 pt leading drifts between the lines by its fourth."""
+    grid = ''.join(f'<line class="gl" x1="10" y1="{30 + i * 8.25:.2f}" x2="143" y2="{30 + i * 8.25:.2f}"/>' for i in range(18))
+    left = ''.join(f'<rect class="tx2" x="12" y="{30 + i * 8.25 - 3:.2f}" width="58" height="2.5"/>' for i in range(10))
+    right = ''.join(f'<rect class="tx2" x="80" y="{30 + i * 6 - 3:.2f}" width="58" height="2.5"/>' for i in range(14))
+    return svg(PW + 2, PH + 2, page(1, 1) + grid + left + right)
+
+
+def f_two_reds():
+    """Two facing pages, a red bar on the left and a red button on the right."""
+    return svg(2 * PW + 2, PH + 2, page(1, 1) + page(PW + 1, 1) + lines(14, 30, 110, 6) + lines(PW + 14, 30, 110, 6)
+               + '<rect class="tx" x="14" y="90" width="60" height="10"/><rect class="rd" x="14" y="106" width="96" height="10"/>'
+               + '<rect class="tx" x="14" y="122" width="44" height="10"/>'
+               + f'<rect class="rd" x="{PW + 14}" y="140" width="70" height="18" rx="2"/>')
+
+
+def f_dark_facing():
+    """A row of page outlines in which two dark pages sit side by side in one pair."""
+    out = ''
+    for i, cls in enumerate(['pg', 'pg', 'pg', 'dk', 'dk', 'pg', 'pg', 'pg']):
+        x = 1 + i * 30 + ((i + 1) // 2) * 8
+        out += f'<rect class="{cls}" x="{x}" y="1" width="30" height="39"/>'
+    return svg(282, 42, out)
+
+
+def f_photo_and_b():
+    """A cover with a photograph across its middle and a large ampersand cut by its corner."""
+    return svg(PW + 2, PH + 2, page(1, 1) + lines(12, 20, 100, 2, 10, 6, 'tx2')
+               + '<rect class="st" x="12" y="70" width="129" height="70"/>'
+               + '<path class="dk" d="M96 150c34 0 56 22 56 49h-66c0-14 4-30 10-49z"/>')
+
+
+def f_withheld():
+    """A summary page of three paragraphs with no figures in them."""
+    return svg(PW + 2, PH + 2, page(1, 1) + lines(12, 18, 110, 2, 9, 6, 'tx2') + lines(12, 52, 125, 6, 6.5)
+               + lines(12, 100, 125, 6, 6.5) + lines(12, 148, 125, 6, 6.5))
+
+
+def f_red_opener():
+    """A dark page with a large question and a red line under it."""
+    ink = ctx.v('oa.color.text.primary.onCharcoal')
+    return svg(PW + 2, PH + 2, page(1, 1, 'dk') + f'<rect x="12" y="104" width="110" height="14" style="fill:{ink}"/>'
+               + f'<rect x="12" y="124" width="84" height="14" style="fill:{ink}"/><rect class="rdn" x="12" y="146" width="84" height="3"/>')
+
+
+def f_gray_box():
+    """A narrative page with a plain gray rectangle where a photograph would go."""
+    return svg(PW + 2, PH + 2, page(1, 1) + lines(12, 18, 110, 2, 8, 5, 'tx2') + '<rect class="st" x="12" y="50" width="129" height="64"/>'
+               + lines(12, 126, 120, 8))
+
+
+def f_across_fold():
+    """Two facing pages with a bar chart running across the fold, one bar split by it."""
+    bars = ''.join(f'<rect class="tx2" x="40" y="{70 + i * 20}" width="{wd}" height="12"/>' for i, wd in enumerate((240, 150, 90)))
+    return svg(2 * PW + 2, PH + 2, page(1, 1) + page(PW + 1, 1) + bars + f'<line class="ln" x1="{PW + 1}" y1="0" x2="{PW + 1}" y2="{PH + 2}"/>')
+
+
+def f_disagree():
+    """Two pages side by side, one printing one count and the other another for the same route (the editor's words)."""
+    figs = w('R.24.10.fail_figures', None)
+    a, b = (figs[0], figs[1]) if isinstance(figs, (list, tuple)) and len(figs) == 2 else ('⟦R.24.10.fail_figures⟧', '')
+    return svg(2 * PW + 2, PH + 2, page(1, 1) + page(PW + 1, 1)
+               + f'<text class="fg" x="14" y="80">{_esc(a)}</text><text class="fg" x="{PW + 14}" y="80">{_esc(b)}</text>'
+               + lines(14, 100, 110, 8) + lines(PW + 14, 100, 110, 8))
+
+
+def f_band_no_keyline():
+    """A card with a red band that holds white words and has no dark edge (the band's words are the editor's)."""
+    words = w('R.24.11.fail_band_words')
+    return svg(PW + 2, 90, f'<rect x="1" y="1" width="{PW}" height="88" style="fill:{ctx.v("oa.color.surface.newsprint")}"/>'
+               + '<rect class="rdn" x="1" y="1" width="153" height="18"/>'
+               + f'<text class="fo" x="8" y="13" style="fill:{ctx.v("oa.color.palette.white")}">{_esc(words)}</text>'
+               + lines(10, 32, 110, 5, 9, 4, 'tx2'))
+
+
+def f_wrong_tagline():
+    """A dark back cover with a tagline whose last words differ from the locked line (the editor's words)."""
+    t = w('R.24.12.fail_tagline', None)
+    t = t if isinstance(t, (list, tuple)) else ['⟦R.24.12.fail_tagline⟧']
+    ink = ctx.v('oa.color.text.primary.onCharcoal')
+    txt = ''.join(f'<text class="fo" x="12" y="{120 + i * 16}" style="fill:{ink}">{_esc(x)}</text>' for i, x in enumerate(t))
+    return svg(PW + 2, PH + 2, page(1, 1, 'dk') + txt)
+
+
+def f_imposed_reading():
+    """A PDF page showing the back cover beside the cover, as a printer's sheet lays them out."""
+    return svg(2 * PW + 2, PH + 2, page(1, 1, 'dk') + page(PW + 1, 1) + lines(PW + 14, 20, 110, 2, 12, 8, 'tx2')
+               + f'<line class="ln fd" x1="{PW + 1}" y1="0" x2="{PW + 1}" y2="{PH + 2}"/>')
+
+
+FAILS = {k[2:]: v for k, v in globals().items() if k.startswith('f_')}
+
+
+def d_spreads():
+    """Rule 24.3's drawing, from the running order: the eleven views as the booklet opens, each page's tone, its folio, the
+    view's lockmark as a small square where it sits and its one working red as a red bar in its keyline. Live HTML, so the
+    folios keep the caption size at every width and the views wrap whole, never splitting a spread. Folios only (figures)."""
+    o = {p_['n']: p_ for p_ in order()}
+    views = ''
+    for a, b in SPREADS:
+        pages = ''
+        for n in (a, b):
+            if n is None:
+                pages += '<span class="vp vh"></span>'
+                continue
+            p_ = o[n]
+            tone = {'dark': ' vd', 'prussian': ' vr'}.get(p_['tone'], '')
+            marks = ('<i class="vl"></i>' if p_['lockmark'] else '') + ('<i class="vx"></i>' if p_['red'] else '')
+            pages += f'<span class="vp{tone}">{marks}<b class="vn">{n}</b></span>'
+        views += f'<span class="vw">{pages}</span>'
+    return f'<div class="vs">{views}</div>'
+
+
+VS = ('.vs{display:flex;flex-wrap:wrap;gap:16px 8px}.vw{display:flex}'
+      f'.vp{{position:relative;display:block;width:40px;height:52px;margin-bottom:24px;'
+      f'background:{ctx.v("oa.color.surface.newsprint")};border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
+      '.vp+.vp{border-left-width:0}.vh{visibility:hidden}'
+      f'.vd{{background:{ctx.v("oa.color.surface.charcoal")};border-color:{ctx.v("oa.color.surface.charcoal")}}}'
+      f'.vr{{background:{ctx.v("oa.color.surface.prussian")};border-color:{ctx.v("oa.color.surface.prussian")}}}'
+      f'.vl{{position:absolute;top:4px;right:4px;width:6px;height:6px;background:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+      f'.vx{{position:absolute;left:5px;right:5px;top:26px;height:5px;background:{ctx.v("oa.color.palette.pillarRed")};'
+      f'outline:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
+      f'.vn{{position:absolute;left:0;right:0;top:56px;text-align:center;{ctx.ty("caption")};font-weight:400;'
+      f'font-variant-numeric:tabular-nums;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+
+
+# ------------------------------------------------------------------------------------------------ the plates
+def s_opener():
+    body = app('A44', ['pacing']) + '<div class="mt24">' + app('A44', [], mode='reader') + '</div>'
+    return spec('s-24-opener', css() + f'<div class="w">{body}</div>', None, w('W.opener_alt'),
+                notes='Drawn by the application kit: the pacing strip above the report reader (DD15a-3, R15-C3).')
+
+
+def correct(rid):
+    r = RULES[rid]
+    parts = []
+    if r['views']:
+        parts.append(app('A44', r['views'], r.get('switch')))
+    if r.get('drawing') == 'spreads':
+        parts.append(d_spreads())
+    html = css(SC + (VS if r.get('drawing') == 'spreads' else '')) + '<div class="w">' + ''.join(parts) + '</div>'
+    return spec(f's-24-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
+                notes=f'Drawn by the application kit (A44: {", ".join(r["views"]) or "none"})'
+                      + (' and a table of the editor’s words' if r.get('table') else '') + '.')
+
+
+def failure(rid):
+    r = RULES[rid]
+    html = css(SC) + '<div class="w" inert>' + FAILS[r['fail']]() + '</div>'
+    return spec(f's-24-{rid.split(".")[1]}-failure', html, rid, w(f'R.{rid}.failure_alt'), readable=False,
+                exempt=['red', 'contrast'], notes='A drawing of a fault, set as a picture and heard once by its alt.')
+
+
+def build_chapter():
+    """Chapter 24's JSON, its specimens and manifest. Raises nothing: returns what waits, so --check can report it."""
+    waiting = []
+    for f in [s_opener] + [lambda rid=rid: correct(rid) for rid in RULES] + [lambda rid=rid: failure(rid) for rid in RULES]:
+        try:
+            f()
+        except Waiting as e:
+            waiting.append(str(e))
+    rules = []
+    for rid in RULES:
+        sid = 's-24-' + rid.split('.')[1]
+        rel, rr = RULES[rid]['related']
+        rules.append({
+            'id': rid, 'title': w(f'R.{rid}.title'), 'rule': w(f'R.{rid}.rule'), 'tokens': RULES[rid]['tokens'],
+            'why': {'text': [w(f'R.{rid}.why')], 'basis': w(f'R.{rid}.basis')},
+            'correct': {'specimen': sid + '-correct', 'caption': w(f'R.{rid}.correct_caption')},
+            'failure': {'specimen': sid + '-failure', 'caption': w(f'R.{rid}.failure_caption')},
+            'specs': [{'label': a, 'value': b} for a, b in w(f'R.{rid}.specs', [])],
+            'related': rel, 'related_rules': rr, 'builders': w(f'R.{rid}.builders', []),
+        })
+    groups = w('W.groups', [])
+    ch = {
+        'number': CH, 'anchor': 'reports', 'title': w('W.title'), 'part': 'applications',
+        'opener': {'specimen': 's-24-opener', 'caption': w('W.opener_caption')},
+        'instruction': w('W.instruction'), 'intro': w('W.intro', []),
+        'groups': [{'before_rule': b, 'number': i, 'title': t, 'line': l} for i, (b, t, l) in enumerate(groups, 1)],
+        'rules': rules, 'extras': [],
+        'related_chapters': [{'chapter': c, 'reason': t} for c, t in w('W.related_chapters', [])],
+        'sources': w('W.sources', []),
+    }
+    return ch, waiting
+
+
 # ================================================================================================ page words
 APPS = ('A44', 'A03')
 
@@ -142,12 +566,6 @@ def page_words(aid):
     raise SystemExit(f'no application {aid}; use one of {", ".join(APPS)} or all')
 
 
-# ================================================================================================ the chapter
-def build_chapter():
-    """Chapter 24's JSON, its specimens and manifest (item 4 of the design director's brief). Skeleton: not built yet."""
-    return None
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='build in memory and report; write nothing')
@@ -157,10 +575,30 @@ def main():
         print(json.dumps(page_words(a.page_words), ensure_ascii=False, indent=1))
         return
     o = order()
-    ch = build_chapter()
-    if ch is None:
-        print(f'chapter 24: running order of {len(o)} pages checked; the chapter is not built yet (skeleton), nothing written')
+    ch, waiting = build_chapter()
+    stands = sorted(set(STANDS))
+    total = sum(len(s['html'].encode()) for s in ctx.specs.values())
+    print(f'chapter 24: running order of {len(o)} pages checked; {len(ch["rules"])} rules, {len(ctx.specs)} specimens built '
+          f'({total:,} bytes before the kit’s frames), {len(waiting)} waiting, {len(stands)} words not written yet')
+    for x in waiting:
+        print(f'  waiting: {x}')
+    if stands:
+        print(f'  words not written yet (the editor’s W and R): {", ".join(stands[:12])}{" and more" if len(stands) > 12 else ""}')
+    if a.check:
         return
+    if waiting or stands:
+        raise SystemExit('not written: the chapter waits for the kit’s views or the editor’s words')
+    B.check_chapter(ch)
+    OUT_CH.write_text(json.dumps(ch, indent=2, ensure_ascii=False) + '\n')
+    ours = set(ctx.specs)
+    for p_ in OUT_SP.glob('s-24-*.html'):
+        if p_.stem not in ours:
+            p_.unlink()
+    for sid, sp in ctx.specs.items():
+        (OUT_SP / f'{sid}.html').write_text(sp['html'])
+    MANIFEST.write_text(json.dumps(dict(sorted((k, v['meta']) for k, v in ctx.specs.items())), indent=1,
+                                   ensure_ascii=False) + '\n')
+    print(f'wrote {OUT_CH.relative_to(ROOT)}, {len(ctx.specs)} specimens, {MANIFEST.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':
