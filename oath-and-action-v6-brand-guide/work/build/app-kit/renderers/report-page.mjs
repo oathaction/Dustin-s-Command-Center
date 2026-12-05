@@ -390,6 +390,8 @@ function data_check(n, what, words, part, field, ctx) {
   if (own && own.data_part) part = own.data_part;
   const rows = data_rows(part);
   const want = [...new Set(rows.flatMap((r) => [String(r[field]), ...(r.figure != null && r.figure !== '' ? [String(r.figure).replace(/\D/g, '')] : [])]))];
+  // a printed total is held when it is the sum of the part's values (PR-3: a producer's data file need not carry the total)
+  if (part !== '*' && rows.length > 1 && rows.every((r) => /^\d+(\.\d+)?$/.test(String(r[field])))) want.push(String(rows.reduce((a, r) => a + +r[field], 0)));
   const got = words.map((x) => String(x).replace(/\D/g, ''));
   const off_ = got.filter((g) => !want.includes(g));
   if (want.length && off_.length) ctx.faults.push(`page ${n}: ${what} print ${off_.join(', ')}, which the data file's ${part} rows (${want.join(', ')}) do not hold (DV15-5)`);
@@ -741,7 +743,7 @@ TEMPLATES['case-study'] = async (n, P, ctx) => {
   if (src) h += T('caption', mx, U(42), MAIN_W, tx(src), { cls: 'rp-source', attrs: 'data-part="source"' });
   const t = opt(n, 'table');
   let floor = U(29);
-  if (t && t.head && t.head.length === 2) { h += rail_table(n, U(29), t); floor = U(29) + (t.rows.length + 3) * SYS.b + U(2); }
+  if (t && t.head && t.head.length === 2) { h += rail_table(n, U(29), t); floor = U(29) + (rt_lines(t) + 3) * SYS.b + U(2); }
   h += rail(n, ctx, floor, floor);
   return h + foot(n);
 };
@@ -749,15 +751,24 @@ TEMPLATES['case-study'] = async (n, P, ctx) => {
 // a two-column table in the rail (hand-over 3, page 6): the head in the label style over a 1.5 pt Charcoal rule 8.25 pt
 // under it; rows one unit apart from two units under the head, figures tabular at the rail's right edge; the total in
 // Inter 600 one unit under a 0.75 pt Charcoal rule
+// the rail table's rows' lines in all, as measured (a row name may wrap)
+const rt_lines = (t) => t.rows.reduce((a, _, j) => a + LN(`rt.${j}`, 1), 0);
 function rail_table(n, head_bl, t) {
   const x = RAIL_X(n), w = RAIL_W, fw = 36;
   const bt = blo('table') / PX, bl_ = blo('label') / PX;   // each line's baseline under its line box's top, pt
   const T0 = head_bl - bt;                                 // the table's top: the first row's baseline sits two units under the head's
   const cell = (st, v, i, style) => (i === 0 ? `<th scope="${st === 'label' ? 'col' : 'row'}"` : st === 'label' ? '<th scope="col"' : '<td') + ` class="rp-${st}${i ? ' rp-num-c' : ''}" style="width:${i ? fw : w - fw}pt;${style}">${tx(v)}` + (i === 0 || st === 'label' ? '</th>' : '</td>');
   let rows = `<thead><tr>${t.head.map((v, i) => cell('label', v, i, `height:33pt;padding-top:${r3(bt - bl_)}pt`)).join('')}</tr></thead><tbody>`;
-  t.rows.forEach((r) => { rows += `<tr>${r.map((v, i) => cell('table', v, i, 'height:16.5pt;padding-top:0')).join('')}</tr>`; });
+  // PR-3 (chat 15b): each row as tall as its head's measured lines, so a row name that wraps ("Books and media") pushes the
+  // rows under it and the total's rule down with it; each row's first baseline is checked
+  let yb = head_bl + 2 * SYS.b;
+  t.rows.forEach((r, j) => {
+    const ln = LN(`rt.${j}`, 1);
+    rows += `<tr>${r.map((v, i) => cell('table', v, i, `height:${r3(ln * SYS.b)}pt;padding-top:0`).replace(/^<th scope="row" class="/, `<th scope="row" data-k="rt.${j}" data-bl="${r3(yb)}" class="rp-cell `)).join('')}</tr>`;
+    yb += ln * SYS.b;
+  });
   if (t.total) rows += `<tr>${t.total.map((v, i) => cell('strong', v, i, 'height:33pt;padding-top:16.5pt')).join('')}</tr>`;
-  const tot = head_bl + (t.rows.length + 3) * SYS.b;
+  const tot = head_bl + (rt_lines(t) + 3) * SYS.b;
   const rules = RULE(x, head_bl + 8.25, w, 1.5, '--oa-color-border-strong-on-newsprint') + (t.total ? RULE(x, tot - SYS.b, w, 0.75, '--oa-color-border-strong-on-newsprint') : '');
   // the baselines the build checks: the head's and the total's
   return `<table class="rp-tbl rp-tbl-1u" data-part="rail-table" style="left:${r3(x)}pt;top:${r3(T0)}pt;width:${r3(w)}pt">${rows}</tbody></table>`
@@ -923,7 +934,7 @@ TEMPLATES.evidence = async (n, P, ctx) => {
   let floor = U(29);
   if (t && t.head) {
     data_check(n, 'the table\'s figures', [...t.rows.map((r) => r[1]), t.total ? t.total[1] : null].filter((v) => v != null), 'allocation', 'value', ctx);
-    h += rail_table(n, U(29), t); floor = U(29) + (t.rows.length + 3) * SYS.b + U(2);
+    h += rail_table(n, U(29), t); floor = U(29) + (rt_lines(t) + 3) * SYS.b + U(2);
   }
   h += rail(n, ctx, floor, floor);
   return h + foot(n);
@@ -1109,16 +1120,21 @@ TEMPLATES.sources = async (n, P, ctx) => {
   // its lines plus one unit, its first baseline one unit under its top, a Stone hairline at its foot (measured line counts)
   const pad = (st) => r3(SYS.b - blo(st) / PX);
   let y = U(13), rows = '', rules = RULE(x, U(12), LIVE_W, 1.5, '--oa-color-border-strong-on-newsprint');
+  // ST-12 (chat 15b): where the words give a third column ("Read", the date each record was read), the sources take
+  // columns 4 to 9 (246 pt) and the date columns 10 to 12 (117 pt), in body, tabular, on the row's first baseline
+  const read = (t.head || []).length >= 3;
   t.rows.forEach((r, i) => {
-    const ln = Math.max(LN(`src.${i}.r`, 1), LN(`src.${i}.s`, 1)), hgt = (ln + 1) * SYS.b;
+    const ln = Math.max(LN(`src.${i}.r`, 1), LN(`src.${i}.s`, 1), read ? LN(`src.${i}.d`, 1) : 1), hgt = (ln + 1) * SYS.b;
+    if (read && LN(`src.${i}.d`, 1) > 1 && CTX.pass > 1) ctx.faults.push(`page ${n}: row ${i + 1}'s date sets in ${LN(`src.${i}.d`, 1)} lines, over 1`);
     rows += `<tr><th scope="row" class="rp-cell rp-strong" data-k="src.${i}.r" data-bl="${r3(y)}" style="height:${hgt}pt;padding-top:${pad('strong')}pt">${tx(r[0])}</th>`
-      + `<td class="rp-cell rp-body" data-k="src.${i}.s" style="padding-top:${pad('body')}pt">${tx(r[1])}</td></tr>`;
+      + `<td class="rp-cell rp-body" data-k="src.${i}.s" style="padding-top:${pad('body')}pt${read ? ';padding-right:12pt' : ''}">${tx(r[1])}</td>`
+      + (read ? `<td class="rp-cell rp-body" data-k="src.${i}.d" style="padding-top:${pad('body')}pt;font-variant-numeric:tabular-nums">${tx(r[2] || `⟦A44.${n}.table.rows.${i}.2⟧`)}</td>` : '') + `</tr>`;
     rules += RULE(x, y + ln * SYS.b, LIVE_W, 0.75, '--oa-color-border-hairline-on-newsprint');
     y += hgt;
   });
   if (y - SYS.b > U(30) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the sources table's last rule falls on ${r3(y - SYS.b)} pt, past 495`);
-  h += `<table class="rp-srctbl" data-part="table" style="left:${x}pt;top:${U(10)}pt;width:${LIVE_W}pt"><colgroup><col style="width:${SPAN(3) + SYS.gut}pt"><col style="width:${sw}pt"></colgroup>`
-    + `<thead><tr><th scope="col" class="rp-cell rp-label" data-bl="${U(11)}" style="height:33pt;padding-top:${pad('label')}pt">${tx(t.head[0] || '')}</th><th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[1] || '')}</th></tr></thead>`
+  h += `<table class="rp-srctbl" data-part="table" style="left:${x}pt;top:${U(10)}pt;width:${LIVE_W}pt"><colgroup><col style="width:${SPAN(3) + SYS.gut}pt">${read ? `<col style="width:${SPAN(6) + SYS.gut}pt"><col style="width:${SPAN(3)}pt">` : `<col style="width:${sw}pt">`}</colgroup>`
+    + `<thead><tr><th scope="col" class="rp-cell rp-label" data-bl="${U(11)}" style="height:33pt;padding-top:${pad('label')}pt">${tx(t.head[0] || '')}</th><th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[1] || '')}</th>${read ? `<th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[2])}</th>` : ''}</tr></thead>`
     + `<tbody>${rows}</tbody></table><div class="rp-grp" data-part="table" aria-hidden="true">${rules}</div>`;
   const m = opt(n, 'method') || {}, inv = opt(n, 'invented') || {};
   h += `<div class="rp-grp" data-part="method">` + T('h4', x, U(32), SPAN(6), tx(m.head || ''), { tag: 'h3' }) + T('body', x, U(33), SPAN(6), tx(m.text || ''), { k: 'method' }) + `</div>`;

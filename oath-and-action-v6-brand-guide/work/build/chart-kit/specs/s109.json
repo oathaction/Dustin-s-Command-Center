@@ -135,7 +135,11 @@
       "10 p.m."
     ],
     "counts": false,
-    "tick_every": 2
+    "tick_every": 2,
+    "spans": {
+      "service": "9 a.m. to 5 p.m.",
+      "household": "7 to 9 p.m."
+    }
   },
   "table": {
     "caption": "One weekday, hour by hour",

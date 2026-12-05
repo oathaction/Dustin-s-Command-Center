@@ -86,7 +86,8 @@
       "2": "You can take part",
       "3": "You can take part"
     },
-    "limit_words": "{limit}"
+    "limit_words": "{limit}",
+    "row_gap": 27
   },
   "table": {
     "caption": "The four steps from a question to a published answer, in order",

@@ -93,7 +93,43 @@ const plain = (v) => (typeof v === 'string' ? v : Array.isArray(v) ? v.map((r) =
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
-  return `<${tag} class="pp-t pp-${st}${o.cls ? ' ' + o.cls : ''}" lang="en-US" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${html}</${tag}>`;
+  const body = o.k ? soft_hyphens(html) : html;   // CR-S9 (chat 15b): a running-text block takes the editor's breaks
+  return `<${tag} class="pp-t pp-${st}${o.cls ? ' ' + o.cls : ''}" lang="en-US" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${body}</${tag}>`;
+}
+// CR-S9, DD15-8 (chat 15b): a soft hyphen only at a break the editor's chapter 25 list allows (the generator's
+// `hyphenation`, {word: the word with each allowed break as a hyphen}), only in a word of eight letters or more with four
+// on each side, never in the block's last word; report-page.mjs's rule, so the two chapters break words alike
+let HYPH = {};
+function hyph_breaks(list) {
+  const out = {};
+  for (const [word, broken] of Object.entries(list || {})) {
+    const w = String(word).toLowerCase();
+    if (String(broken).replace(/-/g, '').toLowerCase() !== w || w.length < 8) continue;
+    const at = []; let k = 0;
+    for (const ch of String(broken)) { if (ch === '-') at.push(k); else k++; }
+    const ok = at.filter((i) => i >= 4 && w.length - i >= 4);
+    if (ok.length) out[w] = ok;
+  }
+  return out;
+}
+function soft_hyphens(html) {
+  if (!Object.keys(HYPH).length) return html;
+  const parts = html.split(/(<[^>]*>|&[#\w]+;)/);
+  let li = -1, lo = -1;
+  for (let i = parts.length - 1; i >= 0 && li < 0; i -= 1) {
+    if (i % 2 || !/\p{L}/u.test(parts[i])) continue;
+    li = i; lo = parts[i].search(/[\p{L}\u2019'\u00ad]+[^\p{L}]*$/u);
+  }
+  for (let i = 0; i < parts.length; i += 2) {
+    parts[i] = parts[i].replace(/(?<![\p{L}\u00ad])\p{L}+(?![\p{L}\u00ad])/gu, (m, off) => {
+      const at = HYPH[m.toLowerCase()];
+      if (!at || (i === li && off >= lo)) return m;
+      let s = m;
+      for (const j of [...at].sort((a, b) => b - a)) s = s.slice(0, j) + '\u00ad' + s.slice(j);
+      return s;
+    });
+  }
+  return parts.join('');
 }
 // a rule: y its centre line in pt; from x over w pt; weight in pt; ink a token. Decoration: an artifact in the reading PDF
 const RULE = (x, y, w, wt, ink, o = {}) => `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:${r3(x)}pt;top:${r3(y - wt / 2)}pt;width:${r3(w)}pt;height:${wt}pt;background:var(${ink})${o.style ? ';' + o.style : ''}"></i>`;
@@ -498,6 +534,7 @@ export async function render(spec) {
   if (!P) throw new Error(`print-piece: no piece ${spec.piece}`);
   const W = words(spec.id);
   const faults = [];
+  HYPH = hyph_breaks(W.hyphenation);
   STANDS.length = 0;
   const faces = spec.faces || Object.keys(P.faces);
   CHECKS.length = 0;
@@ -581,7 +618,8 @@ function lines_of() {
       }
       for (let i = 0; i < n.length; i++) {
         const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
-        const b = r.getClientRects()[0];
+        // chat 15b: a letter that opens a line after a soft hyphen can report an empty box at the line before's end first
+        const rs = [...r.getClientRects()], b = rs.find((x) => x.width > 0) || rs[0];
         if (!b) continue;
         const top = Math.round(b.top);
         if (!cur || Math.abs(cur.top - top) > 2) { cur = { top, text: '', left: b.left, right: b.right }; lines.push(cur); }
@@ -697,9 +735,11 @@ function craft(blocks) {
   for (const b of blocks) {
     const L = b.lines;
     if (L.length < 2) continue;
-    const head = `"${L[0].text.trim().slice(0, 28)}…"`;
-    const last = L[L.length - 1].text.trim();
+    const head = `"${L[0].text.replace(/\u00ad/g, '').trim().slice(0, 28)}…"`;
+    const last = L[L.length - 1].text.replace(/\u00ad/g, '').trim();
     if (last.split(/\s+/).length < 2 || last.length < 12) out.push(`${head} ends on a widow, "${last}"`);
+    // CR-S9 (chat 15b): never two hyphenated lines in a row (DD15a-1.7.2)
+    L.slice(0, -1).forEach((l, i) => { if (i && /\u00ad\s*$/.test(l.text) && /\u00ad\s*$/.test(L[i - 1].text)) out.push(`${head} lines ${i} and ${i + 1} both end on a hyphen`); });
     L.slice(0, -1).forEach((l, i) => { if (l.w < 0.6 * b.w) out.push(`${head} line ${i + 1} fills ${Math.round(100 * l.w / b.w)} percent of its measure (the rag test: 60 or more)`); });
   }
   return out;

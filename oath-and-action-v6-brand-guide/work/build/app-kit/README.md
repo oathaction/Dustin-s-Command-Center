@@ -24,7 +24,7 @@ chat 10's in `work/handoffs/phase-4/` (DR-297), chat 11's C1 to C9, chat 12b's W
 | `oa-app.mjs` | The one command. It draws each content file in a process of its own, writes its exports to a staging folder first, and moves them into the exports folder, with their manifest entries, only when the application has no fault |
 | `lib.mjs` | The parts every renderer shares: the tokens, the fonts, a platform row by its id, the safe areas, the plate and its overlay, the record of every file a drawing reads |
 | `renderers/` | One renderer for each `type` of content file (the list is under "Content files"). Each file's header lists the keys it reads |
-| `specs/` | The guide's own content files, A01 to A43, one for each application the guide shows. Copy one as a starter; never edit one to make something new |
+| `specs/` | The guide's own content files, A01 to A49, one for each application the guide shows. Copy one as a starter; never edit one to make something new |
 | `plates/` | What the guide's page places for each application (a frame that scales the drawing to the column, with its overlay). The command writes them; never edit them |
 | `check-dimensions.py` | Checks every export against its platform row: size, ratio, bytes, formats, caption timing, a tagged PDF's points |
 | `tools/export_checks.py` | Checks each export's pixels: words inside the live box, the type floor, contrast measured on the file, the reds, the Newsprint share, the feed test for a card's sign-off |
@@ -75,8 +75,8 @@ A content file is a JSON object. These keys go in every one:
 
 | Key | What it holds |
 |---|---|
-| `id` | `A` and a number. The guide's own applications take A01 to A89 (A01 to A43 today; chapters 24 and 25 take the next). **A content file of your own takes an id from A90 to A99** |
-| `type` | The renderer: `social-post` (a one-figure card), `video-frame` (video stills, caption files, a transcript), and the guide's own types (`social`, `substack`, `email`, `document`, `web-site`, `atlas-page`, `web-page`, `report-page`, `share-image`, `favicon-set`) |
+| `id` | `A` and a number. The guide's own applications take A01 to A89 (A01 to A49 today). **A content file of your own takes an id from A90 to A99** |
+| `type` | The renderer: `social-post` (a one-figure card), `video-frame` (video stills, caption files, a transcript), `report-page` (a research brief on US Letter, next section but one), and the guide's own types (`social`, `substack`, `email`, `document`, `web-site`, `atlas-page`, `web-page`, `print-piece`, `slide-deck`, `share-image`, `favicon-set`) |
 | `guide` | `false` for anything that is not one of the guide's applications |
 | `export_date` | The date at the head of every file name, `YYYYMMDD` |
 | `export_name` | The rest of the file name, in Title-Case words joined by hyphens, ending with the size (for example `LinkedIn-Child-Poverty-S02-1080x1350`) |
@@ -203,6 +203,54 @@ python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf
 It takes the title to check from the file's entry in the exports manifest beside it (or one you give, or `--manifest`),
 and lists every fault under `faults`.
 
+## A research brief
+
+For chapter 24's report on US Letter: a brief of 4, 8, 12, 16, 20 or 24 pages (Rule 24.12), drawn page by page on the
+report's page system, with each page's proof PNG at 1,632 by 2,112 px, a tagged reading PDF and a press PDF. The renderer
+is `renderers/report-page.mjs`, the same one that draws Research brief 01 (A44); it reads a brief of your own from your
+content file and your folder, and never from the guide's folders.
+
+1. **The starter.** Copy `specs/a44-research-brief-01.json` into a folder of your own as, for example,
+   `a90-research-brief-02.json`, with an id from A90 to A99, `"guide": false` and your own `export_name`. Take out its
+   `parts` (the guide's rule-plate crops). Its `pages` list is your running order, one entry a page:
+   `{ "n": 3, "template": "evidence", "chart": "s190", "data_part": "budget" }`. The templates are chapter 24's: `cover`,
+   `contents`, `summary`, `opener`, `narrative`, `case-study`, `reading-key`, `system-map`, `evidence`, `comparison`,
+   `timeline`, `action`, `ask`, `follow-through`, `sources`, `about`, `back-cover`.
+2. **The words.** Print Research brief 01's to see their shape:
+   `python3 -I work/build/scripts/phase-4/phase4_ch24_build.py --page-words A44`. Put yours under `"words"` in your content
+   file, in the same shape:
+   - `series`: the series' name, `date` (the cover's, unless the cover page's words give their own `date`), `pdf_title`
+     (the reading PDF's title), `foot_line` (the running foot), and the read-aloud names; copy `locked` as it is.
+   - `order`: one entry a page, `{ "n", "slug", "template", "side", "tone", "act" }`, `tone` `light`, `dark` or
+     `prussian`, `act` 0 for a page in no part. Required: the build stops without it.
+   - `pages`: each page's slots by the keys Research brief 01's pages use (`number`, `slug`, `name`, `alt`, `kicker`,
+     `label`, `headline` as a list of lines, and the rest), `report`, `reader`, `view_alts` (`{}` will do) and
+     `hyphenation` (your break list, or `{}`).
+3. **The data.** Put your data file and its `.meta.json` sidecar in your folder and name the file: `"data":
+   "illustrative-research-brief-02.csv"`. Its columns are Research brief 01's (`id`, `part`, `key`, `name`, `value`,
+   `figure`, `caption`, ...). Give each page that prints figures its `data_part`, the part its rows carry; a figure is held
+   when a row of that part carries it as its `value` or its `figure`. A key-findings page (`summary`) reads every row.
+4. **The chart.** Copy a chart kit spec into your folder under an id of your own (S190 and up), name your dataset in it
+   as the chart kit's README says, and name it on its page (`"chart": "s190"`). The renderer reads the spec and its
+   dataset from your folder before the chart kit's own.
+5. **The run.** `node work/build/app-kit/oa-app.mjs build A90 --spec-dir MY-FOLDER --out MY-OUT --exports MY-EXPORTS
+   --no-plates`. The proofs, `<date>_<export_name>-Reading-Letter.pdf` and `-Press-PDFX4.pdf` reach `MY-EXPORTS` with a
+   manifest only when the build holds no fault; until then they wait in `MY-OUT/a90/staged-exports`.
+6. **The checks.** The build stops on: a block off its baseline by more than 0.1 pt; text that meets other text or a
+   drawing, or reaches the foot; a word under 10 pt; a printed figure your data file does not hold; a stand-in `⟦key⟧`;
+   Rule 05.1 as DR-409 reads it for print (the cover inside the three limits on its own, one dark page a part, no page past
+   5 percent red, the pages together at 60 to 85 percent Newsprint). It prints every page's, spread's and part's shares as
+   facts. Then `python3 -I work/build/app-kit/check-dimensions.py --exports MY-EXPORTS` and, on the reading PDF,
+   `/opt/verapdf/verapdf --flavour ua1 FILE.pdf`.
+
+A brief with no opener (four or eight pages) has no parts, so its running foot prints `series.foot_line` on every page.
+Every person, place, figure and date you invent carries "Illustrative" at its page's kicker (`label`), and its chart
+"Illustrative data" (`chart_label`), as Research brief 01 does.
+
+**What the run needs.** Chromium through Playwright; Ghostscript for the press PDF; veraPDF installed at `/opt/verapdf`
+for the PDF/UA-1 check; the GRACoL 2013 uncoated profile in `color/` (in the repository); and, for a chart drawn from the
+atlas, the atlas extract `work/extract/atlas-v7-data.json`, which sits outside `work/build`.
+
 ## The checks
 
 ```sh
@@ -255,6 +303,8 @@ of the chapter's generator (it records each plate's hash):
 | 21 | `oa-app.mjs build A11 A12 A13 A14 A15 A16 A17 A18 A19 A20` |
 | 22 | `oa-app.mjs build A22 A23 A25 A26 A27 A28 A29` |
 | 23 | `oa-chart.mjs build s95 --grounds newsprint --no-sweep --out $TMPDIR/oa-chart-s95` first (A34 copies its PNGs), then `oa-app.mjs build A30 A31 A32 A33 A34 A35 A36 A37` and `oa-app.mjs build A38 A39 A40 A41 A43` |
+| 24 | `oa-app.mjs build A44 A03` (the generator `phase4_ch24_build.py` before and after) |
+| 25 | `oa-app.mjs build A45 A46 A47 A48 A49` (the generator `phase4_ch25_build.py` before and after) |
 
 Chapters 16, 20 and 21 are approved: after any change to a shared file (`oa-app.mjs`, `lib.mjs`, a renderer they load),
 their run orders must leave every export byte for byte the same.

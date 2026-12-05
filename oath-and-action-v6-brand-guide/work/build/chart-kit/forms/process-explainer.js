@@ -18,13 +18,14 @@
   K.register_chart({
     form: 'process-explainer', name: 'Process Explainer', family: 'infographics',
     encode: { key: 'integer', path: 'category', step: 'text', level: 'text', who: 'text?', limit: 'text?' },
-    labels: ['main', 'lanes', 'branches', 'together', 'lines', 'named', 'lane_min', 'limit_words'],
+    labels: ['main', 'lanes', 'branches', 'together', 'lines', 'named', 'lane_min', 'limit_words', 'row_gap'],
     phone: 'differs',
     draw: function (c) {
       var L = c.labels, W = c.width, ek = c.field('key'), ep = c.field('path'), es = c.field('step'), ev = c.field('level');
       var ew = c.field('who', false), el = c.field('limit', false), B = L.branches || {}, lines = L.lines || {};
       var named = (L.named || []).map(String), lanes = L.lanes || [], mv = String(L.main || 'main');
-      var pad = 10, chip = 22, gap = 12, g = 8, rowgap = 30, k = function (r) { return String(r[ek]); };
+      // chat 15b (S100, the design director's page 10): labels.row_gap sets the space between rows (px, default 30)
+      var pad = 10, chip = 22, gap = 12, g = 8, rowgap = typeof L.row_gap === 'number' ? L.row_gap : 30, k = function (r) { return String(r[ek]); };
       var ty = function (w) { return K.typeset({ typography: c.spec.typography || { curl_quotes: true, nbsp: true } }, String(w).replace(/[ \t\n]+/g, ' ')); };
       var main = c.rows.filter(function (r) { return String(r[ep]) === mv; });
       var num = {}; main.forEach(function (r, i) { num[k(r)] = i + 1; });

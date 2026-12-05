@@ -2,7 +2,8 @@
  * stack in columns by group (such as year) and in bands by category, read by fill, outline, hatch and dash.
  * encode: key (id), category (category), group (year or category, optional).
  * labels: categories ([{value, label, style}] style solid, open, gray, hatch or dashed, in band order), bins ([{label, max}],
- * optional: groups up to max print as one column), count_label (words before the counts row, optional). */
+ * optional: groups up to max print as one column), count_label (words before the counts row, optional), spans ({category
+ * value: words}, optional, chat 15b: a one-row band's marked span named beside it). */
 (function (K) {
   'use strict';
   // the shared styles, with the unit chart's own hatch name and dash; text inks are not used here
@@ -139,7 +140,7 @@
   K.register_chart({
     form: 'unit-chart', name: 'Unit Chart', family: 'composition',
     encode: { key: 'id', category: 'category', group: 'any?' },
-    labels: ['categories', 'bins', 'count_label', 'mirror', 'neither', 'groups', 'ring', 'counts', 'tick_every'],
+    labels: ['categories', 'bins', 'count_label', 'mirror', 'neither', 'groups', 'ring', 'counts', 'tick_every', 'spans'],
     phone: 'same',
     draw: function (c) {
       var rows = c.rows, ek = c.field('key'), ec = c.field('category'), eg = c.field('group', false), L = c.labels, W = c.width;
@@ -185,13 +186,26 @@
         var bandH = maxrows * (u + ug) + 10;
         if (c.phone) { var cb = c.text(0, y + c.size('label'), cat.label, { role: 'label', weight: 600, max: W }); y = cb.bottom + 8; }
         else c.text(0, y + c.size('label') * 0.9, cat.label, { role: 'label', weight: 600, max: lw });
+        var run = null;
         groups.forEach(function (g, gi) {
           (cell[g + '\u0000' + cat.value] || []).forEach(function (r, j) {
             var col = j % per, rw = Math.floor(j / per);
             var x = x0 + gi * cw + (cw - Math.min(per, (cell[g + '\u0000' + cat.value] || []).length) * (u + ug) + ug) / 2 + col * (u + ug), yy = y + rw * (u + ug);
             K.parts.styled(c, x, yy, u, u, st, { kind: 'unit', data: { key: r[ek], field: ec, value: r[ec] } });
+            run = run ? [Math.min(run[0], x), Math.max(run[1], x + u)] : [x, x + u];
           });
         });
+        // chat 15b (CD-M3, S109): labels.spans {category value: words} names a band's marked span in words on the drawing,
+        // after the span where the band has room, else before it, else under its first square (the band grows a line), so
+        // the fill is not the only carrier of what it marks
+        var sp = L.spans && L.spans[cat.value], extra = 0;
+        if (sp && run && maxrows === 1) {
+          var sw = c.measure(sp, 'tick', 600), sy = y + u / 2 + c.size('tick') * 0.35;
+          if (run[1] + 8 + sw <= W) c.text(run[1] + 8, sy, sp, { role: 'tick', weight: 600 });
+          else if (run[0] - 8 - sw >= x0) c.text(run[0] - 8, sy, sp, { role: 'tick', weight: 600, anchor: 'end' });
+          else { c.text(Math.max(x0, Math.min(run[0], W - sw)), y + u + 4 + c.size('tick'), sp, { role: 'tick', weight: 600 }); extra = c.size('tick') + 6; }
+        }
+        y += extra;
         y += bandH + 8;
         c.line(x0, y - 9, W, y - 9, { stroke: 'gridline', width: c.t('line-hairline'), mark: false });
       });

@@ -43,7 +43,8 @@
       {
         "field": "steps",
         "label": "The steps, with who acts",
-        "format": "lines"
+        "format": "lines",
+        "key": true
       }
     ],
     "rows": true

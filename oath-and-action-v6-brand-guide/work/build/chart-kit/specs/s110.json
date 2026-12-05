@@ -62,7 +62,8 @@
     ],
     "date_format": "date",
     "numbered": true,
-    "compact": true
+    "compact": true,
+    "dot_numbers": true
   },
   "table": {
     "caption": "The decision, date by date",

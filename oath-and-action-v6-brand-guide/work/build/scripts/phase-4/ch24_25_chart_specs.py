@@ -195,7 +195,8 @@ specs.append(spec(
     encode={'key': 'key', 'path': 'path', 'step': 'name', 'level': 'level', 'who': 'who', 'limit': 'public_detail'},
     labels={'main': 'main', 'lanes': [{'levels': [lv], 'label': lb, 'share': 1.02 if lv == 'clerk' else 1} for lv, lb in lanes], 'lane_min': 150,
             'lines': {str(i + 1): RUN_IN for i, st in enumerate(c['steps']) if st.get('public')},
-            'limit_words': '{limit}'},
+            'limit_words': '{limit}',
+            'row_gap': 27},   # chat 15b, Engineer P (DD15b-1, CR-S13): 27 px between rows, so S100 stands 733 kit px at 641, by the design director's 735
     table={'caption': c['table_caption'], 'columns': [
         {'field': 'key', 'label': th[0], 'format': 'integer'},
         {'field': 'name', 'label': th[1], 'format': 'text', 'row_header': True},
@@ -262,7 +263,8 @@ specs.append(spec(
     illustrative=c['chart_label'], alt=c['alt'], show=['chart', 'source', 'table'],
     encode={'key': 'id', 'name': 'name'},
     labels={'fields': [
-        dict({'field': 'steps', 'label': f_names[1]}, **({'format': 'lines'} if LINES else {}))], 'rows': True},
+        # chat 15b, Engineer P (CR-S14): each step's figure in page 10's numeral key (the black square), not a plain figure
+        dict({'field': 'steps', 'label': f_names[1]}, **({'format': 'lines', 'key': True} if LINES else {}))], 'rows': True},
     table={'caption': c['table_caption'], 'columns': [
         {'field': 'name', 'label': 'Route', 'format': 'text', 'row_header': True},
         {'field': 'value', 'label': f_names[0], 'format': 'integer'},
@@ -394,7 +396,9 @@ specs.append(spec(
                                 {'value': 'household', 'label': lanes9[1], 'style': 'gray'}],
                  'bins': [{'label': CLOCK[h], 'max': h} for h in range(7, 23)],
                  'groups': [CLOCK[h] for h in range(7, 23)]}, **({'counts': False} if COUNTS else {}),
-                **{'tick_every': 2}),   # chat 15, Engineer P (second look): an hour label every two hours, 7 p.m. kept
+                **{'tick_every': 2},   # chat 15, Engineer P (second look): an hour label every two hours, 7 p.m. kept
+                # chat 15b, Engineer P (CD-M3, the main session's ruling; CR-S15, AX-4): each band's span named in the editor's words
+                **({'spans': dict(c['span_labels'])} if c.get('span_labels') else {})),
     table={'caption': need({}, 'x', 'S109.table_caption2'), 'columns': [
         {'field': 'key', 'label': need({}, 'x', 'S109.col_hour2'), 'format': 'text', 'row_header': True,
          'words': {str(h): CLOCK[h] for h in range(7, 23)}},
@@ -437,7 +441,8 @@ if PATCHED:
         illustrative=c['chart_label'], alt=c['alt'], phone='differs', phone_note=proposed('S110.phone_note'),
         encode={'date': 'date', 'lane': 'kind', 'label': 'short', 'key': 'id'},
         labels={'lanes': [{'value': 'step', 'label': ''}], 'domain': ['2025-11-01', '2027-02-01'], 'axis_years': [2026, 2027],
-                'date_format': 'date', 'numbered': True, 'compact': True},   # chat 15, Engineer P (second look): the events numbered 1 to 6; no band room above, page 13's 264 pt
+                'date_format': 'date', 'numbered': True, 'compact': True,   # chat 15, Engineer P (second look): the events numbered 1 to 6; no band room above, page 13's 264 pt
+                'dot_numbers': True},   # chat 15b, Engineer P (CD-S4): each event's number on its dot, so the axis reads 1 to 6 left to right
         table={'caption': c['table_caption'], 'columns': [
             {'field': 'date', 'label': c['table_head'][0], 'format': 'date', 'row_header': True},
             {'field': 'owner', 'label': c['table_head'][1], 'format': 'text'},

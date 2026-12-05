@@ -7,7 +7,7 @@
   K.register_chart({
     form: 'timeline', name: 'Timeline', family: 'change-over-time',
     encode: { date: 'date', lane: 'category', label: 'text', key: 'id' },
-    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact'],
+    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact', 'dot_numbers'],
     phone: 'differs',
     draw: function (c) {
       var rows = c.rows, ed = c.field('date'), el = c.field('lane'), et = c.field('label'), ek = c.field('key'), L = c.labels, W = c.width;
@@ -60,7 +60,7 @@
       var start_i = c._els.length;
       // bands
       var bands = L.bands || [];
-      var laneTops = [];
+      var laneTops = [], discs = [];   // chat 15b (CD-S4): numbered discs, drawn last
       function place_lane(evs, maxw, end_first) {
         var slots = [];
         var fit = function (it, mw) {
@@ -141,14 +141,20 @@
         if (ln.question) c.text(0, y + size + small + 6, ln.question, { role: 'tick', fill: 'secondary', max: x0 - 12 });
         var base = y + laneH;
         void lh;
+        // chat 15b (CD-S4, S110): labels.dot_numbers sets each event's place in date order on its dot, a disc in the subject
+        // ink with the figure in its label ink, where every two dots in the lane stand a disc and 2 px apart; else plain dots
+        var R = 8, dn = !!L.dot_numbers;
+        if (dn) { var xs_ = placed.map(function (p) { return p.x; }).sort(function (a, b) { return a - b; }); for (var di = 1; di < xs_.length; di++) if (xs_[di] - xs_[di - 1] < 2 * R + 2) dn = false; if (!dn) c.warn('labels.dot_numbers: two events stand too close for numbered dots; plain dots drawn'); }
         placed.forEach(function (p) {
           var ty = base - 12 - off[p.slot] - (p.lines - 1) * llh;
           c.line(p.x, ty + (p.lines - 1) * llh + 4, p.x, base, { stroke: 'leader', width: c.t('line-hairline'), mark: false });
           c.text(p.a0, ty, p.yr, { role: 'tick', weight: 700, halo: true });
           c.text(p.a0 + p.yw, ty, p.nm, { role: 'tick', halo: true, max: p.lines > 1 ? p.mw - p.yw + 1 : undefined });
-          c.circle(p.x, base, c.t('dot-vertex-radius'), { fill: 'subject', data: { key: p.r[ek], field: ed, value: p.r[ed] } });
+          if (!dn) c.circle(p.x, base, c.t('dot-vertex-radius'), { fill: 'subject', data: { key: p.r[ek], field: ed, value: p.r[ed] } });
         });
         c.line(x0, base, x1, base, { stroke: 'gridline', width: c.t('line-hairline'), mark: false });
+        // the numbered discs paint last, over the lane's line and the axis, so no line crosses a figure
+        if (dn) placed.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (p) { discs.push([p, base, evs.indexOf(p.r) + 1]); });
         y = base + 26;
       });
       // the bands sit under every lane: drawn now, then moved to the start of the drawing so the events paint over them
@@ -165,12 +171,19 @@
         if (b.note) c.text(Math.min(z - 4, W), top - 10 - up, b.note, { role: 'tick', fill: 'secondary', anchor: 'end' });
       });
       var ay = y - 4;
+      var draw_discs = function () {
+        discs.forEach(function (d) {
+          c.circle(d[0].x, d[1], 8, { fill: 'subject', data: { key: d[0].r[ek], field: ed, value: d[0].r[ed] } });
+          c.text(d[0].x, d[1] + small * 0.35, String(d[2]), { role: 'tick', weight: 700, anchor: 'middle', fill: 'label-on-subject', tnum: true });
+        });
+      };
       (L.axis_years || K.ticks(lo, hi, 6)).forEach(function (yr) {
         if (yr < lo || yr > hi) return;
         var yw = c.measure(String(yr), 'tick');
         c.text(Math.min(xs(yr), W - yw / 2), ay, String(yr), { role: 'tick', anchor: 'middle' });
       });
       c.line(x0, ay - small - 6, x1, ay - small - 6, { stroke: 'baseline', width: c.t('line-baseline'), mark: false });
+      draw_discs();
       c.height(ay + 6);
     }
   });
