@@ -79,7 +79,7 @@ END_MATTER = ['sources', 'notes']
 #   Fiscal 2026 is the town's budget year, January to December 2026.
 #   Budget, fiscal 2026: 100 units for the service; 40 public hours, 35 facilities, 25 access.
 #   Hours: the 40 units keep the service open 40 hours a week, 9 a.m. to 5 p.m. on weekdays. One weekday from 7 a.m. to
-#     11 p.m. in eight two-hour blocks: the service open in four (9 a.m. to 5 p.m.), the household free in one (7 to
+#     11 p.m. in eight two-hour blocks in the data file (S109 draws an hour a square): the service open in four (9 a.m. to 5 p.m.), the household free in one (7 to
 #     9 p.m.), none both.
 #   Route: five recorded steps before the clerk's March 3, 2026 revision (step 3, a committee hearing, never held); four
 #     since (question filed, on the agenda, council meeting, decision published). The procedure's March 2026 preface
@@ -290,11 +290,11 @@ _PAGES = {
         'figure': '0',
         'unit': 'hours a week, open while she is free',
         'chart_title': ['She is free for none', 'of the 40 hours a week', 'the service is open.'],
-        'measure_line': 'One weekday, 7 a.m. to 11 p.m., in two-hour blocks: the service’s open hours and her free hours.',
+        'measure_line': 'One weekday, 7 a.m. to 11 p.m., hour by hour: the service’s open hours and her free hours.',
         'chart_label': LABEL_DATA,
         'figure_words': 'hours a week when the service is open and she is free',
-        'reading_guide': ('The top row marks the blocks when the service is open, and the row under it the blocks when '
-                          'she is free. No block holds both.'),
+        'reading_guide': ('The top row marks each hour the service is open, and the row under it each hour she is free. '
+                          'No hour holds both.'),
         'rows': ['The service is open', 'Maria T. is free'],
         'blocks': ['7 to 9 a.m.', '9 to 11 a.m.', '11 a.m. to 1 p.m.', '1 to 3 p.m.', '3 to 5 p.m.', '5 to 7 p.m.',
                    '7 to 9 p.m.', '9 to 11 p.m.'],
@@ -305,7 +305,7 @@ _PAGES = {
                            ['11 a.m. to 1 p.m.', 'Yes', 'No'], ['1 to 3 p.m.', 'Yes', 'No'],
                            ['3 to 5 p.m.', 'Yes', 'No'], ['5 to 7 p.m.', 'No', 'No'], ['7 to 9 p.m.', 'No', 'Yes'],
                            ['9 to 11 p.m.', 'No', 'No']],
-                  'total': ['Blocks', '4', '1']},
+                  'total': ['Hours', '8', '2']},
         'rail': [
             {'kind': 'note', 'head': 'Note', 'anchor': 'chart_title',
              'text': 'The 40 units for public hours keep the service open 40 hours a week (page {budget}).'},
@@ -713,7 +713,7 @@ _ALTS = {
                   'from 100 units of income to 20 left over, and in the margin a table of the household’s month and '
                   'two definitions. Every figure is Illustrative, and the page’s words follow below.'),
     'day': ('Page {n} of Research brief 01, one day, hour by hour, on Newsprint: the figure 0 set large, and a grid '
-            'of one weekday in two-hour blocks, with the service open from 9 a.m. to 5 p.m. and the resident free from '
+            'of one weekday, hour by hour, with the service open from 9 a.m. to 5 p.m. and the resident free from '
             '7 to 9 p.m. Every figure is Illustrative, and the page’s words follow below.'),
     'opener_2': ('Page {n} of Research brief 01, the opener of part two on Prussian, our dark blue: the question What '
                  'does the record show? set large, the numeral 02, the Track pillar icon and a line on what the part '
@@ -887,12 +887,12 @@ CHARTS = {
         'page': 'day',
         'title': 'Open hours end before free hours begin.',
         'reader_question': 'When is the service open, and when is Maria T. free?',
-        'alt': ('A grid of one weekday in eight two-hour blocks from 7 a.m. to 11 p.m.: the service is open in the four '
-                'blocks from 9 a.m. to 5 p.m. and Maria T. is free in the block from 7 to 9 p.m., so no block holds '
+        'alt': ('A grid of one weekday, hour by hour from 7 a.m. to 11 p.m.: the service is open for the eight hours '
+                'from 9 a.m. to 5 p.m. and Maria T. is free for the two hours from 7 to 9 p.m., so no hour holds '
                 'both.'),
-        'table_caption': 'One weekday in two-hour blocks',
+        'table_caption': 'One weekday, hour by hour',
         'table_head': ['Row', 'Hours'],
-        'phone_note': 'Where the eight blocks do not fit across, each row lists its marked blocks by name.',
+        'phone_note': 'Where the hours do not fit across, each row lists its marked hours by name.',
     },
     'S110': {
         'page': 'timeline',

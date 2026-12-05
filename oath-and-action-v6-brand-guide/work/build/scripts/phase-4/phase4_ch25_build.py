@@ -184,7 +184,12 @@ BASE = (f'.w{{{ctx.ty("body")};color:var(--oa-color-text-primary);max-width:100%
         f'.tb td{{padding:8px 12px 8px 0;border-bottom:1px solid {ctx.v("oa.color.border.hairline.onNewsprint")};'
         'vertical-align:middle}.tb td.n{text-align:right;font-variant-numeric:tabular-nums}'
         f'.sw{{display:inline-block;width:32px;height:32px;border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
-        '.sc svg{display:block;width:100%;max-width:40rem;height:auto}')
+        '.sc svg{display:block;width:100%;max-width:40rem;height:auto}'
+        # a wide table stacks on phones, each cell named by its head (the shell's table.stack pattern), so nothing
+        # runs past the column at 390 and 360 px (the four-width probe, 02:46 UTC)
+        '@media (max-width:35.49em){.st,.st tbody,.st tr,.st td{display:block;width:100%}.st thead{display:none}'
+        f'.st tr{{border-bottom:1px solid {ctx.v("oa.color.border.strong.onNewsprint")};padding:8px 0}}'
+        '.st td{border:0;padding:2px 0}.st td[data-k]::before{content:attr(data-k) ": ";font-weight:700}}')
 SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
       f'.wh{{fill:{ctx.v("oa.color.palette.white")};stroke:{ctx.v("oa.color.border.strong.onNewsprint")};stroke-width:1.5}}'
       f'.pr{{fill:{ctx.v("oa.color.surface.prussian")}}}.tx{{fill:{ctx.v("oa.color.tint.stoneN70")}}}'
@@ -333,16 +338,16 @@ def d_preflight():
     rows = ''
     for r in d.get('rows', []):
         aid, vals = r[0], r[1:]
-        tds = f'<td>{_esc(pieces.get(aid, aid))}</td>'
+        tds = f'<td data-k="{_esc(head[0])}">{_esc(pieces.get(aid, aid))}</td>'
         for col, (key, c) in enumerate(zip(PF_KEYS, vals)):
             fl = _pf_fields(col, c)
             if fl is None:
                 txt = cells.get('none', '')
             else:
                 txt = cells.get(key, '').format_map(fl) + ' ' + cells.get('pass' if fl['ok'] else 'fail', '')
-            tds += f'<td>{_esc(txt.strip())}</td>'
+            tds += f'<td data-k="{_esc(head[col + 1]) if col + 1 < len(head) else ""}">{_esc(txt.strip())}</td>'
         rows += f'<tr>{tds}</tr>'
-    return ('<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>'
+    return ('<table class="tb st">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>'
             + f'<tbody>{rows}</tbody></table>')
 
 
