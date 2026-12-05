@@ -7,6 +7,7 @@ Started 04:10 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 04:10 UTC: read the role file, the fix brief, the review brief's sections 1, 3 and 8, the log from chat 15 on (searched) and chat 15's design director's notes. Starting DD15-8, then DD15-7.
 - 04:12 UTC: DD15-8 and DD15-7 done (Done). Nothing written into the chapter, specimens or manifests: the readers are still reading. Waiting for the readers' addenda in the fix brief's section 6.
 - `phase4_ch24_build.py --page-words A44`'s `hyphenation`: done, Engineer R's now, 04:12 UTC.
+- 04:13 UTC: addendum 6.1 (CE-4, CE-9, DF-1) taken; 04:16 UTC: CE-4 and CE-9 recorded in the twenty-page specs, DF-1 answered under "Words for". Addenda 6.2 (ST-12) and 6.3 (CR-M1, CR-M4, CR-M5, CR-M6, CR-S2, CR-S3, CR-S9, CR-S10, CR-S11, CR-S13) taken at 04:17 UTC; working through them, generators run into scratch only.
 
 ## Routine calls
 
@@ -21,7 +22,24 @@ Started 04:10 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - `hyphenation` is the editor's `HYPHENATION` from `phase4_ch24_words.py`, copied unchanged: `{word: the word with each allowed break as a plain hyphen}`. On the run of 04:11 UTC it holds 15 words, from "candidates": "candi-dates" to "unenrolled": "unen-rolled". If the module drops the dict, the key prints `{}`.
 - `--page-words A03` and `all` are as before (A03 is the editor's `A03`; the renderer reads the break list from A44's entry for both).
 
+## Words for
+
+| Key | Where | What I need | Fit |
+|---|---|---|---|
+| DF-1, `R['25.6']` `rule` and `specs` "Chart" (answer to the editor) | Rule 25.6 | "The area" is the chart's area on the slide: the columns it spans on the 1,920 by 1,080 px slide, measured in slide pixels. On the data slide S04 spans columns 1 to 12, 1,680 px, so the kit draws it at 1,680 ÷ 2.8 = 600 kit px and the slide sets it 2.8 times. The 2.8 sets the kit's 13 px chart labels at 36.4 px, above the slide's 36 px floor for chart words (AL15a-10). A plain form: "draws an approved chart from the chart kit at its width on the slide divided by 2.8 (S04: 1,680 px of slide, 600 kit px), so its smallest labels print at 36 px or more" | The rule's sentence as the editor fits it |
+
 ## Done
+
+### CE-4: page 9's band glosses all four labels, recorded 04:15 UTC
+
+- Twenty-page specs, page 9, the labels row, corrected in place and marked "(chat 15b, CE-4)": the band draws Finding, Association, Estimate and Illustration in the editor's order, in columns 1 to 3, 4 to 6, 7 to 9 and 10 to 12 (117 pt each, the rail's measure), chips on 660 and glosses on 676.5 and 690.25, at most 2 lines; `labels_head` is not printed.
+- Measured with the guide's Inter at 10 pt (a static 400 instance of `20261111_Inter-Latin.woff2` in the accessibility reader's scratch, fontTools advance widths, greedy breaks at 117 pt): Finding's gloss (45 characters) and Estimate's (44) set in 2 lines; Association's (52) and Illustration's (45) set in 3. **For the editor:** cut those two to about 40 characters (two lines of about 23). **For Engineer R:** draw four where the renderer draws "the three other labels" (`report-page.mjs` near line 780: no filter on the specimen's own label, `labels.length !== 4` as the fault, columns `1 + 3 * i`, `SPAN(3)`); a third gloss line falls on 703.75, past 693, and stays a fault.
+
+### CE-9: page 7's table and reading guide do not fit, recorded 04:16 UTC
+
+- Twenty-page specs, pages 6 and 7, a paragraph marked "(chat 15b, CE-9)" under the slots table. Measured on the build of record (`plates/a44.json`, view `p07`): the rail (columns 10 to 12, 117 pt) holds its two notes and "See page 16" from 478.5 to 690.25; the drawing runs 528 to 642.7 and the source line sits on 693. The table needs ten rows (165 pt at the rail's pitch) and about 150 pt across ("11 a.m. to 1 p.m." measures 73.5 pt at 10 pt). The reading guide, in body at 332 pt as page 11 sets it, fits only if the drawing moves to 561, off page 6's 528 (Should 9's shared chart band), and with the two-line measure line the drawing would then end on 692.2, on the source line.
+- So neither is drawn. **For the editor:** change the claim (page 18's Method, Rule 24.9) to say where the values print; S109 marks every two-hour block in both rows. If you want the guide printed, its sentence can join the measure line within that line's two lines of 332 pt (about 125 characters at caption 10 pt), which moves no datum. **For Engineer R:** nothing to draw.
+
 
 ### DD15-8: the break list reaches the renderer, 04:11 UTC
 

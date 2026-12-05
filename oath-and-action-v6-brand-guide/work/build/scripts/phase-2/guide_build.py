@@ -3847,6 +3847,12 @@ def build(args):
                f"cache {b['bytes_saved']:,} ({b['images_replaced']} images), 3c chapter 20's repeated drawings by <use> "
                f"{c1_record['3c']['bytes_saved']:,} ({c1_record['3c']['groups']} drawings, {c1_record['3c']['copies_by_use']} copies), "
                f"3d three characters as themselves {c1_record['3d']['bytes_saved']:,}; --no-c1 builds without them")
+    # Chat 15b (CR-M1): a word key a generator never filled prints as ⟦key⟧ (V33's tripwire); the page carries none, so the
+    # strict build fails on the first one left, as the kit's own builds do
+    stand_ins = sorted(set(re.findall("\u27e6[^\u27e7]{0,120}\u27e7", page)))
+    if stand_ins:
+        R.warn("word keys", f"{len(stand_ins)} word key stand-in(s) printed in the page, first {stand_ins[0]}: the generator that "
+                            "wrote it printed a key in place of the editor's words (CR-M1)")
     weights = weigh(page, sprite_bytes)
     weights["pass"] = pass_record
     weights["c1"] = c1_record
