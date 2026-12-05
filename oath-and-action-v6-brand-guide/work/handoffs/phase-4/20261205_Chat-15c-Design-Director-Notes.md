@@ -235,3 +235,13 @@ The board prints these until the editor's words land (`EDITOR` in `board3_build.
 - The board in a browser after the last two crops and the shares' wording (rebuilt by 07:48 UTC; the scroll and axe run was on the build before them).
 - A screen reader and a keyboard walk of the board; the Charcoal theme at 1,024 and 360 px.
 - Whether the arrow in page 20's proof and the poster's comes from the same system face as the shell's (read by eye at 8x only).
+
+### Words for (board 3), 07:51 UTC
+
+| Key | Where | What I need | Fit |
+|---|---|---|---|
+| W2, A3 and A4 (if the editor's W2 lacks it) | Items A3 and A4 on the board | The creative director agrees with both calls (`20261205_Chat-15c-CD-Look.md`, "## Board 3, A3 and A4"). If Dustin takes A3, the poster that prints carries its headline at 288 pt: capitals 2.91 in tall (288 × 0.7275 ÷ 72), about 24 ft by the same ADA 703.5.5 benchmark (6 ft plus 1 ft for each 1/8 in over 5/8 in: 24.3), beside today's 192 pt, 1.94 in, about 16.5 ft. A4's words should give both | A sentence in A4's facts or reason |
+
+### Done (board 3), continued
+
+- 07:51 UTC: the creative director's two fixes. The board's A3 now says the placeholder is about a fifth of the sheet (19.8 percent; 1,536 by 576 pt of 1,728 by 2,592). DD15a-4.4's no-photograph column records the sketch, each row marked "(chat 15c, A3 sketch)": the headline on 528 and 816 as before; the line under it on 960 and 1,032; the date on 1584 and 1680, the time, venue and room on 1776, 1848 and 1920, "Bring a question" on 1920 and 1968, the agenda heads on 2064 and 2112 with text to 2304, the card 2352 to 2493 on the bottom margin, all as the photograph form; the earlier raise of the date to 1104 would leave the foot empty under a floating card.

@@ -118,7 +118,7 @@ DECISIONS = [
         'id': 'A3', 'grp': 'A', 'title': 'The poster’s photograph: a placeholder, or no photograph',
         'codes': '15b-CR-1; the craft reader’s “For Dustin” 2; the creative director’s risks; Q-04 stays open',
         'what': ('Today’s poster carries a labeled placeholder where a commissioned photograph would go: 1,536 by 576 pt, '
-                 'about a sixth of the sheet, holding notes for a photographer. The sketch takes it away. The headline '
+                 'about a fifth of the sheet (19.8 percent), holding notes for a photographer. The sketch takes it away. The headline '
                  'takes the sign scale’s size for a poster with no photograph, 288 pt, the line under it follows, and the '
                  'date, place, agenda and ask keep their places at the foot, so the sheet reads as two masses with a pause '
                  'between them.'),
