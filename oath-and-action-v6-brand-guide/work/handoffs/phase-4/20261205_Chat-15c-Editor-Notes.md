@@ -105,3 +105,74 @@ None. The main session already relayed CR-S14.
 - My line counts come from a greedy wrap on advance widths. They ignore kerning, the browser's line breaking and the renderer's soft hyphens.
 - "At true size" in the `p11-head` alt comes from the earlier alt. I did not measure it again.
 - I did not open any source again. M.G.L. c. 50, § 1 and the Question 3 figures come from the evidence reader's chat 15b sign-off and the module.
+
+## Board 3
+
+Written 07:51 UTC from the board brief (`20261205_Chat-15c-Board-3-Brief.md`, sections 1 to 3 and 5.1), the builder's drafts ("## Board 3" in `20261205_Chat-15c-Design-Director-Notes.md`) and the first build, `work/boards/phase-4/board-3/20261205_Phase-4-Board-3.html`.
+
+### Words for the board
+
+Each entry is keyed as `board3_build.py`'s `EDITOR` reads it (`say(key, draft)`): `<item>_rec` replaces the item's "The studio recommends" line and `<item>_why` its reason. `W3` is the reply line. Each fact is kept as its source holds it. A3's and A4's entries (W2) follow the builder's calls as the main session relayed them.
+
+- **A1, Chapters 24 and 25 as built.**
+  - `A1_rec`: "Approve chapters 24 and 25 and the application kit’s files A44 to A49, with the poster as your answer to item A3 sets it, so they join the settled list."
+  - `A1_why`: "The creative director passed all 32 items at 4 or more on all six criteria at chat 15b’s second look. This chat’s looks passed every change the short round made but one, chapter 25’s opener on a phone, which the design director has since redrawn. All 228 exports pass the kit’s size check."
+- **A2, The print values of the seven brand colors.**
+  - `A2_rec`: "Approve the seven values as the values a printer proofs: Newsprint as a light ink on white uncoated stock, and no Pantone ink until a printed proof shows one is needed."
+  - `A2_why`: "The values come from the published profile for this paper and leave every screen color as it is. Only a printed proof can show whether one needs to move."
+- **A3, The poster’s photograph (W2).**
+  - `A3_rec`: "Print the poster with no photograph until one is commissioned. The guide keeps the placeholder as the poster’s photograph form, so a producer with a commissioned picture knows its frame."
+  - `A3_why`: "Rule 16.8 already says a published piece with no photograph runs without one and keeps placeholders to the guide, templates and drafts. The placeholder’s words are notes for a photographer, and a resident at the library door has no use for them."
+- **A4, The poster’s headline (W2).**
+  - `A4_rec`: "Keep the headline in Inter Tight 800 at chapter 06’s spacing. The lines a reader acts on, the date, time and place, already set in Inter 700 and meet the benchmark."
+  - `A4_why`: "At 192 pt the headline’s capitals stand 1.94 in tall and read from about 16.5 ft. Set in Inter 700, it loses the display face that marks the poster as ours, and the change would rewrite Rules 06.1 and 06.4 for one kind of piece."
+- **A5, The producer route.**
+  - `A5_rec`: "Nothing to answer. A producer can now make a research brief, a print piece or a slide from the README’s recipes, and a new simulated producer tests the route again in chat 16."
+  - `A5_why`: "The engineer built one explainer and one slide by the route, and both pass every check. Chat 16’s producer has never seen the kit, so its run tests the README on its own."
+- **B1, The arrow in our own fonts.**
+  - `B1_rec`: "Add Inter’s four arrows, left, up, right and down (U+2190 to U+2193), to the guide’s two Latin font files."
+  - `B1_why`: "The pillar line’s arrow then draws in our own face on every screen. Engineer P measured the cost at 92 to 96 bytes for each static face; the cost in the page’s variable font files is not yet measured."
+- **B2, What an alt must carry.**
+  - `B2_rec`: "At the next shared change to the kit, have the alt check count a run of words as carried only when the alt holds the whole run. Each approved alt the change would touch is listed for you before it lands."
+  - `B2_why`: "An alt gives a reader who cannot see a picture the picture’s words. Today an alt can drop a word and still pass, as the explainer’s alt did when it dropped “bill” from “03 The bill”."
+- **B3, Anything else in approved work.**
+  - `B3_rec`: "Nothing to answer."
+  - `B3_why`: "The engineer compared all 150 approved exports, A01 to A43, with their files from before this chat, and none changed by a byte."
+- **C1, The low items.**
+  - `C1_rec`: "Take each line’s default."
+  - `C1_why`: "Each default names when its work happens."
+- **W3, the reply line** (`W3`): "Board 3: items A1, A3, A4 and C1 as recommended; and by name, items A2, B1 and B2 as recommended." Items A5 and B3 ask nothing. A2 is named because Dustin asked to see the print values by name (DR-356), and B1 and B2 because they change approved work.
+
+Reasons for the changes from the drafts:
+- A1's draft reason, "Every item meets the bar on all six criteria", contradicted its own facts ("eight of nine pass") and named no reviewer. The recommendation now ties the poster to A3, since approving the chapters "as built" while A3 removes the placeholder would contradict itself. **For the main session:** if the creative director's next look passes the redrawn opener, the second sentence of `A1_why` becomes "This chat's looks passed every change the short round made.", and A1's facts drop "eight of nine".
+- A2: "until a printer’s proof asks for one" made the proof the actor. It now reads "until a printed proof shows one is needed".
+- A3: the reason now rests on approved Rule 16.8 ("A published piece with no photograph runs without one, and placeholders stay in this guide, in templates and in drafts"). It drops "reads finished", which is a judgment with no measure.
+- A4: the same facts, split into two sentences.
+- A5: "Information:" no longer opens the recommendation. "The test that counts is a producer who has never seen the kit" was a setup and payoff; it now says what chat 16's run tests.
+- B1: "likely a few hundred bytes" was a guess and a hedge. It now says the cost is not yet measured.
+- B2: the closing line "a word missing there goes unseen" read as a slogan. The reason now gives the case.
+- B3: the reason now names what was compared.
+- C1: "None of these changes what a reader meets today" repeated group C's introduction word for word, so it goes.
+
+Checked by script: no em or en dash, straight quote, exclamation mark, or listed filler, hedge or corporate word in any entry. Each entry was also read by eye against chapter 02.
+
+### The board's text, read for chapter 02
+
+I read all 719 text lines and 67 alts of the first build, extracted to my scratch (`c15c/editor/board3.txt`), by eye and by script. The README sections are code and quoted as the README prints them, so they were left out of this read. Each fix below quotes the board, gives the change and names the rule it breaks. The builder owns `board3_build.py`.
+
+1. **The opening paragraph**, "This board shows every page and piece and asks you to decide nine items in three groups". Two of the nine, A5 and B3, ask nothing, and the reply section says so. Write: "This board shows every page and piece and sets out nine items in three groups: five on chapters 24 and 25, three on approved work, and one that gathers the low items. Seven ask for your answer." (A contradiction between the board and itself.)
+2. **A1's facts**, "and after its second pass eight of nine pass on every criterion". This stands until the creative director looks at the redrawn opener; then write "and after its second pass and the opener's fix all nine pass on every criterion", if that is what it scores. (The draft's reason contradicted this line; `A1_why` fixes that.)
+3. **A3's facts**, "1,536 by 576 pt, about a sixth of the sheet". 1,536 by 576 pt is 19.8 percent of the 1,728 by 2,592 pt sheet, so write "about a fifth of the sheet". (A figure.)
+4. **Group B's introduction**, "Each item here changes work you have already approved: the guide’s fonts and the kit’s alt check." B3 changes nothing. Write: "Items B1 and B2 change work you have already approved, the guide’s fonts and the kit’s alt check, so each needs your answer by name and the reply line names them. Item B3 asks nothing." (Accuracy.)
+5. **B1's pictures**, "so its weight and height follow that face, not ours". Write "so its weight and height follow that face." (A contrasting pair; the next sentence already says the sketch loads Inter's own arrows.)
+6. **A1, pages 8 and 9**, "Page 8 and 9 has no V5 page before it." Write "Pages 8 and 9 have no V5 page before them." The template's plural case is probably the cause. (Grammar.)
+7. **Page weight**, "past the 15.5 MB line, reported and not cut to meet it (DR-271)". Write "past the 15.5 MB line; it is reported, and nothing is cut to meet it (DR-271)." (A corrective negation.) Also check the figure: the board prints the page of record at 15,389,482 bytes, while the builder's notes name 7ff791a4's page at 15,393,097. The board should print the page of record it names.
+8. **The press readings**, "and the count of black-plate paints that overprint", with the head "Black-plate paints overprinting". "Paints" is the PDF's word for a drawing operation. Write "and how many marks in black alone print over the inks under them", with the head "Black-only marks printed over". (A term undefined at first use, H02.)
+9. **"What the studio checked"**, "20261121_Platform-Specifications.json, checked 2026-12-01". Write "checked December 1, 2026". (H05: dates in words outside file names and data.)
+10. **The draft reasons**: A5's setup and payoff, B1's hedge, B2's slogan close and C1's repeat of group C's introduction. Each is replaced by W1 above.
+
+Left as they are: A4's "(an estimate, not measured)" states a limit honestly. ER15b-4's "may reach" matches a check that has not run yet. "Byte for byte" is the term the studio and the board use throughout.
+
+**Found in the pictures' alts, for the engineer (not a board fix):** the kit's "Its words:" tail on chapter 25's plates splits runs at line ends and drops a word that is glued to a label. The poster's alt reads "Act · How to take" for the kicker "Act · How to take part". The letterhead's reads "Dear Chair"; "Whitcomb,". The tent's reads "Community workshop · Wrenfield Public"; "Library". The explainer's reads "As of December 1,"; "2026" and "Your"; "move". A screen reader hears the kicker without its last word. This is the same family as B2 (15b-MS-1). It is a kit change for the engineer at the next shared change, or now for chapter 25's plates if the main session rules it in.
+
+"board 3 words and read done, 07:51 UTC"

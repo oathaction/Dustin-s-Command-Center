@@ -75,7 +75,28 @@ listed = B2.listed
 # ================================================================ the editor's words for the board (W1 to W3)
 # The studio's drafts stand until the editor's words land in its notes ("## Board 3", "Words for the board"); each landed
 # entry replaces the draft it names. None keeps the draft.
-EDITOR = {}
+# Landed 07:51 UTC: the editor's "## Board 3", "Words for the board" (W1 to W3), copied by script.
+EDITOR = {
+    'A1_rec': 'Approve chapters 24 and 25 and the application kit’s files A44 to A49, with the poster as your answer to item A3 sets it, so they join the settled list.',
+    'A1_why': 'The creative director passed all 32 items at 4 or more on all six criteria at chat 15b’s second look. This chat’s looks passed every change the short round made but one, chapter 25’s opener on a phone, which the design director has since redrawn. All 228 exports pass the kit’s size check.',
+    'A2_rec': 'Approve the seven values as the values a printer proofs: Newsprint as a light ink on white uncoated stock, and no Pantone ink until a printed proof shows one is needed.',
+    'A2_why': 'The values come from the published profile for this paper and leave every screen color as it is. Only a printed proof can show whether one needs to move.',
+    'A3_rec': 'Print the poster with no photograph until one is commissioned. The guide keeps the placeholder as the poster’s photograph form, so a producer with a commissioned picture knows its frame.',
+    'A3_why': 'Rule 16.8 already says a published piece with no photograph runs without one and keeps placeholders to the guide, templates and drafts. The placeholder’s words are notes for a photographer, and a resident at the library door has no use for them.',
+    'A4_rec': 'Keep the headline in Inter Tight 800 at chapter 06’s spacing. The lines a reader acts on, the date, time and place, already set in Inter 700 and meet the benchmark.',
+    'A4_why': 'At 192 pt the headline’s capitals stand 1.94 in tall and read from about 16.5 ft. Set in Inter 700, it loses the display face that marks the poster as ours, and the change would rewrite Rules 06.1 and 06.4 for one kind of piece.',
+    'A5_rec': 'Nothing to answer. A producer can now make a research brief, a print piece or a slide from the README’s recipes, and a new simulated producer tests the route again in chat 16.',
+    'A5_why': 'The engineer built one explainer and one slide by the route, and both pass every check. Chat 16’s producer has never seen the kit, so its run tests the README on its own.',
+    'B1_rec': 'Add Inter’s four arrows, left, up, right and down (U+2190 to U+2193), to the guide’s two Latin font files.',
+    'B1_why': 'The pillar line’s arrow then draws in our own face on every screen. Engineer P measured the cost at 92 to 96 bytes for each static face; the cost in the page’s variable font files is not yet measured.',
+    'B2_rec': 'At the next shared change to the kit, have the alt check count a run of words as carried only when the alt holds the whole run. Each approved alt the change would touch is listed for you before it lands.',
+    'B2_why': 'An alt gives a reader who cannot see a picture the picture’s words. Today an alt can drop a word and still pass, as the explainer’s alt did when it dropped “bill” from “03 The bill”.',
+    'B3_rec': 'Nothing to answer.',
+    'B3_why': 'The engineer compared all 150 approved exports, A01 to A43, with their files from before this chat, and none changed by a byte.',
+    'C1_rec': 'Take each line’s default.',
+    'C1_why': 'Each default names when its work happens.',
+    'W3': 'Board 3: items A1, A3, A4 and C1 as recommended; and by name, items A2, B1 and B2 as recommended.',
+}
 
 
 def say(key, draft):
@@ -439,8 +460,8 @@ def sec_decisions():
                 f'<p class="seelink"><a href="#{d["see"]}">See item {d["id"]}’s pictures and figures</a></p></div></li>')
         intro = {
             'A': 'Your answer approves chapters 24 and 25 and settles the questions they leave open.',
-            'B': ('Each item here changes work you have already approved: the guide’s fonts and the kit’s alt check. Each needs '
-                  'your answer by name, so the reply line names them.'),
+            'B': ('Items B1 and B2 change work you have already approved, the guide’s fonts and the kit’s alt check, so each needs '
+                  'your answer by name and the reply line names them. Item B3 asks nothing.'),
             'C': 'One item with a default on each line; none changes what a reader meets today.',
         }[g]
         out.append(f'<section class="grp" aria-labelledby="h-{gid}"><h3 id="h-{gid}" class="grp-h">Group {g}: {e(gname)}</h3>'
@@ -613,7 +634,7 @@ def sec_b1():
     p20x = fig(fn, w, h, 'An arrow of page 20’s pillar line at eight times, between TRACK and the letters around it.', labels('Today') + 'One arrow of page 20 at 8x.')
     return ('<section class="xitem" id="x-b1" aria-labelledby="h-x-b1"><h3 id="h-x-b1">B1: the arrow</h3>'
             '<p class="code">BR-S1</p><p>Today’s arrow comes from the reader’s system, so its weight and height follow '
-            'that face, not ours. The sketch loads Inter’s own arrows for this picture only.</p>'
+            'that face. The sketch loads Inter’s own arrows for this picture only.</p>'
             + pair(figs[0], figs[1], name='The shell’s pillar row today and with Inter’s arrow')
             + pair(figs[2], figs[3], name='One arrow at 8x today and with Inter’s')
             + row(p20f, p20x) + '</section>')
@@ -720,9 +741,9 @@ def sec_info():
         sim = slot('Pages 8 and 14 rendered from the press file through the profile (the --press form).')
     parts.append('<h3 id="i-press">The press readings, simulated, and five rows that wait on a printed proof (DR-412)</h3>'
                  '<p>Each press file’s darkest point, read on its separations at 150 dpi with overprint simulated, against the '
-                 '280 percent limit; and the count of black-plate paints that overprint.</p>'
+                 '280 percent limit; and how many marks in black alone print over the inks under them.</p>'
                  '<table class="narrow"><thead><tr><th scope="col">Piece</th><th scope="col" class="num">Highest total ink, percent</th>'
-                 '<th scope="col" class="num">On page</th><th scope="col" class="num">Black-plate paints overprinting</th><th scope="col">Press check</th></tr></thead>'
+                 '<th scope="col" class="num">On page</th><th scope="col" class="num">Black-only marks printed over</th><th scope="col">Press check</th></tr></thead>'
                  f'<tbody>{pr}</tbody></table>' + sim +
                  '<table class="stack"><thead><tr><th scope="col">Row</th><th scope="col">What only a printed proof can answer</th></tr></thead><tbody>'
                  '<tr><th scope="row">15a-DD-2</th><td data-k="Question">The light fill on pages 6 and 11 prints at about 1.68 to 1 on the Newsprint ink; each bar carries its value.</td></tr>'
@@ -743,8 +764,8 @@ def sec_info():
                  f'<p>The page of record weighs {n(W["bytes"])} bytes. Chapter 24 holds {n(ch["24"]["bytes"])} bytes of its '
                  f'{n(int(ch["24"]["budget"]))} allocation and chapter 25 {n(ch["25"]["bytes"])} of {n(int(ch["25"]["budget"]))}. '
                  f'With chapters 27 and 28 still to build, the projection is {n(pj["projected_bytes"])} bytes, '
-                 f'{n(W["limit"] - pj["projected_bytes"])} under the 16 MB limit and past the 15.5 MB line, reported and not '
-                 'cut to meet it (DR-271).</p>')
+                 f'{n(W["limit"] - pj["projected_bytes"])} under the 16 MB limit and past the 15.5 MB line; it is reported, and '
+                 'nothing is cut to meet it (DR-271).</p>')
     # version 20
     parts.append('<h3 id="i-v20">Version 20 of the chapters page</h3>'
                  + (f'<p><a href="{e(VERSION_20)}">The chapters page, version 20</a>, with chapters 24 and 25.</p>' if VERSION_20
@@ -781,7 +802,8 @@ def sec_a1():
             figs.append(fig(fn, w, h, f'V5’s research brief, page {v}, {V5_WHAT[v]}.',
                             labels('V5') + f'V5’s page {v}, {V5_WHAT[v]}, which page {repl} replaces; at true size.'))
         new = [str(p) for p in sp if p not in V5_OF]
-        note = f' Page {listed(new)} has no V5 page before it.' if new else ''
+        note = ((f' Page {new[0]} has no V5 page before it.' if len(new) == 1 else f' Pages {listed(new)} have no V5 page before them.')
+                if new else '')
         title = f'Page {sp[0]}' if len(sp) == 1 else f'Pages {sp[0]} and {sp[1]}'
         parts.append(f'<h4>{title}</h4><p class="note">Edition 06 at true size, then the V5 page each replaces.{note}</p>'
                      + pair(*figs, name=f'{title}, with V5'))
@@ -851,9 +873,17 @@ def sec_readme():
             '<code>work/build/app-kit/README.md</code>.</p>' + ''.join(out))
 
 
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+
+def words_dates(t):
+    """H05: a date in words outside file names and data (2026-12-01 to December 1, 2026)."""
+    return re.sub(r'(?<![\w-])(\d{4})-(\d{2})-(\d{2})(?![\w-])', lambda m: f'{MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}, {m.group(1)}', t)
+
+
 def sec_tested():
     return ('<section aria-labelledby="h-tested" id="tested"><h2 id="h-tested">What the studio checked for this board</h2>'
-            f'<p>check-dimensions.py: {e(I["dims_summary"])}. The board’s own checks run on each build: no sideways scroll at '
+            f'<p>check-dimensions.py: {e(words_dates(I["dims_summary"]))}. The board’s own checks run on each build: no sideways scroll at '
             '1,440, 1,024, 390 and 360 px, axe, the text check (dashes, filler words, straight apostrophes, open slots) and the '
             'folder’s size; the board builder’s notes list each run and what was not tested.</p></section>')
 
@@ -905,8 +935,9 @@ def page(body):
             '<h1>Phase 4 board 3: chapters 24 and 25, and the settled work they touch</h1>'
             '<p class="lede">Chats 15, 15b and 15c built, reviewed and finished two chapters: our research report in twenty pages, '
             'and the pieces that travel with it in print and on a screen. This board shows every page and piece and asks you '
-            f'to decide {num(len(DECISIONS))} items in three groups: {num(na)} on chapters 24 and 25, three on approved work, and '
-            'one gathering the low items. One reply at the end of the list takes every recommendation.</p>'
+            f'sets out {num(len(DECISIONS))} items in three groups: {num(na)} on chapters 24 and 25, three on approved work, and '
+            f'one that gathers the low items. {num(sum(1 for d in DECISIONS if not d.get("info"))).capitalize()} ask for your answer, '
+            'and one reply at the end of the list takes every recommendation.</p>'
             '<nav class="toc" aria-label="On this board"><ol>'
             '<li><a href="#decide">What you decide</a></li><li><a href="#reply">The reply</a></li><li><a href="#items">The items’ pictures</a></li>'
             '<li><a href="#info">For your information</a></li><li><a href="#x-a1">A1: every page and piece</a></li>'
