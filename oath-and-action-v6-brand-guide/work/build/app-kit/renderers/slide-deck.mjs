@@ -166,7 +166,7 @@ async function data(s, deck, where, faults, spec) {
   const d = await chart_still(id, 600);
   faults.push(...d.faults.map((x) => `${id} at 600 kit px: ${x}`));
   const cw = r3(d.w * S), ch = r3(d.h * S);
-  if (504 + ch > 984 + 0.5) (spec.provisional ? NOTES : faults).push(`data: ${id} draws ${ch} px tall at 600 kit px from 504, past 984 (DD15a-4.3)`);
+  if (504 + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall at 600 kit px from 504, past 984 (DD15a-4.3)`);
   let svg = d.svg.replace(/<svg\b/, `<svg style="width:${cw}px;height:${ch}px"`);
   svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
     .replace(/<svg\b/, `<svg role="img" aria-label="${esc(plain(wd(s, 'chart_alt', where)))}"`);
@@ -210,7 +210,8 @@ export async function build(args) {
   const { r, spec, o, browser, dir, manifest, stem, facts, tokens } = args;
   const out = await build_views(args);
   const faults = [...out.faults];
-  if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} stand-in(s): ${r.stands.join(' ')}`);
+  // the creative director's ranked item 1 (addendum 7.3): a stand-in fails the build, never warns
+  if (r.stands.length) faults.push(`${r.stands.length} stand-in(s) where words are not written yet: ${r.stands.join(' ')}`);
   facts.layout_notes = [...NOTES];
   if (NOTES.length) { console.log(`  ${spec.id} provisional, layout notes: ${NOTES.length}`); NOTES.forEach((x) => console.log('    ' + x)); }
   facts.stands = r.stands;

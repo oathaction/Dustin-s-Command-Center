@@ -61,6 +61,10 @@
    "type": "text",
    "description": "where the public can take part at the step, if it can"
   },
+  "public_detail": {
+   "type": "text",
+   "description": "the public part’s words after its run-in, \"You can take part\", as the route drawing prints them under it"
+  },
   "held": {
    "type": "category",
    "description": "held, or never held, for a recorded step"

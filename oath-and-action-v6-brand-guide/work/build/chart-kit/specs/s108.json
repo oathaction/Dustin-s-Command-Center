@@ -9,8 +9,8 @@
     "nbsp": true
   },
   "id": "S108",
-  "form": "waterfall",
-  "family": "composition",
+  "form": "ranked-bar",
+  "family": "comparison",
   "dataset": "illustrative-research-brief-01",
   "where": {
     "part": "household"
@@ -32,18 +32,14 @@
   "alt": "A waterfall of Maria T.’s household’s month in units of its 100: income 100, then housing takes 35 and other costs take 45, leaving 20.",
   "encode": {
     "category": "name",
-    "value": "change",
-    "kind": "kind"
+    "value": "value"
   },
   "labels": {
-    "totals": [
-      "total"
-    ],
-    "scale_head": "Units of the household’s 100"
+    "named": "Left over",
+    "value_unit": "units"
   },
   "formats": {
-    "value": "integer",
-    "tick": "integer"
+    "value": "integer"
   },
   "table": {
     "caption": "One household’s month, in units of its 100",
@@ -55,15 +51,15 @@
         "row_header": true
       },
       {
-        "field": "change",
+        "field": "value",
         "label": "Units",
-        "format": "signed"
+        "format": "integer"
       }
     ]
   },
   "domain": "D08",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-10. The household’s flow for page 6: income 100 and what is left, 20, as totals from zero in the context ink; housing and other costs as steps that take away, in diverging pair B’s Prussian end, each with its minus sign, so no key is drawn (the measure line names the costs taken away); no red. The page sets 20 large as type from household-left-over."
+    "Chat 15, data lead: DV15-17, the creative director’s first look, change 5. One household’s month in its order, income, housing, other costs and what is left over, each a bar from zero with its value at its end; the 20 left over, which the title names, in the subject ink (Rule 05.7), the rest in the light fill (Rule 14.6); no Prussian, no red. The page sets 20 large as type from household-left-over."
   ]
 }

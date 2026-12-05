@@ -47,7 +47,7 @@
     "step": "name",
     "level": "level",
     "who": "who",
-    "limit": "public_part"
+    "limit": "public_detail"
   },
   "labels": {
     "main": "main",
@@ -57,32 +57,35 @@
           "resident"
         ],
         "label": "Resident",
-        "share": 1.1
+        "share": 1
       },
       {
         "levels": [
           "clerk"
         ],
         "label": "Town clerk",
-        "share": 1.1
+        "share": 1
       },
       {
         "levels": [
           "council"
         ],
         "label": "Council",
-        "share": 1.3
+        "share": 1
       },
       {
         "levels": [
           "council_office"
         ],
         "label": "Council office",
-        "share": 0.85,
-        "min": 120
+        "share": 1
       }
     ],
     "lane_min": 150,
+    "lines": {
+      "2": "You can take part",
+      "3": "You can take part"
+    },
     "limit_words": "{limit}"
   },
   "table": {
@@ -120,6 +123,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-5, DV15-1, DV15-11. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3, no icons, no red. Lanes at the print width, 641 px (DV15-11, the creative director’s Must 1): shares 1.1, 1.1, 1.3 and 0.85, the council office’s lane at least 120 px, so the drawing stands 706 px, 554.7 pt, a full page under the head; under the lanes’ least widths it runs down one column. The measure line is kept for the alt and the table and left unprinted (show)."
+    "Chat 15, data lead: DV15a-5, DV15-1, DV15-11. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3, no icons, no red. Four equal lanes at the print width, 641 px (DV15-17, the creative director’s first look, change 10): the public’s two places marked by the run-in \"You can take part\" over steps 2 and 3 (labels.lines, the editor’s words before the colon), the words after it under the step; no red, no icon (the form draws none). The measure line is kept for the alt and the table and left unprinted (show)."
   ]
 }

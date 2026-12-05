@@ -13,6 +13,7 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested).
 - 02:00 UTC: item 4, both generators in full, waiting on kit views and a few words (Contracts DD15-C3 and DD15-C4, Requests).
 - 02:01 UTC: item 5, the four-width probe of every plate built so far: 0 of 32 fail; the kit's frames' small words logged as DD15-2. All items done or in "Not fixed".
+- 02:10 UTC: the first look's fix round done in the specs (changes 1, 2, 3, 4, 8, 11, 12, ranked 5 and 7) and Rule 25.9's literal color fixed in the generator; `--check`: chapter 24 nothing waiting, chapter 25 waits on three words.
 
 ## Routine calls
 
@@ -134,6 +135,45 @@ Engineers R and P build from these numbers.
 
 Also corrected, the creative director's small misses (fault 10): the tent's lockmark box on both faces at y 504 to 540, its foot on the wordmark's baseline; the action card's foot 12 pt under its last descenders (about 603), measured by the builder; page 2's opener entry takes "01" in the label style. P02's recast of P02.5 is the editor's (Words for).
 
+### The first look's fix round (addendum 7.3), 02:06 to 02:10 UTC, each change marked "(first look)" in `20261205_Chapter-24-Twenty-Page-Specs.md`
+
+1. **Change 1, the openers (R04's title row).** The question may take columns 1 to 12 (504 pt) and sets by sense in two lines ("What does the / record show?", 448 and 425 pt on the stand-in font); no line ends on or holds alone "a", "the", "of", "to" or "and"; the three-line behaviour stays, applied by the renderer whenever a title still sets in three lines.
+2. **Change 2, page 3.** A `unit` slot: one caption line under each figure at its left edge, on 396 (one unit under the 379.5 figure). The heads move to the first unit 33 pt under the unit line (429 under one line, level with page 2's first entries). The text runs one unit under the head, at most 8 lines. The act-and-pages lines sit on the first unit 16.5 pt or more under the longest finding's text, the same for all three. A figure without a unit line is a build fault. The intro row says the renderer moves the evidence line two units under the intro's last line wherever it falls.
+3. **Change 3, page 9 (T14 redrawn).** Page 11's evidence block drawn whole in the main field at its printed sizes, every word at 10 pt or more, its title in H3, S101 at its print scale at 422 kit px (about 60 percent of page 11's block by area, never a reduction). Callouts 1 to 8 in 14 pt circles in column 9, joined by 12 pt Stone hairlines; each rail entry sits on its callout's baseline (247.5, 280.5, 330, 363, 412.5, 445.5, 577.5, 610.5), at most 2 lines, never meeting the next. Finding, Association and Estimate in one band of three: chips on 660, glosses on 676.5 and 690.25. The separate pointer line joins part 5's rail entry.
+4. **Change 4, pages 6 and 7 (R09).** Each figure takes a unit line on 445.5. The chart title is the figure's caption, joined at its foot: it starts 24 pt after the figure's ink, its last line on the figure's baseline (429), three lines at most (385, 407, 429). The chart band moves down: measure line 478.5 and 492.25, chart label 511.5, drawing from 528 to 676.5 (148.5 pt). S108's 20 and S109's single hour axis are the data lead's changes, noted in the row.
+5. **Change 8, page 2 (R02).** Key findings alone on 247.5 (columns 1 to 4). The act entries move up to 429, 462, 495, 528 and 561, level with page 3's heads. Entry names may run to the column less its folio (about 24 characters) and never wrap. The end matter is its own group: label on 594, entries on 610.5 (columns 1 to 4 and 5 to 8). The booklet map moves to labels on 643.5, outlines 660 to 679.4 at 15 by 19.4 pt a page, numbers on 690.25, 390 pt wide.
+6. **Change 11, page 17 (T17 re-set).** Order and spaces: what the record cannot show yet (head 264, text to 313.5, 3 lines at most); when we report back (head 346.5, "12" at Figure XL with its baseline on 445.5, level with page 16's "10"); "January 2027" in Headline 32 24 pt after the day's ink on the same baseline; text from 478.5, 2 lines. Then what to check (head 528, items on 561, 610.5 and 660, 2 lines each). The date reads once in the reading PDF through ActualText.
+7. **Change 12, page 19 (T18 re-set).** Two masses. Upper: how it was made (head 181.5, text 198 to 280.5), then how to cite it (head 33 pt under, the citation one unit under its head). A breath of about 150 pt. Lower: the colophon ending two units above the L6 strip's ink top (7 lines from 511.5 to 594), then the strip with its ink foot on 693.
+8. **Ranked item 5, spaces.** Each new template states its spaces on section 1.6's units (T14, T15, T16, T17, T18 and the raised R02, R03 and R09). The numbers check rerun at 02:10 UTC with the new positions: 0 failed.
+9. **Ranked item 7, Rule 05.1 in print.** Written into hand-over 1's color paragraph. It goes to Dustin by name. Until he rules, the report reads as DR-310 reads a long page: the limits hold for the cover and each part's opening spread, and the spreads between may hold more Newsprint. No ink is added to meet a share.
+10. **Rule 25.9's table (the main session's 02:10 relay).** The literal color was mine: my table printed the summary's raw cells, whose ink labels carry hex values. The generator now prints only figures read from the summary (trim, bleed, PDF/X, font counts and Type 3, image counts, the inks' count and highest total, the reading file's pages and bookmarks), set in the editor's cell templates, never a hex value or an ink's label. Rule 25.9 also gains its failure drawing (a preflight report with one row failed, the editor's row words). `--check` at 02:10 UTC: chapter 24 builds all 27 specimens with nothing waiting and every word written; chapter 25 waits only on the editor's `R['25.9']['cells']`, `['pieces']` and `['fail_row']` (Requests).
+
+**For Engineer R: what moved (first look).**
+- Page 2:
+  - Key findings alone on 247.5.
+  - Act entries from 429 at two units, to 561.
+  - The end-matter group: label 594, entries 610.5, hairlines 618.75.
+  - The booklet map: labels 643.5, hairlines 651.75, outlines 660 to 679.4 at 15 by 19.4 pt, numbers 690.25.
+- Page 3:
+  - New `unit` line on 396 under each figure.
+  - Heads on 429 (445.5 under a 2-line unit).
+  - Text one unit under the head.
+  - The act lines on the first unit 16.5 pt under the longest text.
+- Openers: the title in columns 1 to 12.
+- Pages 6 and 7:
+  - Unit line 445.5.
+  - The chart title at the figure's foot: x = figure ink right + 24 pt, at least column 4's edge; bottom-aligned on 429.
+  - Measure line 478.5 in the main field.
+  - Chart label 511.5.
+  - Drawing from 528.
+- Page 9 (T14 rewritten):
+  - Specimen parts on 247.5, 280.5, 330, 363, 412.5, drawing 429 to 544.5, 577.5 and 610.5.
+  - Callout circles at x 407.5.
+  - Rail entries on the same baselines.
+  - The labels band: chips 660, glosses 676.5.
+- Page 17 (T17 rewritten): open 264 and 280.5; report head 346.5; day 445.5 with the month beside it; report text 478.5; checks 528 to 660.
+- Page 19 (T18 rewritten): made 181.5 and 198; cite 33 pt under; the colophon bottom-anchored to end two units above the strip.
+
 ### Item 5: the probe of every plate built so far, 02:00 to 02:01 UTC
 
 `probe/compose.py` builds both chapters in memory, expands the kit's placeholders with `app_plates.expand` as the guide build does, inlines the identity masters, and `probe/probe.mjs` (Chromium through Playwright, the guide's fonts from lib.mjs's `font_css()` and tokens.css) sets each specimen in a stage of the main column's width at 1440, 1024, 390 and 360 px (1089, 702, 350 and 328 px) and measures every word at its drawn size (font size times the scale of its frame or SVG) against the 13 px floor and every element against its stage's right edge. Result: **0 of 32 specimens fail at each width** for the plates this generator draws (the thirteen chapter 24 failures, Rule 24.3's views drawing, chapter 25's eight failures and the openers), after three fixes the first runs found: Rule 24.3's drawing redrawn as live HTML (its SVG folios would have shrunk on phones), and three failure drawings that print words (a wrong title, a crowded date, a wrong tagline) set as HTML so they wrap. Words inside the kit's frames are reported apart (Not fixed, DD15-2). Output: `/tmp/claude-0/s/581598346887/scratchpad/c15/design-director/probe/probe-output.txt` and `kit-frames.txt`; pictures `probe-1440.png`, `probe-390.png`, `contact-1440.png`.
@@ -156,6 +196,7 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 
 | To | File, key | What to do | Written |
 |---|---|---|---|
+| Editor | `phase4_ch24_words.py`, `phase4_ch25_words.py` (first look, 02:10 UTC) | Page 3's and pages 6 and 7's `unit` lines (what each figure counts); page 9's `parts` explanations, 44 characters at most with the head, and part 5's carrying the invented pointer; page 17's `report_day` and `report_month` (from the data file's follow-up date) and `open_text` at 3 lines; page 2's names at about 24 characters; the openers' titles broken in two lines; and Rule 25.9's `cells` (templates with `{trim}`, `{bleed}`, `{pdfx}`, `{pages}`, `{count}`, `{type3}`, `{min_ppi}`, `{tac}`, `{bookmarks}`, `{lang}`, keyed `size`, `fonts`, `images`, `ink`, `reading`, plus `pass`, `fail` and `none` for a piece with no press file, the slides), `pieces` (A44 to A49 by name) and `fail_row` (the failed row's words) | 02:10 UTC |
 | Editor | `phase4_ch24_words.py`, `phase4_ch25_words.py` | The words DD15-C3 lists that the generators print as stand-ins: `W['opener_alt']` in both; `R['24.10']['fail_figures']`, `R['24.11']['fail_band_words']`, `R['24.12']['fail_tagline']`; `R['25.2']['names']` and `['table_head']`, `R['25.3']['fail_title']`, `R['25.4']['fail_lines']`, `R['25.6']['fail_labels']`, `R['25.7']['fail_date']`, `R['25.9']['table_head']`, `['failure_caption']`, `['failure_alt']`; and 25.9's failure: a reading file with no tags, or a press file with an RGB image (my suggestion), so I draw it | 02:00 UTC |
 | Engineer R | `report-page.mjs`, plate A44 | The views DD15-C4 lists that are not drawn yet: `pacing`, `system`, `p01-crop`, `p05-photo`, `s06-figures`, `p16-card`, `p19-strip`, `p18-table` (I took your `p04-numeral` for Rule 24.7) | 02:00 UTC |
 | Engineer P | renderers for A45 to A49, `color/` | The views DD15-C4 lists (A45 `grid`; A46 `letter`; A47 `cover`, `content`, `data`; A48 `poster`; A49 `flat`, `standing`) and the preflight summary file for Rule 25.9 | 02:00 UTC |
@@ -172,7 +213,7 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| DD15-1 | Brief 4.1, item 4 | `phase4_ch24_build.py`, `phase4_ch25_build.py` | Neither chapter is written: at 02:02 UTC chapter 24 waits on 8 kit views (every word is written), chapter 25 on 5 views or files (every word is written); `--check` lists each | Engineers R and P draw the views DD15-C4 names; the editor writes the words DD15-C3 names; then run each generator under the lock, then the strict build | Other owners' files | Open: the main session runs them under the lock once `--check` shows nothing waiting |
+| DD15-1 | Brief 4.1, item 4 | `phase4_ch24_build.py`, `phase4_ch25_build.py` | Neither chapter is written. At 02:10 UTC chapter 24's `--check` shows nothing waiting (it can write once the main session runs it under the lock); chapter 25 waits on three of the editor's words for Rule 25.9 | Engineers R and P draw the views DD15-C4 names; the editor writes the words DD15-C3 names; then run each generator under the lock, then the strict build | Other owners' files | Open: the main session runs them under the lock once `--check` shows nothing waiting |
 | DD15-2 | Item 5's probe | The kit's frames in rule plates (s-24-2, 4, 6, 7, 9; s-25-3, 5, 6) | Words in the kit's frames draw under 13 px at narrower widths: chapter 24's part views at 13.3 px at 1440 but 11.4 at 1024 and 4.8 at 360; chapter 25's explainer (s-25-3) at 8.7 px even at 1440 and the slides (s-25-5) at 7.8 | Part views at true size inside Rule 18.11's sideways-scrolling frame below the width where they would scale under 13 px, or the explainer and slides shown a face or a slide to a row; or the main session and the accessibility lead rule them pictures with their words beside them (AL15a-1, DQ-3) | The frames are Engineers R's and P's plates; the probe ran outside the guide's shell, which may set frames differently | Open: to Engineers R and P and the main session |
 | DD15-3 | Hand-over 2, 2.2 | The raised scale's widths | Measured on Inter Display ExtraBold as a stand-in for Inter Tight (about 1 percent wide); fontTools here cannot read the served WOFF2 files (no brotli) | Engineer R's renderer measures each line in Chromium with the served files | No brotli module; installing one needs the main session's word | Open: covered by the renderer's line check |
 | DD15-4 | Must 1 | Page 10 | S100's four lanes measure 760 kit px at 641 px wide; the full-page form holds 756 (82.5 to 676.5 pt) | The data lead trims 4 px, or the source line moves to 709.5 for this form alone | The data lead's spec | Open: Requests |

@@ -829,36 +829,34 @@ TEMPLATES.action = async (n, P, ctx) => {
 // Charcoal foot rule, 12 pt padding): the day at Figure XXL, the date and time at Headline, the place, the step; under the
 // card two parts side by side, what to bring and how public comment runs
 TEMPLATES.ask = async (n, P, ctx) => {
-  const x = X0(n), ix = x + 12, iw = LIVE_W - 24, rx = CX(n, 6);
+  // the date column from column 7 (the creative director's change 9: "Tuesday / November 2026 / 7 p.m." beside the day)
+  const x = X0(n), ix = x + 12, iw = LIVE_W - 24, rx = CX(n, 7);
   let h = head(n, P);
   h += T('headxl', x, U(7), LIVE_W, lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
-  const D = opt(n, 'date') || {};
-  const full = D.full || `⟦A44.${n}.date.full⟧`;
-  // the date's own words broken where its commas fall, after the weekday and after the year ("Tuesday," / "November 10,
-  // 2026," / "7 p.m.")
-  const parts_ = full.split(', ');
-  const date_lines = parts_.length >= 4 ? [parts_[0] + ',', `${parts_[1]}, ${parts_[2]},`, parts_.slice(3).join(', ')] : [full];
-  const day = (String(D.date || '').match(/\d+/) || [''])[0];
-  const step_l = LN('ask', 2), card_foot = U(29) + (step_l - 1) * 22 + 0.24 * 20 + 12;
+  const M = opt(n, 'meeting') || {};
+  const full = M.date || `⟦A44.${n}.meeting.date⟧`;
+  const day = M.day || (String(full).match(/\b(\d{1,2}),/) || [, ''])[1];
+  const step_l = LN('step', 2), card_foot = U(29) + (step_l - 1) * 22 + 0.24 * 20 + 12;
   h += `<div class="rp-grp rp-card" data-part="card">`
     + `<i class="rp-cardbox" aria-hidden="true" style="left:${x}pt;top:${U(13)}pt;width:${LIVE_W}pt;height:${r3(card_foot - U(13))}pt"></i>`
     + `<i class="rp-band" aria-hidden="true" data-red="working" data-red-job="the step a reader can take now" style="left:${x + 0.75}pt;top:${U(13) + 0.75}pt;width:${LIVE_W - 1.5}pt;height:${SYS.b - 0.75}pt"></i>`
     + RULE(x, U(14), LIVE_W, 0.75, '--oa-color-border-strong-on-newsprint')
+    + (M.name ? T('label', ix, U(16), iw, tx(M.name), { attrs: 'data-part="meeting-name"' }) : '')
     // the day and the date lines read once, as the editor's full date (the creative director's change 9): one picture named
     // by it, so the reading PDF tags it a Figure with that /Alt and the words block prints it once
     + `<div class="rp-grp" role="img" aria-label="${esc(full)}" data-part="date-block">`
     + (day ? T('figxxl', ix - SB * 198, U(27), rx - ix, tx(day), { cls: 'rp-fig', attrs: 'aria-hidden="true" data-part="day"' }) : '')
-    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(opt(n, 'date_lines') || date_lines), { tag: 'p', cls: 'rp-tab', attrs: 'data-part="date"' }) + `</div>`
-    + T('intro', rx, U(25), x + LIVE_W - 12 - rx, tx(wd(n, 'place')), { k: 'place', attrs: 'data-part="place"' })
-    + T('h3', ix, U(29), iw, tx(wd(n, 'ask')), { tag: 'p', k: 'ask', attrs: 'data-part="step"' })
+    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(M.date_lines || [full]), { tag: 'p', cls: 'rp-tab', attrs: 'data-part="date"' }) + `</div>`
+    + T('intro', rx, U(25), x + LIVE_W - 12 - rx, tx(M.place || wd(n, 'meeting.place')), { k: 'place', attrs: 'data-part="place"' })
+    + T('h3', ix, U(29), iw, tx(M.step || wd(n, 'meeting.step')), { tag: 'p', k: 'step', attrs: 'data-part="step"' })
     + `</div>`;
   // two parts under the card: what to bring (a list in the 12 pt hang) and how public comment runs
-  const bring = opt(n, 'bring') || {}, how = opt(n, 'how') || {};
+  const bring = opt(n, 'bring') || {}, how = opt(n, 'comment') || opt(n, 'how') || {};
   h += `<div class="rp-grp" data-part="parts">`
-    + T('h4', x, U(34), SPAN(6), tx(bring.head || `⟦A44.${n}.bring.head⟧`), { tag: 'h3' })
+    + T('h4', x, U(34), SPAN(6), tx(bring.head || wd(n, 'bring.head')), { tag: 'h3' })
     + `<ul class="rp-t rp-body rp-list" data-bl="${U(35)}" style="left:${x}pt;top:${top_px('body', U(35))}px;width:${SPAN(6)}pt">${(bring.items || []).map((it) => `<li>${tx(it)}</li>`).join('')}</ul>`
-    + T('h4', CX(n, 7), U(34), SPAN(6), tx(how.head || `⟦A44.${n}.how.head⟧`), { tag: 'h3' })
-    + T('body', CX(n, 7), U(35), SPAN(6), tx(how.text || `⟦A44.${n}.how.text⟧`), { k: 'how' }) + `</div>`;
+    + T('h4', CX(n, 7), U(34), SPAN(6), tx(how.head || wd(n, 'comment.head')), { tag: 'h3' })
+    + T('body', CX(n, 7), U(35), SPAN(6), tx(how.text || wd(n, 'comment.text')), { k: 'how' }) + `</div>`;
   return h + foot(n);
 };
 
@@ -1147,6 +1145,8 @@ function reader_html(spec, pages, total) {
     + `<details class="oa-reader-words-box"><summary class="oa-reader-words-sum">${tx(fill(w('words_one'), { n: first.n }))}</summary>`
     + pages.map((pg, i) => `<div class="oa-reader-words" data-oa-page="${pg.n}">${pg.words}</div>`).join('') + `</details>`
     + `<div class="oa-reader-trues">` + pages.map((pg, i) => `<p class="oa-reader-true" data-oa-page="${pg.n}"><a href="exports/${esc(pg.png)}">${tx(fill(w('true_size'), { n: pg.n }))}</a> ${tx(fill(w('file'), { type: 'PNG', size: kb(pg.bytes) }))}</p>`).join('') + `</div>`
+    + `<style>${fs.readFileSync(path.join(ROOT, 'work/build/app-kit/renderers/report-reader.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`
+    + `<script>${fs.readFileSync(path.join(ROOT, 'work/build/app-kit/renderers/report-reader.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n')}</script>`
     + `</div>`;
 }
 
@@ -1374,7 +1374,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
       if (A.r.some((a) => Bw.r.some((b) => meet(a, b)))) coll.push(`"${A.w.text.slice(0, 24)}" meets "${Bw.w.text.slice(0, 24)}"`);
     }
     for (const x of inks) for (const bx of f.boxes) if (x.w.blk !== bx.blk && x.r.some((a) => meet(a, bx.rect))) coll.push(`"${x.w.text.slice(0, 24)}" meets a drawing's box`);
-    const foot_top = (U(44) - 2) * PX;
+    const foot_top = /data-artifact="pagination"/.test(pg.html) ? (U(44) - 2) * PX : 1e9;
     for (const x of inks) if (!x.w.foot && !/rp-dark/.test(pg.html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
     for (const x of inks) if (!x.w.foot && /rp-dark/.test(pg.html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
     const hard = [...new Set(coll)].slice(0, 6);
@@ -1482,7 +1482,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
   // markup, cropped to their box with the page's grid around it (pad pt), never the whole page a second time. The content
   // file names them: "parts": {"p01-masthead": {"page": 1, "parts": ["masthead", "numeral", "kicker", "title"], "pad": 18}}
   // each view's alt: the generator's (A44.view_alts, the editor's words) where it prints one, else the pacing strip's own
-  const view_alt = (key) => (words_all().view_alts || {})[key] || (key === 'pacing' ? words_all().pacing_alt : null) || `⟦A44.view_alts.${key}⟧`;
+  const view_alt = (key) => { const v = (words_all().view_alts || {})[key] || (key === 'pacing' ? words_all().pacing_alt : null); if (v) return v; STANDS.push(`⟦A44.view_alts.${key}⟧`); return `⟦A44.view_alts.${key}⟧`; };
   const part_page = async (n, form) => {
     const pg = r.pages.find((x) => x.n === n);
     if (!pg) return null;
@@ -1515,7 +1515,8 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     const box = await p.evaluate((until) => {
       const o = document.querySelector('.rp-spreadrow').getBoundingClientRect();
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      const take = (e) => { if (/\b(rp-grp|rp-l6|rp-spreadrow|rp)\b/.test(e.getAttribute('class') || '') && !e.closest('svg')) return; const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
+      const SKIP = new Set(['rp-grp', 'rp-l6', 'rp-spreadrow', 'rp']);
+      const take = (e) => { if (!e.closest('svg') && String(e.getAttribute('class') || '').split(/\s+/).some((c) => SKIP.has(c))) return; const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
       document.querySelectorAll('.rp > *').forEach((e) => { take(e); e.querySelectorAll('*').forEach((c) => { if (!c.closest('svg') || c.tagName.toLowerCase() === 'svg') take(c); }); });
       if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; }
       return [x0, y0, x1, y1];

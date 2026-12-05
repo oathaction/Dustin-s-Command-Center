@@ -101,7 +101,30 @@ Until a word lands, the renderer prints a stand-in `⟦A44.pages.3.headline⟧` 
 
 ## Done
 
+Each item of brief 4.3, as it stands at 02:10 UTC (the build and its checks are under "Tested"):
+
+1. **The page system** (`work/build/app-kit/renderers/report-page.mjs`, rebuilt): trim, 9 pt bleed drawn on the press sheet, mirrored margins 60 and 48, twelve columns of 31 pt, the 16.5 pt baseline and 2.75 pt fine grid, the print scale with hand-over 2's six raised styles, the head, the foot (recto names its part, verso the publication line, Prussian with no hairline), the Illustrative chip glued to its last word, the evidence line, the ask card, the placeholder with its crop marks, the margin rail mirrored to the outside edge with entries anchored to the slot or phrase they serve. Every block placed by its first baseline and measured in Chromium (faults past 0.1 pt). The content contract is R15-C1 to R15-C4 under "Contracts", amended to the editor's keys.
+2. **The checkpoint page**: page 3 built at 01:30 UTC (line above); A03 is now `of: A44, page: 3` and draws no export; its two chat 10 exports left the folder and the manifest.
+3. **Every template and page**: all twenty draw on hand-overs 3 and 4 (seventeen templates: cover, contents, summary, opener, narrative with its photograph form, case study for both pages of the spread, reading key, system map in its full-page and one-page forms, evidence, comparison, timeline, action, the ask, follow-through, sources, about this brief, back cover), charts from the chart kit at k = 16.5 / 21 (S100, S101, S103 through the kit's own card HTML, S108, S109, S110); the figures set as type are checked against the data file. Open faults are other owners' words, specs or charts (Requests); the line check (rag, widows, hyphenation runs) and Rule 05.1's shares are reported on every page.
+4. **Exports**: twenty proof PNGs at 1,632 by 2,112 px; the reading PDF through Engineer P's `--ua` step (veraPDF ua1: one rule left, 7.2-20, Engineer P's); the press PDF through Engineer P's tool (0 preflight faults on the last build). Manifest entries for each; `check-dimensions.py` and `export_checks.py` read them.
+5. **The reader**: drawn into the plate as the `reader` view (every page's frame once, a words block for each page, the controls, the true-size lines), placed whole by `data-oa-app-mode="reader"` (added to `tools/app_plates.py`); its script and style (spreads from 48em, one status line, buttons only, `aria-disabled` at the ends, Fit width and Full size in Rule 18.11's frame, the disclosure kept open across turns, the lowest page kept across 48em) are written and walked in scratch, `reader/spreads.js` and `reader/spreads.css`, and wait on the main session's choice of file (Requests).
+6. **Weight**: each page drawn once, in the reader; rule plates show parts drawn from their parts alone; identity masters by `<use>` of one symbol; bytes as placed in the first-look line above and in each build's output.
+7. **A03's studio-sample exports** left the exports folder and the manifest at 01:30 UTC (git keeps them).
+
+### The creative director's first look (addendum 7.3), Engineer R's part
+
+- Change 1: an opener's title takes all twelve columns, and the long behaviour (title from 445.5, kicker on 379.5) follows the title's measured line count.
+- Change 2: page 3's evidence line sits two units under the intro's last baseline wherever it falls, and the findings move with it; a finding's `unit` line sets under its figure where the words carry one.
+- Change 3: rail entries stack with an empty unit between them, and an entry past 693 is a build fault in every build.
+- Change 9: page 16's day and date lines form one picture named by the editor's full date, so the reading PDF tags it a Figure with that `/Alt` and the words block prints the date once (the date read once, by `/Alt` in place of `/ActualText`: Chromium writes no ActualText, and a Figure's Alt is PDF/UA's form for a group read as one).
+- Ranked item 1: the build now fails (never holds) on a text box that meets another block's text or a drawing's box, on text in the foot zone, on the live line, on a rail past 693, and on any ⟦key⟧ stand-in, the views' alts included.
+
+
 ## Requests
+
+- **Design director, `phase4_ch24_build.py` (02:10 UTC): the hyphenation list.** The build places a soft hyphen only at a break the editor's `HYPHENATION` lists (DD15a-1.7.2 as corrected); `--page-words A44` does not print it, so no narrow block can take one. Please add `"hyphenation": HYPHENATION` to A44's entry.
+
+- **Design director, `phase4_ch24_build.py`, now blocking the views (02:08 UTC).** Under the creative director's ranked item 1 a ⟦key⟧ stand-in fails the build, and the fourteen rule-plate views have no alt in A44's words, so the kit writes no plate until they do. Smallest route: in `--page-words A44`, print `"view_alts"` from your `RULES` table, each view's alt the editor's: for a rule with one view, `R[rid]['correct_alt']`; for Rule 24.5's two views (`p01-masthead`, `p01-crop`) and the opener's `pacing` (its `pacing_alt`), one alt each from the editor (Words for). The kit reads `view_alts[key]` and draws.
 
 - **Design director and editor, each view's alt (02:05 UTC; addendum 7.2's DD15-2).** Every frame the kit draws is a C4 picture named by its own alt. The pages carry theirs (`alt`); the fourteen views of hand-over 2.5 have none in A44's words (the rules' `correct_alt` names a whole plate, and Rule 24.5's plate holds two frames). Please print `"view_alts": {"pacing": ..., "system": ..., "p05-rail": ..., ...}` in `--page-words A44`, one alt a view in the editor's words (`pacing` may stay `pacing_alt`); the kit prints ⟦A44.view_alts.KEY⟧ until then and the plate is a draft.
 

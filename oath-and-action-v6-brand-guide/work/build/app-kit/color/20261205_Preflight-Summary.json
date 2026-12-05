@@ -62,7 +62,7 @@
       "total": 100.0
      },
      {
-      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14.0,
        11.0,
@@ -72,7 +72,7 @@
       "total": 39.0
      },
      {
-      "ink": "oa.color.palette.charcoal (#121212)",
+      "ink": "oa.color.palette.charcoal",
       "cmyk": [
        84.0,
        58.0,
@@ -82,7 +82,7 @@
       "total": 261.0
      },
      {
-      "ink": "oa.color.tint.stoneN55 (#A1A2A3)",
+      "ink": "oa.color.tint.stoneN55",
       "cmyk": [
        33.0,
        25.0,
@@ -92,7 +92,7 @@
       "total": 91.0
      },
      {
-      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0.0,
        96.1,
@@ -102,7 +102,7 @@
       "total": 176.2
      },
      {
-      "ink": "oa.color.palette.stone (#5D636D)",
+      "ink": "oa.color.palette.stone",
       "cmyk": [
        59.0,
        43.0,
@@ -112,7 +112,7 @@
       "total": 167.0
      },
      {
-      "ink": "oa.color.palette.white (#FFFFFF)",
+      "ink": "oa.color.palette.white",
       "cmyk": [
        0.0,
        0.0,
@@ -197,7 +197,7 @@
    {
     "inks": [
      {
-      "ink": "oa.color.palette.charcoal (#121212)",
+      "ink": "oa.color.palette.charcoal",
       "cmyk": [
        84.0,
        58.0,
@@ -207,7 +207,7 @@
       "total": 261.0
      },
      {
-      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0.0,
        96.1,
@@ -227,7 +227,7 @@
       "total": 100.0
      },
      {
-      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14.0,
        11.0,
@@ -237,7 +237,7 @@
       "total": 39.0
      },
      {
-      "ink": "oa.color.palette.white (#FFFFFF)",
+      "ink": "oa.color.palette.white",
       "cmyk": [
        0.0,
        0.0,
@@ -247,7 +247,7 @@
       "total": 0.0
      },
      {
-      "ink": "oa.color.palette.stone (#5D636D)",
+      "ink": "oa.color.palette.stone",
       "cmyk": [
        59.0,
        43.0,
@@ -352,7 +352,7 @@
    {
     "inks": [
      {
-      "ink": "oa.color.palette.charcoal (#121212)",
+      "ink": "oa.color.palette.charcoal",
       "cmyk": [
        84.0,
        58.0,
@@ -372,7 +372,7 @@
       "total": 100.0
      },
      {
-      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0.0,
        96.1,
@@ -382,7 +382,7 @@
       "total": 176.2
      },
      {
-      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14.0,
        11.0,
@@ -464,7 +464,7 @@
    {
     "inks": [
      {
-      "ink": "oa.color.palette.charcoal (#121212)",
+      "ink": "oa.color.palette.charcoal",
       "cmyk": [
        84.0,
        58.0,
@@ -474,7 +474,7 @@
       "total": 261.0
      },
      {
-      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0.0,
        96.1,
@@ -494,7 +494,7 @@
       "total": 100.0
      },
      {
-      "ink": "oa.color.palette.stone (#5D636D)",
+      "ink": "oa.color.palette.stone",
       "cmyk": [
        59.0,
        43.0,
@@ -504,7 +504,7 @@
       "total": 167.0
      },
      {
-      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14.0,
        11.0,
@@ -563,13 +563,13 @@
     ]
    },
    {
-    "count": 10,
+    "count": 9,
     "types": [
      "CID TrueType",
      "Type 3"
     ],
     "all_embedded": true,
-    "type3": 3,
+    "type3": 2,
     "names": [
      "DejaVuSans",
      "Inter-Bold",
@@ -598,7 +598,7 @@
       "total": 100.0
      },
      {
-      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "ink": "oa.color.palette.newsprint",
       "cmyk": [
        14.0,
        11.0,
@@ -608,7 +608,7 @@
       "total": 39.0
      },
      {
-      "ink": "oa.color.palette.charcoal (#121212)",
+      "ink": "oa.color.palette.charcoal",
       "cmyk": [
        84.0,
        58.0,
@@ -618,7 +618,7 @@
       "total": 261.0
      },
      {
-      "ink": "oa.color.palette.stone (#5D636D)",
+      "ink": "oa.color.palette.stone",
       "cmyk": [
        59.0,
        43.0,
@@ -628,7 +628,7 @@
       "total": 167.0
      },
      {
-      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0.0,
        96.1,
@@ -638,7 +638,7 @@
       "total": 176.2
      },
      {
-      "ink": "oa.color.palette.white (#FFFFFF)",
+      "ink": "oa.color.palette.white",
       "cmyk": [
        0.0,
        0.0,
@@ -648,7 +648,7 @@
       "total": 0.0
      },
      {
-      "ink": "oa.color.tint.verdigrisC35 (#36544F)",
+      "ink": "oa.color.tint.verdigrisC35",
       "cmyk": [
        74.0,
        32.0,
@@ -658,7 +658,7 @@
       "total": 204.9
      },
      {
-      "ink": "oa.color.tint.stoneN88 (#CCCAC5)",
+      "ink": "oa.color.tint.stoneN88",
       "cmyk": [
        20.0,
        15.0,
@@ -668,17 +668,7 @@
       "total": 53.0
      },
      {
-      "ink": "oa.color.derived.deepStone (#4E535B)",
-      "cmyk": [
-       63.1,
-       47.0,
-       31.0,
-       48.0
-      ],
-      "total": 189.1
-     },
-     {
-      "ink": "oa.color.palette.prussian (#1F2D5A)",
+      "ink": "oa.color.palette.prussian",
       "cmyk": [
        100.0,
        78.9,
@@ -688,7 +678,7 @@
       "total": 226.9
      },
      {
-      "ink": "oa.color.derived.dimNewsprint (#A3A19C)",
+      "ink": "oa.color.derived.dimNewsprint",
       "cmyk": [
        32.0,
        25.0,
@@ -698,7 +688,7 @@
       "total": 95.0
      },
      {
-      "ink": "oa.color.tint.stoneN55 (#A1A2A3)",
+      "ink": "oa.color.tint.stoneN55",
       "cmyk": [
        33.0,
        25.0,
@@ -706,16 +696,25 @@
        10.0
       ],
       "total": 91.0
+     },
+     {
+      "ink": "oa.color.derived.deepStone",
+      "cmyk": [
+       63.1,
+       47.0,
+       31.0,
+       48.0
+      ],
+      "total": 189.1
      }
     ],
     "tac_max_vector": 261.0,
     "tac_limit": 280,
-    "black_plate_overprinting": 713,
+    "black_plate_overprinting": 639,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
     "faults": [
-     "font [none] is Type 3",
      "font [none] is Type 3",
      "font [none] is Type 3"
     ]
@@ -726,13 +725,10 @@
     "title": "Research brief 01: The decision behind the service",
     "lang": "en-US",
     "title_shown": true,
-    "bookmarks": 44,
+    "bookmarks": 40,
     "headings": [
      "H1",
      "H2",
-     "H3",
-     "H3",
-     "H3",
      "H2",
      "H3",
      "H3",
@@ -744,6 +740,7 @@
      "H2",
      "H3",
      "H2",
+     "H3",
      "H2",
      "H2",
      "H3",
@@ -763,8 +760,6 @@
      "H3",
      "H3",
      "H2",
-     "H3",
-     "H3",
      "H3",
      "H2",
      "H3",

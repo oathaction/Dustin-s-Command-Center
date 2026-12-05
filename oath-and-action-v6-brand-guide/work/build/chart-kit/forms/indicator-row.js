@@ -47,10 +47,13 @@
       }
       // the most columns whose width holds the widest figure at no less than the phone title's size
       var cols = L.beside ? 1 : Math.min(L.columns || 4, rows.length), colw, fs;
+      // chat 15 (the data lead's request): a column also holds each caption's longest word, so no word runs past it
+      var lword = 0;
+      rows.forEach(function (r) { capw_of(r).split(' ').forEach(function (w) { lword = Math.max(lword, c.measure(w, 'note')); }); });
       for (; cols >= 1; cols--) {
         colw = (W - (cols - 1) * gap) / cols;
         fs = Math.min(base, Math.floor(base * (colw - 2) / widest));
-        if (fs >= floor || cols === 1) break;
+        if ((fs >= floor && lword <= colw) || cols === 1) break;
       }
       var y = 0;
       for (var i = 0; i < rows.length; i += cols) {

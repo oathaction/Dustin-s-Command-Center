@@ -234,7 +234,9 @@ SHEET = (f'.sh{{display:flex;gap:16px;flex-wrap:wrap}}.sh>div{{width:12rem;aspec
          '.sh>div.ld{aspect-ratio:792/612;width:14rem}.mk{display:inline-block;line-height:0}.mk img{display:block}'
          f'.sh .ln{{{ctx.ty("caption")};margin-top:8px;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
          f'.tt{{{ctx.ty("h4")};margin:0 0 12px}}.br{{display:block;height:12px;margin:0 0 8px;background:{ctx.v("oa.color.tint.stoneN55")}}}'
-         f'.cd{{{ctx.ty("figure", fixed="floor")};letter-spacing:-0.08em;overflow-wrap:anywhere}}')
+         f'.cd{{{ctx.ty("figure", fixed="floor")};letter-spacing:-0.08em;overflow-wrap:anywhere}}'
+         f'.xr{{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;'
+         f'background:{ctx.v("oa.color.palette.pillarRed")};outline:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}')
 
 
 # ================================================================================================ the rule plan
@@ -250,7 +252,7 @@ RULES = {
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
     '25.7': dict(apps=[('A48', ['poster'])], fail='crowded_date', related=(['06'], ['06.1', '06.4'])),
     '25.8': dict(apps=[('A49', ['flat', 'standing'])], fail='upside_down', related=(['03'], ['03.2'])),
-    '25.9': dict(apps=[], drawing='preflight', fail=None, related=(['19'], [])),
+    '25.9': dict(apps=[], drawing='preflight', fail='type3', related=(['19'], [])),
 }
 TOKENS = {'25.1': ['oa.type.body', 'oa.type.caption'], '25.2': ['oa.color.palette.newsprint', 'oa.color.palette.charcoal',
           'oa.color.palette.pillarRed', 'oa.color.palette.prussian', 'oa.color.palette.stone',
@@ -287,17 +289,59 @@ def d_swatches():
     return '<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>' + f'<tbody>{rows}</tbody></table>'
 
 
+def _pf_fields(col, c):
+    """The figures one preflight cell carries, read from Engineer P's summary (never a hex value or an ink's label: the
+    table prints counts, sizes and results, so no literal color reaches the page)."""
+    if c is None:
+        return None
+    if col == 0:
+        t = c.get('trim_in') or [0, 0]
+        return {'trim': f'{t[0]:g} by {t[1]:g}', 'bleed': f'{c.get("bleed_in", 0):g}', 'pdfx': c.get('pdfx', ''),
+                'pages': c.get('pages', ''), 'ok': bool(c.get('trim_and_bleed_boxes_on_every_page'))}
+    if col == 1:
+        return {'count': c.get('count', 0), 'type3': c.get('type3', 0), 'ok': bool(c.get('all_embedded')) and not c.get('type3')}
+    if col == 2:
+        return {'count': c.get('count', 0), 'min_ppi': c.get('min_ppi') or '', 'ok': bool(c.get('at_300_ppi_or_more'))}
+    if col == 3:
+        inks = c.get('inks', [])
+        tac = max((x.get('total', 0) for x in inks), default=0)
+        return {'count': len(inks), 'tac': f'{tac:g}', 'ok': tac <= 280}
+    if col == 4:
+        return {'pages': c.get('pages', ''), 'bookmarks': c.get('bookmarks', 0), 'lang': c.get('lang', ''),
+                'ok': bool(c.get('tagged')) and bool(c.get('verapdf_ua1'))}
+    return None
+
+
+PF_KEYS = ('size', 'fonts', 'images', 'ink', 'reading')
+
+
 def d_preflight():
-    """Rule 25.9's table: each piece down the side, each check across, from Engineer P's preflight reports."""
+    """Rule 25.9's table: each piece down the side, each check across, from Engineer P's preflight summary; each cell's
+    words are the editor's templates (R['25.9']['cells']), filled with the summary's figures."""
     f = ROOT / 'work/build/app-kit/color/20261205_Preflight-Summary.json'
     if not f.exists():
-        raise Waiting('Engineer P’s preflight summary (work/build/app-kit/color/20261205_Preflight-Summary.json, Requests) is not written yet')
+        raise Waiting('Engineer P\u2019s preflight summary (work/build/app-kit/color/20261205_Preflight-Summary.json) is not written yet')
     d = json.loads(f.read_text())
     head = w('R.25.9.table_head', None)
-    if not isinstance(head, (list, tuple)):
-        raise Waiting('Rule 25.9: the editor’s table head is not written yet')
-    rows = ''.join('<tr>' + ''.join(f'<td>{_esc(c)}</td>' for c in r) + '</tr>' for r in d.get('rows', []))
-    return '<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>' + f'<tbody>{rows}</tbody></table>'
+    cells = w('R.25.9.cells', None)
+    pieces = w('R.25.9.pieces', None)
+    if not isinstance(head, (list, tuple)) or not isinstance(cells, dict) or not isinstance(pieces, dict):
+        raise Waiting('Rule 25.9: the editor\u2019s table head, cell templates and piece names (R["25.9"]["table_head"], '
+                      '["cells"], ["pieces"]) are not all written yet (DD15-C3)')
+    rows = ''
+    for r in d.get('rows', []):
+        aid, vals = r[0], r[1:]
+        tds = f'<td>{_esc(pieces.get(aid, aid))}</td>'
+        for col, (key, c) in enumerate(zip(PF_KEYS, vals)):
+            fl = _pf_fields(col, c)
+            if fl is None:
+                txt = cells.get('none', '')
+            else:
+                txt = cells.get(key, '').format_map(fl) + ' ' + cells.get('pass' if fl['ok'] else 'fail', '')
+            tds += f'<td>{_esc(txt.strip())}</td>'
+        rows += f'<tr>{tds}</tr>'
+    return ('<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>'
+            + f'<tbody>{rows}</tbody></table>')
 
 
 def f_small_foot():
@@ -344,6 +388,14 @@ def f_upside_down():
     """A folded tent seen from its two sides: one face upright, the other upside down."""
     return '<div class="sh"><div class="ld">' + wordmark(150) + '</div><div class="ld">' + wordmark(150, flip=True) + '</div></div>'
 
+
+
+def f_type3():
+    """A preflight report with one row marked as failed: a font embedded as Type 3 (the row's words are the editor's)."""
+    row = w('R.25.9.fail_row')
+    bars = ''.join(f'<span class="br" style="width:{wd}%"></span>' for wd in (70, 55, 62))
+    return (f'<div class="sh"><div class="ld">{bars}<p class="ln"><span class="xr"></span>{_esc(row)}</p>'
+            + ''.join(f'<span class="br" style="width:{wd}%"></span>' for wd in (58, 66)) + '</div></div>')
 
 
 FAILS = {k[2:]: v for k, v in globals().items() if k.startswith('f_')}

@@ -20,7 +20,11 @@
         return '<li class="oac-h-item"' + h.row(i) + '><p class="oac-h-name">' + h.words(r[en]) + '</p><dl class="oac-h-fields">' +
           fs.map(function (f) {
             var v = r[f.field], note = (f.notes || {})[String(r[ek])];
-            return '<dt class="oac-h-k">' + h.words(f.label) + '</dt><dd class="oac-h-v">' + h.words(h.fmt(v, f.format || 'text')) +
+            // chat 15 (the data lead's request): format "lines" sets a value's "; " parts one to a line, each after the
+            // first in its own paragraph of the value's style
+            var val = f.format === 'lines' ? String(v === null || v === undefined ? '' : v).split('; ').map(function (x, j) { return j ? '<p class="oac-h-v">' + h.words(x) + '</p>' : h.words(x); }).join('')
+              : h.words(h.fmt(v, f.format || 'text'));
+            return '<dt class="oac-h-k">' + h.words(f.label) + '</dt><dd class="oac-h-v">' + val +
               (note ? '<p class="oac-h-small">' + h.words(note) + '</p>' : '') + '</dd>';
           }).join('') + '</dl></li>';
       }).join('') + '</ul>';

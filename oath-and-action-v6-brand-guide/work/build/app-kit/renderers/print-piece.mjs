@@ -149,6 +149,11 @@ ${sign_css()}
 .pp-ev .pp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
 .pp-ev .pp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
 .pp-cols{column-count:2;column-gap:12pt;column-fill:balance}
+.pp-gloss{display:grid;grid-template-columns:246pt 246pt;column-gap:12pt}
+.pp-gloss .pp-gl{margin:0}
+.pp-gloss .pp-gl+.pp-gl{margin-top:5.5pt}
+.pp-gl b{font-weight:600}
+.pp-backflow .pp-sources{margin-top:27.5pt}
 .pp-cols p+p{margin-top:13.75pt}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
@@ -229,20 +234,26 @@ async function p01_front(spec, W0, faults) {
     foot = 455.5 + c.h;
   } else h += stand(spec.chart_front || 'S107', 54, 455.5, 504, 52, 'the six steps of H.99011, from the data lead');
   // DD15a-4.1 sets the hearing line on 528 under a 52 pt drawing; it follows the drawing's foot by the first unit 16.5 pt
-  // or more under it, wherever the kit's drawing ends
-  const hb = Math.max(528, Math.ceil((foot + 16.5) / 16.5) * 16.5);
-  facts_front.tracker = { drawing_foot_pt: r3(foot), hearing_bl: hb };
-  const hear = Array.isArray(t.hearing) ? t.hearing : [F('tracker.hearing')];
-  h += T('body', 54, hb, 504, hear.map(tx).join('<br>'), { attrs: 'data-part="hearing"' });
-  h += T('caption', 54, hb + 33, 504, runs(t.checked || F('tracker.checked')), { attrs: 'data-part="checked"' });
-  if (false) (spec.provisional ? NOTES : faults).push(`front: the tracker's check line sits on ${hb + 33} pt, past the ask card's top (${U(36)}) less one unit; the drawing ends at ${r3(foot)} pt`);
+  // or more under it, wherever the kit's drawing ends. The editor's fix round (ED15-R4) cut the hearing sentence: where the
+  // words hold none, the check line takes its place
+  let lb = Math.max(528, Math.ceil((foot + 16.5) / 16.5) * 16.5);
+  facts_front.tracker = { drawing_foot_pt: r3(foot), first_bl: lb };
+  if (Array.isArray(t.hearing) && t.hearing.length) {
+    h += T('body', 54, lb, 504, t.hearing.map(tx).join('<br>'), { attrs: 'data-part="hearing"' });
+    lb += 16.5 * t.hearing.length + 16.5;
+  }
+  h += T('caption', 54, lb, 504, runs(t.checked || F('tracker.checked')), { attrs: 'data-part="checked"' });
   // the ask (DD15a-2.1's form): keyline round the card, the wordless band one unit tall with its Charcoal foot rule, 12 pt
-  // of padding, the label, the text with its label, the action line in Inter 700 at 14 pt
+  // of padding, the label, the text with its label, the action line in Inter 700 at 14 pt. The creative director's change 6
+  // (addendum 7.3): the card's top sits one unit under the last text line above it, never over text; its rows keep their
+  // places inside it (DD15a-4.1: band 16.5 pt, label +36, text +52.5, action +99, foot +114)
+  const ct = Math.ceil((lb + 16.5) / 16.5 - 1e-9) * 16.5;
+  facts_front.ask_top = ct;
   const y = W.your_move || {};
-  h += `<div class="pp-ask" data-part="ask" style="left:54pt;top:${U(36)}pt;width:504pt;height:${r3(708 - U(36))}pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:16.5pt"></i></div>`;
-  h += T('label', 66, 630, 480, tx(y.label || F('your_move.label')), { tag: 'h2', attrs: 'data-part="ask-label"' });
-  h += T('body', 66, 646.5, 480, runs(y.text || F('your_move.text')), { k: 'ask', attrs: 'data-part="ask-text"' });
-  h += T('action', 66, 693, 480, tx(y.action || F('your_move.action')), { attrs: 'data-part="ask-action"' });
+  h += `<div class="pp-ask" data-part="ask" style="left:54pt;top:${r3(ct)}pt;width:504pt;height:114pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:16.5pt"></i></div>`;
+  h += T('label', 66, ct + 36, 480, tx(y.label || F('your_move.label')), { tag: 'h2', attrs: 'data-part="ask-label"' });
+  h += T('body', 66, ct + 52.5, 480, runs(y.text || F('your_move.text')), { k: 'ask', attrs: 'data-part="ask-text"' });
+  h += T('action', 66, ct + 99, 480, tx(y.action || F('your_move.action')), { attrs: 'data-part="ask-action"' });
   h += sheet_foot(W0, id, 'front.', true);   // ED15-1: the issue's date in the foot
   return h;
 }
@@ -260,11 +271,28 @@ async function p01_back(spec, W0, faults) {
   let foot_y = 462;
   if (d) { const c = place_chart(d, 54, U(16), B.chart_alt || d.spec.alt); h += c.html; foot_y = U(16) + c.h; }
   else h += stand(spec.chart_back || 'S106', 54, U(16), 504, 198, 'the six primary types, from the data lead');
-  // the notes, one block under the bars: the first unit 33 pt under the drawing's foot (495 in this issue)
+  // the creative director's change 7 (addendum 7.3): the types' definitions as a two-column glossary, columns 1 to 6 and
+  // 7 to 12, each term in bold (the bars' own names, as the editor's notes open each definition with them); then the
+  // Louisiana note and the sources in two balanced columns. One flow from the first unit 33 pt under the drawing's foot, so
+  // the sources always follow the glossary on the fine grid (13.75 pt lines, 5.5 pt between entries, 27.5 pt between blocks)
   const nb = Math.max(U(30), Math.ceil((foot_y + 33) / 16.5) * 16.5);
-  h += T('caption', 54, nb, 504, tx(F('notes')), { k: 'notes', attrs: 'data-part="notes"' });
-  // the Louisiana note and the sources, two balanced columns of 246 pt from 594 (unit 36), ending by 693
-  h += `<div class="pp-t pp-caption pp-cols" data-bl="${U(36)}" data-part="sources" style="left:54pt;top:${top_px('caption', U(36))}px;width:504pt"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div>`;
+  const notes = String(B.notes || F('notes'));
+  const labels = (B.bars || []).map((b) => b.label);
+  const entries = [];
+  let rest = notes;
+  for (let i = 0; i < labels.length; i++) {
+    const at = rest.indexOf(`${labels[i]}: `);
+    const nx = i + 1 < labels.length ? rest.indexOf(`${labels[i + 1]}: `, at + 1) : -1;
+    if (at < 0) { entries.length = 0; break; }
+    entries.push([labels[i], rest.slice(at + labels[i].length + 2, nx < 0 ? undefined : nx).trim()]);
+  }
+  const half = Math.ceil(entries.length / 2);
+  const col = (es) => es.map(([term, def]) => `<p class="pp-gl"><b>${tx(term)}:</b> ${tx(def)}</p>`).join('');
+  const glossary = entries.length
+    ? `<div class="pp-gloss"><div>${col(entries.slice(0, half))}</div><div>${col(entries.slice(half))}</div></div>`
+    : `<p>${tx(notes)}</p>`;
+  h += `<div class="pp-t pp-caption pp-backflow" data-bl="${nb}" data-k="back-flow" data-part="notes" style="left:54pt;top:${top_px('caption', nb)}px;width:504pt">`
+    + glossary + `<div class="pp-cols pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div></div>`;
   // DD15a-4.1: the back's foot is face A's
   h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
   return h;
@@ -395,8 +423,9 @@ function grid_view(W, spec) {
   for (const [st, words] of rows) {
     const S = STYLES[st];
     // each name under the sample above it (its descenders cleared), each sample one ascent under its name
-    const name_bl = r3(prev + 0.3 * prev_size + 16);
-    const bl = r3(name_bl + 8 + 0.8 * S.size);
+    // line boxes, not just ink, clear each other: a sample's box reaches 0.97 em above its baseline and 0.25 em under it
+    const name_bl = r3(prev + 0.25 * prev_size + 12);
+    const bl = r3(name_bl + 3.5 + 0.97 * S.size);
     const name = (G.styles || {})[st] || `⟦${id}.grid.styles.${st}⟧`;
     if (!(G.styles || {})[st]) STANDS.push(`⟦${id}.grid.styles.${st}⟧`);
     // each sample the explainer's own words, its first words only where the style is display size, so it fits 360 pt
