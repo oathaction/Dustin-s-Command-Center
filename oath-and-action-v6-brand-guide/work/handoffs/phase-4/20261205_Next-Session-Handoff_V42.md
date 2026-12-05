@@ -1,6 +1,6 @@
 # Handoff for the next session: Oath & Action Edition 06 (forty-second handoff, December 5)
 
-Written December 5, 2026, at the close of chat 15. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261204_Next-Session-Handoff_V41.md`. V5's sections 3 to 5, section 3 of V8 to V41, and section 3 below hold together. This chat logged DR-400 to DR-407 and the calls D4-1087 to D4-1170 (the main session's D4-1087 to D4-1091 and D4-1137 to D4-1170; the clerk numbered the owners' D4-1092 to D4-1136: the design director to D4-1104, the editor to D4-1119, Engineer R to D4-1125, Engineer P to D4-1130, the data lead to D4-1136); the change ledger runs to C-261 (C-262 is next). The next chat is chat 15b (work tracker row `c14`, continued).
+Written December 5, 2026, at the close of chat 15. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-4/20261204_Next-Session-Handoff_V41.md`. V5's sections 3 to 5, section 3 of V8 to V41, and section 3 below hold together. This chat logged DR-400 to DR-407 and the calls D4-1087 to D4-1172 (the main session's D4-1087 to D4-1091 and D4-1137 to D4-1170; the clerk numbered the owners' D4-1092 to D4-1136: the design director to D4-1104, the editor to D4-1119, Engineer R to D4-1125, Engineer P to D4-1130, the data lead to D4-1136); the change ledger runs to C-261 (C-262 is next). The next chat is chat 15b (work tracker row `c14`, continued).
 
 ## 1. Where things stand
 
@@ -19,9 +19,9 @@ Phase 4 is active (Gate 3, G3-01 to G3-09). Chat 15 ran on December 5 on "Oath &
 
 **The creative director's scores** (`work/handoffs/phase-4/20261205_Chat-15-Creative-Director-Notes.md`): the running order review (six Musts, all taken); the first look, 7 of 20 pages and neither explainer face; the second look, 14 of 20 pages, the slides, poster and tent passing, the letterhead failing one Must. The last round (the brief's addendum 7.4) closed every Must the second look named, by the owners' notes; the creative director has not scored since, so chat 15b's review scores every page and piece.
 
-**Checks on the final commit** (CHECK_COMMIT, clean worktree): the strict build exits 0 with no warning, 15,343,218 bytes, 466 rules, 888 specimens; the projection 15.89 MB, 114,680 bytes under 16 MB, past the 15.5 MB line (reported, not failed). `check-dimensions.py` 228 of 228; `export_checks.py` 160 of 160 views; the atlas test 1,408 pass. CHECK4_SUMMARY
+**Checks on the final commit** (389368d9, clean worktree): the strict build exits 0 with no warning, 15,343,218 bytes, 466 rules, 888 specimens; the projection 15.89 MB, 114,680 bytes under 16 MB, past the 15.5 MB line (reported, not failed). `check-dimensions.py` 228 of 228; `export_checks.py` 160 of 160 views; the atlas test 1,408 pass. The four-width guide check without screenshots started at 03:21 UTC on that page and was still running when Dustin asked for the handoff at about 03:30 UTC; it was stopped and is not counted (D4-1171), so chat 15b runs it on its own final page.
 
-**Published:** the progress page, privately (PROGRESS_URL), built by `work/build/scripts/phase-4/chat_15_progress_build.py`: the twenty pages as the booklet opens, V5's twelve beside them, chapter 25's pieces, the scores, the checks and what comes next. It asks nothing. The chapters page stays at version 19 until chat 15b.
+**Published:** the progress page, privately (https://claude.ai/artifact/5RwLGBmYaHnCbuyHWzjvt9, version 1796441579-dcea), built by `work/build/scripts/phase-4/chat_15_progress_build.py`: the twenty pages as the booklet opens, V5's twelve beside them, chapter 25's pieces, the scores, the checks and what comes next. It asks nothing. The chapters page stays at version 19 until chat 15b.
 
 **Waiting on Dustin, by name: Q15-6.** Rule 05.1 caps Newsprint at 85 percent of every view; a printed text page measures 92 to 94 percent. Recommended: read DR-310's long-page sentence for print, so the limits hold for the cover and each part's opening spread and spreads of running text may hold more Newsprint; Rule 24.4 says so and chapter 05 keeps its words. The other choice adds Stone or Charcoal panels to text pages only to meet the figure. Until he answers, the build lists the share on the fifteen light pages without failing (`"shares": "report"`). The reply line: "Chat 15: Q15-6 by name as recommended."
 
@@ -109,7 +109,7 @@ Dustin adds his reply line under the prompt's last line, for example "Chat 15: Q
 - `work/build/guide/shell/guide-shell.js` (DR-400); `work/build/scripts/phase-3/guide_charts.py` (the allocations, C-253)
 - `work/handoffs/phase-4/20261201_Chapter-24-25-Specs.md` (corrected in place, "(chat 15)")
 - The application kit's shared files, renderers and `tools/pdf_tags.py`; A43's PDF (CR-11); the chart kit's forms; every kit plate and four specimen manifests in the final kit run; the exports manifest; A03's two old exports removed
-- `work/ledger/20261020_Decision-Log.md` (DR-400 to DR-407, D4-1087 to D4-1170), `20261020_Change-Ledger.md` (C-250 to C-261), `20261116_Deferred-Fixes-Register.md` (the chat 15 section)
+- `work/ledger/20261020_Decision-Log.md` (DR-400 to DR-407, D4-1087 to D4-1172), `20261020_Change-Ledger.md` (C-250 to C-261), `20261116_Deferred-Fixes-Register.md` (the chat 15 section)
 - Outside the repository: Ghostscript and veraPDF installed in this container; the progress page published privately
 
 All commits are on `claude/friendly-brahmagupta-tonmfa`, pushed. `source/` and `deliverables/` are unchanged.
