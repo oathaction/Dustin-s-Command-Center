@@ -5,13 +5,13 @@
  "title_or_table": "Research brief 01’s worked example: the service’s 100 units, the two routes from a question to a published answer, one household’s period and the summary’s four figures",
  "table_id": "none: invented for Research brief 01 by chat 15a (V5’s worked example, DR-353) and set in one file by chat 15’s data lead (DV15a-10, DV15-5)",
  "url": [],
- "observation_period": "One invented fiscal year, fiscal 2026, and one invented period for the household",
+ "observation_period": "One invented fiscal year, fiscal 2026; one invented period for the household; invented dates from June 9, 2025 to January 12, 2027; one invented weekday",
  "geography": "An invented town, unnamed",
- "universe_or_base": "One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household",
+ "universe_or_base": "One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household; the dated steps of one decision; one weekday’s hours",
  "unit": "units: each one percent of the service’s 100 (allocation) or of the household’s 100 (household); steps for the routes",
  "date_retrieved": "2026-12-05",
  "vintage": "Invented December 1, 2026 (chat 15a’s words) and written to this file December 5, 2026",
- "qualification": "Every value is invented to show how a research brief reads; no real town, service, procedure or household is shown. The parts agree by construction: the allocation’s three uses sum to its total of 100, the household’s housing, other costs and what is left sum to its income of 100, the route now has four recorded steps and the earlier route five, one of them never held, and the summary rail’s four figures equal the parts they name",
+ "qualification": "Every value is invented to show how a research brief reads; no real town, service, procedure or household is shown. The parts agree by construction: the allocation’s three uses sum to its total of 100, the household’s housing, other costs and what is left sum to its income of 100, the route now has four recorded steps and the earlier route five, one of them never held, the summary rail’s four figures equal the parts they name, and in the invented weekday the service’s open hours (9 a.m. to 5 p.m.) and the household’s free hours (7 to 9 p.m.) share no block. Dates after October 26, 2026, the brief’s own date, are scheduled, not done",
  "columns": {
   "id": {
    "type": "id",
@@ -19,7 +19,7 @@
   },
   "part": {
    "type": "category",
-   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes or household"
+   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline or day"
   },
   "key": {
    "type": "integer",
@@ -31,7 +31,7 @@
   },
   "value": {
    "type": "integer",
-   "description": "the row’s count: units of the service’s 100, units of the household’s 100, or a route’s recorded steps"
+   "description": "the row’s count: units of the service’s 100, units of the household’s 100, a route’s recorded steps, or hours in a block of the day"
   },
   "figure": {
    "type": "text",
@@ -72,6 +72,30 @@
   "never_held": {
    "type": "text",
    "description": "a route’s steps that were never held, as the cards print them (part routes only)"
+  },
+  "change": {
+   "type": "integer",
+   "description": "the household’s flow (part household): income and what is left over as levels, each cost as a negative change"
+  },
+  "kind": {
+   "type": "category",
+   "description": "total for a level in the household’s flow, step for a change; in the timeline, step for a dated step and brief_date for this brief’s own date"
+  },
+  "date": {
+   "type": "date",
+   "description": "the date of a step in the decision’s timeline (part timeline)"
+  },
+  "lane": {
+   "type": "category",
+   "description": "who a row belongs to: town, resident or brief (part timeline); service or household (part day)"
+  },
+  "block": {
+   "type": "category",
+   "description": "the two-hour block of a weekday a row marks, by its first hour on a 24-hour clock: 07 to 21 (part day)"
+  },
+  "state": {
+   "type": "category",
+   "description": "yes where the row’s lane holds in that block: the service is open, or the household is free (part day)"
   }
  },
  "printed_source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
@@ -79,7 +103,8 @@
   "rail": "Source: pages 6, 7 and 9 of this brief, which name their invented records.",
   "route_now": "Source: Town clerk, public comment procedure, section 3.",
   "allocation": "Source: Town budget, table 4.",
-  "routes": "Source: Town clerk, public comment procedure, section 3, before and after its March 2026 revision."
+  "routes": "Source: Town clerk, public comment procedure, section 3, before and after its March 2026 revision.",
+  "timeline": "Source: Oath & Action, Research brief 01’s worked example: the dated steps of one invented decision, June 2025 to January 2027. Every date is invented for this example."
  },
  "ledger_row": "none: invented data (DR-353, DR-360), told to the research lead through the data lead’s chat 15 notes",
  "domain": "D04",

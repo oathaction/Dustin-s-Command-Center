@@ -21,10 +21,15 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, frame, identity_sprite, mark, plate, symbolize } from '../lib.mjs';
 import { chart_still, self_close } from './kit-frame.mjs';
+import { print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'report-page';
 export const GEN24 = 'work/build/scripts/phase-4/phase4_ch24_build.py';
 const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
+const L3P = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18; cap 4 to 104
+const AMPB = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';      // viewBox 0 -1.34 93.29 102.69; cap 0 to 100
+const WMD = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';     // viewBox 0 0 978.31 108; cap 4 to 104
+const DATA = 'work/build/data/illustrative-research-brief-01.csv';
 
 // ------------------------------------------------------------------------------------------------- the page system
 // DD15a-1.1 to 1.4: Letter trim, 9 pt bleed, mirrored margins (60 outside, 48 inside), twelve columns of 31 pt with 12 pt
@@ -57,6 +62,14 @@ export const STYLES = {
   caption: { tok: 'caption', face: 'inter', w: 400, size: 10, lh: 13.75, track: 0 },
   label: { tok: 'label', face: 'inter', w: 700, size: 10, lh: 13.75, track: 0.06, caps: true },
   foot: { tok: 'caption', face: 'inter', w: 400, size: 10, lh: 16.5, track: 0 },
+  // the twenty-page specs' hand-over 2.1 (raised): the act numeral, three figure sizes, the feature headline, the quote at
+  // display size and the rail's head
+  numeral: { tok: 'figure', face: 'it', w: 800, size: 264, lh: 264, track: -0.03 },
+  figxxl: { tok: 'figure', face: 'it', w: 800, size: 198, lh: 198, track: -0.03 },
+  figxl: { tok: 'figure', face: 'it', w: 800, size: 99, lh: 99, track: -0.03 },
+  headxl: { tok: 'section', face: 'it', w: 800, size: 44, lh: 49.5, track: -0.03 },
+  quotexl: { tok: 'quote', face: 'lora', w: 400, size: 33, lh: 38.5, track: -0.02, italic: true },
+  railhead: { tok: 'caption', face: 'inter', w: 600, size: 10, lh: 13.75, track: 0 },
 };
 // the faces' ascent and descent in em, as Chromium lays them out (measured at 2,048 px, chat 15, 01:20 UTC)
 const FACE = { it: [0.96875, 0.24121], inter: [0.96875, 0.24121], lora: [1.00586, 0.27393] };
@@ -97,7 +110,8 @@ const at = (o, keys) => keys.reduce((v, k) => (v == null ? v : v[k]), o);
 // A44.pages as a list in reading order, each with its "number", or as an object keyed by number)
 function PG(n) {
   const ps = words_all().pages;
-  if (Array.isArray(ps)) return ps.find((p) => +p.number === +n) || null;
+  const o = (words_all().order || []).find((x) => +x.n === +n);
+  if (Array.isArray(ps)) return (o && ps.find((p) => p.slug === o.slug)) || (!o && ps.find((p) => +p.number === +n)) || null;
   return ps ? ps[String(n)] || null : null;
 }
 // a page's word by its key path; a stand-in where the editor has not written it yet
@@ -181,9 +195,44 @@ function evidence(n, bl, x = X0(n), w = LIVE_W, tail = '') {
 // at the outside corner, 12 pt from the publication line
 function foot(n) {
   const x = X0(n), line = tx(wd(n, 'foot.line'));
-  const folio = `<span class="rp-folio">${tx(wd(n, 'foot.folio'))}</span>`, pub = `<span class="rp-pub">${line}</span>`;
+  const folio = `<span class="rp-folio">${n}</span>`, pub = `<span class="rp-pub">${line}</span>`;
   return RULE(x, U(44), LIVE_W, 0.75, '--oa-color-border-hairline-on-newsprint', 'rp-foot-rule')
     + T('foot', x, U(45), LIVE_W, verso(n) ? folio + pub : pub + folio, { tag: 'div', cls: `rp-foot ${verso(n) ? 'rp-foot-v' : 'rp-foot-r'}`, attrs: 'data-part="foot" data-artifact="pagination"' });
+}
+
+// ------------------------------------------------------------------------------------------------- the margin rail
+// Hand-over 2.2: definitions, cross-references and notes in columns 10 to 12, each entry's first baseline on the baseline of
+// the main-text line it serves (its anchor, a phrase the editor names), measured on the last pass; a later entry goes to the
+// first unit 16.5 pt or more under the one above; the last line at or above 693. A phrase is marked in the text by anchor().
+const RAIL_X = (n) => CX(n, 10), RAIL_W = SPAN(3);
+// the main text with each rail entry's anchor phrase marked, so the build can read the line it sets on
+function anchored(n, html) {
+  const rail = opt(n, 'rail') || [];
+  let out = html;
+  rail.forEach((e, i) => {
+    if (!e.anchor) return;
+    const a = tx(e.anchor);
+    const at_ = out.indexOf(a);
+    if (at_ >= 0) out = out.slice(0, at_) + `<span data-anchor="${i}">${a}</span>` + out.slice(at_ + a.length);
+  });
+  return out;
+}
+function rail(n, ctx, dflt_bl = U(18)) {
+  const rail_ = opt(n, 'rail') || [];
+  if (!rail_.length) return '';
+  let h = `<aside class="rp-grp rp-rail" data-part="rail">`, next = 0;
+  rail_.forEach((e, i) => {
+    const want = CTX.anchors && CTX.anchors[i] != null ? CTX.anchors[i] : dflt_bl;
+    if (e.anchor && !(CTX.anchors && CTX.anchors[i] != null) && CTX.pass > 1) ctx.faults.push(`page ${n}: rail entry ${i + 1}'s anchor "${e.anchor}" is not in the page's text`);
+    const bl = Math.max(want, next);
+    const lines = LN(`rail.${i}`, 3);
+    h += T('railhead', RAIL_X(n), bl, RAIL_W, tx(e.head), { k: `railhead.${i}`, cls: 'rp-railhead', attrs: `data-kind="${esc(e.kind || 'note')}"` });
+    h += T('caption', RAIL_X(n), bl + 13.75, RAIL_W, tx(e.text), { k: `rail.${i}`, cls: 'rp-railtext' });
+    const last = bl + 13.75 * lines;
+    next = Math.ceil((last + SYS.b) / SYS.b - 1e-6) * SYS.b;
+    if (last > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the rail's entry ${i + 1} ends on ${r3(last)} pt, under 693`);
+  });
+  return h + `</aside>`;
 }
 
 // ------------------------------------------------------------------------------------------------- charts
@@ -233,7 +282,7 @@ TEMPLATES.summary = async (n, P, ctx) => {
   h += evidence(n, last + U(3), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
   if (d) h += place_chart(d, x, last + U(4), opt(n, 'chart_alt'));
-  else h += figure_row(n, wd(n, 'figures', 'list'), last + U(5), last + U(8), last + U(9));
+  else { const fg = wd(n, 'figures', 'list'); data_check(n, 'the figures', fg.map((f) => f.figure), 'rail', 'value', ctx); h += figure_row(n, fg, last + U(5), last + U(8), last + U(9)); }
   const src = Math.min(last + U(13), U(42));
   h += T('caption', x, src, LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
@@ -253,6 +302,114 @@ function figure_row(n, figs, rule_y, fig_bl, cap_bl) {
   }).join('') + `</div>`;
 }
 
+// ------------------------------------------------------------------------------------------------- the data file
+// DV15-5: the worked example's one data file; every figure a page sets as live text is checked against it
+let ROWS = null;
+function data_rows(part) {
+  if (!ROWS) {
+    const t = fs.readFileSync(path.join(ROOT, DATA), 'utf8').trim().split('\n');
+    const split = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
+    const h = split(t[0]);
+    ROWS = t.slice(1).map((l) => Object.fromEntries(split(l).map((v, i) => [h[i], v])));
+  }
+  return ROWS.filter((r) => r.part === part);
+}
+function data_check(n, what, words, part, field, ctx) {
+  const rows = data_rows(part);
+  const want = rows.map((r) => String(r[field]));
+  const got = words.map((x) => String(x).replace(/\D/g, ''));
+  if (want.length && JSON.stringify(want.slice(0, got.length)) !== JSON.stringify(got)) ctx.faults.push(`page ${n}: ${what} print ${got.join(', ')}; the data file's ${part} rows hold ${want.join(', ')} (DV15-5)`);
+}
+
+// an identity master placed in points; its paint variables take tokens through the class
+function mk(rel, x, y, w, h, o = {}) {
+  return mark(rel, { cls: `rp-mk${o.cls ? ' ' + o.cls : ''}`, label: o.label || null, red: o.red || null, attrs: `data-part="${o.part || 'mark'}" style="left:${r3(x)}pt;top:${r3(y)}pt;width:${r3(w)}pt;height:${r3(h)}pt"` });
+}
+
+// R01, the cover (DD15a-2.2 and 2.4): the L3 masthead with its wordmark's cap height at 16.5 pt, the issue numeral flush
+// with the outside edge, the kicker, the title at the cover size, the dek; the published form takes the crop of B (480 pt
+// cap height, its drawing's left edge at x 320, its baseline 48 pt under the trim, 34.6 percent of its ink outside), the
+// photograph form the placeholder frame (Rule 16.8)
+TEMPLATES.cover = async (n, P, ctx) => {
+  const x = X0(n), k = 16.5 / 100;
+  let h = mk(L3P, x, 66 - 159.09 * k, 1256.49 * k, 218.18 * k, { cls: 'rp-l3', label: rw('series.wordmark_read_aloud'), red: 'signature', part: 'masthead' });
+  // the numeral's box ends 1.9 pt past x 552, the "1"'s right side bearing, so its ink is flush with the edge
+  h += T('figm', 553.9 - 160, 75.75, 160, tx(wd(n, 'issue_numeral')), { cls: 'rp-num', attrs: 'data-part="numeral" aria-hidden="true"' });
+  const lw = opt(n, 'label');
+  h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' });
+  h += T('cover', x, U(11), LIVE_W, lines_html(wd(n, 'title', 'lines')), { tag: 'h1', attrs: 'data-part="title"' });
+  h += T('intro', x, U(17), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
+  if (P.form === 'photograph') h += placeholder(x, U(24.636), LIVE_W, 336, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
+  else h += mk(AMPB, 320, 840 - 101.34 * 4.8, 93.29 * 4.8, 102.69 * 4.8, { cls: 'rp-bcrop', part: 'crop-of-b' });
+  return h;
+};
+
+// Rule 16.8 at print size: a keyline frame, four corner crop marks, 18 pt in, "Placeholder" and the art direction lines
+function placeholder(x, top, w, hgt, label, lines) {
+  const m = (cx, cy, dx, dy) => `<i class="rp-crop" style="left:${r3(cx + (dx < 0 ? -13.5 : 4.5))}pt;top:${r3(cy - 0.375)}pt;width:9pt;height:0.75pt"></i><i class="rp-crop" style="left:${r3(cx - 0.375)}pt;top:${r3(cy + (dy < 0 ? -13.5 : 4.5))}pt;width:0.75pt;height:9pt"></i>`;
+  let ls = `<p class="rp-label rp-ph-l">${tx(label)}</p>` + lines.map((l) => `<p class="rp-caption">${tx(l)}</p>`).join('');
+  return `<figure class="rp-ph" data-part="placeholder" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(hgt)}pt">${ls}</figure>`
+    + `<div class="rp-grp" aria-hidden="true">${m(x, top, -1, -1)}${m(x + w, top, 1, -1)}${m(x, top + hgt, -1, 1)}${m(x + w, top + hgt, 1, 1)}</div>`;
+}
+
+// the "Illustrative data" chip at a chart's top-left edge, on its own baseline (Rule 13.8)
+const chart_chip = (n, x, bl) => `<p class="rp-t rp-caption rp-chartchip" data-bl="${r3(bl)}" data-part="chart-label" style="left:${r3(x)}pt;top:${top_px('caption', bl)}px">${chip(wd(n, 'chart_label'), 'rp-chip rp-chip-alone')}</p>`;
+
+// R06, the system map (DD15a-2.2): evidence line on 66, headline, reading guide under it on 181.5, the chart label on 280.5
+// and the kit's process explainer from 297 (S100, one column at the print width, DV15-8), the source line on 693
+TEMPLATES['system-map'] = async (n, P, ctx) => {
+  const x = X0(n);
+  let h = head(n, P) + evidence(n, U(4));
+  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('body', x, U(11), SPAN(8), tx(wd(n, 'reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
+  h += chart_chip(n, x, U(17));
+  const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  h += d ? place_chart(d, x, U(18), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(18), LIVE_W, 308, 'the route, the kit’s process explainer (S100)');
+  h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  return h + foot(n);
+};
+
+// a table set on the grid: each row two units, its baseline 16.5 pt under the row's top; the head in the label style over a
+// 1.5 pt Charcoal rule, rows over 0.75 pt Stone hairlines, the total in Inter 600 under a 0.75 pt Charcoal rule; figures
+// right-aligned in tabular figures (DD15a-1.7.6); a real table, so the reading PDF tags its header cells
+function table(x, head_bl, w, cols, t, o = {}) {
+  const pad = (st) => r3(SYS.b - blo(st) / PX);
+  const cell = (tag, st, v, i, extra = '') => `<${tag}${tag === 'th' ? ` scope="${o.row_head && i === 0 && st !== 'label' ? 'row' : 'col'}"` : ''} class="rp-${st}${i ? ' rp-num-c' : ''}" style="width:${r3(cols[i])}pt;padding-top:${pad(st)}pt"${extra}>${tx(v)}</${tag}>`;
+  const bl_at = (bl) => ` data-bl="${r3(bl)}"`;
+  let rows = `<thead><tr class="rp-tr-head">${t.head.map((v, i) => cell('th', 'label', v, i, i ? '' : bl_at(head_bl))).join('')}</tr></thead><tbody>`;
+  t.rows.forEach((r, j) => { rows += `<tr>${r.map((v, i) => cell(i === 0 ? 'th' : 'td', 'table', v, i, i ? '' : bl_at(head_bl + (j + 1) * 2 * SYS.b))).join('')}</tr>`; });
+  if (t.total) rows += `<tr class="rp-tr-total">${t.total.map((v, i) => cell(i === 0 ? 'th' : 'td', 'strong', v, i, i ? '' : bl_at(head_bl + (t.rows.length + 1) * 2 * SYS.b))).join('')}</tr>`;
+  // the rules, each centred on the half unit under its row's baseline: 1.5 pt Charcoal under the head, 0.75 pt Stone under each
+  // row, 0.75 pt Charcoal over the total
+  const nrow = t.rows.length;
+  let rules = RULE(x, head_bl + SYS.b, w, 1.5, '--oa-color-border-strong-on-newsprint');
+  for (let j = 1; j <= nrow; j++) rules += RULE(x, head_bl + (2 * j + 1) * SYS.b, w, 0.75, t.total && j === nrow ? '--oa-color-border-strong-on-newsprint' : '--oa-color-border-hairline-on-newsprint');
+  return `<table class="rp-tbl" data-part="${o.part || 'table'}" style="left:${r3(x)}pt;top:${r3(head_bl - SYS.b)}pt;width:${r3(w)}pt">${o.caption ? `<caption class="rp-vh">${tx(o.caption)}</caption>` : ''}${rows}</tbody></table>`
+    + `<div class="rp-grp" aria-hidden="true">${rules}</div>`;
+}
+
+// R07, the evidence page (DD15a-2.2): evidence line, the headline that is the chart's title, the measure line and the
+// reading guide, the chart label on 280.5 and the kit's ranked bar from 297 (S101), notes and source line, then the table
+// in columns 1 to 4 with its head on 511.5
+TEMPLATES.evidence = async (n, P, ctx) => {
+  const x = X0(n);
+  let h = head(n, P) + evidence(n, U(4));
+  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('caption', x, U(11), SPAN(8), tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
+  h += T('body', x, U(14), SPAN(8), tx(wd(n, 'reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
+  h += chart_chip(n, x, U(17));
+  const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  h += d ? place_chart(d, x, U(18), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(18), LIVE_W, U(24) - U(18), 'the budget’s bars, the kit’s ranked bar (S101)');
+  h += T('caption', x, U(26), SPAN(8), tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
+  h += T('caption', x, U(28), SPAN(8), tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  const t = wd(n, 'table');
+  if (t && t.head) {
+    data_check(n, 'the table\'s figures', [...t.rows.map((r) => r[1]), t.total ? t.total[1] : null].filter((v) => v != null), 'allocation', 'value', ctx);
+    h += table(x, U(31), SPAN(4), [SPAN(4) - 60, 60], t, { part: 'table', row_head: true });
+  }
+  return h + foot(n);
+};
+
 // A template the renderer does not draw yet: the page stands as its name, and the build faults
 const missing = (n, P, ctx) => { ctx.faults.push(`page ${n}: template ${P.template} is not drawn yet`); return head(n, P) + T('headline', X0(n), U(7), SPAN(10), `⟦template: ${esc(P.template)}⟧`) + foot(n); };
 
@@ -270,9 +427,9 @@ async function page(n, P, ctx) {
 
 export function css() {
   return `
-.rp{position:relative;box-sizing:border-box;width:${W_PX}px;height:${H_PX}px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);box-shadow:0 0 0 ${SYS.bleed}pt var(--oa-color-surface-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none;-webkit-font-smoothing:antialiased}
-.rp.rp-dark{background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal);box-shadow:0 0 0 ${SYS.bleed}pt var(--oa-color-surface-charcoal)}
-.rp.rp-prussian{background:var(--oa-color-surface-prussian);color:var(--oa-color-palette-white);box-shadow:0 0 0 ${SYS.bleed}pt var(--oa-color-surface-prussian)}
+.rp{position:relative;box-sizing:border-box;width:${W_PX}px;height:${H_PX}px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none;-webkit-font-smoothing:antialiased}
+.rp.rp-dark{background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
+.rp.rp-prussian{background:var(--oa-color-surface-prussian);color:var(--oa-color-palette-white)}
 .rp>*{position:absolute;margin:0}
 .rp p,.rp h1,.rp h2,.rp h3,.rp h4{margin:0}
 .rp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
@@ -283,7 +440,11 @@ ${style_css()}
 .rp-lock{position:absolute;width:18pt;height:18pt;color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature-on-newsprint)}
 .rp-glue{white-space:nowrap}
 .rp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
-.rp-dark .rp-chip{border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
+.rp-dark .rp-chip{border-width:1pt;padding:1.75pt 4.25pt 0.75pt;border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
+.rp-prussian .rp-chip{border-color:var(--oa-color-palette-white);color:var(--oa-color-palette-white)}
+.rp-prussian .rp-foot{color:var(--oa-color-palette-white);font-weight:600}
+.rp-prussian .rp-foot-rule{display:none}
+.rp-railhead{font-variant-numeric:tabular-nums}
 .rp-ev{display:block;white-space:nowrap}
 .rp-ev .rp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
 .rp-ev .rp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
@@ -292,7 +453,21 @@ ${style_css()}
 .rp-folio{font-weight:600;font-variant-numeric:tabular-nums}
 .rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal)}
 .rp-chart{display:block}
+.rp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
+.rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
+.rp-num{text-align:right}
+.rp-chartchip{white-space:nowrap}
+.rp-chip-alone{margin-left:0}
+.rp-ph{position:absolute;box-sizing:border-box;margin:0;padding:18pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
+.rp-ph p{margin:0}
+.rp-ph .rp-ph-l{margin-bottom:2.75pt}
+.rp-crop{position:absolute;display:block;background:var(--oa-color-border-strong-on-newsprint)}
+.rp-tbl{position:absolute;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0}
+.rp-tbl th,.rp-tbl td{box-sizing:border-box;height:33pt;padding:0;vertical-align:top;text-align:left}
+.rp-tbl th.rp-num-c,.rp-tbl td.rp-num-c{text-align:right;font-variant-numeric:tabular-nums}
+.rp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rp-chart .oac-svg{display:block;max-width:none}
+.rp .rp-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
 .rp-chartstand{box-sizing:border-box;border:0.75pt dashed var(--oa-color-border-strong-on-newsprint);display:flex;align-items:center;justify-content:center}
 `;
 }
@@ -300,26 +475,34 @@ ${style_css()}
 // ------------------------------------------------------------------------------------------------- render
 // The running order: the content file's own list, or, for a content file that draws one page of another ("of"), that
 // file's entry for its page
+function merged(whole) {
+  const go = words_all().order;
+  if (!Array.isArray(go) || !go.length) return whole.pages;
+  return go.map((g) => ({ ...(whole.pages.find((p) => p.n === g.n) || {}), n: g.n, template: g.template, slug: g.slug, ground: g.tone === 'dark' ? 'charcoal' : g.tone === 'prussian' ? 'prussian' : 'newsprint' }));
+}
 function order(spec) {
   if (spec.of) {
     const dir = spec.__dir || path.join(ROOT, 'work/build/app-kit/specs');
     const f = fs.readdirSync(dir).find((x) => x.toLowerCase().startsWith(String(spec.of).toLowerCase() + '-'));
     const whole = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-    return { report: whole, pages: whole.pages.filter((p) => p.n === spec.page) };
+    return { report: whole, pages: merged(whole).filter((p) => p.n === spec.page) };
   }
   // build_pages: the pages drawn so far, while the rest wait on their specs and words (the weight checkpoint draws page 3)
-  return { report: spec, pages: spec.pages.filter((P) => !spec.build_pages || spec.build_pages.includes(P.n)) };
+  return { report: spec, pages: merged(spec).filter((P) => !spec.build_pages || spec.build_pages.includes(P.n)) };
 }
 
 export async function render(spec) {
   const { report, pages } = order(spec);
-  const ctx = { faults: [], report };
   STANDS.length = 0;
-  const html = [];
-  for (const P of pages) html.push({ n: P.n, P, html: await page(P.n, P, ctx) });
+  const html = [], all = [];
+  for (const P of pages) {
+    const ctx = { faults: [], report };
+    html.push({ n: P.n, P, html: await page(P.n, P, ctx), faults: ctx.faults });
+    all.push(...ctx.faults);
+  }
   const total = report.pages.length;
   return {
-    id: spec.id, type, css: css(), html: html.map((x) => x.html).join(''), pages: html, total, faults: ctx.faults, stands: [...new Set(STANDS)],
+    id: spec.id, type, css: css(), html: html.map((x) => x.html).join(''), pages: html, total, faults: all, stands: [...new Set(STANDS)],
     words_records: Object.keys(words_all()).length && !process.env.OA_REPORT_WORDS ? [{ generator: GEN24, id: 'A44' }] : [],
     words_from: Object.keys(words_all()).length && !STANDS.length && !process.env.OA_REPORT_WORDS ? GEN24 : 'stand-ins (⟦key⟧) or a test script until the chapter 24 generator prints A44',
     switch_words: 'Show the page grid',
@@ -368,6 +551,14 @@ function page_facts() {
     out.marks.push({ cls: String(s.getAttribute('class') || ''), red: s.getAttribute('data-red'), rect: [b.left - o.left, b.top - o.top, b.width, b.height] });
   });
   page.querySelectorAll('[data-red]').forEach((e) => { out.reds.push(e.getAttribute('data-red')); });
+  out.anchors = {};
+  page.querySelectorAll('[data-anchor]').forEach((el) => {
+    const pr = document.createElement('span');
+    pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.insertBefore(pr, el.firstChild);
+    out.anchors[el.getAttribute('data-anchor')] = Math.round((pr.getBoundingClientRect().top - o.top) * 0.75 * 1000) / 1000;
+    pr.remove();
+  });
   // each block's lines, for the craft checks: a line's text and its width, read character by character
   out.blocks = [...page.querySelectorAll('.rp-t')].map((el) => {
     const lines = [];
@@ -431,7 +622,7 @@ ${body_css}</style>
 }
 
 export async function build({ r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens }) {
-  const faults = [...r.faults];
+  const faults = [];   // each page's own, from its last setting
   if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} word(s) stand in as keys until the generator prints them: ${r.stands.slice(0, 6).join(', ')}${r.stands.length > 6 ? ', …' : ''}`);
   const kit_css = KIT_CSS.css || '';
   const views = [], frames = [], symbols = {};
@@ -445,9 +636,9 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const pf = path.join(dir, `page-${key}.html`);
     // DD15a-1.7 (chat 15): the page is set, its lines read, and set again with what they showed (a part's line count moves
     // what follows it; a narrow block that fails the rag test may take a listed soft hyphen), until a pass changes nothing
-    let ctx = { faults: [], lines: {}, hyph: new Set(), report: r.report }, pg = pg0, p = null, f = null;
+    let ctx = { faults: [], lines: {}, hyph: new Set(), anchors: {}, pass: 1, report: r.report }, pg = pg0, p = null, f = null, pfaults = pg0.faults || [];
     for (let pass = 1; pass <= 4; pass++) {
-      if (pass > 1) pg = { ...pg0, html: await page(n, pg0.P, ctx) };
+      if (pass > 1) { ctx.faults = []; pg = { ...pg0, html: await page(n, pg0.P, ctx) }; pfaults = ctx.faults; }
       fs.writeFileSync(pf, export_html({ title: `${spec.id} ${key}`, fonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;overflow:hidden;width:${W_PX}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${pg.html}</div>` }));
       if (p) await p.close();
       p = await browser.newPage({ viewport: { width: W_PX, height: H_PX }, deviceScaleFactor: 2 });
@@ -460,18 +651,19 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
         const chars = b.w * 0.75 / (0.516 * (parseFloat(b.size) * 0.75));
         if (chars < 40 && rag_fails(b) && Object.keys(words_all().hyphenation || {}).length) hyph.add(b.k);
       }
-      const same = JSON.stringify(lines) === JSON.stringify(ctx.lines) && hyph.size === ctx.hyph.size;
-      ctx = { ...ctx, faults: [], lines, hyph };
+      const same = JSON.stringify(lines) === JSON.stringify(ctx.lines) && hyph.size === ctx.hyph.size && JSON.stringify(f.anchors) === JSON.stringify(ctx.anchors || {});
+      ctx = { ...ctx, lines, hyph, anchors: f.anchors, pass: pass + 1 };
       if (same) break;
     }
-    pg.html = pg.html;
+    faults.push(...pfaults);
     r.pages[r.pages.indexOf(pg0)] = pg;
     const vf = [];
     for (const b of f.baselines) if (Math.abs(b.got - b.want) > 0.1) vf.push(`a block's first baseline sits at ${b.got} pt, not ${b.want} ("${b.text}")`);
     // DD15a-1.1: every word inside the live line (36 pt in from the trim), every mark inside the safe line (18 pt)
     const live = [36 * PX, 36 * PX, W_PX - 72 * PX, H_PX - 72 * PX];
     const inside = (q, b) => q[0] >= b[0] - 0.75 && q[1] >= b[1] - 0.75 && q[0] + q[2] <= b[0] + b[2] + 0.75 && q[1] + q[3] <= b[1] + b[3] + 0.75;
-    const out_w = f.words.filter((x) => !x.rects.every((q) => inside(q, live))).map((x) => x.text.slice(0, 30));
+    const inkish = (x, q) => { const e = 0.24 * x.size; return [q[0], q[1] + e, q[2], Math.max(0, q[3] - 2 * e)]; };
+    const out_w = f.words.filter((x) => !x.rects.every((q) => inside(inkish(x, q), live))).map((x) => x.text.slice(0, 30));
     if (out_w.length) vf.push(`words outside the live line: ${out_w.slice(0, 3).join(' | ')}`);
     // Rule 06.2: no word under 10 pt (13.33 px)
     const small = f.words.filter((x) => x.size + 0.02 < 10 * PX).map((x) => `${x.text.slice(0, 20)} ${r3(x.size * 0.75)} pt`);
@@ -479,24 +671,33 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const working = f.reds.filter((x) => x === 'working').length;
     if (working > 1) vf.push(`${working} working reds on one page`);
     const cr = craft(f.blocks);
-    if (strict) vf.push(...cr);
-    faults.push(...vf.map((x) => `page ${n}: ${x}`));
     const png = stem(`${spec.export_name}-Page-${String(n).padStart(2, '0')}-Proof-1632x2112`) + '.png';
     const dest = exporting ? path.join(o.exports, png) : path.join(dir, png);
     await p.screenshot({ path: dest, clip: { x: 0, y: 0, width: W_PX, height: H_PX } });
     await p.close();
+    // Rule 05.1 on the page as one view: the Newsprint, Charcoal, Prussian and red shares, measured on the proof's pixels
+    const sh = spawnSync('python3', ['-I', '-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'work/build/app-kit/tools'))}); import numpy as np; from PIL import Image; import export_checks as E
+px = np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(int)
+print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charcoal': round(E.share(px, E.CHARCOAL) * 100, 1), 'prussian': round(E.share(px, E.hexrgb('prussian')) * 100, 1), 'red': round(E.share(px, E.RED, tol=24) * 100, 2)}))`, dest], { encoding: 'utf8' });
+    let shares = null;
+    try { shares = JSON.parse(sh.stdout); } catch (e) { shares = { error: (sh.stderr || '').slice(0, 200) }; }
+    const light = !/rp-dark/.test(pg.html.slice(0, 200));
+    if (light && shares.newsprint != null && (shares.newsprint < 60 || shares.newsprint > 85)) cr.push(`Newsprint covers ${shares.newsprint} percent of the page, outside Rule 05.1's 60 to 85 for a light view`);
+    if (shares.red != null && shares.red > 5) vf.push(`red covers ${shares.red} percent of the page, over Rule 05.1's 5`);
+    if (strict) vf.push(...cr);
+    faults.push(...vf.map((x) => `page ${n}: ${x}`));
     if (exporting) manifest.files.push({ file: png, spec: spec.id, platform: null, format: 'png', theme: 'light', size: '1,632 by 2,112 px', expect: { width: 1632, height: 2112 }, note: `proof of page ${n} at 96 ppi, drawn at 2x, the trim without its bleed` });
     const X2 = (q) => q.map((v) => +(v * 2).toFixed(2));
     facts.views.push({ key, png: exporting ? png : null, w: W_PX * 2, h: H_PX * 2, page: n, live: X2(live), floor_px: +(10 * PX * 2).toFixed(2),
       words: f.words.map((x) => ({ ...x, size: +(x.size * 2).toFixed(2), rects: x.rects.map(X2) })), marks: f.marks.map((m) => ({ ...m, rect: X2(m.rect) })), reds: f.reds,
-      baselines: f.baselines, craft: cr, faults: vf });
+      baselines: f.baselines, craft: cr, faults: vf, shares });
     const alt = (PG(n) || {}).alt || `⟦A44.${n}.alt⟧`;
     const sym = symbolize(pg.html);
     Object.assign(symbols, sym.symbols);
     const fr = frame({ w: W_PX, h: H_PX, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
     views.push({ key, w: W_PX, h: H_PX, theme: 'light', alt, html: fr });
     frames.push(fr);
-    console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}`);
+    console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; Newsprint ${shares.newsprint}, Charcoal ${shares.charcoal}, red ${shares.red}; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}`);
   }
   // ---- the reading PDF (AL15a-8, R15-C4): the pages in order at trim, tagged by Chromium from the pages' own markup, then
   // Engineer P's last step (tools/pdf_tags.py --write: the title shown, XMP, the PDF/UA marker, artifacts) and veraPDF
@@ -504,7 +705,8 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const title = rw('series.pdf_title');
     const own = [...new Set(r.pages.flatMap((pg) => [...pg.html.matchAll(/class="rp-t rp-label[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1])))].filter((x) => !/⟦/.test(x));
     const rf = path.join(dir, 'reading.html');
-    fs.writeFileSync(rf, export_html({ title, fonts, tokens, kit_css, body_css: r.css,
+    const pfonts = print_font_css();
+    fs.writeFileSync(rf, export_html({ title, fonts: pfonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css,
       page_css: `@page{size:8.5in 11in;margin:0}.rp{box-shadow:none !important;break-after:page;overflow:hidden}.rp:last-child{break-after:auto}`,
       body: `<main>${r.pages.map((pg) => pg.html).join('\n')}</main>` }));
     const file = stem(`${spec.export_name}-Reading-Letter`) + '.pdf';
@@ -531,6 +733,35 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
       note: 'the reading file: single Letter pages at trim, tagged, aiming at PDF/UA-1 (AL15a-8); also the office file' });
     console.log(`  ${spec.id} reading PDF: ${file}, ${facts.reading_pdf.bytes.toLocaleString('en-US')} bytes, ${r.pages.length} page(s); veraPDF ua1: ${ua.compliant === true ? 'compliant' : ua.error ? 'not run: ' + ua.error : `${ua.failed_rules.length} rule(s) fail`}`);
     if (ua.failed_rules) ua.failed_rules.slice(0, 12).forEach((x) => console.log('    ' + x));
+  }
+  // ---- the press PDF (R15-C4; Engineer P's contract): each page drawn at the media size, 630 by 810 pt, its trim's corner at
+  // (12, 12) px and its ground run to the page's edge, printed by Chromium with the print faces, then tools/press_pdf.py
+  // (PDF/X-4, CMYK through the GRACoL 2013 uncoated profile, TrimBox and BleedBox, black-plate type overprinting)
+  if (exporting) {
+    const title = rw('series.pdf_title');
+    const ground = (h) => (/rp-prussian/.test(h.slice(0, 200)) ? 'prussian' : /rp-dark/.test(h.slice(0, 200)) ? 'charcoal' : 'newsprint');
+    const sheets = r.pages.map((pg) => `<div class="rp-sheet" style="background:var(--oa-color-surface-${ground(pg.html)})">${pg.html}</div>`).join('\n');
+    const xf = path.join(dir, 'press.html');
+    fs.writeFileSync(xf, export_html({ title, fonts: print_font_css(), tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css,
+      page_css: `@page{size:8.75in 11.25in;margin:0}.rp-sheet{position:relative;width:840px;height:1080px;overflow:hidden;break-after:page}.rp-sheet:last-child{break-after:auto}.rp-sheet>.rp{position:absolute;left:12px;top:12px}`,
+      body: sheets }));
+    const src = path.join(dir, 'press-src.pdf');
+    const p = await browser.newPage({ viewport: { width: 840, height: 1080 } });
+    await p.goto('file://' + xf, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.pdf({ path: src, width: '8.75in', height: '11.25in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+    await p.close();
+    const file = stem(`${spec.export_name}-Press-PDFX4`) + '.pdf';
+    const dest = path.join(o.exports, file);
+    const pr = press_pdf(src, dest, { title, date: spec.export_date, bleed: SYS.bleed, work: path.join(dir, 'press-work') });
+    // "press": "warn" in the content file reports the preflight's faults without stopping the build, while Engineer P's tool
+    // and the pages settle; the final build runs without it
+    if (!pr.ok && spec.press !== 'warn') faults.push(...pr.faults.map((x) => 'press PDF: ' + x));
+    facts.press_pdf = { file, report: pr.report };
+    if (fs.existsSync(dest)) manifest.files.push({ file, spec: spec.id, platform: 'print.pdf_x4', format: 'pdf', pages: r.pages.length, size: '630 by 810 pt a page, TrimBox 9 9 621 801, BleedBox the page',
+      note: 'the press file: PDF/X-4, CMYK through GRACoL2013UNC_CRPC3.icc, black-plate type overprinting (Engineer P\'s tools/press_pdf.py)' });
+    const rep = pr.report || {};
+    console.log(`  ${spec.id} press PDF: ${file}, ${fs.existsSync(dest) ? fs.statSync(dest).size.toLocaleString('en-US') + ' bytes' : 'not written'}; ${pr.faults.length} preflight fault(s)${pr.faults.length ? ': ' + pr.faults.slice(0, 3).join(' | ') : ''}${rep.vector_tac_max != null ? `; largest total ink ${rep.vector_tac_max}` : ''}`);
   }
   facts.faults = faults;
   return {

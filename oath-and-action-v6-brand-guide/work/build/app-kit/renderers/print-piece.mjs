@@ -1,0 +1,411 @@
+// Print piece renderer (chat 15, Engineer P; DD15a-4 in work/handoffs/phase-4/20261201_Chapter-24-25-Specs.md with the design
+// director's chat 15 corrections, marked "(chat 15)"; AL15a-8 to AL15a-13; DV15a-11, DV15a-14; DV15-1 to DV15-3).
+// Chapter 25's printed pieces, one content file each: A45 the one-page explainer (P01, two faces), A46 the letterhead (P02),
+// A48 the event poster (P06), A49 the table tent (P07). The slides (A47) are renderers/slide-deck.mjs.
+//
+// Each piece draws on the print point scale of DD15a-1.5, the one report-page.mjs exports (STYLES, blo), placed by first
+// baselines in points from the trim's top-left corner (1 pt = 4/3 px at 96 px to the inch). Every word comes from chapter
+// 25's generator (phase4_ch25_build.py --page-words A45 and on, the editor's phase4_ch25_words.py); a word not written yet
+// prints as its key in brackets, ⟦A45.front.pointer⟧, and is listed. Charts are the chart kit's own drawings at the print
+// scale (k = 16.5 / 21 pt a kit px, DV15-2), never redrawn.
+//
+// Exports, for each piece: each face's proof PNG at 2x (1632 by 2112 px for Letter); the reading PDF, tagged, at trim, one
+// page a face, through tools/pdf_tags.py; the press PDF, PDF/X-4 with 9 pt of bleed, through tools/press_pdf.py. Both PDFs
+// set the static TrueType faces of tools/print_fonts.py (CR-11). The guide's plate: one frame a face, at 816 by 1,056 px.
+//
+// Content keys: id, type "print-piece", piece ("P01"...), faces (the faces to draw, in order), export_date, export_name,
+// platform, plate_head, plate_line, chart_front, chart_back (the chart kit's ids), line_check ("fault" or "report").
+import fs from 'fs';
+import path from 'path';
+import { spawnSync } from 'child_process';
+import { ROOT, esc, mark } from '../lib.mjs';
+import { build_views, chart_still, page_words } from './kit-frame.mjs';
+import { STYLES, blo } from './report-page.mjs';
+import { print_font_css, press_pdf } from './print-parts.mjs';
+
+export const type = 'print-piece';
+export const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
+const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';   // cap line y 4, baseline y 104
+const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
+const PX = 4 / 3;
+const K_PRINT = 16.5 / 21;          // DV15-2: pt a kit px
+const BLEED = 9;
+const r3 = (x) => Math.round(x * 1000) / 1000;
+const U = (n) => r3(n * 16.5);
+// DD15a-4.0: the single-sheet grid, twelve columns of 31 pt with 12 pt gutters from x 54 to 558
+const SX = (c) => 54 + (c - 1) * 43;
+const SPAN = (k) => k * 43 - 12;
+const top_px = (st, bl) => r3(bl * PX - blo(st));
+
+// ------------------------------------------------------------------------------------------------- words
+const STANDS = [];
+let WORDS = null;
+function words(id) {
+  if (!WORDS) { try { WORDS = page_words(GEN25); } catch (e) { WORDS = {}; } }
+  return WORDS[id] || {};
+}
+const at = (o, keys) => keys.reduce((v, k) => (v == null ? v : v[k]), o);
+function wd(W, id, key) {
+  const v = at(W, key.split('.'));
+  if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v;
+  const k = `⟦${id}.${key}⟧`;
+  STANDS.push(k);
+  return k;
+}
+
+// ------------------------------------------------------------------------------------------------- type
+const nbfig = (h) => h.replace(/(\S) (\d)/g, '$1 $2');       // DD15a-1.7.5: a figure never breaks from the word before it
+const tx = (s) => nbfig(esc(s));
+const chip = (w, cls = 'pp-chip') => `<span class="${cls}">${esc(w)}</span>`;
+// a run list [{text, label}]: each label glued to its run's last word (AL15a-11, DD15a-2.1)
+function runs(v) {
+  if (typeof v === 'string') return tx(v);
+  if (!Array.isArray(v)) return '';
+  return v.map((r) => {
+    if (typeof r === 'string') return tx(r);
+    const t = tx(r.text || '');
+    if (!r.label) return t;
+    const m = t.match(/^([\s\S]*?)(\S+)$/);
+    return m ? `${m[1]}<span class="pp-glue">${m[2]}${chip(r.label)}</span>` : t + chip(r.label);
+  }).join('');
+}
+const plain = (v) => (typeof v === 'string' ? v : Array.isArray(v) ? v.map((r) => (typeof r === 'string' ? r : `${r.text || ''}${r.label ? ` (${r.label})` : ''}`)).join('') : '');
+// one text block placed by its first baseline: x and w in pt, bl the baseline in pt
+function T(st, x, bl, w, html, o = {}) {
+  const tag = o.tag || 'p';
+  const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
+  return `<${tag} class="pp-t pp-${st}${o.cls ? ' ' + o.cls : ''}" lang="en-US" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${html}</${tag}>`;
+}
+// a rule: y its centre line in pt; from x over w pt; weight in pt; ink a token. Decoration: an artifact in the reading PDF
+const RULE = (x, y, w, wt, ink, o = {}) => `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:${r3(x)}pt;top:${r3(y - wt / 2)}pt;width:${r3(w)}pt;height:${wt}pt;background:var(${ink})${o.style ? ';' + o.style : ''}"></i>`;
+const VRULE = (x, top, h, wt, ink) => `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:${r3(x - wt / 2)}pt;top:${r3(top)}pt;width:${wt}pt;height:${r3(h)}pt;background:var(${ink})"></i>`;
+function mk(rel, x, y, w, h, o = {}) {
+  return mark(rel, { cls: `pp-mk${o.cls ? ' ' + o.cls : ''}`, label: o.label || null, red: o.red || null, attrs: `data-part="${o.part || 'mark'}"${o.artifact ? ` data-artifact="${o.artifact}"` : ''} style="left:${r3(x)}pt;top:${r3(y)}pt;width:${r3(w)}pt;height:${r3(h)}pt"` });
+}
+
+function style_css() {
+  return Object.entries(STYLES).map(([k, s]) => `.pp-${k}{font-family:var(--oa-type-${s.tok}-font-family);font-style:${s.italic ? 'italic' : 'normal'};font-weight:${s.w};`
+    + `font-size:${s.size}pt;line-height:${s.lh}pt;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}${s.tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
+}
+
+export function css() {
+  return `
+.pp{position:relative;box-sizing:border-box;width:816px;height:1056px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
+.pp>*{position:absolute;margin:0}
+.pp p,.pp h1,.pp h2,.pp h3,.pp ol,.pp li{margin:0;padding:0}
+.pp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
+.pp h1.pp-t,.pp h2.pp-t{text-wrap:wrap}
+${style_css()}
+.pp-rule{position:absolute;display:block}
+.pp-glue{white-space:nowrap}
+.pp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
+.pp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
+.pp-right{text-align:right}
+.pp-foot{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
+.pp-ask{position:absolute;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
+.pp-ask-band{position:absolute;left:0;right:0;top:0;background:var(--oa-color-action-ask-fill-on-newsprint);box-shadow:inset 0 -0.75pt var(--oa-color-border-strong-on-newsprint)}
+.pp-action{font-family:var(--oa-type-body-font-family);font-weight:700;font-size:14pt;line-height:16.5pt}
+.pp-chart{display:block}
+.pp-chart .oac-svg{display:block;max-width:none}
+.pp .pp-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
+.pp-stand{box-sizing:border-box;border:0.75pt dashed var(--oa-color-border-strong-on-newsprint);display:flex;align-items:center;justify-content:center}
+.pp-ev{display:block;white-space:nowrap}
+.pp-ev .pp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
+.pp-ev .pp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
+.pp-cols{column-count:2;column-gap:12pt;column-fill:balance}
+.pp-cols p+p{margin-top:13.75pt}
+.pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+`;
+}
+
+// ------------------------------------------------------------------------------------------------- charts
+const KCSS = { css: '' };
+const facts_front = {};
+async function kit_chart(id, kit_px, faults) {
+  if (!id || !fs.existsSync(path.join(ROOT, 'work/build/chart-kit/specs', `${String(id).toLowerCase()}.json`))) {
+    STANDS.push(`⟦chart ${id || 'to come'}⟧`);   // a stand-in until the data lead's spec lands; the plate is provisional
+    return null;
+  }
+  const d = await chart_still(String(id).toLowerCase(), kit_px);
+  KCSS.css = d.css;
+  // a spec that shows no source (the tracker: its record is the page's check line) asks for no source block
+  const nosrc = Array.isArray(d.spec.show) && !d.spec.show.includes('source');
+  faults.push(...d.faults.filter((x) => !(nosrc && /wrote no source (line|block)/.test(x))).map((x) => `${id} at ${kit_px} kit px: ${x}`));
+  return d;
+}
+function place_chart(d, x, top, alt) {
+  const wpt = r3(d.w * K_PRINT), hpt = r3(d.h * K_PRINT);
+  let svg = d.svg.replace(/<svg\b/, `<svg style="width:${wpt}pt;height:${hpt}pt"`);
+  svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
+    .replace(/<svg\b/, `<svg role="img" aria-label="${esc(alt || d.spec.alt)}"`);
+  return { html: `<div class="pp-chart oa-surface-newsprint" data-part="chart" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${wpt}pt;height:${hpt}pt">${svg}</div>`, h: hpt };
+}
+const stand = (id, x, top, w, h, what) => `<div class="pp-stand" data-part="chart" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(h)}pt"><span class="pp-caption">${esc(`⟦chart ${id}: ${what}⟧`)}</span></div>`;
+
+// ------------------------------------------------------------------------------------------------- P01, the explainer
+// DD15a-4.0: Rule 08.2's footer on a single sheet. The lockmark's 24 px master at 0.25 in (18 pt), its centre on the
+// caption's capitals, 9 pt, the tagline; at the right the web address and its label. An artifact in the reading PDF
+function sheet_foot(W, id, pre = 'front.') {
+  const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
+  return RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
+    + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination', label: null })
+    + T('caption', 81, U(45), 477, `<span>${tx(wd(W, id, pre + 'foot.tagline'))}</span><span>${runs(wd(W, id, pre + 'foot.address'))}</span>`,
+      { tag: 'div', cls: 'pp-foot', attrs: 'data-part="foot" data-artifact="pagination"' });
+}
+
+async function p01_front(spec, W0, faults) {
+  const id = spec.id, W = W0.front || {};
+  const F = (k) => wd(W0, id, `front.${k}`);
+  let h = '';
+  // the masthead, L7 (Rule 03.6): the wordmark's display master at cap height 16.5 pt, baseline 66; 12 pt; a 0.75 pt
+  // Charcoal hairline 16.5 pt tall on the capitals; 12 pt; the word in Inter 600 capitals at 10 pt
+  const k = 16.5 / 100, wmw = r3(978.31 * k);
+  const read = plain(F('masthead_read_aloud'));
+  h += mk(WORDMARK, 54, 66 - 104 * k, wmw, 108 * k, { red: 'signature', part: 'masthead', label: read });
+  const hx = 54 + wmw + 12;
+  h += VRULE(hx, 49.5, 16.5, 0.75, '--oa-color-border-strong-on-newsprint');
+  const word = W.masthead || (read.includes(', ') ? read.split(', ').pop() : F('masthead'));
+  h += T('label', hx + 12, 66, 120, tx(word), { cls: 'pp-masthead-word', attrs: 'aria-hidden="true" data-part="masthead"', style: 'font-weight:600;letter-spacing:0.06em' });
+  h += T('caption', 558 - 240, 66, 240, tx(F('series_line')), { cls: 'pp-right', attrs: 'data-part="series"' });
+  h += RULE(54, 82.5, 504, 0.75, '--oa-color-border-hairline-on-newsprint');
+  h += T('headline', 54, U(8), 504, tx(F('headline')), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
+  h += T('intro', 54, 165, SPAN(10), tx(F('standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
+  const blocks = Array.isArray(W.blocks) && W.blocks.length ? W.blocks : [0, 1, 2].map((i) => ({ label: `⟦${id}.front.blocks.${i}.label⟧`, text: `⟦${id}.front.blocks.${i}.text⟧` }));
+  blocks.forEach((b, i) => {
+    const x = SX(1 + 4 * i);
+    h += T('label', x, U(14), SPAN(4), tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
+    h += T('body', x, U(15), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
+  });
+  h += T('caption', 54, U(26), SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
+  // the tracker (DV15a-14, S107): its head (the bill and its label in H4, the step in body strong), the kit's drawing of the
+  // six steps, the hearing line in body with its hard break, the check date in caption
+  const t = W.tracker || {};
+  h += T('h4', 54, U(27), 504, `${runs(t.bill || F('tracker.bill'))}<span class="pp-step"> ${tx(t.step || F('tracker.step'))}</span>`, { tag: 'h2', attrs: 'data-part="tracker-head"' });
+  const d = spec.chart_front ? await kit_chart(spec.chart_front, 641, faults) : null;
+  let foot = 507.5;
+  if (d) {
+    const c = place_chart(d, 54, 455.5, d.spec.alt);
+    h += c.html;
+    foot = 455.5 + c.h;
+  } else h += stand(spec.chart_front || 'S107', 54, 455.5, 504, 52, 'the six steps of H.99011, from the data lead');
+  // DD15a-4.1 sets the hearing line on 528 under a 52 pt drawing; it follows the drawing's foot by the first unit 16.5 pt
+  // or more under it, wherever the kit's drawing ends
+  const hb = Math.max(528, Math.ceil((foot + 16.5) / 16.5) * 16.5);
+  facts_front.tracker = { drawing_foot_pt: r3(foot), hearing_bl: hb };
+  const hear = Array.isArray(t.hearing) ? t.hearing : [F('tracker.hearing')];
+  h += T('body', 54, hb, 504, hear.map(tx).join('<br>'), { attrs: 'data-part="hearing"' });
+  h += T('caption', 54, hb + 33, 504, runs(t.checked || F('tracker.checked')), { attrs: 'data-part="checked"' });
+  if (hb + 33 > U(36) - 16.5) faults.push(`front: the tracker's check line sits on ${hb + 33} pt, past the ask card's top (${U(36)}) less one unit; the drawing ends at ${r3(foot)} pt`);
+  // the ask (DD15a-2.1's form): keyline round the card, the wordless band one unit tall with its Charcoal foot rule, 12 pt
+  // of padding, the label, the text with its label, the action line in Inter 700 at 14 pt
+  const y = W.your_move || {};
+  h += `<div class="pp-ask" data-part="ask" style="left:54pt;top:${U(36)}pt;width:504pt;height:${r3(708 - U(36))}pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:16.5pt"></i></div>`;
+  h += T('label', 66, 630, 480, tx(y.label || F('your_move.label')), { tag: 'h2', attrs: 'data-part="ask-label"' });
+  h += T('body', 66, 646.5, 480, runs(y.text || F('your_move.text')), { k: 'ask', attrs: 'data-part="ask-text"' });
+  h += T('body', 66, 693, 480, tx(y.action || F('your_move.action')), { cls: 'pp-action', attrs: 'data-part="ask-action"' });
+  h += sheet_foot(W0, id);
+  return h;
+}
+
+async function p01_back(spec, W0, faults) {
+  const id = spec.id, B = W0.back || {};
+  const F = (k) => wd(W0, id, `back.${k}`);
+  let h = '';
+  h += T('label', 54, U(3), 504, tx(F('kicker')), { tag: 'h2', attrs: 'data-part="kicker"' });
+  h += `<div class="pp-t pp-ev pp-caption" data-bl="66" data-part="evidence" style="left:54pt;top:${top_px('caption', 66)}px;width:504pt"><span class="pp-evchip pp-label">${tx(F('evidence_label'))}</span><span class="pp-caption pp-evgrade">${tx(F('grade_line'))}</span></div>`;
+  h += T('h4', 54, U(7), 504, tx(F('chart_title')), { tag: 'h2', attrs: 'data-part="chart-title"' });
+  h += T('caption', 54, U(10), 504, tx(F('measure_line')), { attrs: 'data-part="measure"' });
+  h += T('body', 54, 198, 504, tx(F('reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
+  const d = spec.chart_back ? await kit_chart(spec.chart_back, 641, faults) : null;
+  let foot_y = 462;
+  if (d) { const c = place_chart(d, 54, U(16), B.chart_alt || d.spec.alt); h += c.html; foot_y = U(16) + c.h; }
+  else h += stand(spec.chart_back || 'S106', 54, U(16), 504, 198, 'the six primary types, from the data lead');
+  // the notes, one block under the bars: the first unit 33 pt under the drawing's foot (495 in this issue)
+  const nb = Math.max(U(30), Math.ceil((foot_y + 33) / 16.5) * 16.5);
+  h += T('caption', 54, nb, 504, tx(F('notes')), { k: 'notes', attrs: 'data-part="notes"' });
+  // the Louisiana note and the sources, two balanced columns of 246 pt from 594 (unit 36), ending by 693
+  h += `<div class="pp-t pp-caption pp-cols" data-bl="${U(36)}" data-part="sources" style="left:54pt;top:${top_px('caption', U(36))}px;width:504pt"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div>`;
+  // DD15a-4.1: the back's foot is face A's
+  h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.');
+  return h;
+}
+
+const PIECES = {
+  P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792] },
+};
+
+// ------------------------------------------------------------------------------------------------- render
+export async function render(spec) {
+  const P = PIECES[spec.piece];
+  if (!P) throw new Error(`print-piece: no piece ${spec.piece}`);
+  const W = words(spec.id);
+  const faults = [];
+  STANDS.length = 0;
+  const faces = spec.faces || Object.keys(P.faces);
+  const [tw, th] = P.size;
+  const views = [];
+  const html = {};
+  for (const f of faces) {
+    const inner = await P.faces[f](spec, W, faults);
+    html[f] = inner;
+    const alt = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || `⟦${spec.id}.${f}.alt⟧`;
+    if (!((W[f] && W[f].alt) || (W.alts && W.alts[f]))) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
+    views.push({ key: f, w: tw * PX, h: th * PX, scale: 2, theme: 'light', alt,
+      html: `<div class="pp" data-oa-application="${esc(spec.id)}" data-oa-view="${f}">${inner}</div>`,
+      // the live box and the floor at the view's scale (build_views reads words at 2x): 36 pt in, 10 pt (Rule 06.2)
+      live: [36 * PX * 2, 36 * PX * 2, (tw - 72) * PX * 2, (th - 72) * PX * 2], floor_px: r3(10 * PX * 2),
+      export: { name: `${spec.export_name}-${f[0].toUpperCase()}${f.slice(1)}-Proof-1632x2112`, platform: spec.platform, expect: { width: tw * PX * 2, height: th * PX * 2 }, note: 'the face at 2x (192 px to the inch), a proof of the printed sheet' },
+      layers: [{ x: 54 * PX, y: 36 * PX, w: 504 * PX, h: (th - 72) * PX, label: '⟦legend: the live area⟧' }] });
+  }
+  const stands = [...new Set(STANDS)];
+  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size,
+    words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
+    plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: '⟦legend switch⟧' };
+}
+
+// ------------------------------------------------------------------------------------------------- the PDFs
+function pdf_page({ title, fonts, tokens, kit_css, body_css, pages, w_pt, h_pt, bleed }) {
+  const mw = w_pt + 2 * bleed, mh = h_pt + 2 * bleed;
+  const page_css = `@page{size:${mw / 72}in ${mh / 72}in;margin:0}html,body{margin:0;padding:0;background:var(--oa-color-surface-newsprint)}
+.pp-sheet{position:relative;width:${r3(mw * PX)}px;height:${r3(mh * PX)}px;overflow:hidden;background:var(--oa-color-surface-newsprint);break-after:page}
+.pp-sheet:last-child{break-after:auto}.pp-sheet>.pp{position:absolute;left:${r3(bleed * PX)}px;top:${r3(bleed * PX)}px}`;
+  return `<!doctype html>
+<html lang="en-US" data-oa-theme="light">
+<head>
+<meta charset="utf-8">
+<title>${esc(title)}</title>
+<style>${fonts}</style>
+<style>${tokens}</style>
+<style>${kit_css || ''}</style>
+<style>${page_css}
+${body_css}</style>
+</head>
+<body>
+<main>
+${pages.map((p) => `<div class="pp-sheet">${p}</div>`).join('\n')}
+</main>
+</body>
+</html>
+`;
+}
+
+// the line check (DD15a-1.7, chat 15): each running block's rendered lines, read in the page
+function lines_of() {
+  return [...document.querySelectorAll('.pp-t[data-k]')].map((el) => {
+    const lines = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let cur = null;
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      const ch = n.parentElement.closest('.pp-chip');
+      if (ch) {
+        // a label counts for its line's width (its box), never for the line's words
+        const b = ch.getBoundingClientRect();
+        if (cur) cur.right = Math.max(cur.right, b.right);
+        continue;
+      }
+      for (let i = 0; i < n.length; i++) {
+        const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+        const b = r.getClientRects()[0];
+        if (!b) continue;
+        const top = Math.round(b.top);
+        if (!cur || Math.abs(cur.top - top) > 2) { cur = { top, text: '', left: b.left, right: b.right }; lines.push(cur); }
+        cur.text += n.data[i]; cur.right = Math.max(cur.right, b.right);
+      }
+    }
+    return { k: el.getAttribute('data-k'), w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
+  });
+}
+function baselines_of() {
+  const out = [];
+  document.querySelectorAll('.pp [data-bl]').forEach((el) => {
+    const page = el.closest('.pp').getBoundingClientRect();
+    const pr = document.createElement('span');
+    pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    const first = el.querySelector('.pp-evchip') || el;
+    first.insertBefore(pr, first.firstChild);
+    const y = (pr.getBoundingClientRect().top - page.top) * 0.75;
+    pr.remove();
+    out.push({ want: +el.getAttribute('data-bl'), got: Math.round(y * 1000) / 1000, text: el.textContent.trim().slice(0, 40) });
+  });
+  return out;
+}
+function craft(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    const L = b.lines;
+    if (L.length < 2) continue;
+    const head = `"${L[0].text.trim().slice(0, 28)}…"`;
+    const last = L[L.length - 1].text.trim();
+    if (last.split(/\s+/).length < 2 || last.length < 12) out.push(`${head} ends on a widow, "${last}"`);
+    L.slice(0, -1).forEach((l, i) => { if (l.w < 0.6 * b.w) out.push(`${head} line ${i + 1} fills ${Math.round(100 * l.w / b.w)} percent of its measure (the rag test: 60 or more)`); });
+  }
+  return out;
+}
+
+export async function build(args) {
+  const { r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens } = args;
+  const out = await build_views(args);
+  const faults = [...out.faults];
+  const [tw, th] = r.size;
+  // the PDFs' title: the editor's (title), else the front's headline (Words for)
+  const title = plain(r.W.title || (r.W.front && r.W.front.headline) || spec.plate_head);
+  // the line check and the baselines, on the faces as the PNG draws them
+  const check = [];
+  for (const f of r.faces) {
+    const pf = path.join(dir, `export-${f}.html`);
+    const p = await browser.newPage({ viewport: { width: Math.round(tw * PX), height: Math.round(th * PX) } });
+    await p.goto('file://' + pf, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    const bl = await p.evaluate(baselines_of);
+    const blocks = await p.evaluate(lines_of);
+    await p.close();
+    for (const b of bl) if (Math.abs(b.got - b.want) > 0.1) faults.push(`${f}: "${b.text}" sits its first baseline at ${b.got} pt, not ${b.want}`);
+    check.push(...craft(blocks).map((x) => `${f}: ${x}`));
+    facts[`blocks_${f}`] = blocks;
+  }
+  facts.line_check = check;
+  facts.stands = r.stands;
+  if (check.length) {
+    console.log(`  ${spec.id} line check: ${check.length} block line(s) for the editor`);
+    check.forEach((x) => console.log('    ' + x));
+    if (spec.line_check === 'fault') faults.push(...check.map((x) => `line check: ${x}`));
+  }
+  if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} stand-in(s): ${r.stands.slice(0, 12).join(' ')}`);
+  // the PDFs, from the same faces, with the static TrueType faces (CR-11)
+  const pfonts = print_font_css();
+  const date = o.date_set ? o.date : (spec.export_date || o.date);
+  for (const kind of ['reading', 'press']) {
+    const bleed = kind === 'press' ? BLEED : 0;
+    const page = pdf_page({ title, fonts: pfonts, tokens, kit_css: r.kit_css, body_css: r.css, pages: r.faces.map((f) => `<div class="pp" data-oa-view="${f}">${r.html[f]}</div>`), w_pt: tw, h_pt: th, bleed });
+    const pf = path.join(dir, `pdf-${kind}.html`);
+    fs.writeFileSync(pf, page);
+    const p = await browser.newPage({ viewport: { width: Math.round((tw + 2 * bleed) * PX), height: Math.round((th + 2 * bleed) * PX) } });
+    await p.goto('file://' + pf, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    const raw = path.join(dir, `chromium-${kind}.pdf`);
+    await p.pdf({ path: raw, width: `${(tw + 2 * bleed) / 72}in`, height: `${(th + 2 * bleed) / 72}in`, printBackground: true, tagged: kind === 'reading', outline: kind === 'reading', preferCSSPageSize: true });
+    await p.close();
+    if (kind === 'reading') {
+      const file = stem(spec.export_name) + '.pdf';
+      const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
+      fs.copyFileSync(raw, dest);
+      const tr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/pdf_tags.py'), dest, title, String(Math.round(tw * PX)), String(Math.round(th * PX)), '--write'], { encoding: 'utf8' });
+      let tags = null;
+      if (tr.status !== 0) faults.push('pdf_tags.py: ' + (tr.stderr || tr.stdout).trim().slice(0, 300));
+      try { tags = JSON.parse(tr.stdout); } catch (e) { faults.push('pdf_tags.py printed no report'); }
+      facts.reading_pdf = { file, bytes: fs.statSync(dest).size, tags };
+      if (o.export) manifest.files.push({ file, spec: spec.id, platform: spec.platform, format: 'pdf', tagged: true, title, pages: r.faces.length, kind: 'reading', note: 'the reading file: tagged, at trim, one page a face (AL15a-8)' });
+      console.log(`  ${spec.id} reading PDF: ${file}, ${facts.reading_pdf.bytes.toLocaleString('en-US')} bytes, ${r.faces.length} page(s)`);
+    } else {
+      const file = stem(spec.export_name) + '-Press.pdf';
+      const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
+      const pr = press_pdf(raw, dest, { title, date, bleed, work: path.join(dir, 'press') });
+      facts.press_pdf = { file, bytes: fs.existsSync(dest) ? fs.statSync(dest).size : 0, report: pr.report };
+      faults.push(...pr.faults.map((x) => `press PDF: ${x}`));
+      if (o.export) manifest.files.push({ file, spec: spec.id, platform: spec.platform, format: 'pdf', kind: 'press', pages: r.faces.length, note: 'the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)' });
+      const rep = pr.report || {};
+      console.log(`  ${spec.id} press PDF: ${file}, ${facts.press_pdf.bytes.toLocaleString('en-US')} bytes; fonts ${(rep.fonts || []).map((x) => x.type).join(', ')}; TAC ${rep.proof ? rep.proof.pages.map((x) => x.tac_max).join('/') : '?'}; ${pr.faults.length} fault(s)`);
+    }
+  }
+  return { ...out, faults };
+}

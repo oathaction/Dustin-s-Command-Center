@@ -1,0 +1,117 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "differs",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true,
+    "nbsp": true
+  },
+  "id": "S109",
+  "form": "heat-table",
+  "family": "tables-and-plain-words",
+  "dataset": "illustrative-research-brief-01",
+  "where": {
+    "part": "day"
+  },
+  "sort": [
+    {
+      "field": "key",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "When is the service open, and when is one household free to use it?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "title": "On a weekday in this example, the service is open from 9 a.m. to 5 p.m. and the household is free from 7 to 9 p.m., so the two share no hour.",
+  "measure_line": "One invented weekday in two-hour blocks from 7 a.m. to 11 p.m.: the blocks when the service is open, and the blocks when one household is free to use it",
+  "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
+  "illustrative": "Illustrative data",
+  "alt": "A grid of one invented weekday in eight two-hour blocks from 7 a.m. to 11 p.m. The service is open in four blocks, from 9 a.m. to 5 p.m. The household is free in one, from 7 to 9 p.m. No block holds both.",
+  "phone_note": "Where the eight blocks do not fit across, each row lists its marked blocks by name.",
+  "encode": {
+    "row": "lane",
+    "row_label": "name",
+    "column": "block",
+    "value": "state"
+  },
+  "labels": {
+    "columns": [
+      {
+        "value": "07",
+        "label": "7 to 9 a.m."
+      },
+      {
+        "value": "09",
+        "label": "9 to 11 a.m."
+      },
+      {
+        "value": "11",
+        "label": "11 a.m. to 1 p.m."
+      },
+      {
+        "value": "13",
+        "label": "1 to 3 p.m."
+      },
+      {
+        "value": "15",
+        "label": "3 to 5 p.m."
+      },
+      {
+        "value": "17",
+        "label": "5 to 7 p.m."
+      },
+      {
+        "value": "19",
+        "label": "7 to 9 p.m."
+      },
+      {
+        "value": "21",
+        "label": "9 to 11 p.m."
+      }
+    ],
+    "steps": [
+      {
+        "value": "yes",
+        "label": "Yes"
+      }
+    ]
+  },
+  "table": {
+    "caption": "One weekday’s two-hour blocks, when the service is open and when the household is free",
+    "columns": [
+      {
+        "field": "name",
+        "label": "Row",
+        "format": "text",
+        "row_header": true
+      },
+      {
+        "field": "block",
+        "label": "Block",
+        "format": "text",
+        "words": {
+          "07": "7 to 9 a.m.",
+          "09": "9 to 11 a.m.",
+          "11": "11 a.m. to 1 p.m.",
+          "13": "1 to 3 p.m.",
+          "15": "3 to 5 p.m.",
+          "17": "5 to 7 p.m.",
+          "19": "7 to 9 p.m.",
+          "21": "9 to 11 p.m."
+        }
+      },
+      {
+        "field": "value",
+        "label": "Hours",
+        "format": "integer"
+      }
+    ]
+  },
+  "domain": "D04",
+  "states": [],
+  "notes_internal": [
+    "Chat 15, data lead: DV15-10. A day in hours for page 7: two rows across eight two-hour blocks, a block marked where its row holds; no block holds both. The kit has no range on a clock: range-bar draws estimates with margins, and timeline reads years."
+  ]
+}

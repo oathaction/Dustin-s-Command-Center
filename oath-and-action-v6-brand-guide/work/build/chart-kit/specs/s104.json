@@ -28,9 +28,9 @@
     "One household keeps 20 of its 100 units",
     "after the bills."
   ],
-  "measure_line": "Units of one household’s income in one period, each one percent of what it brings in.",
+  "measure_line": "Units of one household’s income in one month, each one percent of what it brings in.",
   "notes": [
-    "Those 20 units are a flow, an amount that arrives over a period. Saved, they add to a stock, an amount built up over time, such as savings. When the service is closed at the only hours a household is free, a substitute comes out of what is left over."
+    "Those 20 units are a flow, an amount that arrives over a period. Saved, they add to a stock, an amount built up over time, such as savings. When the service is open only while the household works, as page 7 shows, unpaid time off to use it comes out of what is left over."
   ],
   "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
   "illustrative": "Illustrative data",
@@ -68,7 +68,7 @@
     "columns": [
       {
         "field": "name",
-        "label": "One period",
+        "label": "One month",
         "format": "text",
         "row_header": true
       },

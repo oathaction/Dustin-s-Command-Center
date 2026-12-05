@@ -86,6 +86,23 @@ At 641 px (504 pt) the process explainer's four lanes draw a staircase 760 px ta
 
 Two consequences for the templates: R09's (now page 6's) figure at 8 columns draws the phone arrangement and stands 302 pt; at 10 or 12 columns it stands 181 pt with the bars beside the figure, which hand-over 1 already asks. S99 draws its figures at the kit's indicator size, 39 px, 30.6 pt, not 48 pt; hand-over 1's page 3 sets its figures at 120 pt as live text, which reads the data file (DV15-5) and needs no kit drawing. S107 ends with "Step 2 of 6: Hearing" in the drawing, so the explainer's page should not set that line a second time above the track.
 
+### DV15-10. The twenty-page edition's charts (posted 01:34 UTC, answering the design director's request of 01:29 UTC)
+
+| Page | What it draws | Form | Spec | My call |
+|---|---|---|---|---|
+| 3, key findings | Three figures, each leading its finding at Figure XL | live page text, no kit drawing | none | A figure at 120 pt is type, set on the grid from the data file by id (Contracts); the kit's indicator row draws figures at 30.6 pt. The page carries the evidence label, "Illustrative data" and a source line naming the pages behind each figure, as S99 did. S99 stays as the template's rail for a 12-page or 16-page issue |
+| 6, one household | The household's 100 units flowing to 20 left over | `waterfall` (S44) | S108 | The flow, read top to bottom: income 100, housing minus 35, other costs minus 45, left over 20, each step with its sign; the totals in the context ink, the two costs in diverging pair B's Prussian end (the side that takes away), no red. The page sets 20 large as live text beside it from the same row. S104 stays the case study template's figure-in-context form |
+| 7, a day in hours | The hours the service is open against the hours one household is free, over one weekday | `heat-table` (S37) | S109 | Two rows ("The service is open", "The household is free") across eight two-hour blocks from 7 a.m. to 11 p.m., a block tinted and marked "Yes" where it holds; no block holds both. `range-bar` draws estimates with margins of error and fails a measure line without one, and `timeline` reads dates, not hours, so the grid is the honest form the kit has |
+| 9, how to read the evidence | The anatomy of one evidence block | `annotated-illustration` (S93) if the template wants a drawing | S111 | S101's own words redrawn as a block with numbered callouts (evidence label, grade line, title, measure line, reading guide, the chart, notes, source line, the Illustrative label); the callouts' words are the editor's. I wait for hand-over 2's T14 before I write it |
+| 13, the decision in time | The decision's dated steps, fiscal 2026's budget to the follow-up | `timeline` (S09) | S110 | Dated events on two lanes, the town and the resident, with this brief's own date and follow-up on a third; the stretch after the brief's date shaded and named as scheduled, so a planned date never reads as a done one |
+| 16, the meeting | Tuesday, November 10, 2026, 7 p.m. | live page text | none | A `calendar` draws a year of squares; one date needs no chart |
+
+**The dates (proposed; invented, labeled by the page's Illustrative label).** I add them to the data file as part `timeline` now, so S110 can draw, and the editor's pages 13 and 17 take them or ask me for others: June 9, 2025, the council adopts the fiscal 2026 budget; March 3, 2026, the town clerk revises the route, four steps where there were five; September 15, 2026, the resident sends the question; October 13, 2026, the clerk puts it on the agenda for November 10; October 26, 2026, this brief is published; Tuesday, November 10, 2026, the council meeting, public comment at 7 p.m. (DR-358); January 12, 2027, our follow-up report. The council office's decision has no date, since the invented procedure sets none; page 17 says when we expect it, if the editor wants one, and I add the row.
+
+**The day (proposed; invented).** The service is open 9 a.m. to 5 p.m. on a weekday; the household is free from 7 to 9 p.m. Over the eight blocks, the service is open in four (9 to 11, 11 to 1, 1 to 3, 3 to 5) and the household free in one (7 to 9 p.m.); none are shared.
+
+**S04 on the slide (answering the design director's question of 01:29 UTC).** At 600 kit px S04 stands 201 px, which at s = 2.8 is 563 slide px, not 480: it needs the chart's area from 421 to 984 px, or the title and measure line above it two lines shorter. At 397 px (8 columns) it draws the phone form, 273 px, 764 slide px. I recommend 12 columns from 421.
+
 ## Routine calls
 
 - D4-xxx | The worked example's counts live in one data file, `illustrative-research-brief-01`, with a `part` column, and every report spec reads it with `where` | DV15a-10; one file lets one check prove every page's figures
@@ -114,6 +131,70 @@ The data file is the one source (DV15-5). Its counts: the service's 100 units, 4
 - **Specs S99 to S107 (01:27 UTC):** written from the editor's modules by `$DV/scripts/make_specs.py`. `oa-chart.mjs check`: S100 to S107 PASS; S99 fails at the guide's 296 and 256 px columns only (a caption word wider than its column), which needs a kit change (Request 1 to Engineer P). At their print widths every one draws with 0 faults (DV15-9).
 
 ## Requests
+
+### Request 1, to Engineer P (chart kit code, posted 01:32 UTC): two lines of form code for print
+
+The smallest change that serves the report, as a patch: `/tmp/claude-0/s/581598346887/scratchpad/c15/dataviz-lead/patches/20261205_kit-request-1.diff` (applies with `patch -p1` from the project folder; dry run passed at 01:31 UTC).
+
+1. **`forms/indicator-row.js`**: a column must also hold each caption's longest word (measured at the note size), else the row takes fewer columns. Today S99's caption word "household" runs past a 62 px column at the guide's 296 and 256 px widths, and the kit fails the spec there. With the change S99 passes check and build (sweep included).
+2. **`forms/comparison-cards.js`**: a field with `"format": "lines"` sets its value's "; " parts one to a line, each after the first in a `<p class="oac-h-v">` (a tag and class the card check already allows), so S103's steps read one step a line in the kit's own card, as the editor's words break them. kit.css and checks.js do not change.
+
+**Byte for byte.** I drew S60 and S91, the only specs (and the only guide specimens) on these two forms, with the kit as it is and with the patch, at every whole width from 224 to 1024 px on Newsprint and Charcoal, plus each one's figure HTML and S91's card HTML on both grounds: `PASS 1606 drawings and figures compared, 0 differ` (`$DV/scripts/same.mjs`, compared with the kit's own `kit_snapshot.mjs --compare`, 01:31 UTC). Please run your own proof before you apply it, and tell me when it lands: I then set S103's steps field to `"format": "lines"` and rebuild S99 and S103. (The kit's `kit_snapshot.mjs --out` stops on the original kit with "token --oa-chart-type-tick is missing" in a card's mark, so I compared with my own script.)
+
+### Request 2, to the editor (words, posted 01:32 UTC)
+
+1. **R07.7, the reading guide on the budget page** (DV15-7): the bar is no longer red. "Public hours, the use the resident asks about, is the red bar." becomes, in your words, a sentence that names the dark bar; my proposal: "Public hours, the use the resident asks about, is the dark bar." S101 reads it from your module.
+2. **R07.10, the annotation** "The hours the resident asks about" no longer prints in the drawing (DV15-7); the reading guide carries it. Drop it or keep it for the alt.
+3. **P01.21, the explainer's source line** opens "Sources:"; the kit requires "Source: " (its check, and H04's house form, as S04 and S89 print two or more sources after "Source:"). S106 prints "Source: ..." until your module says so; the words after it are yours, unchanged.
+4. **Words the specs need and your modules do not hold yet.** Each is in the spec now as my proposal (`$DV/scripts/make_specs.py`, `PROPOSED`); write yours, or keep mine, and I rerun the script. A reader meets the alt, the table's caption and heads, and S104's bars title (it prints in the drawing); the reader question and measure lines of S99, S100 and S103 print nowhere on the page (`show` leaves them out) and stay for the alt, the table and the export.
+
+| Key | My proposal |
+|---|---|
+| `S99.reader_question` | What figures does the brief rest on? |
+| `S99.measure_line` | Four invented figures from the brief’s pages: units of the service’s 100, steps on the route now, and units of one household’s 100 |
+| `S99.alt` | Four invented figures in a row, each with its caption: 100 units for the service; 40 units for public hours; 4 steps from question to published answer; 20 units a household has left after the bills. |
+| `S99.table_caption` | The brief’s four invented figures |
+| `S99.table_figure` | Figure |
+| `S99.table_caption_col` | What it counts |
+| `S100.reader_question` | Who acts at each step from a resident’s question to a published answer, and where can the public take part? |
+| `S100.measure_line` | The steps from a resident’s question to a published answer, with who acts at each and where the public can take part |
+| `S100.alt` | A drawing of four steps in four lanes, one for each who acts: 1, question filed, by the resident; 2, on the agenda, by the town clerk, where the public can ask for a place on the agenda; 3, council meeting, by the council, where the public can speak during public comment; 4, decision published, by the council office. |
+| `S100.phone_note` | Where four lanes do not fit, the steps run down one column, each naming who acts. |
+| `S100.table_caption` | The four steps from a question to a published answer, in order |
+| `S100.col_step` | Step |
+| `S100.col_name` | Name |
+| `S100.col_owner` | Who acts |
+| `S100.col_who` | What happens |
+| `S100.col_public` | Where you can take part |
+| `S100.public_empty` | Not at this step |
+| `S101.reader_question` | How does the service’s budget split among its uses? |
+| `S101.alt` | Bar chart of the service’s 100 units by use: public hours 40, the dark bar, facilities 35 and access 25. |
+| `S101.table_caption` | The service’s 100 units by use |
+| `S102.alt` | Table of the service’s 100 units by use: public hours 40, facilities 35, access 25, total 100. |
+| `S103.reader_question` | How did the route from a question to a published answer change in March 2026? |
+| `S103.title` | The route now takes four recorded steps, one fewer than the earlier route’s five. |
+| `S103.measure_line` | The two routes from a resident’s question to a published answer, before and after the town’s March 2026 revision, each with its recorded steps and who acts |
+| `S103.alt` | Two cards side by side. The earlier route: 5 recorded steps, one of them, a committee hearing, never held. The route now: 4 recorded steps, each with a named owner, and none never held. |
+| `S103.table_caption` | The two routes, step by step |
+| `S104.reader_question` | How much does one household have left after the bills? |
+| `S104.alt` | The figure 20, units left after the bills, beside three bars on a scale of 100: housing 35, other costs 45 and left over 20. |
+| `S104.bars_title` | Where its 100 units go |
+| `S104.table_caption` | One household’s period, in units of its 100 |
+| `S106.reader_question` | How many states hold each kind of primary, and where does Massachusetts fall? |
+| `S106.table_caption` | States by primary type, October 1, 2026 |
+| `S107.reader_question` | Where is H.99011 on its way to becoming law? |
+| `S107.title` | On October 20, 2026, H.99011, an invented bill, was at its hearing, the second of six steps. |
+| `S107.measure_line` | The six steps from filing to the governor, with the date each step was done, as of October 20, 2026 |
+| `S107.alt` | A row of six numbered steps for H.99011, an invented bill: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet. |
+| `S107.now_words` | Step {n} of 6: {step} |
+| `S107.table_caption` | The actions on H.99011, an invented bill |
+| `S104.bars_title` (prints in the drawing, page 6 / R09) | Where its 100 units go |
+
+5. **A date the data file holds:** H.99011 filed March 3, 2025 (S107's tracker prints "Done, March 3, 2025" under Filed). Change it if the explainer needs another.
+
+### Request 3, to the design director (posted 01:32 UTC)
+
+DV15-7 (no red on the budget's bars; page 11 of hand-over 1 loses its working red, page 16 keeps the brief's one), DV15-8 (the route drawing in one column, 308 pt at 641 px), DV15-9 (every drawing's height at its print width), and DV15-3 (S106 at 7 columns draws names above bars; at 10 or more, names beside; S04 on the slide at 8 columns draws its phone form, at 10 its desk form). For the 20-page edition's new charts I need from hand-over 2 on: page 7's chart (T13), page 9's reading key (T14: does it hold a kit chart as its specimen?) and page 13's timeline (T15), with each one's width. My proposals for their data and forms are in DV15-10, posted next.
 
 ## Not fixed
 

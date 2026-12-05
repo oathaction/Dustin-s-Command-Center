@@ -8,7 +8,10 @@
  "spec_source": "work/handoffs/phase-4/20261201_Chapter-24-25-Specs.md, DD15a-1 and DD15a-2 with the design director's chat 15 corrections; work/handoffs/phase-4/20261205_Chapter-24-Twenty-Page-Specs.md (the running order and the new templates); contract R15-C1 to R15-C4 (Engineer R, chat 15)",
  "export_name": "Research-Brief-01",
  "build_pages": [
-  3
+  1,
+  3,
+  10,
+  11
  ],
  "pages": [
   {
@@ -56,11 +59,13 @@
   },
   {
    "n": 10,
-   "template": "system-map"
+   "template": "system-map",
+   "chart": "s100"
   },
   {
    "n": 11,
-   "template": "evidence"
+   "template": "evidence",
+   "chart": "s101"
   },
   {
    "n": 12,
@@ -105,5 +110,6 @@
  ],
  "plate_head": "Research brief 01, the report on US Letter: twenty pages drawn by the application kit",
  "plate_line": "Each page drawn at 96 px to the inch on the report's page system: Letter trim, mirrored margins, twelve columns and a 16.5 pt baseline.",
- "craft": "warn"
+ "craft": "warn",
+ "press": "warn"
 }

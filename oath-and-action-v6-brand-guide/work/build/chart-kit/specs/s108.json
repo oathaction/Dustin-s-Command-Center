@@ -1,0 +1,72 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "same",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true,
+    "nbsp": true
+  },
+  "id": "S108",
+  "form": "waterfall",
+  "family": "composition",
+  "dataset": "illustrative-research-brief-01",
+  "where": {
+    "part": "household"
+  },
+  "sort": [
+    {
+      "field": "key",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "How do one household’s 100 units become the 20 left after the bills?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "title": "Of one household’s 100 units in a period, housing takes 35 and other costs 45, which leaves 20.",
+  "measure_line": "Units of one household’s income in one period, each one percent of what it brings in: income, each cost taken away, and what is left over",
+  "notes": [
+    "Those 20 units are a flow, an amount that arrives over a period. Saved, they add to a stock, an amount built up over time, such as savings. When the service is open only while the household works, as page 7 shows, unpaid time off to use it comes out of what is left over."
+  ],
+  "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
+  "illustrative": "Illustrative data",
+  "alt": "A waterfall of one invented household’s period: income of 100 units, then housing takes away 35 and other costs 45, leaving 20 units after the bills.",
+  "encode": {
+    "category": "name",
+    "value": "change",
+    "kind": "kind"
+  },
+  "labels": {
+    "totals": [
+      "total"
+    ],
+    "down": "Takes away from it",
+    "scale_head": "Units of the household’s 100"
+  },
+  "formats": {
+    "value": "integer",
+    "tick": "integer"
+  },
+  "table": {
+    "caption": "One household’s period, step by step, in units of its 100",
+    "columns": [
+      {
+        "field": "name",
+        "label": "One month",
+        "format": "text",
+        "row_header": true
+      },
+      {
+        "field": "change",
+        "label": "Units",
+        "format": "signed"
+      }
+    ]
+  },
+  "domain": "D08",
+  "states": [],
+  "notes_internal": [
+    "Chat 15, data lead: DV15-10. The household’s flow for page 6 of the twenty-page edition: income 100 and what is left, 20, as totals from zero in the context ink; housing and other costs as steps that take away, in diverging pair B’s Prussian end; no red. The page sets 20 large as live text from household-left-over."
+  ]
+}

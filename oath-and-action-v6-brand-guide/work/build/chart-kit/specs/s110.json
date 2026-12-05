@@ -1,0 +1,70 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "same",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true
+  },
+  "id": "S110",
+  "form": "implementation-timeline",
+  "family": "change-over-time",
+  "dataset": "illustrative-research-brief-01",
+  "where": {
+    "part": "timeline"
+  },
+  "sort": [
+    {
+      "field": "date",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "When did each step of the decision happen, and what is still to come?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "title": "The question reached the council’s agenda in four weeks, and the meeting that can answer it is on November 10, 2026.",
+  "measure_line": "The dated steps of one invented decision, from the fiscal 2026 budget to our follow-up, June 2025 to January 2027; steps after this brief’s date are scheduled",
+  "source_line": "Source: Oath & Action, Research brief 01’s worked example: the dated steps of one invented decision, June 2025 to January 2027. Every date is invented for this example.",
+  "illustrative": "Illustrative data",
+  "alt": "A timeline of one invented decision: the council adopts the fiscal 2026 budget on June 9, 2025; the town clerk revises the route on March 3, 2026; the resident sends a question on September 15, 2026; the clerk puts it on the agenda on October 13, 2026; this brief is published on October 26, 2026; the council meets on November 10, 2026; our follow-up report is due January 12, 2027.",
+  "encode": {
+    "date": "date",
+    "title": "name",
+    "kind": "kind"
+  },
+  "labels": {
+    "kinds": {
+      "step": "deadline",
+      "brief_date": "approved"
+    },
+    "end": "2027-02-01",
+    "approved": "This brief, {date}",
+    "deadline_key": "A dated step",
+    "row_title": "{date}: {name}"
+  },
+  "formats": {
+    "date": "date"
+  },
+  "table": {
+    "caption": "The decision’s dated steps",
+    "columns": [
+      {
+        "field": "date",
+        "label": "Date",
+        "format": "date",
+        "row_header": true
+      },
+      {
+        "field": "name",
+        "label": "Step",
+        "format": "text"
+      }
+    ]
+  },
+  "domain": "D04",
+  "states": [],
+  "notes_internal": [
+    "Chat 15, data lead: DV15-10. The decision in time for page 13: each dated step a dot on a true time scale with its date and words, in date order. The implementation timeline is the kit’s form that prints whole dates; the timeline form prints years."
+  ]
+}
