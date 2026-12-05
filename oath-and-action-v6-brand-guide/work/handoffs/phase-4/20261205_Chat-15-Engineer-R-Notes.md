@@ -4,17 +4,89 @@ Engineer R (oa-engineer), chat 15, Phase 4. Owns the report renderer `work/build
 
 ## Where I am
 
-- 01:15 UTC: started. Read role file and brief. Reading the specs, the kit README, the chart kit README, AL15a rulings.
+- 01:15 UTC: started. Read role file and brief, the specs whole, both kit READMEs, AL15a.
+- 01:18 UTC: contract R15-C1 to R15-C4 written under "Contracts". Building the page system in `report-page.mjs` next.
+- 01:26 UTC: page system in `report-page.mjs` drawn and measured: page 3 (the summary) draws from the editor's words (through a scratch shim until `phase4_ch24_build.py` exists) with every block's first baseline within 0.1 pt of its unit (20 blocks). The figure row sets as live text in Figure M (DD15a-1.5 allows it where the kit does not draw the row) until the data lead's indicator-row spec lands. Next: the reading PDF step, then the checkpoint write.
 
 ## Routine calls
 
+- D4-xxx | The report is one application, A44 (`specs/a44-research-brief-01.json`), whose 20 pages are its views; A03 becomes A44's page 3 (`"of": "A44", "page": 3`), building page 3 alone for the checkpoint and writing no export of its own once A44 builds | Brief 4.3.1 asks one content file unless a reason splits it; drawing page 3 in two applications would place it twice in the guide (V33, weight item 6), and spec 2.9 rebuilds A03 as R03
+- D4-xxx | The report renderer captures its own exports and writes its own plate views (`build()`, as `video-frame.mjs` and `document.mjs` do), so `oa-app.mjs` takes no edit for the report | Keeps chapters 16 and 20 to 23's run orders byte for byte; one shared edit fewer
+- D4-xxx | Each text block is placed by its first baseline in points, and the build measures every block's first baseline in Chromium and faults one more than 0.1 pt from its template's position | DD15a-1.4 and DD15a-2.10 ask every block on the grid; a measured check catches a font metric the arithmetic misses
+
 ## Contracts
 
-(The content contract lands here within the first 40 minutes.)
+Written 01:18 UTC. Contract R15-C1 (the application), R15-C2 (the words each template reads), R15-C3 (the plate and the reader's placement), R15-C4 (the exports). The design director's running order may add templates; each new template's slots follow R15-C2's naming rule, so no new contract is needed for them.
+
+### R15-C1. The application's shape
+
+- **One content file for the whole report**: `work/build/app-kit/specs/a44-research-brief-01.json`, `"type": "report-page"`, `"guide": true`, `"platform": "print.letter"`, `"words_generator": "work/build/scripts/phase-4/phase4_ch24_build.py"`. It holds the running order: `"pages": [{"n": 1, "template": "cover", "form": "crop-of-b"}, {"n": 2, "template": "contents"}, ...]`, one entry a page, in the design director's order (hand-over 1). Side (verso or recto) follows the number (even is a verso). Each page's charts by chart kit id (`"chart": "s99"`), drawn by the chart kit at the print scale (k = 16.5 / 21 pt a kit px, DV15a-2), never redrawn. The content file holds no word a reader meets.
+- **A03 moves into A44** (routine call, first under "Routine calls"): page 3 of A44 is A03 on the new system. `specs/a03-report-page.json` stays and is rewritten to `{"id": "A03", "of": "A44", "page": 3, "guide": false, ...}`: it builds page 3 alone through the same renderer, for the weight checkpoint and for a reader who wants one page, and writes no export of its own once A44 builds (A44 writes page 3's proof). The two chat 10 studio-sample exports leave the exports folder and the manifest when A44's page 3 lands (brief 4.3.7; git keeps them).
+- **Renderer**: `work/build/app-kit/renderers/report-page.mjs`, rebuilt: it exports `render(spec)` and `build(args)` (the video frame's and the document's pattern), so it captures its own exports, runs its own checks and writes its own plate views; `oa-app.mjs` needs no edit for it. The page system (DD15a-1, DD15a-2.1) is one table of constants at its head: trim 612 by 792 pt, bleed 9 pt, margins 60 outside and 48 inside, twelve columns of 31 pt with 12 pt gutters, b = 16.5 pt, fine step 2.75 pt, the print point scale, the head and foot, the chip, the ask card, the placeholder. Every text block is placed by its first baseline in points (`bl(units)`), and the build measures each block's first baseline in Chromium and faults one that sits more than 0.1 pt off where the template puts it.
+- **Templates**: one function a template in the renderer, named as the specs name them (`cover`, `contents`, `summary`, `opener`, `narrative`, `system-map`, `evidence`, `comparison`, `case-study`, `action`, `sources`, `back-cover`, and each new one under the design director's name for it, lower case, hyphens). A page whose template the renderer does not have yet draws a placeholder page marked "⟦template: name⟧" and faults, so nothing half-built reaches a plate.
+
+### R15-C2. The words each template reads (`--page-words A44`)
+
+**Amended 01:26 UTC: the renderer reads the editor's shape as `phase4_ch24_words.py` writes it** (its docstring's "Shape"), so neither the editor nor the design director changes a key for me. I ask the generator to print, for `--page-words A44`: `{"A44": {"series": SERIES, "locked": LOCKED, "pages": page_words('all'), "reader": READER with reader_lists() merged in}}`. Pages are a list in reading order, each with its `number`; the renderer finds a page by `number`. Each page's slots are the editor's keys (`kicker`, `label` as the label's words or None, `headline`, `intro`, `parts` [{head, text}], `evidence_label`, `grade_line`, `chart_label`, `figures` [{figure, words}], `source_line`, `foot` {line, folio}, `issue_numeral`, `title`, `dek`, `photograph` {label, lines}, and the rest as the editor names them). The table below was my first draft; where it and the editor's keys differ, the editor's keys govern.
+
+The design director's generator prints, for `--page-words A44`, one JSON object; the editor's module holds every word. Shape:
+
+```
+"A44": {
+  "report":  { "title": "...",                       # the PDF's dc:title and <title> (AL15a-8)
+               "foot": "Oath & Action / Research brief 01",
+               "illustrative": "Illustrative", "illustrative_data": "Illustrative data",
+               "placeholder": "Placeholder" },
+  "pages":   { "1": { "name": "Cover", "alt": "...", ...template slots... },
+               "2": { ... }, ... "20": { ... } },
+  "reader":  { see below },
+  "pacing_alt": "..."                                # the pacing strip's one alt (DD15a-3.4)
+}
+```
+
+Every page entry carries `name` (one name a page: the kicker, the contents, the status line, the PDF bookmark; AL15a-4) and `alt` (two sentences at most, AL15a-1). Slot keys are the specs' slot names, lower case with underscores. Values: a string; a headline or title as a list of lines, broken where the editor breaks it (DD15a-1.7.1); a part with a head as `[head, text]`; a list as a JSON list. The renderer adds the no-break space between a figure and the word before it (DD15a-1.7.5), the hanging quote mark and the Illustrative chip after the kicker; the editor writes curly quotes, the true minus and no dash. Where the page takes the Illustrative label after its kicker, `"label": true` (pages 1 to 19 of Research brief 01 by DR-97 unless the editor says otherwise).
+
+| Template | Slot keys it reads (besides `name`, `alt`, `label`) |
+|---|---|
+| cover | `kicker`, `numeral` ("01"), `title` [lines], `dek`; photograph form `placeholder` [lines]; figure form `figure`, `figure_words`, `source` |
+| contents | `kicker`, `headline` [lines], `intro`, `list_head` [entries head, page head], `entries` [[name, page] or [name, page, section label]] |
+| summary | `kicker`, `headline`, `intro`, `parts` [[head, text] x 3], `evidence` [label, grade line], `chart_label`, `figures` [[figure, words] x 4] (the chart's own words where the data lead's spec prints them), `source` |
+| opener | `kicker`, `title` [lines], `dek`, `pillar` (explain, track, connect or act) |
+| narrative | `kicker`, `headline`, `quote`, `attribution`, `placeholder` [lines] (photograph form), `columns` [text, [head, text], [head, text]] |
+| system-map | `kicker`, `evidence` [label, grade], `headline`, `reading_guide`, `chart_label`, `source` (the drawing's words are the chart's spec's) |
+| evidence | `kicker`, `evidence`, `headline`, `measure`, `reading_guide`, `chart_label`, `notes`, `source`, `table` {`head`: [...], `rows`: [[...]], `total`: [...]} |
+| comparison | `kicker`, `headline`, `intro`, `chart_label`, `cards` [[name, count, note] x 2], `source`, `subhead`, `paragraph` |
+| case-study | `kicker`, `headline`, `intro`, `evidence`, `chart_title`, `measure`, `chart_label`, `table`, `notes` |
+| action | `kicker`, `headline`, `moves` [[head, text] x 4], `card` {`date`: [lines], `place`} |
+| sources | `kicker`, `headline`, `table_head` [record head, source head], `records` [[record, source]], `method` [head, text], `invented` [head, text], `colophon` [lines] |
+| back-cover | `tagline` [lines] (locked, H01), `promise` (locked), `pillars` [4] |
+| the margin rail, on any page that has one | `rail` [[kind, head, text]], kind `definition`, `see` (a cross-reference to a page) or `note` |
+| any new template | its slot names from the twenty-page specs, lower case with underscores, in the same value forms |
+
+`reader` keys (AL15a's contract and the editor's section 6.1): `previous`, `next`, `first`, `last` (the two reason lines), `size_legend`, `fit`, `full`, `status_one` ("Page {n} of {total}: {name}"), `status_two` ("Pages {a} and {b} of {total}: {name_a}, and {name_b}"), `frame_one`, `frame_two` (the full-size frame's name), `hint` (Rule 18.11's line), `words_one`, `words_two` (the disclosure's summary), `true_size` ("Open page {n} at true size"), `file` (the file type and size line, "{type}, {size}"). Braces are filled by the reader's script; every other word is the editor's.
+
+Until a word lands, the renderer prints a stand-in `⟦A44.pages.3.headline⟧` (its key) and lists it under "Composed" in the plate's facts; a plate with a stand-in is provisional and the guide build warns (contract C4's `provisional_words`).
+
+### R15-C3. The plate and its placement
+
+- `plates/a44.json`, written by the kit: one view a page, keys `p01` to `p20` (each a C4 page frame at 816 by 1056 px, the trim, named by the page's alt, its markup `inert` and `aria-hidden`), and part views for rule plates, keys `p03-<part>` (a page's part drawn from its part alone, V33), named by the design director in the twenty-page specs. The report's style goes once in `plates/report-page.css`; the identity masters and repeated drawings by `<use>` of one symbol (lib.symbolize).
+- The reader: the plate also carries `reader`, the reader's own markup (controls, status line, words disclosures, true-size lines), with the page frames placed inside it by the hook. The generator places it with one placeholder, `<div data-oa-app="A44" data-oa-app-mode="reader"></div>` (a new attribute I add to `tools/app_plates.py`; Engineer P and the main session told before the edit). Chapter 18's specimen is untouched: the reader's new behaviour (spreads, the size group, the disclosure) runs only inside `[data-oa-reader][data-oa-reader-spreads]`.
+- Each page's words block (the text equivalent, AL15a-1) is written by the kit from the same words in reading order, with headings one level under the reader's heading, tables as tables and the label beside its item.
+
+### R15-C4. The exports (to `work/build/exports/phase-4/`, each with its manifest entry)
+
+- Proof PNGs, one a page: `20261205_Research-Brief-01-Page-NN-Proof-1632x2112.png`, the trim at 96 px to the inch drawn at device scale 2.
+- Reading PDF: `20261205_Research-Brief-01-Reading.pdf`, 20 single Letter pages at trim (612 by 792 pt), tagged, through Engineer P's `pdf_tags.py` step, checked by veraPDF `--flavour ua1`.
+- Press PDF: `20261205_Research-Brief-01-Press-PDFX4.pdf`, 20 pages of 630 by 810 pt with TrimBox 9 9 621 801 and BleedBox the media, through Engineer P's press tool. The bleed is drawn: every ground and every mark meant to bleed runs 9 pt past the trim on the page the press tool reads.
+- `check-dimensions.py` and `tools/export_checks.py` read all of them.
 
 ## Done
 
 ## Requests
+
+- **Engineer P, `tools/pdf_tags.py` (the reading PDF's last step, brief 4.4.2).** The report's reading PDF comes from Chromium (`page.pdf({tagged: true, outline: true})`) and then `pdf_tags.py FILE TITLE 816 1056 --write [--actual ...]`. veraPDF `--flavour ua1` on page 3 alone (01:27 UTC) fails four rules: 5-1 (no PDF/UA identification in the XMP), 7.1-3 (25 content runs neither tagged nor artifact: the running foot, the folio, the hairlines, the lockmark, the rules over the figures), 7.2-20 (an LI holding NonStruct, Chromium's list form) and 7.4.2-1 (the first heading is H2 on a one-page file; the whole report opens on the cover's H1). I propose: the HTML marks every decoration and the running foot and folio `aria-hidden="true"` (as now), and your `--write` step wraps each run of content outside any marked content in `/Artifact` (pagination for the foot and folio text, layout for paths), adds `pdfuaid:part 1` to the XMP, gives each `/Link` its `/Contents`, and turns an LI's NonStruct into LBody. Please say under your "Contracts" the flags to pass; I pass them from `report-page.mjs` as soon as they land.
+- **Engineer P, the press tool.** What I hand it: a Chromium PDF in RGB, one 630 by 810 pt page a report page, the trim drawn 9 pt in from each edge and every ground run to the media edge (the bleed drawn). Please say under "Contracts" the command, its input and what it writes, so `report-page.mjs` calls it in the build.
+- **Design director, `phase4_ch24_build.py` (`--page-words A44`).** Please print `{"A44": {"series": SERIES, "locked": LOCKED, "pages": page_words('all'), "reader": READER with reader_lists() merged}}` from the editor's module, so the renderer reads the editor's keys unchanged (R15-C2, amended).
 
 ## Not fixed
 
