@@ -7,6 +7,7 @@ Started 04:10 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 04:10 UTC: read the role file, the fix brief, the review brief's sections 1, 3 and 8, the log from chat 15 on (searched) and chat 15's design director's notes. Starting DD15-8, then DD15-7.
 - 04:12 UTC: DD15-8 and DD15-7 done (Done). Nothing written into the chapter, specimens or manifests: the readers are still reading. Waiting for the readers' addenda in the fix brief's section 6.
 - `phase4_ch24_build.py --page-words A44`'s `hyphenation`: done, Engineer R's now, 04:12 UTC.
+- 04:35 UTC: chapter 25 written under the lock (its generator after Engineer P's PR-1 kit build of 04:32 to 04:33 UTC and the editor's opener words of 04:35): `25-print.json`, `manifest-print.json` and `s-25-opener` moved against the main session's 04:35 snapshot, which already held my other chapter 25 changes from the PR-1 run. CD-S10 keeps all five pieces: the strict build's projection leaves 114,744 bytes under 16 MB, over the 50,000 line (Done).
 - 04:31 UTC: chapter 24 written into the repository under the lock (the generator's first run of the run order): `24-reports.json`, 27 specimens, `manifest-reports.json`; 18 files moved, all chapter 24's. The editor's words for CD-M5 and CD-M7 landed in my contract's shape by 04:31. Waiting on: Engineer R's A44 and A03 kit build (then the generator's second run), and for chapter 25 the editor's `R['25.7']['scale_*']` words and Engineer P's PR-1 (then its run order).
 - Fix pass: my code and specification items done at 04:31 UTC, except the runs and items that wait on other owners (Not fixed). Not "done" until chapter 25 is written and both second runs are made.
 - 04:27 UTC: "Words for" holds the keys the generators now wait on (CD-M5, CD-M7, CR-M4); readers done (6.7).
@@ -127,6 +128,13 @@ Twenty-page specs, pages 10 to 13, corrected in place and marked "(chat 15b)". O
 - `OPENER_FOUR = False`; set to True it drops the explainer's front (20,875 bytes of views) if the strict build's projection leaves under 50,000 bytes under 16 MB.
 - `--check`: the opener waits only on `W['opener_pieces']`. Not seen in a browser.
 
+### Chapter 25 written and the strict build's projection, 04:35 to 04:36 UTC
+
+- `flock ... phase4_ch25_build.py`, 04:35 UTC: exit 0, "9 rules, 19 specimens built (34,917 bytes before the kit's frames), 0 waiting, 0 words not written yet"; wrote `25-print.json`, 19 specimens and `manifest-print.json`. Against the main session's 04:35 snapshot (commit 1bb68116, which held the PR-1 run of my generator) three files moved: the chapter, its manifest and `s-25-opener` (the editor's opener words).
+- Strict build into scratch (`guide_build.py --strict --out .../design-director/guide.html`), under the lock: 15,376,181 bytes, 466 rules, 888 specimens; exit 1 on 61 warnings, every one a stale plate (A43; A44, waiting on Engineer R's build; A45 to A49, older than `print-piece.mjs` and `slide-deck.mjs`, which Engineer P changed after the 04:32 build) or an exports manifest printed before the kit's last build (chapters 20 and 22, PR-S5). No warning names a chapter 24 or 25 word, color, heading or em dash.
+- **Projection:** 15.89 MB, 114,744 bytes under 16 MB (385,256 over the 15.5 MB line, reported). That is over 50,000, so CD-S10 keeps **all five pieces** (`OPENER_FOUR = False`). `s-25-opener` weighs 36,130 bytes as placed with its frame (over the opener's 16,384, reported, DR-271).
+- Chapter weights: chapter 24 416,570 bytes of its 520,000 (80 percent); chapter 25 234,355 of its 240,000 (98 percent, 5,645 to spare).
+
 ## Requests
 
 - **Editor:** the keys under "Words for" (CD-M5, CD-M7 and PR-4, CR-M4, CR-S2, CE-4's two glosses, ST-12's dates and head, AX-12's distances, captions and alts for 24.5, 24.12, 25.7's failure). Both chapters wait on them: the generators refuse to write while a stand-in is left.
@@ -139,9 +147,9 @@ Twenty-page specs, pages 10 to 13, corrected in place and marked "(chat 15b)". O
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | DD15b-1 | CR-S13 | Page 10 | The evidence line still sits one unit under the kicker (66), its two chips under the kicker's | S100 at most 577.5 pt (735 kit px), then the evidence line on 82.5 and the drawing from 99 | S100 stands 583 pt; its height is Engineer P's spec | Open, with Engineer P |
-| DD15b-2 | CD-S10 | `s-25-opener` | The opener stacked two pieces | Drawn (Done): five at one physical scale | Waits on `W['opener_pieces']` and the projection check after chapter 25 is written | Open until the strict build's projection |
+| DD15b-2 | CD-S10 | `s-25-opener` | The opener stacked two pieces | Five at one physical scale | Placed 04:35 UTC; the projection leaves 114,744 bytes under 16 MB | Closed; not seen in a browser |
 | DD15b-3 | CD-S9 | `s-24-9-correct` | The crop of page 11 stops above the drawing | `p11-head` down to the bars and the source line | Engineer R's view | Open, with Engineer R |
-| DD15b-4 | CR-M4, PR-1 | Chapter 25 | Not written yet | Run its order once the editor's `R['25.7']['scale_*']` words and Engineer P's PR-1 land | Other owners' files | Open |
+| DD15b-4 | Run order | Chapter 25 | Written 04:35 UTC; A45 to A49's plates are now older than Engineer P's renderers | The generator once more after Engineer P's next kit build of A45 to A49 | The kit build is Engineer P's | Open, with Engineer P |
 | DD15b-5 | Run order | Chapter 24 | The generator's second run after the kit | Run it after Engineer R's A44 and A03 build | The kit build is Engineer R's, after the renderer changes asked under Requests | Open |
 
 ## Tested
