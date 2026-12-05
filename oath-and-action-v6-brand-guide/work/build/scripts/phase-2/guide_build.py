@@ -46,6 +46,7 @@ import base64
 import datetime
 import hashlib
 import html
+import html.parser
 import io
 import json
 import re
@@ -672,6 +673,12 @@ def process_fragment(src, sid, where, literal_ok=False):
         R.warn(where, f"{sid}: carries the application kit's page frame markup (data-oa-page-frame) in its own file; ask for the "
                       "application with <div data-oa-app=\"A..\"></div> and the build places the kit's frames (contract C4)")
     s = app_plates.expand(s, sid, lambda m: R.warn(where, m))
+    # Chat 15b (RS-1): an end tag with no element open to close moves the markup after it out of its box when the browser
+    # parses the page (page 9's eight rail notes printed loose under the report reader); the strict build fails on one
+    stray = stray_end_tags(s)
+    if stray:
+        R.warn(where, f"{sid}: {len(stray)} end tag(s) with no element open to close, first </{stray[0]}> (RS-1): the words after it "
+                      "leave their box when the page is parsed")
     # heading rule: no h1 to h6 inside a specimen (map section 5); the one plate in HEADING_PLATES holds its own level only.
     # Chat 11 (contract C4): a page's own headings inside the kit's page frames, inert and hidden, are allowed
     allowed = HEADING_PLATES.get(sid, {}).get("fragment")
@@ -882,6 +889,41 @@ LITERAL_HALF = {"s-14-124-sketch": 0}
 # Board 3, reply 8 (RP-14, A3): the one plate that holds headings. Chapter 14's "Choose a chart" sits at the head of its
 # chapter with no frame (DD-G6), so its label prints as an h3 under the chapter's h2 and its fragment's question lines are
 # h4s; every other plate's fragment holds no heading (map section 5), and guide_check.js holds the same one plate.
+class _EndTagCheck(html.parser.HTMLParser):
+    """Chat 15b (RS-1): counts end tags that close no open element, the fault that sends a plate's words out of its box."""
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "path", "rect",
+            "circle", "line", "polyline", "polygon", "ellipse", "use", "stop"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.stray = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        if tag in self.stack:
+            while self.stack and self.stack.pop() != tag:
+                pass
+        else:
+            self.stray.append(tag)
+
+
+def stray_end_tags(fragment):
+    if not fragment:
+        return []
+    c = _EndTagCheck()
+    c.feed(fragment)
+    c.close()
+    return c.stray
+
+
 HEADING_PLATES = {"s-14-selection-guide": {"label": 3, "fragment": 4},
                   # Chat 15b (AX-2, D4-1184): the report reader's words, the text of Research brief 01's twenty pages, carry
                   # their own outline: the block's head at h3, each page's head at h4, its subheads at h5; the plate's label

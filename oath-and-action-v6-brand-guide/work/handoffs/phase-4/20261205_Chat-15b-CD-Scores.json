@@ -62,7 +62,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 5,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "The part numerals now set in tabular figures, so the three titles start on one edge (CD-S1 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P02",
@@ -91,7 +107,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P03",
@@ -126,6 +156,22 @@
    "ready": false,
    "to_lift": {
     "craft": "CD-M2: the editor breaks the head by sense, \"Open while / Maria T. is free\"; Engineer R sets the three bodies on one baseline one unit under the deepest head (R03)."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "The head breaks by sense, \"Open while / Maria T. is free\", and all three bodies start on one baseline under the deepest head (CD-M2 and 15-CD-1 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
    }
   },
   {
@@ -155,7 +201,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 5,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P05",
@@ -184,7 +244,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 5,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P06",
@@ -213,7 +287,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P07",
@@ -246,6 +334,22 @@
    "ready": false,
    "to_lift": {
     "accessibility": "CD-M3: Engineer P labels each row's span in S109 (\"9 a.m. to 5 p.m.\", \"7 to 9 p.m.\"), the editor's words; or the free cells take a fill at 3 to 1 or more."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "accessibility": "Each span is labeled in words on the drawing, \"9 a.m. to 5 p.m.\" and \"7 to 9 p.m.\", so the light fill is no longer the only carrier (CD-M3 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
    }
   },
   {
@@ -275,7 +379,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P09",
@@ -306,7 +424,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "clarity": "The band now glosses all four labels, Illustration among them (CD-S2 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P10",
@@ -335,7 +469,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P11",
@@ -364,7 +512,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P12",
@@ -395,7 +557,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "The cards drop their titles and share head and intro datums with page 13; the wrapped \"Illustrative data\" chip starts about 6 pt in from the evidence chip above it, flush with neither (Should, CD-S14)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P13",
@@ -426,7 +604,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "Numbers now sit on the dots, so the axis reads 1 to 6 left to right (CD-S4 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P14",
@@ -455,7 +649,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 5,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P15",
@@ -484,7 +692,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P16",
@@ -513,7 +735,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 5,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P17",
@@ -542,7 +778,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P18",
@@ -571,7 +821,23 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "evidence_honesty": "A Read column gives the date each record was read."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P19",
@@ -602,7 +868,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "clarity": "How we made it now points to page 18 in place of repeating it (CD-S3 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-P20",
@@ -631,7 +913,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 5,
+     "usefulness": 4,
+     "evidence_honesty": 5,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-R",
@@ -662,7 +958,24 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 3,
+     "clarity": 3,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "New fault: on the page of record the opener prints page 9's rail and labels words (\"3 Measure line what is counted, in what unit\" to \"8 Source line whose record it is\", then \"FINDING A measured result\") as loose text under the reader and out over the caption, at 1440 and 390 px (capture and a live check). The lone cover now sits centered and the strip marks the current view.",
+     "clarity": "A newcomer's first screen of the chapter ends in stray fragments under \"Page 1 as text\"."
+    },
+    "passes": false,
+    "to_lift": "RS-1 (Engineer R, with the main session for the shell)",
+    "fell_from_pass": true
+   }
   },
   {
    "key": "C24-A",
@@ -691,7 +1004,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 5,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C24-B",
@@ -733,6 +1060,23 @@
    "to_lift": {
     "craft": "CD-M1 (Engineer R).",
     "clarity": "CD-M5 (the design director, the editor's words)."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "Rule 24.8's photograph form sets \"Who sets the hours\" on one line with its body under it, clean at 2x (CD-M1 closed).",
+     "clarity": "Rule 24.6's failure now prints its vague summary in words, and 24.5's right frame draws the whole cover (CD-M5, CD-S9 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
    }
   },
   {
@@ -773,6 +1117,24 @@
    "to_lift": {
     "clarity": "CD-M6 (Engineer R, the design director).",
     "usefulness": "CD-M7 (the design director, the editor)."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "Rule 24.13's view now holds page 18's first two records, but its frame cuts through the third row, \"The service's hours\", at the descenders (2x).",
+     "clarity": "Both correct plates now show what their rules teach; 24.9's caption still names only the head over a crop that holds the chart.",
+     "usefulness": "Rule 24.12 prints the lengths table for 4 to 24 pages and the seventeen templates with what each holds, as live text that reflows at 390 px (CD-M7 closed)."
+    },
+    "passes": false,
+    "to_lift": "RS-2 (Engineer R)",
+    "fell_from_pass": false
    }
   },
   {
@@ -811,6 +1173,23 @@
    "to_lift": {
     "craft": "CD-M1, CD-M2.",
     "usefulness": "CD-M7."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "The opener prints loose words from page 9 under the reader (see C24-R), and 24.13's crop cuts a line.",
+     "usefulness": "The lengths and templates are in the guide."
+    },
+    "passes": false,
+    "to_lift": "RS-1 and RS-2",
+    "fell_from_pass": false
    }
   },
   {
@@ -846,6 +1225,22 @@
    "ready": false,
    "to_lift": {
     "craft": "CD-M4 (Engineer P)."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "The sources run whole with no break inside a citation, and the pointer stands clear of the stepper (CD-M4, CD-S6 closed); the source block now runs the full measure at about 110 characters a line, where the glossary above it takes two columns (Should, CD-S15)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
    }
   },
   {
@@ -875,7 +1270,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C25-S",
@@ -906,7 +1315,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "Slide 2's foot reads \"02 Which primary · 4 of 12\" (15-MS-1 and CD-S7 closed)."
+    },
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C25-P",
@@ -937,7 +1362,23 @@
    "must_fix_count": 0,
    "should_fix_count": 1,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "New fault, from my own CD-S8 form: \"Bring a question\" now starts on the third agenda column and wraps to two lines, and its last line \"shapes your week\" sits directly on \"7:40 p.m.\", with about a quarter of the poster's 48 pt baseline between them, so at reading distance it reads as part of the agenda item."
+    },
+    "passes": false,
+    "to_lift": "RS-3 (the editor, then Engineer P)",
+    "fell_from_pass": true
+   }
   },
   {
    "key": "C25-T",
@@ -966,7 +1407,21 @@
    "must_fix_count": 0,
    "should_fix_count": 0,
    "ready": true,
-   "to_lift": {}
+   "to_lift": {},
+   "rescore": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {},
+    "passes": true,
+    "to_lift": "",
+    "fell_from_pass": false
+   }
   },
   {
    "key": "C25",
@@ -1010,6 +1465,23 @@
    "to_lift": {
     "craft": "CD-M8 (the design director).",
     "clarity": "CD-M9 (the editor; the design director for the distance marks)."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "Rules 25.6 and 25.7's failures now show their faults whole (CD-M8 closed), and the opener draws the family at one scale (CD-S10 closed); the poster's merged block shows on the opener and on 25.7's correct plate.",
+     "clarity": "Each caption now gives the plate's scale, and 25.7 draws its distance table (CD-M9 closed)."
+    },
+    "passes": false,
+    "to_lift": "RS-3",
+    "fell_from_pass": false
    }
   },
   {
@@ -1046,6 +1518,23 @@
    "to_lift": {
     "craft": "CD-M1, CD-M4.",
     "accessibility": "CD-M3."
+   },
+   "rescore": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "changed_reasons": {
+     "craft": "A44 and A45 are clean at 2x; A48's \"Bring a question\" block runs into the agenda (see C25-P).",
+     "accessibility": "Page 7's spans are labeled in words."
+    },
+    "passes": false,
+    "to_lift": "RS-3",
+    "fell_from_pass": false
    }
   }
  ],
@@ -1396,5 +1885,141 @@
   "Every alt against its page (ED15-3) not read.",
   "Rule 05.1's shares not measured; weight not measured.",
   "No other reader's report read before scoring."
+ ],
+ "rescore": "chat 15b",
+ "rescore_basis": "The page of record /tmp/claude-0/s/674283239149/scratchpad/c15b/close/guide.html (15,389,829 bytes) and its capture set; the kit's exports rebuilt in work/build/exports/phase-4/ (05:12 to 05:16 UTC) at true size as eleven views and at 2x where named; the fix brief's addendum 6.4 and the owners' Not fixed tables; two short browser checks of the opener after browsers.sh said OK. Rescored 05:20 to 05:45 UTC.",
+ "rescore_must_fix": {
+  "RS-1": {
+   "title": "Chapter 24's opener prints loose text from page 9.",
+   "owner": "Engineer R, with the main session for the shell",
+   "items": [
+    "C24-R",
+    "C24"
+   ],
+   "what_and_fix": "Where: s-24-opener on the page of record, at 1440 and 390 px. What: under the reader, after \"Page 1 as text\", the words of page 9's rail and labels band (\"3 Measure line what is counted, in what unit\" through \"8 Source line whose record it is\", then \"FINDING A measured result, with a source and a period\") print as plain text and run out of the plate over its caption. In the live DOM they are a text node and an empty p inside .sx-mt24, after .oa-spreads; the raw HTML holds those words only inside page 9's rail, with their b elements, so a parse break or a script moves them at load. The first pass's capture of the same plate had no such text, so the fix pass brought it in. Fix: find and remove the cause, add a check that fails on text directly inside a specimen wrapper, and recapture the plate at 1440 and 390 px."
+  },
+  "RS-2": {
+   "title": "Rule 24.13's crop cuts a line of text.",
+   "owner": "Engineer R (the p18 view in plates/a44.json)",
+   "items": [
+    "C24-C",
+    "C24"
+   ],
+   "what_and_fix": "Where: s-24-13-correct. What: the frame ends through the third row's descenders. Fix: end the view one unit under row 2's rule."
+  },
+  "RS-3": {
+   "title": "The poster's \"Bring a question\" block runs into the agenda.",
+   "owner": "The editor, then Engineer P",
+   "items": [
+    "C25-P",
+    "C25",
+    "AK3"
+   ],
+   "what_and_fix": "Where: A48 and its plates (s-25-opener, s-25-7-correct). What: the block's second line sits on \"7:40 p.m.\". Fix: the editor cuts \"About any rule that shapes your week\" to one line that fits the third column, about 26 characters, so the block ends a full baseline above the agenda; Engineer P rebuilds A48 and its plates."
+  }
+ },
+ "rescore_should_fix": {
+  "CD-S14": {
+   "what_and_fix": "Page 12: the wrapped \"Illustrative data\" chip starts flush with the evidence chip above, or the editor shortens the grade line to one line.",
+   "owner": "Engineer R or the editor"
+  },
+  "CD-S15": {
+   "what_and_fix": "A45's back: set the notes and sources in the glossary's two columns, breaking between citations only.",
+   "owner": "Engineer P"
+  },
+  "CD-S16": {
+   "what_and_fix": "Rule 24.9's caption names the chart its crop now holds.",
+   "owner": "The editor"
+  },
+  "CD-S11 (part)": {
+   "what_and_fix": "Still open: the strip stays one row under 48em (ER15b-2).",
+   "owner": "Engineer R"
+  }
+ },
+ "rescore_first_pass_codes": {
+  "CD-M1": "Closed",
+  "CD-M2": "Closed (15-CD-1 closed)",
+  "CD-M3": "Closed",
+  "CD-M4": "Closed",
+  "CD-M5": "Closed",
+  "CD-M6": "Closed, with RS-2 for the crop's edge",
+  "CD-M7": "Closed",
+  "CD-M8": "Closed",
+  "CD-M9": "Closed",
+  "CD-S1": "Closed",
+  "CD-S2": "Closed",
+  "CD-S3": "Closed",
+  "CD-S4": "Closed",
+  "CD-S5": "Closed",
+  "CD-S6": "Closed",
+  "CD-S7": "Closed (15-MS-1 closed)",
+  "CD-S8": "Made, and it brought RS-3 (15-MS-2 reopens as RS-3)",
+  "CD-S9": "Closed",
+  "CD-S10": "Closed",
+  "CD-S11": "Lone page centered and current view marked; the strip under 48em open (ER15b-2)",
+  "CD-S12": "Closed (\"pages: 1\")"
+ },
+ "rescore_totals": {
+  "items": 32,
+  "pass": [
+   "C24-P01",
+   "C24-P02",
+   "C24-P03",
+   "C24-P04",
+   "C24-P05",
+   "C24-P06",
+   "C24-P07",
+   "C24-P08",
+   "C24-P09",
+   "C24-P10",
+   "C24-P11",
+   "C24-P12",
+   "C24-P13",
+   "C24-P14",
+   "C24-P15",
+   "C24-P16",
+   "C24-P17",
+   "C24-P18",
+   "C24-P19",
+   "C24-P20",
+   "C24-A",
+   "C24-B",
+   "C25-X",
+   "C25-L",
+   "C25-S",
+   "C25-T"
+  ],
+  "under_4": [
+   "C24-R.craft",
+   "C24-R.clarity",
+   "C24-C.craft",
+   "C24.craft",
+   "C25-P.craft",
+   "C25.craft",
+   "AK3.craft"
+  ],
+  "fell_from_pass": [
+   "C24-R",
+   "C25-P"
+  ],
+  "lifted_to_pass": [
+   "C24-P03",
+   "C24-P07",
+   "C24-B",
+   "C25-X"
+  ]
+ },
+ "rescore_tested": [
+  "Viewed all twenty rebuilt proofs at true size as eleven views; cropped pages 7, 12 and 20 at 2x.",
+  "Viewed A45's two faces at true size, slide 2's foot, and the poster's venue and agenda at full proof resolution.",
+  "Viewed s-24-5, s-24-6, s-24-8, s-24-9 and s-24-13 and s-25-3, s-25-6, s-25-7 (both) and s-25-9 at 1440 px, s-24-8 and s-24-13 at 2x, both openers at 1440 and 390 px, Rule 24.12 whole at 1440 and its tables at 390 px.",
+  "Two browser checks after browsers.sh said OK: the opener at 1440 px (screenshot and DOM), then a scan of every chapter 24 and 25 figure for loose text in a specimen wrapper (one real hit, the opener).",
+  "Read the fix brief's addendum 6.4 and each owner's Not fixed table."
+ ],
+ "rescore_not_tested": [
+  "Rules 24.1 to 24.4, 25.1, 25.2, 25.4, 25.5 and 25.8 not re-viewed beyond the loose-text scan; the letterhead and tent seen only in the opener at one scale.",
+  "No PDF, .pptx or press file opened in the rescore; no keyboard walk.",
+  "The cause of RS-1 not found: the reader's script holds no text writes, and the shell's were not traced.",
+  "No other reader's rescore read."
  ]
 }
