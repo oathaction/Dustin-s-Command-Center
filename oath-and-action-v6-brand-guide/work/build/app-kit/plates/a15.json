@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loops | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-05T03:07:52.533Z",
+ "written": "2026-12-05T04:59:33.917Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -326,7 +326,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-05T03:09:00.010Z",
+  "ran": "2026-12-05T05:00:35.733Z",
   "pass": 96,
   "fail": 0,
   "first_fail": null,

@@ -192,9 +192,9 @@
   "notes": "Each screen’s shares and panels are read from the kit’s plates, measured on its captures (C5). Panels that touch side by side at one height (the pillar row’s four cells) draw and count as one band, and a section’s panel already in view in a first screen is drawn there from the 1440 px export (CE2).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a06.json": "d918b0e7ff7aea3d7dcce1950bb76ebcb629f35f851d8744fe1f83e292d19123",
-   "work/build/app-kit/plates/a07.json": "fec92e721106eb9cb873ceb38c3e340d643d5dde8e706c2c5b2910797220c6fa",
-   "work/build/app-kit/plates/a08.json": "75f908b06f7ac80e215293183242c85afd6ddfc4c2a6bd44c412c9dadcb3673c",
+   "work/build/app-kit/plates/a06.json": "cafbfc2c563c0de237bfccc62c5b5928732fbdbcee78034c617b5f03e88aacc9",
+   "work/build/app-kit/plates/a07.json": "713fa6aec82f310c34d0f7cc1cd29a0d8121248d3eb5faae8147e90f69abf8fb",
+   "work/build/app-kit/plates/a08.json": "a9b2670be9d38b943ac3f8745b0cbb701fcdd4a81954d81b0881334e33e6ac64",
    "work/build/exports/phase-4/20261121_Web-Home-Page-1440-Light.png": "098160c6f9d5bd87015490655ccb9d2116015f57c3bbf8b47bd31e88096b9317",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": "f68f67839c75c49bb1498115ca4d3f446612b63a3c66441829a527a7a1a3b1db",
    "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "bdeea7be783470d029b4bd1ec87ab401c8c91ca1f170cccb2640d97223e9de03"
@@ -218,7 +218,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "09d95c48bc9d4604dc4f56c1d9bb8e5f46f91a48c7be7685bb321633d3281fc7",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-360-Light.png": "8e9a6e42e04b0566e6819b85199e7a1bb982bad0fac13c0ed5f507a5930ad5be",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Dark.png": "45cf78e09fc2736de8952af346a9d0a0d8144b84c0a26817dedcb9343f5d2d74",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Light.png": "03ec01f78113ef040e55769e7822676dbcae49cb64a27545c194c8651359889f",
