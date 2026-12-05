@@ -975,6 +975,18 @@
     "passes": false,
     "to_lift": "RS-1 (Engineer R, with the main session for the shell)",
     "fell_from_pass": true
+   },
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "The opener is clean at 1440 and 390 px, and turned to pages 8 and 9 in a live check, page 9 draws whole with its rail inside the page and its words inside \"Pages 8 and 9 as text\" (RS-1 closed).",
+    "passes": true
    }
   },
   {
@@ -1135,6 +1147,18 @@
     "passes": false,
     "to_lift": "RS-2 (Engineer R)",
     "fell_from_pass": false
+   },
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "Rule 24.13's view ends under row 2's rule with no line cut (RS-2 closed, 2x).",
+    "passes": true
    }
   },
   {
@@ -1190,6 +1214,18 @@
     "passes": false,
     "to_lift": "RS-1 and RS-2",
     "fell_from_pass": false
+   },
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "RS-1 and RS-2 closed; the opener's first screen is the reader alone.",
+    "passes": true
    }
   },
   {
@@ -1378,6 +1414,18 @@
     "passes": false,
     "to_lift": "RS-3 (the editor, then Engineer P)",
     "fell_from_pass": true
+   },
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "\"Any rule you live with\" sets on one line at the third column, and the block ends well above \"7:40 p.m.\" (RS-3 closed, full proof resolution).",
+    "passes": true
    }
   },
   {
@@ -1482,6 +1530,18 @@
     "passes": false,
     "to_lift": "RS-3",
     "fell_from_pass": false
+   },
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "The poster's fix shows on the opener and Rule 25.7's plate.",
+    "passes": true
    }
   },
   {
@@ -1535,6 +1595,18 @@
     "passes": false,
     "to_lift": "RS-3",
     "fell_from_pass": false
+   },
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "A48 rebuilt clean; A45's rebuilt faces hold (the Question 3 line and its record line set without fault).",
+    "passes": true
    }
   }
  ],
@@ -2021,5 +2093,19 @@
   "No PDF, .pptx or press file opened in the rescore; no keyboard walk.",
   "The cause of RS-1 not found: the reader's script holds no text writes, and the shell's were not traced.",
   "No other reader's rescore read."
- ]
+ ],
+ "second_look": "chat 15b",
+ "second_look_basis": "The final page /tmp/claude-0/s/674283239149/scratchpad/c15b/final/guide.html (15,388,251 bytes, commit 50291154), its captures of the six changed plates, the rebuilt A45 and A48 proofs, and one live check of the reader at pages 8 and 9 after browsers.sh said OK. 05:50 to 05:58 UTC.",
+ "second_look_totals": {
+  "items": 32,
+  "pass": 32,
+  "under_4": [],
+  "fell_from_pass": [],
+  "open_shoulds": [
+   "CD-S14",
+   "CD-S15",
+   "CD-S16",
+   "CD-S11 (part)"
+  ]
+ }
 }

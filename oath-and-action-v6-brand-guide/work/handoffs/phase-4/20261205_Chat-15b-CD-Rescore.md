@@ -79,3 +79,22 @@ Unchanged from the first pass. Label density is settled (DR-360). Photography is
 - The letterhead and the tent were seen only in the opener.
 - No PDF, `.pptx` or press file was opened, and there was no keyboard walk.
 - The cause of RS-1 was not found.
+
+## Second look
+
+Written 05:50 to 05:58 UTC, on the final page (`c15b/final/guide.html`, commit 50291154), its captures of the six changed plates, and the rebuilt A45 and A48 proofs.
+
+**All 32 items pass at 4 or more on all six criteria. No passing item fell.**
+
+| Item | Second look | Why |
+|---|---|---|
+| C24-R | 4 4 4 4 4 4 | The opener is clean at 1440 and 390 px. In a live check turned to pages 8 and 9, page 9 draws whole with its rail, and its words sit inside "Pages 8 and 9 as text" (RS-1 closed). |
+| C24-C | 4 4 4 4 4 4 | Rule 24.13's view ends under row 2's rule with no line cut, seen at 2x (RS-2 closed). |
+| C24 | 4 4 4 4 4 4 | RS-1 and RS-2 closed. |
+| C25-P | 4 4 4 4 4 4 | "Any rule you live with" sets on one line at the third column and ends well above "7:40 p.m.", seen at full proof resolution (RS-3 closed). |
+| C25 | 4 4 4 4 4 4 | The poster's fix shows on the opener and on Rule 25.7's plate. |
+| AK3 | 4 4 4 4 4 4 | A48 rebuilt clean. A45's new Question 3 line and its record line set without fault, so A45 still passes. |
+
+Shoulds still open: CD-S14, CD-S15, CD-S16 and part of CD-S11 (the strip under 48em).
+
+**Not tested in this look.** The loose-text scan I reran stopped on a script error before it reported, so it is not counted; the main session's build check for stray end tags covers that class of fault. Nothing was viewed beyond the six plates, A45, A48 and the reader at pages 8 and 9.
