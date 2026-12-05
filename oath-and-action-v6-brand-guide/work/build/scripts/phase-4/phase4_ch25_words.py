@@ -628,6 +628,21 @@ R['25.9'] = {
     'correct_alt': 'A table listing each piece down its side and each preflight check across its top, every cell filled.',
     # One head a column of Engineer P's preflight summary (its `columns`), with the piece first.
     'table_head': ['Piece', 'Size and boxes', 'Fonts', 'Images', 'Ink', 'Reading file'],
+    # Each cell's words, filled with the summary's figures by the generator, then "Passes." or "Fails."
+    'cells': {
+        'size': '{trim} in; {pages} pages; bleed {bleed} in; {pdfx}.',
+        'fonts': 'Fonts embedded: {count}; as Type 3: {type3}.',
+        'images': 'Images placed: {count}.',
+        'ink': 'Inks: {count}; highest total ink: {tac} percent.',
+        'reading': 'Tagged; {pages} pages; language {lang}; bookmarks: {bookmarks}.',
+        'pass': 'Passes.',
+        'fail': 'Fails.',
+        'none': 'No press file',
+    },
+    'pieces': {'A44': 'Research brief 01', 'A45': 'One-page explainer', 'A46': 'Letterhead', 'A47': 'Slides',
+               'A48': 'Event poster', 'A49': 'Table tent'},
+    # The failure drawing's one failed row.
+    'fail_row': 'Explainer, press file: Inter embedded as Type 3. Fails.',
     'failure_caption': ('<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s '
                         'preflight rejects it and its type prints without hinting.'),
     'failure_alt': 'A preflight report with one row marked as failed: a font embedded as Type 3.',
