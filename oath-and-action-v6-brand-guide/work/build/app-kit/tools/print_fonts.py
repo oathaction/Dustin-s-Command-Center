@@ -35,7 +35,20 @@ import types
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
 MANIFEST = os.path.join(ROOT, 'work/build/assets/fonts/20261111_Font-Manifest.json')
 # the weights a print drawing may ask of each variable family: every hundred inside the range the manifest declares
-VERSION = 'print-fonts 2'   # 2 (chat 15b): head.created and head.modified kept from the source, never the clock
+VERSION = 'print-fonts 3'   # 2 (chat 15b): head.created and head.modified kept from the source, never the clock; 3: SUPPLEMENT
+# Chat 15b (BR-S1, the production reader's rerun): the guide's Inter and Inter Tight Latin files hold no rightwards arrow
+# (U+2192; Google's Latin subset carries U+2191 and U+2193 only), so a PDF that sets the locked pillar line's arrows embedded
+# a fallback face. Each print face of these files gains the glyph from the same family's own static release, Inter 4.0 (the
+# system's fonts-inter 4.0+ds-1, SIL OFL 1.1, as the guide's Inter), at the face's weight, its outline converted to
+# TrueType curves (fontTools cu2qu, 1 unit at most) and its advance kept; the face's unicode-range gains the code point. A
+# scan of every word chapters 24 and 25 print (A44 to A49 and S99 to S110) against the subsets found U+2192 the only one.
+SUPPLEMENT = {
+    'inter/20261111_Inter-Latin.woff2': [0x2192],
+    'inter-tight/20261111_Inter-Tight-Latin.woff2': [0x2192],
+}
+SUPPLEMENT_DIR = '/usr/share/fonts/opentype/inter'
+SUPPLEMENT_FILES = {400: 'Inter-Regular.otf', 500: 'Inter-Medium.otf', 600: 'Inter-SemiBold.otf', 700: 'Inter-Bold.otf',
+                    800: 'Inter-ExtraBold.otf', 900: 'Inter-Black.otf'}
 
 
 def _brotli_shim():
@@ -60,6 +73,38 @@ def _brotli_shim():
     m.decompress = decompress
     m.Decompressor = Decompressor
     sys.modules['brotli'] = m
+
+
+def supplement(t, file, w):
+    """Add SUPPLEMENT's code points for this source file to face t from Inter 4.0's static face at weight w; returns the
+    code points added and the supplement file's SHA-256 (or [] and None)."""
+    cps = [c for c in SUPPLEMENT.get(file, []) if c not in t.getBestCmap()]
+    if not cps:
+        return [], None
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.cu2quPen import Cu2QuPen
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    src = os.path.join(SUPPLEMENT_DIR, SUPPLEMENT_FILES[w])
+    o = TTFont(src)
+    if o['OS/2'].fsType & 0x0002 or o['head'].unitsPerEm != t['head'].unitsPerEm:
+        raise SystemExit(f'{src}: not installable or another unitsPerEm; no glyph taken')
+    ocmap, gs = o.getBestCmap(), o.getGlyphSet()
+    order = list(t.getGlyphOrder())
+    for cp in cps:
+        gn = ocmap[cp]
+        name = gn if gn not in order else f'uni{cp:04X}'
+        pen = TTGlyphPen(None)
+        gs[gn].draw(Cu2QuPen(pen, max_err=1.0, reverse_direction=True))
+        g = pen.glyph()
+        order.append(name)
+        t.setGlyphOrder(order)
+        t['glyf'][name] = g
+        g.recalcBounds(t['glyf'])
+        t['hmtx'][name] = (o['hmtx'][gn][0], getattr(g, 'xMin', 0))
+        for st in t['cmap'].tables:
+            if st.isUnicode():
+                st.cmap[cp] = name
+    return cps, sha(src)
 
 
 def sha(p):
@@ -110,13 +155,17 @@ def faces(out):
                     except Exception:
                         t = instancer.instantiateVariableFont(t, {'wght': w})
                     t['OS/2'].usWeightClass = w
+                added, ssup = supplement(t, f['file'], w)
                 t.flavor = None
                 t.recalcTimestamp = False
                 t.save(dest)
-                json.dump({'version': VERSION, 'source_sha256': ssha, 'sha256': sha(dest)}, open(stamp, 'w'))
+                json.dump({'version': VERSION, 'source_sha256': ssha, 'sha256': sha(dest), 'supplement': [f'U+{c:04X}' for c in added],
+                           'supplement_sha256': ssup}, open(stamp, 'w'))
             tt = TTFont(dest, lazy=True)
+            sup = [c for c in SUPPLEMENT.get(f['file'], []) if c in tt.getBestCmap()]
             res.append({'family': f['family'], 'style': f.get('style', 'normal'), 'weight': w,
-                        'unicode_range': f['unicode_range'], 'file': dest, 'bytes': os.path.getsize(dest),
+                        'unicode_range': f['unicode_range'] + ''.join(f', U+{c:04X}' for c in sup), 'supplement': [f'U+{c:04X}' for c in sup],
+                        'file': dest, 'bytes': os.path.getsize(dest),
                         'sha256': sha(dest), 'source': f['file'], 'source_sha256': ssha,
                         'outlines': 'glyf' if 'glyf' in tt else 'CFF', 'variable': 'fvar' in tt,
                         'fsType': tt['OS/2'].fsType, 'ps_name': tt['name'].getDebugName(6)})

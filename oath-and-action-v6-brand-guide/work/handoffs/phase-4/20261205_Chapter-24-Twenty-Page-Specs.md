@@ -384,7 +384,7 @@ Entry: the headline, which names both halves of the spread. Focal: the bars, the
 | Notes (rail band) | (`notes`) | Caption | Columns 1 to 8; 478.5 (unit 29), 492.25 | 1 or 2 lines | |
 | Source line | (`source_line`) | Caption | Columns 1 to 8; 511.5 (unit 31) | One line | |
 | Aside (raised) | (`aside`: `head` and `text`, Words for: what the units cannot show, and that page 17 asks for the counter log that could) | H4 and body | Columns 1 to 8; head 561 (unit 34), text from 577.5 to at most 676.5 | Head one line; text 120 to 360 characters, at most 7 lines | Shorter: the open space falls at the foot |
-| Rail | (`table` in the rail, then `rail`: "Unit" as a definition) | The rail's table form (page 6's): head on 478.5 over a 1.5 pt rule on 486.75; rows on 511.5, 528 and 544.5; a 0.75 pt Charcoal rule on 561; the total in Inter 600 on 577.5; then the definition from 610.5 | Columns 10 to 12 (x 435 to 552) | Row names at most 14 characters | |
+| Rail | (`table` in the rail, then `rail`: **one** definition; **(chat 15b, ER15b-1)** now "Access", since the measure line defines the unit) | The rail's table form (page 6's): head on 478.5 over a 1.5 pt rule on 486.75; rows on 511.5, 528 and 544.5; a 0.75 pt Charcoal rule on 561; the total in Inter 600 on 577.5; then the definition from 610.5. **(chat 15b)** The definition sits under the table whatever its anchor names: anchored higher it would run onto the evidence line, which spans the live width on the chart's row (CR-S13) | Columns 10 to 12 (x 435 to 552) | Row names at most 14 characters; **(chat 15b)** one definition, at most 5 lines with its head (by 665.5); a second entry is a build fault | |
 
 ### Page 12. R08 Comparison (raised), verso: the figure spread's left page
 
@@ -513,14 +513,14 @@ Saddle stitching takes page counts in fours (GPO SF-1, F5). Every length draws f
 
 | Pages | Sheets of 11 by 17 in | Pages in order |
 |---|---|---|
-| 4 | 1, self-cover | Cover; Key findings; Evidence; Sources and methods with the L6 strip (R11's 15a form), which serves as the back |
-| 8 | 2 | Cover; Contents and Key findings on one page (the list in columns 10 to 12); Narrative; System map and Evidence as the center spread (one-page forms); Action with its card; Sources and methods with the strip; Back cover |
+| 4 | 1, self-cover | **(chat 15b, PR-4 rerun)** Cover; Key findings; Evidence, each record named in its page's source line; Back cover (R12) on Charcoal with the locked lines, the brief's one dark page. (Chat 15's row closed on Sources and methods with the L6 strip as the back: no dark page, so the booklet measured 90.2 percent Newsprint, past DR-409's 85, and no locked line printed; with R12 as page 4 the production reader's rerun passes both checks, veraPDF ua1 and the press PDF at 0 faults) |
+| 8 | 2 | Cover; Contents and Key findings on one page (the list in columns 10 to 12); Narrative; System map and Evidence as the center spread (one-page forms); Action with its card; Sources and methods with the strip; Back cover (R12) on Charcoal with the locked lines, **(chat 15b)** the brief's one dark page (checked: 8 pages, one dark) |
 | 12 | 3 | As chat 15a's Research brief 01 (15a specs, 2.2, corrected by chat 15) |
 | 16 | 4 | Cover; Contents; Key findings; Opener one; Narrative; Case study (one page); Reading key; System map and Evidence as the center spread (8 and 9, one-page forms); Comparison; Timeline; Opener three (12); Action, no-card form; The ask; Sources and methods; About this brief; Back cover. Two openers: at 16 pages act two opens at the center spread with no opener of its own, and no page takes Prussian (hand-over 2, 2.3) |
 | **20** | **5** | **As Research brief 01 (hand-over 1)**: three acts of 4, 6 and 4 pages, end matter on 18 and 19, the center spread 10 and 11 |
 | 24 | 6, or a 4-page cover on cover stock and 5 text sheets | As 20, with a second case study spread in act one (two pages) and arrangement A for the timeline or the evidence in act two (two pages), so the center spread falls on 12 and 13 and holds the evidence |
 
-Rules for any length: an opener sits on a verso and faces its act's first page; the evidence takes the center spread where it can; page 2 is the contents (with the key findings at 8 pages); the end matter sits after the last act, sources and methods on a verso facing "About this brief"; one working red inside the brief, on the step a reader can take now. A report under 4 pages is a one-page explainer (chapter 25).
+Rules for any length: **(chat 15b)** every length closes on the R12 back cover, on Charcoal with the locked lines, so a brief with no opener (4 and 8 pages) still has one dark page and keeps Rule 05.1's 60 to 85 percent Newsprint across its pages (DR-409); an opener sits on a verso and faces its act's first page; the evidence takes the center spread where it can; page 2 is the contents (with the key findings at 8 pages); the end matter sits after the last act, sources and methods on a verso facing "About this brief"; one working red inside the brief, on the step a reader can take now. A report under 4 pages is a one-page explainer (chapter 25).
 
 ### 5.2 Section 2.8's production, raised for five sheets (the rows not named here hold as the 15a specs set them)
 

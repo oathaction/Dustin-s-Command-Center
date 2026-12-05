@@ -59,6 +59,8 @@
 .rp-pacing .rp-pc-ink-pr{fill:var(--oa-color-palette-white)}
 .rp-pacing .rp-pc-mark-lt{fill:var(--oa-color-tint-stone-n55)}
 .rp-pacing .rp-pc-mark-dk,.rp-pacing .rp-pc-mark-pr{fill:none}
+.rp-pacing .rp-pc-cur{fill:var(--oa-color-text-primary-on-newsprint);visibility:hidden}
+.rp-pacing .rp-pc-cur[data-oa-current]{visibility:visible}
 .rp-pacing .rp-pc-n{font-family:var(--oa-type-caption-font-family);font-size:13px;fill:var(--oa-color-text-primary-on-newsprint);text-anchor:middle;font-variant-numeric:tabular-nums}
 .rp-system .rp-sys-bleed{fill:url(#rp-sys-hatch)}
 .rp-system .rp-sys-hatchline{fill:var(--oa-color-tint-stone-n70)}
@@ -91,7 +93,7 @@
 .oa-spreads-page .oa-app-scale{display:block;width:100%;height:auto}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
-.rp-actnum{margin-right:9pt;vertical-align:baseline}
+.rp-actnum{margin-right:9pt;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .rp-entry-p{text-align:right;font-variant-numeric:tabular-nums}
 .rp-right{text-align:right}
 .rp-fig{white-space:nowrap}
@@ -108,6 +110,8 @@
 .rp-map .rp-map-pr{fill:var(--oa-color-surface-prussian)}
 .rp-map text{font-family:var(--oa-type-caption-font-family);font-size:10px;fill:var(--oa-color-text-primary-on-newsprint);font-variant-numeric:tabular-nums}
 .rp-map .rp-map-n{text-anchor:middle}
+.rp-map .rp-map-n.rp-map-v{text-anchor:start}
+.rp-map .rp-map-n.rp-map-r{text-anchor:end}
 .rp-map .rp-map-a{font-family:var(--oa-type-label-font-family);font-weight:700;letter-spacing:0.06em}
 .rp-chip-alone{margin-left:0}
 .rp-ph{position:absolute;box-sizing:border-box;margin:0;padding:18pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
