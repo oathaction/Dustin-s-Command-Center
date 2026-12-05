@@ -13,6 +13,7 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested).
 - 02:00 UTC: item 4, both generators in full, waiting on kit views and a few words (Contracts DD15-C3 and DD15-C4, Requests).
 - 02:01 UTC: item 5, the four-width probe of every plate built so far: 0 of 32 fail; the kit's frames' small words logged as DD15-2. All items done or in "Not fixed".
+- Chapter 25 fits: done, 02:18 UTC (EP15-2, the explainer's back re-fit; EP15-3, the data slide's S04 at 498 kit px in columns 1 to 10; `DECK` in A47's page words). Engineer P's now.
 - 02:10 UTC: the first look's fix round done in the specs (changes 1, 2, 3, 4, 8, 11, 12, ranked 5 and 7) and Rule 25.9's literal color fixed in the generator; `--check`: chapter 24 nothing waiting, chapter 25 waits on three words.
 
 ## Routine calls
@@ -25,6 +26,9 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - D4-xxx | The rail sits on the outside edge (verso columns 1 to 3, recto 10 to 12); every band under a head is either twelve columns with no rail or eight with the rail; no band takes nine | Addendum 7.1; nine columns are 477 kit px, still the kit's phone arrangement
 - D4-xxx | Six print styles join the scale: Act numeral 264, Figure XXL 198, Figure XL 99, Headline XL 44/49.5, Quote XXL 44/49.5 (Lora Italic) and the rail head | Brief section 2 asks for scale contrast; each sits on the 16.5 pt grid and keeps Rule 06.4's tracking
 - D4-xxx | Page 7 uses R09 as the case study's second page; the feature-chart template (T13) is withdrawn, so the system has seventeen templates | The case study spread reads as one template across two pages (the creative director's Should 9)
+- D4-xxx | Every Charcoal word prints from the black plate alone, overprinting, at every size, headlines and big figures included; only floods and marks wider than 1 pt take the four-color build | Engineer P's question (02:12 UTC): K100 type cannot misregister on uncoated stock, and the 4-color build prints only 2.3 L* deeper there (DD15a-5.2); DD15a-5.4's "headlines" row compared the two and set no rule
+- D4-xxx | DD15a-5's CMYK table stands as written (LittleCMS at 8 bits); the press files print it exactly | Engineer P found every value within 0.5 point of LittleCMS and 1.2 of Ghostscript's floating point; Dustin approves the values by name on board 3
+- D4-xxx | The slides' header repeats the foot's section part ("02 Who it leaves out") beside the lockmark, so no new word is needed; the explainer front's kicker stays on 99 under the masthead's rule | Engineer P's questions (01:58 and 02:11 UTC); one name for one section across a slide
 
 ### The creative director's Shoulds (7 to 13), taken or declined
 
@@ -135,6 +139,12 @@ Engineers R and P build from these numbers.
 
 Also corrected, the creative director's small misses (fault 10): the tent's lockmark box on both faces at y 504 to 540, its foot on the wordmark's baseline; the action card's foot 12 pt under its last descenders (about 603), measured by the builder; page 2's opener entry takes "01" in the label style. P02's recast of P02.5 is the editor's (Words for).
 
+### Chapter 25 fits (EP15-2, EP15-3, ED15-R5), 02:15 to 02:18 UTC, in `20261201_Chapter-24-25-Specs.md`, marked "(chat 15)"
+
+- **EP15-2, the explainer's back.** The head moves one unit higher: chart title 99 and 115.5, measure line 148.5, reading guide 181.5 to 214.5, S106 from 247.5 (foot near 445.5). The glossary starts on the first unit 33 pt under S106's foot (478.5), with no extra space between entries. The Louisiana note and sources follow one caption line under the glossary's longer column, and the whole flow ends by 709.5. That gives back about 41 of the 47 pt; the editor cuts about one caption line in each column, about 90 characters, from P01.21 or P01.19 (Requests). Every word cannot stay: the grid has no more room without type under 10 pt.
+- **EP15-3, the data slide.** S04 is drawn by the kit at 498 kit px, columns 1 to 10 (1,396 px), from 504; at Engineer P's measured 0.335 height to width, it stands about 467 px and ends near 971, by 984. The title, measure line and footer row keep their places, and the desk arrangement holds (480 kit px or more). If it passes 984, S04 draws at the next narrower width that ends by 984, never under 480 kit px. Engineer P's other two fits are declined: S04's approved measure line takes two lines, and splitting it into the notes would break the anatomy.
+- **ED15-R5.** `phase4_ch25_build.py --page-words A47` now prints the editor's `DECK` whole as `deck`, and its `title` and `switch` at A47's top level, beside `pieces` and `slides`. `--check` at 02:18 UTC: chapter 25, 19 specimens, nothing waiting, every word written; chapter 24, 27 specimens, nothing waiting.
+
 ### The first look's fix round (addendum 7.3), 02:06 to 02:10 UTC, each change marked "(first look)" in `20261205_Chapter-24-Twenty-Page-Specs.md`
 
 1. **Change 1, the openers (R04's title row).** The question may take columns 1 to 12 (504 pt) and sets by sense in two lines ("What does the / record show?", 448 and 425 pt on the stand-in font); no line ends on or holds alone "a", "the", "of", "to" or "and"; the three-line behaviour stays, applied by the renderer whenever a title still sets in three lines.
@@ -196,6 +206,7 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 
 | To | File, key | What to do | Written |
 |---|---|---|---|
+| Editor | `phase4_ch25_words.py`, P01.21 or P01.19 (EP15-2, 02:18 UTC) | Cut about one caption line in each column of the explainer's back flow, about 90 characters in all, from the source line or the glossary, never a publisher's name, a table number or a date, so the flow ends by 709.5 | 02:18 UTC |
 | Editor | `phase4_ch24_words.py`, `phase4_ch25_words.py` (first look, 02:10 UTC) | Page 3's and pages 6 and 7's `unit` lines (what each figure counts); page 9's `parts` explanations, 44 characters at most with the head, and part 5's carrying the invented pointer; page 17's `report_day` and `report_month` (from the data file's follow-up date) and `open_text` at 3 lines; page 2's names at about 24 characters; the openers' titles broken in two lines; and Rule 25.9's `cells` (templates with `{trim}`, `{bleed}`, `{pdfx}`, `{pages}`, `{count}`, `{type3}`, `{min_ppi}`, `{tac}`, `{bookmarks}`, `{lang}`, keyed `size`, `fonts`, `images`, `ink`, `reading`, plus `pass`, `fail` and `none` for a piece with no press file, the slides), `pieces` (A44 to A49 by name) and `fail_row` (the failed row's words) | 02:10 UTC |
 | Editor | `phase4_ch24_words.py`, `phase4_ch25_words.py` | The words DD15-C3 lists that the generators print as stand-ins: `W['opener_alt']` in both; `R['24.10']['fail_figures']`, `R['24.11']['fail_band_words']`, `R['24.12']['fail_tagline']`; `R['25.2']['names']` and `['table_head']`, `R['25.3']['fail_title']`, `R['25.4']['fail_lines']`, `R['25.6']['fail_labels']`, `R['25.7']['fail_date']`, `R['25.9']['table_head']`, `['failure_caption']`, `['failure_alt']`; and 25.9's failure: a reading file with no tags, or a press file with an RGB image (my suggestion), so I draw it | 02:00 UTC |
 | Engineer R | `report-page.mjs`, plate A44 | The views DD15-C4 lists that are not drawn yet: `pacing`, `system`, `p01-crop`, `p05-photo`, `s06-figures`, `p16-card`, `p19-strip`, `p18-table` (I took your `p04-numeral` for Rule 24.7) | 02:00 UTC |
