@@ -4,7 +4,7 @@ Written December 5, 2026 by the creative director (oa-creative-director) for cha
 
 ## Where I am
 
-Item 1, the running order review, done at 01:36 UTC. Item 2, the first look at all twenty drafted pages and the explainer's two faces, done at 02:03 UTC ("## First look").
+Item 1, the running order review, done at 01:36 UTC. Item 2, the first look at all twenty drafted pages and the explainer's two faces, done at 02:03 UTC ("## First look"). Second look (DR-191) on the 02:40 UTC build and chapter 25's A46 to A49, done at 02:48 UTC ("## Second look"); A45 waits for its rebuild.
 
 ## Running order review
 
@@ -181,8 +181,102 @@ Written 02:03 UTC on Engineer R's draft of the twenty pages (exports of 01:57 UT
 
 Checked: no view pairs red with Prussian. Page 8's spread carries no red. Page 2's booklet map shows the Prussian tile beside no red, and page 3's lockmark lever is signature red, which doesn't count. Page 16's band is the one working red, with its keyline.
 
+## Second look
+
+Written 02:48 UTC (DR-191). It covers Engineer R's A44 build of 02:40 UTC (0 faults, 0 held, no ⟦key⟧) and chapter 25's letterhead, slides, poster and tent as exported at 02:20 to 02:34 UTC; A45 waits for its rebuild.
+- I looked at every page at true size, as spreads, beside the first draft's faults, V5 and chat 15a's comps.
+- I cropped at 2x for each detail I call below: page 7's chart, page 9's specimen, page 13's timeline, page 16's band, the poster's lower half and the letterhead's head.
+- Page 12's ink was sampled from the proof.
+- Held faults count in the score, marked "held".
+
+**Verdict.**
+- **The book now reads as one piece of work.** The first look's Musts landed:
+  - the overlaps are gone
+  - the figures carry their units
+  - page 7 draws the day on one hour axis
+  - page 9 is a drawn anatomy
+  - page 16 sets the day once
+  - page 17's "12" sits on the baseline of page 16's "10", so the spread reads before and after
+  - pages 6 and 7 share six datums across the gutter.
+- **Fourteen of twenty pages pass.** Five others miss by one small fault each. Page 15's only fault is the editor's held widow, which I missed in the first look.
+
+### Scores, the twenty pages
+
+| Page | Craft | Clarity | Brand | Usefulness | Evidence | Access | Passes |
+|---|---|---|---|---|---|---|---|
+| 1 Cover (recheck) | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 2 Contents | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 3 Key findings | 3 | 4 | 4 | 4 | 4 | 4 | No |
+| 4 Opener, part one (recheck) | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 5 A resident's question | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 6 One household | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 7 One weekday | 3 | 4 | 4 | 4 | 3 | 4 | No |
+| 8 Opener, part two (Prussian) | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 9 Reading the evidence | 3 | 3 | 4 | 4 | 4 | 4 | No |
+| 10 The route | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 11 The budget (recheck) | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 12 The revised route | 3 | 4 | 4 | 4 | 4 | 3 | No |
+| 13 The timeline | 3 | 3 | 4 | 4 | 4 | 4 | No |
+| 14 Opener, part three (recheck) | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 15 Four moves (recheck) | 3 | 4 | 4 | 4 | 4 | 4 | No (held) |
+| 16 The meeting | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 17 After the meeting | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 18 Sources and methods (recheck) | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 19 About this brief | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 20 Back cover (recheck) | 4 | 4 | 5 | 4 | 5 | 4 | Yes |
+
+### Scores, chapter 25 as built (A45 waits for its rebuild)
+
+| Piece | Craft | Clarity | Brand | Usefulness | Evidence | Access | Passes |
+|---|---|---|---|---|---|---|---|
+| A46 Letterhead | 2 | 4 | 4 | 4 | 3 | 4 | No |
+| A47 Slide 1, cover (Prussian) | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| A47 Slide 2, content | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| A47 Slide 3, data | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| A48 Poster | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| A49 Tent, flat and standing | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+
+### What still has to change
+
+1. **Must. Page 7, evidence: the measure line and the drawing disagree.**
+   - *What is wrong.* The line says "in two-hour blocks", but the drawing marks one-hour blocks: eight for 9 to 5, and two for 7 to 9 p.m.
+   - *Words (editor).* "in one-hour blocks", unless the data lead redraws in two-hour blocks.
+   - *Hour labels (data lead, S109).* They thin unevenly ("7 a.m., 9, 10, 11, 1 p.m., 3, 4, 5, 6, 8 p.m."), dropping 12, 2 and the 7 p.m. where her free time starts. Label every two hours on one rhythm: 7 a.m., 9, 11, 1 p.m., 3, 5, 7, 9, 11 p.m.
+2. **Must. Page 12, print ink.**
+   - *What is wrong.* The cards' field label, "The steps, with who acts", prints in a blue-gray (RGB 78, 83, 91), the kit's screen secondary ink. Section 1.8 of the 15a specs sends every secondary text in print to the primary ink, since secondary inks drop under 4.5 to 1 through the uncoated profile. It is the only page with this ink.
+   - *Change (data lead, S103, or Engineer R's print styles).* The label takes Charcoal.
+   - *Should, same page.* Drop each card's own title ("The earlier route", "The route now"), since the column head above the figure already says it.
+3. **Must. Page 9, the three things between it and a pass.**
+   - *Leader 4 (Engineer R).* It starts at the reading guide's last letter ("take part at—④"). Every leader starts at least 6 pt after the longest line of its part.
+   - *Callout 6 (the design director's open call).* It points at empty space under the drawing. It goes level with the bars, at the Facilities bar, and callout 5's second sentence ("Page 18 lists what in this brief is invented.") moves into the intro to make room.
+   - *Words (editor).* The specimen's reading guide speaks of "lanes" on a page with no lanes. On page 9 it reads "Each bar is one use the budget names, drawn from zero. Public hours is the dark bar."
+4. **Must. Page 13, labels out of order.** The labels read Dec, Mar, Jan 2027, Nov, Oct, Sep from top to bottom: the left pair steps down and the autumn cluster steps up.
+   - *Data lead, S110.* Number the six events 1 to 6 in date order, at each dot and before each label, so order reads wherever the placement stacks.
+   - *Held, editor.* The widow "p.m.": keep "7 p.m." together with a no-break space.
+5. **Must. Page 3, the source line sits about 130 pt under its block.** This is 15a fault 2 come back. In the design director's R03 and Engineer R's renderer, the source line follows the act-page lines by two units, and the open space falls at the foot. *Held, editor:* the head "Open while Maria T. is / free" leaves "free" alone; recast it to one line or to a break by sense.
+6. **Must. A46 letterhead, the return block reads "oathandaction.orgIllustrative".** The label runs into the address as plain text. Engineer P's renderer sets it as the Illustrative chip 6 pt after the address, as the brief's pages do, or the editor's words drop it if DR-308's label isn't meant here.
+7. **Held, editor:** page 15's widow "hand in.".
+8. **Should.**
+   - *Page 19 (editor).* The recto foot reads "Oath & Action / Research brief 01". Every other recto names its part, so page 19's foot should read "Back pages", the contents' name.
+   - *A47 slide feet (Engineer P).* Slide 2's foot carries no position and slide 3's reads "5 of 12". Give every content slide the same foot, the part and then "n of N".
+   - *A48 poster (Engineer P).* The "Bring a question" block's label sits between the venue lines on no shared baseline. Put it on "Meeting Room"'s baseline, or move it under the agenda.
+
+**Brand checks run.** No view pairs red with Prussian:
+- page 8's spread carries no red
+- slide 1's wordmark and lockmark print all White on Prussian
+- page 16's band has its Charcoal keyline on all four sides at 2x
+- the one working red inside the brief is page 16's band.
+
+Rule 05.1 in print waits on Dustin (Q15-6) and is not scored here.
+
 ## Requests
 
+- From the second look, 02:48 UTC:
+  - The editor: changes 1, 3, 4, 5 and 7, and page 19's foot.
+  - The data lead: changes 1, 2 and 4.
+  - Engineer R: changes 3 and 5, and change 2 if the fix lands in print styles.
+  - The design director: change 3 (callout 6) and change 5 (R03).
+  - Engineer P: change 6, and the slide feet and poster block.
 - From the first look, 02:03 UTC:
   - Engineer R: changes 1, 2 (renderer), 3 (rail), 9 and ranked item 1.
   - The design director: changes 1, 2, 3, 4, 8, 11 and 12, and ranked items 5 and 7.
@@ -209,6 +303,11 @@ Checked: no view pairs red with Prussian. Page 8's spread carries no red. Page 2
 
 - First look (02:03 UTC): viewed all twenty proofs at true size as spreads and the explainer's two faces, cropped page 3's intro and page 8's title at 2x, and read Engineer R's held list (01:51 and 01:58 UTC), the design director's Shoulds table and the specs' R04 title row. I measured page 7's and page 10's gaps and lane widths from the proofs at true size, where 1 px is 0.75 pt.
 
+- Second look (02:48 UTC):
+  - Viewed all twenty pages at true size as spreads, plus Engineer R's spreads sheet, letterhead, three slides, poster, and tent flat and standing.
+  - Cropped at 2x: page 7's chart, page 9's specimen, page 13's timeline, page 16's band, the poster's lower half and the letterhead's head.
+  - Scanned all twenty proofs for the blue-gray ink (RGB 78, 83, 91); only page 12 has it.
+
 ## Not tested
 
 - No page drawn or measured, and no browser opened.
@@ -217,3 +316,4 @@ Checked: no view pairs red with Prussian. Page 8's spread carries no red. Page 2
 - The fit of a 597 pt lane drawing with its parts on page 10 was not checked.
 - The editor's and Engineer R's notes were not read.
 - First look: no PDF opened, so press and reading files, fonts and tags are not checked. The ask card's keyline was not cropped at 2x. Only pages 3 and 8 were cropped at 2x; the other pages were judged at true size. V5's single pages were not reopened. Hand-overs 2 to 4 were read only where the R04 title row and the Shoulds table bear on what I scored.
+- Second look: no PDF or .pptx opened, and the slides were judged from their PNGs only. A45 not scored. Pages other than 7, 9, 13 and 16 were judged at true size only. The tent's fold and faces were not checked against DR-355's geometry.

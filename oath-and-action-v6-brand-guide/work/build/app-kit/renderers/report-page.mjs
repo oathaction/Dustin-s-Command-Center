@@ -1139,6 +1139,9 @@ ${style_css()}
 .rp-keynum{font-variant-numeric:tabular-nums}
 .rp-callout{position:absolute;display:block;box-sizing:border-box;width:14pt;height:14pt;border-radius:50%;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-callnum{text-align:center;font-variant-numeric:tabular-nums}
+/* the reader (c-24-report-reader): each page's frame fills its page of the opening, with no frame edge of its own */
+.oa-spreads-page .oa-app-frame{border:0;max-width:none}
+.oa-spreads-page .oa-app-scale{display:block;width:100%;height:auto}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
 .rp-actnum{margin-right:9pt;vertical-align:baseline}
@@ -1233,34 +1236,40 @@ function top_children(h) {
 // and the reason line; the words disclosure, one block a page; under 48em the line that opens the page's proof at true size
 // (Rule 18.14's file type and size). The script turns pages; with scripts off every page shows in order (AL15a-7's print).
 const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
+// The reader's code is chapter 24's own code set, work/build/guide/code/c-24-report-reader.{html,css,js} (the main session's
+// route (b), 02:43 UTC; chapter 18's set untouched). The guide loads the set's style and script once chapter 24's reader rule
+// names it ("code": {"set": "c-24-report-reader", ...}, Contracts); until then the view carries both itself, and the script
+// reaches only the reader it sits in. The set's script starts each reader once (data-oa-ready), so both may meet on a page
+const READER_SET = 'work/build/guide/code/c-24-report-reader';
+const set_named = () => { try { return /"c-24-report-reader"/.test(fs.readFileSync(path.join(ROOT, 'work/build/guide/chapters/24-reports.json'), 'utf8')); } catch (e) { return false; } };
 function reader_html(spec, pages, total) {
   const R = words_all().reader || {};
   const w = (k) => (R[k] != null ? R[k] : `⟦A44.reader.${k}⟧`);
-  const id = `oa-rr-${spec.id.toLowerCase()}`;
-  const arrow = (flip) => `<svg class="oa-reader-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-arrow" data-icon-family="utility"><path${flip ? ' transform="matrix(-1 0 0 1 24 0)"' : ''} d="M5 12 L19 12 M12 5 L19 12 L12 19"/></svg>`;
-  const check = '<svg class="oa-reader-check" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-selected-check" data-icon-family="utility"><path d="M4 12.5 L9 17.5 L20 6.5"/></svg>';
+  const id = `oa-spreads-${spec.id.toLowerCase()}`;
+  const arrow = (flip) => `<svg class="oa-spreads-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-arrow" data-icon-family="utility"><path${flip ? ' transform="matrix(-1 0 0 1 24 0)"' : ''} d="M5 12 L19 12 M12 5 L19 12 L12 19"/></svg>`;
+  const check = '<svg class="oa-spreads-check" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-selected-check" data-icon-family="utility"><path d="M4 12.5 L9 17.5 L20 6.5"/></svg>';
   const first = pages[0];
   const kb = (b) => `${Math.round(b / 1024).toLocaleString('en-US')} KB`;
   const attrs = { 'status-one': w('status_one'), 'status-two': w('status_spread'), 'full-one': w('full_one'), 'full-two': w('full_spread'), 'words-one': w('words_one'), 'words-two': w('words_spread'), first: w('first_reason'), last: w('last_reason'), total };
-  return `<div class="oa-reader oa-reader--report" data-oa-reader-spreads ${Object.entries(attrs).map(([k, v]) => `data-oa-${k}="${esc(v)}"`).join(' ')}>`
-    + `<h3 class="oa-reader-h">${tx(w('heading'))}</h3><p class="oa-reader-above">${tx(w('above'))}</p>`
-    + `<div class="oa-reader-view" data-oa-size="fit" aria-describedby="${id}-hint"><div class="oa-reader-sheet">`
-    + pages.map((pg, i) => `<div class="oa-reader-page oa-reader-page--${pg.tone}" data-oa-page="${pg.n}" data-oa-title="${esc(pg.name)}">${pg.frame}</div>`).join('')
-    + `</div></div><p class="oa-reader-hint" id="${id}-hint" hidden>${tx(w('scroll_hint'))}</p>`
-    + `<div class="oa-reader-controls"><div class="oa-reader-turn" role="group" aria-label="${esc(w('group'))}">`
-    + `<button type="button" class="oa-reader-prev" aria-disabled="true" aria-describedby="${id}-why">${arrow(true)}<span>${tx(w('previous'))}</span></button>`
-    + `<button type="button" class="oa-reader-next"><span>${tx(w('next'))}</span>${arrow(false)}</button></div>`
-    + `<p class="oa-reader-status" role="status">${tx(fill(w('status_one'), { n: first.n, N: total, name: first.name }))}</p>`
-    + `<fieldset class="oa-reader-size"><legend class="oa-reader-legend">${tx(w('size_legend'))}</legend><div class="oa-reader-size-row">`
-    + `<label class="oa-reader-size-item"><input class="oa-reader-size-input" type="radio" name="${id}-size" value="fit" checked><span class="oa-reader-size-face">${check}<span>${tx(w('size_fit'))}</span></span></label>`
-    + `<label class="oa-reader-size-item"><input class="oa-reader-size-input" type="radio" name="${id}-size" value="full"><span class="oa-reader-size-face">${check}<span>${tx(w('size_full'))}</span></span></label>`
-    + `</div></fieldset></div><p class="oa-reader-why" id="${id}-why">${tx(w('first_reason'))}</p>`
-    + `<details class="oa-reader-words-box"><summary class="oa-reader-words-sum">${tx(fill(w('words_one'), { n: first.n }))}</summary>`
-    + pages.map((pg, i) => `<div class="oa-reader-words" data-oa-page="${pg.n}">${pg.words}</div>`).join('') + `</details>`
-    + `<div class="oa-reader-trues">` + pages.map((pg, i) => `<p class="oa-reader-true" data-oa-page="${pg.n}"><a href="exports/${esc(pg.png)}">${tx(fill(w('true_size'), { n: pg.n }))}</a> ${tx(fill(w('file'), { type: 'PNG', size: kb(pg.bytes) }))}</p>`).join('') + `</div>`
-    + `<style>${fs.readFileSync(path.join(ROOT, 'work/build/app-kit/renderers/report-reader.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`
-    + `<script>${fs.readFileSync(path.join(ROOT, 'work/build/app-kit/renderers/report-reader.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n')}</script>`
-    + `</div>`;
+  const own = set_named() ? '' : `<style>${fs.readFileSync(path.join(ROOT, READER_SET + '.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`
+    + `<script>${fs.readFileSync(path.join(ROOT, READER_SET + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n')}</script>`;
+  return `<div class="oa-spreads" data-oa-spreads ${Object.entries(attrs).map(([k, v]) => `data-oa-${k}="${esc(v)}"`).join(' ')}>`
+    + `<h3 class="oa-spreads-h">${tx(w('heading'))}</h3><p class="oa-spreads-above">${tx(w('above'))}</p>`
+    + `<div class="oa-spreads-view" data-oa-size="fit" aria-describedby="${id}-hint"><div class="oa-spreads-sheet">`
+    + pages.map((pg) => `<div class="oa-spreads-page" data-oa-page="${pg.n}" data-oa-title="${esc(pg.name)}">${pg.frame}</div>`).join('')
+    + `</div></div><p class="oa-spreads-hint" id="${id}-hint" hidden>${tx(w('scroll_hint'))}</p>`
+    + `<div class="oa-spreads-controls"><div class="oa-spreads-turn" role="group" aria-label="${esc(w('group'))}">`
+    + `<button type="button" class="oa-spreads-prev" aria-disabled="true" aria-describedby="${id}-why">${arrow(true)}<span>${tx(w('previous'))}</span></button>`
+    + `<button type="button" class="oa-spreads-next"><span>${tx(w('next'))}</span>${arrow(false)}</button></div>`
+    + `<p class="oa-spreads-status" role="status">${tx(fill(w('status_one'), { n: first.n, N: total, name: first.name }))}</p>`
+    + `<fieldset class="oa-spreads-size"><legend class="oa-spreads-legend">${tx(w('size_legend'))}</legend><div class="oa-spreads-size-row">`
+    + `<label class="oa-spreads-size-item"><input class="oa-spreads-size-input" type="radio" name="${id}-size" value="fit" checked><span class="oa-spreads-size-face">${check}<span>${tx(w('size_fit'))}</span></span></label>`
+    + `<label class="oa-spreads-size-item"><input class="oa-spreads-size-input" type="radio" name="${id}-size" value="full"><span class="oa-spreads-size-face">${check}<span>${tx(w('size_full'))}</span></span></label>`
+    + `</div></fieldset></div><p class="oa-spreads-why" id="${id}-why">${tx(w('first_reason'))}</p>`
+    + `<details class="oa-spreads-words-box"><summary class="oa-spreads-words-sum">${tx(fill(w('words_one'), { n: first.n }))}</summary>`
+    + pages.map((pg) => `<div class="oa-spreads-words" data-oa-page="${pg.n}">${pg.words}</div>`).join('') + `</details>`
+    + `<div class="oa-spreads-trues">` + pages.map((pg) => `<p class="oa-spreads-true" data-oa-page="${pg.n}"><a href="exports/${esc(pg.png)}">${tx(fill(w('true_size'), { n: pg.n }))}</a> ${tx(fill(w('file'), { type: 'PNG', size: kb(pg.bytes) }))}</p>`).join('') + `</div>`
+    + own + `</div>`;
 }
 
 // ------------------------------------------------------------------------------------------------- build
@@ -1374,7 +1383,7 @@ function words_block(base) {
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const text = (el) => {
     const c = el.cloneNode(true);
-    c.querySelectorAll('.rp-chip').forEach((ch) => { const s = document.createElement('span'); s.className = 'oa-reader-label'; s.textContent = ch.textContent.trim(); ch.replaceWith(' ', s); });
+    c.querySelectorAll('.rp-chip').forEach((ch) => { const s = document.createElement('span'); s.className = 'oa-spreads-label'; s.textContent = ch.textContent.trim(); ch.replaceWith(' ', s); });
     c.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
     return c.innerHTML.replace(/­|&shy;/g, '').replace(/<(?!\/?span\b)[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&nbsp;/g, ' ').trim();
   };
@@ -1394,7 +1403,7 @@ function words_block(base) {
       out.push(t.outerHTML);
     } else if (el.classList.contains('rp-ev')) {
       const chip_ = el.querySelector('.rp-evchip'), grade = el.querySelector('.rp-evgrade'), lab = el.querySelector('.rp-chip');
-      out.push(`<p><span class="oa-reader-label">${esc(chip_ ? chip_.textContent.trim() : '')}</span>${grade ? ' ' + esc(grade.textContent.trim()) : ''}${lab ? ` <span class="oa-reader-label">${esc(lab.textContent.trim())}</span>` : ''}</p>`);
+      out.push(`<p><span class="oa-spreads-label">${esc(chip_ ? chip_.textContent.trim() : '')}</span>${grade ? ' ' + esc(grade.textContent.trim()) : ''}${lab ? ` <span class="oa-spreads-label">${esc(lab.textContent.trim())}</span>` : ''}</p>`);
     } else if (el.classList.contains('rp-chart')) {
       const svg = el.querySelector('svg[role="img"]');
       if (svg) out.push(`<p>${esc(svg.getAttribute('aria-label') || '')}</p>`);
@@ -1402,7 +1411,7 @@ function words_block(base) {
       out.push(`<p>${[...el.querySelectorAll('p')].map((q) => esc(q.textContent.trim())).join(' ')}</p>`);
     } else if (tag === 'H1' || tag === 'H2') out.push(`<h${base}>${text(el)}</h${base}>`);
     else if (tag === 'H3') out.push(`<h${base + 1}>${text(el)}</h${base + 1}>`);
-    else if (el.classList.contains('rp-railhead')) out.push(`<aside class="oa-reader-aside"><p><b>${text(el)}</b>`);
+    else if (el.classList.contains('rp-railhead')) out.push(`<aside class="oa-spreads-aside"><p><b>${text(el)}</b>`);
     else if (el.classList.contains('rp-railtext')) out.push(` ${text(el)}</p></aside>`);
     else out.push(`<p>${text(el)}</p>`);
   }
@@ -1536,7 +1545,12 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     let shares = null;
     try { shares = JSON.parse(sh.stdout); } catch (e) { shares = { error: (sh.stderr || '').slice(0, 200) }; }
     const light = !/rp-dark/.test(pg.html.slice(0, 200));
-    if (light && shares.newsprint != null && (shares.newsprint < 60 || shares.newsprint > 85)) cr.push(`Newsprint covers ${shares.newsprint} percent of the page, outside Rule 05.1's 60 to 85 for a light view`);
+    // Rule 05.1 on a light report page waits on Dustin's ruling (ER15-4): "shares": "report" in the content file reports the
+    // share and does not fail the build; without it the share is a line-check fault like any other
+    if (light && shares.newsprint != null && (shares.newsprint < 60 || shares.newsprint > 85)) {
+      const msg = `Newsprint covers ${shares.newsprint} percent of the page, outside Rule 05.1's 60 to 85 for a light view`;
+      if (spec.shares === 'report') (facts.reported = facts.reported || []).push(`page ${n}: ${msg}`); else cr.push(msg);
+    }
     if (shares.red != null && shares.red > 5) vf.push(`red covers ${shares.red} percent of the page, over Rule 05.1's 5`);
     if (strict) vf.push(...cr);
     // collisions, the live line and the rail past 693 are faults in every build; a draft holds only the line check's notes
@@ -1749,6 +1763,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
   fs.writeFileSync(path.join(dir, 'views-as-drawn.json'), JSON.stringify({ written: new Date().toISOString(), views, symbols, css: r.css }));
   facts.faults = faults;
   facts.held = held;
+  if (facts.reported && facts.reported.length) console.log(`  ${spec.id}: Rule 05.1 reported on ${facts.reported.length} light page(s), not failed ("shares": "report", waiting on Dustin's ruling, ER15-4)`);
   if (held.length) {
     console.log(`  ${spec.id}: ${held.length} page fault(s) held while the content file says "craft": "warn" (a draft plate):`);
     held.forEach((x) => console.log('    held: ' + x));
