@@ -264,11 +264,10 @@ async function p01_front(spec, W0, faults) {
     h += T('label', x, U(14), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
     h += T('body', x, U(15), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
   });
-  // chat 15b (CR-S5): the craft reader asks one more unit above the tracker head. The front has none to spare below it (the
-  // ask card ends on 708, the foot zone starts at 709.75), and block 01 now runs to U 25, so the pointer stays on U 26 until
-  // the blocks end by U 23; then it moves to U(25) here (Requests, the editor and the design director). A block that runs
-  // past U 25 meets the pointer: a build fault.
-  const POINTER = U(26);
+  // chat 15b (CR-S5): one more unit above the tracker head. The front has none to spare below it (the ask card ends on 708,
+  // the foot zone starts at 709.75), so the pointer moves up to U 25, two units over the tracker head; every block must end
+  // one unit above it, by U 23 (a build fault past it), as the editor's words now do (379.5 at most)
+  const POINTER = U(25);
   h += T('caption', 54, POINTER, SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
   blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: POINTER - 16.5, what: `block 0${i + 1}` }));
   // the tracker (DV15a-14, S107): its head (the bill and its label in H4, the step in body strong), the kit's drawing of the

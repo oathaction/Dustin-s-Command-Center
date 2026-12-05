@@ -3,7 +3,7 @@
  "type": "report-page",
  "title": null,
  "css": "report-page.css",
- "written": "2026-12-05T04:51:05.200Z",
+ "written": "2026-12-05T04:54:09.091Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the page grid",
  "words": [
@@ -304,7 +304,7 @@
   "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
   "work/build/app-kit/renderers/kit-frame.mjs": "cdd13ca9fe5244dbbedd336c47a5c8b93612f6442f52884f085b942b46ce454c",
   "work/build/app-kit/renderers/print-parts.mjs": "17f668e1a651adab33b627e31d8fbabf1e1623f9936af914262fb44183ddcbda",
-  "work/build/app-kit/renderers/report-page.mjs": "6100fcf0f5149cee19d4506aac2ba3cbd778d480834edcfaa66261e192d45a6d",
+  "work/build/app-kit/renderers/report-page.mjs": "b946e93de7e6615d1caad62623ff9aa856580d89480ef869aa8218d95ae04d45",
   "work/build/app-kit/renderers/video-frame.mjs": "883fa8aa30048544c8e794d10aebf19a4fe44e5ac82668e57da94c7ca04d3f9e",
   "work/build/app-kit/specs/a44-research-brief-01.json": "4d8b789ad2be6f2591a7af2b7848738582e484c28659767aa09679161470046e",
   "work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-CL-019-Explain-Newsprint.svg": "f9690ff861cf99ebb659e9ed306f9c352eda05e8feb1282a07fabb7ef0dac4c0",

@@ -932,6 +932,11 @@ TEMPLATES.evidence = async (n, P, ctx) => {
   if (aside) h += `<div class="rp-grp" data-part="aside">` + T('h4', x, U(34), MAIN_W, tx(aside.head), { tag: 'h3' }) + T('body', x, U(35), MAIN_W, tx(aside.text), { k: 'aside' }) + `</div>`;
   const t = opt(n, 'table');
   let floor = U(29);
+  // the design director's ruling (chat 15b, ER15b-1): the rail holds the table and one definition under it, from 610.5, at
+  // most five lines; a second entry is a fault
+  const rl = opt(n, 'rail') || [];
+  if (rl.length > 1) ctx.faults.push(`page ${n}: the rail holds ${rl.length} entries; under the table it holds one`);
+  if (rl.length && LN('rail.0', 1) > 5 && CTX.pass > 1) ctx.faults.push(`page ${n}: the rail's definition sets in ${LN('rail.0', 1)} lines, over 5`);
   if (t && t.head) {
     data_check(n, 'the table\'s figures', [...t.rows.map((r) => r[1]), t.total ? t.total[1] : null].filter((v) => v != null), 'allocation', 'value', ctx);
     h += rail_table(n, U(29), t); floor = U(29) + (rt_lines(t) + 3) * SYS.b + U(2);
