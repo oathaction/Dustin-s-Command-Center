@@ -55,7 +55,7 @@ import re
 import sys
 
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import (ArrayObject, BooleanObject, ContentStream, DictionaryObject, FloatObject, NameObject, StreamObject,
+from pypdf.generic import (ArrayObject, BooleanObject, ContentStream, DictionaryObject, FloatObject, NameObject, NumberObject, StreamObject,
                            TextStringObject)
 
 
@@ -374,6 +374,96 @@ def outline_titles(root, own, rep):
             it[NameObject("/Title")] = TextStringObject(want[k])
             done.append(want[k])
     rep["outline_titles"] = done
+    return len(done)
+
+
+def _mcid_texts(page):
+    """{MCID: its words as the file maps them} for one page's content (Tj and TJ, an inner /ActualText as its words)."""
+    fonts = page["/Resources"].get_object().get("/Font") or {}
+    dec = _decoder(fonts)
+    out, stack, font = {}, [], None
+    for args, op in ContentStream(page.get_contents(), page.pdf).operations:
+        if op in (b"BDC", b"BMC"):
+            props = args[1] if op == b"BDC" and len(args) > 1 else None
+            props = props.get_object() if hasattr(props, "get_object") else props
+            stack.append({"mcid": props.get("/MCID") if isinstance(props, dict) else None,
+                          "act": props.get("/ActualText") if isinstance(props, dict) else None, "text": []})
+        elif op == b"EMC" and stack:
+            s = stack.pop()
+            words = "".join(s["text"]) if s["act"] is None else str(s["act"])
+            if stack:
+                stack[-1]["text"].append(words)
+            if s["mcid"] is not None:
+                out[int(s["mcid"])] = out.get(int(s["mcid"]), "") + words
+        elif op == b"Tf":
+            font = str(args[0])
+        elif op == b"Tj" and stack and font and not any(x["act"] is not None for x in stack):
+            stack[-1]["text"].append(dec(font, args[0]) or "")
+        elif op == b"TJ" and stack and font and not any(x["act"] is not None for x in stack):
+            stack[-1]["text"].append("".join(dec(font, x) or "" for x in args[0] if not isinstance(x, (int, float, FloatObject, NumberObject))))
+    return out
+
+
+def heading_actual(writer, own, rep):
+    """AX-6, PR-6 (chat 15b): Chromium writes a heading broken over two lines as its lines' words with nothing between
+    ("What youcan do"), and a heading a style sets in capitals in capitals. Each heading structure element (H, H1 to H6)
+    whose letters are one of own's (the heading's own words, lines joined by a space) and whose text is not those words
+    takes them as its /ActualText, so a screen reader and extraction read whole words in their own case."""
+    want = {_letters(x): x for x in own if _letters(x)}
+    texts = {}
+    for pg in writer.pages:
+        ref = pg.indirect_reference
+        texts[ref.idnum if ref is not None else id(pg)] = _mcid_texts(pg)
+    done = []
+
+    def kids_text(el, pg):
+        k = el.get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        items = k if isinstance(k, list) else [k]
+        out = ""
+        for it in items:
+            it = it.get_object() if hasattr(it, "get_object") else it
+            if isinstance(it, int) and not isinstance(it, bool):
+                out += texts.get(pg, {}).get(int(it), "")
+            elif isinstance(it, dict):
+                p2 = it.get("/Pg")
+                p2 = p2.idnum if hasattr(p2, "idnum") else pg
+                if it.get("/Type") == "/MCR" or "/MCID" in it and "/S" not in it:
+                    out += texts.get(p2, {}).get(int(it.get("/MCID")), "")
+                elif "/S" in it:
+                    out += kids_text(it, p2)
+        return out
+
+    def visit(el, pg, depth=0):
+        if depth > 80 or not isinstance(el, dict):
+            return
+        p = el.get("/Pg")
+        pg = p.idnum if hasattr(p, "idnum") else pg
+        s = str(el.get("/S") or "")
+        if re.fullmatch(r"/H[1-6]?", s) and "/ActualText" not in el:
+            t = kids_text(el, pg)
+            k = _letters(t)
+            if k in want and t != want[k]:
+                el[NameObject("/ActualText")] = TextStringObject(want[k])
+                done.append(want[k])
+            return
+        k = el.get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        for it in (k if isinstance(k, list) else [k]):
+            it = it.get_object() if hasattr(it, "get_object") else it
+            if isinstance(it, dict) and "/S" in it:
+                visit(it, pg, depth + 1)
+
+    st = writer._root_object.get("/StructTreeRoot")
+    if st is not None:
+        st = st.get_object()
+        k = st.get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        for it in (k if isinstance(k, list) else [k]):
+            it = it.get_object() if hasattr(it, "get_object") else it
+            if isinstance(it, dict):
+                visit(it, None)
+    rep["heading_actual_text"] = done
     return len(done)
 
 
@@ -713,6 +803,9 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
         steps["ua"] = ua_rep
     if own or outline:
         outline_titles(root, list(outline or []) + list(own or []), steps)
+    # AX-6, PR-6 (chat 15b): with --outline, the headings' tags read the same own words (A43's file passes none: unchanged)
+    if outline:
+        heading_actual(w, list(outline), steps)
     root[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})
     if (rd.metadata or {}).get("/Title") != title:
         w.add_metadata({"/Title": title})
@@ -745,6 +838,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
                 **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0), "type3_dropped": steps.get("type3_dropped", 0)} if halo else {}),
                 **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {}),
                 **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {}),
+                **({"heading_actual_text": steps.get("heading_actual_text", [])} if outline else {}),
                 **({"ua": dict(steps.get("ua", {}), pdfuaid_part=b"<pdfuaid:part>1</pdfuaid:part>" in rd.trailer["/Root"]["/Metadata"].get_object().get_data())} if ua else {})})
     print(json.dumps(rep, ensure_ascii=False))
     return 0

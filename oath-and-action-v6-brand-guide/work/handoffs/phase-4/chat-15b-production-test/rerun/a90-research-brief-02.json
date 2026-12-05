@@ -1,0 +1,374 @@
+{
+ "id": "A90",
+ "export_date": "20261205",
+ "type": "report-page",
+ "guide": false,
+ "platform": "print.letter",
+ "words_generator": "work/build/scripts/phase-4/phase4_ch24_build.py",
+ "spec_source": "work/handoffs/phase-4/20261201_Chapter-24-25-Specs.md, DD15a-1 and DD15a-2 with the design director's chat 15 corrections; work/handoffs/phase-4/20261205_Chapter-24-Twenty-Page-Specs.md (the running order and the new templates); contract R15-C1 to R15-C4 (Engineer R, chat 15)",
+ "export_name": "Research-Brief-02",
+ "pages": [
+  {
+   "n": 1,
+   "template": "cover",
+   "form": "crop-of-b"
+  },
+  {
+   "n": 2,
+   "template": "summary"
+  },
+  {
+   "n": 3,
+   "template": "evidence",
+   "chart": "s190",
+   "data_part": "budget"
+  },
+  {
+   "n": 4,
+   "template": "sources"
+  }
+ ],
+ "plate_head": "Research brief 02, four pages",
+ "plate_line": "Every person, place, figure and date is invented (Illustrative).",
+ "data": "illustrative-research-brief-02.csv",
+ "words": {
+  "series": {
+   "series": "The Public Record",
+   "kind": "Research brief",
+   "issue": "02",
+   "title": "Research brief 02",
+   "date": "December 2026",
+   "foot_line": "Oath & Action / Research brief 02",
+   "wordmark_read_aloud": "Oath & Action",
+   "lockmark_read_aloud": "Oath and Action mechanism grid",
+   "pdf_title": "Research brief 02: Who keeps the library open late?"
+  },
+  "locked": {
+   "tagline": "A country that answers to its people.",
+   "mission": "Help people understand and improve the rules that shape their lives.",
+   "promise": "We explain how a decision is made and give you a practical way to take part.",
+   "commitment": "Clarity is our duty. Action is our promise.",
+   "pillars": [
+    "Explain",
+    "Track",
+    "Connect",
+    "Act"
+   ]
+  },
+  "order": [
+   {
+    "n": 1,
+    "slug": "cover",
+    "template": "cover",
+    "side": "recto",
+    "tone": "light",
+    "act": 0
+   },
+   {
+    "n": 2,
+    "slug": "summary",
+    "template": "summary",
+    "side": "verso",
+    "tone": "light",
+    "act": 0
+   },
+   {
+    "n": 3,
+    "slug": "budget",
+    "template": "evidence",
+    "side": "recto",
+    "tone": "light",
+    "act": 0
+   },
+   {
+    "n": 4,
+    "slug": "sources",
+    "template": "sources",
+    "side": "verso",
+    "tone": "light",
+    "act": 0,
+    "lockmark": "L6"
+   }
+  ],
+  "pages": [
+   {
+    "name": "Cover",
+    "template": "Cover",
+    "tone": "light",
+    "kicker": "Report · The Public Record",
+    "label": "Illustrative",
+    "issue_numeral": "02",
+    "acts": [],
+    "date": "December 2026",
+    "title": [
+     "Who keeps the",
+     "library open late?"
+    ],
+    "dek": "We follow the Wrenfield Public Library’s budget to the board that sets its evening hours, and to the meeting where you can ask about them.",
+    "photograph": {
+     "label": "Placeholder",
+     "lines": [
+      "Photograph to commission",
+      "A planning board meeting in a school cafeteria, with folding tables and paper agendas, and the board and the residents in one frame.",
+      "3:2 · Black and white · Shot list, row 3",
+      "Focal point: the speaker on the right third, at eye height on the top third; tables and papers fill the lower half.",
+      "Light: available light at eye level.",
+      "Caption to write from the record: who, what, where and when, then the credit."
+     ]
+    },
+    "foot": null,
+    "number": 1,
+    "slug": "cover",
+    "side": "recto",
+    "read_aloud": "Page 1 of 4: Cover",
+    "bookmark": "Cover",
+    "alt": "Page 1 of Research brief 02, the cover on Newsprint: our masthead with the issue number 02, the series line, the headline Who keeps the library open late?, a line on what the brief follows and the date, December 2026. The page’s words follow below.",
+    "alt_photograph": "Page 1 of Research brief 01, the cover on Newsprint in its photograph form: our masthead with the issue number 01, the series line, the headline The decision behind the service., a line on what the brief follows, and a 3:2 placeholder for a photograph of a planning board meeting. Every figure, place and person in the brief is Illustrative, and the page’s words follow below."
+   },
+   {
+    "name": "Key findings",
+    "template": "Executive summary",
+    "tone": "light",
+    "kicker": "Key findings",
+    "label": "Illustrative",
+    "headline": [
+     "Four evening hours,",
+     "one board to ask."
+    ],
+    "intro": "The Wrenfield Public Library spends 100 units, each one percent of its budget. A resident asks why it closes at 6 p.m.",
+    "evidence_label": "Illustration",
+    "grade_line": "From the library’s records, as this brief draws them",
+    "chart_label": "Illustrative data",
+    "findings": [
+     {
+      "figure": "4",
+      "unit": "hours a week",
+      "head": "Open after 6 p.m.",
+      "text": "The library opens after 6 p.m. on two weekdays, two hours each, from 6 to 8 p.m.",
+      "pages": "Page 3"
+     },
+     {
+      "figure": "62",
+      "unit": "units of 100",
+      "head": "Spent on staff hours",
+      "text": "The board of trustees sets the hours, and 62 of the library’s 100 units pay the staff who keep them.",
+      "pages": "Page 3"
+     },
+     {
+      "figure": "14",
+      "unit": "January 2027",
+      "head": "The trustees meet",
+      "text": "The trustees take up next year’s budget on Thursday, January 14, 2027, at 7 p.m., and public comment opens the meeting.",
+      "pages": "Page 4"
+     }
+    ],
+    "rail_title": "Each finding rests on one invented figure.",
+    "source_line": "Source: pages 3 and 4 of this brief, which name their invented records.",
+    "number": 2,
+    "slug": "summary",
+    "side": "recto",
+    "read_aloud": "Page 2 of 4: Key findings",
+    "bookmark": "Key findings",
+    "alt": "Page 2 of Research brief 02, the key findings: three figures, 4 hours a week, 62 units of 100 and January 14. The page’s words follow below.",
+    "foot": {
+     "line": "Oath & Action / Research brief 01",
+     "folio": "3"
+    }
+   },
+   {
+    "name": "The budget",
+    "template": "Evidence",
+    "tone": "light",
+    "kicker": "The budget",
+    "label": "Illustrative",
+    "evidence_label": "Illustration",
+    "grade_line": "From the library’s budget for fiscal 2027",
+    "headline": [
+     "The trustees set the hours",
+     "that 62 of 100 units buy."
+    ],
+    "reading_guide": "Each bar is one use of the library’s 100 units, and staff hours is the dark bar.",
+    "chart_title": "Staff hours get 62 of the library’s 100 units.",
+    "measure_line": "Units of the library’s budget, each one percent of the 100 units the library spends.",
+    "chart_label": "Illustrative data",
+    "bars": [
+     {
+      "label": "Staff hours",
+      "value": 62,
+      "value_text": "62 units",
+      "named": true
+     },
+     {
+      "label": "Books and media",
+      "value": 23,
+      "value_text": "23 units",
+      "named": false
+     },
+     {
+      "label": "Building",
+      "value": 15,
+      "value_text": "15 units",
+      "named": false
+     }
+    ],
+    "notes": "How much a library spends on staff does not, by itself, show which hours it keeps.",
+    "source_line": "Source: Library budget, fiscal 2027, table 2.",
+    "aside": {
+     "head": "What the units can’t show",
+     "text": "The units can’t show who uses the evening hours. The library’s door count would, and we have asked the trustees for it."
+    },
+    "table": {
+     "head": [
+      "Use",
+      "Units"
+     ],
+     "rows": [
+      [
+       "Staff hours",
+       "62"
+      ],
+      [
+       "Books and media",
+       "23"
+      ],
+      [
+       "Building",
+       "15"
+      ]
+     ],
+     "total": [
+      "Total",
+      "100"
+     ]
+    },
+    "rail": [],
+    "number": 3,
+    "slug": "budget",
+    "side": "recto",
+    "read_aloud": "Page 3 of 4: The budget",
+    "bookmark": "The budget",
+    "alt": "Page 3 of Research brief 02, the budget, with a bar chart of the library’s 100 units. The page’s words follow below.",
+    "foot": {
+     "line": "Part two: The record",
+     "folio": "11"
+    }
+   },
+   {
+    "name": "Sources and methods",
+    "template": "Sources and methods",
+    "tone": "light",
+    "kicker": "Sources and methods",
+    "label": "Illustrative",
+    "headline": [
+     "Where each figure",
+     "in this brief comes from."
+    ],
+    "table": {
+     "head": [
+      "Record",
+      "Source"
+     ],
+     "rows": [
+      [
+       "The library’s budget",
+       "Wrenfield Public Library, budget for fiscal 2027, table 2, in units of one percent"
+      ],
+      [
+       "The library’s hours",
+       "The library’s posted hours, December 2026"
+      ],
+      [
+       "Trustees’ meeting",
+       "Board of trustees, agenda for January 14, 2027"
+      ]
+     ],
+     "read_head": "Read",
+     "read": [
+      "December 2, 2026",
+      "December 2, 2026",
+      "December 3, 2026"
+     ]
+    },
+    "method": {
+     "head": "Method",
+     "text": "We name every quantity and give it a budget line or a period. Bars start at zero on one scale, and the chart prints its values on its marks and in a table beside it."
+    },
+    "invented": {
+     "head": "What is invented",
+     "text": "Every figure, place, person, date and source in this brief is invented to show how a four-page brief works, and the label at the head of each page says so."
+    },
+    "number": 4,
+    "slug": "sources",
+    "side": "verso",
+    "read_aloud": "Page 4 of 4: Sources and methods",
+    "bookmark": "Sources and methods",
+    "alt": "Page 4 of Research brief 02, sources and methods, with our editorial signature across its foot. The page’s words follow below.",
+    "foot": {
+     "line": "Oath & Action / Research brief 01",
+     "folio": "18"
+    }
+   }
+  ],
+  "report": {
+   "title": "Research brief 02: Who keeps the library open late?",
+   "foot": "Oath & Action / Research brief 02",
+   "illustrative": "Illustrative",
+   "illustrative_data": "Illustrative data",
+   "placeholder": "Placeholder"
+  },
+  "reader": {
+   "above": "The brief runs to 20 pages of US Letter, 8.5 by 11 in. Wide screens show facing pages, as the printed booklet opens, and narrow screens show one page at a time.",
+   "heading": "Research brief 01, page by page",
+   "group": "Turn the pages",
+   "previous": "Previous page",
+   "next": "Next page",
+   "first_reason": "This is the first page.",
+   "last_reason": "This is the last page.",
+   "status_one": "Page {n} of {N}: {name}",
+   "status_spread": "Pages {a} and {b} of {N}: {name_a}, and {name_b}",
+   "loading": "Loading page {n} of {N}: {name}.",
+   "failed": "Page {n} of {N} did not load. Reload this page to try again.",
+   "size_legend": "Page size",
+   "size_fit": "Fit width",
+   "size_full": "Full size",
+   "full_one": "Page {n} at full size",
+   "full_spread": "Pages {a} and {b} at full size",
+   "scroll_hint": "Wider than this column. Scroll the frame sideways to see all of it.",
+   "words_one": "Page {n} as text",
+   "words_spread": "Pages {a} and {b} as text",
+   "true_size": "Open page {n} at true size",
+   "file": "({type}, {size})",
+   "show_button": "Show page {n}: {name}",
+   "show_button_words": "{n} {name}",
+   "contents_row_alt": "Pages 1 to 20 in order: 1 Cover, light; 2 Contents, light; 3 Key findings, light; 4 The question, dark; 5 A resident’s question, light; 6 One household, light; 7 One weekday, light; 8 The record, dark blue; 9 Reading the evidence, light; 10 The route, light; 11 The budget, light; 12 The revised route, light; 13 The timeline, light; 14 What you can do, dark; 15 Four moves, light; 16 The meeting, light; 17 After the meeting, light; 18 Sources and methods, light; 19 About this brief, light; 20 Back cover, dark.",
+   "contents_row_item": "{n} {name}, {tone}",
+   "full_screen_heading": "Research brief 01, page by page",
+   "full_screen_close": "Close",
+   "pdf_title": "Research brief 01: The decision behind the service",
+   "status": {
+    "1": "Page 1 of 20: Cover",
+    "2": "Page 2 of 20: Contents",
+    "3": "Page 3 of 20: Key findings",
+    "4": "Page 4 of 20: The question",
+    "5": "Page 5 of 20: A resident’s question",
+    "6": "Page 6 of 20: One household",
+    "7": "Page 7 of 20: One weekday",
+    "8": "Page 8 of 20: The record",
+    "9": "Page 9 of 20: Reading the evidence",
+    "10": "Page 10 of 20: The route",
+    "11": "Page 11 of 20: The budget",
+    "12": "Page 12 of 20: The revised route",
+    "13": "Page 13 of 20: The timeline",
+    "14": "Page 14 of 20: What you can do",
+    "15": "Page 15 of 20: Four moves",
+    "16": "Page 16 of 20: The meeting",
+    "17": "Page 17 of 20: After the meeting",
+    "18": "Page 18 of 20: Sources and methods",
+    "19": "Page 19 of 20: About this brief",
+    "20": "Page 20 of 20: Back cover"
+   }
+  },
+  "view_alts": {},
+  "hyphenation": {}
+ }
+}

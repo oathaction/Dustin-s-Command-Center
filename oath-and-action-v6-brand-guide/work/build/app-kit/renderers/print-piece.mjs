@@ -618,8 +618,9 @@ function lines_of() {
       }
       for (let i = 0; i < n.length; i++) {
         const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
-        // chat 15b: a letter that opens a line after a soft hyphen can report an empty box at the line before's end first
-        const rs = [...r.getClientRects()], b = rs.find((x) => x.width > 0) || rs[0];
+        // chat 15b: a letter that opens a line after a soft hyphen reports the hyphen's box on the line before first, then
+        // its own: the last box with a width is the letter's
+        const rs = [...r.getClientRects()], b = rs.filter((x) => x.width > 0).pop() || rs[0];
         if (!b) continue;
         const top = Math.round(b.top);
         if (!cur || Math.abs(cur.top - top) > 2) { cur = { top, text: '', left: b.left, right: b.right }; lines.push(cur); }

@@ -1,0 +1,65 @@
+{
+ "kit": 1,
+ "tier": "core",
+ "phone": "same",
+ "artboard": "reading",
+ "credit": "Chart: Oath & Action",
+ "typography": {
+  "curl_quotes": true,
+  "nbsp": true
+ },
+ "id": "S190",
+ "form": "ranked-bar",
+ "family": "comparison",
+ "dataset": "illustrative-research-brief-02",
+ "where": {
+  "part": "budget"
+ },
+ "sort": [
+  {
+   "field": "key",
+   "order": "asc"
+  }
+ ],
+ "reader_question": "How much of the library’s budget pays for staff hours?",
+ "evidence": "illustration",
+ "evidence_label": "Illustration",
+ "title": "Staff hours get 62 of the library’s 100 units.",
+ "measure_line": "Units of the library’s budget, each one percent of the 100 units the library spends.",
+ "notes": [],
+ "source_line": "Source: Library budget, fiscal 2027, table 2.",
+ "illustrative": "Illustrative data",
+ "alt": "Bar chart of the library’s budget in units of its 100: staff hours 62, the dark bar, books and media 23 and building 15.",
+ "encode": {
+  "category": "name",
+  "value": "value"
+ },
+ "labels": {
+  "named": "Staff hours",
+  "value_unit": "units"
+ },
+ "formats": {
+  "value": "integer"
+ },
+ "table": {
+  "caption": "The library’s budget, in units of its 100",
+  "columns": [
+   {
+    "field": "name",
+    "label": "One month",
+    "format": "text",
+    "row_header": true
+   },
+   {
+    "field": "value",
+    "label": "Units",
+    "format": "integer"
+   }
+  ]
+ },
+ "domain": "D08",
+ "states": [],
+ "notes_internal": [
+  "Chat 15, data lead: DV15-17, the creative director’s first look, change 5. One household’s month as the three parts of its 100 units, housing, other costs and what is left over, each a bar from zero with its value at its end (income, the whole, prints in the measure line, the title and the table beside it; Chart fits, page 6’s 148.5 pt); the 20 left over, which the title names, in the subject ink (Rule 05.7), the rest in the light fill (Rule 14.6); no Prussian, no red. The page sets 20 large as type from household-left-over."
+ ]
+}

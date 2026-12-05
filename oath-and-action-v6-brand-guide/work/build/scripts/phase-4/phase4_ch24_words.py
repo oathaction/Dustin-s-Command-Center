@@ -430,11 +430,12 @@ _PAGES = {
                   'rows': [['Public hours', '40'], ['Facilities', '35'], ['Access', '25']],
                   'total': ['Total', '100']},
         'rail': [
-            {'kind': 'definition', 'head': 'Unit', 'anchor': 'measure_line',
-             'text': 'One percent of the service’s budget for fiscal 2026, the town’s budget year.'},
-            # CE-14: what the third bar buys, in the invented record; Facilities reads as it says.
+            # One entry fits under the table (610.5 to 693 pt; the main session's ruling, 04:41 UTC). CE-14: what the
+            # third bar buys, in the invented record; Facilities reads as it says. The measure line and page 3 give a
+            # unit's sense, so Unit's entry gives way, and its one other fact, the budget year, joins this one. Head
+            # and five lines at 117 pt (static Inter 400, 10 pt, greedy wrap), the last on 679.25.
             {'kind': 'definition', 'head': 'Access', 'anchor': 'measure_line',
-             'text': 'Help to reach the service, such as translation.'},
+             'text': 'Help to reach the service, such as translation. Fiscal 2026 runs January to December.'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 12, Comparison
@@ -511,7 +512,8 @@ _PAGES = {
         ],
         'today': 'This brief',
         'scheduled': 'Scheduled',
-        'notes': 'Dates after this brief’s date, October 26, 2026, are scheduled, and the council can move any of them.',
+        # The evidence reader's point: our January 2027 report is ours to move, so the note names the council's meeting.
+        'notes': 'Dates after this brief’s date, October 26, 2026, are scheduled, and the council can move its meeting.',
         'source_line': ('Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment '
                         'procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January '
                         '2027.'),
@@ -638,23 +640,23 @@ _PAGES = {
         'label': LABEL,
         'headline': ['Where each figure', 'in this brief comes from.'],
         'table': {
-            'head': ['Record', 'Source'],
+            # ST-12: "Read", the date we read each record, invented and on or before this brief's date, under the
+            # page's label; each one line at 117 pt. The counter log is asked for and not yet read.
+            'head': ['Record', 'Source', 'Read'],
             'rows': [
-                ['Public comment procedure', 'Town clerk, public comment procedure, section 3, revised March 2026'],
+                ['Public comment procedure', 'Town clerk, public comment procedure, section 3, revised March 2026',
+                 'October 19, 2026'],
                 ['The service’s budget',
-                 'Town budget, fiscal 2026, table 4, shown in units of one percent of the service’s budget'],
-                ['The service’s hours', 'Town website, the service’s posted hours, October 2026'],
-                ['Household example', 'Her household’s budget and her work schedule, October 2026'],
-                ['Council agenda', 'Town clerk, council agenda for November 10, 2026'],
+                 'Town budget, fiscal 2026, table 4, shown in units of one percent of the service’s budget',
+                 'October 19, 2026'],
+                ['The service’s hours', 'Town website, the service’s posted hours, October 2026', 'October 19, 2026'],
+                ['Household example', 'Her household’s budget and her work schedule, October 2026',
+                 'October 20, 2026'],
+                ['Council agenda', 'Town clerk, council agenda for November 10, 2026', 'October 19, 2026'],
                 ['Use of the service',
                  'Counter log, visits per open hour and residents served, fiscal 2025 and 2026. We have asked the town '
-                 'for it, for our follow-up.'],
+                 'for it, for our follow-up.', 'Not yet'],
             ],
-            # ST-12: the date we read each record, in row order, for the table's third column (the design director's
-            # template, Engineer R's renderer). Invented, under the page's label; the counter log is asked for, not read.
-            'read_head': 'Read',
-            'read': ['October 19, 2026', 'October 19, 2026', 'October 19, 2026', 'October 20, 2026', 'October 19, 2026',
-                     'Asked for October 26, 2026'],
         },
         'method': {'head': 'Method',
                    'text': ('We name every quantity and give it a period or a budget line. Bars start at zero on one '
@@ -774,7 +776,7 @@ _ALTS = {
               'on what the count leaves open, when we report with its date, January 12, 2027, set large, and a '
               'checklist of what we will check. The page is Illustrative, and the page’s words follow below.'),
     'sources': ('Page {n} of Research brief 01, sources and methods on Newsprint: a table of six records, their '
-                'sources and the date we read each across the page, and two short sections on our method and on what is invented. The sources '
+                'sources and when we read each across the page, and two short sections on our method and on what is invented. The sources '
                 'are Illustrative, and the page’s words follow below.'),
     'notes': ('Page {n} of Research brief 01, about this brief on Newsprint: how we made it, how to cite it, the '
               'colophon, and our editorial signature across the foot. The brief is Illustrative, and the page’s words '
