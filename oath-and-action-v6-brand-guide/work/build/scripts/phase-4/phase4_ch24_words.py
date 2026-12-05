@@ -1006,6 +1006,12 @@ W = {
     ],
     'opener_caption': ('Research brief 01’s twenty pages as the booklet opens: four dark pages turn its three parts, '
                        'and the record sits at the center spread.'),
+    # Rule 24.3's code plate, in chapter 18's form (Rule 18.21's "Report reader").
+    'reader_code': {
+        'name': 'Report reader, spreads',
+        'caption': ('A twenty-page brief, live, two pages at a time on a wide screen. Press Next page until the last '
+                    'page: the button keeps its place and says why it waits.'),
+    },
     'related_chapters': [
         ('01', 'The content label that opens the cover’s kicker (Rule 01.21), and one standard of evidence.'),
         ('02', 'Plain words, the locked lines and the Illustrative label.'),
