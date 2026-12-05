@@ -57,6 +57,24 @@ Started 04:10 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
   - Should 10 is declined, with the measures: on the build of record (`plates/a44.json`, view `p13`, S110's viewBox 641 by 330 drawn 503.643 pt wide) the March 3, 2026 label prints on 351.2 and its dot on 517.8. Landing the label on 462 would put the foot on 650.6, past 544.5; landing the dot there would lift the top to 224.7, above the chart label's 264. The top stays on 280.5 and the build applies no offset. `report-page.mjs` holds no offset code (searched for "462" and "Should 10"), so no build change follows.
 - The words reader's CE-6 and its page 13 alt note (S110 draws neither this brief's date nor a scheduled mark) are not mine to rule; if the drawing changes, I correct this row again.
 
+### CR-M1 and AX-1: no stand-in reaches the page, 04:20 UTC
+
+- `phase4_ch24_build.py`, `f_wrong_tagline()`: a string from the editor (`R['24.12']['fail_tagline']` is one) is wrapped in a list, so `s-24-12-failure` reads "A country that answers to the people." (the chapter's specimens grow 11 bytes, 37,557 to 37,568, before the kit's frames). `phase4_ch25_build.py`, `f_address()`: the same for `R['25.4']['fail_lines']`.
+- Both generators: a new `stand_ins(ch, specs)` scans the chapter JSON, every specimen's HTML and its manifest entry for "⟦"; the generator prints each one, `--check` exits 1 on any, and a write refuses while one is left. Tested on a planted fragment and on the live build (0 in each chapter).
+
+### CR-S9 (DD15-8 for chapter 25), 04:21 UTC
+
+- `phase4_ch25_build.py --page-words` prints `hyphenation` (the editor's chapter 25 `HYPHENATION`, unchanged) in every application's entry, A45 to A49, at the entry's top level beside `piece` or `slides`. Run under the lock: 15 words in each. **For Engineer P:** `print-piece.mjs` and `slide-deck.mjs` can read `words(id).hyphenation`; until a renderer places breaks, the pieces never hyphenate (`hyphens: manual`). **For the editor:** the craft reader asks that chapter 25's list import chapter 24's rather than copy it.
+
+### CR-S2, CR-S3, CR-S13: the chart pages' heads, recorded 04:24 UTC
+
+Twenty-page specs, pages 10 to 13, corrected in place and marked "(chat 15b)". One form for a chart page's evidence line: the evidence chip, the grade line, then the "Illustrative data" chip ending the line, 16.5 pt over the drawing's top (Rule 13.8), as page 10 already sets it; a page's head then holds its kicker and headline alone.
+- Page 11: the evidence line moves from 66 to the chart label's row (330 in the specs), so its three labels no longer stack under the kicker.
+- Page 12: gains that evidence line on 247.5, the chart label's row. **For the editor:** page 12 (`revised_route`) needs `evidence_label` and `grade_line`.
+- Page 13: the headline drops from Headline XL 44/49.5 to page 12's Headline 32/33 (115.5, 148.5), the intro to 181.5 and 203.5, the evidence line to 247.5, so pages 12 and 13 share their head, intro and evidence baselines (CR-S3); the drawing starts on 264, its foot on 523.3; the notes on 561, the source line on 610.5, the rail's reason from 561 (at most 6 lines), "See page 16" on 676.5.
+- Page 10 (no headline): its evidence line moves to 82.5 and the drawing to 99 only if S100 stands at most 577.5 pt (735 kit px); it stands 583 pt (742 kit px) on the build of record, so 66 holds until then (Requests, Engineer P; Not fixed).
+- **For Engineer R:** draw the four pages so; `report-page.mjs` places these slots.
+
 ## Requests
 
 None yet.
