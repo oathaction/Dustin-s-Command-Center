@@ -1050,6 +1050,8 @@ def build(book):
         "rule": ["Draw no more than one example in four from any one of our systems atlas’s ten domains, and no more than one in five "
                  "from any one state. Count them within one unit: a chapter of this guide, a report, or a month of newsletter issues. "
                  "A step counts as an example, and when it falls in the same domain as the post or email it ends, the two count as one. "
+                 # DR-415 (Dustin, December 5, by name): pieces for one event count as one example, as a step does with its post
+                 "Pieces made for one event, such as a hearing’s explainer, letter, slides, poster and sign, count as one example. "
                  "In a unit with fewer than four examples, take each from a different domain; from four examples on, the one-in-four "
                  "limit holds."],
         "why": {"text": ["A run of examples from one subject or one state tells readers whose problems we care about. Rotation keeps a reader in "

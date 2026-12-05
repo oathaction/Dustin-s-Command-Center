@@ -17,7 +17,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
-import { drop_measures, heading_words, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
+import { drop_measures, heading_words, share_faults, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'slide-deck';
 // the chart's own table, as the chart kit writes it in its figure (K.figure), for the data slide's notes page: the values
@@ -216,6 +216,10 @@ export async function build(args) {
   const { r, spec, o, browser, dir, manifest, stem, facts, tokens } = args;
   const out = await build_views(args);
   const faults = [...out.faults];
+  // DR-416 (chat 15b): a second dark panel or red past 5 percent fails the piece; its Newsprint share is reported only
+  const sh = share_faults(out);
+  faults.push(...sh.faults);
+  facts.shares = sh.shares;
   // the creative director's ranked item 1 (addendum 7.3): a stand-in fails the build, never warns
   if (r.stands.length) faults.push(`${r.stands.length} stand-in(s) where words are not written yet: ${r.stands.join(' ')}`);
   facts.layout_notes = [...NOTES];

@@ -21,7 +21,7 @@ import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { STYLES, blo } from './report-page.mjs';
-import { drop_measures, heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
+import { drop_measures, heading_words, share_faults, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'print-piece';
 export const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
@@ -752,6 +752,10 @@ export async function build(args) {
   const { r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens } = args;
   const out = await build_views(args);
   const faults = [...out.faults];
+  // DR-416 (chat 15b): a second dark panel or red past 5 percent fails the piece; its Newsprint share is reported only
+  const sh = share_faults(out);
+  faults.push(...sh.faults);
+  facts.shares = sh.shares;
   const [tw, th] = r.size;
   // the PDFs' title: the editor's (title), else the front's headline (Words for)
   const title = plain(r.W.title || (r.W.front && r.W.front.headline) || spec.plate_head);

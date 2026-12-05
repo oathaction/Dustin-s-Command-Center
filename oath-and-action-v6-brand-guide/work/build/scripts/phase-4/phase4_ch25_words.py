@@ -78,11 +78,17 @@ PIECES = {
                 {'label': '01 The rule now',
                  # ST-3, CE-10 and ST-4: "As of" before a status (Rule 13.10); the 15 is a real count, so it sits
                  # here, outside block 03's label.
-                 'text': [_run('In Massachusetts, a voter enrolled in a party votes only in that party’s primary, and '
-                               'an unenrolled voter, who belongs to no party, chooses one party’s ballot. As of December '
-                               '1, 2026, eight states had this rule and 15 had open primaries.')]},
-                # Blocks 01 to 03 set 9, 7 and 9 lines at 160 pt (static Inter 400, 11 pt, greedy wrap), within the
-                # nine block 03 set before; the back defines an open primary.
+                 # DR-414 (Dustin, December 5, by name): the Question 3 line, real and so unlabeled. Fitted to the
+                 # block's ten lines of 160 pt (static Inter 400, 11 pt, greedy wrap: ten lines), the words
+                 # tightened and the facts kept: "every state candidate", since Question 3 covered state elections.
+                 # The state counts leave the front for the back, whose chart title gives the eight and whose bars
+                 # give the 15 (the pointer sends the reader there).
+                 'text': [_run('In Massachusetts, a party’s members vote only in its primary, and an unenrolled voter, '
+                               'in no party, chooses one party’s ballot. On November 3, 2026, voters rejected Question '
+                               '3, which would have put every state candidate on one primary ballot, 61 to 39 '
+                               'percent.')]},
+                # Blocks 01 to 03 set 10, 7 and 9 lines at 160 pt (static Inter 400, 11 pt, greedy wrap), within the
+                # slot's ten lines (text from 247.5 to 412.5 pt).
                 # NB-1's head, "02 Who votes in which primary", sets 194 pt in the label style's capitals against the
                 # block's 160 pt column (static Inter 700, 10 pt, +0.06 em), so the block and slide 2 take "Which primary".
                 {'label': '02 Which primary',
@@ -173,7 +179,11 @@ PIECES = {
                 'Louisiana. Retrieved December 5, 2026. '
                 'Our count from the commission’s table, updated for New Mexico’s and Louisiana’s laws as of '
                 'December 1, 2026; parties set some of these rules, and a state’s type can change between elections. '
-                'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
+                'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38. '
+                # DR-414: the front's Question 3 line, in H04's order; the shares count yes and no, without blanks.
+                'Secretary of the Commonwealth of Massachusetts, election statistics, Question 3, state election of '
+                'November 3, 2026, Massachusetts. Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the '
+                'shares leave out blank ballots.'),
             'foot': None,   # as the front's
         },
         # The plate's one overlay layer and its switch (chapter 23's form).
@@ -520,17 +530,24 @@ R['25.1'] = {
     'rule': ['A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so '
              'its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every '
              'ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and '
-             'no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8).'],
+             'no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8).',
+             # DR-416 (Dustin, December 5, by name): Rule 05.1 on a single sheet, as Rule 24.4 reads a brief's text pages.
+             'We measure each printed piece as Rule 24.4 reads a brief’s text pages and report its Newsprint share as '
+             'it stands; a piece holds one dark panel at most and keeps Pillar Red within 5 percent, and we add no ink '
+             'only to meet a figure.'],
     'why': ('A handout is read at arm’s length, often photocopied, so its smallest words need the same floor as the '
             'report’s. One scale for every Letter piece keeps a handout and a brief from looking like two '
             'organizations.'),
-    'basis': 'Rule 06.2; the Government Publishing Office’s page on bleed, read December 1, 2026',
+    'basis': ('Rule 06.2; Rule 05.1, as our founder and editor read it for printed pieces on December 5, 2026; the '
+              'Government Publishing Office’s page on bleed, read December 1, 2026'),
     'specs': [('Margins', '54 pt on both sides of a single sheet'),
               ('Columns', 'Twelve of 31 pt with 12 pt gutters, x 54 to 558'),
               ('Baseline', '16.5 pt'),
               ('Floor', '10 pt'),
               ('Bleed', '0.125 in, 9 pt, on every edge the ground reaches'),
-              ('Words', 'Every word 0.5 in or more inside the trim')],
+              ('Words', 'Every word 0.5 in or more inside the trim'),
+              ('Color', 'Newsprint measured and reported as it stands; one dark panel at most; Pillar Red within 5 '
+                        'percent; no ink added only to meet a figure')],
     'builders': ['Print a proof on an office printer: nothing inside the 0.5 in line should clip.'],
     'correct_caption': 'The single-sheet grid on Letter, with the scale’s styles set at true size beside it.',
     'correct_alt': ('A Letter sheet with twelve columns and baseline lines drawn over it, beside a column of type '

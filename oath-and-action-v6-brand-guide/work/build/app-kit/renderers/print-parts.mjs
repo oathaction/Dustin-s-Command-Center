@@ -16,6 +16,7 @@
 //                           In the HTML Chromium prints, hide the running foot, the folio and decoration with
 //                           aria-hidden="true": Chromium leaves them out of the tags, and this step marks them as artifacts.
 //                           Returns { ok, report, faults }.
+//   share_faults(out)       (chat 15b, DR-416) a second dark panel or red past 5 percent fails a view; Newsprint reported.
 //   drop_measures(out)      (chat 15b, PR-9) the checks' measuring attributes out of build_views()'s guide views.
 //   heading_words(page)     (chat 15b, AX-6) each heading's own words, lines joined by a space, for reading_pdf's o.outline.
 //   verapdf(file)           veraPDF's PDF/UA-1 report (/opt/verapdf/verapdf --flavour ua1): { ok, failed: [{rule, clause,
@@ -105,6 +106,21 @@ export function drop_measures(out) {
     saved += before - v.html.length;
   }
   return saved;
+}
+
+// DR-416 (chat 15b): chapter 25's single-sheet pieces are measured and reported as DR-409 treats a text page: a view fails
+// only on a second dark panel or on red past 5 percent of it; its Newsprint share is reported and never fails. Reads
+// build_views()'s guide views (each view's measured screens) and returns { faults, shares } for the renderer to add.
+export function share_faults(out) {
+  const faults = [], shares = {};
+  for (const v of (out && out.guide && out.guide.views) || []) {
+    for (const x of v.screens || []) {
+      shares[v.key] = { newsprint: x.newsprint, dark: x.dark, red: x.red, panels: x.panels };
+      if (x.panels > 1) faults.push(`${v.key}: ${x.panels} dark panels; a piece holds one at most (DR-416)`);
+      if (x.red > 5) faults.push(`${v.key}: red ${x.red} percent, past 5 (DR-416)`);
+    }
+  }
+  return { faults, shares };
 }
 
 export const exists = (p) => fs.existsSync(p);
