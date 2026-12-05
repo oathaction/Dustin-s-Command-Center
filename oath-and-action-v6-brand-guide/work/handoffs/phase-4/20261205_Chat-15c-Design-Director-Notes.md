@@ -146,6 +146,54 @@ Board builder (DR-420), from 07:24 UTC. Brief: `20261205_Chat-15c-Board-3-Brief.
 - 07:24 UTC: read the board brief whole, board 2's build (its form: words, decisions, helpers, CSS, check, capture), the creative director's chat 15b asks for board 3 and the craft reader's "For Dustin", V5's twelve pages (contact sheet), the twenty-page specs' running order and hand-over 1.5, the scores files, the README's sections, the producer route's log, the print inks file and DD15a-5.2, the DR-409 facts in the engineer's latest A44 facts.
 - 07:26 UTC: a scratch copy of the project for the kit's sketches (`board/proj/`, work/build without exports and node_modules, which is linked; work/research, work/extract). The page of record landed (7ff791a4, 15,393,097 bytes). The browser gate said WAIT at 07:27 (two browsers open).
 
+- 07:29 to 07:31 UTC: the poster sketches in the scratch kit (`board/proj/`, `print-piece.mjs` patched there by `board/patch_poster.py`, restored after; `oa-app.mjs build A48` with `--out`, `--exports` and `--plates` in `board/kit/`, under the lock, on the gate's words): A4's headline in Inter 700 at +0.03 em (0 faults) and A3's poster with no photograph (the first run faulted the line under the headline on 912 against the headline's line box; on 960 and 1,032, 0 faults).
+- 07:30 to 07:33 UTC: paused for CD15c-M2 (above).
+- 07:38 to 07:45 UTC: `board3_build.py` written; the press render of pages 8 and 14; the captures (the reader at 1,440 and 390 px from the page of record, 0a2a7db1; the arrow's sketch, which took three runs: a file:// font and a face added to the page's Inter family both drew nothing, so the sketch sets Inter's four arrows, subset by fontTools, in a family of their own on the arrow spans).
+- 07:46 to 07:48 UTC: **the first build of the board stands**: `work/boards/phase-4/board-3/20261205_Phase-4-Board-3.html`, 126,822 bytes, 66 pictures, folder 67 files, 3.5 MB; one slot open (version 20's link). Built with `--draft` for that slot only.
+
+### Drafts for the editor (W1; W2 for A3 and A4 once the creative director agrees; W3 the reply line)
+
+The board prints these until the editor's words land (`EDITOR` in `board3_build.py`, keys `A1_rec`, `A1_why` and so on, and `W3`). The reply line today: "Board 3: items A1, A3, A4 and C1 as recommended; and by name, items A2, B1 and B2 as recommended." (A5 and B3 ask nothing.)
+
+- **A1, Chapters 24 and 25 as built** (Gate 3 report, section 9; the creative director’s first pass, rescore and second look; this chat’s look).
+  - Recommends: Approve chapters 24 and 25 with the application kit’s files A44 to A49, so they join the settled list.
+  - Why: Every item meets the bar on all six criteria, every file passes its size check, and the board shows each page and piece at true size or at a stated scale.
+- **A2, The print values of the seven brand colors** (DR-356; DD15a-5.2 and 5.3; the print inks file).
+  - Facts: Every press file prints from one table: each color’s screen value converted through GRACoL 2013, the printing industry’s profile for white uncoated stock, keeping colors as measured against the paper and mapping screen black to the darkest the stock holds. Newsprint becomes a light ink flooded on white stock. Charcoal prints its type and fine lines from the black plate alone, over the colors under it. Each value is marked to be proofed.
+  - Recommends: Approve the seven values as the values a printer proofs, Newsprint as a light ink on white uncoated stock, and no Pantone ink until a printer’s proof asks for one.
+  - Why: The values come from the published profile for this stock and change no screen color; only a printed proof can show whether one needs to move.
+- **A3, The poster’s photograph: a placeholder, or no photograph** (15b-CR-1; the craft reader’s “For Dustin” 2; the creative director’s risks; Q-04 stays open).
+  - Facts: Today’s poster carries a labeled placeholder where a commissioned photograph would go: 1,536 by 576 pt, about a sixth of the sheet, holding notes for a photographer. The sketch takes it away. The headline takes the sign scale’s size for a poster with no photograph, 288 pt, the line under it follows, and the date, place, agenda and ask keep their places at the foot, so the sheet reads as two masses with a pause between them.
+  - Recommends: Print the poster with no photograph until one is commissioned. The guide keeps the placeholder as the poster’s photograph form, so a producer with a commissioned picture knows its frame.
+  - Why: A placeholder speaks to a photographer, and no one at a library door should read it; a published brief already drops its placeholder for the same reason, and the poster without one reads finished.
+- **A4, The poster’s headline beside a sign standard’s letter spacing** (15a-DD-1; 15a-AL-7’s measures; the craft and accessibility readers disagree).
+  - Facts: ADA 703.5, the federal standard for permanent signs, asks 10 to 35 percent of a letter’s height between letters. A poster is a temporary sign, which the standard leaves out (216.1), so we read it as a benchmark. The date, time and place set in Inter 700 with a little space between letters and meet it. The headline sets in Inter Tight 800 at chapter 06’s spacing, and its letters stand 0 to 15 percent apart. The craft reader would set sign headlines in Inter 700, so a sign speaks in one voice; the accessibility reader would keep chapter 06’s rules for display type read once from far away. The sketch sets the headline both ways at true size.
+  - Recommends: Keep the headline in Inter Tight 800 at chapter 06’s spacing; the lines a reader acts on, the date, time and place, already set in Inter 700 and meet the benchmark.
+  - Why: At 192 pt its capitals stand 1.94 in tall and read from about 16.5 ft, and in Inter 700 the headline loses the voice that marks it as ours; changing it would change Rules 06.1 and 06.4 for one kind of piece.
+- **A5, A producer’s own explainer and slide** (DR-418; PR-3’s print and slide half; the producer route folder).
+  - Facts: A producer can now make a print piece or a slide with their own words and charts, as they could a research brief: the README has a recipe for each, beside “A research brief”. The engineer proved the route with one explainer and one slide on the invented Wrenfield Public Library, and both pass every check.
+  - Recommends: Information: the route exists for all three types, and a fresh simulated producer reruns the test in chat 16.
+  - Why: Nothing to decide; the test that counts is a producer who has never seen the kit.
+- **B1, The arrow in our own fonts** (BR-S1; the register’s row BR-S1 (the page); Engineer P’s measure).
+  - Facts: Our pillar line sets an arrow between the four pillars. The guide’s Inter and Inter Tight files hold no rightward arrow, so the shell’s pillar row, page 20’s pillar line and the poster’s draw it in whatever face the reader’s system supplies. The press files already embed Inter’s own arrow.
+  - Recommends: Add the four arrows, U+2190 to U+2193, from Inter to the guide’s two Latin font files.
+  - Why: Then the arrow draws in our face on every screen, for 92 to 96 bytes a static face by Engineer P’s measure; the variable files’ cost is not measured, likely a few hundred bytes on the page.
+- **B2, One rule for what an alt must carry** (15b-MS-1; AX-11).
+  - Facts: The kit checks that each picture’s alt carries the words drawn in the picture. It counts a run of words as carried when they appear anywhere in the alt, so an alt can lose a word and still pass, as “03 The” did for “03 The bill”. Chapters 24 and 25 fixed their own alts. The stricter rule would check the approved chapters’ alts too, and any that miss a word would gain it.
+  - Recommends: At the next shared kit change, count a run as carried only when the alt holds it whole, with each approved alt it changes listed before it lands.
+  - Why: An alt is the picture’s words for a reader who cannot see it, and a word missing there goes unseen.
+- **B3, Anything else in approved work** (This chat’s notes; the board’s own reading).
+  - Facts: Nothing else in approved work came up in this chat’s round or in building this board. The short round changed chapters 24 and 25 only, and every approved export, A01 to A43, stayed byte for byte.
+  - Recommends: Nothing to answer.
+  - Why: The engineer’s run orders proved the approved files unchanged.
+- **C1, Low and information-only items, each with its default** (CD-S11, 15b-EV-1, ED15b-2, 15b-MS-2, ER15b-4, ST-6, EP15-4).
+  - Recommends: Each line’s default.
+  - Why: None of these changes what a reader meets today, and each default says when it is done.
+
+**A3 and A4, the studio's call from both drawings at true size (for the creative director's agreement, then the editor's W2):**
+- A3: the form with no photograph until one is commissioned. Drawn, it reads as two masses, the headline at 288 pt with the line under it, then the date block, agenda and ask anchored at the foot as today, with a pause between them where the frame stood; the placeholder is a note to a photographer, and DD15a-2.1 already keeps a published brief free of placeholders. The guide keeps the placeholder form as the photograph form's template (Rule 16.8).
+- A4: keep Inter Tight 800 at chapter 06's spacing. Drawn in Inter 700 at +0.03 em, the headline reads as one more information line and loses the display voice that marks the poster as ours; its capitals already read from about 16.5 ft, the benchmark binds no temporary sign, and the lines a reader acts on meet it. No change to Rules 06.1 and 06.4, so A4 sits in "as recommended", not by name.
+
 ### V5's twelve matched to the twenty (from the twenty-page specs' running order and hand-over 1.5, read against V5's pages)
 
 | V5 page | What it was | Edition 06 page(s) that replace it |
@@ -163,3 +211,27 @@ Board builder (DR-420), from 07:24 UTC. Brief: `20261205_Chat-15c-Board-3-Brief.
 | 11 | Sources and methods | 18, Sources and methods |
 | 12 | Back cover | 20, Back cover |
 | none | | 7, 8, 9, 13, 14, 17 and 19 are new: a day in hours, part two's Prussian opener, the reading key, the timeline, part three's opener, after the meeting, about this brief |
+
+### Requests (board 3)
+
+- **Creative director (via the main session):** A3 and A4's recommendations above, from the sketches at true size (`#x-a3`, `#x-a4` on the board; the scratch kit's proofs in `board/kit/nophoto/exp/` and `board/kit/inter700/exp/`): agree or give yours, so the editor can write W2.
+- **Main session:** version 20's link for the information section (`VERSION_20` in `board3_build.py`); the board builds with `--draft` until it lands.
+- **Editor:** W1 to W3 from the drafts above; a read of the board's text when the main session asks.
+
+### Done (board 3)
+
+- `work/build/scripts/phase-4/board3_build.py` (new), on board 2's form: it imports board 2's CSS, theme script, token reader and banned-word list; a build that reads, `--capture` (one browser, on the gate's words) and `--press` (Ghostscript). Every table stacks under 760 px with each cell named by its head.
+- `work/boards/phase-4/board-3/20261205_Phase-4-Board-3.html` and `img/` (66 lossless WebP): the decisions in DR-368's groups (A1 to A5, B1 to B3, C1 with seven defaults) and the reply line; A2's table with screen and simulated print swatches (the print values back through the profile, relative colorimetric); A3's two posters at one third and their tops at true size; A4's headline at true size both ways with the 15a-AL-7 measures, and both posters at one eighth; A5's two contact sheets; B1's pillar row today and with Inter's arrow at true size and 8x, and page 20's line today; DR-417's block 01 before and after; DR-409's shares (cover, parts, every spread, the booklet) and DR-416's per piece; Rule 24.12's lengths; the press readings, pages 8 and 14 simulated through the profile, and the five rows waiting on a proof; Rule 01.9; the page weight; A1's twenty pages spread by spread with V5's matches, the reader at 1,440 and 390 px, the pieces at true size, the slides at half with slide 3's head at true size, the poster at a third with its headline and labels at true size; the scores table (first pass, rescore, second look, this chat); the README's three sections.
+
+### Tested (board 3)
+
+- Between 07:46 and 07:48 UTC (no clock read between), one browser after "OK to open one", closed: no sideways scroll at 1,440, 1,024, 390 and 360 px (the first run scrolled to 651 px at 390 and 360 on the narrow tables, which now stack); axe 0 violations at 1,440 and 390 px in light and dark, and at 1,024 and 360 px in light.
+- Each build's text check: 0 dashes, 0 filler or corporate words, 0 straight apostrophes between letters, no heading skips, no duplicate ids; one slot (version 20).
+- `check-dimensions.py`: 228 of 228 exports pass (read by the build).
+- The crops read on a contact sheet at reduced size: A4's two headlines, the poster's headline and date block (re-cropped once: the first cut "Thursday,"), slide 3's head, page 20's pillar line and its arrow at 8x, DR-417's block 01 before and after (re-cropped once: a descender stub at the top).
+
+### Not tested (board 3)
+
+- The board in a browser after the last two crops and the shares' wording (rebuilt by 07:48 UTC; the scroll and axe run was on the build before them).
+- A screen reader and a keyboard walk of the board; the Charcoal theme at 1,024 and 360 px.
+- Whether the arrow in page 20's proof and the poster's comes from the same system face as the shell's (read by eye at 8x only).
