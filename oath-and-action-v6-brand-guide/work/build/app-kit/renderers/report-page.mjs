@@ -8,6 +8,14 @@
 // Every word comes from the chapter 24 generator (phase4_ch24_build.py --page-words A44), which serves the editor's module;
 // a word not written yet prints as its key in brackets, ⟦A44.pages.3.headline⟧, and the plate is marked provisional.
 //
+// A producer's own brief (PR-3, chat 15b): a content file with an id from A90 to A99 carries everything itself, and this
+// renderer reads it in place of the generator. Its keys (README.md, "A research brief"): "words", in the shape
+// --page-words A44 prints (series, locked, order, pages, report, reader, view_alts, hyphenation; "order" required);
+// "data", its data file's path from the content file's folder, with its .meta.json sidecar beside it; each page's
+// "chart", a chart id whose spec (s190.json) and dataset the chart kit reads from the content file's folder first; each
+// page's "data_part", the data file's part its printed figures are checked against. A brief with no opener has no parts,
+// so its running foot prints the series' foot_line on every page.
+//
 // Units: points at printed size from the trim's top-left corner (72 to the inch); the page draws at 96 px to the inch, so
 // 1 pt is 4/3 px and the trim is 816 by 1056 px. Every text block is placed by its first baseline (bl), on the 16.5 pt grid
 // or its 2.75 pt fine grid, and build() measures each block's first baseline in Chromium and faults one more than 0.1 pt
@@ -17,6 +25,7 @@
 // PDF, the press PDF through Engineer P's tool), runs the checks and returns the plate's views: one C4 page frame a page
 // (p01 to p20), the parts the rules show (p03-<part>), and the reader (DD15a-3, AL15a-1 to AL15a-7).
 import fs from 'fs';
+import { createRequire } from 'module';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, frame, identity_sprite, mark, plate, symbolize } from '../lib.mjs';
@@ -93,9 +102,12 @@ function style_css() {
 // The generator's A44 entry, or {} until it prints one; stand() records each key a page prints as a stand-in
 let WORDS = null;
 const STANDS = [];
+// PR-3 (chat 15b): a producer's content file (A90 to A99) and its folder, set by render() before any word is read
+let OWN = null;
 function words_all() {
   if (WORDS) return WORDS;
   WORDS = {};
+  if (OWN) { const w = OWN.spec.words || {}; WORDS = w.A44 || w[OWN.spec.id] || w; return WORDS; }
   // OA_REPORT_WORDS names a script that prints the same JSON, for a test before the generator exists; a plate drawn from
   // it is marked provisional (words_from)
   const gen = process.env.OA_REPORT_WORDS || (fs.existsSync(path.join(ROOT, GEN24)) ? path.join(ROOT, GEN24) : null);
@@ -227,7 +239,10 @@ function evidence(n, bl, x = X0(n), w = LIVE_W, tail = '') {
 // DD15a-2.1: the running foot. A 0.75 pt Stone hairline across the live width on unit 44; the words on unit 45: the folio
 // at the outside corner, 12 pt from the publication line
 function foot(n) {
-  const x = X0(n), line = tx(wd(n, 'foot.line'));
+  // PR-3: a brief with no opener has no parts, so no page's foot names one: every page prints the series' foot line
+  const parted = (words_all().order || []).some((o) => o.template === 'opener');
+  const fl = !parted && at(words_all(), ['series', 'foot_line']);
+  const x = X0(n), line = tx(fl || wd(n, 'foot.line'));
   const folio = `<span class="rp-folio">${n}</span>`, pub = `<span class="rp-pub">${line}</span>`;
   return RULE(x, U(44), LIVE_W, 0.75, '--oa-color-border-hairline-on-newsprint', 'rp-foot-rule')
     + T('foot', x, U(45), LIVE_W, verso(n) ? folio + pub : pub + folio, { tag: 'div', cls: `rp-foot ${verso(n) ? 'rp-foot-v' : 'rp-foot-r'}`, attrs: 'data-part="foot" data-artifact="pagination" aria-hidden="true"' });
@@ -281,6 +296,9 @@ function rail(n, ctx, dflt_bl = U(18), floor = 0) {
 const K_PRINT = 16.5 / 21;
 const KIT_CSS = { css: '' };
 async function kit_chart(id, kit_px, faults) {
+  // PR-3: a producer's chart spec in the content file's folder comes first, its dataset read from that folder too
+  const own_sp = OWN && id ? path.join(OWN.dir, `${String(id).toLowerCase()}.json`) : null;
+  if (own_sp && fs.existsSync(own_sp)) return own_chart(own_sp, kit_px, faults);
   if (!id || !fs.existsSync(path.join(ROOT, 'work/build/chart-kit/specs', `${String(id).toLowerCase()}.json`))) {
     faults.push(`chart ${id || '(none named)'}: the chart kit has no spec for it yet`);
     return null;
@@ -295,10 +313,32 @@ async function kit_chart(id, kit_px, faults) {
 // a kit drawing placed at x, top in pt, at its print width; the drawing's own role and name kept (a figure in the PDF)
 // a card form (R4-3): the kit's own HTML for the cards, from K.html_card on the spec's rows, set at kit_px wide
 let KITM = null;
-async function kit_card(sp, kit_px, faults) {
-  if (!KITM) { const m = await import(path.join(ROOT, 'work/build/chart-kit/oa-chart.mjs')); KITM = { m, K: m.load_kit() }; }
-  const { m, K } = KITM;
-  const res = m.run_spec(sp, { grounds: ['newsprint'], widths: [1440], spec_path: path.join(ROOT, 'work/build/chart-kit/specs', `${sp.id.toLowerCase()}.json`), sweep: false, no_narrow: true });
+async function kitm() {
+  if (!KITM) { const m = await import(path.join(ROOT, 'work/build/chart-kit/oa-chart.mjs')); KITM = { m, K: m.load_kit(), C: createRequire(import.meta.url)(path.join(ROOT, 'work/build/chart-kit/checks.js')) }; }
+  return KITM;
+}
+// PR-3: a producer's chart, drawn by the chart kit from the content file's folder as kit-frame.mjs's chart_still draws the
+// guide's own (the same run, drawing, checks, source line and block)
+async function own_chart(sp_path, kit_px, faults) {
+  const { m, K, C } = await kitm();
+  const sp = JSON.parse(fs.readFileSync(sp_path, 'utf8'));
+  const o = { grounds: ['newsprint'], widths: [1440, 390], spec_path: sp_path, sweep: false, no_narrow: true, data_dir: OWN.dir };
+  if (/cards$|^step-by-step$|^calendar$|^by-the-numbers$/.test(sp.form)) return kit_card(sp, kit_px, faults, o);
+  const res = m.run_spec(sp, o);
+  const d = K.draw(sp, res.rows, { width: kit_px, ground: 'newsprint', tokens: m.TOK.newsprint, extra: m.extra_rows({ datasets: res.datasets }) });
+  const fl = [...res.faults, ...C.check_drawing(sp, d, m.TOK.newsprint, `${kit_px} px on newsprint`)];
+  const vb = d.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const fig = K.figure(sp, res.rows, { id: `ks-${sp.id.toLowerCase()}`, svg: '<!--ks-->', guide: true });
+  const src = (fig.match(/<p class="oac-source"[^>]*>[\s\S]*?<\/p>/) || [null])[0];
+  const block = (fig.match(/<div class="oac-src">[\s\S]*?<\/div>/) || [null])[0];
+  if (!src) fl.push('the chart kit wrote no source line (p.oac-source)');
+  KIT_CSS.css = m.kit_parts().css;
+  faults.push(...fl.map((x) => `${sp.id} at ${kit_px} kit px: ${x}`));
+  return { spec: sp, svg: d.svg, w: vb ? +vb[1] : kit_px, h: vb ? +vb[2] : d.height, faults: [], src, block, css: KIT_CSS.css };
+}
+async function kit_card(sp, kit_px, faults, own_o = null) {
+  const { m, K } = await kitm();
+  const res = m.run_spec(sp, own_o ? { ...own_o, widths: [1440] } : { grounds: ['newsprint'], widths: [1440], spec_path: path.join(ROOT, 'work/build/chart-kit/specs', `${sp.id.toLowerCase()}.json`), sweep: false, no_narrow: true });
   faults.push(...res.faults.map((x) => `${sp.id}: ${x}`));
   const html = K.html_card(sp, res.rows, { ground: 'newsprint', tokens: m.TOK.newsprint, id: `rp-${sp.id.toLowerCase()}` });
   KIT_CSS.css = KIT_CSS.css || m.kit_parts().css;
@@ -334,7 +374,9 @@ const TEMPLATES = {};
 let ROWS = null;
 function data_rows(part) {
   if (!ROWS) {
-    const t = fs.readFileSync(path.join(ROOT, DATA), 'utf8').trim().split('\n');
+    // PR-3: a producer's brief reads its own data file, named from its content file's folder
+    const file = OWN && OWN.spec.data ? path.resolve(OWN.dir, OWN.spec.data) : path.join(ROOT, DATA);
+    const t = fs.readFileSync(file, 'utf8').trim().split('\n');
     const split = (l) => { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
     const h = split(t[0]);
     ROWS = t.slice(1).map((l) => Object.fromEntries(split(l).map((v, i) => [h[i], v])));
@@ -342,8 +384,12 @@ function data_rows(part) {
   return part === '*' ? ROWS : ROWS.filter((r) => r.part === part);
 }
 function data_check(n, what, words, part, field, ctx) {
+  // PR-3: a page's "data_part" in the content file names the part its figures come from; a figure is held when a row of
+  // that part carries it as its value or as its printed figure
+  const own = ((OWN && OWN.spec.pages) || []).find((q) => q.n === n);
+  if (own && own.data_part) part = own.data_part;
   const rows = data_rows(part);
-  const want = rows.map((r) => String(r[field]));
+  const want = [...new Set(rows.flatMap((r) => [String(r[field]), ...(r.figure != null && r.figure !== '' ? [String(r.figure).replace(/\D/g, '')] : [])]))];
   const got = words.map((x) => String(x).replace(/\D/g, ''));
   const off_ = got.filter((g) => !want.includes(g));
   if (want.length && off_.length) ctx.faults.push(`page ${n}: ${what} print ${off_.join(', ')}, which the data file's ${part} rows (${want.join(', ')}) do not hold (DV15-5)`);
@@ -448,7 +494,8 @@ TEMPLATES.cover = async (n, P, ctx) => {
     return RULE(x, bl - 24.75, SPAN(5), 0.75, '--oa-color-border-strong-on-newsprint')
       + T('h4', x, bl, SPAN(5), `<span class="rp-label rp-actnum">${tx(a.section_number || '')}</span>${tx(a.name || '')}`, { cls: 'rp-act' });
   }).join('') + `</div>`;
-  h += T('label', x, U(44), SPAN(5), tx(rw('series.date')), { attrs: 'data-part="date"' });
+  // PR-3: the cover's own date where its words give one, else the series'
+  h += T('label', x, U(44), SPAN(5), tx(opt(n, 'date') || rw('series.date')), { attrs: 'data-part="date"' });
   return h;
 };
 
@@ -1282,6 +1329,9 @@ function order(spec) {
 }
 
 export async function render(spec) {
+  // PR-3: a producer's content file (A90 to A99) with its own words reads them, its data and its charts from its own folder
+  OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
+  if (OWN) { WORDS = null; ROWS = null; }
   const { report, pages } = order(spec);
   STANDS.length = 0;
   const html = [], all = [];
@@ -1291,10 +1341,12 @@ export async function render(spec) {
     all.push(...ctx.faults);
   }
   const total = report.pages.length;
+  if (OWN && !(words_all().order || []).length) all.push(`${spec.id}: its words carry no "order" (the running order, as --page-words A44 prints it; README.md, "A research brief")`);
+  if (OWN && OWN.spec.data && !fs.existsSync(path.resolve(OWN.dir, OWN.spec.data))) all.push(`${spec.id}: its data file ${OWN.spec.data} is not in its content file's folder`);
   return {
     id: spec.id, type, css: css(), html: html.map((x) => x.html).join(''), pages: html, total, faults: all, stands: [...new Set(STANDS)],
-    words_records: Object.keys(words_all()).length && !process.env.OA_REPORT_WORDS ? [{ generator: GEN24, id: 'A44' }] : [],
-    words_from: Object.keys(words_all()).length && !STANDS.length && !process.env.OA_REPORT_WORDS ? GEN24 : 'stand-ins (⟦key⟧) or a test script until the chapter 24 generator prints A44',
+    words_records: OWN ? [] : Object.keys(words_all()).length && !process.env.OA_REPORT_WORDS ? [{ generator: GEN24, id: 'A44' }] : [],
+    words_from: OWN ? `${spec.id}'s content file` : Object.keys(words_all()).length && !STANDS.length && !process.env.OA_REPORT_WORDS ? GEN24 : 'stand-ins (⟦key⟧) or a test script until the chapter 24 generator prints A44',
     switch_words: 'Show the page grid',
     plate: { head: spec.plate_head, line: spec.plate_line },
   };

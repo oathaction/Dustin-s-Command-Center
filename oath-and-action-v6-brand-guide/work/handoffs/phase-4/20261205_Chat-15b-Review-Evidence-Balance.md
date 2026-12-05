@@ -96,3 +96,29 @@ Written December 5, 2026 by the evidence and balance reader, from 03:58 UTC. Wor
 - Any real person or office reading the pieces; every reader in place 5 is my own reading.
 
 Outside my lens, for the editor: the cover's reading text reads "Report · The Public record" where page 19 prints "The Public Record".
+
+## 7. Fix pass sign-off
+
+Read from 04:35 UTC on the specs as regenerated, the words modules, A45 to A49's exports built 04:32 to 04:33 UTC, and the `.pptx` (python-pptx). Chat 14b's form: the kit's check, the words that state or frame a figure, the labels, the reading guide, the source line and the Illustrative label. A44 is not rebuilt, so its chart words are read from the specs and `phase4_ch24_words.py`; each page is read again on A44's build of record.
+
+**Checks run.** `oa-chart.mjs check s100 s101 s102 s104 s105 s106 s108 s109 s110`, under the lock after the browser gate's "OK to open one" (04:36 UTC): all nine PASS, 0 faults. `ch24_25_chart_data_check.py`: 41 passed, 0 faults (ST-13 closed). Every spec diffed by script against commit 44b7945b, the review's base: S99, S103 and S107 unchanged, as Engineer P says; the counts in `eac-primary-types-2026-counts.csv` unchanged.
+
+**SO-20, the explainer's back (S106), on the 04:32 UTC build: signed off.** The Louisiana note now reads "from 2026, its primaries for the U.S. Senate, top court, utility regulator and state school board are party primaries, where voters in no party choose one.", which agrees with Louisiana's Types of Elections page and with the sheet's own definitions. The source line names Act 7 of the 2026 Regular Session beside Act 1, retrieved December 5, 2026, and the spec's line equals the sidecar's printed line. The definitions now set as one two-column band, then the note, then the source line as one block at full measure, and `pdftotext` reads it in order from "Source:" (ST-1 and ST-2 closed). Bars, counts, title, measure line and reading guide are unchanged and hold. A note that is not printed: the by-state sidecar's qualification still says "Two states changed type by law after the file", which overstates Louisiana, whose count does not change; for Engineer P when the file is next written.
+
+**SO-21, the explainer's front (S107): holds.** The drawing and its data did not change; "As of December 1, 2026" replaces "Checked December 1, 2026", with its chip beside it, and agrees with the spec's title and measure line. The sheet is now dated December 5, 2026 (the editor's call: no source postdates the sheet), and the letter that encloses it is dated December 5 too.
+
+**NB-1, read as built: closed.** Front: block 02 "02 Which primary": "A voter enrolled in another party can vote in that primary only by leaving their party 20 days or more before it."; the deck "whom it affects". Both agree with M.G.L. c. 53, § 38. Slide 2: the title "A voter enrolled in one party / can't vote in another party's primary.", the head "Which primary" and the foot "02 Which primary · 4 of 12"; its notes give §§ 37 and 38 and the 20-day step. Rule 25.3 reads "whom it affects".
+
+**NB-2, read as built: closed.** Slide 3's head "03 Who votes" and foot "03 Who votes · 5 of 12"; its notes open "This chart counts reported voting in the November general elections of 2020 and 2024 across the United States, so it says nothing about primaries or any state's primary rule." S04's title, grade line, measure line, short source line, alt and the rest of its notes are unchanged from its approved spec. Rule 25.6 now asks for the section to name what the chart measures and for the notes to open on the chart's scope.
+
+**Other chart words, signed off.**
+- ST-3 and ST-4 on the front: "As of December 1, 2026, eight states had this rule and 15 had open primaries." in block 01, outside the label; block 03 under its label keeps only the invented bill and dates.
+- ST-5: one label at the ask card's head; ST-7: slide 2's notes name Unite America Institute's count as the atlas's claim CL1700 states it; ST-8: chapter 25's intro says "our count of primary types from the Election Assistance Commission's table"; ST-10: A47's data-slide alt quotes the slide's own title.
+- S100: "Source: Town clerk, public comment procedure, section 3, revised March 2026."
+- S101 and S102: "Source: Town budget for fiscal 2026, table 4."
+- S104, S105 and S108: "Source: Her household's budget, October 2026.", and page 18's household row, "Her household's budget and her work schedule, October 2026", names the same record (ST-11 closed in the words).
+- S103's evidence line on page 12, "From the town clerk's procedure, before and after March 2026", agrees with its source line.
+- S110's alt now counts the six events the spec draws (the old alt said seven), and its note names the brief's date. One wording for the editor, not a condition: "the council can move any of them" also covers our January 12, 2027 report, which is ours to move; "the council can move its meeting, and our report follows its decision" says it exactly.
+- S109's `span_labels` ("9 a.m. to 5 p.m.", "7 to 9 p.m.") agree with the data file's hours, but they are in `phase4_ch24_words.py` only: `s109.json` does not carry them yet. I sign the words; page 7 is read again once the spec and A44 carry them.
+
+**Not signed yet.** Nothing in chapter 25. In chapter 24, every changed chart word is signed on the spec and the words module, but no page is signed until A44's build of record draws it. Still open from my report: ST-6 is a known limit recorded by the editor for board 3, ST-12's column waits on the design director and Engineer R, and both "For Dustin" items stand (the Question 3 line is drafted in the editor's notes, not placed).
