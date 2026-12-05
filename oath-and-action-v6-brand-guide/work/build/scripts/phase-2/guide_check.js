@@ -1650,11 +1650,15 @@ async function codeMatch(page) {
       const fx = ((box.x % 1) + 1) % 1, fy = ((box.y % 1) + 1) % 1;
       await harness.setViewportSize(tall ? { width: vp.width, height: h + 96 } : vp);
       const js = pl.js ? `<script>${pl.js}<\/script>` : '';
-      await harness.setContent(`<!doctype html><html lang="en" data-oa-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">`
-        + (env.fontCss ? `<style>${env.fontCss}</style>` : env.fonts.map((u) => `<link rel="stylesheet" href="${u}">`).join('')) + `<style>${env.tokens}</style><style>body { margin: 0; font: var(--oa-type-body) }</style>`
-        + `<style>${pl.css || ''}</style></head><body><div id="oa-harness" style="display:flow-root;width:${box.w}px;margin:${48 + fy}px 0 0 ${Math.floor(box.x) + fx}px">${pl.html || ''}</div>${js}</body></html>`, { waitUntil: 'networkidle' });
-      await harness.evaluate(() => document.fonts.ready);
-      await harness.mouse.move(0, 0);
+      // the pasted copy at the stage's own sub-pixel place, moved by (nx, ny) px for QC14d-1's second look below
+      const draw = async (nx, ny) => {
+        await harness.setContent(`<!doctype html><html lang="en" data-oa-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">`
+          + (env.fontCss ? `<style>${env.fontCss}</style>` : env.fonts.map((u) => `<link rel="stylesheet" href="${u}">`).join('')) + `<style>${env.tokens}</style><style>body { margin: 0; font: var(--oa-type-body) }</style>`
+          + `<style>${pl.css || ''}</style></head><body><div id="oa-harness" style="display:flow-root;width:${box.w}px;margin:${48 + fy + ny}px 0 0 ${Math.floor(box.x) + fx + nx}px">${pl.html || ''}</div>${js}</body></html>`, { waitUntil: 'networkidle' });
+        await harness.evaluate(() => document.fonts.ready);
+        await harness.mouse.move(0, 0);
+      };
+      await draw(0, 0);
       // round 2 (CA-S1): the computed styles, element by element; a landmark the live stage draws as a group keeps its styles
       const sa = await page.evaluate(styleList, [sel, STYLE_PROPS]);
       const sb = await harness.evaluate(styleList, ['#oa-harness', STYLE_PROPS]);
@@ -1669,7 +1673,7 @@ async function codeMatch(page) {
       if (tall) { await page.setViewportSize(vp); await page.waitForTimeout(150); }
       out.stages++;
       if (Buffer.compare(a, b) === 0) { out.results.push({ set: pl.set, theme, same: true, w: Math.round(box.w), h: Math.round(box.h), tall }); continue; }
-      const d = await harness.evaluate(async ([x64, y64, tol, span]) => {
+      const diff = (bb) => harness.evaluate(async ([x64, y64, tol, span]) => {
         const load = (s) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'data:image/png;base64,' + s; });
         const [x, y] = await Promise.all([load(x64), load(y64)]);
         if (x.width !== y.width || x.height !== y.height) return { size: `${x.width} by ${x.height} in the guide, ${y.width} by ${y.height} pasted` };
@@ -1709,9 +1713,26 @@ async function codeMatch(page) {
           else if (edge < span) { flat++; if (!firstOff) firstOff = { x: px, y: py, by: m, flat: true }; }
         }
         return { pixels: n, max, total: W * H, flat, big, ring, shiftedRows: rows.size, shiftedCols: cols.size, firstOff };
-      }, [a.toString('base64'), b.toString('base64'), EDGE_TOL, EDGE_SPAN]);
-      const edgesOnly = !d.size && d.big === 0 && d.flat === 0 && d.shiftedRows <= EDGE_ROWS && d.shiftedCols <= EDGE_ROWS;
-      out.results.push({ set: pl.set, theme, same: false, edgesOnly, tall, ...d });
+      }, [a.toString('base64'), bb.toString('base64'), EDGE_TOL, EDGE_SPAN]);
+      const within = (r) => !r.size && r.big === 0 && r.flat === 0 && r.shiftedRows <= EDGE_ROWS && r.shiftedCols <= EDGE_ROWS;
+      let d = await diff(b);
+      let edgesOnly = within(d), nudge = null;
+      // QC14d-1 (chat 15b): deep in a 15 MB page Chromium rounds a live stage's straight edges from single-precision
+      // positions the copy, drawn 48 px from its own top, never meets (D4-1034: c-18-tracker's dark stage at 390 px, 1 row
+      // and 6 columns a pixel apart, passed with the stage moved 0.625 px). When the only differences are such shifted rows
+      // and columns, the copy is drawn again a quarter or half pixel across or down, as the stage's own place can set it,
+      // and the first placement within EDGE_ROWS counts. A difference on a flat area, a larger difference, a size and the
+      // computed styles stay as strict as before, so a stage whose drawing drifts still fails.
+      if (!edgesOnly && !d.size && d.big === 0 && d.flat === 0) {
+        for (const [nx, ny] of [[0, 0.25], [0, -0.25], [0, 0.5], [0, -0.5], [0.25, 0], [-0.25, 0], [0.5, 0], [-0.5, 0],
+          [0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]]) {
+          await draw(nx, ny);
+          const bn = await harness.locator('#oa-harness').screenshot();
+          const dn = Buffer.compare(a, bn) === 0 ? { pixels: 0, max: 0, total: d.total, flat: 0, big: 0, ring: 0, shiftedRows: 0, shiftedCols: 0 } : await diff(bn);
+          if (within(dn)) { d = { ...dn, before: { shiftedRows: d.shiftedRows, shiftedCols: d.shiftedCols } }; edgesOnly = true; nudge = [nx, ny]; break; }
+        }
+      }
+      out.results.push({ set: pl.set, theme, same: false, edgesOnly, tall, nudge, ...d });
       if (!edgesOnly) out.bad.push({ set: pl.set, theme, why: d.size ? `draws ${d.size}` : `${d.pixels} of ${d.total} pixels differ, by up to ${d.max} of 255; ${d.big} by more than ${EDGE_TOL} off an edge shift, ${d.flat} on a flat area, ${d.shiftedRows} row(s) and ${d.shiftedCols} column(s) a pixel apart; first at ${JSON.stringify(d.firstOff)}` });
     }
   }
