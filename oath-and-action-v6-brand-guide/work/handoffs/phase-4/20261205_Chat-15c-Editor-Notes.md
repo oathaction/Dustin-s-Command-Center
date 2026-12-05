@@ -6,8 +6,68 @@ phase4_ch25_words.py: DR-417 done, 06:27 UTC
 
 ## Where I am
 
-Item 1 (DR-417) is in `phase4_ch25_words.py`; `phase4_ch25_build.py --page-words A45` prints the new block 01. Now reading what quotes or relies on block 01 on the explainer, then items 2 and 4.
+- 06:27 UTC: item 1 (DR-417) written; `phase4_ch25_build.py --page-words A45` prints the new block 01.
+- 06:34 UTC: item 1's read-through, item 2 (CD-S16), item 3's CR-S14 (the main session's relay of the design director's request) and item 4 (ED15b-1) done. Item 3's CD-S14 waits on a request from the engineer; AX-12 and CD-S15 need no words. Handing back.
+
+## Routine calls
+
+- D4-xxx | Slide 3's measure line reads "Citizens who reported voting, percent, by age, November 2020 and 2024, U.S.; scale from 40", one line of 90 characters, and S04's whole measure line joins the speaker notes after S04's title | CR-S14, the design director's one-line form. The line changes S04's form only: "by age" is Table A-1's own name, "November 2020 and 2024" is the source line's period for the two presidential elections, and chapter 14 asks the measure line to say where a scale above zero starts, so "scale from 40" stays
+- D4-xxx | Rule 25.6 now says the slide's measure line takes one line and names what the chart counts, its period, its place and where its scale starts; its "On the slide" and "In the notes" rows say the same | The rule and its plate must agree once slide 3 prints the short form
+- D4-xxx | ED15b-1: Rule 24.4's "Color in print" row keeps no measured figure, and D4-1206 stands | This round rebuilds A44 (DD15b-1, CD-S14), so 04:54 UTC's build stops being the build of record, and nothing checks a figure in a rule against the build that follows. The build already fails outside 60 to 85 percent, which is what the rule asks, and board 3 shows the shares from the new build of record
+- D4-xxx | CD-S16: Rule 24.9's caption, its correct alt and the `p11-head` view's alt name the crop from the kicker to the source line, in the page's order | CD-S9 took the crop down to the source line; the alts follow the caption so a screen reader hears what the picture shows
+- D4-xxx | `HYPHENATION` keeps "unenrolled", which the explainer no longer prints | The list goes into every chapter 25 piece's words, so removing an entry changes every piece's words for no change in any drawing
+
+## Words for
+
+- **Engineer, A47 (CR-S14):** `PIECES['P05']['measure_line']` is "Citizens who reported voting, percent, by age, November 2020 and 2024, U.S.; scale from 40". It is 90 characters and 1,598.9 px at Inter 400, 36 px (Inter 4.0's advance widths, no kerning), 81 px inside the 1,680 px line. `speaker_notes` gain one paragraph, S04's whole measure line (154 characters), as the third, after S04's title and before its notes. The slide PDF's notes page, the `.pptx` notes and the reading PDF's text grow by it; D4-1231 lets notes run to a second page. The module stops with an error if S04's measure line loses any part the short form names, or if the short form passes 90 characters.
+- **Engineer, A45 (DR-417):** block 01 sets ten lines by a greedy wrap at 160 pt (Inter 4.0 Regular, 11 pt, no kerning). The tightest line is the fifth, "ballot. On November 3, 2026," at 153.6 pt, and "voters rejected Question 3," sits whole on the sixth. If the proof splits "November 3" or "Question 3" across lines, or breaks "Ques-tion" at the soft hyphen (a name, which the hyphenation rule never breaks), tell me and I glue them with no-break spaces, as block 03's dates are.
+- **Design director, chapter 25:** Rule 25.6's rule text and its "On the slide" and "In the notes" rows changed (CR-S14). The "In the notes" row names the whole measure line, as your Requests line suggested.
+- **Evidence reader (later):** sign slide 3's short measure line against S04 (above) and DR-417's block 01. S04's own words and figures did not change.
 
 ## Done
 
-- **Item 1, DR-417.** `phase4_ch25_words.py`, `PIECES['P01']['front']['blocks'][0]` (`'01 The rule now'`). Was: "In Massachusetts, a party’s members vote only in its primary, and an unenrolled voter, in no party, chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate on one primary ballot, 61 to 39 percent." Now: "In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent." The comment above it says DR-417 is applied and why. Reason: DR-417, Dustin's "As recommended" on Q15b-8.
+Every change is in `work/build/scripts/phase-4/phase4_ch25_words.py` or `phase4_ch24_words.py`.
+
+1. **Item 1, DR-417.** `PIECES['P01']['front']['blocks'][0]` (`'01 The rule now'`). Was: "In Massachusetts, a party’s members vote only in its primary, and an unenrolled voter, in no party, chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate on one primary ballot, 61 to 39 percent." Now: "In Massachusetts, a party’s members vote only in its primary, and a voter in no party chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which would have put every candidate for Congress and state office on one primary ballot, 61 to 39 percent." The comment above it says DR-417 is applied, why "Congress and state office" (M.G.L. c. 50, § 1) and why the first sentence was trimmed (ten lines). Reason: DR-417, Dustin's "As recommended" on Q15b-8.
+   - Read on the explainer for anything that quotes or leans on block 01. The front's alt names the three block heads only and stays. The grid view's alt quotes no block text and stays. Rule 25.3 says "the rule now" and quotes nothing, so it stays. No chapter 25 caption quotes block 01.
+   - "Unenrolled": the explainer no longer prints it. Block 01 now says "a voter in no party", and the back's glossary already says "voters in no party" for the open-to-unaffiliated type, so the front and back use one term. No gloss is needed. "Enrolled" first appears in block 02 ("A voter enrolled in another party ... by leaving their party"), which glosses itself. Slide 2's speaker notes define "unenrolled" on their own and stay.
+   - `front_source_line` keeps its figures and source: Yes 1,036,345 and No 1,613,458 give 39.1 and 60.9 percent, so "61 to 39 percent" holds.
+2. **Item 2, CD-S16.** `R['24.9']` in `phase4_ch24_words.py`.
+   - `correct_caption` was "Page 11’s head: the kicker, the evidence line, the spread’s headline and the measure line." It now reads "Page 11 from its kicker to its source line: the headline that states the chart’s finding, the measure line and the reading guide, then the evidence line, the bars with their values, the notes and the source line."
+   - `correct_alt` now reads "An evidence page from its kicker to its source line: a two-line headline, a line naming the units counted and a short reading guide, then a label reading Illustration with a line naming the town’s budget, three bars with their values, a note and a source line."
+   - `VIEW_ALTS['p11-head']` now reads "Page 11 at true size from its kicker to its source line: the spread’s headline The council sets the hours that 40 of 100 units buy., the measure line and the reading guide, then the evidence label Illustration with its grade line, three bars, public hours 40 units, the dark bar, facilities 35 and access 25, the notes and the source line."
+   - The parts and their order come from `specs/a44-research-brief-01.json`'s `p11-head` parts, the words `a44.json` draws in that view and page 11's proof.
+3. **Item 3.**
+   - **CR-S14:** written as the design director asked (Words for, above). Rule 25.6's rule now reads "...with its evidence label and grade line. ... On the slide, the measure line takes one line and names what the chart counts, its period, its place and where its scale starts. A short source line names the publisher and the survey. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own title, its whole measure line, its notes and its whole source line." The row "On the slide" now reads "The measure line in one line, 90 characters or fewer; the publisher and the survey, in 60 characters or fewer", and "In the notes" now reads "The chart’s scope first, then its own title, its whole measure line, its notes and its whole source line".
+   - **CD-S14:** no request yet. The engineer starts page 12's chip flush first.
+   - **AX-12, CD-S15:** no words needed, and none asked for.
+4. **Item 4, ED15b-1.** I kept D4-1206: a figure in a rule changes with each build, and this round's A44 rebuild replaces the build of record the figure would come from (routine call above).
+
+## Requests
+
+None. The main session already relayed CR-S14.
+
+## Not fixed
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| ED15b-1 | Fix brief 4.1, item 1 | Rule 24.4's "Color in print" row | No measured figure in the row | None: D4-1206 stands (routine call above) | A figure in a rule drifts with each build, and this round replaces the build of record | Closed by the call above, unless Dustin asks for the figure at board 3 |
+| ED15c-1 | My read for CD-S16 | `s-24-9-correct`, page 11's reading guide inside the crop | The crop's reading guide opens "The lanes name who acts at each step", and the lanes are page 10's drawing, outside the crop | Leave it, since it is page 11's own guide for the spread and the crop shows the page as printed; or end the crop above the reading guide | The crop is the engineer's spec, and CD-S9 chose it | Open, for the creative director's look |
+
+## Tested
+
+- `python3 -I work/build/scripts/phase-4/phase4_ch25_build.py --page-words A45`, 06:27 UTC: block 01 prints the new text exactly. Later `--page-words A47`: slide 3's `measure_line` is the short form, and its notes' third paragraph is S04's whole measure line.
+- Both word modules run with `python3 -I` after every edit, the new guards included.
+- A sweep in my scratch (`c15c/editor/sweep.py`) checked 1,249 strings printed by both modules (pieces, pages, charts, chapter words, rules) and 16 more strings (view alts and the deck) read by import. It found no em or en dashes, no straight quotes, no exclamation marks and no filler or corporate words from the list (genuinely, really, truly, actually, leverage, underscore, reflect and others). I also read every changed string by eye against chapter 02's rules.
+- I measured widths with fontTools on Inter 4.0 Regular (`/usr/share/fonts/opentype/inter/`, version 4.000) using a greedy wrap.
+  - DR-414's printed wording sets 10 lines. The Congress wording with the old first sentence sets 11. DR-417's wording sets 10. These match chat 15b's figures.
+  - S04's whole measure line measures 2,668.8 px at 36 px, the design director's 2,669.
+- I viewed page 11's proof (`20261205_Research-Brief-01-Page-11-Proof-1632x2112.png`, reduced). I read `p11-head`'s parts in the A44 spec and the words `a44.json` draws in that view.
+- Approved Rule 23.13 says nothing about a slide's measure line, so the short form does not conflict with it.
+
+## Not tested
+
+- I ran no kit build, generator `--check` or browser. A45, A47 and `s-24-9-correct` have not been seen with the new words, and the engineer's line checks decide the fit.
+- My line counts come from a greedy wrap on advance widths. They ignore kerning, the browser's line breaking and the renderer's soft hyphens.
+- "At true size" in the `p11-head` alt comes from the earlier alt. I did not measure it again.
+- I did not open any source again. M.G.L. c. 50, § 1 and the Question 3 figures come from the evidence reader's chat 15b sign-off and the module.

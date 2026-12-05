@@ -145,6 +145,12 @@ function style_css() {
 
 const sign_css = () => Object.entries(SIGN).map(([k, [f, w, size, lh, tr, caps, tab]]) => `.pp-${k}{font-family:var(--oa-type-${f === 'it' ? 'title' : 'body'}-font-family);font-style:normal;font-weight:${w};font-size:${size}pt;line-height:${lh}pt;letter-spacing:${tr}em;${caps ? 'text-transform:uppercase;' : ''}${tab ? 'font-variant-numeric:tabular-nums;' : ''}}`).join('\n');
 
+// chat 15c (AX-12): a sign label one step under its item on the sign scale (the design director's row "(chat 15b, AX-12)"):
+// the 30 pt chip (.pp-chip-s) with every measure scaled by size / 30, so its padding, keyline and space keep their proportion
+const chip_sign = (size) => {
+  const k = size / 30, n = (v) => r3(v * k);
+  return `.pp-chip-s${size}{display:inline-block;box-sizing:content-box;margin-left:${n(18)}pt;padding:${n(6)}pt ${n(13.5)}pt ${n(3)}pt;border:${n(2)}pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:${size}pt;line-height:${n(21.75)}pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}`;
+};
 export function css() {
   return `
 .pp-piece{position:relative;box-sizing:border-box;width:816px;height:1056px;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
@@ -155,6 +161,7 @@ export function css() {
 ${style_css()}
 ${sign_css()}
 .pp-chip-s{display:inline-block;box-sizing:content-box;margin-left:18pt;padding:6pt 13.5pt 3pt;border:2pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:30pt;line-height:21.75pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
+${[48, 64].map(chip_sign).join('\n')}
 .pp-chip-t{display:inline-block;box-sizing:content-box;margin-left:12pt;padding:3.5pt 8pt 2pt;border:1.25pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:18pt;line-height:13pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .pp-b{display:inline-block;vertical-align:baseline}
 .pp-ph{position:absolute;box-sizing:border-box;margin:0;border:2pt solid var(--oa-color-border-strong-on-newsprint)}
@@ -359,6 +366,10 @@ async function p01_back(spec, W0, faults) {
     // follow it at the full measure, one block each, so the source reads in one order and each retrieved date stays with
     // its record (the balanced columns split the source mid-sentence under the note)
     // DR-414 (chat 15b, the second pass): the front's Question 3 record on its own line after the source line
+    // chat 15c (CD-S15): measured and kept. In the glossary's two columns (246 pt), one paragraph a citation and a column
+    // breaking only between citations, the note and the sources take 16 lines in the taller column (11 and 16 as built,
+    // ending 44 pt into the foot zone); run on inside each column, the best whole-citation split takes about 15 by those
+    // lines, against the 13 lines of the full measure, where the back has about 9 pt left above the foot zone (Not fixed)
     + glossary + `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p>`
     + (B.front_source_line ? `<p>${tx(B.front_source_line)}</p>` : '') + `</div></div>`;
   // DD15a-4.1: the back's foot is face A's
@@ -440,7 +451,10 @@ async function p06_poster(spec, W, faults) {
   h += placeholder6(96, 864, 1536, 672, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
   h += T('sinfol', 96, 1680, PS6(12), runs(wd(W, id, 'date'), 'pp-chip-s'), { attrs: 'data-part="date"' });
   h += T('sinfo', 96, 1776, PS6(12), tx(wd(W, id, 'time')), { attrs: 'data-part="time"' });
-  h += T('sinfo', 96, 1848, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s'), { attrs: 'data-part="place"' });
+  // chat 15c (AX-12): the venue's label one step under the venue, 48 pt, after it on its line (it ends on 1,346 pt of 1,632);
+  // the line may not wrap (a build fault)
+  h += T('sinfo', 96, 1848, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s48'), { attrs: 'data-part="place"' });
+  CHECKS.push({ sel: '[data-part="place"]', last_max: 1848, what: 'the venue and its label (one line)' });
   // chat 15b (15-MS-2; CR-S7 as the main session ruled it with CD-S8): "Bring a question" starts at the third agenda
   // column's edge (column 9, 1,136 pt) over columns 9 to 12, its label on the room's baseline, its line wrapping to two
   // lines (1968 and 2016); the room keeps columns 1 to 8, and their words stand 24 pt apart at least (a build fault)

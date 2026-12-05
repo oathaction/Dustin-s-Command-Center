@@ -61,6 +61,7 @@ const SREC = (st) => { const s = STY[st]; return { face: s.face, weight: s.w, si
 const STANDS = [];
 const NOTES = [];
 const TABLE = { html: '' };   // layout faults a provisional build reports and places (content file "provisional": true)
+const ONE_LINE = [];   // chat 15c (CR-S14): blocks that must set on one line, read in the slide as drawn: { view, sel, what }
 function wd(o, key, where) {
   const v = key.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
   if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v;
@@ -157,14 +158,18 @@ function content(s, deck, where) {
 }
 async function data(s, deck, where, faults, spec) {
   let h = head(s, deck, where);
-  // the evidence chip and grade line, right-aligned at x 1800 on the header's baseline
+  // chat 15c (CR-S14, DD15a-4.3's P05 row): the evidence chip and grade line leave the header row's right end and set at the
+  // left, under the section label, at x 120 on baseline 192 (unit 8), one line in columns 1 to 12, as the report and the
+  // explainer set theirs under the kicker; the header row keeps the lockmark and the section label only
   const ev = `${tx(wd(s, 'evidence_label', where))}`, gl = tx(wd(s, 'grade_line', where));
-  deck.push({ kind: 'text', style: 'caption', x: 1800 - SPAN(8), bl: 132, top: top_px('caption', 132), w: SPAN(8), runs: [{ text: plain(s.evidence_label), chip: true }, { text: '  ' + plain(s.grade_line) }], align: 'right', role: 'evidence', ...SREC('caption') });
-  h += `<p class="sd-t sd-caption sd-ev" data-bl="132" style="left:${1800 - SPAN(8)}px;top:${top_px('caption', 132)}px;width:${SPAN(8)}px;text-align:right"><span class="sd-evchip sd-label">${ev}</span><span class="sd-evgrade">${gl}</span></p>`;
-  // "A47 fit" (the design director, 02:32 UTC): the title in one line on 240, the measure line on 312 and 360, S04 at its
+  deck.push({ kind: 'text', style: 'caption', x: 120, bl: 192, top: top_px('caption', 192), w: SPAN(12), runs: [{ text: plain(s.evidence_label), chip: true }, { text: '  ' + plain(s.grade_line) }], align: 'left', role: 'evidence', ...SREC('caption') });
+  h += `<p class="sd-t sd-caption sd-ev" data-bl="192" data-part="evidence" style="left:120px;top:${top_px('caption', 192)}px;width:${SPAN(12)}px"><span class="sd-evchip sd-label">${ev}</span><span class="sd-evgrade">${gl}</span></p>`;
+  // "A47 fit" (the design director, 02:32 UTC), with chat 15c's CR-S14: the title in one line on 288 (was 240), the measure
+  // line in one line on 360 (was two, on 312 and 360; the slide's own short form, a second line a build fault), S04 at its
   // full 600 kit px from 408 (it stands 201 kit px at every width), ending 970.8, by 984
-  h += T(deck, 'title', 120, 240, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
-  h += T(deck, 'caption', 120, 312, SPAN(12), wd(s, 'measure_line', where), { role: 'measure' });
+  h += T(deck, 'title', 120, 288, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
+  h += T(deck, 'caption', 120, 360, SPAN(12), wd(s, 'measure_line', where), { role: 'measure', attrs: 'data-part="measure"' });
+  ONE_LINE.push({ view: 'data', sel: '[data-part="measure"]', what: 'the measure line' }, { view: 'data', sel: '[data-part="evidence"]', what: 'the evidence line' });
   const id = String(spec.chart || 's04').toLowerCase();
   // EP15-3 (the design director, chat 15): S04 at 498 kit px across columns 1 to 10 (1,396 px) from 504; if it passes 984,
   // the next narrower width that ends by 984, never under the desk arrangement's 480 kit px
@@ -186,6 +191,7 @@ const KEYS = ['cover', 'content', 'data'];
 export async function render(spec) {
   STANDS.length = 0;
   NOTES.length = 0;
+  ONE_LINE.length = 0;
   let all = {};
   try { all = page_words(GEN25); } catch (e) { all = {}; }
   const Wd = all[spec.id] || {};
@@ -208,6 +214,7 @@ export async function render(spec) {
       layers: [{ x: 120, y: 96, w: 1680, h: 888, label: ((s.legends || {})[key] || [])[0] || (STANDS.push(`⟦${where}.legends.${key}.0⟧`), `⟦${where}.legends.${key}.0⟧`) }] });
   }
   return { id: spec.id, type, css: css(), kit_css, place_kit_css: false, views, faults, html, decks, W: Wd, stands: [...new Set(STANDS)],
+    one_line: [...ONE_LINE],
     words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: Wd.switch || (Wd.deck && Wd.deck.switch) || (STANDS.push(`⟦${spec.id}.switch⟧`), `⟦${spec.id}.switch⟧`) };
 }
 
@@ -225,6 +232,35 @@ export async function build(args) {
   facts.layout_notes = [...NOTES];
   if (NOTES.length) { console.log(`  ${spec.id} provisional, layout notes: ${NOTES.length}`); NOTES.forEach((x) => console.log('    ' + x)); }
   facts.stands = r.stands;
+  // chat 15c (CR-S14): a block that must set on one line (slide 3's evidence line and measure line), its lines counted in the
+  // slide as drawn: each letter's box outside a chip, grouped by its line's top; a second line fails the build
+  for (const c of r.one_line || []) {
+    const p = await browser.newPage({ viewport: { width: W, height: H } });
+    await p.goto('file://' + path.join(dir, `export-${c.view}.html`), { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    const got = await p.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const tops = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        if (n.parentElement.closest('.sd-chip, .sd-evchip')) continue;
+        for (let i = 0; i < n.length; i++) {
+          if (!n.data[i].trim()) continue;
+          const rr = document.createRange(); rr.setStart(n, i); rr.setEnd(n, i + 1);
+          const b = rr.getBoundingClientRect();
+          if (b.width && !tops.some((t) => Math.abs(t - b.top) < 4)) tops.push(b.top);
+        }
+      }
+      const rr = document.createRange(); rr.selectNodeContents(el);
+      const xs = [...rr.getClientRects()].filter((b) => b.width > 0.5);
+      return { lines: tops.length, right: xs.length ? Math.round(Math.max(...xs.map((b) => b.right)) * 10) / 10 : null };
+    }, c.sel);
+    await p.close();
+    facts[`one_line_${c.view}_${c.what}`] = got;
+    if (!got) faults.push(`${c.view}: ${c.what} is missing`);
+    else if (got.lines > 1) faults.push(`${c.view}: ${c.what} sets ${got.lines} lines, not one (CR-S14)`);
+    else console.log(`  ${spec.id} ${c.view}: ${c.what} on one line, its words ending at ${got.right} px (the live area to 1800)`);
+  }
   const date = o.date_set ? o.date : (spec.export_date || o.date);
   const title = plain(r.W.title || (r.W.deck && r.W.deck.title) || `⟦${spec.id}.title⟧`);
   if (!(r.W.title || (r.W.deck && r.W.deck.title))) faults.push(`a stand-in where words are not written yet: ⟦${spec.id}.title⟧`);

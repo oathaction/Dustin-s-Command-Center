@@ -1336,9 +1336,13 @@ R['24.9'] = {
               ('Red', 'None in evidence; the subject ink marks the named bar'),
               ('Full-page form', 'A route in its lanes across the whole page, its headline on the facing page')],
     'builders': ['Draw each chart from its spec with the kit, never by hand.'],
-    'correct_caption': 'Page 11’s head: the kicker, the evidence line, the spread’s headline and the measure line.',
-    'correct_alt': ('The top of an evidence page: a small label reading Illustration, a line naming the town’s budget, '
-                    'a two-line headline and a line naming the units counted.'),
+    # CD-S16 (chat 15c): the crop holds page 11 down to its source line (CD-S9), so the caption and alt name it all.
+    'correct_caption': ('Page 11 from its kicker to its source line: the headline that states the chart’s finding, '
+                        'the measure line and the reading guide, then the evidence line, the bars with their values, '
+                        'the notes and the source line.'),
+    'correct_alt': ('An evidence page from its kicker to its source line: a two-line headline, a line naming the units '
+                    'counted and a short reading guide, then a label reading Illustration with a line naming the '
+                    'town’s budget, three bars with their values, a note and a source line.'),
     'failure_caption': ('<strong>Fails Rule 24.9.</strong> A bar chart drawn across the fold loses its middle bar to '
                         'the stitch.'),
     'failure_alt': 'Two facing pages with a bar chart running across the fold, one bar split by it.',
@@ -1700,8 +1704,11 @@ VIEW_ALTS = {
                     'with the numeral 01 and the Explain pillar icon.'),
     'p05-photo': ('Page 5 in its photograph form: the headline, the quote, a 3:1 frame marked Placeholder with the shot '
                   'written in it, and three short columns of text.'),
-    'p11-head': ('The head of page 11 at true size: the kicker, the evidence label Illustration with its grade line, the '
-                 'spread’s headline The council sets the hours that 40 of 100 units buy., and the measure line.'),
+    # CD-S16 (chat 15c): the view runs from the kicker to the source line (CD-S9), in the page's order.
+    'p11-head': ('Page 11 at true size from its kicker to its source line: the spread’s headline The council sets the '
+                 'hours that 40 of 100 units buy., the measure line and the reading guide, then the evidence label '
+                 'Illustration with its grade line, three bars, public hours 40 units, the dark bar, facilities 35 and '
+                 'access 25, the notes and the source line.'),
     's06-figures': ('The case study spread’s two figures on one baseline: 20, units of 100 left after the bills, on the '
                     'left, and 0, hours a week open while she is free, on the right, each beside its chart’s title.'),
     'p16-card': ('Page 16’s ask card at true size: a thin red band across its top, the day 10 set large beside Tuesday, '

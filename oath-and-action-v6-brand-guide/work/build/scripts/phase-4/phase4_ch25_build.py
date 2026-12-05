@@ -320,9 +320,16 @@ def _pf_fields(col, c):
     if col == 2:
         return {'count': c.get('count', 0), 'min_ppi': c.get('min_ppi') or '', 'ok': bool(c.get('at_300_ppi_or_more'))}
     if col == 3:
-        inks = c.get('inks', [])
-        tac = max((x.get('total', 0) for x in inks), default=0)
-        return {'count': len(inks), 'tac': f'{tac:g}', 'ok': tac <= 280}
+        # PR-7 (chat 15c): the highest total ink is the separations' largest total, overprint simulated (the summary's
+        # tac_max, on page tac_max_page), never the largest single vector ink, which read 261 on A45's front where its
+        # separations read 276.1. The cell passes only where the press check passes and the figure it prints is at or
+        # under the limit, so no cell prints a figure over 280 beside "Passes."
+        if c.get('tac_max') is None:
+            raise Waiting('the preflight summary has no tac_max for a press file (run preflight_summary.py --write '
+                          'after the builds)')
+        tac, lim = c['tac_max'], c.get('tac_limit', 280)
+        return {'count': c.get('count', len(c.get('inks', []))), 'tac': f'{tac:g}', 'page': c.get('tac_max_page') or '',
+                'ok': bool(c.get('passes')) and tac <= lim}
     if col == 4:
         return {'pages': c.get('pages', ''), 'bookmarks': c.get('bookmarks', 0), 'lang': c.get('lang', ''),
                 'ok': bool(c.get('tagged')) and bool(c.get('verapdf_ua1'))}

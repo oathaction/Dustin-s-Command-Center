@@ -51,6 +51,18 @@ _SHORT = 'Source: U.S. Census Bureau, Current Population Survey.'
 for _p in ('U.S. Census Bureau', 'Current Population Survey'):
     if _p not in S04['source_line']:
         raise SystemExit(f'S04’s source line no longer holds “{_p}”: the data slide’s short line must change')
+# CR-S14 (chat 15c): the data slide's measure line in one line, 90 characters at most, inside 1,680 px at the slide's
+# caption size (Inter 400, 36 px; 1,599 px by Inter 4.0's advance widths), so the evidence line can move under the
+# section label. It changes S04's form only: the measure, the population, the age groups, the period, the place and
+# where the scale starts are S04's ("by age" as Table A-1 names it; "November 2020 and 2024" as its source line dates
+# the two presidential elections). S04's whole measure line goes to the speaker notes after its title.
+_SHORT_MEASURE = 'Citizens who reported voting, percent, by age, November 2020 and 2024, U.S.; scale from 40'
+for _p in ('Citizens who reported voting', 'percent', 'by age group', '2020 and 2024 presidential elections',
+           'United States', 'the scale runs from 40 to 80 percent'):
+    if _p not in S04['measure_line']:
+        raise SystemExit(f'S04’s measure line no longer holds “{_p}”: the data slide’s short measure line must change')
+if len(_SHORT_MEASURE) > 90:
+    raise SystemExit('The data slide’s short measure line runs past 90 characters (CR-S14)')
 
 PIECES = {
     # ============================================================================== P01, the one-page explainer, two faces
@@ -301,12 +313,14 @@ PIECES = {
         'evidence_label': S04['evidence_label'],
         'grade_line': S04['grade_line'],
         # DR-373's form, as Rule 23.13 sets it for S04: a two-line title and a short source line on the slide, with
-        # S04's own title, its notes and its whole source line in the speaker notes and the reading PDF's text.
+        # S04's own title, its whole measure line (CR-S14, chat 15c), its notes and its whole source line in the
+        # speaker notes and the reading PDF's text.
         # One line of 38 characters at most (the design director's A47 fit, 02:32 UTC); S04's whole title opens the
         # speaker notes, and its whole source line closes them (DR-373's form).
         'title': ['The age gap in reported voting grew.'],
         'chart_alt': S04['alt'],
-        'measure_line': S04['measure_line'],
+        # CR-S14 (chat 15c): one line on 360, the short form above; S04's whole line is in the speaker notes.
+        'measure_line': _SHORT_MEASURE,
         'source_line': _SHORT,
         'source_line_full': S04['source_line'],
         'foot': '03 Who votes · 5 of 12',
@@ -314,7 +328,8 @@ PIECES = {
         'speaker_notes': ([[_run('This chart counts reported voting in the November general elections of 2020 and '
                                  '2024 across the United States, so it says nothing about primaries or any state’s '
                                  'primary rule.')]]
-                          + [[_run(S04['title'])]] + [[_run(x)] for x in S04['notes']] + [[_run(S04['source_line'])]]),
+                          + [[_run(S04['title'])]] + [[_run(S04['measure_line'])]]
+                          + [[_run(x)] for x in S04['notes']] + [[_run(S04['source_line'])]]),
     },
     # ============================================================================== P06, the event poster
     'P06': {
@@ -675,10 +690,12 @@ R['25.5'] = {
 R['25.6'] = {
     'title': 'Put a real chart on a data slide, its short source on the slide and its whole source in the notes.',
     'rule': ['A data slide draws an approved chart from the chart kit at its width on the slide divided by 2.8, so '
-             'its smallest labels print at 36 px or more, with its evidence label, grade line and measure line. Its title states the finding in a line or two, and its '
-             'section names what the chart measures. A short source line naming the publisher and the survey sits on '
-             'the slide. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own '
-             'title, its notes and its whole source line. An election chart never pairs a red line with a blue one.'],
+             'its smallest labels print at 36 px or more, with its evidence label and grade line. Its title states the finding in a line or two, and its '
+             'section names what the chart measures. On the slide, the measure line takes one line and names what the '
+             'chart counts, its period, its place and where its scale starts. A short source line names the publisher '
+             'and the survey. The speaker notes and the reading file’s text open on the chart’s scope, then carry its '
+             'own title, its whole measure line, its notes and its whole source line. An election chart never pairs a '
+             'red line with a blue one.'],
     'why': ('People in the room read the title and the bars, and anyone who opens the file later needs the whole '
             'source, so the speaker notes carry it.'),
     'basis': ('Rules 13.6, 14.7 and 23.13; our founder and editor’s answers of November 6, 2026, on party colors, '
@@ -688,8 +705,10 @@ R['25.6'] = {
                         'chart spans 1,680 px of slide and draws at 600 kit px'),
               ('Title', 'A line or two, stating the finding'),
               ('Section', 'Named for what the chart measures'),
-              ('On the slide', 'The publisher and the survey, in 60 characters or fewer'),
-              ('In the notes', 'The chart’s scope first, then its own title, its notes and its whole source line')],
+              ('On the slide', 'The measure line in one line, 90 characters or fewer; the publisher and the survey, '
+                               'in 60 characters or fewer'),
+              ('In the notes', 'The chart’s scope first, then its own title, its whole measure line, its notes and its '
+                               'whole source line')],
     'builders': ['Paste the whole source line into the speaker notes before you shorten the slide’s.'],
     'correct_caption': 'The data slide with our chart of the gap in reported voting by age, at a quarter of true size.',
     'correct_alt': ('A light slide with the one-line title The age gap in reported voting grew., a dumbbell chart of '
