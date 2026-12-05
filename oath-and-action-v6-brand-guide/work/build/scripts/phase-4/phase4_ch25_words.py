@@ -83,8 +83,9 @@ PIECES = {
                  'text': [_run('H.99011', LABEL),
                           _run(' would let a voter enrolled in one party choose any party’s primary ballot, as the 15 '
                                'states with open primaries do.'),
-                          _run(' The committee hears it on Tuesday, December 15.', LABEL),
-                          _run(' Written testimony is due by Monday, December 14.', LABEL)]},
+                          # No-break spaces keep each weekday with its date and label (Engineer P's line check).
+                          _run(' The committee hears it on Tuesday,\u00a0December\u00a015.', LABEL),
+                          _run(' Written testimony is due by Monday,\u00a0December\u00a014.', LABEL)]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
             'tracker': {
@@ -158,10 +159,26 @@ PIECES = {
         # The plate's one overlay layer and its switch (chapter 23's form).
         'switch': 'Show the live area',
         'legend': 'Live area: every word sits 0.5 in or more inside the trim.',
+        # The grid view (Rule 25.1's plate): its alt and each style's name, printed with its size and leading.
+        'grid': {
+            'alt': ('The explainer’s front beside the print scale: the twelve-column grid from x 54 to 558 drawn over the '
+                    'sheet, and each type style named with its size and leading in points, set in the explainer’s own '
+                    'words.'),
+            'styles': {'display': 'Display', 'headline': 'Headline', 'h3': 'Subhead H3', 'quote': 'Quote',
+                       'intro': 'Intro', 'h4': 'Subhead H4', 'body': 'Body', 'caption': 'Caption', 'label': 'Label'},
+        },
+        # One line for each overlay layer, by view, in the order the renderer draws them.
+        'legends': {'front': ['Live area: every word sits 0.5 in or more inside the trim.'], 'back': ['Live area: every word sits 0.5 in or more inside the trim.'],
+                    'grid': ['Twelve columns of 31 pt, from x 54 to 558.']},
     },
     # ============================================================================== P02, the letterhead
     'P02': {
         'name': 'Letterhead',
+        'alt': ('A Letter page on white with the wordmark at its head and the web address at the right, a letter dated '
+                'December 1, 2026 to an Illustrative committee chair, signed by Dustin Cathcart, Founder and Editor, and '
+                'a footer with our tagline and our editorial commitment.'),
+        'switch': 'Show the live area',
+        'legends': {'letter': ['Live area: every word sits 0.5 in or more inside the trim.']},
         'masthead': [[_run('Oath & Action')], [_run(ADDRESS, LABEL)]],
         'wordmark_read_aloud': WORDMARK_READ,
         'date': 'December 1, 2026',
@@ -169,8 +186,8 @@ PIECES = {
         'paragraphs': [
             [_run('Thank you for scheduling the hearing on H.99011', LABEL),
              _run(' for December 15. I enclose the one-page explainer we give residents and our 90-second testimony '
-                  'script. Both explain the current rule and what the bill would change, and they show a resident how '
-                  'to testify, whatever their view.')],
+                  'script. Both explain the current rule and what the bill would change, and they show residents how '
+                  'to testify for or against it.')],
             [_run('Several of our readers plan to testify in person, some for the first time.')],
         ],
         'close': 'With respect,',
@@ -185,6 +202,10 @@ PIECES = {
     # ============================================================================== P03, slide: cover
     'P03': {
         'name': 'Slide, cover',
+        'alt': ('A slide on Prussian, our dark blue, with the wordmark, the kicker Explainer · Open primaries, the title '
+                'Who votes in the primary that decides the seat?, our tagline and a line naming the hearing on H.99011, '
+                'an Illustrative bill, on December 15, 2026.'),
+        'legends': {'cover': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'wordmark_read_aloud': WORDMARK_READ,
         # Rule 01.21: a content label, then the topic after a middle dot; the hearing's date moves to the audience line.
         'kicker': 'Explainer · Open primaries',
@@ -201,6 +222,11 @@ PIECES = {
     # ============================================================================== P04, slide: content
     'P04': {
         'name': 'Slide, content',
+        'section_label': '02 Who it leaves out',
+        'alt': ('A slide on Newsprint with the section number 02, the title A voter enrolled in one party has no say in '
+                'another party’s primary., two sentences on why the primary decides the seat in Massachusetts, and a '
+                'source line.'),
+        'legends': {'content': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'section_number': '02',
         'title': ['A voter enrolled in one party', 'has no say in another party’s primary.'],
         'body': ('In most districts the general election is easy to predict, so the contest that decides the seat is a '
@@ -219,6 +245,11 @@ PIECES = {
     # ============================================================================== P05, slide: data (S04)
     'P05': {
         'name': 'Slide, data',
+        'section_label': '02 Who it leaves out',
+        'alt': ('A slide on Newsprint with the evidence label Finding, the title The gap in reported voting between '
+                'citizens 18 to 24 and 65 and over grew to 27 points., S04’s dumbbell chart of reported voting by age '
+                'group in 2020 and 2024, and a short source line naming the Census Bureau’s survey.'),
+        'legends': {'data': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'evidence_label': S04['evidence_label'],
         'grade_line': S04['grade_line'],
         # DR-373's form, as Rule 23.13 sets it for S04: a two-line title and a short source line on the slide, with
@@ -235,6 +266,12 @@ PIECES = {
     # ============================================================================== P06, the event poster
     'P06': {
         'name': 'Event poster',
+        'alt': ('A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the '
+                'headline The hearing & the vote., a placeholder for a photograph of a resident at a hearing '
+                'microphone, the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part '
+                'agenda and a card under a red band to save a seat.'),
+        'switch': 'Show the live area',
+        'legends': {'poster': ['Live area: every word sits 0.5 in or more inside the trim.']},
         # Rule 01.21 and Rule 01.22: an Act piece's kicker is its label alone; the workshop is invented, so the label
         # follows it, and "Free" moves to the time line.
         'kicker': [_run('Act · How to take part', LABEL)],
@@ -266,7 +303,7 @@ PIECES = {
              'text': ('You get 90 seconds. Name the rule and where it falls short before you ask the committee for what '
                       'you want. Then practice in pairs.')},
             {'time': '7:40 p.m.', 'head': 'In the room',
-             'text': 'Where witnesses sit and sign in, and what the committee hears from them.'},
+             'text': 'Where witnesses sit and sign in, and how the committee hears each witness.'},
         ],
         'ask': [_run('Save a seat at oathandaction.org/workshop.', LABEL)],
         'icon_read_aloud': 'Testify',
@@ -277,6 +314,17 @@ PIECES = {
     # ============================================================================== P07, the table tent
     'P07': {
         'name': 'Table tent',
+        'alts': {
+            'flat': ('The tent’s flat sheet, 11 by 17 in: face A upside down above the dashed score at 8.5 in, reading '
+                     'Find your hearing on the sign-in list., and face B upright below it, reading Sign in here before '
+                     'the workshop starts., each with the Illustrative workshop’s place and our wordmark.'),
+            'standing': ('The tent’s two faces standing upright side by side: face A, for people arriving, reads Find '
+                         'your hearing on the sign-in list., and face B, toward the room, reads Sign in here before the '
+                         'workshop starts., each naming the Illustrative workshop at Wrenfield Public Library.'),
+        },
+        'switch': 'Show the two faces',
+        'legends': {'flat': ['Face A, turned upside down above the score.', 'Face B, upright; the score at 8.5 in.'],
+                    'standing': ['Face A, toward arrivals.', 'Face B, toward the room.']},
         'face_a': {
             'kicker': 'Sign in here',
             'message': ['Find your hearing', 'on the sign-in list.'],
@@ -293,6 +341,13 @@ PIECES = {
         },
     },
 }
+
+# The slides as one deck (A47): its document title, for the slide PDF and the .pptx's properties, and its switch.
+DECK = {
+    'title': 'Who votes in the primary that decides the seat?',
+    'switch': 'Show the slide grid',
+}
+
 
 # ================================================================================================ hyphenation
 # The design director's rule (the 15a specs, 1.7, item 2, chat 15): a word breaks only in a measure under 40

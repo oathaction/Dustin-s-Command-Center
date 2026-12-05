@@ -6,6 +6,7 @@ Written December 5, 2026 by the editor (oa-editor). Started 01:15 UTC.
 
 - 01:15 UTC: reading the brief, chapter 02's rules and chat 15a's words.
 - 01:23 UTC: item 1's first pass done: both modules written with chat 15a's words carried across (checked by script, "Tested"). The shape is under "Contracts" below, for the design director and both engineers. Next: item 2, the open rows; then item 3 once "Running order: done" appears.
+- 02:18 UTC: Engineer P's EP15-1 words written (Done, item 11); both generators' `--check` under the lock: 0 waiting, 0 words not written. Handed back.
 - 02:12 UTC: Rule 25.9's `cells`, `pieces` and `fail_row` written (Done, item 10); both generators' `--check` under the lock: chapter 24, 27 specimens, chapter 25, 19 specimens, 0 waiting and 0 words not written in each. Handed back.
 - 02:07 UTC: the fix round of addenda 7.2 and 7.3 done (Done, item 9); handed back.
 - 02:02 UTC: items 1 to 5 done or written as "Not fixed" (ED15-1 to ED15-3). Both generators' `--check` report 0 words not written. Handing back.
@@ -127,6 +128,8 @@ Neither engineer nor the design director had written a contract at 01:23 UTC, so
 
 10. **Rule 25.9's table words (02:12 UTC).** `R['25.9']['cells']` (templates for `size`, `fonts`, `images`, `ink` and `reading`, ending in a full stop, then `pass` "Passes." or `fail` "Fails."; `none` "No press file" for the slides), `pieces` (A44 Research brief 01 to A49 Table tent) and `fail_row` ("Explainer, press file: Inter embedded as Type 3. Fails."). Read from the summary at 02:12 UTC, the table will print three things the design director and Engineer P should see before it ships: every piece's images cell reads "Images placed: 0. Fails." because the summary has no `at_300_ppi_or_more` for a file with no images; every ink cell is empty in the summary, so it reads "Inks: 0; highest total ink: 0 percent. Passes."; and A44's row fails twice (fonts: 2 as Type 3; reading file: veraPDF's UA-1 check false). The words state the figures as the summary holds them.
 
+11. **Engineer P's EP15-1 words (02:16 to 02:18 UTC), in `phase4_ch25_words.py`.** Every view's alt: P01's `grid['alt']` (front and back had theirs), P02's `alt`, P03 to P05's `alt`, P06's `alt`, P07's `alts['flat']` and `alts['standing']`. P01's `grid['styles']`, the nine style names (Display, Headline, Subhead H3, Quote, Intro, Subhead H4, Body, Caption, Label). P04's and P05's `section_label`, "02 Who it leaves out". `legends`, by view in the renderers' layer order, on every piece, and `switch` words ("Show the live area", "Show the slide grid", "Show the two faces"). `DECK['title']`, the slides' document title, "Who votes in the primary that decides the seat?". The line check's four lines: block 3's two dates now keep their weekday with a no-break space ("Tuesday,\u00a0December\u00a015." and "Monday,\u00a0December\u00a014.", each with its label); the letter's first paragraph ends "for or against it."; the poster's third agenda part ends "how the committee hears each witness." The back's 47 pt overflow (EP15-2) waits for the design director's re-fit; no words cut there.
+
 ## Contradictions found
 
 Between a stated rule and a demonstration, with location:
@@ -139,6 +142,11 @@ Between a stated rule and a demonstration, with location:
 7. **DR-308 against the design director's colophon row.** DR-308 itself says DR-102 holds for the colophon, and DR-102 prints no address there; the colophon names "the editor" alone (routine call).
 
 ## Requests
+
+### ED15-R5, for EP15-1 (02:18 UTC)
+
+1. **Design director:** `phase4_ch25_build.py --page-words A47` prints `pieces` and `slides` alone; please add the module's `DECK` (`title`, `switch`) to that dict, since Engineer P's `slide-deck.mjs` reads the deck's title from `W.title`.
+2. **Engineer P:** the legend lines are `legends[view]` (a list, in your layers' order) and the switch is `switch`, on each piece's words; A47's switch is `DECK['switch']`. Your renderers still print hard-coded `⟦legend: …⟧` labels and `⟦legend switch⟧` until they read these keys.
 
 ### ED15-R4, after the fix round (02:07 UTC)
 
