@@ -462,12 +462,16 @@ W = {
         'address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be '
         'proofed on press before a run.',
     ],
-    # CD-S10: the design director draws the family on one stage at one scale, each piece named with its size.
-    'opener_caption': ('The pieces that travel with a report, drawn at one scale, each named with its size: the '
-                       'explainer’s two faces, the letterhead, three slides, the poster and the tent.'),
-    'opener_alt': ('The printed and presented pieces side by side at one small scale, each named with its size: a '
-                   'two-sided explainer and a letterhead on Letter sheets, three slides at 16:9, a poster of 24 by 36 '
-                   'in and a folded table tent.'),
+    # CD-S10: the design director draws five views on one stage at one physical scale, each named with its size
+    # under it (one line each, as short as the explainer's 58 px at 390 px allows).
+    'opener_caption': ('The pieces that travel with a report, drawn at one scale: the explainer’s front, the letterhead, '
+                       'the cover slide, the poster and the table tent standing, each named with its size.'),
+    'opener_alt': ('Five printed and presented pieces side by side at one small scale, each named with its size: the '
+                   'explainer’s front and the letterhead on Letter sheets, the cover slide at 13.33 by 7.5 in, the '
+                   'poster at 24 by 36 in and the table tent standing, each face 11 by 8.5 in.'),
+    'opener_pieces': {'A45': 'Explainer, 8.5 by 11 in', 'A46': 'Letterhead, 8.5 by 11 in',
+                      'A47': 'Slide, 13.33 by 7.5 in', 'A48': 'Poster, 24 by 36 in',
+                      'A49': 'Table tent, 11 by 8.5 in a face'},
     'groups': [
         ('25.1', 'Print', 'The shared scale and the brand’s colors in CMYK.'),
         ('25.3', 'The pieces', 'The explainer, the letterhead, the slides, the poster and the tent.'),

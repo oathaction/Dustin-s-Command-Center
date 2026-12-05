@@ -8,9 +8,12 @@ Engineer R (oa-engineer), chat 15b fix pass, Phase 4. Owns `work/build/app-kit/r
 - 04:20 UTC: addendum 6.1 adds CE-4 (page 9's band draws four labels), CE-9 (page 7's table and reading guide if they fit, with the design director) and CE-16 (the reading PDF's lowercased "record"). Found that `oa-app.mjs build A44 --out X --exports Y` still writes `plates/a44.json` into the repository (`--plates` defaults to `work/build/app-kit/plates/`), so every scratch build here also passes `--plates $ER/plates`, a copy of the plates folder.
 - 04:22 UTC: edits made in `report-page.mjs` and the two content files, not yet built: DR-409's check (R15b-C1 under Contracts), DD15-8's soft hyphens, CE-4, CE-16, CR-M2, CR-M3, CR-S1, CR-S4, CR-S16. Addenda 6.2 to 6.5 add ST-12 (waits on the design director's template), CR-S3 (waits on the design director's size), BR-S1, CD-M1, CD-M2, CD-M6, CD-S1, CD-S5, CD-S9, CD-S11, AX-2, AX-3, AX-5, AX-7, AX-8 and AX-9. One scratch build after the next batch.
 
+- 04:28 UTC: first scratch build (`$ER/build1.log`): DR-409's figures as D4-1176 counted them; 6 faults, all words or the caps check's own whitespace (fixed since).
+- 04:34 UTC: in the renderer since: PR-6, PR-7, PR-9, AX-2, AX-3, AX-7, BR-S1 with AX-9, CD-S1, CD-S5, CD-S11 (in part), CR-S2, CR-S3, CR-S13; PR-1's check in `tools/app_plates.py`. Next: PR-3, then the build of record.
+
 ## Shared-file edits (announced before each)
 
-- 04:52 UTC: **`tools/app_plates.py`** (PR-1): a check that fails the guide's placement when one application type's style names a class that another type's plate markup carries (the kit's shared frame classes, `oa-app-*`, excepted). No placement changes; proof: the strict build's page before and after, byte for byte, and the check's report on today's plates. Engineer P and the main session told here.
+- 04:32 UTC: **`tools/app_plates.py`** (PR-1): a check that fails the guide's placement when one application type's style names a class that another type's plate markup carries (the kit's shared frame classes, `oa-app-*`, excepted). No placement changes; proof: the strict build's page before and after, byte for byte, and the check's report on today's plates. Engineer P and the main session told here.
 
 ## Routine calls
 
@@ -33,6 +36,32 @@ The build of A44 (and of A03, page 3 alone) measures every page's proof PNG with
 **For the editor:** quote a figure only from a build of record's output. The scratch build's figures are under "Tested"; the build of record after "Readers done" prints the figures to quote.
 
 ## Done
+
+Each item with what changed (files: `work/build/app-kit/renderers/report-page.mjs` unless named).
+
+- **4.2.1 DR-409 in the build.** `"shares": "report"` left `specs/a44-research-brief-01.json` and `specs/a03-report-page.json`. The renderer measures every page's ground, shares and dark panels (the kit's chat 11 definition, joined by `screen_shares.join_panels`), then prints each page, each spread, each part and the booklet as facts and fails only on DR-409's four limits (contract R15b-C1). A03 prints page 3's facts and its red limit. Scratch build 04:28 UTC: the cover 78.9 percent Newsprint, 0 dark panels, red 0.03; one dark page in each part (4, 8, 14); the opening spreads 49.0, 45.5 and 48.7 (facts); the booklet 73.9 Newsprint, 18.0 Charcoal, 4.3 Prussian, 0.28 red; no page past 5 percent red (page 20 at 3.93).
+- **4.2.2 DD15-8.** Key confirmed: `A44.hyphenation`, printed by the generator since 04:11 UTC. `soft_hyphens()` rewritten: every listed break with four letters each side (so "unaffiliated" takes all three of its breaks, after 4, 7 and 8 letters; the design director's note counts "ated" as three, it is four), any case, text between tags only, never the block's last word. The line check now also fails a line that breaks a word where the list does not, and the same word broken on the same line in a neighbouring column (DD15a-1.7.2). Each page's output line names its soft hyphens. On the scratch build no block under 40 characters fails the rag test, so no page takes a soft hyphen: pages 1 to 20 break as the list allows, with no hyphenated line at all.
+- **CE-4.** Page 9's band draws all four labels in columns 1, 4, 7 and 10, three columns each, glosses at most two lines (a fault past two); the design director's specs row agrees.
+- **CE-9.** Not drawn: neither page 7's table nor its reading guide fits a slot (the design director's measures, 04:16 UTC, and the proof). The editor changes the claim.
+- **CE-16.** The Illustrative chip's glue now holds the whole kicker, so each kicker is one run and takes its own case ("Report · The Public Record", "The record"); the build fails on two capitalised runs whose capitals match and whose case differs.
+- **CR-M2 and CD-M1.** A page drawn in another form for a rule plate (page 5's photograph form) is set, measured and set again as the twenty pages are, and takes their collision test and template faults; its three texts start one unit under the longest head's last line.
+- **CR-M3 and CD-M6.** `top_children()` lacked `<col>` among the void elements, so page 18's table never reached the `p18-table` view; fixed, a view now fails when a named part or its crop's end is missing, and the crop ends one unit under the second record's rule (`"until_pad": 16.5` in A44's content file).
+- **CR-S1 and CD-M2.** Page 3's heads share one slot as tall as the longest head, so the three bodies start on one baseline.
+- **CR-S2, CR-S3, CR-S13** (the design director's rows of 04:24 UTC). Page 11's evidence line moves to the chart label's row (330), ending in the chart label; page 12 gains its evidence line on 247.5 (the editor's `evidence_label` and `grade_line` still to come); page 13 takes page 12's head: Headline 32/33 on 115.5, the intro on 181.5, the evidence line on 247.5, the drawing from 264, notes on 561, the source line on 610.5, the rail from 561.
+- **CR-S4.** The booklet map's numbers sit at each page's outer edge, as folios do.
+- **CR-S16.** Page 19's L6 strip is placed by the lockmark's ink (7.95 to 116.5 of its 123.5 box), so its ink ends on 552 and its foot on 693; the colophon hangs 33 pt over that ink.
+- **BR-S1 and AX-9.** The pillar line sets "→" between the words, each arrow hidden from the tags and the words block, with a plain space outside it.
+- **CD-S1.** The cover's part numerals set in tabular figures.
+- **CD-S5.** Page 12's cards drop their own names; the count words over each name it.
+- **CD-S9.** Page 11's crop (`p11-head`) now takes the reading guide, the drawing, the notes and the source line; `p01-crop` left the content file, since the design director's generator places page 1's own view for Rule 24.5.
+- **AX-2.** The reader's head is an h3 (`renderers/report-page.mjs` and `work/build/guide/code/c-24-report-reader.css`), each page's head an h4, subheads h5, lists as lists, page 5's quote a blockquote with its speaker in the figure's caption, rail notes a div.
+- **AX-3.** Each part view's alt gains every run its crop draws that the alt does not carry ("Its words: ..."), as `kit-frame.mjs` does; a run still missing fails the build.
+- **AX-7.** On pages 3, 6 and 7 the heading comes before its figure in the markup; every block keeps its drawn place.
+- **PR-1 (the check).** `tools/app_plates.py`: a selector of one type's style whose classes another type's plate carries fails the guide build through the hook's warning, outside the seventeen type pairs approved chapters 16 to 23 share by design. A planted `.pp` rule against an atlas plate's `<svg class="pp">` fails it; the repository's plates pass; the hook's self-test passes.
+- **PR-6.** The reading PDF's outline takes each heading's own words (Engineer P's `heading_words()`).
+- **PR-7.** The booklet map paints the light pages' outlines first and the dark pages over them, so no black-plate line overprints Prussian.
+- **PR-9.** `data-bl`, `data-artifact` and `data-template` leave every view once the checks have run; the build prints the bytes saved.
+- **CD-S11 (in part).** A lone page sits centred in the opening's frame (`c-24-report-reader.css`), and the pacing strip carries a bar under each view that the reader's script shows for the view on screen (`c-24-report-reader.js`, `data-oa-strip`).
 
 ## Requests
 
