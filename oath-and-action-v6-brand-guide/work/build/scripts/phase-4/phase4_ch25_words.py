@@ -233,7 +233,8 @@ PIECES = {
         'body': ('In most districts the general election is easy to predict, so the contest that decides the seat is a '
                  'low-turnout primary. In Massachusetts, a party’s members vote only in its primary.'),
         'source_line': 'Source: our systems atlas, “Whether voters can fire them”.',
-        'foot': 'Oath & Action · 02 Who it leaves out',
+        # The same form as slide 3's: the section, then the slide's place in the twelve-slide deck (15-MS-1).
+        'foot': '02 Who it leaves out · 4 of 12',
         'lockmark_read_aloud': LOCKMARK_READ,
         'speaker_notes': [
             [_run('The first sentence on the slide is our atlas’s, word for word. Source: Oath & Action, an interactive '

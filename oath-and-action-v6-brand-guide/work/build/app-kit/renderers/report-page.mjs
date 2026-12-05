@@ -152,16 +152,40 @@ let CTX = { lines: {}, hyph: new Set() };
 const LN = (k, dflt) => (CTX.lines[k] != null ? CTX.lines[k] : dflt);
 // DD15a-1.7.2 (chat 15): a soft hyphen only at a break the editor's module lists (HYPHENATION), only in a word of eight
 // letters or more with four on each side, never in the block's last word
-function soft_hyphens(html) {
-  const list = words_all().hyphenation || {};
-  const lastw = html.search(/\S+\s*$/);
-  let out = html;
-  for (const [word, broken] of Object.entries(list)) {
-    const i = broken.indexOf('-');
-    if (word.length < 8 || i < 4 || word.length - i < 4 || broken.replace('-', '') !== word) continue;
-    out = out.replace(new RegExp(`\\b${word}\\b`, 'g'), (m, off) => (off >= lastw ? m : m.slice(0, i) + '\u00ad' + m.slice(i)));
+// DD15-8 (chat 15b): the list is the generator's `A44.hyphenation`, the editor's HYPHENATION unchanged ({word: the word with
+// each allowed break as a hyphen}); a word may list several breaks ("unaf-fil-i-ated"), each taken where four letters
+// stand on each side; a word matches in any case ("Question" takes "ques-tion"), in the text between tags only
+function hyph_breaks() {
+  const out = {};
+  for (const [word, broken] of Object.entries(words_all().hyphenation || {})) {
+    const w = String(word).toLowerCase();
+    if (String(broken).replace(/-/g, '').toLowerCase() !== w || w.length < 8) continue;
+    const at = []; let k = 0;
+    for (const ch of String(broken)) { if (ch === '-') at.push(k); else k++; }
+    const ok = at.filter((i) => i >= 4 && w.length - i >= 4);
+    if (ok.length) out[w] = ok;
   }
   return out;
+}
+function soft_hyphens(html) {
+  const brk = hyph_breaks();
+  const parts = html.split(/(<[^>]*>|&[#\w]+;)/);
+  // the block's last word never takes one: the last text part that holds a letter, from its last word's start
+  let li = -1, lo = -1;
+  for (let i = parts.length - 1; i >= 0 && li < 0; i -= 1) {
+    if (i % 2 || !/\p{L}/u.test(parts[i])) continue;
+    li = i; lo = parts[i].search(/[\p{L}\u2019'\u00ad]+[^\p{L}]*$/u);
+  }
+  for (let i = 0; i < parts.length; i += 2) {
+    parts[i] = parts[i].replace(/(?<![\p{L}\u00ad])\p{L}+(?![\p{L}\u00ad])/gu, (m, off) => {
+      const at = brk[m.toLowerCase()];
+      if (!at || (i === li && off >= lo)) return m;
+      let s = m;
+      for (const j of [...at].sort((a, b) => b - a)) s = s.slice(0, j) + '\u00ad' + s.slice(j);
+      return s;
+    });
+  }
+  return parts.join('');
 }
 // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
 function T(st, x, bl, w, html, o = {}) {
@@ -1342,6 +1366,23 @@ function page_facts() {
     out.marks.push({ cls: String(s.getAttribute('class') || ''), red: s.getAttribute('data-red'), rect });
   });
   page.querySelectorAll('[data-red]').forEach((e) => { out.reds.push(e.getAttribute('data-red')); });
+  // Rule 05.1's dark panels (DR-409, chat 15b), by the kit's definition for a web view (chat 11, contract C5): each element of
+  // the page painted Charcoal or Prussian, the page's own ground included, the outermost of nested ones, in px from the
+  // page's top left; tools/screen_shares.py joins those that meet and keeps those of 1 percent of the page or more
+  out.dark = [];
+  { const probe = document.createElement('i'); page.appendChild(probe);
+    const tone = {};
+    for (const k of ['charcoal', 'prussian']) { probe.style.background = `var(--oa-color-palette-${k})`; tone[getComputedStyle(probe).backgroundColor] = k; }
+    probe.remove();
+    const darkOf = (e) => tone[getComputedStyle(e).backgroundColor];
+    [page, ...page.querySelectorAll('*')].forEach((e) => {
+      const k = darkOf(e);
+      if (!k) return;
+      for (let q = e.parentElement; q && e !== page; q = q.parentElement) { if (darkOf(q)) return; if (q === page) break; }
+      const b = e.getBoundingClientRect();
+      if (b.width < 1 || b.height < 1 || getComputedStyle(e).visibility === 'hidden') return;
+      out.dark.push({ color: k, cls: String(e.getAttribute('class') || '').slice(0, 40), rect: [b.left - o.left, b.top - o.top, b.width, b.height].map((v) => Math.round(v)) });
+    }); }
   // each drawing's box, and for a kit drawing each of its marks' boxes (a bar, a label, a line), which a word placed level with
   // the marks (data-over-marks: page 9's callout 6, addendum 7.4) is tested against in place of the whole box
   page.querySelectorAll('.rp-chart, .rp-chartstand, .rp-ph').forEach((e) => {
@@ -1464,6 +1505,12 @@ function craft(blocks) {
     if (hy.some(Boolean) && !/\brp-(body|intro|caption)\b/.test(b.cls)) out.push(`${head} hyphenates in a heading, label, figure or source line`);
     if (hy.filter(Boolean).length > 1) out.push(`${head} hyphenates ${hy.filter(Boolean).length} lines; the build places one soft hyphen at most`);
     hy.forEach((h, i) => { if (h && hy[i + 1]) out.push(`${head} hyphenates two lines in a row`); });
+    // DD15-8 (chat 15b): each line that ends on a soft hyphen breaks its word where the editor's list allows
+    hy.forEach((h, i) => {
+      if (!h) return;
+      const x = hyph_word(L, i);
+      if (!x.allowed) out.push(`${head} breaks "${x.word}" after ${x.at} letters, a break the editor's list does not give`);
+    });
     if (!running(b) || L.length < 2) continue;
     const last = clean(L[L.length - 1].text).trim();
     if (last.split(/\s+/).length < 2 || last.length < 12) out.push(`${head} ends on a widow, "${last}" (two words and 12 characters)`);
@@ -1505,6 +1552,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
   const name_of = (n) => ((PG(n) || {}).name || `Page ${n}`);
   const strict = spec.craft !== 'warn';
   const reader_pages = [];
+  const r05 = [];   // Rule 05.1 in print (DR-409): each page's ground and shares, in the running order
   for (const pg0 of r.pages) {
     const n = pg0.n, key = `p${String(n).padStart(2, '0')}`;
     const pf = path.join(dir, `page-${key}.html`);
@@ -1571,20 +1619,27 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const dest = exporting ? path.join(o.exports, png) : path.join(dir, png);
     await p.screenshot({ path: dest, clip: { x: 0, y: 0, width: W_PX, height: H_PX } });
     await p.close();
-    // Rule 05.1 on the page as one view: the Newsprint, Charcoal, Prussian and red shares, measured on the proof's pixels
-    const sh = spawnSync('python3', ['-I', '-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'work/build/app-kit/tools'))}); import numpy as np; from PIL import Image; import export_checks as E
+    // Rule 05.1 on the page as one view: the Newsprint, Charcoal, Prussian and red shares, measured on the proof's pixels by
+    // export_checks.share() (the kit's own), with each tone's pixel count, so a spread's and the booklet's shares are
+    // counted from pixels, never averaged from rounded figures; the dark panels joined and kept by tools/screen_shares.py
+    const sh = spawnSync('python3', ['-I', '-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'work/build/app-kit/tools'))}); import numpy as np; from PIL import Image; import export_checks as E, screen_shares as S
 px = np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype(int)
-print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charcoal': round(E.share(px, E.CHARCOAL) * 100, 1), 'prussian': round(E.share(px, E.hexrgb('prussian')) * 100, 1), 'red': round(E.share(px, E.RED, tol=24) * 100, 2)}))`, dest], { encoding: 'utf8' });
+n = px.shape[0] * px.shape[1]
+c = {'newsprint': E.share(px, E.NEWSPRINT), 'charcoal': E.share(px, E.CHARCOAL), 'prussian': E.share(px, E.hexrgb('prussian')), 'red': E.share(px, E.RED, tol=24)}
+dark = json.loads(sys.argv[2]); W, H = float(sys.argv[3]), float(sys.argv[4])
+panels = [p for p in S.join_panels(dark) if p['rect'][2] * p['rect'][3] >= S.PANEL_MIN * W * H]
+print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round(c['charcoal'] * 100, 1), 'prussian': round(c['prussian'] * 100, 1), 'red': round(c['red'] * 100, 2),
+  'px': n, 'count': {k: int(round(v * n)) for k, v in c.items()}, 'panels': [{'color': p['color'], 'cls': p['cls'], 'rect': p['rect'], 'joined': p['joined']} for p in panels]}))`,
+    dest, JSON.stringify(f.dark || []), String(W_PX), String(H_PX)], { encoding: 'utf8' });
     let shares = null;
     try { shares = JSON.parse(sh.stdout); } catch (e) { shares = { error: (sh.stderr || '').slice(0, 200) }; }
-    const light = !/rp-dark/.test(pg.html.slice(0, 200));
-    // Rule 05.1 on a light report page waits on Dustin's ruling (ER15-4): "shares": "report" in the content file reports the
-    // share and does not fail the build; without it the share is a line-check fault like any other
-    if (light && shares.newsprint != null && (shares.newsprint < 60 || shares.newsprint > 85)) {
-      const msg = `Newsprint covers ${shares.newsprint} percent of the page, outside Rule 05.1's 60 to 85 for a light view`;
-      if (spec.shares === 'report') (facts.reported = facts.reported || []).push(`page ${n}: ${msg}`); else cr.push(msg);
-    }
-    if (shares.red != null && shares.red > 5) vf.push(`red covers ${shares.red} percent of the page, over Rule 05.1's 5`);
+    if (shares.error != null || shares.newsprint == null) faults.push(`page ${n}: Rule 05.1's shares could not be measured: ${shares.error || 'no figures'}`);
+    // Rule 05.1 in print (DR-409, chat 15b): every page's shares are facts, never faults, but for two limits: a page past 5
+    // percent red fails the build (here), and the cover, page 1, meets all three limits on its own (after the pages); the
+    // parts' dark pages, the spreads and the booklet are counted once every page is measured
+    const ground = /rp-prussian/.test(pg.html.slice(0, 200)) ? 'prussian' : /rp-dark/.test(pg.html.slice(0, 200)) ? 'charcoal' : 'newsprint';
+    r05.push({ n, ground, shares });
+    if (shares.red != null && shares.red > 5) faults.push(`page ${n}: red covers ${shares.red} percent of the page, over Rule 05.1's 5 (DR-409)`);
     if (strict) vf.push(...cr);
     // collisions, the live line and the rail past 693 are faults in every build; a draft holds only the line check's notes
     const always = (x) => /meets|foot zone|outside the live line|ends on .* under 693|past 693|first baseline sits/.test(x);
@@ -1602,7 +1657,67 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     views.push({ key, w: W_PX, h: H_PX, theme: 'light', alt, html: fr });
     reader_pages.push({ n, name: name_of(n), tone: /rp-prussian/.test(pg.html.slice(0, 200)) ? 'prussian' : /rp-dark/.test(pg.html.slice(0, 200)) ? 'charcoal' : 'newsprint', frame: fr, words: pg.words || '', png, bytes: fs.existsSync(dest) ? fs.statSync(dest).size : 0 });
     frames.push(fr);
-    console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; Newsprint ${shares.newsprint}, Charcoal ${shares.charcoal}, red ${shares.red}; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}`);
+    console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}`);
+  }
+  // ---- Rule 05.1 in print (DR-409, chat 15b; contract R15b-C1): the cover meets the three limits on its own; each part's
+  // dark opener is that part's one dark panel; spreads are measured and reported; the twenty pages together hold Newsprint
+  // at 60 to 85 percent. The build fails if the cover leaves a limit, a part holds two dark pages, any page passes 5 percent
+  // red (above, page by page), or the booklet's Newsprint leaves 60 to 85. Every other share is printed as a fact.
+  {
+    const TONES = ['newsprint', 'charcoal', 'prussian', 'red'];
+    const pct = (k, v) => (k === 'red' ? Math.round(v * 10000) / 100 : Math.round(v * 1000) / 10);
+    const pool = (rs) => { const px = rs.reduce((a, x) => a + (x.shares.px || 0), 0) || 1;
+      return Object.fromEntries(TONES.map((k) => [k, pct(k, rs.reduce((a, x) => a + ((x.shares.count || {})[k] || 0), 0) / px)])); };
+    const line = (s) => `Newsprint ${s.newsprint}, Charcoal ${s.charcoal}, Prussian ${s.prussian}, red ${s.red} percent`;
+    const ok = r05.filter((x) => x.shares && x.shares.count);
+    const built = new Set(ok.map((x) => x.n));
+    const ord = (words_all().order || []).filter((o) => o.n != null);
+    const R = facts.rule_05_1 = { pages: [], spreads: [], parts: [], cover: null, booklet: null };
+    const tag = `  ${spec.id} Rule 05.1 (DR-409):`;
+    for (const x of ok) {
+      const pn = (x.shares.panels || []).length;
+      R.pages.push({ n: x.n, ground: x.ground, ...Object.fromEntries(TONES.map((k) => [k, x.shares[k]])), panels: pn });
+      console.log(`${tag} page ${x.n} (${x.ground} ground): ${line(x.shares)}; ${pn} dark panel(s)`);
+    }
+    // spreads as the reader pairs them: page 1 alone, then each verso with the recto after it, a last verso alone
+    const views_ = {};
+    for (const x of ok) (views_[Math.floor(x.n / 2)] = views_[Math.floor(x.n / 2)] || []).push(x);
+    for (const vs of Object.values(views_)) {
+      if (vs.length < 2) continue;
+      const s = pool(vs), ns = vs.map((x) => x.n);
+      R.spreads.push({ pages: ns, ...s });
+      console.log(`${tag} spread ${ns.join(' and ')}: ${line(s)}`);
+    }
+    // the parts: each act whose pages include an opener, counted only where the build drew every page of it
+    const acts = {};
+    for (const o of ord) if (o.act != null) (acts[o.act] = acts[o.act] || []).push(o);
+    for (const [a, os] of Object.entries(acts)) {
+      if (!os.some((o) => o.template === 'opener') || !os.every((o) => built.has(o.n))) continue;
+      const ns = os.map((o) => o.n), dark = ok.filter((x) => ns.includes(x.n) && x.ground !== 'newsprint').map((x) => x.n);
+      R.parts.push({ part: +a, pages: [Math.min(...ns), Math.max(...ns)], dark });
+      console.log(`${tag} part ${a}, pages ${Math.min(...ns)} to ${Math.max(...ns)}: ${dark.length} dark page(s)${dark.length ? ' (' + dark.join(', ') + ')' : ''}`);
+      if (dark.length > 1) faults.push(`Rule 05.1 (DR-409): part ${a}, pages ${Math.min(...ns)} to ${Math.max(...ns)}, holds ${dark.length} dark pages (${dark.join(', ')}); its opener is its one dark panel`);
+    }
+    // the cover, page 1: the three limits on its own
+    const cv = ok.find((x) => x.n === 1 && ord.some((o) => o.n === 1 && o.template === 'cover'));
+    if (cv) {
+      const s = cv.shares, pn = (s.panels || []).length;
+      const miss = [];
+      if (!(s.newsprint >= 60 && s.newsprint <= 85)) miss.push(`Newsprint ${s.newsprint} percent, outside 60 to 85`);
+      if (pn > 1) miss.push(`${pn} dark panels (${s.panels.map((p) => p.cls || p.color).join(', ')}), over one`);
+      if (s.red > 5) miss.push(`red ${s.red} percent, over 5`);
+      R.cover = { newsprint: s.newsprint, panels: pn, red: s.red, holds: !miss.length };
+      console.log(`${tag} the cover, page 1: Newsprint ${s.newsprint} percent (60 to 85), ${pn} dark panel(s) (one at most), red ${s.red} percent (5 at most): ${miss.length ? 'leaves ' + miss.join('; ') : 'inside all three limits'}`);
+      miss.forEach((m) => faults.push(`Rule 05.1 (DR-409): the cover, page 1: ${m}`));
+    }
+    // the booklet: every page of the running order drawn and measured
+    if (ord.length && ord.every((o) => built.has(o.n))) {
+      const s = pool(ok.filter((x) => ord.some((o) => o.n === x.n)));
+      const holds = s.newsprint >= 60 && s.newsprint <= 85;
+      R.booklet = { pages: ord.length, ...s, holds };
+      console.log(`${tag} the booklet, ${ord.length} pages together: ${line(s)}; Newsprint ${holds ? 'inside' : 'outside'} 60 to 85`);
+      if (!holds) faults.push(`Rule 05.1 (DR-409): the booklet's ${ord.length} pages together hold Newsprint at ${s.newsprint} percent, outside 60 to 85`);
+    } else if (ok.length) console.log(`${tag} ${ok.length} of ${ord.length} pages drawn: the booklet, the parts and the cover are judged only where every page they hold is drawn; the shares above are facts`);
   }
   // ---- the reading PDF (AL15a-8, R15-C4): the pages in order at trim, tagged by Chromium from the pages' own markup, then
   // Engineer P's last step (tools/pdf_tags.py --write: the title shown, XMP, the PDF/UA marker, artifacts) and veraPDF
@@ -1805,7 +1920,6 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
   fs.writeFileSync(path.join(dir, 'views-as-drawn.json'), JSON.stringify({ written: new Date().toISOString(), views, symbols, css: r.css }));
   facts.faults = faults;
   facts.held = held;
-  if (facts.reported && facts.reported.length) console.log(`  ${spec.id}: Rule 05.1 reported on ${facts.reported.length} light page(s), not failed ("shares": "report", waiting on Dustin's ruling, ER15-4)`);
   if (held.length) {
     console.log(`  ${spec.id}: ${held.length} page fault(s) held while the content file says "craft": "warn" (a draft plate):`);
     held.forEach((x) => console.log('    held: ' + x));

@@ -12,6 +12,11 @@ WOFF2 is Brotli inside. Python's brotli is not installed here and DR-344 keeps i
 Node's built-in zlib (`zlib.brotliDecompressSync`), as the research lead read the fonts' fsType on December 1. Nothing is
 installed. fsType stays 0x0000 (installable embedding, SIL OFL 1.1); the tool stops if a face says otherwise.
 
+Chat 15b (Engineer P, D4-1170): fontTools stamps a saved face's head.modified with the clock, and Chromium's subset of the
+face carries the head table into every PDF, so the same words and fonts gave other bytes in each new temporary folder. Each
+face now keeps its source's own head.created and head.modified (recalcTimestamp off), so a face is a function of its source
+file and its weight alone, and a rebuild with the same text, fonts and drawing writes the same PDF bytes.
+
 Usage:
   python3 -I work/build/app-kit/tools/print_fonts.py [--out DIR] [--css] [--json]
     --out DIR   where the faces go (default $TMPDIR/oa-print-fonts); a face whose source and weight are unchanged is reused
@@ -30,7 +35,7 @@ import types
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
 MANIFEST = os.path.join(ROOT, 'work/build/assets/fonts/20261111_Font-Manifest.json')
 # the weights a print drawing may ask of each variable family: every hundred inside the range the manifest declares
-VERSION = 'print-fonts 1'
+VERSION = 'print-fonts 2'   # 2 (chat 15b): head.created and head.modified kept from the source, never the clock
 
 
 def _brotli_shim():
@@ -89,7 +94,8 @@ def faces(out):
                 except Exception:
                     ok = False
             if not ok:
-                t = TTFont(src)
+                # D4-1170 (chat 15b): no clock in the face; save() keeps the source's head.modified
+                t = TTFont(src, recalcTimestamp=False)
                 if t['OS/2'].fsType != 0:
                     raise SystemExit(f'{f["file"]}: fsType {t["OS/2"].fsType:#06x}, not installable (0x0000); no print face made')
                 if 'fvar' in t:
@@ -105,6 +111,7 @@ def faces(out):
                         t = instancer.instantiateVariableFont(t, {'wght': w})
                     t['OS/2'].usWeightClass = w
                 t.flavor = None
+                t.recalcTimestamp = False
                 t.save(dest)
                 json.dump({'version': VERSION, 'source_sha256': ssha, 'sha256': sha(dest)}, open(stamp, 'w'))
             tt = TTFont(dest, lazy=True)

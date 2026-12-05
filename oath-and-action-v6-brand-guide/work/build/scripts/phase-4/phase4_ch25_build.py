@@ -370,6 +370,7 @@ def f_wrong_title():
 def f_address():
     """A letterhead whose head prints a street address and an email address under the wordmark (the editor's words)."""
     ls = w('R.25.4.fail_lines', None)
+    ls = [ls] if isinstance(ls, str) else ls
     ls = ls if isinstance(ls, (list, tuple)) else ['⟦R.25.4.fail_lines⟧']
     return ('<div class="sh"><div>' + wordmark(130) + ''.join(f'<p class="ln">{_esc(x)}</p>' for x in ls) + '</div></div>')
 
@@ -465,6 +466,18 @@ def build_chapter():
     return ch, waiting
 
 
+
+def stand_ins(ch, specs):
+    """CR-M1 (chat 15b): every stand-in, ⟦key⟧, left anywhere in the generator's output (the chapter, each specimen's
+    fragment and its manifest entry), however it got there; the generator writes nothing while one is left."""
+    found = []
+    for where, text in [('chapter', json.dumps(ch, ensure_ascii=False))] + [
+            (sid, sp['html'] + json.dumps(sp.get('meta'), ensure_ascii=False)) for sid, sp in specs.items()]:
+        for k in re.findall(r'⟦([^⟧]*)⟧', text):
+            found.append(f'{where}: ⟦{k}⟧')
+    return sorted(set(found))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='build in memory and report; write nothing')
@@ -482,10 +495,17 @@ def main():
         print(f'  waiting: {x}')
     if stands:
         print(f'  words not written yet (the editor’s W and R): {", ".join(stands[:12])}{" and more" if len(stands) > 12 else ""}')
+    left = stand_ins(ch, ctx.specs)
+    for x in left[:12]:
+        print(f'  stand-in in the output: {x}')
+    if len(left) > 12:
+        print(f'  and {len(left) - 12} more stand-ins')
     if a.check:
+        if left:
+            raise SystemExit(f'check failed: {len(left)} stand-ins left in the output')
         return
-    if waiting or stands:
-        raise SystemExit('not written: the chapter waits for the kit’s views or the editor’s words')
+    if waiting or stands or left:
+        raise SystemExit('not written: the chapter waits for the kit’s views or the editor’s words, or holds a stand-in')
     B.check_chapter(ch)
     OUT_CH.write_text(json.dumps(ch, indent=2, ensure_ascii=False) + '\n')
     ours = set(ctx.specs)

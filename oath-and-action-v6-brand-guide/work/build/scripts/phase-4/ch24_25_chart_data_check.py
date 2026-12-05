@@ -101,7 +101,8 @@ try:
     ok(len(brief) == 1 and fmt(brief[0]['date']) in json.dumps(W('S110'), ensure_ascii=False), 'words, timeline: the editor’s words name this brief’s date')
     c9 = W('S109')
     want = [[b, 'Yes' if f'{h:02d}' in svc else 'No', 'Yes' if f'{h:02d}' in hhd else 'No'] for h, b in zip(range(7, 23, 2), c9['blocks'])]
-    ok(c9['table']['rows'] == want and c9['table']['total'] == ['Blocks', str(len(svc)), str(len(hhd))], 'words, day: the table’s Yes and No equal the data file’s blocks')
+    # chat 15b (ST-13, Engineer P): the table totals hours since S109 went hour by hour; each block is two hours
+    ok(c9['table']['rows'] == want and c9['table']['total'] == ['Hours', str(2 * len(svc)), str(2 * len(hhd))], 'words, day: the table’s Yes and No equal the data file’s blocks, its total their hours')
     ok('40 hours a week' in json.dumps(W24.page_words('day'), ensure_ascii=False), 'words, day: the page says 40 hours a week, the 40 units’ hours')
     # counts stated in words: "four recorded steps", "five steps" and the like must agree
     for m in re.finditer(r'\b(four|five|three) (recorded )?steps\b', text):

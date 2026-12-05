@@ -161,7 +161,7 @@ _PAGES = {
         'grade_line': 'From the town’s records, as this brief draws them',
         'chart_label': LABEL_DATA,
         'findings': [
-            {'figure': '0', 'unit': 'hours a week', 'head': 'Open while Maria T. is free',
+            {'figure': '0', 'unit': 'hours a week', 'head': 'Open while Maria\u00a0T.\u00a0is\u00a0free',
              'text': ('The service keeps its hours from 9 a.m. to 5 p.m. on weekdays, while Maria T. is at work. She '
                       'is free from 7 to 9 p.m., after it closes.'),
              'pages': 'Part one, pages {opener_1} to {day}'},
@@ -169,7 +169,7 @@ _PAGES = {
              'text': ('The council sets the service’s hours, and 40 of its 100 units pay for them. Since March 2026, '
                       'a resident’s question reaches the council in four steps, one fewer than before.'),
              'pages': 'Part two, pages {opener_2} to {timeline}'},
-            {'figure': '3', 'unit': 'minutes a speaker', 'head': 'At public comment on November 10',
+            {'figure': '3', 'unit': 'minutes a speaker', 'head': 'At public comment on\u00a0November\u00a010',
              'text': ('Public comment opens the council’s meeting at 7 p.m. Sign in by 6:45 p.m. to speak, and page '
                       '{after} says what we check once the council decides.'),
              'pages': 'Part three, pages {opener_3} to {after}'},

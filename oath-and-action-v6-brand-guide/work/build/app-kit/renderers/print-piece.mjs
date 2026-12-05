@@ -332,6 +332,7 @@ async function p02_sheet(spec, W, faults) {
   return h;
 }
 const CHECKS = [];   // blocks whose last baseline a piece caps: { sel, last_max (pt), what }
+const GUTTERS = [];  // chat 15b (CR-S7): two blocks side by side and the least space (pt) between their words: { left, right, min, what }
 
 // ------------------------------------------------------------------------------------------------- P06, the poster
 // DD15a-4.4 with chat 15's corrections: 24 by 36 in, trim 1728 by 2592 pt, 9 pt of bleed, 96 pt margins, twelve columns of
@@ -373,10 +374,13 @@ async function p06_poster(spec, W, faults) {
   h += T('sinfol', 96, 1680, PS6(12), runs(wd(W, id, 'date'), 'pp-chip-s'), { attrs: 'data-part="date"' });
   h += T('sinfo', 96, 1776, PS6(12), tx(wd(W, id, 'time')), { attrs: 'data-part="time"' });
   h += T('sinfo', 96, 1848, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s'), { attrs: 'data-part="place"' });
-  h += T('sinfo', 96, 1920, PS6(6), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
+  // chat 15b (CR-S7, 15-MS-2): the room keeps columns 1 to 4 and "Bring a question" stands on column 5, the agenda's second
+  // block's edge, its label on the room's baseline, one 24 pt gutter at least after the room's words (a build fault)
+  h += T('sinfo', 96, 1920, PS6(4), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
   const br = W.bring || {};
-  h += T('slabel', PX6(7), 1920, PS6(6), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
-  h += T('sbring', PX6(7), 1968, PS6(6), tx(br.line || wd(W, id, 'bring.line')), { attrs: 'data-part="bring"', style: 'white-space:nowrap' });
+  h += T('slabel', PX6(5), 1920, PS6(8), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
+  h += T('sbring', PX6(5), 1968, PS6(8), tx(br.line || wd(W, id, 'bring.line')), { attrs: 'data-part="bring"', style: 'white-space:nowrap' });
+  GUTTERS.push({ left: '[data-part="room"]', right: '[data-part="bring"]', min: 24, what: 'the room and "Bring a question"' });
   const ag = Array.isArray(W.agenda) ? W.agenda : [0, 1, 2].map((i) => ({ time: `⟦${id}.agenda.${i}.time⟧`, head: `⟦${id}.agenda.${i}.head⟧`, text: `⟦${id}.agenda.${i}.text⟧` }));
   ag.forEach((a, i) => {
     const x = PX6(1 + 4 * i);
@@ -476,6 +480,7 @@ export async function render(spec) {
   STANDS.length = 0;
   const faces = spec.faces || Object.keys(P.faces);
   CHECKS.length = 0;
+  GUTTERS.length = 0;
   const [tw, th] = P.size;
   const views = [];
   const html = {};
@@ -505,7 +510,7 @@ export async function render(spec) {
   }
   if (!W.switch) STANDS.push(`⟦${spec.id}.switch⟧`);
   const stands = [...new Set(STANDS)];
-  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS],
+  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS],
     words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
     plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: W.switch || '⟦legend switch⟧' };
 }
@@ -583,6 +588,19 @@ function baselines_of() {
 // The creative director's ranked item 1 (addendum 7.3): a piece fails, never warns, where a text box meets another box,
 // a drawing, a mark or a card it does not belong to, or a box other than the foot's enters the foot zone. Read in the page
 // on each block's drawn line boxes (and each label's box), in pt from the piece's top-left corner
+// chat 15b (CR-S7): the space between the last ink of the left block's words and the first of the right block's (pt)
+function gutters_of(list) {
+  const root = document.querySelector('.pp');
+  const ext = (sel) => {
+    const els = [...root.querySelectorAll(sel)];
+    if (!els.length) return null;
+    const xs = els.flatMap((el) => { const rr = document.createRange(); rr.selectNodeContents(el); return [...rr.getClientRects()].filter((b) => b.width > 0.5); });
+    const o = root.getBoundingClientRect();
+    return [Math.min(...xs.map((b) => b.left)) - o.left, Math.max(...xs.map((b) => b.right)) - o.left].map((v) => v * 0.75);
+  };
+  return list.map((g) => { const a = ext(g.left), b = ext(g.right); return { ...g, gap: a && b ? Math.round((b[0] - a[1]) * 10) / 10 : null }; });
+}
+
 function boxes_of(foot_top) {
   const out = { items: [], faults: [] };
   const root = document.querySelector('.pp');
@@ -661,7 +679,13 @@ export async function build(args) {
     const bl = await p.evaluate(baselines_of);
     const blocks = await p.evaluate(lines_of);
     const bx = await p.evaluate(boxes_of, r.piece.foot_zone ? r.size[1] - r.piece.foot_zone - 8.25 + 0 : 0);
+    const gu = (r.gutters || []).length ? await p.evaluate(gutters_of, r.gutters) : [];
     await p.close();
+    for (const g of gu) {
+      facts[`gutter_${f}_${g.what}`] = g.gap;
+      if (g.gap == null) faults.push(`${f}: ${g.what}: a block is missing`);
+      else if (g.gap < g.min - 0.1) faults.push(`${f}: ${g.what} stand ${g.gap} pt apart, under ${g.min}`);
+    }
     faults.push(...bx.faults.map((x) => `${f}: ${x}`));
     for (const b of bl) if (Math.abs(b.got - b.want) > 0.1) faults.push(`${f}: "${b.text}" sits its first baseline at ${b.got} pt, not ${b.want}`);
     for (const c of r.checks) {

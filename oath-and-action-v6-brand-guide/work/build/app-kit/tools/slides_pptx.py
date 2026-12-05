@@ -18,12 +18,20 @@ order the slide draws them, each with its place in px on the 1,920 by 1,080 slid
     the wordmark with its alt (descr), the lockmarks marked decorative (Office's decorative flag);
   - the speaker notes, one paragraph each;
   - the file's title in its core properties.
+Chat 15b (Engineer P, D4-1170): python-pptx dates each zip entry by the clock and its template's core properties carry 2013
+dates, the template author's name and "generated using python-pptx". The core properties' created and modified dates are
+now the deck's date (DECK.json's "date", the export's, midnight UTC; else SOURCE_DATE_EPOCH), their last-modified-by and
+description are empty, and every zip entry is dated the same, in python-pptx's order and compression, so the same deck
+writes the same bytes.
 Then reads the file back and prints a JSON report: slides, titles, shapes in order, fonts, pictures with alt or decorative,
 notes, and faults (a slide with no title, two slides with one title, a picture with neither alt nor the decorative flag).
 Fonts are named, not embedded: python-pptx cannot embed a font (PowerPoint embeds at save, "Embed fonts in the file").
 """
+import datetime
 import json
+import os
 import sys
+import zipfile
 
 from lxml import etree
 from pptx import Presentation
@@ -147,7 +155,38 @@ def build(deck, out):
         notes.text = '\n'.join(sd.get('notes') or [])
     prs.core_properties.title = deck['title']
     prs.core_properties.language = 'en-US'
+    # D4-1170 (chat 15b): no clock and no template author in the file
+    when = deck_date(deck)
+    prs.core_properties.created = when
+    prs.core_properties.modified = when
+    prs.core_properties.last_modified_by = ''
+    prs.core_properties.comments = ''
+    prs.core_properties.revision = 1
     prs.save(out)
+    pin_zip(out, when)
+
+
+def deck_date(deck):
+    """The deck's date as a naive UTC datetime at midnight: DECK.json's "date" (YYYYMMDD), else SOURCE_DATE_EPOCH."""
+    if deck.get('date'):
+        return datetime.datetime.strptime(str(deck['date']), '%Y%m%d')
+    if os.environ.get('SOURCE_DATE_EPOCH'):
+        return datetime.datetime.fromtimestamp(int(os.environ['SOURCE_DATE_EPOCH']), datetime.timezone.utc).replace(tzinfo=None)
+    raise SystemExit('slides_pptx.py: DECK.json has no "date" and SOURCE_DATE_EPOCH is not set; the file would carry the clock')
+
+
+def pin_zip(path, when):
+    """Rewrite the .pptx with every entry dated `when`, in the order, compression and attributes python-pptx wrote."""
+    tmp = path + '.part'
+    stamp = (when.year, when.month, when.day, when.hour, when.minute, when.second)
+    with zipfile.ZipFile(path) as zi, zipfile.ZipFile(tmp, 'w') as zo:
+        for i in zi.infolist():
+            z = zipfile.ZipInfo(i.filename, date_time=stamp)
+            z.compress_type = i.compress_type
+            z.external_attr = i.external_attr
+            z.create_system = i.create_system
+            zo.writestr(z, zi.read(i.filename))
+    os.replace(tmp, path)
 
 
 def report(out):
