@@ -232,7 +232,9 @@ def wordmark(wpx, flip=False):
 SHEET = (f'.sh{{display:flex;gap:16px;flex-wrap:wrap}}.sh>div{{width:12rem;aspect-ratio:612/792;padding:16px;'
          f'border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")};background:{ctx.v("oa.color.palette.white")}}}'
          '.sh>div.ld{aspect-ratio:792/612;width:14rem}.mk{display:inline-block;line-height:0}.mk img{display:block}'
-         f'.sh .ln{{{ctx.ty("caption")};margin-top:8px;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+         f'.sh .ln{{{ctx.ty("caption")};margin-top:8px;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+         f'.tt{{{ctx.ty("h4")};margin:0 0 12px}}.br{{display:block;height:12px;margin:0 0 8px;background:{ctx.v("oa.color.tint.stoneN55")}}}'
+         f'.cd{{{ctx.ty("figure", fixed="floor")};letter-spacing:-0.08em;overflow-wrap:anywhere}}')
 
 
 # ================================================================================================ the rule plan
@@ -308,9 +310,10 @@ def f_screen_tint():
 
 
 def f_wrong_title():
+    """A bar chart whose title names one bar as the largest while another bar is longer (the title is the editor's)."""
     t = w('R.25.3.fail_title')
-    bars = ''.join(f'<rect class="tx" x="14" y="{40 + i * 18}" width="{wd}" height="11"/>' for i, wd in enumerate((70, 130, 50, 40)))
-    return svg(PW + 2, 120, f'<rect class="pg" x="1" y="1" width="{PW}" height="118"/><text class="fo" x="14" y="24">{_esc(t)}</text>' + bars)
+    bars = ''.join(f'<span class="br" style="width:{wd}%"></span>' for wd in (45, 85, 32, 26))
+    return f'<div class="sh"><div class="ld"><p class="tt">{_esc(t)}</p>{bars}</div></div>'
 
 
 def f_address():
@@ -333,8 +336,8 @@ def f_red_blue():
 
 
 def f_crowded_date():
-    d = w('R.25.7.fail_date')
-    return svg(PW + 2, 90, f'<rect class="pg" x="1" y="1" width="{PW}" height="88"/><text class="fd" x="10" y="60">{_esc(d)}</text>')
+    """A poster date in heavy type with its letters nearly touching (the date is the editor's)."""
+    return f'<div class="sh"><div><p class="cd">{_esc(w("R.25.7.fail_date"))}</p></div></div>'
 
 
 def f_upside_down():

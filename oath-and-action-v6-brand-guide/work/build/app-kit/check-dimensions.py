@@ -326,7 +326,9 @@ def check_pdf_px(path, row, ent):
             facts["figures"] = [figs, alts]
             if not figs or alts < figs:
                 faults.append(f"{figs} Figure(s), {alts} with /Alt; every Figure carries its alt (AL-67)")
-            for need in ("/H1", "/Table"):
+            # chat 15 (Engineer P's request): a table is AL-67's for LinkedIn's document post (A43), and any entry that says it
+            # holds one ("table": true); a reading file with no table (the tent's) is not asked for one
+            for need in ("/H1",) + (("/Table",) if row.get("id") == "linkedin.document" or ent.get("table") else ()):
                 if need not in kinds:
                     faults.append(f"no {need[1:]} in the structure (AL-67)")
         lang = str(root.get("/Lang") or "")
@@ -352,6 +354,31 @@ def check_pdf_px(path, row, ent):
                     at = j + len(w)
             if miss:
                 faults.append(f"{len(miss)} of the entry's words not found in the text in order, first {miss[0]!r}")
+    return faults, facts
+
+
+def check_pptx(path, row, ent):
+    """Chat 15 (Engineer P's request): a .pptx's slide size, from ppt/presentation.xml's sldSz in EMU (914,400 an inch),
+    against the row's inches, and its slide count against the entry's "slides"."""
+    import zipfile
+    faults, facts = [], {}
+    try:
+        z = zipfile.ZipFile(str(path))
+    except zipfile.BadZipFile:
+        return ["not a .pptx (not a zip file)"], facts
+    names = z.namelist()
+    pres = z.read("ppt/presentation.xml").decode("utf-8") if "ppt/presentation.xml" in names else ""
+    m = re.search(r'<p:sldSz\b[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"', pres)
+    if not m:
+        return ["no slide size (p:sldSz) in ppt/presentation.xml"], facts
+    w, h = int(m.group(1)) / 914400, int(m.group(2)) / 914400
+    facts["slide_in"] = [round(w, 3), round(h, 3)]
+    if row.get("unit") == "in" and (abs(w - row["width"]) > 0.01 or abs(h - row["height"]) > 0.01):
+        faults.append(f"slides are {w:.3f} by {h:.3f} in; the row wants {row['width']} by {row['height']}")
+    slides = [x for x in names if re.match(r"ppt/slides/slide\d+\.xml$", x)]
+    facts["slides"] = len(slides)
+    if ent.get("slides") and len(slides) != ent["slides"]:
+        faults.append(f"{len(slides)} slides; the entry names {ent['slides']}")
     return faults, facts
 
 
@@ -471,6 +498,8 @@ def run(exports, specs_path, out=None, waivers=None):
                 fa, facts = check_html(f, row, ent)
             elif fmt == "txt":
                 fa, facts = check_txt(f)
+            elif fmt == "pptx":
+                fa, facts = check_pptx(f, row, ent)
             else:
                 fa = [f"no check for {fmt}"]
             faults += fa

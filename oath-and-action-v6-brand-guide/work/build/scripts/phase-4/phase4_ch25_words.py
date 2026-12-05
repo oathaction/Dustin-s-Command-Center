@@ -357,6 +357,10 @@ W = {
         'address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be '
         'proofed on press before a run.',
     ],
+    'opener_caption': ('The pieces that travel with a report: the explainer’s two faces, the letterhead, three slides, the '
+                       'poster and the tent.'),
+    'opener_alt': ('Seven printed and presented pieces side by side at small size: a two-sided explainer, a letterhead, '
+                   'three slides, a tall poster and a folded table tent.'),
     'groups': [
         ('25.1', 'Print', 'The shared scale and the brand’s colors in CMYK.'),
         ('25.3', 'The pieces', 'The explainer, the letterhead, the slides, the poster and the tent.'),
@@ -447,6 +451,11 @@ R['25.2'] = {
     'failure_caption': ('<strong>Fails Rule 25.2.</strong> Stone at 40 percent stands in for a light tint of it, and '
                         'prints as a gray screen of dots.'),
     'failure_alt': 'A swatch of a tint beside a swatch of its parent color printed as a screen of dots.',
+    # The swatch table's words: each color's name by its palette key, and the heads of its four columns (the swatch,
+    # the name, the screen value, the print value).
+    'names': {'newsprint': 'Newsprint', 'charcoal': 'Charcoal', 'pillarRed': 'Pillar Red', 'prussian': 'Prussian',
+              'stone': 'Stone', 'verdigris': 'Verdigris', 'white': 'White'},
+    'table_head': ['Swatch', 'Color', 'Screen, R G B', 'Print, C M Y K, to be proofed'],
 }
 
 # ---- Group 2, the pieces
@@ -471,6 +480,7 @@ R['25.3'] = {
     'failure_caption': ('<strong>Fails Rule 25.3.</strong> The chart’s title says closed primaries are the largest '
                         'group, and its own bars show open primaries the longest.'),
     'failure_alt': 'A bar chart whose title names one bar as the largest while another bar is longer.',
+    'fail_title': 'Closed primaries are the largest group.',
 }
 R['25.4'] = {
     'title': 'Write on the letterhead with the office app’s margins, and print no address until it is settled.',
@@ -492,6 +502,8 @@ R['25.4'] = {
     'failure_caption': ('<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address '
                         'the colophon has not settled.'),
     'failure_alt': 'A letterhead whose head prints a street address and an email address under the wordmark.',
+    # The failure's unsettled lines: an invented street in our invented town (D2-300), and the email V5 printed.
+    'fail_lines': ['Oath & Action', '14 Elm Street, Wrenfield, Massachusetts', 'hello@oathandaction.org'],
 }
 R['25.5'] = {
     'title': 'Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.',
@@ -539,6 +551,8 @@ R['25.6'] = {
     'failure_caption': ('<strong>Fails Rule 25.6.</strong> An election chart draws one party’s line in red and the '
                         'other’s in blue.'),
     'failure_alt': 'A line chart with a red line and a blue line, each named for a party.',
+    # Stand-in party names, so the failure drawing makes no claim about a real party's figures.
+    'fail_labels': ['Party A', 'Party B'],
 }
 R['25.7'] = {
     'title': 'Size a poster’s lines for the distance they are read from.',
@@ -563,6 +577,7 @@ R['25.7'] = {
     'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date sets in the display face at −0.03 em, and its '
                         'letters crowd under the benchmark’s spacing.'),
     'failure_alt': 'A poster date in heavy type with letters nearly touching.',
+    'fail_date': 'Thursday, November 5',
 }
 R['25.8'] = {
     'title': 'Fold a tent from one 11 by 17 in sheet, so both faces stand upright.',
@@ -607,8 +622,11 @@ R['25.9'] = {
     'builders': ['Run the preflight script on both files and keep its output with the job.'],
     'correct_caption': 'The preflight table for each piece, with every line checked.',
     'correct_alt': 'A table listing each piece down its side and each preflight check across its top, every cell filled.',
-    'failure_caption': None,
-    'failure_alt': None,
+    'table_head': ['Piece', 'Size and boxes', 'Bleed', 'Fonts', 'Images', 'Inks', 'Total ink', 'Black type',
+                   'Reading file'],
+    'failure_caption': ('<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s '
+                        'preflight rejects it and its type prints without hinting.'),
+    'failure_alt': 'A preflight report with one row marked as failed: a font embedded as Type 3.',
 }
 
 

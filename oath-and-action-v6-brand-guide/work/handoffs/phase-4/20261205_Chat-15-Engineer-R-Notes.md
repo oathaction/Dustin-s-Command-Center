@@ -23,6 +23,8 @@ Engineer R (oa-engineer), chat 15, Phase 4. Owns the report renderer `work/build
 
 - 01:34 UTC: **the exports manifest** again: A44's entries become pages 1, 3, 10 and 11's proofs and the four-page reading PDF (the creative director's first look). No other application's entry moves.
 - 01:56 UTC: **the exports manifest** again: A44's entries become all twenty pages' proofs, the twenty-page reading PDF and the press PDF (a draft plate, `"craft": "warn"`). No other application's entry moves.
+- 02:01 UTC: **`tools/app_plates.py`**: a placeholder with `data-oa-app-mode="reader"` places A44's `reader` view whole (no plate wrapper, no switch, no row), with its type's style and its symbols as any plate's; every other placeholder expands as before. Proof: the strict build's page before and after the edit, byte for byte (under "Tested"), and the hook's self-test. Engineer P and the main session told here.
+- 02:02 UTC: **`check-dimensions.py`** (Engineer P's request of 01:58): a `.pptx` entry is checked (its slide size from `ppt/presentation.xml`'s `sldSz` against the row, its slide count against the entry's `slides`), and a tagged px PDF asks for a `/Table` only when its row is `linkedin.document` (A43) or its entry says `"table": true`. Proof: the report on every export before and after, every other line the same (under "Tested").
 
 ## Routine calls
 

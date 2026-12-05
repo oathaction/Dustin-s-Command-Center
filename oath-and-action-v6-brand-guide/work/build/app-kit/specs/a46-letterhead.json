@@ -4,7 +4,9 @@
  "type": "print-piece",
  "guide": true,
  "piece": "P02",
- "faces": ["sheet"],
+ "faces": [
+  "letter"
+ ],
  "platform": "print.letterhead",
  "line_check": "report",
  "spec_source": "Chapter 25's letterhead, P02 (DD15a-4.2 with the design director's chat 15 corrections). Words: phase4_ch25_build.py --page-words A46. Bare white stock, no bleed.",

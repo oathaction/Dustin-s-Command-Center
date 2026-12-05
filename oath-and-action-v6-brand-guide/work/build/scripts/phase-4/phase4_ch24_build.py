@@ -262,7 +262,10 @@ SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.
       f'.st{{fill:{ctx.v("oa.color.palette.stone")}}}.ln{{stroke:{ctx.v("oa.color.border.strong.onNewsprint")};'
       'stroke-width:1.5;fill:none}.fd{stroke-dasharray:6 4}'
       f'.fo{{{ctx.ty("label")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
-      f'.fg{{{ctx.ty("figure", fixed="ceil")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+      f'.fg{{{ctx.ty("figure", fixed="ceil")};fill:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+      f'.bk{{max-width:20rem;aspect-ratio:612/792;padding:24px;display:flex;align-items:flex-end;'
+      f'background:{ctx.v("oa.color.surface.charcoal")}}}'
+      f'.tg{{{ctx.ty("h3")};overflow-wrap:anywhere;color:{ctx.v("oa.color.text.primary.onCharcoal")}}}')
 
 
 def css(extra=''):
@@ -431,12 +434,11 @@ def f_band_no_keyline():
 
 
 def f_wrong_tagline():
-    """A dark back cover with a tagline whose last words differ from the locked line (the editor's words)."""
+    """A dark back cover with a tagline whose last words differ from the locked line (the editor's words), set at
+    the back cover's display size, the fault being in the words, never in the type."""
     t = w('R.24.12.fail_tagline', None)
     t = t if isinstance(t, (list, tuple)) else ['⟦R.24.12.fail_tagline⟧']
-    ink = ctx.v('oa.color.text.primary.onCharcoal')
-    txt = ''.join(f'<text class="fo" x="12" y="{120 + i * 16}" style="fill:{ink}">{_esc(x)}</text>' for i, x in enumerate(t))
-    return svg(PW + 2, PH + 2, page(1, 1, 'dk') + txt)
+    return '<div class="bk"><p class="tg">' + '<br>'.join(_esc(x) for x in t) + '</p></div>'
 
 
 def f_imposed_reading():

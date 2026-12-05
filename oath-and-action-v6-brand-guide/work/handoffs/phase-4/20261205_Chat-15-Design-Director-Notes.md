@@ -11,7 +11,8 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - Running order revised: done, 01:44 UTC. Hand-over 1 revised in place for the creative director's Musts 1 to 6 and hand-over 2 rewritten with the rail first (mirrored to the outside edge, addendum 7.1): `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-overs 1 and 2: done, Engineer R's and the editor's now, 01:44 UTC.
 - 01:48 UTC: hand-overs 3 (pages 1 to 9, rewritten for the revised order), 4 (pages 10 to 20) and 5 (lengths and production) written. `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-overs 3 to 5: done, Engineer R's and the editor's now, 01:48 UTC.
 - 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested).
-- 02:00 UTC: item 4, both generators in full, waiting on kit views and a few words (Contracts DD15-C3 and DD15-C4, Requests). Next: item 5, the probes.
+- 02:00 UTC: item 4, both generators in full, waiting on kit views and a few words (Contracts DD15-C3 and DD15-C4, Requests).
+- 02:01 UTC: item 5, the four-width probe of every plate built so far: 0 of 32 fail; the kit's frames' small words logged as DD15-2. All items done or in "Not fixed".
 
 ## Routine calls
 
@@ -133,6 +134,10 @@ Engineers R and P build from these numbers.
 
 Also corrected, the creative director's small misses (fault 10): the tent's lockmark box on both faces at y 504 to 540, its foot on the wordmark's baseline; the action card's foot 12 pt under its last descenders (about 603), measured by the builder; page 2's opener entry takes "01" in the label style. P02's recast of P02.5 is the editor's (Words for).
 
+### Item 5: the probe of every plate built so far, 02:00 to 02:01 UTC
+
+`probe/compose.py` builds both chapters in memory, expands the kit's placeholders with `app_plates.expand` as the guide build does, inlines the identity masters, and `probe/probe.mjs` (Chromium through Playwright, the guide's fonts from lib.mjs's `font_css()` and tokens.css) sets each specimen in a stage of the main column's width at 1440, 1024, 390 and 360 px (1089, 702, 350 and 328 px) and measures every word at its drawn size (font size times the scale of its frame or SVG) against the 13 px floor and every element against its stage's right edge. Result: **0 of 32 specimens fail at each width** for the plates this generator draws (the thirteen chapter 24 failures, Rule 24.3's views drawing, chapter 25's eight failures and the openers), after three fixes the first runs found: Rule 24.3's drawing redrawn as live HTML (its SVG folios would have shrunk on phones), and three failure drawings that print words (a wrong title, a crowded date, a wrong tagline) set as HTML so they wrap. Words inside the kit's frames are reported apart (Not fixed, DD15-2). Output: `/tmp/claude-0/s/581598346887/scratchpad/c15/design-director/probe/probe-output.txt` and `kit-frames.txt`; pictures `probe-1440.png`, `probe-390.png`, `contact-1440.png`.
+
 ### Item 4: the generators, 01:28 to 02:00 UTC
 
 - `work/build/scripts/phase-4/phase4_ch24_build.py`: the running order (20 pages, checked on every run), `--page-words A44|A03|all` (DD15-C1), and the chapter in full on the editor's thirteen rules: each rule's correct plate from the kit's A44 views (DD15-C4) or, for Rule 24.3, a live HTML drawing of the eleven views from the running order (tones, folios, the lockmark's place, the one red); thirteen failure drawings made from tokens to match the editor's failure captions and alts (equal margins, a caption off the grid, two reds on a spread, dark pages facing, a photograph with B, a summary with no figures, red on an opener, a gray box, a chart across the fold, two counts that disagree, a worded red band with no keyline, a wrong tagline, a reading file as an imposed spread); the opener as the pacing strip above the reader; the imposition checked (each printer's spread sums to 21, the center sheet's inside face is 10 and 11); CSS pruned to the classes each plate uses, text bars drawn as one path. It writes nothing while a kit view or an editor's word is missing. At 01:58 UTC: 18 specimens built, 32,471 bytes before the kit's frames; 9 waiting on kit views, 3 words not written.
@@ -167,6 +172,14 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| DD15-1 | Brief 4.1, item 4 | `phase4_ch24_build.py`, `phase4_ch25_build.py` | Neither chapter is written: at 02:02 UTC chapter 24 waits on 8 kit views (every word is written), chapter 25 on 5 views or files (every word is written); `--check` lists each | Engineers R and P draw the views DD15-C4 names; the editor writes the words DD15-C3 names; then run each generator under the lock, then the strict build | Other owners' files | Open: the main session runs them under the lock once `--check` shows nothing waiting |
+| DD15-2 | Item 5's probe | The kit's frames in rule plates (s-24-2, 4, 6, 7, 9; s-25-3, 5, 6) | Words in the kit's frames draw under 13 px at narrower widths: chapter 24's part views at 13.3 px at 1440 but 11.4 at 1024 and 4.8 at 360; chapter 25's explainer (s-25-3) at 8.7 px even at 1440 and the slides (s-25-5) at 7.8 | Part views at true size inside Rule 18.11's sideways-scrolling frame below the width where they would scale under 13 px, or the explainer and slides shown a face or a slide to a row; or the main session and the accessibility lead rule them pictures with their words beside them (AL15a-1, DQ-3) | The frames are Engineers R's and P's plates; the probe ran outside the guide's shell, which may set frames differently | Open: to Engineers R and P and the main session |
+| DD15-3 | Hand-over 2, 2.2 | The raised scale's widths | Measured on Inter Display ExtraBold as a stand-in for Inter Tight (about 1 percent wide); fontTools here cannot read the served WOFF2 files (no brotli) | Engineer R's renderer measures each line in Chromium with the served files | No brotli module; installing one needs the main session's word | Open: covered by the renderer's line check |
+| DD15-4 | Must 1 | Page 10 | S100's four lanes measure 760 kit px at 641 px wide; the full-page form holds 756 (82.5 to 676.5 pt) | The data lead trims 4 px, or the source line moves to 709.5 for this form alone | The data lead's spec | Open: Requests |
+| DD15-5 | Must 2, addendum 7.1 | The report's color shares | Pillar Red sits well under Rule 05.1's 1 to 5 percent body share (one working red inside the brief); Stone under its 5 to 15 percent | Report the measured shares to Dustin; add no red | By design | Answered by addendum 7.1: report as measured |
+| DD15-6 | Must 6, condition (d) | Page 8 | Whether Prussian and Charcoal floods part clearly on uncoated stock is a press-proof question | Pages 8 and 14 side by side on the press proof; if not, act two goes Charcoal | No press here | Open: board 3 |
+| DD15-7 | Should 10 | Page 13 | The March 3, 2026 row can sit on page 12's "4" baseline (462) only if S110 runs down the page | The build offsets the drawing's top to land the row; declined if S110 runs across | Depends on the data lead's S110 arrangement | Open |
+| DD15-8 | Item 1, hyphenation | The editor's module | The build's hyphenation needs the editor's break list (`HYPHENATION`) and Engineer R's line check | As section 1.7.2 of the corrected 15a specs says | Other owners' files | Open: Words for and the renderer |
 
 ## Tested
 
@@ -176,6 +189,9 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 - 01:49 UTC: `check/numbers20.py` (scratch): every block's first baseline on its grid, its last line at or above 693, its columns inside the live width, and no two blocks overlapping in the same columns, on pages 2 to 19 as hand-overs 3 and 4 set them; plus 14 derived checks (cap clearances under rules, the page 10 drawing at 756 kit px, the quote's hang inside the safe line, the rail's widths, the band's red share of 1.72 percent, the map and strip widths). 0 failed (one expected value I had typed wrong, 28.2 for 28.7, corrected and rerun). Output: `/tmp/claude-0/s/581598346887/scratchpad/c15/design-director/check/numbers20-output.txt`.
 
 ## Not tested
+
+- The chapters inside the guide's shell: no strict build run with chapters 24 and 25, since neither is written (DD15-1); the probe ran on a page of my own with the kit's frames expanded, not on the guide.
+- The failure drawings' final words: four of them print stand-ins until the editor's words land (DD15-3 of Contracts), so their fit was probed with the stand-ins.
 
 - No page drawn: the twenty-page specs are checked by script only; Engineer R's renderer and the creative director's first look are the drawn checks.
 - Line widths at the served Inter Tight: measured on a stand-in font, about 1 percent wide.

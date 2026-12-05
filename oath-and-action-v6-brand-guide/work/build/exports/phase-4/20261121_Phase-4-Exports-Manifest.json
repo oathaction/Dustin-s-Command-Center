@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05T01:57:42.325Z",
+ "written": "2026-12-05T01:59:23.854Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -2543,7 +2543,7 @@
     "width": 1632,
     "height": 2112
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed sheet"
+   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Explainer-Open-Primaries-Back-Proof-1632x2112.png",
@@ -2558,7 +2558,7 @@
     "width": 1632,
     "height": 2112
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed sheet"
+   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Explainer-Open-Primaries-Reading-Letter.pdf",
@@ -2566,7 +2566,7 @@
    "platform": "print.office_pdf",
    "format": "pdf",
    "tagged": true,
-   "title": "Open primaries, explained.",
+   "title": "Reform 101: Open primaries, explained",
    "pages": 2,
    "kind": "reading",
    "note": "the reading file: tagged, at trim, one page a face (AL15a-8)"
@@ -2578,6 +2578,183 @@
    "format": "pdf",
    "kind": "press",
    "pages": 2,
+   "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
+  },
+  {
+   "file": "20261205_Letterhead-Sheet-Proof-1632x2112.png",
+   "spec": "A46",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "view": "sheet",
+   "device_scale": 2,
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+  },
+  {
+   "file": "20261205_Letterhead-Reading-Letter.pdf",
+   "spec": "A46",
+   "platform": "print.office_pdf",
+   "format": "pdf",
+   "tagged": true,
+   "title": "Letterhead",
+   "pages": 1,
+   "kind": "reading",
+   "note": "the reading file: tagged, at trim, one page a face (AL15a-8)"
+  },
+  {
+   "file": "20261205_Letterhead-Press-PDFX4.pdf",
+   "spec": "A46",
+   "platform": "print.letterhead",
+   "format": "pdf",
+   "kind": "press",
+   "pages": 1,
+   "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
+  },
+  {
+   "file": "20261205_Slides-Open-Primaries-Briefing-1-Cover-1920x1080.png",
+   "spec": "A47",
+   "platform": "slides.png_export",
+   "format": "png",
+   "theme": "dark",
+   "size": "1,920 by 1,080 px",
+   "view": "cover"
+  },
+  {
+   "file": "20261205_Slides-Open-Primaries-Briefing-2-Content-1920x1080.png",
+   "spec": "A47",
+   "platform": "slides.png_export",
+   "format": "png",
+   "theme": "light",
+   "size": "1,920 by 1,080 px",
+   "view": "content"
+  },
+  {
+   "file": "20261205_Slides-Open-Primaries-Briefing-3-Data-1920x1080.png",
+   "spec": "A47",
+   "platform": "slides.png_export",
+   "format": "png",
+   "theme": "light",
+   "size": "1,920 by 1,080 px",
+   "view": "data"
+  },
+  {
+   "file": "20261205_Slides-Open-Primaries-Briefing.pptx",
+   "spec": "A47",
+   "platform": "slides.powerpoint",
+   "format": "pptx",
+   "slides": 3,
+   "note": "live text, the faces named, titles in their placeholders, speaker notes (AL15a-10)"
+  },
+  {
+   "file": "20261205_Slides-Open-Primaries-Briefing.pdf",
+   "spec": "A47",
+   "platform": null,
+   "format": "pdf",
+   "tagged": true,
+   "table": true,
+   "title": "⟦A47.title⟧",
+   "pages": 6,
+   "expect": {
+    "width": 1920,
+    "height": 1080
+   },
+   "note": "each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)"
+  },
+  {
+   "file": "20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png",
+   "spec": "A48",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "2,304 by 3,456 px",
+   "view": "poster",
+   "expect": {
+    "width": 2304,
+    "height": 3456
+   },
+   "note": "the face at 1x (96 px to the inch), a proof of the printed piece"
+  },
+  {
+   "file": "20261205_Poster-Hearing-Workshop-Reading.pdf",
+   "spec": "A48",
+   "platform": null,
+   "expect": {
+    "width": 2304,
+    "height": 3456
+   },
+   "format": "pdf",
+   "tagged": true,
+   "title": "Event poster, 24 by 36 in",
+   "pages": 1,
+   "kind": "reading",
+   "note": "the reading file: tagged, at trim, one page a face (AL15a-8)"
+  },
+  {
+   "file": "20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf",
+   "spec": "A48",
+   "platform": "print.poster",
+   "format": "pdf",
+   "kind": "press",
+   "pages": 1,
+   "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
+  },
+  {
+   "file": "20261205_Table-Tent-Sign-In-Face-A-Proof-2112x1632.png",
+   "spec": "A49",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "2,112 by 1,632 px",
+   "view": "face_a",
+   "device_scale": 2,
+   "expect": {
+    "width": 2112,
+    "height": 1632
+   },
+   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+  },
+  {
+   "file": "20261205_Table-Tent-Sign-In-Face-B-Proof-2112x1632.png",
+   "spec": "A49",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "2,112 by 1,632 px",
+   "view": "face_b",
+   "device_scale": 2,
+   "expect": {
+    "width": 2112,
+    "height": 1632
+   },
+   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+  },
+  {
+   "file": "20261205_Table-Tent-Sign-In-Reading.pdf",
+   "spec": "A49",
+   "platform": null,
+   "expect": {
+    "width": 1056,
+    "height": 816
+   },
+   "format": "pdf",
+   "tagged": true,
+   "title": "Table tent",
+   "pages": 2,
+   "kind": "reading",
+   "note": "the reading file: tagged, at trim, one page a face (AL15a-8)"
+  },
+  {
+   "file": "20261205_Table-Tent-Sign-In-Press-PDFX4.pdf",
+   "spec": "A49",
+   "platform": "print.tent",
+   "format": "pdf",
+   "kind": "press",
+   "pages": 1,
    "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
   }
  ]

@@ -5,6 +5,7 @@ Started December 5, 2026 at 01:15:35 UTC by the data visualization lead (oa-data
 ## Where I am
 
 - 01:20 UTC: rulings DV15-1 to DV15-6 posted (numbers, widths, the words contract, the data file).
+- 02:00 UTC: round 2 of the sign-offs on the 01:56 build: SO-14, SO-15, SO-16, SO-19 and SO-23 signed; SO-17, SO-26 to SO-29 wait on Request 4. Request 1 not yet applied.
 - 01:46 UTC: S99 to S110 written from the editor's `chart_words()` (11 PASS; S99 waits on Request 1); the data file holds the twenty-page edition's day, dates and counts as the editor took them (ED15-R1); DV15-11 (page 10 in four lanes, a full page) and DV15-12 (the added charts) posted. Next: sign-offs from SO-13 as pages land, print color (DV15a-13), Request 1's landing.
 
 ## Rulings
@@ -181,11 +182,45 @@ Each reads the kit's check at the print width, the drawing at its printed size o
 
 **SO-25. Print color for every printed chart: signed off in simulation (01:47 UTC).** `$DV/scripts/chart_cmyk_check.py` on the CMYK the press file prints (Engineer P's `work/build/app-kit/color/20261205_Print-Inks.json`), simulated back through `GRACoL2013UNC_CRPC3.icc`, relative colorimetric: DV15a-13 items 3 to 7 pass (13 of 13). Sequential Verdigris L* 80.8 to 43.5, smallest gap 8.6; magnitude Stone 82.7 to 36.1, smallest gap 11.0; diverging pair B's arms darken outward, ends 18.4 apart in CIEDE2000, inner steps 13.8, each inner step 16.2 and 12.5 from the midpoint; the gridline 11.8 L* under the Newsprint ink, the track 4.7, the midpoint 3.9, the band 5.9; Pillar Red one solid build, C0 M96 Y80 K0, 28.4 from the nearest chart ink; Charcoal type as K100 over Newsprint 5.90 to 1. Items 8 to 10 (Verdigris marks at 2.77 to 1, Charcoal and Prussian as groups, fringes on fine lines) wait for the press proof. One more thing for the proof: S109's "Yes" is 10.2 pt Inter 700 knocked out to paper from a four-color Verdigris tint (C74 M32 Y46 K53, 205 percent); the proof checks that its counters hold.
 
+### Round 2, on Engineer R's twenty-page build of 01:56 UTC (read 01:58 to 02:00 UTC)
+
+Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brief-01-Page-NN-Proof-1632x2112.png`). The figure checks against the data file are `data_check.py`'s (41 of 41, 01:59 UTC).
+
+**SO-14. Page 10's route (S100): signed off.** The four lanes at 641 px as the spec draws them (DV15-11): lanes named in words over a Charcoal rule (Resident, Town clerk, Council, Council office); four numbered steps, each in its owner's lane, descending, joined by arrows; the public's two parts inside steps 2 and 3; no icon, no red; the step text prints in Charcoal, as print takes the secondary ink (DV15a-13 item 7). The evidence line ends with "Illustrative data", 16.5 pt over the drawing; the source line sits on 693 under the drawing. Four steps, as pages 3 and 12 count.
+
+**SO-15. Page 11's bars (S101): signed off, the drawing and every figure; one fault in the anatomy's order.** Public hours in the subject ink, facilities and access in the light fill, no red; 40, 35 and 25 units at the bars' ends from one zero line; "Illustrative data" at the top edge; the notes, then "Source: Town budget, table 4." in its fixed place; the reading guide now says "the dark bar". The headline, "The council sets the hours that 40 of 100 units buy.", names both pages of the spread and states what the bars show, so it stands as the chart's title (DV15a-1 item 3). **Fault (Engineer R, request R-a):** the reading guide prints above the measure line; Rule 14.2's order is measure line, then reading guide.
+
+**SO-16. Page 11's table (S102): signed off.** Use and Units in the rail, 40, 35 and 25 right-aligned and tabular, Total 100 under its rule; every figure the data file's.
+
+**SO-23. The center spread, pages 10 and 11: signed off.** No drawing crosses the gutter (page 10's lanes end inside its live area); no working red on the spread (DV15-7, Must 2); both pages hang from the same head (kicker and evidence line on 49.5 and 66). The route and the money read as one argument, which page 11's headline states.
+
+**SO-19. Page 6's table (S105): signed off.** One month and Units in the rail: income 100, housing 35, other costs 45, and left over 20 under its rule; every figure the data file's.
+
+**SO-26. Page 6's flow (S108): the drawing and every figure hold; not signed for one missing part.** Income 100 and left over 20 as totals in the context ink, housing −35 and other costs −45 in Prussian, each with its sign, no key, no red, the scale 0 to 100 at 422 px, "Illustrative data" over it; the figure 20 set large beside it is the data file's `household-left-over`. **Fault (Engineer R and the editor, R-b):** the chart has no source line on the page (DV15a-1 item 7: every chart's source line in its fixed place, under its notes). S108 prints the data file's own line, "Source: Oath & Action, Research brief 01’s worked example: ... one household’s month. Every figure, place, record and date is invented for this example."; if the editor wants a line for Maria T.'s month instead, I add it to the file as the `household` variant. **Typesetting (the editor and the design director):** the chart title breaks as "Maria T.’s household / keeps 20 / of its 100 units after the / bills.", the old break laid on new words, leaving "bills." alone.
+
+**SO-27. Page 7's day (S109): not signed.** At 422 px (the rail band) the heat table draws its list form, "9 to 11 a.m.: Yes" and so on in chips, and the grid that shows the open blocks and the free block never meeting is lost. Measured: it draws its grid from 480 px; at 532 px (10 columns) it stands 163 px, 128.1 pt, and at 641 px (12 columns) 146 px, 114.7 pt. **Request (the design director, R-c):** give page 7's drawing a full band, 10 or 12 columns. The page has the room: the band between the headline and the evidence line holds nothing. The figure 0 is the data file's `week-shared-hours`.
+
+**SO-28. Page 13's timeline (S110): the drawing and every date hold; not signed for the source line.** Six dated rows on a true time scale from 2025 to 2027, each date with its short words, this brief's date as the dashed line named at the top, no red, "Illustrative data" over it; every date the data file's, which the editor's events and intro agree with. **Faults (Engineer R, R-d):** the source line sits under the foot's hairline, and the rail's note runs past the foot to the trim; the page prints the editor's page 13 line, which names 2026 only, where S110's own line names December 2025 and January 2027 as the kit requires (Request 2b, item 1). Print the spec's line, or the editor's once it names the years.
+
+**SO-17. Page 12's cards (S103) and counts: not signed.** The counts 5 and 4 at Figure XXL are the data file's `routes-earlier` and `routes-now`, with their notes. **Fault (Engineer R, R-e):** the cards run past the source line, the foot and the trim: the proof draws the earlier S103 (all three fields, at the kit's screen sizes). Since 01:58 UTC S103 holds one field, the steps with who acts (the design director's hand-over 4, page 12), and once Request 1 lands, one step a line.
+
+**SO-29. The figures set as type from the data file: page 3 not signed.** Page 3's 0, 40 and 3 are the data file's `day-shared-hours`, `allocation-public-hours` and `meeting-speaker-minutes`. **Faults (Engineer R, R-f):** no figure prints its words, so 0 and 3 stand with nothing saying what they count, and 3, "minutes each speaker has at public comment", appears nowhere else on the page (Rule 14.85: a big number prints with its caption; the editor's `figures[].words` hold them); and the intro's fourth line runs under the evidence chips on about 238 pt. Pages 6, 7 and 12's figures (20, 0, 5 and 4) carry their words and are signed with their charts above.
+
 **SO-24. The worked example’s data file: signed off (01:51 UTC).** `illustrative-research-brief-01` (kind illustrative, its sidecar's printed line ending "Every figure, place, record and date is invented for this example.") is the one source of the brief's counts and dates, and every report spec reads it. `data_check.py`: 44 of 44 pass: 100 = 40 + 35 + 25; 100 − 35 − 45 = 20, and the signed flow sums to it; the routes count 5 and 4, step 3 of the earlier route never held, and the cards' lists equal the step rows; the rail's figures equal their parts; the weekday's open blocks and free block share none, 40 hours a week equals the 40 units, 0 hours shared a weekday and a week; the timeline runs in date order through November 10, 2026; and the editor's words agree with it: page 3's 0, 40 and 3, the budget's bars and table, the household's bars and table, the day's table of Yes and No, the timeline's seven events with their dates and who acts. The data folder's own check: 130 tables, 0 faults.
 
-**SO-13 (S99), SO-17 (S103), SO-18 (S104), SO-19 (S105), SO-21 (S107), SO-22 (S04 on the data slide), SO-23 (the center spread), SO-26 on (S108 to S110):** each when its page is built from the specs as they stand. S99 and S104 have no page in the twenty-page edition; I sign them on the kit's check alone once Request 1 lands.
+**SO-13 (S99), SO-18 (S104), SO-21 (S107), SO-22 (S04 on the data slide):** each when its piece is built from the specs as they stand; S99 and S104 have no page in the twenty-page edition and are signed on the kit's check once Request 1 lands. SO-17, SO-26 to SO-29 are read again on the next build.
 
 ## Requests
+
+### Request 4, to Engineer R and the design director (posted 02:00 UTC; from round 2 of the sign-offs, on the 01:56 build)
+
+- **R-a, page 11:** set the measure line before the reading guide (Rule 14.2's order).
+- **R-b, page 6:** print S108's source line under the drawing (its `source_line`), or the editor's household line once written.
+- **R-c, page 7 (the design director):** give S109 a full band, 10 columns (532 kit px, 128.1 pt tall) or 12 (641 px, 114.7 pt); at 422 px it draws its list form and loses the grid.
+- **R-d, page 13:** keep the source line and the rail's note above the foot; print S110's `source_line` (it names 2025 and 2027).
+- **R-e, page 12:** redraw the cards from S103 as it stands (one field, the steps with who acts) inside the live area; the proof ran past the trim.
+- **R-f, page 3:** print each figure's words (`figures[].words`) with its figure, and clear the intro's fourth line from the evidence line.
+- All other chart pages read from the specs as they stand from 02:00 UTC (S100 lanes, S103 one field, S107 with no end line, S108 with no key, S110 one line a step); rebuild before the next sign-off.
 
 ### Request 1, to Engineer P (chart kit code, posted 01:32 UTC): two lines of form code for print
 

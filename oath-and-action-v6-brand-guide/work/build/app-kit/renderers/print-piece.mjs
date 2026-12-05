@@ -374,11 +374,54 @@ function tent_face(key) {
   };
 }
 
+// ------------------------------------------------------------------------------------------------- A45's grid view
+// DD15-C4 and Rule 25.1's correct plate: the single-sheet grid on Letter (twelve columns of 31 pt with 12 pt gutters from
+// x 54 to 558, the 16.5 pt baseline, the 0.5 in live line) and, beside it at true size, the scale's styles, each set in the
+// explainer's own words with its size and leading in points. The style names are the editor's (Words for)
+function grid_view(W, spec) {
+  const id = spec.id, G = W.grid || {};
+  let h = '';
+  for (let c = 1; c <= 12; c++) h += `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:${SX(c)}pt;top:0;width:31pt;height:792pt;background:var(--oa-color-tint-white-n55)"></i>`;
+  for (let u = 1; u < 48; u++) h += RULE(0, U(u), 612, 0.5, '--oa-color-tint-stone-n70');
+  h += `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:36pt;top:36pt;width:540pt;height:720pt;box-shadow:inset 0 0 0 0.75pt var(--oa-color-border-strong-on-newsprint);background:none"></i>`;
+  // the styles at true size, from 69 pt down, each on its own baseline in the column beside the sheet
+  const F = W.front || {};
+  const rows = [['display', F.headline], ['headline', F.headline], ['h3', F.headline], ['quote', F.standfirst], ['intro', F.standfirst],
+    ['h4', (F.blocks || [{}])[0].label], ['body', F.standfirst], ['caption', F.pointer], ['label', (F.your_move || {}).label]];
+  let y = 60;
+  let side = '';
+  for (const [st, words] of rows) {
+    const S = STYLES[st];
+    y += Math.max(S.lh, 16.5) + 22;
+    const name = (G.styles || {})[st] || `⟦${id}.grid.styles.${st}⟧`;
+    if (!(G.styles || {})[st]) STANDS.push(`⟦${id}.grid.styles.${st}⟧`);
+    // each sample the explainer's own words, its first words only where the style is display size, so it fits 360 pt
+    const ws = String(words || `⟦${id}.front⟧`).split(' ');
+    const sample = S.size >= 20 ? ws.slice(0, S.size >= 60 ? 1 : 2).join(' ') : ws.slice(0, 7).join(' ');
+    side += T('caption', 660, y - S.lh - 6, 360, `${tx(name)} · ${S.size}/${S.lh} pt`, { attrs: 'data-part="grid-name"' });
+    side += T(st, 660, y, 360, tx(sample), { attrs: 'data-part="grid-sample"', style: 'white-space:nowrap' });
+  }
+  return { key: 'grid', w: 1092, h: 792, scale: 1, inner: `<div class="pp-face" style="left:0;top:0;width:${r3(612 * PX)}px;height:${r3(792 * PX)}px;background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 0.75pt var(--oa-color-border-hairline-on-newsprint)">${h}</div>${side}`,
+    layers: [{ x: 54 * PX, y: 0, w: 504 * PX, h: 792 * PX, label: '⟦legend: twelve columns, x 54 to 558⟧' }] };
+}
+
 const PIECES = {
-  P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792], bleed: 9, ground: 'newsprint', foot_zone: 74 },
-  P02: { faces: { sheet: p02_sheet }, size: [612, 792], bleed: 0, ground: 'white', foot_zone: 74 },
+  P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792], bleed: 9, ground: 'newsprint', foot_zone: 74,
+    views: (h, W, spec) => [{ key: 'front', w: 612, h: 792, inner: h.front }, { key: 'back', w: 612, h: 792, inner: h.back }, grid_view(W, spec)] },
+  P02: { faces: { letter: p02_sheet }, size: [612, 792], bleed: 9, ground: 'white', foot_zone: 74 },   // bleed of bare paper: nothing bleeds, the press file keeps the row's 9 pt
   P07: { faces: { face_a: tent_face('face_a'), face_b: tent_face('face_b') }, size: [792, 612], bleed: 9, ground: 'newsprint', foot_zone: 0, live: 36,
-    sheet: { size: [792, 1224], place: [['face_a', 0, true], ['face_b', 612, false]] } },
+    sheet: { size: [792, 1224], place: [['face_a', 0, true], ['face_b', 612, false]] },
+    // DD15-C4: "flat", the sheet as it prints (face A turned, the score at 612); "standing", the two faces upright side by
+    // side as each side of the table reads them, face A (toward arrivals) at the left
+    views: (h) => [
+      // the floor is read on "standing", where both faces stand upright; a turned face reads its sizes negative here
+      { key: 'flat', w: 792, h: 1224, turned: true, inner: `<div class="pp-face pp-flip" style="top:0;height:${r3(612 * PX)}px">${h.face_a}</div><div class="pp-face" style="top:${r3(612 * PX)}px;height:${r3(612 * PX)}px">${h.face_b}</div>`
+        + `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:0;top:${r3(612 - 0.375)}pt;width:792pt;height:0.75pt;background:repeating-linear-gradient(90deg,var(--oa-color-border-strong-on-newsprint) 0 6pt,transparent 6pt 12pt)"></i>`,
+        layers: [{ x: 0, y: 0, w: 792 * PX, h: 612 * PX, label: '⟦legend: face A, turned⟧' }, { x: 0, y: 612 * PX, w: 792 * PX, h: 612 * PX, label: '⟦legend: face B, upright; the score at 8.5 in⟧' }] },
+      { key: 'standing', w: 1608, h: 612, scale: 1, inner: `<div class="pp-face" style="left:0;top:0;width:${r3(792 * PX)}px;height:${r3(612 * PX)}px">${h.face_a}</div><div class="pp-face" style="left:${r3(816 * PX)}px;top:0;width:${r3(792 * PX)}px;height:${r3(612 * PX)}px">${h.face_b}</div>`
+        + `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:792pt;top:0;width:24pt;height:612pt;background:var(--oa-color-surface-white)"></i>`,
+        layers: [{ x: 0, y: 0, w: 792 * PX, h: 612 * PX, label: '⟦legend: face A, toward arrivals⟧' }, { x: 816 * PX, y: 0, w: 792 * PX, h: 612 * PX, label: '⟦legend: face B, toward the room⟧' }] },
+    ] },
   P06: { faces: { poster: p06_poster }, size: [1728, 2592], bleed: 9, ground: 'newsprint', foot_zone: 0, scale: 1, live: 36 },
 };
 
@@ -394,18 +437,23 @@ export async function render(spec) {
   const [tw, th] = P.size;
   const views = [];
   const html = {};
-  for (const f of faces) {
-    const inner = await P.faces[f](spec, W, faults);
-    html[f] = inner;
-    const alt = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || `⟦${spec.id}.${f}.alt⟧`;
-    if (!((W[f] && W[f].alt) || (W.alts && W.alts[f]))) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
-    const sc = P.scale || 2, lv = P.live || 36;
-    views.push({ key: f, w: tw * PX, h: th * PX, scale: sc, theme: 'light', alt,
-      html: `<div class="pp${P.ground === 'white' ? ' pp-white' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(tw * PX)}px;height:${r3(th * PX)}px">${inner}</div>`,
-      // the live box and the floor at the view's scale (build_views reads words at 2x): 36 pt in, 10 pt (Rule 06.2)
-      live: [lv * PX * sc, lv * PX * sc, (tw - 2 * lv) * PX * sc, (th - 2 * lv) * PX * sc], floor_px: r3((P.floor || 10) * PX * sc),
-      export: { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(tw * PX * sc)}x${Math.round(th * PX * sc)}`, platform: null, expect: { width: Math.round(tw * PX * sc), height: Math.round(th * PX * sc) }, note: `the face at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
-      layers: [{ x: lv * PX, y: lv * PX, w: (tw - 2 * lv) * PX, h: (th - 2 * lv) * PX, label: '⟦legend: the live area⟧' }] });
+  const g = P.ground === 'white' ? ' pp-white' : '';
+  for (const f of faces) html[f] = await P.faces[f](spec, W, faults);
+  // the views the guide places (DD15-C4): a piece's faces as they print, or the piece's own views (the tent's flat sheet and
+  // the two faces standing; the explainer's grid)
+  const vdefs = P.views ? P.views(html, W, spec) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
+  for (const vd of vdefs) {
+    const f = vd.key;
+    const aw = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || (vdefs.length === 1 && typeof W.alt === 'string' ? W.alt : null);
+    const alt = aw || `⟦${spec.id}.${f}.alt⟧`;
+    if (!aw) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
+    const sc = vd.scale || P.scale || 2, lv = P.live || 36, vw = vd.w, vh = vd.h;
+    views.push({ key: f, w: vw * PX, h: vh * PX, scale: sc, theme: 'light', alt,
+      html: `<div class="pp${g}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(vw * PX)}px;height:${r3(vh * PX)}px">${vd.inner}</div>`,
+      // the live box and the floor at the view's scale (build_views reads words at the view's scale): 36 pt in, 10 pt
+      live: [lv * PX * sc, lv * PX * sc, (vw - 2 * lv) * PX * sc, (vh - 2 * lv) * PX * sc], floor_px: vd.turned ? null : r3((P.floor || 10) * PX * sc),
+      export: { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
+      layers: vd.layers || [{ x: lv * PX, y: lv * PX, w: (vw - 2 * lv) * PX, h: (vh - 2 * lv) * PX, label: '⟦legend: the live area⟧' }] });
   }
   const stands = [...new Set(STANDS)];
   return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS],
@@ -470,7 +518,8 @@ function lines_of() {
 function baselines_of() {
   const out = [];
   document.querySelectorAll('.pp [data-bl]').forEach((el) => {
-    const page = el.closest('.pp').getBoundingClientRect();
+    if (el.closest('.pp-flip')) return;   // a turned face is measured where it stands upright, in its own view
+    const page = (el.closest('.pp-face') || el.closest('.pp')).getBoundingClientRect();
     const pr = document.createElement('span');
     pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
     const first = el.querySelector('.pp-evchip') || (getComputedStyle(el).display === 'flex' ? el.firstElementChild : null) || el;
@@ -503,9 +552,10 @@ export async function build(args) {
   const title = plain(r.W.title || (r.W.front && r.W.front.headline) || spec.plate_head);
   // the line check and the baselines, on the faces as the PNG draws them
   const check = [];
-  for (const f of r.faces) {
+  for (const v of r.views) {
+    const f = v.key;
     const pf = path.join(dir, `export-${f}.html`);
-    const p = await browser.newPage({ viewport: { width: Math.round(tw * PX), height: Math.round(th * PX) } });
+    const p = await browser.newPage({ viewport: { width: Math.round(v.w), height: Math.round(v.h) } });
     await p.goto('file://' + pf, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     const bl = await p.evaluate(baselines_of);
@@ -513,12 +563,12 @@ export async function build(args) {
     await p.close();
     for (const b of bl) if (Math.abs(b.got - b.want) > 0.1) faults.push(`${f}: "${b.text}" sits its first baseline at ${b.got} pt, not ${b.want}`);
     for (const c of r.checks) {
-      const last = await (async () => { const p2 = await browser.newPage({ viewport: { width: Math.round(tw * PX), height: Math.round(th * PX) } });
+      const last = await (async () => { const p2 = await browser.newPage({ viewport: { width: Math.round(v.w), height: Math.round(v.h) } });
         await p2.goto('file://' + pf, { waitUntil: 'load' }); await p2.evaluate(() => document.fonts.ready);
-        const v = await p2.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const pg = el.closest('.pp').getBoundingClientRect();
+        const got = await p2.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const pg = (el.closest('.pp-face') || el.closest('.pp')).getBoundingClientRect();
           const ps = [...el.querySelectorAll('p')]; const lastp = ps[ps.length - 1] || el; const pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
           lastp.appendChild(pr); const y = (pr.getBoundingClientRect().top - pg.top) * 0.75; pr.remove(); return Math.round(y * 100) / 100; }, c.sel);
-        await p2.close(); return v; })();
+        await p2.close(); return got; })();
       facts[`last_${f}_${c.what}`] = last;
       if (last != null && last > c.last_max + 0.1) faults.push(`${f}: ${c.what} ends on ${last} pt, past ${c.last_max}`);
     }

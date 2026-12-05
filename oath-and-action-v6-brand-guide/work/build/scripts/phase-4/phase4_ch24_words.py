@@ -155,13 +155,13 @@ _PAGES = {
         'kicker': 'Key findings',
         'label': LABEL,
         'headline': ['A useful question', 'has a clear address.'],
-        'intro': ('A town gives one public service 100 units of its budget, each one percent of the money. A resident '
-                  'asks about its hours.'),
+        'intro': ('A town sets aside 100 units for one public service, each one percent of its budget. A resident asks '
+                  'about its hours.'),
         'evidence_label': 'Illustration',
         'grade_line': 'From the town’s records, as this brief draws them',
         'chart_label': LABEL_DATA,
         'findings': [
-            {'figure': '0', 'head': 'Hours open while she is free',
+            {'figure': '0', 'head': 'Hours open while Maria T. is free',
              'text': ('The service keeps its hours from 9 a.m. to 5 p.m. on weekdays, while Maria T. is at work. She '
                       'is free from 7 to 9 p.m., after it closes.'),
              'pages': 'Part one, pages {opener_1} to {day}'},
@@ -253,8 +253,8 @@ _PAGES = {
         'evidence_label': 'Illustration',
         'grade_line': 'From her household’s budget for one month',
         'figure': '20',
-        'chart_title': ['Maria T.’s household', 'keeps 20 of its 100', 'units after the bills.'],
-        'measure_line': 'Units of one household’s income in one month, each one percent of what it brings in.',
+        'chart_title': ['Maria T.’s household', 'keeps 20 units of 100', 'after the bills.'],
+        'measure_line': 'Units of her household’s income in one month, each one percent of what it brings in.',
         'chart_label': LABEL_DATA,
         'figure_words': 'units left after the bills',
         'context_bars': [
@@ -550,7 +550,7 @@ _PAGES = {
         # This issue's action page takes the no-card form: the meeting has a page of its own.
         'meeting': None,
         'rail': [
-            {'kind': 'see', 'head': 'See page {route}', 'anchor': 'moves[0]', 'text': 'the office and its steps'},
+            {'kind': 'see', 'head': 'See page {route}', 'anchor': 'moves[0]', 'text': 'who decides'},
             {'kind': 'see', 'head': 'See page {budget}', 'anchor': 'moves[1]', 'text': 'the budget’s figures'},
             {'kind': 'definition', 'head': 'Visits per open hour', 'anchor': 'moves[1]',
              'text': 'How many people use the service in each hour it is open. The town’s counter log keeps the '
@@ -605,7 +605,7 @@ _PAGES = {
                       'whether the answer helped them. To judge the change, we have asked the town for the service’s '
                       'counter log, listed on page {sources}.'),
         'report_head': 'When we report',
-        'report_text': ('On January 12, 2027 we publish what we find, with the decision, the step and the counter '
+        'report_text': ('On January 12, 2027, we publish what we find, with the decision, the step and the counter '
                         'log’s figures. If the town has not sent the log by then, we say so and ask again.'),
         'rail': [
             {'kind': 'see', 'head': 'See page {revised_route}', 'anchor': 'open_text', 'text': 'the two routes'},
@@ -639,7 +639,8 @@ _PAGES = {
         'method': {'head': 'Method',
                    'text': ('We name every quantity and give it a period or a budget line. Bars start at zero on one '
                             'scale, and a table beside each chart gives its values as text. The budget’s dollars '
-                            'become units of one percent, and hours come from the posted times of one weekday.')},
+                            'become units of one percent of the service’s budget, and hours come from the posted times '
+                            'of one weekday.')},
         'invented': {'head': 'What is invented',
                      'text': ('Every figure, place, person, date and source in this brief is invented to show how a '
                               'brief works, and the label at the head of each page says so. A brief built on real '
@@ -665,7 +666,7 @@ _PAGES = {
         'colophon': ['Research brief 01 · The Public Record · October 2026',
                      'Contact: the editor',
                      'Set in Inter Tight, Inter and Lora',
-                     'Printed in four colors on 80 lb uncoated text, with a 65 lb uncoated cover',
+                     'Printed in four colors on uncoated text and cover stock',
                      'Made to the Oath & Action brand guide, Edition 06'],
         'cover_caption': None,
         'strip_read_aloud': 'Oath & Action, our editorial signature: A country that answers to its people.',
@@ -868,7 +869,7 @@ CHARTS = {
     },
     'S108': {
         'page': 'household',
-        'title': 'Maria T.’s household keeps 20 of its 100 units after the bills.',
+        'title': 'Maria T.’s household keeps 20 units of 100 after the bills.',
         'reader_question': 'How much of one household’s income is left after the bills?',
         'steps': ['Income', 'Housing', 'Other costs', 'Left over'],
         'key_costs': 'Paid out',
@@ -1286,6 +1287,7 @@ R['24.10'] = {
                     'grid of the hours in one day.'),
     'failure_caption': ('<strong>Fails Rule 24.10.</strong> The summary counts four steps and the comparison counts '
                         'three for the same route.'),
+    'fail_figures': ['4', '3'],
     'failure_alt': 'Two pages side by side, one printing the figure 4 and the other the figure 3 for the same route.',
 }
 
@@ -1312,6 +1314,7 @@ R['24.11'] = {
     'failure_caption': ('<strong>Fails Rule 24.11.</strong> The red band carries the words “Save the date” and no '
                         'keyline, so the type sits on red and the band bleeds into the page.'),
     'failure_alt': 'A card with a red band that holds white words and has no dark edge.',
+    'fail_band_words': 'Save the date',
 }
 R['24.12'] = {
     'title': 'Close with the back cover’s locked lines, and keep the series from issue to issue.',
@@ -1335,6 +1338,7 @@ R['24.12'] = {
     'failure_caption': ('<strong>Fails Rule 24.12.</strong> The back cover’s tagline reads “A country that answers to '
                         'the people,” one word off the locked line.'),
     'failure_alt': 'A dark back cover with a tagline whose last words differ from the locked line.',
+    'fail_tagline': 'A country that answers to the people.',
 }
 R['24.13'] = {
     'title': 'Print a stitched booklet and a tagged reading file from the same pages, with every record listed.',
@@ -1497,6 +1501,9 @@ def pacing_alt():
             f'and the back cover alone. Four pages are dark: {words}.' if len(dark) == 4 else
             f'The {len(ORDER)} pages of Research brief 01 in a row, small, paired as the booklet opens: {words}.')
 
+
+# The chapter's opener is the pacing strip above the reader (DD15a-3.4): its alt names the beats.
+W['opener_alt'] = pacing_alt()
 
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--page') + 1] if '--page' in sys.argv else 'all'

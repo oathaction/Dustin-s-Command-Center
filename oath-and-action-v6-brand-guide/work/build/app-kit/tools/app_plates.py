@@ -98,7 +98,7 @@ def expand(src, sid, warn):
     def repl(m):
         attrs = dict(ATTR.findall(m.group(2) or ""))
         app_id, views = m.group(1), attrs.get("views", "").split()
-        unknown_attrs = sorted(set(attrs) - {"views", "title", "switch", "name"})
+        unknown_attrs = sorted(set(attrs) - {"views", "title", "switch", "name", "mode"})
         # chat 12b (DD12b-Q3): data-oa-app-switch="none" places the frames without their overlays and with no switch (a frame
         # too small for one, whose overlay is in the exports); "on" starts the plate's switch checked, so the overlay shows
         # when the page loads and a reader can still switch it off
@@ -120,6 +120,23 @@ def expand(src, sid, warn):
             warn(f"{sid}: the kit's plate {app_id} is older than {len(old)} of its inputs ({', '.join(old[:3])}); "
                  f"run node work/build/app-kit/oa-app.mjs build {app_id} (contract C4)")
         by_key = {v["key"]: v for v in data["views"]}
+        # chat 15 (Engineer R, R15-C3): data-oa-app-mode="reader" places the plate's reader view whole, a report reader the kit
+        # drew with every page frame inside it (A44), with its type's style and symbols as a plate's; no wrapper, switch or row
+        if attrs.get("mode") is not None:
+            if attrs["mode"] != "reader":
+                warn(f"{sid}: data-oa-app-mode=\"{attrs['mode']}\" for {app_id}; the hook reads \"reader\" (R15-C3)")
+                return m.group(0)
+            rv = by_key.get("reader")
+            if not rv:
+                warn(f"{sid}: {app_id} has no reader view; it draws {', '.join(by_key)} (R15-C3)")
+                return m.group(0)
+            STATE["types"].setdefault(data["type"], data.get("css") or f"{data['type']}.css")
+            for sid_, sym in (data.get("symbols") or {}).items():
+                if sid_ in STATE["symbols"] and STATE["symbols"][sid_] != sym:
+                    warn(f"{sid}: {app_id} draws {sid_} unlike another plate; rebuild the kit's plates together (contract C4)")
+                STATE["symbols"][sid_] = sym
+            STATE["types"].setdefault("plate", None)
+            return rv["html"]
         keys = views or [v["key"] for v in data["views"]]
         unknown = [k for k in keys if k not in by_key]
         if unknown:

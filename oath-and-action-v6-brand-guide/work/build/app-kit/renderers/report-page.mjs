@@ -313,7 +313,7 @@ function data_check(n, what, words, part, field, ctx) {
 
 // an identity master placed in points; its paint variables take tokens through the class
 function mk(rel, x, y, w, h, o = {}) {
-  return mark(rel, { cls: `rp-mk${o.cls ? ' ' + o.cls : ''}`, label: o.label || null, red: o.red || null, attrs: `data-part="${o.part || 'mark'}" style="left:${r3(x)}pt;top:${r3(y)}pt;width:${r3(w)}pt;height:${r3(h)}pt"` });
+  return mark(rel, { cls: `rp-mk${o.cls ? ' ' + o.cls : ''}`, label: o.label || null, red: o.red || null, attrs: `data-part="${o.part || 'mark'}"${o.ink ? ` data-ink="${o.ink.join(' ')}"` : ''} style="left:${r3(x)}pt;top:${r3(y)}pt;width:${r3(w)}pt;height:${r3(h)}pt"` });
 }
 
 // Rule 16.8 at print size: a keyline frame, four corner crop marks, 18 pt in, "Placeholder" and the art direction lines
@@ -523,7 +523,7 @@ TEMPLATES.opener = async (n, P, ctx) => {
   const pk = String(opt(n, 'pillar') || 'explain').toLowerCase(), pil = PILLAR[pk];
   if (pil) {
     const s_ = 96 / 128, [ix0, iy0, ix1] = pil[1], cap_top = U(18) - 0.7273 * 264;
-    h += mk(`work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-${pil[0]}-Newsprint.svg`, right - ix1 * s_, cap_top - iy0 * s_, 96, 96, { cls: 'rp-pillar', part: 'pillar' });
+    h += mk(`work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-${pil[0]}-Newsprint.svg`, right - ix1 * s_, cap_top - iy0 * s_, 96, 96, { cls: 'rp-pillar', part: 'pillar', ink: pil[1] });
     h += T('label', right - SPAN(4), U(14), SPAN(4), tx(wd(n, 'pillar')), { cls: 'rp-right', attrs: 'data-part="pillar-word"' });
   }
   const title = wd(n, 'title', 'lines'), three = title.length > 2;
@@ -1133,13 +1133,17 @@ function page_facts() {
     // a card form set by zoom (the kit's HTML cards): the size as drawn
     for (let e = el; e && e !== page; e = e.parentElement) { const z = parseFloat(getComputedStyle(e).zoom || '1'); if (z && z !== 1) size *= z; }
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+    if (el.closest('.rp-hang') && rects.length) { const hang = 0.39 * size; rects[0] = [rects[0][0] + hang, rects[0][1], rects[0][2] - hang, rects[0][3]]; }
     out.words.push({ text: t, size: Math.round(size * 100) / 100, weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, cls: String(el.getAttribute('class') || ''), rects });
   }
   page.querySelectorAll('svg').forEach((s) => {
-    if (s.closest('defs, symbol') || s.parentElement.closest('svg')) return;
+    if (s.closest('defs, symbol') || s.parentElement.closest('svg') || s.getAttribute('data-part') === 'crop-of-b') return;
     const b = s.getBoundingClientRect();
     if (b.width < 1 || b.height < 1) return;
-    out.marks.push({ cls: String(s.getAttribute('class') || ''), red: s.getAttribute('data-red'), rect: [b.left - o.left, b.top - o.top, b.width, b.height] });
+    let rect = [b.left - o.left, b.top - o.top, b.width, b.height];
+    const ink = s.getAttribute('data-ink');
+    if (ink) { const [x0, y0, x1, y1] = ink.split(' ').map(Number), k = b.width / 128; rect = [rect[0] + x0 * k, rect[1] + y0 * k, (x1 - x0) * k, (y1 - y0) * k]; }
+    out.marks.push({ cls: String(s.getAttribute('class') || ''), red: s.getAttribute('data-red'), rect });
   });
   page.querySelectorAll('[data-red]').forEach((e) => { out.reds.push(e.getAttribute('data-red')); });
   out.anchors = {};
@@ -1298,8 +1302,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const live = [36 * PX, 36 * PX, W_PX - 72 * PX, H_PX - 72 * PX];
     const inside = (q, b) => q[0] >= b[0] - 0.75 && q[1] >= b[1] - 0.75 && q[0] + q[2] <= b[0] + b[2] + 0.75 && q[1] + q[3] <= b[1] + b[3] + 0.75;
     const inkish = (x, q) => { const e = 0.24 * x.size; return [q[0], q[1] + e, q[2], Math.max(0, q[3] - 2 * e)]; };
-    const hung = (x, q) => (/rp-hang/.test(x.cls) ? [q[0] + 0.39 * x.size, q[1], q[2] - 0.39 * x.size, q[3]] : q);
-    const out_w = f.words.filter((x) => !x.rects.every((q) => inside(inkish(x, hung(x, q)), live))).map((x) => x.text.slice(0, 30));
+    const out_w = f.words.filter((x) => !x.rects.every((q) => inside(inkish(x, q), live))).map((x) => x.text.slice(0, 30));
     if (out_w.length) vf.push(`words outside the live line: ${out_w.slice(0, 3).join(' | ')}`);
     // Rule 06.2: no word under 10 pt (13.33 px)
     const small = f.words.filter((x) => x.size + 0.02 < 10 * PX).map((x) => `${x.text.slice(0, 20)} ${r3(x.size * 0.75)} pt`);
