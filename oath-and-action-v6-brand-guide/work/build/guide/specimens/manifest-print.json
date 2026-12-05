@@ -1,0 +1,200 @@
+{
+ "s-25-1-correct": {
+  "chapter": "25",
+  "rule": "25.1",
+  "width_px": null,
+  "alt": "A Letter sheet with twelve columns and baseline lines drawn over it, beside a column of type samples from 10 pt up.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-1-failure": {
+  "chapter": "25",
+  "rule": "25.1",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A handout with a block of small type along its foot, set under the floor.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-2-correct": {
+  "chapter": "25",
+  "rule": "25.2",
+  "width_px": null,
+  "alt": "Seven color swatches, each labeled with its name, its screen value and its four print values.",
+  "illustrative": false,
+  "notes": "A table this generator writes from the files it names.",
+  "readable": true
+ },
+ "s-25-2-failure": {
+  "chapter": "25",
+  "rule": "25.2",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A swatch of a tint beside a swatch of its parent color printed as a screen of dots.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-3-correct": {
+  "chapter": "25",
+  "rule": "25.3",
+  "width_px": null,
+  "alt": "Two Letter pages side by side: the front with three numbered blocks, a bill tracker and a card under a red band; the back with a bar chart of states by primary type and its notes.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-3-failure": {
+  "chapter": "25",
+  "rule": "25.3",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A bar chart whose title names one bar as the largest while another bar is longer.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-4-correct": {
+  "chapter": "25",
+  "rule": "25.4",
+  "width_px": null,
+  "alt": "A Letter page with the wordmark at its head, a dated letter in its text area and a footer with the tagline and the editorial commitment.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-4-failure": {
+  "chapter": "25",
+  "rule": "25.4",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A letterhead whose head prints a street address and an email address under the wordmark.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-5-correct": {
+  "chapter": "25",
+  "rule": "25.5",
+  "width_px": null,
+  "alt": "Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a two-line title, a short paragraph and a source line.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-5-failure": {
+  "chapter": "25",
+  "rule": "25.5",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A dark blue slide with a red button in its lower right corner.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-6-correct": {
+  "chapter": "25",
+  "rule": "25.6",
+  "width_px": null,
+  "alt": "A light slide with a two-line title on the gap in reported voting by age, a dumbbell chart of four age groups and a short source line.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-6-failure": {
+  "chapter": "25",
+  "rule": "25.6",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A line chart with a red line and a blue line, each named for a party.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-7-correct": {
+  "chapter": "25",
+  "rule": "25.7",
+  "width_px": null,
+  "alt": "A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place in large type, a three-part agenda and a card under a red band, beside a table of sizes.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-7-failure": {
+  "chapter": "25",
+  "rule": "25.7",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A poster date in heavy type with letters nearly touching.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-8-correct": {
+  "chapter": "25",
+  "rule": "25.8",
+  "width_px": null,
+  "alt": "A tall sheet with two faces, the upper one upside down, and the same sheet folded into a tent with both faces upright.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit.",
+  "readable": true
+ },
+ "s-25-8-failure": {
+  "chapter": "25",
+  "rule": "25.8",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A folded tent with one face upside down.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-9-correct": {
+  "chapter": "25",
+  "rule": "25.9",
+  "width_px": null,
+  "alt": "A table listing each piece down its side and each preflight check across its top, every cell filled.",
+  "illustrative": false,
+  "notes": "A table this generator writes from the files it names.",
+  "readable": true
+ },
+ "s-25-9-failure": {
+  "chapter": "25",
+  "rule": "25.9",
+  "width_px": null,
+  "alt": "Failure case: do not publish. A preflight report with one row marked as failed: a font embedded as Type 3.",
+  "illustrative": false,
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "check_exempt": [
+   "red",
+   "contrast"
+  ]
+ },
+ "s-25-opener": {
+  "chapter": "25",
+  "rule": null,
+  "width_px": null,
+  "alt": "Seven printed and presented pieces side by side at small size: a two-sided explainer, a letterhead, three slides, a tall poster and a folded table tent.",
+  "illustrative": false,
+  "notes": "Drawn by the application kit: the explainer’s front beside the poster.",
+  "readable": true
+ }
+}

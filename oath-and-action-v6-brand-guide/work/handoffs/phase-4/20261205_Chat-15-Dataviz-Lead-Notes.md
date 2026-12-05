@@ -5,6 +5,7 @@ Started December 5, 2026 at 01:15:35 UTC by the data visualization lead (oa-data
 ## Where I am
 
 - 01:20 UTC: rulings DV15-1 to DV15-6 posted (numbers, widths, the words contract, the data file).
+- 02:23 UTC: Request 1 landed (Engineer P, 02:12); S103 sets one step a line; SO-13 and SO-18 signed on the kit's check. Request 1b's items 3 and 4 (S109's counts, S110's one axis) still open. Waiting on pages 3, 6, 7, 10, 12, 13, the explainer and the data slide to rebuild.
 - 02:12 UTC: the creative director's first-look charts posted (DV15-16): S108 and S109 and S100 landed, S110's one axis waits on Request 1b; S106 and S107 dated December 1 (DV15-17). S100's equal lanes need the source line on 709.5 (DD15-4 reopened).
 - 02:00 UTC: round 2 of the sign-offs on the 01:56 build: SO-14, SO-15, SO-16, SO-19 and SO-23 signed; SO-17, SO-26 to SO-29 wait on Request 4. Request 1 not yet applied.
 - 01:46 UTC: S99 to S110 written from the editor's `chart_words()` (11 PASS; S99 waits on Request 1); the data file holds the twenty-page edition's day, dates and counts as the editor took them (ED15-R1); DV15-11 (page 10 in four lanes, a full page) and DV15-12 (the added charts) posted. Next: sign-offs from SO-13 as pages land, print color (DV15a-13), Request 1's landing.
@@ -232,13 +233,21 @@ Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brie
 
 **SO-22. The data slide (S04): not signed.** S04 is drawn at 600 kit px and 2.8 slide px a kit px, as ruled: ticks and labels at 36.4 px or more, Finding with "Documented: a Census Bureau survey", the two-line title the editor wrote under DR-373, the measure line whole. **Fault (Engineer P and the design director):** the chart starts about 515 px down and its last row, "65 and over", prints over the short source line and the footer at about 1,020 px. S04 at 600 px stands 201 kit px, 563 slide px (DV15-10): the chart's top must sit at 421 or higher for it to end by 984, so the title and measure line above it take one line less, or the measure line moves to the speaker notes with the full source. Also a ⟦A47.slides.2.section_label⟧ stand-in prints in the head.
 
+### Round 4, after Request 1's first two items landed (Engineer P, 02:12 UTC; read 02:23 UTC)
+
+**SO-13. S99, the summary template's rail: signed off on the kit's check.** With the indicator row's caption-word test, S99 passes check and build, the sweep and the browser checks included (02:23 UTC); four figures (100, 40, 4, 20) from the data file, the editor's captions, no fill, no red, "Illustrative data" over it. No page of the twenty-page edition places it.
+
+**SO-18. S104, the case study template's figure in context: signed off on the kit's check.** PASS with the sweep (02:23 UTC); 20 set large, the three shares on the 0 to 100 track, the data file's figures; no red, no house icon. No page of this edition places it (page 6 draws S108).
+
+**S103 now sets one step a line** (`format: "lines"`, 02:22 UTC): each route's steps, with who acts, one to a line in the kit's own card, "3 Committee hearing, committee, never held" keeping its number; build PASS with the browser's card checks (02:23 UTC). SO-17 waits on page 12's rebuild.
+
 **SO-24. The worked example’s data file: signed off (01:51 UTC).** `illustrative-research-brief-01` (kind illustrative, its sidecar's printed line ending "Every figure, place, record and date is invented for this example.") is the one source of the brief's counts and dates, and every report spec reads it. `data_check.py`: 44 of 44 pass: 100 = 40 + 35 + 25; 100 − 35 − 45 = 20, and the signed flow sums to it; the routes count 5 and 4, step 3 of the earlier route never held, and the cards' lists equal the step rows; the rail's figures equal their parts; the weekday's open blocks and free block share none, 40 hours a week equals the 40 units, 0 hours shared a weekday and a week; the timeline runs in date order through November 10, 2026; and the editor's words agree with it: page 3's 0, 40 and 3, the budget's bars and table, the household's bars and table, the day's table of Yes and No, the timeline's seven events with their dates and who acts. The data folder's own check: 130 tables, 0 faults.
 
 **SO-13 (S99), SO-18 (S104), SO-21 (S107), SO-22 (S04 on the data slide):** each when its piece is built from the specs as they stand; S99 and S104 have no page in the twenty-page edition and are signed on the kit's check once Request 1 lands. SO-17, SO-26 to SO-29 are read again on the next build.
 
 ## Requests
 
-### Request 1b, to Engineer P (posted 02:12 UTC): Request 1 grows by two form options; one patch for all four
+### Request 1b, to Engineer P (posted 02:12 UTC; items 1 and 2 landed at 02:12 UTC as Request 1, items 3 and 4 still open): Request 1 grows by two form options; one patch for all four
 
 `/tmp/claude-0/s/581598346887/scratchpad/c15/dataviz-lead/patches/20261205_kit-request-1b.diff` replaces Request 1's patch (applies with `patch -p1`; dry run passed 02:10 UTC). Four form files, each change only where a spec sets the new key:
 1. `forms/indicator-row.js`: a column holds each caption's longest word (Request 1, item 1).
@@ -342,7 +351,8 @@ DV15-7 (no red on the budget's bars; page 11 of hand-over 1 loses its working re
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | 15-DV-1 | DV15-7 | Page 11, S101 | The center spread carries no working red: the kit fails a red bar over 5 percent of its drawing (Rule 05.1, D3-890) | None: evidence takes the subject ink; page 16's ask holds the brief's red (the creative director's Must 2) | Approved kit rule | Closed, as ruled |
-| 15-DV-2 | Request 1 | S99, S103 | S99 fails the kit's check at the guide's 256 to 447 px widths (a caption phrase wider than its column); S103's step list runs as one line of text in the kit's own card | Engineer P applies `$DV/patches/20261205_kit-request-1.diff` (two form files; S60 and S91 proved byte for byte) | Kit code is Engineer P's | Open, with Engineer P |
+| 15-DV-2 | Request 1 | S99, S103 | S99 failed the kit's check at the guide's 256 to 447 px widths; S103's steps ran as one line | Engineer P applied Request 1 (02:12 UTC, all 96 approved specs proved identical) | | Closed: S99 and S103 pass (02:23 UTC) |
+| 15-DV-5 | Request 1b, items 3 and 4 | S109, S110 | S109 prints a row of counts over its hours; S110 draws six tracks, not one axis (the creative director's changes 4 and 13) | Engineer P applies `$DV/patches/20261205_kit-request-1b.diff`'s unit-chart and timeline parts (S08 and S09 proved byte for byte) | Kit code is Engineer P's | Open, with Engineer P |
 | 15-DV-3 | DV15-14 | Page 13, S110 | The timeline stands 285.2 pt against a 264 pt slot | The design director moves the notes or starts the drawing on 264 | Layout is the design director's | Open, with the design director |
 | 15-DV-4 | DV15a-13 items 8 to 10, SO-25 | Print | Verdigris marks at 2.77 to 1, Charcoal and Prussian as groups, fringes on fine lines, and S109's knocked-out "Yes" are simulated only | Read them on the press proof | No press proof exists | Open, for the proof (DR-356) |
 

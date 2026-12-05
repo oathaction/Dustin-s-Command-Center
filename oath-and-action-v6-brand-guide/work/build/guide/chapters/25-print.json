@@ -1,0 +1,605 @@
+{
+  "number": "25",
+  "anchor": "print",
+  "title": "Print and presentation",
+  "part": "applications",
+  "opener": {
+    "specimen": "s-25-opener",
+    "caption": "The pieces that travel with a report: the explainer’s two faces, the letterhead, three slides, the poster and the tent."
+  },
+  "instruction": "Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.",
+  "intro": [
+    "This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each shares the report’s print scale, its 10 pt floor and its 0.125 in bleed, and prints in four-color process through the GRACoL 2013 uncoated profile.",
+    "These pieces set real records beside invented examples. A real count, such as the Election Assistance Commission’s count of primary types, carries its full source, and each invented bill, date, place and web address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be proofed on press before a run."
+  ],
+  "groups": [
+    {
+      "before_rule": "25.1",
+      "number": 1,
+      "title": "Print",
+      "line": "The shared scale and the brand’s colors in CMYK."
+    },
+    {
+      "before_rule": "25.3",
+      "number": 2,
+      "title": "The pieces",
+      "line": "The explainer, the letterhead, the slides, the poster and the tent."
+    },
+    {
+      "before_rule": "25.9",
+      "number": 3,
+      "title": "The files",
+      "line": "What goes to press and what goes to a screen, each checked before it leaves."
+    }
+  ],
+  "rules": [
+    {
+      "id": "25.1",
+      "title": "Set every printed piece on the shared print scale, at 10 pt or more, with 0.125 in of bleed.",
+      "rule": [
+        "A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8)."
+      ],
+      "tokens": [
+        "oa.type.body",
+        "oa.type.caption"
+      ],
+      "why": {
+        "text": [
+          "A handout is read at arm’s length, often photocopied, so its smallest words need the same floor as the report’s. One scale for every Letter piece keeps a handout and a brief from looking like two organizations."
+        ],
+        "basis": "Rule 06.2; the Government Publishing Office’s page on bleed, read December 1, 2026"
+      },
+      "correct": {
+        "specimen": "s-25-1-correct",
+        "caption": "The single-sheet grid on Letter, with the scale’s styles set at true size beside it."
+      },
+      "failure": {
+        "specimen": "s-25-1-failure",
+        "caption": "<strong>Fails Rule 25.1.</strong> A handout sets its notes at 8 pt to fit one side, under the 10 pt floor."
+      },
+      "specs": [
+        {
+          "label": "Margins",
+          "value": "54 pt on both sides of a single sheet"
+        },
+        {
+          "label": "Columns",
+          "value": "Twelve of 31 pt with 12 pt gutters, x 54 to 558"
+        },
+        {
+          "label": "Baseline",
+          "value": "16.5 pt"
+        },
+        {
+          "label": "Floor",
+          "value": "10 pt"
+        },
+        {
+          "label": "Bleed",
+          "value": "0.125 in, 9 pt, on every edge the ground reaches"
+        },
+        {
+          "label": "Words",
+          "value": "Every word 0.5 in or more inside the trim"
+        }
+      ],
+      "related": [
+        "06",
+        "07"
+      ],
+      "related_rules": [
+        "06.2",
+        "07.1"
+      ],
+      "builders": [
+        "Print a proof on an office printer: nothing inside the 0.5 in line should clip."
+      ]
+    },
+    {
+      "id": "25.2",
+      "title": "Print the brand in its CMYK values through GRACoL 2013 uncoated, to be proofed.",
+      "rule": [
+        "Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token converts from its own screen value through the GRACoL 2013 uncoated profile, by relative colorimetric intent with black point compensation, and each value is marked to be proofed until a press proof measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal."
+      ],
+      "tokens": [
+        "oa.color.palette.newsprint",
+        "oa.color.palette.charcoal",
+        "oa.color.palette.pillarRed",
+        "oa.color.palette.prussian",
+        "oa.color.palette.stone",
+        "oa.color.palette.verdigris",
+        "oa.color.palette.white"
+      ],
+      "why": {
+        "text": [
+          "A screen color sent to press unconverted prints dull or wrong. The secondary text inks fall under 4.5 to 1 once printed on uncoated paper, so print sets hierarchy by size and weight."
+        ],
+        "basis": "The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer of December 1, 2026 (DR-356); the accessibility lead’s print ruling (AL15a-13)"
+      },
+      "correct": {
+        "specimen": "s-25-2-correct",
+        "caption": "The seven brand colors with their screen values and their CMYK values, each to be proofed."
+      },
+      "failure": {
+        "specimen": "s-25-2-failure",
+        "caption": "<strong>Fails Rule 25.2.</strong> Stone at 40 percent stands in for a light tint of it, and prints as a gray screen of dots."
+      },
+      "specs": [
+        {
+          "label": "Profile",
+          "value": "GRACoL2013UNC_CRPC3, GRACoL 2013 uncoated"
+        },
+        {
+          "label": "Intent",
+          "value": "Relative colorimetric, with black point compensation"
+        },
+        {
+          "label": "Values",
+          "value": "The seven brand colors and every chart token, by script, each to be proofed"
+        },
+        {
+          "label": "Spot colors",
+          "value": "None until a printer proofs"
+        },
+        {
+          "label": "Text in print",
+          "value": "The primary ink only"
+        },
+        {
+          "label": "Total ink",
+          "value": "280 percent at most"
+        }
+      ],
+      "related": [
+        "05"
+      ],
+      "related_rules": [
+        "05.1",
+        "05.2"
+      ],
+      "builders": [
+        "Take a value from the table, never from a color picker on a screen."
+      ]
+    },
+    {
+      "id": "25.3",
+      "title": "Explain one rule on one sheet: the rule and the step on the front, the evidence on the back.",
+      "rule": [
+        "A one-page explainer prints on both sides of one Letter sheet. The front gives the rule now, who it leaves out and the bill that would change it, then the step in the one ask form, with its date; a line sends the reader to the back. The back carries the whole chart: its evidence label, title, measure line, reading guide, bars, table, notes and source line. An invented bill takes a number from Rule 11.1’s range and its label, and the piece explains the rule and takes no side on the bill."
+      ],
+      "tokens": [
+        "oa.color.action.ask.fill.onNewsprint"
+      ],
+      "why": {
+        "text": [
+          "A reader who keeps only the front still has the rule, the bill and the step. Anyone who doubts a count can turn the sheet and find its source."
+        ],
+        "basis": "Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer on the explainer’s bill (DR-357)"
+      },
+      "correct": {
+        "specimen": "s-25-3-correct",
+        "caption": "The explainer’s two faces, the front and the back, at true size."
+      },
+      "failure": {
+        "specimen": "s-25-3-failure",
+        "caption": "<strong>Fails Rule 25.3.</strong> The chart’s title says closed primaries are the largest group, and its own bars show open primaries the longest."
+      },
+      "specs": [
+        {
+          "label": "Front",
+          "value": "Three numbered blocks, the tracker, the ask card and the footer"
+        },
+        {
+          "label": "Back",
+          "value": "The chart in its anatomy, with the table beside the bars"
+        },
+        {
+          "label": "Red",
+          "value": "One, on the front’s ask band; the chart takes none"
+        },
+        {
+          "label": "Labels",
+          "value": "Beside each invented item: the bill, its hearing, the check date and the web address"
+        }
+      ],
+      "related": [
+        "13",
+        "14"
+      ],
+      "related_rules": [
+        "13.2",
+        "14.2"
+      ],
+      "builders": [
+        "Write the chart’s title from its bars, and check that the title and the bars agree."
+      ]
+    },
+    {
+      "id": "25.4",
+      "title": "Write on the letterhead with the office app’s margins, and print no address until it is settled.",
+      "rule": [
+        "The letterhead prints on bare white stock with no bleed, so an office printer and a pen work on it. The wordmark heads it, the web address with its label sits at the right, and the footer carries the lockmark, the tagline and our editorial commitment, word for word. A letter typed in an office app takes its margins from the sheet’s text area. No street address or email address prints until the contact is settled (DR-102)."
+      ],
+      "tokens": [
+        "oa.color.palette.white"
+      ],
+      "why": {
+        "text": [
+          "A letter is often the first thing an office reads from us, and it has to print on any office’s machine."
+        ],
+        "basis": "Rule 08.2; our founder and editor’s answers DR-102 and DR-308"
+      },
+      "correct": {
+        "specimen": "s-25-4-correct",
+        "caption": "The letterhead with a letter set in its text area, at true size."
+      },
+      "failure": {
+        "specimen": "s-25-4-failure",
+        "caption": "<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address the colophon has not settled."
+      },
+      "specs": [
+        {
+          "label": "Stock",
+          "value": "White uncoated, no flood and no bleed"
+        },
+        {
+          "label": "Margins in the app",
+          "value": "Top 1.5 in, left and right 0.75 in, bottom 1.1 in"
+        },
+        {
+          "label": "Footer",
+          "value": "The lockmark and the tagline at the left, the editorial commitment at the right"
+        },
+        {
+          "label": "Contact",
+          "value": "The editor, with the web address labeled Illustrative"
+        }
+      ],
+      "related": [
+        "03",
+        "08"
+      ],
+      "related_rules": [
+        "03.2",
+        "08.2"
+      ],
+      "builders": [
+        "Set the office app’s margins from the table before typing the first line."
+      ]
+    },
+    {
+      "id": "25.5",
+      "title": "Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.",
+      "rule": [
+        "A slide is 1920 by 1080 px, 13.333 by 7.5 in in the .pptx. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes carry what the slide has no room for."
+      ],
+      "tokens": [
+        "oa.color.surface.prussian"
+      ],
+      "why": {
+        "text": [
+          "A slide is read from across a room, then often sent on as a file. Titles that each say what a slide holds let a screen reader list the deck."
+        ],
+        "basis": "Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; the accessibility lead’s slide floors (AL15a-10)"
+      },
+      "correct": {
+        "specimen": "s-25-5-correct",
+        "caption": "The cover slide on Prussian and the content slide on Newsprint, at a quarter of true size."
+      },
+      "failure": {
+        "specimen": "s-25-5-failure",
+        "caption": "<strong>Fails Rule 25.5.</strong> A red button sits on a Prussian cover slide."
+      },
+      "specs": [
+        {
+          "label": "Size",
+          "value": "1920 by 1080 px; 13.333 by 7.5 in"
+        },
+        {
+          "label": "Grid",
+          "value": "Margins 120 px and 96 px; twelve columns of 118 px with 24 px gutters; a 24 px baseline"
+        },
+        {
+          "label": "Floors",
+          "value": "Titles 72 px, body 48, chart words 36, footer 28"
+        },
+        {
+          "label": "Prussian",
+          "value": "Covers only, every mark White, no red"
+        },
+        {
+          "label": "File",
+          "value": "A .pptx with live text, titles in their placeholders, speaker notes and embedded fonts, and PNGs and a tagged PDF from the same file"
+        }
+      ],
+      "related": [
+        "05"
+      ],
+      "related_rules": [
+        "05.3"
+      ],
+      "builders": [
+        "Open the .pptx in a second app before sending it, and check that its fonts and titles hold."
+      ]
+    },
+    {
+      "id": "25.6",
+      "title": "Put a real chart on a data slide, its short source on the slide and its whole source in the notes.",
+      "rule": [
+        "A data slide draws an approved chart from the chart kit at the area’s width divided by 2.8, with its evidence label, grade line and measure line. Its title takes two lines and states the finding. A short source line naming the publisher and the survey sits on the slide, and the chart’s whole source line, its own title and its notes go into the speaker notes and the reading file’s text. An election chart never pairs a red line with a blue one."
+      ],
+      "tokens": [
+        "oa.chart.color.chip.fill.onNewsprint"
+      ],
+      "why": {
+        "text": [
+          "People in the room read the title and the bars, and anyone who opens the file later needs the whole source, so the speaker notes carry it."
+        ],
+        "basis": "Rules 13.6, 14.7 and 23.13; our founder and editor’s answers DR-64 and DR-373; the data lead’s ruling DV15a-12"
+      },
+      "correct": {
+        "specimen": "s-25-6-correct",
+        "caption": "The data slide with S04, the gap in reported voting by age, at a quarter of true size."
+      },
+      "failure": {
+        "specimen": "s-25-6-failure",
+        "caption": "<strong>Fails Rule 25.6.</strong> An election chart draws one party’s line in red and the other’s in blue."
+      },
+      "specs": [
+        {
+          "label": "Chart",
+          "value": "An approved spec, drawn by the kit at the area’s width ÷ 2.8"
+        },
+        {
+          "label": "Title",
+          "value": "Two lines, stating the finding"
+        },
+        {
+          "label": "On the slide",
+          "value": "The publisher and the survey, in 60 characters or fewer"
+        },
+        {
+          "label": "In the notes",
+          "value": "The chart’s own title, its notes and its whole source line"
+        }
+      ],
+      "related": [
+        "14"
+      ],
+      "related_rules": [
+        "14.7"
+      ],
+      "builders": [
+        "Paste the whole source line into the speaker notes before you shorten the slide’s."
+      ]
+    },
+    {
+      "id": "25.7",
+      "title": "Size a poster’s lines for the distance they are read from.",
+      "rule": [
+        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign scale by the distance it is read from: the headline from about 16 ft, the date, time and place from about 9 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt."
+      ],
+      "tokens": [
+        "oa.type.title"
+      ],
+      "why": {
+        "text": [
+          "A poster is read from across a room by someone deciding whether to stop. The lines they need, the date and place, have to read first and from farthest."
+        ],
+        "basis": "The 2010 ADA Standards for Accessible Design, sections 703.5.5 and 703.5.8, as a benchmark, read December 1, 2026; Rules 06.1 and 06.4"
+      },
+      "correct": {
+        "specimen": "s-25-7-correct",
+        "caption": "The poster with its distance table: each line’s size and the distance it reads from."
+      },
+      "failure": {
+        "specimen": "s-25-7-failure",
+        "caption": "<strong>Fails Rule 25.7.</strong> The date sets in the display face at −0.03 em, and its letters crowd under the benchmark’s spacing."
+      },
+      "specs": [
+        {
+          "label": "Size",
+          "value": "24 by 36 in, 1728 by 2592 pt, with 9 pt of bleed"
+        },
+        {
+          "label": "Grid",
+          "value": "Margins 96 pt; twelve columns of 106 pt with 24 pt gutters; a 48 pt baseline"
+        },
+        {
+          "label": "Headline",
+          "value": "Inter Tight 800, 192 pt, read from about 16 ft"
+        },
+        {
+          "label": "Date, time and place",
+          "value": "Inter 700 at +0.03 em, 96 and 64 pt"
+        },
+        {
+          "label": "Smallest",
+          "value": "30 pt"
+        },
+        {
+          "label": "Ask",
+          "value": "The one ask card, its band wordless, inside the 96 pt margin"
+        }
+      ],
+      "related": [
+        "06"
+      ],
+      "related_rules": [
+        "06.1",
+        "06.4"
+      ],
+      "builders": [
+        "Print a corner of the poster at full size and read it from across the room."
+      ]
+    },
+    {
+      "id": "25.8",
+      "title": "Fold a tent from one 11 by 17 in sheet, so both faces stand upright.",
+      "rule": [
+        "A table tent prints on one 11 by 17 in sheet, scored and folded at 8.5 in, with the score at its top. On the flat sheet the face toward the room reads upright and the face toward arrivals is set upside down, so both stand upright once folded. Every word keeps 1 in from the fold and 0.5 in from the other edges, and each face carries its kicker, its message, the venue and the wordmark, with the lockmark in its sign-off place."
+      ],
+      "tokens": [
+        "oa.color.surface.newsprint"
+      ],
+      "why": {
+        "text": [
+          "A tent is read from both sides of a table. Set the flat sheet wrong and one face stands upside down."
+        ],
+        "basis": "A printer’s page on setting up table tents, read December 1, 2026; Rules 03.2 and 08.2"
+      },
+      "correct": {
+        "specimen": "s-25-8-correct",
+        "caption": "The tent flat, face A upside down above the fold and face B upright below it, and standing."
+      },
+      "failure": {
+        "specimen": "s-25-8-failure",
+        "caption": "<strong>Fails Rule 25.8.</strong> Both faces print upright on the flat sheet, so one stands upside down once folded."
+      },
+      "specs": [
+        {
+          "label": "Sheet",
+          "value": "11 by 17 in, folded to two 11 by 8.5 in faces"
+        },
+        {
+          "label": "Fold",
+          "value": "At 8.5 in, the top of both faces"
+        },
+        {
+          "label": "Margins",
+          "value": "1 in from the fold, 0.5 in at the sides and foot"
+        },
+        {
+          "label": "Message",
+          "value": "Inter Tight 800, 90 pt, read from about 8 ft"
+        },
+        {
+          "label": "Venue",
+          "value": "The invented place with its label"
+        }
+      ],
+      "related": [
+        "03"
+      ],
+      "related_rules": [
+        "03.2"
+      ],
+      "builders": [
+        "Fold a proof and stand it on a table before printing the run."
+      ]
+    },
+    {
+      "id": "25.9",
+      "title": "Preflight every file, the press file and the reading file, before it leaves the studio.",
+      "rule": [
+        "Every printed piece goes to press as a PDF/X-4 file in CMYK with the GRACoL 2013 uncoated profile as its output intent, with its trim and bleed boxes, its fonts embedded and never as Type 3, and its images at 300 pixels per inch at printed size. Charcoal type and fine rules print from the black plate alone and overprint. The same piece goes to screen as a tagged PDF at trim, with its title, language, bookmarks and reading order. Check each against the list below and record the result."
+      ],
+      "tokens": [
+        "oa.color.surface.newsprint"
+      ],
+      "why": {
+        "text": [
+          "Each line on the list is a reason a printer rejects a file or a screen reader can’t read one."
+        ],
+        "basis": "The Library of Congress pages on PDF/X-4 and PDF/UA, and the Government Publishing Office’s page on image resolution, read December 1, 2026; the accessibility lead’s ruling on the two files (AL15a-8)"
+      },
+      "correct": {
+        "specimen": "s-25-9-correct",
+        "caption": "The preflight table for each piece, with every line checked."
+      },
+      "failure": {
+        "specimen": "s-25-9-failure",
+        "caption": "<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s preflight rejects it and its type prints without hinting."
+      },
+      "specs": [
+        {
+          "label": "Size and boxes",
+          "value": "Trim and bleed boxes on every page"
+        },
+        {
+          "label": "Fonts",
+          "value": "Every font embedded, TrueType or OpenType, never Type 3"
+        },
+        {
+          "label": "Images",
+          "value": "300 pixels per inch at printed size"
+        },
+        {
+          "label": "Ink",
+          "value": "Every ink by token with its CMYK value; total ink 280 percent at most; Charcoal type at K 100, overprinting; no RGB in the press file"
+        },
+        {
+          "label": "Reading file",
+          "value": "Tagged, with its title, language, bookmarks and reading order"
+        }
+      ],
+      "related": [
+        "19"
+      ],
+      "related_rules": [],
+      "builders": [
+        "Run the preflight script on both files and keep its output with the job."
+      ]
+    }
+  ],
+  "extras": [],
+  "related_chapters": [
+    {
+      "chapter": "01",
+      "reason": "Content labels for each kicker (Rule 01.21), and the Act piece’s one step (Rule 01.22)."
+    },
+    {
+      "chapter": "02",
+      "reason": "Plain words, the locked lines and the Illustrative label."
+    },
+    {
+      "chapter": "03",
+      "reason": "The lockups each piece signs with, and their print minimums."
+    },
+    {
+      "chapter": "05",
+      "reason": "The palette whose print values Rule 25.2 sets."
+    },
+    {
+      "chapter": "06",
+      "reason": "Type in points, and the 10 pt floor."
+    },
+    {
+      "chapter": "08",
+      "reason": "The lockmark’s footer and sign-off places."
+    },
+    {
+      "chapter": "11",
+      "reason": "The bill tracker the explainer carries (Rule 11.1)."
+    },
+    {
+      "chapter": "13",
+      "reason": "Source lines and the Illustrative label beside an invented item."
+    },
+    {
+      "chapter": "14",
+      "reason": "The charts the explainer and the data slide draw."
+    },
+    {
+      "chapter": "16",
+      "reason": "The poster’s placeholder and its shot."
+    },
+    {
+      "chapter": "19",
+      "reason": "The tagged reading file and the slides’ titles."
+    },
+    {
+      "chapter": "24",
+      "reason": "The report these pieces travel with, and its page grid."
+    }
+  ],
+  "sources": [
+    "Source: U.S. Government Publishing Office, GPO Publishing Guidelines, for bleed and for image resolution, read December 1, 2026. Behind Rules 25.1 and 25.9.",
+    "Source: U.S. Army Engineer Research and Development Center, ERDC/ITL SR-23-1 (2023), for the Letter and 11 by 17 in sizes, and the National Park Service, its Historic American Buildings Survey guidelines for measured drawings, for the 24 by 36 in size, read December 1, 2026. Behind Rules 25.1, 25.7 and 25.8.",
+    "Source: International Color Consortium, profile registry, GRACoL2013UNC_CRPC3 (CGATS21-2-CRPC3), read December 1, 2026. Behind Rule 25.2.",
+    "Source: Microsoft Support, its pages on slide size, saving a slide as a picture, embedding fonts and making presentations accessible; Ecma International, ECMA-376, the .pptx format; read December 1, 2026. Behind Rules 25.5, 25.6 and 25.9.",
+    "Source: U.S. Department of Justice, 2010 ADA Standards for Accessible Design, and the U.S. Access Board, chapters 2 and 7 of its guide to the standards, read December 1, 2026; a benchmark for a poster, which the standards exempt as a temporary sign. Behind Rules 25.7 and 25.8.",
+    "Source: 4over4, a commercial printer, its page on setting up a table tent for printing, read December 1, 2026; a printer’s practice where no official page sets the figure. Behind Rule 25.8.",
+    "Source: Library of Congress, Sustainability of Digital Formats, its pages on PDF/X-4 and PDF/UA, read December 1, 2026. Behind Rule 25.9."
+  ]
+}

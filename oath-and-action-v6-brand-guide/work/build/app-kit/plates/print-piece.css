@@ -72,5 +72,12 @@
 .pp-ev .pp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
 .pp-ev .pp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
 .pp-cols{column-count:2;column-gap:12pt;column-fill:balance}
+.pp-gloss{display:grid;grid-template-columns:246pt 246pt;column-gap:12pt}
+.pp-gloss .pp-gl{margin:0}
+.pp-gloss .pp-gl+.pp-gl{margin-top:0}
+.pp-gl b{font-weight:600}
+.pp-phflow p{margin:0}
+.pp-phflow p+p{margin-top:12pt}
+.pp-backflow .pp-sources{margin-top:13.75pt}
 .pp-cols p+p{margin-top:13.75pt}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

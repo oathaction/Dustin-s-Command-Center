@@ -540,6 +540,7 @@ TEMPLATES.summary = async (n, P, ctx) => {
   }).join('');
   if (acts_bl > U(40) && CTX.pass > 1) ctx.faults.push(`page ${n}: the findings' act-and-pages lines fall on ${acts_bl}, too near the source line on 693`);
   if (parts.some((_, i) => LN(`parts.${i}.head`, 1) > 2)) ctx.faults.push(`page ${n}: a finding's head takes more than two lines`);
+  if (CTX.pass > 1) parts.slice(0, 3).forEach((_, i) => { if (LN(`unit.${i}`, 1) > 2) ctx.faults.push(`page ${n}: finding ${i + 1}'s unit line sets in ${LN(`unit.${i}`, 1)} lines, over 2`); if (LN(`parts.${i}`, 1) > 8) ctx.faults.push(`page ${n}: finding ${i + 1}'s text sets in ${LN(`parts.${i}`, 1)} lines, over 8`); });
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
 };
@@ -631,8 +632,8 @@ TEMPLATES['case-study'] = async (n, P, ctx) => {
   const ct = opt(n, 'chart_title');
   if (ct) {
     const lines = Array.isArray(ct) ? ct : [ct];
-    const fw = CTX.widths && CTX.widths.figure != null ? CTX.widths.figure : 240;
-    const cx_ = Math.max(CX(n, 4), x + fw - SB * 198 + 24), cl = LN('chart_title', lines.length);
+    const ink_r = CTX.inks && CTX.inks.figure ? CTX.inks.figure.r : x + String(fig).length * 0.6 * 198;
+    const cx_ = Math.max(CX(n, 4), ink_r + 24), cl = LN('chart_title', lines.length);
     h += T('h3', cx_, U(26) - (cl - 1) * 22, x + LIVE_W - cx_, lines_html(lines), { tag: 'h3', k: 'chart_title', attrs: 'data-part="chart-title"' });
   }
   // the chart band: the measure line on 478.5, the chart label on 511.5, the drawing from 528 to 676.5, the source on 693
@@ -736,7 +737,9 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
     if (i === 5 && bl > top6 + h6 - 3.5 && CTX.pass > 1) ctx.faults.push(`page ${n}: part 6's explanation falls to ${r3(bl)} pt, under the drawing's foot at ${r3(top6 + h6)}`);
     const more = i === 4 && ptr ? `<br>${tx(ptr)}` : '';
     rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${i + 1} ${tx(pt.name || '')}</b> ${tx(pt.explain || '')}${more}`, { k: `parts.${i}`, cls: 'rp-railtext' });
-    next = snap(bl + 13.75 * (LN(`parts.${i}`, 2) - 1) + 13.75 + SYS.b);
+    // page 9's own rule (hand-over 3, run-in heads): no entry meets the next, so the next stands one caption line and 5.5 pt
+    // under this one's last line (callouts 33 pt apart hold two-line entries), not the rail's empty unit of hand-over 2.1
+    next = snap(bl + 13.75 * (LN(`parts.${i}`, 2) - 1) + 19.25);
     // the callout: a 14 pt circle with a 0.75 pt Charcoal keyline in column 9, centred on the baseline less 3.5 pt; the
     // number in Inter 600 10 pt tabular on the part's baseline; a 0.75 pt Stone hairline from the main field's edge to it
     const cx = CX(n, 9) + SPAN(1) / 2, cy = bl - 3.5;
@@ -744,7 +747,9 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
       + `<i class="rp-callout" style="left:${r3(cx - 7)}pt;top:${r3(cy - 7)}pt"></i>`
       + T('railhead', cx - 7, bl, 14, String(i + 1), { cls: 'rp-callnum' });
   });
-  if (parts.length && next - SYS.b - 13.75 > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the explanations run past 693`);
+  if (parts.length && next - 19.25 > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the explanations run past 693`);
+  if (LN('intro', 2) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: the intro sets in ${LN('intro', 2)} lines, over 2 (the specimen's evidence line sits on 247.5)`);
+  if (LN('spec.3', 2) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: page ${EN}'s reading guide sets in ${LN('spec.3', 2)} lines at the main field's 332 pt, over the specimen's 2 (363 and 379.5); the parts under it move down a unit`);
   if (parts.length !== 8) ctx.faults.push(`page ${n}: the editor's parts hold ${parts.length} entries; the specimen numbers 8`);
   h += calls + `</div>` + rh + `</aside>`;
   // the three other labels (full band) on 660: each chip in its evidence style, its gloss in caption on 676.5, at most 2
@@ -913,23 +918,48 @@ TEMPLATES.ask = async (n, P, ctx) => {
   return h + foot(n);
 };
 
-// T17 Follow-through (page 17): Headline XL; the intro; the checklist (each item a 9 pt keyline box, its foot on the item's
-// first baseline, the text in a 21 pt hang); then two parts in the main field; the rail beside them
+// T17 Follow-through (page 17; re-set at the first look): what the count leaves open (head 264, text from 280.5, at most
+// 3 lines); when we report (head 346.5; the follow-up's day at Figure XL on 445.5, level with page 16's "10", its ink on the
+// column's edge, and its month in Headline 24 pt after the day's ink; the text from 478.5, at most 2 lines); what we will
+// check (head 528, items on 561, 610.5 and 660, each a 9 pt keyline box and the text in a 21 pt hang); the rail beside them.
+// The day and month come from the data file's follow-up date (DV15-10: the timeline's last dated step) and read once, as
+// the date in full
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function follow_up() {
+  const steps = data_rows('timeline').filter((r) => r.kind === 'step' && /^\d{4}-\d{2}-\d{2}$/.test(r.date)).sort((a, b) => a.date.localeCompare(b.date));
+  const last = steps[steps.length - 1];
+  if (!last) return null;
+  const [y, m, d] = last.date.split('-').map(Number);
+  return { day: String(d), month: `${MONTHS[m - 1]} ${y}`, full: `${MONTHS[m - 1]} ${d}, ${y}`, date: last.date };
+}
 TEMPLATES['follow-through'] = async (n, P, ctx) => {
   const x = X0(n), mx = MAIN_X(n);
   let h = head(n, P);
   h += T('headxl', x, U(7), LIVE_W, lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(12), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  const cl = opt(n, 'checklist') || {};
-  h += `<div class="rp-grp" data-part="checklist">` + T('h4', mx, U(16), MAIN_W, tx(cl.head || `⟦A44.${n}.checklist.head⟧`), { tag: 'h3' })
-    + `<ul class="rp-checks">` + (cl.items || []).map((it, i) => {
-      const bl = U(18 + 3 * i);
+  h += `<div class="rp-grp" data-part="open">` + T('h4', mx, U(16), MAIN_W, tx(wd(n, 'open_head')), { tag: 'h3' })
+    + T('body', mx, U(17), MAIN_W, tx(wd(n, 'open_text')), { k: 'open_text' }) + `</div>`;
+  if (LN('open_text', 3) > 3 && CTX.pass > 1) ctx.faults.push(`page ${n}: open_text sets in ${LN('open_text', 3)} lines, over 3 (the report head sits on 346.5)`);
+  const F = follow_up();
+  const rt = wd(n, 'report_text');
+  if (!F) ctx.faults.push(`page ${n}: the data file holds no dated follow-up step (DV15-10)`);
+  else if (!String(rt).includes(F.full)) ctx.faults.push(`page ${n}: report_text does not name the data file's follow-up date, ${F.full}`);
+  const day = F ? F.day : `⟦A44.${n}.report_day⟧`, month = F ? F.month : `⟦A44.${n}.report_month⟧`;
+  const ink_r = CTX.inks && CTX.inks.report_day ? CTX.inks.report_day.r : mx + day.length * 0.6 * 99;
+  h += `<div class="rp-grp" data-part="report">` + T('h4', mx, U(21), MAIN_W, tx(wd(n, 'report_head')), { tag: 'h3' })
+    + `<div class="rp-grp" role="img" aria-label="${esc(F ? F.full : month)}" data-part="date-block">`
+    + T('figxl', mx - SB * 99, U(27), SPAN(3) + SB * 99, tx(day), { cls: 'rp-fig', k: 'report_day', attrs: 'aria-hidden="true" data-part="day"' })
+    + T('headline', ink_r + 24, U(27), mx + MAIN_W - (ink_r + 24), tx(month), { tag: 'p', cls: 'rp-tab', style: 'white-space:nowrap', attrs: 'aria-hidden="true" data-part="month"' }) + `</div>`
+    + T('body', mx, U(29), MAIN_W, tx(rt), { k: 'report_text' }) + `</div>`;
+  if (LN('report_text', 2) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: report_text sets in ${LN('report_text', 2)} lines, over 2 (the check head sits on 528)`);
+  const items = opt(n, 'checks') || [];
+  if (items.length < 2 || items.length > 3) ctx.faults.push(`page ${n}: the checks hold ${items.length} items; the template draws 2 or 3`);
+  h += `<div class="rp-grp" data-part="checklist">` + T('h4', mx, U(32), MAIN_W, tx(wd(n, 'check_head')), { tag: 'h3' })
+    + `<ul class="rp-checks">` + items.slice(0, 3).map((it, i) => {
+      const bl = U(34 + 3 * i);
+      if (LN(`checks.${i}`, 1) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: check ${i + 1} sets in ${LN(`checks.${i}`, 1)} lines, over 2`);
       return `<li>` + `<i class="rp-box" aria-hidden="true" style="left:${mx}pt;top:${r3(bl - 9)}pt"></i>` + T('body', mx + 21, bl, MAIN_W - 21, tx(it), { tag: 'span', k: `checks.${i}` }) + `</li>`;
     }).join('') + `</ul></div>`;
-  const parts = opt(n, 'parts') || [];
-  const PB = [U(28), U(36)];
-  h += `<div class="rp-grp" data-part="parts">` + parts.slice(0, 2).map((pt, i) => T('h4', mx, PB[i], MAIN_W, tx(pt.head), { tag: 'h3' })
-    + T('body', mx, PB[i] + SYS.b, MAIN_W, tx(pt.text), { k: `parts.${i}` })).join('') + `</div>`;
   h += rail(n, ctx, U(16), U(16));
   return h + foot(n);
 };
@@ -972,10 +1002,23 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
   const x = X0(n);
   let h = head(n, P, { no_lockmark: true });
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
-  const made = opt(n, 'made') || {}, cite = opt(n, 'cite') || {};
-  h += `<div class="rp-grp" data-part="made">` + T('h4', x, U(12), MAIN_W, tx(made.head || `⟦A44.${n}.made.head⟧`), { tag: 'h3' }) + T('body', x, U(13), MAIN_W, tx(made.text || ''), { k: 'made' }) + `</div>`;
-  h += `<div class="rp-grp" data-part="cite">` + T('h4', x, U(21), MAIN_W, tx(cite.head || `⟦A44.${n}.cite.head⟧`), { tag: 'h3' }) + T('body', x, U(22), MAIN_W, tx(cite.text || ''), { k: 'cite' }) + `</div>`;
-  h += T('caption', x, U(29), MAIN_W, (wd(n, 'colophon', 'list') || []).map(tx).join('<br>'), { k: 'colophon', attrs: 'data-part="colophon"' });
+  // (first look) two masses: the upper hangs from the headline on 33 pt spaces (made head 181.5, its text from 198, at most 6
+  // lines; the cite head 33 pt under the made text's last line, the citation one unit under it, at most 3 lines); the lower
+  // hangs from the strip (the colophon's last line 33 pt above the L6 strip's ink top, its first on the latest unit that
+  // keeps it there); the band between stays open
+  const snap = (y) => Math.ceil(y / SYS.b - 1e-6) * SYS.b;
+  const ml = LN('made_text', 6), made_end = U(12) + (ml - 1) * SYS.b;
+  if (ml > 6 && CTX.pass > 1) ctx.faults.push(`page ${n}: made_text sets in ${ml} lines, over 6`);
+  const ch = snap(made_end + 33), cl = LN('citation', 2);
+  if (cl > 3 && CTX.pass > 1) ctx.faults.push(`page ${n}: the citation sets in ${cl} lines, over 3`);
+  h += `<div class="rp-grp" data-part="made">` + T('h4', x, U(11), MAIN_W, tx(wd(n, 'made_head')), { tag: 'h3' }) + T('body', x, U(12), MAIN_W, tx(wd(n, 'made_text')), { k: 'made_text' }) + `</div>`;
+  h += `<div class="rp-grp" data-part="cite">` + T('h4', x, ch, MAIN_W, tx(wd(n, 'cite_head')), { tag: 'h3' }) + T('body', x, ch + SYS.b, MAIN_W, tx(wd(n, 'citation')), { k: 'citation' }) + `</div>`;
+  const col = wd(n, 'colophon', 'list') || [];
+  const s0 = (552 - 48) / (739.1 + 93.45 - 50.5), ink_top = U(42) - 93.45 * s0;
+  const cn = LN('colophon', col.length || 1), c_last = ink_top - 33, c_first = Math.floor((c_last - (cn - 1) * 13.75) / SYS.b + 1e-6) * SYS.b;
+  if (cn > 7 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon sets in ${cn} lines, over 7`);
+  if (c_first < ch + SYS.b + (cl - 1) * SYS.b + 33 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon's first line (${r3(c_first)}) comes within 33 pt of the citation's last`);
+  h += T('caption', x, c_first, MAIN_W, col.map(tx).join('<br>'), { k: 'colophon', attrs: 'data-part="colophon"' });
   // L6: s pt a minimum px, from the ink's span (wordmark left 50.5, lockmark right 832.55) onto x 48 to 552
   const s_ = (552 - 48) / (739.1 + 93.45 - 50.5), x0 = 48 - 50.5 * s_, y0 = U(42) - (47.3 + 93.45) * s_;
   h += `<div class="rp-grp rp-l6" data-part="strip" role="img" aria-label="${esc(wd(n, 'strip_read_aloud'))}">`
@@ -1042,6 +1085,7 @@ ${style_css()}
 .rp-folio{font-weight:600;font-variant-numeric:tabular-nums}
 .rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal)}
 .rp-chart{display:block}
+.rp-chart,.rp-chartstand{position:absolute}
 .rp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
 .rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-num{text-align:right}
@@ -1281,6 +1325,30 @@ function page_facts() {
     }
     return { k: el.getAttribute('data-k'), cls: el.className, size: getComputedStyle(el).fontSize, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
   });
+  // every run of words a style sets in capitals (text-transform), each text node as Chromium marks it, in its own case: the
+  // reading PDF gives each its own words as /ActualText (pdf_tags.py --actual), so a screen reader hears "Key findings"
+  out.caps = [];
+  { const tw = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+      if (!/\S/.test(t.data) || t.parentElement.closest('svg, [aria-hidden="true"]')) continue;
+      if (getComputedStyle(t.parentElement).textTransform === 'uppercase') out.caps.push(t.data.replace(/\u00ad/g, ''));
+    } }
+  // each keyed large figure's ink (its first glyph's left edge, its last glyph's right edge, in pt from the page's left):
+  // the layout gives each glyph's pen position, the face's own glyph box (canvas, the same face and size) its ink
+  out.inks = {};
+  page.querySelectorAll('.rp-fig[data-k]').forEach((el) => {
+    const cs = getComputedStyle(el), cv = document.createElement('canvas').getContext('2d');
+    cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ch = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let t = tw.nextNode(); t; t = tw.nextNode()) for (let i = 0; i < t.length; i++) if (/\S/.test(t.data[i]) && t.data[i] !== '\u00ad') ch.push([t, i]);
+    if (!ch.length) return;
+    const pen = ([t, i]) => { const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + 1); return r.getClientRects()[0]; };
+    const a = ch[0], z = ch[ch.length - 1], ra = pen(a), rz = pen(z);
+    if (!ra || !rz) return;
+    const ma = cv.measureText(a[0].data[a[1]]), mz = cv.measureText(z[0].data[z[1]]);
+    const pt = (v) => Math.round(v * 0.75 * 100) / 100;
+    out.inks[el.getAttribute('data-k')] = { l: pt(ra.left - o.left - ma.actualBoundingBoxLeft), r: pt(rz.left - o.left + mz.actualBoundingBoxRight) };
+  });
   return out;
 }
 
@@ -1405,10 +1473,11 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
         if (chars < 40 && rag_fails(b) && Object.keys(words_all().hyphenation || {}).length) hyph.add(b.k);
       }
       const same = JSON.stringify(lines) === JSON.stringify(ctx.lines) && hyph.size === ctx.hyph.size && JSON.stringify(f.anchors) === JSON.stringify(ctx.anchors || {});
-      ctx = { ...ctx, lines, hyph, anchors: f.anchors, pass: pass + 1 };
+      ctx = { ...ctx, lines, hyph, anchors: f.anchors, inks: f.inks, pass: pass + 1 };
       if (same) break;
     }
     for (const x of pfaults) ((spec.craft === 'warn' && !/ends on .* under 693|past 693|stand/.test(x)) ? held : faults).push(x);
+    pg.caps = f.caps || [];
     r.pages[r.pages.indexOf(pg0)] = pg;
     const vf = [];
     for (const b of f.baselines) if (Math.abs(b.got - b.want) > 0.1) vf.push(`a block's first baseline sits at ${b.got} pt, not ${b.want} ("${b.text}")`);
@@ -1477,7 +1546,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
   // Engineer P's last step (tools/pdf_tags.py --write: the title shown, XMP, the PDF/UA marker, artifacts) and veraPDF
   if (exporting) {
     const title = rw('series.pdf_title');
-    const own = [...new Set(r.pages.flatMap((pg) => [...pg.html.matchAll(/class="rp-t rp-label[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1])))].filter((x) => !/⟦/.test(x));
+    const own = [...new Set(r.pages.flatMap((pg) => pg.caps || []))].filter((x) => !/⟦/.test(x));
     const rf = path.join(dir, 'reading.html');
     const pfonts = print_font_css();
     fs.writeFileSync(rf, export_html({ title, fonts: pfonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css,
@@ -1660,6 +1729,9 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     console.log(`  ${spec.id} reader: ${reader_pages.length} page(s), ${Buffer.byteLength(rh).toLocaleString('en-US')} bytes with every frame and words block; controls and words ${(Buffer.byteLength(rh) - reader_pages.reduce((a, x) => a + Buffer.byteLength(x.frame), 0)).toLocaleString('en-US')} bytes`);
   }
   stand_fault();
+  // every view as drawn, kept beside the build's other working files (the out folder, never the plates), so a draft the
+  // faults hold back can still be looked at and its reader walked
+  fs.writeFileSync(path.join(dir, 'views-as-drawn.json'), JSON.stringify({ written: new Date().toISOString(), views, symbols, css: r.css }));
   facts.faults = faults;
   facts.held = held;
   if (held.length) {

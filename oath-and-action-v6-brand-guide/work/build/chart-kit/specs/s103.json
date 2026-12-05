@@ -42,7 +42,8 @@
     "fields": [
       {
         "field": "steps",
-        "label": "The steps, with who acts"
+        "label": "The steps, with who acts",
+        "format": "lines"
       }
     ],
     "rows": true
