@@ -404,6 +404,130 @@ def _mcid_texts(page):
     return out
 
 
+def _mcid_runs(page):
+    """{MCID: [(y, words), ...]}: each text-showing run of a page's content with its baseline's height on the page, so a
+    step can tell where a sequence's words start a new line (chat 15b, AX-6 and PR-6)."""
+    fonts = page["/Resources"].get_object().get("/Font") or {}
+    dec = _decoder(fonts)
+    out, stack, font = {}, [], None
+    ctm, cst = [1, 0, 0, 1, 0, 0], []
+    tm, tlm, tl = [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0], 0.0
+    fl = lambda v: float(v)
+    for args, op in ContentStream(page.get_contents(), page.pdf).operations:
+        if op == b"q":
+            cst.append(list(ctm))
+        elif op == b"Q" and cst:
+            ctm = cst.pop()
+        elif op == b"cm":
+            ctm = _mul([fl(x) for x in args], ctm)
+        elif op == b"BT":
+            tm, tlm = [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0]
+        elif op == b"Tm":
+            tm = [fl(x) for x in args]; tlm = list(tm)
+        elif op in (b"Td", b"TD"):
+            if op == b"TD":
+                tl = -fl(args[1])
+            tlm = _mul([1, 0, 0, 1, fl(args[0]), fl(args[1])], tlm); tm = list(tlm)
+        elif op == b"TL":
+            tl = fl(args[0])
+        elif op == b"T*":
+            tlm = _mul([1, 0, 0, 1, 0, -tl], tlm); tm = list(tlm)
+        elif op in (b"BDC", b"BMC"):
+            props = args[1] if op == b"BDC" and len(args) > 1 else None
+            props = props.get_object() if hasattr(props, "get_object") else props
+            stack.append({"mcid": props.get("/MCID") if isinstance(props, dict) else None,
+                          "act": props.get("/ActualText") if isinstance(props, dict) else None})
+        elif op == b"EMC" and stack:
+            stack.pop()
+        elif op == b"Tf":
+            font = str(args[0])
+        elif op in (b"Tj", b"TJ") and stack and font:
+            mc = next((x["mcid"] for x in reversed(stack) if x["mcid"] is not None), None)
+            if mc is None:
+                continue
+            inner = next((x["act"] for x in reversed(stack) if x["act"] is not None), None)
+            if op == b"Tj":
+                t = dec(font, args[0]) or ""
+            else:
+                t = "".join(dec(font, x) or "" for x in args[0] if not isinstance(x, (int, float, FloatObject, NumberObject)))
+            y = round(_mul(tm, ctm)[5], 1)
+            runs = out.setdefault(int(mc), [])
+            if inner is not None:
+                if not runs or runs[-1][2] is not inner:
+                    runs.append((y, str(inner), inner))
+            else:
+                runs.append((y, t, None))
+    return {k: [(y, t) for y, t, _ in v] for k, v in out.items()}
+
+
+def line_spaces(writer, rep):
+    """AX-6, PR-6 (chat 15b), with --ua: Chromium leaves out the space where a line wraps, so a reading file's tags join the
+    last word of one line to the first of the next ("hoursfrom 9 a.m."). Each structure element whose kids are marked
+    content only, and whose words run over more than one line, takes its words with a space at each line break as its
+    /ActualText (a soft hyphen's break joins the word's halves instead). An element that already has /ActualText keeps it."""
+    runs = {}
+    for pg in writer.pages:
+        ref = pg.indirect_reference
+        runs[ref.idnum if ref is not None else id(pg)] = _mcid_runs(pg)
+    done = [0]
+
+    def leaf_runs(el, pg):
+        k = el.get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        out = []
+        for it in (k if isinstance(k, list) else [k]):
+            it = it.get_object() if hasattr(it, "get_object") else it
+            if isinstance(it, int) and not isinstance(it, bool):
+                out += runs.get(pg, {}).get(int(it), [])
+            elif isinstance(it, dict) and "/MCID" in it and "/S" not in it:
+                p2 = it.get("/Pg")
+                out += runs.get(p2.idnum if hasattr(p2, "idnum") else pg, {}).get(int(it["/MCID"]), [])
+            else:
+                return None   # a structure kid: left as it is
+        return out
+
+    def visit(el, pg, depth=0):
+        if depth > 80 or not isinstance(el, dict):
+            return
+        p = el.get("/Pg")
+        pg = p.idnum if hasattr(p, "idnum") else pg
+        rr = leaf_runs(el, pg) if "/S" in el else None
+        if rr:
+            plain = "".join(t for _, t in rr)
+            words, py = "", None
+            for y, t in rr:
+                if py is not None and abs(y - py) > 1 and t:
+                    m = re.search(r"\u00ad-?$", words)
+                    if m:
+                        words = words[:m.start()]
+                    elif words and not words[-1].isspace() and not t[0].isspace():
+                        words += " "
+                words += t
+                py = y
+            words = words.replace("\u00ad", "")   # a soft hyphen that did not break is no letter a reader hears
+            if words != plain and "/ActualText" not in el:
+                el[NameObject("/ActualText")] = TextStringObject(words)
+                done[0] += 1
+            return
+        k = el.get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        for it in (k if isinstance(k, list) else [k]):
+            it = it.get_object() if hasattr(it, "get_object") else it
+            if isinstance(it, dict) and "/S" in it:
+                visit(it, pg, depth + 1)
+
+    st = writer._root_object.get("/StructTreeRoot")
+    if st is not None:
+        k = st.get_object().get("/K")
+        k = k.get_object() if hasattr(k, "get_object") else k
+        for it in (k if isinstance(k, list) else [k]):
+            it = it.get_object() if hasattr(it, "get_object") else it
+            if isinstance(it, dict):
+                visit(it, None)
+    rep["line_spaces"] = done[0]
+    return done[0]
+
+
 def heading_actual(writer, own, rep):
     """AX-6, PR-6 (chat 15b): Chromium writes a heading broken over two lines as its lines' words with nothing between
     ("What youcan do"), and a heading a style sets in capitals in capitals. Each heading structure element (H, H1 to H6)
@@ -806,6 +930,8 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     # AX-6, PR-6 (chat 15b): with --outline, the headings' tags read the same own words (A43's file passes none: unchanged)
     if outline:
         heading_actual(w, list(outline), steps)
+    if ua:
+        line_spaces(w, steps)
     root[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})
     if (rd.metadata or {}).get("/Title") != title:
         w.add_metadata({"/Title": title})
@@ -839,6 +965,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
                 **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {}),
                 **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {}),
                 **({"heading_actual_text": steps.get("heading_actual_text", [])} if outline else {}),
+                **({"line_spaces": steps.get("line_spaces", 0)} if ua else {}),
                 **({"ua": dict(steps.get("ua", {}), pdfuaid_part=b"<pdfuaid:part>1</pdfuaid:part>" in rd.trailer["/Root"]["/Metadata"].get_object().get_data())} if ua else {})})
     print(json.dumps(rep, ensure_ascii=False))
     return 0
