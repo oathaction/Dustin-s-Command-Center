@@ -128,3 +128,30 @@ The creative director's 0.496 (25.1) and 0.376 (25.6) are the frames' outer widt
 - Rule 25.9's table on the chapter page after `preflight_summary.py --write` (the engineer's item 8); the code is tested on today's summary only.
 - The .pptx's slide 3 (positions in pt) and the slide PDF: not opened.
 - The stacked distance table and the nowrap cells as built (the generator has not written the chapter; the page has not been rebuilt). Scales at 1,024 and 360 px: not measured.
+
+## Board 3
+
+Board builder (DR-420), from 07:24 UTC. Brief: `20261205_Chat-15c-Board-3-Brief.md`, section 5.2. Scratch: `/tmp/claude-0/s/212966630483/scratchpad/c15c/board/`. Writes `work/build/scripts/phase-4/board3_build.py` and `work/boards/phase-4/board-3/` only.
+
+### Where I am (board 3)
+
+- 07:24 UTC: read the board brief whole, board 2's build (its form: words, decisions, helpers, CSS, check, capture), the creative director's chat 15b asks for board 3 and the craft reader's "For Dustin", V5's twelve pages (contact sheet), the twenty-page specs' running order and hand-over 1.5, the scores files, the README's sections, the producer route's log, the print inks file and DD15a-5.2, the DR-409 facts in the engineer's latest A44 facts.
+- 07:26 UTC: a scratch copy of the project for the kit's sketches (`board/proj/`, work/build without exports and node_modules, which is linked; work/research, work/extract). The page of record landed (7ff791a4, 15,393,097 bytes). The browser gate said WAIT at 07:27 (two browsers open).
+
+### V5's twelve matched to the twenty (from the twenty-page specs' running order and hand-over 1.5, read against V5's pages)
+
+| V5 page | What it was | Edition 06 page(s) that replace it |
+|---|---|---|
+| 1 | Cover, a black box for a photograph | 1, Cover (the crop of B, the three parts) |
+| 2 | The reading route | 2, Contents (the three acts and the booklet map) |
+| 3 | Executive summary, figures at 48 pt | 3, Key findings (figures at 99 pt) |
+| 4 | Dark opener, "Who do they answer to?" | 4, Part one's opener |
+| 5 | The question, a quote | 5, A resident's question (the quote at 44 pt) |
+| 9 | Household perspective, a house icon and 20 | 6, One household (the 20 at 198 pt) |
+| 6 | Process, every handoff | 10, The route in four lanes |
+| 7 | Budget, 100 units | 11, The budget |
+| 8 | Process review, 5 and 3 | 12, The revised route (5 and 4 at 198 pt) |
+| 10 | Questions to carry forward, with a 160 pt meeting card | 15, Four moves; 16, The meeting |
+| 11 | Sources and methods | 18, Sources and methods |
+| 12 | Back cover | 20, Back cover |
+| none | | 7, 8, 9, 13, 14, 17 and 19 are new: a day in hours, part two's Prussian opener, the reading key, the timeline, part three's opener, after the meeting, about this brief |

@@ -148,7 +148,24 @@
    "should_fix_count": 1,
    "ready": true,
    "to_lift": {},
-   "fell_from_pass": false
+   "fell_from_pass": false,
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "Rule 24.9's caption and the view's alt now say the reading guide serves the whole spread and names page 10's lanes (CD15c-S1 closed, seen at 1440 and 390 px).",
+    "changed_reasons": {
+     "clarity": "The caption now accounts for the one line in the crop that points outside it."
+    },
+    "must_fix": [],
+    "should_fix": [],
+    "passes": true
+   }
   },
   {
    "key": "C24",
@@ -188,7 +205,22 @@
    "should_fix_count": 1,
    "ready": true,
    "to_lift": {},
-   "fell_from_pass": false
+   "fell_from_pass": false,
+   "second_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "Only Rule 24.9's words changed; the plate reads whole at 1440 and 390 px.",
+    "changed_reasons": {},
+    "must_fix": [],
+    "should_fix": [],
+    "passes": true
+   }
   },
   {
    "key": "C25-X",
@@ -350,7 +382,31 @@
    "to_lift": {
     "clarity": "CD15c-M1 (the design director, then the editor)."
    },
-   "fell_from_pass": true
+   "fell_from_pass": true,
+   "second_look": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "CD15c-M1 is closed, but the opener at 390 px sets \"Letterhead,\" over \"Slide,\" (CD15c-M2), a fault there since chat 15b that I missed then.",
+    "changed_reasons": {
+     "craft": "At 390 px the opener's piece names overrun their columns, so the comma of \"Letterhead,\" prints on the S of \"Slide,\" and the three \"Show the live area\" toggles break one word to a line; the rest of the chapter is clean, with \"PDF/X-4\" and \"en-US\" whole in every row (CD15c-S2 closed).",
+     "clarity": "Every scale a caption names now matches the plate at 1,440 px as I measured it (25.1 0.496, 25.3 0.433, 25.4 0.886, 25.5 0.184, 25.6 0.376, 25.7 0.314, the opener 0.155), and Rule 25.7's table prints the three label sizes the poster sets (CD15c-M1 closed).",
+     "usefulness": "Rule 25.7's spec now tells a producer each label sets one step under its item and where it goes when it does not fit.",
+     "accessibility": "Rule 25.7's table stacks into labeled rows at 390 px, with no cell past the figure."
+    },
+    "must_fix": [
+     "CD15c-M2"
+    ],
+    "should_fix": [
+     "CD15c-S3"
+    ],
+    "passes": false
+   }
   },
   {
    "key": "AK3",
@@ -477,5 +533,64 @@
   "No 390 px or Charcoal views, no keyboard walk or screen reader.",
   "A01 to A43 byte for byte and kit.css were not rerun by me (the engineer reports 150 of 150).",
   "The producer route (A91, A92, README) was not reviewed."
+ ],
+ "second_look": "chat 15c",
+ "second_look_basis": "Commit 7ff791a4; the page of record /tmp/claude-0/s/212966630483/scratchpad/c15c/final/guide.html (15,393,097 bytes); the chapter 24 and 25 JSONs and the s-25-7 and s-25-9 specimen HTML read first; one browser after browsers.sh said \"OK to open one\", one tab at a time, closed at the end: s-24-9-correct, s-25-opener, s-25-4, 25-5, 25-7 and 25-9 at 1440 px and s-24-9-correct, s-25-opener, s-25-7 and 25-9 at 390 px, with every chapter 25 frame's drawn scale and a check for cells past the figure. 07:26 to 07:30 UTC. No export moved, so the export items keep their scores.",
+ "second_look_must_fix": {
+  "CD15c-M2": {
+   "title": "Chapter 25's opener prints one piece name over another at 390 px.",
+   "owner": "The design director (the opener in `phase4_ch25_build.py`)",
+   "items": [
+    "C25"
+   ],
+   "what_and_fix": "Where: s-25-opener at 390 px (the specimen unchanged since chat 15b, ff47a5f4). What: the explainer, letterhead and slide sit three to a row at about 68 to 75 px each, so \"Letterhead,\" overruns its column and its comma prints on the S of \"Slide,\"; the three toggles above them break \"Show / the / live / area\" one word to a line. Fix: under 35.5em, set the small pieces two to a row (or one), each name no wider than its column and no word broken, and the toggle label on one line beside its box; check 390 and 360 px."
+  }
+ },
+ "second_look_should_fix": {
+  "CD15c-S3": {
+   "what_and_fix": "Rule 25.7's third label row and the spec say \"the kicker and address\"; the poster prints no street address, so name the line, \"the kicker and the web address\" (the ask).",
+   "owner": "The editor"
+  }
+ },
+ "second_look_closed": {
+  "CD15c-M1": "Closed: the table prints a row for each label size, the spec states the rule, and every scale in a caption matches the plate at 1,440 px.",
+  "CD15c-S1": "Closed: the caption and the view's alt carry the spread clause.",
+  "CD15c-S2": "Closed: \"PDF/X-4\" and \"en-US\" each set on one line in every row at 1440 and 390 px."
+ },
+ "second_look_totals": {
+  "items_rescored": [
+   "C24-C",
+   "C24",
+   "C25"
+  ],
+  "pass": [
+   "C24-P10",
+   "C24-P12",
+   "C24-C",
+   "C24",
+   "C25-X",
+   "C25-S",
+   "C25-P",
+   "AK3"
+  ],
+  "under_4": [
+   "C25.craft"
+  ],
+  "open_shoulds": [
+   "CD15c-S3",
+   "CD-S11 (part)"
+  ],
+  "note": "The opener's name collision is not new to this round; I passed the plate in chat 15b's rescore and second look without seeing it at 390 px."
+ },
+ "second_look_tested": [
+  "Read the diff of the chapter 24 and 25 JSONs and the s-25-7 and s-25-9 specimen HTML between 89eb2585 and 7ff791a4.",
+  "Measured every chapter 25 frame's drawn scale at 1440 and 390 px in the live page and checked each caption against it.",
+  "Viewed Rule 25.7's table at 1440 px and stacked at 390 px; Rule 25.9's table at 1440 px; Rule 24.9's caption at 1440 px; the chapter 25 opener at 390 px, its names zoomed.",
+  "Counted the line boxes of each held term in Rule 25.9 (all one) and checked for table cells past the figure at both widths (none)."
+ ],
+ "second_look_not_tested": [
+  "360 and 1024 px, Charcoal, keyboard and screen reader.",
+  "Plates the second pass did not touch beyond their drawn scale.",
+  "The editor's and the design director's notes beyond what the JSONs show."
  ]
 }

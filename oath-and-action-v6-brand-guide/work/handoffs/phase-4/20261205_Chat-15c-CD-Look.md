@@ -68,3 +68,44 @@ At reading distance the poster's 64 pt label now weighs close to the time line. 
 - I did not measure the scales of 25.4 and 25.5.
 - I did not look at 390 px, Charcoal, the keyboard or a screen reader.
 - I did not rerun A01 to A43 or `kit.css`, and I did not review the producer route.
+
+## Second look
+
+Written 07:26 to 07:30 UTC on commit 7ff791a4 and its page of record (15,393,097 bytes). No export moved, so only C24-C, C24 and C25 are scored again. The scores sit under each item's `second_look` key.
+
+**CD15c-M1 is closed.**
+
+- Rule 25.7's table prints a row for each label size: 64 pt reads from about 6.2 ft, and 48 and 30 pt read close up.
+- Its spec says each label sets one step under its item.
+- Every caption that names a scale now matches the plate at 1,440 px, as I measured it: 25.1 at 0.496, 25.3 at 0.433, 25.4 at 0.886, 25.5 at 0.184, 25.6 at 0.376, 25.7 at 0.314, and the opener at 0.155.
+- At 390 px the table stacks, and no cell runs past the figure.
+
+CD15c-S1 is closed: Rule 24.9's caption and the view's alt carry the spread clause. CD15c-S2 is closed: "PDF/X-4" and "en-US" set whole in every row.
+
+| Item | Second look | Why |
+|---|---|---|
+| C24-C | 4 4 4 4 4 4 | The caption now accounts for the line that points outside the crop |
+| C24 | 4 4 4 4 4 4 | Only Rule 24.9's words changed |
+| C25 | **3** 4 4 4 4 4 | CD15c-M2 |
+
+**CD15c-M2. Owner: the design director (C25, craft).**
+
+- **The fault.** At 390 px, chapter 25's opener sets the explainer, the letterhead and the slide three to a row. "Letterhead," overruns its column, and its comma prints on the S of "Slide,". The three toggles above break as "Show / the / live / area", one word to a line.
+- **Not new.** The specimen has not changed since chat 15b (ff47a5f4). I passed this plate in that rescore and second look without seeing it.
+- **Fix.** Under 35.5em, set the small pieces two to a row, or one. Keep each name inside its column with no word broken, and set each toggle's label on one line. Check at 390 and 360 px.
+
+**CD15c-S3 (the editor).** Rule 25.7's third label row and its spec say "kicker and address". The poster prints no street address. Write "the kicker and the web address".
+
+**Tested.**
+
+- Read the diff of chapters 24 and 25 and the 25.7 and 25.9 specimens.
+- Opened one browser after browsers.sh said "OK to open one", one tab at a time, and closed it at the end.
+  - At 1440 px: s-24-9-correct, the opener, and 25.4, 25.5, 25.7 and 25.9.
+  - At 390 px: s-24-9-correct, the opener, 25.7 and 25.9.
+  - At both widths, the drawn scale of every chapter 25 frame, the line boxes of each term held whole, and any cells past the figure.
+
+**Not tested.**
+
+- 360 and 1024 px.
+- The Charcoal theme, a keyboard walk and a screen reader.
+- Plates the second pass did not touch, beyond their scale.
