@@ -211,7 +211,8 @@
     "table"
    ],
    "until": "tbody tr:nth-child(2)",
-   "until_pad": 16.5
+   "until_pad": 16.5,
+   "rows": 2
   }
  }
 }

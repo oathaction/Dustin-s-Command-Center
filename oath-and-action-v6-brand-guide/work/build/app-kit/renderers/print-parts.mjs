@@ -104,6 +104,10 @@ export function drop_measures(out) {
     const before = v.html.length;
     v.html = v.html.replace(/ data-(?:bl|artifact|template)="[^"]*"/g, '');
     saved += before - v.html.length;
+    // the second pass (chat 15b): an alt that build_views() completed from the page's own words ("Its words: ...") takes
+    // the soft hyphens the text carries for its line breaks; a reader never hears them, so the alt leaves them out
+    if (typeof v.alt === 'string') v.alt = v.alt.replace(/\u00ad/g, '');
+    v.html = v.html.replace(/\b(aria-label|alt|title)="([^"]*)"/g, (m, a, t) => `${a}="${t.replace(/\u00ad|&shy;/g, '')}"`);
   }
   return saved;
 }

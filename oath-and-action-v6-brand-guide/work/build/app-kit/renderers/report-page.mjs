@@ -1580,6 +1580,7 @@ function words_block(base) {
     return c.innerHTML.replace(/­|&shy;/g, '').replace(/<(?!\/?span\b)[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&nbsp;/g, ' ').trim();
   };
   const out = [];
+  let rail_open = false;
   const els = [...page.querySelectorAll('.rp-t, .rp-ev, .rp-tbl, .rp-chart, .rp-ph, .rp-chartstand')];
   const said = new Set();
   for (const el of els) {
@@ -1612,10 +1613,13 @@ function words_block(base) {
       out.push(`<figure class="oa-spreads-quote"><blockquote><p>${text(el)}</p></blockquote>${att ? `<figcaption>${text(att)}</figcaption>` : ''}</figure>`);
     } else if (said.has(el)) continue;
     else if (el.querySelector('li')) out.push(`<ul>${[...el.querySelectorAll('li')].map((li) => `<li>${text(li)}</li>`).join('')}</ul>`);
-    else if (el.classList.contains('rp-railhead')) out.push(`<div class="oa-spreads-aside"><p><b>${text(el)}</b>`);
-    else if (el.classList.contains('rp-railtext')) out.push(` ${text(el)}</p></div>`);
+    // RS-1 (chat 15b): a rail note opens its div where its head is, and a run-in note (page 9's, no head of its own) opens
+    // its own, so every closing tag has its opening one
+    else if (el.classList.contains('rp-railhead')) { out.push(`${rail_open ? '</p></div>' : ''}<div class="oa-spreads-aside"><p><b>${text(el)}</b>`); rail_open = true; }
+    else if (el.classList.contains('rp-railtext')) { out.push(rail_open ? ` ${text(el)}</p></div>` : `<div class="oa-spreads-aside"><p>${text(el)}</p></div>`); rail_open = false; }
     else out.push(`<p>${text(el)}</p>`);
   }
+  if (rail_open) out.push('</p></div>');
   return out.join('').replace(/<p><\/p>/g, '');
 }
 
@@ -1996,6 +2000,9 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
       const lost = [...want].filter((w) => !got.has(w));
       if (lost.length) { faults.push(`part view ${key}: page ${pnums.join(' and ')} draws no ${lost.join(', ')}`); continue; }
     }
+    // RS-2 (chat 15b): a view that names "rows" keeps only its table's first rows, so the unit of room under the last kept
+    // row's rule is empty and no later row is cut by the frame; the rows kept do not move
+    if (def.rows) for (const x of filtered) x.html = x.html.replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/, (m0, a0, body, c0) => a0 + (body.match(/<tr\b[\s\S]*?<\/tr>/g) || []).slice(0, def.rows).join('') + c0);
     const SW = W_PX * pgs.length;
     const part_html = `<div class="rp-spreadrow" style="display:flex;width:${SW}px">${filtered.map((x) => x.html).join('')}</div>`;
     const pf = path.join(dir, `part-${key}.html`);

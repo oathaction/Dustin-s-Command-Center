@@ -78,15 +78,16 @@ PIECES = {
                 {'label': '01 The rule now',
                  # ST-3, CE-10 and ST-4: "As of" before a status (Rule 13.10); the 15 is a real count, so it sits
                  # here, outside block 03's label.
-                 # DR-414 (Dustin, December 5, by name): the Question 3 line, real and so unlabeled. Fitted to the
-                 # block's ten lines of 160 pt (static Inter 400, 11 pt, greedy wrap: ten lines), the words
-                 # tightened and the facts kept: "every state candidate", since Question 3 covered state elections.
+                 # DR-414 (Dustin, December 5, by name): the Question 3 line, real and so unlabeled, in his approved
+                 # wording while its scope waits on him (Q15b-8): ten lines of 160 pt (static Inter 400, 11 pt, greedy
+                 # wrap). Ready if he takes the evidence reader's form, also ten lines: "…and a voter in no party
+                 # chooses one party’s ballot. …which would have put every candidate for Congress and state office
+                 # on one primary ballot, 61 to 39 percent." (with "an unenrolled voter, in no party," it sets eleven).
                  # The state counts leave the front for the back, whose chart title gives the eight and whose bars
                  # give the 15 (the pointer sends the reader there).
                  'text': [_run('In Massachusetts, a party’s members vote only in its primary, and an unenrolled voter, '
                                'in no party, chooses one party’s ballot. On November 3, 2026, voters rejected Question '
-                               '3, which would have put every state candidate on one primary ballot, 61 to 39 '
-                               'percent.')]},
+                               '3, which would have put every candidate on one primary ballot, 61 to 39 percent.')]},
                 # Blocks 01 to 03 set 10, 7 and 9 lines at 160 pt (static Inter 400, 11 pt, greedy wrap), within the
                 # slot's ten lines (text from 247.5 to 412.5 pt).
                 # NB-1's head, "02 Who votes in which primary", sets 194 pt in the label style's capitals against the
@@ -179,11 +180,13 @@ PIECES = {
                 'Louisiana. Retrieved December 5, 2026. '
                 'Our count from the commission’s table, updated for New Mexico’s and Louisiana’s laws as of '
                 'December 1, 2026; parties set some of these rules, and a state’s type can change between elections. '
-                'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38. '
-                # DR-414: the front's Question 3 line, in H04's order; the shares count yes and no, without blanks.
-                'Secretary of the Commonwealth of Massachusetts, election statistics, Question 3, state election of '
-                'November 3, 2026, Massachusetts. Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the '
-                'shares leave out blank ballots.'),
+                'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
+            # DR-414: the front's Question 3 line takes its own line on the back, after the source line (Engineer P
+            # sets it), in H04's order; the shares count yes and no, without blanks.
+            'front_source_line': ('Question 3, on the front: Secretary of the Commonwealth of Massachusetts, election '
+                                  'statistics, ballot questions, state election of November 3, 2026, Massachusetts. '
+                                  'Retrieved December 5, 2026. Yes 1,036,345, no 1,613,458; the shares leave out blank '
+                                  'ballots.'),
             'foot': None,   # as the front's
         },
         # The plate's one overlay layer and its switch (chapter 23's form).
@@ -343,7 +346,8 @@ PIECES = {
         'time': '6:30 to 8\u00a0p.m. · Free',
         'place': [_run('Wrenfield Public Library', LABEL)],
         'room': 'Meeting Room',
-        'bring': {'label': 'Bring a question', 'line': 'About any rule that shapes your week'},
+        # RS-3: one line in the third column's 496 pt (403 pt, static Inter 400 at 40 pt), clear of "7:40 p.m.".
+        'bring': {'label': 'Bring a question', 'line': 'Any rule you live with'},
         'agenda': [
             {'time': '6:30\u00a0p.m.', 'head': 'How a hearing works',
              'text': 'How a committee schedules a hearing, and who may speak.'},
