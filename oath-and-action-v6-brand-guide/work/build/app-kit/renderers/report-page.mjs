@@ -1296,13 +1296,6 @@ function reader_html(spec, pages, total) {
 // ------------------------------------------------------------------------------------------------- build
 // What a page tells the checks, in the page: each block's first baseline measured against the one it was placed on; every
 // word's text, boxes, size (an SVG word at its drawn size) and inks; every mark's box; the reds
-// contract C4: an identity master's symbol is the same bytes in every plate. The other renderers symbolize the browser's own
-// serialization, which writes an SVG shape's end tag ("<rect ...></rect>"); this renderer's markup comes from the masters'
-// files, which close shapes themselves ("<rect .../>"), so each identity master's shapes are written the browser's way
-// before its symbol is taken (the strict build of 03:00 UTC: "A44 draws ... unlike another plate")
-function svg_closed(html) {
-  return html.replace(/<svg\b[^>]*\sdata-oa-master="[^"]+"[^>]*>[\s\S]*?<\/svg>/g, (m) => m.replace(/<(rect|path|circle|ellipse|line|polyline|polygon|stop|use)\b([^<>]*?)\s*\/>/g, '<$1$2></$1>'));
-}
 function page_facts() {
   const root = document.querySelector('.oa-app-art');
   const page = root.querySelector('.rp');
@@ -1603,7 +1596,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
       words: f.words.map((x) => ({ ...x, size: +(x.size * 2).toFixed(2), rects: x.rects.map(X2) })), marks: f.marks.map((m) => ({ ...m, rect: X2(m.rect) })), reds: f.reds,
       baselines: f.baselines, craft: cr, faults: vf, shares });
     const alt = (PG(n) || {}).alt || `⟦A44.${n}.alt⟧`;
-    const sym = symbolize(svg_closed(pg.html));
+    const sym = symbolize(pg.html);
     Object.assign(symbols, sym.symbols);
     const fr = frame({ w: W_PX, h: H_PX, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
     views.push({ key, w: W_PX, h: H_PX, theme: 'light', alt, html: fr });
@@ -1723,7 +1716,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     if (def.x_full) { X = 0; X1 = SW; }
     const Wd = X1 - X, Hd = Y1 - Y;
     const inner = `<div style="position:relative;width:${Wd}px;height:${Hd}px;overflow:hidden"><div style="position:absolute;left:${-X}px;top:${-Y}px">${part_html}</div></div>`;
-    const sym = symbolize(svg_closed(inner));
+    const sym = symbolize(inner);
     Object.assign(symbols, sym.symbols);
     const alt = view_alt(key);
     let fr = frame({ w: Wd, h: Hd, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
@@ -1800,6 +1793,15 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
   stand_fault();
   // every view as drawn, kept beside the build's other working files (the out folder, never the plates), so a draft the
   // faults hold back can still be looked at and its reader walked
+  // DD2-NF2, as kit-frame.mjs's build_views does (the strict build of 03:00 UTC: "A44 draws ... unlike another plate"): a
+  // master another plate draws takes that plate's own string for its symbol, where the two differ only in how an empty SVG
+  // element is closed, so the page carries one drawing under each id. Other plates are read with fs.promises, which the
+  // kit's read record does not count: another plate is no input of this one
+  const canon = {};
+  if (o.plates && fs.existsSync(o.plates)) for (const f of fs.readdirSync(o.plates).filter((x) => /^a\d+\.json$/.test(x) && x !== `${spec.id.toLowerCase()}.json`).sort()) {
+    try { for (const [k, v] of Object.entries(JSON.parse(await fs.promises.readFile(path.join(o.plates, f), 'utf8')).symbols || {})) if (!canon[k]) canon[k] = v; } catch (e) { /* a plate being written */ }
+  }
+  for (const [k, v] of Object.entries(symbols)) if (canon[k] && canon[k] !== v && self_close(canon[k]) === self_close(v)) symbols[k] = canon[k];
   fs.writeFileSync(path.join(dir, 'views-as-drawn.json'), JSON.stringify({ written: new Date().toISOString(), views, symbols, css: r.css }));
   facts.faults = faults;
   facts.held = held;
