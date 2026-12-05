@@ -122,7 +122,7 @@ function rw(key) {
 
 // ------------------------------------------------------------------------------------------------- type helpers
 // DD15a-1.7.5: a figure never breaks from the word before it ("takes 25"); a no-break space joins them
-const nbfig = (h) => h.replace(/(\S) (\d)/g, '$1 $2');
+const nbfig = (h) => h.replace(/(\S) (\d)/g, '$1\u00a0$2');
 const tx = (s) => nbfig(esc(s));
 const lines_html = (ls) => (Array.isArray(ls) ? ls : [ls]).map(tx).join('&nbsp;<br>');
 // the Illustrative chip after an item, glued to its last word so it never starts a line alone (DD15a-2.1)
@@ -131,11 +131,29 @@ function glue_chip(html, words) {
   const m = html.match(/^([\s\S]*?)(\S+)$/);
   return m ? `${m[1]}<span class="rp-glue">${m[2]}${chip(words)}</span>` : html + chip(words);
 }
-// one text block placed by its first baseline: x and w in pt, bl the baseline in pt
+// The page being drawn: what the build measured of it on the last pass (CTX.lines, each keyed block's line count) and the
+// blocks it lets take a soft hyphen (CTX.hyph); the first pass knows neither
+let CTX = { lines: {}, hyph: new Set() };
+const LN = (k, dflt) => (CTX.lines[k] != null ? CTX.lines[k] : dflt);
+// DD15a-1.7.2 (chat 15): a soft hyphen only at a break the editor's module lists (HYPHENATION), only in a word of eight
+// letters or more with four on each side, never in the block's last word
+function soft_hyphens(html) {
+  const list = words_all().hyphenation || {};
+  const last = (html.match(/(\S+)\s*$/) || [null, ''])[1];
+  let out = html;
+  for (const [word, broken] of Object.entries(list)) {
+    const i = broken.indexOf('-');
+    if (word.length < 8 || i < 4 || word.length - i < 4 || broken.replace('-', '') !== word) continue;
+    out = out.replace(new RegExp(`\\b${word}\\b`, 'g'), (m, off) => (last.startsWith(m) && off + m.length >= out.trimEnd().length - (last.length - m.length) ? m : m.slice(0, i) + '\u00ad' + m.slice(i)));
+  }
+  return out;
+}
+// one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
 function T(st, x, bl, w, html, o = {}) {
   const tag = o.tag || 'p';
-  const at_ = o.attrs ? ' ' + o.attrs : '';
-  return `<${tag} class="rp-t rp-${st}${o.cls ? ' ' + o.cls : ''}" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${html}</${tag}>`;
+  const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
+  const body = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
+  return `<${tag} class="rp-t rp-${st}${o.cls ? ' ' + o.cls : ''}" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${body}</${tag}>`;
 }
 // a rule: y its centre line in pt, from x over w pt, weight in pt, ink a token
 const RULE = (x, y, w, wt, ink, cls = '') => `<i class="rp-rule${cls ? ' ' + cls : ''}" aria-hidden="true" style="left:${r3(x)}pt;top:${r3(y - wt / 2)}pt;width:${r3(w)}pt;height:${wt}pt;background:var(${ink})"></i>`;
@@ -204,17 +222,20 @@ TEMPLATES.summary = async (n, P, ctx) => {
   const x = X0(n);
   let h = head(n, P);
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
-  h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { attrs: 'data-part="intro"' });
+  h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
   const parts = wd(n, 'parts', 'list');
   const three = parts.length ? parts : [0, 1, 2].map((i) => ({ head: `⟦A44.${n}.parts.${i}.head⟧`, text: `⟦A44.${n}.parts.${i}.text⟧` }));
   const cols = three.length === 2 ? [[1, 6], [7, 6]] : [[1, 4], [5, 4], [9, 4]];
   h += `<div class="rp-grp" data-part="parts">` + three.map((pt, i) => T('h4', CX(n, cols[i][0]), U(17), SPAN(cols[i][1]), tx(pt.head), { tag: 'h3' })
-    + T('body', CX(n, cols[i][0]), U(18), SPAN(cols[i][1]), tx(pt.text), { cls: 'rp-narrow' })).join('') + `</div>`;
-  h += evidence(n, U(32), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+    + T('body', CX(n, cols[i][0]), U(18), SPAN(cols[i][1]), tx(pt.text), { k: `parts.${i}` })).join('') + `</div>`;
+  // chat 15 (R03): the rail follows the parts, three units under their last baseline wherever they end (396 for this issue)
+  const last = U(18) + (Math.max(...three.map((_, i) => LN(`parts.${i}`, 7))) - 1) * SYS.b;
+  h += evidence(n, last + U(3), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
-  if (d) h += place_chart(d, x, U(33), opt(n, 'chart_alt'));
-  else h += figure_row(n, wd(n, 'figures', 'list'), U(34), U(37), U(38));
-  h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  if (d) h += place_chart(d, x, last + U(4), opt(n, 'chart_alt'));
+  else h += figure_row(n, wd(n, 'figures', 'list'), last + U(5), last + U(8), last + U(9));
+  const src = Math.min(last + U(13), U(42));
+  h += T('caption', x, src, LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
 };
 
@@ -228,7 +249,7 @@ function figure_row(n, figs, rule_y, fig_bl, cap_bl) {
     const cx = CX(n, 1 + i * span), w = SPAN(span);
     return `<div class="rp-grp">` + RULE(cx, rule_y, w, 0.79, '--oa-color-border-strong-on-newsprint')
       + T('figm', cx - 0.0156 * 48, fig_bl, w, tx(f.figure), { cls: 'rp-fig' })
-      + T('caption', cx, cap_bl, w, tx(f.words)) + `</div>`;
+      + T('caption', cx, cap_bl, w, tx(f.words), { k: `figures.${i}`, cls: 'rp-figcap' }) + `</div>`;
   }).join('') + `</div>`;
 }
 
@@ -238,11 +259,12 @@ const missing = (n, P, ctx) => { ctx.faults.push(`page ${n}: template ${P.templa
 // ------------------------------------------------------------------------------------------------- the page
 const DARK = new Set(['opener', 'back-cover']);
 async function page(n, P, ctx) {
+  CTX = { lines: {}, hyph: new Set(), ...ctx };
   const fn = TEMPLATES[P.template] || missing;
   const inner = await fn(n, P, ctx);
   const dark = P.ground ? P.ground === 'charcoal' : DARK.has(P.template);
   const name = (PG(n) || {}).name || `⟦A44.${n}.name⟧`;
-  return `<section class="rp ${verso(n) ? 'rp-verso' : 'rp-recto'}${dark ? ' rp-dark' : ''}" data-oa-application="A44" data-oa-page="${n}" data-oa-title="${esc(name)}" data-template="${esc(P.template)}" lang="en">${inner}</section>`;
+  return `<section class="rp ${verso(n) ? 'rp-verso' : 'rp-recto'}${dark ? ' rp-dark' : ''}" data-oa-application="A44" data-oa-page="${n}" data-oa-title="${esc(name)}" data-template="${esc(P.template)}" lang="en-US">${inner}</section>`;
 }
 
 export function css() {
@@ -252,7 +274,6 @@ export function css() {
 .rp>*{position:absolute;margin:0}
 .rp p,.rp h1,.rp h2,.rp h3,.rp h4{margin:0}
 .rp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
-.rp-narrow{hyphens:auto;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;hyphenate-limit-chars:7 3 3}
 .rp h2.rp-t,.rp h3.rp-t{text-wrap:wrap;hyphens:manual}
 ${style_css()}
 .rp-rule{position:absolute;display:block}
