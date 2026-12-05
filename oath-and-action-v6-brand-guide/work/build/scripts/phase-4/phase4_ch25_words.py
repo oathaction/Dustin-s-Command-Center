@@ -302,8 +302,274 @@ CHARTS = {
 
 
 # ================================================================================================ chapter words (item 4)
-W = {}
+# The chapter's own words and its rules, R['25.1'] to R['25.9'], on DD15a-6.2's plan. The design director's rule list
+# sets the final numbers and plates; captions and alts change with the plates.
+W = {
+    'title': 'Print and presentation',
+    'instruction': 'Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.',
+    'intro': [
+        'This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both '
+        'sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each shares the report’s '
+        'print scale, its 10 pt floor and its 0.125 in bleed, and prints in four-color process through the GRACoL 2013 '
+        'uncoated profile.',
+        'These pieces set real records beside invented examples. A real count, such as the Election Assistance '
+        'Commission’s count of primary types, carries its full source, and each invented bill, date, place and web '
+        'address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be '
+        'proofed on press before a run.',
+    ],
+    'groups': [
+        ('25.1', 'Print', 'The shared scale and the brand’s colors in CMYK.'),
+        ('25.3', 'The pieces', 'The explainer, the letterhead, the slides, the poster and the tent.'),
+        ('25.9', 'The files', 'What goes to press and what goes to a screen, each checked before it leaves.'),
+    ],
+    'related_chapters': [
+        ('01', 'Content labels for each kicker (Rule 01.21), and the Act piece’s one step (Rule 01.22).'),
+        ('02', 'Plain words, the locked lines and the Illustrative label.'),
+        ('03', 'The lockups each piece signs with, and their print minimums.'),
+        ('05', 'The palette whose print values Rule 25.2 sets.'),
+        ('06', 'Type in points, and the 10 pt floor.'),
+        ('08', 'The lockmark’s footer and sign-off places.'),
+        ('11', 'The bill tracker the explainer carries (Rule 11.1).'),
+        ('13', 'Source lines and the Illustrative label beside an invented item.'),
+        ('14', 'The charts the explainer and the data slide draw.'),
+        ('16', 'The poster’s placeholder and its shot.'),
+        ('19', 'The tagged reading file and the slides’ titles.'),
+        ('24', 'The report these pieces travel with, and its page grid.'),
+    ],
+    'sources': [
+        'Source: U.S. Government Publishing Office, GPO Publishing Guidelines, for bleed and for image resolution, read '
+        'December 1, 2026. Behind Rules 25.1 and 25.9.',
+        'Source: U.S. Army Engineer Research and Development Center, ERDC/ITL SR-23-1 (2023), for the Letter and 11 by '
+        '17 in sizes, and the National Park Service, its Historic American Buildings Survey guidelines for measured '
+        'drawings, for the 24 by 36 in size, read December 1, 2026. Behind Rules 25.1, 25.7 and 25.8.',
+        'Source: International Color Consortium, profile registry, GRACoL2013UNC_CRPC3 (CGATS21-2-CRPC3), read December '
+        '1, 2026. Behind Rule 25.2.',
+        'Source: Microsoft Support, its pages on slide size, saving a slide as a picture, embedding fonts and making '
+        'presentations accessible; Ecma International, ECMA-376, the .pptx format; read December 1, 2026. Behind Rules '
+        '25.5, 25.6 and 25.9.',
+        'Source: U.S. Department of Justice, 2010 ADA Standards for Accessible Design, and the U.S. Access Board, '
+        'chapters 2 and 7 of its guide to the standards, read December 1, 2026; a benchmark for a poster, which the '
+        'standards exempt as a temporary sign. Behind Rules 25.7 and 25.8.',
+        'Source: 4over4, a commercial printer, its page on setting up a table tent for printing, read December 1, 2026; '
+        'a printer’s practice where no official page sets the figure. Behind Rule 25.8.',
+        'Source: Library of Congress, Sustainability of Digital Formats, its pages on PDF/X-4 and PDF/UA, read December '
+        '1, 2026. Behind Rule 25.9.',
+    ],
+}
+
 R = {}
+
+# ---- Group 1, print
+R['25.1'] = {
+    'title': 'Set every printed piece on the shared print scale, at 10 pt or more, with 0.125 in of bleed.',
+    'rule': ['A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so '
+             'its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every '
+             'ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and '
+             'no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8).'],
+    'why': ('A handout is read at arm’s length, often photocopied, so its smallest words need the same floor as the '
+            'report’s. One scale for every Letter piece keeps a handout and a brief from looking like two '
+            'organizations.'),
+    'basis': 'Rule 06.2; the Government Publishing Office’s page on bleed, read December 1, 2026',
+    'specs': [('Margins', '54 pt on both sides of a single sheet'),
+              ('Columns', 'Twelve of 31 pt with 12 pt gutters, x 54 to 558'),
+              ('Baseline', '16.5 pt'),
+              ('Floor', '10 pt'),
+              ('Bleed', '0.125 in, 9 pt, on every edge the ground reaches'),
+              ('Words', 'Every word 0.5 in or more inside the trim')],
+    'builders': ['Print a proof on an office printer: nothing inside the 0.5 in line should clip.'],
+    'correct_caption': 'The single-sheet grid on Letter, with the scale’s styles set at true size beside it.',
+    'correct_alt': ('A Letter sheet with twelve columns and baseline lines drawn over it, beside a column of type '
+                    'samples from 10 pt up.'),
+    'failure_caption': ('<strong>Fails Rule 25.1.</strong> A handout sets its notes at 8 pt to fit one side, under the '
+                        '10 pt floor.'),
+    'failure_alt': 'A handout with a block of small type along its foot, set under the floor.',
+}
+R['25.2'] = {
+    'title': 'Print the brand in its CMYK values through GRACoL 2013 uncoated, to be proofed.',
+    'rule': ['Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token '
+             'converts from its own screen value through the GRACoL 2013 uncoated profile, by relative colorimetric '
+             'intent with black point compensation, and each value is marked to be proofed until a press proof '
+             'measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so '
+             'captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal.'],
+    'why': ('A screen color sent to press unconverted prints dull or wrong. The secondary text inks fall under 4.5 to '
+            '1 once printed on uncoated paper, so print sets hierarchy by size and weight.'),
+    'basis': ('The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer '
+              'of December 1, 2026 (DR-356); the accessibility lead’s print ruling (AL15a-13)'),
+    'specs': [('Profile', 'GRACoL2013UNC_CRPC3, GRACoL 2013 uncoated'),
+              ('Intent', 'Relative colorimetric, with black point compensation'),
+              ('Values', 'The seven brand colors and every chart token, by script, each to be proofed'),
+              ('Spot colors', 'None until a printer proofs'),
+              ('Text in print', 'The primary ink only'),
+              ('Total ink', '280 percent at most')],
+    'builders': ['Take a value from the table, never from a color picker on a screen.'],
+    'correct_caption': 'The seven brand colors with their screen values and their CMYK values, each to be proofed.',
+    'correct_alt': 'Seven color swatches, each labeled with its name, its screen value and its four print values.',
+    'failure_caption': ('<strong>Fails Rule 25.2.</strong> Stone at 40 percent stands in for a light tint of it, and '
+                        'prints as a gray screen of dots.'),
+    'failure_alt': 'A swatch of a tint beside a swatch of its parent color printed as a screen of dots.',
+}
+
+# ---- Group 2, the pieces
+R['25.3'] = {
+    'title': 'Explain one rule on one sheet: the rule and the step on the front, the evidence on the back.',
+    'rule': ['A one-page explainer prints on both sides of one Letter sheet. The front gives the rule now, who it '
+             'leaves out and the bill that would change it, then the step in the one ask form, with its date; a line '
+             'sends the reader to the back. The back carries the whole chart: its evidence label, title, measure line, '
+             'reading guide, bars, table, notes and source line. An invented bill takes a number from Rule 11.1’s '
+             'range and its label, and the piece explains the rule and takes no side on the bill.'],
+    'why': ('A reader who keeps only the front still has the rule, the bill and the step. A reader who doubts a count '
+            'turns the sheet and finds its source.'),
+    'basis': 'Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer on the explainer’s bill (DR-357)',
+    'specs': [('Front', 'Three numbered blocks, the tracker, the ask card and the footer'),
+              ('Back', 'The chart in its anatomy, with the table beside the bars'),
+              ('Red', 'One, on the front’s ask band; the chart takes none'),
+              ('Labels', 'Beside each invented item: the bill, its hearing, the check date and the web address')],
+    'builders': ['Write the chart’s title from its bars, and check that the title and the bars agree.'],
+    'correct_caption': 'The explainer’s two faces, the front and the back, at true size.',
+    'correct_alt': ('Two Letter pages side by side: the front with three numbered blocks, a bill tracker and a card '
+                    'under a red band; the back with a bar chart of states by primary type and its notes.'),
+    'failure_caption': ('<strong>Fails Rule 25.3.</strong> The chart’s title says closed primaries are the largest '
+                        'group, and its own bars show open primaries the longest.'),
+    'failure_alt': 'A bar chart whose title names one bar as the largest while another bar is longer.',
+}
+R['25.4'] = {
+    'title': 'Write on the letterhead with the office app’s margins, and print no address until it is settled.',
+    'rule': ['The letterhead prints on bare white stock with no bleed, so an office printer and a pen work on it. The '
+             'wordmark heads it, the web address with its label sits at the right, and the footer carries the '
+             'lockmark, the tagline and our editorial commitment, word for word. A letter typed in an office app '
+             'takes its margins from the sheet’s text area. No street address or email address prints until the '
+             'contact is settled (DR-102).'],
+    'why': 'A letter is often the first thing an office reads from us, and it has to print on any office’s machine.',
+    'basis': 'Rule 08.2; our founder and editor’s answers DR-102 and DR-308',
+    'specs': [('Stock', 'White uncoated, no flood and no bleed'),
+              ('Margins in the app', 'Top 1.5 in, left and right 0.75 in, bottom 1.1 in'),
+              ('Footer', 'The lockmark and the tagline at the left, the editorial commitment at the right'),
+              ('Contact', 'The editor, with the web address labeled Illustrative')],
+    'builders': ['Set the office app’s margins from the table before typing the first line.'],
+    'correct_caption': 'The letterhead with a letter set in its text area, at true size.',
+    'correct_alt': ('A Letter page with the wordmark at its head, a dated letter in its text area and a footer with '
+                    'the tagline and the editorial commitment.'),
+    'failure_caption': ('<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address '
+                        'the colophon has not settled.'),
+    'failure_alt': 'A letterhead whose head prints a street address and an email address under the wordmark.',
+}
+R['25.5'] = {
+    'title': 'Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.',
+    'rule': ['A slide is 1920 by 1080 px, 13.333 by 7.5 in in the .pptx. Its margins are 120 px at the sides and 96 px '
+             'at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a '
+             '24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A '
+             'cover slide may take Prussian, with every word and mark in White and no red; every other slide is '
+             'Newsprint. Each slide has its own title, and the speaker notes carry what the slide has no room for.'],
+    'why': ('A slide is read from across a room, then often sent on as a file. Titles that each say what a slide holds '
+            'let a screen reader list the deck.'),
+    'basis': ('Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; the '
+              'accessibility lead’s slide floors (AL15a-10)'),
+    'specs': [('Size', '1920 by 1080 px; 13.333 by 7.5 in'),
+              ('Grid', 'Margins 120 px and 96 px; twelve columns of 118 px with 24 px gutters; a 24 px baseline'),
+              ('Floors', 'Titles 72 px, body 48, chart words 36, footer 28'),
+              ('Prussian', 'Covers only, every mark White, no red'),
+              ('File', 'A .pptx with live text, titles in their placeholders, speaker notes and embedded fonts, and '
+                       'PNGs and a tagged PDF from the same file')],
+    'builders': ['Open the .pptx in a second app before sending it, and check that its fonts and titles hold.'],
+    'correct_caption': 'The cover slide on Prussian and the content slide on Newsprint, at a quarter of true size.',
+    'correct_alt': ('Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a '
+                    'two-line title, a short paragraph and a source line.'),
+    'failure_caption': '<strong>Fails Rule 25.5.</strong> A red button sits on a Prussian cover slide.',
+    'failure_alt': 'A dark blue slide with a red button in its lower right corner.',
+}
+R['25.6'] = {
+    'title': 'Put a real chart on a data slide, its short source on the slide and its whole source in the notes.',
+    'rule': ['A data slide draws an approved chart from the chart kit at the area’s width divided by 2.8, with its '
+             'evidence label, grade line and measure line. Its title takes two lines and states the finding. A short '
+             'source line naming the publisher and the survey sits on the slide, and the chart’s whole source line, '
+             'its own title and its notes go into the speaker notes and the reading file’s text. An election chart '
+             'never pairs a red line with a blue one.'],
+    'why': ('A room reads the title and the bars; a reader of the file needs the whole source. Splitting them keeps '
+            'the slide readable and the record whole.'),
+    'basis': ('Rules 13.6, 14.7 and 23.13; our founder and editor’s answers DR-64 and DR-373; the data lead’s ruling '
+              'DV15a-12'),
+    'specs': [('Chart', 'An approved spec, drawn by the kit at the area’s width ÷ 2.8'),
+              ('Title', 'Two lines, stating the finding'),
+              ('On the slide', 'The publisher and the survey, in 60 characters or fewer'),
+              ('In the notes', 'The chart’s own title, its notes and its whole source line')],
+    'builders': ['Paste the whole source line into the speaker notes before you shorten the slide’s.'],
+    'correct_caption': 'The data slide with S04, the gap in reported voting by age, at a quarter of true size.',
+    'correct_alt': ('A light slide with a two-line title on the gap in reported voting by age, a dumbbell chart of '
+                    'four age groups and a short source line.'),
+    'failure_caption': ('<strong>Fails Rule 25.6.</strong> An election chart draws one party’s line in red and the '
+                        'other’s in blue.'),
+    'failure_alt': 'A line chart with a red line and a blue line, each named for a party.',
+}
+R['25.7'] = {
+    'title': 'Size a poster’s lines for the distance they are read from.',
+    'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign '
+             'scale by the distance it is read from: the headline from about 16 ft, the date, time and place from '
+             'about 9 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
+             'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.'],
+    'why': ('A poster is read from across a room by someone deciding whether to stop. The lines they need, the date '
+            'and place, have to read first and from farthest.'),
+    'basis': ('The 2010 ADA Standards for Accessible Design, sections 703.5.5 and 703.5.8, as a benchmark, read '
+              'December 1, 2026; Rules 06.1 and 06.4'),
+    'specs': [('Size', '24 by 36 in, 1728 by 2592 pt, with 9 pt of bleed'),
+              ('Grid', 'Margins 96 pt; twelve columns of 106 pt with 24 pt gutters; a 48 pt baseline'),
+              ('Headline', 'Inter Tight 800, 192 pt, read from about 16 ft'),
+              ('Date, time and place', 'Inter 700 at +0.03 em, 96 and 64 pt'),
+              ('Smallest', '30 pt'),
+              ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
+    'builders': ['Print a corner of the poster at full size and read it from across the room.'],
+    'correct_caption': 'The poster with its distance table: each line’s size and the distance it reads from.',
+    'correct_alt': ('A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place '
+                    'in large type, a three-part agenda and a card under a red band, beside a table of sizes.'),
+    'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date sets in the display face at −0.03 em, and its '
+                        'letters crowd under the benchmark’s spacing.'),
+    'failure_alt': 'A poster date in heavy type with letters nearly touching.',
+}
+R['25.8'] = {
+    'title': 'Fold a tent from one 11 by 17 in sheet, so both faces stand upright.',
+    'rule': ['A table tent prints on one 11 by 17 in sheet, scored and folded at 8.5 in, with the score at its top. '
+             'On the flat sheet the face toward the room reads upright and the face toward arrivals is set upside '
+             'down, so both stand upright once folded. Every word keeps 1 in from the fold and 0.5 in from the other '
+             'edges, and each face carries its kicker, its message, the venue and the wordmark, with the lockmark in '
+             'its sign-off place.'],
+    'why': 'A tent is read from both sides of a table. Set the flat sheet wrong and one face stands upside down.',
+    'basis': 'A printer’s page on setting up table tents, read December 1, 2026; Rules 03.2 and 08.2',
+    'specs': [('Sheet', '11 by 17 in, folded to two 11 by 8.5 in faces'),
+              ('Fold', 'At 8.5 in, the top of both faces'),
+              ('Margins', '1 in from the fold, 0.5 in at the sides and foot'),
+              ('Message', 'Inter Tight 800, 90 pt, read from about 8 ft'),
+              ('Venue', 'The invented place with its label')],
+    'builders': ['Fold a proof and stand it on a table before printing the run.'],
+    'correct_caption': 'The tent flat, face A upside down above the fold and face B upright below it, and standing.',
+    'correct_alt': ('A tall sheet with two faces, the upper one upside down, and the same sheet folded into a tent '
+                    'with both faces upright.'),
+    'failure_caption': ('<strong>Fails Rule 25.8.</strong> Both faces print upright on the flat sheet, so one stands '
+                        'upside down once folded.'),
+    'failure_alt': 'A folded tent with one face upside down.',
+}
+
+# ---- Group 3, the files
+R['25.9'] = {
+    'title': 'Preflight every file, the press file and the reading file, before it leaves the studio.',
+    'rule': ['Every printed piece goes to press as a PDF/X-4 file in CMYK with the GRACoL 2013 uncoated profile as its '
+             'output intent, with its trim and bleed boxes, its fonts embedded and never as Type 3, and its images '
+             'at 300 pixels per inch at printed size. Charcoal type and fine rules print from the black plate alone '
+             'and overprint. The same piece goes to screen as a tagged PDF at trim, with its title, language, '
+             'bookmarks and reading order. Check each against the list below and record the result.'],
+    'why': 'A file that fails at the printer costs a day; a file a screen reader can’t read loses a reader for good.',
+    'basis': ('The Library of Congress pages on PDF/X-4 and PDF/UA, and the Government Publishing Office’s page on '
+              'image resolution, read December 1, 2026; the accessibility lead’s ruling on the two files (AL15a-8)'),
+    'specs': [('Size and boxes', 'Trim and bleed boxes on every page'),
+              ('Fonts', 'Every font embedded, TrueType or OpenType, never Type 3'),
+              ('Images', '300 pixels per inch at printed size'),
+              ('Ink', 'Every ink by token with its CMYK value; total ink 280 percent at most; Charcoal type at K 100, '
+                      'overprinting; no RGB in the press file'),
+              ('Reading file', 'Tagged, with its title, language, bookmarks and reading order')],
+    'builders': ['Run the preflight script on both files and keep its output with the job.'],
+    'correct_caption': 'The preflight table for each piece, with every line checked.',
+    'correct_alt': 'A table listing each piece down its side and each preflight check across its top, every cell filled.',
+    'failure_caption': None,
+    'failure_alt': None,
+}
 
 
 # ================================================================================================ helpers
@@ -322,4 +588,7 @@ def piece_words(which='all'):
 
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--piece') + 1] if '--piece' in sys.argv else 'all'
-    print(json.dumps(piece_words(arg), ensure_ascii=False, indent=1))
+    out = piece_words(arg)
+    if arg == 'all':
+        out = {'pieces': out, 'charts': CHARTS, 'chapter': W, 'rules': R}
+    print(json.dumps(out, ensure_ascii=False, indent=1))

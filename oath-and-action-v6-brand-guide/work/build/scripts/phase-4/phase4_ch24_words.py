@@ -1485,7 +1485,8 @@ if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--page') + 1] if '--page' in sys.argv else 'all'
     out = page_words(arg) if arg not in ('A44', 'charts') else None
     if arg == 'all':
-        out = {'series': SERIES, 'locked': LOCKED, 'pages': out, 'reader': dict(READER, **reader_lists()), 'a03': A03}
+        out = {'series': SERIES, 'locked': LOCKED, 'pages': out, 'reader': dict(READER, **reader_lists()), 'a03': A03,
+               'chapter': W, 'rules': R}
     if arg == 'A44':
         out = {'A44': a44_words()}
     if arg == 'charts':
