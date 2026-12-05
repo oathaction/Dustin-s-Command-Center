@@ -6,8 +6,15 @@ Written December 5, 2026 by the editor (oa-editor). Started 01:15 UTC.
 
 - 01:15 UTC: reading the brief, chapter 02's rules and chat 15a's words.
 - 01:23 UTC: item 1's first pass done: both modules written with chat 15a's words carried across (checked by script, "Tested"). The shape is under "Contracts" below, for the design director and both engineers. Next: item 2, the open rows; then item 3 once "Running order: done" appears.
+- 01:29 UTC: item 2's rows written in both modules (Done, item 2), and Engineer R's R15-C2 shape added as `a44_words()`. The running order landed at 01:27 UTC; item 3, the twenty pages, next.
 
 ## Routine calls
+
+- D4-xxx | The colophon names "the editor" as the contact and prints no web address, against the design director's Words-for row | DR-308 itself says DR-102 holds for the colophon, and DR-102 prints no address until the web address is settled; it also keeps the report's one label a page (DR-360)
+- D4-xxx | The L6 strip reads aloud as "Oath & Action, our editorial signature: A country that answers to its people." in place of "the editorial signature (L6)" | House rule H11: a reader hears no bare code; the strip's words are what it says
+- D4-xxx | The explainer's masthead reads aloud as "Oath & Action, Explain" in place of chat 15a's "L7 section masthead, Explain" | H11, as above
+- D4-xxx | The footers of the explainer, the letterhead and the poster drop the read-aloud name of V5's L4; each footer prints the tagline as live text, so only the lockmark keeps a name | The design director's chat 15a Words-for row: Rule 08.2's footer place replaces V5's L4
+- D4-xxx | The data slide's title is two lines, "The gap in reported voting between citizens / 18 to 24 and 65 and over grew to 27 points.", 43 characters each; S04's own title opens the speaker notes | DR-373's form (brief 4.2, item 2). Measured by script on static Inter ExtraBold at 80 px, which sets wider than Inter Tight: 1,383 px for the longer line against the 1,680 px measure, about 1,300 px once scaled by the cover's measured ratio (Inter Tight 498.9 pt against Inter's 531.3 for "behind the service."). If the renderer finds it long, the fallback is "The gap in reported voting by age grew / from 23 points in 2020 to 27 in 2024." (38 and 37 characters)
 
 ## Contracts
 
@@ -32,6 +39,32 @@ Neither engineer nor the design director had written a contract at 01:23 UTC, so
 ## Done
 
 1. **Item 1, the words modules (01:15 to 01:23 UTC).** Created `work/build/scripts/phase-4/phase4_ch24_words.py` (the twelve pages, the reader's words, A03's keys) and `phase4_ch25_words.py` (P01 to P07) from chat 15a's words file, sections 5 to 8, exactly, with Q15a-5 to Q15a-8's answers in them, in the shape under "Contracts". Apostrophes and quotation marks are typographic, as the pages print them (D3-1595). Page references inside the words follow `ORDER`, so they move with the 20-page order.
+
+2. **Item 2, chat 15a's open rows and the creative director's word items (01:23 to 01:29 UTC).** Each change below is in the modules; chat 15a's words stand everywhere else.
+
+| Where | Chat 15a's words | Now | Reason |
+|---|---|---|---|
+| P01 front, pointer (new) | (none; the comp left the slot empty) | The back counts states by primary type and names each source. | DD15a-4.1's pointer, one line of 64 characters at most (61) |
+| P01 back, kicker (new) | (none; the comp borrowed P01.1) | Primary types by state | The back face's one name, for its head and the reading PDF's second page |
+| P01.12, grade line | Documented: state laws, from the Election Assistance Commission’s table and two newer laws (90) | Documented: a federal table of state laws and two newer laws (60) | Creative director's fault 9: one line after the chip, at most 60 characters. Measured at 294 pt with the chip's 54 pt, inside 504. The commission is named in the source line, in its six parts |
+| P01, masthead read aloud | L7 section masthead, Explain | Oath & Action, Explain | H11 |
+| P01, P02, P06, L4 read aloud | L4 box and tagline | (removed) | Rule 08.2's footer: lockmark and live tagline |
+| P02.5, first sentence | Thank you for scheduling the October 28 hearing on H.99011. [Illustrative] I enclose … | Thank you for scheduling the hearing on H.99011 [Illustrative] for October 28. I enclose … | Creative director's fault 10: the bill and its label now sit inside line 1 (measured 349 pt of 375 before "for"), so the line runs full |
+| P03, speaker notes (new) | (none) | This briefing asks who votes in the primary that decides the seat. It explains the rule Massachusetts uses now and what H.99011 [Illustrative] would change, and it leaves each witness to decide where they stand on the bill. | The .pptx carries speaker notes (brief 4.4, item 5); DC-01, process and no position |
+| P04.3, body | … In Massachusetts, a voter enrolled in one party votes only in that party’s primary, even where another party’s primary decides the seat. (258) | … In Massachusetts, a party’s members vote only in its primary. (183) | Creative director's fault 8: four lines in columns 1 to 8 (measured 4,028 px of text at 48 px over 1,112 px lines, 3.6 lines). The title says the rest |
+| P04.4, source line | Source: Oath & Action, an interactive version of our systems atlas, the guided story, part “Whether voters can fire them”. (122) | Source: our systems atlas, “Whether voters can fire them”. (58) | The footer row's 60 characters (DD's item 8). The whole line opens the speaker notes |
+| P04, speaker notes (new) | (none) | The atlas's whole source line, then Massachusetts's rule, M.G.L. c. 53, § 37, in two sentences | The research lead's chat 15a check (items 14 and 15) stands behind the rule's words |
+| P05.3, title | S04's title, 117 characters | The gap in reported voting between citizens / 18 to 24 and 65 and over grew to 27 points. | DR-373's form; routine call above |
+| P05.7, source line | S04's whole line (401) | Source: U.S. Census Bureau, Current Population Survey. (54) | The footer row's 60 characters; the measure line above it gives the period and the place, and S04's whole line closes the speaker notes and the reading PDF's text |
+| P05, speaker notes (new) | (none) | S04's title, its three notes and its whole source line, read from `s04.json` | DR-373's form |
+| R05.6, column 1 head (new) | (none) | What she asks | DD Words for: all three columns take a one-line head (13 characters, 101 pt measured as an upper bound) |
+| R05.7, column 2 head | Where a resident can take part | Where to take part | Creative director's fault 3.2 and DD Words for: one line of 19 characters at most (18) |
+| R08.4, intro | In March 2026 the town revised its route, and a question now reaches a published answer in four recorded steps, one fewer than before. (134) | The town revised its route in March 2026, and a question now takes four recorded steps, one fewer than before. (110) | Creative director's fault 6.1: two lines of 418 pt (measured 740 pt of text at 14 pt, 1.8 lines). W02: the town acts first |
+| R09.6, chart title | One line | One household keeps 20 of its 100 units / after the bills. | Creative director's fault 5.1: a hard break by sense, so "bills." no longer stands alone |
+| R11.19, colophon | Research brief 01 · October 2026 / Set in Inter Tight, Inter and Lora. | Research brief 01 · October 2026 · Contact: the editor / Set in Inter Tight, Inter and Lora. | DR-102; routine call above on the web address. `cover_caption` holds "Cover:" and the caption once a photograph is commissioned |
+| R11.18, L6 read aloud | L4 box and tagline | Oath & Action, our editorial signature: A country that answers to its people. | Routine call above |
+| Twelve alts (15a-ED-6) | Written against V5's layouts | Written against the specs as corrected: the crop-of-B cover, page 5's short form, the route's four lanes with no icons, page 9 with no housing icon, page 11's L6 strip; the photograph forms as `alt_photograph` | AL15a-1; the reader shows the report as it prints (DD15a-3.1). Rewritten again against the twenty pages in item 3 |
+| A03 | Chat 15a's section 7 | `A03` in the module, its headline, intro, sections and figures read from page 3 | Engineer R's R15-C1: A03 is page 3 of A44 |
 
 ## Requests
 

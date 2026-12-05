@@ -1,0 +1,77 @@
+// Print parts (chat 15, Engineer P): what a renderer needs to write the two PDFs of a printed piece (AL15a-8), shared by
+// chapter 25's renderers and offered to chapter 24's (Engineer R's report-page.mjs). Not a renderer: oa-app.mjs never
+// loads it by a content file's type.
+//
+//   print_font_css()        the guide's faces as static TrueType @font-face rules (tools/print_fonts.py; CR-11): put it in
+//                           the HTML a PDF is printed from, in place of lib.mjs's font_css(), so Chromium embeds each face
+//                           as CID TrueType, never Type 3. PNGs and plates keep font_css()'s WOFF2 faces.
+//   press_pdf(src, dest, o) the press file (tools/press_pdf.py): src is Chromium's PDF drawn at the media size (trim plus
+//                           o.bleed on every side, 9 pt by default); dest is the PDF/X-4 file. o.title (required), o.date
+//                           (YYYYMMDD, the export's), o.bleed, o.rich_type_from (pt; the design director's call), o.work.
+//                           Returns { ok, report, faults }: the preflight report as JSON and its faults.
+//   reading_pdf(file, o)    the reading file's last step (tools/pdf_tags.py --write --ua): the PDF/UA-1 parts Chromium
+//                           leaves out. o.title, o.w and o.h in px (trim at 96 px to the inch), o.date, o.artifacts
+//                           (true marks the running foot, folio and decoration as artifacts by their data-oa-artifact text),
+//                           o.lang. Returns { ok, report, faults }.
+//   verapdf(file)           veraPDF's PDF/UA-1 report (/opt/verapdf/verapdf --flavour ua1): { ok, failed: [{rule, clause,
+//                           test, description, count}] }.
+import fs from 'fs';
+import path from 'path';
+import { spawnSync } from 'child_process';
+import { ROOT } from '../lib.mjs';
+
+const TOOLS = path.join(ROOT, 'work/build/app-kit/tools');
+let FONT_CSS = null;
+
+export function print_font_css() {
+  if (FONT_CSS) return FONT_CSS;
+  const r = spawnSync('python3', ['-I', path.join(TOOLS, 'print_fonts.py'), '--css'], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  if (r.status !== 0) throw new Error('print_fonts.py: ' + (r.stderr || r.stdout).trim().slice(0, 300));
+  FONT_CSS = r.stdout;
+  return FONT_CSS;
+}
+
+function json_of(r, tool) {
+  let report = null;
+  try { report = JSON.parse(r.stdout); } catch (e) { return { ok: false, report: null, faults: [`${tool} printed no report: ${(r.stderr || r.stdout).trim().slice(0, 300)}`] }; }
+  const faults = report.faults || [];
+  return { ok: r.status === 0 && !faults.length, report, faults };
+}
+
+export function press_pdf(src, dest, o = {}) {
+  if (!o.title) throw new Error('press_pdf: a title');
+  const args = ['-I', path.join(TOOLS, 'press_pdf.py'), src, dest, '--title', o.title, '--bleed', String(o.bleed ?? 9)];
+  if (o.date) args.push('--date', o.date);
+  if (o.rich_type_from != null) args.push('--rich-type-from', String(o.rich_type_from));
+  if (o.work) args.push('--work', o.work);
+  if (o.no_proof) args.push('--no-proof');
+  const r = spawnSync('python3', args, { encoding: 'utf8', maxBuffer: 64 << 20 });
+  return json_of(r, 'press_pdf.py');
+}
+
+export function reading_pdf(file, o = {}) {
+  const args = ['-I', path.join(TOOLS, 'pdf_tags.py'), file, o.title, String(o.w), String(o.h), '--write', '--ua'];
+  if (o.date) args.push('--date', o.date);
+  if (o.actual) args.push('--actual', JSON.stringify(o.actual));
+  if (o.outline) args.push('--outline', JSON.stringify(o.outline));
+  if (o.artifacts !== false) args.push('--artifacts');
+  const r = spawnSync('python3', args, { encoding: 'utf8', maxBuffer: 64 << 20 });
+  return json_of(r, 'pdf_tags.py');
+}
+
+export function verapdf(file) {
+  const r = spawnSync('/opt/verapdf/verapdf', ['--flavour', 'ua1', '--format', 'json', file], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  let j = null;
+  try { j = JSON.parse(r.stdout); } catch (e) { return { ok: false, failed: [], error: (r.stderr || r.stdout).slice(0, 300) }; }
+  const failed = [];
+  const walk = (x) => {
+    if (!x || typeof x !== 'object') return;
+    if (Array.isArray(x)) { x.forEach(walk); return; }
+    if (x.ruleSummaries) for (const s of x.ruleSummaries) if (s.ruleStatus === 'FAILED' || s.failedChecks > 0) failed.push({ rule: `${s.specification} ${s.clause}-${s.testNumber}`, clause: s.clause, test: s.testNumber, description: s.description, count: s.failedChecks });
+    for (const v of Object.values(x)) if (v && typeof v === 'object') walk(v);
+  };
+  walk(j);
+  return { ok: !failed.length, failed };
+}
+
+export const exists = (p) => fs.existsSync(p);

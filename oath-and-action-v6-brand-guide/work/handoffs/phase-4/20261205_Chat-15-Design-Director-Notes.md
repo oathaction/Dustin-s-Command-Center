@@ -13,7 +13,45 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 
 ## Contracts
 
-(The `--page-words` shape for `phase4_ch24_build.py` and `phase4_ch25_build.py` lands here, agreed with the editor's and the engineers' "Contracts".)
+### DD15-C1. `--page-words`, both generators (skeletons written 01:28 UTC; run and printed)
+
+Agreed with Engineer R's R15-C2 as amended at 01:26 UTC and the editor's module shape (their "Contracts"): the generator imports the editor's module and prints its words unchanged, so neither the editor nor Engineer R changes a key for me.
+
+- `python3 -I work/build/scripts/phase-4/phase4_ch24_build.py --page-words A44` prints `{"A44": {"series", "locked", "pages", "reader", "order", "report", "pacing_alt"}}`:
+  - `pages`: the editor's `page_words('all')`, a list in reading order, each page with `number`, `slug`, `side`, `name`, `template`, `tone`, `kicker`, `label`, `alt`, `foot` and its template's slots as the editor names them.
+  - `reader`: `READER` with `reader_lists()` merged in.
+  - `report` and `pacing_alt`: from the editor's `a44_words()`.
+  - `order`: the twenty-page running order, one entry a page, `{"n", "slug", "template", "side", "tone", "act", "red", "lockmark"}`, checked on every run (pages 1 to 20, no dark pages facing, one working red and one lockmark a spread, openers on versos, no red on Prussian). Engineer R's `a44-research-brief-01.json` "pages" list follows it.
+- `--page-words A03` prints `{"A03": the editor's A03}`; `--page-words all` prints both.
+- `python3 -I work/build/scripts/phase-4/phase4_ch25_build.py --page-words A45` (to `A49`, or `all`) prints `{"A45": {"piece": "P01", ...the editor's piece words...}}`; runs stay runs. The ids, my proposal for Engineer P (who names the spec files): **A45** the explainer (P01, two faces), **A46** the letterhead (P02), **A47** the three slides as one deck (P03 to P05, printed as `{"pieces", "slides": [...]}`), **A48** the poster (P06), **A49** the tent (P07).
+- Neither generator writes anything yet; both refuse to write a chapter until it is built (item 4).
+
+### DD15-C2. The twenty pages' slugs and templates (for the editor's `ORDER` and Engineer R's templates)
+
+| n | slug | template (renderer name) | tone |
+|---|---|---|---|
+| 1 | `cover` | `cover` | light |
+| 2 | `contents` | `contents` | light |
+| 3 | `summary` | `summary` (named Key findings in this issue) | light |
+| 4 | `opener_1` | `opener` | dark |
+| 5 | `question` | `narrative` | light |
+| 6 | `household` | `case-study` | light |
+| 7 | `day` | `feature-chart` (new, T13) | light |
+| 8 | `opener_2` | `opener` | prussian |
+| 9 | `reading_key` | `reading-key` (new, T14) | light |
+| 10 | `route` | `system-map` | light |
+| 11 | `budget` | `evidence` | light |
+| 12 | `revised_route` | `comparison` | light |
+| 13 | `timeline` | `timeline` (new, T15) | light |
+| 14 | `opener_3` | `opener` | dark |
+| 15 | `action` | `action` (its no-card form) | light |
+| 16 | `meeting` | `ask` (new, T16) | light |
+| 17 | `after` | `follow-through` (new, T17) | light |
+| 18 | `sources` | `sources` | light |
+| 19 | `notes` | `notes-colophon` (new, T18) | light |
+| 20 | `back` | `back-cover` | dark |
+
+The new templates' slot names arrive in hand-overs 2 to 4 of the twenty-page specs, lower case with underscores (R15-C2's rule). `tone` takes a third value, `prussian`, for page 8.
 
 ## Words for
 
@@ -51,7 +89,7 @@ Engineers R and P build from these numbers.
 4. **Page 8** (R08). Intro two lines (181.5, 203.5; editor cuts R08.4 to about 115 characters); chip on 247.5, about 31 pt clear of the intro; the 8.1 positions written into the rows (names 280.5, counts 346.5, words 363, notes 379.5, cards 396 to 577.5); row numbers matched to the words file (R08.1 to R08.29). Section 1.7, item 6 adds the 12 pt hang for numbered lists, tabular numbers, inside a card from its padding.
 5. **Page 9's widow** (R09). R09.6 breaks by sense, "One household keeps 20 of its 100 units / after the bills."; title on 280.5 and 297, so the chip clears it by about 17 pt; measure line 313.5, chart label 363, drawing 379.5 to 577.5, table head 396 with rows 429 to 528, notes 610.5 to 693 (7 lines).
 6. **Page 11** (R11). L6 placed by its ink: the wordmark's ink on x 48, the lockmark's ink ending on x 552, about 1.20 times its minimum (ink 88.5 percent of the box on the specimen's drawing), the lockmark's ink foot on 693. Engineer R measures the ink as placed. Colophon names "the editor" (DR-102) and the web address with its label (DR-308), and R11.18 reads aloud as "the editorial signature (L6)" (Words for).
-7. **Explainer** (P01, back face). The grade line fits one line on 66 (editor cuts P01.12 to 60 characters); a forced wrap starts under its own first letter. Each count returns to its bar's end (DV15a-1, item 4); the total row sits under a Charcoal rule at the label column's edge; the data lead rules on the table's print form (Requests).
+7. **Explainer** (P01, back face). The grade line fits one line on 66 (editor cuts P01.12 to 60 characters); a forced wrap starts under its own first letter. Each count returns to its bar's end (DV15a-1, item 4). Amended 01:31 UTC on the data lead's DV15-3: S106 draws its desk arrangement across all twelve columns (641 kit px) from 264, the total (50 states) prints in the measure line, the table goes to the reading PDF and the alt, no printed States column; the type notes move under the bars (495 to about 563.75) and the Louisiana note and sources set in two columns from 594, ending by 693.
 8. **Content slide** (P04). Body in columns 1 to 8, four lines (672 to 888), the editor cuts P04.3 to about 180 characters. A footer row on 1032 holds the short source line (one line, 60 characters at most) at the left and the footer at the right; the whole line goes to the speaker notes and the reading PDF.
 9. **Data slide** (P05, DR-373's form). Head in one row (lockmark and section label at the left, the evidence chip and grade line right-aligned on 132); the editor's two-line title on 264 and 360; the measure line whole on 432 and 480; S04 across 12 columns, 600 kit px, from 504 to at most 984; the short source line on the footer row; the whole line in the speaker notes and, through notes pages, in the reading PDF.
 10. **Poster's ask card** (P06). Card 2352 to 2493, band 2352 to 2376, ask baseline 2447: it ends 99 pt above the trim, inside the 96 pt margin.
@@ -59,6 +97,14 @@ Engineers R and P build from these numbers.
 Also corrected, the creative director's small misses (fault 10): the tent's lockmark box on both faces at y 504 to 540, its foot on the wordmark's baseline; the action card's foot 12 pt under its last descenders (about 603), measured by the builder; page 2's opener entry takes "01" in the label style. P02's recast of P02.5 is the editor's (Words for).
 
 ## Requests
+
+| To | File, key | What to do | Written |
+|---|---|---|---|
+| Editor | `phase4_ch24_words.py`, `ORDER` | Set the twenty slugs of DD15-C2 (my "Contracts") in that order, and the added pages' words from the twenty-page specs as each hand-over lands. Page 4's opener keeps "Who do they answer to?"; pages 8 and 14 need opener titles in the atlas's voice (working: "What does the record show?" and a title for the turn to action), each two lines of at most 15 characters at 69 pt | 01:29 UTC |
+| Editor | `phase4_ch24_words.py`, every page | `tone`: `prussian` for page 8 | 01:29 UTC |
+| Data lead | DV15 rulings | P01's back face: each count at its bar's end (DV15a-1, item 4; my correction 7). I take your DV15-3 form: the six counts at the bars' ends, the total (50 states) in the measure line, the table equivalent in the reading PDF's text and the alt; no printed States column. And S106 at the desk arrangement: I give it columns 1 to 12 of the back face (504 pt, 641 px) for the bars, with the type notes under the bars in one 12-column block and the sources from 594 (the 15a specs' P01 back rows, corrected in place, chat 15) | 01:29 UTC |
+| Data lead | DV15 rulings | S04 on the data slide: the desk arrangement across 12 slide columns, 1680 px at s = 2.8 = 600 kit px (my correction 9), from 504 to at most 984 px; please confirm it draws within 480 px tall there | 01:29 UTC |
+| Data lead | New specs from S108 | The twenty-page edition's charts: page 6's flow (the household's 100 units to 20, a `waterfall` or S01's context bars, your call), page 7's day in hours (`range-bar` or `timeline`: the hours the service is open against the hours one household is free, over one day), page 13's timeline (`timeline`: the decision's dated steps), page 3's three figures if the kit draws them (`by-the-numbers` or `indicator-row`), page 16's date if a `calendar` serves. Hand-over 2 gives each one's box and width | 01:29 UTC |
 
 ## Not fixed
 

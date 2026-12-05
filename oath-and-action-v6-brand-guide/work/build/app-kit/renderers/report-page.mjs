@@ -139,12 +139,12 @@ const LN = (k, dflt) => (CTX.lines[k] != null ? CTX.lines[k] : dflt);
 // letters or more with four on each side, never in the block's last word
 function soft_hyphens(html) {
   const list = words_all().hyphenation || {};
-  const last = (html.match(/(\S+)\s*$/) || [null, ''])[1];
+  const lastw = html.search(/\S+\s*$/);
   let out = html;
   for (const [word, broken] of Object.entries(list)) {
     const i = broken.indexOf('-');
     if (word.length < 8 || i < 4 || word.length - i < 4 || broken.replace('-', '') !== word) continue;
-    out = out.replace(new RegExp(`\\b${word}\\b`, 'g'), (m, off) => (last.startsWith(m) && off + m.length >= out.trimEnd().length - (last.length - m.length) ? m : m.slice(0, i) + '\u00ad' + m.slice(i)));
+    out = out.replace(new RegExp(`\\b${word}\\b`, 'g'), (m, off) => (off >= lastw ? m : m.slice(0, i) + '\u00ad' + m.slice(i)));
   }
   return out;
 }
@@ -258,19 +258,21 @@ const missing = (n, P, ctx) => { ctx.faults.push(`page ${n}: template ${P.templa
 
 // ------------------------------------------------------------------------------------------------- the page
 const DARK = new Set(['opener', 'back-cover']);
+const GROUND = { newsprint: '', charcoal: ' rp-dark', prussian: ' rp-dark rp-prussian' };
 async function page(n, P, ctx) {
   CTX = { lines: {}, hyph: new Set(), ...ctx };
   const fn = TEMPLATES[P.template] || missing;
   const inner = await fn(n, P, ctx);
-  const dark = P.ground ? P.ground === 'charcoal' : DARK.has(P.template);
+  const ground = GROUND[P.ground || (DARK.has(P.template) ? 'charcoal' : 'newsprint')];
   const name = (PG(n) || {}).name || `⟦A44.${n}.name⟧`;
-  return `<section class="rp ${verso(n) ? 'rp-verso' : 'rp-recto'}${dark ? ' rp-dark' : ''}" data-oa-application="A44" data-oa-page="${n}" data-oa-title="${esc(name)}" data-template="${esc(P.template)}" lang="en-US">${inner}</section>`;
+  return `<section class="rp ${verso(n) ? 'rp-verso' : 'rp-recto'}${ground}" data-oa-application="A44" data-oa-page="${n}" data-oa-title="${esc(name)}" data-template="${esc(P.template)}" lang="en-US">${inner}</section>`;
 }
 
 export function css() {
   return `
 .rp{position:relative;box-sizing:border-box;width:${W_PX}px;height:${H_PX}px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);box-shadow:0 0 0 ${SYS.bleed}pt var(--oa-color-surface-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none;-webkit-font-smoothing:antialiased}
 .rp.rp-dark{background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal);box-shadow:0 0 0 ${SYS.bleed}pt var(--oa-color-surface-charcoal)}
+.rp.rp-prussian{background:var(--oa-color-surface-prussian);color:var(--oa-color-palette-white);box-shadow:0 0 0 ${SYS.bleed}pt var(--oa-color-surface-prussian)}
 .rp>*{position:absolute;margin:0}
 .rp p,.rp h1,.rp h2,.rp h3,.rp h4{margin:0}
 .rp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
@@ -382,28 +384,31 @@ function page_facts() {
         cur.text += n.data[i]; cur.right = Math.max(cur.right, b.right);
       }
     }
-    return { cls: el.className, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
+    return { k: el.getAttribute('data-k'), cls: el.className, size: getComputedStyle(el).fontSize, w: el.getBoundingClientRect().width, lines: lines.map((l) => ({ text: l.text, w: Math.round((l.right - l.left) * 100) / 100 })) };
   });
   return out;
 }
 
-// DD15a-1.7: the craft checks a block's lines can be read for (rag, the last line, hyphenated runs, a widowed word)
+// DD15a-1.7 (chat 15): the line check, on each block's rendered lines. Running text (body, intro, a caption six columns or
+// wider) passes the rag test (every line but the last fills 60 percent of the measure or more) and the widow test (the last
+// line holds two words and 12 characters); no block hyphenates two lines in a row, or more than once; a heading, label,
+// figure or source line never hyphenates
+const running = (b) => /\brp-(body|intro)\b/.test(b.cls) || (/\brp-caption\b/.test(b.cls) && !/rp-figcap|rp-source/.test(b.cls) && b.w >= SPAN(6) * PX - 1);
+const clean = (t) => t.replace(/\s+$/, '');
+function rag_fails(b) { return running(b) && b.lines.length > 1 && b.lines.slice(0, -1).some((l) => l.w < 0.6 * b.w); }
 function craft(blocks) {
   const out = [];
   for (const b of blocks) {
-    if (!/rp-(body|intro|caption)\b/.test(b.cls) || b.lines.length < 2) continue;
-    const L = b.lines.map((l) => ({ ...l, text: l.text.replace(/\s+$/, '') }));
-    const last = L[L.length - 1];
-    const words_ = last.text.trim().split(/\s+/);
-    if (words_.length < 2 || last.text.trim().length < 12) out.push(`"${L[0].text.slice(0, 30)}…" ends on a short last line, "${last.text.trim()}" (DD15a-1.7.2: two words and 12 characters)`);
-    L.slice(0, -1).forEach((l, i) => { if (l.w < 0.6 * b.w) out.push(`"${l.text.slice(0, 30)}…" line ${i + 1} fills ${Math.round(100 * l.w / b.w)} percent of its measure (DD15a-1.7.2: 60 or more)`); });
-    // a line that ends inside a word (no space, no hyphen of the editor's own) was hyphenated by the browser
-    let run = 0;
-    for (const l of b.lines.slice(0, -1)) {
-      const hy = /[A-Za-z]$/.test(l.text) && !/\s$/.test(l.text);
-      run = hy ? run + 1 : 0;
-      if (run > 1) out.push(`two hyphenated lines in a row at "${l.text.slice(-20)}" (DD15a-1.7.2)`);
-    }
+    const L = b.lines;
+    const hy = L.map((l) => /\u00ad$/.test(clean(l.text)));
+    const head = `"${clean(L[0] ? L[0].text : '').slice(0, 28)}…"`;
+    if (hy.some(Boolean) && !/\brp-(body|intro|caption)\b/.test(b.cls)) out.push(`${head} hyphenates in a heading, label, figure or source line`);
+    if (hy.filter(Boolean).length > 1) out.push(`${head} hyphenates ${hy.filter(Boolean).length} lines; the build places one soft hyphen at most`);
+    hy.forEach((h, i) => { if (h && hy[i + 1]) out.push(`${head} hyphenates two lines in a row`); });
+    if (!running(b) || L.length < 2) continue;
+    const last = clean(L[L.length - 1].text).trim();
+    if (last.split(/\s+/).length < 2 || last.length < 12) out.push(`${head} ends on a widow, "${last}" (two words and 12 characters)`);
+    L.slice(0, -1).forEach((l, i) => { if (l.w < 0.6 * b.w) out.push(`${head} line ${i + 1} fills ${Math.round(100 * l.w / b.w)} percent of its measure (the rag test: 60 or more)`); });
   }
   return out;
 }
@@ -434,14 +439,33 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
   facts.stands = r.stands;
   const exporting = o.export && !spec.of;
   const name_of = (n) => ((PG(n) || {}).name || `Page ${n}`);
-  for (const pg of r.pages) {
-    const n = pg.n, key = `p${String(n).padStart(2, '0')}`;
+  const strict = spec.craft !== 'warn';
+  for (const pg0 of r.pages) {
+    const n = pg0.n, key = `p${String(n).padStart(2, '0')}`;
     const pf = path.join(dir, `page-${key}.html`);
-    fs.writeFileSync(pf, export_html({ title: `${spec.id} ${key}`, fonts, tokens, kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;overflow:hidden;width:${W_PX}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${pg.html}</div>` }));
-    const p = await browser.newPage({ viewport: { width: W_PX, height: H_PX }, deviceScaleFactor: 2 });
-    await p.goto('file://' + pf, { waitUntil: 'load' });
-    await p.evaluate(() => document.fonts.ready);
-    const f = await p.evaluate(page_facts);
+    // DD15a-1.7 (chat 15): the page is set, its lines read, and set again with what they showed (a part's line count moves
+    // what follows it; a narrow block that fails the rag test may take a listed soft hyphen), until a pass changes nothing
+    let ctx = { faults: [], lines: {}, hyph: new Set(), report: r.report }, pg = pg0, p = null, f = null;
+    for (let pass = 1; pass <= 4; pass++) {
+      if (pass > 1) pg = { ...pg0, html: await page(n, pg0.P, ctx) };
+      fs.writeFileSync(pf, export_html({ title: `${spec.id} ${key}`, fonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;overflow:hidden;width:${W_PX}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${pg.html}</div>` }));
+      if (p) await p.close();
+      p = await browser.newPage({ viewport: { width: W_PX, height: H_PX }, deviceScaleFactor: 2 });
+      await p.goto('file://' + pf, { waitUntil: 'load' });
+      await p.evaluate(() => document.fonts.ready);
+      f = await p.evaluate(page_facts);
+      const lines = {}, hyph = new Set(ctx.hyph);
+      for (const b of f.blocks) if (b.k) {
+        lines[b.k] = b.lines.length;
+        const chars = b.w * 0.75 / (0.516 * (parseFloat(b.size) * 0.75));
+        if (chars < 40 && rag_fails(b) && Object.keys(words_all().hyphenation || {}).length) hyph.add(b.k);
+      }
+      const same = JSON.stringify(lines) === JSON.stringify(ctx.lines) && hyph.size === ctx.hyph.size;
+      ctx = { ...ctx, faults: [], lines, hyph };
+      if (same) break;
+    }
+    pg.html = pg.html;
+    r.pages[r.pages.indexOf(pg0)] = pg;
     const vf = [];
     for (const b of f.baselines) if (Math.abs(b.got - b.want) > 0.1) vf.push(`a block's first baseline sits at ${b.got} pt, not ${b.want} ("${b.text}")`);
     // DD15a-1.1: every word inside the live line (36 pt in from the trim), every mark inside the safe line (18 pt)
@@ -455,12 +479,13 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const working = f.reds.filter((x) => x === 'working').length;
     if (working > 1) vf.push(`${working} working reds on one page`);
     const cr = craft(f.blocks);
+    if (strict) vf.push(...cr);
     faults.push(...vf.map((x) => `page ${n}: ${x}`));
     const png = stem(`${spec.export_name}-Page-${String(n).padStart(2, '0')}-Proof-1632x2112`) + '.png';
     const dest = exporting ? path.join(o.exports, png) : path.join(dir, png);
     await p.screenshot({ path: dest, clip: { x: 0, y: 0, width: W_PX, height: H_PX } });
     await p.close();
-    if (exporting) manifest.files.push({ file: png, spec: spec.id, platform: 'print.letter', format: 'png', theme: 'light', size: '1,632 by 2,112 px', expect: { width: 1632, height: 2112 }, note: `proof of page ${n} at 96 ppi, drawn at 2x, the trim without its bleed` });
+    if (exporting) manifest.files.push({ file: png, spec: spec.id, platform: null, format: 'png', theme: 'light', size: '1,632 by 2,112 px', expect: { width: 1632, height: 2112 }, note: `proof of page ${n} at 96 ppi, drawn at 2x, the trim without its bleed` });
     const X2 = (q) => q.map((v) => +(v * 2).toFixed(2));
     facts.views.push({ key, png: exporting ? png : null, w: W_PX * 2, h: H_PX * 2, page: n, live: X2(live), floor_px: +(10 * PX * 2).toFixed(2),
       words: f.words.map((x) => ({ ...x, size: +(x.size * 2).toFixed(2), rects: x.rects.map(X2) })), marks: f.marks.map((m) => ({ ...m, rect: X2(m.rect) })), reds: f.reds,

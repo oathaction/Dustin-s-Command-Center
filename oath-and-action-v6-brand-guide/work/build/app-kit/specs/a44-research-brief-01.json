@@ -7,29 +7,103 @@
  "words_generator": "work/build/scripts/phase-4/phase4_ch24_build.py",
  "spec_source": "work/handoffs/phase-4/20261201_Chapter-24-25-Specs.md, DD15a-1 and DD15a-2 with the design director's chat 15 corrections; work/handoffs/phase-4/20261205_Chapter-24-Twenty-Page-Specs.md (the running order and the new templates); contract R15-C1 to R15-C4 (Engineer R, chat 15)",
  "export_name": "Research-Brief-01",
- "build_pages": [3],
+ "build_pages": [
+  3
+ ],
  "pages": [
-  {"n": 1, "template": "cover", "form": "crop-of-b"},
-  {"n": 2, "template": "contents"},
-  {"n": 3, "template": "summary", "chart": null},
-  {"n": 4, "template": "tbd"},
-  {"n": 5, "template": "tbd"},
-  {"n": 6, "template": "tbd"},
-  {"n": 7, "template": "tbd"},
-  {"n": 8, "template": "tbd"},
-  {"n": 9, "template": "tbd"},
-  {"n": 10, "template": "tbd"},
-  {"n": 11, "template": "tbd"},
-  {"n": 12, "template": "tbd"},
-  {"n": 13, "template": "tbd"},
-  {"n": 14, "template": "tbd"},
-  {"n": 15, "template": "tbd"},
-  {"n": 16, "template": "tbd"},
-  {"n": 17, "template": "tbd"},
-  {"n": 18, "template": "tbd"},
-  {"n": 19, "template": "tbd"},
-  {"n": 20, "template": "back-cover"}
+  {
+   "n": 1,
+   "template": "cover",
+   "form": "crop-of-b"
+  },
+  {
+   "n": 2,
+   "template": "contents"
+  },
+  {
+   "n": 3,
+   "template": "summary",
+   "chart": null
+  },
+  {
+   "n": 4,
+   "template": "opener",
+   "ground": "charcoal",
+   "pillar": "explain"
+  },
+  {
+   "n": 5,
+   "template": "narrative",
+   "form": "short"
+  },
+  {
+   "n": 6,
+   "template": "case-study"
+  },
+  {
+   "n": 7,
+   "template": "feature-chart"
+  },
+  {
+   "n": 8,
+   "template": "opener",
+   "ground": "prussian",
+   "pillar": "track"
+  },
+  {
+   "n": 9,
+   "template": "reading-key"
+  },
+  {
+   "n": 10,
+   "template": "system-map"
+  },
+  {
+   "n": 11,
+   "template": "evidence"
+  },
+  {
+   "n": 12,
+   "template": "comparison"
+  },
+  {
+   "n": 13,
+   "template": "timeline"
+  },
+  {
+   "n": 14,
+   "template": "opener",
+   "ground": "charcoal",
+   "pillar": "act"
+  },
+  {
+   "n": 15,
+   "template": "action",
+   "form": "no-card"
+  },
+  {
+   "n": 16,
+   "template": "ask"
+  },
+  {
+   "n": 17,
+   "template": "follow-through"
+  },
+  {
+   "n": 18,
+   "template": "sources"
+  },
+  {
+   "n": 19,
+   "template": "notes-colophon"
+  },
+  {
+   "n": 20,
+   "template": "back-cover",
+   "ground": "charcoal"
+  }
  ],
  "plate_head": "Research brief 01, the report on US Letter: twenty pages drawn by the application kit",
- "plate_line": "Each page drawn at 96 px to the inch on the report's page system: Letter trim, mirrored margins, twelve columns and a 16.5 pt baseline."
+ "plate_line": "Each page drawn at 96 px to the inch on the report's page system: Letter trim, mirrored margins, twelve columns and a 16.5 pt baseline.",
+ "craft": "warn"
 }

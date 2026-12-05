@@ -1,0 +1,39 @@
+
+.rp{position:relative;box-sizing:border-box;width:816px;height:1056px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);box-shadow:0 0 0 9pt var(--oa-color-surface-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none;-webkit-font-smoothing:antialiased}
+.rp.rp-dark{background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal);box-shadow:0 0 0 9pt var(--oa-color-surface-charcoal)}
+.rp.rp-prussian{background:var(--oa-color-surface-prussian);color:var(--oa-color-palette-white);box-shadow:0 0 0 9pt var(--oa-color-surface-prussian)}
+.rp>*{position:absolute;margin:0}
+.rp p,.rp h1,.rp h2,.rp h3,.rp h4{margin:0}
+.rp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
+.rp h2.rp-t,.rp h3.rp-t{text-wrap:wrap;hyphens:manual}
+.rp-display{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:69pt;line-height:66pt;letter-spacing:-0.03em;}
+.rp-cover{font-family:var(--oa-type-title-font-family);font-style:normal;font-weight:800;font-size:59pt;line-height:55pt;letter-spacing:-0.03em;}
+.rp-headline{font-family:var(--oa-type-section-font-family);font-style:normal;font-weight:800;font-size:32pt;line-height:33pt;letter-spacing:-0.025em;}
+.rp-figl{font-family:var(--oa-type-figure-font-family);font-style:normal;font-weight:800;font-size:66pt;line-height:66pt;letter-spacing:-0.03em;}
+.rp-figm{font-family:var(--oa-type-figure-font-family);font-style:normal;font-weight:800;font-size:48pt;line-height:49.5pt;letter-spacing:-0.03em;}
+.rp-h3{font-family:var(--oa-type-h3-font-family);font-style:normal;font-weight:800;font-size:20pt;line-height:22pt;letter-spacing:-0.01em;}
+.rp-h4{font-family:var(--oa-type-h4-font-family);font-style:normal;font-weight:800;font-size:14pt;line-height:16.5pt;letter-spacing:-0.005em;}
+.rp-quote{font-family:var(--oa-type-quote-font-family);font-style:italic;font-weight:400;font-size:21pt;line-height:27.5pt;letter-spacing:-0.02em;}
+.rp-intro{font-family:var(--oa-type-intro-font-family);font-style:normal;font-weight:400;font-size:14pt;line-height:22pt;letter-spacing:0em;}
+.rp-body{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:400;font-size:11pt;line-height:16.5pt;letter-spacing:0em;}
+.rp-strong{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:600;font-size:11pt;line-height:16.5pt;letter-spacing:0em;}
+.rp-table{font-family:var(--oa-type-data-label-font-family);font-style:normal;font-weight:400;font-size:11pt;line-height:16.5pt;letter-spacing:0em;font-variant-numeric:tabular-nums;}
+.rp-caption{font-family:var(--oa-type-caption-font-family);font-style:normal;font-weight:400;font-size:10pt;line-height:13.75pt;letter-spacing:0em;}
+.rp-label{font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:13.75pt;letter-spacing:0.06em;text-transform:uppercase;}
+.rp-foot{font-family:var(--oa-type-caption-font-family);font-style:normal;font-weight:400;font-size:10pt;line-height:16.5pt;letter-spacing:0em;}
+.rp-rule{position:absolute;display:block}
+.rp-grp{position:absolute;left:0;top:0;width:100%;height:100%}
+.rp-lock{position:absolute;width:18pt;height:18pt;color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature-on-newsprint)}
+.rp-glue{white-space:nowrap}
+.rp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
+.rp-dark .rp-chip{border-color:var(--oa-color-text-primary-on-charcoal);color:var(--oa-color-text-primary-on-charcoal)}
+.rp-ev{display:block;white-space:nowrap}
+.rp-ev .rp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
+.rp-ev .rp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
+.rp-foot{display:flex;align-items:baseline;gap:12pt;white-space:nowrap}
+.rp-foot-r{justify-content:flex-end}
+.rp-folio{font-weight:600;font-variant-numeric:tabular-nums}
+.rp-dark .rp-foot{color:var(--oa-color-text-primary-on-charcoal)}
+.rp-chart{display:block}
+.rp-chart .oac-svg{display:block;max-width:none}
+.rp-chartstand{box-sizing:border-box;border:0.75pt dashed var(--oa-color-border-strong-on-newsprint);display:flex;align-items:center;justify-content:center}

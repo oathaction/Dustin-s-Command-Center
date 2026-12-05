@@ -1,5 +1,5 @@
 {
- "written": "2026-12-04T20:04:05.175Z",
+ "written": "2026-12-05T01:30:24.535Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -66,25 +66,6 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "dark"
-  },
-  {
-   "file": "20261121_Studio-Sample-Report-Page-03-Letter.pdf",
-   "spec": "A03",
-   "platform": "print.letter",
-   "format": "pdf",
-   "theme": "light"
-  },
-  {
-   "file": "20261121_Studio-Sample-Report-Page-03-Letter-Proof-96ppi.png",
-   "spec": "A03",
-   "platform": null,
-   "format": "png",
-   "theme": "light",
-   "expect": {
-    "width": 840,
-    "height": 1080
-   },
-   "note": "proof of the sheet at 96 ppi"
   },
   {
    "file": "20261121_Web-Menu-Open-390-Light.png",
@@ -2268,6 +2249,30 @@
    "alt_short": "Household income by fifth of households, 2025: chart S18 in six pages.",
    "carried_by": "The tagged PDF itself (its tags, title and alt), and the post's words: the finding, the source's publisher, title and period, the pages it steps through and the link to the same document on our site (AL-67, AL-68)",
    "layout": "384 by 480 px at 2.8125"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Page-03-Proof-1632x2112.png",
+   "spec": "A44",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "proof of page 3 at 96 ppi, drawn at 2x, the trim without its bleed"
+  },
+  {
+   "file": "20261205_Research-Brief-01-Reading-Letter.pdf",
+   "spec": "A44",
+   "platform": "print.office_pdf",
+   "format": "pdf",
+   "tagged": true,
+   "title": "Research brief 01: The decision behind the service",
+   "pages": 1,
+   "size": "612 by 792 pt a page, the trim",
+   "note": "the reading file: single Letter pages at trim, tagged, aiming at PDF/UA-1 (AL15a-8); also the office file"
   }
  ]
 }

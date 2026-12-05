@@ -132,6 +132,11 @@ def f(x):
     return float(x)
 
 
+def truth(x):
+    """a PDF boolean as Python's (pypdf's BooleanObject(False) is truthy)"""
+    return getattr(x, 'value', x) is True or x is True
+
+
 # ---------------------------------------------------------------- step 1: inks
 
 class Inks:
@@ -406,18 +411,22 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             pts = []
             continue
         if op in (b'Do', b'sh', b'INLINE IMAGE'):
-            # a form or a stencil mask may paint with the colors set so far: write them as they stand, knocking out
-            df = decide_fill('path') if gs['fcs'] == 'DeviceRGB' else None
-            ds = decide_stroke(99) if gs['scs'] == 'DeviceRGB' else None
-            if df and df[0] == 'k':
-                df = ('rich',) + df[1:]
-            out.extend(emit(df, ds))
+            xo = (res.get('/XObject') or {}).get(operands[0]) if op == b'Do' else None
+            xo = xo.get_object() if xo is not None else None
+            form = xo is not None and xo.get('/Subtype') == '/Form'
+            stencil = (xo is not None and truth(xo.get('/ImageMask', False))) or (
+                op == b'INLINE IMAGE' and any(str(k) in ('/IM', '/ImageMask') and truth(v) for k, v in operands[0].items()))
+            if form or stencil:
+                # a form or a stencil mask may paint with the colors set so far: write them as they stand, knocking out
+                df = decide_fill('path') if gs['fcs'] == 'DeviceRGB' else None
+                ds = decide_stroke(99) if gs['scs'] == 'DeviceRGB' else None
+                if df and df[0] == 'k':
+                    df = ('rich',) + df[1:]
+                out.extend(emit(df, ds))
             out.append((operands, op))
             if op == b'Do':
-                xo = (res.get('/XObject') or {}).get(operands[0])
                 if xo is not None:
-                    xo = xo.get_object()
-                    if xo.get('/Subtype') == '/Form':
+                    if form:
                         m = [f(v) for v in xo.get('/Matrix', [1, 0, 0, 1, 0, 0])]
                         ctm_f = mul(m, gs['ctm'])
                         fres = xo.get('/Resources')
@@ -501,9 +510,13 @@ def gs_args(icc, src, dst):
             f'-sOutputFile={dst}', src]
 
 
-def step_gs(src, dst, work):
+def step_gs(src, dst, work, date=None):
     icc = icc_dir(work)
-    r = subprocess.run(gs_args(icc, src, dst), capture_output=True, text=True)
+    env = dict(os.environ)
+    if date:
+        env['SOURCE_DATE_EPOCH'] = str(int(datetime.datetime.strptime(date, '%Y%m%d').replace(
+            tzinfo=datetime.timezone.utc).timestamp()))
+    r = subprocess.run(gs_args(icc, src, dst), capture_output=True, text=True, env=env)
     if r.returncode != 0 or not os.path.exists(dst):
         raise SystemExit('Ghostscript failed: ' + (r.stderr or r.stdout).strip()[:400])
     return (r.stderr or '').strip()
@@ -585,7 +598,10 @@ def step_pdfx(src, dst, title, bleed, date, gsver):
     producer = f'GPL Ghostscript {gsver}; pypdf; press_pdf.py'
     creator = 'Oath & Action application kit (Chromium)'
     # the same title, date and drawing give the same identifiers, so a rebuild of an unchanged file writes the same bytes
-    seed = hashlib.sha256((title + date + sha256(src)).encode('utf8')).hexdigest()
+    body = open(src, 'rb').read()
+    body = re.sub(rb'/ID\s*\[\s*<[0-9A-Fa-f]*>\s*<[0-9A-Fa-f]*>\s*\]', b'', body)
+    body = re.sub(rb"/(CreationDate|ModDate)\s*\([^)]*\)", b'', body)
+    seed = hashlib.sha256(title.encode('utf8') + date.encode('ascii') + body).hexdigest()
     doc_id = str(uuid.UUID(seed[:32]))
     inst_id = str(uuid.UUID(seed[32:64]))
     w._info = None
@@ -668,7 +684,7 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
     for n in sorted(pages):
         b = pages[n]
         mb, bb, tb = b.get('MediaBox'), b.get('BleedBox'), b.get('TrimBox')
-        row = {'page': n, 'MediaBox': mb, 'BleedBox': bb, 'TrimBox': tb, 'ArtBox': b.get('ArtBox')}
+        row = {'page': n, 'MediaBox': mb, 'BleedBox': bb, 'TrimBox': tb}
         rep['pages'].append(row)
         if not tb:
             F.append(f'page {n}: no TrimBox')
@@ -694,6 +710,12 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
     info = rd.trailer.get('/Info')
     info = info.get_object() if info is not None else {}
     rep['info'] = {k: str(v) for k, v in info.items()}
+    for i, pg in enumerate(rd.pages):
+        keys = [k for k in ('/MediaBox', '/CropBox', '/BleedBox', '/TrimBox', '/ArtBox') if k in pg]
+        if i < len(rep['pages']):
+            rep['pages'][i]['boxes_in_file'] = [k[1:] for k in keys]
+        if '/ArtBox' in pg and '/TrimBox' in pg:
+            F.append(f'page {i + 1}: both ArtBox and TrimBox')
     if str(info.get('/GTS_PDFXVersion')) != 'PDF/X-4':
         F.append('Info /GTS_PDFXVersion is not PDF/X-4')
     if str(info.get('/Trapped')) not in ('/False', '/True'):
@@ -735,10 +757,14 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
     if rd.is_encrypted:
         F.append('the file is encrypted')
     # color spaces, values and overprint; images and their resolution
-    inv = {}
-    for hx, row in inks_table.items():
-        inv[tuple(round(v, 1) for v in row['cmyk'])] = (hx, row['tokens'][0] if row.get('tokens') else hx)
-    spaces, values, images, overprints, groups = {}, {}, [], set(), []
+    def ink_of(v):
+        best = None
+        for hx, row in inks_table.items():
+            d = max(abs(a - b) for a, b in zip(v, row['cmyk']))
+            if d <= 0.25 and (best is None or d < best[0]):
+                best = (d, row['tokens'][0] if row.get('tokens') else hx, hx)
+        return best
+    spaces, values, images, overprints, groups, paints = {}, {}, [], set(), [], {}
     tac_vec = 0.0
 
     def note_space(where, cs):
@@ -756,7 +782,7 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
         for k, eg in (res.get('/ExtGState') or {}).items():
             eg = eg.get_object()
             if '/OP' in eg or '/op' in eg:
-                overprints.add((bool(eg.get('/OP', False)), bool(eg.get('/op', eg.get('/OP', False))), int(eg.get('/OPM', 0))))
+                overprints.add((truth(eg.get('/OP', False)), truth(eg.get('/op', eg.get('/OP', False))), int(eg.get('/OPM', 0))))
             sm = eg.get('/SMask')
             if sm is not None and str(sm) != '/None':
                 g = sm.get_object().get('/G')
@@ -783,25 +809,65 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
         if xo.get('/Subtype') == '/Form' or xo.get('/PatternType') == 1:
             scan_ops(ContentStream(xo, rd).operations, xo.get('/Resources'), where, seen, None)
 
-    def scan_ops(ops, res, where, seen, ctm0):
+    def scan_ops(ops, res, where, seen, ctm0, g0=None):
         nonlocal tac_vec
         res = res.get_object() if res is not None else DictionaryObject()
         ctm = list(ctm0 or [1, 0, 0, 1, 0, 0])
+        # the overprint state and the colors, as a RIP carries them through q, Q and gs
+        g = dict(g0 or dict(OP=False, op=False, OPM=0, fill=None, stroke=None))
         st = []
         for operands, op in ops:
             if op == b'q':
-                st.append(list(ctm))
+                st.append((list(ctm), dict(g)))
             elif op == b'Q':
-                ctm = st.pop() if st else ctm
+                if st:
+                    ctm, g = st.pop()
             elif op == b'cm':
                 ctm = mul([f(x) for x in operands], ctm)
+            elif op == b'gs':
+                eg = (res.get('/ExtGState') or {}).get(operands[0])
+                if eg is not None:
+                    eg = eg.get_object()
+                    if '/OP' in eg:
+                        g['OP'] = truth(eg['/OP'])
+                        if '/op' not in eg:
+                            g['op'] = g['OP']
+                    if '/op' in eg:
+                        g['op'] = truth(eg['/op'])
+                    if '/OPM' in eg:
+                        g['OPM'] = int(eg['/OPM'])
             elif op in (b'rg', b'RG'):
                 F.append(f'{where}: DeviceRGB color {op.decode()} {[round(f(x), 3) for x in operands]}')
-            elif op in (b'k', b'K'):
-                v = tuple(round(f(x) * 100, 1) for x in operands)
+            elif op in (b'k', b'K', b'g', b'G'):
+                if op in (b'g', b'G'):
+                    v = (0.0, 0.0, 0.0, round((1 - f(operands[0])) * 100, 1))
+                else:
+                    v = tuple(round(f(x) * 100, 1) for x in operands)
                 tac_vec = max(tac_vec, sum(v))
-                key = (v, 'fill' if op == b'k' else 'stroke')
+                key = (v, 'fill' if op in (b'k', b'g') else 'stroke', 'gray' if op in (b'g', b'G') else 'cmyk')
                 values[key] = values.get(key, 0) + 1
+                g['fill' if op in (b'k', b'g') else 'stroke'] = (v, op in (b'g', b'G'))
+            elif op in SHOW or op in FILL_PAINT or op in STROKE_PAINT:
+                kinds = []
+                if op in SHOW or op in FILL_PAINT:
+                    kinds.append(('fill', g['op']))
+                if op in STROKE_PAINT:
+                    kinds.append(('stroke', g['OP']))
+                for kind, ov in kinds:
+                    c = g[kind]
+                    if c is None:
+                        continue
+                    v, gray = c
+                    korn = v == (0.0, 0.0, 0.0, 100.0)
+                    what = 'type' if op in SHOW else ('path fill' if kind == 'fill' else 'stroke')
+                    if korn:
+                        ok = ov and g['OPM'] == 1 and not gray
+                        key = f'black plate {what}, ' + ('overprinting (OPM 1)' if ok else 'knocking out')
+                    elif ov:
+                        key = f'{what} in {v}, overprinting'
+                    else:
+                        continue
+                    paints[key] = paints.get(key, 0) + 1
             elif op in (b'cs', b'CS'):
                 nm = operands[0]
                 if str(nm) in ('/DeviceRGB', '/CalRGB'):
@@ -818,7 +884,7 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
                     dw = math.hypot(b_[0] - a[0], b_[1] - a[1])
                     dh = math.hypot(c_[0] - a[0], c_[1] - a[1])
                     ppi = min(wpx / (dw / 72) if dw else 0, hpx / (dh / 72) if dh else 0)
-                    mask = bool(xo.get('/ImageMask', False))
+                    mask = truth(xo.get('/ImageMask', False))
                     csn = space_name(xo['/ColorSpace'])[0] if '/ColorSpace' in xo else ('mask' if mask else '?')
                     images.append({'where': where, 'name': str(operands[0]), 'pixels': [wpx, hpx],
                                    'drawn_pt': [round(dw, 2), round(dh, 2)], 'ppi': round(ppi, 1), 'space': csn,
@@ -842,7 +908,7 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
                         walk_res(xo.get('/Resources'), f'{where} form {operands[0]}', seen)
                         m = [f(v) for v in xo.get('/Matrix', [1, 0, 0, 1, 0, 0])]
                         scan_ops(ContentStream(xo, rd).operations, xo.get('/Resources') or res,
-                                 f'{where} form {operands[0]}', seen, mul(m, ctm))
+                                 f'{where} form {operands[0]}', seen, mul(m, ctm), g)
 
     for i, page in enumerate(rd.pages):
         where = f'page {i + 1}'
@@ -857,19 +923,27 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
             F.append(f'{where}: annotations in the press file')
     rep['color_spaces'] = spaces
     rep['transparency_groups'] = groups
-    rep['overprint_states'] = [{'OP': a, 'op': b, 'OPM': c} for a, b, c in sorted(overprints)]
+    rep['extgstate_overprint_entries'] = [{'OP': a, 'op': b, 'OPM': c} for a, b, c in sorted(overprints)]
     rep['images'] = images
     vals = []
-    for (v, kind), n in sorted(values.items(), key=lambda x: -x[1]):
-        tok = inv.get(v)
-        name = 'K100, the black plate alone' if v == (0.0, 0.0, 0.0, 100.0) else (tok[1] if tok else None)
-        vals.append({'cmyk': list(v), 'kind': kind, 'uses': n, 'total_ink': round(sum(v), 1), 'ink': name})
+    for (v, kind, how), n in sorted(values.items(), key=lambda x: -x[1]):
+        tok = ink_of(v)
+        name = 'K100, the black plate alone' if v == (0.0, 0.0, 0.0, 100.0) else (f'{tok[1]} ({tok[2]})' if tok else None)
+        vals.append({'cmyk': list(v), 'set_as': f'{how} {kind}', 'times_set': n, 'total_ink': round(sum(v), 1), 'ink': name})
+        if name is None:
+            rep['notes'].append(f'the {kind} ink {list(v)} is no token on the inks table')
     rep['vector_inks'] = vals
+    rep['overprint_paints'] = paints
+    for k, n in paints.items():
+        if 'knocking out' in k:
+            F.append(f'{n} {k}')
+        if 'overprinting' in k and not k.startswith('black plate'):
+            F.append(f'{n} paints of {k} (only the black plate overprints)')
     rep['vector_tac_max'] = round(tac_vec, 1)
     if tac_vec > TAC_MAX + 0.05:
         F.append(f'a vector ink totals {tac_vec:.1f} percent, over {TAC_MAX:.0f}')
-    if not any(o['op'] and o['OPM'] == 1 for o in rep['overprint_states']):
-        rep['notes'].append('no fill overprint state in the file (no black-plate type or rule)')
+    if not any(k.startswith('black plate') for k in paints):
+        rep['notes'].append('no black-plate type or rule in the file')
     if proof:
         rep['proof'] = separations(path, work or os.path.dirname(path))
         for p in rep['proof']['pages']:
@@ -978,7 +1052,7 @@ def main(argv=None):
     rd = PdfReader(a.src)
     src_pages = [[round(f(v), 2) for v in p.mediabox] for p in rd.pages]
     step_inks(a.src, s1, inks)
-    gs_log = step_gs(s1, s2, work)
+    gs_log = step_gs(s1, s2, work, a.date)
     tmp = a.dst + '.part'
     step_pdfx(s2, tmp, a.title, a.bleed, a.date, gs_version())
     os.replace(tmp, a.dst)
