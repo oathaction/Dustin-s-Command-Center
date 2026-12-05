@@ -6,10 +6,13 @@ phase4_ch25_words.py: DR-417 done, 06:27 UTC
 
 AX-12 words done, 06:38 UTC
 
-Second pass words: the spec row and CD15c-S1 done, 07:09 UTC; the distance table's rows and the captions' scales wait on the design director's figures
+Second pass words: the spec row and CD15c-S1 done, 07:09 UTC
+
+second pass words done, 07:18 UTC
 
 ## Where I am
 
+- 07:18 UTC: the second pass is done. The design director's figures (its "Words for, the second pass", 07:16 UTC) are in: the distance table's rows and every chapter 25 caption that names a scale. Handing back.
 - 07:09 UTC, the second pass (DR-191, the creative director's look): CD15c-M1's spec row in Rule 25.7 and CD15c-S1's clause in Rule 24.9 are written. CD15c-M1's distance table rows and the chapter 25 captions' scales wait on the design director's figures under its "Words for".
 - 06:27 UTC: item 1 (DR-417) written; `phase4_ch25_build.py --page-words A45` prints the new block 01.
 - 06:38 UTC: AX-12's words (the poster's placeholder ratio line), at the design director's request relayed by the main session. Handing back.
@@ -59,7 +62,16 @@ None. The main session already relayed CR-S14.
 ### Second pass (DR-191), from `20261205_Chat-15c-CD-Look.md`
 
 - **CD15c-M1, the rule (07:09 UTC).** Rule 25.7's "Date, time and place" row was "Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and place 64 pt, from about 6 ft". It now adds: "Each Illustrative label sets one step under its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue and 30 pt on the 48 pt address, after its item on the same line. Where it does not fit, it moves to the next baseline with the item’s last words, so it never starts a line alone." The last sentence follows the drawn poster: the date breaks after "Thursday,", and "November 5" carries its label, since DD15a-2.1 never lets a chip start a line. The distance table's row names wait on the design director.
-- **CD15c-M1, the captions.** These wait on the design director's figures at 1,440 and 390 px. The captions that name a scale are 25.1 ("at true size"), 25.3 ("about two-fifths"), 25.4 ("a little under true size"), 25.5 and 25.6 ("a quarter") and 25.7 ("about a third").
+- **CD15c-M1, the distance table (07:18 UTC).** `R['25.7']['scale_labels']` is new: `{'64': 'Illustrative label on the date', '48': 'Illustrative label on the venue', '30': 'Illustrative label on the kicker and address'}`. The table prints each size's cap height and distance. `scale_rows['slabel']` was "Labels" and is now "Small heads and pillars", since that style sets Placeholder, Bring a question and the pillars. The spec row's 30 pt label now sits "on the 48 pt kicker and address", since the design director's row puts the 30 pt label on the kicker too.
+- **CD15c-M1, the captions (07:18 UTC).** Each scale is the design director's figure at 1,440 px, and each caption says where it holds:
+  - 25.1 (0.495) was "…with the scale’s styles set at true size beside it." It now ends "…with the scale’s styles beside it, both at about half of true size on a 1,440 px screen."
+  - 25.3 (0.431): "…at a little over two-fifths of true size on a 1,440 px screen."
+  - 25.4 (0.883): "…at about nine-tenths of true size on a 1,440 px screen."
+  - 25.5 (0.183 of 1,920 px): "…each at about a fifth of its 1,920 px width on a 1,440 px screen."
+  - 25.6 (0.375 of 1,920 px): "…at about three-eighths of its 1,920 px width on a 1,440 px screen."
+  - 25.7 (0.313): "The poster at about a third of true size on a 1,440 px screen, with its distance table…"
+  - The opener (0.153 to 0.154; at 390 px, 0.081 for the Letter pieces and 0.058 for the rest, by the main session's ruling on 15c-DD-1): "The pieces that travel with a report: the explainer’s front, the letterhead, the cover slide, the poster and the table tent standing, each named with its size. On a 1,440 px screen all five share one scale, about a seventh of true size; on a phone the two Letter pieces draw larger than the other three." The opener's alt drops "at one small scale" for "reduced to fit".
+  - No other alt names a scale. Rule 25.8's caption names none, so it stays as it is.
 - **CD15c-S1 (07:09 UTC).** Rule 24.9's caption and the `p11-head` view's alt end with "The reading guide serves the whole spread, so it also names the lanes on page 10." The correct alt ends with "…so it also names the lanes drawn on the facing page", since that alt does not name page 11. This closes ED15c-1.
 - **DR-417, after the build.** The engineer's A45 proof sets block 01 in ten lines as my wrap did, and "Question 3," is whole on line 6. The soft hyphen in "Question" is in the markup but does not break, so the name stays whole.
 

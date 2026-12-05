@@ -5,7 +5,7 @@
   "part": "applications",
   "opener": {
     "specimen": "s-25-opener",
-    "caption": "The pieces that travel with a report, drawn at one scale: the explainer’s front, the letterhead, the cover slide, the poster and the table tent standing, each named with its size."
+    "caption": "The pieces that travel with a report: the explainer’s front, the letterhead, the cover slide, the poster and the table tent standing, each named with its size. On a 1,440 px screen all five share one scale, about a seventh of true size; on a phone the two Letter pieces draw larger than the other three."
   },
   "instruction": "Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.",
   "intro": [
@@ -52,7 +52,7 @@
       },
       "correct": {
         "specimen": "s-25-1-correct",
-        "caption": "The single-sheet grid on Letter, with the scale’s styles set at true size beside it."
+        "caption": "The single-sheet grid on Letter, with the scale’s styles beside it, both at about half of true size on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-1-failure",
@@ -183,7 +183,7 @@
       },
       "correct": {
         "specimen": "s-25-3-correct",
-        "caption": "The explainer’s two faces, the front and the back, at about two-fifths of true size."
+        "caption": "The explainer’s two faces, the front and the back, at a little over two-fifths of true size on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-3-failure",
@@ -236,7 +236,7 @@
       },
       "correct": {
         "specimen": "s-25-4-correct",
-        "caption": "The letterhead with a letter set in its text area, a little under true size."
+        "caption": "The letterhead with a letter set in its text area, at about nine-tenths of true size on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-4-failure",
@@ -289,7 +289,7 @@
       },
       "correct": {
         "specimen": "s-25-5-correct",
-        "caption": "The cover slide on Prussian and the content slide on Newsprint, at a quarter of true size."
+        "caption": "The cover slide on Prussian and the content slide on Newsprint, each at about a fifth of its 1,920 px width on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-5-failure",
@@ -344,7 +344,7 @@
       },
       "correct": {
         "specimen": "s-25-6-correct",
-        "caption": "The data slide with our chart of the gap in reported voting by age, at a quarter of true size."
+        "caption": "The data slide with our chart of the gap in reported voting by age, at about three-eighths of its 1,920 px width on a 1,440 px screen."
       },
       "failure": {
         "specimen": "s-25-6-failure",
@@ -399,7 +399,7 @@
       },
       "correct": {
         "specimen": "s-25-7-correct",
-        "caption": "The poster at about a third of true size, with its distance table: each line’s size and the distance it reads from."
+        "caption": "The poster at about a third of true size on a 1,440 px screen, with its distance table: each line’s size and the distance it reads from."
       },
       "failure": {
         "specimen": "s-25-7-failure",
@@ -420,7 +420,7 @@
         },
         {
           "label": "Date, time and place",
-          "value": "Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and place 64 pt, from about 6 ft"
+          "value": "Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and place 64 pt, from about 6 ft. Each Illustrative label sets one step under its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue and 30 pt on the 48 pt kicker and address, after its item on the same line. Where it does not fit, it moves to the next baseline with the item’s last words, so it never starts a line alone"
         },
         {
           "label": "Smallest",

@@ -497,9 +497,13 @@ W = {
     ],
     # CD-S10: the design director draws five views on one stage at one physical scale, each named with its size
     # under it (one line each, as short as the explainer's 58 px at 390 px allows).
-    'opener_caption': ('The pieces that travel with a report, drawn at one scale: the explainer’s front, the letterhead, '
-                       'the cover slide, the poster and the table tent standing, each named with its size.'),
-    'opener_alt': ('Five printed and presented pieces side by side at one small scale, each named with its size: the '
+    # CD15c-M1 (chat 15c) and the main session's ruling on 15c-DD-1: the five share one scale at 1,440 px (0.153 to
+    # 0.154); at 390 px the Letter pieces draw at 0.081 and the other three at 0.058, so the caption says where each holds.
+    'opener_caption': ('The pieces that travel with a report: the explainer’s front, the letterhead, the cover slide, the '
+                       'poster and the table tent standing, each named with its size. On a 1,440 px screen all five '
+                       'share one scale, about a seventh of true size; on a phone the two Letter pieces draw larger '
+                       'than the other three.'),
+    'opener_alt': ('Five printed and presented pieces side by side, reduced to fit, each named with its size: the '
                    'explainer’s front and the letterhead on Letter sheets, the cover slide at 13.33 by 7.5 in, the '
                    'poster at 24 by 36 in and the table tent standing, each face 11 by 8.5 in.'),
     'opener_pieces': {'A45': 'Explainer, 8.5 by 11 in', 'A46': 'Letterhead, 8.5 by 11 in',
@@ -572,7 +576,9 @@ R['25.1'] = {
               ('Color', 'Newsprint measured and reported as it stands; one dark panel at most; Pillar Red within 5 '
                         'percent; no ink added only to meet a figure')],
     'builders': ['Print a proof on an office printer: nothing inside the 0.5 in line should clip.'],
-    'correct_caption': 'The single-sheet grid on Letter, with the scale’s styles set at true size beside it.',
+    # CD15c-M1 (chat 15c): each caption's scale as the plate draws it at 1,440 px (the design director, 07:16 UTC).
+    'correct_caption': ('The single-sheet grid on Letter, with the scale’s styles beside it, both at about half of true '
+                        'size on a 1,440 px screen.'),
     'correct_alt': ('A Letter sheet with twelve columns and baseline lines drawn over it, beside a column of type '
                     'samples from 10 pt up.'),
     'failure_caption': ('<strong>Fails Rule 25.1.</strong> A handout sets its notes at 8 pt to fit one side, under the '
@@ -629,7 +635,8 @@ R['25.3'] = {
               ('Labels', 'One at the head of a block or card whose every item is invented; elsewhere one beside each '
                          'invented item, such as the bill, the check date and the web address')],
     'builders': ['Write the chart’s title from its bars, and check that the title and the bars agree.'],
-    'correct_caption': 'The explainer’s two faces, the front and the back, at about two-fifths of true size.',
+    'correct_caption': ('The explainer’s two faces, the front and the back, at a little over two-fifths of true size '
+                        'on a 1,440 px screen.'),
     'correct_alt': ('Two Letter pages side by side: the front with three numbered blocks, a bill tracker and a card '
                     'under a red band; the back with a bar chart of states by primary type and its notes.'),
     'failure_caption': ('<strong>Fails Rule 25.3.</strong> The chart’s title says closed primaries are the largest '
@@ -653,7 +660,8 @@ R['25.4'] = {
               ('Footer', 'The lockmark and the tagline at the left, the editorial commitment at the right'),
               ('Contact', 'The editor, with the web address labeled Illustrative')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
-    'correct_caption': 'The letterhead with a letter set in its text area, a little under true size.',
+    'correct_caption': ('The letterhead with a letter set in its text area, at about nine-tenths of true size on a '
+                        '1,440 px screen.'),
     'correct_alt': ('A Letter page with the wordmark at its head, a dated letter in its text area and a footer with '
                     'the tagline and the editorial commitment.'),
     'failure_caption': ('<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address '
@@ -683,7 +691,8 @@ R['25.5'] = {
                        'which embed when the file is saved from PowerPoint; PNGs and a tagged PDF from the same file')],
     'builders': ['Save the .pptx from PowerPoint with its fonts embedded, then open it in a second app before sending '
                  'it and check that its fonts and titles hold.'],
-    'correct_caption': 'The cover slide on Prussian and the content slide on Newsprint, at a quarter of true size.',
+    'correct_caption': ('The cover slide on Prussian and the content slide on Newsprint, each at about a fifth of its '
+                        '1,920 px width on a 1,440 px screen.'),
     'correct_alt': ('Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a '
                     'two-line title, a short paragraph and a source line.'),
     'failure_caption': '<strong>Fails Rule 25.5.</strong> A red button sits on a Prussian cover slide.',
@@ -712,7 +721,8 @@ R['25.6'] = {
               ('In the notes', 'The chart’s scope first, then its own title, its whole measure line, its notes and its '
                                'whole source line')],
     'builders': ['Paste the whole source line into the speaker notes before you shorten the slide’s.'],
-    'correct_caption': 'The data slide with our chart of the gap in reported voting by age, at a quarter of true size.',
+    'correct_caption': ('The data slide with our chart of the gap in reported voting by age, at about three-eighths of '
+                        'its 1,920 px width on a 1,440 px screen.'),
     'correct_alt': ('A light slide with the one-line title The age gap in reported voting grew., a dumbbell chart of '
                     'four age groups and a short source line.'),
     'failure_caption': ('<strong>Fails Rule 25.6.</strong> An election chart draws one party’s line in red and the '
@@ -738,14 +748,14 @@ R['25.7'] = {
               ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
                                        'place 64 pt, from about 6 ft. Each Illustrative label sets one step under '
                                        'its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue '
-                                       'and 30 pt on the 48 pt address, after its item on the same line. Where it '
+                                       'and 30 pt on the 48 pt kicker and address, after its item on the same line. Where it '
                                        'does not fit, it moves to the next baseline with the item’s last words, so '
                                        'it never starts a line alone'),
               ('Smallest', '30 pt'),
               ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
     'builders': ['Print a corner of the poster at full size and read it from across the room.'],
-    'correct_caption': ('The poster at about a third of true size, with its distance table: each line’s size and the '
-                        'distance it reads from.'),
+    'correct_caption': ('The poster at about a third of true size on a 1,440 px screen, with its distance table: each '
+                        'line’s size and the distance it reads from.'),
     'correct_alt': ('A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place '
                     'in large type, a three-part agenda and a card under a red band, beside a table of sizes.'),
     'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date above sets in the display face at −0.03 em, and '
@@ -759,7 +769,12 @@ R['25.7'] = {
     'scale_head': ['Style', 'Size and leading, pt', 'Cap height, in', 'Read from'],
     'scale_rows': {'sdisplay': 'Headline', 'sinfol': 'Date', 'sinfo': 'Time, place and room', 'sinfos': 'The step',
                    'skicker': 'Kicker', 'sread': 'Line under the headline', 'sheads': 'Agenda heads',
-                   'stext': 'Agenda text', 'slabel': 'Labels'},
+                   'stext': 'Agenda text', 'slabel': 'Small heads and pillars'},
+    # CD15c-M1 (chat 15c): one row for each Illustrative label size the poster sets, after the styles; the build reads
+    # the sizes from the poster renderer and prints each one's cap height and distance. "Labels" above became "Small
+    # heads and pillars", what that style sets (Placeholder, Bring a question and the pillars).
+    'scale_labels': {'64': 'Illustrative label on the date', '48': 'Illustrative label on the venue',
+                     '30': 'Illustrative label on the kicker and address'},
     'scale_close': 'Close, under the 6 ft benchmark',
     'scale_ft': 'About {ft} ft',
 }
