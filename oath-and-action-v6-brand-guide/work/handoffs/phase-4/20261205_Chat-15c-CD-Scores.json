@@ -1,0 +1,481 @@
+{
+ "title": "Creative director’s scores for Phase 4, chat 15c look: the items this round changed",
+ "date": "2026-12-05",
+ "author": "Creative director (oa-creative-director), subagent of the main session",
+ "basis": "work/handoffs/phase-4/20261205_Chat-15c-Brief.md sections 2, 5 and 6.2; the editor's, design director's and engineer's chat 15c notes; the 13 changed exports in work/build/exports/phase-4/ against /tmp/claude-0/s/212966630483/scratchpad/c15c/before/work/build/exports/phase-4/, side by side at true size and at 2x (proof resolution), the poster at reading distance and its labels at 2x; the .pptx by python-pptx and through LibreOffice; the page of record /tmp/claude-0/s/212966630483/scratchpad/c15c/final/guide.html (commit 89eb2585, 15,389,986 bytes), its chapter JSONs and one browser batch at 1440 px (1x, and 2x for three plates) after browsers.sh said OK. 06:56 to 07:07 UTC.",
+ "review": "work/handoffs/phase-4/20261205_Chat-15c-CD-Look.md",
+ "pass_of": "chat 15c look",
+ "previous": "work/handoffs/phase-4/20261205_Chat-15b-CD-Scores.json, second look (all 32 items at 4 or more)",
+ "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "items": [
+  {
+   "key": "C24-P10",
+   "name": "Research brief 01, page 10, The route",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-10-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The evidence line now stands on 82.5 pt, a full unit under the kicker, and the drawing starts on 99, so the three labels no longer crowd and the evidence line groups with the drawing it grades (DD15b-1, true size and 2x).",
+    "clarity": "Kicker, evidence line, lanes and the four steps read top to bottom in that order, and the spread with page 11 reads as one route in the reader.",
+    "brand_fidelity": "No red on the route, the numbered keys and square arrows unchanged.",
+    "usefulness": "The full-page drawing with its headline on the facing page, now with the label positions a producer can copy from the twenty-page specs row.",
+    "evidence_honesty": "The procedure stays dated \"revised March 2026\" with Illustrative data beside it.",
+    "accessibility": "Box text at 10 pt in Charcoal; nothing moved that a reader relies on."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C24-P12",
+   "name": "Research brief 01, page 12, The revised route",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-12-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The wrapped \"Illustrative data\" chip now starts on the evidence chip's left edge (both at 160 px on the proof, and flush in the guide's reader), 3 pt under it, so CD-S14 is closed.",
+    "clarity": "Five and four with the never-held hearing still read first, and the two chips read as one evidence block.",
+    "brand_fidelity": "Figures at 198 pt, no red, chips in the kit's two forms.",
+    "usefulness": "The comparison template, with its cards sharing datums with page 13.",
+    "evidence_honesty": "The count says what it leaves out, and both labels sit on the evidence line where a reader looks for them.",
+    "accessibility": "Card and chip text in Charcoal at 10 pt or more."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C24-C",
+   "name": "Chapter 24, Rules 24.9 to 24.13",
+   "anchor": "#rule-24-9 to #rule-24-13",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Rule 24.9's crop is unchanged and clean at 1x and 2x on the page of record.",
+    "clarity": "The caption now names what the crop holds, kicker to source line in the page's order (CD-S16 closed); page 11's reading guide inside the crop names page 10's lanes, which the crop leaves out (ED15c-1, Should CD15c-S1).",
+    "brand_fidelity": "The ask card, the case-study pair and the colophon plates keep the locked lines and the kit's forms.",
+    "usefulness": "Rule 24.12's lengths and templates stand as live text.",
+    "evidence_honesty": "The caption and both alts now say the same thing about the crop, so a screen reader hears what the picture shows.",
+    "accessibility": "The correct alt and the view's alt were rewritten to match the crop."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD15c-S1"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C24",
+   "name": "Chapter 24 whole, with its opener",
+   "anchor": "#reports",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Pages 10 and 12 draw in the reader as in their proofs, and pages 1 to 9, 11 and 13 to 20 are unchanged by the engineer's pixel comparison.",
+    "clarity": "The opener's reader turned to pages 10 and 11 and to 12 and 13 shows each spread with its labels on one datum but for page 12's wrapped chip.",
+    "brand_fidelity": "With the wordmark covered the spreads still read as ours; no red added.",
+    "usefulness": "The rules, the lengths and the templates stand, and the label moves are recorded in the specs a producer reads.",
+    "evidence_honesty": "Every invented item keeps its label; Rule 24.4's color row keeps no figure that drifts with each build (D4-1206).",
+    "accessibility": "Nothing this round changed blocks a reader; the alts follow the crop."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD15c-S1"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-X",
+   "name": "A45, the explainer, both faces",
+   "anchor": "work/build/exports/phase-4/20261205_Explainer-Open-Primaries-*-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Block 01 sets ten lines to the same foot as before, so the three blocks, the pointer and the stepper keep their places; its one weak break, \"a voter in no / party\", splits a phrase but leaves no widow (2x).",
+    "clarity": "\"A voter in no party\" says plainly what \"unenrolled\" made a newcomer look up, and front and back now use one term.",
+    "brand_fidelity": "L7 masthead, one red on the ask band, the chart in the subject ink, all unchanged.",
+    "usefulness": "Rule 25.3's two faces as a template; the back's notes and sources keep the full measure, which I accept (CD-S15 ruled: two columns cost two units from the chart or the reading guide, and each citation runs whole).",
+    "evidence_honesty": "Question 3's scope now says \"every candidate for Congress and state office\", as the statute it amended covers, with 61 to 39 percent matching the back's record line (1,036,345 and 1,613,458).",
+    "accessibility": "Text at 10 pt or more; the front's alt names the three block heads and stays true."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-S",
+   "name": "A47, three slides with the .pptx",
+   "anchor": "work/build/exports/phase-4/20261205_Slides-Open-Primaries-Briefing-*",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Slide 3's evidence line now sits on x 120 under the section label, so lockmark, chip, title, measure line, row labels and source share one left edge, and the header row holds only the lockmark and section (true size and 2x).",
+    "clarity": "The one-line measure line still says what is counted, when, where and where the scale starts, and the title stays on one line.",
+    "brand_fidelity": "The evidence line now sits where the report and the explainer set it, so the family reads as one system (CR-S14).",
+    "usefulness": "The .pptx places the evidence line at 60 pt, baseline 96, and the notes carry S04's whole measure line (python-pptx; 1,680 characters).",
+    "evidence_honesty": "S04 is drawn as approved; the short measure line drops no fact the notes do not hold whole.",
+    "accessibility": "Every line on slide 3 is 36 px or more, and LibreOffice renders the .pptx in the same reading order."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-P",
+   "name": "A48, the poster",
+   "anchor": "work/build/exports/phase-4/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The date breaks by sense into \"Thursday,\" and \"November 5\" with its 64 pt label glued on the baseline, the venue's 48 pt label follows the venue, and the scaled keylines are crisp at 2x; the two boxes stand on different edges, which follows from labels that follow their items.",
+    "clarity": "From reading distance the order holds: headline, date, time, place, agenda, ask.",
+    "brand_fidelity": "The chip keeps its own form at each size, with the keyline scaled in proportion, and the 8:3 frame keeps the photograph's focal points.",
+    "usefulness": "The placeholder now gives the exact crop, \"8:3, cropped from a 3:2 original\", for the photographer.",
+    "evidence_honesty": "Every invented item now carries a label that reads from nearly the distance of the item itself, so no one across the room reads an invented date without its label (AX-12).",
+    "accessibility": "The date, time and place stay Inter 700 at +0.03 em; the labels read from about 6 ft instead of close up."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25",
+   "name": "Chapter 25 whole, Rules 25.1 to 25.9 with its opener",
+   "anchor": "#print",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Every changed piece draws in its plates as in its export (live layout read in the guide: block 01 ten lines, the date two lines, the measure line one); Rule 25.9's size cells break \"PDF/X-4\" at its hyphen in four rows (Should CD15c-S2).",
+    "clarity": "Three plates now say something their pictures contradict: Rule 25.7's distance table lists labels at 30 pt only, under a poster that sets them at 64 and 48; Rule 25.1's caption says \"true size\" over a sheet drawn at about half; Rule 25.6's says \"a quarter\" over a slide drawn at about three-eighths (CD15c-M1).",
+    "brand_fidelity": "The CMYK table, the Prussian cover slide and the ask band keep the color rules.",
+    "usefulness": "Rule 25.6 now tells a producer the slide's measure line takes one line of 90 characters at most and the notes carry the whole line.",
+    "evidence_honesty": "Rule 25.9's ink cell now prints the separations' real highest total, 276.1 percent on the explainer and the brief, in place of 261 for every piece (PR-7).",
+    "accessibility": "Plates stay pictures with their words beside them; nothing this round changed blocks a reader."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [
+    "s-25-7-correct",
+    "s-25-1-correct",
+    "s-25-6-correct"
+   ],
+   "must_fix": [
+    "CD15c-M1"
+   ],
+   "should_fix": [
+    "CD15c-S2"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "clarity": "CD15c-M1 (the design director, then the editor)."
+   },
+   "fell_from_pass": true
+  },
+  {
+   "key": "AK3",
+   "name": "The kit's exports A44 to A49",
+   "anchor": "work/build/exports/phase-4/20261205_*",
+   "stage": "Phase 4, chat 15c look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The thirteen changed files (A44 pages 10 and 12 and its PDFs, A45's front and PDFs, A47's slide 3, .pptx and PDF, A48's proof and PDFs) are clean at true size and 2x, and the other 29 of A44 to A49 are byte for byte the before files.",
+    "clarity": "Every export is still named by piece and size.",
+    "brand_fidelity": "Locked lines, B and the lockmark exact on every changed piece.",
+    "usefulness": "Each piece carries its proof, reading file and press file, and the producer route now covers print pieces and slides (the engineer's A91 and A92, not reviewed here).",
+    "evidence_honesty": "Invented items labeled at a size that reads; the real count sourced; the preflight summary's highest ink is the separations' figure.",
+    "accessibility": "The labels on the poster now read at distance; the reading files pass veraPDF ua1 by the engineer's run."
+   },
+   "chat_15b_second_look": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  }
+ ],
+ "totals": {
+  "items": 9,
+  "must_fix": 1,
+  "should_fix": 2,
+  "under_4": [
+   "C25.clarity"
+  ],
+  "ready": [
+   "C24-P10",
+   "C24-P12",
+   "C24-C",
+   "C24",
+   "C25-X",
+   "C25-S",
+   "C25-P",
+   "AK3"
+  ],
+  "not_ready": [
+   "C25"
+  ],
+  "fell_from_pass": [
+   "C25"
+  ],
+  "specimens_under_the_bar": [
+   "s-25-1-correct",
+   "s-25-6-correct",
+   "s-25-7-correct"
+  ]
+ },
+ "lowest_score_by_item": {
+  "C24-P10": 4,
+  "C24-P12": 4,
+  "C24-C": 4,
+  "C24": 4,
+  "C25-X": 4,
+  "C25-S": 4,
+  "C25-P": 4,
+  "C25": 3,
+  "AK3": 4
+ },
+ "must_fix": {
+  "CD15c-M1": {
+   "title": "Three chapter 25 plates say something their pictures contradict.",
+   "owner": "The design director (`phase4_ch25_build.py`, `d_signscale`; the scales), then the editor (`phase4_ch25_words.py`: row names, Rule 25.7's specs, the captions)",
+   "items": [
+    "C25"
+   ],
+   "what_and_fix": "Where: s-25-7-correct, s-25-1-correct, s-25-6-correct. What: (1) Rule 25.7's distance table reads `SIGN.slabel` only, so it prints \"Labels 30/48, close\" while the poster above it sets its labels at 64 pt on the date, 48 on the place and 30 on the ask (AX-12's chips are built by `chip_sign()`, outside `SIGN`); the rule and its specs never say a label sets one step under its item, so a producer reading the table would set 30 pt labels and bring back AX-12's fault. (2) Rule 25.1's caption says the styles are \"at true size\"; at 1440 px the sheet draws at 0.496 (Display's \"Open\" at about half its 69 pt). (3) Rule 25.6's caption says \"a quarter of true size\"; the slide draws at 722 px, 0.376 of its 1,920. Fix: the table reads the label sizes the poster sets (`SIGN_CHIPS` and `slabel`) and prints a row for each with its distance (64 pt reads from about 6.2 ft); the editor names the rows and adds to Rule 25.7's \"Date, time and place\" spec that each Illustrative label sets one step under its item; the design director measures every chapter 25 caption that names a scale at 1440 px (25.4 and 25.5 included, which I did not measure) and the editor writes the scale it draws at, as 25.3 and 25.7 already do."
+  }
+ },
+ "should_fix": {
+  "CD15c-S1": {
+   "what_and_fix": "ED15c-1: keep Rule 24.9's crop, which shows page 11 as printed, and add one clause to its caption and both alts saying the reading guide serves the whole spread, page 10's lanes included, so the plate also shows the rule's second sentence at work.",
+   "owner": "The editor"
+  },
+  "CD15c-S2": {
+   "what_and_fix": "Rule 25.9's size cells break \"PDF/X-4\" at its hyphen in four of six rows at 1440 px; set the hyphen as a no-break hyphen.",
+   "owner": "The editor (the cell's words) or the design director (`_pf_fields`)"
+  }
+ },
+ "earlier_shoulds": {
+  "CD-S14": "Closed: page 12's wrapped chip starts flush (proof and reader).",
+  "CD-S15": "Ruled, closed: the back keeps the full measure; the two columns need about two more units than the back holds, and taking them from S106 or the reading guide would cost the reading.",
+  "CD-S16": "Closed: Rule 24.9's caption and alts name the crop.",
+  "CD-S11 (part)": "Not this round; still open (ER15b-2)."
+ },
+ "ed15c_1_answer": "No crop change: the crop shows page 11 as printed, and its reading guide is right for the spread. One caption clause fixes what the plate alone cannot show (CD15c-S1, a Should).",
+ "tested": [
+  "Read my role file, CLAUDE.md, the chat 15c brief sections 2, 5 and 6.2, my chat 15b rescore and second look, the chat 15b scores file, and the three owners' chat 15c notes.",
+  "Listed every export of A44 to A49 that differs from the before files (13 of 42) and boxed each changed PNG's pixel difference by script.",
+  "Viewed A45's front before and after at true size and block 01 at 2x; A45's back at true size (unchanged bytes).",
+  "Viewed slide 3 before and after at true size and its head at 2x; read slide 3 in the .pptx with python-pptx (positions, notes of 1,680 characters) and rendered the .pptx through LibreOffice headless.",
+  "Viewed the poster before and after at reading distance (0.3), its date band at full proof resolution and its labels at 2x.",
+  "Viewed pages 10 and 12 before and after at true size, page 10's head and foot and page 12's chips at 2x; measured both chips' left edges on the proof (160 px each).",
+  "Viewed page 11's proof whole for ED15c-1.",
+  "Read the chapter JSONs' changed text (24.9's caption and alts, 25.6's rule and rows) and Rule 25.9's table before and after from its specimen HTML.",
+  "One browser after browsers.sh said \"OK to open one\", one tab at a time, closed at the end: s-24-opener (turned to pages 10 and 11, and 12 and 13), s-24-9-correct, s-25-opener, s-25-1-correct, s-25-3-correct, s-25-6-correct, s-25-7-correct and s-25-9-correct at 1440 px 1x, three of them at 2x; the live line count and left edge of every text leaf in the changed frames.",
+  "Read `d_signscale` in phase4_ch25_build.py and `SIGN` and `SIGN_CHIPS` in print-piece.mjs to find why the distance table omits the new label sizes."
+ ],
+ "not_tested": [
+  "No reading or press PDF opened; no veraPDF, pdffonts or separations of my own (the engineer's runs are cited, not repeated).",
+  "Block 01 and slide 3's measure line were not checked against their sources; that is the evidence reader's sign-off.",
+  "Rules 25.4's and 25.5's plate scales were not measured.",
+  "No 390 px or Charcoal views, no keyboard walk or screen reader.",
+  "A01 to A43 byte for byte and kit.css were not rerun by me (the engineer reports 150 of 150).",
+  "The producer route (A91, A92, README) was not reviewed."
+ ]
+}

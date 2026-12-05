@@ -1,0 +1,70 @@
+# Chat 15c, creative director's look at the short round
+
+Written December 5, 2026, 06:56 to 07:07 UTC, by the creative director (oa-creative-director), in DR-394's form. The basis is the 13 changed exports set beside the before files at true size and 2x, and the page of record `c15c/final/guide.html` (commit 89eb2585, 15,389,986 bytes). Scores and one reason a score are in `20261205_Chat-15c-CD-Scores.json`.
+
+## Decision or verdict
+
+**8 of 9 items pass at 4 or more on all six criteria.** Every change the round made reads well. DR-417's block 01 sets to the old foot. Slide 3's evidence line now shares the family's left edge. The poster's labels read from across the room. Pages 10 and 12 settle, and Rule 25.9 prints the true ink.
+
+**Chapter 25 whole falls on clarity, to 3.** Three of its plates say something their pictures contradict. One of the three is new this round, and two I missed in chat 15b's second look. One Must lifts it, and it is all words and one table.
+
+## Scores
+
+| Item | 15b second look | Chat 15c | Note |
+|---|---|---|---|
+| C24-P10 page 10 | 4 4 4 4 4 4 | 4 4 4 4 4 4 | Evidence line on 82.5, drawing from 99 |
+| C24-P12 page 12 | 4 4 4 4 4 4 | 4 4 4 4 4 4 | Chip flush (CD-S14 closed) |
+| C24-C Rules 24.9 to 24.13 | 4 4 4 4 4 4 | 4 4 4 4 4 4 | Caption names the crop (CD-S16 closed) |
+| C24 whole | 4 4 4 4 4 4 | 4 4 4 4 4 4 | |
+| C25-X explainer | 4 4 4 4 4 4 | 4 4 4 4 4 4 | CD-S15 ruled: full measure stands |
+| C25-S slides | 4 4 4 4 4 4 | 4 4 4 4 4 4 | |
+| C25-P poster | 4 4 4 4 4 4 | 4 4 4 4 5 4 | |
+| C25 whole | 4 4 4 4 4 4 | 4 **3** 4 4 4 4 | CD15c-M1 |
+| AK3 exports | 4 4 4 4 4 4 | 4 4 4 4 4 4 | |
+
+Order: craft, clarity, brand fidelity, usefulness, evidence honesty, accessibility.
+
+## Required changes
+
+**CD15c-M1. Owners: the design director, then the editor (C25).**
+
+1. **Rule 25.7's distance table** prints "Labels 30/48, close" under a poster whose labels are 64, 48 and 30 pt. `d_signscale` reads only `SIGN.slabel`, and AX-12's chips come from `chip_sign()`. The rule and its specs never say a label sets one step under its item, so a producer who follows the table brings back AX-12's fault. The table should print a row for each label size the poster sets, with its distance (64 pt reads from about 6.2 ft). The editor names the rows and adds the step-under rule to the "Date, time and place" spec.
+2. **Rule 25.1's caption** says "true size", but at 1440 px the sheet draws at 0.496.
+3. **Rule 25.6's caption** says "a quarter of true size", but the slide draws at 0.376 of its 1,920 px.
+
+The design director measures every chapter 25 caption that names a scale at 1440 px, 25.4 and 25.5 included. The editor writes the scale each plate draws at, as 25.3 and 25.7 already do.
+
+## Shoulds
+
+- **CD15c-S1 (the editor), ED15c-1's answer.** The crop needs no fix: it shows page 11 as printed, and in the reader its guide reads the spread correctly. Add one clause to the caption and both alts saying the reading guide serves the whole spread, page 10's lanes included.
+- **CD15c-S2 (the editor or the design director).** Rule 25.9's size cells break "PDF/X-4" at its hyphen in four rows. Use a no-break hyphen.
+- **CD-S15** is closed by ruling. The two columns would take two units from S106 or the reading guide, and each citation already runs whole.
+- **CD-S11 (part)** stays open.
+
+## Risks for Dustin to weigh
+
+At reading distance the poster's 64 pt label now weighs close to the time line. That is AX-12 working, but it makes the specimen's label loud, and a real poster would carry none.
+
+## Tested
+
+- Pixel diffs of all 13 changed exports.
+- Before and after views at true size and 2x of these pieces:
+  - A45's front
+  - slide 3
+  - pages 10 and 12, with page 12's chip edges measured
+  - the poster at 0.3 scale, its date band at full resolution and its labels at 2x
+- Slide 3 in the `.pptx`, read with python-pptx and rendered through LibreOffice.
+- The changed words and Rule 25.9's table, compared before and after.
+- One browser, opened after browsers.sh said "OK to open one" and closed at the end.
+  - It ran at 1440 px 1x, plus three plates at 2x.
+  - It covered the chapter 24 reader turned to pages 10 to 13, s-24-9-correct, and s-25-opener, 1, 3, 6, 7 and 9.
+  - In the guide's own layout, block 01 sets 10 lines, the date 2 lines and the measure line 1 line, and the chips sit flush.
+- The table's source code, read in `phase4_ch25_build.py` and `print-piece.mjs`.
+
+## Not tested
+
+- I did not open any PDF and did not run veraPDF or separations.
+- I did not check DR-417 or the measure line against their sources. That is the evidence reader's job.
+- I did not measure the scales of 25.4 and 25.5.
+- I did not look at 390 px, Charcoal, the keyboard or a screen reader.
+- I did not rerun A01 to A43 or `kit.css`, and I did not review the producer route.
