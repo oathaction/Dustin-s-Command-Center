@@ -12,6 +12,8 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 
 - 07:16 UTC: resumed for the second pass (DR-191) on the creative director's look: CD15c-M1 parts 1 to 3 and CD15c-S2. Code made in `phase4_ch25_build.py`; scales measured on the page of record; words asked for under "Words for" (second pass). Waiting on the editor's `R['25.7']['scale_labels']` before the generator's run under the lock.
 
+- 07:19 UTC: the editor's "second pass words done, 07:18 UTC" landed; `phase4_ch25_build.py` and `phase4_ch24_build.py` run under the lock (chapter 24 for CD15c-S1's caption; A44's plate, which reads the `p11-head` alt, waits on the engineer's run order). A scratch strict build and a check at 1,440, 390 and 360 px, 07:20 to 07:23 UTC. **Second pass: done, 07:23 UTC.**
+
 ## Routine calls
 
 - D4-xxx | Slide 3's evidence line moves left, under the section label, on baseline 192, with the title on 288 and the measure line on one line on 360; S04 keeps 408 to 970.8 | One place for the evidence line in every piece (CR-S14); a one-line measure line frees the 48 px the move needs, while moving S04 down would end it on 1,018.8, past 984; baseline 180 would put the chip 2.9 px under the lockmark
@@ -95,6 +97,12 @@ The creative director's 0.496 (25.1) and 0.376 (25.6) are the frames' outer widt
 - **Parts 2 and 3:** the scales measured at 1,440 and 390 px (Words for, second pass). One browser at a time, each opened on browsers.sh's "OK to open one" and closed by its script.
 - **CD15c-S2:** each hyphenated term in a Rule 25.9 cell ("PDF/X-4", and "en-US" in the reading cells) is held in the shell's `<span class="nw">` with its ASCII hyphen (`_whole()`, on escaped text), as the build writes IDs (D2-975); no U+2011.
 - Ran: `phase4_ch25_build.py --check` under the lock (before 07:16 UTC and the editor's words): 0 waiting; the four keys of `scale_labels` reported unwritten and three stand-ins in `s-25-7-correct`, as designed. Not yet written into the repository.
+
+### The second pass written and checked, 07:19 to 07:23 UTC
+
+- 07:19 UTC, under the lock: `phase4_ch25_build.py` wrote `25-print.json`, its 19 specimens and `manifest-print.json` (0 waiting, 0 words unwritten). The first run showed the hyphenated terms in `<span class="sx-nw">`: the build scopes a specimen's classes, and the chapter's `.tb.nw` table rule scoped `.sx-nw` to a width, so the span would not have held. The span now takes the chapter's own `.keep{white-space:nowrap}` (`.sx-keep` as built), and a second run under the lock wrote the chapter again. Then `phase4_ch24_build.py` under the lock wrote `24-reports.json` and `manifest-reports.json` (CD15c-S1's caption and alts; 0 waiting).
+- 07:20 UTC, scratch strict build (`guide_build.py --strict --out design-director/strict/guide.html`, under the lock): 15,393,015 bytes, 466 rules, 888 specimens; exit 1 on 14 warnings, every one "the kit's plate A44 is older than 2 of its inputs" (the words in `phase4_ch24_build.py` and `24-reports.json`), which chapter 24's run order (the engineer) clears; no other warning.
+- 07:21 to 07:23 UTC, on that build (one browser after "OK to open one", closed): no chapter 25 plate scrolls sideways at 1,440 px; at 390 and 360 px only `s-25-2-correct` does (its named frame, as in chat 15b); `s-25-7-correct` no longer does, its table stacked (294 px at 390, 264 at 360). Rule 25.9's 11 held terms each set on one line at all three widths. Both stacked tables read at 390 px in screenshots (`strict/fig-s-25-7-correct-table-390.png`, `fig-s-25-9-correct-table-390.png`); the three label rows print 64, 0.65, about 6.2 ft; 48, 0.49, close; 30, 0.30, close.
 
 ## Not fixed
 

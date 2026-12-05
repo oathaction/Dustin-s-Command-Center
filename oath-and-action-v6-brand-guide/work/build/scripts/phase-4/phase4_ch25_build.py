@@ -188,7 +188,7 @@ BASE = (f'.w{{{ctx.ty("body")};color:var(--oa-color-text-primary);max-width:100%
         'vertical-align:middle}.tb td.n{text-align:right;font-variant-numeric:tabular-nums}'
         f'.sw{{display:inline-block;width:32px;height:32px;border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
         '.sc svg{display:block;width:100%;max-width:40rem;height:auto}.sc.fw svg{max-width:none}'
-        '.tb.nw{width:auto}.tb.nw th,.tb.nw td{white-space:nowrap}'
+        '.tb.nw{width:auto}.tb.nw th,.tb.nw td{white-space:nowrap}.keep{white-space:nowrap}'
         # a wide table stacks on phones, each cell named by its head (the shell's table.stack pattern), so nothing
         # runs past the column at 390 and 360 px (the four-width probe, 02:46 UTC)
         '@media (max-width:35.49em){.st,.st tbody,.st tr,.st td{display:block;width:100%}.st thead{display:none}'
@@ -340,10 +340,11 @@ PF_KEYS = ('size', 'fonts', 'images', 'ink', 'reading')
 
 
 def _whole(html):
-    """CD15c-S2 (chat 15c): a hyphenated term in a preflight cell ("PDF/X-4", "en-US") held whole in the shell's
-    <span class="nw"> with its ASCII hyphen, as the build writes IDs (D2-975: never U+2011, which the page's Inter does not
-    draw). Runs on escaped text, so it never meets a tag."""
-    return re.sub(r'(?<![\w/.-])[A-Za-z0-9/.]*[A-Za-z0-9]-[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?', lambda m: f'<span class="nw">{m.group(0)}</span>', html)
+    """CD15c-S2 (chat 15c): a hyphenated term in a preflight cell ("PDF/X-4", "en-US") held whole in a
+    no-wrap span with its ASCII hyphen, as the build writes IDs (D2-975: never U+2011, which the page's Inter does not draw).
+    The class is the chapter's own `.keep` (BASE), since the build scopes a specimen's classes and `nw` already names the
+    chapter's no-wrap tables (it scoped to a width rule, 07:19 UTC). Runs on escaped text, so it never meets a tag."""
+    return re.sub(r'(?<![\w/.-])[A-Za-z0-9/.]*[A-Za-z0-9]-[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?', lambda m: f'<span class="keep">{m.group(0)}</span>', html)
 
 
 def d_preflight():
