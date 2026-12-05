@@ -5,6 +5,7 @@ Started December 5, 2026 at 01:15:35 UTC by the data visualization lead (oa-data
 ## Where I am
 
 - 01:20 UTC: rulings DV15-1 to DV15-6 posted (numbers, widths, the words contract, the data file).
+- 02:44 UTC: round 5 of the sign-offs: SO-14, SO-15, SO-17, SO-26, SO-28 and SO-29 signed; SO-27's drawing signed with one phrase for the editor; SO-20 and SO-21 wait on the explainer's next build (15-DV-6). All twelve specs PASS; data check 41 of 41. Handing back.
 - 02:38 UTC: Request 1b landed; S109 (71.5 pt at 641) and S110 (one axis, 246.7 pt) in their final forms, all twelve specs PASS. Waiting on the report pages and the explainer to rebuild for SO-14, SO-17, SO-20, SO-21 and SO-26 to SO-29.
 - 02:34 UTC: Chart fits: done (S100 742 px, S108 130.4 pt, S101's specimen at 480 px, S103 needs the page to start its cards on 495; S106's source line is the editor's 717-character line, PASS). Request 1b's items 3 and 4 still open.
 - 02:23 UTC: Request 1 landed (Engineer P, 02:12); S103 sets one step a line; SO-13 and SO-18 signed on the kit's check. Request 1b's items 3 and 4 (S109's counts, S110's one axis) still open. Waiting on pages 3, 6, 7, 10, 12, 13, the explainer and the data slide to rebuild.
@@ -267,6 +268,24 @@ Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brie
 
 **SO-22. The data slide (S04), on Engineer P's 02:35 UTC build: signed off.** S04 as the kit draws it at 600 kit px, 2.8 slide px a kit px (DV15a-3): the four age groups, 2020 open and 2024 filled, each value at its dot, the row words ("Down 3.7 points", "Too close to call (−1.0)", "No clear change (+0.2)") the kit's own from S04's margins; ticks and labels at 36 px or more; no red and no blue. The chart now ends about 950 px, clear of the short source line ("Source: U.S. Census Bureau, Current Population Survey.") and the footer. Finding with "Documented: a Census Bureau survey"; the slide's one-line title, "The age gap in reported voting grew.", states what S04 shows (the gap grew 3.9 points, past its margin of about 2.0). The .pptx's speaker notes carry S04's own title, its notes and its whole six-part source line, word for word (read with python-pptx, 02:35 UTC), as DR-373 sets.
 
+### Round 5, on Engineer R's build of about 02:40 UTC (read 02:41 to 02:44 UTC)
+
+**SO-14. Page 10's route (S100): signed off.** Four lanes equal to within 3 px, four numbered steps descending lane by lane, "You can take part" over steps 2 and 3 with the rest of each sentence under the step, no red, no icon; the evidence line ends with "Illustrative data"; the source line on 693 under a drawing that ends by 665.5.
+
+**SO-15. Page 11's bars (S101): signed off.** The measure line now stands before the reading guide (R-a done); the drawing as signed in round 2; the reading guide names both halves of the spread, as the headline does.
+
+**SO-17. Page 12's cards (S103) and counts: signed off.** 5 and 4 at Figure XXL with their words and notes; the two cards, one field each, one step a line, "3 Committee hearing, committee, never held" keeping its number; inside the live area, the source line on 693. One note for the design director, not a data fault: each card prints its route's name, and the H4 names above the counts say it again.
+
+**SO-26. Page 6's month (S108): signed off.** Three bars from one zero line, housing 35 and other costs 45 in the light fill, left over 20 in the subject ink; no Prussian, no red; the figure 20 with "units of 100 left after the bills"; the source line, "Source: Her household’s budget, one month.", is the editor's and, since 02:42 UTC, S108's own (the data file's `household` variant), so page and export say the same.
+
+**SO-27. Page 7's day (S109): the drawing and every figure signed off; one phrase to fix (the editor).** One clock, eight subject-ink hour squares for the service and two light-fill squares for Maria T., the empty hours between them the picture; no Verdigris; 0 with "hours a week, open while she is free" (`week-shared-hours`). **Words (Request 2d):** the measure line still says "in two-hour blocks"; the chart is now hour by hour.
+
+**SO-28. Page 13's timeline (S110): signed off.** One axis from November 2025 to January 2027, six labeled events with their whole dates, every date the data file's; the note says what is scheduled; the source line names 2025 and 2027 and sits above the foot. "public comment at 7 / p.m." broke across a line in this build; the data file now holds "7 p.m." with a no-break space (02:43 UTC; kit build PASS, parity included), so the next build sets it whole.
+
+**SO-29. Page 3's figures: signed off.** 0 "hours a week", 40 "units of 100" and 3 "minutes a speaker" (`week-shared-hours`, `allocation-public-hours`, `meeting-speaker-minutes`), each with its unit (R-f done); the evidence line clears the intro; the source line names pages 7, 11 and 16.
+
+**Page 9's specimen (S101 at 480 kit px):** page 11's arrangement, 40, 35 and 25 units, the dark bar; inside its slot. Signed with SO-15.
+
 **SO-24. The worked example’s data file: signed off (01:51 UTC).** `illustrative-research-brief-01` (kind illustrative, its sidecar's printed line ending "Every figure, place, record and date is invented for this example.") is the one source of the brief's counts and dates, and every report spec reads it. `data_check.py`: 44 of 44 pass: 100 = 40 + 35 + 25; 100 − 35 − 45 = 20, and the signed flow sums to it; the routes count 5 and 4, step 3 of the earlier route never held, and the cards' lists equal the step rows; the rail's figures equal their parts; the weekday's open blocks and free block share none, 40 hours a week equals the 40 units, 0 hours shared a weekday and a week; the timeline runs in date order through November 10, 2026; and the editor's words agree with it: page 3's 0, 40 and 3, the budget's bars and table, the household's bars and table, the day's table of Yes and No, the timeline's seven events with their dates and who acts. The data folder's own check: 130 tables, 0 faults.
 
 **SO-13 (S99), SO-18 (S104), SO-21 (S107), SO-22 (S04 on the data slide):** each when its piece is built from the specs as they stand; S99 and S104 have no page in the twenty-page edition and are signed on the kit's check once Request 1 lands. SO-17, SO-26 to SO-29 are read again on the next build.
@@ -311,6 +330,12 @@ The smallest change that serves the report, as a patch: `/tmp/claude-0/s/5815983
 2. **`forms/comparison-cards.js`**: a field with `"format": "lines"` sets its value's "; " parts one to a line, each after the first in a `<p class="oac-h-v">` (a tag and class the card check already allows), so S103's steps read one step a line in the kit's own card, as the editor's words break them. kit.css and checks.js do not change.
 
 **Byte for byte.** I drew S60 and S91, the only specs (and the only guide specimens) on these two forms, with the kit as it is and with the patch, at every whole width from 224 to 1024 px on Newsprint and Charcoal, plus each one's figure HTML and S91's card HTML on both grounds: `PASS 1606 drawings and figures compared, 0 differ` (`$DV/scripts/same.mjs`, compared with the kit's own `kit_snapshot.mjs --compare`, 01:31 UTC). An application plate whose charts use either form hashes the form's file (`oa-app.mjs`, `code_inputs`), so the change stales those plates for a rebuild that draws the same bytes: among the specs today, A44 once it draws S103 (no other app spec names S60 or S91, by grep at 01:52 UTC). Please run your own proof before you apply it, and tell me when it lands: I then set S103's steps field to `"format": "lines"` and rebuild S99 and S103. (The kit's `kit_snapshot.mjs --out` stops on the original kit with "token --oa-chart-type-tick is missing" in a card's mark, so I compared with my own script.)
+
+### Request 2d, to the editor (posted 02:44 UTC)
+
+- **S109's measure line** (page 7): "One weekday, 7 a.m. to 11 p.m., in two-hour blocks: the service’s open hours and her free hours." The chart is now one square an hour (the creative director's change 4); please write "hour by hour" (or the like) in place of "in two-hour blocks". S109 reads it from your module.
+- **S110's short words:** the six one-line labels in the data file's `short` column (Request 2c) are still my proposals; the page prints them.
+- **The chart titles:** S109's spec now takes page 7's chart title, S110's and S103's their pages' headlines (02:42 UTC), so each chart's title is the sentence its page prints for it; your `CHARTS` titles for those three are no longer read.
 
 ### Request 2c, to the editor (posted 01:50 UTC): the timeline's short words
 
@@ -386,6 +411,8 @@ DV15-7 (no red on the budget's bars; page 11 of hand-over 1 loses its working re
 | 15-DV-2 | Request 1 | S99, S103 | S99 failed the kit's check at the guide's 256 to 447 px widths; S103's steps ran as one line | Engineer P applied Request 1 (02:12 UTC, all 96 approved specs proved identical) | | Closed: S99 and S103 pass (02:23 UTC) |
 | 15-DV-5 | Request 1b, items 3 and 4 | S109, S110 | S109 printed a row of counts over its hours; S110 drew six tracks | Engineer P applied the unit-chart and timeline parts (about 02:36 UTC) | | Closed: S109 and S110 pass in their final forms (02:37 UTC) |
 | 15-DV-3 | DV15-14 | Page 13, S110 | The timeline stood 285.2 pt against a 264 pt slot | One axis (Request 1b, DV15-18) | | Closed: 246.7 pt (02:37 UTC) |
+| 15-DV-6 | SO-20, SO-21 | The explainer, both faces (A45) | The explainer has not been built since 02:04 UTC: its back still draws the stand-in for S106 and its front the October S107; S106 and S107 now carry December 1, 2026 and pass the kit (02:43 UTC) | Rebuild A45 (`oa-app.mjs build A45`), then the data lead signs SO-20 and SO-21 | Engineer P handed back at 02:16 UTC with A45's next build held on words and the back's fit (its EP15-1 and EP15-2) | Open, for the next build |
+| 15-DV-7 | SO-27 | Page 7 | S109's measure line says "in two-hour blocks" over an hour-by-hour chart | The editor's phrase (Request 2d) | Words are the editor's | Open, with the editor |
 | 15-DV-4 | DV15a-13 items 8 to 10, SO-25 | Print | Verdigris marks at 2.77 to 1, Charcoal and Prussian as groups, fringes on fine lines, and S109's knocked-out "Yes" are simulated only | Read them on the press proof | No press proof exists | Open, for the proof (DR-356) |
 
 ## Tested
@@ -399,9 +426,16 @@ DV15-7 (no red on the budget's bars; page 11 of hand-over 1 loses its working re
 - Request 1's byte proof: `$DV/scripts/same.mjs` drew S60 and S91 with the kit and with the patch at every width from 224 to 1024 px on both grounds, with their figure and card HTML: 1,606 strings, 0 differ (`kit_snapshot.mjs --compare`, 01:31 UTC). The patch's dry run against the project: applies (01:31 UTC).
 - `$DV/scripts/parity_dbg.mjs` (one browser, 01:38 UTC): S110's page and Node drawings differed only in a no-break space the page's typography put into "October 26"; with `typography.nbsp` off for S110 the build's parity passes.
 - `$DV/scripts/chart_cmyk_check.py` on Engineer P's `20261205_Print-Inks.json` (01:47 UTC): 13 of 13 (SO-25).
+- Request 1b's byte proof: S08, S09, S60 and S91 with the kit and with all four form changes, every width 224 to 1024 px on both grounds with figure and card HTML: 4,812 strings, 0 differ (02:10 UTC). After it landed the kit's forms equal my patch (`diff`, 02:37 UTC).
+- `oa-chart.mjs check` on S99 to S110 at 02:44 UTC: 12 PASS. `build` with the sweep and the browser checks: S99, S103, S104 (02:23 UTC), S109, S110 (02:37 UTC), S108, S109, S110 (02:43 UTC): PASS.
+- `$DV/scripts/card_h.mjs` (one browser, 02:33 UTC): S103's cards 232 kit px each at 641 px. `$DV/scripts/lane_search2.mjs` (02:33 UTC): 2,401 near-equal lane shares for S100; shares 1, 1.02, 1, 1 give 742 px.
+- The data slide's .pptx read with python-pptx (02:35 UTC): slide 3's notes hold S04's title, notes and whole source line.
+- Proofs read at 2x for rounds 2 to 5: report pages 3, 6, 7, 9, 10, 11, 12, 13 (01:56 and about 02:40 UTC builds), the explainer's front and back (02:03 UTC), the data slide (02:04 and 02:35 UTC).
 - Proofs read at 2x: Engineer R's page 11 (01:34 UTC) and Engineer P's explainer back (01:40 UTC), for SO-15, SO-16 and SO-20.
 
 ## Not tested
+
+- The explainer's faces with S106 drawn from its spec and S107 with its December dates: not built while I worked (15-DV-6).
 
 - No press proof: every CMYK reading is a simulation through the profile (Pillow's LittleCMS, 8 bits a channel).
 - Request 1 is proved only in my mirror of the kit (`$DV/mirror/`), not in the kit; Engineer P's own proof is to come.
