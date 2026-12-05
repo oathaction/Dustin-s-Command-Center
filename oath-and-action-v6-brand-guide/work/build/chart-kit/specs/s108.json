@@ -13,7 +13,12 @@
   "family": "comparison",
   "dataset": "illustrative-research-brief-01",
   "where": {
-    "part": "household"
+    "part": "household",
+    "name": {
+      "not": [
+        "Income"
+      ]
+    }
   },
   "sort": [
     {
@@ -29,7 +34,7 @@
   "notes": [],
   "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s month. Every figure, place, record and date is invented for this example.",
   "illustrative": "Illustrative data",
-  "alt": "A waterfall of Maria T.’s household’s month in units of its 100: income 100, then housing takes 35 and other costs take 45, leaving 20.",
+  "alt": "Bar chart of one household’s month in units of its 100: housing 35, other costs 45 and left over 20, the dark bar.",
   "encode": {
     "category": "name",
     "value": "value"
@@ -60,6 +65,6 @@
   "domain": "D08",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-17, the creative director’s first look, change 5. One household’s month in its order, income, housing, other costs and what is left over, each a bar from zero with its value at its end; the 20 left over, which the title names, in the subject ink (Rule 05.7), the rest in the light fill (Rule 14.6); no Prussian, no red. The page sets 20 large as type from household-left-over."
+    "Chat 15, data lead: DV15-17, the creative director’s first look, change 5. One household’s month as the three parts of its 100 units, housing, other costs and what is left over, each a bar from zero with its value at its end (income, the whole, prints in the measure line, the title and the table beside it; Chart fits, page 6’s 148.5 pt); the 20 left over, which the title names, in the subject ink (Rule 05.7), the rest in the light fill (Rule 14.6); no Prussian, no red. The page sets 20 large as type from household-left-over."
   ]
 }
