@@ -406,6 +406,24 @@
      "CD15c-S3"
     ],
     "passes": false
+   },
+   "third_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reason": "The opener keeps one scale at 1,440, 390 and 360 px, with every name inside its piece and no text touching text (CD15c-M2 closed).",
+    "changed_reasons": {
+     "craft": "At 390 and 360 px the explainer and letterhead stand two to a row and the slide, poster and tent one to a row, each name wraps inside its piece, and a live check found no text box overlapping another at any of the three widths.",
+     "clarity": "The caption names the scale where it holds, and it matches what I measured: 0.155 at 1,440 px (about a seventh) and 0.128 at 390 px (about an eighth), the slide at the same scale in inches."
+    },
+    "must_fix": [],
+    "should_fix": [],
+    "passes": true
    }
   },
   {
@@ -592,5 +610,37 @@
   "360 and 1024 px, Charcoal, keyboard and screen reader.",
   "Plates the second pass did not touch beyond their drawn scale.",
   "The editor's and the design director's notes beyond what the JSONs show."
+ ],
+ "third_look": "chat 15c",
+ "third_look_basis": "Commit 0a2a7db1; the page of record /tmp/claude-0/s/212966630483/scratchpad/c15c/final/guide.html (15,389,482 bytes); the chapter 25 JSON and s-25-7-correct's HTML read first; one browser after browsers.sh said \"OK to open one\", s-25-opener at 1440, 390 and 360 px (DPR 1), each frame's drawn scale and every pair of the figure's text boxes tested for overlap, closed at the end. 07:35 to 07:37 UTC.",
+ "third_look_closed": {
+  "CD15c-M2": "Closed: one scale at every width, names inside their pieces, no overlap at 1,440, 390 or 360 px.",
+  "CD15c-S3": "Closed: Rule 25.7's third label row and its spec say \"kicker and web address\"."
+ },
+ "third_look_totals": {
+  "items": 9,
+  "pass": [
+   "C24-P10",
+   "C24-P12",
+   "C24-C",
+   "C24",
+   "C25-X",
+   "C25-S",
+   "C25-P",
+   "C25",
+   "AK3"
+  ],
+  "under_4": [],
+  "open_shoulds": [
+   "CD-S11 (part)"
+  ]
+ },
+ "third_look_tested": [
+  "s-25-opener at 1440, 390 and 360 px: screenshots, drawn scale of each frame, text-box overlap test.",
+  "Rule 25.7's third label row read in the specimen HTML and the chapter JSON."
+ ],
+ "third_look_not_tested": [
+  "1024 px (the design director measured 0.116 there; I did not).",
+  "The rule plates' live-area switches, which the opener no longer carries."
  ]
 }

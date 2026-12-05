@@ -109,3 +109,13 @@ CD15c-S1 is closed: Rule 24.9's caption and the view's alt carry the spread clau
 - 360 and 1024 px.
 - The Charcoal theme, a keyboard walk and a screen reader.
 - Plates the second pass did not touch, beyond their scale.
+
+## Third look
+
+Written 07:35 to 07:37 UTC on commit 0a2a7db1 (15,389,482 bytes). CD15c-M2 is closed. I checked the opener at 1,440, 390 and 360 px.
+
+- It keeps one scale at every width. I measured 0.155, 0.128 and 0.115.
+- Every name sits inside its piece, and a live check found no text over text.
+- The caption's "about a seventh" and "about an eighth" hold.
+
+CD15c-S3 is closed: the row and spec say "kicker and web address". C25 now scores 4 4 4 4 4 4, so all 9 items pass, and only CD-S11 (part) stays open. I did not check 1024 px.
