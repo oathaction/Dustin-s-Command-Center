@@ -1,0 +1,1400 @@
+{
+ "title": "Creative director’s scores for Phase 4, chat 15b review (first pass): Research brief 01 page by page, the reader, chapters 24 and 25 by rule group and whole, the five print pieces and the kit’s exports A44 to A49",
+ "date": "2026-12-05",
+ "author": "Creative director (oa-creative-director), subagent of the main session",
+ "basis": "work/handoffs/phase-4/20261205_Chat-15b-Review-Brief.md, creative director’s lens; Master Brief section 6 rubric; the twenty A44 proofs at true size (816 by 1056 px) as the booklet opens and cropped at 2x (pages 1, 3, 7, 9, 13, 16), with V5’s contact sheet beside them; A45 to A49 from their proofs (A45’s back and front cropped at 2x, the poster at full proof resolution); the shared capture set (c15b/captures): every chapter 24 and 25 plate at 1440 px 1x, the rules whole at 1440 px in contact sheets, both openers at 390 px, six plates at 2x; one short browser check of the reader at 1440 and 390 px; the chapter JSONs’ words; the .pptx by python-pptx. Scored without reading the five readers’ reports.",
+ "review": "work/handoffs/phase-4/20261205_Chat-15b-CD-Review.md",
+ "first_pass_of_review": "chat 15b",
+ "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "items": [
+  {
+   "key": "C24-P01",
+   "name": "Research brief 01, page 1, Cover",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-01-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The crop of B, the two-line title and the part list hold their spacing at 2x, but the three part titles start 2.5 px apart at true size because 01, 02 and 03 set in proportional figures (CD-S1).",
+    "clarity": "Title, kicker, the line on what the brief follows and the three parts tell a newcomer what this is at a glance.",
+    "brand_fidelity": "L3 with its lockmark, the crop of B in Charcoal running off the corner and no working red: with the wordmark covered it still reads as ours.",
+    "usefulness": "Rule 24.5 drawn exactly: masthead, number, kicker, title, deck, parts, date and one focal element.",
+    "evidence_honesty": "One Illustrative chip at the kicker, as DR-360 sets.",
+    "accessibility": "Every word Charcoal on Newsprint at 10 pt or more; B carries no words."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S1"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P02",
+   "name": "Research brief 01, page 2, Contents",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-02-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The three parts stand on the same rule line (373 px) as page 3's findings, and every name fits its column.",
+    "clarity": "Parts, page names and the booklet map read at once.",
+    "brand_fidelity": "The map fills the dark pages and the Prussian one, with no red.",
+    "usefulness": "Every page by its one name and folio, grouped as Rule 24.6 sets.",
+    "evidence_honesty": "One label at the kicker.",
+    "accessibility": "Text at 10 pt or more in Charcoal; the map repeats numbers the list gives as text."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P03",
+   "name": "Research brief 01, page 3, Key findings",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-03-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "\"Open while Maria T. is / free\" still leaves \"free\" alone (15-CD-1), and since the middle head takes one line its body starts a line higher, so the three bodies sit on two baselines (2x crop).",
+    "clarity": "Each figure now carries its unit and its part's pages, so the answer is readable before page 4.",
+    "brand_fidelity": "Lockmark at the recto's kicker, no red, figures at 99 pt.",
+    "usefulness": "A three-up template that reads across from page 2 on one rule line.",
+    "evidence_honesty": "The source line names the pages whose invented records hold each figure.",
+    "accessibility": "Captions at 10 pt and text at 11 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [
+    "s-24-6-correct"
+   ],
+   "must_fix": [
+    "CD-M2"
+   ],
+   "should_fix": [],
+   "must_fix_count": 1,
+   "should_fix_count": 0,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M2: the editor breaks the head by sense, \"Open while / Maria T. is free\"; Engineer R sets the three bodies on one baseline one unit under the deepest head (R03)."
+   }
+  },
+  {
+   "key": "C24-P04",
+   "name": "Research brief 01, page 4, Opener, part one",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-04-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Numeral as structure in Dim Newsprint, question at Display set low, the Explain icon from the sprite.",
+    "clarity": "Question and deck say what part one asks.",
+    "brand_fidelity": "A full Charcoal verso with no red and the pillar icon in Newsprint.",
+    "usefulness": "Rule 24.7's opener exactly.",
+    "evidence_honesty": "Nothing on it is evidence; its chip sits at the kicker.",
+    "accessibility": "Large Newsprint type on Charcoal; the foot keeps its rule."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P05",
+   "name": "Research brief 01, page 5, A resident's question",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-05-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The Lora quote heads the page at three units with a hanging open quote, and each rail entry sits on the baseline of the line it serves.",
+    "clarity": "The quote, then three plain heads, say what she asks and where to take part.",
+    "brand_fidelity": "Lora for the voice, Inter for the record, the rail at the outside edge.",
+    "usefulness": "The quote-led narrative template with its rail.",
+    "evidence_honesty": "Maria T. is invented and the page's chip covers her.",
+    "accessibility": "Body and rail at 11 and 10 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P06",
+   "name": "Research brief 01, page 6, One household",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-06-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Six datums shared with page 7 across the gutter; the 20 at 198 pt sits on page 7's 0 baseline.",
+    "clarity": "Figure, title, chart and table say one thing, and the eye lands on the 20.",
+    "brand_fidelity": "Subject ink on what remains, light fill on the costs, no red and no Prussian in part one.",
+    "usefulness": "The case-study template with a table beside the chart.",
+    "evidence_honesty": "Illustrative data on the chart; the 100 units are page 11's record.",
+    "accessibility": "Every light bar carries its value as text."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P07",
+   "name": "Research brief 01, page 7, One weekday",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-07-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "Hour labels now run every two hours on one rhythm (7 a.m. to 9 p.m.) and sit under their cells at 2x.",
+    "clarity": "The empty overlap is the picture and the title states it.",
+    "brand_fidelity": "No Verdigris; subject ink and light fill only.",
+    "usefulness": "One shared hour axis a producer can reuse for any schedule.",
+    "evidence_honesty": "The measure line says \"hour by hour\" and the drawing agrees; both records dated October 2026.",
+    "accessibility": "Maria T.'s free hours are two light-fill cells at 1.81 to 1 against Newsprint (measured on the proof), with no words on them, unlike every other light-fill mark in the brief (CD-M3)."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [
+    "CD-M3"
+   ],
+   "should_fix": [],
+   "must_fix_count": 1,
+   "should_fix_count": 0,
+   "ready": false,
+   "to_lift": {
+    "accessibility": "CD-M3: Engineer P labels each row's span in S109 (\"9 a.m. to 5 p.m.\", \"7 to 9 p.m.\"), the editor's words; or the free cells take a fill at 3 to 1 or more."
+   }
+  },
+  {
+   "key": "C24-P08",
+   "name": "Research brief 01, page 8, Opener, part two (Prussian)",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-08-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The question sets by sense in two lines with no lone \"the\"; the Track icon is White.",
+    "clarity": "Question and deck name the five pages that follow.",
+    "brand_fidelity": "Prussian with every word and mark White and no red on the spread; condition (d) waits on the press proof (DD15-6).",
+    "usefulness": "Rule 24.7's Prussian case, drawn once.",
+    "evidence_honesty": "Nothing on it is evidence.",
+    "accessibility": "White on Prussian at large sizes; the foot drops the Stone rule pages 4 and 14 keep, a small inconsistency."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P09",
+   "name": "Research brief 01, page 9, Reading the evidence",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-09-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The anatomy is drawn whole; eight callouts sit on their rail baselines, leader 4 starts about 10 pt after its line, callout 6 is level with the Access bar (2x).",
+    "clarity": "A newcomer learns each part of a chart, though the band glosses three labels and leaves out Illustration, the label on every evidence page (CD-S2).",
+    "brand_fidelity": "The rule \"Red marks one thing: the step on page 16\" is stated where a reader learns the marks.",
+    "usefulness": "A reading-key template any issue can fill.",
+    "evidence_honesty": "Callout 5 points to page 18's list of what is invented.",
+    "accessibility": "Callout numerals and rail at 10 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S2"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P10",
+   "name": "Research brief 01, page 10, The route",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-10-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Four equal lanes, stepped boxes and square arrows, lanes ending with box 4.",
+    "clarity": "\"You can take part\" marks steps 2 and 3.",
+    "brand_fidelity": "No red on the route; numbered squares match the kit's keys.",
+    "usefulness": "The full-page form with its headline on the facing page, named for reuse.",
+    "evidence_honesty": "The procedure dated \"revised March 2026\" with Illustrative data.",
+    "accessibility": "Box text at 10 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P11",
+   "name": "Research brief 01, page 11, The budget",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-11-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Bars, notes and the table share baselines; the table sits in the rail.",
+    "clarity": "The spread headline names both halves and the reading guide covers the route and the bars.",
+    "brand_fidelity": "Evidence in the subject ink, red kept for the ask (addendum 7.1, Must 2).",
+    "usefulness": "The evidence template with its table and the note on what units can't show.",
+    "evidence_honesty": "The source and the unit's definition sit beside the figures.",
+    "accessibility": "Every bar carries its value."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P12",
+   "name": "Research brief 01, page 12, The revised route",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-12-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The cards' field label now prints in Charcoal (no pixel of RGB 78, 83, 91 on the proof); the cards still repeat their own titles under the units' words (CD-S5).",
+    "clarity": "Five and four with \"One of them, a committee hearing, was never held.\"",
+    "brand_fidelity": "Figures at 198 pt, no red.",
+    "usefulness": "The comparison template.",
+    "evidence_honesty": "The count says what it leaves out.",
+    "accessibility": "Card text in Charcoal at 10 pt or more."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S5"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P13",
+   "name": "Research brief 01, page 13, The timeline",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-13-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Numbered labels make the order readable at true size; the autumn labels hang left and stack upward, so numbers on the dots would finish the job (CD-S4).",
+    "clarity": "The headline's eleven months and the axis agree.",
+    "brand_fidelity": "Stone leaders, Charcoal dots, no red on November 10.",
+    "usefulness": "A one-axis timeline template.",
+    "evidence_honesty": "Scheduled dates are marked as movable, and the clerk's own reason sits in the rail (Should 13 landed).",
+    "accessibility": "Labels at 10 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S4"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P14",
+   "name": "Research brief 01, page 14, Opener, part three",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-14-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Numeral, Act icon and question as on page 4.",
+    "clarity": "The deck says what the part turns the record into.",
+    "brand_fidelity": "Charcoal with no red; the pillar icon from the sprite.",
+    "usefulness": "Rule 24.7.",
+    "evidence_honesty": "Nothing on it is evidence.",
+    "accessibility": "Large Newsprint type on Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P15",
+   "name": "Research brief 01, page 15, Four moves",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-15-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The widow \"hand in.\" is gone; four numbered moves with cross-references on their lines.",
+    "clarity": "Each move is one imperative a reader can follow.",
+    "brand_fidelity": "The Charcoal hinge divider between the moves, no red.",
+    "usefulness": "The action template with rail cross-references.",
+    "evidence_honesty": "\"The second Tuesday\" matches Tuesday, November 10, 2026.",
+    "accessibility": "Text at 11 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P16",
+   "name": "Research brief 01, page 16, The meeting",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-16-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The date sets once; the 10 and page 17's 12 share a baseline within 2.5 px of the 0's overshoot (measured at 2x).",
+    "clarity": "Day, date, time, place and the sign-in line read in that order.",
+    "brand_fidelity": "The one working red, wordless, with its Charcoal keyline.",
+    "usefulness": "Rule 24.11's ask card exactly.",
+    "evidence_honesty": "Monday, November 9 and Tuesday, November 10, 2026 are true weekdays.",
+    "accessibility": "No words on red; lists at 11 pt."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P17",
+   "name": "Research brief 01, page 17, After the meeting",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-17-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The 12 at Figure size answers page 16's 10 across the spread.",
+    "clarity": "Says what we check and when.",
+    "brand_fidelity": "No red; the checklist boxes are artifacts in the reading file.",
+    "usefulness": "The follow-through template.",
+    "evidence_honesty": "January 12, 2027 is a Tuesday and is the timeline's event 6.",
+    "accessibility": "Text at 11 pt in Charcoal."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P18",
+   "name": "Research brief 01, page 18, Sources and methods",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-18-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "A clean two-column table on the rules, method and invented-list in two masses.",
+    "clarity": "Every record named with its source.",
+    "brand_fidelity": "Plain and quiet before the colophon.",
+    "usefulness": "The sources template.",
+    "evidence_honesty": "Each invented record listed, and the counter log marked as asked for.",
+    "accessibility": "Table text at 10 to 11 pt."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P19",
+   "name": "Research brief 01, page 19, About this brief",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-19-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Two masses with the breath between; the L6 strip and lockmark on the foot.",
+    "clarity": "\"How we made it\" repeats page 18's \"What is invented\" sentence word for word on the same spread (CD-S3).",
+    "brand_fidelity": "L6 exact and the foot now \"Back pages\".",
+    "usefulness": "How to cite, word for word.",
+    "evidence_honesty": "The colophon names the editor as the contact, per D4-1105.",
+    "accessibility": "Text at 10 to 11 pt."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S3"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-P20",
+   "name": "Research brief 01, page 20, Back cover",
+   "anchor": "work/build/exports/phase-4/20261205_Research-Brief-01-Page-20-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "B whole at the right margin, the tagline at Display, the pillars on one line.",
+    "clarity": "The brand's promise closes the book.",
+    "brand_fidelity": "Tagline, reader promise and pillars word for word with B whole in signature red on Charcoal.",
+    "usefulness": "Copied from the template.",
+    "evidence_honesty": "Nothing claimed, nothing to label.",
+    "accessibility": "Newsprint on Charcoal at large sizes."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-R",
+   "name": "The report reader at 1440 and 390 px",
+   "anchor": "c-24-report-reader.*; #fig-s-24-opener",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Spreads at 1440 px and single pages at 390 px after five turns (my screenshots), the strip over the reader.",
+    "clarity": "The status line names the pages (\"Pages 10 and 11 of 20: The route, and The budget\"); the cover alone sits in the right half with the left half empty (CD-S11).",
+    "brand_fidelity": "The strip shows the four dark pages and Prussian as the booklet runs.",
+    "usefulness": "Fit width, Full size, each page as text and a link to its PNG.",
+    "evidence_honesty": "The caption is true to the plate.",
+    "accessibility": "Named buttons and an end line (\"This is the first page.\"); at 390 px the strip is one row with numerals about 4 px tall, against hand-over 5.3's rows of three (CD-S11). The keyboard walk is the accessibility reader's."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S11"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-A",
+   "name": "Chapter 24, Rules 24.1 to 24.4: the page system and pacing",
+   "anchor": "#rule-24-1 to #rule-24-4",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The grid plate with its toggle, page 5 on the baseline grid, the eleven views and the booklet map are clean at 1x and 2x.",
+    "clarity": "Each rule states a number a reader can check: 612 by 792 pt, 16.5 pt, one lockmark a view.",
+    "brand_fidelity": "Rule 24.3 keeps one working red a view and the lockmark at the recto's head.",
+    "usefulness": "Trim, bleed, margins, columns, baseline, fine step and floor in points with their tokens.",
+    "evidence_honesty": "Each basis names its rule or ruling (DR-403).",
+    "accessibility": "The grid toggles are labeled controls; Rule 24.4 still owes DR-409's reading, which the fix pass writes."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C24-B",
+   "name": "Chapter 24, Rules 24.5 to 24.8: the front and the openers",
+   "anchor": "#rule-24-5 to #rule-24-8",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "On s-24-8-correct, a correct plate, the first head's second line \"keeps shape her day\" prints over \"Her question asks who sets\" (2x).",
+    "clarity": "Rule 24.6's failure is gray bars, so the words it faults (\"shows a clear pattern\") never appear; 24.5's right frame shows a cover with no masthead or title (CD-S9).",
+    "brand_fidelity": "The crop of B, the opener's no-red rule and Prussian all White.",
+    "usefulness": "Rule 24.8's shot words give a photographer the subject, crop and light.",
+    "evidence_honesty": "Each basis cited.",
+    "accessibility": "Plates are C4 pictures with their words beside them (DD15-2)."
+   },
+   "specimens_under_the_bar": [
+    "s-24-8-correct",
+    "s-24-6-failure",
+    "s-24-6-correct",
+    "s-24-5-correct"
+   ],
+   "must_fix": [
+    "CD-M1",
+    "CD-M5"
+   ],
+   "should_fix": [
+    "CD-S9"
+   ],
+   "must_fix_count": 2,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M1 (Engineer R).",
+    "clarity": "CD-M5 (the design director, the editor's words)."
+   }
+  },
+  {
+   "key": "C24-C",
+   "name": "Chapter 24, Rules 24.9 to 24.13: the evidence, the ask, the close and production",
+   "anchor": "#rule-24-9 to #rule-24-13",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 3,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The ask card, the case-study pair and the colophon plates are clean.",
+    "clarity": "Rule 24.13's correct plate shows page 18's headline alone under a caption promising \"Page 18's first two records and their sources\", and 24.9's shows the head without the anatomy it rules (CD-S9).",
+    "brand_fidelity": "Rule 24.12 quotes the locked lines exactly.",
+    "usefulness": "The lengths are one row, \"4, 8, 12, 16, 20 or 24 pages\", with no page plan for each length and no list of the templates, so a producer cannot make a 4- or 8-page brief from the chapter (named place 12).",
+    "evidence_honesty": "Rule 24.10's one data file keeps every page agreeing.",
+    "accessibility": "The tagged reading file is set out plainly."
+   },
+   "specimens_under_the_bar": [
+    "s-24-13-correct",
+    "s-24-9-correct"
+   ],
+   "must_fix": [
+    "CD-M6",
+    "CD-M7"
+   ],
+   "should_fix": [
+    "CD-S9"
+   ],
+   "must_fix_count": 2,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "clarity": "CD-M6 (Engineer R, the design director).",
+    "usefulness": "CD-M7 (the design director, the editor)."
+   }
+  },
+  {
+   "key": "C24",
+   "name": "Chapter 24 whole, with its opener",
+   "anchor": "#reports",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 3,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "A correct plate prints type over type (CD-M1) and page 3 still carries its widow (CD-M2).",
+    "clarity": "The instruction and intro say what the chapter is for, and the opener's reader shows the whole edition on the first screen.",
+    "brand_fidelity": "The distinctiveness test passes on every spread with the wordmark covered; the failures are gray wireframes, which say less than the brand's own pages would.",
+    "usefulness": "The templates are never named in the guide and the lengths have no page plan (CD-M7).",
+    "evidence_honesty": "Every invented item labeled; the brief's records agree page to page.",
+    "accessibility": "Reader, plates and alts as the accessibility reader will confirm; nothing I saw blocks a reader."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [
+    "CD-M1",
+    "CD-M2",
+    "CD-M5",
+    "CD-M6",
+    "CD-M7"
+   ],
+   "should_fix": [],
+   "must_fix_count": 5,
+   "should_fix_count": 0,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M1, CD-M2.",
+    "usefulness": "CD-M7."
+   }
+  },
+  {
+   "key": "C25-X",
+   "name": "A45, the explainer, both faces (15-CD-2)",
+   "anchor": "work/build/exports/phase-4/20261205_Explainer-Open-Primaries-*-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "On the back the source runs across the columns inside a citation, \"New Mexico. Retrieved / December 1, 2026.\", so the right column opens on a bare date; on the front the pointer line sits about 5.6 pt above the stepper's head and reads as its caption (2x).",
+    "clarity": "Front: the rule, who it leaves out, the bill and the step; back: the count in its anatomy.",
+    "brand_fidelity": "L7 masthead, one red on the ask band, the chart in the subject ink.",
+    "usefulness": "Rule 25.3's two faces as a template.",
+    "evidence_honesty": "The six counts sum to 50 and agree across the faces (8 and 15); the front's \"Eight states ran their primaries this way on December 1, 2026\" should say \"as of\" (CD-S6).",
+    "accessibility": "Text at 10 pt or more; the glossary in two columns."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [
+    "CD-M4"
+   ],
+   "should_fix": [
+    "CD-S6"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M4 (Engineer P)."
+   }
+  },
+  {
+   "key": "C25-L",
+   "name": "A46, the letterhead",
+   "anchor": "work/build/exports/phase-4/20261205_Letterhead-Letter-Proof-1632x2112.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The return block now sets its chip after the address; the letter sits in the app's text area.",
+    "clarity": "A letter anyone can type into.",
+    "brand_fidelity": "Wordmark, lockmark, tagline and the editorial commitment in the foot.",
+    "usefulness": "Office-app margins given.",
+    "evidence_honesty": "Chips beside the invented chair and bill.",
+    "accessibility": "Black on white at 10 pt or more."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C25-S",
+   "name": "A47, three slides with the .pptx",
+   "anchor": "work/build/exports/phase-4/20261205_Slides-Open-Primaries-Briefing-*",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Three slides on the slide grid; slide 2's foot still has no position (15-MS-1, CD-S7).",
+    "clarity": "Each title says what the slide holds.",
+    "brand_fidelity": "The Prussian cover is all White with no red.",
+    "usefulness": "The .pptx has live titles and notes on all three slides (python-pptx: 223, 463 and 1,350 characters).",
+    "evidence_honesty": "S04 as approved, its whole source in the notes.",
+    "accessibility": "Titles at 72 px or more; the fonts' embedding is EP15-4, Phase 5's."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S7"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C25-P",
+   "name": "A48, the poster",
+   "anchor": "work/build/exports/phase-4/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "\"Bring a question\" sits on \"Meeting Room\"'s baseline, as Engineer P measured, but on no column (CD-S8).",
+    "clarity": "Headline, date, place, agenda and the ask read in that order from across a room.",
+    "brand_fidelity": "B in the hinge headline takes the headline's ink because the ask holds the red (Rule 04's hinge rule).",
+    "usefulness": "Rule 16.8's placeholder gives the shot.",
+    "evidence_honesty": "Every invented place and date labeled.",
+    "accessibility": "Date lines in Inter 700 at +0.03 em; the headline's spacing is 15a-DD-1, for Dustin."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD-S8"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C25-T",
+   "name": "A49, the table tent, flat and standing",
+   "anchor": "work/build/exports/phase-4/20261205_Table-Tent-Sign-In-*",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Both faces stand upright once folded, each with its wordmark and lockmark.",
+    "clarity": "Two sign lines a person reads at a table.",
+    "brand_fidelity": "Wordmark and lockmark on each face.",
+    "usefulness": "Rule 25.8's fold and margins.",
+    "evidence_honesty": "The invented library labeled.",
+    "accessibility": "Large type at sign spacing."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {}
+  },
+  {
+   "key": "C25",
+   "name": "Chapter 25 whole, Rules 25.1 to 25.9 with its opener",
+   "anchor": "#print",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Rule 25.6's failure clips \"Party A\" and \"Party B\" to \"PART\" at its frame, and 25.7's breaks the date mid-word (\"Thursd / ay, / Novem / ber 5\"), which shows a wrap bug, not the spacing it faults.",
+    "clarity": "Captions promise more than plates show: 25.7's \"distance table\" is absent, 25.3 says \"at true size\" over faces drawn at about 43 percent, and the opener names six pieces over a plate of two.",
+    "brand_fidelity": "The CMYK table, the Prussian cover slide and the ask band keep the color rules.",
+    "usefulness": "CMYK values, the preflight table, the slide grid in px and inches, the tent's fold.",
+    "evidence_honesty": "Every CMYK value marked to be proofed; the EAC count carries its full source.",
+    "accessibility": "Plates as C4 pictures with words beside them."
+   },
+   "specimens_under_the_bar": [
+    "s-25-6-failure",
+    "s-25-7-failure",
+    "s-25-7-correct",
+    "s-25-3-correct",
+    "s-25-opener"
+   ],
+   "must_fix": [
+    "CD-M8",
+    "CD-M9"
+   ],
+   "should_fix": [
+    "CD-S10",
+    "CD-S12"
+   ],
+   "must_fix_count": 2,
+   "should_fix_count": 2,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M8 (the design director).",
+    "clarity": "CD-M9 (the editor; the design director for the distance marks)."
+   }
+  },
+  {
+   "key": "AK3",
+   "name": "The kit's exports A44 to A49",
+   "anchor": "work/build/exports/phase-4/20261205_*",
+   "stage": "Phase 4, chat 15b review, first pass",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 3
+   },
+   "reasons": {
+    "craft": "The report renderer's photograph-form view prints type over type (CD-M1) and A45's back breaks a citation across columns (CD-M4).",
+    "clarity": "Every export is named by piece and size.",
+    "brand_fidelity": "Locked lines, B and the lockmark exact on every piece.",
+    "usefulness": "Twenty proofs, six reading PDFs, five press files and a .pptx.",
+    "evidence_honesty": "Invented items labeled; the real count sourced.",
+    "accessibility": "Page 7's free hours rest on a 1.81 to 1 fill with no words (CD-M3)."
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [
+    "CD-M1",
+    "CD-M3",
+    "CD-M4"
+   ],
+   "should_fix": [],
+   "must_fix_count": 3,
+   "should_fix_count": 0,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD-M1, CD-M4.",
+    "accessibility": "CD-M3."
+   }
+  }
+ ],
+ "totals": {
+  "items": 32,
+  "must_fix": 9,
+  "should_fix": 12,
+  "under_4": [
+   "C24-P03.craft",
+   "C24-P07.accessibility",
+   "C24-B.craft",
+   "C24-B.clarity",
+   "C24-C.clarity",
+   "C24-C.usefulness",
+   "C24.craft",
+   "C24.usefulness",
+   "C25-X.craft",
+   "C25.craft",
+   "C25.clarity",
+   "AK3.craft",
+   "AK3.accessibility"
+  ],
+  "ready": [
+   "C24-P01",
+   "C24-P02",
+   "C24-P04",
+   "C24-P05",
+   "C24-P06",
+   "C24-P08",
+   "C24-P09",
+   "C24-P10",
+   "C24-P11",
+   "C24-P12",
+   "C24-P13",
+   "C24-P14",
+   "C24-P15",
+   "C24-P16",
+   "C24-P17",
+   "C24-P18",
+   "C24-P19",
+   "C24-P20",
+   "C24-R",
+   "C24-A",
+   "C25-L",
+   "C25-S",
+   "C25-P",
+   "C25-T"
+  ],
+  "not_ready": [
+   "C24-P03",
+   "C24-P07",
+   "C24-B",
+   "C24-C",
+   "C24",
+   "C25-X",
+   "C25",
+   "AK3"
+  ],
+  "specimens_under_the_bar": [
+   "s-24-13-correct",
+   "s-24-5-correct",
+   "s-24-6-correct",
+   "s-24-6-failure",
+   "s-24-8-correct",
+   "s-24-9-correct",
+   "s-25-3-correct",
+   "s-25-6-failure",
+   "s-25-7-correct",
+   "s-25-7-failure",
+   "s-25-opener"
+  ]
+ },
+ "lowest_score_by_item": {
+  "C24-P01": 4,
+  "C24-P02": 4,
+  "C24-P03": 3,
+  "C24-P04": 4,
+  "C24-P05": 4,
+  "C24-P06": 4,
+  "C24-P07": 3,
+  "C24-P08": 4,
+  "C24-P09": 4,
+  "C24-P10": 4,
+  "C24-P11": 4,
+  "C24-P12": 4,
+  "C24-P13": 4,
+  "C24-P14": 4,
+  "C24-P15": 4,
+  "C24-P16": 4,
+  "C24-P17": 4,
+  "C24-P18": 4,
+  "C24-P19": 4,
+  "C24-P20": 4,
+  "C24-R": 4,
+  "C24-A": 4,
+  "C24-B": 3,
+  "C24-C": 3,
+  "C24": 3,
+  "C25-X": 3,
+  "C25-L": 4,
+  "C25-S": 4,
+  "C25-P": 4,
+  "C25-T": 4,
+  "C25": 3,
+  "AK3": 3
+ },
+ "must_fix": {
+  "CD-M1": {
+   "title": "A correct plate prints a head over body text.",
+   "owner": "Engineer R",
+   "what_and_fix": "Where: s-24-8-correct (Rule 24.8), page 5 in its photograph form, a view of A44 drawn by `renderers/report-page.mjs`. What: the first head wraps, and its second line \"keeps shape her day\" prints over the body's first line \"Her question asks who sets\" (1x and 2x at 1440). Fix: in the three-column form, each body starts one unit under its head's last baseline, and the build's overlap check runs on every plate view as well as the twenty pages; rerun A44 and recapture the plate.",
+   "items": [
+    "C24-B",
+    "C24",
+    "AK3"
+   ]
+  },
+  "CD-M2": {
+   "title": "Page 3: the widow and two baselines (15-CD-1).",
+   "owner": "The editor; Engineer R",
+   "what_and_fix": "Where: page 3 and s-24-6-correct; `phase4_ch24_words.py`, `report-page.mjs` (R03). What: \"Open while Maria T. is / free\" leaves \"free\" alone, and the bodies start on two baselines because the middle head takes one line. Fix: the editor breaks the head by sense, \"Open while / Maria T. is free\"; Engineer R sets all three bodies on one baseline one unit under the deepest head.",
+   "items": [
+    "C24-P03",
+    "C24"
+   ]
+  },
+  "CD-M3": {
+   "title": "Page 7: the free hours rest on a 1.81 to 1 fill with no words.",
+   "owner": "Engineer P (S109 through `ch24_25_chart_specs.py`); the editor's words",
+   "what_and_fix": "Where: page 7, S109. What: the two light-fill cells for 7 to 9 p.m. measure 1.81 to 1 against Newsprint and carry no label; every other light-fill mark in the brief has its value as text. Fix: label each row's span at its end, \"9 a.m. to 5 p.m.\" and \"7 to 9 p.m.\", or give the free cells a fill at 3 to 1 or more; check the reading PDF's alt says the same.",
+   "items": [
+    "C24-P07",
+    "AK3"
+   ]
+  },
+  "CD-M4": {
+   "title": "A45's back breaks a citation across its columns.",
+   "owner": "Engineer P (`renderers/print-piece.mjs`)",
+   "what_and_fix": "Where: the explainer's back, notes and sources. What: the left column ends \"July 1, 2025, New Mexico. Retrieved\" and the right opens \"December 1, 2026. Louisiana Legislature\", so a date reads as a heading. Fix: break the block between citations, never inside one (each citation kept whole in its column), then rebuild A45 and both PDFs.",
+   "items": [
+    "C25-X",
+    "AK3"
+   ]
+  },
+  "CD-M5": {
+   "title": "Rule 24.6's failure shows no words.",
+   "owner": "The design director (`phase4_ch24_build.py`); the editor's words",
+   "what_and_fix": "Where: s-24-6-failure. What: the plate is gray bars, so the fault its caption names, a summary that says the budget \"shows a clear pattern\" and gives no figure, never appears. Fix: set that summary's head and sentence in the frame at the page's styles, beside nothing else, so the missing figure is visible.",
+   "items": [
+    "C24-B",
+    "C24"
+   ]
+  },
+  "CD-M6": {
+   "title": "Rule 24.13's correct plate shows a headline only.",
+   "owner": "Engineer R (the view's crop); the design director",
+   "what_and_fix": "Where: s-24-13-correct. What: the caption reads \"Page 18's first two records and their sources, at true size\", and the plate shows page 18's kicker and headline alone. Fix: crop the view to the table's head and first two rows, or change the caption to what the plate shows; the first is the rule's point.",
+   "items": [
+    "C24-C",
+    "C24"
+   ]
+  },
+  "CD-M7": {
+   "title": "Chapter 24 names no templates and plans no length but 20.",
+   "owner": "The design director (`phase4_ch24_build.py`); the editor's words",
+   "what_and_fix": "Where: Rule 24.12's specs (\"Lengths: 4, 8, 12, 16, 20 or 24 pages\") and the chapter as a whole. What: the instruction says \"Build a report from named page templates\", but the guide never lists them, and the lengths table of hand-over 5.1 (pages in order for 4, 8, 12, 16, 20 and 24) lives only in `20261205_Chapter-24-Twenty-Page-Specs.md`. Fix: print hand-over 5.1's table and its rules for any length in Rule 24.12 (or 24.4), and a templates list naming each template by the page that shows it (the content file's eighteen `template` names), so a producer can plan Research brief 02 at any length from the guide.",
+   "items": [
+    "C24-C",
+    "C24"
+   ]
+  },
+  "CD-M8": {
+   "title": "Two chapter 25 failures are drawn wrong.",
+   "owner": "The design director (`phase4_ch25_build.py`, `f_red_blue` and `f_crowded_date`)",
+   "what_and_fix": "Where: s-25-6-failure, s-25-7-failure. What: the SVG is 240 wide and its labels start at x 204, so \"Party A\" and \"Party B\" clip to \"PART\"; the date sets at Figure size in a 12rem box with `overflow-wrap:anywhere`, so it breaks mid-word. Fix: widen the viewBox (or end the lines earlier) so both labels show whole; set the date on one line, \"Thursday, November 5\", in Inter Tight 800 at -0.03 em at a sign size, with the Inter 700 +0.03 em line under it for comparison, and drop `overflow-wrap:anywhere`.",
+   "items": [
+    "C25"
+   ]
+  },
+  "CD-M9": {
+   "title": "Chapter 25's captions promise what the plates do not show.",
+   "owner": "The editor (`phase4_ch25_words.py`); the design director if the distances are drawn",
+   "what_and_fix": "Where: s-25-7-correct (\"The poster with its distance table\"), s-25-3-correct (\"at true size\", drawn at about 43 percent at 1440 px), s-25-opener (\"the explainer's two faces, the letterhead, three slides, the poster and the tent\", over a plate of the explainer's front and the poster). Fix: each caption says what the plate shows and at what scale, as Rule 25.5's does; better, draw each poster line's size and reading distance in 25.7's margin, since that is what the rule teaches.",
+   "items": [
+    "C25"
+   ]
+  }
+ },
+ "should_fix": {
+  "CD-S1": {
+   "what_and_fix": "The cover's three part titles start 2.5 px apart (proportional 01, 02, 03); set the numerals in tabular figures or a fixed column.",
+   "owner": "Engineer R"
+  },
+  "CD-S2": {
+   "what_and_fix": "Page 9 never glosses \"Illustration\", the label on every evidence page; callout 1's explanation names it (\"its label, here Illustration: invented values that show how something works\").",
+   "owner": "The editor"
+  },
+  "CD-S3": {
+   "what_and_fix": "Page 19's \"How we made it\" repeats page 18's \"What is invented\" sentence word for word on the same spread; page 19 drops it and points to page 18.",
+   "owner": "The editor"
+  },
+  "CD-S4": {
+   "what_and_fix": "Page 13: put each event's number on its dot (the second look asked for both dots and labels), so the axis reads 1 to 6 left to right while the labels stack as the geometry needs.",
+   "owner": "Engineer P (S110)"
+  },
+  "CD-S5": {
+   "what_and_fix": "Page 12's cards repeat their titles under the units' words (second look, open); drop the card titles.",
+   "owner": "Engineer R or the design director"
+  },
+  "CD-S6": {
+   "what_and_fix": "A45 front: give the pointer line two units above the stepper, or set it under block 01; and \"Eight states ran their primaries this way on December 1, 2026\" becomes \"Eight states used this type as of December 1, 2026.\"",
+   "owner": "Engineer P; the editor"
+  },
+  "CD-S7": {
+   "what_and_fix": "15-MS-1 stands: slide 2's foot needs its position in the deck, in slide 3's form (\"02 Who it leaves out · 5 of 12\").",
+   "owner": "The editor, then Engineer P"
+  },
+  "CD-S8": {
+   "what_and_fix": "15-MS-2: the baseline holds, as measured; start the \"Bring a question\" block at the third agenda column's edge, wrapping to two lines.",
+   "owner": "Engineer P"
+  },
+  "CD-S9": {
+   "what_and_fix": "Rule 24.5's right frame shows the cover with no masthead or title; draw the whole cover. Rule 24.9's correct plate stops above the drawing; crop page 11 to include the bars and source.",
+   "owner": "The design director; Engineer R"
+  },
+  "CD-S10": {
+   "what_and_fix": "Chapter 25's opener is a stack of two pieces; draw the family on one stage at one scale (explainer front, letterhead, a slide, the poster, the tent standing), each named with its size, so the first screen says what the chapter holds.",
+   "owner": "The design director; Engineer P"
+  },
+  "CD-S11": {
+   "what_and_fix": "The reader: center a lone page (cover, back cover) in the spread frame at wide widths; wrap the strip to rows of three views under 48em as hand-over 5.3 sets, and mark the current view in it.",
+   "owner": "Engineer R"
+  },
+  "CD-S12": {
+   "what_and_fix": "Rule 25.9's preflight table prints \"1 pages\" and reads as a log (\"Fonts embedded: 4; as Type 3: 0. Passes.\"); singular where one, and a value and a pass mark a cell.",
+   "owner": "Engineer P (`preflight_summary.py`)"
+  }
+ },
+ "named_places": {
+  "1_register_rows": "15-CD-1: open, confirmed on page 3's proof and on s-24-6-correct, and sharpened: the bodies also sit on two baselines (CD-M2). 15-CD-2: A45 scored, craft 3 on the back's broken citation (CD-M4), the rest 4. 15-CD-3: closes for pages 9, 12, 13 and 15 and A46, which pass; pages 3 and 7 carry as CD-M2 and CD-M3. Page 9's callout 6 level with the Access bar, the main session's call, is accepted.",
+  "12_template_system": "Not from the guide as built. A producer can copy Research brief 01 at 20 pages, but the chapter names no templates and gives the lengths as one row; hand-over 5.1's table of pages in order for 4, 8, 12, 16, 20 and 24 pages lives only in the specs file (CD-M7). With that table and a templates list in Rule 24.12, yes.",
+  "13_v5_against_edition_06": "Far beyond V5, page by page, and at the level of a leading studio in its system, pacing and typography; short of it in two drawings (pages 7 and 13) and in label density on the evidence pages. See the review's verdict.",
+  "16_board_3": "See board_3_must_show."
+ },
+ "v5_against_edition_06": [
+  {
+   "v5": "Page 1, cover with a black photo box",
+   "e06": "Page 1, the crop of B and the three parts",
+   "verdict": "Far better: one focal element and the book's shape on its cover."
+  },
+  {
+   "v5": "Page 2, an icon list",
+   "e06": "Pages 2 and 3, the map and the answer on one rule line",
+   "verdict": "Far better: a reader who stops at page 3 has the three findings with units."
+  },
+  {
+   "v5": "Page 4, one dark page",
+   "e06": "Pages 4, 8 and 14, three openers with numerals and pillars",
+   "verdict": "Far better: the argument turns where the hand feels it."
+  },
+  {
+   "v5": "Page 7, red spent on a budget bar",
+   "e06": "Pages 10 and 11, the route and the budget in subject ink",
+   "verdict": "Better and more disciplined: red is kept for the ask."
+  },
+  {
+   "v5": "Page 8, 5 against 3 with grid icons",
+   "e06": "Pages 12 and 13, 5 against 4 with named owners, and a timeline",
+   "verdict": "Better and consistent with the record; the timeline's drawing is the weakest in the book."
+  },
+  {
+   "v5": "Page 9, a house icon and 20",
+   "e06": "Pages 6 and 7, the household's month and day",
+   "verdict": "Far better on page 6; page 7's day chart reads but is small and leans on a faint fill."
+  },
+  {
+   "v5": "Page 10, a checklist with a small red ampersand",
+   "e06": "Pages 15, 16 and 17, the moves, the ask card and the follow-through",
+   "verdict": "Far better: the step has its own page and the brief promises a date to report back."
+  },
+  {
+   "v5": "Pages 11 and 12, sources and back cover",
+   "e06": "Pages 18, 19 and 20",
+   "verdict": "Better; the back cover is the same locked page."
+  }
+ ],
+ "board_3_must_show": [
+  "The twenty pages as the booklet opens, at true size, beside V5's twelve, each V5 page matched to the pages that replace it (the table in this review).",
+  "Each Must fix that touched a page, plate or piece before and after at true size: page 3, page 7's chart, s-24-8-correct, A45's back, s-25-6 and s-25-7's failures.",
+  "The five pieces at true size or at a stated scale: the explainer's two faces, the letterhead, the three slides, the poster with a full-resolution crop of its venue block, the tent flat and standing.",
+  "The CMYK values by name for Dustin's word (DR-356), each marked to be proofed.",
+  "The poster's headline against ADA 703.5's spacing beside Inter 700 at +0.03 em (15a-DD-1), for his decision.",
+  "The simulated press readings, with the five rows that wait on a printed proof (15a-DD-2, 15a-DD-3, DD15-6, 15-DV-4, EP15-6).",
+  "DR-409's shares: the cover 78.9 percent, the openers as dark panels, the twenty pages at 73.9.",
+  "The lengths table as page plans for 4, 8, 16 and 24 pages, once CD-M7 lands."
+ ],
+ "distinctiveness_test": [
+  {
+   "view": "Pages 6 and 7, wordmark covered by eye",
+   "verdict": "Read as ours: Inter Tight 800 set tight, the dot-grid lockmark at the recto's kicker, the Illustrative chips, the 198 pt figures on Newsprint."
+  },
+  {
+   "view": "Pages 16 and 17",
+   "verdict": "Read as ours at once: the wordless red band with its Charcoal keyline and the date at scale."
+  },
+  {
+   "view": "A45's front",
+   "verdict": "Read as ours: the stepper's numbered circles, the chips and the ask band."
+  }
+ ],
+ "risks_for_dustin": [
+  "Label density: an evidence page can carry Illustrative at the kicker, Illustration at the evidence line and Illustrative data on the chart within 30 px (page 10). It is honest and settled (DR-360, Rule 13.1), but it reads as noise to a designer's eye. I would keep it and watch for readers who stumble.",
+  "No photography. The brief prints in its crop-of-B and short forms, so its pages are all type and drawings. A commissioned cover and page 5 would lift it most; the system already holds Rule 24.8's shot words.",
+  "The drawings are the kit's forms. Pages 7, 10 and 13 read clearly and every figure is checkable, but none is a bespoke drawing a jury would remember. I recommend keeping the kit (DR-52 to DR-61) and spending effort on labels, not new forms.",
+  "Page 8's Prussian waits on the press proof (DD15-6)."
+ ],
+ "questions_for_dustin": [],
+ "questions_note": "None new from my lens; 15a-DD-1 and DR-356 are on board 3's list.",
+ "weight": {
+  "page_bytes": 15343218,
+  "chapter_24_bytes": 399240,
+  "chapter_24_allocation": 520000,
+  "chapter_25_bytes": 218658,
+  "chapter_25_allocation": 240000,
+  "projection": "15.89 MB",
+  "note": "Figures from the brief; I measured none. CD-M7 adds a table of a few kilobytes inside chapter 24's room. I saw no plate whose bytes a reader never meets, but did not measure."
+ },
+ "decisions": [
+  "- D4-xxx | 15-CD-3 closes for pages 9, 12, 13 and 15 and A46, which pass at 4 or more; pages 3 and 7 carry as CD-M2 and CD-M3 | The second look's faults on those pages are fixed on the build of record",
+  "- D4-xxx | Page 9's callout 6 level with the Access bar stands | The main session's call in addendum 7.4; the callout reads at true size"
+ ],
+ "tested": [
+  "Read CLAUDE.md, my role file, the review brief whole, the decision log from chat 15 on (row heads), Master Brief section 6, the register's chat 15 rows and its outcomes, and chat 15's creative director notes.",
+  "Viewed the twenty A44 proofs at true size as eleven views, V5's contact sheet beside them; cropped pages 1, 3, 7, 9, 13 and 16 at 2x.",
+  "Measured page 7's light-fill cells at 1.81 to 1 against Newsprint; the 10 and 12 figure feet at 2x (1192 and 1187 px); scanned all twenty proofs for RGB 78, 83, 91 (only antialiased pixels on pages 1 and 19).",
+  "Viewed A45's two faces at true size and cropped both at 2x; read A45's reading PDF by pdftotext -layout for the source flow.",
+  "Viewed A46, A47's three slides, A48 (full-resolution crops of its head, ampersand and venue block) and A49 flat and standing.",
+  "Read the .pptx with python-pptx: three slides, live titles, notes of 223, 463 and 1,350 characters.",
+  "Viewed every chapter 24 and 25 plate at 1440 px (contact sheets and grids), both openers at 390 px, and s-24-5-correct, s-24-6-failure, s-24-8-correct, s-25-6-failure and s-25-7-failure at 2x.",
+  "Read chapters 24 and 25's rules, reasons, specs and captions from their JSON files, and the generator code for the two broken failure drawings.",
+  "One browser (after browsers.sh said OK): the reader turned five times at 1440 and 390 px, screenshots and status lines read, browser closed."
+ ],
+ "not_tested": [
+  "No reading or press PDF opened beyond pdftotext on A45; no veraPDF, pdffonts or color conversion.",
+  "No keyboard walk, forced colors or screen reader; the reader's accessibility is the accessibility reader's.",
+  "Plates at 1024 and 360 px and the Charcoal stage not viewed; plates at 390 px only for the openers.",
+  "V5's single pages not opened at true size; the comparison rests on the contact sheet.",
+  "Every alt against its page (ED15-3) not read.",
+  "Rule 05.1's shares not measured; weight not measured.",
+  "No other reader's report read before scoring."
+ ]
+}
