@@ -161,15 +161,15 @@ _PAGES = {
         'grade_line': 'From the town’s records, as this brief draws them',
         'chart_label': LABEL_DATA,
         'findings': [
-            {'figure': '0', 'head': 'Hours open while Maria T. is free',
+            {'figure': '0', 'unit': 'hours a week', 'head': 'Open while Maria T. is free',
              'text': ('The service keeps its hours from 9 a.m. to 5 p.m. on weekdays, while Maria T. is at work. She '
                       'is free from 7 to 9 p.m., after it closes.'),
              'pages': 'Part one, pages {opener_1} to {day}'},
-            {'figure': '40', 'head': 'Units of 100 for public hours',
+            {'figure': '40', 'unit': 'units of 100', 'head': 'Pay for public hours',
              'text': ('The council sets the service’s hours, and 40 of its 100 units pay for them. A resident’s '
                       'question reaches the council in four steps, one fewer since March 2026.'),
              'pages': 'Part two, pages {opener_2} to {timeline}'},
-            {'figure': '3', 'head': 'Minutes to speak on November 10',
+            {'figure': '3', 'unit': 'minutes a speaker', 'head': 'At public comment on November 10',
              'text': ('Public comment opens the council’s meeting at 7 p.m. Sign in by 6:45 p.m. to speak, and page '
                       '{after} says what we check once the council decides.'),
              'pages': 'Part three, pages {opener_3} to {after}'},
@@ -253,6 +253,7 @@ _PAGES = {
         'evidence_label': 'Illustration',
         'grade_line': 'From her household’s budget for one month',
         'figure': '20',
+        'unit': 'units of 100 left after the bills',
         'chart_title': ['Maria T.’s household', 'keeps 20 units of 100', 'after the bills.'],
         'measure_line': 'Units of her household’s income in one month, each one percent of what it brings in.',
         'chart_label': LABEL_DATA,
@@ -286,6 +287,7 @@ _PAGES = {
         'evidence_label': 'Illustration',
         'grade_line': 'From the service’s posted hours and her work schedule',
         'figure': '0',
+        'unit': 'hours a week, open while she is free',
         'chart_title': ['She is free for none', 'of the 40 hours a week', 'the service is open.'],
         'measure_line': 'One weekday, 7 a.m. to 11 p.m., in two-hour blocks: the service’s open hours and her free hours.',
         'chart_label': LABEL_DATA,
@@ -336,7 +338,7 @@ _PAGES = {
         'kicker': 'Reading the evidence',
         'label': LABEL,
         # Answers page 8's question across the spread (the creative director's Should 11).
-        'headline': ['What its label allows.'],
+        'headline': ['The record shows', 'what its label allows.'],
         'intro': ('The next four pages draw the town’s record, each drawing with the same parts in the same order. Red '
                   'marks one thing in this brief: the step you can take, on page {meeting}.'),
         'example': 'page {budget}',
@@ -572,7 +574,9 @@ _PAGES = {
         'meeting': {
             'name': 'Town council meeting',
             'day': '10',
-            'date_lines': ['Tuesday,', 'November 10, 2026,', '7 p.m.'],
+            # The big "10" carries the day, so the lines beside it name the weekday, month and year, and the time; the
+            # reading PDF reads the block once as `date` (the creative director's first look, change 9).
+            'date_lines': ['Tuesday', 'November 2026', '7 p.m.'],
             'date': 'Tuesday, November 10, 2026, 7 p.m.',
             'place': 'Council chamber, second floor',
             'step': 'Sign in with the town clerk by 6:45 p.m. to speak during public comment.',
@@ -870,6 +874,8 @@ CHARTS = {
     'S108': {
         'page': 'household',
         'title': 'Maria T.’s household keeps 20 units of 100 after the bills.',
+        # Broken by sense, with hard breaks, so no word stands alone (the creative director's first look, change 5).
+        'title_lines': ['Maria T.’s household', 'keeps 20 units of 100', 'after the bills.'],
         'reader_question': 'How much of one household’s income is left after the bills?',
         'steps': ['Income', 'Housing', 'Other costs', 'Left over'],
         'key_costs': 'Paid out',
@@ -962,9 +968,9 @@ A03 = {
     'title': 'Oath & Action, Research brief 01, page 3: Key findings (studio sample)',
     'alt': ('A sample of page 3 of Oath & Action’s Research brief 01, key findings, on US Letter: the lockmark and the '
             'label Key findings at the head, the headline A useful question has a clear address., an intro about a '
-            'town’s budget for one public service, and three findings side by side, headed Where the money goes, Who '
-            'decides and Why the hours matter, each led by an invented figure, 40, 4 and 20, under one Illustrative '
-            'data label.'),
+            'town’s budget for one public service, and three findings side by side, one for each part, each led by an '
+            'invented figure, 0 hours a week, 40 units of 100 and 3 minutes a speaker, under one Illustrative data '
+            'label.'),
     'plate_line': ('Every figure on the page is invented, as our fifth edition printed it, and the label at the '
                    'page’s head says so.'),
     'census_note': ('V5’s full words replace the four completions (chat 15a, '
@@ -1195,8 +1201,8 @@ R['24.6'] = {
               ('Shorter issues', 'In 12 or 16 pages, the summary may set four figures in the kit’s indicator row')],
     'builders': ['Write the findings last, from the pages they summarize.'],
     'correct_caption': 'Page 3’s first finding: its figure, its part’s pages, its head and its sentences.',
-    'correct_alt': ('A large 0 above the words “hours in Maria T.’s weekday when the service is open and she is free”, '
-                    'beside a head and two sentences.'),
+    'correct_alt': ('A large 0 above the words “hours a week”, then the head “Open while Maria T. is free” and two '
+                    'sentences.'),
     'failure_caption': ('<strong>Fails Rule 24.6.</strong> The summary says the budget “shows a clear pattern” and '
                         'gives no figure, so a reader has nothing to check.'),
     'failure_alt': 'A summary page of three paragraphs with no figures in them.',

@@ -146,7 +146,7 @@ def _decoder(fonts):
     return dec
 
 
-def halo_paths(page, rep, writer):
+def halo_paths(page, rep, writer, mixed=False):
     """Chromium writes a halo label twice, the halo's copy first in its own Type 3 font; that copy becomes paths, each glyph
     drawn once as a form (its outline from the font's own glyph procedure) and placed where the text drew it."""
     fonts = page["/Resources"].get_object().get("/Font") or {}
@@ -179,17 +179,26 @@ def halo_paths(page, rep, writer):
             continue
         names = {str(args[0]) for args, op in body if op == b"Tf"}
         fill_names = {str(args[0]) for args, op in ops[c + 1:d] if op == b"Tf"}
-        if names & fill_names or not all(fonts.get(n) is not None and fonts[n].get_object().get("/Subtype") == "/Type3" for n in names):
+        t3 = lambda n: fonts.get(n) is not None and fonts[n].get_object().get("/Subtype") == "/Type3"
+        # mixed (the press file only, chat 15): Chromium may set some of a halo's glyphs in the face's own CID font, painted
+        # under the fill's identical glyphs; those are left out, the Type 3 glyphs become paths
+        ok = all(t3(n) for n in names) if not mixed else (any(t3(n) for n in names) and all(
+            t3(n) or (fonts.get(n) is not None and fonts[n].get_object().get("/Subtype") == "/Type0") for n in names))
+        if names & fill_names or not ok:
             continue
         out, tlm, font, size = [], None, None, None
         for args, op in body:
             if op == b"Tf":
                 font_name = str(args[0])
                 font, size = fonts[font_name].get_object(), float(args[1])
+                if font.get("/Subtype") != "/Type3":
+                    font = None   # mixed: a CID glyph of the halo, painted under the fill's own; left out
             elif op == b"Tm":
                 tlm = [float(x) for x in args]
             elif op == b"Td":
                 tlm = _mul([1, 0, 0, 1, float(args[0]), float(args[1])], tlm)
+            elif op == b"Tj" and font is None:
+                continue
             elif op == b"Tj":
                 fm = [float(x) for x in font["/FontMatrix"]]
                 enc = font["/Encoding"].get_object()["/Differences"]

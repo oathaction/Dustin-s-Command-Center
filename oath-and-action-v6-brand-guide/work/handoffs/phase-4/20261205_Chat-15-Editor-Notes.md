@@ -6,6 +6,7 @@ Written December 5, 2026 by the editor (oa-editor). Started 01:15 UTC.
 
 - 01:15 UTC: reading the brief, chapter 02's rules and chat 15a's words.
 - 01:23 UTC: item 1's first pass done: both modules written with chat 15a's words carried across (checked by script, "Tested"). The shape is under "Contracts" below, for the design director and both engineers. Next: item 2, the open rows; then item 3 once "Running order: done" appears.
+- 02:07 UTC: the fix round of addenda 7.2 and 7.3 done (Done, item 9); handed back.
 - 02:02 UTC: items 1 to 5 done or written as "Not fixed" (ED15-1 to ED15-3). Both generators' `--check` report 0 words not written. Handing back.
 - 01:58 UTC: the twenty pages now carry hand-overs 3 and 4's slot keys (Contracts, "Aligned at 01:58 UTC"); item 4's rules written for both chapters (`W`, `R`); `HYPHENATION` in both modules; the charts' words for S99 to S110; Engineer R's, Engineer P's, the design director's and the data lead's word requests answered (Requests, ED15-R3). Next: a full read of every word, then the hand-back.
 - 01:44 UTC: item 3's twenty pages rewritten to addendum 7.1's Musts (acts 4 to 7, 8 to 13, 14 to 17; end matter 18 and 19; page 19 About this brief; notes as rail entries; page 10 without a headline and page 11's spread headline; one finding a part on page 3; red on page 16 alone; the clerk's reason) and to DV15-7 and DV15-10; the charts' words added as `CHARTS`. Contracts updated. Next: item 4, the rules' words, while the design director revises hand-over 1 and takes the Shoulds.
@@ -112,6 +113,17 @@ Neither engineer nor the design director had written a contract at 01:23 UTC, so
 
 8. **The generators' words (02:00 UTC).** The design director's `phase4_ch24_build.py` and `phase4_ch25_build.py` read keys I had not written: `W['opener_alt']` (chapter 24's is the pacing strip's alt), each chapter's `opener_caption`, Rule 24.10's `fail_figures`, 24.11's `fail_band_words`, 24.12's `fail_tagline`, 25.2's `names` (by palette key) and `table_head`, 25.3's `fail_title`, 25.4's `fail_lines`, 25.6's `fail_labels`, 25.7's `fail_date`, 25.9's `table_head` and its failure caption and alt. All written; both generators' `--check` now report "0 words not written yet".
 
+9. **The fix round (addenda 7.2 and 7.3, 02:05 to 02:07 UTC).**
+   - Change 3, page 9's headline: "The record shows / what its label allows."
+   - Change 5, S108's title: `CHARTS['S108']['title_lines']`, "Maria T.’s household / keeps 20 units of 100 / after the bills.", the same hard breaks as page 6's `chart_title`, so no word stands alone.
+   - Change 6, the explainer's front: the stepper keeps the bill, "Step 2 of 6: Hearing" and the check date; its hearing sentence is cut (`tracker['hearing']` is gone), and "Room A-1", a real State House room, leaves the invented hearing.
+   - Change 7, the explainer's date: the sheet is dated December 1, 2026, the day its three sources were read, so none postdates it. The date sits in the foot (`front['foot']['date']`), and the counts, the chart's title, alt, measure line and source line say "December 1, 2026", the day the research lead verified them (DV15a-15). The invented hearing is Tuesday, December 15, and the testimony deadline Monday, December 14, each with its own label in block 3; the ask reads "Send testimony by December 14"; the check date is December 1, 2026. The letterhead (dated December 1, 2026, "for December 15") and the slide cover ("on December 15, 2026") follow the same hearing. S106's table caption and S107's title and measure line follow.
+   - ED15-1 (addendum 7.2): the explainer's kicker is "Explainer · Reform 101" (`front['kicker']`; `series_line` is gone).
+   - Change 8, page 2: page 13 is "The timeline" since 01:58 UTC. "Sources and methods" measures 113.5 pt at 11 pt body and 149.3 pt at H4 14 pt (static Inter, an upper bound): in the act columns' 11 pt style it fits the 120 pt name column; at H4 the column must widen to about 170 pt with the folio, or the end-matter row takes the act columns' style. The name stays, since it is page 18's one name.
+   - Change 9, page 16: `meeting['date_lines']` are "Tuesday / November 2026 / 7 p.m."; `meeting['date']` gives the whole date once, "Tuesday, November 10, 2026, 7 p.m.", for the reading PDF.
+   - Units (change 2 and 4): page 3's findings carry `unit` ("hours a week", "units of 100", "minutes a speaker"), and their heads no longer repeat it ("Open while Maria T. is free", "Pay for public hours", "At public comment on November 10"); page 6's `unit` "units of 100 left after the bills" and page 7's "hours a week, open while she is free".
+   - A03's alt and Rule 24.6's correct alt follow page 3's new heads and units. Rule 25.9's table head now matches Engineer P's preflight summary's columns: Piece, Size and boxes, Fonts, Images, Ink, Reading file.
+
 ## Contradictions found
 
 Between a stated rule and a demonstration, with location:
@@ -124,6 +136,12 @@ Between a stated rule and a demonstration, with location:
 7. **DR-308 against the design director's colophon row.** DR-308 itself says DR-102 holds for the colophon, and DR-102 prints no address there; the colophon names "the editor" alone (routine call).
 
 ## Requests
+
+### ED15-R4, after the fix round (02:07 UTC)
+
+1. **Engineer P:** the explainer's front no longer has `series_line` or `tracker['hearing']`; it has `kicker` ("Explainer · Reform 101") and `foot['date']` ("December 1, 2026"). Block 3 ends in two labeled runs (the hearing and the deadline).
+2. **Data lead:** S106's counts are dated December 1, 2026 (the research lead's verification date) and S107 reads "as of December 1, 2026", with the invented hearing on December 15, 2026; please move the dates in `eac-primary-types-2026-counts` and `illustrative-explainer-h99011-actions`. S108's `title_lines` give the hard breaks.
+3. **Design director:** `phase4_ch25_build.py --check` stops at `s-25-9-correct: literal color outside var()`, raised in the preflight table built from Engineer P's summary, whose cells are dicts of raw data; my words there are the six heads alone. Page 2's "Sources and methods" needs the 11 pt style or a wider name column (Done, item 9).
 
 ### ED15-R3, answers to the word requests in the others' notes (01:58 UTC)
 
@@ -169,6 +187,7 @@ Answering your DV15-10 and Request 2. I take your dates and your day, with one c
 - Dates' weekdays by Python's calendar: December 9, 2025, March 3, 2026, September 15, October 13, November 10, 2026 and January 12, 2027 are Tuesdays; October 26 and November 9, 2026 are Mondays; October 27, 2026 is a Tuesday.
 - Widths measured on static Inter (Regular, Bold, ExtraBold) with Pillow at the set size, as an upper bound for Inter Tight: the data slide's two title lines, the content slide's body and source line, the letterhead's first line, the explainer's grade line, page 8's former intro, the column heads and the contents' names.
 - Every module runs with `python3 -I` and prints JSON for `all`, `A44`, `charts` and each piece.
+- 02:06 UTC, under the build lock: `phase4_ch24_build.py --check` reports "13 rules, 27 specimens built … 0 waiting, 0 words not written yet"; `phase4_ch25_build.py --check` stops at `s-25-9-correct: literal color outside var()` (Requests, ED15-R4, item 3). Sweep rerun: no dash, no listed word, no straight quote, locked lines exact; `record_check.py`: 0 faults.
 - 02:01 UTC: the design director's `phase4_ch24_build.py --check` and `phase4_ch25_build.py --check` (they build in memory and write nothing): "13 rules, 19 specimens built … 0 words not written yet" and "9 rules, 14 specimens built … 0 words not written yet". I ran them without the build lock, since `--check` writes no file; the lock was not taken.
 - `HYPHENATION`'s breaks checked by script: each word eight letters or more, each break four letters or more from either end.
 

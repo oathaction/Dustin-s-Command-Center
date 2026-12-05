@@ -63,9 +63,11 @@ PIECES = {
             'alt': ('The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, '
                     'explained., three numbered blocks on the rule now, who it leaves out and the bill, a tracker for '
                     'H.99011, an Illustrative bill, at step 2 of 6, and a card under a red band asking for testimony '
-                    'by October 27. Its words follow below.'),
+                    'by December 14. Its words follow below.'),
             'masthead_read_aloud': 'Oath & Action, Explain',
-            'series_line': 'Reform 101 · October 2026',
+            # Rule 01.21 (addendum 7.2, ED15-1): the short line above the headline is the kicker; the date moves to the
+            # foot. The sheet is dated December 1, 2026, the day its sources were read, so none postdates it.
+            'kicker': 'Explainer · Reform 101',
             'headline': 'Open primaries, explained.',
             'standfirst': ('What the rule says, who it leaves out and how to tell the committee what you think of a bill '
                            'that would change it.'),
@@ -73,56 +75,58 @@ PIECES = {
                 {'label': '01 The rule now',
                  'text': [_run('In Massachusetts, a voter enrolled in a party votes only in that party’s primary, and '
                                'an unenrolled voter, who belongs to no party, chooses one party’s ballot. Eight states '
-                               'ran their primaries this way on October 1, 2026.')]},
+                               'ran their primaries this way on December 1, 2026.')]},
                 {'label': '02 Who it leaves out',
                  'text': [_run('Where the general election is easy to predict, the primary decides the seat. A voter '
                                'enrolled in another party has no say in that primary.')]},
                 {'label': '03 The bill',
                  'text': [_run('H.99011', LABEL),
                           _run(' would let a voter enrolled in one party choose any party’s primary ballot, as the 15 '
-                               'states with open primaries do. The committee hears it on October 28. Written testimony '
-                               'is due by Tuesday, October 27.')]},
+                               'states with open primaries do.'),
+                          _run(' The committee hears it on Tuesday, December 15.', LABEL),
+                          _run(' Written testimony is due by Monday, December 14.', LABEL)]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
             'tracker': {
                 'bill': [_run('H.99011', LABEL)],
                 'step': 'Step 2 of 6: Hearing',
-                'hearing': ['The committee hears it on October 28 at 10 a.m. in Room A-1.',
-                            'Written testimony is due by Tuesday, October 27.'],
-                'checked': [_run('Checked October 20, 2026', LABEL)],
+                # The hearing's date and the deadline print in block 3 and on the ask; the stepper repeats neither.
+                'checked': [_run('Checked December 1, 2026', LABEL)],
             },
             'your_move': {
                 'label': 'Your move',
                 'text': [_run('Our script at oathandaction.org/act/h99011', LABEL),
                          _run(' helps you tell the committee what you think, for or against, in 90 seconds of '
                               'testimony.')],
-                'action': 'Send testimony by October 27',
+                'action': 'Send testimony by December 14',
             },
             # Rule 08.2's footer: the lockmark, then the tagline as live text, and the address at the right.
             'foot': {
                 'tagline': TAGLINE,
+                'date': 'December 1, 2026',
                 'address': [_run(ADDRESS, LABEL)],
                 'lockmark_read_aloud': LOCKMARK_READ,
             },
         },
         'back': {
-            'alt': ('The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on October 1, '
+            'alt': ('The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on December 1, '
                     '2026, with Massachusetts’s type the dark bar, what each type means and the sources. Its words '
                     'follow below.'),
             'kicker': 'Primary types by state',
             'evidence_label': 'Finding',
             'grade_line': 'Documented: a federal table of state laws and two newer laws',
-            'chart_title': ('On October 1, 2026, Massachusetts was one of eight states whose primaries were open to '
+            'chart_title': ('On December 1, 2026, Massachusetts was one of eight states whose primaries were open to '
                             'unaffiliated voters.'),
-            'chart_alt': ('Bar chart of the 50 states by primary type on October 1, 2026: closed 9, partially closed 9, '
+            'chart_alt': ('Bar chart of the 50 states by primary type on December 1, 2026: closed 9, partially closed 9, '
                           'partially open 4, open to unaffiliated voters 8, Massachusetts among them, open 15 and '
                           'multi-party 5.'),
-            'measure_line': ('States by primary type, 50 states, as of October 1, 2026; the District of Columbia is not '
+            'measure_line': ('States by primary type, 50 states, as of December 1, 2026; the District of Columbia is not '
                              'in the count.'),
             'reading_guide': ('The bars run from the most closed type to the most open, with primaries that put every '
                               'party on one ballot last. Massachusetts’s type is the dark bar. Open primaries, the type '
                               'the bill would bring, are the largest group.'),
-            # The counts as of October 1, 2026 (DV15a-15); the data lead's derived file is their one source.
+            # The counts as of December 1, 2026, the day the research lead verified them (DV15a-15); the data lead's
+            # derived file is their one source.
             'bars': [
                 {'label': 'Closed', 'value': 9, 'massachusetts': False},
                 {'label': 'Partially closed', 'value': 9, 'massachusetts': False},
@@ -147,7 +151,7 @@ PIECES = {
                 'Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session, as the Louisiana Secretary of '
                 'State describes it in Types of Elections, primaries from 2026, Louisiana. Retrieved December 1, 2026. '
                 'Our count from the commission’s table, with New Mexico and Louisiana updated to their laws as of '
-                'October 1, 2026; parties set some of these rules, and a state’s type can change between elections. '
+                'December 1, 2026; parties set some of these rules, and a state’s type can change between elections. '
                 'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
             'foot': None,   # as the front's
         },
@@ -160,11 +164,11 @@ PIECES = {
         'name': 'Letterhead',
         'masthead': [[_run('Oath & Action')], [_run(ADDRESS, LABEL)]],
         'wordmark_read_aloud': WORDMARK_READ,
-        'date': 'October 20, 2026',
+        'date': 'December 1, 2026',
         'salutation': [_run('Dear Chair Whitcomb,', LABEL)],
         'paragraphs': [
             [_run('Thank you for scheduling the hearing on H.99011', LABEL),
-             _run(' for October 28. I enclose the one-page explainer we give residents and our 90-second testimony '
+             _run(' for December 15. I enclose the one-page explainer we give residents and our 90-second testimony '
                   'script. Both explain the current rule and what the bill would change, and they show a resident how '
                   'to testify, whatever their view.')],
             [_run('Several of our readers plan to testify in person, some for the first time.')],
@@ -186,7 +190,7 @@ PIECES = {
         'kicker': 'Explainer · Open primaries',
         'title': ['Who votes in the primary', 'that decides the seat?'],
         'tagline': TAGLINE,
-        'audience': [_run('For the committee’s hearing on H.99011', LABEL), _run(' on October 28, 2026')],
+        'audience': [_run('For the committee’s hearing on H.99011', LABEL), _run(' on December 15, 2026')],
         'lockmark_read_aloud': LOCKMARK_READ,
         'speaker_notes': [
             [_run('This briefing asks who votes in the primary that decides the seat. It explains the rule '
@@ -322,13 +326,13 @@ CHARTS = {
     'S106': {
         'piece': 'P01',
         'reader_question': 'How many states hold each kind of primary, and where does Massachusetts fall?',
-        'table_caption': 'States by primary type, October 1, 2026',
+        'table_caption': 'States by primary type, December 1, 2026',
     },
     'S107': {
         'piece': 'P01',
         'reader_question': 'Where is H.99011 on its way to becoming law?',
-        'title': 'On October 20, 2026, H.99011 was at its hearing, the second of six steps.',
-        'measure_line': 'The six steps from filing to the governor, with the date each step was done, as of October 20, 2026',
+        'title': 'On December 1, 2026, H.99011 was at step 2 of 6, its hearing.',
+        'measure_line': 'The six steps from filing to the governor, with the date each step was done, as of December 1, 2026',
         'steps': ['Filed', 'Hearing', 'Committee vote', 'First chamber', 'Second chamber', 'Governor'],
         'now_words': 'Step {n} of 6: {step}',
         'done_words': 'Done, {date}',
@@ -622,8 +626,8 @@ R['25.9'] = {
     'builders': ['Run the preflight script on both files and keep its output with the job.'],
     'correct_caption': 'The preflight table for each piece, with every line checked.',
     'correct_alt': 'A table listing each piece down its side and each preflight check across its top, every cell filled.',
-    'table_head': ['Piece', 'Size and boxes', 'Bleed', 'Fonts', 'Images', 'Inks', 'Total ink', 'Black type',
-                   'Reading file'],
+    # One head a column of Engineer P's preflight summary (its `columns`), with the piece first.
+    'table_head': ['Piece', 'Size and boxes', 'Fonts', 'Images', 'Ink', 'Reading file'],
     'failure_caption': ('<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s '
                         'preflight rejects it and its type prints without hinting.'),
     'failure_alt': 'A preflight report with one row marked as failed: a font embedded as Type 3.',

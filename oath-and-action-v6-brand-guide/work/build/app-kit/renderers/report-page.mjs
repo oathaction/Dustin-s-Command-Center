@@ -241,8 +241,9 @@ function rail(n, ctx, dflt_bl = U(18), floor = 0) {
     h += T('railhead', RAIL_X(n), bl, RAIL_W, tx(e.head), { k: `railhead.${i}`, cls: 'rp-railhead', attrs: `data-kind="${esc(e.kind || 'note')}"` });
     h += T('caption', RAIL_X(n), bl + 13.75, RAIL_W, tx(e.text), { k: `rail.${i}`, cls: 'rp-railtext' });
     const last = bl + 13.75 * lines;
-    next = Math.ceil((last + SYS.b) / SYS.b - 1e-6) * SYS.b;
-    if (last > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the rail's entry ${i + 1} ends on ${r3(last)} pt, under 693`);
+    // the next entry one empty unit under this one's last line (the creative director's change 3), on a unit
+    next = Math.ceil((last + 13.75 + SYS.b) / SYS.b - 1e-6) * SYS.b;
+    if (last > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the rail's entry ${i + 1} ends on ${r3(last)} pt, past 693`);
   });
   return h + `</aside>`;
 }
@@ -496,7 +497,8 @@ TEMPLATES.summary = async (n, P, ctx) => {
   let h = head(n, P);
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  h += evidence(n, U(15), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+  const ev_bl = Math.ceil(Math.max(U(15), U(11) + (LN('intro', 2) - 1) * 22 + U(2)) / SYS.b - 1e-6) * SYS.b, dy = ev_bl - U(15);
+  h += evidence(n, ev_bl, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   // the editor's findings ({figure, head, text, pages}); an older module's parallel parts, figures and acts are read alike
   const F = opt(n, 'findings') || (opt(n, 'parts') || []).map((pt, i) => ({ ...pt, figure: ((opt(n, 'figures') || [])[i] || {}).figure, pages: (opt(n, 'acts') || [])[i] }));
   const parts = F, figs = F, acts = F.map((f) => f.pages);
@@ -506,11 +508,15 @@ TEMPLATES.summary = async (n, P, ctx) => {
   h += parts.slice(0, 3).map((pt, i) => {
     const cx = CX(n, cols[i][0]), w = SPAN(cols[i][1]);
     const hl = LN(`parts.${i}.head`, 1);
-    return `<div class="rp-grp" data-part="finding-${i}">` + RULE(cx, U(17), w, 1.5, '--oa-color-border-strong-on-newsprint')
-      + T('figxl', cx - SB * 99, U(23), w + SB * 99, tx((figs[i] || {}).figure || `⟦A44.${n}.figures.${i}.figure⟧`), { cls: 'rp-fig' })
-      + T('h4', cx, U(25), w, tx(pt.head), { tag: 'h3', k: `parts.${i}.head` })
-      + T('body', cx, U(27), w, tx(pt.text), { k: `parts.${i}` })
-      + T('caption', cx, U(37), w, tx(acts[i] || `⟦A44.${n}.acts.${i}⟧`), { k: `acts.${i}`, cls: 'rp-figcap' }) + `</div>`;
+    // a unit line under the figure where the words carry one (the creative director's change 2; the design director's slot)
+    const unit = pt.unit || (figs[i] || {}).unit;
+    const uy = unit ? SYS.b : 0;
+    return `<div class="rp-grp" data-part="finding-${i}">` + RULE(cx, U(17) + dy, w, 1.5, '--oa-color-border-strong-on-newsprint')
+      + T('figxl', cx - SB * 99, U(23) + dy, w + SB * 99, tx((figs[i] || {}).figure || `⟦A44.${n}.figures.${i}.figure⟧`), { cls: 'rp-fig' })
+      + (unit ? T('caption', cx, U(24) + dy, w, tx(unit), { k: `unit.${i}`, cls: 'rp-figcap' }) : '')
+      + T('h4', cx, U(25) + dy + uy, w, tx(pt.head), { tag: 'h3', k: `parts.${i}.head` })
+      + T('body', cx, U(27) + dy + uy, w, tx(pt.text), { k: `parts.${i}` })
+      + T('caption', cx, U(37) + dy + uy, w, tx(acts[i] || `⟦A44.${n}.acts.${i}⟧`), { k: `acts.${i}`, cls: 'rp-figcap' }) + `</div>`;
   }).join('');
   if (parts.some((_, i) => LN(`parts.${i}.head`, 1) > 2)) ctx.faults.push(`page ${n}: a finding's head takes more than two lines`);
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
@@ -532,10 +538,11 @@ TEMPLATES.opener = async (n, P, ctx) => {
     h += mk(`work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-${pil[0]}-Newsprint.svg`, right - ix1 * s_, cap_top - iy0 * s_, 96, 96, { cls: 'rp-pillar', part: 'pillar', ink: pil[1] });
     h += T('label', right - SPAN(4), U(14), SPAN(4), tx(wd(n, 'pillar')), { cls: 'rp-right', attrs: 'data-part="pillar-word"' });
   }
-  const title = wd(n, 'title', 'lines'), three = title.length > 2;
+  const title = wd(n, 'title', 'lines'), three = LN('title', title.length) > 2;
   const lw = opt(n, 'label'), k = tx(wd(n, 'kicker'));
   h += T('label', x, three ? U(23) : U(27), LIVE_W, lw ? glue_chip(k, lw) : k, { cls: 'rp-kicker', attrs: 'data-part="kicker"' });
-  h += T('display', x, three ? U(27) : U(31), SPAN(10), lines_html(title), { tag: 'h2', attrs: 'data-part="title"' });
+  // the design director's change 1: the question may take all twelve columns, so it sets by sense in two lines
+  h += T('display', x, three ? U(27) : U(31), LIVE_W, lines_html(title), { tag: 'h2', k: 'title', attrs: 'data-part="title"' });
   h += T('intro', x, U(39), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
   return h + foot(n);
 };
@@ -837,8 +844,11 @@ TEMPLATES.ask = async (n, P, ctx) => {
     + `<i class="rp-cardbox" aria-hidden="true" style="left:${x}pt;top:${U(13)}pt;width:${LIVE_W}pt;height:${r3(card_foot - U(13))}pt"></i>`
     + `<i class="rp-band" aria-hidden="true" data-red="working" data-red-job="the step a reader can take now" style="left:${x + 0.75}pt;top:${U(13) + 0.75}pt;width:${LIVE_W - 1.5}pt;height:${SYS.b - 0.75}pt"></i>`
     + RULE(x, U(14), LIVE_W, 0.75, '--oa-color-border-strong-on-newsprint')
+    // the day and the date lines read once, as the editor's full date (the creative director's change 9): one picture named
+    // by it, so the reading PDF tags it a Figure with that /Alt and the words block prints it once
+    + `<div class="rp-grp" role="img" aria-label="${esc(full)}" data-part="date-block">`
     + (day ? T('figxxl', ix - SB * 198, U(27), rx - ix, tx(day), { cls: 'rp-fig', attrs: 'aria-hidden="true" data-part="day"' }) : '')
-    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(date_lines), { tag: 'p', cls: 'rp-tab', attrs: 'data-part="date"' })
+    + T('headline', rx, U(19), x + LIVE_W - 12 - rx, lines_html(opt(n, 'date_lines') || date_lines), { tag: 'p', cls: 'rp-tab', attrs: 'data-part="date"' }) + `</div>`
     + T('intro', rx, U(25), x + LIVE_W - 12 - rx, tx(wd(n, 'place')), { k: 'place', attrs: 'data-part="place"' })
     + T('h3', ix, U(29), iw, tx(wd(n, 'ask')), { tag: 'p', k: 'ask', attrs: 'data-part="step"' })
     + `</div>`;
@@ -1147,7 +1157,7 @@ function page_facts() {
   const root = document.querySelector('.oa-app-art');
   const page = root.querySelector('.rp');
   const o = page.getBoundingClientRect();
-  const out = { baselines: [], words: [], marks: [], reds: [] };
+  const out = { baselines: [], words: [], marks: [], reds: [], nblk: 0, boxes: [] };
   page.querySelectorAll('[data-bl]').forEach((el) => {
     const pr = document.createElement('span');
     pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
@@ -1175,7 +1185,9 @@ function page_facts() {
     for (let e = el; e && e !== page; e = e.parentElement) { const z = parseFloat(getComputedStyle(e).zoom || '1'); if (z && z !== 1) size *= z; }
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     if (el.closest('.rp-hang') && rects.length) { const hang = 0.39 * size; rects[0] = [rects[0][0] + hang, rects[0][1], rects[0][2] - hang, rects[0][3]]; }
-    out.words.push({ text: t, size: Math.round(size * 100) / 100, weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, cls: String(el.getAttribute('class') || ''), rects });
+    const blk = el.closest('[data-bl], .rp-chart, .rp-ph, .rp-chartstand, .rp-tbl, .rp-srctbl, .rp-map, .rp-l6, svg');
+    if (blk && !blk.__rpid) blk.__rpid = ++out.nblk;
+    out.words.push({ blk: blk ? blk.__rpid : 0, foot: !!el.closest('[data-artifact="pagination"]'), text: t, size: Math.round(size * 100) / 100, weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, cls: String(el.getAttribute('class') || ''), rects });
   }
   page.querySelectorAll('svg').forEach((s) => {
     if (s.closest('defs, symbol') || s.parentElement.closest('svg') || s.getAttribute('data-part') === 'crop-of-b') return;
@@ -1187,6 +1199,7 @@ function page_facts() {
     out.marks.push({ cls: String(s.getAttribute('class') || ''), red: s.getAttribute('data-red'), rect });
   });
   page.querySelectorAll('[data-red]').forEach((e) => { out.reds.push(e.getAttribute('data-red')); });
+  page.querySelectorAll('.rp-chart, .rp-chartstand, .rp-ph').forEach((e) => { const b = e.getBoundingClientRect(); if (!e.__rpid) e.__rpid = ++out.nblk; out.boxes.push({ blk: e.__rpid, rect: [b.left - o.left, b.top - o.top, b.width, b.height] }); });
   out.anchors = {};
   page.querySelectorAll('[data-anchor]').forEach((el) => {
     const pr = document.createElement('span');
@@ -1230,8 +1243,11 @@ function words_block(base) {
   };
   const out = [];
   const els = [...page.querySelectorAll('.rp-t, .rp-ev, .rp-tbl, .rp-chart, .rp-ph, .rp-chartstand')];
+  const said = new Set();
   for (const el of els) {
     if (el.closest('[data-artifact], [aria-hidden="true"]') || el.parentElement.closest('.rp-tbl, .rp-ph, .rp-ev')) continue;
+    const pic = el.closest('[role="img"][aria-label]');
+    if (pic && pic !== el && !el.classList.contains('rp-chart')) { if (!said.has(pic)) { said.add(pic); out.push(`<p>${esc(pic.getAttribute('aria-label'))}</p>`); } continue; }
     if (el.classList.contains('rp-chartchip') && !el.textContent.trim()) continue;
     const tag = el.tagName;
     if (el.classList.contains('rp-tbl')) {
@@ -1302,6 +1318,8 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
   // "craft": "warn" (a draft while the words and specs settle): each page's layout and line faults are held, listed in the
   // build's output and the facts, and the plate is marked a draft, so the guide build warns where a chapter places it
   const held = [];
+  // the creative director's ranked item 1: a ⟦key⟧ stand-in in any page is a fault, never held
+  const stand_fault = () => { const st = [...new Set(STANDS)]; if (st.length) faults.push(`${st.length} word(s) print as ⟦key⟧ stand-ins: ${st.slice(0, 6).join(', ')}`); };
   if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} word(s) stand in as keys until the generator prints them: ${r.stands.slice(0, 6).join(', ')}${r.stands.length > 6 ? ', …' : ''}`);
   const kit_css = KIT_CSS.css || '';
   const views = [], frames = [], symbols = {};
@@ -1335,7 +1353,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
       ctx = { ...ctx, lines, hyph, anchors: f.anchors, pass: pass + 1 };
       if (same) break;
     }
-    (spec.craft === 'warn' ? held : faults).push(...pfaults);
+    for (const x of pfaults) ((spec.craft === 'warn' && !/ends on .* under 693|past 693|stand/.test(x)) ? held : faults).push(x);
     r.pages[r.pages.indexOf(pg0)] = pg;
     const vf = [];
     for (const b of f.baselines) if (Math.abs(b.got - b.want) > 0.1) vf.push(`a block's first baseline sits at ${b.got} pt, not ${b.want} ("${b.text}")`);
@@ -1345,6 +1363,21 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const inkish = (x, q) => { const e = 0.24 * x.size; return [q[0], q[1] + e, q[2], Math.max(0, q[3] - 2 * e)]; };
     const out_w = f.words.filter((x) => !x.rects.every((q) => inside(inkish(x, q), live))).map((x) => x.text.slice(0, 30));
     if (out_w.length) vf.push(`words outside the live line: ${out_w.slice(0, 3).join(' | ')}`);
+    // the creative director's ranked item 1: a text box that meets another block's text or a drawing, or reaches into the
+    // foot zone (under the foot's hairline less 2 pt), is a fault, never held
+    const coll = [];
+    const meet = (a, b) => a[0] < b[0] + b[2] - 0.5 && b[0] < a[0] + a[2] - 0.5 && a[1] < b[1] + b[3] - 0.5 && b[1] < a[1] + a[3] - 0.5;
+    const inks = f.words.filter((w) => !w.svg).map((w) => ({ w, r: w.rects.map((q) => inkish(w, q)) }));
+    for (let i = 0; i < inks.length; i++) for (let j = i + 1; j < inks.length; j++) {
+      const A = inks[i], Bw = inks[j];
+      if (A.w.blk === Bw.w.blk) continue;
+      if (A.r.some((a) => Bw.r.some((b) => meet(a, b)))) coll.push(`"${A.w.text.slice(0, 24)}" meets "${Bw.w.text.slice(0, 24)}"`);
+    }
+    for (const x of inks) for (const bx of f.boxes) if (x.w.blk !== bx.blk && x.r.some((a) => meet(a, bx.rect))) coll.push(`"${x.w.text.slice(0, 24)}" meets a drawing's box`);
+    const foot_top = (U(44) - 2) * PX;
+    for (const x of inks) if (!x.w.foot && !/rp-dark/.test(pg.html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
+    for (const x of inks) if (!x.w.foot && /rp-dark/.test(pg.html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
+    const hard = [...new Set(coll)].slice(0, 6);
     // Rule 06.2: no word under 10 pt (13.33 px)
     const small = f.words.filter((x) => x.size + 0.02 < 10 * PX).map((x) => `${x.text.slice(0, 20)} ${r3(x.size * 0.75)} pt`);
     if (small.length) vf.push(`words under 10 pt: ${small.slice(0, 3).join(' | ')}`);
@@ -1367,7 +1400,10 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     if (light && shares.newsprint != null && (shares.newsprint < 60 || shares.newsprint > 85)) cr.push(`Newsprint covers ${shares.newsprint} percent of the page, outside Rule 05.1's 60 to 85 for a light view`);
     if (shares.red != null && shares.red > 5) vf.push(`red covers ${shares.red} percent of the page, over Rule 05.1's 5`);
     if (strict) vf.push(...cr);
-    (spec.craft === 'warn' ? held : faults).push(...vf.map((x) => `page ${n}: ${x}`));
+    // collisions, the live line and the rail past 693 are faults in every build; a draft holds only the line check's notes
+    const always = (x) => /meets|foot zone|outside the live line|ends on .* under 693|past 693|first baseline sits/.test(x);
+    faults.push(...hard.map((x) => `page ${n}: ${x}`));
+    for (const x of vf) ((spec.craft === 'warn' && !always(x)) ? held : faults).push(`page ${n}: ${x}`);
     if (exporting) manifest.files.push({ file: png, spec: spec.id, platform: null, format: 'png', theme: 'light', size: '1,632 by 2,112 px', expect: { width: 1632, height: 2112 }, note: `proof of page ${n} at 96 ppi, drawn at 2x, the trim without its bleed` });
     const X2 = (q) => q.map((v) => +(v * 2).toFixed(2));
     facts.views.push({ key, png: exporting ? png : null, w: W_PX * 2, h: H_PX * 2, page: n, live: X2(live), floor_px: +(10 * PX * 2).toFixed(2),
@@ -1479,8 +1515,8 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     const box = await p.evaluate((until) => {
       const o = document.querySelector('.rp-spreadrow').getBoundingClientRect();
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      const take = (b) => { if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
-      document.querySelectorAll('.rp > *').forEach((e) => { take(e.getBoundingClientRect()); e.querySelectorAll('*').forEach((c) => take(c.getBoundingClientRect())); });
+      const take = (e) => { if (/\b(rp-grp|rp-l6|rp-spreadrow|rp)\b/.test(e.getAttribute('class') || '') && !e.closest('svg')) return; const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
+      document.querySelectorAll('.rp > *').forEach((e) => { take(e); e.querySelectorAll('*').forEach((c) => { if (!c.closest('svg') || c.tagName.toLowerCase() === 'svg') take(c); }); });
       if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; }
       return [x0, y0, x1, y1];
     }, def.until || null);
@@ -1523,7 +1559,8 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
       prev = view;
       const dark = o.tone !== 'light', ground = o.tone === 'prussian' ? 'pr' : dark ? 'dk' : 'lt';
       const lines = v.words.flatMap((w) => w.rects.map((q) => [q[0] / 2, q[1] / 2, q[2] / 2, q[3] / 2, w.size / 2]));
-      const d = lines.map(([qx, qy, qw, qh, sz]) => { const hh = Math.max(0.5, sz * 0.62 * k); return `M${r3(x + qx * k)} ${r3((qy + qh * 0.62) * k - hh)}h${r3(qw * k)}v${r3(hh)}h${r3(-qw * k)}z`; }).join('');
+      const r1 = (t) => Math.round(t * 10) / 10;
+      const d = lines.map(([qx, qy, qw, qh, sz]) => { const hh = Math.max(0.5, sz * 0.62 * k); return `M${r1(x + qx * k)} ${r1((qy + qh * 0.62) * k - hh)}h${r1(qw * k)}v${r1(hh)}h${r1(-qw * k)}z`; }).join('');
       const m = v.marks.filter((mm) => mm.rect[2] * mm.rect[3] > 4000 * 4).map((mm) => { const q = mm.rect.map((t) => t / 2); return `M${r3(x + q[0] * k)} ${r3(q[1] * k)}h${r3(q[2] * k)}v${r3(q[3] * k)}h${r3(-q[2] * k)}z`; }).join('');
       g += `<rect class="rp-pc-${ground}" x="${r3(x)}" y="0" width="${PW}" height="${PH}"/>` + (m ? `<path class="rp-pc-mark-${ground}" d="${m}"/>` : '') + `<path class="rp-pc-ink-${ground}" d="${d}"/>`
         + `<text class="rp-pc-n" x="${r3(x + PW / 2)}" y="${PH + 17}">${o.n}</text>`;
@@ -1566,6 +1603,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     views.push({ key: 'reader', w: 2 * W_PX, h: H_PX, theme: 'light', alt: rw('reader.heading'), html: rh });
     console.log(`  ${spec.id} reader: ${reader_pages.length} page(s), ${Buffer.byteLength(rh).toLocaleString('en-US')} bytes with every frame and words block; controls and words ${(Buffer.byteLength(rh) - reader_pages.reduce((a, x) => a + Buffer.byteLength(x.frame), 0)).toLocaleString('en-US')} bytes`);
   }
+  stand_fault();
   facts.faults = faults;
   facts.held = held;
   if (held.length) {

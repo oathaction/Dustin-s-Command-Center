@@ -35,6 +35,16 @@ day-service-11,day,11,The service is open,2,,,,,service,,,,,,,,,,11,yes
 day-service-13,day,13,The service is open,2,,,,,service,,,,,,,,,,13,yes
 day-service-15,day,15,The service is open,2,,,,,service,,,,,,,,,,15,yes
 day-household-19,day,19,The household is free,2,,,,,household,,,,,,,,,,19,yes
+hours-service-09,hours,9,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-10,hours,10,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-11,hours,11,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-12,hours,12,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-13,hours,13,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-14,hours,14,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-15,hours,15,The service is open,1,,,,,service,,,,,,,,,,,
+hours-service-16,hours,16,The service is open,1,,,,,service,,,,,,,,,,,
+hours-household-19,hours,19,The household is free,1,,,,,household,,,,,,,,,,,
+hours-household-20,hours,20,The household is free,1,,,,,household,,,,,,,,,,,
 day-service-week-hours,day_week,1,"Hours a week the service is open, Monday to Friday",40,,,,,,,,,,,,,,,,
 day-shared-hours,day_week,2,Hours in a weekday when the service is open and the household is free,0,,,,,,,,,,,,,,,,
 week-shared-hours,day_week,3,Hours a week when the service is open and the household is free,0,,,,,,,,,,,,,,,,

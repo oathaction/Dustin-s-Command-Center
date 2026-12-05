@@ -19,11 +19,11 @@
   },
   "part": {
    "type": "category",
-   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline, day, day_week or meeting"
+   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes, household, timeline, day, hours, day_week or meeting"
   },
   "key": {
    "type": "integer",
-   "description": "the row’s order within its part"
+   "description": "the row’s order within its part; in part hours, the hour it starts on a 24-hour clock"
   },
   "name": {
    "type": "text",

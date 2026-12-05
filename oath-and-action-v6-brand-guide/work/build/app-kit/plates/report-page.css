@@ -50,6 +50,23 @@
 .rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-num{text-align:right}
 .rp-chartchip{white-space:nowrap}
+.rp-pacing .rp-pc-lt{fill:var(--oa-color-surface-newsprint);stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:1}
+.rp-pacing .rp-pc-dk{fill:var(--oa-color-surface-charcoal)}
+.rp-pacing .rp-pc-pr{fill:var(--oa-color-surface-prussian)}
+.rp-pacing .rp-pc-ink-lt{fill:var(--oa-color-text-primary-on-newsprint)}
+.rp-pacing .rp-pc-ink-dk{fill:var(--oa-color-text-primary-on-charcoal)}
+.rp-pacing .rp-pc-ink-pr{fill:var(--oa-color-palette-white)}
+.rp-pacing .rp-pc-mark-lt{fill:var(--oa-color-tint-stone-n55)}
+.rp-pacing .rp-pc-mark-dk,.rp-pacing .rp-pc-mark-pr{fill:none}
+.rp-pacing .rp-pc-n{font-family:var(--oa-type-caption-font-family);font-size:13px;fill:var(--oa-color-text-primary-on-newsprint);text-anchor:middle;font-variant-numeric:tabular-nums}
+.rp-system .rp-sys-bleed{fill:url(#rp-sys-hatch)}
+.rp-system .rp-sys-hatchline{fill:var(--oa-color-tint-stone-n70)}
+.rp-system .rp-sys-page{fill:var(--oa-color-surface-newsprint)}
+.rp-system .rp-sys-col{fill:var(--oa-color-tint-stone-n88)}
+.rp-system .rp-sys-rail{fill:var(--oa-color-tint-stone-n55)}
+.rp-system .rp-sys-live{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2}
+.rp-system .rp-sys-safe{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2;stroke-dasharray:12 8}
+.rp-system .rp-sys-trim{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:3}
 .rp-cards{transform-origin:0 0}
 .rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}

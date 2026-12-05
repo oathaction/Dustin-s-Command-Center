@@ -502,7 +502,7 @@ def step_halos(w, rep):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import pdf_tags
     for page in w.pages:
-        if pdf_tags.halo_paths(page, rep, w):
+        if pdf_tags.halo_paths(page, rep, w, mixed=True):
             page.compress_content_streams()
     pdf_tags.drop_unused_type3(w, rep)
 
