@@ -119,3 +119,27 @@ Written 07:35 to 07:37 UTC on commit 0a2a7db1 (15,389,482 bytes). CD15c-M2 is cl
 - The caption's "about a seventh" and "about an eighth" hold.
 
 CD15c-S3 is closed: the row and spec say "kicker and web address". C25 now scores 4 4 4 4 4 4, so all 9 items pass, and only CD-S11 (part) stays open. I did not check 1024 px.
+
+## Board 3, A3 and A4: the builder's calls
+
+Written 07:45 to 07:51 UTC, from the board's pictures: both posters at 0.3 scale, the top at half size, the headline bands at half size, and both posters at an eighth. I agree with both recommendations.
+
+**A3. I agree: the poster prints with no photograph, and the guide keeps the placeholder as the photograph form.**
+
+- A placeholder is a note to a photographer and must not hang on a library door.
+- At 288 pt the headline's capitals stand 2.91 in tall, which reads from about 24 ft by the same benchmark.
+- The headline's ink ends 12.8 pt inside the right margin.
+- The gap of about 470 pt between the line under the headline and the date reads as a pause at reading distance, and the ask card stays anchored on the bottom margin.
+
+Three notes:
+
+- **The board's figure.** The placeholder is about a fifth of the sheet (19.8 percent), not "about a sixth".
+- **The sketch and the specs disagree.** The specs' no-photograph column, DD15a-4.4, raises the date to 1104, which would leave the foot empty under a floating card. The sketch keeps the date at 1584 and 1680. The design director should record the sketch's positions before anyone builds the form.
+- **A4's distance.** If Dustin takes A3, the poster that prints carries its headline at 288 pt, so A4 should give that distance too.
+
+**A4. I agree: keep Inter Tight 800 at chapter 06's spacing.**
+
+- At an eighth of true size, today's headline holds its mass and stands apart from the information lines.
+- The Inter 700 sketch matches the date in face and weight, so the poster loses its first step of hierarchy and the voice that marks it as ours.
+- The lines a reader acts on already meet the benchmark.
+- The recommendation changes no settled rule, so it needs no answer by name.
