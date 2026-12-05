@@ -229,12 +229,14 @@ function head(n, P, o = {}) {
   return lm + T('label', kx, U(3), X0(n) + LIVE_W - kx, lab, { cls: 'rp-kicker', attrs: 'data-part="head"' });
 }
 // the evidence line on chart pages (DD15a-2.1): the evidence chip (Rule 13.1), 6 pt, the grade line in the caption style;
-// a wrapped grade line starts under its own first letter
+// a wrapped grade line starts under its own first letter. Chat 15c (CD-S14): the 6 pt before the tail (the "Illustrative
+// data" chip) is a space set 6 pt wide (Inter 400's space is 0.28125 em), not the chip's margin, so where the chip wraps the
+// space hangs at the line's end and the chip starts flush with the evidence chip above it
 function evidence(n, bl, x = X0(n), w = LIVE_W, tail = '') {
   const lab = wd(n, 'evidence_label'), grade = opt(n, 'grade_line');
   if (CTX.blocks) { CTX.blocks.evidence_label = bl; CTX.blocks.grade_line = bl; }
   return `<div class="rp-ev rp-caption" data-part="evidence" style="left:${r3(x)}pt;top:${top_px('caption', bl)}px;width:${r3(w)}pt" data-bl="${r3(bl)}">`
-    + `<span class="rp-evchip rp-label">${tx(lab)}</span>${grade ? `<span class="rp-caption rp-evgrade">${tx(grade)}</span>` : ''}${tail}</div>`;
+    + `<span class="rp-evchip rp-label">${tx(lab)}</span>${grade ? `<span class="rp-caption rp-evgrade">${tx(grade)}</span>` : ''}${tail ? `<span class="rp-evsp"> </span>${tail}` : ''}</div>`;
 }
 // DD15a-2.1: the running foot. A 0.75 pt Stone hairline across the live width on unit 44; the words on unit 45: the folio
 // at the outside corner, 12 pt from the publication line
@@ -895,17 +897,19 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
 };
 
 // ------------------------------------------------------------------------------------------------- hand-over 4: pages 10 to 19
-// R06, full-page form (page 10): the evidence line on 66 ending with the "Illustrative data" chip, the kit's route in its
-// four lanes from 82.5 across twelve columns, the source line on 693; no headline (page 11's is the spread's), no rail.
+// R06, full-page form (page 10): the evidence line ending with the "Illustrative data" chip, the kit's route in its four
+// lanes across twelve columns, the source line on 693; no headline (page 11's is the spread's), no rail. Chat 15c (DD15b-1,
+// the twenty-page specs' page 10 row "(chat 15b, CR-S13)"): the evidence line on 82.5 (unit 5), two units under the kicker,
+// and the drawing from 99 (unit 6), now that S100 stands 575.9 pt (733 kit px at 641); it must end by 676.5 (577.5 pt).
 // A page whose words carry a headline keeps chat 15a's one-page form
 const sysmap_one = TEMPLATES['system-map'];
 TEMPLATES['system-map'] = async (n, P, ctx) => {
   if (opt(n, 'headline')) return sysmap_one(n, P, ctx);
   const x = X0(n);
-  let h = head(n, P) + evidence(n, U(4), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+  let h = head(n, P) + evidence(n, U(5), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
-  if (d && d.h * K_PRINT > U(41) - U(5) + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the 594 pt from 82.5 to 676.5 (hand-over 4)`);
-  h += d ? place_chart(d, x, U(5), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(5), LIVE_W, U(41) - U(5), 'the route in its four lanes');
+  if (d && d.h * K_PRINT > U(41) - U(6) + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the 577.5 pt from 99 to 676.5 (DD15b-1)`);
+  h += d ? place_chart(d, x, U(6), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(6), LIVE_W, U(41) - U(6), 'the route in its four lanes');
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
 };
@@ -1248,6 +1252,8 @@ ${style_css()}
 .rp-ev{display:block;white-space:nowrap}
 .rp-ev .rp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
 .rp-ev .rp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
+.rp-ev .rp-evsp{white-space:normal;word-spacing:calc(6pt - 0.28125em)}
+.rp-ev .rp-evsp+.rp-chip{margin-left:0}
 .rp-foot{display:flex;align-items:baseline;gap:12pt;white-space:nowrap}
 .rp-foot-r{justify-content:flex-end}
 .rp-folio{font-weight:600;font-variant-numeric:tabular-nums}
