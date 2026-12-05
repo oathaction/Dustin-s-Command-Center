@@ -55,38 +55,45 @@ SERIES = {
 }
 
 # The twenty pages in the design director's running order (hand-over 1 of
-# work/handoffs/phase-4/20261205_Chapter-24-Twenty-Page-Specs.md, 01:27 UTC; slugs as DD15-C2 names them).
+# work/handoffs/phase-4/20261205_Chapter-24-Twenty-Page-Specs.md; slugs as DD15-C2 names them), with the creative
+# director's Musts as the main session ruled them at 01:38 UTC (brief, addendum 7.1).
 ORDER = ['cover', 'contents', 'summary', 'opener_1', 'question', 'household', 'day', 'opener_2', 'reading_key',
          'route', 'budget', 'revised_route', 'timeline', 'opener_3', 'action', 'meeting', 'after', 'sources', 'notes',
          'back']
 
-# The three parts. Each opens on a dark verso facing its first page; the contents groups its pages under them.
+# The three parts, each opened on a dark verso facing its first page. Pages 18 and 19 are end matter, outside them.
 ACTS = [
     {'numeral': '01', 'label': 'Part one', 'name': 'The question',
      'pages': ['opener_1', 'question', 'household', 'day']},
     {'numeral': '02', 'label': 'Part two', 'name': 'The record',
      'pages': ['opener_2', 'reading_key', 'route', 'budget', 'revised_route', 'timeline']},
     {'numeral': '03', 'label': 'Part three', 'name': 'What you can do',
-     'pages': ['opener_3', 'action', 'meeting', 'after', 'sources', 'notes']},
+     'pages': ['opener_3', 'action', 'meeting', 'after']},
 ]
+END_MATTER = ['sources', 'notes']
 
 # The invented record every page tells (Research brief 01's worked example, DR-353). The data lead's file,
-# work/build/data/illustrative-research-brief-01.csv, is the one source of its counts (DV15-5); these words must
+# work/build/data/illustrative-research-brief-01.csv, is the one source of its counts and dates (DV15-5); these words
 # agree with it, and the editor's check reads both.
-#   Budget, fiscal 2026: 100 units for the service; 40 public hours, 35 facilities, 25 access.
-#   Route: five recorded steps before the clerk's March 2026 revision (step 3, a committee hearing, never held); four
-#     since (question filed, on the agenda, council meeting, decision published).
-#   Household, one month: 100 units in; housing 35, other costs 45, 20 left over.
-#   Hours, one ordinary week, 7 a.m. to 10 p.m.: the service open Monday to Friday, 10 a.m. to 4 p.m. (30 hours); the
-#     household free weekdays 6 to 10 p.m. and weekends 7 a.m. to 10 p.m. (50 hours); shared hours 0.
 #   Fiscal 2026 is the town's budget year, January to December 2026.
-#   Dates: budget adopted Tuesday, December 9, 2025; procedure revised March 2026; question sent Wednesday, October 14,
-#     2026; on the agenda Thursday, October 15, 2026; this brief, Wednesday, October 21, 2026; written comments by
-#     Monday, November 9, 2026; the council meets Tuesday, November 10, 2026, 7 p.m. (sign in by 6:45 p.m.; three
-#     minutes a speaker); decision published November 2026; our report January 2027. The council meets on the second
-#     Tuesday of each month.
+#   Budget, fiscal 2026: 100 units for the service; 40 public hours, 35 facilities, 25 access.
+#   Hours: the 40 units keep the service open 40 hours a week, 9 a.m. to 5 p.m. on weekdays. One weekday from 7 a.m. to
+#     11 p.m. in eight two-hour blocks: the service open in four (9 a.m. to 5 p.m.), the household free in one (7 to
+#     9 p.m.), none both.
+#   Route: five recorded steps before the clerk's March 3, 2026 revision (step 3, a committee hearing, never held); four
+#     since (question filed, on the agenda, council meeting, decision published). The procedure's March 2026 preface
+#     gives the clerk's reason: questions sent to the committee waited for hearings it did not hold.
+#   Household, one month: 100 units in; housing 35, other costs 45, 20 left over.
+#   Dates: budget adopted Tuesday, December 9, 2025; procedure revised Tuesday, March 3, 2026; question sent Tuesday,
+#     September 15, 2026; on the agenda Tuesday, October 13, 2026; this brief Monday, October 26, 2026; written
+#     comments by Monday, November 9, 2026; the council meets Tuesday, November 10, 2026, 7 p.m. (sign in by 6:45 p.m.;
+#     three minutes a speaker); our report Tuesday, January 12, 2027. The council meets on the second Tuesday of each
+#     month. The procedure sets no date for the published decision.
 
 # Words below may name another page by its slug in braces, as {budget}; page_words() gives the page's number.
+# Rail entries (hand-over 2, section 2.2): `kind` definition (head: the term), see (head: "See page N"; text one line of
+# 22 characters at most) or note (head: "Note"); text 1 to 6 lines of 22 characters; 1 to 5 entries a page; `anchor`
+# names the main-text slot the entry sits beside.
 _PAGES = {
     # ---------------------------------------------------------------------------------------------- 1, Cover
     'cover': {
@@ -125,12 +132,13 @@ _PAGES = {
         'headline': ['Start with a question', 'and follow the record.'],
         'intro': 'We follow one resident’s question from the town’s budget to the council that can answer it.',
         'list_head': {'entries': 'In this brief', 'page': 'Page'},
-        # Each entry is its page's name, word for word; an opener's entry takes its part's numeral before it.
+        # Each entry is its page's name, word for word. `groups`: the three parts, each with its numeral, label, name
+        # and first page, then its pages; `before_groups` and `after_groups`: the pages outside the parts.
         'entries': 'from ORDER',
         'groups': 'from ACTS',
     },
     # ---------------------------------------------------------------------------------------------- 3, Key findings
-    # The executive summary template, named Key findings in this issue: three findings, each led by its figure.
+    # The executive summary template, named Key findings in this issue: one finding for each part, led by its figure.
     'summary': {
         'name': 'Key findings',
         'template': 'Executive summary',
@@ -140,31 +148,36 @@ _PAGES = {
         'headline': ['A useful question', 'has a clear address.'],
         'intro': ('A town sets aside 100 units of its budget for one public service, and each unit is one percent of '
                   'that money. A resident wants to know whether the service is open at the hours people can use it.'),
-        # parts[i] goes with figures[i]: each finding is led by its figure.
+        # parts[i] goes with figures[i] and acts[i]: each finding is led by its figure and names its part's pages.
+        'acts': ['Part one, pages {opener_1} to {day}', 'Part two, pages {opener_2} to {timeline}',
+                 'Part three, pages {opener_3} to {after}'],
         'parts': [
-            {'head': 'Where the money goes',
-             'text': ('Of the 100 units, 40 pay for public hours, the time the service is open. Facilities take 35 '
-                      'and access 25. Page {after} says how we will check what the money bought.')},
-            {'head': 'Who decides',
-             'text': ('The resident sends a question to the town clerk, who puts it on the council’s agenda. The '
-                      'council weighs it at a public meeting, and the council office publishes the decision with its '
-                      'reasons.')},
             {'head': 'Why the hours matter',
              'text': ('A shift at work or someone to care for can keep a resident away during the hours a service '
                       'publishes. The household on pages {household} and {day} works through every hour the service '
                       'is open.')},
+            {'head': 'Who sets the hours',
+             'text': ('The council sets the service’s hours, and 40 of its 100 units pay for them. A resident’s '
+                      'question reaches the council in four steps, one fewer since March 2026.')},
+            {'head': 'Where you can take part',
+             'text': ('Public comment opens the council’s meeting on Tuesday, November 10, 2026, at 7 p.m. Sign in '
+                      'by 6:45 p.m. to speak, and page {after} says what we check after it.')},
         ],
         'evidence_label': 'Illustration',
         'chart_label': LABEL_DATA,
         # Kept for the alt and the table; the design director may leave it unprinted (DV15a-4).
         'rail_title': 'Each finding rests on one invented figure.',
         'figures': [
-            {'figure': '40', 'words': 'units of the service’s 100 for public hours, page {budget}'},
-            {'figure': '4', 'words': 'steps from question to published answer, page {route}'},
-            {'figure': '20', 'words': 'units a household has left after the bills, page {household}'},
+            {'figure': '0', 'words': 'hours in a weekday when the service is open and the household is free, page '
+                                     '{day}'},
+            {'figure': '40', 'words': 'units of the service’s 100 that pay for public hours, page {budget}'},
+            {'figure': '3', 'words': 'minutes each speaker has at public comment on November 10, page {meeting}'},
         ],
-        'source_line': 'Source: pages {household}, {route} and {budget} of this brief, which name their invented '
-                       'records.',
+        'source_line': 'Source: pages {day}, {budget} and {meeting} of this brief, which name their invented records.',
+        'rail': [
+            {'kind': 'note', 'head': 'Note', 'anchor': 'intro',
+             'text': 'Every figure in this brief is invented, and the label at the head of each page says so.'},
+        ],
     },
     # ---------------------------------------------------------------------------------------------- 4, Part one
     'opener_1': {
@@ -218,9 +231,9 @@ _PAGES = {
             ],
         },
         'rail': [
-            {'kind': 'definition', 'head': 'Public comment',
+            {'kind': 'definition', 'head': 'Public comment', 'anchor': 'columns[1]',
              'text': 'The time at a council meeting when residents speak. Here it opens every meeting.'},
-            {'kind': 'see', 'head': None, 'text': 'Page {meeting}: the meeting where her question is heard.'},
+            {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'columns[1]', 'text': 'the meeting itself'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 6, Case study
@@ -250,51 +263,47 @@ _PAGES = {
                   'rows': [['Income', '100'], ['Housing', '35'], ['Other costs', '45']],
                   'total': ['Left over', '20']},
         'rail': [
-            {'kind': 'definition', 'head': 'Unit',
+            {'kind': 'definition', 'head': 'Unit', 'anchor': 'intro',
              'text': 'One percent of what the household brings in that month, so its units add to 100.'},
-            {'kind': 'see', 'head': None, 'text': 'Page {day}: the same household’s week, hour by hour.'},
+            {'kind': 'see', 'head': 'See page {day}', 'anchor': 'notes', 'text': 'its day, hour by hour'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 7, Feature chart
     'day': {
-        'name': 'Open hours and free hours',
+        'name': 'One day, hour by hour',
         'template': 'Feature chart',
         'tone': 'light',
-        'kicker': 'Open hours and free hours',
+        'kicker': 'One day, hour by hour',
         'label': LABEL,
         'evidence_label': 'Illustration',
-        'grade_line': 'From the service’s posted hours and one household’s week',
-        'headline': ['The service is closed', 'whenever the household is free.'],
-        'measure_line': ('Hours of one ordinary week, Monday to Sunday, from 7 a.m. to 10 p.m.: when the service is '
-                         'open, and when the household’s adults are free.'),
-        'reading_guide': ('Each day has two bars on one clock, for the hours the service is open and the hours the '
-                          'household is free. The bars never meet.'),
+        'grade_line': 'From the service’s posted hours and one household’s day',
+        # The headline is the chart's title (DV15a-1, item 3).
+        'headline': ['Open hours end', 'before free hours begin.'],
+        'measure_line': ('One weekday from 7 a.m. to 11 p.m., in two-hour blocks: when the service is open, and when '
+                         'the household’s adults are free.'),
+        'reading_guide': ('The top row marks the blocks when the service is open, and the row under it the blocks when '
+                          'the household is free. No block holds both.'),
         'chart_label': LABEL_DATA,
-        'days': [
-            {'day': 'Monday', 'open': '10 a.m. to 4 p.m.', 'free': '6 to 10 p.m.'},
-            {'day': 'Tuesday', 'open': '10 a.m. to 4 p.m.', 'free': '6 to 10 p.m.'},
-            {'day': 'Wednesday', 'open': '10 a.m. to 4 p.m.', 'free': '6 to 10 p.m.'},
-            {'day': 'Thursday', 'open': '10 a.m. to 4 p.m.', 'free': '6 to 10 p.m.'},
-            {'day': 'Friday', 'open': '10 a.m. to 4 p.m.', 'free': '6 to 10 p.m.'},
-            {'day': 'Saturday', 'open': 'Closed', 'free': '7 a.m. to 10 p.m.'},
-            {'day': 'Sunday', 'open': 'Closed', 'free': '7 a.m. to 10 p.m.'},
-        ],
-        'series': ['Service open', 'Household free'],
-        'annotation': 'No hour in the week is both',
-        'notes': ('The service is open Monday to Friday from 10 a.m. to 4 p.m., 30 hours a week. The household’s '
-                  'adults work weekdays and are home by 6 p.m., so their free hours fall on weekday evenings and '
-                  'weekends.'),
+        'rows': ['The service is open', 'The household is free'],
+        'blocks': ['7 to 9 a.m.', '9 to 11 a.m.', '11 a.m. to 1 p.m.', '1 to 3 p.m.', '3 to 5 p.m.', '5 to 7 p.m.',
+                   '7 to 9 p.m.', '9 to 11 p.m.'],
+        'mark': 'Yes',
+        'notes': ('The 40 units for public hours keep the service open 40 hours a week, 9 a.m. to 5 p.m. on '
+                  'weekdays. The household’s adults work weekdays and are free from 7 to 9 p.m.'),
         'source_line': ('Source: Town website, the service’s posted hours, October 2026; the household’s work '
-                        'schedules for the same week.'),
-        'table': {'head': ['Day', 'Hours open', 'Hours free', 'Both'],
-                  'rows': [['Monday', '6', '4', '0'], ['Tuesday', '6', '4', '0'], ['Wednesday', '6', '4', '0'],
-                           ['Thursday', '6', '4', '0'], ['Friday', '6', '4', '0'], ['Saturday', '0', '15', '0'],
-                           ['Sunday', '0', '15', '0']],
-                  'total': ['The week', '30', '50', '0']},
+                        'schedules, October 2026.'),
+        'table': {'head': ['Two hours', 'Service open', 'Household free'],
+                  'rows': [['7 to 9 a.m.', 'No', 'No'], ['9 to 11 a.m.', 'Yes', 'No'],
+                           ['11 a.m. to 1 p.m.', 'Yes', 'No'], ['1 to 3 p.m.', 'Yes', 'No'],
+                           ['3 to 5 p.m.', 'Yes', 'No'], ['5 to 7 p.m.', 'No', 'No'], ['7 to 9 p.m.', 'No', 'Yes'],
+                           ['9 to 11 p.m.', 'No', 'No']],
+                  'total': ['Blocks', '4', '1']},
         'rail': [
-            {'kind': 'definition', 'head': 'Public hours',
-             'text': 'The time the service is open. Page {budget} shows 40 of its 100 units pay for them.'},
-            {'kind': 'see', 'head': None, 'text': 'Page {household}: what the household has left after the bills.'},
+            {'kind': 'definition', 'head': 'Public hours', 'anchor': 'measure_line',
+             'text': 'The time the service is open, which 40 of its 100 units pay for.'},
+            {'kind': 'note', 'head': 'Note', 'anchor': 'notes',
+             'text': 'An ordinary weekday, with no holiday. The service keeps the same hours each weekday.'},
+            {'kind': 'see', 'head': 'See page {budget}', 'anchor': 'notes', 'text': 'the 40 units'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 8, Part two
@@ -344,13 +353,16 @@ _PAGES = {
                       'matters, its date.')},
             {'head': 'Table', 'text': 'The same values as text, for a screen reader and for anyone who wants the exact '
                                       'figures.'},
+            {'head': 'Red',
+             'text': 'Red marks one thing in this brief: the step you can take now, on page {meeting}.'},
         ],
-        'invented': {'head': 'What is invented',
-                     'text': ('Everything in this brief is invented to show how a brief works: the town, the service '
-                              'and its budget, the resident, the household, and every date and source. The label at '
-                              'the head of each page says so.')},
+        'rail': [
+            {'kind': 'see', 'head': 'See page {notes}', 'anchor': 'intro', 'text': 'what is invented'},
+        ],
     },
     # ---------------------------------------------------------------------------------------------- 10, System map
+    # The full-page form (the creative director's Must 1): the drawing in four lanes, no headline; page 11's headline
+    # names both pages of the spread.
     'route': {
         'name': 'The route to an answer',
         'template': 'System map',
@@ -359,7 +371,8 @@ _PAGES = {
         'label': LABEL,
         'evidence_label': 'Illustration',
         'grade_line': 'From the town clerk’s procedure, revised March 2026',
-        'headline': ['Every step', 'belongs to someone.'],
+        'headline': None,
+        'chart_title': ['Every step', 'belongs to someone.'],
         'reading_guide': 'Read the four steps in number order; each names who acts. You can take part at steps 2 '
                          'and 3.',
         'chart_label': LABEL_DATA,
@@ -378,13 +391,10 @@ _PAGES = {
              'text': 'The council office publishes the decision with its reasons.', 'public': None},
         ],
         'source_line': 'Source: Town clerk, public comment procedure, section 3.',
-        # The two places the public takes part, for the margin rail (hand-over 1: "the rail holds the two public doors")
         'rail': [
-            {'kind': 'note', 'head': 'At step 2', 'text': 'Ask the town clerk for a place on the council’s agenda.'},
-            {'kind': 'note', 'head': 'At step 3',
-             'text': 'Speak during public comment, which opens the meeting. Page {meeting} gives the date.'},
-            {'kind': 'definition', 'head': 'Procedure',
+            {'kind': 'definition', 'head': 'Procedure', 'anchor': 'grade_line',
              'text': 'The town clerk’s written rules for public comment. Section 3 sets these four steps.'},
+            {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'reading_guide', 'text': 'the meeting’s date'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 11, Evidence
@@ -396,26 +406,30 @@ _PAGES = {
         'label': LABEL,
         'evidence_label': 'Illustration',
         'grade_line': 'From the town’s budget for fiscal 2026',
-        'headline': ['Public hours get 40', 'of the service’s 100 units.'],
+        # The center spread's headline, naming both pages (the creative director's Must 1).
+        'headline': ['The council sets the hours', 'that 40 of 100 units buy.'],
+        'chart_title': 'Public hours get 40 of the service’s 100 units.',
         'measure_line': 'Units of the service’s budget, each one percent of the 100 units the town sets aside.',
         'reading_guide': ('Each bar is one use the budget names, drawn from zero. Public hours, the use the resident '
-                          'asks about, is the red bar.'),
+                          'asks about, is the dark bar.'),
         'chart_label': LABEL_DATA,
         'bars': [
-            {'label': 'Public hours', 'value': 40, 'value_text': '40 units', 'red': True},
-            {'label': 'Facilities', 'value': 35, 'value_text': '35 units', 'red': False},
-            {'label': 'Access', 'value': 25, 'value_text': '25 units', 'red': False},
+            {'label': 'Public hours', 'value': 40, 'value_text': '40 units', 'named': True},
+            {'label': 'Facilities', 'value': 35, 'value_text': '35 units', 'named': False},
+            {'label': 'Access', 'value': 25, 'value_text': '25 units', 'named': False},
         ],
-        'annotation': 'The hours the resident asks about',
         'notes': 'How much a town sets aside for a service does not, by itself, show how good the service is.',
         'source_line': 'Source: Town budget, table 4.',
         'table': {'head': ['Use', 'Units'],
                   'rows': [['Public hours', '40'], ['Facilities', '35'], ['Access', '25']],
                   'total': ['Total', '100']},
         'rail': [
-            {'kind': 'definition', 'head': 'Fiscal 2026',
+            {'kind': 'definition', 'head': 'Fiscal 2026', 'anchor': 'grade_line',
              'text': 'The town’s budget year, which runs from January to December 2026.'},
-            {'kind': 'see', 'head': None, 'text': 'Page {day}: when those public hours fall in a week.'},
+            {'kind': 'note', 'head': 'Note', 'anchor': 'source_line',
+             'text': 'Table 4 gives the service’s money in dollars. We show it in units, so the shares read at a '
+                     'glance.'},
+            {'kind': 'see', 'head': 'See page {day}', 'anchor': 'reading_guide', 'text': '40 hours a week'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 12, Comparison
@@ -459,6 +473,15 @@ _PAGES = {
         'paragraph': ('A count of steps can’t show whether more people reached the service, how long they waited or '
                       'whether the answer helped them. To judge the change, we have asked the town for the service’s '
                       'counter log, listed on page {sources}.'),
+        'rail': [
+            # The office's own account of its decision, as the invented record holds it (Rule 01.22; addendum 7.1).
+            {'kind': 'note', 'head': 'Note', 'anchor': 'intro',
+             'text': ('The clerk’s reason, in the procedure’s March 2026 preface: questions sent to the committee '
+                      'waited for hearings it did not hold.')},
+            {'kind': 'note', 'head': 'Note', 'anchor': 'cards',
+             'text': 'The revision replaced the earlier route’s two committee steps with one, the clerk’s agenda.'},
+            {'kind': 'see', 'head': 'See page {timeline}', 'anchor': 'intro', 'text': 'the date it changed'},
+        ],
     },
     # ---------------------------------------------------------------------------------------------- 13, Timeline
     'timeline': {
@@ -469,35 +492,39 @@ _PAGES = {
         'label': LABEL,
         'evidence_label': 'Illustration',
         'grade_line': 'From the town’s records, December 2025 to October 2026',
+        # The headline is the chart's title.
         'headline': ['Eleven months', 'separate the budget', 'from the meeting.'],
         'intro': ('The council set the service’s budget in December 2025, and the town clerk revised the route for '
-                  'questions in March 2026. The resident asked in October, and the council hears her question on '
+                  'questions in March 2026. The resident asked in September, and the council hears her question on '
                   'November 10.'),
         'chart_label': LABEL_DATA,
         'events': [
             {'date': 'December 9, 2025', 'who': 'Council',
              'text': ('The council adopts the town’s budget for fiscal 2026, with 100 units for the service and 40 of '
                       'them for public hours.')},
-            {'date': 'March 2026', 'who': 'Town clerk',
+            {'date': 'March 3, 2026', 'who': 'Town clerk',
              'text': ('The town clerk revises the public comment procedure, and the route from a question to an answer '
                       'drops from five steps to four.')},
-            {'date': 'October 14, 2026', 'who': 'Resident',
+            {'date': 'September 15, 2026', 'who': 'Resident',
              'text': 'The resident sends the town clerk her question about the hours.'},
-            {'date': 'October 15, 2026', 'who': 'Town clerk',
+            {'date': 'October 13, 2026', 'who': 'Town clerk',
              'text': 'The town clerk puts the question on the council’s agenda for November 10.'},
-            {'date': 'October 21, 2026', 'who': 'Oath & Action',
+            {'date': 'October 26, 2026', 'who': 'Oath & Action',
              'text': 'We publish this brief and ask the town for the service’s counter log.'},
             {'date': 'November 10, 2026', 'who': 'Council',
              'text': 'The council meets at 7 p.m. Public comment opens the meeting, and the question is on the agenda.'},
-            {'date': 'November 2026', 'who': 'Council office',
-             'text': 'The council office publishes the decision with its reasons.'},
-            {'date': 'January 2027', 'who': 'Oath & Action',
+            {'date': 'January 12, 2027', 'who': 'Oath & Action',
              'text': 'We report what the council decided and what the counter log shows.'},
         ],
         'today': 'This brief',
-        'notes': 'Dates after October 21, 2026 are scheduled, and the council can move them.',
+        'scheduled': 'Scheduled',
+        'notes': 'Dates after October 26, 2026 are scheduled, and the council can move them.',
         'source_line': ('Source: Town budget, fiscal 2026; Town clerk, public comment procedure, section 3; Council '
                         'agenda for November 10, 2026.'),
+        'rail': [
+            {'kind': 'see', 'head': 'See page {revised_route}', 'anchor': 'intro', 'text': 'the two routes'},
+            {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'notes', 'text': 'the meeting'},
+        ],
     },
     # ---------------------------------------------------------------------------------------------- 14, Part three
     'opener_3': {
@@ -541,9 +568,10 @@ _PAGES = {
         # This issue's action page takes the no-card form: the meeting has a page of its own.
         'meeting': None,
         'rail': [
-            {'kind': 'definition', 'head': 'Visits per open hour',
-             'text': 'How many people use the service in each hour it is open. The town’s counter log keeps it.'},
-            {'kind': 'see', 'head': None, 'text': 'Page {meeting}: the meeting’s date, time and room.'},
+            {'kind': 'definition', 'head': 'Visits per open hour', 'anchor': 'moves[1]',
+             'text': 'How many people use the service in each hour it is open. The town’s counter log keeps the '
+                     'count.'},
+            {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'moves[2]', 'text': 'date, time and room'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 16, The ask
@@ -569,6 +597,10 @@ _PAGES = {
         'away': {'head': 'If you can’t be there',
                  'text': ('Send your question to the town clerk by Monday, November 9, and the clerk adds it to the '
                           'meeting’s record.')},
+        'rail': [
+            {'kind': 'note', 'head': 'Note', 'anchor': 'how',
+             'text': 'The sign-in time and the three minutes come from section 3 of the clerk’s procedure.'},
+        ],
     },
     # ---------------------------------------------------------------------------------------------- 17, Follow-through
     'after': {
@@ -578,7 +610,7 @@ _PAGES = {
         'kicker': 'After the meeting',
         'label': LABEL,
         'headline': ['We check the decision', 'against the record.'],
-        'intro': 'Once the council decides, we go back to the record and report what we find in January 2027.',
+        'intro': 'Once the council decides, we go back to the record and report what we find on January 12, 2027.',
         'parts': [
             {'head': 'What we will check',
              'text': ('We check whether the council office publishes the decision with its reasons, and whether the '
@@ -589,8 +621,11 @@ _PAGES = {
                       'would show it, through visits per open hour and residents served, and we asked for fiscal 2025 '
                       'and 2026 in October.')},
             {'head': 'When we report',
-             'text': ('In January 2027 we publish what we find, with the decision, the step and the counter log’s '
+             'text': ('On January 12, 2027 we publish what we find, with the decision, the step and the counter log’s '
                       'figures. If the town has not sent the log by then, we say so and ask again.')},
+        ],
+        'rail': [
+            {'kind': 'see', 'head': 'See page {sources}', 'anchor': 'parts[1]', 'text': 'the counter log'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 18, Sources
@@ -609,7 +644,7 @@ _PAGES = {
                  'Town budget, fiscal 2026, table 4, shown in units of one percent of the service’s budget'],
                 ['The service’s hours', 'Town website, the service’s posted hours, October 2026'],
                 ['Household example',
-                 'Illustrative arithmetic for one month, and the household’s work schedules for one week'],
+                 'Illustrative arithmetic for one month, and the household’s work schedules, October 2026'],
                 ['Council agenda', 'Town clerk, council agenda for November 10, 2026'],
                 ['Use of the service',
                  'Counter log, visits per open hour and residents served, fiscal 2025 and 2026. We have asked the town '
@@ -618,41 +653,26 @@ _PAGES = {
         },
         'method': {'head': 'Method',
                    'text': ('We name every quantity and give it a period or a budget line. Bars start at zero on one '
-                            'scale, and a table beside each chart gives its values as text. Hours come from one '
-                            'ordinary week’s posted times.')},
+                            'scale, and a table beside each chart gives its values as text. Hours come from the posted '
+                            'times of one weekday.')},
+    },
+    # ---------------------------------------------------------------------------------------------- 19, About
+    'notes': {
+        'name': 'About this brief',
+        'template': 'Notes and colophon',
+        'tone': 'light',
+        'kicker': 'About this brief',
+        'label': LABEL,
+        'headline': ['This brief is', 'a worked example.'],
         'invented': {'head': 'What is invented',
                      'text': ('Every figure, place, person, date and source in this brief is invented to show how a '
                               'brief works, and the label at the head of each page says so. A brief built on real '
-                              'records lists each one here, with the date we read it.')},
-    },
-    # ---------------------------------------------------------------------------------------------- 19, Notes
-    'notes': {
-        'name': 'Notes on this brief',
-        'template': 'Notes and colophon',
-        'tone': 'light',
-        'kicker': 'Notes on this brief',
-        'label': LABEL,
-        'headline': ['Notes by page,', 'and how to cite the brief.'],
-        'notes': [
-            {'page': '{summary}',
-             'text': 'A unit is one percent of the service’s budget for fiscal 2026, so the service’s units add to 100.'},
-            {'page': '{household}',
-             'text': 'The household’s figures cover one month, in units of one percent of what it brings in.'},
-            {'page': '{day}',
-             'text': 'The week is an ordinary one, with no holiday, and the service keeps the same hours each weekday.'},
-            {'page': '{route}', 'text': 'The four steps are the route the procedure has set since March 2026.'},
-            {'page': '{budget}',
-             'text': 'Table 4 gives the service’s money in dollars, and we show it in units so the shares read at a '
-                     'glance.'},
-            {'page': '{revised_route}',
-             'text': 'The revision replaced the earlier route’s two committee steps with one, the clerk’s agenda.'},
-            {'page': '{timeline}', 'text': 'Dates after October 21, 2026 are scheduled, and the council can move them.'},
-            {'page': '{meeting}',
-             'text': 'The sign-in time and the three minutes come from section 3 of the clerk’s procedure.'},
-        ],
+                              'records lists each one on its sources page, with the date we read it.')},
         'cite': {'head': 'How to cite this brief',
                  'text': ('Oath & Action, “The decision behind the service,” Research brief 01, The Public Record, '
                           'October 2026.')},
+        # Rail notes longer than six lines come here, keyed by page (hand-over 2, 2.2); none in this issue.
+        'notes': [],
         # DR-102 and DR-308: the colophon names the editor as the contact and prints no address until the web
         # address is settled. "Cover:" and the cover photograph's caption join it once a photograph is commissioned.
         'colophon': ['Research brief 01 · October 2026 · Contact: the editor', 'Set in Inter Tight, Inter and Lora.'],
@@ -674,52 +694,54 @@ _PAGES = {
 }
 
 # Each page's alt (AL15a-1): two sentences at most, and the page's words follow as live text. Written against the
-# running order and the templates as hand-over 1 sets them, as the reader shows each page: the cover in its crop-of-B
+# running order and hand-over 2, with addendum 7.1's Musts, as the reader shows each page: the cover in its crop-of-B
 # form and page 5 in its short form, since a published issue prints no placeholder (Rule 16.8). The photograph forms,
-# which Rules 24.5 and 24.8 show as plates, take `alt_photograph`. Rewritten when hand-overs 2 and on move a part.
+# which Rules 24.5 and 24.8 show as plates, take `alt_photograph`. Rewritten when a later hand-over moves a part.
 _ALTS = {
     'cover': ('Page {n} of Research brief 01, the cover on Newsprint: our masthead with the issue number 01, the series '
               'line, the headline The decision behind the service., a line on what the brief follows, and a large '
               'ampersand running off the lower right corner. Every figure, place and person in the brief is '
               'Illustrative, and the page’s words follow below.'),
     'contents': ('Page {n} of Research brief 01, the contents on Newsprint: the headline, one line on what the brief '
-                 'follows, and pages {first_inside} to {last_inside} in three numbered parts, each page by its name '
-                 'and number. The page’s words follow below.'),
-    'summary': ('Page {n} of Research brief 01, key findings on Newsprint: the headline, an intro and three findings '
-                'side by side, each led by a large figure, 40, 4 and 20, under one Illustrative data label. The '
-                'page’s words follow below.'),
+                 'follows, a small map of the booklet’s pages, and pages {first_inside} to {last_inside} listed in '
+                 'three numbered parts, each page by its name and number. The page’s words follow below.'),
+    'summary': ('Page {n} of Research brief 01, key findings on Newsprint: the headline, an intro and three findings, '
+                'one for each part of the brief, each led by a large figure, 0, 40 and 3, under one Illustrative data '
+                'label. The page’s words follow below.'),
     'opener_1': ('Page {n} of Research brief 01, the opener of part one on Charcoal: the numeral 01 at large size, the '
                  'Explain pillar icon, the headline Who do they answer to? and a line on what the part covers. The '
                  'page’s words follow below.'),
     'question': ('Page {n} of Research brief 01, a narrative page on Newsprint: the headline, a pull quote from an '
-                 'Illustrative resident with her name under it, and three short columns of text. The page’s words '
-                 'follow below.'),
+                 'Illustrative resident with her name under it, three short columns of text and notes in the margin. '
+                 'The page’s words follow below.'),
     'household': ('Page {n} of Research brief 01, one household on Newsprint: the headline, the figure 20 at large size '
-                  'with bars for housing, other costs and what is left over, and a table of the household’s income '
-                  'and costs for one month. Every figure is Illustrative, and the page’s words follow below.'),
-    'day': ('Page {n} of Research brief 01, open hours and free hours on Newsprint: the headline and a chart of one '
-            'week, each day with a bar for the hours the service is open and a bar for the hours the household is '
-            'free, and the two never meet. Every figure is Illustrative, and the page’s words follow below.'),
+                  'with the steps from 100 units of income to 20 left over, and a table of the household’s month. '
+                  'Every figure is Illustrative, and the page’s words follow below.'),
+    'day': ('Page {n} of Research brief 01, one day, hour by hour, on Newsprint: the headline and a grid of one weekday '
+            'in two-hour blocks, with the service open from 9 a.m. to 5 p.m. and the household free from 7 to 9 p.m., '
+            'so no block holds both. Every figure is Illustrative, and the page’s words follow below.'),
     'opener_2': ('Page {n} of Research brief 01, the opener of part two on Prussian, our dark blue: the numeral 02 at '
                  'large size, the Track pillar icon, the headline What does the record show? and a line on what the '
                  'part covers. The page’s words follow below.'),
     'reading_key': ('Page {n} of Research brief 01, how to read the evidence on Newsprint: a small copy of one chart '
-                    'with each of its parts named, from the evidence label to the table, and a note on what in the '
-                    'brief is invented. The page’s words follow below.'),
-    'route': ('Page {n} of Research brief 01, the route to an answer on Newsprint: four numbered steps in four lanes, '
-              'for the resident, the town clerk, the council and the council office, joined by arrows, with notes at '
-              'steps 2 and 3 where the public can take part. Every item is Illustrative, and the page’s words follow '
-              'below.'),
-    'budget': ('Page {n} of Research brief 01, the budget on Newsprint: the headline, three bars from one zero line '
-               'with Public hours the red bar at 40 units, and a table of the same values with their total of 100. '
-               'Every figure on it is Illustrative, and the page’s words follow below.'),
-    'revised_route': ('Page {n} of Research brief 01, the revised route on Newsprint: the counts 5 and 4 set large over '
-                      'two cards, the earlier route of five steps and the route now of four, each listing its steps '
-                      'and who acts, then a closing section. Every figure is Illustrative, and the page’s words follow '
-                      'below.'),
-    'timeline': ('Page {n} of Research brief 01, the decision date by date on Newsprint: eight dated steps from '
-                 'December 2025 to January 2027, each with who acts, the council meeting of November 10, 2026 among them. Every '
-                 'date is Illustrative, and the page’s words follow below.'),
+                    'with each of its parts named, from the evidence label to the table, and a line on what red '
+                    'marks. The page’s words follow below.'),
+    'route': ('Page {n} of Research brief 01, the route to an answer on Newsprint, the left half of the center spread: '
+              'four numbered steps across the page in four lanes, for the resident, the town clerk, the council and '
+              'the council office, joined by arrows, with notes at steps 2 and 3 where the public can take part. '
+              'Every item is Illustrative, and the page’s words follow below.'),
+    'budget': ('Page {n} of Research brief 01, the budget on Newsprint, the right half of the center spread: the '
+               'spread’s headline, three bars from one zero line with Public hours the dark bar at 40 units, and a '
+               'table of the same values with their total of 100. Every figure on it is Illustrative, and the page’s '
+               'words follow below.'),
+    'revised_route': ('Page {n} of Research brief 01, the revised route on Newsprint: the counts 5 and 4 set very large '
+                      'over two cards, the earlier route of five steps and the route now of four, each listing its '
+                      'steps and who acts, then a closing section. Every figure is Illustrative, and the page’s words '
+                      'follow below.'),
+    'timeline': ('Page {n} of Research brief 01, the decision date by date on Newsprint: seven dated steps from '
+                 'December 2025 to January 2027, each with who acts, the council meeting of November 10, 2026 among '
+                 'them, and the dates after this brief marked as scheduled. Every date is Illustrative, and the '
+                 'page’s words follow below.'),
     'opener_3': ('Page {n} of Research brief 01, the opener of part three on Charcoal: the numeral 03 at large size, the '
                  'Act pillar icon, the headline How do you take part? and a line on what the part covers. The page’s '
                  'words follow below.'),
@@ -729,13 +751,13 @@ _ALTS = {
                 'day, year, time and room, a card under a red band with the step to sign in by 6:45 p.m., and what to '
                 'bring. The date and room are Illustrative, and the page’s words follow below.'),
     'after': ('Page {n} of Research brief 01, after the meeting on Newsprint: the headline and three short sections on '
-              'what we will check, what we can’t show yet and when we report. The page’s words follow below.'),
+              'what we will check, what the record can’t show yet and when we report. The page’s words follow '
+              'below.'),
     'sources': ('Page {n} of Research brief 01, sources and methods on Newsprint: a table of six records and their '
-                'sources, and two short sections on our method and on what is invented. The sources are Illustrative, '
-                'and the page’s words follow below.'),
-    'notes': ('Page {n} of Research brief 01, notes on this brief on Newsprint: notes keyed to their pages, a line on '
-              'how to cite the brief, the colophon, and our editorial signature across the foot. The page’s words '
-              'follow below.'),
+                'sources, and a short section on our method. The sources are Illustrative, and the page’s words '
+                'follow below.'),
+    'notes': ('Page {n} of Research brief 01, about this brief on Newsprint: what is invented, how to cite the brief, '
+              'the colophon, and our editorial signature across the foot. The page’s words follow below.'),
     'back': ('Page {n} of Research brief 01, the back cover on Charcoal: the wordmark, a large ampersand in signature '
              'red, our tagline set large, our reader promise and the four pillars. The page’s words follow below.'),
 }
@@ -840,7 +862,10 @@ def _page(slug):
     if slug in _ALTS_PHOTOGRAPH:
         page['alt_photograph'] = _ALTS_PHOTOGRAPH[slug].format_map(fill)
     if 'foot' not in page:
-        page['foot'] = {'line': SERIES['foot_line'], 'folio': str(n)}
+        # Rectos inside a part name the part; versos, and pages outside the parts, carry the publication line.
+        part = next((a for a in ACTS if slug in a['pages']), None)
+        line = f'{part["label"]}: {part["name"]}' if part and n % 2 else SERIES['foot_line']
+        page['foot'] = {'line': line, 'folio': str(n)}
     if page.get('entries') == 'from ORDER':
         page['entries'] = [
             {'section': _PAGES[s].get('section_number'), 'name': _PAGES[s]['name'], 'page': str(nums[s])}
@@ -849,6 +874,9 @@ def _page(slug):
         grouped = {x for a in ACTS for x in a['pages']}
         page['before_groups'] = [{'name': _PAGES[s]['name'], 'page': str(nums[s])}
                                  for s in ORDER if s not in grouped and s not in ('cover', 'contents', 'back')]
+        page['after_groups'] = [{'name': _PAGES[s]['name'], 'page': str(nums[s])} for s in END_MATTER]
+        page['before_groups'] = [x for x in page['before_groups'] if x['name'] not in
+                                 {_PAGES[s]['name'] for s in END_MATTER}]
         page['groups'] = [{'numeral': a['numeral'], 'label': a['label'], 'name': a['name'],
                            'page': str(nums[a['pages'][0]]),
                            'entries': [{'name': _PAGES[s]['name'], 'page': str(nums[s])} for s in a['pages'][1:]]}

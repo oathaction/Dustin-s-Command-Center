@@ -158,8 +158,8 @@ function sheet_foot(W, id, pre = 'front.') {
   const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
   return RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
     + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination', label: null })
-    + T('caption', 81, U(45), 477, `<span>${tx(wd(W, id, pre + 'foot.tagline'))}</span><span>${runs(wd(W, id, pre + 'foot.address'))}</span>`,
-      { tag: 'div', cls: 'pp-foot', attrs: 'data-part="foot" data-artifact="pagination"' });
+    + T('caption', 81, U(45), 240, tx(wd(W, id, pre + 'foot.tagline')), { attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' })
+    + T('caption', 558 - 236, U(45), 236, runs(wd(W, id, pre + 'foot.address')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
 }
 
 async function p01_front(spec, W0, faults) {
@@ -263,7 +263,7 @@ export async function render(spec) {
       html: `<div class="pp" data-oa-application="${esc(spec.id)}" data-oa-view="${f}">${inner}</div>`,
       // the live box and the floor at the view's scale (build_views reads words at 2x): 36 pt in, 10 pt (Rule 06.2)
       live: [36 * PX * 2, 36 * PX * 2, (tw - 72) * PX * 2, (th - 72) * PX * 2], floor_px: r3(10 * PX * 2),
-      export: { name: `${spec.export_name}-${f[0].toUpperCase()}${f.slice(1)}-Proof-1632x2112`, platform: spec.platform, expect: { width: tw * PX * 2, height: th * PX * 2 }, note: 'the face at 2x (192 px to the inch), a proof of the printed sheet' },
+      export: { name: `${spec.export_name}-${f[0].toUpperCase()}${f.slice(1)}-Proof-${Math.round(tw * PX * 2)}x${Math.round(th * PX * 2)}`, platform: null, expect: { width: tw * PX * 2, height: th * PX * 2 }, note: 'the face at 2x (192 px to the inch), a proof of the printed sheet' },
       layers: [{ x: 54 * PX, y: 36 * PX, w: 504 * PX, h: (th - 72) * PX, label: '⟦legend: the live area⟧' }] });
   }
   const stands = [...new Set(STANDS)];
@@ -397,7 +397,7 @@ export async function build(args) {
     await p.pdf({ path: raw, width: `${(tw + 2 * bleed) / 72}in`, height: `${(th + 2 * bleed) / 72}in`, printBackground: true, tagged: kind === 'reading', outline: kind === 'reading', preferCSSPageSize: true });
     await p.close();
     if (kind === 'reading') {
-      const file = stem(spec.export_name) + '.pdf';
+      const file = stem(spec.export_name) + '-Reading-Letter.pdf';
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       fs.copyFileSync(raw, dest);
       const tr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/pdf_tags.py'), dest, title, String(Math.round(tw * PX)), String(Math.round(th * PX)), '--write'], { encoding: 'utf8' });
@@ -405,10 +405,10 @@ export async function build(args) {
       if (tr.status !== 0) faults.push('pdf_tags.py: ' + (tr.stderr || tr.stdout).trim().slice(0, 300));
       try { tags = JSON.parse(tr.stdout); } catch (e) { faults.push('pdf_tags.py printed no report'); }
       facts.reading_pdf = { file, bytes: fs.statSync(dest).size, tags };
-      if (o.export) manifest.files.push({ file, spec: spec.id, platform: spec.platform, format: 'pdf', tagged: true, title, pages: r.faces.length, kind: 'reading', note: 'the reading file: tagged, at trim, one page a face (AL15a-8)' });
+      if (o.export) manifest.files.push({ file, spec: spec.id, platform: spec.reading_platform || 'print.office_pdf', format: 'pdf', tagged: true, title, pages: r.faces.length, kind: 'reading', note: 'the reading file: tagged, at trim, one page a face (AL15a-8)' });
       console.log(`  ${spec.id} reading PDF: ${file}, ${facts.reading_pdf.bytes.toLocaleString('en-US')} bytes, ${r.faces.length} page(s)`);
     } else {
-      const file = stem(spec.export_name) + '-Press.pdf';
+      const file = stem(spec.export_name) + '-Press-PDFX4.pdf';
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       const pr = press_pdf(raw, dest, { title, date, bleed, work: path.join(dir, 'press') });
       facts.press_pdf = { file, bytes: fs.existsSync(dest) ? fs.statSync(dest).size : 0, report: pr.report };

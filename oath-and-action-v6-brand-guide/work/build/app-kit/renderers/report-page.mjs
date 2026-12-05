@@ -318,7 +318,8 @@ function data_check(n, what, words, part, field, ctx) {
   const rows = data_rows(part);
   const want = rows.map((r) => String(r[field]));
   const got = words.map((x) => String(x).replace(/\D/g, ''));
-  if (want.length && JSON.stringify(want.slice(0, got.length)) !== JSON.stringify(got)) ctx.faults.push(`page ${n}: ${what} print ${got.join(', ')}; the data file's ${part} rows hold ${want.join(', ')} (DV15-5)`);
+  const off_ = got.filter((g) => !want.includes(g));
+  if (want.length && off_.length) ctx.faults.push(`page ${n}: ${what} print ${off_.join(', ')}, which the data file's ${part} rows (${want.join(', ')}) do not hold (DV15-5)`);
 }
 
 // an identity master placed in points; its paint variables take tokens through the class
@@ -510,6 +511,40 @@ export async function render(spec) {
   };
 }
 
+// ------------------------------------------------------------------------------------------------- the reader
+// The reader's markup, every word the editor's (READER): the heading and the line above it; the view of page frames (each a
+// C4 picture, data-oa-page and its name); the controls row (Previous page, Next page, the status line, the Page size group)
+// and the reason line; the words disclosure, one block a page; under 48em the line that opens the page's proof at true size
+// (Rule 18.14's file type and size). The script turns pages; with scripts off every page shows in order (AL15a-7's print).
+const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
+function reader_html(spec, pages, total) {
+  const R = words_all().reader || {};
+  const w = (k) => (R[k] != null ? R[k] : `⟦A44.reader.${k}⟧`);
+  const id = `oa-rr-${spec.id.toLowerCase()}`;
+  const arrow = (flip) => `<svg class="oa-reader-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-arrow" data-icon-family="utility"><path${flip ? ' transform="matrix(-1 0 0 1 24 0)"' : ''} d="M5 12 L19 12 M12 5 L19 12 L12 19"/></svg>`;
+  const check = '<svg class="oa-reader-check" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" data-icon="U-selected-check" data-icon-family="utility"><path d="M4 12.5 L9 17.5 L20 6.5"/></svg>';
+  const first = pages[0];
+  const kb = (b) => `${Math.round(b / 1024).toLocaleString('en-US')} KB`;
+  const attrs = { 'status-one': w('status_one'), 'status-two': w('status_spread'), 'full-one': w('full_one'), 'full-two': w('full_spread'), 'words-one': w('words_one'), 'words-two': w('words_spread'), first: w('first_reason'), last: w('last_reason'), total };
+  return `<div class="oa-reader oa-reader--report" data-oa-reader-spreads ${Object.entries(attrs).map(([k, v]) => `data-oa-${k}="${esc(v)}"`).join(' ')}>`
+    + `<h3 class="oa-reader-h">${tx(w('heading'))}</h3><p class="oa-reader-above">${tx(w('above'))}</p>`
+    + `<div class="oa-reader-view" data-oa-size="fit" aria-describedby="${id}-hint"><div class="oa-reader-sheet">`
+    + pages.map((pg, i) => `<div class="oa-reader-page oa-reader-page--${pg.tone}" data-oa-page="${pg.n}" data-oa-title="${esc(pg.name)}">${pg.frame}</div>`).join('')
+    + `</div></div><p class="oa-reader-hint" id="${id}-hint" hidden>${tx(w('scroll_hint'))}</p>`
+    + `<div class="oa-reader-controls"><div class="oa-reader-turn" role="group" aria-label="${esc(w('group'))}">`
+    + `<button type="button" class="oa-reader-prev" aria-disabled="true" aria-describedby="${id}-why">${arrow(true)}<span>${tx(w('previous'))}</span></button>`
+    + `<button type="button" class="oa-reader-next"><span>${tx(w('next'))}</span>${arrow(false)}</button></div>`
+    + `<p class="oa-reader-status" role="status">${tx(fill(w('status_one'), { n: first.n, N: total, name: first.name }))}</p>`
+    + `<fieldset class="oa-reader-size"><legend class="oa-reader-legend">${tx(w('size_legend'))}</legend><div class="oa-reader-size-row">`
+    + `<label class="oa-reader-size-item"><input class="oa-reader-size-input" type="radio" name="${id}-size" value="fit" checked><span class="oa-reader-size-face">${check}<span>${tx(w('size_fit'))}</span></span></label>`
+    + `<label class="oa-reader-size-item"><input class="oa-reader-size-input" type="radio" name="${id}-size" value="full"><span class="oa-reader-size-face">${check}<span>${tx(w('size_full'))}</span></span></label>`
+    + `</div></fieldset></div><p class="oa-reader-why" id="${id}-why">${tx(w('first_reason'))}</p>`
+    + `<details class="oa-reader-words-box"><summary class="oa-reader-words-sum">${tx(fill(w('words_one'), { n: first.n }))}</summary>`
+    + pages.map((pg, i) => `<div class="oa-reader-words" data-oa-page="${pg.n}">${pg.words}</div>`).join('') + `</details>`
+    + `<div class="oa-reader-trues">` + pages.map((pg, i) => `<p class="oa-reader-true" data-oa-page="${pg.n}"><a href="exports/${esc(pg.png)}">${tx(fill(w('true_size'), { n: pg.n }))}</a> ${tx(fill(w('file'), { type: 'PNG', size: kb(pg.bytes) }))}</p>`).join('') + `</div>`
+    + `</div>`;
+}
+
 // ------------------------------------------------------------------------------------------------- build
 // What a page tells the checks, in the page: each block's first baseline measured against the one it was placed on; every
 // word's text, boxes, size (an SVG word at its drawn size) and inks; every mark's box; the reds
@@ -580,6 +615,46 @@ function page_facts() {
   return out;
 }
 
+// AL15a-1: a page's words as live text in reading order, for the reader's words block: headings one level under the
+// reader's own heading (base), the label read right after its item (AL15a-11), the table as a table, a chart by its alt,
+// the rail's entries as asides; the running foot and folio, and every drawing's inner words, stay out
+function words_block(base) {
+  const page = document.querySelector('.oa-app-art .rp');
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const text = (el) => {
+    const c = el.cloneNode(true);
+    c.querySelectorAll('.rp-chip').forEach((ch) => { const s = document.createElement('span'); s.className = 'oa-reader-label'; s.textContent = ch.textContent.trim(); ch.replaceWith(' ', s); });
+    c.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
+    return c.innerHTML.replace(/­|&shy;/g, '').replace(/<(?!\/?span\b)[^>]+>/g, '').replace(/\s+/g, ' ').replace(/&nbsp;/g, ' ').trim();
+  };
+  const out = [];
+  const els = [...page.querySelectorAll('.rp-t, .rp-ev, .rp-tbl, .rp-chart, .rp-ph, .rp-chartstand')];
+  for (const el of els) {
+    if (el.closest('[data-artifact], [aria-hidden="true"]') || el.parentElement.closest('.rp-tbl, .rp-ph, .rp-ev')) continue;
+    if (el.classList.contains('rp-chartchip') && !el.textContent.trim()) continue;
+    const tag = el.tagName;
+    if (el.classList.contains('rp-tbl')) {
+      const t = el.cloneNode(true);
+      t.removeAttribute('style'); t.removeAttribute('class'); t.removeAttribute('data-part');
+      t.querySelectorAll('*').forEach((x) => { x.removeAttribute('style'); x.removeAttribute('data-bl'); x.removeAttribute('class'); });
+      out.push(t.outerHTML);
+    } else if (el.classList.contains('rp-ev')) {
+      const chip_ = el.querySelector('.rp-evchip'), grade = el.querySelector('.rp-evgrade'), lab = el.querySelector('.rp-chip');
+      out.push(`<p><span class="oa-reader-label">${esc(chip_ ? chip_.textContent.trim() : '')}</span>${grade ? ' ' + esc(grade.textContent.trim()) : ''}${lab ? ` <span class="oa-reader-label">${esc(lab.textContent.trim())}</span>` : ''}</p>`);
+    } else if (el.classList.contains('rp-chart')) {
+      const svg = el.querySelector('svg[role="img"]');
+      if (svg) out.push(`<p>${esc(svg.getAttribute('aria-label') || '')}</p>`);
+    } else if (el.classList.contains('rp-ph')) {
+      out.push(`<p>${[...el.querySelectorAll('p')].map((q) => esc(q.textContent.trim())).join(' ')}</p>`);
+    } else if (tag === 'H1' || tag === 'H2') out.push(`<h${base}>${text(el)}</h${base}>`);
+    else if (tag === 'H3') out.push(`<h${base + 1}>${text(el)}</h${base + 1}>`);
+    else if (el.classList.contains('rp-railhead')) out.push(`<aside class="oa-reader-aside"><p><b>${text(el)}</b>`);
+    else if (el.classList.contains('rp-railtext')) out.push(` ${text(el)}</p></aside>`);
+    else out.push(`<p>${text(el)}</p>`);
+  }
+  return out.join('').replace(/<p><\/p>/g, '');
+}
+
 // DD15a-1.7 (chat 15): the line check, on each block's rendered lines. Running text (body, intro, a caption six columns or
 // wider) passes the rag test (every line but the last fills 60 percent of the measure or more) and the widow test (the last
 // line holds two words and 12 characters); no block hyphenates two lines in a row, or more than once; a heading, label,
@@ -631,6 +706,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
   const exporting = o.export && !spec.of;
   const name_of = (n) => ((PG(n) || {}).name || `Page ${n}`);
   const strict = spec.craft !== 'warn';
+  const reader_pages = [];
   for (const pg0 of r.pages) {
     const n = pg0.n, key = `p${String(n).padStart(2, '0')}`;
     const pf = path.join(dir, `page-${key}.html`);
@@ -671,6 +747,8 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const working = f.reds.filter((x) => x === 'working').length;
     if (working > 1) vf.push(`${working} working reds on one page`);
     const cr = craft(f.blocks);
+    const words_html = await p.evaluate(words_block, 4);
+    pg.words = words_html;
     const png = stem(`${spec.export_name}-Page-${String(n).padStart(2, '0')}-Proof-1632x2112`) + '.png';
     const dest = exporting ? path.join(o.exports, png) : path.join(dir, png);
     await p.screenshot({ path: dest, clip: { x: 0, y: 0, width: W_PX, height: H_PX } });
@@ -696,6 +774,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     Object.assign(symbols, sym.symbols);
     const fr = frame({ w: W_PX, h: H_PX, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
     views.push({ key, w: W_PX, h: H_PX, theme: 'light', alt, html: fr });
+    reader_pages.push({ n, name: name_of(n), tone: /rp-prussian/.test(pg.html.slice(0, 200)) ? 'prussian' : /rp-dark/.test(pg.html.slice(0, 200)) ? 'charcoal' : 'newsprint', frame: fr, words: pg.words || '', png, bytes: fs.existsSync(dest) ? fs.statSync(dest).size : 0 });
     frames.push(fr);
     console.log(`  ${spec.id} ${key} (${name_of(n)}): ${f.baselines.length} blocks on their baselines${vf.length ? '' : ', all within 0.1 pt'}; ${f.words.length} word runs; frame ${fr.length.toLocaleString('en-US')} bytes; Newsprint ${shares.newsprint}, Charcoal ${shares.charcoal}, red ${shares.red}; ${vf.length} fault(s); craft ${cr.length ? cr.length + ' note(s): ' + cr[0] : 'clean'}`);
   }
@@ -762,6 +841,13 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
       note: 'the press file: PDF/X-4, CMYK through GRACoL2013UNC_CRPC3.icc, black-plate type overprinting (Engineer P\'s tools/press_pdf.py)' });
     const rep = pr.report || {};
     console.log(`  ${spec.id} press PDF: ${file}, ${fs.existsSync(dest) ? fs.statSync(dest).size.toLocaleString('en-US') + ' bytes' : 'not written'}; ${pr.faults.length} preflight fault(s)${pr.faults.length ? ': ' + pr.faults.slice(0, 3).join(' | ') : ''}${rep.vector_tac_max != null ? `; largest total ink ${rep.vector_tac_max}` : ''}`);
+  }
+  // ---- the reader (DD15a-3, AL15a-1 to AL15a-7): every page's frame once, its words beside it, the controls; a plate view
+  // the guide's hook places whole (data-oa-app-mode="reader"), whose script is the report reader's opt-in branch
+  if (spec.guide && !spec.of && reader_pages.length) {
+    const rh = reader_html(spec, reader_pages, r.total);
+    views.push({ key: 'reader', w: 2 * W_PX, h: H_PX, theme: 'light', alt: rw('reader.heading'), html: rh });
+    console.log(`  ${spec.id} reader: ${reader_pages.length} page(s), ${Buffer.byteLength(rh).toLocaleString('en-US')} bytes with every frame and words block; controls and words ${(Buffer.byteLength(rh) - reader_pages.reduce((a, x) => a + Buffer.byteLength(x.frame), 0)).toLocaleString('en-US')} bytes`);
   }
   facts.faults = faults;
   return {

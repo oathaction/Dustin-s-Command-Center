@@ -16,21 +16,26 @@
   },
   "sort": [
     {
-      "field": "date",
+      "field": "key",
       "order": "asc"
     }
   ],
   "reader_question": "When did each step of the decision happen, and what is still to come?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
-  "title": "The question reached the council’s agenda in four weeks, and the meeting that can answer it is on November 10, 2026.",
-  "measure_line": "The dated steps of one invented decision, from the fiscal 2026 budget to our follow-up, June 2025 to January 2027; steps after this brief’s date are scheduled",
-  "source_line": "Source: Oath & Action, Research brief 01’s worked example: the dated steps of one invented decision, June 2025 to January 2027. Every date is invented for this example.",
+  "grade_line": "From the town’s records, December 2025 to October 2026",
+  "title": "Eleven months separate the budget from the meeting.",
+  "measure_line": "The dated steps of one invented decision, December 2025 to January 2027, with who acts at each; steps after October 21, 2026, this brief’s date, are scheduled",
+  "notes": [
+    "Dates after October 21, 2026 are scheduled, and the council can move them."
+  ],
+  "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; Oath & Action, this brief’s plan for its follow-up, January 2027.",
   "illustrative": "Illustrative data",
-  "alt": "A timeline of one invented decision: the council adopts the fiscal 2026 budget on June 9, 2025; the town clerk revises the route on March 3, 2026; the resident sends a question on September 15, 2026; the clerk puts it on the agenda on October 13, 2026; this brief is published on October 26, 2026; the council meets on November 10, 2026; our follow-up report is due January 12, 2027.",
+  "alt": "A timeline of one invented decision on a scale from December 2025 to January 2027: the council adopts the budget on December 9, 2025; the town clerk revises the route in March 2026; the resident sends her question on October 14, 2026, and the clerk puts it on the agenda the next day; we publish this brief on October 21, 2026; the council meets on November 10, 2026; the council office publishes the decision in November 2026; we report in January 2027.",
   "encode": {
     "date": "date",
-    "title": "name",
+    "title": "owner",
+    "text": "name",
     "kind": "kind"
   },
   "labels": {
@@ -40,8 +45,8 @@
     },
     "end": "2027-02-01",
     "approved": "This brief, {date}",
-    "deadline_key": "A dated step",
-    "row_title": "{date}: {name}"
+    "row_title": "{when}: {owner}",
+    "row_text": "{name}"
   },
   "formats": {
     "date": "date"
@@ -50,10 +55,15 @@
     "caption": "The decision’s dated steps",
     "columns": [
       {
-        "field": "date",
+        "field": "when",
         "label": "Date",
-        "format": "date",
+        "format": "text",
         "row_header": true
+      },
+      {
+        "field": "owner",
+        "label": "Who acts",
+        "format": "text"
       },
       {
         "field": "name",
@@ -65,6 +75,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-10. The decision in time for page 13: each dated step a dot on a true time scale with its date and words, in date order. The implementation timeline is the kit’s form that prints whole dates; the timeline form prints years."
+    "Chat 15, data lead: DV15-12. The editor’s page 13 dates (the data file’s part timeline): each dated step a dot on a true time scale, its date as printed and who acts, then its words; this brief’s date, October 21, 2026, a dashed line down every row, so a scheduled step never reads as a done one. A month with no day set (March 2026, November 2026, January 2027) is drawn on the first or the middle of its month and printed as the month. The implementation timeline is the kit’s form that prints whole dates; the timeline form prints years."
   ]
 }

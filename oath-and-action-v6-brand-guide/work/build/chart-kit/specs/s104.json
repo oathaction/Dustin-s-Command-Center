@@ -64,7 +64,7 @@
     "bars": "integer"
   },
   "table": {
-    "caption": "One household’s period, in units of its 100",
+    "caption": "One household’s month, in units of its 100",
     "columns": [
       {
         "field": "name",

@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05T01:34:15.802Z",
+ "written": "2026-12-05T01:40:33.846Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -2312,6 +2312,56 @@
    "pages": 4,
    "size": "612 by 792 pt a page, the trim",
    "note": "the reading file: single Letter pages at trim, tagged, aiming at PDF/UA-1 (AL15a-8); also the office file"
+  },
+  {
+   "file": "20261205_Explainer-Open-Primaries-Front-Proof-1632x2112.png",
+   "spec": "A45",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "view": "front",
+   "device_scale": 2,
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "the face at 2x (192 px to the inch), a proof of the printed sheet"
+  },
+  {
+   "file": "20261205_Explainer-Open-Primaries-Back-Proof-1632x2112.png",
+   "spec": "A45",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,632 by 2,112 px",
+   "view": "back",
+   "device_scale": 2,
+   "expect": {
+    "width": 1632,
+    "height": 2112
+   },
+   "note": "the face at 2x (192 px to the inch), a proof of the printed sheet"
+  },
+  {
+   "file": "20261205_Explainer-Open-Primaries-Reading-Letter.pdf",
+   "spec": "A45",
+   "platform": "print.office_pdf",
+   "format": "pdf",
+   "tagged": true,
+   "title": "Open primaries, explained.",
+   "pages": 2,
+   "kind": "reading",
+   "note": "the reading file: tagged, at trim, one page a face (AL15a-8)"
+  },
+  {
+   "file": "20261205_Explainer-Open-Primaries-Press-PDFX4.pdf",
+   "spec": "A45",
+   "platform": "print.letter",
+   "format": "pdf",
+   "kind": "press",
+   "pages": 2,
+   "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
   }
  ]
 }

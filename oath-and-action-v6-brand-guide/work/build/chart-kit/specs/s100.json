@@ -57,31 +57,32 @@
           "resident"
         ],
         "label": "Resident",
-        "share": 1
+        "share": 1.1
       },
       {
         "levels": [
           "clerk"
         ],
         "label": "Town clerk",
-        "share": 1
+        "share": 1.1
       },
       {
         "levels": [
           "council"
         ],
         "label": "Council",
-        "share": 1
+        "share": 1.3
       },
       {
         "levels": [
           "council_office"
         ],
         "label": "Council office",
-        "share": 1
+        "share": 0.85,
+        "min": 120
       }
     ],
-    "lane_min": 165,
+    "lane_min": 150,
     "limit_words": "{limit}"
   },
   "table": {
@@ -119,6 +120,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-5, DV15-1. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3 (the editor’s R06.17 and R06.20), no icons, no red. The page’s headline is the chart’s title (DV15a-1 item 3). The measure line is kept for the alt and the table and left unprinted (show), as R06’s template sets none. lane_min 165 (DV15-8): at the print width, 641 px, the steps run down one column, each naming who acts (308 pt tall), since the four lanes stand 597 pt tall there, more than a Letter page holds under a headline; from a 696 px drawing the lanes return."
+    "Chat 15, data lead: DV15a-5, DV15-1. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3 (the editor’s R06.17 and R06.20), no icons, no red. The page’s headline is the chart’s title (DV15a-1 item 3). The measure line is kept for the alt and the table and left unprinted (show), as R06’s template sets none. Lanes at the print width, 641 px (DV15-11, the creative director’s Must 1): shares 1.1, 1.1, 1.3 and 0.85 give the council’s long step a wider lane and the council office’s short one a narrower (its own least width 120 px, which holds its step’s name), so the drawing stands 703 px, 552.4 pt, a full page under the head; equal lanes stood 760 px. Under the lanes’ least widths it runs down one column."
   ]
 }

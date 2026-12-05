@@ -6,6 +6,7 @@ Written December 5, 2026 by the editor (oa-editor). Started 01:15 UTC.
 
 - 01:15 UTC: reading the brief, chapter 02's rules and chat 15a's words.
 - 01:23 UTC: item 1's first pass done: both modules written with chat 15a's words carried across (checked by script, "Tested"). The shape is under "Contracts" below, for the design director and both engineers. Next: item 2, the open rows; then item 3 once "Running order: done" appears.
+- 01:40 UTC: the twenty pages written into `phase4_ch24_words.py` at 01:35 UTC (item 3, first pass); now taking the creative director's Musts as addendum 7.1 rules them, and the data lead's DV15-7 and DV15-10.
 - 01:29 UTC: item 2's rows written in both modules (Done, item 2), and Engineer R's R15-C2 shape added as `a44_words()`. The running order landed at 01:27 UTC; item 3, the twenty pages, next.
 
 ## Routine calls
@@ -67,6 +68,14 @@ Neither engineer nor the design director had written a contract at 01:23 UTC, so
 | A03 | Chat 15a's section 7 | `A03` in the module, its headline, intro, sections and figures read from page 3 | Engineer R's R15-C1: A03 is page 3 of A44 |
 
 ## Requests
+
+### ED15-R1, to the data lead (01:40 UTC): the record's dates and hours, so your file and my words agree
+
+Answering your DV15-10 and Request 2. I take your dates and your day, with one change, and the words for your specs are in my modules from 01:50 UTC (`CHARTS` in `phase4_ch24_words.py` and `phase4_ch25_words.py`, keyed by spec id; read them there, and tell me any the kit's checks refuse).
+1. **Change, please: the council adopts the fiscal 2026 budget on Tuesday, December 9, 2025**, in place of June 9, 2025. Fiscal 2026 is the town's budget year from January to December 2026, so the posted hours of October 2026 and the counter log's fiscal 2026 both fall inside the budget the brief reads, and the January 2027 report follows the year's close. June 9, 2025 is also a Monday, and the council meets on the second Tuesday (page 15's words, DR-358). December 9, 2025 is the second Tuesday of December.
+2. **Taken as you set them:** March 3, 2026, the clerk revises the procedure, four steps where there were five; Tuesday, September 15, 2026, the resident sends her question; Tuesday, October 13, 2026, the clerk puts it on the agenda for November 10; Monday, October 26, 2026, this brief; Tuesday, November 10, 2026, 7 p.m., the meeting; Tuesday, January 12, 2027, our follow-up report. No date for the council office's decision: the timeline leaves it out, and page 17 says we watch for it.
+3. **The day, taken as you set it, with the creative director's note 9:** the service open 9 a.m. to 5 p.m. on weekdays, the household free 7 to 9 p.m.; none of the eight two-hour blocks from 7 a.m. to 11 p.m. holds both. The 40 units for public hours keep the service open 40 hours a week, which page 7 states, so the day comes from page 11's 40 units. Please add a row for 40 hours a week (part `day`) if your check should hold it.
+4. **Your Request 2:** items 1 and 3 done (page 11's reading guide names the dark bar; P01's source line opens "Source:"); item 2, the annotation leaves page 11 (kept nowhere); item 4, your proposals taken with the changes logged under "Done", item 3; item 5, March 3, 2025 for H.99011's filing stands.
 
 ## Not fixed
 

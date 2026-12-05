@@ -36,6 +36,19 @@ Chat 14b (AL14-5), two more steps, each asked for by a flag:
   --halo-paths  a label the chart kit draws with a halo (paint-order: stroke) is written by Chromium twice, the halo's
       stroked copy in its own Type 3 font and then the fill, so extraction read each value twice ("3.0%3.0%"); the halo
       copy is drawn instead as the same glyph outlines in paths, so the label is text once and the page looks the same.
+
+Chat 15 (Engineer P; AL15a-8, brief section 4.4 item 2), one more step, asked for by a flag, for a reading file that aims at
+PDF/UA-1 (ISO 14289-1). With --write --ua:
+  - every piece of content Chromium leaves outside any marked-content sequence (a page's ground, rules, decoration, marks
+    and anything the HTML hides with aria-hidden) is marked as an artifact, each painting operation in its own
+    /Artifact sequence: in the foot zone (--foot-zone PT, the band that many points tall at each page's foot; 0 for none)
+    a pagination artifact, /Type /Pagination /Subtype /Footer, so the running foot and the folio read as the page's
+    furniture; above it a layout artifact, /Type /Layout;
+  - the XMP packet says the PDF/UA part (pdfuaid:part 1), with dc:title, the dates and the producer;
+  - each /Link annotation gets /Contents, the words its rectangle covers (or, in order, those --links '["...", ...]'
+    gives), and each page with annotations /Tabs /S, so the tab order follows the structure;
+  - the report gains "ua": what the step marked and wrote.
+  Check the result with veraPDF: /opt/verapdf/verapdf --flavour ua1 FILE.pdf (renderers/print-parts.mjs, verapdf()).
 """
 import json
 import re
@@ -329,6 +342,128 @@ def manifest_title(path, manifest=None):
                 return e.get("title"), str(m)
     return None, (str(ms[-1]) if ms else None)
 
+# ---- chat 15 (Engineer P; AL15a-8): the PDF/UA-1 parts Chromium leaves out
+
+_PATH_START = {b"m", b"re"}
+_PATH_CONT = {b"l", b"c", b"v", b"y", b"h", b"W", b"W*"}
+_PATH_PAINT = {b"S", b"s", b"f", b"F", b"f*", b"B", b"B*", b"b", b"b*", b"n"}
+_SHOW = {b"Tj", b"TJ", b"'", b'"'}
+
+
+def ua_artifacts(page, writer, foot_zone, rep):
+    """Mark each painting operation outside any marked-content sequence as an artifact: pagination in the foot zone, else
+    layout. Content already tagged, or already an artifact, is left as it is."""
+    from pypdf.generic import ContentStream, NumberObject
+    ops = ContentStream(page.get_contents(), writer).operations
+    y_foot = float(page.mediabox.bottom) + foot_zone
+    out, depth, ctm, st, tm, tlm = [], 0, [1, 0, 0, 1, 0, 0], [], [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0]
+    path_at, path_ys = None, []
+    n = {"pagination": 0, "layout": 0}
+
+    def kind(ys):
+        return "pagination" if ys and max(ys) <= y_foot + 0.01 else "layout"
+
+    def bdc(k):
+        d = DictionaryObject({NameObject("/Type"): NameObject("/Pagination" if k == "pagination" else "/Layout")})
+        if k == "pagination":
+            d[NameObject("/Subtype")] = NameObject("/Footer")
+        n[k] += 1
+        return ([NameObject("/Artifact"), d], b"BDC")
+
+    for args, op in ops:
+        if op in (b"BDC", b"BMC"):
+            depth += 1
+        elif op == b"EMC":
+            depth = max(0, depth - 1)
+        if op == b"q":
+            st.append(list(ctm))
+        elif op == b"Q":
+            ctm = st.pop() if st else ctm
+        elif op == b"cm":
+            ctm = _mul([float(x) for x in args], ctm)
+        elif op == b"BT":
+            tm, tlm = [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0]
+        elif op == b"Tm":
+            tm = [float(x) for x in args]
+            tlm = list(tm)
+        elif op in (b"Td", b"TD"):
+            tlm = _mul([1, 0, 0, 1, float(args[0]), float(args[1])], tlm)
+            tm = list(tlm)
+        if depth == 0 and op in _PATH_START | _PATH_CONT and path_at is None and op in _PATH_START:
+            path_at, path_ys = len(out), []
+        if path_at is not None and op in _PATH_START | _PATH_CONT:
+            vals = [float(x) for x in args]
+            if op == b"re":
+                x, y, w_, h_ = vals
+                pts = [(x, y), (x + w_, y + h_)]
+            else:
+                pts = [(vals[i], vals[i + 1]) for i in range(0, len(vals) - 1, 2)]
+            for (x, y) in pts:
+                path_ys.append(ctm[1] * x + ctm[3] * y + ctm[5])
+        if path_at is not None and op in _PATH_PAINT:
+            out.insert(path_at, bdc(kind(path_ys)))
+            out.append((args, op))
+            out.append(([], b"EMC"))
+            path_at = None
+            continue
+        if depth == 0 and path_at is None and (op in _SHOW or op in (b"Do", b"sh", b"INLINE IMAGE")):
+            if op in _SHOW:
+                trm = _mul(tm, ctm)
+                ys = [trm[5]]
+            else:
+                ys = [ctm[5], ctm[1] + ctm[3] + ctm[5]]
+            out.append(bdc(kind(ys)))
+            out.append((args, op))
+            out.append(([], b"EMC"))
+            continue
+        out.append((args, op))
+    cs = ContentStream(None, writer)
+    cs.operations = out
+    page.replace_contents(cs)
+    rep["artifacts_pagination"] = rep.get("artifacts_pagination", 0) + n["pagination"]
+    rep["artifacts_layout"] = rep.get("artifacts_layout", 0) + n["layout"]
+    return n
+
+
+def ua_links(page, links, rep):
+    """Each /Link annotation's /Contents: the next of --links, else the words its rectangle covers."""
+    annots = page.get("/Annots")
+    if annots is None:
+        return
+    page[NameObject("/Tabs")] = NameObject("/S")
+    words = []
+    page.extract_text(visitor_text=lambda t, cm, tm, fd, fs: words.append((t, _mul(tm, cm)[4], _mul(tm, cm)[5])) if t.strip() else None)
+    for a in annots:
+        a = a.get_object()
+        if a.get("/Subtype") != "/Link" or a.get("/Contents"):
+            continue
+        if links:
+            txt = links.pop(0)
+        else:
+            x0, y0, x1, y1 = [float(v) for v in a["/Rect"]]
+            txt = " ".join(t.strip() for t, x, y in words if x0 - 1 <= x <= x1 + 1 and y0 - 2 <= y <= y1 + 2).strip()
+        a[NameObject("/Contents")] = TextStringObject(txt or "Link")
+        rep.setdefault("link_contents", []).append(txt)
+
+
+def ua_xmp(title, when):
+    t = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    iso = ""
+    if when:
+        d = when[2:10]
+        iso = f"{d[0:4]}-{d[4:6]}-{d[6:8]}T00:00:00Z"
+    dates = (f"<xmp:CreateDate>{iso}</xmp:CreateDate><xmp:ModifyDate>{iso}</xmp:ModifyDate>"
+             f"<xmp:MetadataDate>{iso}</xmp:MetadataDate>") if iso else ""
+    return ('<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF '
+            'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" '
+            'xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/">'
+            '<dc:format>application/pdf</dc:format>'
+            f'<dc:title><rdf:Alt><rdf:li xml:lang="x-default">{t}</rdf:li></rdf:Alt></dc:title>{dates}'
+            '<pdf:Producer>Chromium; pypdf; pdf_tags.py</pdf:Producer><pdfuaid:part>1</pdfuaid:part>'
+            '</rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>').encode("utf-8")
+
+
 
 def sha(path):
     import hashlib
@@ -410,7 +545,7 @@ def report(path, title=None, manifest=None, size=None):
     return 1 if faults else 0
 
 
-def main(path, title, size=None, own=None, halo=False, write=False, date=None, outline=None):
+def main(path, title, size=None, own=None, halo=False, write=False, date=None, outline=None, ua=False, foot_zone=0.0, links=None):
     from pypdf.generic import RectangleObject
     rd = PdfReader(path)
     w = PdfWriter(clone_from=rd)
@@ -432,6 +567,13 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
                 pg.mediabox = box
                 pg.cropbox = box
     root = w._root_object
+    if ua:
+        ua_rep = {}
+        for pg in w.pages:
+            ua_artifacts(pg, w, foot_zone, ua_rep)
+            ua_links(pg, list(links) if links else None, ua_rep)
+            pg.compress_content_streams()
+        steps["ua"] = ua_rep
     if own or outline:
         outline_titles(root, list(outline or []) + list(own or []), steps)
     root[NameObject("/ViewerPreferences")] = DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)})
@@ -441,6 +583,11 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     when = pdf_date(path, date)
     if when:
         w.add_metadata({"/CreationDate": when, "/ModDate": when})
+    if ua:
+        st = StreamObject()
+        st.set_data(ua_xmp(title, when))
+        st.update({NameObject("/Type"): NameObject("/Metadata"), NameObject("/Subtype"): NameObject("/XML")})
+        root[NameObject("/Metadata")] = w._add_object(st)
     if "/Metadata" not in root:
         x = ('<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF '
              'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" '
@@ -460,7 +607,8 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     rep.update({"mode": "write",
                 **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0)} if halo else {}),
                 **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {}),
-                **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {})})
+                **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {}),
+                **({"ua": dict(steps.get("ua", {}), pdfuaid_part=b"<pdfuaid:part>1</pdfuaid:part>" in rd.trailer["/Root"]["/Metadata"].get_object().get_data())} if ua else {})})
     print(json.dumps(rep, ensure_ascii=False))
     return 0
 
@@ -468,7 +616,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
 def cli(argv):
     a = list(argv)
     opt = {}
-    for flag in ("--actual", "--manifest", "--date", "--outline"):
+    for flag in ("--actual", "--manifest", "--date", "--outline", "--foot-zone", "--links"):
         if flag in a:
             k = a.index(flag)
             if k + 1 >= len(a):
@@ -476,7 +624,7 @@ def cli(argv):
                 return 2
             opt[flag] = a[k + 1]
             del a[k:k + 2]
-    flags = {f: f in a for f in ("--write", "--report", "--halo-paths")}
+    flags = {f: f in a for f in ("--write", "--report", "--halo-paths", "--ua")}
     a = [x for x in a if x not in flags]
     unknown = [x for x in a if x.startswith("--")]
     if unknown or not a or len(a) == 3 or len(a) > 4 or (flags["--write"] and flags["--report"]):
@@ -485,7 +633,7 @@ def cli(argv):
     path, title = a[0], (a[1] if len(a) > 1 else None)
     size = (float(a[2]), float(a[3])) if len(a) == 4 else None
     if not flags["--write"]:
-        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date") or opt.get("--outline"):
+        if opt.get("--actual") or flags["--halo-paths"] or opt.get("--date") or opt.get("--outline") or flags["--ua"]:
             print("--actual, --halo-paths, --date and --outline change the file, so they need --write", file=sys.stderr)
             return 2
         return report(path, title, opt.get("--manifest"), size)
@@ -494,7 +642,8 @@ def cli(argv):
         return 2
     own = json.loads(opt["--actual"]) if opt.get("--actual") else None
     outline = json.loads(opt["--outline"]) if opt.get("--outline") else None
-    return main(path, title, size, own, flags["--halo-paths"], True, opt.get("--date"), outline)
+    return main(path, title, size, own, flags["--halo-paths"], True, opt.get("--date"), outline, flags["--ua"],
+                float(opt.get("--foot-zone") or 0), json.loads(opt["--links"]) if opt.get("--links") else None)
 
 
 if __name__ == "__main__":

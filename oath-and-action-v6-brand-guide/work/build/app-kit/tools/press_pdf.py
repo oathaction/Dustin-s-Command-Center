@@ -180,6 +180,7 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
     tl = 0.0
     path_start = None
     pts = []
+    subs = []
     cur = (0.0, 0.0)
 
     def decide_fill(kind, size_pt=None, thin=False):
@@ -233,11 +234,26 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
         return e
 
     def bbox_thin():
+        """a rule, a line or a keyline ring 1 pt wide or less: the path's box is that thin, or it is two nested boxes (a
+        border Chromium draws as one path, outer and inner) whose four gaps are each that thin"""
         if not pts:
             return False
         xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
-        return min(max(xs) - min(xs), max(ys) - min(ys)) <= THIN + EPS
+        if min(max(xs) - min(xs), max(ys) - min(ys)) <= THIN + EPS:
+            return True
+        boxes = []
+        for sp in subs:
+            if sp:
+                sx = [p[0] for p in sp]
+                sy = [p[1] for p in sp]
+                boxes.append((min(sx), min(sy), max(sx), max(sy)))
+        if len(boxes) == 2:
+            a, b = sorted(boxes, key=lambda q: -(q[2] - q[0]) * (q[3] - q[1]))
+            if a[0] <= b[0] + EPS and a[1] <= b[1] + EPS and a[2] >= b[2] - EPS and a[3] >= b[3] - EPS:
+                gaps = (b[0] - a[0], b[1] - a[1], a[2] - b[2], a[3] - b[3])
+                return max(gaps) <= THIN + EPS
+        return False
 
     for operands, op in ops:
         if op == b'q':
@@ -378,18 +394,28 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             if path_start is None:
                 path_start = len(out)
                 pts = []
+                subs = []
             if op == b're':
                 x, y, w, h = (f(v) for v in operands)
-                for px_, py_ in ((x, y), (x + w, y), (x, y + h), (x + w, y + h)):
-                    pts.append(apply(gs['ctm'], px_, py_))
+                q = [apply(gs['ctm'], px_, py_) for px_, py_ in ((x, y), (x + w, y), (x, y + h), (x + w, y + h))]
+                pts.extend(q)
+                subs.append(list(q))
                 cur = (x, y)
             elif op in (b'm', b'l'):
                 cur = (f(operands[0]), f(operands[1]))
-                pts.append(apply(gs['ctm'], *cur))
+                pt_ = apply(gs['ctm'], *cur)
+                pts.append(pt_)
+                if op == b'm' or not subs:
+                    subs.append([])
+                subs[-1].append(pt_)
             elif op in (b'c', b'v', b'y'):
                 vals = [f(v) for v in operands]
                 for i in range(0, len(vals), 2):
-                    pts.append(apply(gs['ctm'], vals[i], vals[i + 1]))
+                    pt_ = apply(gs['ctm'], vals[i], vals[i + 1])
+                    pts.append(pt_)
+                    if not subs:
+                        subs.append([])
+                    subs[-1].append(pt_)
             out.append((operands, op))
             continue
         if op in (b'W', b'W*'):
@@ -409,6 +435,7 @@ def rewrite(ops, inks, page_no, ctm0, res, writer_names, state0=None):
             out.append((operands, op))
             path_start = None
             pts = []
+            subs = []
             continue
         if op in (b'Do', b'sh', b'INLINE IMAGE'):
             xo = (res.get('/XObject') or {}).get(operands[0]) if op == b'Do' else None
@@ -1079,7 +1106,9 @@ def main(argv=None):
         rep['black_plate']['proof'] = {'runs_read': len(kp), 'dpi': 150,
                                        'black_max_min': min((r['black_max'] for r in kp), default=None),
                                        'cyan_under_k100_min_max': [cyans[0], cyans[-1]] if cyans else None}
-        bad_k = [r for r in kp if r['black_max'] < 99]
+        # a run whose box holds no black at all is a space glyph or a run painted over: no reading, never a fault
+        bad_k = [r for r in kp if 1 <= r['black_max'] < 99]
+        rep['black_plate']['proof']['runs_with_no_ink_read'] = sum(1 for r in kp if r['black_max'] < 1)
         bad_c = [r for r in kp if r['cyan_under_k100'] and r['cyan_under_k100'][0] < 1]
         if bad_k:
             rep['faults'].append(f'{len(bad_k)} runs of black-plate type never reach K100 on the plates, first {bad_k[0]}')

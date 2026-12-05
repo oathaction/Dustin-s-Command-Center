@@ -72,7 +72,14 @@ PHASE_4_CHAT_10 = {"16": 300_000, "20": 757_000, "21": 655_000, "22": 277_000, "
 # measured on the page with C1 in place (work/build/scripts/phase-4/weight/forecast.py), rounded to the thousand, in place of chat
 # 10's 277,000 and 743,000. The build prints the whole forecast (low, mid and high for chapters 22 to 25, 27 and 28) beside the
 # projection. Chapters 24 and 25 keep chat 10's figures until their own chats measure them.
-PHASE_4_ALLOCATION = {**PHASE_4_CHAT_10, "22": 386_000, "23": 875_000}
+PHASE_4_CHAT_13B = {**PHASE_4_CHAT_10, "22": 386_000, "23": 875_000}
+# Chat 15 (DR-405 to DR-407): chapters 24 and 25 re-sized from units measured on their first built plates: a report page as
+# placed 5,593 bytes (page 3, text only) and an explainer face with its chart 12,641 (Engineers R and P, chat 15 notes). Chapter
+# 24 at twenty pages (DR-407), about twelve of text at 5,600 and eight with a drawing at 12,600, each page's words beside it at
+# 1,200, its style and the reader, then about 15 rules at the build's mid unit (7,777), a failure plate each (4,426) and two part
+# crops each (about 4,000): about 510,000, held at 520,000. Chapter 25's seven pieces (the explainer's two faces at 28,756 as
+# measured, the letterhead, three slides, the poster, the tent) and 9 rules with their failure plates: about 240,000.
+PHASE_4_ALLOCATION = {**PHASE_4_CHAT_13B, "24": 520_000, "25": 240_000}
 # Chat 11c (November 23, 2026): chapter 21 is placed, so the projection counts it at its built bytes (IN_PROGRESS holds a
 # chapter at no less than its allocation): 1,096,989 bytes after round 2's weight steps (crops drawn from their part alone,
 # the atlas style pruned to the rules its frames use, repeated drawings by <use> in a sprite of their own charged to
@@ -178,7 +185,9 @@ def element_at(text, start, tag):
 # 16, 20 and 21 were approved as built on Phase 4 board 1 (DR-329); chapters 14 and 15 at Gate 3, so chapter 15's hold goes, and
 # chapter 14 leaves with it (it weighs more than its allocation with the chart kit, so it held nothing; its stop is still reported
 # against 2,803,941 bytes above). Chapters 22 to 25 stay until their boards.
-APPROVED = ("14", "15", "16", "20", "21")
+# Chat 15: chapters 22 and 23 were approved as built on Phase 4 board 2 (DR-371), so they leave the list and count at their
+# bytes; the 113,661 bytes the projection held for them return to the page's room.
+APPROVED = ("14", "15", "16", "20", "21", "22", "23")
 IN_PROGRESS = tuple(n for n in ("14", "15") + PHASE_4 if n not in APPROVED)
 ENTRY_PLATE = re.compile(r"^s-14-s\d+$")   # an entry's specimen (R1-C3); a chapter-wide rule's plates (s-14-1-line) count under NOT_PLATES
 KIT_SIZES = {}                   # set by expand(): the kit's parts as the page carries them, from oa-chart.mjs fragments
@@ -524,26 +533,27 @@ def self_test():
     _, rec, _ = run(w, {}, 300_000, {"01", "02", "03"})
     p4 = rec.get("phase_4") or {}
     rest = rec["projected_bytes"] - sum(PHASE_4_ALLOCATION.values())
-    ok = (p4.get("chapters") == sorted(PHASE_4) and p4.get("allocations") == PHASE_4_ALLOCATION and p4.get("allocated") == sum(PHASE_4_ALLOCATION.values()) == 3_525_000
+    ok = (p4.get("chapters") == sorted(PHASE_4) and p4.get("allocations") == PHASE_4_ALLOCATION and p4.get("allocated") == sum(PHASE_4_ALLOCATION.values()) == 3_733_000
           and abs(p4["break_even_each_16mb"] - (PAGE_LIMIT - rest) / 7) <= 1
           and abs(p4["break_even_each_15_5mb"] - (PAGE_BUDGET - rest) / 7) <= 1 and p4["built_chapters_median"] == 400_000 and p4["built_chapters_mean"] == 400_000
-          and any("Phase 4's 7 chapters" in n and "(ST-S10)" in n and "23: 875,000" in n and "3,525,000 bytes in all" in n for n in run.noted))
+          and any("Phase 4's 7 chapters" in n and "(ST-S10)" in n and "24: 520,000" in n and "3,733,000 bytes in all" in n for n in run.noted))
     print(f"{'pass' if ok else 'FAIL'} ST-S10: Phase 4's seven allocations, their sum, the break-even under 16 MB and 15.5 MB, and the built chapters' median and mean, reported")
     bad += not ok
     # chat 10 (G3-07): the seven figures the Gate 3 report approved, and each built Phase 4 chapter reported against its own
     ok = (sum(PHASE_4_GATE_3.values()) == 3_010_000 and sum(PHASE_4_CHAT_10.values()) == 3_284_000
-          and PHASE_4_ALLOCATION == {"16": 300_000, "20": 757_000, "21": 655_000, "22": 386_000, "23": 875_000, "24": 338_000, "25": 214_000}
-          and all(ALLOCATION[n] == PHASE_4_ALLOCATION[n] for n in PHASE_4) and IN_PROGRESS == ("22", "23", "24", "25"))
-    print(f"{'pass' if ok else 'FAIL'} G3-07 and chat 13b: Phase 4's seven allocations, 3,525,000 bytes in all, chapters 22 and 23 at 1b's mid "
-          "(chat 10's 3,284,000 and Gate 3's 3,010,000 kept as the record); chapters 22 to 25 held while built (DR-329)")
+          and PHASE_4_CHAT_13B == {"16": 300_000, "20": 757_000, "21": 655_000, "22": 386_000, "23": 875_000, "24": 338_000, "25": 214_000}
+          and PHASE_4_ALLOCATION == {"16": 300_000, "20": 757_000, "21": 655_000, "22": 386_000, "23": 875_000, "24": 520_000, "25": 240_000}
+          and all(ALLOCATION[n] == PHASE_4_ALLOCATION[n] for n in PHASE_4) and IN_PROGRESS == ("24", "25"))
+    print(f"{'pass' if ok else 'FAIL'} G3-07, chat 13b and chat 15: Phase 4's seven allocations, 3,733,000 bytes in all, chapters 24 and 25 from their measured "
+          "units (chat 13b's 3,525,000, chat 10's 3,284,000 and Gate 3's 3,010,000 kept as the record); chapters 24 and 25 held while built, 22 and 23 approved (DR-371)")
     bad += not ok
-    w = json.loads(json.dumps(base)); w["chapters"]["22"] = {"bytes": 336_000}; w["chapters"]["23"] = {"bytes": 875_001}
-    _, rec, got = run(w, {}, 300_000, {"22", "23"})
-    ok = (rec["phase_4_built"] == {"22": {"bytes": 336_000, "allocation": 386_000, "room": 50_000}, "23": {"bytes": 875_001, "allocation": 875_000, "room": -1}}
-          and any(n.startswith("chapter 22: weighs 336,000 bytes against its allocation of 386,000 (87 percent), 50,000 bytes to spare") for n in run.noted)
-          and any(n.startswith("chapter 23: weighs 875,001 bytes against its allocation of 875,000") and "over it, reported (DR-271)" in n for n in run.noted)
-          and not any("chapter 23" in g for g in got) and rec["held_to_allocation"].get("22") == 50_000 and "23" not in rec["held_to_allocation"]
-          and rec["phase_4"]["chapters"] == ["16", "20", "21", "24", "25"])
+    w = json.loads(json.dumps(base)); w["chapters"]["24"] = {"bytes": 470_000}; w["chapters"]["25"] = {"bytes": 240_001}
+    _, rec, got = run(w, {}, 300_000, {"24", "25"})
+    ok = (rec["phase_4_built"] == {"24": {"bytes": 470_000, "allocation": 520_000, "room": 50_000}, "25": {"bytes": 240_001, "allocation": 240_000, "room": -1}}
+          and any(n.startswith("chapter 24: weighs 470,000 bytes against its allocation of 520,000 (90 percent), 50,000 bytes to spare") for n in run.noted)
+          and any(n.startswith("chapter 25: weighs 240,001 bytes against its allocation of 240,000") and "over it, reported (DR-271)" in n for n in run.noted)
+          and not any("chapter 25" in g for g in got) and rec["held_to_allocation"].get("24") == 50_000 and "25" not in rec["held_to_allocation"]
+          and rec["phase_4"]["chapters"] == ["16", "20", "21", "22", "23"])
     print(f"{'pass' if ok else 'FAIL'} G3-07: a Phase 4 chapter being built is reported against its own allocation (under it, and one byte over), and held to it in the projection")
     bad += not ok
     # DR-329 (chat 13b): an approved chapter counts at its bytes, under its allocation or not; one still being built at no less
@@ -551,8 +561,8 @@ def self_test():
     for n, b in (("14", 1_000_000), ("15", 200_000), ("16", 250_000), ("20", 700_000), ("21", 600_000), ("24", 100_000)):
         w["chapters"][n] = {"bytes": b}
     _, rec, _ = run(w, {}, 300_000, {"14", "15", "16", "20", "21", "24"})
-    ok = (rec["held_to_allocation"] == {"24": 238_000}
-          and rec["projected_bytes"] == round(w["bytes"] + sum(a for n, a in ALLOCATION.items() if n not in ("14", "15", "16", "20", "21", "24")) - 0 + 238_000))
+    ok = (rec["held_to_allocation"] == {"24": 420_000}
+          and rec["projected_bytes"] == round(w["bytes"] + sum(a for n, a in ALLOCATION.items() if n not in ("14", "15", "16", "20", "21", "24")) - 0 + 420_000))
     print(f"{'pass' if ok else 'FAIL'} DR-329: chapters 14, 15, 16, 20 and 21, approved, count at their bytes under their allocations; chapter 24, being built, is held to its own")
     bad += not ok
     # the stop's figure, its allocation in the projection, and the per-plate share's arithmetic
