@@ -139,7 +139,7 @@
   K.register_chart({
     form: 'unit-chart', name: 'Unit Chart', family: 'composition',
     encode: { key: 'id', category: 'category', group: 'any?' },
-    labels: ['categories', 'bins', 'count_label', 'mirror', 'neither', 'groups', 'ring', 'counts'],
+    labels: ['categories', 'bins', 'count_label', 'mirror', 'neither', 'groups', 'ring', 'counts', 'tick_every'],
     phone: 'same',
     draw: function (c) {
       var rows = c.rows, ek = c.field('key'), ec = c.field('category'), eg = c.field('group', false), L = c.labels, W = c.width;
@@ -197,6 +197,9 @@
       });
       var right = -1e9;
       groups.forEach(function (g, gi) {
+        // chat 15 (the creative director's second look, S109): labels.tick_every n labels every nth column on one rhythm
+        // from the first, so the labels thin evenly
+        if (L.tick_every && gi % L.tick_every) return;
         var tw = c.measure(g, 'tick'), cx = Math.min(Math.max(x0 + gi * cw + cw / 2, tw / 2), W - tw / 2);
         if (cx - tw / 2 < right + 6 && gi !== groups.length - 1) return;
         if (cx - tw / 2 < right + 6) return;

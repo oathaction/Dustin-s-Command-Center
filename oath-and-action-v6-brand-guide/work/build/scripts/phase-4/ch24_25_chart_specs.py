@@ -393,7 +393,8 @@ specs.append(spec(
     labels=dict({'categories': [{'value': 'service', 'label': lanes9[0], 'style': 'solid'},
                                 {'value': 'household', 'label': lanes9[1], 'style': 'gray'}],
                  'bins': [{'label': CLOCK[h], 'max': h} for h in range(7, 23)],
-                 'groups': [CLOCK[h] for h in range(7, 23)]}, **({'counts': False} if COUNTS else {})),
+                 'groups': [CLOCK[h] for h in range(7, 23)]}, **({'counts': False} if COUNTS else {}),
+                **{'tick_every': 2}),   # chat 15, Engineer P (second look): an hour label every two hours, 7 p.m. kept
     table={'caption': need({}, 'x', 'S109.table_caption2'), 'columns': [
         {'field': 'key', 'label': need({}, 'x', 'S109.col_hour2'), 'format': 'text', 'row_header': True,
          'words': {str(h): CLOCK[h] for h in range(7, 23)}},
@@ -436,7 +437,7 @@ if PATCHED:
         illustrative=c['chart_label'], alt=c['alt'], phone='differs', phone_note=proposed('S110.phone_note'),
         encode={'date': 'date', 'lane': 'kind', 'label': 'short', 'key': 'id'},
         labels={'lanes': [{'value': 'step', 'label': ''}], 'domain': ['2025-11-01', '2027-02-01'], 'axis_years': [2026, 2027],
-                'date_format': 'date'},
+                'date_format': 'date', 'numbered': True},   # chat 15, Engineer P (second look): the events numbered 1 to 6
         table={'caption': c['table_caption'], 'columns': [
             {'field': 'date', 'label': c['table_head'][0], 'format': 'date', 'row_header': True},
             {'field': 'owner', 'label': c['table_head'][1], 'format': 'text'},

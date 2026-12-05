@@ -111,6 +111,13 @@ Until a word lands, the renderer prints a stand-in `⟦A44.pages.3.headline⟧` 
 - Press PDF: `20261205_Research-Brief-01-Press-PDFX4.pdf`, 20 pages of 630 by 810 pt with TrimBox 9 9 621 801 and BleedBox the media, through Engineer P's press tool. The bleed is drawn: every ground and every mark meant to bleed runs 9 pt past the trim on the page the press tool reads.
 - `check-dimensions.py` and `tools/export_checks.py` read all of them.
 
+### R15-C5. The reader's code set, `c-24-report-reader` (the main session's route (b), 02:43 UTC)
+
+- **Files** (Engineer R's; chapter 18's `c-18-report-reader.*` untouched): `work/build/guide/code/c-24-report-reader.html` (a five-page sample reader, pages 1 to 5 by the editor's names, the reader's words from `--page-words A44` `reader`), `.css` (the whole component, every class under its own root `oa-spreads`, tokens only) and `.js` (a plain script). `guide_build.py`'s own `CodeSets.load` and `validate` read the set with no warning (02:47 UTC, every other set loaded first, so the class-clash rule saw chapter 18's).
+- **How the design director's generator names it.** In chapter 24's reader rule (Rule 24.3, the rule whose plate places `data-oa-app-mode="reader"`), the rule's block carries `"code": {"set": "c-24-report-reader", "name": W['reader_code']}`, the editor's words for the plate's name (02:49 UTC); `"alt"` and `"caption"` are optional, as `code_plate()` reads them. `guide_build.py` then shows the set live in the light and dark stages with its HTML, CSS and Script panels, and places its style and script once on the page. Each set shows once, so no other rule names it.
+- **What the guide's reader takes from it.** A44's `reader` view uses the set's classes and `data-oa-spreads`. The set's script starts every `[data-oa-spreads]` on the page once (`data-oa-ready`), after the page has loaded where the plate comes before the reader. Until `work/build/guide/chapters/24-reports.json` names the set, the view carries the set's style and script itself, and the script then reaches only the reader it sits in. The first A44 build after the generator names the set drops both from the view; nothing else in the plate moves.
+- **The plate's own part.** `report-page.css` keeps the one rule the set leaves to the plate: each page's frame fills its page of the opening (`.oa-spreads-page .oa-app-frame`).
+
 ## Done
 
 Each item of brief 4.3, as it stands at 02:10 UTC (the build and its checks are under "Tested"):

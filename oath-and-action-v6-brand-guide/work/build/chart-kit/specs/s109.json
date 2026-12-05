@@ -134,7 +134,8 @@
       "9 p.m.",
       "10 p.m."
     ],
-    "counts": false
+    "counts": false,
+    "tick_every": 2
   },
   "table": {
     "caption": "One weekday, hour by hour",

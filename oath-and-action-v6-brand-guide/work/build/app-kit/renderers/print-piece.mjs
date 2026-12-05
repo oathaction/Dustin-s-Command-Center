@@ -314,7 +314,7 @@ async function p02_sheet(spec, W, faults) {
   const k = 13.75 / 100;
   h += mk(WORDMARK, 54, 66 - 104 * k, r3(978.31 * k), 108 * k, { red: 'signature', part: 'wordmark', label: plain(wd(W, id, 'wordmark_read_aloud')) });
   const mh = Array.isArray(W.masthead) ? W.masthead : [[{ text: `⟦${id}.masthead.0⟧` }], [{ text: `⟦${id}.masthead.1⟧` }]];
-  h += T('caption', 558 - 280, 52.25, 280, mh.map(runs).join('<br>'), { cls: 'pp-right', attrs: 'data-part="masthead"' });
+  h += T('caption', 558 - 280, 52.25, 280, mh.map((x) => runs(x)).join('<br>'), { cls: 'pp-right', attrs: 'data-part="masthead"' });
   h += T('body', 54, U(9), SPAN(9), tx(wd(W, id, 'date')), { attrs: 'data-part="date"' });
   h += T('body', 54, 181.5, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
   const paras = Array.isArray(W.paragraphs) ? W.paragraphs : [`⟦${id}.paragraphs⟧`];

@@ -7,7 +7,7 @@
   K.register_chart({
     form: 'timeline', name: 'Timeline', family: 'change-over-time',
     encode: { date: 'date', lane: 'category', label: 'text', key: 'id' },
-    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format'],
+    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered'],
     phone: 'differs',
     draw: function (c) {
       var rows = c.rows, ed = c.field('date'), el = c.field('lane'), et = c.field('label'), ek = c.field('key'), L = c.labels, W = c.width;
@@ -21,10 +21,11 @@
           y += 12;
           var evs = rows.filter(function (r) { return r[el] === ln.value; }).sort(function (a, b) { return a[ed] < b[ed] ? -1 : 1; });
           var y_first = y;
-          evs.forEach(function (r) {
+          evs.forEach(function (r, i) {
             c.circle(4, y + 6, c.t('dot-vertex-radius'), { fill: 'subject', data: { key: r[ek], field: ed, value: r[ed] } });
-            // chat 15: a whole date (labels.date_format) is wider than a year, so the words start after it
-            var dt = K.fmt(r[ed], L.date_format || 'year'), nx = L.date_format ? 16 + Math.ceil(c.measure(dt, 'tick', 700)) + 8 : 58;
+            // chat 15: a whole date (labels.date_format) is wider than a year, so the words start after it; labels.numbered
+            // sets each event's place in date order before its date (the creative director's second look, S110)
+            var dt = (L.numbered ? (i + 1) + '\u2002' : '') + K.fmt(r[ed], L.date_format || 'year'), nx = L.date_format ? 16 + Math.ceil(c.measure(dt, 'tick', 700)) + 8 : 58;
             c.text(16, y + small, dt, { role: 'tick', weight: 700 });
             var b = c.text(nx, y + small, r[et], { role: 'tick', max: W - nx });
             y = b.y + b.h + 8;
@@ -72,8 +73,9 @@
         };
         // each label's words and box: the year prints once, in bold, before the name (E29), and a name that begins with
         // its own year drops it
-        var items = evs.map(function (r) {
+        var items = evs.map(function (r, i) {
           var nm = String(r[et]), yr = K.fmt(r[ed], L.date_format || 'year');   // chat 15: labels.date_format 'date' prints the whole date
+          if (L.numbered) yr = (i + 1) + '\u2002' + yr;   // chat 15: each event's place in date order, before its date
           if (L.cut_at && nm.indexOf(L.cut_at) > 0) nm = nm.slice(0, nm.indexOf(L.cut_at)).replace(/\s+$/, '');
           if (nm.indexOf(yr + ' ') === 0) nm = nm.slice(yr.length + 1);
           // an abbreviation stays on the line with the word after it: "P.L. 119-21", "v. FEC" (CD KR4)
