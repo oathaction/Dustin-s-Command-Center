@@ -96,6 +96,8 @@ EDITOR = {
     'C1_rec': 'Take each line’s default.',
     'C1_why': 'Each default names when its work happens.',
     'W3': 'Board 3: items A1, A3, A4 and C1 as recommended; and by name, items A2, B1 and B2 as recommended.',
+    'A1_check': 'The guide check ran on the final page at four screen widths and found 24 failures, the same six faults in chapters 24 and 25 at every width: print plates whose type sits off the screen scale without the note the build asks for, the live-area keys on two plates set under 13 px, page numbers set in their dark page’s own color, two names for one red job, a failure caption that quotes its wrong tagline whole, and one part of a drawing that a high-contrast display setting erases. None of them changes what you decide here. The pass that applies your answers fixes all six and runs the check again, and chapters 24 and 25 join the settled list once it passes.',
+    'V20_note': 'Version 20 of the chapters page publishes after the pass that applies your answers, once that pass’s four-width guide check passes. The pictures on this board come from the page of record.',
 }
 
 
@@ -448,6 +450,8 @@ def sec_decisions():
                              f'<tr><th scope="row">{e(c)}</th><td data-k="What it is">{e(wt)}</td><td data-k="Default">{e(df)}</td></tr>'
                              for c, wt, df in d['lines']) + '</tbody></table>')
             what = f'<p>{e(d["what"])}</p>' if d['what'] else ''
+            if EDITOR.get(d['id'] + '_check'):   # the editor's paragraph on the four-width guide check (08:45 UTC)
+                what += f'<p>{e(EDITOR[d["id"] + "_check"])}</p>'
             badge = f'<p><span class="label">{e(d["byname"])}</span></p>' if d.get('byname') else ''
             if d.get('info'):
                 badge = '<p><span class="label">Information, no answer asked</span></p>'
@@ -789,6 +793,7 @@ def sec_info():
     # version 20
     parts.append('<h3 id="i-v20">Version 20 of the chapters page</h3>'
                  + (f'<p><a href="{e(VERSION_20)}">The chapters page, version 20</a>, with chapters 24 and 25.</p>' if VERSION_20
+                    else f'<p>{e(EDITOR["V20_note"])}</p>' if EDITOR.get('V20_note')
                     else slot('The link to version 20, once the main session publishes it.')))
     return ('<section aria-labelledby="h-info" id="info"><h2 id="h-info">For your information, no answer asked</h2>'
             + ''.join(parts) + '</section>')
