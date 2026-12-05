@@ -129,6 +129,14 @@ The creative director's 0.496 (25.1) and 0.376 (25.6) are the frames' outer widt
 - The .pptx's slide 3 (positions in pt) and the slide PDF: not opened.
 - The stacked distance table and the nowrap cells as built (the generator has not written the chapter; the page has not been rebuilt). Scales at 1,024 and 360 px: not measured.
 
+### CD15c-M2, the opener at 390 and 360 px (07:30 to 07:33 UTC). CD15c-M2 done, 07:33 UTC
+
+- `phase4_ch25_build.py`, `FAM`: under 35.5em the pieces keep one scale with the poster across the column (`--k: calc(100cqi / 2304)`), so the explainer and the letterhead stand side by side, the slide, the poster and the tent each on a row, and every name wraps inside its own piece. The wide formula (chat 15b's CD-S10) is unchanged. `s_opener` places each piece with `switch="none"` (DD12b-Q3: a frame too small for its overlay, which stays in the exports and on each rule's plate), so the opener has no "Show the live area" toggles; their words broke one to a line at 390 px.
+- Ran under the lock: the generator (19 specimens, 0 waiting), then a scratch strict build (15,389,512 bytes, exit 0, 0 warnings).
+- Checked on that build, one browser after "OK to open one", closed: at 1,440 px the five pieces at 0.153 to 0.154 (as before), at 1,024 px 0.116 to 0.117, at 390 px 0.125 to 0.127, at 360 px 0.112 to 0.114; at every width no name past its piece, no two names meeting, no switch, no sideways scroll (screenshots `design-director/strict/opener-*.png`, read at 390 and 1,440).
+- **For the editor (via the main session):** the opener's caption says "on a phone the two Letter pieces draw larger than the other three", which is no longer true: on a phone all five now share one scale too, about an eighth of true size at 390 px (0.125), against about a seventh at 1,440 px (0.153).
+- D4-xxx | The opener's pieces keep one scale on a phone, two Letter pieces to a row and the larger pieces one to a row, and its small frames carry no live-area switch | CD15c-M2: three pieces a row ran "Letterhead," into "Slide," and broke the toggles' words; the one scale now holds at every width
+
 ## Board 3
 
 Board builder (DR-420), from 07:24 UTC. Brief: `20261205_Chat-15c-Board-3-Brief.md`, section 5.2. Scratch: `/tmp/claude-0/s/212966630483/scratchpad/c15c/board/`. Writes `work/build/scripts/phase-4/board3_build.py` and `work/boards/phase-4/board-3/` only.

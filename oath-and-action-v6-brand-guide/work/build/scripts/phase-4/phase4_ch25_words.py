@@ -497,13 +497,13 @@ W = {
     ],
     # CD-S10: the design director draws five views on one stage at one physical scale, each named with its size
     # under it (one line each, as short as the explainer's 58 px at 390 px allows).
-    # CD15c-M1 (chat 15c) and the main session's ruling on 15c-DD-1: the five share one scale at 1,440 px (0.153 to
-    # 0.154); at 390 px the Letter pieces draw at 0.081 and the other three at 0.058, so the caption says where each holds.
-    'opener_caption': ('The pieces that travel with a report: the explainer’s front, the letterhead, the cover slide, the '
-                       'poster and the table tent standing, each named with its size. On a 1,440 px screen all five '
-                       'share one scale, about a seventh of true size; on a phone the two Letter pieces draw larger '
-                       'than the other three.'),
-    'opener_alt': ('Five printed and presented pieces side by side, reduced to fit, each named with its size: the '
+    # CD15c-M1 and CD15c-M2 (chat 15c): the design director's opener keeps one scale at every width (07:33 UTC): 0.153
+    # at 1,440 px, 0.116 at 1,024, 0.125 at 390 and 0.112 at 360, rows rewrapping under 35.5em. The caption names the
+    # scale at 1,440 and 390 px, where it holds.
+    'opener_caption': ('The pieces that travel with a report, drawn at one scale: the explainer’s front, the letterhead, '
+                       'the cover slide, the poster and the table tent standing, each named with its size. The scale is '
+                       'about a seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone.'),
+    'opener_alt': ('Five printed and presented pieces drawn at one scale, each named with its size: the '
                    'explainer’s front and the letterhead on Letter sheets, the cover slide at 13.33 by 7.5 in, the '
                    'poster at 24 by 36 in and the table tent standing, each face 11 by 8.5 in.'),
     'opener_pieces': {'A45': 'Explainer, 8.5 by 11 in', 'A46': 'Letterhead, 8.5 by 11 in',

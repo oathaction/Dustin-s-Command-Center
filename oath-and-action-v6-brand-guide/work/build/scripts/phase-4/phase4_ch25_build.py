@@ -546,8 +546,12 @@ def failure(rid):
 OPENER = [('A45', 'front', None), ('A46', 'letter', None), ('A47', 'cover', 13.333), ('A48', 'poster', None),
           ('A49', 'standing', None)]
 OPENER_FOUR = False
+# CD15c-M2 (chat 15c): under 35.5em the pieces keep one scale with the poster, the widest, across the column
+# (k = 100cqi / 2304), so the two Letter pieces stand side by side at about 0.35 of the column, the slide, poster and tent
+# each on a row of their own, and each name wraps inside its own piece's width; the wide formula is chat 15b's (CD-S10)
 FAM = ('.fam{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 24px}'
        '.fam>.pc{--k:calc((100cqi - 32px) / 4448);width:calc(var(--k) * var(--w))}'
+       '@media (max-width:35.49em){.fam>.pc{--k:calc(100cqi / 2304)}}'
        f'.fam .pn{{{ctx.ty("caption")};color:var(--oa-color-text-secondary);margin-top:8px}}')
 
 
@@ -562,7 +566,9 @@ def s_opener():
             raise Waiting(f'{aid} has no view {key} yet')
         wpx = round(inch * 96) if inch else int(v['w'])
         name = names.get(aid, f'⟦W.opener_pieces.{aid}⟧') if isinstance(names, dict) else f'⟦W.opener_pieces.{aid}⟧'
-        cells += (f'<div class="pc" style="--w:{wpx}">{app(aid, [key])}'
+        # CD15c-M2: no live-area switch on the opener's small frames (DD12b-Q3's "none": a frame too small for its overlay,
+        # whose overlay is in the exports and on each rule's own plate); its words broke one to a line at 390 px
+        cells += (f'<div class="pc" style="--w:{wpx}">{app(aid, [key], switch="none")}'
                   f'<p class="pn">{_esc(name)}</p></div>')
     return spec('s-25-opener', css(FAM) + f'<div class="w"><div class="fam">{cells}</div></div>', None, w('W.opener_alt'),
                 notes='Drawn by the application kit: the five pieces at one physical scale, each named with its size.')
