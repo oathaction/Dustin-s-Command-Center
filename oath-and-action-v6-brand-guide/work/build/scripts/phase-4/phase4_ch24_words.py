@@ -343,6 +343,9 @@ _PAGES = {
         'intro': ('Every chart that follows has these parts in this order. Red marks one thing: the step on page '
                   '{meeting}.'),
         'example': 'page {budget}',
+        # The specimen draws page 11's bars alone, so its reading guide names only what it shows (addendum 7.4);
+        # page 11's own guide serves its spread with page 10.
+        'specimen_reading_guide': 'Each bar is one use the budget names, drawn from zero; public hours is the dark bar.',
         'parts': [
             {'name': 'Evidence line', 'explain': 'its kind and its record'},
             {'name': 'Title', 'explain': 'the finding, in one sentence'},
@@ -1419,6 +1422,8 @@ def _page(slug):
         # Rectos inside a part name the part; versos, and pages outside the parts, carry the publication line.
         part = next((a for a in ACTS if slug in a['pages']), None)
         line = f'{part["label"]}: {part["name"]}' if part and n % 2 else SERIES['foot_line']
+        if slug in END_MATTER and n % 2:   # the recto after the parts names them as the contents do (addendum 7.4)
+            line = _PAGES['contents']['map_end']
         page['foot'] = {'line': line, 'folio': str(n)}
     grouped = {x for a in ACTS for x in a['pages']}
     acts = [{'numeral': a['numeral'], 'label': a['label'], 'name': a['name'], 'page': str(nums[a['pages'][0]]),
