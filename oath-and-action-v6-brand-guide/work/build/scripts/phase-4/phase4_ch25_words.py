@@ -61,30 +61,38 @@ PIECES = {
         'front': {
             'masthead': 'Explain',
             'alt': ('The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, '
-                    'explained., three numbered blocks on the rule now, who it leaves out and the bill, a tracker for '
-                    'H.99011, an Illustrative bill, at step 2 of 6, and a card under a red band asking for testimony '
-                    'by December 14. Its words follow below.'),
+                    'explained., three numbered blocks on the rule now, which primary a voter can choose and the bill, a tracker for '
+                    'H.99011, an Illustrative bill, at step 2 of 6, and a card under a red band asking for written '
+                    'testimony by December 14. Its words follow below.'),
             'masthead_read_aloud': 'Oath & Action, Explain',
             # Rule 01.21 (addendum 7.2, ED15-1): the short line above the headline is the kicker; the date moves to the
-            # foot. The sheet is dated December 1, 2026, the day its sources were read, so none postdates it.
+            # foot. The sheet is dated December 5, 2026, the day its last source was read (Louisiana's page, ST-1),
+            # so none postdates it; the counts stay as of December 1, 2026.
             'kicker': 'Explainer · Reform 101',
             'headline': 'Open primaries, explained.',
-            'standfirst': ('What the rule says, who it leaves out and how to tell the committee what you think of a bill '
+            # NB-1: the rule as a supporter of it would accept, with the step § 38 allows.
+            'standfirst': ('What the rule says, whom it affects and how to tell the committee what you think of a bill '
                            'that would change it.'),
             'blocks': [
                 {'label': '01 The rule now',
+                 # ST-3, CE-10 and ST-4: "As of" before a status (Rule 13.10); the 15 is a real count, so it sits
+                 # here, outside block 03's label.
                  'text': [_run('In Massachusetts, a voter enrolled in a party votes only in that party’s primary, and '
-                               'an unenrolled voter, who belongs to no party, chooses one party’s ballot. Eight states '
-                               'ran their primaries this way on December 1, 2026.')]},
-                {'label': '02 Who it leaves out',
+                               'an unenrolled voter, who belongs to no party, chooses one party’s ballot. As of December '
+                               '1, 2026, eight states had this rule, and 15 had open primaries, where any voter picks '
+                               'one party’s primary.')]},
+                # NB-1's head, "02 Who votes in which primary", sets 194 pt in the label style's capitals against the
+                # block's 160 pt column (static Inter 700, 10 pt, +0.06 em), so the block and slide 2 take "Which primary".
+                {'label': '02 Which primary',
                  'text': [_run('Where the general election is easy to predict, the primary decides the seat. A voter '
-                               'enrolled in another party has no say in that primary.')]},
+                               'enrolled in another party can vote in that primary only by leaving their party 20 days '
+                               'or more before it.')]},
                 # Every item in block 03 is invented (the bill, its hearing, its deadline), so the block takes one
                 # Illustrative label at its head, on the block label's line, and each date keeps its day with a no-break space (the main
                 # session's ruling, 02:34 UTC, after DR-97 and DR-360); invented items elsewhere keep their own.
                 {'label': '03 The bill', 'label_chip': LABEL,
-                 'text': [_run('H.99011 would let a voter enrolled in one party choose any party’s primary ballot, as '
-                               'the 15 states with open primaries do. The committee hears it on '
+                 'text': [_run('H.99011 would bring open primaries to Massachusetts, letting a voter enrolled in one '
+                               'party choose any party’s primary ballot. The committee hears it on '
                                'Tuesday, December\u00a015. Written testimony is due by Monday, December\u00a014.')]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
@@ -92,19 +100,22 @@ PIECES = {
                 'bill': [_run('H.99011', LABEL)],
                 'step': 'Step 2 of 6: Hearing',
                 # The hearing's date and the deadline print in block 3 and on the ask; the stepper repeats neither.
-                'checked': [_run('Checked December 1, 2026', LABEL)],
+                'checked': [_run('As of December 1, 2026', LABEL)],
             },
+            # ST-5: every item on the card is invented (the script's address and the deadline), so the card takes
+            # one Illustrative label at its head, printed after "Your move" as block 03's is (D4-1159). CE-11: the
+            # step names its place.
             'your_move': {
                 'label': 'Your move',
-                'text': [_run('Our script at oathandaction.org/act/h99011', LABEL),
-                         _run(' helps you tell the committee what you think, for or against, in 90 seconds of '
-                              'testimony.')],
-                'action': 'Send testimony by December 14',
+                'label_chip': LABEL,
+                'text': [_run('Our script at oathandaction.org/act/h99011 helps you tell the committee what you think, '
+                              'for or against, in 90 seconds of testimony.')],
+                'action': 'Send written testimony to the committee by December 14',
             },
             # Rule 08.2's footer: the lockmark, then the tagline as live text, and the address at the right.
             'foot': {
                 'tagline': TAGLINE,
-                'date': 'December 1, 2026',
+                'date': 'December 5, 2026',
                 'address': [_run(ADDRESS, LABEL)],
                 'lockmark_read_aloud': LOCKMARK_READ,
             },
@@ -144,14 +155,19 @@ PIECES = {
                       'declaring it, which may change their party. Open to unaffiliated voters: voters in no party '
                       'choose one party’s primary. Open: any voter picks one party’s primary. Multi-party: one ballot '
                       'lists all candidates; the top two or four advance, or the state sets its rules.'),
-            'louisiana_note': ('Louisiana, multi-party: closed primaries for Congress, its top court, utility regulator '
-                               'and school board.'),
+            # ST-1 and CE-12: Act 7 of 2026 moved Louisiana's House races to the open primary; the party primaries
+            # left are for the U.S. Senate, the Supreme Court, the Public Service Commission and BESE, the state
+            # school board, and voters in no party choose one. The six counts do not change.
+            'louisiana_note': ('Louisiana, multi-party: from 2026, its primaries for the U.S. Senate, top court, utility '
+                               'regulator and state school board are party primaries, where voters in no party choose '
+                               'one.'),
             'source_line': (
                 'Source: U.S. Election Assistance Commission, a secondary source, Primary Types '
                 'and Laws by State, April 2024, 50 states. Retrieved December 1, 2026. New Mexico Legislature, Senate '
                 'Bill 16 (2025), Laws 2025, chapter 54, in effect July 1, 2025, New Mexico. Retrieved December 1, 2026. '
-                'Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session, as its Secretary of '
-                'State describes it in Types of Elections, primaries from 2026, Louisiana. Retrieved December 1, 2026. '
+                'Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session and Act 7 of the 2026 Regular '
+                'Session, as its Secretary of State describes them in Types of Elections, primaries from 2026, '
+                'Louisiana. Retrieved December 5, 2026. '
                 'Our count from the commission’s table, updated for New Mexico’s and Louisiana’s laws as of '
                 'December 1, 2026; parties set some of these rules, and a state’s type can change between elections. '
                 'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
@@ -176,20 +192,21 @@ PIECES = {
     'P02': {
         'name': 'Letterhead',
         'alt': ('A Letter page on white with the wordmark at its head and the web address at the right, a letter dated '
-                'December 1, 2026 to an Illustrative committee chair, signed by Dustin Cathcart, Founder and Editor, and '
+                'December 5, 2026 to an Illustrative committee chair, signed by Dustin Cathcart, Founder and Editor, and '
                 'a footer with our tagline and our editorial commitment.'),
         'switch': 'Show the live area',
         'legends': {'letter': ['Live area: every word sits 0.5 in or more inside the trim.']},
         'masthead': [[_run('Oath & Action')], [_run(ADDRESS, LABEL)]],
         'wordmark_read_aloud': WORDMARK_READ,
-        'date': 'December 1, 2026',
+        'date': 'December 5, 2026',
         'salutation': [_run('Dear Chair Whitcomb,', LABEL)],
         'paragraphs': [
             [_run('Thank you for scheduling the hearing on H.99011', LABEL),
              _run(' for December 15. I enclose the one-page explainer we give residents and our 90-second testimony '
                   'script. Both explain the current rule and what the bill would change, and they show residents how '
                   'to testify for or against the bill.')],
-            [_run('Several of our readers plan to testify in person, some for the first time.')],
+            # CE-13 and NB-4: the sentence on our readers' plans is cut, since it put an invented claim in a real
+            # signer's voice.
         ],
         'close': 'With respect,',
         'signature': ['Dustin Cathcart', 'Founder and Editor'],
@@ -223,34 +240,45 @@ PIECES = {
     # ============================================================================== P04, slide: content
     'P04': {
         'name': 'Slide, content',
-        'section_label': '02 Who it leaves out',
-        'alt': ('A slide on Newsprint with the section number 02, the title A voter enrolled in one party has no say in '
-                'another party’s primary., two sentences on why the primary decides the seat in Massachusetts, and a '
-                'source line.'),
+        # NB-1: the section names what it covers; CR-S8: the numeral prints once, large, so the head drops it.
+        'section_label': 'Which primary',
+        'alt': ('A slide on Newsprint headed Which primary, with the section number 02, the title A voter '
+                'enrolled in one party can’t vote in another party’s primary., a sentence on why the primary decides '
+                'the seat in most districts and one on Massachusetts’s rule, and a source line.'),
         'legends': {'content': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'section_number': '02',
-        'title': ['A voter enrolled in one party', 'has no say in another party’s primary.'],
+        'title': ['A voter enrolled in one party', 'can’t vote in another party’s primary.'],
         'body': ('In most districts the general election is easy to predict, so the contest that decides the seat is a '
                  'low-turnout primary. In Massachusetts, a party’s members vote only in its primary.'),
         'source_line': 'Source: our systems atlas, “Whether voters can fire them”.',
         # The same form as slide 3's: the section, then the slide's place in the twelve-slide deck (15-MS-1).
-        'foot': '02 Who it leaves out · 4 of 12',
+        'foot': '02 Which primary · 4 of 12',
         'lockmark_read_aloud': LOCKMARK_READ,
         'speaker_notes': [
+            # ST-7: the atlas's own evidence for the sentence, as the atlas words it (CL1700 and its indicator note).
             [_run('The first sentence on the slide is our atlas’s, word for word. Source: Oath & Action, an interactive '
-                  'version of our systems atlas, the guided story, part “Whether voters can fire them”.')],
-            [_run('Massachusetts’s rule is M.G.L. c. 53, § 37. A voter enrolled in a party votes only in that party’s '
-                  'primary, and an unenrolled voter, who belongs to no party, chooses one party’s ballot. So a voter '
-                  'enrolled in one party has no say where another party’s primary decides the seat.')],
+                  'version of our systems atlas, the guided story, part “Whether voters can fire them”. The atlas '
+                  'rests it on Unite America Institute, a reform advocacy group, which counted 383 of 435 U.S. House '
+                  'seats as effectively decided in the 2026 primaries, from Cook Political Report ratings and by its '
+                  'own definition of a decided seat.')],
+            # NB-1: the rule in full, with § 38's 20-day step.
+            [_run('Massachusetts’s rule is in the Massachusetts General Laws, chapter 53, sections 37 and 38. A voter '
+                  'enrolled in a party votes only in that party’s primary, and an unenrolled voter, who belongs to no '
+                  'party, chooses one party’s ballot. A voter may change or cancel their enrollment at any time but the '
+                  '20 days before a primary, so an enrolled voter can vote in another party’s primary by leaving their '
+                  'party 20 days or more before it.')],
         ],
     },
     # ============================================================================== P05, slide: data (S04)
     'P05': {
         'name': 'Slide, data',
-        'section_label': '02 Who it leaves out',
-        'alt': ('A slide on Newsprint with the evidence label Finding, the title The gap in reported voting between '
-                'citizens 18 to 24 and 65 and over grew to 27 points., S04’s dumbbell chart of reported voting by age '
-                'group in 2020 and 2024, and a short source line naming the Census Bureau’s survey.'),
+        # NB-2: the section names what the chart shows, national general elections, and the notes open on its scope.
+        'section_label': '03 Who votes',
+        # ST-10 and CE-2: the slide's own title; the figures stay in the chart's sentence.
+        'alt': ('A slide on Newsprint headed 03 Who votes, with the evidence label Finding, the title The age gap in '
+                'reported voting grew., a dumbbell chart of reported voting by age group in the 2020 and 2024 general '
+                'elections, in which the gap between citizens 18 to 24 and 65 and over grows from 23 to 27 points, and '
+                'a short source line naming the Census Bureau’s survey.'),
         'legends': {'data': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'evidence_label': S04['evidence_label'],
         'grade_line': S04['grade_line'],
@@ -263,9 +291,12 @@ PIECES = {
         'measure_line': S04['measure_line'],
         'source_line': _SHORT,
         'source_line_full': S04['source_line'],
-        'foot': '02 Who it leaves out · 5 of 12',
+        'foot': '03 Who votes · 5 of 12',
         'lockmark_read_aloud': LOCKMARK_READ,
-        'speaker_notes': [[_run(S04['title'])]] + [[_run(x)] for x in S04['notes']] + [[_run(S04['source_line'])]],
+        'speaker_notes': ([[_run('This chart counts reported voting in the November general elections of 2020 and '
+                                 '2024 across the United States, so it says nothing about primaries or any state’s '
+                                 'primary rule.')]]
+                          + [[_run(S04['title'])]] + [[_run(x)] for x in S04['notes']] + [[_run(S04['source_line'])]]),
     },
     # ============================================================================== P06, the event poster
     'P06': {
@@ -296,17 +327,18 @@ PIECES = {
             ],
         },
         'date': [_run('Thursday, November 5', LABEL)],
-        'time': '6:30 to 8 p.m. · Free',
+        'time': '6:30 to 8\u00a0p.m. · Free',
         'place': [_run('Wrenfield Public Library', LABEL)],
         'room': 'Meeting Room',
         'bring': {'label': 'Bring a question', 'line': 'About any rule that shapes your week'},
         'agenda': [
-            {'time': '6:30 p.m.', 'head': 'How a hearing works',
+            {'time': '6:30\u00a0p.m.', 'head': 'How a hearing works',
              'text': 'How a committee schedules a hearing, and who may speak.'},
-            {'time': '7 p.m.', 'head': 'Your 90 seconds',
-             'text': ('You get 90 seconds. Name the rule and where it falls short before you ask the committee for what '
-                      'you want. Then practice in pairs.')},
-            {'time': '7:40 p.m.', 'head': 'In the room',
+            {'time': '7\u00a0p.m.', 'head': 'Your 90 seconds',
+             # NB-3: coaching that serves a witness for the rule as well as one against it.
+             'text': ('You get 90 seconds. Name the rule and say how it affects you before you ask the committee for '
+                      'what you want. Then practice in pairs.')},
+            {'time': '7:40\u00a0p.m.', 'head': 'In the room',
              'text': 'Where witnesses sit and sign in, and how the committee hears each witness.'},
         ],
         'ask': [_run('Save a seat at oathandaction.org/workshop.', LABEL)],
@@ -320,10 +352,10 @@ PIECES = {
         'name': 'Table tent',
         'alts': {
             'flat': ('The tent’s flat sheet, 11 by 17 in: face A upside down above the dashed score at 8.5 in, reading '
-                     'Find your hearing on the sign-in list., and face B upright below it, reading Sign in here before '
+                     'Write your name beside the hearing you will speak at., and face B upright below it, reading Sign in here before '
                      'the workshop starts., each with the Illustrative workshop’s place and our wordmark.'),
-            'standing': ('The tent’s two faces standing upright side by side: face A, for people arriving, reads Find '
-                         'your hearing on the sign-in list., and face B, toward the room, reads Sign in here before the '
+            'standing': ('The tent’s two faces standing upright side by side: face A, for people arriving, reads Write '
+                         'your name beside the hearing you will speak at., and face B, toward the room, reads Sign in here before the '
                          'workshop starts., each naming the Illustrative workshop at Wrenfield Public Library.'),
         },
         'switch': 'Show the two faces',
@@ -331,7 +363,9 @@ PIECES = {
                     'standing': ['Face A, toward arrivals.', 'Face B, toward the room.']},
         'face_a': {
             'kicker': 'Sign in here',
-            'message': ['Find your hearing', 'on the sign-in list.'],
+            # CE-15: a newcomer learns the list is kept by hearing. Measured on static Inter Tight 800 at 90 pt and
+            # Inter 700 at 36 pt: 664 and 679 pt of the face's 720.
+            'message': ['Write your name', 'beside the hearing you will speak at.'],
             'venue': [_run('Community workshop · Wrenfield Public Library', LABEL)],
             'wordmark_read_aloud': WORDMARK_READ,
             'lockmark_read_aloud': LOCKMARK_READ,
@@ -415,8 +449,8 @@ W = {
         'sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each shares the report’s '
         'print scale, its 10 pt floor and its 0.125 in bleed, and prints in four-color process through the GRACoL 2013 '
         'uncoated profile.',
-        'These pieces set real records beside invented examples. A real count, such as the Election Assistance '
-        'Commission’s count of primary types, carries its full source, and each invented bill, date, place and web '
+        'These pieces set real records beside invented examples. A real count, such as our count of primary types '
+        'from the Election Assistance Commission’s table, carries its full source, and each invented bill, date, place and web '
         'address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be '
         'proofed on press before a run.',
     ],
@@ -494,14 +528,16 @@ R['25.1'] = {
 R['25.2'] = {
     'title': 'Print the brand in its CMYK values through GRACoL 2013 uncoated, to be proofed.',
     'rule': ['Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token '
-             'converts from its own screen value through the GRACoL 2013 uncoated profile, by relative colorimetric '
-             'intent with black point compensation, and each value is marked to be proofed until a press proof '
-             'measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so '
+             'converts from its own screen value through the GRACoL 2013 uncoated profile by relative colorimetric '
+             'intent with black point compensation, a conversion that keeps each color the press can reach, measured '
+             'against the paper’s white, moves any other to the nearest one it can print and sets our darkest black '
+             'at the darkest the paper holds. Each value is marked to be proofed until a press proof measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so '
              'captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal.'],
     'why': ('A screen color sent to press unconverted prints dull or wrong. The secondary text inks fall under 4.5 to '
             '1 once printed on uncoated paper, so print sets hierarchy by size and weight.'),
     'basis': ('The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer '
-              'of December 1, 2026 (DR-356); the accessibility lead’s print ruling (AL15a-13)'),
+              'of December 1, 2026, on print values marked to be proofed; our accessibility lead’s ruling of December '
+              '1, 2026, on contrast in print'),
     'specs': [('Profile', 'GRACoL2013UNC_CRPC3, GRACoL 2013 uncoated'),
               ('Intent', 'Relative colorimetric, with black point compensation'),
               ('Values', 'The seven brand colors and every chart token, by script, each to be proofed'),
@@ -524,20 +560,22 @@ R['25.2'] = {
 # ---- Group 2, the pieces
 R['25.3'] = {
     'title': 'Explain one rule on one sheet: the rule and the step on the front, the evidence on the back.',
-    'rule': ['A one-page explainer prints on both sides of one Letter sheet. The front gives the rule now, who it '
-             'leaves out and the bill that would change it, then the step in the one ask form, with its date; a line '
+    'rule': ['A one-page explainer prints on both sides of one Letter sheet. The front gives the rule now, whom it '
+             'affects and the bill that would change it, then the step in the one ask card, with its date; a line '
              'sends the reader to the back. The back carries the whole chart: its evidence label, title, measure line, '
-             'reading guide, bars, table, notes and source line. An invented bill takes a number from Rule 11.1’s '
+             'reading guide, bars with their values on them or in a table beside them, notes and source line. An invented bill takes a number from Rule 11.1’s '
              'range and its label, and the piece explains the rule and takes no side on the bill.'],
     'why': ('A reader who keeps only the front still has the rule, the bill and the step. Anyone who doubts a count '
             'can turn the sheet and find its source.'),
-    'basis': 'Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer on the explainer’s bill (DR-357)',
+    'basis': ('Rules 01.22, 11.1, 13.6 and 13.8; our founder and editor’s answer of December 1, 2026, on the '
+              'explainer’s subject and its invented bill'),
     'specs': [('Front', 'Three numbered blocks, the tracker, the ask card and the footer'),
-              ('Back', 'The chart in its anatomy, with the table beside the bars'),
+              ('Back', 'The chart in its anatomy, its values printed on the bars or in a table beside them'),
               ('Red', 'One, on the front’s ask band; the chart takes none'),
-              ('Labels', 'Beside each invented item: the bill, its hearing, the check date and the web address')],
+              ('Labels', 'One at the head of a block or card whose every item is invented; elsewhere one beside each '
+                         'invented item, such as the bill, the check date and the web address')],
     'builders': ['Write the chart’s title from its bars, and check that the title and the bars agree.'],
-    'correct_caption': 'The explainer’s two faces, the front and the back, at true size.',
+    'correct_caption': 'The explainer’s two faces, the front and the back.',
     'correct_alt': ('Two Letter pages side by side: the front with three numbered blocks, a bill tracker and a card '
                     'under a red band; the back with a bar chart of states by primary type and its notes.'),
     'failure_caption': ('<strong>Fails Rule 25.3.</strong> The chart’s title says closed primaries are the largest '
@@ -550,16 +588,17 @@ R['25.4'] = {
     'rule': ['The letterhead prints on bare white stock with no bleed, so an office printer and a pen work on it. The '
              'wordmark heads it, the web address with its label sits at the right, and the footer carries the '
              'lockmark, the tagline and our editorial commitment, word for word. A letter typed in an office app '
-             'takes its margins from the sheet’s text area. No street address or email address prints until the '
-             'contact is settled (DR-102).'],
+             'takes its margins from the sheet’s text area. No street address or email address prints until our '
+             'founder and editor settles the contact.'],
     'why': 'A letter is often the first thing an office reads from us, and it has to print on any office’s machine.',
-    'basis': 'Rule 08.2; our founder and editor’s answers DR-102 and DR-308',
+    'basis': ('Rule 08.2; our founder and editor’s answers of November 6, 2026, on the colophon’s contact, and of '
+              'November 21, 2026, on the web address'),
     'specs': [('Stock', 'White uncoated, no flood and no bleed'),
               ('Margins in the app', 'Top 1.5 in, left and right 0.75 in, bottom 1.1 in'),
               ('Footer', 'The lockmark and the tagline at the left, the editorial commitment at the right'),
               ('Contact', 'The editor, with the web address labeled Illustrative')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
-    'correct_caption': 'The letterhead with a letter set in its text area, at true size.',
+    'correct_caption': 'The letterhead with a letter set in its text area.',
     'correct_alt': ('A Letter page with the wordmark at its head, a dated letter in its text area and a footer with '
                     'the tagline and the editorial commitment.'),
     'failure_caption': ('<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address '
@@ -570,22 +609,24 @@ R['25.4'] = {
 }
 R['25.5'] = {
     'title': 'Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.',
-    'rule': ['A slide is 1920 by 1080 px, 13.333 by 7.5 in in the .pptx. Its margins are 120 px at the sides and 96 px '
+    'rule': ['A slide is 1920 by 1080 px, 13.333 by 7.5 inches in the .pptx file. Its margins are 120 px at the sides and 96 px '
              'at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a '
              '24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A '
              'cover slide may take Prussian, with every word and mark in White and no red; every other slide is '
-             'Newsprint. Each slide has its own title, and the speaker notes carry what the slide has no room for.'],
+             'Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the '
+             'presenter reads and a screen reader reaches, carry what the slide has no room for.'],
     'why': ('A slide is read from across a room, then often sent on as a file. Titles that each say what a slide holds '
             'let a screen reader list the deck.'),
-    'basis': ('Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; the '
-              'accessibility lead’s slide floors (AL15a-10)'),
+    'basis': ('Rule 05.3; Microsoft’s pages on slide size and accessible presentations, read December 1, 2026; our '
+              'accessibility lead’s floors for slides, December 1, 2026'),
     'specs': [('Size', '1920 by 1080 px; 13.333 by 7.5 in'),
               ('Grid', 'Margins 120 px and 96 px; twelve columns of 118 px with 24 px gutters; a 24 px baseline'),
               ('Floors', 'Titles 72 px, body 48, chart words 36, footer 28'),
               ('Prussian', 'Covers only, every mark White, no red'),
-              ('File', 'A .pptx with live text, titles in their placeholders, speaker notes and embedded fonts, and '
-                       'PNGs and a tagged PDF from the same file')],
-    'builders': ['Open the .pptx in a second app before sending it, and check that its fonts and titles hold.'],
+              ('File', 'A .pptx with live text, titles in their placeholders and speaker notes, naming its fonts, '
+                       'which embed when the file is saved from PowerPoint; PNGs and a tagged PDF from the same file')],
+    'builders': ['Save the .pptx from PowerPoint with its fonts embedded, then open it in a second app before sending '
+                 'it and check that its fonts and titles hold.'],
     'correct_caption': 'The cover slide on Prussian and the content slide on Newsprint, at a quarter of true size.',
     'correct_alt': ('Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a '
                     'two-line title, a short paragraph and a source line.'),
@@ -595,21 +636,23 @@ R['25.5'] = {
 R['25.6'] = {
     'title': 'Put a real chart on a data slide, its short source on the slide and its whole source in the notes.',
     'rule': ['A data slide draws an approved chart from the chart kit at the area’s width divided by 2.8, with its '
-             'evidence label, grade line and measure line. Its title takes two lines and states the finding. A short '
-             'source line naming the publisher and the survey sits on the slide, and the chart’s whole source line, '
-             'its own title and its notes go into the speaker notes and the reading file’s text. An election chart '
-             'never pairs a red line with a blue one.'],
+             'evidence label, grade line and measure line. Its title states the finding in a line or two, and its '
+             'section names what the chart measures. A short source line naming the publisher and the survey sits on '
+             'the slide. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own '
+             'title, its notes and its whole source line. An election chart never pairs a red line with a blue one.'],
     'why': ('People in the room read the title and the bars, and anyone who opens the file later needs the whole '
             'source, so the speaker notes carry it.'),
-    'basis': ('Rules 13.6, 14.7 and 23.13; our founder and editor’s answers DR-64 and DR-373; the data lead’s ruling '
-              'DV15a-12'),
+    'basis': ('Rules 13.6, 14.7 and 23.13; our founder and editor’s answers of November 6, 2026, on party colors, '
+              'and of December 4, 2026, on a chart’s whole source line; our data lead’s ruling of December 1, 2026, on '
+              'the chart a data slide draws'),
     'specs': [('Chart', 'An approved spec, drawn by the kit at the area’s width ÷ 2.8'),
-              ('Title', 'Two lines, stating the finding'),
+              ('Title', 'A line or two, stating the finding'),
+              ('Section', 'Named for what the chart measures'),
               ('On the slide', 'The publisher and the survey, in 60 characters or fewer'),
-              ('In the notes', 'The chart’s own title, its notes and its whole source line')],
+              ('In the notes', 'The chart’s scope first, then its own title, its notes and its whole source line')],
     'builders': ['Paste the whole source line into the speaker notes before you shorten the slide’s.'],
-    'correct_caption': 'The data slide with S04, the gap in reported voting by age, at a quarter of true size.',
-    'correct_alt': ('A light slide with a two-line title on the gap in reported voting by age, a dumbbell chart of '
+    'correct_caption': 'The data slide with our chart of the gap in reported voting by age, at a quarter of true size.',
+    'correct_alt': ('A light slide with the one-line title The age gap in reported voting grew., a dumbbell chart of '
                     'four age groups and a short source line.'),
     'failure_caption': ('<strong>Fails Rule 25.6.</strong> An election chart draws one party’s line in red and the '
                         'other’s in blue.'),
@@ -645,7 +688,7 @@ R['25.7'] = {
 R['25.8'] = {
     'title': 'Fold a tent from one 11 by 17 in sheet, so both faces stand upright.',
     'rule': ['A table tent prints on one 11 by 17 in sheet, scored and folded at 8.5 in, with the score at its top. '
-             'On the flat sheet the face toward the room reads upright and the face toward arrivals is set upside '
+             'On the flat sheet face B, toward the room, reads upright and face A, toward arrivals, is set upside '
              'down, so both stand upright once folded. Every word keeps 1 in from the fold and 0.5 in from the other '
              'edges, and each face carries its kicker, its message, the venue and the wordmark, with the lockmark in '
              'its sign-off place.'],
@@ -667,7 +710,7 @@ R['25.8'] = {
 
 # ---- Group 3, the files
 R['25.9'] = {
-    'title': 'Preflight every file, the press file and the reading file, before it leaves the studio.',
+    'title': 'Preflight every file, the press file and the reading file, before it goes to the printer or online.',
     'rule': ['Every printed piece goes to press as a PDF/X-4 file in CMYK with the GRACoL 2013 uncoated profile as its '
              'output intent, with its trim and bleed boxes, its fonts embedded and never as Type 3, and its images '
              'at 300 pixels per inch at printed size. Charcoal type and fine rules print from the black plate alone '
@@ -675,7 +718,8 @@ R['25.9'] = {
              'bookmarks and reading order. Check each against the list below and record the result.'],
     'why': 'Each line on the list is a reason a printer rejects a file or a screen reader can’t read one.',
     'basis': ('The Library of Congress pages on PDF/X-4 and PDF/UA, and the Government Publishing Office’s page on '
-              'image resolution, read December 1, 2026; the accessibility lead’s ruling on the two files (AL15a-8)'),
+              'image resolution, read December 1, 2026; our accessibility lead’s ruling of December 1, 2026, on the '
+              'two files'),
     'specs': [('Size and boxes', 'Trim and bleed boxes on every page'),
               ('Fonts', 'Every font embedded, TrueType or OpenType, never Type 3'),
               ('Images', '300 pixels per inch at printed size'),
@@ -703,7 +747,7 @@ R['25.9'] = {
     # The failure drawing's one failed row.
     'fail_row': 'Explainer, press file: Inter embedded as Type 3. Fails.',
     'failure_caption': ('<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s '
-                        'preflight rejects it and its type prints without hinting.'),
+                        'preflight rejects it.'),
     'failure_alt': 'A preflight report with one row marked as failed: a font embedded as Type 3.',
 }
 

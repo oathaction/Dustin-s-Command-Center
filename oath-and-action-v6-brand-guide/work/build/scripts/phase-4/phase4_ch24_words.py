@@ -162,15 +162,15 @@ _PAGES = {
         'chart_label': LABEL_DATA,
         'findings': [
             {'figure': '0', 'unit': 'hours a week', 'head': 'Open while Maria\u00a0T.\u00a0is\u00a0free',
-             'text': ('The service keeps its hours from 9 a.m. to 5 p.m. on weekdays, while Maria T. is at work. She '
-                      'is free from 7 to 9 p.m., after it closes.'),
+             'text': ('The service keeps its hours from 9\u00a0a.m. to 5\u00a0p.m. on weekdays, while Maria T. is at work. She '
+                      'is free from 7 to 9\u00a0p.m., after it closes.'),
              'pages': 'Part one, pages {opener_1} to {day}'},
             {'figure': '40', 'unit': 'units of 100', 'head': 'Pay for public hours',
              'text': ('The council sets the service’s hours, and 40 of its 100 units pay for them. Since March 2026, '
                       'a resident’s question reaches the council in four steps, one fewer than before.'),
              'pages': 'Part two, pages {opener_2} to {timeline}'},
             {'figure': '3', 'unit': 'minutes a speaker', 'head': 'At public comment on\u00a0November\u00a010',
-             'text': ('Public comment opens the council’s meeting at 7 p.m. Sign in by 6:45 p.m. to speak, and page '
+             'text': ('Public comment opens the council’s meeting at 7\u00a0p.m. Sign in by 6:45\u00a0p.m. to speak, and page '
                       '{after} says what we check once the council decides.'),
              'pages': 'Part three, pages {opener_3} to {after}'},
         ],
@@ -290,7 +290,7 @@ _PAGES = {
         'figure': '0',
         'unit': 'hours a week, open while she is free',
         'chart_title': ['She is free for none', 'of the 40 hours a week', 'the service is open.'],
-        'measure_line': 'One weekday, 7 a.m. to 11 p.m., hour by hour: the service’s open hours and her free hours.',
+        'measure_line': 'One weekday, 7\u00a0a.m. to 11\u00a0p.m., hour by hour: the service’s open hours and her free hours.',
         'chart_label': LABEL_DATA,
         'figure_words': 'hours a week when the service is open and she is free',
         'reading_guide': ('The top row marks each hour the service is open, and the row under it each hour she is free. '
@@ -311,7 +311,7 @@ _PAGES = {
              'text': 'The 40 units for public hours keep the service open 40 hours a week (page {budget}).'},
             {'kind': 'note', 'head': 'Note', 'anchor': 'measure_line',
              'text': 'An ordinary weekday, with no holiday. The service keeps these hours every weekday.'},
-            {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'measure_line', 'text': 'the 7 p.m. meeting'},
+            {'kind': 'see', 'head': 'See page {meeting}', 'anchor': 'measure_line', 'text': 'the 7\u00a0p.m. meeting'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 8, Part two
@@ -496,7 +496,7 @@ _PAGES = {
             {'date': 'October 26, 2026', 'who': 'Oath & Action',
              'text': 'We publish this brief and ask the town for the service’s counter log.'},
             {'date': 'November 10, 2026', 'who': 'Council',
-             'text': 'The council meets at 7 p.m. Public comment opens the meeting, and the question is on the agenda.'},
+             'text': 'The council meets at 7\u00a0p.m. Public comment opens the meeting, and the question is on the agenda.'},
             {'date': 'January 12, 2027', 'who': 'Oath & Action',
              'text': 'We report what the council decided and what the counter log shows.'},
         ],
@@ -580,9 +580,9 @@ _PAGES = {
             # The big "10" carries the day, so the lines beside it name the weekday, month and year, and the time; the
             # reading PDF reads the block once as `date` (the creative director's first look, change 9).
             'date_lines': ['Tuesday', 'November 2026', '7 p.m.'],
-            'date': 'Tuesday, November 10, 2026, 7 p.m.',
+            'date': 'Tuesday, November 10, 2026, 7\u00a0p.m.',
             'place': 'Council chamber, second floor',
-            'step': 'Sign in with the town clerk by 6:45 p.m. to speak during public comment.',
+            'step': 'Sign in with the town clerk by 6:45\u00a0p.m. to speak during public comment.',
         },
         'bring': {'head': 'What to bring',
                   'items': ['Your question, written in a sentence or two, with your name.',

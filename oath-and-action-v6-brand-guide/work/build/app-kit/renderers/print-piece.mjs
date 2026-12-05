@@ -157,6 +157,9 @@ ${sign_css()}
 .pp-phflow p+p{margin-top:12pt}
 .pp-backflow .pp-sources{margin-top:13.75pt}
 .pp-cols p+p{margin-top:13.75pt}
+.pp-sources p{margin:0}
+.pp-sources p+p{margin-top:13.75pt}
+.pp-sp{word-spacing:calc(6pt - 0.1825em)}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
 }
@@ -225,11 +228,17 @@ async function p01_front(spec, W0, faults) {
     h += T('label', x, U(14), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
     h += T('body', x, U(15), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
   });
-  h += T('caption', 54, U(26), SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
+  // chat 15b (CR-S5): the pointer one unit higher (U 25), so two units stand between it and the tracker head; the blocks must
+  // end two units above it (a build fault past U 23)
+  h += T('caption', 54, U(25), SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
+  blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: U(23), what: `block 0${i + 1}` }));
   // the tracker (DV15a-14, S107): its head (the bill and its label in H4, the step in body strong), the kit's drawing of the
   // six steps, the hearing line in body with its hard break, the check date in caption
   const t = W.tracker || {};
-  h += T('h4', 54, U(27), 504, `${runs(t.bill || F('tracker.bill'))}<span class="pp-step"> ${tx(t.step || F('tracker.step'))}</span>`, { tag: 'h2', attrs: 'data-part="tracker-head"' });
+  // chat 15b (CR-S5): the space after the bill's label chip measures the chip's own 6 pt before it (Inter Tight 800's space is
+  // 0.1875 em, less 0.005 em of tracking; word-spacing makes up the rest), so the chip stands centred between its neighbours
+  h += T('h4', 54, U(27), 504, `${runs(t.bill || F('tracker.bill'))}<span class="pp-step"><span class="pp-sp"> </span>${tx(t.step || F('tracker.step'))}</span>`, { tag: 'h2', attrs: 'data-part="tracker-head"' });
+  CHIPS.push({ sel: '[data-part="tracker-head"] .pp-chip', what: 'the tracker head\u2019s chip' });
   const d = spec.chart_front ? await kit_chart(spec.chart_front, 641, faults) : null;
   let foot = 507.5;
   if (d) {
@@ -255,7 +264,10 @@ async function p01_front(spec, W0, faults) {
   facts_front.ask_top = ct;
   const y = W.your_move || {};
   h += `<div class="pp-ask" data-part="ask" style="left:54pt;top:${r3(ct)}pt;width:504pt;height:114pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:16.5pt"></i></div>`;
-  h += T('label', 66, ct + 36, 480, tx(y.label || F('your_move.label')), { tag: 'h2', attrs: 'data-part="ask-label"' });
+  // chat 15b (ST-5): the card's one Illustrative label at its head, glued to the label's last word, when the editor's words
+  // give it (`your_move.label_chip`), as block 03's label takes `label_chip`
+  const yl = y.label || F('your_move.label');
+  h += T('label', 66, ct + 36, 480, y.label_chip ? runs([{ text: yl, label: y.label_chip }]) : tx(yl), { tag: 'h2', attrs: 'data-part="ask-label"' });
   h += T('body', 66, ct + 52.5, 480, runs(y.text || F('your_move.text')), { k: 'ask', attrs: 'data-part="ask-text"' });
   h += T('action', 66, ct + 99, 480, tx(y.action || F('your_move.action')), { attrs: 'data-part="ask-action"' });
   h += sheet_foot(W0, id, 'front.', true);   // ED15-1: the issue's date in the foot
@@ -297,7 +309,10 @@ async function p01_back(spec, W0, faults) {
     ? `<div class="pp-gloss"><div>${col(entries.slice(0, half))}</div><div>${col(entries.slice(half))}</div></div>`
     : `<p>${tx(notes)}</p>`;
   h += `<div class="pp-t pp-caption pp-backflow" data-bl="${nb}" data-part="notes" style="left:54pt;top:${top_px('caption', nb)}px;width:504pt">`
-    + glossary + `<div class="pp-cols pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div></div>`;
+    // chat 15b (ST-2, CR-S6): the definitions stay one band across both columns; the Louisiana note and then the source line
+    // follow it at the full measure, one block each, so the source reads in one order and each retrieved date stays with
+    // its record (the balanced columns split the source mid-sentence under the note)
+    + glossary + `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div></div>`;
   // DD15a-4.1: the back's foot is face A's
   h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
   return h;
@@ -332,6 +347,7 @@ async function p02_sheet(spec, W, faults) {
   return h;
 }
 const CHECKS = [];   // blocks whose last baseline a piece caps: { sel, last_max (pt), what }
+const CHIPS = [];    // chat 15b (CR-S5): a label chip whose space before and after must match: { sel, what }
 const GUTTERS = [];  // chat 15b (CR-S7): two blocks side by side and the least space (pt) between their words: { left, right, min, what }
 
 // ------------------------------------------------------------------------------------------------- P06, the poster
@@ -481,6 +497,7 @@ export async function render(spec) {
   const faces = spec.faces || Object.keys(P.faces);
   CHECKS.length = 0;
   GUTTERS.length = 0;
+  CHIPS.length = 0;
   const [tw, th] = P.size;
   const views = [];
   const html = {};
@@ -510,7 +527,7 @@ export async function render(spec) {
   }
   if (!W.switch) STANDS.push(`⟦${spec.id}.switch⟧`);
   const stands = [...new Set(STANDS)];
-  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS],
+  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS], chips: [...CHIPS],
     words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
     plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: W.switch || '⟦legend switch⟧' };
 }
@@ -601,6 +618,28 @@ function gutters_of(list) {
   return list.map((g) => { const a = ext(g.left), b = ext(g.right); return { ...g, gap: a && b ? Math.round((b[0] - a[1]) * 10) / 10 : null }; });
 }
 
+// chat 15b (CR-S5): the space (pt) between a chip's border and the words before and after it on its line
+function chip_gaps_of(list) {
+  const root = document.querySelector('.pp');
+  return list.map((c) => {
+    const el = root.querySelector(c.sel);
+    if (!el) return { ...c, before: null, after: null };
+    const b = el.getBoundingClientRect();
+    const walker = document.createTreeWalker(el.closest('.pp-t'), NodeFilter.SHOW_TEXT);
+    let prev = null, next = null, n;
+    while ((n = walker.nextNode())) {
+      if (el.contains(n) || !n.textContent.trim()) continue;
+      const rr = document.createRange(); rr.selectNodeContents(n);
+      const rs = [...rr.getClientRects()].filter((x) => x.width > 0.5 && x.bottom > b.top && x.top < b.bottom);
+      if (!rs.length) continue;
+      if (n.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) prev = rs[rs.length - 1];
+      else if (!next) next = rs[0];
+    }
+    const r1 = (v) => Math.round(v * 0.75 * 10) / 10;
+    return { ...c, before: prev ? r1(b.left - prev.right) : null, after: next ? r1(next.left - b.right) : null };
+  });
+}
+
 function boxes_of(foot_top) {
   const out = { items: [], faults: [] };
   const root = document.querySelector('.pp');
@@ -680,7 +719,13 @@ export async function build(args) {
     const blocks = await p.evaluate(lines_of);
     const bx = await p.evaluate(boxes_of, r.piece.foot_zone ? r.size[1] - r.piece.foot_zone - 8.25 + 0 : 0);
     const gu = (r.gutters || []).length ? await p.evaluate(gutters_of, r.gutters) : [];
+    const cg = (r.chips || []).length ? await p.evaluate(chip_gaps_of, r.chips) : [];
     await p.close();
+    for (const c of cg) {
+      facts[`chip_${f}_${c.what}`] = [c.before, c.after];
+      if (c.before == null) continue;   // the view does not draw it
+      if (Math.abs(c.before - c.after) > 0.5) faults.push(`${f}: ${c.what} stands ${c.before} pt after its word and ${c.after} pt before the next`);
+    }
     for (const g of gu) {
       facts[`gutter_${f}_${g.what}`] = g.gap;
       if (g.gap == null) faults.push(`${f}: ${g.what}: a block is missing`);

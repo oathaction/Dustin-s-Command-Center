@@ -22,7 +22,8 @@ writer: the editor), keyed by chat 15a's piece ids P01 to P07. This file maps th
 below; Engineer P may ask for another split under "Requests") and prints them; it never types a word into the guide.
 
 --page-words prints {"A45": {"piece": "P01", ...the editor's piece words...}, ...}: runs stay runs ({"text", "label"}), so
-the renderer glues each Illustrative label to its run's last word (AL15a-11).
+the renderer glues each Illustrative label to its run's last word (AL15a-11). Each entry also carries "hyphenation", the
+editor's HYPHENATION unchanged (CR-S9, chat 15b), as chapter 24's A44 does.
 """
 import argparse
 import importlib.util
@@ -67,11 +68,13 @@ def page_words(aid):
     if aid not in APPS:
         raise SystemExit(f'no application {aid}; use one of {", ".join(APPS)} or all')
     pieces = APPS[aid]
+    # CR-S9 and DD15-8 (chat 15b): the editor's break list, printed unchanged in every application's entry, as A44's
+    hy = {'hyphenation': dict(getattr(WD, 'HYPHENATION', {}) or {})}
     if len(pieces) == 1:
-        return {aid: dict(piece=pieces[0], **WD.piece_words(pieces[0]))}
+        return {aid: dict(piece=pieces[0], **WD.piece_words(pieces[0]), **hy)}
     deck = getattr(WD, 'DECK', None)
     return {aid: dict({'pieces': list(pieces), 'slides': [dict(piece=p, **WD.piece_words(p)) for p in pieces]},
-                      **({'deck': deck, **deck} if isinstance(deck, dict) else {}))}   # DECK whole, and its title and switch at the top (ED15-R5)
+                      **({'deck': deck, **deck} if isinstance(deck, dict) else {}), **hy)}   # DECK whole, and its title and switch at the top (ED15-R5)
 
 
 # ================================================================================================ helpers (as chapter 24's)

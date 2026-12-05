@@ -140,11 +140,13 @@ function rw(key) {
 const nbfig = (h) => h.replace(/(\S) (\d)/g, '$1\u00a0$2');
 const tx = (s) => nbfig(esc(s));
 const lines_html = (ls) => (Array.isArray(ls) ? ls : [ls]).map(tx).join('&nbsp;<br>');
-// the Illustrative chip after an item, glued to its last word so it never starts a line alone (DD15a-2.1)
+// the Illustrative chip after a kicker, glued to it so it never starts a line alone (DD15a-2.1). CE-16 (chat 15b): the glue
+// holds the whole kicker, so its words stay one text run, which the reading PDF gives its own case as one /ActualText (a last
+// word glued alone, "Record" on the cover and "record" on page 8, shared one key in pdf_tags.py's capitals and read alike).
+// A kicker is one line on the live width; one past it is a fault (the live line)
 export function chip(words, cls = 'rp-chip') { return `<span class="${cls}">${esc(words)}</span>`; }
 function glue_chip(html, words) {
-  const m = html.match(/^([\s\S]*?)(\S+)$/);
-  return m ? `${m[1]}<span class="rp-glue">${m[2]}${chip(words)}</span>` : html + chip(words);
+  return `<span class="rp-glue">${html}${chip(words)}</span>`;
 }
 // The page being drawn: what the build measured of it on the last pass (CTX.lines, each keyed block's line count) and the
 // blocks it lets take a soft hyphen (CTX.hyph); the first pass knows neither
@@ -487,7 +489,7 @@ function booklet_map(n) {
   const ord = words_all().order || [];
   if (!ord.length) return '';
   // (first look) each page 15 by 19.4 pt, views of 30 pt 6 pt apart; labels on 643.5, brackets on 651.75, outlines from 660
-  // to 679.4, numbers on 690.25
+  // to 679.4, numbers on 690.25 at each page's outer edge (CR-S4, chat 15b)
   const x = X0(n), PW_ = 15, PH_ = 19.4, LAB = U(39), BR = 651.75, OT = U(40), NUM = 690.25;
   const y0 = LAB - 9.5;                           // the drawing's top: the labels' caps sit under it
   const vx = [];                                   // each page's x in the drawing
@@ -505,7 +507,10 @@ function booklet_map(n) {
     const fill = o.tone === 'prussian' ? 'rp-map-pr' : o.tone === 'dark' ? 'rp-map-dk' : 'rp-map-lt';
     const lt = fill === 'rp-map-lt';
     g += `<rect class="${fill}" x="${r3(vx[o.n] + (lt ? 0.375 : 0))}" y="${r3(Y(OT) + (lt ? 0.375 : 0))}" width="${lt ? PW_ - 0.75 : PW_}" height="${r3(lt ? PH_ - 0.75 : PH_)}"/>`;
-    g += `<text class="rp-map-n" x="${r3(vx[o.n] + PW_ / 2)}" y="${r3(Y(NUM))}">${o.n}</text>`;
+    // CR-S4 (chat 15b): each number at its page's outer edge, as a folio sits (a verso's flush left, a recto's flush right),
+    // so a spread's two numbers stand a page's width less their own apart, never run together ("1011")
+    g += o.n % 2 ? `<text class="rp-map-n rp-map-r" x="${r3(vx[o.n] + PW_)}" y="${r3(Y(NUM))}">${o.n}</text>`
+      : `<text class="rp-map-n rp-map-v" x="${r3(vx[o.n])}" y="${r3(Y(NUM))}">${o.n}</text>`;
   }
   // the acts: a hairline over each act's pages, its numeral and name on unit 38 at the hairline's left end
   const acts = {};
@@ -546,10 +551,12 @@ TEMPLATES.summary = async (n, P, ctx) => {
   // the unit's last line; the text one unit under the head's last line; the act-and-pages lines level across the three, on
   // the first unit 16.5 pt or more under the longest text's last line. A figure with no unit is a fault: a figure names its
   // quantity
+  // CR-S1 (chat 15b): the heads share one slot, on the lowest head baseline the unit lines allow and as tall as the longest
+  // head (two lines at most), so the three texts start on one line whatever each head's own count
+  const slot = Math.max(1, ...parts.slice(0, 3).map((_, i) => LN(`parts.${i}.head`, 1)));
+  const heads_bl = Math.max(...parts.slice(0, 3).map((_, i) => Math.ceil((U(24) + dy + (LN(`unit.${i}`, 1) - 1) * 13.75 + 33) / SYS.b - 1e-6) * SYS.b));
   const geo = parts.slice(0, 3).map((pt, i) => {
-    const ul = LN(`unit.${i}`, 1), unit_bl = U(24) + dy;
-    const head_bl = Math.ceil((unit_bl + (ul - 1) * 13.75 + 33) / SYS.b - 1e-6) * SYS.b;
-    const text_bl = head_bl + LN(`parts.${i}.head`, 1) * SYS.b;
+    const unit_bl = U(24) + dy, head_bl = heads_bl, text_bl = heads_bl + slot * SYS.b;
     return { unit_bl, head_bl, text_bl, end: text_bl + (LN(`parts.${i}`, 6) - 1) * SYS.b };
   });
   const acts_bl = Math.ceil((Math.max(...geo.map((g) => g.end)) + SYS.b) / SYS.b - 1e-6) * SYS.b;
@@ -632,8 +639,12 @@ function narrative_photo(n, P, ctx) {
   h += T('quote', x, U(12), SPAN(10), tx(wd(n, 'quote')), { tag: 'blockquote', k: 'quote', cls: 'rp-hang', attrs: 'data-part="quote"' });
   h += T('caption', x, Math.ceil((qlast + 33) / SYS.b - 1e-6) * SYS.b, SPAN(10), tx(wd(n, 'attribution')), { attrs: 'data-part="attribution"' });
   h += placeholder(x, U(20), LIVE_W, 168, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
-  h += `<div class="rp-grp" data-part="columns">` + wd(n, 'columns', 'list').slice(0, 3).map((c, i) => T('h4', CX(n, 1 + 4 * i), U(32), SPAN(4), tx(c.head || ''), { tag: 'h3' })
-    + T('body', CX(n, 1 + 4 * i), U(33), SPAN(4), tx(c.text), { k: `pcol.${i}` })).join('') + `</div>`;
+  // CR-M2 (chat 15b): every head hangs from 528; where one head takes more lines than one, all three texts start one unit
+  // under the longest head's last line, so the columns stay level and no head runs onto its text (the build measures each)
+  const cols = wd(n, 'columns', 'list').slice(0, 3);
+  const hl = Math.max(1, ...cols.map((c, i) => LN(`pcol.${i}.head`, 1)));
+  h += `<div class="rp-grp" data-part="columns">` + cols.map((c, i) => T('h4', CX(n, 1 + 4 * i), U(32), SPAN(4), tx(c.head || ''), { tag: 'h3', k: `pcol.${i}.head` })
+    + T('body', CX(n, 1 + 4 * i), U(32 + hl), SPAN(4), tx(c.text), { k: `pcol.${i}` })).join('') + `</div>`;
   return h + foot(n);
 }
 
@@ -715,8 +726,8 @@ TEMPLATES['feature-chart'] = async (n, P, ctx) => {
 
 // T14 Reading key (page 9; hand-over 3 as redrawn at the first look): page 11's evidence block drawn again in the main field
 // from page 11's own words (never typed), each part at its printed style but the title (H3); a numbered callout in column 9
-// on each part's first baseline; each number's explanation run in, in the rail, on the same baseline; the three other labels
-// across the foot. The parts sit on the specs' baselines and move down only where the part above runs longer (measured)
+// on each part's first baseline; each number's explanation run in, in the rail, on the same baseline; the four labels
+// across the foot (CE-4, chat 15b). The parts sit on the specs' baselines and move down only where the part above runs longer (measured)
 TEMPLATES['reading-key'] = async (n, P, ctx) => {
   const x = X0(n), mx = MAIN_X(n);
   let h = head(n, P);
@@ -801,16 +812,16 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
   if (LN('spec.3', 2) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: the specimen's reading guide sets in ${LN('spec.3', 2)} lines at the main field's 332 pt, over the specimen's 2 (363 and 379.5); the parts under it move down a unit`);
   if (parts.length !== 8) ctx.faults.push(`page ${n}: the editor's parts hold ${parts.length} entries; the specimen numbers 8`);
   h += calls + `</div>` + rh + `</aside>`;
-  // the three other labels (full band) on 660: each chip in its evidence style, its gloss in caption on 676.5, at most 2
-  // lines; the specimen's own label (part 1) is not repeated
-  const own = String(ev('evidence_label')).trim();
-  const labels = (opt(n, 'labels') || []).filter((L) => String(L.label || '').trim() !== own);
-  if (labels.length !== 3) ctx.faults.push(`page ${n}: the labels band holds ${labels.length} labels after the specimen's own; it draws 3`);
-  h += `<div class="rp-grp" data-part="labels">` + labels.slice(0, 3).map((L, i) => {
-    const lx = CX(n, 1 + 4 * i);
-    if (LN(`labels.${i}`, 1) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: ${L.label}'s gloss sets in ${LN(`labels.${i}`, 1)} lines, over 2`);
-    return `<p class="rp-t rp-caption rp-ev" data-bl="${U(40)}" style="left:${lx}pt;top:${top_px('caption', U(40))}px;width:${SPAN(4)}pt"><span class="rp-evchip rp-label">${tx(L.label)}</span></p>`
-      + T('caption', lx, U(41), SPAN(4), tx(L.gloss || ''), { k: `labels.${i}` });
+  // the four labels (full band) on 660, the specimen's own among them (CE-4, chat 15b: the main session's ruling, so the key
+  // that teaches labels glosses Illustration too): each chip in its evidence style in columns 1, 4, 7 and 10, three columns
+  // wide, its gloss in caption on 676.5, at most 2 lines
+  const labels = opt(n, 'labels') || [];
+  if (labels.length !== 4) ctx.faults.push(`page ${n}: the labels band holds ${labels.length} labels; it draws 4`);
+  h += `<div class="rp-grp" data-part="labels">` + labels.slice(0, 4).map((L, i) => {
+    const lx = CX(n, 1 + 3 * i);
+    if (LN(`labels.${i}`, 1) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: ${L.label}'s gloss sets in ${LN(`labels.${i}`, 1)} lines at ${SPAN(3)} pt, over 2`);
+    return `<p class="rp-t rp-caption rp-ev" data-bl="${U(40)}" style="left:${lx}pt;top:${top_px('caption', U(40))}px;width:${SPAN(3)}pt"><span class="rp-evchip rp-label">${tx(L.label)}</span></p>`
+      + T('caption', lx, U(41), SPAN(3), tx(L.gloss || ''), { k: `labels.${i}` });
   }).join('') + `</div>`;
   return h + foot(n);
 };
@@ -1070,13 +1081,17 @@ TEMPLATES['notes-colophon'] = TEMPLATES.about = async (n, P, ctx) => {
   h += `<div class="rp-grp" data-part="made">` + T('h4', x, U(11), MAIN_W, tx(wd(n, 'made_head')), { tag: 'h3' }) + T('body', x, U(12), MAIN_W, tx(wd(n, 'made_text')), { k: 'made_text' }) + `</div>`;
   h += `<div class="rp-grp" data-part="cite">` + T('h4', x, ch, MAIN_W, tx(wd(n, 'cite_head')), { tag: 'h3' }) + T('body', x, ch + SYS.b, MAIN_W, tx(wd(n, 'citation')), { k: 'citation' }) + `</div>`;
   const col = wd(n, 'colophon', 'list') || [];
-  const s0 = (552 - 48) / (739.1 + 93.45 - 50.5), ink_top = U(42) - 93.45 * s0;
+  // CR-S16 (chat 15b): the strip is placed by the lockmark's ink, not its box: the display master's ink runs from 7.95 to 116.5
+  // of its 123.5 viewBox (the red dot reaches furthest), so in the composition's 93.45 px box from 6.016 to 88.153
+  const LK = 93.45, LK_I0 = LK * 7.95 / 123.5, LK_I1 = LK * 116.5 / 123.5;
+  const s0 = (552 - 48) / (739.1 + LK_I1 - 50.5), ink_top = U(42) - (LK_I1 - LK_I0) * s0;
   const cn = LN('colophon', col.length || 1), c_last = ink_top - 33, c_first = Math.floor((c_last - (cn - 1) * 13.75) / SYS.b + 1e-6) * SYS.b;
   if (cn > 7 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon sets in ${cn} lines, over 7`);
   if (c_first < ch + SYS.b + (cl - 1) * SYS.b + 33 && CTX.pass > 1) ctx.faults.push(`page ${n}: the colophon's first line (${r3(c_first)}) comes within 33 pt of the citation's last`);
   h += T('caption', x, c_first, MAIN_W, col.map(tx).join('<br>'), { k: 'colophon', attrs: 'data-part="colophon"' });
-  // L6: s pt a minimum px, from the ink's span (wordmark left 50.5, lockmark right 832.55) onto x 48 to 552
-  const s_ = (552 - 48) / (739.1 + 93.45 - 50.5), x0 = 48 - 50.5 * s_, y0 = U(42) - (47.3 + 93.45) * s_;
+  // L6: s pt a minimum px, from the ink's span (wordmark left 50.5, the lockmark's ink right 739.1 + 88.153) onto x 48 to 552,
+  // the lockmark's ink foot on 693
+  const s_ = s0, x0 = 48 - 50.5 * s_, y0 = U(42) - (47.3 + LK_I1) * s_;
   h += `<div class="rp-grp rp-l6" data-part="strip" role="img" aria-label="${esc(wd(n, 'strip_read_aloud'))}">`
     + mk(WMD, x0 + 50.5 * s_, y0 + 61.4 * s_, 290.56 * s_, 32.08 * s_, { cls: 'rp-l6-wm', red: 'signature', part: 'l6-wordmark' })
     + mk(TAG1, x0 + 50.5 * s_, y0 + 116.9 * s_, 229.42 * s_, 12.63 * s_, { cls: 'rp-l6-tag', part: 'l6-tagline' })
@@ -1203,6 +1218,8 @@ ${style_css()}
 .rp-map .rp-map-pr{fill:var(--oa-color-surface-prussian)}
 .rp-map text{font-family:var(--oa-type-caption-font-family);font-size:10px;fill:var(--oa-color-text-primary-on-newsprint);font-variant-numeric:tabular-nums}
 .rp-map .rp-map-n{text-anchor:middle}
+.rp-map .rp-map-n.rp-map-v{text-anchor:start}
+.rp-map .rp-map-n.rp-map-r{text-anchor:end}
 .rp-map .rp-map-a{font-family:var(--oa-type-label-font-family);font-weight:700;letter-spacing:0.06em}
 .rp-chip-alone{margin-left:0}
 .rp-ph{position:absolute;box-sizing:border-box;margin:0;padding:18pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
@@ -1264,7 +1281,8 @@ export async function render(spec) {
 function top_children(h) {
   const out = [];
   const re = /<(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g;
-  const VOID = new Set(['br', 'img', 'input', 'hr', 'meta', 'link', 'wbr']);
+  // CR-M3 (chat 15b): every HTML void element; page 18's <col> missing here kept its table out of the p18-table view
+  const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
   let depth = 0, start = -1, m;
   while ((m = re.exec(h))) {
     const close = m[1] === '/', self = m[3] === '/' || VOID.has(m[2].toLowerCase());
@@ -1544,6 +1562,30 @@ ${body_css}</style>
 `;
 }
 
+// the creative director's ranked item 1 as a function (chat 15b), so a page drawn in another form for a rule plate (CR-M2)
+// takes the same test as the twenty pages: f, a page's facts (page_facts); html, the page's markup; inkish, a line box to its ink
+function collisions(f, html, inkish) {
+  // the creative director's ranked item 1: a text box that meets another block's text or a drawing, or reaches into the
+  // foot zone (under the foot's hairline less 2 pt), is a fault, never held
+  const coll = [];
+  const meet = (a, b) => a[0] < b[0] + b[2] - 0.5 && b[0] < a[0] + a[2] - 0.5 && a[1] < b[1] + b[3] - 0.5 && b[1] < a[1] + a[3] - 0.5;
+  const inks = f.words.filter((w) => !w.svg).map((w) => ({ w, r: w.rects.map((q) => inkish(w, q)) }));
+  for (let i = 0; i < inks.length; i++) for (let j = i + 1; j < inks.length; j++) {
+    const A = inks[i], Bw = inks[j];
+    if (A.w.blk === Bw.w.blk) continue;
+    if (A.r.some((a) => Bw.r.some((b) => meet(a, b)))) coll.push(`"${A.w.text.slice(0, 24)}" meets "${Bw.w.text.slice(0, 24)}"`);
+  }
+  for (const x of inks) for (const bx of f.boxes) {
+    if (x.w.blk === bx.blk) continue;
+    if (x.w.over && bx.marks && bx.marks.length) { if (x.r.some((a) => bx.marks.some((m) => meet(a, m)))) coll.push(`"${x.w.text.slice(0, 24)}" meets a drawing's mark`); }
+    else if (x.r.some((a) => meet(a, bx.rect))) coll.push(`"${x.w.text.slice(0, 24)}" meets a drawing's box`);
+  }
+  const foot_top = /data-artifact="pagination"/.test(html) ? (U(44) - 2) * PX : 1e9;
+  for (const x of inks) if (!x.w.foot && !/rp-dark/.test(html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
+  for (const x of inks) if (!x.w.foot && /rp-dark/.test(html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
+  return [...new Set(coll)].slice(0, 6);
+}
+
 export async function build({ r, spec, o, browser, dir, facts, manifest, stem, fonts, tokens }) {
   const faults = [];   // each page's own, from its last setting
   // "craft": "warn" (a draft while the words and specs settle): each page's layout and line faults are held, listed in the
@@ -1596,25 +1638,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     const inkish = (x, q) => { const e = 0.24 * x.size; return [q[0], q[1] + e, q[2], Math.max(0, q[3] - 2 * e)]; };
     const out_w = f.words.filter((x) => !x.rects.every((q) => inside(inkish(x, q), live))).map((x) => x.text.slice(0, 30));
     if (out_w.length) vf.push(`words outside the live line: ${out_w.slice(0, 3).join(' | ')}`);
-    // the creative director's ranked item 1: a text box that meets another block's text or a drawing, or reaches into the
-    // foot zone (under the foot's hairline less 2 pt), is a fault, never held
-    const coll = [];
-    const meet = (a, b) => a[0] < b[0] + b[2] - 0.5 && b[0] < a[0] + a[2] - 0.5 && a[1] < b[1] + b[3] - 0.5 && b[1] < a[1] + a[3] - 0.5;
-    const inks = f.words.filter((w) => !w.svg).map((w) => ({ w, r: w.rects.map((q) => inkish(w, q)) }));
-    for (let i = 0; i < inks.length; i++) for (let j = i + 1; j < inks.length; j++) {
-      const A = inks[i], Bw = inks[j];
-      if (A.w.blk === Bw.w.blk) continue;
-      if (A.r.some((a) => Bw.r.some((b) => meet(a, b)))) coll.push(`"${A.w.text.slice(0, 24)}" meets "${Bw.w.text.slice(0, 24)}"`);
-    }
-    for (const x of inks) for (const bx of f.boxes) {
-      if (x.w.blk === bx.blk) continue;
-      if (x.w.over && bx.marks && bx.marks.length) { if (x.r.some((a) => bx.marks.some((m) => meet(a, m)))) coll.push(`"${x.w.text.slice(0, 24)}" meets a drawing's mark`); }
-      else if (x.r.some((a) => meet(a, bx.rect))) coll.push(`"${x.w.text.slice(0, 24)}" meets a drawing's box`);
-    }
-    const foot_top = /data-artifact="pagination"/.test(pg.html) ? (U(44) - 2) * PX : 1e9;
-    for (const x of inks) if (!x.w.foot && !/rp-dark/.test(pg.html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
-    for (const x of inks) if (!x.w.foot && /rp-dark/.test(pg.html.slice(0, 200)) && x.r.some((a) => a[1] + a[3] > foot_top)) coll.push(`"${x.w.text.slice(0, 24)}" reaches into the foot zone`);
-    const hard = [...new Set(coll)].slice(0, 6);
+    const hard = collisions(f, pg.html, inkish);
     // Rule 06.2: no word under 10 pt (13.33 px)
     const small = f.words.filter((x) => x.size + 0.02 < 10 * PX).map((x) => `${x.text.slice(0, 20)} ${r3(x.size * 0.75)} pt`);
     if (small.length) vf.push(`words under 10 pt: ${small.slice(0, 3).join(' | ')}`);
@@ -1732,6 +1756,11 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
   if (exporting) {
     const title = rw('series.pdf_title');
     const own = [...new Set(r.pages.flatMap((pg) => pg.caps || []))].filter((x) => !/⟦/.test(x));
+    // CE-16 (chat 15b): pdf_tags.py finds each run by its capitals, so two runs whose capitals match and whose own case differs
+    // would both read as one of them; the build fails on such a pair rather than tag either wrongly
+    const by_caps = {};
+    for (const w of own) (by_caps[w.toUpperCase().replace(/\s+/g, '')] = by_caps[w.toUpperCase().replace(/\s+/g, '')] || new Set()).add(w);
+    for (const ws of Object.values(by_caps)) if (ws.size > 1) faults.push(`reading PDF: the capitalised runs ${[...ws].map((w) => `"${w}"`).join(' and ')} share their capitals, so pdf_tags.py would read them alike`);
     const rf = path.join(dir, 'reading.html');
     const pfonts = print_font_css();
     fs.writeFileSync(rf, export_html({ title, fonts: pfonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css,
@@ -1797,7 +1826,28 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     if (!pg) return null;
     if (!form) return pg;
     const P = { ...pg.P, form };
-    return { ...pg, html: await page(n, P, { faults: [], lines: {}, hyph: new Set(), anchors: {}, pass: 2, report: r.report }) };
+    // CR-M2 (chat 15b): a page drawn in another form for a rule plate (Rule 24.8's photograph form) is set, its lines read and
+    // set again until a pass changes nothing, as the twenty pages are, and takes their collision test and their template
+    // faults, so a head that runs onto its text fails the build
+    let ctx = { faults: [], lines: {}, hyph: new Set(), anchors: {}, pass: 1, report: r.report }, html = '', f = null;
+    const pf = path.join(dir, `form-${form}-p${String(n).padStart(2, '0')}.html`);
+    for (let pass = 1; pass <= 4; pass++) {
+      ctx.faults = [];
+      html = await page(n, P, ctx);
+      fs.writeFileSync(pf, export_html({ title: `${spec.id} page ${n}, ${form} form`, fonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;overflow:hidden;width:${W_PX}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${html}</div>` }));
+      const p = await browser.newPage({ viewport: { width: W_PX, height: H_PX } });
+      await p.goto('file://' + pf, { waitUntil: 'load' });
+      await p.evaluate(() => document.fonts.ready);
+      f = await p.evaluate(page_facts);
+      await p.close();
+      const lines = {};
+      for (const b of f.blocks) if (b.k) lines[b.k] = b.lines.length;
+      if (JSON.stringify(lines) === JSON.stringify(ctx.lines)) break;
+      ctx = { ...ctx, lines, pass: pass + 1 };
+    }
+    const inkish = (x, q) => { const e = 0.24 * x.size; return [q[0], q[1] + e, q[2], Math.max(0, q[3] - 2 * e)]; };
+    for (const x of [...ctx.faults, ...collisions(f, html, inkish)]) faults.push(`page ${n} in its ${form} form: ${String(x).replace(/^page \d+: /, '')}`);
+    return { ...pg, html };
   };
   for (const [key, def] of Object.entries(spec.parts || {})) {
     if (def.kind === 'pacing' || def.kind === 'system') continue;
@@ -1814,6 +1864,12 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
       return { kept: kept.length, html: root + kept.join('') + '</section>' };
     });
     if (filtered.some((x) => !x.kept)) { faults.push(`part view ${key}: page ${pnums.join(' and ')} draws none of ${[...want].join(', ')}`); continue; }
+    // CR-M3 (chat 15b): every part a view names must be drawn, never only some of them
+    if (!def.whole) {
+      const got = new Set(filtered.flatMap((x) => top_children(x.html.slice(x.html.match(/^<section\b[^>]*>/)[0].length, -'</section>'.length)).map((k) => (k.match(/\sdata-part="([^"]+)"/) || [])[1])));
+      const lost = [...want].filter((w) => !got.has(w));
+      if (lost.length) { faults.push(`part view ${key}: page ${pnums.join(' and ')} draws no ${lost.join(', ')}`); continue; }
+    }
     const SW = W_PX * pgs.length;
     const part_html = `<div class="rp-spreadrow" style="display:flex;width:${SW}px">${filtered.map((x) => x.html).join('')}</div>`;
     const pf = path.join(dir, `part-${key}.html`);
@@ -1827,13 +1883,15 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
       const SKIP = new Set(['rp-grp', 'rp-l6', 'rp-spreadrow', 'rp']);
       const take = (e) => { if (!e.closest('svg') && String(e.getAttribute('class') || '').split(/\s+/).some((c) => SKIP.has(c))) return; const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
       document.querySelectorAll('.rp > *').forEach((e) => { take(e); e.querySelectorAll('*').forEach((c) => { if (!c.closest('svg') || c.tagName.toLowerCase() === 'svg') take(c); }); });
-      if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; }
-      return [x0, y0, x1, y1];
+      let found = true;
+      if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; else found = false; }
+      return [x0, y0, x1, y1, found];
     }, def.until || null);
     await p.close();
+    if (!box[4]) { faults.push(`part view ${key}: its crop's end, ${def.until}, is not on page ${pnums.join(' and ')}`); continue; }
     const pad = (def.pad ?? 18) * PX;
     let X = Math.max(0, Math.floor(box[0] - pad)), Y = Math.max(0, Math.floor(box[1] - pad));
-    let X1 = Math.min(SW, Math.ceil(box[2] + pad)), Y1 = Math.min(H_PX, Math.ceil(box[3] + (def.until ? 2 : pad)));
+    let X1 = Math.min(SW, Math.ceil(box[2] + pad)), Y1 = Math.min(H_PX, Math.ceil(box[3] + (def.until ? (def.until_pad != null ? def.until_pad * PX : 2) : pad)));
     if (def.whole) { X = 0; Y = 0; X1 = SW; Y1 = H_PX; }
     if (def.y) { Y = Math.round(def.y[0] * PX); Y1 = Math.round(def.y[1] * PX); }
     if (def.x_full) { X = 0; X1 = SW; }
