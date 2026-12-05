@@ -10,9 +10,12 @@
 //                           (YYYYMMDD, the export's), o.bleed, o.rich_type_from (pt; the design director's call), o.work.
 //                           Returns { ok, report, faults }: the preflight report as JSON and its faults.
 //   reading_pdf(file, o)    the reading file's last step (tools/pdf_tags.py --write --ua): the PDF/UA-1 parts Chromium
-//                           leaves out. o.title, o.w and o.h in px (trim at 96 px to the inch), o.date, o.artifacts
-//                           (true marks the running foot, folio and decoration as artifacts by their data-oa-artifact text),
-//                           o.lang. Returns { ok, report, faults }.
+//                           leaves out. o.title, o.w and o.h in px (trim at 96 px to the inch), o.date (YYYYMMDD),
+//                           o.foot_zone (pt: content outside the tags in that band at each page's foot becomes a pagination
+//                           artifact, above it a layout artifact), o.actual, o.outline, o.links (pdf_tags.py's flags).
+//                           In the HTML Chromium prints, hide the running foot, the folio and decoration with
+//                           aria-hidden="true": Chromium leaves them out of the tags, and this step marks them as artifacts.
+//                           Returns { ok, report, faults }.
 //   verapdf(file)           veraPDF's PDF/UA-1 report (/opt/verapdf/verapdf --flavour ua1): { ok, failed: [{rule, clause,
 //                           test, description, count}] }.
 import fs from 'fs';
@@ -50,11 +53,11 @@ export function press_pdf(src, dest, o = {}) {
 }
 
 export function reading_pdf(file, o = {}) {
-  const args = ['-I', path.join(TOOLS, 'pdf_tags.py'), file, o.title, String(o.w), String(o.h), '--write', '--ua'];
+  const args = ['-I', path.join(TOOLS, 'pdf_tags.py'), file, o.title, String(o.w), String(o.h), '--write', '--ua', '--foot-zone', String(o.foot_zone ?? 0)];
   if (o.date) args.push('--date', o.date);
   if (o.actual) args.push('--actual', JSON.stringify(o.actual));
   if (o.outline) args.push('--outline', JSON.stringify(o.outline));
-  if (o.artifacts !== false) args.push('--artifacts');
+  if (o.links) args.push('--links', JSON.stringify(o.links));
   const r = spawnSync('python3', args, { encoding: 'utf8', maxBuffer: 64 << 20 });
   return json_of(r, 'pdf_tags.py');
 }

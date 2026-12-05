@@ -21,7 +21,8 @@ Shape (the editor's contract until Engineer R's and the design director's "Contr
     W              the chapter's own words (title, instruction, intro, opener, pacing strip), item 4
     R              the rules' words, R['24.1'] on, item 4
     page_words(x)  one page by slug or number, or every page with 'all'; run this file with --page SLUG|N|all to
-                   print them as JSON
+                   print them as JSON (--page A44 for the whole report, --page charts for every chart spec's words)
+    CHARTS         the data lead's report specs' own words by spec id; chart_words(id) adds the page's anatomy
 
 Labels (DR-97, DR-360, Rule 13.8): every item in Research brief 01 is invented, so each page but the back cover carries
 one Illustrative label at the end of its kicker line (`label`), and each chart one "Illustrative data" at its top edge
@@ -734,7 +735,7 @@ _ALTS = {
                'spread’s headline, three bars from one zero line with Public hours the dark bar at 40 units, and a '
                'table of the same values with their total of 100. Every figure on it is Illustrative, and the page’s '
                'words follow below.'),
-    'revised_route': ('Page {n} of Research brief 01, the revised route on Newsprint: the counts 5 and 4 set very large '
+    'revised_route': ('Page {n} of Research brief 01, the revised route on Newsprint: the counts 5 and 4 set large '
                       'over two cards, the earlier route of five steps and the route now of four, each listing its '
                       'steps and who acts, then a closing section. Every figure is Illustrative, and the page’s words '
                       'follow below.'),
@@ -770,6 +771,124 @@ _ALTS_PHOTOGRAPH = {
                  'pull quote from an Illustrative resident with her name under it, a 3:1 placeholder for a photograph '
                  'of a kitchen table at night, and three short columns of text. The page’s words follow below.'),
 }
+
+# ================================================================================================ the charts' words
+# For the data lead's specs (DV15-4): each spec's own words, keyed by spec id. `page` names the page whose anatomy
+# (evidence label, grade line, measure line, reading guide, notes, source line, chart label) the spec prints;
+# chart_words(id) merges them. The data lead's proposals of 01:32 UTC are taken, with the changes in the editor's notes.
+CHARTS = {
+    # The indicator row: the summary template's rail for a 12- or 16-page issue (DV15-10); no page of this issue.
+    'S99': {
+        'page': None,
+        'reader_question': 'What figures does the brief rest on?',
+        'title': 'The brief rests on four invented figures.',
+        'measure_line': ('Four invented figures from the brief’s pages, in units of the service’s budget, steps on '
+                         'the route now and units of one household’s income'),
+        'figures': [['100', 'units for the service'], ['40', 'units for public hours'],
+                    ['4', 'steps from question to published answer'], ['20', 'units a household has left after the bills']],
+        'alt': ('Four invented figures in a row, each with its caption: 100 units for the service; 40 units for public '
+                'hours; 4 steps from question to published answer; 20 units a household has left after the bills.'),
+        'table_caption': 'The brief’s four invented figures',
+        'table_head': ['Figure', 'What it counts'],
+    },
+    'S100': {
+        'page': 'route',
+        'title': 'Every step belongs to someone.',
+        'reader_question': ('Who acts at each step from a resident’s question to a published answer, and where can '
+                            'the public take part?'),
+        'measure_line': ('The steps from a resident’s question to a published answer, with who acts at each and where '
+                         'the public can take part'),
+        'alt': ('A drawing of the four steps from a resident’s question to a published answer, each naming who acts: '
+                '1, question filed, by the resident; 2, on the agenda, by the town clerk, where the public can ask for '
+                'a place on the agenda; 3, council meeting, by the council, where the public can speak during public '
+                'comment; 4, decision published, by the council office.'),
+        'table_caption': 'The four steps from a question to a published answer, in order',
+        'table_head': ['Step', 'Name', 'Who acts', 'What happens', 'Where you can take part'],
+        'public_empty': 'Not at this step',
+        'phone_note': 'Where four lanes do not fit, the steps run down one column, each naming who acts.',
+    },
+    'S101': {
+        'page': 'budget',
+        'title': 'Public hours get 40 of the service’s 100 units.',
+        'reader_question': 'How does the service’s budget split among its uses?',
+        'alt': 'Bar chart of the service’s 100 units by use: public hours 40, the dark bar, facilities 35 and access 25.',
+        'table_caption': 'The service’s 100 units by use',
+    },
+    'S102': {
+        'page': 'budget',
+        'alt': 'Table of the service’s 100 units by use: public hours 40, facilities 35, access 25, total 100.',
+        'table_caption': 'The service’s 100 units by use',
+    },
+    'S103': {
+        'page': 'revised_route',
+        'title': 'The route now takes four recorded steps, one fewer than the earlier route’s five.',
+        'reader_question': 'How did the route from a question to a published answer change in March 2026?',
+        'measure_line': ('The two routes from a resident’s question to a published answer, before and after the '
+                         'town’s March 2026 revision, each with its recorded steps and who acts'),
+        'alt': ('Two cards side by side. The earlier route: 5 recorded steps, one of them, a committee hearing, never '
+                'held. The route now: 4 recorded steps, each with a named owner, all of them held.'),
+        'table_caption': 'The two routes, step by step',
+    },
+    # The figure in its context: the case study template's form for other issues (DV15-10).
+    'S104': {
+        'page': None,
+        'title': 'One household keeps 20 of its 100 units after the bills.',
+        'reader_question': 'How much does one household have left after the bills?',
+        'measure_line': 'Units of one household’s income in one month, each one percent of what it brings in.',
+        'alt': ('The figure 20, units left after the bills, beside three bars on a scale of 100: housing 35, other costs '
+                '45 and left over 20.'),
+        'bars_title': 'Where its 100 units go',
+        'table_caption': 'One household’s month, in units of its 100',
+    },
+    'S105': {
+        'page': 'household',
+        'alt': 'Table of one household’s month in units of its 100: income 100, housing 35, other costs 45, left over 20.',
+        'table_caption': 'One household’s month, in units of its 100',
+    },
+    'S108': {
+        'page': 'household',
+        'title': 'One household keeps 20 of its 100 units after the bills.',
+        'reader_question': 'How much of one household’s income is left after the bills?',
+        'steps': ['Income', 'Housing', 'Other costs', 'Left over'],
+        'alt': ('A waterfall of one household’s month in units of its 100: income 100, then housing takes 35 and other '
+                'costs take 45, leaving 20.'),
+        'table_caption': 'One household’s month, in units of its 100',
+    },
+    'S109': {
+        'page': 'day',
+        'title': 'Open hours end before free hours begin.',
+        'reader_question': 'When is the service open, and when is the household free?',
+        'alt': ('A grid of one weekday in eight two-hour blocks from 7 a.m. to 11 p.m.: the service is open in the four '
+                'blocks from 9 a.m. to 5 p.m. and the household is free in the block from 7 to 9 p.m., so no block '
+                'holds both.'),
+        'table_caption': 'One weekday in two-hour blocks',
+    },
+    'S110': {
+        'page': 'timeline',
+        'title': 'Eleven months separate the budget from the meeting.',
+        'reader_question': 'When did each step happen, and what is still to come?',
+        'alt': ('A timeline of seven dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s '
+                'revision of the route, the resident’s question, its place on the agenda, this brief, the council '
+                'meeting of November 10, 2026 and our report, with the dates after October 26, 2026 marked as '
+                'scheduled.'),
+        'table_caption': 'The decision, date by date',
+        'table_head': ['Date', 'Who acts', 'What happens'],
+    },
+}
+
+
+def chart_words(sid):
+    """One spec's words: its own keys, with its page's anatomy where the spec does not set them."""
+    c = copy.deepcopy(CHARTS[sid])
+    if c.get('page'):
+        p = PAGES[c['page']]
+        for k in ('evidence_label', 'grade_line', 'measure_line', 'reading_guide', 'notes', 'source_line',
+                  'chart_label', 'table', 'bars', 'steps', 'lanes', 'cards', 'counts', 'events', 'rows', 'blocks',
+                  'mark', 'today', 'scheduled', 'figure', 'figure_words', 'context_bars'):
+            if k in p and k not in c:
+                c[k] = p[k]
+    return c
+
 
 # ================================================================================================ the reader (DD15a-3)
 READER = {
@@ -970,9 +1089,11 @@ def pacing_alt():
 
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--page') + 1] if '--page' in sys.argv else 'all'
-    out = page_words(arg) if arg != 'A44' else None
+    out = page_words(arg) if arg not in ('A44', 'charts') else None
     if arg == 'all':
         out = {'series': SERIES, 'locked': LOCKED, 'pages': out, 'reader': dict(READER, **reader_lists()), 'a03': A03}
     if arg == 'A44':
         out = {'A44': a44_words()}
+    if arg == 'charts':
+        out = {sid: chart_words(sid) for sid in CHARTS}
     print(json.dumps(out, ensure_ascii=False, indent=1))

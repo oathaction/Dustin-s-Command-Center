@@ -130,7 +130,7 @@ PIECES = {
             'louisiana_note': ('Louisiana, multi-party: closed primaries for Congress, its top court, utility regulator '
                                'and school board.'),
             'source_line': (
-                'Sources: U.S. Election Assistance Commission, a secondary source compiling state laws, Primary Types '
+                'Source: U.S. Election Assistance Commission, a secondary source compiling state laws, Primary Types '
                 'and Laws by State, April 2024, 50 states. Retrieved December 1, 2026. New Mexico Legislature, Senate '
                 'Bill 16 (2025), Laws 2025, chapter 54, in effect July 1, 2025, New Mexico. Retrieved December 1, 2026. '
                 'Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session, as the Louisiana Secretary of '
@@ -272,6 +272,31 @@ PIECES = {
         },
     },
 }
+
+# ================================================================================================ the charts' words
+# For the data lead's specs (DV15-4), keyed by spec id; the anatomy is the explainer's own, above.
+CHARTS = {
+    'S106': {
+        'piece': 'P01',
+        'reader_question': 'How many states hold each kind of primary, and where does Massachusetts fall?',
+        'table_caption': 'States by primary type, October 1, 2026',
+    },
+    'S107': {
+        'piece': 'P01',
+        'reader_question': 'Where is H.99011 on its way to becoming law?',
+        'title': 'On October 20, 2026, H.99011 was at its hearing, the second of six steps.',
+        'measure_line': 'The six steps from filing to the governor, with the date each step was done, as of October 20, 2026',
+        'steps': ['Filed', 'Hearing', 'Committee vote', 'First chamber', 'Second chamber', 'Governor'],
+        'now_words': 'Step {n} of 6: {step}',
+        'done_words': 'Done, {date}',
+        'filed': 'March 3, 2025',
+        'alt': ('A row of six numbered steps for H.99011, an Illustrative bill: 1, filed, done on March 3, 2025; 2, '
+                'hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet.'),
+        'table_caption': 'The actions on H.99011',
+        'chart_label': 'Illustrative data',
+    },
+}
+
 
 # ================================================================================================ chapter words (item 4)
 W = {}

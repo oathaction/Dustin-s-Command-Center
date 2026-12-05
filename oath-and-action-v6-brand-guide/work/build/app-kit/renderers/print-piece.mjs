@@ -21,7 +21,7 @@ import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { STYLES, blo } from './report-page.mjs';
-import { print_font_css, press_pdf } from './print-parts.mjs';
+import { print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'print-piece';
 export const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
@@ -387,7 +387,10 @@ export async function build(args) {
   const date = o.date_set ? o.date : (spec.export_date || o.date);
   for (const kind of ['reading', 'press']) {
     const bleed = kind === 'press' ? BLEED : 0;
-    const page = pdf_page({ title, fonts: pfonts, tokens, kit_css: r.kit_css, body_css: r.css, pages: r.faces.map((f) => `<div class="pp" data-oa-view="${f}">${r.html[f]}</div>`), w_pt: tw, h_pt: th, bleed });
+    // the reading file: the running foot and the decoration leave the tags (aria-hidden), and pdf_tags.py --ua marks them as
+    // artifacts (AL15a-8)
+    const face = (f) => (kind === 'reading' ? r.html[f].replace(/ data-artifact="(pagination|layout)"(?! aria-hidden)/g, ' data-artifact="$1" aria-hidden="true"') : r.html[f]);
+    const page = pdf_page({ title, fonts: pfonts, tokens, kit_css: r.kit_css, body_css: r.css, pages: r.faces.map((f) => `<div class="pp" data-oa-view="${f}">${face(f)}</div>`), w_pt: tw, h_pt: th, bleed });
     const pf = path.join(dir, `pdf-${kind}.html`);
     fs.writeFileSync(pf, page);
     const p = await browser.newPage({ viewport: { width: Math.round((tw + 2 * bleed) * PX), height: Math.round((th + 2 * bleed) * PX) } });
@@ -400,13 +403,15 @@ export async function build(args) {
       const file = stem(spec.export_name) + '-Reading-Letter.pdf';
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       fs.copyFileSync(raw, dest);
-      const tr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/pdf_tags.py'), dest, title, String(Math.round(tw * PX)), String(Math.round(th * PX)), '--write'], { encoding: 'utf8' });
-      let tags = null;
-      if (tr.status !== 0) faults.push('pdf_tags.py: ' + (tr.stderr || tr.stdout).trim().slice(0, 300));
-      try { tags = JSON.parse(tr.stdout); } catch (e) { faults.push('pdf_tags.py printed no report'); }
-      facts.reading_pdf = { file, bytes: fs.statSync(dest).size, tags };
+      // AL15a-8: the PDF/UA-1 step (pdf_tags.py --ua); the foot zone is the band under the foot's hairline (726 pt), 74 pt
+      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? (th - 718) });
+      const tags = ur.report;
+      faults.push(...ur.faults.map((x) => `reading PDF: ${x}`));
+      const vp = verapdf(dest);
+      if (!vp.ok) faults.push(...(vp.failed.length ? vp.failed.map((x) => `reading PDF, veraPDF ua1: ${x.rule} (${x.count}) ${x.description}`) : [`reading PDF, veraPDF: ${vp.error || 'no report'}`]));
+      facts.reading_pdf = { file, bytes: fs.statSync(dest).size, tags, verapdf_ua1: vp.ok ? 'compliant' : vp.failed };
       if (o.export) manifest.files.push({ file, spec: spec.id, platform: spec.reading_platform || 'print.office_pdf', format: 'pdf', tagged: true, title, pages: r.faces.length, kind: 'reading', note: 'the reading file: tagged, at trim, one page a face (AL15a-8)' });
-      console.log(`  ${spec.id} reading PDF: ${file}, ${facts.reading_pdf.bytes.toLocaleString('en-US')} bytes, ${r.faces.length} page(s)`);
+      console.log(`  ${spec.id} reading PDF: ${file}, ${facts.reading_pdf.bytes.toLocaleString('en-US')} bytes, ${r.faces.length} page(s); veraPDF PDF/UA-1 ${vp.ok ? 'compliant' : 'fails ' + vp.failed.length + ' rule(s)'}${tags && tags.ua ? `; artifacts ${tags.ua.artifacts_pagination} pagination, ${tags.ua.artifacts_layout} layout` : ''}`);
     } else {
       const file = stem(spec.export_name) + '-Press-PDFX4.pdf';
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
