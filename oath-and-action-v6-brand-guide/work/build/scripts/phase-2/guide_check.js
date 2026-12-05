@@ -1643,22 +1643,25 @@ async function codeMatch(page) {
         const top = r.getBoundingClientRect().top + window.scrollY;
         window.scrollTo(0, Math.max(0, Math.floor(top) - 48));
         const b = r.getBoundingClientRect();
-        return { x: b.left, y: b.top, w: b.width, h: b.height };
+        return { x: b.left, y: b.top, w: b.width, h: b.height, top, scroll: window.scrollY };
       }, sel);
       await page.waitForTimeout(60);
       const a = await page.locator(sel).screenshot();
       const fx = ((box.x % 1) + 1) % 1, fy = ((box.y % 1) + 1) % 1;
       await harness.setViewportSize(tall ? { width: vp.width, height: h + 96 } : vp);
       const js = pl.js ? `<script>${pl.js}<\/script>` : '';
-      // the pasted copy at the stage's own sub-pixel place, moved by (nx, ny) px for QC14d-1's second look below
-      const draw = async (nx, ny) => {
+      // the pasted copy 48 px from the top at the stage's own sub-pixel place; with deep set, at the stage's own page depth
+      // and scrolled as the stage was, for QC14d-1's second look below
+      const draw = async (deep) => {
+        const mt = deep ? box.top : 48 + fy;
         await harness.setContent(`<!doctype html><html lang="en" data-oa-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">`
           + (env.fontCss ? `<style>${env.fontCss}</style>` : env.fonts.map((u) => `<link rel="stylesheet" href="${u}">`).join('')) + `<style>${env.tokens}</style><style>body { margin: 0; font: var(--oa-type-body) }</style>`
-          + `<style>${pl.css || ''}</style></head><body><div id="oa-harness" style="display:flow-root;width:${box.w}px;margin:${48 + fy + ny}px 0 0 ${Math.floor(box.x) + fx + nx}px">${pl.html || ''}</div>${js}</body></html>`, { waitUntil: 'networkidle' });
+          + `<style>${pl.css || ''}</style></head><body><div id="oa-harness" style="display:flow-root;width:${box.w}px;margin:${mt}px 0 0 ${Math.floor(box.x) + fx}px">${pl.html || ''}</div>${js}</body></html>`, { waitUntil: 'networkidle' });
         await harness.evaluate(() => document.fonts.ready);
+        if (deep) await harness.evaluate((y) => window.scrollTo(0, y), box.scroll);
         await harness.mouse.move(0, 0);
       };
-      await draw(0, 0);
+      await draw(false);
       // round 2 (CA-S1): the computed styles, element by element; a landmark the live stage draws as a group keeps its styles
       const sa = await page.evaluate(styleList, [sel, STYLE_PROPS]);
       const sb = await harness.evaluate(styleList, ['#oa-harness', STYLE_PROPS]);
@@ -1718,19 +1721,17 @@ async function codeMatch(page) {
       let d = await diff(b);
       let edgesOnly = within(d), nudge = null;
       // QC14d-1 (chat 15b): deep in a 15 MB page Chromium rounds a live stage's straight edges from single-precision
-      // positions the copy, drawn 48 px from its own top, never meets (D4-1034: c-18-tracker's dark stage at 390 px, 1 row
-      // and 6 columns a pixel apart, passed with the stage moved 0.625 px). When the only differences are such shifted rows
-      // and columns, the copy is drawn again a quarter or half pixel across or down, as the stage's own place can set it,
-      // and the first placement within EDGE_ROWS counts. A difference on a flat area, a larger difference, a size and the
-      // computed styles stay as strict as before, so a stage whose drawing drifts still fails.
+      // positions that a copy drawn 48 px from its own top never meets (D4-1034: c-18-tracker's dark stage at 390 px,
+      // 1.73 million px down, 1 row and 6 columns a pixel apart). When the only differences are such shifted rows and
+      // columns, the copy is drawn again at the stage's own page depth and scrolled as the stage was, and that drawing
+      // counts. The copy is drawn at the top first because at depth a flat area can differ too (c-18-button, D4-1034), so
+      // only a stage that already differs by shifted edges alone takes the second look. A difference on a flat area, a
+      // larger difference, a size and the computed styles stay as strict as before.
       if (!edgesOnly && !d.size && d.big === 0 && d.flat === 0) {
-        for (const [nx, ny] of [[0, 0.25], [0, -0.25], [0, 0.5], [0, -0.5], [0.25, 0], [-0.25, 0], [0.5, 0], [-0.5, 0],
-          [0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]]) {
-          await draw(nx, ny);
-          const bn = await harness.locator('#oa-harness').screenshot();
-          const dn = Buffer.compare(a, bn) === 0 ? { pixels: 0, max: 0, total: d.total, flat: 0, big: 0, ring: 0, shiftedRows: 0, shiftedCols: 0 } : await diff(bn);
-          if (within(dn)) { d = { ...dn, before: { shiftedRows: d.shiftedRows, shiftedCols: d.shiftedCols } }; edgesOnly = true; nudge = [nx, ny]; break; }
-        }
+        await draw(true);
+        const bn = await harness.locator('#oa-harness').screenshot();
+        const dn = Buffer.compare(a, bn) === 0 ? { pixels: 0, max: 0, total: d.total, flat: 0, big: 0, ring: 0, shiftedRows: 0, shiftedCols: 0 } : await diff(bn);
+        if (within(dn)) { d = { ...dn, atTop: { pixels: d.pixels, shiftedRows: d.shiftedRows, shiftedCols: d.shiftedCols } }; edgesOnly = true; nudge = 'drawn at the stage\'s own depth'; }
       }
       out.results.push({ set: pl.set, theme, same: false, edgesOnly, tall, nudge, ...d });
       if (!edgesOnly) out.bad.push({ set: pl.set, theme, why: d.size ? `draws ${d.size}` : `${d.pixels} of ${d.total} pixels differ, by up to ${d.max} of 255; ${d.big} by more than ${EDGE_TOL} off an edge shift, ${d.flat} on a flat area, ${d.shiftedRows} row(s) and ${d.shiftedCols} column(s) a pixel apart; first at ${JSON.stringify(d.firstOff)}` });
