@@ -35,7 +35,15 @@ const U = (n) => r3(n * 16.5);
 // DD15a-4.0: the single-sheet grid, twelve columns of 31 pt with 12 pt gutters from x 54 to 558
 const SX = (c) => 54 + (c - 1) * 43;
 const SPAN = (k) => k * 43 - 12;
-const top_px = (st, bl) => r3(bl * PX - blo(st));
+const top_px = (st, bl) => r3(bl * PX - (ADHOC[st] ? blo_of(...ADHOC[st]) : blo(st)));
+// styles a piece sets outside the scale's rows, as (size pt, leading pt, face): the ask's action line (DD15a-4.1, Inter 700
+// at 14 pt on one unit). The baseline offset is report-page.mjs's blo() formula on these numbers
+const FACE = { it: [0.96875, 0.24121], inter: [0.96875, 0.24121], lora: [1.00586, 0.27393] };
+const ADHOC = { action: [14, 16.5, 'inter'] };
+function blo_of(size, lh, face) {
+  const [a, d] = FACE[face], S = size * PX, L = lh * PX, ra = Math.round(a * S), rd = Math.round(d * S);
+  return Math.floor((L - (ra + rd)) / 2) + ra;
+}
 
 // ------------------------------------------------------------------------------------------------- words
 const STANDS = [];
@@ -104,7 +112,7 @@ ${style_css()}
 .pp-foot{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
 .pp-ask{position:absolute;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .pp-ask-band{position:absolute;left:0;right:0;top:0;background:var(--oa-color-action-ask-fill-on-newsprint);box-shadow:inset 0 -0.75pt var(--oa-color-border-strong-on-newsprint)}
-.pp-action{font-family:var(--oa-type-body-font-family);font-weight:700;font-size:14pt;line-height:16.5pt}
+.pp-action{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:14pt;line-height:16.5pt;letter-spacing:0}
 .pp-chart{display:block}
 .pp-chart .oac-svg{display:block;max-width:none}
 .pp .pp-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
@@ -121,6 +129,7 @@ ${style_css()}
 // ------------------------------------------------------------------------------------------------- charts
 const KCSS = { css: '' };
 const facts_front = {};
+const NOTES = [];   // layout faults a provisional build reports and places (content file "provisional": true)
 async function kit_chart(id, kit_px, faults) {
   if (!id || !fs.existsSync(path.join(ROOT, 'work/build/chart-kit/specs', `${String(id).toLowerCase()}.json`))) {
     STANDS.push(`⟦chart ${id || 'to come'}⟧`);   // a stand-in until the data lead's spec lands; the plate is provisional
@@ -195,14 +204,14 @@ async function p01_front(spec, W0, faults) {
   const hear = Array.isArray(t.hearing) ? t.hearing : [F('tracker.hearing')];
   h += T('body', 54, hb, 504, hear.map(tx).join('<br>'), { attrs: 'data-part="hearing"' });
   h += T('caption', 54, hb + 33, 504, runs(t.checked || F('tracker.checked')), { attrs: 'data-part="checked"' });
-  if (hb + 33 > U(36) - 16.5) faults.push(`front: the tracker's check line sits on ${hb + 33} pt, past the ask card's top (${U(36)}) less one unit; the drawing ends at ${r3(foot)} pt`);
+  if (hb + 33 > U(36) - 16.5) (spec.provisional ? NOTES : faults).push(`front: the tracker's check line sits on ${hb + 33} pt, past the ask card's top (${U(36)}) less one unit; the drawing ends at ${r3(foot)} pt`);
   // the ask (DD15a-2.1's form): keyline round the card, the wordless band one unit tall with its Charcoal foot rule, 12 pt
   // of padding, the label, the text with its label, the action line in Inter 700 at 14 pt
   const y = W.your_move || {};
   h += `<div class="pp-ask" data-part="ask" style="left:54pt;top:${U(36)}pt;width:504pt;height:${r3(708 - U(36))}pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:16.5pt"></i></div>`;
   h += T('label', 66, 630, 480, tx(y.label || F('your_move.label')), { tag: 'h2', attrs: 'data-part="ask-label"' });
   h += T('body', 66, 646.5, 480, runs(y.text || F('your_move.text')), { k: 'ask', attrs: 'data-part="ask-text"' });
-  h += T('body', 66, 693, 480, tx(y.action || F('your_move.action')), { cls: 'pp-action', attrs: 'data-part="ask-action"' });
+  h += T('action', 66, 693, 480, tx(y.action || F('your_move.action')), { attrs: 'data-part="ask-action"' });
   h += sheet_foot(W0, id);
   return h;
 }
@@ -321,7 +330,7 @@ function baselines_of() {
     const page = el.closest('.pp').getBoundingClientRect();
     const pr = document.createElement('span');
     pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-    const first = el.querySelector('.pp-evchip') || el;
+    const first = el.querySelector('.pp-evchip') || (getComputedStyle(el).display === 'flex' ? el.firstElementChild : null) || el;
     first.insertBefore(pr, first.firstChild);
     const y = (pr.getBoundingClientRect().top - page.top) * 0.75;
     pr.remove();
@@ -364,6 +373,8 @@ export async function build(args) {
     facts[`blocks_${f}`] = blocks;
   }
   facts.line_check = check;
+  facts.layout_notes = [...NOTES];
+  if (NOTES.length) { console.log(`  ${spec.id} provisional, layout notes: ${NOTES.length}`); NOTES.forEach((x) => console.log('    ' + x)); }
   facts.stands = r.stands;
   if (check.length) {
     console.log(`  ${spec.id} line check: ${check.length} block line(s) for the editor`);

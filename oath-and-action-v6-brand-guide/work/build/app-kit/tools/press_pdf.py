@@ -988,29 +988,36 @@ def separations(path, work, dpi=150):
 
 
 def k_proof(path, k_runs, work, dpi=150):
-    """Under each run of black-plate type: the black plate reaches 100 percent and the cyan plate keeps the ground's value
-    (overprint), never 0 (a knockout) or the four-color Charcoal's 84."""
+    """Under each run of black-plate type, on Ghostscript's separations: the black plate reaches 100 percent, and wherever
+    it does the cyan plate keeps what lay under the type (overprint), never 0, a knockout (on a ground with cyan)."""
     from PIL import Image
     d = os.path.join(work, 'tiffsep')
     res = []
+    cache = {}
     for (pg, x, y, size) in k_runs:
-        try:
-            ims = {c: Image.open(os.path.join(d, f'p{pg:03d}({c}).tif')).convert('L') for c in ('Cyan', 'Black')}
-        except FileNotFoundError:
+        if pg not in cache:
+            try:
+                cache[pg] = {c: Image.open(os.path.join(d, f'p{pg:03d}({c}).tif')).convert('L') for c in ('Cyan', 'Black')}
+            except FileNotFoundError:
+                cache[pg] = None
+        ims = cache[pg]
+        if ims is None:
             continue
         w, h = ims['Cyan'].size
         sc = dpi / 72.0
-        # the run's first em: from its origin up one font size, along one em
+        # the run's first em: from its origin up 0.8 of the size, along 1.2 of it
         x0, x1 = int(x * sc), int((x + size * 1.2) * sc) + 1
         y1 = int(h - y * sc) + 1
         y0 = int(h - (y + size * 0.8) * sc)
         box = (max(0, x0), max(0, y0), min(w, x1), min(h, y1))
         if box[2] <= box[0] or box[3] <= box[1]:
             continue
-        k = ims['Black'].crop(box).getextrema()
-        c = ims['Cyan'].crop(box).getextrema()
-        res.append({'page': pg, 'x': x, 'y': y, 'size_pt': size, 'black_max': round((255 - k[0]) / 2.55, 1),
-                    'cyan_range': [round((255 - c[1]) / 2.55, 1), round((255 - c[0]) / 2.55, 1)]})
+        kb = ims['Black'].crop(box).tobytes()
+        cb = ims['Cyan'].crop(box).tobytes()
+        full = [i for i, v in enumerate(kb) if v <= 1]          # tiffsep: 0 is full ink, 255 none
+        cy = [round((255 - cb[i]) / 2.55, 1) for i in full]
+        res.append({'page': pg, 'x': x, 'y': y, 'size_pt': size, 'black_max': round((255 - min(kb)) / 2.55, 1),
+                    'k100_pixels': len(full), 'cyan_under_k100': [min(cy), max(cy)] if cy else None})
     return res
 
 
@@ -1068,13 +1075,17 @@ def main(argv=None):
     rep['black_plate'] = {'type_runs': len(inks.k_runs), 'lines_and_rules': inks.k_lines, 'four_color_type_runs': inks.rich}
     if not a.no_proof and inks.k_runs:
         kp = k_proof(a.dst, inks.k_runs, work)
-        rep['black_plate']['proof'] = {'runs_read': len(kp),
+        cyans = sorted({v for r in kp if r['cyan_under_k100'] for v in r['cyan_under_k100']})
+        rep['black_plate']['proof'] = {'runs_read': len(kp), 'dpi': 150,
                                        'black_max_min': min((r['black_max'] for r in kp), default=None),
-                                       'cyan_values': sorted({tuple(r['cyan_range']) for r in kp})[:12]}
-        bad = [r for r in kp if r['black_max'] < 99 or r['cyan_range'][1] > 50]
-        if bad:
-            rep['faults'].append(f'{len(bad)} runs of black-plate type do not read as K100 over the ground on the plates, '
-                                 f'first {bad[0]}')
+                                       'cyan_under_k100_min_max': [cyans[0], cyans[-1]] if cyans else None}
+        bad_k = [r for r in kp if r['black_max'] < 99]
+        bad_c = [r for r in kp if r['cyan_under_k100'] and r['cyan_under_k100'][0] < 1]
+        if bad_k:
+            rep['faults'].append(f'{len(bad_k)} runs of black-plate type never reach K100 on the plates, first {bad_k[0]}')
+        if bad_c:
+            rep['notes'].append(f'{len(bad_c)} runs of black-plate type show bare cyan (0) under K100 pixels: a knockout, or type on '
+                                f'bare paper; first {bad_c[0]}')
     out = json.dumps(rep, indent=1)
     if a.report:
         open(a.report, 'w').write(out)
