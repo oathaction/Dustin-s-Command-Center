@@ -417,8 +417,11 @@ async function p06_poster(spec, W, faults) {
   let h = '';
   const k = 48 / 100;
   h += mk(L3P, 96, 144 - 159.09 * k, r3(1256.49 * k), r3(218.18 * k), { red: 'signature', part: 'masthead', label: plain(wd(W, id, 'masthead_read_aloud')) });
-  const pil = Array.isArray(W.pillars) ? W.pillars.join(' · ') : wd(W, id, 'pillars');
-  h += T('slabel', 1632 - 700, 144, 700, tx(pil), { cls: 'pp-right', attrs: 'data-part="pillars"' });
+  // BR-S1 (chat 15b): the locked line's own mark between the pillars, the editor's `pillar_separator` ("→"), hidden from a
+  // screen reader as the report's is, so it reads the four words; the print faces carry U+2192 (print_fonts.py SUPPLEMENT)
+  const sep = W.pillar_separator || '·';
+  const pil = Array.isArray(W.pillars) ? W.pillars.map(tx).join(` <span class="pp-sep" aria-hidden="true">${esc(sep)}</span> `) : tx(wd(W, id, 'pillars'));
+  h += T('slabel', 1632 - 700, 144, 700, pil, { cls: 'pp-right', attrs: 'data-part="pillars"' });
   h += T('skicker', 96, 240, PS6(12), runs(wd(W, id, 'kicker'), 'pp-chip-s'), { attrs: 'data-part="kicker"' });
   const hl = Array.isArray(W.headline) ? W.headline : [wd(W, id, 'headline')];
   const cap = r3(0.7275 * 192);

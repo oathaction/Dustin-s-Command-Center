@@ -1426,12 +1426,15 @@ R['24.12'] = {
     'lengths': {
         'head': ['Pages', 'Sheets of 11 by 17 in', 'Pages in order'],
         'rows': [
+        # PR-4 rerun (the design director's hand-over 5.1, 04:50 UTC): every length closes on the back cover, so the
+        # four-page form keeps one dark page and its locked lines.
         ['4', 'One, its own cover',
-         'Cover; Key findings; Evidence; Sources and methods with our editorial signature across its foot, which '
-         'serves as the back'],
+         'Cover; Key findings; Evidence, each record named in its source line; Back cover on Charcoal with the locked '
+         'lines, the brief’s one dark page'],
         ['8', 'Two',
          'Cover; Contents and Key findings on one page; Narrative; System map and Evidence as the center spread, each '
-         'on one page; Action with its ask card; Sources and methods with our editorial signature; Back cover'],
+         'on one page; Action with its ask card; Sources and methods with our editorial signature; Back cover on '
+         'Charcoal with the locked lines, the brief’s one dark page'],
         ['12', 'Three',
          'Cover; Contents; Key findings; Section opener; Narrative; System map and Evidence as the center spread; '
          'Comparison; Case study; Action with its ask card; Sources and methods with our editorial signature; Back '
@@ -1450,11 +1453,13 @@ R['24.12'] = {
          'As 20, with a second case study spread in part one and a two-page timeline or evidence spread in part two, '
          'so the center spread falls on pages 12 and 13 and holds the evidence'],
         ],
-        'rules': ('At any length, an opener sits on a verso and faces its part’s first page, and the evidence takes '
-                  'the center spread where it can. Page 2 is the contents, with the key findings at 8 pages. Sources '
-                  'and methods sits on a verso after the last part, facing About this brief, and one working red '
-                  'inside the brief marks the step a reader can take now. A piece shorter than four pages is a '
-                  'one-page explainer (chapter 25).'),
+        'rules': ('Every length closes on the back cover, on Charcoal with our locked lines, so a brief with no opener '
+                  'still has one dark page and keeps Newsprint at 60 to 85 percent across its pages. Page 2 holds the '
+                  'key findings at 4 pages, the contents and key findings together at 8, and the contents from 12 '
+                  'pages on. An opener sits on a verso and faces its part’s first page, and the evidence takes the '
+                  'center spread where it can. Where a brief has both, sources and methods sits on a verso after the '
+                  'last part, facing About this brief. At most one working red inside the brief marks the step a '
+                  'reader can take now. A piece shorter than four pages is a one-page explainer (chapter 25).'),
     },
     'templates': {
         'head': ['Template', 'Pages in Research brief 01', 'What it holds, in reading order'],
