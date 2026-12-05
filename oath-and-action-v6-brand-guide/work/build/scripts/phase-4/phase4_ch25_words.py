@@ -337,9 +337,12 @@ PIECES = {
             {'time': '6:30\u00a0p.m.', 'head': 'How a hearing works',
              'text': 'How a committee schedules a hearing, and who may speak.'},
             {'time': '7\u00a0p.m.', 'head': 'Your 90 seconds',
-             # NB-3: coaching that serves a witness for the rule as well as one against it.
-             'text': ('You get 90 seconds. Name the rule and say how it affects you before you ask the committee for '
-                      'what you want. Then practice in pairs.')},
+             # NB-3: coaching that serves a witness for the rule as well as one against it. Four lines in the 496 pt
+             # column, as the old words set (Engineer P, 04:31 UTC); the last line 28 characters (static Inter 400,
+             # 30 pt, greedy wrap: "You get 90 seconds. Name the / rule and say how it affects you, / then ask
+             # the committee for what / you want. Practice in pairs.").
+             'text': ('You get 90 seconds. Name the rule and say how it affects you, then ask the committee for what '
+                      'you want. Practice in pairs.')},
             {'time': '7:40\u00a0p.m.', 'head': 'In the room',
              'text': 'Where witnesses sit and sign in, and how the committee hears each witness.'},
         ],

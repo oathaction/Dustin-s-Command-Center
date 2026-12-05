@@ -5,12 +5,12 @@
   "part": "applications",
   "opener": {
     "specimen": "s-24-opener",
-    "caption": "Research brief 01’s twenty pages as the booklet opens: four dark pages turn its three parts, and the record sits at the center spread."
+    "caption": "Research brief 01’s twenty pages as the booklet opens: three dark pages open its three parts and a fourth closes it, and the record sits at the center spread."
   },
   "instruction": "Build a report from named page templates on one grid, ending on one dated step a reader can take.",
   "intro": [
-    "This chapter sets how Oath & Action prints a research brief: a booklet of Letter pages stitched in the fold, and a tagged file of the same pages for reading on a screen. Research brief 01, our worked example, runs to 20 pages in three parts, the question, the record and what you can do, and each of its pages is a template another issue can fill with its own decision.",
-    "Every figure, place, person, date and source in Research brief 01 is invented to show how a brief works, so each page carries one Illustrative label at its head and each chart carries Illustrative data. The reader below shows the pages as the booklet opens, two at a time on a wide screen and one at a time on a phone, with each page’s words as text under it."
+    "This chapter sets how Oath & Action prints a research brief, the numbered study we publish under the content label Report (Rule 01.21). A brief prints as a booklet of Letter pages stapled through the fold, which printers call saddle stitching, and goes to screens as a tagged PDF of the same pages, a file whose text carries the structure a screen reader follows. Research brief 01, our worked example, runs to 20 pages in three parts, the question, the record and what you can do, and each of its pages is a template another issue can fill with its own decision.",
+    "Every figure, place, person, date and source in Research brief 01 is invented to show how a brief works, so each page carries one Illustrative label at its head and each chart carries Illustrative data. The reader below shows the pages as the booklet opens, each spread, the two pages a reader sees at once, side by side on a wide screen and one page at a time on a phone, with each page’s words as text under it."
   ],
   "groups": [
     {
@@ -49,7 +49,7 @@
       "id": "24.1",
       "title": "Build every page on Letter, with mirrored margins and twelve columns.",
       "rule": [
-        "Set each page at US Letter, 612 by 792 pt, with 9 pt of bleed on every side. The margins mirror across the fold, 48 pt at the spine and 60 pt at the outside edge, so the two inside margins of an open spread read as one gutter of 96 pt. Twelve columns of 31 pt with 12 pt gutters fill the 504 pt between them. Running text takes eight columns, the rail takes the three at the outside edge, and the column between them stays empty."
+        "Set each page at US Letter, 612 by 792 pt, its trim, the edge where the printer cuts. Add 9 pt of bleed on every side, ink that runs past the trim so no white shows once the sheet is cut, and keep every word inside the live line, 36 pt in from the trim. The margins mirror across the fold, 48 pt at the spine and 60 pt at the outside edge, so a verso, the left-hand page, mirrors a recto, the right-hand page, and the two inside margins of an open spread read as one gutter of 96 pt. Twelve columns of 31 pt with 12 pt gutters fill the 504 pt between them. Running text takes eight columns, the rail, a narrow column for notes, takes the three at the outside edge, and the column between them stays empty."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -57,9 +57,9 @@
       ],
       "why": {
         "text": [
-          "A report is read open, so the two pages of a spread work as one surface. Narrow inside margins keep the spread from splitting at the fold, and one grid on every page lets a reader who learns page 3 read page 18 the same way."
+          "A brief is read open, so the two pages of a spread work as one surface. Narrow inside margins keep the spread from splitting at the fold, and one grid on every page lets a reader who learns page 3 read page 18 the same way."
         ],
-        "basis": "Rule 07.1’s 8 px steps for every horizontal measure (DR-403); the Government Publishing Office’s pages on bleed and margins, read December 1, 2026"
+        "basis": "Rule 07.1’s 8 px steps for every horizontal measure, as our founder and editor read it for print on December 5, 2026; the Government Publishing Office’s pages on bleed and margins, read December 1, 2026"
       },
       "correct": {
         "specimen": "s-24-1-correct",
@@ -100,7 +100,7 @@
         },
         {
           "label": "Creep",
-          "value": "About 0.8 pt at the center sheet, which the printer shingles"
+          "value": "About 0.8 pt at the center sheet, as nested sheets push the inner pages outward; the printer shingles, shifting each inner page toward the fold by as much"
         }
       ],
       "related": [
@@ -119,7 +119,7 @@
       "id": "24.2",
       "title": "Set every line on the 16.5 pt baseline, in the print scale, at 10 pt or more.",
       "rule": [
-        "Every line of text and every rule sits on a baseline grid of 16.5 pt, so a Letter page holds exactly 48 units. Small text runs on a sixth of a unit, 2.75 pt, and returns to the grid by its last line. Type takes the print scale’s styles in points, from the 10 pt caption to the figures set at 198 pt, and nothing prints under Rule 06.2’s 10 pt floor. Print sets horizontal measures on Rule 07.1’s steps and vertical space in baseline units, as Rule 06.2 sends print type to points.",
+        "Every line of text and every rule sits on a baseline grid, the lines the letters sit on, set 16.5 pt apart, so a Letter page holds exactly 48 units. Small text runs on a sixth of a unit, 2.75 pt, and returns to the grid by its last line. Type takes the print scale’s styles in points, from the 10 pt caption to the figures set at 198 pt, and nothing prints under Rule 06.2’s 10 pt floor. Print sets horizontal measures on Rule 07.1’s steps and vertical space in baseline units, as Rule 06.2 sends print type to points.",
         "A rail entry, a definition, a cross-reference, a note or a source, starts on the baseline of the line it serves, so the eye moves straight across from the text to it. The text carries no superior figures."
       ],
       "tokens": [
@@ -134,7 +134,7 @@
         "text": [
           "One grid lets a column of text, a chart’s bars and a table’s rows line up across a spread. At 16.5 pt the chart kit’s smallest words print at 10.2 pt, and two units still equal a bar’s pitch."
         ],
-        "basis": "Rules 06.2 and 07.1, as our founder and editor read them for print on December 5, 2026 (DR-403); chapter 06’s faces and tracking"
+        "basis": "Rules 06.2 and 07.1, as our founder and editor read them for print on December 5, 2026; chapter 06’s faces and tracking"
       },
       "correct": {
         "specimen": "s-24-2-correct",
@@ -216,7 +216,7 @@
         "text": [
           "A reader sees two pages at once, so the spread is the unit a design is judged by. One lockmark and one red a view keep each mark doing its own job, and a red that appears once in a brief reads as the place to act."
         ],
-        "basis": "Rules 05.3 and 08.2; the data lead’s ruling on the budget page’s bar (DV15-7)"
+        "basis": "Rules 05.3 and 08.2; our data lead’s ruling of December 5, 2026, on the budget page’s bar"
       },
       "correct": {
         "specimen": "s-24-3-correct",
@@ -233,7 +233,7 @@
         },
         {
           "label": "Lockmark",
-          "value": "Once a view, at the head of the recto; L3 on the cover and L6 on page 19"
+          "value": "Once a view, at the head of the recto; L3, our print masthead, on the cover and L6, our editorial signature, on page 19"
         },
         {
           "label": "Working red",
@@ -270,7 +270,8 @@
       "title": "Pace a brief in parts, each opened by a dark page, with its figures at scale.",
       "rule": [
         "A brief of 16 pages or more argues in parts. Each part opens on a dark verso that faces its first page, so no two dark pages ever face each other, and the back cover closes the book in Charcoal. Research brief 01 has three parts, the question, the record and what you can do, and the part that holds the record may open on Prussian, one opener an issue at most.",
-        "Large figures carry the pace between the openers: three findings at 99 pt on page 3, then two figures at 198 pt on each of the case study spread, the figure spread and the meeting’s page."
+        "In print, the cover keeps Rule 05.1’s three limits on its own, each part’s dark opener is that part’s one dark panel, every page keeps Pillar Red within 5 percent, and Newsprint covers 60 to 85 percent of the whole brief; we measure every spread and report its shares as they stand.",
+        "Large figures carry the pace between the openers: three findings at 99 pt on page 3, one figure at 198 pt on each of pages 6 and 7, two counts at 198 pt on page 12 and the meeting’s day at 198 pt on page 16."
       ],
       "tokens": [
         "oa.color.surface.charcoal",
@@ -280,7 +281,7 @@
         "text": [
           "Twenty pages need turns a reader can feel in the hand. A dark page marks where an argument changes course, and a figure set at scale shows where its evidence lands."
         ],
-        "basis": "Rules 05.1 and 05.3; the creative director’s review of the running order, December 5, 2026"
+        "basis": "Rule 05.1, as our founder and editor read it for print on December 5, 2026; Rule 05.3; our creative director’s review of the running order, December 5, 2026"
       },
       "correct": {
         "specimen": "s-24-4-correct",
@@ -310,6 +311,10 @@
         {
           "label": "Scale",
           "value": "Figures at 99 and 198 pt where the evidence lands"
+        },
+        {
+          "label": "Color in print",
+          "value": "The cover within Rule 05.1’s three limits on its own; one dark opener in each part; Pillar Red within 5 percent on every page; Newsprint 60 to 85 percent across the brief; every spread measured and reported"
         }
       ],
       "related": [
@@ -340,7 +345,7 @@
       },
       "correct": {
         "specimen": "s-24-5-correct",
-        "caption": "The cover’s masthead, issue number, kicker and title at true size, beside the cover in its crop-of-B form."
+        "caption": "The cover’s masthead, issue number, kicker and title, beside the whole cover in its crop-of-B form, both reduced."
       },
       "failure": {
         "specimen": "s-24-5-failure",
@@ -408,7 +413,7 @@
       },
       "failure": {
         "specimen": "s-24-6-failure",
-        "caption": "<strong>Fails Rule 24.6.</strong> The summary says the budget “shows a clear pattern” and gives no figure, so a reader has nothing to check."
+        "caption": "<strong>Fails Rule 24.6.</strong> The key findings say the budget “shows a clear pattern” and give no figure, so a reader has nothing to check."
       },
       "specs": [
         {
@@ -429,7 +434,7 @@
         },
         {
           "label": "Shorter issues",
-          "value": "In 12 or 16 pages, the summary may set four figures in the kit’s indicator row"
+          "value": "In 12 or 16 pages, the key findings may set four figures in the kit’s indicator row"
         }
       ],
       "related": [
@@ -562,7 +567,7 @@
       "id": "24.9",
       "title": "Draw the evidence with the chart kit, its anatomy whole and its headline a finding.",
       "rule": [
-        "Every chart in a brief comes from the chart kit at the print scale and keeps its anatomy whole: the evidence label and grade line, a title that states the finding, the measure line, the reading guide, Illustrative data where the numbers are invented, the notes, the source line and a table. A drawing that needs the kit’s full width takes all twelve columns; a page can give a whole page to one drawing and set the spread’s headline on the facing page."
+        "Every chart in a brief comes from the chart kit at the print scale and keeps its anatomy whole: the evidence label and grade line, a title that states the finding, the measure line, the reading guide, Illustrative data where the numbers are invented, the notes, the source line, and the values, printed on the marks or in a table beside the chart. A drawing that needs the kit’s full width takes all twelve columns; a page can give a whole page to one drawing and set the spread’s headline on the facing page."
       ],
       "tokens": [
         "oa.chart.color.chip.fill.onNewsprint",
@@ -572,7 +577,7 @@
         "text": [
           "A reader judges a chart by its parts before its marks. The kit draws the same parts in the same order on every page, so the reading key on page 9 holds for every chart after it."
         ],
-        "basis": "Rules 13.1, 13.6, 13.8, 14.2 and 14.135; the data lead’s print scale (DV15-2)"
+        "basis": "Rules 13.1, 13.6, 13.8, 14.2 and 14.135; our data lead’s print scale of December 5, 2026"
       },
       "correct": {
         "specimen": "s-24-9-correct",
@@ -629,7 +634,7 @@
         "text": [
           "A reader who finds two pages that disagree stops trusting both. One file makes a disagreement a fault the build catches before a reader does."
         ],
-        "basis": "The data lead’s ruling DV15a-10; chapter 13"
+        "basis": "Our data lead’s ruling of December 1, 2026, that one file holds a brief’s figures; chapter 13"
       },
       "correct": {
         "specimen": "s-24-10-correct",
@@ -637,7 +642,7 @@
       },
       "failure": {
         "specimen": "s-24-10-failure",
-        "caption": "<strong>Fails Rule 24.10.</strong> The summary counts four steps and the comparison counts three for the same route."
+        "caption": "<strong>Fails Rule 24.10.</strong> The key findings count four steps and page 12 counts three for the same route."
       },
       "specs": [
         {
@@ -677,7 +682,7 @@
       ],
       "why": {
         "text": [
-          "Our reader promise, “We explain how a decision is made and give you a practical way to take part.”, ends on the step, so the brief gives the step a page of its own."
+          "Our reader promise ends on taking part, so the brief gives the step a page of its own: “We explain how a decision is made and give you a practical way to take part.”"
         ],
         "basis": "Rules 02.24, 05.3 and 05.5; chapter 02’s rule W08"
       },
@@ -726,7 +731,8 @@
       "id": "24.12",
       "title": "Close with the back cover’s locked lines, and keep the series from issue to issue.",
       "rule": [
-        "Page 19 tells how the brief was made and how to cite it, with the colophon and L6, our editorial signature, across its foot. The back cover prints our tagline, our reader promise and the four pillars word for word, with ampersand B whole in signature red. Every issue keeps the grid, the scale, the head and foot, the order of the templates and the back cover, and makes its own title, cover form, numeral, pillars and photographs."
+        "Page 19 tells how the brief was made and how to cite it, with the colophon and L6, our editorial signature, across its foot. The back cover prints our tagline, our reader promise and the four pillars word for word, with ampersand B whole in signature red. Every issue keeps the grid, the scale, each page’s head and its running foot, the line along the page’s foot that names the brief or the part beside the folio, the page number. It keeps the order of the templates and the back cover too, and makes its own title, cover form, numeral, pillars and photographs.",
+        "Every length draws from the same seventeen templates. The tables below give each length’s pages in order and what each template holds."
       ],
       "tokens": [
         "oa.color.identity.signature.onNewsprint",
@@ -740,7 +746,7 @@
       },
       "correct": {
         "specimen": "s-24-12-correct",
-        "caption": "Page 19’s colophon and L6 strip at true size."
+        "caption": "Page 19’s colophon and L6 strip at true size, then the lengths a brief can take and the seventeen templates."
       },
       "failure": {
         "specimen": "s-24-12-failure",
@@ -785,7 +791,8 @@
       "id": "24.13",
       "title": "Print a stitched booklet and a tagged reading file from the same pages, with every record listed.",
       "rule": [
-        "A brief goes to press as single pages in reading order, in a PDF/X-4 file in CMYK with the GRACoL 2013 uncoated profile as its output intent, each page 630 by 810 pt with its trim and bleed boxes. The printer imposes the pages on 11 by 17 in sheets, stitches them in the fold and shingles for creep. The same pages go to screen as a tagged PDF at trim, with its title, language, bookmarks and reading order, aiming at PDF/UA. Page 18 lists every record behind the brief with its source, then the method."
+        "A brief goes to press as single pages in reading order in its press file, a PDF/X-4 file, the ISO standard for files sent to press. The file prints in CMYK, the four process inks, cyan, magenta, yellow and black, and names the GRACoL 2013 uncoated profile as its output intent, the profile that predicts how each color prints on this paper and press. Each page is 630 by 810 pt with its trim and bleed boxes. The printer imposes the pages, arranging them on 11 by 17 in sheets so they fall in order once folded, then stitches them in the fold and shingles for creep.",
+        "The same pages go to screens as the reading file, a tagged PDF at trim with its title, language, bookmarks and reading order, aiming at PDF/UA, the ISO standard for accessible PDF files. Page 18 lists every record behind the brief with its source and the date we read it, then the method."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
@@ -798,7 +805,7 @@
       },
       "correct": {
         "specimen": "s-24-13-correct",
-        "caption": "Page 18’s first two records and their sources, at true size."
+        "caption": "Page 18’s first two records, their sources and the dates we read them, at true size."
       },
       "failure": {
         "specimen": "s-24-13-failure",
@@ -811,15 +818,15 @@
         },
         {
           "label": "Stock",
-          "value": "Uncoated text, 80 lb; uncoated cover, 65 lb, scored before folding"
+          "value": "Uncoated text, 80 lb; uncoated cover, 65 lb, scored, creased along the fold, before folding"
         },
         {
           "label": "Ink",
-          "value": "Four-color process, total ink 280 percent at most; Charcoal type from the black plate alone, overprinting"
+          "value": "Four-color process, total ink 280 percent at most; Charcoal type from the black ink alone, overprinting, printed over the inks below so no gap shows if the plates shift"
         },
         {
           "label": "Press file",
-          "value": "PDF/X-4, CMYK, GRACoL 2013 uncoated output intent, fonts embedded and never Type 3"
+          "value": "PDF/X-4, CMYK, GRACoL 2013 uncoated output intent, fonts embedded and never Type 3, an older font form that draws each letter as a picture and that printers reject"
         },
         {
           "label": "Reading file",
@@ -838,7 +845,7 @@
         "05.2"
       ],
       "builders": [
-        "Preflight both files against the list in Rule 25.9 before either leaves the studio."
+        "Preflight both files, checking each against the list in Rule 25.9, before either goes to the printer or online."
       ]
     }
   ],
@@ -870,7 +877,7 @@
     },
     {
       "chapter": "07",
-      "reason": "The 8 px steps that set every horizontal measure (DR-403)."
+      "reason": "The 8 px steps that set every horizontal measure."
     },
     {
       "chapter": "09",
@@ -882,7 +889,7 @@
     },
     {
       "chapter": "14",
-      "reason": "The chart forms the report draws."
+      "reason": "The chart forms the brief draws."
     },
     {
       "chapter": "16",
@@ -898,7 +905,7 @@
     },
     {
       "chapter": "25",
-      "reason": "The brand’s colors in CMYK, and the print scale the report shares."
+      "reason": "The brand’s colors in CMYK, and the print scale the brief shares."
     }
   ],
   "sources": [

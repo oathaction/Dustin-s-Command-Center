@@ -3,7 +3,7 @@
   "chapter": "24",
   "rule": "24.1",
   "width_px": null,
-  "alt": "Two facing report pages under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at each outside edge and 48 pt at the fold, and twelve columns across each page.",
+  "alt": "Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at each outside edge and 48 pt at the fold, and twelve columns across each page.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A44: system).",
   "readable": true
@@ -54,7 +54,7 @@
   "chapter": "24",
   "rule": "24.11",
   "width_px": null,
-  "alt": "Failure case: do not publish. A card with a red band that holds white words and has no dark edge.",
+  "alt": "Failure case: do not publish. A card with a red band that holds the white words Save the date and has no dark edge.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -66,16 +66,16 @@
   "chapter": "24",
   "rule": "24.12",
   "width_px": null,
-  "alt": "Two lines of small type naming the issue, its date, the contact and the typefaces, over the wordmark, the tagline and the lockmark in one strip.",
+  "alt": "The colophon’s five lines over the wordmark, the tagline and the lockmark in one strip, then a table of the lengths a brief can take, from 4 to 24 pages, with each length’s pages in order, and a table of the seventeen page templates with what each holds.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p19-strip).",
+  "notes": "Drawn by the application kit (A44: p19-strip) and a table of the editor’s words.",
   "readable": true
  },
  "s-24-12-failure": {
   "chapter": "24",
   "rule": "24.12",
   "width_px": null,
-  "alt": "Failure case: do not publish. A dark back cover with a tagline whose last words differ from the locked line.",
+  "alt": "Failure case: do not publish. A dark back cover with the tagline A country that answers to the people., whose last words differ from the locked line.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -87,7 +87,7 @@
   "chapter": "24",
   "rule": "24.13",
   "width_px": null,
-  "alt": "The top of a table with two rows, each naming a record and its source.",
+  "alt": "The top of a table with two rows, each naming a record, its source and the date we read it.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A44: p18-table).",
   "readable": true
@@ -171,16 +171,16 @@
   "chapter": "24",
   "rule": "24.5",
   "width_px": null,
-  "alt": "The top of a report cover with the Oath & Action masthead, the number 01 and a two-line title, beside a small cover with a large ampersand cut by its lower right corner.",
+  "alt": "The top of a brief’s cover with the Oath & Action masthead, the number 01 and a two-line title, beside the whole cover with a large ampersand cut by its lower right corner.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p01-masthead, p01-crop).",
+  "notes": "Drawn by the application kit (A44: p01-masthead, p01).",
   "readable": true
  },
  "s-24-5-failure": {
   "chapter": "24",
   "rule": "24.5",
   "width_px": null,
-  "alt": "Failure case: do not publish. A report cover with a photograph across its middle and a large ampersand cut by its corner.",
+  "alt": "Failure case: do not publish. A brief’s cover with a photograph across its middle and a large ampersand cut by its corner.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
@@ -201,7 +201,7 @@
   "chapter": "24",
   "rule": "24.6",
   "width_px": null,
-  "alt": "Failure case: do not publish. A summary page of three paragraphs with no figures in them.",
+  "alt": "Failure case: do not publish. A key finding with no figure: the head A clear pattern in the budget over the sentence The budget shows a clear pattern, and spending on the service leans away from the hours residents can use.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
