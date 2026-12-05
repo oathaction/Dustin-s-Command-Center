@@ -37,6 +37,7 @@ Engineer R (oa-engineer), chat 15, Phase 4. Owns the report renderer `work/build
 - 02:02 UTC: **`check-dimensions.py`** (Engineer P's request of 01:58): a `.pptx` entry is checked (its slide size from `ppt/presentation.xml`'s `sldSz` against the row, its slide count against the entry's `slides`), and a tagged px PDF asks for a `/Table` only when its row is `linkedin.document` (A43) or its entry says `"table": true`. Proof: the report on every export before and after, every other line the same (under "Tested").
 - 02:05 UTC: **the exports manifest** again: A44's entries rewritten by the build that adds the rule plates' views (the proofs, the reading PDF and the press PDF keep their names). No other application's entry moves.
 - 02:39 UTC: **the exports manifest and `plates/a44.json`** again (announced before the build): the second-look build rewrites A44's entries (twenty proofs, the reading PDF, the press PDF) and its plate; no other application's entry moves (proved by script after the build). `"press": "warn"` comes off A44's content file (0 preflight faults on the scratch build that ended 02:39); `"craft": "warn"` stays (ER15-5).
+- 02:57 UTC: **the exports manifest and `plates/a44.json`** for the build of record (announced before it): A44's entries and plate are rewritten; no other application's entry, export or plate moves (proved by script after it).
 
 ## Routine calls
 

@@ -30,14 +30,13 @@
     ]
    },
    {
-    "count": 5,
+    "count": 4,
     "types": [
      "CID TrueType"
     ],
     "all_embedded": true,
     "type3": 0,
     "names": [
-     "DejaVuSans",
      "Inter-Bold",
      "Inter-Regular",
      "Inter-SemiBold",
@@ -171,7 +170,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261.0,
-    "black_plate_overprinting": 151,
+    "black_plate_overprinting": 144,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -347,7 +346,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261.0,
-    "black_plate_overprinting": 24,
+    "black_plate_overprinting": 26,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -913,30 +912,14 @@
        2.0,
        46.0
       ]
-     },
-     {
-      "ink": "oa.color.derived.deepStone",
-      "cmyk": [
-       63,
-       47,
-       31,
-       48
-      ],
-      "total": 189,
-      "cmyk_in_file": [
-       63.1,
-       47.0,
-       31.0,
-       48.0
-      ]
      }
     ],
-    "count": 11,
+    "count": 10,
     "tac_max": 261,
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261.0,
-    "black_plate_overprinting": 714,
+    "black_plate_overprinting": 717,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -948,7 +931,7 @@
     "title": "Research brief 01: The decision behind the service",
     "lang": "en-US",
     "title_shown": true,
-    "bookmarks": 44,
+    "bookmarks": 42,
     "headings": [
      "H1",
      "H2",
@@ -972,8 +955,6 @@
      "H2",
      "H3",
      "H2",
-     "H3",
-     "H3",
      "H2",
      "H2",
      "H2",
