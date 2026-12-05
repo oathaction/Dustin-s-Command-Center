@@ -169,6 +169,9 @@ function T(st, x, bl, w, html, o = {}) {
   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
   const body = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
   if (o.k && CTX.blocks) CTX.blocks[o.k] = bl;
+  // a block's part names a slot a rail entry may anchor to (data-part="source" is the slot source_line, and so on)
+  const part = (o.attrs || '').match(/data-part="([^"]+)"/);
+  if (part && CTX.blocks) { const k = { source: 'source_line', measure: 'measure_line', 'chart-title': 'chart_title', 'reading-guide': 'reading_guide' }[part[1]] || part[1].replace(/-/g, '_'); if (CTX.blocks[k] == null) CTX.blocks[k] = bl; }
   return `<${tag} class="rp-t rp-${st}${o.cls ? ' ' + o.cls : ''}" data-bl="${r3(bl)}"${at_} style="left:${r3(x)}pt;top:${top_px(st, bl)}px;width:${r3(w)}pt${o.style ? ';' + o.style : ''}">${body}</${tag}>`;
 }
 // a rule: y its centre line in pt, from x over w pt, weight in pt, ink a token
@@ -494,7 +497,10 @@ TEMPLATES.summary = async (n, P, ctx) => {
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
   h += evidence(n, U(15), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
-  const parts = wd(n, 'parts', 'list'), figs = opt(n, 'figures') || [], acts = opt(n, 'acts') || [];
+  // the editor's findings ({figure, head, text, pages}); an older module's parallel parts, figures and acts are read alike
+  const F = opt(n, 'findings') || (opt(n, 'parts') || []).map((pt, i) => ({ ...pt, figure: ((opt(n, 'figures') || [])[i] || {}).figure, pages: (opt(n, 'acts') || [])[i] }));
+  const parts = F, figs = F, acts = F.map((f) => f.pages);
+  if (!F.length) wd(n, 'findings', 'list');
   data_check(n, 'the findings\' figures', figs.map((f) => f.figure), '*', 'value', ctx);
   const cols = parts.length === 2 ? [[1, 6], [7, 6]] : [[1, 4], [5, 4], [9, 4]];
   h += parts.slice(0, 3).map((pt, i) => {
@@ -655,14 +661,13 @@ TEMPLATES['reading-key'] = async (n, P, ctx) => {
   sp += num(8, B[7]) + T('caption', sx, B[7], sw, tx(ev('source_line')), { k: 'spec.7' });
   h += sp + `</div>`;
   // the explanations: the editor's parts, each run in beside the specimen part its head names
-  const at_ = { 'evidence label': 0, 'grade line': 0, title: 1, 'measure line': 2, 'reading guide': 3, 'illustrative data': 4, notes: 6, 'source line': 7 };
+  // the editor's eight parts ({name, explain}), one beside each specimen part in order, the number and name run in
   const parts = opt(n, 'parts') || [];
   let next = 0, rh = `<aside class="rp-grp rp-rail" data-part="rail">`;
   parts.forEach((pt, i) => {
-    const j = at_[String(pt.head).toLowerCase()];
-    const want = j != null ? B[j] : U(35);
+    const want = B[i] != null ? B[i] : U(35);
     const bl = Math.max(want, next);
-    rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${tx(pt.head)}</b> ${tx(pt.text)}`, { k: `parts.${i}`, cls: 'rp-railtext' });
+    rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${i + 1} ${tx(pt.name || pt.head || '')}</b> ${tx(pt.explain || pt.text || '')}`, { k: `parts.${i}`, cls: 'rp-railtext' });
     next = Math.ceil((bl + 13.75 * LN(`parts.${i}`, 2) + SYS.b) / SYS.b - 1e-6) * SYS.b;
   });
   if (parts.length && next - SYS.b > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the explanations run to ${r3(next - SYS.b)} pt, past 693; the editor's parts hold ${parts.length} entries of up to ${Math.max(...parts.map((q) => (q.head + ' ' + q.text).length))} characters against 8 of 44`);
@@ -702,8 +707,10 @@ TEMPLATES.evidence = async (n, P, ctx) => {
   let h = head(n, P) + evidence(n, U(4));
   const hl = wd(n, 'headline', 'lines'), d2 = hl.length < 3 ? -U(2) : 0;
   h += T('headline', x, U(7), SPAN(10), lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
-  h += T('body', x, U(13) + d2, SPAN(8), tx(wd(n, 'reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
-  h += T('caption', x, U(17) + d2, SPAN(8), tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
+  // Rule 14.2's order (the data lead's R-a): the measure line, then the reading guide under it
+  const ml = LN('measure_line', 2);
+  h += T('caption', x, U(13) + d2, SPAN(8), tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
+  h += T('body', x, Math.ceil((U(13) + d2 + (ml - 1) * 13.75 + U(2)) / SYS.b - 1e-6) * SYS.b, SPAN(8), tx(wd(n, 'reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
   h += chart_chip(n, x, U(20) + d2);
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
   h += d ? place_chart(d, x, U(21) + d2, opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(21) + d2, LIVE_W, 96, 'the budget’s bars');

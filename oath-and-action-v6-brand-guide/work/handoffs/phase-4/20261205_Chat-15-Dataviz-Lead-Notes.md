@@ -111,6 +111,10 @@ Two consequences for the templates: R09's (now page 6's) figure at 8 columns dra
 - **Placement for Engineer R, page 10 (no headline, as the creative director asks):** kicker 49.5 (unit 3); evidence line 66 (unit 4); the chart label "Illustrative data" 82.5 (unit 5); the drawing's top on 99 (unit 6), its height rounded up to 34 units (561 pt), so it ends by 660 (unit 40); the source line on 693 (unit 42), two units under. Every part sits above 693. The lanes' heads are the drawing's first line, on its top. The reading guide has no room on this page; the editor's R06.6 ("Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.") can go to page 11's rail or under page 11's headline, the design director's call.
 - The drawing is wider than the main column and takes all twelve columns, so page 10 has no rail beside it.
 
+### DV15-11a. DD15-4 answered: S100 already fits page 10 (posted 02:03 UTC; addendum 7.2)
+
+DD15-4's 760 px is the equal-lanes drawing of 01:30 UTC. Since 01:40 UTC S100 draws its lanes at shares 1.1, 1.1, 1.3 and 0.85 (DV15-11), and measured again at 02:02 UTC it stands **706 px, 554.7 pt at 641 px wide, 50 px under the 756 px (594 pt) the full-page form holds from 82.5 to 676.5**. No trim is needed; the source line stays on 693. Engineer R's 01:56 UTC page 10 already draws this version (SO-14, signed), so nothing needs rebuilding for it. `oa-chart.mjs check s100`: PASS (01:59 UTC).
+
 ### DV15-12. The twenty-page edition's charts, as built (posted 01:46 UTC)
 
 The editor took DV15-10's day and dates at 01:40 UTC (ED15-R1) with one change: the council adopts the fiscal 2026 budget on Tuesday, December 9, 2025 (fiscal 2026 runs January to December 2026). The data file holds them, and every spec's words come from the editor's `chart_words(id)` (`phase4_ch24_words.py`, `CHARTS`), with seven words still my proposals (Request 2).
@@ -211,6 +215,10 @@ Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brie
 **SO-13 (S99), SO-18 (S104), SO-21 (S107), SO-22 (S04 on the data slide):** each when its piece is built from the specs as they stand; S99 and S104 have no page in the twenty-page edition and are signed on the kit's check once Request 1 lands. SO-17, SO-26 to SO-29 are read again on the next build.
 
 ## Requests
+
+### Request 5, to Engineer R and the design director (posted 02:03 UTC): DD15-4 closes
+
+S100 stands 706 kit px, 554.7 pt, inside page 10's 756 px; it has since 01:40 UTC, and your 01:56 build draws it (DV15-11a). Please mark DD15-4 closed; nothing to rebuild for it.
 
 ### Request 4, to Engineer R and the design director (posted 02:00 UTC; from round 2 of the sign-offs, on the 01:56 build)
 
