@@ -55,7 +55,7 @@ import re
 import sys
 
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import (ArrayObject, BooleanObject, ContentStream, DictionaryObject, FloatObject, NameObject, NumberObject, StreamObject,
+from pypdf.generic import (ArrayObject, BooleanObject, ByteStringObject, ContentStream, DictionaryObject, FloatObject, NameObject, NumberObject, StreamObject,
                            TextStringObject)
 
 
@@ -541,9 +541,9 @@ def space_glyphs(page, rep):
             f = after[j]
             code = spaces[f].to_bytes(wide[f], "big")
             new.append(([ByteStringObject(code)], b"Tj"))
-    cs = ContentStream(None, page.pdf)
+    cs = ContentStream(page.get_contents(), page.pdf)
     cs.operations = new
-    page[NameObject("/Contents")] = page.pdf._add_object(cs) if hasattr(page.pdf, "_add_object") else cs
+    page.replace_contents(cs)
     rep["space_glyphs"] = rep.get("space_glyphs", 0) + len(inserts)
     rep["space_glyphs_missing"] = rep.get("space_glyphs_missing", 0) + missing
     return len(inserts)
