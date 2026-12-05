@@ -258,7 +258,12 @@
       ],
       "builders": [
         "Lay out every spread side by side before you lay out its pages alone."
-      ]
+      ],
+      "code": {
+        "set": "c-24-report-reader",
+        "name": "Report reader, spreads",
+        "caption": "A twenty-page brief, live, two pages at a time on a wide screen. Press Next page until the last page: the button keeps its place and says why it waits."
+      }
     },
     {
       "id": "24.4",
