@@ -37,7 +37,8 @@
       "id": "25.1",
       "title": "Set every printed piece on the shared print scale, at 10 pt or more, with 0.125 in of bleed.",
       "rule": [
-        "A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8)."
+        "A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8).",
+        "We measure each printed piece as Rule 24.4 reads a brief’s text pages and report its Newsprint share as it stands; a piece holds one dark panel at most and keeps Pillar Red within 5 percent, and we add no ink only to meet a figure."
       ],
       "tokens": [
         "oa.type.body",
@@ -47,7 +48,7 @@
         "text": [
           "A handout is read at arm’s length, often photocopied, so its smallest words need the same floor as the report’s. One scale for every Letter piece keeps a handout and a brief from looking like two organizations."
         ],
-        "basis": "Rule 06.2; the Government Publishing Office’s page on bleed, read December 1, 2026"
+        "basis": "Rule 06.2; Rule 05.1, as our founder and editor read it for printed pieces on December 5, 2026; the Government Publishing Office’s page on bleed, read December 1, 2026"
       },
       "correct": {
         "specimen": "s-25-1-correct",
@@ -81,6 +82,10 @@
         {
           "label": "Words",
           "value": "Every word 0.5 in or more inside the trim"
+        },
+        {
+          "label": "Color",
+          "value": "Newsprint measured and reported as it stands; one dark panel at most; Pillar Red within 5 percent; no ink added only to meet a figure"
         }
       ],
       "related": [

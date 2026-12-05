@@ -112,6 +112,8 @@
 .rp-map .rp-map-n{text-anchor:middle}
 .rp-map .rp-map-n.rp-map-v{text-anchor:start}
 .rp-map .rp-map-n.rp-map-r{text-anchor:end}
+.oac-h-key{display:inline-block;min-width:22px;height:22px;margin-right:2px;padding:0 5px;box-sizing:border-box;vertical-align:1px;background:var(--oa-chart-color-subject);color:var(--oa-chart-color-label-on-subject);font:var(--oa-font-weight-bold) var(--oa-chart-type-tick)/22px var(--oa-font-family-reading);text-align:center;font-variant-numeric:tabular-nums;text-indent:0}
+.oac-h-keyed{padding-left:28px;text-indent:-28px}
 .rp-map .rp-map-a{font-family:var(--oa-type-label-font-family);font-weight:700;letter-spacing:0.06em}
 .rp-chip-alone{margin-left:0}
 .rp-ph{position:absolute;box-sizing:border-box;margin:0;padding:18pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}

@@ -191,7 +191,7 @@ ${sign_css()}
 .pp-gl b{font-weight:600}
 .pp-phflow p{margin:0}
 .pp-phflow p+p{margin-top:12pt}
-.pp-backflow .pp-sources{margin-top:13.75pt}
+.pp-backflow .pp-sources{margin-top:5.5pt}
 .pp-cols p+p{margin-top:13.75pt}
 .pp-sources p{margin:0}
 .pp-sources p+p{margin-top:0}
@@ -261,15 +261,18 @@ async function p01_front(spec, W0, faults) {
     const x = SX(1 + 4 * i);
     // the editor's block 03 (02:35 UTC): one Illustrative label for the whole block, its chip on the block label's line
     // (`label_chip`), glued to the label's last word so it never starts a line alone (AL15a-11, DD15a-2.1)
-    h += T('label', x, U(14), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
-    h += T('body', x, U(15), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
+    // chat 15b (DR-414): block 01 gained the Question 3 line, so the blocks start one unit higher (labels U 13, words U 14;
+    // DD15a-4.1 set U 14 and U 15), the labels 27.5 pt under the standfirst's last baseline (187), and the blocks still end
+    // two units over the pointer
+    h += T('label', x, U(13), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
+    h += T('body', x, U(14), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
   });
   // chat 15b (CR-S5): one more unit above the tracker head. The front has none to spare below it (the ask card ends on 708,
   // the foot zone starts at 709.75), so the pointer moves up to U 25, two units over the tracker head; every block must end
   // one unit above it, by U 23 (a build fault past it), as the editor's words now do (379.5 at most)
   const POINTER = U(25);
   h += T('caption', 54, POINTER, SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
-  blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: POINTER - 16.5, what: `block 0${i + 1}` }));
+  blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: POINTER - 33, what: `block 0${i + 1}` }));
   // the tracker (DV15a-14, S107): its head (the bill and its label in H4, the step in body strong), the kit's drawing of the
   // six steps, the hearing line in body with its hard break, the check date in caption
   const t = W.tracker || {};
@@ -330,7 +333,9 @@ async function p01_back(spec, W0, faults) {
   // 7 to 12, each term in bold (the bars' own names, as the editor's notes open each definition with them); then the
   // Louisiana note and the sources in two balanced columns. One flow from the first unit 33 pt under the drawing's foot, so
   // the sources always follow the glossary on the fine grid (13.75 pt lines, 5.5 pt between entries, 27.5 pt between blocks)
-  const nb = Math.ceil((foot_y + 33) / 16.5 - 1e-9) * 16.5;
+  // chat 15b (DR-414): the source block grew by the Question 3 record, so the flow starts on the first unit 16.5 pt or more
+  // under the drawing's foot (was 33), and the sources follow the definitions 5.5 pt under them (was 13.75)
+  const nb = Math.ceil((foot_y + 16.5) / 16.5 - 1e-9) * 16.5;
   const notes = String(B.notes || F('notes'));
   const labels = (B.bars || []).map((b) => b.label);
   const entries = [];
