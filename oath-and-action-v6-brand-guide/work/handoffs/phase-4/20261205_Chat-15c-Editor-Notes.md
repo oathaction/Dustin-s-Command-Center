@@ -6,8 +6,11 @@ phase4_ch25_words.py: DR-417 done, 06:27 UTC
 
 AX-12 words done, 06:38 UTC
 
+Second pass words: the spec row and CD15c-S1 done, 07:09 UTC; the distance table's rows and the captions' scales wait on the design director's figures
+
 ## Where I am
 
+- 07:09 UTC, the second pass (DR-191, the creative director's look): CD15c-M1's spec row in Rule 25.7 and CD15c-S1's clause in Rule 24.9 are written. CD15c-M1's distance table rows and the chapter 25 captions' scales wait on the design director's figures under its "Words for".
 - 06:27 UTC: item 1 (DR-417) written; `phase4_ch25_build.py --page-words A45` prints the new block 01.
 - 06:38 UTC: AX-12's words (the poster's placeholder ratio line), at the design director's request relayed by the main session. Handing back.
 - 06:34 UTC: item 1's read-through, item 2 (CD-S16), item 3's CR-S14 (the main session's relay of the design director's request) and item 4 (ED15b-1) done. Item 3's CD-S14 waits on a request from the engineer; AX-12 and CD-S15 need no words. Handing back.
@@ -53,12 +56,19 @@ Every change is in `work/build/scripts/phase-4/phase4_ch25_words.py` or `phase4_
 
 None. The main session already relayed CR-S14.
 
+### Second pass (DR-191), from `20261205_Chat-15c-CD-Look.md`
+
+- **CD15c-M1, the rule (07:09 UTC).** Rule 25.7's "Date, time and place" row was "Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and place 64 pt, from about 6 ft". It now adds: "Each Illustrative label sets one step under its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue and 30 pt on the 48 pt address, after its item on the same line. Where it does not fit, it moves to the next baseline with the item’s last words, so it never starts a line alone." The last sentence follows the drawn poster: the date breaks after "Thursday,", and "November 5" carries its label, since DD15a-2.1 never lets a chip start a line. The distance table's row names wait on the design director.
+- **CD15c-M1, the captions.** These wait on the design director's figures at 1,440 and 390 px. The captions that name a scale are 25.1 ("at true size"), 25.3 ("about two-fifths"), 25.4 ("a little under true size"), 25.5 and 25.6 ("a quarter") and 25.7 ("about a third").
+- **CD15c-S1 (07:09 UTC).** Rule 24.9's caption and the `p11-head` view's alt end with "The reading guide serves the whole spread, so it also names the lanes on page 10." The correct alt ends with "…so it also names the lanes drawn on the facing page", since that alt does not name page 11. This closes ED15c-1.
+- **DR-417, after the build.** The engineer's A45 proof sets block 01 in ten lines as my wrap did, and "Question 3," is whole on line 6. The soft hyphen in "Question" is in the markup but does not break, so the name stays whole.
+
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | ED15b-1 | Fix brief 4.1, item 1 | Rule 24.4's "Color in print" row | No measured figure in the row | None: D4-1206 stands (routine call above) | A figure in a rule drifts with each build, and this round replaces the build of record | Closed by the call above, unless Dustin asks for the figure at board 3 |
-| ED15c-1 | My read for CD-S16 | `s-24-9-correct`, page 11's reading guide inside the crop | The crop's reading guide opens "The lanes name who acts at each step", and the lanes are page 10's drawing, outside the crop | Leave it, since it is page 11's own guide for the spread and the crop shows the page as printed; or end the crop above the reading guide | The crop is the engineer's spec, and CD-S9 chose it | Open, for the creative director's look |
+| ED15c-1 | My read for CD-S16 | `s-24-9-correct`, page 11's reading guide inside the crop | The crop's reading guide opens "The lanes name who acts at each step", and the lanes are page 10's drawing, outside the crop | The creative director's CD15c-S1: keep the crop and say so in the caption and alts | None | Closed, 07:09 UTC (CD15c-S1, under Done) |
 
 ## Tested
 

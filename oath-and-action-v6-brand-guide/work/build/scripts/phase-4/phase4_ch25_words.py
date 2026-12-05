@@ -734,8 +734,13 @@ R['25.7'] = {
     'specs': [('Size', '24 by 36 in, 1728 by 2592 pt, with 9 pt of bleed'),
               ('Grid', 'Margins 96 pt; twelve columns of 106 pt with 24 pt gutters; a 48 pt baseline'),
               ('Headline', 'Inter Tight 800, 192 pt, read from about 16 ft'),
+              # CD15c-M1 (chat 15c): AX-12's step-under labels, so a producer who follows the row keeps them.
               ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
-                                       'place 64 pt, from about 6 ft'),
+                                       'place 64 pt, from about 6 ft. Each Illustrative label sets one step under '
+                                       'its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue '
+                                       'and 30 pt on the 48 pt address, after its item on the same line. Where it '
+                                       'does not fit, it moves to the next baseline with the item’s last words, so '
+                                       'it never starts a line alone'),
               ('Smallest', '30 pt'),
               ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
     'builders': ['Print a corner of the poster at full size and read it from across the room.'],

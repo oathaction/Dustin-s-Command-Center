@@ -1339,10 +1339,13 @@ R['24.9'] = {
     # CD-S16 (chat 15c): the crop holds page 11 down to its source line (CD-S9), so the caption and alt name it all.
     'correct_caption': ('Page 11 from its kicker to its source line: the headline that states the chart’s finding, '
                         'the measure line and the reading guide, then the evidence line, the bars with their values, '
-                        'the notes and the source line.'),
+                        'the notes and the source line. The reading guide serves the whole spread, so it also names '
+                        'the lanes on page 10.'),
+    # CD15c-S1 (chat 15c): the crop shows page 11 as printed, so the caption and both alts say why its guide names lanes.
     'correct_alt': ('An evidence page from its kicker to its source line: a two-line headline, a line naming the units '
                     'counted and a short reading guide, then a label reading Illustration with a line naming the '
-                    'town’s budget, three bars with their values, a note and a source line.'),
+                    'town’s budget, three bars with their values, a note and a source line. The reading guide serves '
+                    'the whole spread, so it also names the lanes drawn on the facing page.'),
     'failure_caption': ('<strong>Fails Rule 24.9.</strong> A bar chart drawn across the fold loses its middle bar to '
                         'the stitch.'),
     'failure_alt': 'Two facing pages with a bar chart running across the fold, one bar split by it.',
@@ -1708,7 +1711,8 @@ VIEW_ALTS = {
     'p11-head': ('Page 11 at true size from its kicker to its source line: the spread’s headline The council sets the '
                  'hours that 40 of 100 units buy., the measure line and the reading guide, then the evidence label '
                  'Illustration with its grade line, three bars, public hours 40 units, the dark bar, facilities 35 and '
-                 'access 25, the notes and the source line.'),
+                 'access 25, the notes and the source line. The reading guide serves the whole spread, so it also '
+                 'names the lanes on page 10.'),
     's06-figures': ('The case study spread’s two figures on one baseline: 20, units of 100 left after the bills, on the '
                     'left, and 0, hours a week open while she is free, on the right, each beside its chart’s title.'),
     'p16-card': ('Page 16’s ask card at true size: a thin red band across its top, the day 10 set large beside Tuesday, '
