@@ -5,7 +5,7 @@
   "part": "applications",
   "opener": {
     "specimen": "s-25-opener",
-    "caption": "The pieces that travel with a report: the explainer’s front, the letterhead, the cover slide, the poster and the table tent standing, each named with its size. On a 1,440 px screen all five share one scale, about a seventh of true size; on a phone the two Letter pieces draw larger than the other three."
+    "caption": "The pieces that travel with a report, drawn at one scale: the explainer’s front, the letterhead, the cover slide, the poster and the table tent standing, each named with its size. The scale is about a seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone."
   },
   "instruction": "Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.",
   "intro": [
