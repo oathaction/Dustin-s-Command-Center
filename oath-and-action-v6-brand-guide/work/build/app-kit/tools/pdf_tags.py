@@ -108,15 +108,22 @@ def _signature(ops, a, b, dec=None):
     """A text object's drawing without its font names: what a halo copy and its fill share. With dec (chat 15, CR-11), each
     string is read as its words, so a halo copy in a Type 3 font (one-byte codes) matches its fill in a CID TrueType font
     (two-byte glyph ids)."""
-    out, font = [], None
+    out, font, sizes = [], None, set()
     for args, op in ops[a + 1:b]:
         if op == b"Tf":
             font = str(args[0])
-            out.append((op, [x for x in args if not isinstance(x, NameObject)]))
+            # with dec, a font switch is not part of the drawing: Chromium splits a Type 3 halo across fonts of 256 glyphs
+            # each, where the fill's CID font holds them all (the sizes still meet, in the size list below)
+            if dec is None:
+                out.append((op, [x for x in args if not isinstance(x, NameObject)]))
+            else:
+                sizes.add(float(args[1]))
         elif dec is not None and op == b"Tj":
             out.append((op, [dec(font, args[0])]))
         else:
             out.append((op, list(args)))
+    if dec is not None:
+        out.append((b"sizes", sorted(sizes)))
     return out
 
 
