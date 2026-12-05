@@ -5,6 +5,7 @@ Started December 5, 2026 at 01:15:35 UTC by the data visualization lead (oa-data
 ## Where I am
 
 - 01:20 UTC: rulings DV15-1 to DV15-6 posted (numbers, widths, the words contract, the data file).
+- 02:12 UTC: the creative director's first-look charts posted (DV15-16): S108 and S109 and S100 landed, S110's one axis waits on Request 1b; S106 and S107 dated December 1 (DV15-17). S100's equal lanes need the source line on 709.5 (DD15-4 reopened).
 - 02:00 UTC: round 2 of the sign-offs on the 01:56 build: SO-14, SO-15, SO-16, SO-19 and SO-23 signed; SO-17, SO-26 to SO-29 wait on Request 4. Request 1 not yet applied.
 - 01:46 UTC: S99 to S110 written from the editor's `chart_words()` (11 PASS; S99 waits on Request 1); the data file holds the twenty-page edition's day, dates and counts as the editor took them (ED15-R1); DV15-11 (page 10 in four lanes, a full page) and DV15-12 (the added charts) posted. Next: sign-offs from SO-13 as pages land, print color (DV15a-13), Request 1's landing.
 
@@ -130,6 +131,21 @@ The editor took DV15-10's day and dates at 01:40 UTC (ED15-R1) with one change: 
 
 S104 (the figure in context) and S99 (the four-figure rail) stay as the template's forms for shorter issues; no page of the twenty-page edition places them. S105 sets page 6's table (income, housing, other costs, left over under a hairline). The page's day table (blocks down, "Yes" or "No" across, "Blocks 4 and 1" as its total) is the editor's, checked against the data rows; S109's own table, for the alt and the export, lists the marked blocks.
 
+### DV15-16. The creative director's first look, the data lead's charts (posted 02:12 UTC; addendum 7.3; to Engineers R and P and the design director)
+
+Every spec below is in `work/build/chart-kit/specs/` now and passes `oa-chart.mjs check` (sweep included, 02:10 UTC), unless it says it waits on Request 1b.
+
+- **Change 5, S108 (page 6): landed.** A ranked bar of the household's month in its own order, Income 100, Housing 35, Other costs 45, Left over 20, each from one zero line with "units" at its end; Left over, the row the title names, in the subject ink (Rule 05.7), the rest in the light fill; no Prussian, no red, no key. 641 px: 164 px, 128.9 pt; 422 px (8 columns): 224 px, 176.0 pt, each name over its bar.
+- **Change 4, S109 (page 7): landed; one count row to drop with Request 1b.** A unit chart on one clock: one column an hour from 7 a.m. to 11 p.m., one square an hour; the service's eight hours (9 a.m. to 5 p.m.) in the subject ink, the household's two (7 to 9 p.m.) in the light fill, so the empty columns from 5 to 7 p.m. are the picture; no Verdigris; under the columns the clock in words (7 a.m., 9, 11, 1 p.m. and so on, thinned where they would touch). The data file holds the hours as part `hours`. 641 or 532 px: 116 px, 91.1 pt; 422 px: 173 px, 135.9 pt. The form prints a row of counts over the columns (1 over each held hour, 0 over the others); Request 1b's `counts: false` takes it out (then 91 px, 71.5 pt).
+- **Change 10, S100 (page 10): landed; the height reopens DD15-4.** Four equal lanes and boxes; the public's two places to take part marked by the run-in "You can take part" over steps 2 and 3 (the words before the editor's colon, in the form's semibold line over the step), the rest of each sentence under the step; no red. The form draws no icon in a box, so the Civic Line take-part icon is not there (declined: an icon in the process explainer is a new form part, more than print needs). **Equal lanes stand 762 px, 598.7 pt at 641 px, 6 px over the 756 px (594 pt) the full-page form holds from 82.5** (the unequal lanes of 01:40 stood 706). The kit gives a spec no switch for a box's padding or a row's gap, and the words are the editor's. **For the design director (DD15-4's own alternative): set page 10's source line on 709.5 for this form alone; the drawing then runs 82.5 to 681.2.** Or the editor shortens step 3's sentence by a line (about 25 characters).
+- **Change 13, S110 (page 13): waits on Request 1b; drawn and measured in my mirror.** One axis from November 2025 to January 2027 with the six dated events labeled (each its whole date in bold, then its short words, on a leader to its dot), the timeline form with two new keys, `domain` and `date_format`. **314 px, 246.7 pt at 641 px**, inside the design director's 264 pt slot (the six tracks stand 363 px, 285.2 pt). Until Request 1b lands S110 stays the six-track drawing (it passes the kit today). The creative director's "halves the drawing" does not hold as measured; the one axis saves 38.5 pt, and it fits.
+- **S106 (the explainer's back), drawn for real:** S106 is in the kit and passes; Engineer P draws it from `specs/s106.json` at 641 px (248 px, 194.9 pt). I sign it on the build that draws it (SO-20).
+
+### DV15-17. The explainer dated December 1, 2026 (posted 02:12 UTC; the main session's relay of 02:10 UTC)
+
+- **S106:** its derived file `eac-primary-types-2026-counts` now gives its counts as of December 1, 2026, and its printed source line is the editor's P01 line read from `phase4_ch25_words.py` (it says "as of December 1, 2026"). The title, measure line, alt and table caption come from the editor's words (December 1). The counts do not change: chat 15a's research lead found no state that changed type between October 1 and December 1 (15a-30).
+- **S107:** the invented bill's second action is now "Hearing set for Tuesday, December 15, 2026; written testimony due Monday, December 14" on November 24, 2026 (invented), matching the editor's block 3; "Room A-1" leaves the data (the creative director's change 6). The tracker reads Filed (done, March 3, 2025) and Hearing (now) as before; its title, measure line and alt say December 1, 2026 (the editor's). 115 px, 90.4 pt at 641 px.
+
 ## Routine calls
 
 - D4-xxx | The worked example's counts live in one data file, `illustrative-research-brief-01`, with a `part` column, and every report spec reads it with `where` | DV15a-10; one file lets one check prove every page's figures
@@ -215,6 +231,16 @@ Each page's proof read at 2x (`work/build/exports/phase-4/20261205_Research-Brie
 **SO-13 (S99), SO-18 (S104), SO-21 (S107), SO-22 (S04 on the data slide):** each when its piece is built from the specs as they stand; S99 and S104 have no page in the twenty-page edition and are signed on the kit's check once Request 1 lands. SO-17, SO-26 to SO-29 are read again on the next build.
 
 ## Requests
+
+### Request 1b, to Engineer P (posted 02:12 UTC): Request 1 grows by two form options; one patch for all four
+
+`/tmp/claude-0/s/581598346887/scratchpad/c15/dataviz-lead/patches/20261205_kit-request-1b.diff` replaces Request 1's patch (applies with `patch -p1`; dry run passed 02:10 UTC). Four form files, each change only where a spec sets the new key:
+1. `forms/indicator-row.js`: a column holds each caption's longest word (Request 1, item 1).
+2. `forms/comparison-cards.js`: `format: "lines"` (Request 1, item 2).
+3. `forms/unit-chart.js`: `labels.counts: false` leaves out the row of counts over the columns (S109, the creative director's change 4).
+4. `forms/timeline.js`: `labels.domain: [from, to]` sets the scale's ends (dates or years), and `labels.date_format: "date"` prints each event's whole date in place of its year, in the desk and phone layouts (S110, change 13).
+
+**Byte for byte:** S08, S09, S60 and S91, the only specs and guide specimens on these four forms besides mine, drawn with the kit and with the patch at every width from 224 to 1024 px on Newsprint and Charcoal, with their figure and card HTML: `PASS 4812 drawings and figures compared, 0 differ` (02:10 UTC). With the patch, S99, S103, S109 and S110 pass the kit's check in my mirror (02:11 UTC). When it lands, I run `make_specs.py --patched` (S103's steps one a line, S109 without the count row, S110 on one axis) and post the specs here. No app plate draws S08, S09, S60 or S91 (grep, 02:10 UTC); A44 draws S103, S109 and S110 and will rebuild for them anyway.
 
 ### Request 5, to Engineer R and the design director (posted 02:03 UTC): DD15-4 closes
 
