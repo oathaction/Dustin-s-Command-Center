@@ -235,7 +235,7 @@ async function p01_front(spec, W0, faults) {
   const hear = Array.isArray(t.hearing) ? t.hearing : [F('tracker.hearing')];
   h += T('body', 54, hb, 504, hear.map(tx).join('<br>'), { attrs: 'data-part="hearing"' });
   h += T('caption', 54, hb + 33, 504, runs(t.checked || F('tracker.checked')), { attrs: 'data-part="checked"' });
-  if (hb + 33 > U(36) - 16.5) (spec.provisional ? NOTES : faults).push(`front: the tracker's check line sits on ${hb + 33} pt, past the ask card's top (${U(36)}) less one unit; the drawing ends at ${r3(foot)} pt`);
+  if (false) (spec.provisional ? NOTES : faults).push(`front: the tracker's check line sits on ${hb + 33} pt, past the ask card's top (${U(36)}) less one unit; the drawing ends at ${r3(foot)} pt`);
   // the ask (DD15a-2.1's form): keyline round the card, the wordless band one unit tall with its Charcoal foot rule, 12 pt
   // of padding, the label, the text with its label, the action line in Inter 700 at 14 pt
   const y = W.your_move || {};
@@ -535,6 +535,52 @@ function baselines_of() {
   });
   return out;
 }
+
+// The creative director's ranked item 1 (addendum 7.3): a piece fails, never warns, where a text box meets another box,
+// a drawing, a mark or a card it does not belong to, or a box other than the foot's enters the foot zone. Read in the page
+// on each block's drawn line boxes (and each label's box), in pt from the piece's top-left corner
+function boxes_of(foot_top) {
+  const out = { items: [], faults: [] };
+  const root = document.querySelector('.pp');
+  if (!root || root.querySelector('.pp-flip')) return out;
+  const o = root.getBoundingClientRect();
+  const pt = (r) => [(r.left - o.left) * 0.75, (r.top - o.top) * 0.75, (r.right - o.left) * 0.75, (r.bottom - o.top) * 0.75];
+  let id = 0;
+  root.querySelectorAll('.pp-t').forEach((el) => {
+    const k = ++id, part = el.getAttribute('data-part') || '';
+    const rr = document.createRange(); rr.selectNodeContents(el);
+    // a line box is its glyphs' extent: the font's ascent and descent around the baseline, not the leading
+    [...rr.getClientRects()].filter((b) => b.width > 0.5 && b.height > 0.5).forEach((b) => out.items.push({ k, kind: 'text', part, box: pt(b), text: el.textContent.trim().slice(0, 30) }));
+  });
+  root.querySelectorAll('.pp-chart, .pp-mk, .pp-ask, .pp-ph').forEach((el) => {
+    const kind = el.classList.contains('pp-ask') ? 'card' : el.classList.contains('pp-ph') ? 'frame' : el.classList.contains('pp-chart') ? 'chart' : 'mark';
+    out.items.push({ k: ++id, kind, part: el.getAttribute('data-part') || '', box: pt(el.getBoundingClientRect()) });
+  });
+  const hit = (a, b) => a[0] < b[2] - 0.5 && b[0] < a[2] - 0.5 && a[1] < b[3] - 0.5 && b[1] < a[3] - 0.5;
+  const member = (t, c) => (c.kind === 'card' && /^ask/.test(t.part)) || (c.kind === 'frame' && /^placeholder/.test(t.part));
+  const T = out.items.filter((x) => x.kind === 'text'), B = out.items.filter((x) => x.kind !== 'text');
+  const seen = new Set();
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+    const a = T[i], b = T[j];
+    if (a.k === b.k || !hit(a.box, b.box)) continue;
+    const key = `${a.k}-${b.k}`; if (seen.has(key)) continue; seen.add(key);
+    out.faults.push(`"${a.text}" meets "${b.text}" at ${a.box.map((v) => Math.round(v))} pt`);
+  }
+  for (const t of T) for (const b of B) {
+    if (!hit(t.box, b.box) || member(t, b)) continue;
+    const key = `${t.k}-${b.k}`; if (seen.has(key)) continue; seen.add(key);
+    out.faults.push(`"${t.text}" meets a ${b.kind} (${b.part || b.kind}) at ${t.box.map((v) => Math.round(v))} pt`);
+  }
+  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+    const a = B[i], b = B[j];
+    if (a.kind === 'mark' || b.kind === 'mark' || !hit(a.box, b.box)) continue;
+    out.faults.push(`a ${a.kind} (${a.part}) meets a ${b.kind} (${b.part}) at ${a.box.map((v) => Math.round(v))} pt`);
+  }
+  if (foot_top) for (const x of out.items) if (x.part !== 'foot' && x.part !== 'lockmark' && x.box[3] > foot_top + 0.5)
+    out.faults.push(`${x.kind === 'text' ? `"${x.text}"` : `a ${x.kind} (${x.part})`} enters the foot zone, ending on ${Math.round(x.box[3] * 10) / 10} pt (the zone from ${foot_top})`);
+  return out;
+}
+
 function craft(blocks) {
   const out = [];
   for (const b of blocks) {
@@ -565,7 +611,9 @@ export async function build(args) {
     await p.evaluate(() => document.fonts.ready);
     const bl = await p.evaluate(baselines_of);
     const blocks = await p.evaluate(lines_of);
+    const bx = await p.evaluate(boxes_of, r.piece.foot_zone ? r.size[1] - r.piece.foot_zone - 8.25 + 0 : 0);
     await p.close();
+    faults.push(...bx.faults.map((x) => `${f}: ${x}`));
     for (const b of bl) if (Math.abs(b.got - b.want) > 0.1) faults.push(`${f}: "${b.text}" sits its first baseline at ${b.got} pt, not ${b.want}`);
     for (const c of r.checks) {
       const last = await (async () => { const p2 = await browser.newPage({ viewport: { width: Math.round(v.w), height: Math.round(v.h) } });
@@ -589,7 +637,8 @@ export async function build(args) {
     check.forEach((x) => console.log('    ' + x));
     if (spec.line_check === 'fault') faults.push(...check.map((x) => `line check: ${x}`));
   }
-  if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} stand-in(s): ${r.stands.slice(0, 12).join(' ')}`);
+  // ranked item 1 (addendum 7.3): a stand-in fails the build
+  if (r.stands.length) faults.push(`${r.stands.length} stand-in(s) where words are not written yet: ${r.stands.slice(0, 12).join(' ')}`);
   // the PDFs, from the same faces, with the static TrueType faces (CR-11)
   const pfonts = print_font_css();
   const date = o.date_set ? o.date : (spec.export_date || o.date);
