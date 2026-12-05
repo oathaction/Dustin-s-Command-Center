@@ -6,6 +6,7 @@ Written December 5, 2026 by the editor (oa-editor). Started 01:15 UTC.
 
 - 01:15 UTC: reading the brief, chapter 02's rules and chat 15a's words.
 - 01:23 UTC: item 1's first pass done: both modules written with chat 15a's words carried across (checked by script, "Tested"). The shape is under "Contracts" below, for the design director and both engineers. Next: item 2, the open rows; then item 3 once "Running order: done" appears.
+- 02:12 UTC: Rule 25.9's `cells`, `pieces` and `fail_row` written (Done, item 10); both generators' `--check` under the lock: chapter 24, 27 specimens, chapter 25, 19 specimens, 0 waiting and 0 words not written in each. Handed back.
 - 02:07 UTC: the fix round of addenda 7.2 and 7.3 done (Done, item 9); handed back.
 - 02:02 UTC: items 1 to 5 done or written as "Not fixed" (ED15-1 to ED15-3). Both generators' `--check` report 0 words not written. Handing back.
 - 01:58 UTC: the twenty pages now carry hand-overs 3 and 4's slot keys (Contracts, "Aligned at 01:58 UTC"); item 4's rules written for both chapters (`W`, `R`); `HYPHENATION` in both modules; the charts' words for S99 to S110; Engineer R's, Engineer P's, the design director's and the data lead's word requests answered (Requests, ED15-R3). Next: a full read of every word, then the hand-back.
@@ -123,6 +124,8 @@ Neither engineer nor the design director had written a contract at 01:23 UTC, so
    - Change 9, page 16: `meeting['date_lines']` are "Tuesday / November 2026 / 7 p.m."; `meeting['date']` gives the whole date once, "Tuesday, November 10, 2026, 7 p.m.", for the reading PDF.
    - Units (change 2 and 4): page 3's findings carry `unit` ("hours a week", "units of 100", "minutes a speaker"), and their heads no longer repeat it ("Open while Maria T. is free", "Pay for public hours", "At public comment on November 10"); page 6's `unit` "units of 100 left after the bills" and page 7's "hours a week, open while she is free".
    - A03's alt and Rule 24.6's correct alt follow page 3's new heads and units. Rule 25.9's table head now matches Engineer P's preflight summary's columns: Piece, Size and boxes, Fonts, Images, Ink, Reading file.
+
+10. **Rule 25.9's table words (02:12 UTC).** `R['25.9']['cells']` (templates for `size`, `fonts`, `images`, `ink` and `reading`, ending in a full stop, then `pass` "Passes." or `fail` "Fails."; `none` "No press file" for the slides), `pieces` (A44 Research brief 01 to A49 Table tent) and `fail_row` ("Explainer, press file: Inter embedded as Type 3. Fails."). Read from the summary at 02:12 UTC, the table will print three things the design director and Engineer P should see before it ships: every piece's images cell reads "Images placed: 0. Fails." because the summary has no `at_300_ppi_or_more` for a file with no images; every ink cell is empty in the summary, so it reads "Inks: 0; highest total ink: 0 percent. Passes."; and A44's row fails twice (fonts: 2 as Type 3; reading file: veraPDF's UA-1 check false). The words state the figures as the summary holds them.
 
 ## Contradictions found
 

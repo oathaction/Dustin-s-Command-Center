@@ -153,6 +153,8 @@ ${sign_css()}
 .pp-gloss .pp-gl{margin:0}
 .pp-gloss .pp-gl+.pp-gl{margin-top:5.5pt}
 .pp-gl b{font-weight:600}
+.pp-phflow p{margin:0}
+.pp-phflow p+p{margin-top:12pt}
 .pp-backflow .pp-sources{margin-top:27.5pt}
 .pp-cols p+p{margin-top:13.75pt}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -344,7 +346,9 @@ function hinge(line, cap) {
 function placeholder6(x, top, w, hgt, label, lines) {
   const m = (cx, cy, dx, dy) => `<i class="pp-crop" style="left:${r3(cx + (dx < 0 ? -36 : 12))}pt;top:${r3(cy - 1)}pt;width:24pt;height:2pt"></i><i class="pp-crop" style="left:${r3(cx - 1)}pt;top:${r3(cy + (dy < 0 ? -36 : 12))}pt;width:2pt;height:24pt"></i>`;
   const body = T('slabel', x + 48, top + 48 + 30, w - 96, tx(label), { tag: 'p', attrs: 'data-part="placeholder-label"' })
-    + lines.map((l, i) => T('sph', x + 48, top + 48 + 30 + 48 + i * 36 + (i ? 12 * i : 0), w - 96, tx(l), { attrs: 'data-part="placeholder-line"' })).join('');
+    // the art direction lines in one flow, 12 pt between them, so a line that wraps pushes the next down (inside the frame)
+    + `<div class="pp-t pp-sph pp-phflow" data-bl="${r3(top + 48 + 30 + 48)}" data-part="placeholder-lines" style="left:${r3(x + 48)}pt;top:${top_px('sph', top + 48 + 30 + 48)}px;width:${r3(w - 96)}pt">`
+    + lines.map((l) => `<p>${tx(l)}</p>`).join('') + `</div>`;
   // the frame and its crop marks are decoration (artifacts in the reading PDF); its words are the placeholder's content
   return `<div class="pp-ph" aria-hidden="true" data-artifact="layout" data-part="placeholder" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(hgt)}pt"></div>${body}`
     + `<div aria-hidden="true" data-artifact="layout">${m(x, top, -1, -1)}${m(x + w, top, 1, -1)}${m(x, top + hgt, -1, 1)}${m(x + w, top + hgt, 1, 1)}</div>`;
