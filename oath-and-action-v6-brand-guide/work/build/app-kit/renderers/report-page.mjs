@@ -685,59 +685,79 @@ TEMPLATES['feature-chart'] = async (n, P, ctx) => {
   return h + foot(n);
 };
 
-// T14 Reading key (new, page 9; hand-over 3, rewritten): the specimen of an evidence block at its printed size, built from
-// page 11's own words (never typed again), each part numbered in column 1, its explanation run in beside it in the rail;
-// the four evidence labels across the foot; a pointer to what is invented
+// T14 Reading key (page 9; hand-over 3 as redrawn at the first look): page 11's evidence block drawn again in the main field
+// from page 11's own words (never typed), each part at its printed style but the title (H3); a numbered callout in column 9
+// on each part's first baseline; each number's explanation run in, in the rail, on the same baseline; the three other labels
+// across the foot. The parts sit on the specs' baselines and move down only where the part above runs longer (measured)
 TEMPLATES['reading-key'] = async (n, P, ctx) => {
-  const x = X0(n), sx = CX(n, 2), sw = SPAN(7);
+  const x = X0(n), mx = MAIN_X(n);
   let h = head(n, P);
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
   const ex = (words_all().order || []).find((o) => o.template === 'evidence');
-  const E = ex ? PG(ex.n) || {} : {};
-  const ev = (k) => (E[k] != null ? E[k] : `⟦A44.${ex ? ex.n : 11}.${k}⟧`);
-  const num = (i, bl) => T('strong', x, bl, 31, String(i), { cls: 'rp-keynum', attrs: 'aria-hidden="true"' });
-  // the specimen's baselines (hand-over 3), each pushed down where the part above runs longer than its slot (measured)
-  const B0 = [U(16), U(18), U(21), U(23), U(25), U(27), U(31), U(33)], LH = [13.75, 16.5, 13.75, 16.5, 13.75, 0, 13.75, 13.75];
+  const E = ex ? PG(ex.n) || {} : {}, EN = ex ? ex.n : 11, EP = ex ? (words_all().order || []).find((o) => o.n === EN) || {} : {};
+  const ev = (k) => (E[k] != null ? E[k] : `⟦A44.${EN}.${k}⟧`);
+  const snap = (y) => Math.ceil(y / SYS.b - 1e-6) * SYS.b;
+  const ul = (k, d, lh) => (LN(k, d) - 1) * lh;
+  // the specs' first baselines: evidence 247.5, title 280.5, measure 330, reading guide 363, chart label 412.5, drawing from
+  // 429, notes 577.5, source 610.5; the gaps between parts as page 11 sets them
   const B = [];
-  let yy = 0;
-  B0.forEach((b, i) => {
-    B[i] = Math.max(b, yy);
-    const extra = i === 5 ? U(2) + 49.5 - U(1) : (LN(`spec.${i}`, 1) - 1) * LH[i];
-    yy = Math.ceil((B[i] + extra + U(2)) / SYS.b - 1e-6) * SYS.b;
-  });
-  CTX.blocks.example = B[0];
+  B[0] = U(15);
+  B[1] = Math.max(U(17), snap(B[0] + 33));
+  B[2] = Math.max(U(20), snap(B[1] + ul('spec.1', 2, 22) + 27.5));
+  B[3] = Math.max(U(22), snap(B[2] + ul('spec.2', 2, 13.75) + 19.25));
+  B[4] = Math.max(U(25), snap(B[3] + ul('spec.3', 2, 16.5) + 33));
+  const top6 = B[4] + SYS.b;
+  const d = await kit_chart('S101', 422, ctx.faults);
+  const h6 = d ? d.h * K_PRINT : 115.5;
+  if (d && h6 > 115.5 + 0.01) ctx.faults.push(`page ${n}: S101 at 422 kit px stands ${r3(h6)} pt, past the specimen's 115.5 pt from 429 to 544.5`);
+  B[6] = Math.max(U(35), snap(top6 + h6 + 33));
+  B[7] = Math.max(U(37), snap(B[6] + ul('spec.6', 2, 13.75) + 19.25));
+  const hl = ev('headline');
   let sp = `<div class="rp-grp" data-part="specimen">`;
-  sp += num(1, B[0]) + `<p class="rp-t rp-ev rp-caption" data-bl="${B[0]}" style="left:${sx}pt;top:${top_px('caption', B[0])}px;width:${sw}pt"><span class="rp-evchip rp-label">${tx(ev('evidence_label'))}</span><span class="rp-caption rp-evgrade">${tx(ev('grade_line'))}</span></p>`;
-  sp += num(2, B[1]) + T('h4', sx, B[1], sw, lines_html(Array.isArray(ev('headline')) ? ev('headline') : [ev('headline')]), { cls: 'rp-spec-title', k: 'spec.1' });
-  sp += num(3, B[2]) + T('caption', sx, B[2], sw, tx(ev('measure_line')), { k: 'spec.2' });
-  sp += num(4, B[3]) + T('body', sx, B[3], sw, tx(ev('reading_guide')), { k: 'spec.3' });
-  sp += num(5, B[4]) + `<p class="rp-t rp-caption rp-chartchip" data-bl="${B[4]}" style="left:${sx}pt;top:${top_px('caption', B[4])}px">${chip(ev('chart_label'), 'rp-chip rp-chip-alone')}</p>`;
-  sp += num(6, B[5]) + `<i class="rp-keyframe" aria-hidden="true" style="left:${sx}pt;top:${r3(B[5] - SYS.b)}pt;width:${sw}pt;height:49.5pt"></i>`;
-  sp += num(7, B[6]) + T('caption', sx, B[6], sw, tx(ev('notes')), { k: 'spec.6' });
-  sp += num(8, B[7]) + T('caption', sx, B[7], sw, tx(ev('source_line')), { k: 'spec.7' });
+  sp += `<p class="rp-t rp-ev rp-caption" data-bl="${B[0]}" style="left:${mx}pt;top:${top_px('caption', B[0])}px;width:${MAIN_W}pt"><span class="rp-evchip rp-label">${tx(ev('evidence_label'))}</span><span class="rp-caption rp-evgrade">${tx(ev('grade_line'))}</span></p>`;
+  sp += T('h3', mx, B[1], MAIN_W, lines_html(Array.isArray(hl) ? hl : [hl]), { tag: 'p', cls: 'rp-spec-title', k: 'spec.1' });
+  sp += T('caption', mx, B[2], MAIN_W, tx(ev('measure_line')), { k: 'spec.2' });
+  sp += T('body', mx, B[3], MAIN_W, tx(ev('reading_guide')), { k: 'spec.3' });
+  sp += `<p class="rp-t rp-caption rp-chartchip" data-bl="${B[4]}" style="left:${mx}pt;top:${top_px('caption', B[4])}px">${chip(ev('chart_label'), 'rp-chip rp-chip-alone')}</p>`;
+  sp += d ? place_chart(d, mx, top6, E.chart_alt || null) : chart_stand('S101', mx, top6, MAIN_W, 115.5, 'the budget’s bars at 422 kit px');
+  sp += T('caption', mx, B[6], MAIN_W, tx(ev('notes')), { k: 'spec.6' });
+  sp += T('caption', mx, B[7], MAIN_W, tx(ev('source_line')), { cls: 'rp-source', k: 'spec.7' });
   h += sp + `</div>`;
-  // the explanations: the editor's parts, each run in beside the specimen part its head names
-  // the editor's eight parts ({name, explain}), one beside each specimen part in order, the number and name run in
+  // the explanations: the editor's eight parts, each on its callout's baseline (part 6 on the drawing's first unit, or the
+  // first unit under the entry above it); invented_pointer joins part 5's explanation on a line of its own
   const parts = opt(n, 'parts') || [];
-  let next = 0, rh = `<aside class="rp-grp rp-rail" data-part="rail">`;
-  parts.forEach((pt, i) => {
-    const want = B[i] != null ? B[i] : U(35);
+  const ptr = opt(n, 'invented_pointer');
+  let next = 0, rh = `<aside class="rp-grp rp-rail" data-part="rail">`, calls = `<div class="rp-grp" data-part="callouts" aria-hidden="true">`;
+  parts.slice(0, 8).forEach((pt, i) => {
+    const want = i === 5 ? top6 + SYS.b : B[i];
     const bl = Math.max(want, next);
-    rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${i + 1} ${tx(pt.name || pt.head || '')}</b> ${tx(pt.explain || pt.text || '')}`, { k: `parts.${i}`, cls: 'rp-railtext' });
-    next = Math.ceil((bl + 13.75 * LN(`parts.${i}`, 2) + SYS.b) / SYS.b - 1e-6) * SYS.b;
+    if (i !== 5 && bl > want + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: part ${i + 1}'s explanation falls to ${r3(bl)} pt, off its callout on ${r3(want)}: the entry above it runs ${LN(`parts.${i - 1}`, 2)} lines`);
+    if (i === 5 && bl > top6 + h6 - 3.5 && CTX.pass > 1) ctx.faults.push(`page ${n}: part 6's explanation falls to ${r3(bl)} pt, under the drawing's foot at ${r3(top6 + h6)}`);
+    const more = i === 4 && ptr ? `<br>${tx(ptr)}` : '';
+    rh += T('caption', RAIL_X(n), bl, RAIL_W, `<b class="rp-runin">${i + 1} ${tx(pt.name || '')}</b> ${tx(pt.explain || '')}${more}`, { k: `parts.${i}`, cls: 'rp-railtext' });
+    next = snap(bl + 13.75 * (LN(`parts.${i}`, 2) - 1) + 13.75 + SYS.b);
+    // the callout: a 14 pt circle with a 0.75 pt Charcoal keyline in column 9, centred on the baseline less 3.5 pt; the
+    // number in Inter 600 10 pt tabular on the part's baseline; a 0.75 pt Stone hairline from the main field's edge to it
+    const cx = CX(n, 9) + SPAN(1) / 2, cy = bl - 3.5;
+    calls += RULE(mx + MAIN_W, cy, cx - 7 - (mx + MAIN_W), 0.75, '--oa-color-border-hairline-on-newsprint')
+      + `<i class="rp-callout" style="left:${r3(cx - 7)}pt;top:${r3(cy - 7)}pt"></i>`
+      + T('railhead', cx - 7, bl, 14, String(i + 1), { cls: 'rp-callnum' });
   });
-  if (parts.length && next - SYS.b > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the explanations run to ${r3(next - SYS.b)} pt, past 693; the editor's parts hold ${parts.length} entries of up to ${Math.max(...parts.map((q) => (q.head + ' ' + q.text).length))} characters against 8 of 44`);
-  h += parts.length ? rh + `</aside>` : rail(n, ctx, B[0], B[0]);
-  // the four labels (full band) and the pointer
-  const labels = opt(n, 'labels') || [];
-  h += T('h4', x, U(36), LIVE_W, tx(wd(n, 'labels_head')), { tag: 'h3', attrs: 'data-part="labels-head"' });
-  h += `<div class="rp-grp" data-part="labels">` + [0, 1, 2, 3].map((i) => {
-    const L = labels[i] || { label: `⟦A44.${n}.labels.${i}.label⟧`, gloss: `⟦A44.${n}.labels.${i}.gloss⟧` };
-    return `<p class="rp-t rp-caption rp-ev" data-bl="${U(38)}" style="left:${CX(n, 1 + 3 * i)}pt;top:${top_px('caption', U(38))}px;width:${SPAN(3)}pt"><span class="rp-evchip rp-label">${tx(L.label || L.head || '')}</span></p>`
-      + T('caption', CX(n, 1 + 3 * i), U(39), SPAN(3), tx(L.gloss || L.text || ''));
+  if (parts.length && next - SYS.b - 13.75 > U(42) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the explanations run past 693`);
+  if (parts.length !== 8) ctx.faults.push(`page ${n}: the editor's parts hold ${parts.length} entries; the specimen numbers 8`);
+  h += calls + `</div>` + rh + `</aside>`;
+  // the three other labels (full band) on 660: each chip in its evidence style, its gloss in caption on 676.5, at most 2
+  // lines; the specimen's own label (part 1) is not repeated
+  const own = String(ev('evidence_label')).trim();
+  const labels = (opt(n, 'labels') || []).filter((L) => String(L.label || '').trim() !== own);
+  if (labels.length !== 3) ctx.faults.push(`page ${n}: the labels band holds ${labels.length} labels after the specimen's own; it draws 3`);
+  h += `<div class="rp-grp" data-part="labels">` + labels.slice(0, 3).map((L, i) => {
+    const lx = CX(n, 1 + 4 * i);
+    if (LN(`labels.${i}`, 1) > 2 && CTX.pass > 1) ctx.faults.push(`page ${n}: ${L.label}'s gloss sets in ${LN(`labels.${i}`, 1)} lines, over 2`);
+    return `<p class="rp-t rp-caption rp-ev" data-bl="${U(40)}" style="left:${lx}pt;top:${top_px('caption', U(40))}px;width:${SPAN(4)}pt"><span class="rp-evchip rp-label">${tx(L.label)}</span></p>`
+      + T('caption', lx, U(41), SPAN(4), tx(L.gloss || ''), { k: `labels.${i}` });
   }).join('') + `</div>`;
-  h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'invented_pointer')), { attrs: 'data-part="pointer"' });
   return h + foot(n);
 };
 
@@ -1059,6 +1079,8 @@ ${style_css()}
 .rp-l6{position:absolute;left:0;top:0;width:100%;height:100%}
 .rp-l6 .rp-mk{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-keynum{font-variant-numeric:tabular-nums}
+.rp-callout{position:absolute;display:block;box-sizing:border-box;width:14pt;height:14pt;border-radius:50%;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
+.rp-callnum{text-align:center;font-variant-numeric:tabular-nums}
 .rp-keyframe{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-hairline-on-newsprint)}
 .rp-runin{font-weight:600}
 .rp-actnum{margin-right:9pt;vertical-align:baseline}

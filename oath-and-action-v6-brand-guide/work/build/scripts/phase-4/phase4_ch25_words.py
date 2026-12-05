@@ -137,21 +137,23 @@ PIECES = {
                 {'label': 'Multi-party', 'value': 5, 'massachusetts': False},
             ],
             'table': {'head': ['Type', 'States'], 'total': ['Total', '50']},
+            # EP15-2 (02:19 UTC): about 90 characters cut across the glossary and the source line, so the back's
+            # flow ends by 709.5; no publisher, record, period, date or qualification left either.
             'notes': ('Closed: only a party’s members vote in its primary. Partially closed: each party decides whether '
-                      'unaffiliated voters may vote in it. Partially open: a voter may choose another party’s primary '
-                      'but must declare it, which may change the voter’s party. Open to unaffiliated voters: voters in '
-                      'no party, unenrolled in Massachusetts, choose one party’s primary; members vote in their own. '
-                      'Open: any voter chooses one party’s primary. Multi-party: one ballot lists every party’s '
-                      'candidates, and the top two or four advance, or the state sets its own rules.'),
+                      'unaffiliated voters may vote in it. Partially open: a voter may choose another party’s primary by '
+                      'declaring it, which may change their party. Open to unaffiliated voters: voters in no party '
+                      'choose one party’s primary; members vote in their own. Open: any voter chooses one party’s '
+                      'primary. Multi-party: one ballot lists every party’s candidates; the top two or four advance, or '
+                      'the state sets its rules.'),
             'louisiana_note': ('Louisiana, multi-party: closed primaries for Congress, its top court, utility regulator '
                                'and school board.'),
             'source_line': (
-                'Source: U.S. Election Assistance Commission, a secondary source compiling state laws, Primary Types '
+                'Source: U.S. Election Assistance Commission, a secondary source, Primary Types '
                 'and Laws by State, April 2024, 50 states. Retrieved December 1, 2026. New Mexico Legislature, Senate '
                 'Bill 16 (2025), Laws 2025, chapter 54, in effect July 1, 2025, New Mexico. Retrieved December 1, 2026. '
-                'Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session, as the Louisiana Secretary of '
+                'Louisiana Legislature, Act 1 of the 2024 First Extraordinary Session, as its Secretary of '
                 'State describes it in Types of Elections, primaries from 2026, Louisiana. Retrieved December 1, 2026. '
-                'Our count from the commission’s table, with New Mexico and Louisiana updated to their laws as of '
+                'Our count from the commission’s table, updated for New Mexico’s and Louisiana’s laws as of '
                 'December 1, 2026; parties set some of these rules, and a state’s type can change between elections. '
                 'Massachusetts’s rule is M.G.L. c. 53, §§ 37 and 38.'),
             'foot': None,   # as the front's

@@ -163,10 +163,13 @@ async function data(s, deck, where, faults, spec) {
   h += T(deck, 'title', 120, 264, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
   h += T(deck, 'caption', 120, 432, SPAN(12), wd(s, 'measure_line', where), { role: 'measure' });
   const id = String(spec.chart || 's04').toLowerCase();
-  const d = await chart_still(id, 600);
-  faults.push(...d.faults.map((x) => `${id} at 600 kit px: ${x}`));
+  // EP15-3 (the design director, chat 15): S04 at 498 kit px across columns 1 to 10 (1,396 px) from 504; if it passes 984,
+  // the next narrower width that ends by 984, never under the desk arrangement's 480 kit px
+  let kpx = 498, d = await chart_still(id, kpx);
+  while (504 + d.h * S > 984 + 0.5 && kpx > 480) { kpx -= 2; d = await chart_still(id, kpx); }
+  faults.push(...d.faults.map((x) => `${id} at ${kpx} kit px: ${x}`));
   const cw = r3(d.w * S), ch = r3(d.h * S);
-  if (504 + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall at 600 kit px from 504, past 984 (DD15a-4.3)`);
+  if (504 + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall at ${kpx} kit px from 504, past 984 (EP15-3)`);
   let svg = d.svg.replace(/<svg\b/, `<svg style="width:${cw}px;height:${ch}px"`);
   svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
     .replace(/<svg\b/, `<svg role="img" aria-label="${esc(plain(wd(s, 'chart_alt', where)))}"`);
@@ -199,10 +202,11 @@ export async function render(spec) {
     decks.push({ key, ground: out.ground, title: plain(Array.isArray(s.title) ? s.title.join(' ') : s.title || `⟦${where}.title⟧`), notes: (s.speaker_notes || []).map(plain), shapes: deck, name: s.name || key });
     views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
       export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export' },
-      layers: [{ x: 120, y: 96, w: 1680, h: 888, label: '⟦legend: the slide grid’s margins⟧' }] });
+      // the legend line is the editor's (ED15-R5: each slide's `legends`, by view)
+      layers: [{ x: 120, y: 96, w: 1680, h: 888, label: ((s.legends || {})[key] || [])[0] || (STANDS.push(`⟦${where}.legends.${key}.0⟧`), `⟦${where}.legends.${key}.0⟧`) }] });
   }
   return { id: spec.id, type, css: css(), kit_css, place_kit_css: false, views, faults, html, decks, W: Wd, stands: [...new Set(STANDS)],
-    words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: '⟦legend switch⟧' };
+    words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: Wd.switch || (Wd.deck && Wd.deck.switch) || (STANDS.push(`⟦${spec.id}.switch⟧`), `⟦${spec.id}.switch⟧`) };
 }
 
 // ------------------------------------------------------------------------------------------------- build
@@ -216,7 +220,8 @@ export async function build(args) {
   if (NOTES.length) { console.log(`  ${spec.id} provisional, layout notes: ${NOTES.length}`); NOTES.forEach((x) => console.log('    ' + x)); }
   facts.stands = r.stands;
   const date = o.date_set ? o.date : (spec.export_date || o.date);
-  const title = plain(r.W.title || `⟦${spec.id}.title⟧`);
+  const title = plain(r.W.title || (r.W.deck && r.W.deck.title) || `⟦${spec.id}.title⟧`);
+  if (!(r.W.title || (r.W.deck && r.W.deck.title))) faults.push(`a stand-in where words are not written yet: ⟦${spec.id}.title⟧`);
   // the pictures the .pptx places, each drawn by Chromium from the slide's own markup at twice size: the marks and the chart
   const pics = path.join(dir, 'pptx-pictures');
   fs.mkdirSync(pics, { recursive: true });

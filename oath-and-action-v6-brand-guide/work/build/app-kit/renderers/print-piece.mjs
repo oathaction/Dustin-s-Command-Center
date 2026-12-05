@@ -151,11 +151,11 @@ ${sign_css()}
 .pp-cols{column-count:2;column-gap:12pt;column-fill:balance}
 .pp-gloss{display:grid;grid-template-columns:246pt 246pt;column-gap:12pt}
 .pp-gloss .pp-gl{margin:0}
-.pp-gloss .pp-gl+.pp-gl{margin-top:5.5pt}
+.pp-gloss .pp-gl+.pp-gl{margin-top:0}
 .pp-gl b{font-weight:600}
 .pp-phflow p{margin:0}
 .pp-phflow p+p{margin-top:12pt}
-.pp-backflow .pp-sources{margin-top:27.5pt}
+.pp-backflow .pp-sources{margin-top:13.75pt}
 .pp-cols p+p{margin-top:13.75pt}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
@@ -266,18 +266,19 @@ async function p01_back(spec, W0, faults) {
   let h = '';
   h += T('label', 54, U(3), 504, tx(F('kicker')), { tag: 'h2', attrs: 'data-part="kicker"' });
   h += `<div class="pp-t pp-ev pp-caption" data-bl="66" data-part="evidence" style="left:54pt;top:${top_px('caption', 66)}px;width:504pt"><span class="pp-evchip pp-label">${tx(F('evidence_label'))}</span><span class="pp-caption pp-evgrade">${tx(F('grade_line'))}</span></div>`;
-  h += T('h4', 54, U(7), 504, tx(F('chart_title')), { tag: 'h2', attrs: 'data-part="chart-title"' });
-  h += T('caption', 54, U(10), 504, tx(F('measure_line')), { attrs: 'data-part="measure"' });
-  h += T('body', 54, 198, 504, tx(F('reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
+  // EP15-2 (the design director's re-fit, chat 15): the head one unit higher, chart title 99, measure 148.5, guide 181.5
+  h += T('h4', 54, U(6), 504, tx(F('chart_title')), { tag: 'h2', attrs: 'data-part="chart-title"' });
+  h += T('caption', 54, U(9), 504, tx(F('measure_line')), { attrs: 'data-part="measure"' });
+  h += T('body', 54, U(11), 504, tx(F('reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
   const d = spec.chart_back ? await kit_chart(spec.chart_back, 641, faults) : null;
   let foot_y = 462;
-  if (d) { const c = place_chart(d, 54, U(16), B.chart_alt || d.spec.alt); h += c.html; foot_y = U(16) + c.h; }
-  else h += stand(spec.chart_back || 'S106', 54, U(16), 504, 198, 'the six primary types, from the data lead');
+  if (d) { const c = place_chart(d, 54, U(15), B.chart_alt || d.spec.alt); h += c.html; foot_y = U(15) + c.h; }
+  else h += stand(spec.chart_back || 'S106', 54, U(15), 504, 198, 'the six primary types, from the data lead');
   // the creative director's change 7 (addendum 7.3): the types' definitions as a two-column glossary, columns 1 to 6 and
   // 7 to 12, each term in bold (the bars' own names, as the editor's notes open each definition with them); then the
   // Louisiana note and the sources in two balanced columns. One flow from the first unit 33 pt under the drawing's foot, so
   // the sources always follow the glossary on the fine grid (13.75 pt lines, 5.5 pt between entries, 27.5 pt between blocks)
-  const nb = Math.max(U(30), Math.ceil((foot_y + 33) / 16.5) * 16.5);
+  const nb = Math.ceil((foot_y + 33) / 16.5 - 1e-9) * 16.5;
   const notes = String(B.notes || F('notes'));
   const labels = (B.bars || []).map((b) => b.label);
   const entries = [];
@@ -493,11 +494,18 @@ export async function render(spec) {
       live: [lv * PX * sc, lv * PX * sc, (vw - 2 * lv) * PX * sc, (vh - 2 * lv) * PX * sc], floor_px: vd.turned ? null : r3((P.floor || 10) * PX * sc),
       export: { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
       layers: vd.layers || [{ x: lv * PX, y: lv * PX, w: (vw - 2 * lv) * PX, h: (vh - 2 * lv) * PX, label: '⟦legend: the live area⟧' }] });
+    // the overlay's legend lines are the editor's (ED15-R5: `legends`, by view, in the layers' order)
+    const lg = (W.legends || {})[f] || [];
+    views[views.length - 1].layers.forEach((ly, i) => {
+      if (lg[i]) ly.label = lg[i];
+      else STANDS.push(`⟦${spec.id}.legends.${f}.${i}⟧`);
+    });
   }
+  if (!W.switch) STANDS.push(`⟦${spec.id}.switch⟧`);
   const stands = [...new Set(STANDS)];
   return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS],
     words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
-    plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: '⟦legend switch⟧' };
+    plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: W.switch || '⟦legend switch⟧' };
 }
 
 // ------------------------------------------------------------------------------------------------- the PDFs
