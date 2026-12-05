@@ -93,7 +93,7 @@ When the main session resumes you with the built board: score it on the six crit
 
 ## 6. How to look
 
-- **The page of record.** The strict build of the short round's final commit, on a clean worktree: `/tmp/claude-0/s/212966630483/scratchpad/c15c/final/guide.html`, its build report beside it (commit 7ff791a4, 15,393,097 bytes, SHA-256 a154ce38ae16b3df…, strict build exit 0, 0 warnings). Read it; never write into that folder. Anchors: `#reports`, `#print`, `#rule-24-3`, `#fig-s-24-opener`.
+- **The page of record.** The strict build of the short round's final commit, on a clean worktree: `/tmp/claude-0/s/212966630483/scratchpad/c15c/final/guide.html`, its build report beside it (commit 0a2a7db1, 15,389,482 bytes, SHA-256 93a83c04d945afbe…, strict build exit 0, 0 warnings). Read it; never write into that folder. Anchors: `#reports`, `#print`, `#rule-24-3`, `#fig-s-24-opener`.
 - **The before files:** `/tmp/claude-0/s/212966630483/scratchpad/c15c/open/guide.html` and `c15c/before/` (commit 9a788ed2), for B1's today.
 - **Load.** 4 cores, 15 GB. The main session's four-width guide check runs in the background for about 65 minutes: one browser of yours at most beside it. Before you open one, run `bash /tmp/claude-0/s/212966630483/scratchpad/c15c/browsers.sh` on its own call and open yours only on its words "OK to open one". One tab at a time.
 - **Scratch:** `/tmp/claude-0/s/212966630483/scratchpad/c15c/board/` by absolute path; set `TMPDIR` there. Check `git status` for stray files you made.
