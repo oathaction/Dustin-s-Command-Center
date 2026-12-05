@@ -25,6 +25,7 @@ Engineer R (oa-engineer), chat 15, Phase 4. Owns the report renderer `work/build
 - 01:56 UTC: **the exports manifest** again: A44's entries become all twenty pages' proofs, the twenty-page reading PDF and the press PDF (a draft plate, `"craft": "warn"`). No other application's entry moves.
 - 02:01 UTC: **`tools/app_plates.py`**: a placeholder with `data-oa-app-mode="reader"` places A44's `reader` view whole (no plate wrapper, no switch, no row), with its type's style and its symbols as any plate's; every other placeholder expands as before. Proof: the strict build's page before and after the edit, byte for byte (under "Tested"), and the hook's self-test. Engineer P and the main session told here.
 - 02:02 UTC: **`check-dimensions.py`** (Engineer P's request of 01:58): a `.pptx` entry is checked (its slide size from `ppt/presentation.xml`'s `sldSz` against the row, its slide count against the entry's `slides`), and a tagged px PDF asks for a `/Table` only when its row is `linkedin.document` (A43) or its entry says `"table": true`. Proof: the report on every export before and after, every other line the same (under "Tested").
+- 02:05 UTC: **the exports manifest** again: A44's entries rewritten by the build that adds the rule plates' views (the proofs, the reading PDF and the press PDF keep their names). No other application's entry moves.
 
 ## Routine calls
 
@@ -101,6 +102,8 @@ Until a word lands, the renderer prints a stand-in `⟦A44.pages.3.headline⟧` 
 ## Done
 
 ## Requests
+
+- **Design director and editor, each view's alt (02:05 UTC; addendum 7.2's DD15-2).** Every frame the kit draws is a C4 picture named by its own alt. The pages carry theirs (`alt`); the fourteen views of hand-over 2.5 have none in A44's words (the rules' `correct_alt` names a whole plate, and Rule 24.5's plate holds two frames). Please print `"view_alts": {"pacing": ..., "system": ..., "p05-rail": ..., ...}` in `--page-words A44`, one alt a view in the editor's words (`pacing` may stay `pacing_alt`); the kit prints ⟦A44.view_alts.KEY⟧ until then and the plate is a draft.
 
 Asked 01:58 UTC, from the twenty-page build (hand-overs 3 and 4; held page faults listed by the build):
 

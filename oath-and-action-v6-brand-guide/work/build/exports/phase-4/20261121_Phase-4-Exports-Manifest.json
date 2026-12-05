@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05T01:59:23.854Z",
+ "written": "2026-12-05T02:04:15.093Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -2543,7 +2543,7 @@
     "width": 1632,
     "height": 2112
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+   "note": "the view at 2x (192 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Explainer-Open-Primaries-Back-Proof-1632x2112.png",
@@ -2558,7 +2558,21 @@
     "width": 1632,
     "height": 2112
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+   "note": "the view at 2x (192 px to the inch), a proof of the printed piece"
+  },
+  {
+   "file": "20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png",
+   "spec": "A45",
+   "platform": null,
+   "format": "png",
+   "theme": "light",
+   "size": "1,456 by 1,056 px",
+   "view": "grid",
+   "expect": {
+    "width": 1456,
+    "height": 1056
+   },
+   "note": "the view at 1x (96 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Explainer-Open-Primaries-Reading-Letter.pdf",
@@ -2581,19 +2595,19 @@
    "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
   },
   {
-   "file": "20261205_Letterhead-Sheet-Proof-1632x2112.png",
+   "file": "20261205_Letterhead-Letter-Proof-1632x2112.png",
    "spec": "A46",
    "platform": null,
    "format": "png",
    "theme": "light",
    "size": "1,632 by 2,112 px",
-   "view": "sheet",
+   "view": "letter",
    "device_scale": 2,
    "expect": {
     "width": 1632,
     "height": 2112
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+   "note": "the view at 2x (192 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Letterhead-Reading-Letter.pdf",
@@ -2677,7 +2691,7 @@
     "width": 2304,
     "height": 3456
    },
-   "note": "the face at 1x (96 px to the inch), a proof of the printed piece"
+   "note": "the view at 1x (96 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Poster-Hearing-Workshop-Reading.pdf",
@@ -2704,34 +2718,33 @@
    "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
   },
   {
-   "file": "20261205_Table-Tent-Sign-In-Face-A-Proof-2112x1632.png",
+   "file": "20261205_Table-Tent-Sign-In-Flat-Proof-2112x3264.png",
    "spec": "A49",
    "platform": null,
    "format": "png",
    "theme": "light",
-   "size": "2,112 by 1,632 px",
-   "view": "face_a",
+   "size": "2,112 by 3,264 px",
+   "view": "flat",
    "device_scale": 2,
    "expect": {
     "width": 2112,
-    "height": 1632
+    "height": 3264
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+   "note": "the view at 2x (192 px to the inch), a proof of the printed piece"
   },
   {
-   "file": "20261205_Table-Tent-Sign-In-Face-B-Proof-2112x1632.png",
+   "file": "20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png",
    "spec": "A49",
    "platform": null,
    "format": "png",
    "theme": "light",
-   "size": "2,112 by 1,632 px",
-   "view": "face_b",
-   "device_scale": 2,
+   "size": "2,144 by 816 px",
+   "view": "standing",
    "expect": {
-    "width": 2112,
-    "height": 1632
+    "width": 2144,
+    "height": 816
    },
-   "note": "the face at 2x (192 px to the inch), a proof of the printed piece"
+   "note": "the view at 1x (96 px to the inch), a proof of the printed piece"
   },
   {
    "file": "20261205_Table-Tent-Sign-In-Reading.pdf",

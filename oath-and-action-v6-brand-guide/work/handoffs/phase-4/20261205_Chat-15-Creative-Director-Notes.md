@@ -4,7 +4,7 @@ Written December 5, 2026 by the creative director (oa-creative-director) for cha
 
 ## Where I am
 
-Item 1, the running order review, done at 01:36 UTC. Item 2, the first look at the kit's drawings, waits for the main session to resume me.
+Item 1, the running order review, done at 01:36 UTC. Item 2, the first look at all twenty drafted pages and the explainer's two faces, done at 02:03 UTC ("## First look").
 
 ## Running order review
 
@@ -70,8 +70,125 @@ Prussian holds, on conditions (note 6). Notes 1 to 6 must change before the buil
 12. **Should. Wayfinding.** On rectos the running foot names the act ("Part two: The record"), and on versos it carries the publication line. Twenty pages in three acts need it.
 13. **Should, missing. The office's own voice.** The brief hears only the resident. Add the town clerk's reason for the March 2026 change, invented and labeled, in page 12's or 13's rail. A nonpartisan brief shows the institution's account beside the question.
 
+## First look
+
+Written 02:03 UTC on Engineer R's draft of the twenty pages (exports of 01:57 UTC) and Engineer P's explainer (01:40 UTC). I looked at each page at true size (816 by 1056 px) as the booklet opens, and cropped at 2x where I state a detail, with V5's contact sheet and chat 15a's comps beside them. The pages draw hand-overs 1 to 4. A fault already on Engineer R's held list (his "Requests", 01:51 and 01:58 UTC) still counts in the score and is marked "held". Only faults the list misses get a change written out here.
+
+**Verdict.**
+- **What already beats V5 and chat 15a.** The book now has a shape. Three dark turns whose question outranks the numeral. A quote that heads its page. A case study spread with shared datums. A full-page route facing a spread headline. A figure spread at 198 pt. A page for the ask, and a quiet end.
+- **What stops it.** Seven of the twenty pages pass and neither explainer face does. Eight items show type printed over type, or a ⟦key⟧ stand-in. Act one's two charts read as raw kit output rather than drawings made for this story.
+
+### Scores
+
+| Item | Craft | Clarity | Brand | Usefulness | Evidence | Access | Passes |
+|---|---|---|---|---|---|---|---|
+| 1 Cover | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 2 Contents | 2 | 3 | 4 | 4 | 4 | 4 | No |
+| 3 Key findings | 2 | 3 | 4 | 4 | 4 | 4 | No |
+| 4 Opener, part one | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 5 A resident's question | 3 | 4 | 5 | 4 | 4 | 4 | No (held) |
+| 6 One household | 3 | 3 | 3 | 4 | 4 | 4 | No |
+| 7 One day, hour by hour | 3 | 2 | 3 | 3 | 4 | 4 | No |
+| 8 Opener, part two (Prussian) | 1 | 3 | 4 | 4 | 4 | 2 | No |
+| 9 How to read the evidence | 1 | 2 | 3 | 2 | 4 | 2 | No |
+| 10 The route to an answer | 3 | 3 | 4 | 4 | 4 | 4 | No |
+| 11 The budget | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 12 The revised route | 1 | 3 | 4 | 3 | 4 | 2 | No (held) |
+| 13 The decision, date by date | 2 | 4 | 4 | 4 | 4 | 3 | No (held) |
+| 14 Opener, part three | 4 | 4 | 5 | 4 | 4 | 4 | Yes |
+| 15 Four moves | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 16 The meeting | 2 | 3 | 4 | 4 | 4 | 4 | No (held) |
+| 17 After the meeting | 3 | 4 | 3 | 4 | 4 | 4 | No |
+| 18 Sources and methods | 4 | 4 | 4 | 4 | 4 | 4 | Yes |
+| 19 About this brief | 3 | 4 | 4 | 4 | 4 | 4 | No |
+| 20 Back cover | 4 | 4 | 5 | 4 | 5 | 4 | Yes |
+| Explainer, front | 1 | 3 | 4 | 4 | 3 | 3 | No |
+| Explainer, back | 3 | 4 | 4 | 4 | 3 | 4 | No |
+
+### Changes for each item under 4, with the file each lands in
+
+1. **Page 8. Must, not on the held list.**
+   - *What is wrong.* The question runs to three lines ("What does / the / record show?"), and its last line prints over the dek's first line, which can't be read. R04's three-line rule (title from 445.5, kicker at 379.5) did not take effect.
+   - *Spec (design director).* An opener's title may take columns 1 to 12 (504 pt), so it sets by sense in two lines, "What does the / record show?". No line holds a lone "the".
+   - *Renderer (Engineer R).* Apply R04's long behaviour whenever a title still runs to three lines.
+2. **Page 3. Must; the held list has it only as a widow.**
+   - *Overlap.* The evidence chips print over the intro's fourth line, "can use it.". In Engineer R's renderer, the evidence line sits two units under the intro's last baseline, wherever that falls.
+   - *Units.* The figures 0, 40 and 3 stand without units, and "3" names nothing a reader can count. The design director adds a `unit` slot, one caption line under each figure at its left edge, before the head. The editor's module already carries the words ("hours in a weekday when the service is open and the household is free").
+   - *Spacing.* The act-page lines sit one unit under the longest finding text, as 15a fault 2 set the rail.
+3. **Page 9. Must.**
+   - *Held already:* the stand-ins, the rail running past the foot, and the keys mismatch.
+   - *Missed:* the specimen (item 6) is an empty box, so the page is a numbered list rather than an anatomy.
+   - *Spec (design director, T14).* Draw the evidence block whole: page 11's block at about 60 percent in the 9-column field, S101 at its print scale, with numbered callouts on its own parts. Each rail entry explains one number and sits on its callout's baseline. The Finding, Association and Estimate labels sit in one band of three under the specimen.
+   - *Words (editor).* The headline becomes a sentence: "The record shows what its label allows."
+   - *Renderer (Engineer R).* Rail entries never overlap. They stack with 16.5 pt between, stop at 693, and anything past that is a build fault.
+4. **Page 7. Must.**
+   - *What is wrong.* The day is drawn as teal "Yes" tags. Teal belongs to Verdigris, which chapter 05 gives success and focus. The two-hour gap that the headline names is never seen, and the "0" has no unit.
+   - *Data lead, S109.* Draw one shared hour axis from 7 a.m. to 11 p.m. with two rows: the service open from 9 to 5 in the subject ink, and the household free from 7 to 9 p.m. as the light fill. The empty overlap is the picture. Use no Verdigris, and pick the kit form that does this, such as range bars on one scale.
+   - *Spec (design director).* The "0" takes the unit line from change 2. The caption joins it at the figure's foot rather than floating about 130 pt to the right.
+5. **Page 6.**
+   - *Data lead, S108.* The 20 left over takes the subject ink: Rule 05.7 gives Charcoal to the series a title names. Income and the costs take the light fill, so the eye lands on what remains rather than on two Prussian cost bars. That also keeps Prussian, the record's color, out of act one.
+   - *Words (editor).* R09's chart title breaks by sense with hard breaks, "Maria T.'s household / keeps 20 of its 100 units / after the bills.". The lone "bills." is 15a fault 5 come back.
+   - *Held already:* the rail running into the foot.
+6. **Explainer, front. Must, Engineer P's file.**
+   - *Overlap.* The ask card prints over the testimony line and a chip, which show above its band. The card sits one unit under the last text line.
+   - *Repeats (editor).* The hearing and the testimony deadline print three times. Cut the sentence under the stepper.
+   - *Honesty (editor).* An invented bill's hearing is placed "in Room A-1", a real State House hearing room, with no label. Drop the room, or label the hearing line as invented.
+7. **Explainer, back. Must (editor and research lead).**
+   - *Dates.* A sheet dated "October 2026" cites sources retrieved December 1, 2026, after its own date. Either date the sheet December 2026 and move the invented hearing and deadline after it, or ask the main session how to date it.
+   - *Measure (Engineer P).* The definitions run as one 10 pt block across 12 columns, about 100 characters a line. Set them as a two-column glossary, each term in bold, in columns 1 to 6 and 7 to 12.
+   - *Plate.* S106 is still a stand-in, so the data lead signs off the real chart.
+8. **Page 2.**
+   - *Order (design director's R02, Engineer R).* The end-matter row (18, 19) prints above the acts, so the contents read out of order. Move it under the three acts as its own short group, with Key findings alone above them.
+   - *Wraps (editor, Engineer R).* "Sources and methods" and "The decision, date by date" wrap into their rules. Either the name column widens to the third's width minus the folio, or the editor shortens: "Date by date".
+   - *Held already:* the ⟦A44.2.end_label⟧ stand-in.
+9. **Page 16.**
+   - *Held already:* the date runs past the card, and the "10" touches the date lines.
+   - *Missed:* the day prints twice ("10", then "November 10"). The big "10" carries the day.
+   - *Fix.* The date lines read "Tuesday / November 2026 / 7 p.m." at Headline 32 in columns 7 to 12. This removes the repeat and fixes the held overrun. In the reading PDF the block reads once as "Tuesday, November 10, 2026, 7 p.m." through ActualText (Engineer R, the editor).
+10. **Page 10 (data lead, S100).**
+    - *Lanes.* They run about 150 pt for the council and 99 for the council office, and each box is a different width. Make the four lanes and boxes equal.
+    - *Public doors.* The two places the public takes part are plain sentences inside boxes 2 and 3. Give "You can take part" a marked run-in, bold with the Civic Line take-part icon, so both read from across the spread. Use no red.
+11. **Page 17 (design director, T17).**
+    - *What is wrong.* The blocks sit at uneven gaps (about 50 pt between checklist items, about 66 pt before "When we report"), and the page has no focal element beside page 16's poster-scale date.
+    - *Change.* Set "12" and "January 2027" as the page's figure at Figure XL, level with page 16's "10", so the spread reads before and after. Put every block on section 1.6's spaces.
+12. **Page 19 (design director, T18).** Four blocks float at unrelated gaps. Make two masses:
+    - from the head, "How we made it" and "How to cite", on the 33 pt spaces
+    - at the foot, the colophon two units above the L6 strip.
+
+    The open band between them is the breath before the back cover.
+13. **Held, no change of mine:** page 5's widow, page 12's cards past the foot (S103), page 13's timeline height (S110).
+    - *Page 13, one addition (data lead).* Draw one shared axis with six labeled events instead of six repeated tracks. That halves the drawing and closes the held overrun.
+
+### What most separates this from a portfolio piece, ranked
+
+1. **Collisions reach the proofs. Must.**
+   - *Where.* Pages 2, 3, 8, 9, 12, 13 and 16 and the explainer's front print type over type, past the foot, or as ⟦key⟧ stand-ins.
+   - *Change.* Engineer R's build and Engineer P's renderer fail, not warn, on any text box that meets another box, the foot zone or the trim's live line, and on any ⟦key⟧. A top firm never shows a reviewer one.
+2. **Act one's charts are kit output, not drawings for this story. Must.**
+   - *Why it matters.* Pages 6 and 7 are where the brief makes its cost felt.
+   - *Change.* The day drawn on one axis, and the 20 in the subject ink (changes 4 and 5).
+3. **Big figures without their units. Must.**
+   - *Where.* Page 3's 0, 40 and 3, and page 7's 0.
+   - *Why.* Scale without a unit is decoration. The brand's rule is that a figure names its quantity.
+4. **The reading key lists instead of drawing** (change 3). The anatomy of a real evidence block is the page a design jury remembers.
+5. **The new templates aren't on the spacing table.**
+   - *Where.* Pages 3, 17 and 19 set blocks at gaps that section 1.6 doesn't hold.
+   - *Change.* The design director puts each new template's slots on its units, as chat 15a's twelve are.
+6. **The center spread's drawing.** Its lanes are uneven and the public doors are hidden (change 10). It is the right drawing in the right place, but not yet drawn with care.
+7. **Risk for Dustin: Rule 05.1's 85 percent ceiling.**
+   - *Measured.* Engineer R measured Newsprint at 93.1 percent of page 3, 94.3 of page 10 and 92.5 of page 11. Any light print page of text runs past 85, which Rule 05.1 sets for every view we compose.
+   - *Change.* The design director states a reading for print pages (for example, the limits hold for each spread, or for the brief as a body of work), or the main session puts it to Dustin before board 3. No flood or figure should be added only to meet it.
+
+Checked: no view pairs red with Prussian. Page 8's spread carries no red. Page 2's booklet map shows the Prussian tile beside no red, and page 3's lockmark lever is signature red, which doesn't count. Page 16's band is the one working red, with its keyline.
+
 ## Requests
 
+- From the first look, 02:03 UTC:
+  - Engineer R: changes 1, 2 (renderer), 3 (rail), 9 and ranked item 1.
+  - The design director: changes 1, 2, 3, 4, 8, 11 and 12, and ranked items 5 and 7.
+  - The editor: changes 3, 5, 6, 7, 8 and 9.
+  - The data lead: changes 4, 5, 10 and 13, and S106.
+  - Engineer P: changes 6 and 7, and ranked item 1.
 - Design director, `20261205_Chapter-24-Twenty-Page-Specs.md`: notes 1 to 13 above, with the Musts before hand-over 2.
 - Data lead: S100 in lanes at the print width for page 10 (note 1). The fit for page 7's hours from the record's 40 units (note 9).
 - Editor:
@@ -90,6 +207,8 @@ Prussian holds, on conditions (note 6). Notes 1 to 6 must change before the buil
 - Read the 15a specs, sections 1.1 to 1.6, 1.8, 2.1 and 2.5 to 2.8.
 - Read the data lead's DV15-5 to DV15-8.
 
+- First look (02:03 UTC): viewed all twenty proofs at true size as spreads and the explainer's two faces, cropped page 3's intro and page 8's title at 2x, and read Engineer R's held list (01:51 and 01:58 UTC), the design director's Shoulds table and the specs' R04 title row. I measured page 7's and page 10's gaps and lane widths from the proofs at true size, where 1 px is 0.75 pt.
+
 ## Not tested
 
 - No page drawn or measured, and no browser opened.
@@ -97,3 +216,4 @@ Prussian holds, on conditions (note 6). Notes 1 to 6 must change before the buil
 - The color shares were not measured.
 - The fit of a 597 pt lane drawing with its parts on page 10 was not checked.
 - The editor's and Engineer R's notes were not read.
+- First look: no PDF opened, so press and reading files, fonts and tags are not checked. The ask card's keyline was not cropped at 2x. Only pages 3 and 8 were cropped at 2x; the other pages were judged at true size. V5's single pages were not reopened. Hand-overs 2 to 4 were read only where the R04 title row and the Shoulds table bear on what I scored.

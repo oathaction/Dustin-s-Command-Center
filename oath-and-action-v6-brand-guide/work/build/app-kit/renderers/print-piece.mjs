@@ -391,18 +391,20 @@ function grid_view(W, spec) {
   const F = W.front || {};
   const rows = [['display', F.headline], ['headline', F.headline], ['h3', F.headline], ['quote', F.standfirst], ['intro', F.standfirst],
     ['h4', (F.blocks || [{}])[0].label], ['body', F.standfirst], ['caption', F.pointer], ['label', (F.your_move || {}).label]];
-  let y = 60;
-  let side = '';
+  let side = '', prev = 36, prev_size = 0;
   for (const [st, words] of rows) {
     const S = STYLES[st];
-    y += Math.max(S.lh, 16.5) + 22;
+    // each name under the sample above it (its descenders cleared), each sample one ascent under its name
+    const name_bl = r3(prev + 0.3 * prev_size + 16);
+    const bl = r3(name_bl + 8 + 0.8 * S.size);
     const name = (G.styles || {})[st] || `⟦${id}.grid.styles.${st}⟧`;
     if (!(G.styles || {})[st]) STANDS.push(`⟦${id}.grid.styles.${st}⟧`);
     // each sample the explainer's own words, its first words only where the style is display size, so it fits 360 pt
     const ws = String(words || `⟦${id}.front⟧`).split(' ');
     const sample = S.size >= 20 ? ws.slice(0, S.size >= 60 ? 1 : 2).join(' ') : ws.slice(0, 7).join(' ');
-    side += T('caption', 660, y - S.lh - 6, 360, `${tx(name)} · ${S.size}/${S.lh} pt`, { attrs: 'data-part="grid-name"' });
-    side += T(st, 660, y, 360, tx(sample), { attrs: 'data-part="grid-sample"', style: 'white-space:nowrap' });
+    side += T('caption', 660, name_bl, 360, `${tx(name)} · ${S.size}/${S.lh} pt`, { attrs: 'data-part="grid-name"' });
+    side += T(st, 660, bl, 360, tx(sample), { attrs: 'data-part="grid-sample"', style: 'white-space:nowrap' });
+    prev = bl; prev_size = S.size;
   }
   return { key: 'grid', w: 1092, h: 792, scale: 1, inner: `<div class="pp-face" style="left:0;top:0;width:${r3(612 * PX)}px;height:${r3(792 * PX)}px;background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 0.75pt var(--oa-color-border-hairline-on-newsprint)">${h}</div>${side}`,
     layers: [{ x: 54 * PX, y: 0, w: 504 * PX, h: 792 * PX, label: '⟦legend: twelve columns, x 54 to 558⟧' }] };

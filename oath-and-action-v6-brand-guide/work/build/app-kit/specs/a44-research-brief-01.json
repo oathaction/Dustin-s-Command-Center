@@ -112,6 +112,26 @@
  "craft": "warn",
  "press": "warn",
  "parts": {
+  "pacing": {
+   "kind": "pacing"
+  },
+  "system": {
+   "kind": "system"
+  },
+  "p05-rail": {
+   "page": 5,
+   "parts": [
+    "main",
+    "rail"
+   ],
+   "grid": true
+  },
+  "p02-map": {
+   "page": 2,
+   "parts": [
+    "map"
+   ]
+  },
   "p01-masthead": {
    "page": 1,
    "parts": [
@@ -121,10 +141,13 @@
     "title"
    ]
   },
-  "p02-map": {
-   "page": 2,
+  "p01-crop": {
+   "page": 1,
    "parts": [
-    "map"
+    "dek",
+    "acts",
+    "date",
+    "crop-of-b"
    ]
   },
   "p03-finding": {
@@ -138,15 +161,15 @@
    "parts": [
     "numeral",
     "pillar",
-    "pillar-word"
+    "pillar-word",
+    "kicker",
+    "title"
    ]
   },
-  "p05-rail": {
+  "p05-photo": {
    "page": 5,
-   "parts": [
-    "main",
-    "rail"
-   ]
+   "form": "photograph",
+   "whole": true
   },
   "p11-head": {
    "page": 11,
@@ -156,6 +179,45 @@
     "headline",
     "measure"
    ]
+  },
+  "s06-figures": {
+   "pages": [
+    6,
+    7
+   ],
+   "parts": [
+    "evidence",
+    "figure",
+    "chart-title",
+    "measure"
+   ],
+   "y": [
+    244,
+    446
+   ],
+   "x_full": true
+  },
+  "p16-card": {
+   "page": 16,
+   "parts": [
+    "card"
+   ]
+  },
+  "p19-strip": {
+   "page": 19,
+   "parts": [
+    "colophon",
+    "strip"
+   ]
+  },
+  "p18-table": {
+   "page": 18,
+   "parts": [
+    "head",
+    "headline",
+    "table"
+   ],
+   "until": "tbody tr:nth-child(2)"
   }
  }
 }

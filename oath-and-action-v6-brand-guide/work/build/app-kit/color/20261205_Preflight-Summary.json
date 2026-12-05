@@ -1,0 +1,785 @@
+{
+ "about": "Rule 25.9's preflight, one row a piece, each cell read from the files by tools/press_pdf.py --check, tools/pdf_tags.py (report only) and veraPDF --flavour ua1. Data only: chapter 25's generator sets it in the editor's words. Written by work/build/app-kit/color/preflight_summary.py --write.",
+ "columns": [
+  "Size and boxes",
+  "Fonts",
+  "Images",
+  "Ink",
+  "Reading file"
+ ],
+ "rows": [
+  [
+   "A45",
+   {
+    "file": "20261205_Explainer-Open-Primaries-Press-PDFX4.pdf",
+    "pages": 2,
+    "pdf_version": "1.6",
+    "trim_in": [
+     8.5,
+     11.0
+    ],
+    "media_in": [
+     8.75,
+     11.25
+    ],
+    "bleed_in": 0.125,
+    "trim_and_bleed_boxes_on_every_page": true,
+    "pdfx": "PDF/X-4",
+    "output_intent": [
+     "CGATS21_CRPC3"
+    ]
+   },
+   {
+    "count": 5,
+    "types": [
+     "CID TrueType"
+    ],
+    "all_embedded": true,
+    "type3": 0,
+    "names": [
+     "DejaVuSans",
+     "Inter-Bold",
+     "Inter-Regular",
+     "Inter-SemiBold",
+     "InterTight-ExtraBold"
+    ]
+   },
+   {
+    "count": 0,
+    "min_ppi": null,
+    "at_300_ppi_or_more": true
+   },
+   {
+    "inks": [
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
+      ],
+      "total": 100.0
+     },
+     {
+      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "cmyk": [
+       14.0,
+       11.0,
+       14.0,
+       0.0
+      ],
+      "total": 39.0
+     },
+     {
+      "ink": "oa.color.palette.charcoal (#121212)",
+      "cmyk": [
+       84.0,
+       58.0,
+       27.0,
+       92.0
+      ],
+      "total": 261.0
+     },
+     {
+      "ink": "oa.color.tint.stoneN55 (#A1A2A3)",
+      "cmyk": [
+       33.0,
+       25.0,
+       23.0,
+       10.0
+      ],
+      "total": 91.0
+     },
+     {
+      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "cmyk": [
+       0.0,
+       96.1,
+       80.1,
+       0.0
+      ],
+      "total": 176.2
+     },
+     {
+      "ink": "oa.color.palette.stone (#5D636D)",
+      "cmyk": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ],
+      "total": 167.0
+     },
+     {
+      "ink": "oa.color.palette.white (#FFFFFF)",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "total": 0.0
+     }
+    ],
+    "tac_max_vector": 261.0,
+    "tac_limit": 280,
+    "black_plate_overprinting": 151,
+    "black_plate_knocking_out": 0,
+    "rgb": 0,
+    "color_spaces": {},
+    "faults": []
+   },
+   {
+    "file": "20261205_Explainer-Open-Primaries-Reading-Letter.pdf",
+    "tagged": true,
+    "title": "Reform 101: Open primaries, explained",
+    "lang": "en-US",
+    "title_shown": true,
+    "bookmarks": 8,
+    "headings": [
+     "H1",
+     "H2",
+     "H2",
+     "H2",
+     "H2",
+     "H2",
+     "H2",
+     "H2"
+    ],
+    "figures_with_alt": [
+     3,
+     3
+    ],
+    "pages": 2,
+    "verapdf_ua1": true
+   }
+  ],
+  [
+   "A46",
+   {
+    "file": "20261205_Letterhead-Press-PDFX4.pdf",
+    "pages": 1,
+    "pdf_version": "1.6",
+    "trim_in": [
+     8.5,
+     11.0
+    ],
+    "media_in": [
+     8.75,
+     11.25
+    ],
+    "bleed_in": 0.125,
+    "trim_and_bleed_boxes_on_every_page": true,
+    "pdfx": "PDF/X-4",
+    "output_intent": [
+     "CGATS21_CRPC3"
+    ]
+   },
+   {
+    "count": 3,
+    "types": [
+     "CID TrueType"
+    ],
+    "all_embedded": true,
+    "type3": 0,
+    "names": [
+     "Inter-Bold",
+     "Inter-Regular",
+     "Inter-SemiBold"
+    ]
+   },
+   {
+    "count": 0,
+    "min_ppi": null,
+    "at_300_ppi_or_more": true
+   },
+   {
+    "inks": [
+     {
+      "ink": "oa.color.palette.charcoal (#121212)",
+      "cmyk": [
+       84.0,
+       58.0,
+       27.0,
+       92.0
+      ],
+      "total": 261.0
+     },
+     {
+      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "cmyk": [
+       0.0,
+       96.1,
+       80.1,
+       0.0
+      ],
+      "total": 176.2
+     },
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
+      ],
+      "total": 100.0
+     },
+     {
+      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "cmyk": [
+       14.0,
+       11.0,
+       14.0,
+       0.0
+      ],
+      "total": 39.0
+     },
+     {
+      "ink": "oa.color.palette.white (#FFFFFF)",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "total": 0.0
+     },
+     {
+      "ink": "oa.color.palette.stone (#5D636D)",
+      "cmyk": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ],
+      "total": 167.0
+     }
+    ],
+    "tac_max_vector": 261.0,
+    "tac_limit": 280,
+    "black_plate_overprinting": 24,
+    "black_plate_knocking_out": 0,
+    "rgb": 0,
+    "color_spaces": {},
+    "faults": []
+   },
+   {
+    "file": "20261205_Letterhead-Reading-Letter.pdf",
+    "tagged": true,
+    "title": "Letterhead",
+    "lang": "en-US",
+    "title_shown": true,
+    "bookmarks": 0,
+    "headings": [],
+    "figures_with_alt": [
+     1,
+     1
+    ],
+    "pages": 1,
+    "verapdf_ua1": true
+   }
+  ],
+  [
+   "A47",
+   null,
+   null,
+   null,
+   null,
+   {
+    "file": "20261205_Slides-Open-Primaries-Briefing.pdf",
+    "tagged": true,
+    "title": "⟦A47.title⟧",
+    "lang": "en-US",
+    "title_shown": true,
+    "bookmarks": 6,
+    "headings": [
+     "H1",
+     "H2",
+     "H2",
+     "H3",
+     "H2",
+     "H3"
+    ],
+    "figures_with_alt": [
+     2,
+     2
+    ],
+    "pages": 6,
+    "verapdf_ua1": true
+   }
+  ],
+  [
+   "A48",
+   {
+    "file": "20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf",
+    "pages": 1,
+    "pdf_version": "1.6",
+    "trim_in": [
+     24.0,
+     36.0
+    ],
+    "media_in": [
+     24.25,
+     36.25
+    ],
+    "bleed_in": 0.125,
+    "trim_and_bleed_boxes_on_every_page": true,
+    "pdfx": "PDF/X-4",
+    "output_intent": [
+     "CGATS21_CRPC3"
+    ]
+   },
+   {
+    "count": 3,
+    "types": [
+     "CID TrueType"
+    ],
+    "all_embedded": true,
+    "type3": 0,
+    "names": [
+     "Inter-Bold",
+     "Inter-Regular",
+     "InterTight-ExtraBold"
+    ]
+   },
+   {
+    "count": 0,
+    "min_ppi": null,
+    "at_300_ppi_or_more": true
+   },
+   {
+    "inks": [
+     {
+      "ink": "oa.color.palette.charcoal (#121212)",
+      "cmyk": [
+       84.0,
+       58.0,
+       27.0,
+       92.0
+      ],
+      "total": 261.0
+     },
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
+      ],
+      "total": 100.0
+     },
+     {
+      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "cmyk": [
+       0.0,
+       96.1,
+       80.1,
+       0.0
+      ],
+      "total": 176.2
+     },
+     {
+      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "cmyk": [
+       14.0,
+       11.0,
+       14.0,
+       0.0
+      ],
+      "total": 39.0
+     }
+    ],
+    "tac_max_vector": 261.0,
+    "tac_limit": 280,
+    "black_plate_overprinting": 41,
+    "black_plate_knocking_out": 0,
+    "rgb": 0,
+    "color_spaces": {},
+    "faults": []
+   },
+   {
+    "file": "20261205_Poster-Hearing-Workshop-Reading.pdf",
+    "tagged": true,
+    "title": "Event poster, 24 by 36 in",
+    "lang": "en-US",
+    "title_shown": true,
+    "bookmarks": 5,
+    "headings": [
+     "H1",
+     "H2",
+     "H2",
+     "H2",
+     "H2"
+    ],
+    "figures_with_alt": [
+     2,
+     2
+    ],
+    "pages": 1,
+    "verapdf_ua1": true
+   }
+  ],
+  [
+   "A49",
+   {
+    "file": "20261205_Table-Tent-Sign-In-Press-PDFX4.pdf",
+    "pages": 1,
+    "pdf_version": "1.6",
+    "trim_in": [
+     11.0,
+     17.0
+    ],
+    "media_in": [
+     11.25,
+     17.25
+    ],
+    "bleed_in": 0.125,
+    "trim_and_bleed_boxes_on_every_page": true,
+    "pdfx": "PDF/X-4",
+    "output_intent": [
+     "CGATS21_CRPC3"
+    ]
+   },
+   {
+    "count": 3,
+    "types": [
+     "CID TrueType"
+    ],
+    "all_embedded": true,
+    "type3": 0,
+    "names": [
+     "Inter-Bold",
+     "Inter-Regular",
+     "InterTight-ExtraBold"
+    ]
+   },
+   {
+    "count": 0,
+    "min_ppi": null,
+    "at_300_ppi_or_more": true
+   },
+   {
+    "inks": [
+     {
+      "ink": "oa.color.palette.charcoal (#121212)",
+      "cmyk": [
+       84.0,
+       58.0,
+       27.0,
+       92.0
+      ],
+      "total": 261.0
+     },
+     {
+      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "cmyk": [
+       0.0,
+       96.1,
+       80.1,
+       0.0
+      ],
+      "total": 176.2
+     },
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
+      ],
+      "total": 100.0
+     },
+     {
+      "ink": "oa.color.palette.stone (#5D636D)",
+      "cmyk": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ],
+      "total": 167.0
+     },
+     {
+      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "cmyk": [
+       14.0,
+       11.0,
+       14.0,
+       0.0
+      ],
+      "total": 39.0
+     }
+    ],
+    "tac_max_vector": 261.0,
+    "tac_limit": 280,
+    "black_plate_overprinting": 12,
+    "black_plate_knocking_out": 0,
+    "rgb": 0,
+    "color_spaces": {},
+    "faults": []
+   },
+   {
+    "file": "20261205_Table-Tent-Sign-In-Reading.pdf",
+    "tagged": true,
+    "title": "Table tent",
+    "lang": "en-US",
+    "title_shown": true,
+    "bookmarks": 2,
+    "headings": [
+     "H1",
+     "H1"
+    ],
+    "figures_with_alt": [
+     2,
+     2
+    ],
+    "pages": 2,
+    "verapdf_ua1": true
+   }
+  ],
+  [
+   "A44",
+   {
+    "file": "20261205_Research-Brief-01-Press-PDFX4.pdf",
+    "pages": 20,
+    "pdf_version": "1.6",
+    "trim_in": [
+     8.5,
+     11.0
+    ],
+    "media_in": [
+     8.75,
+     11.25
+    ],
+    "bleed_in": 0.125,
+    "trim_and_bleed_boxes_on_every_page": true,
+    "pdfx": "PDF/X-4",
+    "output_intent": [
+     "CGATS21_CRPC3"
+    ]
+   },
+   {
+    "count": 10,
+    "types": [
+     "CID TrueType",
+     "Type 3"
+    ],
+    "all_embedded": true,
+    "type3": 3,
+    "names": [
+     "DejaVuSans",
+     "Inter-Bold",
+     "Inter-Regular",
+     "Inter-SemiBold",
+     "InterTight-ExtraBold",
+     "Lora-Italic",
+     "[none]"
+    ]
+   },
+   {
+    "count": 0,
+    "min_ppi": null,
+    "at_300_ppi_or_more": true
+   },
+   {
+    "inks": [
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
+      ],
+      "total": 100.0
+     },
+     {
+      "ink": "oa.color.palette.newsprint (#DCD9D2)",
+      "cmyk": [
+       14.0,
+       11.0,
+       14.0,
+       0.0
+      ],
+      "total": 39.0
+     },
+     {
+      "ink": "oa.color.palette.charcoal (#121212)",
+      "cmyk": [
+       84.0,
+       58.0,
+       27.0,
+       92.0
+      ],
+      "total": 261.0
+     },
+     {
+      "ink": "oa.color.palette.stone (#5D636D)",
+      "cmyk": [
+       59.0,
+       43.0,
+       29.0,
+       36.0
+      ],
+      "total": 167.0
+     },
+     {
+      "ink": "oa.color.palette.pillarRed (#E63946)",
+      "cmyk": [
+       0.0,
+       96.1,
+       80.1,
+       0.0
+      ],
+      "total": 176.2
+     },
+     {
+      "ink": "oa.color.palette.white (#FFFFFF)",
+      "cmyk": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "total": 0.0
+     },
+     {
+      "ink": "oa.color.tint.verdigrisC35 (#36544F)",
+      "cmyk": [
+       74.0,
+       32.0,
+       46.0,
+       52.9
+      ],
+      "total": 204.9
+     },
+     {
+      "ink": "oa.color.tint.stoneN88 (#CCCAC5)",
+      "cmyk": [
+       20.0,
+       15.0,
+       17.0,
+       1.0
+      ],
+      "total": 53.0
+     },
+     {
+      "ink": "oa.color.derived.deepStone (#4E535B)",
+      "cmyk": [
+       63.1,
+       47.0,
+       31.0,
+       48.0
+      ],
+      "total": 189.1
+     },
+     {
+      "ink": "oa.color.palette.prussian (#1F2D5A)",
+      "cmyk": [
+       100.0,
+       78.9,
+       2.0,
+       46.0
+      ],
+      "total": 226.9
+     },
+     {
+      "ink": "oa.color.derived.dimNewsprint (#A3A19C)",
+      "cmyk": [
+       32.0,
+       25.0,
+       27.0,
+       11.0
+      ],
+      "total": 95.0
+     },
+     {
+      "ink": "oa.color.tint.stoneN55 (#A1A2A3)",
+      "cmyk": [
+       33.0,
+       25.0,
+       23.0,
+       10.0
+      ],
+      "total": 91.0
+     }
+    ],
+    "tac_max_vector": 261.0,
+    "tac_limit": 280,
+    "black_plate_overprinting": 713,
+    "black_plate_knocking_out": 0,
+    "rgb": 0,
+    "color_spaces": {},
+    "faults": [
+     "font [none] is Type 3",
+     "font [none] is Type 3",
+     "font [none] is Type 3"
+    ]
+   },
+   {
+    "file": "20261205_Research-Brief-01-Reading-Letter.pdf",
+    "tagged": true,
+    "title": "Research brief 01: The decision behind the service",
+    "lang": "en-US",
+    "title_shown": true,
+    "bookmarks": 44,
+    "headings": [
+     "H1",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H2",
+     "H2",
+     "H2",
+     "H3",
+     "H2",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H2",
+     "H2",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3",
+     "H2",
+     "H3",
+     "H3"
+    ],
+    "figures_with_alt": [
+     7,
+     7
+    ],
+    "pages": 20,
+    "verapdf_ua1": false
+   }
+  ]
+ ]
+}

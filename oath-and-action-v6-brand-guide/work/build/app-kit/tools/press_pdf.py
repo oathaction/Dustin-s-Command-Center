@@ -149,6 +149,7 @@ class Inks:
         self.k_runs = []      # (page, x0, y0, x1, y1) of black-plate type, in PDF points from the media's bottom left
         self.k_lines = 0
         self.k_turned = 0
+        self.halos = {}
         self.rich = 0
 
     def cmyk(self, rgb):
@@ -494,9 +495,22 @@ def add_gs_names(res, names):
             eg[NameObject(nm)] = d
 
 
+def step_halos(w, rep):
+    """A chart label drawn with a halo (paint-order: stroke) reaches Chromium's file twice, its stroked copy in a Type 3 font
+    of its own even when the face is TrueType (CR-11): that copy is drawn as the same outlines in paths, and a Type 3 font no
+    text sets any more leaves the page, by tools/pdf_tags.py's own steps (halo_paths, drop_unused_type3)"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pdf_tags
+    for page in w.pages:
+        if pdf_tags.halo_paths(page, rep, w):
+            page.compress_content_streams()
+    pdf_tags.drop_unused_type3(w, rep)
+
+
 def step_inks(src, dst, inks):
     rd = PdfReader(src)
     w = PdfWriter(clone_from=rd)
+    step_halos(w, inks.halos)
     for i, page in enumerate(w.pages):
         res = page['/Resources'].get_object() if '/Resources' in page else DictionaryObject()
         add_gs_names(res, OP_STATES)
@@ -1101,6 +1115,7 @@ def main(argv=None):
                     'inks_table': os.path.relpath(a.inks, ROOT), 'rich_type_from_pt': a.rich_type_from}
     rep['inks_written'] = {f'{hx} {plate}': n for (hx, plate), n in sorted(inks.used.items())}
     rep['untokened_colors'] = inks.untokened
+    rep['halo_steps'] = inks.halos
     if inks.untokened:
         rep['notes'].append('vector colors that are no token, converted by the profile: ' + ', '.join(sorted(inks.untokened)))
     rep['black_plate'] = {'type_runs': len(inks.k_runs) + inks.k_turned, 'upright_runs_read': len(inks.k_runs), 'turned_runs': inks.k_turned,

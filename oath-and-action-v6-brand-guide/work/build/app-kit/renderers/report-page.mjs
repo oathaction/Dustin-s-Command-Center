@@ -544,6 +544,7 @@ TEMPLATES.opener = async (n, P, ctx) => {
 // three units a line from 115.5, its mark hung 17.2 pt into the margin; the attribution on the first unit 33 pt under it;
 // the main column (a rail band) three units under the attribution; the rail beside it, from the main column's first line
 TEMPLATES.narrative = async (n, P, ctx) => {
+  if (P.form === 'photograph') return narrative_photo(n, P, ctx);
   const x = X0(n), mx = MAIN_X(n);
   let h = head(n, P);
   const ql = LN('quote', 5), qlast = U(7) + (ql - 1) * U(3);
@@ -563,6 +564,22 @@ TEMPLATES.narrative = async (n, P, ctx) => {
   h += rail(n, ctx, top, top);
   return h + foot(n);
 };
+
+// R05's photograph form (Rule 24.8's plate; 15a R05 with chat 15's corrections): the headline, the quote at 21/27.5 with its
+// mark hung, the attribution on the first unit 33 pt under it, the 3:1 placeholder from 330 to 498, three columns under it
+// with heads on 528 and text from 544.5; no rail
+function narrative_photo(n, P, ctx) {
+  const x = X0(n);
+  let h = head(n, P);
+  h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
+  const ql = LN('quote', 2), qlast = U(12) + (ql - 1) * 27.5;
+  h += T('quote', x, U(12), SPAN(10), tx(wd(n, 'quote')), { tag: 'blockquote', k: 'quote', cls: 'rp-hang', attrs: 'data-part="quote"' });
+  h += T('caption', x, Math.ceil((qlast + 33) / SYS.b - 1e-6) * SYS.b, SPAN(10), tx(wd(n, 'attribution')), { attrs: 'data-part="attribution"' });
+  h += placeholder(x, U(20), LIVE_W, 168, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
+  h += `<div class="rp-grp" data-part="columns">` + wd(n, 'columns', 'list').slice(0, 3).map((c, i) => T('h4', CX(n, 1 + 4 * i), U(32), SPAN(4), tx(c.head || ''), { tag: 'h3' })
+    + T('body', CX(n, 1 + 4 * i), U(33), SPAN(4), tx(c.text), { k: `pcol.${i}` })).join('') + `</div>`;
+  return h + foot(n);
+}
 
 // R09 raised (hand-over 3, rewritten): one page or a spread whose pages share every datum. Headline XL; the intro; the evidence
 // line on 264; the figure band (full): the figure at Figure XXL on 429 in columns 1 to 6, the chart title in H3 and the
@@ -878,7 +895,7 @@ TEMPLATES.sources = async (n, P, ctx) => {
   if (y - SYS.b > U(30) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the sources table's last rule falls on ${r3(y - SYS.b)} pt, past 495`);
   h += `<table class="rp-srctbl" data-part="table" style="left:${x}pt;top:${U(10)}pt;width:${LIVE_W}pt"><colgroup><col style="width:${SPAN(3) + SYS.gut}pt"><col style="width:${sw}pt"></colgroup>`
     + `<thead><tr><th scope="col" class="rp-cell rp-label" data-bl="${U(11)}" style="height:33pt;padding-top:${pad('label')}pt">${tx(t.head[0] || '')}</th><th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[1] || '')}</th></tr></thead>`
-    + `<tbody>${rows}</tbody></table><div class="rp-grp" aria-hidden="true">${rules}</div>`;
+    + `<tbody>${rows}</tbody></table><div class="rp-grp" data-part="table" aria-hidden="true">${rules}</div>`;
   const m = opt(n, 'method') || {}, inv = opt(n, 'invented') || {};
   h += `<div class="rp-grp" data-part="method">` + T('h4', x, U(32), SPAN(6), tx(m.head || ''), { tag: 'h3' }) + T('body', x, U(33), SPAN(6), tx(m.text || ''), { k: 'method' }) + `</div>`;
   h += `<div class="rp-grp" data-part="invented">` + T('h4', CX(n, 7), U(32), SPAN(6), tx(inv.head || ''), { tag: 'h3' }) + T('body', CX(n, 7), U(33), SPAN(6), tx(inv.text || ''), { k: 'invented' }) + `</div>`;
@@ -968,6 +985,23 @@ ${style_css()}
 .rp-bcrop{color:var(--oa-color-text-primary-on-newsprint)}
 .rp-num{text-align:right}
 .rp-chartchip{white-space:nowrap}
+.rp-pacing .rp-pc-lt{fill:var(--oa-color-surface-newsprint);stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:1}
+.rp-pacing .rp-pc-dk{fill:var(--oa-color-surface-charcoal)}
+.rp-pacing .rp-pc-pr{fill:var(--oa-color-surface-prussian)}
+.rp-pacing .rp-pc-ink-lt{fill:var(--oa-color-text-primary-on-newsprint)}
+.rp-pacing .rp-pc-ink-dk{fill:var(--oa-color-text-primary-on-charcoal)}
+.rp-pacing .rp-pc-ink-pr{fill:var(--oa-color-palette-white)}
+.rp-pacing .rp-pc-mark-lt{fill:var(--oa-color-tint-stone-n55)}
+.rp-pacing .rp-pc-mark-dk,.rp-pacing .rp-pc-mark-pr{fill:none}
+.rp-pacing .rp-pc-n{font-family:var(--oa-type-caption-font-family);font-size:13px;fill:var(--oa-color-text-primary-on-newsprint);text-anchor:middle;font-variant-numeric:tabular-nums}
+.rp-system .rp-sys-bleed{fill:url(#rp-sys-hatch)}
+.rp-system .rp-sys-hatchline{fill:var(--oa-color-tint-stone-n70)}
+.rp-system .rp-sys-page{fill:var(--oa-color-surface-newsprint)}
+.rp-system .rp-sys-col{fill:var(--oa-color-tint-stone-n88)}
+.rp-system .rp-sys-rail{fill:var(--oa-color-tint-stone-n55)}
+.rp-system .rp-sys-live{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2}
+.rp-system .rp-sys-safe{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:2;stroke-dasharray:12 8}
+.rp-system .rp-sys-trim{fill:none;stroke:var(--oa-color-border-strong-on-newsprint);stroke-width:3}
 .rp-cards{transform-origin:0 0}
 .rp-cardbox{position:absolute;display:block;box-sizing:border-box;border:0.75pt solid var(--oa-color-border-strong-on-newsprint)}
 .rp-band{position:absolute;display:block;background:var(--oa-color-action-ask-fill-on-newsprint)}
@@ -1411,37 +1445,119 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
   // ---- the rule plates' parts (hand-over 2.5, R15-C3; V33): each part view draws a page's named parts alone, from their own
   // markup, cropped to their box with the page's grid around it (pad pt), never the whole page a second time. The content
   // file names them: "parts": {"p01-masthead": {"page": 1, "parts": ["masthead", "numeral", "kicker", "title"], "pad": 18}}
+  // each view's alt: the generator's (A44.view_alts, the editor's words) where it prints one, else the pacing strip's own
+  const view_alt = (key) => (words_all().view_alts || {})[key] || (key === 'pacing' ? words_all().pacing_alt : null) || `⟦A44.view_alts.${key}⟧`;
+  const part_page = async (n, form) => {
+    const pg = r.pages.find((x) => x.n === n);
+    if (!pg) return null;
+    if (!form) return pg;
+    const P = { ...pg.P, form };
+    return { ...pg, html: await page(n, P, { faults: [], lines: {}, hyph: new Set(), anchors: {}, pass: 2, report: r.report }) };
+  };
   for (const [key, def] of Object.entries(spec.parts || {})) {
-    const pg = r.pages.find((x) => x.n === def.page);
-    if (!pg) continue;
+    if (def.kind === 'pacing' || def.kind === 'system') continue;
+    const pnums = def.pages || [def.page];
+    const pgs = [];
+    for (const pn of pnums) pgs.push(await part_page(pn, def.form));
+    if (pgs.some((x) => !x)) { faults.push(`part view ${key}: page ${pnums.join(' and ')} is not drawn`); continue; }
+    // keep each page's root and only the top-level children whose data-part is named (all of them for a whole page)
     const want = new Set(def.parts || []);
-    // keep the page's root and only the top-level children whose data-part is named (a group keeps its children)
-    const root = pg.html.match(/^<section\b[^>]*>/)[0];
-    const kids = top_children(pg.html.slice(root.length, -'</section>'.length));
-    const kept = kids.filter((k) => want.has((k.match(/\sdata-part="([^"]+)"/) || [])[1]));
-    if (!kept.length) { faults.push(`part view ${key}: page ${def.page} draws none of ${[...want].join(', ')}`); continue; }
-    const part_html = root + kept.join('') + '</section>';
+    const filtered = pgs.map((pg) => {
+      const root = pg.html.match(/^<section\b[^>]*>/)[0];
+      const kids = top_children(pg.html.slice(root.length, -'</section>'.length));
+      const kept = def.whole ? kids : kids.filter((k) => want.has((k.match(/\sdata-part="([^"]+)"/) || [])[1]));
+      return { kept: kept.length, html: root + kept.join('') + '</section>' };
+    });
+    if (filtered.some((x) => !x.kept)) { faults.push(`part view ${key}: page ${pnums.join(' and ')} draws none of ${[...want].join(', ')}`); continue; }
+    const SW = W_PX * pgs.length;
+    const part_html = `<div class="rp-spreadrow" style="display:flex;width:${SW}px">${filtered.map((x) => x.html).join('')}</div>`;
     const pf = path.join(dir, `part-${key}.html`);
-    fs.writeFileSync(pf, export_html({ title: `${spec.id} ${key}`, fonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;width:${W_PX}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${part_html}</div>` }));
-    const p = await browser.newPage({ viewport: { width: W_PX, height: H_PX } });
+    fs.writeFileSync(pf, export_html({ title: `${spec.id} ${key}`, fonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;width:${SW}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${part_html}</div>` }));
+    const p = await browser.newPage({ viewport: { width: SW, height: H_PX } });
     await p.goto('file://' + pf, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
-    const box = await p.evaluate(() => {
-      const o = document.querySelector('.rp').getBoundingClientRect();
+    const box = await p.evaluate((until) => {
+      const o = document.querySelector('.rp-spreadrow').getBoundingClientRect();
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      document.querySelectorAll('.rp > *').forEach((e) => { e.querySelectorAll('*').forEach((c) => { const b = c.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } }); const b = e.getBoundingClientRect(); if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } });
+      const take = (b) => { if (b.width && b.height) { x0 = Math.min(x0, b.left - o.left); y0 = Math.min(y0, b.top - o.top); x1 = Math.max(x1, b.right - o.left); y1 = Math.max(y1, b.bottom - o.top); } };
+      document.querySelectorAll('.rp > *').forEach((e) => { take(e.getBoundingClientRect()); e.querySelectorAll('*').forEach((c) => take(c.getBoundingClientRect())); });
+      if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; }
       return [x0, y0, x1, y1];
-    });
+    }, def.until || null);
     await p.close();
     const pad = (def.pad ?? 18) * PX;
-    const X = Math.max(0, Math.floor(box[0] - pad)), Y = Math.max(0, Math.floor(box[1] - pad));
-    const Wd = Math.min(W_PX, Math.ceil(box[2] + pad)) - X, Hd = Math.min(H_PX, Math.ceil(box[3] + pad)) - Y;
+    let X = Math.max(0, Math.floor(box[0] - pad)), Y = Math.max(0, Math.floor(box[1] - pad));
+    let X1 = Math.min(SW, Math.ceil(box[2] + pad)), Y1 = Math.min(H_PX, Math.ceil(box[3] + (def.until ? 2 : pad)));
+    if (def.whole) { X = 0; Y = 0; X1 = SW; Y1 = H_PX; }
+    if (def.y) { Y = Math.round(def.y[0] * PX); Y1 = Math.round(def.y[1] * PX); }
+    if (def.x_full) { X = 0; X1 = SW; }
+    const Wd = X1 - X, Hd = Y1 - Y;
     const inner = `<div style="position:relative;width:${Wd}px;height:${Hd}px;overflow:hidden"><div style="position:absolute;left:${-X}px;top:${-Y}px">${part_html}</div></div>`;
     const sym = symbolize(inner);
     Object.assign(symbols, sym.symbols);
-    const alt = def.alt || (((words_all().parts || {})[key] || {}).alt) || `⟦A44.parts.${key}.alt⟧`;
-    views.push({ key, w: Wd, h: Hd, theme: 'light', alt, html: frame({ w: Wd, h: Hd, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } }) });
-    console.log(`  ${spec.id} ${key}: page ${def.page}'s ${[...want].join(', ')}, ${Wd} by ${Hd} px from (${X}, ${Y}); frame ${views[views.length - 1].html.length.toLocaleString('en-US')} bytes`);
+    const alt = view_alt(key);
+    let fr = frame({ w: Wd, h: Hd, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
+    // a view with the baseline grid (Rule 24.2's p05-rail): a hairline on every unit and the columns, as an overlay its plate's
+    // switch shows (lib.mjs's .oa-app-safe, the last child of the frame's drawing)
+    if (def.grid) {
+      const rows = [];
+      for (let u = 1; u < 48; u++) { const y = u * SYS.b * PX - Y; if (y > 0 && y < Hd) rows.push(`<rect class="solid" x="0" y="${r3(y)}" width="${Wd}" height="0" stroke-width="1"/>`); }
+      const n0 = pnums[0];
+      const cols = Array.from({ length: 12 }, (_, i) => `<rect class="col" x="${r3(CX(n0, i + 1) * PX - X)}" y="0" width="${r3(SYS.col * PX)}" height="${Hd}"/>`);
+      fr = fr.replace(/<\/svg><\/div>$/, `<g class="oa-app-safe" aria-hidden="true">${cols.join('')}${rows.join('')}</g></svg></div>`);
+    }
+    views.push({ key, w: Wd, h: Hd, theme: 'light', alt, html: fr });
+    console.log(`  ${spec.id} ${key}: page ${pnums.join(' and ')}${def.form ? ` (${def.form} form)` : ''}'s ${def.whole ? 'whole page' : [...want].join(', ')}, ${Wd} by ${Hd} px from (${X}, ${Y}); frame ${fr.length.toLocaleString('en-US')} bytes`);
+  }
+  // the pacing strip (DD15a-3.4): the twenty pages in a row, each drawn from its own measured lines and marks as small blocks
+  // (a picture of the booklet's rhythm, never the pages drawn again), 48 px a page, spreads paired with no gap, 8 px between
+  // views, dark pages dark, each page's number under it at 13 px
+  if (spec.parts && spec.parts.pacing && facts.views.length) {
+    const PW = 48, k = PW / W_PX, PH = Math.round(H_PX * k), GAP = 8;
+    let x = 0, prev = null, g = '';
+    const ord = (words_all().order || []).filter((o) => facts.views.some((v) => v.page === o.n));
+    for (const o of ord) {
+      const v = facts.views.find((q) => q.page === o.n);
+      const view = Math.floor(o.n / 2);
+      if (prev !== null && view !== prev) x += GAP;
+      prev = view;
+      const dark = o.tone !== 'light', ground = o.tone === 'prussian' ? 'pr' : dark ? 'dk' : 'lt';
+      const lines = v.words.flatMap((w) => w.rects.map((q) => [q[0] / 2, q[1] / 2, q[2] / 2, q[3] / 2, w.size / 2]));
+      const d = lines.map(([qx, qy, qw, qh, sz]) => { const hh = Math.max(0.5, sz * 0.62 * k); return `M${r3(x + qx * k)} ${r3((qy + qh * 0.62) * k - hh)}h${r3(qw * k)}v${r3(hh)}h${r3(-qw * k)}z`; }).join('');
+      const m = v.marks.filter((mm) => mm.rect[2] * mm.rect[3] > 4000 * 4).map((mm) => { const q = mm.rect.map((t) => t / 2); return `M${r3(x + q[0] * k)} ${r3(q[1] * k)}h${r3(q[2] * k)}v${r3(q[3] * k)}h${r3(-q[2] * k)}z`; }).join('');
+      g += `<rect class="rp-pc-${ground}" x="${r3(x)}" y="0" width="${PW}" height="${PH}"/>` + (m ? `<path class="rp-pc-mark-${ground}" d="${m}"/>` : '') + `<path class="rp-pc-ink-${ground}" d="${d}"/>`
+        + `<text class="rp-pc-n" x="${r3(x + PW / 2)}" y="${PH + 17}">${o.n}</text>`;
+      x += PW;
+    }
+    const Wd = Math.ceil(x), Hd = PH + 22;
+    const html = `<svg class="rp-pacing" viewBox="0 0 ${Wd} ${Hd}" width="${Wd}" height="${Hd}" aria-hidden="true" style="display:block">${g}</svg>`;
+    const alt = view_alt('pacing');
+    const fr = frame({ w: Wd, h: Hd, html, alt, layers: [], page: { id: spec.id, key: 'pacing', type } });
+    views.push({ key: 'pacing', w: Wd, h: Hd, theme: 'light', alt, html: fr });
+    console.log(`  ${spec.id} pacing: ${ord.length} pages, ${Wd} by ${Hd} px; frame ${fr.length.toLocaleString('en-US')} bytes`);
+  }
+  // Rule 24.1's grid (hand-over 2.5, "system"): a verso and a recto as bare grids at 96 px to the inch: the bleed hatched,
+  // the trim, the live line (36 pt), the mirrored margins, the twelve columns, the rail's three columns at the outside edge
+  if (spec.parts && spec.parts.system) {
+    const B = SYS.bleed * PX, PWp = W_PX, Wd = 2 * PWp + 2 * B, Hd = H_PX + 2 * B;
+    let g = `<rect class="rp-sys-bleed" x="0" y="0" width="${r3(Wd)}" height="${r3(Hd)}"/>`;
+    [2, 3].forEach((n, i) => {
+      const ox = B + i * PWp, oy = B;
+      g += `<rect class="rp-sys-page" x="${r3(ox)}" y="${r3(oy)}" width="${PWp}" height="${H_PX}"/>`;
+      for (let c = 1; c <= 12; c++) {
+        const rail = verso(n) ? c <= 3 : c >= 10;
+        g += `<rect class="${rail ? 'rp-sys-rail' : 'rp-sys-col'}" x="${r3(ox + CX(n, c) * PX)}" y="${r3(oy + 36 * PX)}" width="${r3(SYS.col * PX)}" height="${r3(H_PX - 72 * PX)}"/>`;
+      }
+      g += `<rect class="rp-sys-live" x="${r3(ox + X0(n) * PX)}" y="${r3(oy + 36 * PX)}" width="${r3(LIVE_W * PX)}" height="${r3(H_PX - 72 * PX)}"/>`;
+      g += `<rect class="rp-sys-safe" x="${r3(ox + 18 * PX)}" y="${r3(oy + 18 * PX)}" width="${r3(PWp - 36 * PX)}" height="${r3(H_PX - 36 * PX)}"/>`;
+      g += `<rect class="rp-sys-trim" x="${r3(ox)}" y="${r3(oy)}" width="${PWp}" height="${H_PX}"/>`;
+    });
+    const html = `<svg class="rp-system" viewBox="0 0 ${r3(Wd)} ${r3(Hd)}" width="${r3(Wd)}" height="${r3(Hd)}" aria-hidden="true" style="display:block">`
+      + `<defs><pattern id="rp-sys-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="8" class="rp-sys-hatchline"/></pattern></defs>${g}</svg>`;
+    const alt = view_alt('system');
+    const fr = frame({ w: Math.ceil(Wd), h: Math.ceil(Hd), html, alt, layers: [], page: { id: spec.id, key: 'system', type } });
+    views.push({ key: 'system', w: Math.ceil(Wd), h: Math.ceil(Hd), theme: 'light', alt, html: fr });
+    console.log(`  ${spec.id} system: a verso and a recto, ${Math.ceil(Wd)} by ${Math.ceil(Hd)} px; frame ${fr.length.toLocaleString('en-US')} bytes`);
   }
   // ---- the reader (DD15a-3, AL15a-1 to AL15a-7): every page's frame once, its words beside it, the controls; a plate view
   // the guide's hook places whole (data-oa-app-mode="reader"), whose script is the report reader's opt-in branch
