@@ -125,6 +125,8 @@ C = sys.modules['stage_a_systems_core']
 T = C.Tokens(C.TOKENS_JSON, C.TOKENS_CSS)
 ctx = B.Ctx(T, {}, 'final')
 KIT_PLATES = ROOT / 'work/build/app-kit/plates'
+CODE_DIR = ROOT / 'work/build/guide/code'
+READER_CODE, READER_CODE_RULE = 'c-24-report-reader', '24.3'
 NB = C.NBSP
 
 
@@ -530,6 +532,17 @@ def build_chapter():
             'specs': [{'label': a, 'value': b} for a, b in w(f'R.{rid}.specs', [])],
             'related': rel, 'related_rules': rr, 'builders': w(f'R.{rid}.builders', []),
         })
+    # The reader's own code set (the main session's call, 02:43 UTC): chapter 24's reader runs on c-24-report-reader.js and
+    # .css, Engineer R's, beside chapter 18's set (which stays byte for byte). guide_build.py loads a set's script only
+    # where a rule shows it, so Rule 24.3 (spreads, as the reader shows them) carries it; its name and caption are the
+    # editor's (W['reader_code']).
+    code = [CODE_DIR / f'{READER_CODE}.{x}' for x in ('html', 'css', 'js')]
+    if all(f.exists() for f in code):
+        for rr in rules:
+            if rr['id'] == READER_CODE_RULE:
+                rr['code'] = {'set': READER_CODE, 'name': w('W.reader_code.name'), 'caption': w('W.reader_code.caption')}
+    else:
+        waiting.append(f'the reader\u2019s code set {READER_CODE} (.html, .css, .js in work/build/guide/code/) is not written yet (Engineer R)')
     groups = w('W.groups', [])
     ch = {
         'number': CH, 'anchor': 'reports', 'title': w('W.title'), 'part': 'applications',
