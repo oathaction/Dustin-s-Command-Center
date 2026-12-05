@@ -80,8 +80,9 @@ PIECES = {
                  # here, outside block 03's label.
                  'text': [_run('In Massachusetts, a voter enrolled in a party votes only in that party’s primary, and '
                                'an unenrolled voter, who belongs to no party, chooses one party’s ballot. As of December '
-                               '1, 2026, eight states had this rule, and 15 had open primaries, where any voter picks '
-                               'one party’s primary.')]},
+                               '1, 2026, eight states had this rule and 15 had open primaries.')]},
+                # Blocks 01 to 03 set 9, 7 and 9 lines at 160 pt (static Inter 400, 11 pt, greedy wrap), within the
+                # nine block 03 set before; the back defines an open primary.
                 # NB-1's head, "02 Who votes in which primary", sets 194 pt in the label style's capitals against the
                 # block's 160 pt column (static Inter 700, 10 pt, +0.06 em), so the block and slide 2 take "Which primary".
                 {'label': '02 Which primary',
