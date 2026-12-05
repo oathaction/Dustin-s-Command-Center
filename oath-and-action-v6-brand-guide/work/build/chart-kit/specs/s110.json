@@ -12,7 +12,12 @@
   "family": "change-over-time",
   "dataset": "illustrative-research-brief-01",
   "where": {
-    "part": "timeline"
+    "part": "timeline",
+    "id": {
+      "not": [
+        "timeline-5"
+      ]
+    }
   },
   "sort": [
     {
@@ -20,22 +25,21 @@
       "order": "asc"
     }
   ],
-  "reader_question": "When did each step of the decision happen, and what is still to come?",
+  "reader_question": "When did each step happen, and what is still to come?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
   "grade_line": "From the town’s records, December 2025 to October 2026",
   "title": "Eleven months separate the budget from the meeting.",
-  "measure_line": "The dated steps of one invented decision, December 2025 to January 2027, with who acts at each; steps after October 21, 2026, this brief’s date, are scheduled",
+  "measure_line": "The dated steps of one invented decision, December 2025 to January 2027; steps after October 26, 2026, this brief’s date, are scheduled",
   "notes": [
-    "Dates after October 21, 2026 are scheduled, and the council can move them."
+    "Dates after October 26, 2026 are scheduled, and the council can move them."
   ],
-  "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; Oath & Action, this brief’s plan for its follow-up, January 2027.",
+  "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027.",
   "illustrative": "Illustrative data",
-  "alt": "A timeline of one invented decision on a scale from December 2025 to January 2027: the council adopts the budget on December 9, 2025; the town clerk revises the route in March 2026; the resident sends her question on October 14, 2026, and the clerk puts it on the agenda the next day; we publish this brief on October 21, 2026; the council meets on November 10, 2026; the council office publishes the decision in November 2026; we report in January 2027.",
+  "alt": "A timeline of seven dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place on the agenda, this brief, the council meeting of November 10, 2026 and our report, with the dates after October 26, 2026 marked as scheduled.",
   "encode": {
     "date": "date",
-    "title": "owner",
-    "text": "name",
+    "title": "short",
     "kind": "kind"
   },
   "labels": {
@@ -45,19 +49,18 @@
     },
     "end": "2027-02-01",
     "approved": "This brief, {date}",
-    "row_title": "{when}: {owner}",
-    "row_text": "{name}"
+    "row_title": "{date}: {short}"
   },
   "formats": {
     "date": "date"
   },
   "table": {
-    "caption": "The decision’s dated steps",
+    "caption": "The decision, date by date",
     "columns": [
       {
-        "field": "when",
+        "field": "date",
         "label": "Date",
-        "format": "text",
+        "format": "date",
         "row_header": true
       },
       {
@@ -67,7 +70,7 @@
       },
       {
         "field": "name",
-        "label": "Step",
+        "label": "What happens",
         "format": "text"
       }
     ]
@@ -75,6 +78,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-12. The editor’s page 13 dates (the data file’s part timeline): each dated step a dot on a true time scale, its date as printed and who acts, then its words; this brief’s date, October 21, 2026, a dashed line down every row, so a scheduled step never reads as a done one. A month with no day set (March 2026, November 2026, January 2027) is drawn on the first or the middle of its month and printed as the month. The implementation timeline is the kit’s form that prints whole dates; the timeline form prints years."
+    "Chat 15, data lead: DV15-10, the editor’s ED15-R1. Each dated step a dot on a true time scale with its date and its short words on one line (the data file’s `short`; the editor’s full sentences print in the table), in date order; the brief’s own step is the dashed line, so its row is left out (where); this brief’s date, October 26, 2026, a dashed line down every row, so a scheduled step never reads as a done one. The implementation timeline is the kit’s form that prints whole dates; the timeline form prints years."
   ]
 }

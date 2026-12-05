@@ -60,7 +60,7 @@ WD = _load('phase4_ch24_words', HERE)
 # ================================================================================================ the running order
 # The twenty-page specs, hand-over 1 (01:27 UTC). Slugs are the editor's page keys: where the editor's ORDER names a page
 # differently, the editor's slug governs and this table follows it (see order()). Template names are the renderer's
-# (R15-C1: lower case, hyphens). act: 0 for the front and back matter outside the three acts. red: the page's working red
+# (R15-C1: lower case, hyphens). act: 0 for the front matter and the covers, 4 for the end matter (pages 18 and 19). red: the page's working red
 # ('point' the third claim, 'ask' the second, None for none; signature marks never count). lockmark: 'L3', 'head', 'L6',
 # or None.
 RUNNING_ORDER = [
@@ -71,19 +71,19 @@ RUNNING_ORDER = [
     (4, 'opener_1', 'opener', 'dark', 1, None, None),
     (5, 'question', 'narrative', 'light', 1, None, 'head'),
     (6, 'household', 'case-study', 'light', 1, None, None),
-    (7, 'day', 'feature-chart', 'light', 1, None, 'head'),
+    (7, 'day', 'case-study', 'light', 1, None, 'head'),
     (8, 'opener_2', 'opener', 'prussian', 2, None, None),
     (9, 'reading_key', 'reading-key', 'light', 2, None, 'head'),
     (10, 'route', 'system-map', 'light', 2, None, None),
-    (11, 'budget', 'evidence', 'light', 2, 'point', 'head'),
+    (11, 'budget', 'evidence', 'light', 2, None, 'head'),
     (12, 'revised_route', 'comparison', 'light', 2, None, None),
     (13, 'timeline', 'timeline', 'light', 2, None, 'head'),
     (14, 'opener_3', 'opener', 'dark', 3, None, None),
     (15, 'action', 'action', 'light', 3, None, 'head'),
     (16, 'meeting', 'ask', 'light', 3, 'ask', None),
     (17, 'after', 'follow-through', 'light', 3, None, 'head'),
-    (18, 'sources', 'sources', 'light', 3, None, None),
-    (19, 'notes', 'notes-colophon', 'light', 3, None, 'L6'),
+    (18, 'sources', 'sources', 'light', 4, None, None),
+    (19, 'about', 'about', 'light', 4, None, 'L6'),
     (20, 'back', 'back-cover', 'dark', 0, None, None),
 ]
 SPREADS = [(None, 1)] + [(v, v + 1) for v in range(2, 20, 2)] + [(20, None)]

@@ -4,7 +4,8 @@ Started December 5, 2026 at 01:15:35 UTC by the data visualization lead (oa-data
 
 ## Where I am
 
-01:20 UTC: rulings DV15-1 to DV15-6 posted below (numbers, widths, the words contract, the data file). Now writing the data files and S99 to S107. The 20-page running order's added charts follow when the design director's hand-over 1 lands.
+- 01:20 UTC: rulings DV15-1 to DV15-6 posted (numbers, widths, the words contract, the data file).
+- 01:46 UTC: S99 to S110 written from the editor's `chart_words()` (11 PASS; S99 waits on Request 1); the data file holds the twenty-page edition's day, dates and counts as the editor took them (ED15-R1); DV15-11 (page 10 in four lanes, a full page) and DV15-12 (the added charts) posted. Next: sign-offs from SO-13 as pages land, print color (DV15a-13), Request 1's landing.
 
 ## Rulings
 
@@ -67,7 +68,7 @@ The kit fails S101 with the public hours bar in Pillar Red: the red covers 7.7 p
 
 At 641 px (504 pt) the process explainer's four lanes draw a staircase 760 px tall, 597 pt, because each step takes its own row: more than a Letter page holds under a headline. In one column, each step naming who acts in its own words, it stands 392 px, 308 pt, 18.7 baseline units. S100 sets `lane_min` 165, so it draws one column at the print width (641 px) and its lanes from a 696 px drawing up (the kit's exports at 1440). Rule 14.135 allows the one-column form; each box still names who acts in its sentence, and the steps keep their numbers and the two public parts. If the design director wants the lanes in print, they need a page of their own with nothing above the drawing but the head (about 600 pt), which no template has; I recommend the one column.
 
-### DV15-9. Measured drawings at their print widths (posted 01:30 UTC; `$DV/scripts/sizes.mjs`, as `chart_still` draws them)
+### DV15-9. Measured drawings at their print widths (posted 01:30 UTC; `$DV/scripts/sizes.mjs`, as `chart_still` draws them; S100, S107 and the added charts' figures are superseded by DV15-11, DV15-13 and DV15-14)
 
 | Spec | Width | Height | Arrangement | Smallest text |
 |---|---|---|---|---|
@@ -109,6 +110,21 @@ Two consequences for the templates: R09's (now page 6's) figure at 8 columns dra
 - **Placement for Engineer R, page 10 (no headline, as the creative director asks):** kicker 49.5 (unit 3); evidence line 66 (unit 4); the chart label "Illustrative data" 82.5 (unit 5); the drawing's top on 99 (unit 6), its height rounded up to 34 units (561 pt), so it ends by 660 (unit 40); the source line on 693 (unit 42), two units under. Every part sits above 693. The lanes' heads are the drawing's first line, on its top. The reading guide has no room on this page; the editor's R06.6 ("Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.") can go to page 11's rail or under page 11's headline, the design director's call.
 - The drawing is wider than the main column and takes all twelve columns, so page 10 has no rail beside it.
 
+### DV15-12. The twenty-page edition's charts, as built (posted 01:46 UTC)
+
+The editor took DV15-10's day and dates at 01:40 UTC (ED15-R1) with one change: the council adopts the fiscal 2026 budget on Tuesday, December 9, 2025 (fiscal 2026 runs January to December 2026). The data file holds them, and every spec's words come from the editor's `chart_words(id)` (`phase4_ch24_words.py`, `CHARTS`), with seven words still my proposals (Request 2).
+
+| Spec | Page | Form | Data (`part`) | At 641 px (503.6 pt) | Notes |
+|---|---|---|---|---|---|
+| S108 | 6, one household | `waterfall` | `household` (signed `change`, `kind`) | 177 px, 139.1 pt (8.4 units) | Income 100 and left over 20 as totals in the context ink; housing −35 and other costs −45 in diverging pair B's Prussian end; no red. At 422 px (8 columns) 255 px, 200.4 pt, names over bars. The page sets 20 as type from `household-left-over` |
+| S109 | 7, a day in hours | `heat-table` | `day` (and `day_week`: 40 hours a week, 0 shared) | 146 px, 114.7 pt (7.0 units) | Two rows, eight two-hour blocks from 7 a.m. to 11 p.m., a block marked "Yes" where its row holds; the service's four blocks and the household's one never meet. 40 hours a week = the 40 units (the creative director's note 9). At 422 px, 194 px, 152.4 pt |
+| S110 | 13, the decision in time | `implementation-timeline` | `timeline` | 612 px, 480.9 pt (29.1 units) | Seven dated steps, each its date and who acts in bold over its words, a dot on a true time scale from December 2025 to February 2027; this brief's date (October 26, 2026) a dashed line down every row, named at the top. It is tall because each step prints the editor's full sentence; with the sentences on the page beside a shorter drawing it would halve, the design director's call |
+| page 3 | key findings | type, no kit drawing | `day-shared-hours` 0, `allocation-public-hours` 40, `meeting-speaker-minutes` 3 | | The editor's three figures read from these rows (data_check) |
+| page 12 | the two counts | type | `routes-earlier` 5, `routes-now` 4 | | Figure XXL, from the rows |
+| page 16 | the date | type | | | No chart (DV15-10) |
+
+S104 (the figure in context) and S99 (the four-figure rail) stay as the template's forms for shorter issues; no page of the twenty-page edition places them. S105 sets page 6's table (income, housing, other costs, left over under a hairline). The page's day table (blocks down, "Yes" or "No" across, "Blocks 4 and 1" as its total) is the editor's, checked against the data rows; S109's own table, for the alt and the export, lists the marked blocks.
+
 ## Routine calls
 
 - D4-xxx | The worked example's counts live in one data file, `illustrative-research-brief-01`, with a `part` column, and every report spec reads it with `where` | DV15a-10; one file lets one check prove every page's figures
@@ -135,6 +151,39 @@ The data file is the one source (DV15-5). Its counts: the service's 100 units, 4
 
 - **Data files (01:22 UTC):** `work/build/data/illustrative-research-brief-01.csv` and sidecar (23 rows, parts rail, allocation, route_earlier, route_now, routes, household); `eac-primary-types-by-state.csv` and sidecar (the EAC's 50 rows, secondary); `eac-primary-types-2026-counts.csv` and sidecar (derived: 9, 9, 4, 8, 15, 5, total 50, as of October 1, 2026; the state lists equal DV15a-15's); `illustrative-explainer-h99011-actions.csv` and sidecar. The data folder's check (`data_round0_build.py --check`): 130 tables, 0 faults.
 - **Specs S99 to S107 (01:27 UTC):** written from the editor's modules by `$DV/scripts/make_specs.py`. `oa-chart.mjs check`: S100 to S107 PASS; S99 fails at the guide's 296 and 256 px columns only (a caption word wider than its column), which needs a kit change (Request 1 to Engineer P). At their print widths every one draws with 0 faults (DV15-9).
+- **The data file, the twenty-page edition (01:45 UTC):** `illustrative-research-brief-01.csv` now 39 rows: the household's signed flow (`change`, `kind`), the decision's eight timeline rows (seven dated steps and this brief's own date), the day's five marked blocks, `day-service-week-hours` 40, `day-shared-hours` 0 and `meeting-speaker-minutes` 3; rail captions as the editor's S99. `data_round0_build.py --check`: 130 tables, 0 faults. `$DV/scripts/data_check.py`: 45 passed, 0 faults (the arithmetic; the cards' step lists; the rail; the day's blocks share none; the timeline in date order with November 10; 40 hours a week equals the 40 units; and the editor's words: page 3's 0, 40 and 3, page 11's bars and table, page 6's bars and table, page 7's table, page 13's seven events with their dates and who acts).
+- **Specs S99 to S110 (01:46 UTC):** every one written by `$DV/scripts/make_specs.py` from the editor's `chart_words(id)` and P01's words; seven words are my proposals (Request 2). `oa-chart.mjs check`, the sweep included: S100 to S110 PASS (01:46 UTC). S99 fails at guide widths it never prints at until Request 1 lands; with Request 1 applied in my mirror it passes (01:44 UTC). S111 was written and withdrawn the same hour (a week's table the editor's day dropped); its file is gone.
+- **SO-13 to SO-25 (chat 15a's twelve):** pending the pages. Engineer R has pages 10 and 11 drawn with S100 and S101 (01:34 UTC); I sign them once they draw from the specs as they stand now (S100's lanes changed at 01:40 UTC).
+
+### DV15-13. S107 without its end line (posted 01:48 UTC; Engineer P's request of 01:41 UTC)
+
+S107 now prints no end line (`now_words` empty): the explainer's tracker head sets "Step 2 of 6: Hearing" as page text, so the drawing does not say it twice. The states stay, in words under each step (Done, with the filing date; Now; Not yet), since the marks alone would carry the state by shape and fill, and chapter 11's tracker names each state in words; that row is the form's own and has no switch. **S107 at 641 px now stands 115 px, 90.4 pt (5.5 units), from 147 px.** "Committee vote", "First chamber" and "Second chamber" wrap to two lines in a sixth of 641 px; that is most of what remains. Placed from 455.5 it ends at 545.9; the design director fits the front (DD15a-4.1's rows) to that. `oa-chart.mjs check s107`: PASS (01:48 UTC).
+
+### DV15-14. Answers to the design director's requests of 01:45 UTC (posted 01:50 UTC)
+
+- **Page 10, S100:** 706 kit px, 554.7 pt, inside your 756 px (594 pt) from 82.5; it ends by 637.2, so the source line keeps 693 with room (DV15-11).
+- **Page 6, S108 at 422 px (the rail band):** 212 px, **166.6 pt** from 495, ending by 661.6, inside your 676.5. To fit, S108 draws no key: each cost prints with its minus sign and the measure line names what is taken away. The phone arrangement sets each name over its bar.
+- **Page 7, S109 at 422 px:** 194 px, **152.4 pt** from 495, ending by 647.4. The two drawings share their top on 495; their measure lines sit where you set them.
+- **Page 7's figure, 0:** the data file's `week-shared-hours` (0: five weekdays with no shared block; the service is closed at the weekend) and `day-shared-hours` (0 on the weekday). Page 3's "0 hours in a weekday" reads `day-shared-hours`; page 7's "hours a week" reads `week-shared-hours`. Both 0, both rows in the file. The open hours are the 40 units' 40 hours a week (`day-service-week-hours`, checked equal to `allocation-public-hours`).
+- **Page 13, S110 at 641 px:** your slot is 264 pt (280.5 to 544.5, 336 kit px). With each step's full sentence the drawing stands 612 px, 481 pt; with one line a step it stands **363 px, 285.2 pt (17.3 units)**, which is what S110 now draws: six dated rows, each "{date}: {short words}" on one line, a dot on a true time scale, and this brief's own date, October 26, 2026, as the dashed line named at the top, so "We publish this brief" is not a row of its own. The editor's full sentences stay in S110's table (the reading PDF and the alt). It is still 21 pt over your slot: start it on 264 with the chart label on the intro's last line, or end the notes on 610.5 and the source on 643.5 (your call). The short words are my proposals in the data file's `short` column; the editor confirms or rewrites them (Request 2c). Should 10: the March 3, 2026 row is the drawing's second; its title's baseline sits 120.7 px, 94.8 pt, under the drawing's top (measured, `$DV/scripts/text_y.mjs`), so for it to sit on 462 the drawing's top goes to 367.2 and its foot to 652.4, over the notes and source as you place them; your call whether the notes move.
+
+## Sign-offs (SO-13 on, chat 14b's form)
+
+Each reads the kit's check at the print width, the drawing at its printed size on the page's proof (1632 by 2112 px, 2x), and the words that state or frame a figure, the labels, the reading guide, the source line and the Illustrative label. A sign-off holds for the build it names; a later build of the page is read again.
+
+**SO-15. Page 11's bars (S101), on Engineer R's 01:34 UTC proof: the drawing holds; the words around it are a build behind.** The bars run from a zero line, longest first, public hours in the subject ink and facilities and access in the light fill, with no red; each value sits at its bar's end as "40 units", "35 units", "25 units"; "Illustrative data" sits at the drawing's top-left edge; the source line, "Source: Town budget, table 4.", sits under the notes in its fixed place. The page's headline is the chart's title and states the finding. **To read again:** the proof's reading guide still says "is the red bar" (the editor changed it to "the dark bar" at 01:40 UTC), so the page must be rebuilt from the words as they stand.
+
+**SO-16. Page 11's table (S102), same proof: signed off.** Use and Units, rows in the bars' order (40, 35, 25), right-aligned tabular figures under a right-aligned head, the total 100 under a rule, rows two units apart; every figure equals the data file's allocation rows (data_check).
+
+**SO-14. Page 10's route (S100): not yet.** The 01:34 proof drew S100 in one column (DV15-8); the creative director's Must 1 and DV15-11 set it in four lanes at 641 px from 01:40 UTC. I sign the rebuilt page.
+
+**SO-20. P01's back, the six types (S106), on Engineer P's 01:40 UTC proof: the drawing and every figure hold; two words a build behind.** Six bars in the types' own order, Closed 9, Partially closed 9, Partially open 4, Open to unaffiliated voters 8, Open 15, Multi-party 5, each the derived file's count (50 in all); Massachusetts's type the one dark bar, the rest in the light fill, no red (the front's step holds it); the title (eight states, October 1, 2026) agrees with the bars; Finding with its grade line; the measure line dates the count and says the District of Columbia is not in it; the type notes, then Louisiana's note above the three sources, each source in its parts. **To read again:** the source block opens "Sources:" (the editor's module now opens "Source:", as the kit requires), and Engineer P's notes call the back's drawing a stand-in until S106 is drawn from its spec; I sign the build that draws S106 itself.
+
+**SO-25. Print color for every printed chart: signed off in simulation (01:47 UTC).** `$DV/scripts/chart_cmyk_check.py` on the CMYK the press file prints (Engineer P's `work/build/app-kit/color/20261205_Print-Inks.json`), simulated back through `GRACoL2013UNC_CRPC3.icc`, relative colorimetric: DV15a-13 items 3 to 7 pass (13 of 13). Sequential Verdigris L* 80.8 to 43.5, smallest gap 8.6; magnitude Stone 82.7 to 36.1, smallest gap 11.0; diverging pair B's arms darken outward, ends 18.4 apart in CIEDE2000, inner steps 13.8, each inner step 16.2 and 12.5 from the midpoint; the gridline 11.8 L* under the Newsprint ink, the track 4.7, the midpoint 3.9, the band 5.9; Pillar Red one solid build, C0 M96 Y80 K0, 28.4 from the nearest chart ink; Charcoal type as K100 over Newsprint 5.90 to 1. Items 8 to 10 (Verdigris marks at 2.77 to 1, Charcoal and Prussian as groups, fringes on fine lines) wait for the press proof. One more thing for the proof: S109's "Yes" is 10.2 pt Inter 700 knocked out to paper from a four-color Verdigris tint (C74 M32 Y46 K53, 205 percent); the proof checks that its counters hold.
+
+**SO-24. The worked example’s data file: signed off (01:51 UTC).** `illustrative-research-brief-01` (kind illustrative, its sidecar's printed line ending "Every figure, place, record and date is invented for this example.") is the one source of the brief's counts and dates, and every report spec reads it. `data_check.py`: 44 of 44 pass: 100 = 40 + 35 + 25; 100 − 35 − 45 = 20, and the signed flow sums to it; the routes count 5 and 4, step 3 of the earlier route never held, and the cards' lists equal the step rows; the rail's figures equal their parts; the weekday's open blocks and free block share none, 40 hours a week equals the 40 units, 0 hours shared a weekday and a week; the timeline runs in date order through November 10, 2026; and the editor's words agree with it: page 3's 0, 40 and 3, the budget's bars and table, the household's bars and table, the day's table of Yes and No, the timeline's seven events with their dates and who acts. The data folder's own check: 130 tables, 0 faults.
+
+**SO-13 (S99), SO-17 (S103), SO-18 (S104), SO-19 (S105), SO-21 (S107), SO-22 (S04 on the data slide), SO-23 (the center spread), SO-26 on (S108 to S110):** each when its page is built from the specs as they stand. S99 and S104 have no page in the twenty-page edition; I sign them on the kit's check alone once Request 1 lands.
 
 ## Requests
 
@@ -145,9 +194,20 @@ The smallest change that serves the report, as a patch: `/tmp/claude-0/s/5815983
 1. **`forms/indicator-row.js`**: a column must also hold each caption's longest word (measured at the note size), else the row takes fewer columns. Today S99's caption word "household" runs past a 62 px column at the guide's 296 and 256 px widths, and the kit fails the spec there. With the change S99 passes check and build (sweep included).
 2. **`forms/comparison-cards.js`**: a field with `"format": "lines"` sets its value's "; " parts one to a line, each after the first in a `<p class="oac-h-v">` (a tag and class the card check already allows), so S103's steps read one step a line in the kit's own card, as the editor's words break them. kit.css and checks.js do not change.
 
-**Byte for byte.** I drew S60 and S91, the only specs (and the only guide specimens) on these two forms, with the kit as it is and with the patch, at every whole width from 224 to 1024 px on Newsprint and Charcoal, plus each one's figure HTML and S91's card HTML on both grounds: `PASS 1606 drawings and figures compared, 0 differ` (`$DV/scripts/same.mjs`, compared with the kit's own `kit_snapshot.mjs --compare`, 01:31 UTC). Please run your own proof before you apply it, and tell me when it lands: I then set S103's steps field to `"format": "lines"` and rebuild S99 and S103. (The kit's `kit_snapshot.mjs --out` stops on the original kit with "token --oa-chart-type-tick is missing" in a card's mark, so I compared with my own script.)
+**Byte for byte.** I drew S60 and S91, the only specs (and the only guide specimens) on these two forms, with the kit as it is and with the patch, at every whole width from 224 to 1024 px on Newsprint and Charcoal, plus each one's figure HTML and S91's card HTML on both grounds: `PASS 1606 drawings and figures compared, 0 differ` (`$DV/scripts/same.mjs`, compared with the kit's own `kit_snapshot.mjs --compare`, 01:31 UTC). An application plate whose charts use either form hashes the form's file (`oa-app.mjs`, `code_inputs`), so the change stales those plates for a rebuild that draws the same bytes: among the specs today, A44 once it draws S103 (no other app spec names S60 or S91, by grep at 01:52 UTC). Please run your own proof before you apply it, and tell me when it lands: I then set S103's steps field to `"format": "lines"` and rebuild S99 and S103. (The kit's `kit_snapshot.mjs --out` stops on the original kit with "token --oa-chart-type-tick is missing" in a card's mark, so I compared with my own script.)
 
-### Request 2, to the editor (words, posted 01:32 UTC)
+### Request 2c, to the editor (posted 01:50 UTC): the timeline's short words
+
+S110 prints one line a step so it fits page 13 (DV15-14). Its words are the data file's `short` column, my proposals, each beside its date; your full sentences print in the chart's table. Please confirm or rewrite, each at most about 45 characters: "The council adopts the fiscal 2026 budget"; "The clerk revises the route, five steps to four"; "The resident sends her question"; "The clerk puts it on the agenda"; "The council meets; public comment at 7 p.m."; "We report what the council decided". This brief's own date prints as the dashed line, "This brief, October 26, 2026", from your `today`. If you put the short words in `CHARTS['S110']` as a list `short`, I read them from there.
+
+### Request 2b, to the editor (posted 01:46 UTC; your ED15-R1 answered items 1 to 5 of Request 2, thank you)
+
+1. **S110's source line names the years it draws.** Your page 13 line, "Source: Town budget, fiscal 2026; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026.", names 2026 only, and the kit fails a line that leaves out a year the chart draws (December 2025, January 2027). S110 prints, until you write yours: "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027." (the data file's `timeline` variant).
+2. **S110's measure line** (your CHARTS S110 has none): mine is "The dated steps of one invented decision, December 2025 to January 2027; steps after October 26, 2026, this brief’s date, are scheduled".
+3. **Six small words still mine:** S106's third table head "States of this type"; S108's key "Takes away from it" and scale head "Units of the household’s 100"; S109's phone note "Where the eight blocks do not fit across, each row lists its marked blocks by name." and its table heads "Row" and "Hours". Add them to `CHARTS` or keep mine.
+4. **Page 3's 3 minutes and page 16's times.** "3 minutes each speaker has" is now the data file's `meeting-speaker-minutes`. Your page 16 also states 7 p.m. and "sign in by 6:45 p.m."; tell me if any further count enters a page, and I add its row.
+
+### Request 2, to the editor (words, posted 01:32 UTC; answered by ED15-R1 at 01:40 UTC)
 
 1. **R07.7, the reading guide on the budget page** (DV15-7): the bar is no longer red. "Public hours, the use the resident asks about, is the red bar." becomes, in your words, a sentence that names the dark bar; my proposal: "Public hours, the use the resident asks about, is the dark bar." S101 reads it from your module.
 2. **R07.10, the annotation** "The hours the resident asks about" no longer prints in the drawing (DV15-7); the reading guide carries it. Drop it or keep it for the alt.
@@ -206,7 +266,28 @@ DV15-7 (no red on the budget's bars; page 11 of hand-over 1 loses its working re
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
+| 15-DV-1 | DV15-7 | Page 11, S101 | The center spread carries no working red: the kit fails a red bar over 5 percent of its drawing (Rule 05.1, D3-890) | None: evidence takes the subject ink; page 16's ask holds the brief's red (the creative director's Must 2) | Approved kit rule | Closed, as ruled |
+| 15-DV-2 | Request 1 | S99, S103 | S99 fails the kit's check at the guide's 256 to 447 px widths (a caption phrase wider than its column); S103's step list runs as one line of text in the kit's own card | Engineer P applies `$DV/patches/20261205_kit-request-1.diff` (two form files; S60 and S91 proved byte for byte) | Kit code is Engineer P's | Open, with Engineer P |
+| 15-DV-3 | DV15-14 | Page 13, S110 | The timeline stands 285.2 pt against a 264 pt slot | The design director moves the notes or starts the drawing on 264 | Layout is the design director's | Open, with the design director |
+| 15-DV-4 | DV15a-13 items 8 to 10, SO-25 | Print | Verdigris marks at 2.77 to 1, Charcoal and Prussian as groups, fringes on fine lines, and S109's knocked-out "Yes" are simulated only | Read them on the press proof | No press proof exists | Open, for the proof (DR-356) |
 
 ## Tested
 
+- `$DV/scripts/eac_read.py` and `make_data.py` (01:20 to 01:21 UTC, `python3 -I`, openpyxl): the EAC file downloaded again at 01:20:36 UTC from the address the research lead read (SHA-256 ec075b26737fb6c59006487ff6101887b7928de8c89776341c3e7f6652481fd8, 28,584 bytes): 50 rows; with New Mexico moved to Open to Unaffiliated the counts are 9, 9, 4, 8, 15, 5, and each type's state list equals DV15a-15's.
+- `data_round0_build.py --check` after every data write, last at 01:51 UTC: 130 tables, 0 faults.
+- `$DV/scripts/data_check.py`, last at 01:51 UTC: 44 passed, 0 faults (SO-24).
+- `oa-chart.mjs check` (sweep included) on S100 to S110, last at 01:50 UTC: 11 PASS. S99: FAIL at guide widths only (15-DV-2); PASS with Request 1 in the mirror (01:44 UTC).
+- `oa-chart.mjs build` with PNGs (the browser gate read each time) at the print widths: S99, S100, S101, S102, S103, S107 at 641 (01:24 UTC); S104, S106 at 367, 422, 532 (01:25); S108 to S110 at 641 and S108, S109 at 422 (01:36 to 01:50); every one PASS, its parity included after S110's fix (01:38). I looked at each PNG at 2x.
+- `$DV/scripts/sizes.mjs` (Node, `K.draw` as `chart_still` draws): every height in DV15-9, DV15-11, DV15-13 and DV15-14. `$DV/scripts/lane_search.mjs`: 4,096 share settings for S100's lanes at 641 px; the least height with lanes was 703 px. `$DV/scripts/text_y.mjs`: S110's March row at 120.7 px.
+- Request 1's byte proof: `$DV/scripts/same.mjs` drew S60 and S91 with the kit and with the patch at every width from 224 to 1024 px on both grounds, with their figure and card HTML: 1,606 strings, 0 differ (`kit_snapshot.mjs --compare`, 01:31 UTC). The patch's dry run against the project: applies (01:31 UTC).
+- `$DV/scripts/parity_dbg.mjs` (one browser, 01:38 UTC): S110's page and Node drawings differed only in a no-break space the page's typography put into "October 26"; with `typography.nbsp` off for S110 the build's parity passes.
+- `$DV/scripts/chart_cmyk_check.py` on Engineer P's `20261205_Print-Inks.json` (01:47 UTC): 13 of 13 (SO-25).
+- Proofs read at 2x: Engineer R's page 11 (01:34 UTC) and Engineer P's explainer back (01:40 UTC), for SO-15, SO-16 and SO-20.
+
 ## Not tested
+
+- No press proof: every CMYK reading is a simulation through the profile (Pillow's LittleCMS, 8 bits a channel).
+- Request 1 is proved only in my mirror of the kit (`$DV/mirror/`), not in the kit; Engineer P's own proof is to come.
+- Pages 3, 6, 7, 10, 12, 13 and the slides are not yet built from the specs as they stand, so SO-13, SO-14, SO-17 to SO-19, SO-21 to SO-23 and SO-26 on are not signed.
+- The guide's strict build and `guide_check.js`: not run by me (the main session runs them); S99 to S110 are not chapter 14 specimens, and adding them to `specs/` changed no plate I know of, which the strict build confirms or not.
+- The editor's words for the twenty pages change as I work; my specs read them at each run of `make_specs.py`, last at 01:51 UTC.

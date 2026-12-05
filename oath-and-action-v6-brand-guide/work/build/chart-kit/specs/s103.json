@@ -28,7 +28,7 @@
   "measure_line": "The two routes from a resident’s question to a published answer, before and after the town’s March 2026 revision, each with its recorded steps and who acts",
   "source_line": "Source: Town clerk, public comment procedure, section 3, before and after its March 2026 revision.",
   "illustrative": "Illustrative data",
-  "alt": "Two cards side by side. The earlier route: 5 recorded steps, one of them, a committee hearing, never held. The route now: 4 recorded steps, each with a named owner, and none never held.",
+  "alt": "Two cards side by side. The earlier route: 5 recorded steps, one of them, a committee hearing, never held. The route now: 4 recorded steps, each with a named owner, all of them held.",
   "show": [
     "chart",
     "source",
@@ -89,6 +89,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-8, DV15-1. Comparison cards (Rule 14.137): one width, one height, hairline edge, no fill, no ink by option, the same three fields in the same order; the never-held hearing keeps its number in the earlier route’s list and is named in its own field. The counts 5 and 4 are the data file’s; the page may set them large above the cards from the same rows (DV15a-8). A step list prints as one run joined by \"; \" in the kit’s card; a printed page may set one step a line."
+    "Chat 15, data lead: DV15a-8, DV15-1. Comparison cards (Rule 14.137): one width, one height, hairline edge, no fill, no ink by option, the same three fields in the same order; the never-held hearing keeps its number in the earlier route’s list and is named in its own field. The counts 5 and 4 are the data file’s; the page sets them large above the cards from the same rows."
   ]
 }

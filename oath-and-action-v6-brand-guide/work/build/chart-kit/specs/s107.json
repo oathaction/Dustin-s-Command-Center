@@ -21,10 +21,10 @@
   "reader_question": "Where is H.99011 on its way to becoming law?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
-  "title": "On October 20, 2026, H.99011, an invented bill, was at its hearing, the second of six steps.",
+  "title": "On October 20, 2026, H.99011 was at its hearing, the second of six steps.",
   "measure_line": "The six steps from filing to the governor, with the date each step was done, as of October 20, 2026",
   "illustrative": "Illustrative data",
-  "alt": "A row of six numbered steps for H.99011, an invented bill: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet.",
+  "alt": "A row of six numbered steps for H.99011, an Illustrative bill: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet.",
   "show": [
     "chart",
     "table"
@@ -79,10 +79,10 @@
       "ahead": "Not yet",
       "never": "Never happened"
     },
-    "now_words": "Step {n} of 6: {step}"
+    "now_words": ""
   },
   "table": {
-    "caption": "The actions on H.99011, an invented bill",
+    "caption": "The actions on H.99011",
     "columns": [
       {
         "field": "date",
@@ -111,6 +111,6 @@
     "MA"
   ],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-14, DV15-1. The six steps of Rule 11.1 (DR-108) for H.99011, an invented bill; done steps filled, the hearing ringed as now, the rest open; no red (the explainer’s step holds it), no grid and no \"Stage\" words. The filing date is invented (the data file)."
+    "Chat 15, data lead: DV15a-14, DV15-1. The six steps of Rule 11.1 (DR-108) for H.99011, an invented bill: done steps filled, the hearing ringed as now, the rest open; no red (the explainer’s step holds it), no grid and no \"Stage\" words. The filing date, March 3, 2025, is the data file’s. No end line (now_words empty): the explainer sets \"Step 2 of 6: Hearing\" in the tracker’s head as page text (P01.22), so the drawing does not print it twice (Engineer P’s request, 01:41 UTC). The states stay in words under each step, as Rule 11.1’s tracker prints them."
   ]
 }

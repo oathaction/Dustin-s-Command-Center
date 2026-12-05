@@ -24,8 +24,8 @@
   "reader_question": "What figures does the brief rest on?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
-  "title": "Each finding rests on one invented figure.",
-  "measure_line": "Four invented figures from the brief’s pages: units of the service’s 100, steps on the route now, and units of one household’s 100",
+  "title": "The brief rests on four invented figures.",
+  "measure_line": "Four invented figures from the brief’s pages, in units of the service’s budget, steps on the route now and units of one household’s income",
   "source_line": "Source: pages 6, 7 and 9 of this brief, which name their invented records.",
   "illustrative": "Illustrative data",
   "alt": "Four invented figures in a row, each with its caption: 100 units for the service; 40 units for public hours; 4 steps from question to published answer; 20 units a household has left after the bills.",
@@ -62,6 +62,6 @@
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-4, DV15-1. The rail’s four figures from the one data file (DV15-5); captions are the editor’s (summary page, figures). The printed title is left out (show), since the summary’s paragraphs state the figures; the title stays for the alt and the table."
+    "Chat 15, data lead: DV15a-4, DV15-1, DV15-10. The summary template’s rail of four figures for a 12- or 16-page issue; no page of the twenty-page edition places it (page 3 sets its figures as type from the data file). Figures from the one data file (DV15-5); captions are the editor’s (CHARTS S99)."
   ]
 }

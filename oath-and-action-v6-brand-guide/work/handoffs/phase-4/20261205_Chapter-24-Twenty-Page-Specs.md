@@ -10,7 +10,7 @@ The file is written in hand-overs, each complete on its own: hand-over 1, the ru
 
 ## Hand-over 1. The running order, twenty pages
 
-Written 01:22 to 01:27 UTC; **revised in place 01:42 to 01:50 UTC** for the creative director's running order review (`20261205_Chat-15-Creative-Director-Notes.md`, "## Running order review", Musts 1 to 6) and the brief's addendum 7.1. What changed: page 10 is the route's four lanes as a full-page drawing, and page 11's headline names both halves (Must 1); the one working red inside the brief is page 16's ask band (Must 2, DV15-7); the rail is mirrored to the outside edge and defined once in hand-over 2 (Must 3); act three ends on page 17, pages 18 and 19 are end matter, notes live in the rails and page 19 is "About this brief" (Must 4); page 3's three findings, one an act, sit on page 2's act baselines (Must 5); Prussian on page 8 holds on four conditions (Must 6). The Shoulds (7 to 13) are taken or declined in my notes, each with its reason; those taken are written here.
+Written 01:22 to 01:27 UTC; **revised in place 01:39 to 01:44 UTC** for the creative director's running order review (`20261205_Chat-15-Creative-Director-Notes.md`, "## Running order review", Musts 1 to 6) and the brief's addendum 7.1. What changed: page 10 is the route's four lanes as a full-page drawing, and page 11's headline names both halves (Must 1); the one working red inside the brief is page 16's ask band (Must 2, DV15-7); the rail is mirrored to the outside edge and defined once in hand-over 2 (Must 3); act three ends on page 17, pages 18 and 19 are end matter, notes live in the rails and page 19 is "About this brief" (Must 4); page 3's three findings, one an act, sit on page 2's act baselines (Must 5); Prussian on page 8 holds on four conditions (Must 6). The Shoulds (7 to 13) are taken or declined in my notes, each with its reason; those taken are written here.
 
 ### 1.1 The argument in three acts
 
@@ -101,79 +101,124 @@ V5's twelve pages are one page built twelve times: a 30 pt headline at the top-l
 
 ---
 
-## Hand-over 2. What every page of the twenty shares: the raised scale, the rail, the dark grounds
+## Hand-over 2. What every page of the twenty shares: the rail, the raised scale, the dark grounds
 
-Written 01:35 to 01:36 UTC. Everything in the 15a specs' DD15a-1 (foundations) and 2.1 (parts every page shares) holds; this hand-over adds to it.
+Written 01:35 to 01:36 UTC; **rewritten 01:43 to 01:44 UTC** for the creative director's Must 3 and addendum 7.1: the rail comes first, defined once, mirrored to the outside edge, before any template uses it. Everything in the 15a specs' DD15a-1 (foundations) and 2.1 (parts every page shares) holds; this hand-over adds to it.
 
-### 2.1 The raised print scale (raised)
+### 2.1 The margin rail (new; mirrored to the outside edge, addendum 7.1)
 
-The 15a scale stops at 69 pt and sets every inside headline at 32 pt, so no inside page has a part larger than its headline. Five styles join it, so a page can carry scale contrast where the evidence earns it. Each keeps Rule 06.1's faces, Rule 06.4's tracking by size and the 16.5 pt grid.
+A well-made book carries its definitions, cross-references, notes and sources beside the text they serve. The report's rail does that, on the outside edge of each page, so the two main fields meet at the fold and the notes sit away from the stitch.
+
+**Geometry.**
+
+| Item | Verso (left page) | Recto (right page) |
+|---|---|---|
+| The rail | Columns 1 to 3, x 60 to 177 (117 pt), at the outside margin | Columns 10 to 12, x 435 to 552 (117 pt), at the outside margin |
+| The air beside it | Column 4 stays empty: 55 pt from the rail to the text | Column 9 stays empty: 55 pt |
+| The main field | Columns 5 to 12, x 232 to 564 (332 pt, 59.5 characters of 11 pt Inter a line: running text never hyphenates) | Columns 1 to 8, x 48 to 380 (332 pt) |
+| The head band (kicker, headline or quote head, intro, evidence line) | Always all twelve columns from column 1 (x 60), with no rail beside it: the rail starts under the head | Always all twelve from column 1 (x 48) |
+
+**Bands.** Under its head, a page is a stack of bands, each one of two kinds, named in each template's rows:
+- **A full band** takes all twelve columns and no rail: a drawing that needs the kit's desk arrangement (480 kit px or more is 377 pt or more, so ten or twelve columns), a figure band, a table across the page, the ask card.
+- **A rail band** takes the main field's eight columns with the rail beside it: running text, a chart at 332 pt (422 kit px, the kit's phone arrangement), a narrow table. No band takes nine columns: nine columns are 375 pt, 477 kit px, still the phone arrangement, so the ninth column would only close the air beside the rail.
+
+A rail band's text never widens into the rail when the rail is empty; an empty rail is the margin it looks like.
+
+**Four kinds of entry.**
+
+| Kind (key) | Head (rail head: Inter 600, 10/13.75) | Text (caption: Inter 400, 10/13.75) | Use |
+|---|---|---|---|
+| Definition (`definition`) | The term, as the text first uses it | What it means, in a sentence | A term at its first use in the brief, once |
+| Cross-reference (`see`) | "See page 11", the number in tabular figures | One line on what the reader finds there | A page the text points to |
+| Note (`note`) | "Note" | The note, at most 6 lines | Every note in the brief: the brief has no endnotes (Must 4) |
+| Source (`source`) | "Source" | The source of a figure stated in running text, in the source line's form | A figure in a paragraph that no chart on the page sources |
+
+All in Charcoal on Newsprint (15a specs, 1.8); never red; no rule or box round an entry.
+
+**Datum and placement.** The rail's top datum is the first baseline of the band it sits beside: no entry starts above it. Each entry's first baseline sits on the baseline of the main-field line it serves, its anchor, so the eye moves straight across; when an entry would run into the one before it, it goes to the first unit at least 16.5 pt under that one's last line. Entries are separated by at least one empty unit. The last line of the last entry sits at or above 693.
+
+**Fit.** 22 characters a line at 10 pt; an entry 1 to 6 lines of text; a page 1 to 6 entries. More than a page's rail holds: the editor cuts, since the brief has no endnotes to send them to.
+
+**Run-in heads.** A template may run an entry's head in, followed by its text on the same line (page 9's reading key does), so an entry fits two lines.
+
+**No marks in the text.** No superior figures: at the 10 pt floor of Rule 06.2 a superior figure would print near 6 pt. An entry sits beside its line instead, and its head names the term or the page.
+
+**Reading order** (addendum 7.1, AL15a-8). In the tagged PDF and in the guide's words block, each page's main text reads first, then its rail entries in order, each tagged as an aside; the rail's side on the page never changes that order. Chat 15b's accessibility reader checks it.
+
+**Which bands each page takes.**
+
+| Page | Side | Bands under the head |
+|---|---|---|
+| 1, 4, 8, 14, 20 | | No rail (covers and openers) |
+| 2 | V | Full: the act columns; full: the booklet map |
+| 3 | R | Full: the three findings |
+| 5 | R | Rail band from the attribution down: the main column in columns 1 to 8, the rail in 10 to 12 |
+| 6 | V | Full: the figure band; rail band: the chart in columns 5 to 12, the rail (the table, two definitions) in 1 to 3 |
+| 7 | R | Full: the figure band; rail band: the chart in columns 1 to 8, the rail in 10 to 12 |
+| 9 | R | Rail band: the specimen block in columns 1 to 8, its explanations in the rail; full: the four labels |
+| 10 | V | Full: the route's four lanes, the whole page |
+| 11 | R | Full: the bars; rail band: notes, source line and the aside in columns 1 to 8, the table and a definition in the rail |
+| 12 | V | Full: the counts and the cards |
+| 13 | R | Full: the timeline; rail band: notes and source in columns 1 to 8, the clerk's stated reason and a cross-reference in the rail |
+| 15 | R | Rail band: the four moves in columns 1 to 8, a cross-reference beside each in the rail |
+| 16 | V | Full: the ask card; full: two halves under it |
+| 17 | R | Rail band: the checklist and two parts in columns 1 to 8, the rail beside them |
+| 18 | V | Full: the sources table; full: method and what is invented in two halves |
+| 19 | R | Full: "About this brief", set in the main column's measure from column 1 with the rest open (hand-over 4) |
+
+### 2.2 The raised print scale (raised)
+
+The 15a scale stops at 69 pt and sets every inside headline at 32 pt, so no inside page has a part larger than its headline. Six styles join it, so a page can carry scale contrast where the evidence earns it. Each keeps Rule 06.1's faces, Rule 06.4's tracking by size and the 16.5 pt grid.
 
 | Style | Token it prints | Face and weight | Size (pt) | Leading (pt) | Grid | Tracking | Use |
 |---|---|---|---|---|---|---|---|
-| Act numeral | `oa.type.figure` | Inter Tight 800, proportional lining figures | 264 | 264 | 16 units | −0.03 em | The act's number on an opener: "01", "02", "03". Cap height about 192 pt |
-| Figure XXL | `oa.type.figure` | Inter Tight 800, proportional | 198 | 198 | 12 units | −0.03 em | One or two digits that carry a spread: page 12's counts, page 16's date. Cap height about 144 pt |
+| Act numeral | `oa.type.figure` | Inter Tight 800, proportional lining figures | 264 | 264 | 16 units | −0.03 em | The act's number on an opener, "01" to "03", printed as structure in Dim Newsprint (hand-over 2, 2.3). Cap height about 192 pt |
+| Figure XXL | `oa.type.figure` | Inter Tight 800, proportional | 198 | 198 | 12 units | −0.03 em | One or two digits that carry a spread: pages 6, 7 and 12's figures, page 16's date. Cap height about 144 pt; "20" about 240 pt wide |
 | Figure XL | `oa.type.figure` | Inter Tight 800, proportional | 99 | 99 | 6 units | −0.03 em | A figure that leads a finding: page 3. Cap height about 72 pt; "40" about 130 pt wide |
-| Headline XL | `oa.type.section` | Inter Tight 800 | 44 | 49.5 | 3 units | −0.03 em | The headline of a feature page (pages 3, 6, 7, 13, 15, 16 and 17): 2 lines, 3 at most, each at most 480 pt, about 24 characters. Cap height 32 pt |
-| Quote XL | `oa.type.quote` | Lora Italic 400 | 33 | 38.5 | 14 fine steps; three lines fill seven units | −0.02 em | A quote that is a page's focal element: page 5. The opening mark hangs 0.39 em, 12.9 pt, into the margin (Rule 06.7); about 28 characters a line in ten columns |
-| Rail head | `oa.type.caption` at 600 | Inter 600 | 10 | 13.75 | 5 fine steps | 0 | The term a rail entry defines, "See page 10", or "Note" |
+| Headline XL | `oa.type.section` | Inter Tight 800 | 44 | 49.5 | 3 units | −0.03 em | The headline of a feature page (pages 6, 7, 13, 15, 16 and 17): 2 lines, 3 at most, each at most 480 pt, about 24 characters. Cap height 32 pt |
+| Quote XXL | `oa.type.quote` | Lora Italic 400 | 44 | 49.5 | 3 units | −0.02 em | A quote that heads its page in place of a headline: page 5 (Should 8). The opening mark hangs 0.39 em, 17.2 pt, into the margin (Rule 06.7), inside the 18 pt safe line; about 21 characters a line in ten columns |
+| Rail head | `oa.type.caption` at 600 | Inter 600 | 10 | 13.75 | 5 fine steps | 0 | The rail's heads (2.1) |
 
-The figure styles are a scale of their own, 48, 66, 99 and 198 pt (Figure M, L, XL and XXL), each step about one and a half or two times the last. Headlines run in two tiers: Headline XL, 44 pt, on feature pages, where a page's point is one sentence; Headline, 32 pt, on working pages (2, 9, 10, 11, 12, 18 and 19), where the page's evidence is the focal element and two pages of a spread share a hang line. Sizes are measured on Inter Display ExtraBold as a stand-in for Inter Tight (fontTools cannot read the served WOFF2 files here; at 69 pt Chromium measured "Who do they" at 386.1 pt in Inter Tight against 389.9 in the stand-in, so the stand-in runs about 1 percent wide): Engineer R's renderer measures every line in Chromium with the served files, and a line over its measure goes back to the editor.
+The figure styles are a scale of their own, 48, 66, 99 and 198 pt (Figure M, L, XL and XXL), each step about one and a half or two times the last. Headlines run in two tiers: Headline XL, 44 pt, on feature pages, where the page's point is one sentence; Headline, 32 pt, on working pages (2, 3, 9, 11, 12, 18 and 19), where the evidence is the focal element or two pages of a spread share a hang line. Sizes and widths were measured on Inter Display ExtraBold as a stand-in for Inter Tight (fontTools cannot read the served WOFF2 files here; at 69 pt Chromium measured "Who do they" at 386.1 pt in Inter Tight against 389.9 in the stand-in, so the stand-in runs about 1 percent wide): Engineer R's renderer measures every line in Chromium with the served files, and a line over its measure goes back to the editor.
 
-A figure set as page type never restates a chart's drawing: it is the page's own sentence in figures, with its words beside it, and its value is read from the data lead's file through the editor's module, never typed twice (DV15-5).
-
-### 2.2 The margin rail (new)
-
-A well-made book carries its definitions, cross-references and short notes beside the text they serve. The report's rail does that.
-
-| Item | Value |
-|---|---|
-| Where | Columns 10 to 12 on every page, versos and rectos alike (117 pt: x 447 to 564 on a verso, 435 to 552 on a recto), so content keeps its left-to-right order (15a specs, 1.3). Column 9 stays empty, 55 pt of air between the main column (1 to 8) and the rail |
-| Kinds | `definition` (a term at its first use: its head is the term), `see` (a cross-reference: its head is "See page 11" with the page number in tabular figures, the text one line on what the reader finds there) and `note` (a short note: its head "Note"; a note longer than 6 lines goes to page 19 and the rail entry ends "More on page 19.") |
-| Styles | Head in rail head (Inter 600, 10/13.75); text in caption (Inter 400, 10/13.75); both Charcoal on Newsprint (15a specs, 1.8) |
-| Placement | Each entry's first baseline sits on the baseline of the main-text line it serves (its anchor), so the eye moves straight across; when two anchors fall within an entry's length, the second entry goes to the first unit at least 16.5 pt under the first one's last line. No entry starts above its anchor. The last line of the last entry sits at or above 693 |
-| Fit | 22 characters a line; an entry's text 1 to 6 lines; a page 1 to 5 entries |
-| No marks in the text | No superior figures: at the 10 pt floor of Rule 06.2 a superior figure would print near 6 pt. The rail entry sits beside its line instead, and page 19's notes are keyed by page number and the phrase they annotate, as trade books key them |
-| Reading order | In the tagged PDF and in the guide's words block each entry follows the paragraph it serves, tagged as an aside (AL15a-8) |
-| Short and long | No entry: the rail stays empty and the page keeps its 8-column main column; a page never widens its text into the rail. More than 5 entries: the editor moves the rest to page 19 |
-| Red | Never |
+A figure set as page type is the page's own sentence in figures, beside its words, and never restates a chart's drawing; its value comes from the data lead's file through the editor's module, never typed twice (DV15-5, DV15-10). A big figure that restates a date or a count the page also sets in words (page 16's "10") is tagged as an artifact in the reading PDF, so a listener hears the date once.
 
 ### 2.3 The dark grounds (raised)
 
-| Ground | Pages | Type | Foot | Print |
+| Ground | Pages | Type and marks | Foot | Print |
 |---|---|---|---|---|
-| Charcoal, `oa.color.surface.charcoal` | 4, 14, 20 | Newsprint (`oa.color.text.primary.onCharcoal`) | Newsprint words, the Stone hairline (15a specs, 2.1) | 15a specs, 2.8: Newsprint type with C14 M11 Y14 under it |
-| Prussian, `oa.color.surface.prussian` | 8 | White (`oa.color.text.primary.onPrussian`, 13.28 to 1), every mark White (Rule 05.3) | White words, the folio in Inter 600, the line in Inter 600 too (knocked-out 10 pt type from a four-color flood holds better at 600), and **no hairline**: a knocked-out 0.75 pt line cannot hold register on C100 M79 Y2 K46 | The flood C100 M79 Y2 K46, 227 percent (15a specs, 5.2, to be proofed); type is bare paper; the printer chokes the flood about 0.1 pt into each letter's edge (a trap), checked on the press proof |
+| Charcoal, `oa.color.surface.charcoal` | 4, 14, 20 | Newsprint (`oa.color.text.primary.onCharcoal`); the act numeral in Dim Newsprint (`oa.color.text.secondary.onCharcoal`, 7.26 to 1 on screen, 3.58 in print, above the 3 to 1 a figure this large needs) | Newsprint words, the Stone hairline (15a specs, 2.1) | 15a specs, 2.8: Newsprint type with C14 M11 Y14 under it |
+| Prussian, `oa.color.surface.prussian` | 8 | White (`oa.color.text.primary.onPrussian`, 13.28 to 1); the numeral in Dim Newsprint (`oa.color.text.secondary.onPrussian`, 5.14 to 1 on screen); the Track icon and every mark White (Rule 05.3) | White words, the folio and the line both in Inter 600 (knocked-out 10 pt type from a four-color flood holds better at 600), and **no hairline**: a knocked-out 0.75 pt line cannot hold register on C100 M79 Y2 K46 | The flood C100 M79 Y2 K46, 227 percent (15a specs, 5.2, to be proofed); type is bare paper; the printer chokes the flood about 0.1 pt into each letter's edge (a trap), checked on the press proof |
 
-On every dark page: no working red, no Illustrative label in a box that would print as a knocked-out keyline under 1 pt (the label's keyline on a dark page sets at 1 pt, the smallest a knocked-out line holds); the kicker label and the chip in the ground's type ink.
+**When Prussian applies** (Must 6, condition a): only on the opener of the act that holds the record, one page an issue at most, and never in a report under 16 pages. The press proof prints pages 8 and 14 side by side (condition d); if the two floods do not part clearly at arm's length on the uncoated stock, act two goes Charcoal. On every dark page: no working red; the kicker's Illustrative label keeps its keyline at 1 pt, the thinnest knocked-out line that holds.
 
 ### 2.4 The booklet map (new, page 2)
 
-A small drawing of the twenty pages as they pair, so a reader sees the shape of the argument before reading it: each page an outline 17 by 22 pt (the Letter ratio), Newsprint pages as 0.75 pt Charcoal outlines with no fill, dark pages filled Charcoal, page 8 filled Prussian; spreads paired with no gap, 6 pt between views; page numbers under each in caption, tabular; each act bracketed above its pages by a 0.75 pt Charcoal hairline with its numeral and name in the label style. It is a diagram of the booklet, never a picture of its pages: it draws no page's content, so it costs a few hundred bytes. Read aloud as part of page 2's alt.
+A small drawing of the twenty pages as they pair, so a reader sees the shape of the argument before reading it: each page an outline 17 by 22 pt (the Letter ratio), light pages as 0.75 pt Charcoal outlines with no fill, the Charcoal pages filled Charcoal, page 8 filled Prussian; spreads paired with no gap, 6 pt between views; page numbers under each in caption, tabular; each act bracketed above its pages by a 0.75 pt Charcoal hairline with its numeral and name in the label style, and "End matter" over 18 and 19. It is a diagram of the booklet, never a picture of its pages: it draws no page's content, so it costs a few hundred bytes. It is read as part of page 2's alt.
 
 ### 2.5 Names for the rule plates' parts (for R15-C3)
 
 Each rule plate shows a page's part drawn from its part alone (V33), never a whole page a second time. The kit's part views, keys `pNN-<part>`:
 
-| Key | What it draws | Rule (DD15-6, item 4) |
+| Key | What it draws | Rule |
 |---|---|---|
-| `p01-masthead` | The cover's masthead, issue numeral, kicker and title, at true size | 24.5 |
+| `p01-masthead` | The cover's masthead, numeral, kicker and title, at true size | 24.5 |
 | `p02-map` | The booklet map | 24.4 |
-| `p03-finding` | Page 3's first finding row: the rule, the figure, its head and text | 24.6 |
-| `p04-numeral` | Page 4's numeral and title group on Charcoal | 24.7 |
-| `p05-rail` | Page 5's main column beside its rail, one entry anchored to its line | 24.2 |
-| `p11-head` | Page 11's head: kicker, evidence line, headline, measure line | 24.9 |
+| `p03-finding` | Page 3's first finding: its rule, figure, head and text | 24.6 |
+| `p04-head` | Page 4's question and numeral on Charcoal | 24.7 |
+| `p05-rail` | Page 5's main column beside its rail, one entry on its anchor's line | 24.2 |
+| `p10-lanes` | The top of page 10's lanes with its evidence line | 24.9 |
 | `p16-card` | Page 16's ask card | 24.11 |
-| `p19-strip` | Page 19's colophon and L6 strip | 24.12 |
 | `p18-table` | Page 18's first two sources rows | 24.13 |
+| `p19-strip` | Page 19's colophon and the L6 strip | 24.12 |
 
-Rule plans and the chapter's rule list are in my notes' item 4 until the generator writes them; the editor titles each rule.
+The rule list is in my notes (item 4) until the generator writes it; the editor titles each rule.
 
 ---
 
 ## Hand-over 3. Templates for pages 1 to 9
 
-Written 01:36 to 01:52 UTC. Each template is reusable: its slots are named (the editor's keys in brackets where they exist, a proposed key where they do not), each with a style, a position for this issue, a fitted length and what happens when the words run short or long. Positions are first baselines in points unless a top is named; x for this issue's side (recto columns start at x 48, verso at x 60; 15a specs, 1.3). "Raised" marks a change from the 15a specs; anything not named here holds as the 15a specs (with chat 15's corrections) set it. Lengths count characters with spaces.
+Written 01:36 to 01:39 UTC; **rewritten 01:45 to 01:46 UTC** for the revised order. Each template is reusable: its slots are named (the editor's keys in brackets where they exist, a proposed key where they do not), each with a style, a position for this issue, a fitted length and what happens when the words run short or long. Positions are first baselines in points unless a top is named; x for this issue's side (a recto's column 1 starts at x 48, a verso's at x 60; 15a specs, 1.3). "Raised" marks a change from the 15a specs; anything not named here holds as the 15a specs (with chat 15's corrections) set it. Lengths count characters with spaces. Bands and the rail: hand-over 2, 2.1.
 
 ### Page 1. R01 Cover (raised), recto, crop-of-B form as published
 
@@ -182,26 +227,26 @@ Entry: the masthead, then the title. Focal: the title, with the crop of B behind
 | Slot | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
 | Masthead, issue numeral, kicker, title, dek | As 15a R01 | As 15a R01 | As 15a R01: wordmark baseline 66; numeral baseline 75.75, ink flush x 552; kicker 115.5; title 181.5 and 236.5; dek 280.5 to 324.5 | As 15a | As 15a |
-| Crop of B | (mark) | As 15a 2.4, item 4: cap height 480 pt, drawing's left edge x 320, baseline y 840, 34.6 percent of its ink outside the trim, Charcoal | Ink from y 354 | Fixed | Photograph form: no B (15a 2.4) |
-| Acts (raised, new slot `acts`) | Each act's numeral and name, from the openers (pages 4, 8 and 14): "01 The question" and so on | Numeral in the label style, 9 pt, then the name in H4 14/16.5; a 0.75 pt Charcoal hairline across columns 1 to 5 above each, 24.75 pt over its baseline | Columns 1 to 5, x 48 to 251, clear of B's ink (x 320 or more); baselines 627, 660 and 693 (units 38, 40, 42); hairlines on 602.25, 635.25 and 668.25 | Name 8 to 22 characters, one line | Two acts: 660 and 693. Four: 594 to 693. Photograph form: the acts go, since the photograph takes 406.5 to 742.5 |
-| Date (raised, new slot `date`) | SERIES date, "October 2026" | Label | x 48, baseline 726 (unit 44) | 8 to 20 characters | |
+| Crop of B | (mark) | As 15a 2.4, item 4: cap height 480 pt, the drawing's left edge x 320, baseline y 840, 34.6 percent of its ink outside the trim, Charcoal | Ink from y 354 | Fixed | Photograph form: no B (15a 2.4) |
+| Acts (raised, `acts`) | Each act's numeral and name, from the openers (pages 4, 8 and 14), "01 The question" and so on; end matter is not listed | The numeral in the label style, 9 pt, then the name in H4 14/16.5; a 0.75 pt Charcoal hairline across columns 1 to 5 above each, 24.75 pt over its baseline | Columns 1 to 5, x 48 to 251, clear of B's ink (x 320 or more); baselines 627, 660 and 693 (units 38, 40, 42); hairlines on 602.25, 635.25 and 668.25 | Name 8 to 22 characters, one line | Two acts: 660 and 693. Four: 594 to 693. Photograph form: the acts go, since the photograph takes 406.5 to 742.5 |
+| Date (raised, `date`) | The issue's month and year (SERIES date) | Label | x 48, baseline 726 (unit 44) | 8 to 20 characters | |
 
-Why: the cover now says the brief has three parts before a reader opens it, the way a book's cover line does, and the open lower-left beside B is composed instead of empty.
+Why: the cover now names the brief's three parts before a reader opens it, as a book's cover lines do, and the lower left beside B is composed instead of left open.
 
-### Page 2. R02 Contents (raised), verso
+### Page 2. R02 Contents (raised), verso: the opening spread's left page
 
-Entry: the headline. Focal: the three act columns. Red: none.
+Entry: the headline. Focal: the three act columns. Red: none. Pages 2 and 3 share their head (headline 115.5 and 148.5, intro 181.5 and 203.5), the row on 247.5, the rules on 280.5 and the baselines 379.5 and 445.5, so the map and the answer read across the spread (Must 5).
 
 | Slot | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
 | Kicker and label | (`kicker`, `label`) | Label and chip | x 60, 49.5 | 8 to 30 | |
 | Headline | (`headline`) | Headline 32/33 | Columns 1 to 10; 115.5, 148.5 | 2 lines of at most 418 pt | |
 | Intro | (`intro`) | Intro 14/22 | Columns 1 to 10; 181.5, 203.5 | 50 to 120 characters, 2 lines | |
-| Front entry (raised) | "Key findings" and its page, from ORDER | Name in H4 14/16.5; page in H4, tabular, right-aligned at x 220 | Columns 1 to 4; 247.5 (unit 15); a 0.75 pt Stone hairline on 255.75 under it, columns 1 to 4 | One entry; a report with a foreword lists it here too, one unit apart | |
-| Act columns (raised) | Each act: its numeral, its name and its opener's page, then its pages' names and numbers, from ORDER | A 1.5 pt Charcoal rule across the column's 160 pt; the numeral in Figure L 66/66, proportional, its ink on the column's left edge; the act's name in H3 20/22 with the opener's page in H3 tabular right-aligned at the column's right edge; each entry's name in body 11/16.5 with its page in Inter 600 11 pt tabular, right-aligned; a 0.75 pt Stone hairline 8.25 pt under each entry | Columns 1 to 4, 5 to 8 and 9 to 12 (x 60, 232 and 404, each 160 pt); rules on 297 (unit 18); numerals' baselines 363 (unit 22), caps 18 pt under the rule; act names 396 (unit 24), a second line at 418; entries at two units from 462 (unit 28): 462, 495, 528, 561, 594 | Act name 8 to 18 characters, at most 2 lines; entry names 6 to 26 characters (about 150 pt at 11 pt), one line; at most 5 entries an act | Two acts: two columns of 6 columns. Four acts (24 pages): four columns of 3, entry names at most 18 characters. More than 5 entries in an act: the column runs to 627 and the booklet map moves down one unit at a time, never past its foot at 693 |
-| Booklet map (new) | Page numbers and the act labels, from ORDER | Hand-over 2, 2.4 | Columns 1 to 12 from x 60: act labels (label style) on 627 (unit 38); bracket hairlines on 635.25; page outlines from 643.5 to 665.5; page numbers (caption, tabular, centred under each page) on 679.25; 11 views, each 34 pt (two pages of 17), 6 pt apart, 434 pt in all; page 1 alone in its view's right half, page 20 alone in its left half | Fixed by the page count | 12 pages: 7 views; 24 pages: 13 views at 15 by 19.4 pt a page so the map keeps 504 pt |
+| Pages outside the acts (raised, `entries` with `section` None) | Key findings, Sources and methods, About this brief, each with its page | Each name in H4 14/16.5, its page in H4 tabular right-aligned at its column's right edge; a 0.75 pt Stone hairline 8.25 pt under each | Columns 1 to 4, 5 to 8 and 9 to 12; baseline 247.5 (unit 15), hairlines on 255.75 | Name at most 19 characters, so name and page fit 160 pt | A foreword or an index joins the row; past three, the row takes a second line on 280.5 and everything below moves 2 units |
+| Act columns (raised, `acts`: each `numeral`, `name`, `page`, `entries`) | Each act: its numeral, its name and its opener's page, then its pages' names and numbers, from ORDER | A 1.5 pt Charcoal rule across the column's 160 pt; the numeral in Figure L 66/66, proportional, its ink on the column's left edge; the act's name in H3 20/22 with the opener's page in H3 tabular, right-aligned; each entry's name in body 11/16.5 with its page in Inter 600 11 pt tabular, right-aligned; a 0.75 pt Stone hairline 8.25 pt under each entry | Columns 1 to 4, 5 to 8 and 9 to 12 (x 60, 232 and 404, each 160 pt); rules on 280.5 (unit 17); numerals' baselines 346.5 (unit 21), caps 18 pt under the rule; act names 379.5 (unit 23), a second line on 401.5; entries two units apart from 445.5 (unit 27): 445.5, 478.5, 511.5, 544.5, 577.5 | Act name 8 to 18 characters, at most 2 lines; entry names 6 to 26 characters (about 150 pt), one line; at most 5 entries an act | Two acts: two columns of 6. Four acts (24 pages): four columns of 3, entry names at most 18 characters. More than 5 entries: the column runs to 610.5 and the map moves down, never past its numbers on 679.25 |
+| Booklet map (new) | Page numbers, the act labels and "End matter", from ORDER | Hand-over 2, 2.4 | Columns 1 to 12 from x 60: the labels (label style) on 627 (unit 38); bracket hairlines on 635.25; page outlines from 643.5 to 665.5; page numbers (caption, tabular, centred under each page) on 679.25; 11 views of 34 pt (two pages of 17), 6 pt apart, 434 pt in all; page 1 alone in its view's right half, page 20 alone in its left half | Fixed by the page count | 12 pages: 7 views. 24 pages: 13 views at 15 by 19.4 pt a page, so the map keeps 504 pt |
 
-Why: V5 and chat 15a list the pages in one column of equal rows. Here the contents shows the argument: three acts side by side, each under its own 66 pt numeral, and a map of the booklet with its dark beats, so a reader sees the shape before the words.
+Why: V5 and chat 15a list the pages in one column of equal rows. Here the contents shows the argument: three acts side by side under their own numerals, and a map of the booklet with its dark beats.
 
 ### Page 3. R03 Executive summary (raised), named Key findings in this issue, recto
 
@@ -210,97 +255,266 @@ Entry: the headline. Focal: the three figures. Red: none.
 | Slot | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
 | Kicker and label | (`kicker`, `label`) | Label and chip, lockmark | Page head | | |
-| Headline (raised) | (`headline`) | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines of at most 480 pt (about 24 characters) | 3 lines: everything below moves down 3 units and the findings take 2 lines of text at most |
-| Intro | (`intro`) | Intro 14/22 | Columns 1 to 10; 198, 220, 242 | 100 to 180 characters, at most 3 lines | Past 3 lines the editor cuts |
-| Evidence line | (`evidence_label`, the grade line, `chart_label`) | Evidence chip, the grade line in caption, then 6 pt and the one "Illustrative data" chip | Columns 1 to 12; 280.5 (unit 17), 25 pt or more under the intro's descenders | One line, at most 60 characters after the chip | |
-| Three findings (raised, slot `findings`, each `figure`, `head`, `text`) | Chat 15a's three parts (R03.5 to R03.10) recast by the editor as three findings, each led by one of the brief's figures: 40 (units for public hours), 4 (steps from question to answer) and 20 (units a household has left) | Each finding a row: a 1.5 pt Charcoal rule across columns 1 to 12; the figure in Figure XL 99/99, proportional, its ink on x 48 (shifted left by its first digit's side bearing); the head in H4 14/16.5 and the text in body 11/16.5, both in columns 5 to 12 (x 220 to 552, 332 pt, 59.5 characters a line, so the text never hyphenates) | Rules on 313.5, 429 and 544.5 (units 19, 26, 33; a row every 7 units); figures' baselines 99 pt under each rule (412.5, 528, 643.5), their caps 27 pt under it; heads 33 pt under each rule (346.5, 462, 577.5); text from 49.5 pt under each rule (363, 478.5, 594), at most 4 lines, the last on the figure's baseline | Figure 1 to 3 characters (a three-digit figure is about 170 pt at 99 pt: columns 1 to 4 hold it); head one line, at most 47 characters; text 100 to 230 characters | Two findings: rows on 313.5 and 429; the source line moves up to the third unit under the last figure; the open space falls at the foot. Four: the fourth goes to its own page, since the row of three is the template |
-| Source line | (`source_line`) | Caption, "Source:" | Columns 1 to 12; 693 (unit 42), 49.5 pt under the last figure | One line | |
+| Headline | (`headline`) | Headline 32/33 (the opening spread shares its hang line with page 2) | Columns 1 to 10; 115.5, 148.5 | 2 lines of at most 418 pt | |
+| Intro | (`intro`) | Intro 14/22 | Columns 1 to 10; 181.5, 203.5 | 60 to 120 characters, 2 lines | Past 2 lines the editor cuts |
+| Evidence line | (`evidence_label`, the grade line, `chart_label`) | The evidence chip, the grade line in caption, then 6 pt and the "Illustrative data" chip | Columns 1 to 12; 247.5 (unit 15), level with page 2's row; its box 30 pt under the intro's descenders | One line, at most 60 characters after the first chip | |
+| Three findings (raised, `findings`: each `figure`, `head`, `text`, `pages`) | One finding an act, each led by a figure from the data lead's file (DV15-10): act one's (this issue: 20, the units a household has left), act two's (40, the units for public hours, or 4, the steps from question to answer) and act three's (the editor and the data lead choose; a date is not a figure); each finding's `pages` names its act and pages | Each finding a column: a 1.5 pt Charcoal rule across the column; the figure in Figure XL 99/99, proportional, its ink on the column's left edge; the head in H4 14/16.5; the text in body 11/16.5; the act and pages in caption | Columns 1 to 4, 5 to 8 and 9 to 12 (x 48, 220 and 392, 160 pt each); rules on 280.5 (with page 2's); figures' baselines 379.5 (with page 2's act names), caps 27 pt under the rule; heads 412.5 and 429 (at most 2 lines); text from 445.5 (with page 2's first entry), at most 9 lines to 577.5; act and pages on 610.5 (unit 37) | Figure 1 to 3 characters (a three-digit figure is about 170 pt at 99 pt and needs Figure L instead); head at most 2 lines of about 20 characters; text 100 to 230 characters at about 28 characters a line | The text runs in a narrow measure: the line check (15a specs, 1.7.2) governs, and a block that fails the rag goes back to the editor. Two findings: columns 1 to 6 and 7 to 12 |
+| Source line | (`source_line`) | Caption, "Source:" naming the pages behind each figure | Columns 1 to 12; 693 (unit 42) | One line | |
 
-Why: chat 15a's comp set four 48 pt figures in a rail along the foot and three 28-character columns above them, so the page hyphenated and left a 121 pt band. Here each finding stands in a row of its own with its figure at 99 pt, the text runs in a measure that never hyphenates, and the page fills to its foot.
+Why: chat 15a's comp set four 48 pt figures in a rail along the foot and left a 121 pt band above them. Here each act's finding stands under its own 99 pt figure, on the same baselines as that act's column on page 2.
 
 ### Pages 4, 8 and 14. R04 Section opener (raised), versos
 
-Entry: the act numeral. Focal: the title. Red: none, ever. No page head; the foot as hand-over 2, 2.3.
+Entry and focal: the act's question (Should 7). The numeral is structure. Red: none, ever. No page head; the foot as hand-over 2, 2.3.
 
 | Slot | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
-| Ground | | Charcoal (pages 4 and 14) or Prussian (page 8), flood to the bleed | | | An issue chooses the ground per act; Prussian takes one act at most (one Prussian page in a report keeps Rule 05.1's balance) |
-| Act numeral (raised, slot `section_number`) | "01", "02", "03" | Act numeral 264/264, Newsprint on Charcoal, White on Prussian, proportional figures | Its ink on x 60 (shifted left by the first digit's side bearing), baseline 297 (unit 18): cap top near 105 | Two digits, about 255 to 320 pt wide | |
-| Pillar icon (raised) | (`pillar`): Explain (page 4), Track (page 8), Act (page 14) | The pillar's icon from its 128 px master (Rule 09.4), printed 96 pt, all in the type's ink (Newsprint master on Charcoal; on Prussian the master's drawing in White, Rule 05.3; Engineer R uses a White master if the assets hold one) | Placed by its ink: the ink's top on the numeral's cap top (about 105) and its right edge on x 564, the live edge | Fixed | |
-| Pillar word (raised) | The pillar's name (`pillar_read_aloud`'s word) | Label, the type's ink | Right-aligned at x 564, baseline 231 (unit 14), under the icon (Rule 08.3: an icon with its word beside it) | One word | |
-| Kicker and label | (`kicker`): the act's name alone, since the numeral carries its number (editor) | Label, the type's ink; the chip's keyline at 1 pt on a dark ground (hand-over 2, 2.3) | x 60, baseline 445.5 (unit 27) | 8 to 30 characters | |
-| Title | (`title`) | Display 69/66, the type's ink; a measured kern before a closing "?" (15a R04) | Columns 1 to 12; 511.5 and 577.5 (units 31, 35) | 2 lines of at most 504 pt, about 15 characters | 3 lines: the title starts at 445.5 and the kicker moves to 379.5 |
+| Ground | | Charcoal (pages 4 and 14) or Prussian (page 8, on hand-over 2's conditions), flood to the bleed | | | Prussian only on the opener of the act that holds the record, one an issue, never under 16 pages |
+| Act numeral (raised, `section_number`) | "01", "02", "03" | Act numeral 264/264, proportional, in Dim Newsprint (`oa.color.text.secondary.onCharcoal` or `.onPrussian`) | Its ink on x 60 (shifted left by the first digit's side bearing), baseline 297 (unit 18): cap top near 105 | Two digits, about 255 to 320 pt wide | |
+| Pillar icon (raised, `pillar`) | One pillar an act: Explain (page 4), Track (page 8), Act (page 14); 15a section 2.6's "the pillar the issue serves" becomes "one pillar an act, in the brand's order", raised | The pillar's icon from its 128 px master (Rule 09.4), printed 96 pt, all in the type's ink: Newsprint on Charcoal, White on Prussian (Rule 05.3) | Placed by its ink: the ink's top on the numeral's cap top (about 105), its right edge on x 564 | Fixed | |
+| Pillar word | The pillar's name | Label, the type's ink | Right-aligned at x 564, baseline 231 (unit 14), under the icon (Rule 08.3: the icon with its word) | One word | |
+| Kicker and label | (`kicker`): the act's name alone ("The question"), since the numeral carries its number | Label, the type's ink; the chip's keyline at 1 pt on a dark ground | x 60, baseline 445.5 (unit 27) | 8 to 30 characters | |
+| Title, the act's question (raised) | (`title`) | Display 69/66, Newsprint or White (the page's brightest type); a measured kern before a closing "?" (15a R04) | Columns 1 to 10 (418 pt); 511.5 and 577.5 (units 31, 35) | 2 lines of at most 418 pt, about 13 characters each | 3 lines: the title starts at 445.5 and the kicker moves to 379.5 |
 | Dek | (`dek`) | Intro 14/22, the type's ink | Columns 1 to 8; 643.5, 665.5 | 60 to 140 characters | |
 
-Between the numeral's foot (297) and the kicker (445.5) the ground stays open, 148 pt, the pause before the act; the title sits on the lower third. Why: chat 15a's opener held one icon and a low title on an open field; three openers in that form would read as one page three times. The numeral gives each act a mark a reader finds by thumb, the pillar names the job the act does, and act two's Prussian turns the record in the brand's institutional color.
+Between the numeral's foot (297) and the kicker (445.5) the ground stays open, 148 pt: the pause before the act. Why: chat 15a's opener held one icon and a low title on an open field; three openers in that form would read as one page three times. The numeral, printed as structure, gives each act a mark a reader finds by thumb; the question at 69 pt stays the first thing read; the pillar names the job the act does; act two's Prussian turns the record in the brand's color for dates and figures.
 
 ### Page 5. R05 Narrative (raised), recto: short form as published
 
-Entry: the headline. Focal: the quote, the largest type on the page. Red: none.
+Entry and focal: the quote, which heads the page (Should 8). Red: none.
 
 | Slot | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
-| Kicker and label, headline | As 15a R05 | As 15a | Page head; headline 115.5, 148.5 | As 15a | |
-| Quote (raised) | (`quote`) | Quote XL, Lora Italic 33/38.5; the opening mark hangs 12.9 pt left of x 48 (into the margin, inside the 18 pt safe line) | Columns 1 to 10 (418 pt, about 28 characters a line); 214.5, 253, 291.5 and 330 (four lines fill units 13 to 20) | 60 to 112 characters, at most 4 lines | 3 lines: everything below moves up 2 units. Longer: the editor cuts |
-| Attribution | (`attribution`) | Caption | Columns 1 to 10; the first unit 33 pt or more under the quote's last baseline: 363 (unit 22) under four lines | 15 to 60 characters | |
-| Main column (raised) | (`columns`: three parts, each `head` and `text`; a head for the first part is a Words for row) | Each part an H4 head and body text | Columns 1 to 8 (332 pt, 59.5 characters a line: no hyphenation); head 1 on 412.5 (unit 25), its text from 429; each next head 33 pt under the text above, its text one unit under it; this issue's parts end near 643.5 | Each head one line, at most 40 characters; each text 100 to 240 characters, at most 5 lines | Past 693 the editor cuts. Two parts: the page ends higher and the open space falls at the foot |
-| Rail (new) | (`rail`: Words for: "Agenda" and "Public comment" defined at first use, and "See page 10" for the route) | Hand-over 2, 2.2 | Columns 10 to 12; each entry on its anchor's baseline, from 429 | 1 to 4 entries | |
+| Kicker and label | (`kicker`: the page's name, `label`) | Label and chip, lockmark | Page head | | |
+| Headline | None in this form: the quote heads the page. The editor may move the headline's claim (R05.3) into the first part's head | | | | |
+| Quote head (raised) | (`quote`) | Quote XXL, Lora Italic 44/49.5; the opening mark hangs 17.2 pt left of x 48, inside the 18 pt safe line | Columns 1 to 10 (418 pt, about 21 characters a line); 115.5, 165, 214.5, 264, 313.5 (units 7 to 19, three units apart) | 60 to 105 characters, at most 5 lines | 3 or 4 lines: everything below moves up 3 units a line. Longer: the editor cuts |
+| Attribution | (`attribution`) | Caption | Columns 1 to 10; the first unit 33 pt or more under the quote's last baseline: 346.5 (unit 21) under five lines | 15 to 60 characters | |
+| Main column (rail band) | (`columns`: three parts, each `head` and `text`; a head for the first part is a Words for row) | Each part an H4 head and body text | Columns 1 to 8 (332 pt, 59.5 characters a line); head 1 on 396 (unit 24), its text from 412.5; each next head 33 pt under the text above, its text one unit under it; this issue's parts end near 627 | Each head one line, at most 40 characters; each text 100 to 240 characters, at most 5 lines | Past 693 the editor cuts. Two parts: the open space falls at the foot |
+| Rail | (`rail`: "Agenda" and "Public comment" as definitions at first use, "See page 10" for the route; Words for) | Hand-over 2, 2.1 | Columns 10 to 12; each entry on its anchor's baseline, from 396 | 1 to 4 entries | |
 
-**Photograph form** (Rule 24.8's plate): chat 15a's R05 with chat 15's corrections (quote 21/27.5, photograph 330 to 498, three columns from 528 with text from 544.5), no rail, since the photograph takes the page's middle.
+**Photograph form** (Rule 24.8's plate): chat 15a's R05 with chat 15's corrections (headline, quote 21/27.5, photograph 330 to 498, three columns from 528 with text from 544.5), no rail, since the photograph takes the page's middle.
 
-Why: chat 15a's short form, as published, ran one column on two thirds of the page and stopped halfway down. Here the quote sets at 33 pt Lora Italic and outweighs its headline, as the page's focal element should, and the rail beside the text defines the two terms a reader meets for the first time.
+Why: at 33 pt the quote would tie its 32 pt headline, chat 15a's fault 17 in another form. A page headed by a resident's own words at 44 pt makes the voice the page's point, and the rail defines the two terms a reader meets for the first time.
 
-### Page 6. R09 Case study (raised), verso: the case study spread's left page
+### Pages 6 and 7. R09 Case study (raised): one page or a spread; here the spread, verso and recto
 
-Entry: the headline. Focal: the figure 20. Red: none.
+A case study takes one page, or a spread whose two pages share every datum. Each page leads with its figure, then its chart. This issue follows one person, page 5's Maria T., named once on page 6 (covered by the page's Illustrative label): her month on page 6, her day on page 7 (Should 9). Entry: the headline. Focal: the figure (20 on page 6, 0 on page 7, on one baseline across the spread). Red: none.
 
 | Slot | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
-| Kicker and label | (`kicker`, `label`) | Label and chip | x 60, 49.5 | | |
+| Kicker and label | (`kicker`, `label`) | Label and chip; the lockmark on page 7's head | Page head | | |
 | Headline (raised) | (`headline`) | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines, about 24 characters each | |
-| Intro | (`intro`) | Intro 14/22 | Columns 1 to 10; 198, 220 | 60 to 120 characters, 2 lines | |
-| Figure (raised) | (`figure`), "20", from the data lead's file | Figure XXL 198/198, proportional, Charcoal | Its ink on x 60, baseline 429 (unit 26): cap top near 285 | 1 or 2 digits (two digits about 240 pt, inside columns 1 to 6) | Three digits: Figure XL 99 pt, and the figure words move under it |
-| Figure words (raised) | (`figure_words`) | H4 14/16.5 | Columns 7 to 9 (x 318 to 435, 117 pt); first baseline 297 (unit 18), its caps level with the figure's; at most 4 lines | 20 to 60 characters | |
-| Table (raised: moves to the rail) | (`table`) | Table: head in the label style over a 1.5 pt Charcoal rule; rows in 11 pt, figures tabular and right-aligned at x 564; "Left over" in Inter 600 under a 0.75 pt Charcoal rule | Columns 10 to 12 (x 447 to 564); head 297 (unit 18), rows at 330, 363 and 396, the last row ("Left over") on 429, level with the figure's baseline | 4 rows, names at most 14 characters | Longer tables move under the chart in columns 1 to 8 |
-| Evidence line | (`evidence_label` and a grade line, Words for) | Evidence chip and grade line | Columns 1 to 12; 478.5 (unit 29) | One line | |
-| Chart title | (`chart_title`, with the editor's hard break) | H4 14/16.5 | Columns 1 to 8; 511.5, 528 | 2 lines | |
-| Measure line | (`measure_line`) | Caption | Columns 1 to 8; 561, 574.75 | 1 or 2 lines | |
-| Chart label | (`chart_label`) | "Illustrative data" chip | x 60, 610.5 (unit 37), the drawing's top edge | | |
-| Drawing (raised) | The data lead's spec for the household's flow (Requests: a 100-unit share bar with direct labels, housing 35, other costs 45, left over 20, or S104's context bars without its own big number, since the page sets the figure) | The kit's drawing at the print scale | Columns 1 to 8 (332 pt, 422 kit px); top 627 (unit 38), ending by 693 | One bar and its labels | |
-| Rail (new) | (`rail`): R09.13's notes recast as two definitions, "Flow" and "Stock" (Words for); the third sentence opens page 7 | Hand-over 2, 2.2 | Columns 10 to 12; from 478.5 to 693 | 2 entries | |
+| Intro | (`intro`; page 7's can open with R09.13's last sentence, the bridge from the month to the day) | Intro 14/22 | Columns 1 to 10; 198, 220 | 60 to 120 characters, 2 lines | |
+| Evidence line | (`evidence_label` and a grade line, Words for) | Evidence chip and grade line | Columns 1 to 12; 264 (unit 16) | One line | |
+| **Figure band (full)** | | | | | |
+| Figure (raised) | (`figure`): 20 on page 6, the units of 100 left after the bills; 0 on page 7, the hours a week when the service is open and the household is free; both read from the data lead's file | Figure XXL 198/198, proportional, Charcoal | Columns 1 to 6, its ink on the column's left edge (x 60 on page 6, 48 on page 7); baseline 429 (unit 26) on both pages, cap top near 285 | 1 or 2 digits (two digits about 240 pt) | Three digits: Figure XL, and the chart title moves under it |
+| Chart title, the figure's words (raised) | (`chart_title`, broken by sense by the editor) | H3 20/22 | Columns 7 to 12 (246 pt, about 22 characters a line); 297 (unit 18), 319, 341, 363 at most | 1 to 4 lines, one sentence with the finding | |
+| Measure line | (`measure_line`) | Caption | Columns 7 to 12; 396 (unit 24) and 409.75 on both pages | 1 or 2 lines | |
+| **Chart band (rail band)** | | | | | |
+| Chart label | (`chart_label`) | "Illustrative data" chip | The main field's left edge (x 232 on page 6, 48 on page 7); 478.5 (unit 29) | | |
+| Drawing (raised) | The data lead's specs: page 6, S108, the household's 100 units flowing to 20 (a waterfall); page 7, S109, the hours the service is open against the hours the household is free over one weekday (a heat table); DV15-10 | The kit's drawing at the print scale | The main field (page 6: columns 5 to 12, x 232 to 564; page 7: columns 1 to 8, x 48 to 380), 332 pt, 422 kit px; top 495 (unit 30) on both pages; ending by 676.5 (unit 41) | | Taller: the data lead and I move the chart band up by taking the measure line to one line |
+| Source line | (`source_line`, if the spec carries one) | Caption | The main field; 693 | One line | |
+| Rail | Page 6 (columns 1 to 3, the outside edge): the table (`table`), then "Flow" and "Stock" as definitions (R09.13 recast, Words for). Page 7 (columns 10 to 12): "See page 16" (the meeting starts at 7 p.m.), and a note if the data lead's day needs one | Table in the rail: head in the label style on 478.5 over a 1.5 pt Charcoal rule on 486.75; rows in 11 pt one unit apart on 511.5, 528 and 544.5, figures tabular and right-aligned at the rail's right edge; a 0.75 pt Charcoal rule on 561; "Left over" in Inter 600 on 577.5. Definitions as 2.1, from 610.5 | Columns 1 to 3 on page 6, 10 to 12 on page 7 | Table names at most 14 characters | Longer tables move under the chart in the main field |
 
-Why: V5 drew a house icon beside a figure; chat 15a's case study set the kit's 91 pt figure at the page's middle. Here the 20 stands 198 pt tall at the top of the page, the table sits beside it in the rail with its last row level with the figure's baseline, and the chart and its anatomy follow under it.
+The record agrees with itself (Should 9): page 7's open hours are the hours page 11's 40 units buy, and the household can reach page 16's 7 p.m. meeting. The data lead's proposal (DV15-10): the service open 9 a.m. to 5 p.m. on a weekday, the household free from 7 to 9 p.m. The editor and the data lead set the figures in the data file (DV15-5).
 
-### Page 7. T13 Feature chart (new), recto: the case study spread's right page
+Why: V5 drew a house icon beside a figure, and chat 15a set the kit's 91 pt figure in the page's middle. Here the spread follows one person from her month to her day: two figures 198 pt tall on one baseline, their charts from one top, and the table in the outside rail beside the flow it lists.
 
-A reusable template for one chart that carries a page: the chart across twelve columns, a large headline that states its finding, and the rail for notes. Entry: the headline. Focal: the drawing. Red: as Rule 05.3 allows a chart; none in this issue.
+### Page 9. T14 Reading key (new), recto
+
+A reusable template that teaches a reader to read the evidence pages that follow, drawn with the report's own parts at their printed size. Entry: the headline. Focal: the specimen block. Red: none; the specimen draws in Charcoal and Stone, and its words say where red appears (page 16) (Must 2).
 
 | Slot (proposed keys) | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
 | Kicker and label | `kicker`, `label` | Label and chip, lockmark | Page head | | |
-| Evidence line | `evidence_label`, `grade_line` | Evidence chip and grade line | Baseline 66, x 48 | One line, at most 60 characters | |
-| Headline, the chart's title | `headline` | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines, about 24 characters each, one sentence with the finding (DV15a-1, item 3) | |
-| Measure line | `measure_line` | Caption | Columns 1 to 8; 198, 211.75 | 1 or 2 lines | |
-| Reading guide | `reading_guide` | Body | Columns 1 to 8; 231, 247.5, 264 | 60 to 150 characters, at most 3 lines | |
-| Chart label | `chart_label` | "Illustrative data" chip | x 48, 297 (unit 18) | | |
-| Drawing | The data lead's spec (this issue: one day in hours, the hours the service is open against the hours one household is free, on a 24-hour axis; Requests) | The kit's drawing at the print scale | Columns 1 to 12 (504 pt, 641 kit px); top 313.5 (unit 19), ending by 561 (unit 34) | 2 to 6 rows | Shorter: the notes and source line follow 33 pt under the drawing's foot and the open space falls at the foot. Taller than 248 pt: the reading guide takes 2 lines at most and the notes go to the rail |
-| Notes | `notes` | Caption | Columns 1 to 8; 594 (unit 36), at most 4 lines | | |
-| Source line | `source_line` | Caption | Columns 1 to 8; 660 (unit 40), 1 or 2 lines | | |
-| Rail | `rail` | Hand-over 2, 2.2 | Columns 10 to 12; from 198 beside the measure line, and from 594 beside the notes | 1 to 3 entries | |
+| Headline | `headline`: answers page 8's question in one line (Should 11) | Headline 32/33 | Columns 1 to 10; 115.5, 148.5 | 1 or 2 lines | |
+| Intro | `intro` | Intro 14/22 | Columns 1 to 10; 181.5, 203.5, 225.5 | 80 to 180 characters | |
+| Specimen block (rail band) | `parts`, eight, each `name` and `explain`. The specimen's own words are page 11's (its evidence line, its headline set as an H4, its measure line, reading guide, chart label, notes and source line), read from page 11's keys, never typed again | Each part at its printed style; the drawing shown as an empty 0.75 pt Stone frame, 289 by 49.5 pt, since an empty frame cannot be read as data; each part's number (1 to 8) in Inter 600 10 pt tabular in column 1 | Numbers in column 1 (x 48); parts in columns 2 to 8 (x 91 to 380); baselines: 1 evidence line 264, 2 title 297 and 313.5, 3 measure line 346.5, 4 reading guide 379.5, 5 chart label 412.5, 6 the frame from 429 to 478.5 (its number on 445.5), 7 notes 511.5, 8 source line 544.5 | 8 parts | A brief on real records shows a Finding chip and no Illustrative chip, and part 5 says when the label appears |
+| Explanations | each part's `explain`, its head run in (2.1) | Rail entries: the number and name in rail head, run in, then the text in caption | Columns 10 to 12, each on its part's baseline; at most 2 lines | At most 44 characters with the head | The rail never runs two entries into each other; longer, the editor cuts |
+| The four labels (full band) | `labels_head`; `labels`: Finding, Association, Estimate, Illustration, each with a plain gloss from Rule 13.1 | The head in H4 on 594 (unit 36), columns 1 to 12; then four columns of 3 (117 pt): each chip in its evidence style on 627 (unit 38), its gloss in caption from 643.5, at most 3 lines | Columns 1 to 3, 4 to 6, 7 to 9, 10 to 12 | Gloss 30 to 66 characters | |
+| Pointer | `invented_pointer`: where page 18 lists what is invented | Caption | Columns 1 to 12; 693 (unit 42) | One line | |
 
-This issue's chart must agree with the rest of the brief: the household is page 5's Maria T., a home health aide, and she can reach page 16's 7 p.m. meeting, signing in by 6:45 p.m. The editor and the data lead set the hours in the data file (DV15-5). The page's first words can carry R09.13's third sentence, the bridge from the month to the day.
+Why: neither V5 nor chat 15a told a reader how to read an evidence page. This brief asks a reader to weigh invented figures, so it shows the parts of an evidence block at their real size and says what each one tells, including what red means in this brief.
 
-### Page 9. T14 Reading key (new), recto
+---
 
-A reusable template that teaches a reader to read the evidence pages that follow, drawn with the report's own parts at their printed size. Entry: the headline. Focal: the specimen block. Red: none.
+## Hand-over 4. Templates for pages 10 to 20
+
+Written 01:46 to 01:48 UTC, in the form of hand-over 3.
+
+### Page 10. R06 System map, full-page form (raised), verso: the center spread's left page
+
+A new form of R06 for a route drawn in its lanes, where position shows who acts (Must 1): **full-page form, its headline on the facing page**. Entry: the evidence line, then the lanes' names. Focal: the drawing. Red: none.
+
+| Slot | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label | (`kicker`, `label`) | Label and chip | x 60, 49.5 | | |
+| Evidence line | (`evidence_label`, `grade_line`, then `chart_label`) | The evidence chip, the grade line in caption, then 6 pt and the "Illustrative data" chip, which ends the line as page 3's does, so the label stands 16.5 pt over the drawing's top edge (Rule 13.8) | Columns 1 to 12; 66 (unit 4) | One line, at most 60 characters after the first chip | |
+| Headline | None on this page: page 11's headline is the spread's and names both halves | | | | The one-page form (chat 15a's R06) keeps its own headline |
+| Drawing | The data lead's S100 in its four lanes (DV15-8, Requests: `lane_min` low enough that the lanes draw at 641 px) | The kit's process explainer at the print scale: actors named over their lanes, steps descending lane by lane, the two public steps with their 4.5 pt edge | Columns 1 to 12 (504 pt, 641 kit px); top 82.5 (unit 5); ending by 676.5 (unit 41): at most 594 pt, 756 kit px (the data lead measured 760 px; Requests) | 4 lanes, 3 to 6 steps | Taller than 594 pt: the one-page form with the route in one column (DV15-8) and its headline back on the page |
+| Reading guide | (`reading_guide`) moves to page 11's head as the spread's reading guide | | | | |
+| Source line | (`source_line`) | Caption | Columns 1 to 12; 693 (unit 42) | One line | |
+
+No rail: the page is one full band.
+
+### Page 11. R07 Evidence (raised), recto: the center spread's right page
+
+Entry: the headline, which names both halves of the spread. Focal: the bars, the subject bar in the subject ink (DV15-7). Red: none.
+
+| Slot | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label, evidence line | As 15a R07 | As 15a | Page head; evidence line 66 | | |
+| Headline, the spread's (raised) | (`headline`): one sentence naming both halves, who decides and what the money buys (the editor, Must 1) | Headline 32/33 | Columns 1 to 10; 115.5, 148.5, 181.5 | 2 or 3 lines of at most 418 pt | A two-line headline moves every slot below up 2 units |
+| Reading guide, the spread's (raised) | (`reading_guide`): one guide for both drawings, the route's steps on the left and the bars on the right | Body | Columns 1 to 8; 214.5, 231, 247.5 | 80 to 180 characters, at most 3 lines | |
+| Measure line | (`measure_line`) | Caption | Columns 1 to 8; 280.5, 294.25 | 1 or 2 lines | |
+| Chart label | (`chart_label`) | "Illustrative data" chip | x 48, 330 (unit 20) | | |
+| Drawing (full band) | S101 (DV15-7): three bars, public hours in the subject ink, the others in the light fill, each value at its bar's end, no annotation | The kit's ranked bar at the print scale | Columns 1 to 12 (641 kit px); top 346.5 (unit 21), about 96 pt tall, ending by 445.5 | 2 to 8 bars | Past 8 bars, the dense bar (15a R07) |
+| Notes (rail band) | (`notes`) | Caption | Columns 1 to 8; 478.5 (unit 29), 492.25 | 1 or 2 lines | |
+| Source line | (`source_line`) | Caption | Columns 1 to 8; 511.5 (unit 31) | One line | |
+| Aside (raised) | (`aside`: `head` and `text`, Words for: what the units cannot show, and that page 17 asks for the counter log that could) | H4 and body | Columns 1 to 8; head 561 (unit 34), text from 577.5 to at most 676.5 | Head one line; text 120 to 360 characters, at most 7 lines | Shorter: the open space falls at the foot |
+| Rail | (`table` in the rail, then `rail`: "Unit" as a definition) | The rail's table form (page 6's): head on 478.5 over a 1.5 pt rule on 486.75; rows on 511.5, 528 and 544.5; a 0.75 pt Charcoal rule on 561; the total in Inter 600 on 577.5; then the definition from 610.5 | Columns 10 to 12 (x 435 to 552) | Row names at most 14 characters | |
+
+### Page 12. R08 Comparison (raised), verso: the figure spread's left page
+
+Entry: the headline. Focal: the two counts. Red: none.
+
+| Slot | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label, headline, intro | As 15a R08 corrected | Label and chip; Headline 32/33; intro 14/22 | x 60, 49.5; headline 115.5, 148.5; intro 181.5, 203.5 | Intro at most 2 lines | |
+| Chart label | (`chart_label`) | "Illustrative data" chip | x 60, 247.5 (unit 15) | | |
+| Card names | (`cards[].name`) | H4 | Columns 1 to 6 and 7 to 12; 280.5 (unit 17) | One line | |
+| Two counts (raised) | (`counts[].figure`): 5 and 4, from the data file | Figure XXL 198/198, proportional, Charcoal | Columns 1 and 7, ink on x 60 and x 318; baseline 462 (unit 28), caps near 318, 34 pt under the names | 1 or 2 digits | Three cards: Figure XL in columns 1, 5 and 9 |
+| Count words | (`counts[].words`), optional: the card names already say them | Caption | Columns 1 to 6 and 7 to 12; 495 | One line | If set, the notes and the cards move down one unit |
+| Notes under the counts | (`cards[].note`): "One of them, a committee hearing, was never held." and its partner | Caption | Columns 1 to 6 and 7 to 12; 495 (unit 30), or 511.5 with count words | One line of 48 | |
+| Two cards (raised) | S103 (`card_fields`): each card shows only "The steps, with who acts" as its numbered list, since the counts and notes above carry "Recorded steps" and "Steps never held" | The kit's comparison cards, the numbered lists in the 12 pt hang (15a specs, 1.7, item 6) | Columns 1 to 6 and 7 to 12; top 528 (unit 32); ending by 660 (unit 40) | Each list at most 5 lines | |
+| Source line | (`source_line`) | Caption | Columns 1 to 12; 693 (unit 42) | One line | |
+| Subhead and paragraph | R08.27 and R08.28 move to page 17's second part (Must 4, the editor) | | | | |
+
+### Page 13. T15 Timeline (new), recto: the figure spread's right page
+
+A reusable template for a decision's dated steps. Entry: the headline. Focal: the drawing. Red: none; the meeting's date marked in Charcoal (Must 2).
 
 | Slot (proposed keys) | Words | Style | Position (pt) | Fitted length | Short and long |
 |---|---|---|---|---|---|
-| Kicker and label, headline | `kicker`, `label`, `headline` | Label and chip, lockmark; Headline 32/33 | Page head; 115.5, 148.5 | 2 lines | |
-| Intro | `intro` | Intro 14/22 | Columns 1 to 10; 181.5, 203.5, 225.5 | 80 to 180 characters | |
-| Specimen block | `parts`, eight, each `name` and `explain`; the specimen's own words are page 11's (its evidence line, headline as an H4, measure line, reading guide, chart label, notes and source line), read from page 11's keys, never typed again | Each part at its printed style; the drawing shown as an empty 0.75 pt Stone frame, 332 by 49.5 pt, since a frame cannot be misread as data; each part's number (1 to 8) in Inter 600 10 pt tabular in column 1, a hang of 43 pt | Parts in columns 2 to 8 (x 91 to 380), from 264 (unit 16), one part every 2 units, the frame taking 3: 264, 297, 330, 363, 396 (frame 404.25 to 453.75), 478.5, 511.5, 544.5 | 8 parts | A brief built on real records shows a Finding chip and no Illustrative chip, so part 5 reads "Illustrative data, on invented figures only" |
-| Explanations | each part's `explain` | Rail head (the part's number and name) and caption | Columns 10 to 12, each on its part's baseline; at most 2 lines each | 22 to 44 characters | Longer: the editor cuts; the rail never runs two entries into each other |
-| The four labels | `labels`: Finding, Association, Estimate, Illustration, each with a plain gloss (Rule 13.1's definitions, said shortly) | H4 head (`labels_head`) at 594 (unit 36), columns 1 to 12; then four columns of 3 (117 pt): the chip in its evidence style on 627 (unit 38), the gloss in caption from 643.5, at most 3 lines | Columns 1 to 3, 4 to 6, 7 to 9, 10 to 12 | Gloss 30 to 66 characters | |
-| Pointer | `invented_pointer`: what is invented, and where page 18 lists it | Caption | Columns 1 to 12; 693 (unit 42) | One line | |
+| Kicker and label, evidence line | `kicker`, `label`, `evidence_label`, `grade_line` | Label and chip, lockmark; evidence chip and grade line | Page head; evidence line 66 | One line | |
+| Headline | `headline` | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines, about 24 characters each | |
+| Intro | `intro` | Intro 14/22 | Columns 1 to 10; 198, 220 | 60 to 120 characters | |
+| Chart label | `chart_label` | "Illustrative data" chip | x 48, 264 (unit 16) | | |
+| Drawing (full band) | The data lead's S110 (DV15-10): the dated steps on lanes for the town and the resident, this brief's date and follow-up on a third, the stretch after the brief's date shaded and named as scheduled; the dates from the data file | The kit's timeline at the print scale | Columns 1 to 12 (641 kit px); top 280.5 (unit 17); ending by 544.5 (unit 33). Should 10: where the drawing runs down the page, the build offsets its top so the March 3, 2026 row's baseline sits on 462, page 12's "4" | 3 to 8 events | More than 8: the timeline takes a spread (arrangement A, 15a specs, 2.5) |
+| Notes (rail band) | `notes` | Caption | Columns 1 to 8; 577.5 (unit 35), at most 3 lines | | |
+| Source line | `source_line` | Caption | Columns 1 to 8; 627 (unit 38), 1 or 2 lines | | |
+| Rail | `rail`: the town clerk's stated reason for the March 2026 change, from the invented record, as a `source` or `note` entry (Should 13, addendum 7.1), then "See page 16" | Hand-over 2, 2.1 | Columns 10 to 12; the reason from 577.5, at most 5 lines; the cross-reference on 676.5 | | |
 
-Why: neither V5 nor chat 15a told a reader how to read an evidence page; this brief asks a reader to weigh invented figures, so it shows the parts of an evidence block at their real size and says what each one tells.
+### Page 15. R10 Action (raised), recto, its no-card form
+
+When the brief gives its dated step a page of its own (T16), the action page carries the moves alone. Entry: the headline. Focal: the four numerals, with the hinge divider between finding out and taking part. Red: none (the ask is on page 16).
+
+| Slot | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label | (`kicker`, `label`) | Label and chip, lockmark | Page head | | |
+| Headline (raised) | (`headline`) | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines, about 24 characters each | |
+| Four moves (rail band, raised) | (`moves`: each `head`, `text`) | Each move: its numeral in Figure M 48/49.5, proportional, Charcoal, in column 1 (x 48), its baseline 24.75 pt under the head's so its cap line meets the head's; the head in H4 and the text in body in columns 2 to 8 (x 91 to 380, 289 pt, 52 characters a line) | Heads on 231, 330, 462 and 561 (units 14, 20, 28, 34); text one unit under each head, at most 4 lines; numerals' baselines 255.75, 354.75, 486.75 and 585.75 | Head 12 to 34 characters; text 80 to 200 characters | Three moves: the divider after the second; five: Headline 32 and the heads two units closer |
+| Hinge divider | (`hinge_after_move`, 2) | Rule 04.4: ampersand B's 24 px master at 18 pt on a 0.75 pt line, 9 pt clear each side, Charcoal, never red | Columns 1 to 8, x 48 to 380; the line on 429 (unit 26) | Fixed | |
+| Rail | (`rail`: a `see` entry for each move, "See page 10", "See page 11", "See page 16", "See page 17", each with one line on what is there) | Hand-over 2, 2.1 | Columns 10 to 12; each on its move's head baseline | At most 3 lines each | |
+
+### Page 16. T16 The ask (new), verso
+
+A reusable template for the one step a reader can take now, given a page of its own. Entry: the headline. Focal: the card and its date. Red: the card's band, the brief's one working red inside (Rule 05.3, second claim).
+
+| Slot (proposed keys) | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label | `kicker`, `label` | Label and chip | x 60, 49.5 | | |
+| Headline | `headline` | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines | |
+| The ask card (full band) | | The one ask form (15a specs, 2.1): a 0.75 pt keyline of `oa.color.border.strong.onNewsprint` round the whole card; across its top, inside the keyline, a wordless band of `oa.color.action.ask.fill.onNewsprint` one unit tall with a 0.75 pt Charcoal rule at its foot; 12 pt of padding inside | Columns 1 to 12, x 60 to 564; top 214.5 (unit 13); band 214.5 to 231; content from x 72 to 552; the card's foot 12 pt under its last line's descenders (about 517, the builder measures) | | |
+| Meeting name | `meeting.name` | Label | x 72; 264 (unit 16) | 10 to 30 characters | |
+| Day figure | `meeting.day`, "10", from the date | Figure XXL 198/198, proportional, Charcoal; tagged as an artifact in the reading PDF, since the date line says it in full (hand-over 2, 2.2) | Its ink on x 72; baseline 445.5 (unit 27), cap near 301.5 | 1 or 2 digits | |
+| Date and time | `meeting.date_lines` (R10.13, broken by the editor into lines of at most 270 pt: "Tuesday," / "November 10, 2026," / "7 p.m.") | Headline 32/33, tabular figures | Columns 6 to 12 inside the padding (x 275 to 552); 313.5, 346.5, 379.5 | 3 lines of about 16 characters | |
+| Place | `meeting.place` | Intro 14/22 | Columns 6 to 12; 412.5, 434.5 | At most 2 lines of about 39 characters | |
+| The step | `meeting.step` (R10.14's step: sign in by 6:45 p.m. to speak during public comment) | H3 20/22 | Columns 1 to 12 inside the padding (x 72 to 552, about 48 characters a line); 478.5 (unit 29), 500.5 | At most 2 lines | |
+| Two parts under the card (full band) | `bring` (what to bring, a short list) and `comment` (how public comment works at this meeting, from the invented procedure) | Each an H4 head and body; a list in the 12 pt hang | Columns 1 to 6 and 7 to 12; heads 561 (unit 34); text from 577.5 to at most 693 | Each text at most 7 lines of 43 characters | |
+
+Short and long: a brief with no dated step does not use this template, and the red goes with it, since nothing else on the page is a step a reader can take now. Red share: the band is 504 by 16.5 pt, 1.7 percent of the page, inside Rule 05.1's 5 percent.
+
+### Page 17. T17 Follow-through (new), recto
+
+A reusable template for what a reader checks after the step, what the record cannot show yet, and when we report back. Entry: the headline. Focal: the checklist. Red: none.
+
+| Slot (proposed keys) | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label | `kicker`, `label` | Label and chip, lockmark | Page head | | |
+| Headline | `headline` | Headline XL 44/49.5 | Columns 1 to 12; 115.5, 165 | 2 lines | |
+| Intro | `intro` | Intro 14/22 | Columns 1 to 10; 198, 220 | 60 to 120 characters | |
+| Checklist (rail band) | `check_head`, `checks` (three) | The head in H4; each item a 9 pt square box with a 0.75 pt Charcoal keyline and no fill, its foot on the item's first baseline, at x 48, then the text in body from x 69 (a 21 pt hang) to x 380, 55 characters a line | Head on 264 (unit 16); items on 297, 346.5 and 396 (three units apart) | Each item at most 2 lines | Two to four items, three units apart. The boxes are print furniture: an artifact in the reading PDF, where the list is a list |
+| What the record cannot show yet | `open_head`, `open_text` (R08.27 and R08.28, moved from page 8 of chat 15a's order; the counter log asked for) | H4 and body | Columns 1 to 8; head 462 (unit 28), text 478.5 to at most 544.5 | Text at most 5 lines | |
+| When we report back | `report_head`, `report_text` (the follow-up's date from the data file) | H4 and body | Columns 1 to 8; head 594 (unit 36), text 610.5 to at most 660 | Text at most 4 lines | |
+| Rail | `rail`: "See page 12" beside the second part, "See page 18" (the counter log's row) under it, "See page 13" beside the third | Hand-over 2, 2.1 | Columns 10 to 12, on their anchors | | |
+
+### Page 18. R11 Sources and methods (raised), verso, end matter
+
+Entry: the headline. Focal: the sources table. Red: none. No lockmark (page 19's strip signs the spread).
+
+| Slot | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label, headline | As 15a R11 | Label and chip; Headline 32/33 | x 60, 49.5; 115.5, 148.5 | | |
+| Sources table (full band) | (`table`): every record the twenty pages name, the added pages' records included (the editor) | As 15a R11: records in Inter 600 in columns 1 to 3 (x 60 to 177), sources in body in columns 4 to 12 (x 189 to 564, 67 characters a line), each label after its source | Head 181.5 (unit 11) over a 1.5 pt rule; rows from 214.5 as 15a; the last rule by 495 (unit 30) | Record 8 to 28 characters; source 30 to 200 characters, at most 3 lines | More rows than fit by 495: the sources set in caption, 10/13.75, rows on the fine grid |
+| Method | (`method`) | H4 and body | Columns 1 to 6; head 528 (unit 32), text from 544.5 to at most 693 | At most 10 lines of 43 | |
+| What is invented | (`invented`) | H4 and body | Columns 7 to 12; head 528, text from 544.5 to at most 693 | At most 10 lines | A brief built on real records drops this part and lists dated records in the table |
+| Colophon and strip | Move to page 19 | | | | |
+
+### Page 19. T18 About this brief (new), recto, end matter
+
+A reusable template for the quiet page before the back cover: how the brief was made, how to cite it, the colophon and the editorial signature, set with room. Entry: the headline. Focal: the L6 strip. Red: none working; L6's signature reds. No lockmark in the head (the strip carries it, 15a R11).
+
+| Slot (proposed keys) | Words | Style | Position (pt) | Fitted length | Short and long |
+|---|---|---|---|---|---|
+| Kicker and label | `kicker`, `label` | Label and chip, no lockmark | x 48, 49.5 | | |
+| Headline | `headline` | Headline 32/33 | Columns 1 to 10; 115.5, 148.5 | 1 or 2 lines | |
+| How this brief was made | `made_head`, `made_text` (the series, who made it, that every item is invented to show how a brief works) | H4 and body | Columns 1 to 8 (x 48 to 380); head 198 (unit 12), text 214.5 to at most 297 | Text at most 6 lines of 59 characters | |
+| How to cite it | `cite_head`, `citation` | H4 and body | Columns 1 to 8; head 346.5 (unit 21), the citation 363 to at most 396 | At most 3 lines | |
+| Colophon | `colophon` (R11.19 with the contact as "the editor", DR-102, and the web address with its label, DR-308; the typefaces, the stocks, the edition and date) | Caption | Columns 1 to 8; 478.5 (unit 29) to at most 561 | At most 7 lines of 64 characters | |
+| Closing strip | (`strip_read_aloud`: "the editorial signature (L6)") | L6 placed by its ink (the 15a R11 row, corrected by chat 15): the wordmark's ink on x 48, the lockmark's ink ending on x 552, about 1.20 times its minimum | The lockmark's ink foot on 693 (unit 42), its top near 633; at least one cap height of the wordmark (about 21 pt) clear above it | Fixed | |
+
+Columns 9 to 12 stay open above the strip: the page is the book's last breath before the back cover.
+
+### Page 20. R12 Back cover, verso, alone
+
+Unchanged from the 15a specs (R12, with its fix pass): the wordmark at the top-left, B in signature red at 198 pt, the locked tagline at Display in three lines, the reader promise, the pillars. Dark close; no head, no foot.
+
+---
+
+## Hand-over 5. Lengths and production for twenty pages
+
+Written 01:47 to 01:48 UTC.
+
+### 5.1 Section 2.7's lengths table, raised (replaces the 15a table)
+
+Saddle stitching takes page counts in fours (GPO SF-1, F5). Every length draws from the same seventeen templates.
+
+| Pages | Sheets of 11 by 17 in | Pages in order |
+|---|---|---|
+| 4 | 1, self-cover | Cover; Key findings; Evidence; Sources and methods with the L6 strip (R11's 15a form), which serves as the back |
+| 8 | 2 | Cover; Contents and Key findings on one page (the list in columns 10 to 12); Narrative; System map and Evidence as the center spread (one-page forms); Action with its card; Sources and methods with the strip; Back cover |
+| 12 | 3 | As chat 15a's Research brief 01 (15a specs, 2.2, corrected by chat 15) |
+| 16 | 4 | Cover; Contents; Key findings; Opener one; Narrative; Case study (one page); Reading key; System map and Evidence as the center spread (8 and 9, one-page forms); Comparison; Timeline; Opener three (12); Action, no-card form; The ask; Sources and methods; About this brief; Back cover. Two openers: at 16 pages act two opens at the center spread with no opener of its own, and no page takes Prussian (hand-over 2, 2.3) |
+| **20** | **5** | **As Research brief 01 (hand-over 1)**: three acts of 4, 6 and 4 pages, end matter on 18 and 19, the center spread 10 and 11 |
+| 24 | 6, or a 4-page cover on cover stock and 5 text sheets | As 20, with a second case study spread in act one (two pages) and arrangement A for the timeline or the evidence in act two (two pages), so the center spread falls on 12 and 13 and holds the evidence |
+
+Rules for any length: an opener sits on a verso and faces its act's first page; the evidence takes the center spread where it can; page 2 is the contents (with the key findings at 8 pages); the end matter sits after the last act, sources and methods on a verso facing "About this brief"; one working red inside the brief, on the step a reader can take now. A report under 4 pages is a one-page explainer (chapter 25).
+
+### 5.2 Section 2.8's production, raised for five sheets (the rows not named here hold as the 15a specs set them)
+
+| Item | Value | Basis |
+|---|---|---|
+| Sheets | Five 11 by 17 in sheets, each printed both sides, folded once and nested; sheet 1, the cover, on the cover stock (pages 1, 2, 19 and 20), sheets 2 to 5 on the text stock | F5; the 15a stocks |
+| Imposition (printer's spreads; each pair sums to 21) | Sheet 1, outermost: 20 and 1 outside, 2 and 19 inside. Sheet 2: 18 and 3, then 4 and 17. Sheet 3: 16 and 5, then 6 and 15. Sheet 4: 14 and 7, then 8 and 13. Sheet 5, the center: 12 and 9 outside, **10 and 11 inside**, so the center spread prints whole on one face | The 15a arithmetic carried to five sheets; the printer imposes |
+| Creep | About 0.026 in (1.9 pt) at the center: the four sheets round the center sheet, one cover of 7.5 mil and three text sheets of 6.3 mil. Not built into our files; the printer shingles, so every word stays 46 pt or more from the fold and the 36 pt live line holds at the fore-edge | The 15a basis (F5) scaled to five sheets at the stated calipers; for the printer to confirm |
+| Show-through | Each dark flood backs a light page on the same leaf: page 4 backs 3, page 8 (Prussian, 227 percent) backs 7, page 14 backs 13, page 20 backs 19 (cover stock). The 15a text stock (80 lb, opacity 94 percent or more) was chosen for this; the press proof checks pages 3, 7 and 13 against the light | 15a specs, 2.8 |
+| Press file | Twenty single pages in reading order, page 1 first, each 630 by 810 pt with TrimBox and BleedBox (15a specs, 2.8) | |
+| Reading file | Twenty single Letter pages at trim; each page's main text, then its rail, in the structure tree (addendum 7.1); the big figures that restate a date or count as artifacts; the checklist's boxes as artifacts | AL15a-8 |
+| Preflight additions | Page 8's Prussian flood at 227 percent total ink; its type knocked out at 10 pt or more in Inter 600 or heavier, with the trap; the act numerals in Dim Newsprint as a four-color build over the flood; the rail's 10 pt type in K100 on the Newsprint ink | Hand-over 2, 2.3 |
+| Proof | One press proof on the chosen stocks before the run (15a specs, 2.8), with pages 8 and 14 side by side for Prussian's condition (d) | Must 6 |
+
+### 5.3 The reader and the pacing strip at twenty pages (raised from DD15a-3)
+
+- **Views.** Eleven: [1], [2 and 3], [4 and 5], ... [18 and 19], [20], from 48em; twenty single pages under it. The status line counts "of 20".
+- **The pacing strip** (DD15a-3.4) at twenty pages: each page 44 by 57 px (0.054 of true size), spreads paired with no gap, 8 px between views, 960 px in all, so it fits the 1089 px main column at 1440 px; the dark pages dark and page 8 Prussian; the page numbers under it in the caption style. Narrower than 960 px, the strip wraps by whole views, never splitting a spread; under 48em it wraps to rows of three views. It stays one picture with one alt (the editor's `pacing_alt`), the acts named in it.

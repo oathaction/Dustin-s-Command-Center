@@ -24,6 +24,9 @@ import { ROOT, esc, type_css } from '../lib.mjs';
 import { GEN23, ROW_MIN, build_views, chart_still, chip, composed, page_words, pick } from './kit-frame.mjs';
 // the pages key their overlay for ROW_MIN, the 262 px a page draws alone in its row at a 360 px window (the four-width check)
 import { sign_off, hinge_b, kicker, sized, word_overlaps, phrases_faults, block_words } from './social.mjs';
+// CR-11 (chat 15, Engineer P; DR-390): the PDF sets the guide's faces as static TrueType (tools/print_fonts.py), so Chromium
+// embeds Inter as CID TrueType, never Type 3; the frames and the plate keep the WOFF2 faces
+import { print_font_css } from './print-parts.mjs';
 
 export const type = 'document';
 const K = 2.8125, M = 64, SIGN = 96, BAND = 224;
@@ -204,7 +207,7 @@ export async function build(args) {
 <head>
 <meta charset="utf-8">
 <title>${esc(title)}</title>
-<style>${fonts}</style>
+<style>${print_font_css()}</style>
 <style>${tokens}</style>
 <style>${r.kit_css}</style>
 <style>@page{size:1080px 1350px;margin:0}html,body{margin:0;padding:0;background:var(--oa-color-surface-newsprint)}.dc{break-after:page}.dc:last-child{break-after:auto}${r.css}</style>

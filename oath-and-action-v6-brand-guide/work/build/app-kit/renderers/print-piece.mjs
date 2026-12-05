@@ -98,13 +98,19 @@ function style_css() {
 
 export function css() {
   return `
-.pp{position:relative;box-sizing:border-box;width:816px;height:1056px;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
+.pp{position:relative;box-sizing:border-box;width:816px;height:1056px;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
 .pp>*{position:absolute;margin:0}
 .pp p,.pp h1,.pp h2,.pp h3,.pp ol,.pp li{margin:0;padding:0}
 .pp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
 .pp h1.pp-t,.pp h2.pp-t{text-wrap:wrap}
 ${style_css()}
+.pp.pp-white{background:var(--oa-color-surface-white)}
 .pp-rule{position:absolute;display:block}
+.pp-flow p{margin:0}
+.pp-flow p+p{margin-top:16.5pt}
+.pp-flow .pp-close{margin-top:16.5pt}
+.pp-flow .pp-sig{margin-top:49.5pt;font-weight:600}
+.pp-flow .pp-sig+p{margin-top:0}
 .pp-glue{white-space:nowrap}
 .pp-chip{display:inline-block;box-sizing:content-box;margin-left:6pt;padding:2pt 4.5pt 1pt;border:0.75pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:10pt;line-height:7.25pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
 .pp-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
@@ -239,8 +245,39 @@ async function p01_back(spec, W0, faults) {
   return h;
 }
 
+
+// ------------------------------------------------------------------------------------------------- P02, the letterhead
+// DD15a-4.2: bare white stock, no flood and no bleed; L1's display master at cap height 13.75 pt; the masthead block right;
+// the date, the salutation, the paragraphs, the close and the signature in one flow on the 16.5 pt grid from 214.5 (one empty
+// line between paragraphs, 33 pt to the close, 49.5 pt left for a hand signature), the text area to 660; Rule 08.2's footer
+async function p02_sheet(spec, W, faults) {
+  const id = spec.id;
+  let h = '';
+  const k = 13.75 / 100;
+  h += mk(WORDMARK, 54, 66 - 104 * k, r3(978.31 * k), 108 * k, { red: 'signature', part: 'wordmark', label: plain(wd(W, id, 'wordmark_read_aloud')) });
+  const mh = Array.isArray(W.masthead) ? W.masthead : [[{ text: `⟦${id}.masthead.0⟧` }], [{ text: `⟦${id}.masthead.1⟧` }]];
+  h += T('caption', 558 - 280, 52.25, 280, mh.map(runs).join('<br>'), { cls: 'pp-right', attrs: 'data-part="masthead"' });
+  h += T('body', 54, U(9), SPAN(9), tx(wd(W, id, 'date')), { attrs: 'data-part="date"' });
+  h += T('body', 54, 181.5, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
+  const paras = Array.isArray(W.paragraphs) ? W.paragraphs : [`⟦${id}.paragraphs⟧`];
+  const sig = Array.isArray(W.signature) ? W.signature : [wd(W, id, 'signature')];
+  h += `<div class="pp-t pp-body pp-flow" data-bl="214.5" data-k="letter" data-part="letter" style="left:54pt;top:${top_px('body', 214.5)}px;width:${SPAN(9)}pt">`
+    + paras.map((x, i) => `<p data-k="paragraphs.${i}">${runs(x)}</p>`).join('')
+    + `<p class="pp-close">${tx(wd(W, id, 'close'))}</p><p class="pp-sig">${tx(sig[0])}</p>${sig.slice(1).map((x) => `<p>${tx(x)}</p>`).join('')}</div>`;
+  // Rule 08.2's footer: the lockmark at 0.25 in, 9 pt, the tagline; the commitment right-aligned on the same baseline
+  const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
+  h += RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
+    + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination' })
+    + T('caption', 81, U(45), 240, tx(wd(W, id, 'foot.tagline')), { attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' })
+    + T('caption', 558 - 260, U(45), 260, tx(wd(W, id, 'foot.commitment')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
+  CHECKS.push({ sel: '[data-k="letter"]', last_max: 660, what: 'the letter' });
+  return h;
+}
+const CHECKS = [];   // blocks whose last baseline a piece caps: { sel, last_max (pt), what }
+
 const PIECES = {
-  P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792] },
+  P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792], bleed: 9, ground: 'newsprint', foot_zone: 74 },
+  P02: { faces: { sheet: p02_sheet }, size: [612, 792], bleed: 0, ground: 'white', foot_zone: 74 },
 };
 
 // ------------------------------------------------------------------------------------------------- render
@@ -251,6 +288,7 @@ export async function render(spec) {
   const faults = [];
   STANDS.length = 0;
   const faces = spec.faces || Object.keys(P.faces);
+  CHECKS.length = 0;
   const [tw, th] = P.size;
   const views = [];
   const html = {};
@@ -260,23 +298,24 @@ export async function render(spec) {
     const alt = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || `⟦${spec.id}.${f}.alt⟧`;
     if (!((W[f] && W[f].alt) || (W.alts && W.alts[f]))) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
     views.push({ key: f, w: tw * PX, h: th * PX, scale: 2, theme: 'light', alt,
-      html: `<div class="pp" data-oa-application="${esc(spec.id)}" data-oa-view="${f}">${inner}</div>`,
+      html: `<div class="pp${P.ground === 'white' ? ' pp-white' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(tw * PX)}px;height:${r3(th * PX)}px">${inner}</div>`,
       // the live box and the floor at the view's scale (build_views reads words at 2x): 36 pt in, 10 pt (Rule 06.2)
       live: [36 * PX * 2, 36 * PX * 2, (tw - 72) * PX * 2, (th - 72) * PX * 2], floor_px: r3(10 * PX * 2),
       export: { name: `${spec.export_name}-${f[0].toUpperCase()}${f.slice(1)}-Proof-${Math.round(tw * PX * 2)}x${Math.round(th * PX * 2)}`, platform: null, expect: { width: tw * PX * 2, height: th * PX * 2 }, note: 'the face at 2x (192 px to the inch), a proof of the printed sheet' },
       layers: [{ x: 54 * PX, y: 36 * PX, w: 504 * PX, h: (th - 72) * PX, label: '⟦legend: the live area⟧' }] });
   }
   const stands = [...new Set(STANDS)];
-  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size,
+  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS],
     words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
     plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: '⟦legend switch⟧' };
 }
 
 // ------------------------------------------------------------------------------------------------- the PDFs
-function pdf_page({ title, fonts, tokens, kit_css, body_css, pages, w_pt, h_pt, bleed }) {
+function pdf_page({ title, fonts, tokens, kit_css, body_css, pages, w_pt, h_pt, bleed, ground = 'newsprint' }) {
   const mw = w_pt + 2 * bleed, mh = h_pt + 2 * bleed;
-  const page_css = `@page{size:${mw / 72}in ${mh / 72}in;margin:0}html,body{margin:0;padding:0;background:var(--oa-color-surface-newsprint)}
-.pp-sheet{position:relative;width:${r3(mw * PX)}px;height:${r3(mh * PX)}px;overflow:hidden;background:var(--oa-color-surface-newsprint);break-after:page}
+  const gv = `var(--oa-color-surface-${ground})`;
+  const page_css = `@page{size:${mw / 72}in ${mh / 72}in;margin:0}html,body{margin:0;padding:0;background:${gv}}
+.pp-sheet{position:relative;width:${r3(mw * PX)}px;height:${r3(mh * PX)}px;overflow:hidden;background:${gv};break-after:page}
 .pp-sheet:last-child{break-after:auto}.pp-sheet>.pp{position:absolute;left:${r3(bleed * PX)}px;top:${r3(bleed * PX)}px}`;
   return `<!doctype html>
 <html lang="en-US" data-oa-theme="light">
@@ -300,7 +339,8 @@ ${pages.map((p) => `<div class="pp-sheet">${p}</div>`).join('\n')}
 
 // the line check (DD15a-1.7, chat 15): each running block's rendered lines, read in the page
 function lines_of() {
-  return [...document.querySelectorAll('.pp-t[data-k]')].map((el) => {
+  // the leaf blocks: a flow's paragraphs each count as a block (DD15a-1.7's tests are a paragraph's)
+  return [...document.querySelectorAll('.pp [data-k]')].filter((el) => !el.querySelector('[data-k]')).map((el) => {
     const lines = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let cur = null;
@@ -369,6 +409,16 @@ export async function build(args) {
     const blocks = await p.evaluate(lines_of);
     await p.close();
     for (const b of bl) if (Math.abs(b.got - b.want) > 0.1) faults.push(`${f}: "${b.text}" sits its first baseline at ${b.got} pt, not ${b.want}`);
+    for (const c of r.checks) {
+      const last = await (async () => { const p2 = await browser.newPage({ viewport: { width: Math.round(tw * PX), height: Math.round(th * PX) } });
+        await p2.goto('file://' + pf, { waitUntil: 'load' }); await p2.evaluate(() => document.fonts.ready);
+        const v = await p2.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const pg = el.closest('.pp').getBoundingClientRect();
+          const ps = [...el.querySelectorAll('p')]; const lastp = ps[ps.length - 1] || el; const pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+          lastp.appendChild(pr); const y = (pr.getBoundingClientRect().top - pg.top) * 0.75; pr.remove(); return Math.round(y * 100) / 100; }, c.sel);
+        await p2.close(); return v; })();
+      facts[`last_${f}_${c.what}`] = last;
+      if (last != null && last > c.last_max + 0.1) faults.push(`${f}: ${c.what} ends on ${last} pt, past ${c.last_max}`);
+    }
     check.push(...craft(blocks).map((x) => `${f}: ${x}`));
     facts[`blocks_${f}`] = blocks;
   }
@@ -386,11 +436,12 @@ export async function build(args) {
   const pfonts = print_font_css();
   const date = o.date_set ? o.date : (spec.export_date || o.date);
   for (const kind of ['reading', 'press']) {
-    const bleed = kind === 'press' ? BLEED : 0;
+    const bleed = kind === 'press' ? (r.piece.bleed ?? BLEED) : 0;
     // the reading file: the running foot and the decoration leave the tags (aria-hidden), and pdf_tags.py --ua marks them as
     // artifacts (AL15a-8)
     const face = (f) => (kind === 'reading' ? r.html[f].replace(/ data-artifact="(pagination|layout)"(?! aria-hidden)/g, ' data-artifact="$1" aria-hidden="true"') : r.html[f]);
-    const page = pdf_page({ title, fonts: pfonts, tokens, kit_css: r.kit_css, body_css: r.css, pages: r.faces.map((f) => `<div class="pp" data-oa-view="${f}">${face(f)}</div>`), w_pt: tw, h_pt: th, bleed });
+    const g = r.piece.ground === 'white' ? ' pp-white' : '';
+    const page = pdf_page({ title, fonts: pfonts, tokens, kit_css: r.kit_css, body_css: r.css, ground: r.piece.ground, pages: r.faces.map((f) => `<div class="pp${g}" data-oa-view="${f}" style="width:${r3(tw * PX)}px;height:${r3(th * PX)}px">${face(f)}</div>`), w_pt: tw, h_pt: th, bleed });
     const pf = path.join(dir, `pdf-${kind}.html`);
     fs.writeFileSync(pf, page);
     const p = await browser.newPage({ viewport: { width: Math.round((tw + 2 * bleed) * PX), height: Math.round((th + 2 * bleed) * PX) } });
@@ -404,7 +455,7 @@ export async function build(args) {
       const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
       fs.copyFileSync(raw, dest);
       // AL15a-8: the PDF/UA-1 step (pdf_tags.py --ua); the foot zone is the band under the foot's hairline (726 pt), 74 pt
-      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? (th - 718) });
+      const ur = reading_pdf(dest, { title, w: Math.round(tw * PX), h: Math.round(th * PX), date, foot_zone: spec.foot_zone ?? r.piece.foot_zone ?? 0 });
       const tags = ur.report;
       faults.push(...ur.faults.map((x) => `reading PDF: ${x}`));
       const vp = verapdf(dest);

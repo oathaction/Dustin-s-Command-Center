@@ -7,9 +7,33 @@ Started 01:15 UTC, December 5, 2026. Owner: oa-design-director (new run). Brief:
 - 01:15 UTC: notes written; read the specs, the words, chat 15a's handoff, the creative director's second pass, V5's pages and the comps.
 - 01:21 UTC: item 1 done (ten corrections in place).
 - Running order: done, 01:27 UTC. `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-over 1: done, the creative director's, the editor's and Engineer R's now, 01:27 UTC.
-- Next: the `--page-words` skeleton of both generators (Contracts below), then hand-overs 2 and on (the templates).
+- 01:28 UTC: `--page-words` skeletons of both generators written and run (Contracts, DD15-C1).
+- Running order revised: done, 01:44 UTC. Hand-over 1 revised in place for the creative director's Musts 1 to 6 and hand-over 2 rewritten with the rail first (mirrored to the outside edge, addendum 7.1): `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-overs 1 and 2: done, Engineer R's and the editor's now, 01:44 UTC.
+- 01:48 UTC: hand-overs 3 (pages 1 to 9, rewritten for the revised order), 4 (pages 10 to 20) and 5 (lengths and production) written. `20261205_Chapter-24-Twenty-Page-Specs.md`, hand-overs 3 to 5: done, Engineer R's and the editor's now, 01:48 UTC.
+- 01:49 UTC: numbers check of the twenty pages run, 0 failed (Tested). Next: item 4, the generators in full (rule plans for chapters 24 and 25), then the probes (item 5).
 
 ## Routine calls
+
+- D4-xxx | Hyphenation in print is placed by the build, never by the engine: soft hyphens only in measures under 40 characters whose block fails the rag test, only in words of eight letters or more with four each side, from the editor's break list, checked on the rendered lines | The comps' `hyphenate-limit-chars: 7 3 3` did not take effect (it broke the six-letter "answer"), and an engine's dictionary can differ between the PNG, the PDF and a reader's browser
+- D4-xxx | The data slide follows DR-373's form with a one-row head and a footer row for the short source line; the whole source line goes to the speaker notes and, through notes pages, to the deck's reading PDF | The slide cannot hold S04's 401-character source line at AL15a-10's 36 px floor; the footer row frees the chart's area
+- D4-xxx | The explainer's back face draws S106 in its desk arrangement across 12 columns with each count at its bar's end; the total prints in the measure line and the table goes to the reading PDF and the alt | DV15a-1, item 4 and DV15-3; the States column put values up to 60 pt from the short bars
+- D4-xxx | The twenty-page report argues in three acts (4 to 7, 8 to 13, 14 to 17) with end matter on 18 and 19, its evidence at the center spread 10 and 11 | DR-407 and brief section 2; the creative director's Must 4
+- D4-xxx | Act two's opener takes Prussian on four conditions (when it applies, all-White marks, an Inter 600 foot with no hairline, a side-by-side press proof); Pillar Red stays under Rule 05.1's 1 to 5 percent body share, reported as measured | Rule 05.1 allows one dark panel a section in Prussian; Rule 05.3 gives the one working red to the step (page 16); addendum 7.1
+- D4-xxx | The rail sits on the outside edge (verso columns 1 to 3, recto 10 to 12); every band under a head is either twelve columns with no rail or eight with the rail; no band takes nine | Addendum 7.1; nine columns are 477 kit px, still the kit's phone arrangement
+- D4-xxx | Six print styles join the scale: Act numeral 264, Figure XXL 198, Figure XL 99, Headline XL 44/49.5, Quote XXL 44/49.5 (Lora Italic) and the rail head | Brief section 2 asks for scale contrast; each sits on the 16.5 pt grid and keeps Rule 06.4's tracking
+- D4-xxx | Page 7 uses R09 as the case study's second page; the feature-chart template (T13) is withdrawn, so the system has seventeen templates | The case study spread reads as one template across two pages (the creative director's Should 9)
+
+### The creative director's Shoulds (7 to 13), taken or declined
+
+| Note | Call | Reason |
+|---|---|---|
+| 7, the openers | **Taken.** The question is the focal element at Display 69 pt across ten columns; the 264 pt numeral prints in Dim Newsprint as structure (5.14 to 1 on Prussian, 7.26 on Charcoal on screen; 3.58 in print, above the 3 to 1 a figure this large needs) | The numeral carried the least information at the largest size; in Dim Newsprint it marks the turn without outranking the 198 pt evidence |
+| 8, page 5 | **Taken.** No headline; the quote heads the page in Quote XXL, Lora Italic 44/49.5, across ten columns; the kicker names the page; the headline's claim goes to the first part's head if the editor wants it | At 33 pt the quote tied its 32 pt headline; heading a page with a resident's own words is the page's point |
+| 9, the case study spread | **Taken.** One person: page 6's household is page 5's Maria T., named once and covered by the page's label. Shared lines: the two pages share the figure band (both figures on 429) and the chart band (both drawings from the same top, both measure lines on one baseline). One record: page 7's open hours are the hours page 11's 40 units buy (the data lead and the editor set them in the data file) | The spread reads as one case; the figures 20 and 0 sit on one baseline |
+| 10, the figure spread | **Taken where the drawing allows**: the build offsets the timeline's top so its March 3, 2026 row sits on 462, the baseline of page 12's "4". If S110 runs across the page (dates along the axis) and no row can sit there, declined, and I say so under Done | The eye crosses from the count to its date only if a row of the drawing lands there |
+| 11, page 9 | **Taken.** Page 9's headline answers page 8's question in one line (the editor's words) | The act's first page then reads as the record opening |
+| 12, wayfinding | **Taken.** On rectos the running foot names the part ("Part two: The record"; "End matter" on 18 and 19), on versos it carries the publication line; the editor writes the part names | Twenty pages in three acts need a reader's place on every spread |
+| 13, the office's voice | **Taken, as addendum 7.1 bounds it**: the town clerk's stated reason for the March 2026 change, as the invented record holds it, in page 13's rail as a `source` or `note` entry, covered by the page's label | The record of a decision includes the office's account (Rule 01.22, DR-93); written from the record, never to look balanced |
 
 ## Contracts
 
@@ -36,7 +60,7 @@ Agreed with Engineer R's R15-C2 as amended at 01:26 UTC and the editor's module 
 | 4 | `opener_1` | `opener` | dark |
 | 5 | `question` | `narrative` | light |
 | 6 | `household` | `case-study` | light |
-| 7 | `day` | `feature-chart` (new, T13) | light |
+| 7 | `day` | `case-study` (its second page; T13 withdrawn, 01:44 UTC) | light |
 | 8 | `opener_2` | `opener` | prussian |
 | 9 | `reading_key` | `reading-key` (new, T14) | light |
 | 10 | `route` | `system-map` | light |
@@ -48,7 +72,7 @@ Agreed with Engineer R's R15-C2 as amended at 01:26 UTC and the editor's module 
 | 16 | `meeting` | `ask` (new, T16) | light |
 | 17 | `after` | `follow-through` (new, T17) | light |
 | 18 | `sources` | `sources` | light |
-| 19 | `notes` | `notes-colophon` (new, T18) | light |
+| 19 | `about` | `about` (new, T18 About this brief; renamed 01:44 UTC) | light |
 | 20 | `back` | `back-cover` | dark |
 
 The new templates' slot names arrive in hand-overs 2 to 4 of the twenty-page specs, lower case with underscores (R15-C2's rule). `tone` takes a third value, `prussian`, for page 8.
@@ -96,12 +120,23 @@ Engineers R and P build from these numbers.
 
 Also corrected, the creative director's small misses (fault 10): the tent's lockmark box on both faces at y 504 to 540, its foot on the wordmark's baseline; the action card's foot 12 pt under its last descenders (about 603), measured by the builder; page 2's opener entry takes "01" in the label style. P02's recast of P02.5 is the editor's (Words for).
 
+### Item 3: the new and raised templates, 01:35 to 01:48 UTC
+
+`20261205_Chapter-24-Twenty-Page-Specs.md`:
+- **Hand-over 2** (rewritten 01:44 UTC, rail first): the rail mirrored to the outside edge (verso columns 1 to 3, recto 10 to 12), its four kinds (definition, cross-reference, note, source), its datum and placement, run-in heads, reading order (main text, then the rail, addendum 7.1), and for every page which bands are full and which take the rail; six styles added to the print scale (Act numeral 264, Figure XXL 198, Figure XL 99, Headline XL 44/49.5, Quote XXL 44/49.5, rail head); the dark grounds with Prussian's four conditions; the booklet map; names for the rule plates' part views (`p01-masthead` to `p19-strip`).
+- **Hand-over 3**: R01 (acts as cover lines, the date), R02 (three act columns, the booklet map, a row for the pages outside the acts), R03 (three findings, one an act, on page 2's baselines), R04 (the question as focal, the numeral in Dim Newsprint, one pillar an act, Prussian's rule), R05 (the quote heads the page at 44/49.5; the photograph form keeps chat 15a's corrected R05), R09 (a case study as one page or a spread: pages 6 and 7 share the figure band and the chart band), T14 Reading key.
+- **Hand-over 4**: R06's full-page form (page 10), R07 raised (page 11: the spread's headline and reading guide, the bars in the subject ink, the rail table, the aside), R08 raised (198 pt counts, cards with one field), T15 Timeline, R10's no-card form (numerals at Figure M, a cross-reference beside each move), T16 The ask, T17 Follow-through, R11 raised (end matter), T18 About this brief, R12 unchanged.
+- **Hand-over 5**: section 2.7's lengths table with 20 pages (and 16 and 24 redrawn from the seventeen templates); section 2.8's production for five sheets (imposition by sheet, creep about 1.9 pt, show-through, the reading file's order, preflight additions, the side-by-side proof); the reader's eleven views and the pacing strip at 20 pages (44 by 57 px a page, 960 px).
+
 ## Requests
 
 | To | File, key | What to do | Written |
 |---|---|---|---|
 | Editor | `phase4_ch24_words.py`, `ORDER` | Set the twenty slugs of DD15-C2 (my "Contracts") in that order, and the added pages' words from the twenty-page specs as each hand-over lands. Page 4's opener keeps "Who do they answer to?"; pages 8 and 14 need opener titles in the atlas's voice (working: "What does the record show?" and a title for the turn to action), each two lines of at most 15 characters at 69 pt | 01:29 UTC |
 | Editor | `phase4_ch24_words.py`, every page | `tone`: `prussian` for page 8 | 01:29 UTC |
+| Editor | `phase4_ch24_words.py` | After the revised order (01:44 UTC): page 19's slug is `about` ("About this brief"); page 7's template is `case-study`; the cover's `acts` and `date`; page 3's `findings` (three, one an act, each `figure`, `head`, `text`, `pages`); page 5 has no headline (its quote heads the page; the claim may become the first part's head); page 7's figure 0 and its words; page 9's headline answers page 8's question; page 11's headline names both halves of the spread; the recto feet's part names ("Part one: The question" and so on, "End matter" on 18 and 19); every note as a rail entry (`rail`: kind, head, text); page 13's rail entry with the clerk's stated reason for the March 2026 change, from the invented record | 01:45 UTC |
+| Data lead | S100 | Page 10's full-page form: the four lanes at 641 px, drawn within 756 kit px tall (594 pt, from 82.5 to 676.5), so the source line keeps 693; you measured 760 px, so 4 px must come out (a lane head's padding or a row's gap), or tell me the smallest it draws | 01:45 UTC |
+| Data lead | S108, S109, data file | Page 6 and 7's drawings share a top and their measure lines a baseline (hand-over 3); page 7's figure is the hours a week when the service is open and the household is free, 0 on your proposed day, set large from the data file; page 7's open hours must be the hours page 11's 40 units buy (Should 9) | 01:45 UTC |
 | Data lead | DV15 rulings | P01's back face: each count at its bar's end (DV15a-1, item 4; my correction 7). I take your DV15-3 form: the six counts at the bars' ends, the total (50 states) in the measure line, the table equivalent in the reading PDF's text and the alt; no printed States column. And S106 at the desk arrangement: I give it columns 1 to 12 of the back face (504 pt, 641 px) for the bars, with the type notes under the bars in one 12-column block and the sources from 594 (the 15a specs' P01 back rows, corrected in place, chat 15) | 01:29 UTC |
 | Data lead | DV15 rulings | S04 on the data slide: the desk arrangement across 12 slide columns, 1680 px at s = 2.8 = 600 kit px (my correction 9), from 504 to at most 984 px; please confirm it draws within 480 px tall there | 01:29 UTC |
 | Data lead | New specs from S108 | The twenty-page edition's charts: page 6's flow (the household's 100 units to 20, a `waterfall` or S01's context bars, your call), page 7's day in hours (`range-bar` or `timeline`: the hours the service is open against the hours one household is free, over one day), page 13's timeline (`timeline`: the decision's dated steps), page 3's three figures if the kit draws them (`by-the-numbers` or `indicator-row`), page 16's date if a `calendar` serves. Hand-over 2 gives each one's box and width | 01:29 UTC |
@@ -113,4 +148,14 @@ Also corrected, the creative director's small misses (fault 10): the tent's lock
 
 ## Tested
 
+- 01:16 to 01:21 UTC: each in-place correction to `20261201_Chapter-24-25-Specs.md` applied by a script that asserted the old row existed once before replacing it; nothing else in the file moved.
+- 01:28 UTC: `python3 -I work/build/scripts/phase-4/phase4_ch24_build.py` (running order checked: 20 pages, no dark pages facing, one working red and one lockmark a spread, openers on versos, no red on Prussian), `--page-words A44` (keys series, locked, pages, reader, order, report, pacing_alt), `--page-words all` (A44 and A03); `phase4_ch25_build.py --page-words all` (A45 to A49). Rerun after the revised order at 01:44 UTC: passes.
+- 01:30 UTC: big figures and headlines measured with fontTools on Inter Display ExtraBold as a stand-in for Inter Tight (the served WOFF2 files need brotli, which is not installed): "40" at 126 pt 161.6 pt of ink, "20" at 198 pt about 240 pt, "02" at 264 pt 313 pt; headlines at 44 pt about 20 pt a character. Script: `/tmp/claude-0/s/581598346887/scratchpad/c15/design-director/tools/measure.py`.
+- 01:49 UTC: `check/numbers20.py` (scratch): every block's first baseline on its grid, its last line at or above 693, its columns inside the live width, and no two blocks overlapping in the same columns, on pages 2 to 19 as hand-overs 3 and 4 set them; plus 14 derived checks (cap clearances under rules, the page 10 drawing at 756 kit px, the quote's hang inside the safe line, the rail's widths, the band's red share of 1.72 percent, the map and strip widths). 0 failed (one expected value I had typed wrong, 28.2 for 28.7, corrected and rerun). Output: `/tmp/claude-0/s/581598346887/scratchpad/c15/design-director/check/numbers20-output.txt`.
+
 ## Not tested
+
+- No page drawn: the twenty-page specs are checked by script only; Engineer R's renderer and the creative director's first look are the drawn checks.
+- Line widths at the served Inter Tight: measured on a stand-in font, about 1 percent wide.
+- Whether S100's lanes draw within 756 kit px, S108 and S109 within the chart band, and S110's March 2026 row can land on 462 (the data lead's, Requests).
+- Color shares across the twenty pages: estimated, not measured.

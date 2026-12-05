@@ -6,7 +6,7 @@ Engineer P (oa-engineer): chapter 25's pieces, print color, the press PDF tool, 
 
 **Checkpoint plate: done, 01:40 UTC.** P01, the explainer (A45, `work/build/app-kit/specs/a45-explainer.json`, type `print-piece`, `renderers/print-piece.mjs`), both faces through the kit from the editor's words (`phase4_ch25_build.py --page-words A45`) with the data lead's S107 drawn on the front and S106 still a stand-in on the back. **Bytes as placed:** the front's frame 12,641 bytes, the back's 9,915 (the kit's count for the plate as placed: 28,756 bytes for both faces with their wrappers); the type's style once, `work/build/app-kit/plates/print-piece.css`, 5,814 bytes before the hook scopes it; the two identity symbols it uses are already carried (the wordmark's display master by A27 and A37, the 24 px lockmark by A05 to A07), so 0 new. The plate is marked provisional (content file `"provisional": true`): S107's drawing ends at 571 pt where DD15a-4.1 gave it 52 pt, so the front's hearing and check lines overlap the ask card (Requests), and the back's chart is a stand-in until S106 lands. Exports in `work/build/exports/phase-4/` with manifest entries (four files; check-dimensions.py: 195 of 195 pass): the two proof PNGs at 1,632 by 2,112 px, the reading PDF (58,309 bytes, tagged, two pages at trim) and the press PDF (3,752,360 bytes: the GRACoL profile embedded as the output intent is most of it).
 
-01:41 UTC: items 1 and 4 done; next item 2 (the reading-PDF step) and item 3 (CR-11 on A43).
+01:47 UTC: items 1, 2, 3 and 4 done (item 4 provisional on S107's height). Next: item 5, chapter 25's other pieces (A46 letterhead, A47 slides, A48 poster, A49 tent) on the design director's corrected numbers, then item 6's write-up and item 7 if the data lead asks.
 
 ## Routine calls
 
@@ -41,13 +41,28 @@ It writes OUT.pdf (PDF 1.6, CMYK, PDF/X-4 parts) and prints the preflight as JSO
 
 **What it writes.** Token colors as DeviceCMYK from `work/build/app-kit/color/20261205_Print-Inks.json`; Charcoal type, and Charcoal rules, keylines and lines of 1 pt or less, as C0 M0 Y0 K100 overprinting; Charcoal floods and marks wider than 1 pt in the four-color build; every other ink knocking out; images, shadings and anything left in RGB through the profile, relative colorimetric with black point compensation; TrimBox 9 pt inside the page and BleedBox at the page; the output intent with the profile embedded; `/GTS_PDFXVersion (PDF/X-4)`, `/Trapped /False`, the XMP `pdfxid:GTS_PDFXVersion`, dates, `xmpMM:DocumentID`, `VersionID` and `RenditionClass`; links and tags dropped (the press file carries neither). No validator here checks PDF/X-4 itself: veraPDF reads PDF/A and PDF/UA only (Not tested).
 
-**The reading file** (item 2): the same `print_font_css()`, a trim-size page (816 by 1,056 px), then `reading_pdf()` from the same module, written up here when it lands.
+### The reading file, for Engineer R (written 01:47 UTC)
+
+**Draw it** at trim (816 by 1,056 px a Letter page), single pages in reading order, `page.pdf({ ..., tagged: true, outline: true })`, with `print_font_css()` in the HTML. Hide what is furniture, not reading, with `aria-hidden="true"`: the running foot, the folio, rules, hairlines, the repeated lockmark, decoration. Chromium leaves those out of the tags, and the step below marks each as an artifact. Everything a reader needs stays visible to the tags (headings from H1, figures with `role="img"` and `aria-label` or `alt`, tables with `th scope`, the Illustrative label inside its item's element, AL15a-11).
+
+**Then the step:**
+
+```js
+import { reading_pdf, verapdf } from './print-parts.mjs';
+const u = reading_pdf(file, { title, w: 816, h: 1056, date: spec.export_date, foot_zone: 74 });   // 74 pt: the band under the foot's hairline at 726
+const v = verapdf(file);   // { ok, failed: [{ rule, description, count }] }
+```
+
+or `python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf "Title" 816 1056 --write --ua --foot-zone 74 --date YYYYMMDD [--links '["words", ...]'] [--actual ...] [--outline ...]`, then `/opt/verapdf/verapdf --flavour ua1 FILE.pdf`. What `--ua` writes: every painting operation outside the tags as an artifact (in the foot zone `/Artifact <</Type /Pagination /Subtype /Footer>>`, above it `/Type /Layout`), the XMP with `pdfuaid:part` 1, `dc:title` and the dates, each `/Link`'s `/Contents` (the words its rectangle covers, or `--links` in order) and `/Tabs /S` on its page. Its report adds `"ua": {artifacts_pagination, artifacts_layout, pdfuaid_part, link_contents}`. Without `--ua` the tool does exactly what it did before.
 
 ## Words for
 
 ## Done
 
 - **Item 1, the press tool** (01:31 UTC): `work/build/app-kit/tools/press_pdf.py` (new), `work/build/app-kit/renderers/print-parts.mjs` (new, the renderers' entry to it), `work/build/app-kit/color/print_inks.py` and `20261205_Print-Inks.json` (new, the inks it writes). Proved on a probe page (`$EP/probe/ttf.pdf`, Chromium 630 by 810 pt with body, headline, quote, rules, a red bar with its keyline, a 50 percent Charcoal box, an SVG with a tint and 13 px text, a 1,500 by 500 px picture at 360 by 120 pt, a CSS gradient and a Charcoal flood with Newsprint words): PDF 1.6; TrimBox 9 9 621 801 and BleedBox 0 0 630 810 by pdfinfo; five fonts, all CID TrueType, embedded, subset, with Unicode maps by pdffonts; color spaces DeviceCMYK only, no RGB anywhere; the picture at 300 ppi, DeviceCMYK; the gradient faulted at 180 ppi, as it should; 8 black-plate type paints, 1 black-plate rule and 2 black-plate strokes overprinting with OPM 1 and no other paint overprinting; on Ghostscript's separations every one of 125 runs of black-plate type reads K 100 with cyan at the ground's 13.7 (the Newsprint ground) or 43.1 (the Prussian tint), never 0 or 84; largest total ink 276.1 percent (K100 keyline over the red), under 280; two builds byte for byte the same.
+
+- **Item 2, the reading-PDF step** (01:47 UTC): `work/build/app-kit/tools/pdf_tags.py` extended (never copied) with `--ua` and `--foot-zone`, `--links` (the docstring and "Contracts" say what each writes); `renderers/print-parts.mjs` `reading_pdf()` and `verapdf()`. veraPDF 1.30.4, `--flavour ua1`, on A45's reading PDF as Chromium wrote it: **fails two rules**, ISO 14289-1 7.1 test 3 (54 content items neither tagged nor marked as artifacts: the page grounds, rules, the lockmark and the hidden foot) and clause 5 test 1 (no PDF/UA identification in the XMP). After `--ua --foot-zone 74`: **compliant**, no rule failed (58 artifacts on the probe run; 166 pagination and 24 layout on the build, with the foot hidden from the tags). A45's build runs the step and veraPDF on every reading PDF and faults on any failed rule.
+- **Item 3, CR-11** (01:46 UTC): `work/build/app-kit/tools/print_fonts.py` (new) makes the static TrueType faces; `renderers/document.mjs` sets them in A43's PDF only (two lines: the import and the PDF page's `<style>`; the frames and the plate keep the WOFF2 faces); `tools/pdf_tags.py` reads two-byte glyph ids so the halo and ActualText steps still find their text (`_decoder`), and drops a Type 3 face no text on its page sets any more once its halo copy is paths (`drop_unused_type3`; the halo's stroked copy is still a Type 3 font in Chromium's file). A43 rebuilt alone (`oa-app.mjs build A43`, under the lock): **pdffonts lists four faces, all CID TrueType** (InterTight-ExtraBold, Inter-Bold, Inter-Regular, Inter-SemiBold), against eleven Type 3 Inter faces and one CID TrueType before; no "Bad bounding box" warning from poppler; 179,133 bytes, against 279,908. **The pages draw the same:** pdftoppm renders of the old file (git HEAD, SHA-256 ac1adb99...) and the new at 96 and 288 dpi, compared pixel by pixel: at 288 dpi at most 0.009 percent of a page's pixels differ by more than 64 of 255 levels (page 4; 0.000 to 0.003 on the others), every one on a glyph's edge (inspected at 2x on pages 2 and 4); at 96 dpi 0.014 to 0.093 percent. The text: pdftotext reads the same 302 words in both (as a multiset; the raw reading order of the chart's labels moved, the layout text moved one line); halo steps 5, ActualText 6 of 6 with none missing, 6 bookmarks as before. Tags as before: tagged, en-US, the title, figures 7 of 7 with alt, H1 and five H2s, a table. export_checks.py: 6 of 6 PDF pages pass. The plate `a43.json` changes only in `written` and `inputs` (document.mjs's hash, print-parts.mjs added); its views, symbols and style are byte for byte the old ones, and the manifest's A43 entry is unchanged. Every PDF this chat writes through my renderers and Engineer R's (contract above) sets the same faces.
 
 ## Requests
 
@@ -63,6 +78,9 @@ It writes OUT.pdf (PDF 1.6, CMYK, PDF/X-4 parts) and prints the preflight as JSO
 |---|---|---|---|---|---|---|
 
 ## Tested
+
+- 01:41 to 01:47 UTC: veraPDF `--flavour ua1` on A45's reading PDF before and after `--ua` (fails 2 rules, then compliant); on A43's PDF before and after CR-11 (both FAIL ua1, as A43 was never built to PDF/UA, AL-67; not this item).
+- 01:43 to 01:47 UTC: A43 built with the static faces into scratch and for real; pdffonts, pdftotext, pdftoppm at 96 and 288 dpi against git HEAD's file; export_checks.py on its six PDF pages; the plate's keys compared.
 
 - 01:18 to 01:30 UTC: Ghostscript 10.02.1's PDF/X options, profile options, intents and black point compensation on test files (`$EP/gs-test/`); Chromium 630 by 810 pt probe PDFs with the WOFF2 and the static TrueType faces (`$EP/probe/`, pdffonts read both); the press tool's build, check and determinism on the probe.
 

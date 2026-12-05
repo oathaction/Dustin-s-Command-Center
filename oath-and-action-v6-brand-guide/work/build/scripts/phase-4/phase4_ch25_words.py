@@ -168,10 +168,11 @@ PIECES = {
     'P03': {
         'name': 'Slide, cover',
         'wordmark_read_aloud': WORDMARK_READ,
-        'kicker': 'Briefing · October 28, 2026',
+        # Rule 01.21: a content label, then the topic after a middle dot; the hearing's date moves to the audience line.
+        'kicker': 'Explainer · Open primaries',
         'title': ['Who votes in the primary', 'that decides the seat?'],
         'tagline': TAGLINE,
-        'audience': [_run('For the committee’s hearing on H.99011', LABEL)],
+        'audience': [_run('For the committee’s hearing on H.99011', LABEL), _run(' on October 28, 2026')],
         'lockmark_read_aloud': LOCKMARK_READ,
         'speaker_notes': [
             [_run('This briefing asks who votes in the primary that decides the seat. It explains the rule '
@@ -216,7 +217,9 @@ PIECES = {
     # ============================================================================== P06, the event poster
     'P06': {
         'name': 'Event poster',
-        'kicker': [_run('Community workshop · Free', LABEL)],
+        # Rule 01.21 and Rule 01.22: an Act piece's kicker is its label alone; the workshop is invented, so the label
+        # follows it, and "Free" moves to the time line.
+        'kicker': [_run('Act · How to take part', LABEL)],
         'wordmark_read_aloud': WORDMARK_READ,
         'headline': ['The hearing', '& the vote.'],
         'standfirst': ('A workshop for anyone testifying for the first time: what to say, how long you get and where to '
@@ -234,7 +237,7 @@ PIECES = {
             ],
         },
         'date': [_run('Thursday, November 5', LABEL)],
-        'time': '6:30 to 8 p.m.',
+        'time': '6:30 to 8 p.m. · Free',
         'place': [_run('Wrenfield Public Library', LABEL)],
         'room': 'Meeting Room',
         'bring': {'label': 'Bring a question', 'line': 'About any rule that shapes your week'},

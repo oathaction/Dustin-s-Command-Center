@@ -3,7 +3,7 @@
  "type": "document",
  "title": null,
  "css": "document.css",
- "written": "2026-12-04T21:34:50.549Z",
+ "written": "2026-12-05T01:46:33.612Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the margin and the band",
  "words": [
@@ -183,9 +183,10 @@
  "inputs": {
   "work/build/app-kit/lib.mjs": "0dcf05ec87c9b8217bc87efab7e3359606e91c221b0a3a952ba551efb9d25765",
   "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
-  "work/build/app-kit/renderers/document.mjs": "922f4677bd4324a48f54b51ddce29f068b16fd28fcfaf7dd281fb804328a1326",
+  "work/build/app-kit/renderers/document.mjs": "f9be45662dbf0d77c18a2107d610254fc3f3bc8d73da34c02a903c2f27d5396d",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
   "work/build/app-kit/renderers/kit-frame.mjs": "cdd13ca9fe5244dbbedd336c47a5c8b93612f6442f52884f085b942b46ce454c",
+  "work/build/app-kit/renderers/print-parts.mjs": "6d244127fc03e3ac6816f10da5350ce79af8f84a545fe94f2665b8710308104d",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "37a0e93686e058c7570af08f00fcca170142c44eb386052d330a061675271e4c",

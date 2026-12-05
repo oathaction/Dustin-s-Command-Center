@@ -41,11 +41,13 @@
   },
   {
    "n": 6,
-   "template": "case-study"
+   "template": "case-study",
+   "figure_part": "household"
   },
   {
    "n": 7,
-   "template": "feature-chart"
+   "template": "feature-chart",
+   "figure_part": "day_week"
   },
   {
    "n": 8,
@@ -111,5 +113,52 @@
  "plate_head": "Research brief 01, the report on US Letter: twenty pages drawn by the application kit",
  "plate_line": "Each page drawn at 96 px to the inch on the report's page system: Letter trim, mirrored margins, twelve columns and a 16.5 pt baseline.",
  "craft": "warn",
- "press": "warn"
+ "press": "warn",
+ "parts": {
+  "p01-masthead": {
+   "page": 1,
+   "parts": [
+    "masthead",
+    "numeral",
+    "kicker",
+    "title"
+   ]
+  },
+  "p02-map": {
+   "page": 2,
+   "parts": [
+    "map"
+   ]
+  },
+  "p03-finding": {
+   "page": 3,
+   "parts": [
+    "finding-0"
+   ]
+  },
+  "p04-numeral": {
+   "page": 4,
+   "parts": [
+    "numeral",
+    "pillar",
+    "pillar-word"
+   ]
+  },
+  "p05-rail": {
+   "page": 5,
+   "parts": [
+    "main",
+    "rail"
+   ]
+  },
+  "p11-head": {
+   "page": 11,
+   "parts": [
+    "head",
+    "evidence",
+    "headline",
+    "measure"
+   ]
+  }
+ }
 }

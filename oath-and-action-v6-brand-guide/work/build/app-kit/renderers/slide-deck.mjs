@@ -1,0 +1,284 @@
+// Slide deck renderer (chat 15, Engineer P; DD15a-4.3 with the design director's chat 15 corrections; AL15a-10; DV15a-3,
+// DV15a-12; DV15-3): A47, the three slides of chapter 25 (P03 cover, P04 content, P05 data) as one deck.
+//
+// Each slide draws at 1,920 by 1,080 px on the slide grid (120 px side margins, 96 px top and foot, twelve columns of 118 px
+// with 24 px gutters, a 24 px baseline) and the slide scale, every text block placed by its first baseline. Slides stay in
+// sRGB (DV15a-3). Words: phase4_ch25_build.py --page-words A47 (the editor's P03 to P05); a word not written yet prints as
+// its key in brackets and is listed. S04 is the chart kit's own drawing at 600 kit px, set 2.8 times (1,680 px).
+//
+// Exports: each slide's PNG at 1,920 by 1,080 px; the slide PDF, tagged (AL15a-10, AL15a-8), each slide a page followed by
+// its notes page, so the whole source line and the speaker notes are text in the file, through tools/pdf_tags.py --ua and
+// checked by veraPDF; the .pptx at 13.333 by 7.5 in by tools/slides_pptx.py (python-pptx): live text in the faces named
+// Inter, Inter SemiBold, Inter Tight ExtraBold and Lora, every slide's title in its title placeholder, the shapes in reading
+// order, alt text on the pictures, the lockmark and rules marked decorative, the speaker notes; then LibreOffice renders the
+// .pptx headless, as the proof that it opens and draws.
+import fs from 'fs';
+import path from 'path';
+import { spawnSync } from 'child_process';
+import { ROOT, esc, mark } from '../lib.mjs';
+import { build_views, chart_still, page_words } from './kit-frame.mjs';
+import { print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
+
+export const type = 'slide-deck';
+const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
+const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
+const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+const W = 1920, H = 1080, S = 2.8;
+const CX = (c) => 120 + (c - 1) * 142;
+const SPAN = (k) => k * 142 - 24;
+const r3 = (x) => Math.round(x * 1000) / 1000;
+// the slide scale (px at 1,920; pt in the .pptx is px / 2)
+const STY = {
+  display: { face: 'it', w: 800, size: 120, lh: 120, track: -0.03 },
+  title: { face: 'it', w: 800, size: 80, lh: 96, track: -0.025 },
+  body: { face: 'inter', w: 400, size: 48, lh: 72, track: 0 },
+  caption: { face: 'inter', w: 400, size: 36, lh: 48, track: 0 },
+  label: { face: 'inter', w: 700, size: 36, lh: 48, track: 0.06, caps: true },
+  footer: { face: 'inter', w: 400, size: 28, lh: 48, track: 0 },
+};
+const FAM = { it: 'var(--oa-type-title-font-family)', inter: 'var(--oa-type-body-font-family)' };
+const FACE = { it: [0.96875, 0.24121], inter: [0.96875, 0.24121] };
+function blo(st) {
+  const s = STY[st], [a, d] = FACE[s.face], ra = Math.round(a * s.size), rd = Math.round(d * s.size);
+  return Math.floor((s.lh - (ra + rd)) / 2) + ra;
+}
+const top_px = (st, bl) => r3(bl - blo(st));
+// a style's record for the .pptx (weight as "weight": "w" is a block's width)
+const SREC = (st) => { const s = STY[st]; return { face: s.face, weight: s.w, size: s.size, lh: s.lh, track: s.track, caps: !!s.caps }; };
+
+const STANDS = [];
+function wd(o, key, where) {
+  const v = key.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+  if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v;
+  const k = `⟦${where}.${key}⟧`;
+  STANDS.push(k);
+  return k;
+}
+const nbfig = (h) => h.replace(/(\S) (\d)/g, '$1 $2');
+const tx = (s) => nbfig(esc(s));
+const chip = (w) => `<span class="sd-chip">${esc(w)}</span>`;
+function runs(v) {
+  if (typeof v === 'string') return tx(v);
+  if (!Array.isArray(v)) return '';
+  return v.map((r) => {
+    if (typeof r === 'string') return tx(r);
+    const t = tx(r.text || '');
+    if (!r.label) return t;
+    const m = t.match(/^([\s\S]*?)(\S+)$/);
+    return m ? `${m[1]}<span class="sd-glue">${m[2]}${chip(r.label)}</span>` : t + chip(r.label);
+  }).join('');
+}
+// the same runs for the .pptx: [{ text, label? }]
+const runs_of = (v) => (typeof v === 'string' ? [{ text: v }] : Array.isArray(v) ? v.map((r) => (typeof r === 'string' ? { text: r } : r)) : []);
+const plain = (v) => runs_of(v).map((r) => `${r.text || ''}${r.label ? ` (${r.label})` : ''}`).join('');
+
+// one text block by its first baseline (px), and its record for the .pptx
+function T(deck, st, x, bl, w, v, o = {}) {
+  const lines = Array.isArray(v) && v.length && typeof v[0] === 'string' && o.lines ? v : null;
+  const html = lines ? lines.map(tx).join('<br>') : runs(v);
+  deck.push({ kind: 'text', style: st, x, bl, top: top_px(st, bl), w, lines: lines || null, runs: lines ? null : runs_of(v), align: o.align || 'left',
+    role: o.role || 'text', ink: o.ink || null, ...SREC(st) });
+  const tag = o.tag || 'p';
+  return `<${tag} class="sd-t sd-${st}${o.cls ? ' ' + o.cls : ''}" data-bl="${bl}"${o.attrs ? ' ' + o.attrs : ''} style="left:${r3(x)}px;top:${top_px(st, bl)}px;width:${r3(w)}px${o.align === 'right' ? ';text-align:right' : ''}">${html}</${tag}>`;
+}
+function M(deck, rel, x, y, w, h, o = {}) {
+  deck.push({ kind: 'mark', file: rel, x, y, w, h, alt: o.label || null, decorative: !o.label, ink: o.ink || null, key: o.key });
+  return mark(rel, { cls: `sd-mk${o.cls ? ' ' + o.cls : ''}`, label: o.label || null, red: o.red || null, attrs: `data-part="${o.part || 'mark'}" style="left:${r3(x)}px;top:${r3(y)}px;width:${r3(w)}px;height:${r3(h)}px"` });
+}
+
+export function css() {
+  return `
+.sd{position:relative;box-sizing:border-box;width:${W}px;height:${H}px;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-synthesis:none}
+.sd.sd-prussian{background:var(--oa-color-surface-prussian);color:var(--oa-color-text-primary-on-prussian)}
+.sd>*{position:absolute;margin:0}
+.sd p,.sd h1,.sd h2{margin:0}
+.sd-t{position:absolute;margin:0;white-space:normal;text-wrap:pretty;hyphens:manual}
+${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-style:normal;font-weight:${s.w};font-size:${s.size}px;line-height:${s.lh}px;letter-spacing:${s.track}em;${s.caps ? 'text-transform:uppercase;' : ''}}`).join('\n')}
+.sd-glue{white-space:nowrap}
+.sd-chip{display:inline-block;box-sizing:content-box;margin-left:18px;padding:6px 12px 3px;border:2px solid currentColor;font-family:var(--oa-type-label-font-family);font-weight:700;font-size:36px;line-height:28px;letter-spacing:0.06em;text-transform:uppercase;vertical-align:baseline;white-space:nowrap}
+.sd-mk{position:absolute;display:block;overflow:visible;color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint);--link:var(--oa-color-palette-stone)}
+.sd-prussian .sd-mk{color:var(--oa-color-palette-white);--amp:var(--oa-color-palette-white);--lever:var(--oa-color-palette-white);--link:var(--oa-color-palette-white)}
+.sd-ev{white-space:nowrap}
+.sd-evchip{display:inline-block;padding:6px 12px 3px;line-height:28px;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
+.sd-evgrade{margin-left:18px}
+.sd-chart{position:absolute}
+.sd-chart .oac-svg{display:block;max-width:none}
+.sd .sd-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
+.sd-notes{position:relative;box-sizing:border-box;width:${W}px;height:${H}px;padding:96px 120px;background:var(--oa-color-surface-white);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family)}
+.sd-notes h2{margin:0 0 24px;font-family:var(--oa-type-title-font-family);font-weight:800;font-size:48px;line-height:72px}
+.sd-notes p{margin:0 0 24px;font-size:32px;line-height:48px;max-width:1500px}
+`;
+}
+
+// ------------------------------------------------------------------------------------------------- the three slides
+function cover(s, deck, where) {
+  let h = '';
+  const k = 36 / 100;      // L1's display master at cap height 36 px
+  h += M(deck, WORDMARK, 120, 144 - 104 * k, r3(978.31 * k), r3(108 * k), { label: plain(wd(s, 'wordmark_read_aloud', where)), part: 'wordmark', ink: 'white', key: 'wordmark-white' });
+  h += T(deck, 'label', 120, 336, SPAN(12), wd(s, 'kicker', where), { role: 'kicker', ink: 'white' });
+  h += T(deck, 'display', 120, 456, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title', ink: 'white' });
+  h += T(deck, 'body', 120, 672, SPAN(12), wd(s, 'tagline', where), { role: 'body', ink: 'white' });
+  h += T(deck, 'caption', 120, 912, SPAN(12), wd(s, 'audience', where), { role: 'body', ink: 'white' });
+  h += M(deck, LOCK48, 1752, 936, 48, 48, { part: 'sign-off', ink: 'white', key: 'lockmark-white' });
+  return { html: h, ground: 'prussian' };
+}
+function head(s, deck, where) {
+  // Rule 08.2's page header: the lockmark's 48 px master at x 120, y 96 to 144, the section label beside it on 132
+  return M(deck, LOCK48, 120, 96, 48, 48, { part: 'lockmark', ink: 'newsprint', key: 'lockmark' })
+    + T(deck, 'label', 192, 132, SPAN(7), wd(s, 'section_label', where), { role: 'header' });
+}
+function content(s, deck, where) {
+  let h = head(s, deck, where);
+  h += T(deck, 'display', 120, 360, SPAN(4), wd(s, 'section_number', where), { role: 'number', attrs: 'aria-hidden="true"' });
+  h += T(deck, 'title', 120, 480, SPAN(10), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
+  h += T(deck, 'body', 120, 672, SPAN(8), wd(s, 'body', where), { role: 'body', attrs: 'data-k="body"' });
+  h += T(deck, 'caption', 120, 1032, SPAN(8), wd(s, 'source_line', where), { role: 'source', cls: 'sd-nowrap' });
+  h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
+  return { html: h, ground: 'newsprint' };
+}
+async function data(s, deck, where, faults, spec) {
+  let h = head(s, deck, where);
+  // the evidence chip and grade line, right-aligned at x 1800 on the header's baseline
+  const ev = `${tx(wd(s, 'evidence_label', where))}`, gl = tx(wd(s, 'grade_line', where));
+  deck.push({ kind: 'text', style: 'caption', x: 1800 - SPAN(8), bl: 132, top: top_px('caption', 132), w: SPAN(8), runs: [{ text: plain(s.evidence_label), chip: true }, { text: '  ' + plain(s.grade_line) }], align: 'right', role: 'evidence', ...SREC('caption') });
+  h += `<p class="sd-t sd-caption sd-ev" data-bl="132" style="left:${1800 - SPAN(8)}px;top:${top_px('caption', 132)}px;width:${SPAN(8)}px;text-align:right"><span class="sd-evchip sd-label">${ev}</span><span class="sd-evgrade">${gl}</span></p>`;
+  h += T(deck, 'title', 120, 264, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
+  h += T(deck, 'caption', 120, 432, SPAN(12), wd(s, 'measure_line', where), { role: 'measure' });
+  const id = String(spec.chart || 's04').toLowerCase();
+  const d = await chart_still(id, 600);
+  faults.push(...d.faults.map((x) => `${id} at 600 kit px: ${x}`));
+  const cw = r3(d.w * S), ch = r3(d.h * S);
+  if (504 + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall from 504, past 984`);
+  let svg = d.svg.replace(/<svg\b/, `<svg style="width:${cw}px;height:${ch}px"`);
+  svg = svg.replace(/\s(role|aria-labelledby|aria-describedby|aria-label|aria-hidden)="[^"]*"/g, '').replace(/<title>[\s\S]*?<\/title>|<desc>[\s\S]*?<\/desc>/g, '')
+    .replace(/<svg\b/, `<svg role="img" aria-label="${esc(plain(wd(s, 'chart_alt', where)))}"`);
+  h += `<div class="sd-chart oa-surface-newsprint" data-part="chart" style="left:120px;top:504px;width:${cw}px;height:${ch}px">${svg}</div>`;
+  deck.push({ kind: 'chart', x: 120, y: 504, w: cw, h: ch, alt: plain(wd(s, 'chart_alt', where)), key: 'chart' });
+  h += T(deck, 'caption', 120, 1032, SPAN(8), wd(s, 'source_line', where), { role: 'source', cls: 'sd-nowrap' });
+  h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
+  return { html: h, ground: 'newsprint', kit_css: d.css };
+}
+
+const KEYS = ['cover', 'content', 'data'];
+export async function render(spec) {
+  STANDS.length = 0;
+  let all = {};
+  try { all = page_words(GEN25); } catch (e) { all = {}; }
+  const Wd = all[spec.id] || {};
+  const slides = Wd.slides || [{}, {}, {}];
+  const faults = [], views = [], decks = [], html = {};
+  let kit_css = '';
+  for (let i = 0; i < 3; i++) {
+    const s = slides[i] || {}, deck = [], where = `${spec.id}.slides.${i}`;
+    const out = i === 0 ? cover(s, deck, where) : i === 1 ? content(s, deck, where) : await data(s, deck, where, faults, spec);
+    if (out.kit_css) kit_css = out.kit_css;
+    const key = KEYS[i];
+    html[key] = `<div class="sd${out.ground === 'prussian' ? ' sd-prussian' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${key}">${out.html}</div>`;
+    const alt = s.alt || `⟦${where}.alt⟧`;
+    if (!s.alt) STANDS.push(`⟦${where}.alt⟧`);
+    decks.push({ key, ground: out.ground, title: plain(Array.isArray(s.title) ? s.title.join(' ') : s.title || `⟦${where}.title⟧`), notes: (s.speaker_notes || []).map(plain), shapes: deck, name: s.name || key });
+    views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
+      export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export' },
+      layers: [{ x: 120, y: 96, w: 1680, h: 888, label: '⟦legend: the slide grid’s margins⟧' }] });
+  }
+  return { id: spec.id, type, css: css(), kit_css, place_kit_css: false, views, faults, html, decks, W: Wd, stands: [...new Set(STANDS)],
+    words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: '⟦legend switch⟧' };
+}
+
+// ------------------------------------------------------------------------------------------------- build
+export async function build(args) {
+  const { r, spec, o, browser, dir, manifest, stem, facts, tokens } = args;
+  const out = await build_views(args);
+  const faults = [...out.faults];
+  if (r.stands.length) console.log(`  ${spec.id}: ${r.stands.length} stand-in(s): ${r.stands.join(' ')}`);
+  facts.stands = r.stands;
+  const date = o.date_set ? o.date : (spec.export_date || o.date);
+  const title = plain(r.W.title || `⟦${spec.id}.title⟧`);
+  // the pictures the .pptx places, each drawn by Chromium from the slide's own markup at twice size: the marks and the chart
+  const pics = path.join(dir, 'pptx-pictures');
+  fs.mkdirSync(pics, { recursive: true });
+  const fonts = print_font_css();
+  const page = (body, w, h) => `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fonts}</style><style>${tokens}</style><style>${r.kit_css}</style><style>html,body{margin:0;padding:0;background:transparent}${r.css}</style></head><body>${body}</body></html>`;
+  for (const [i, d] of r.decks.entries()) {
+    const key = d.key;
+    const f = path.join(dir, `pics-${key}.html`);
+    fs.writeFileSync(f, page(r.html[key], W, H));
+    const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+    await p.goto('file://' + f, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    // hide everything but one shape, then capture its box on a transparent ground
+    for (const [j, sh] of d.shapes.entries()) {
+      if (sh.kind !== 'mark' && sh.kind !== 'chart') continue;
+      const sel = sh.kind === 'chart' ? '.sd-chart' : `.sd-mk[data-part]`;
+      const file = path.join(pics, `${key}-${j}.png`);
+      await p.evaluate(({ sel, x, y }) => {
+        document.querySelector('.sd').style.background = 'transparent';
+        document.querySelectorAll('.sd > *').forEach((e) => { e.style.visibility = 'hidden'; });
+        const el = [...document.querySelectorAll(sel)].find((e) => Math.abs(parseFloat(e.style.left) - x) < 0.5 && Math.abs(parseFloat(e.style.top) - y) < 0.5);
+        if (el) el.style.visibility = 'visible';
+      }, { sel, x: sh.x, y: sh.y });
+      await p.screenshot({ path: file, omitBackground: true, clip: { x: sh.x, y: sh.y, width: sh.w, height: sh.h } });
+      sh.png = file;
+    }
+    await p.close();
+  }
+  // the .pptx
+  const deck_json = path.join(dir, 'deck.json');
+  fs.writeFileSync(deck_json, JSON.stringify({ title, date, w: W, h: H, slides: r.decks }, null, 1));
+  const pptx = stem(spec.export_name) + '.pptx';
+  const pptx_dest = o.export ? path.join(o.exports, pptx) : path.join(dir, pptx);
+  const pr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/slides_pptx.py'), deck_json, pptx_dest], { encoding: 'utf8' });
+  if (pr.status !== 0) faults.push('slides_pptx.py: ' + (pr.stderr || pr.stdout).trim().slice(0, 400));
+  let prep = null;
+  try { prep = JSON.parse(pr.stdout); } catch (e) { faults.push('slides_pptx.py printed no report'); }
+  if (prep) faults.push(...(prep.faults || []).map((x) => `pptx: ${x}`));
+  facts.pptx = prep;
+  // LibreOffice opens the .pptx headless and renders it, with the print faces in a fonts folder of its own
+  if (fs.existsSync(pptx_dest)) {
+    const home = path.join(dir, 'lo-home');
+    const fdir = path.join(home, '.fonts');
+    fs.mkdirSync(fdir, { recursive: true });
+    const fr = spawnSync('python3', ['-I', path.join(ROOT, 'work/build/app-kit/tools/print_fonts.py'), '--json'], { encoding: 'utf8' });
+    for (const x of JSON.parse(fr.stdout || '[]')) fs.copyFileSync(x.file, path.join(fdir, path.basename(x.file)));
+    const lo = path.join(dir, 'lo');
+    fs.rmSync(lo, { recursive: true, force: true });
+    fs.mkdirSync(lo, { recursive: true });
+    const lr = spawnSync('soffice', ['--headless', '--norestore', `-env:UserInstallation=file://${path.join(home, 'profile')}`, '--convert-to', 'pdf', '--outdir', lo, pptx_dest], { encoding: 'utf8', env: { ...process.env, HOME: home }, timeout: 240000 });
+    const lpdf = path.join(lo, path.basename(pptx_dest).replace(/\.pptx$/, '.pdf'));
+    const ok = lr.status === 0 && fs.existsSync(lpdf);
+    facts.libreoffice = { ok, status: lr.status, stderr: (lr.stderr || '').slice(0, 300), pdf: ok ? lpdf : null };
+    if (!ok) faults.push(`LibreOffice could not render the .pptx: ${(lr.stderr || lr.stdout || '').trim().slice(0, 200)}`);
+    else {
+      spawnSync('pdftoppm', ['-r', '72', '-png', lpdf, path.join(lo, 'slide')]);
+      const pf = spawnSync('pdffonts', [lpdf], { encoding: 'utf8' });
+      facts.libreoffice.fonts = (pf.stdout || '').split('\n').slice(2).filter(Boolean).map((l) => l.split(/\s+/)[0]);
+      const pi = spawnSync('pdfinfo', [lpdf], { encoding: 'utf8' });
+      facts.libreoffice.pages = +(((pi.stdout || '').match(/Pages:\s+(\d+)/) || [])[1] || 0);
+      console.log(`  ${spec.id} .pptx: ${pptx}, ${fs.statSync(pptx_dest).size.toLocaleString('en-US')} bytes; LibreOffice renders ${facts.libreoffice.pages} slide(s), fonts ${facts.libreoffice.fonts.join(', ')}`);
+    }
+    if (o.export) manifest.files.push({ file: pptx, spec: spec.id, platform: 'slides.powerpoint', format: 'pptx', slides: r.decks.length, note: 'live text, the faces named, titles in their placeholders, speaker notes (AL15a-10)' });
+  }
+  // the slide PDF: each slide, then its notes page, tagged (AL15a-10, AL15a-8)
+  const pdfbody = r.decks.map((d, i) => `<section aria-label="${esc(`Slide ${i + 1}`)}">${r.html[d.key].replace(/<h1 /g, '<h2 ').replace(/<\/h1>/g, '</h2>')}</section>`
+    + `<section class="sd-notes"><h2>${esc(`Notes for slide ${i + 1}`)}</h2>${d.notes.map((n) => `<p>${esc(n)}</p>`).join('') || `<p>${esc(`⟦${spec.id}.slides.${i}.speaker_notes⟧`)}</p>`}</section>`).join('');
+  const pdfhtml = `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fonts}</style><style>${tokens}</style><style>${r.kit_css}</style><style>@page{size:${W}px ${H}px;margin:0}html,body{margin:0;padding:0}section{break-after:page}section:last-child{break-after:auto}${r.css}</style></head><body><main><h1 class="sd-vh" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${esc(title)}</h1>${pdfbody}</main></body></html>`;
+  const pf = path.join(dir, 'slides-pdf.html');
+  fs.writeFileSync(pf, pdfhtml);
+  const file = stem(spec.export_name) + '.pdf';
+  const dest = o.export ? path.join(o.exports, file) : path.join(dir, file);
+  const p = await browser.newPage({ viewport: { width: W, height: H } });
+  await p.goto('file://' + pf, { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.pdf({ path: dest, width: `${W}px`, height: `${H}px`, printBackground: true, tagged: true, outline: true, preferCSSPageSize: true });
+  await p.close();
+  const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0 });
+  faults.push(...ur.faults.map((x) => `slide PDF: ${x}`));
+  const vp = verapdf(dest);
+  if (!vp.ok) faults.push(...(vp.failed.length ? vp.failed.map((x) => `slide PDF, veraPDF ua1: ${x.rule} (${x.count}) ${x.description}`) : [`slide PDF, veraPDF: ${vp.error || 'no report'}`]));
+  const pdff = spawnSync('pdffonts', [dest], { encoding: 'utf8' }).stdout || '';
+  if (/Type 3/.test(pdff)) faults.push('slide PDF: a Type 3 font');
+  facts.slide_pdf = { file, bytes: fs.statSync(dest).size, verapdf_ua1: vp.ok ? 'compliant' : vp.failed, tags: ur.report };
+  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, title, pages: r.decks.length * 2, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
+  console.log(`  ${spec.id} slide PDF: ${file}, ${facts.slide_pdf.bytes.toLocaleString('en-US')} bytes, ${r.decks.length * 2} pages; veraPDF PDF/UA-1 ${vp.ok ? 'compliant' : 'fails ' + vp.failed.length + ' rule(s)'}`);
+  return { ...out, faults };
+}

@@ -13,7 +13,7 @@
   "family": "tables-and-plain-words",
   "dataset": "illustrative-research-brief-01",
   "where": {
-    "part": "week"
+    "part": "day"
   },
   "sort": [
     {
@@ -21,22 +21,22 @@
       "order": "asc"
     }
   ],
-  "reader_question": "When is the service open, and when is one household free to use it?",
+  "reader_question": "When is the service open, and when is Maria T. free?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
-  "grade_line": "From the service’s posted hours and one household’s week",
-  "title": "The service is closed whenever the household is free.",
-  "measure_line": "Hours of one ordinary week, Monday to Sunday, from 7 a.m. to 10 p.m.: when the service is open, and when the household’s adults are free.",
-  "reading_guide": "Each row is a day and each column an hour. A dark square is an hour the service is open, a light one an hour the household is free. No hour is both.",
+  "grade_line": "From the service’s posted hours and one household’s day",
+  "title": "Open hours end before free hours begin.",
+  "measure_line": "One weekday from 7 a.m. to 11 p.m., in two-hour blocks: when the service is open, and when Maria T. is free.",
+  "reading_guide": "The top row marks the blocks when the service is open, and the row under it the blocks when she is free. No block holds both.",
   "notes": [
-    "The service is open Monday to Friday from 10 a.m. to 4 p.m., 30 hours a week. The household’s adults work weekdays and are home by 6 p.m., so their free hours fall on weekday evenings and weekends."
+    "The 40 units for public hours keep the service open 40 hours a week, 9 a.m. to 5 p.m. on weekdays. Maria T. works weekdays and is free from 7 to 9 p.m."
   ],
-  "source_line": "Source: Town website, the service’s posted hours, October 2026; the household’s work schedules for the same week.",
+  "source_line": "Source: Town website, the service’s posted hours, October 2026; the household’s work schedules, October 2026.",
   "illustrative": "Illustrative data",
-  "alt": "A grid of one invented week, a row a day and a column an hour from 7 a.m. to 10 p.m. The service is open Monday to Friday from 10 a.m. to 4 p.m., 30 hours. The household is free weekday evenings from 6 to 10 p.m. and all day Saturday and Sunday, 50 hours. No hour is both.",
-  "phone_note": "Where the fifteen hours do not fit across, each day lists its open and free hours by name.",
+  "alt": "A grid of one weekday in eight two-hour blocks from 7 a.m. to 11 p.m.: the service is open in the four blocks from 9 a.m. to 5 p.m. and Maria T. is free in the block from 7 to 9 p.m., so no block holds both.",
+  "phone_note": "Where the eight blocks do not fit across, each row lists its marked blocks by name.",
   "encode": {
-    "row": "name",
+    "row": "owner",
     "row_label": "name",
     "column": "block",
     "value": "state"
@@ -45,202 +45,78 @@
     "columns": [
       {
         "value": "07",
-        "label": "7 a.m.",
-        "lines": [
-          "7",
-          "a.m."
-        ]
-      },
-      {
-        "value": "08",
-        "label": "8 a.m.",
-        "lines": [
-          "8",
-          "a.m."
-        ]
+        "label": "7 to 9 a.m."
       },
       {
         "value": "09",
-        "label": "9 a.m.",
-        "lines": [
-          "9",
-          "a.m."
-        ]
-      },
-      {
-        "value": "10",
-        "label": "10 a.m.",
-        "lines": [
-          "10",
-          "a.m."
-        ]
+        "label": "9 to 11 a.m."
       },
       {
         "value": "11",
-        "label": "11 a.m.",
-        "lines": [
-          "11",
-          "a.m."
-        ]
-      },
-      {
-        "value": "12",
-        "label": "12 noon",
-        "lines": [
-          "12",
-          "noon"
-        ]
+        "label": "11 a.m. to 1 p.m."
       },
       {
         "value": "13",
-        "label": "1 p.m.",
-        "lines": [
-          "1",
-          "p.m."
-        ]
-      },
-      {
-        "value": "14",
-        "label": "2 p.m.",
-        "lines": [
-          "2",
-          "p.m."
-        ]
+        "label": "1 to 3 p.m."
       },
       {
         "value": "15",
-        "label": "3 p.m.",
-        "lines": [
-          "3",
-          "p.m."
-        ]
-      },
-      {
-        "value": "16",
-        "label": "4 p.m.",
-        "lines": [
-          "4",
-          "p.m."
-        ]
+        "label": "3 to 5 p.m."
       },
       {
         "value": "17",
-        "label": "5 p.m.",
-        "lines": [
-          "5",
-          "p.m."
-        ]
-      },
-      {
-        "value": "18",
-        "label": "6 p.m.",
-        "lines": [
-          "6",
-          "p.m."
-        ]
+        "label": "5 to 7 p.m."
       },
       {
         "value": "19",
-        "label": "7 p.m.",
-        "lines": [
-          "7",
-          "p.m."
-        ]
-      },
-      {
-        "value": "20",
-        "label": "8 p.m.",
-        "lines": [
-          "8",
-          "p.m."
-        ]
+        "label": "7 to 9 p.m."
       },
       {
         "value": "21",
-        "label": "9 p.m.",
-        "lines": [
-          "9",
-          "p.m."
-        ]
+        "label": "9 to 11 p.m."
       }
     ],
     "steps": [
       {
-        "value": "free",
-        "label": "Free"
-      },
-      {
-        "value": "open",
-        "label": "Open"
+        "value": "yes",
+        "label": "Yes"
       }
     ]
   },
   "table": {
-    "caption": "One week’s hours, when the service is open and when the household is free",
+    "caption": "One weekday in two-hour blocks",
     "columns": [
       {
         "field": "name",
-        "label": "Day",
+        "label": "Row",
         "format": "text",
         "row_header": true
       },
       {
         "field": "block",
-        "label": "Hour",
+        "label": "Two hours",
         "format": "text",
         "words": {
-          "07": "7 a.m.",
-          "08": "8 a.m.",
-          "09": "9 a.m.",
-          "10": "10 a.m.",
-          "11": "11 a.m.",
-          "12": "12 noon",
-          "13": "1 p.m.",
-          "14": "2 p.m.",
-          "15": "3 p.m.",
-          "16": "4 p.m.",
-          "17": "5 p.m.",
-          "18": "6 p.m.",
-          "19": "7 p.m.",
-          "20": "8 p.m.",
-          "21": "9 p.m."
+          "07": "7 to 9 a.m.",
+          "09": "9 to 11 a.m.",
+          "11": "11 a.m. to 1 p.m.",
+          "13": "1 to 3 p.m.",
+          "15": "3 to 5 p.m.",
+          "17": "5 to 7 p.m.",
+          "19": "7 to 9 p.m.",
+          "21": "9 to 11 p.m."
         }
       },
       {
-        "field": "state",
-        "label": "Marked",
-        "format": "text",
-        "words": {
-          "open": "Service open",
-          "free": "Household free"
-        }
+        "field": "value",
+        "label": "Hours",
+        "format": "integer"
       }
-    ],
-    "group": {
-      "by": "name",
-      "columns": [
-        {
-          "label": "Day",
-          "agg": "key"
-        },
-        {
-          "label": "Hours open",
-          "field": "state",
-          "agg": "count_eq",
-          "value": "open"
-        },
-        {
-          "label": "Hours free",
-          "field": "state",
-          "agg": "count_eq",
-          "value": "free"
-        }
-      ]
-    }
+    ]
   },
   "domain": "D04",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15-12. One invented week, the editor’s page 7 hours (the data file’s part week): each day a row, each hour from 7 a.m. to 10 p.m. a column, an hour marked Open where the service is open and Free where the household’s adults are free; no hour is both. The kit has no bar on a clock: range-bar draws estimates with their margins and timeline reads years, so the grid is the honest form. The page’s table, with the week’s totals, is S111."
+    "Chat 15, data lead: DV15-10. A day in hours for page 7: two rows across eight two-hour blocks from 7 a.m. to 11 p.m., a block marked where its row holds; no block holds both. The service’s 9 a.m. to 5 p.m. is 40 hours over five weekdays, which page 11’s 40 units buy (the creative director’s note 9; the data file’s day_week row). The page’s table (blocks down, Yes or No across) is the editor’s, and it agrees with these rows (data_check). The kit has no bar on a clock: range-bar draws estimates with margins, and timeline reads years."
   ]
 }

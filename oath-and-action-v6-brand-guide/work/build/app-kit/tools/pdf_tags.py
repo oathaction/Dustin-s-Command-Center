@@ -104,9 +104,39 @@ def _text_objects(ops):
     return out
 
 
-def _signature(ops, a, b):
-    """A text object's drawing without its font names: what a halo copy and its fill share."""
-    return [(op, [x for x in args if not isinstance(x, NameObject)] if op == b"Tf" else list(args)) for args, op in ops[a + 1:b]]
+def _signature(ops, a, b, dec=None):
+    """A text object's drawing without its font names: what a halo copy and its fill share. With dec (chat 15, CR-11), each
+    string is read as its words, so a halo copy in a Type 3 font (one-byte codes) matches its fill in a CID TrueType font
+    (two-byte glyph ids)."""
+    out, font = [], None
+    for args, op in ops[a + 1:b]:
+        if op == b"Tf":
+            font = str(args[0])
+            out.append((op, [x for x in args if not isinstance(x, NameObject)]))
+        elif dec is not None and op == b"Tj":
+            out.append((op, [dec(font, args[0])]))
+        else:
+            out.append((op, list(args)))
+    return out
+
+
+def _decoder(fonts):
+    """(font name, string operand) -> its words by the font's /ToUnicode: one-byte codes for a simple or Type 3 font, two
+    for a Type 0 font with Identity-H (chat 15, CR-11: the static TrueType faces embed as CID TrueType)."""
+    maps = {}
+
+    def dec(name, s):
+        f = fonts.get(name)
+        if f is None:
+            return None
+        f = f.get_object()
+        if name not in maps:
+            maps[name] = (_cmap(f), 2 if f.get("/Subtype") == "/Type0" else 1)
+        cm, wdt = maps[name]
+        raw = _raw(s)
+        codes = [int.from_bytes(raw[i:i + wdt], "big") for i in range(0, len(raw) - wdt + 1, wdt)]
+        return "".join(cm.get(c, "") for c in codes)
+    return dec
 
 
 def halo_paths(page, rep, writer):
@@ -128,12 +158,13 @@ def halo_paths(page, rep, writer):
     cs = ContentStream(page.get_contents(), page.pdf)
     ops = cs.operations
     tos = _text_objects(ops)
+    dec = _decoder(fonts)
     plain = {b"Tf", b"Tm", b"Td", b"Tj"}
     repl = {}
     for (a, b), (c, d) in zip(tos, tos[1:]):
         if any(op != b"q" and op != b"Q" and op not in (b"rg", b"RG", b"gs", b"g", b"G", b"cs", b"CS", b"sc", b"SC", b"scn", b"SCN") for _, op in ops[b + 1:c]):
             continue
-        if _signature(ops, a, b) != _signature(ops, c, d):
+        if _signature(ops, a, b, dec) != _signature(ops, c, d, dec):
             continue
         body = ops[a + 1:b]
         if any(op not in plain for _, op in body):
@@ -208,10 +239,32 @@ def halo_paths(page, rep, writer):
     return True
 
 
+def drop_unused_type3(writer, rep):
+    """Chat 15 (CR-11): once each halo copy is drawn as paths, a page's Type 3 font that no text on the page sets any more
+    leaves the page's resources, so the file lists no Type 3 face (the static TrueType faces carry every word). A font
+    dictionary two pages share is left alone."""
+    owners = {}
+    for pg in writer.pages:
+        fd = pg["/Resources"].get_object().get("/Font")
+        if fd is not None and hasattr(fd, "idnum"):
+            owners[fd.idnum] = owners.get(fd.idnum, 0) + 1
+    for pg in writer.pages:
+        res = pg["/Resources"].get_object()
+        fd_ref = res.get("/Font")
+        if fd_ref is None or (hasattr(fd_ref, "idnum") and owners.get(fd_ref.idnum, 0) > 1):
+            continue
+        fd = fd_ref.get_object()
+        used = {str(a[0]) for a, op in ContentStream(pg.get_contents(), writer).operations if op == b"Tf"}
+        for k in list(fd.keys()):
+            if k not in used and fd[k].get_object().get("/Subtype") == "/Type3":
+                del fd[k]
+                rep["type3_dropped"] = rep.get("type3_dropped", 0) + 1
+
+
 def actual_text(page, own, rep):
     """Each marked-content sequence whose words are one of own's, set in capitals, takes own's words as /ActualText."""
     fonts = page["/Resources"].get_object().get("/Font") or {}
-    maps = {}
+    dec = _decoder(fonts)
     cs = ContentStream(page.get_contents(), page.pdf)
     ops = cs.operations
     want = {re.sub(r"\s+", "", w.upper()).replace("\u02bc", "\u2019"): w for w in own}
@@ -235,10 +288,8 @@ def actual_text(page, own, rep):
         elif op == b"Tf":
             font = str(args[0])
         elif op == b"Tj" and stack and font:
-            if font not in maps:
-                maps[font] = _cmap(fonts[font].get_object()) if fonts.get(font) is not None else {}
             if not any(x["skip"] for x in stack):
-                stack[-1]["text"].append("".join(maps[font].get(c, "") for c in _raw(args[0])))
+                stack[-1]["text"].append(dec(font, args[0]) or "")
     edits = []
     for s in seqs:
         key = re.sub(r"\s+", "", "".join(s["text"])).replace("\u02bc", "\u2019")
@@ -558,6 +609,8 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
             moved = bool(actual_text(pg, own, steps)) or moved
         if moved:
             pg.compress_content_streams()
+    if halo:
+        drop_unused_type3(w, steps)
     if size:
         tw, th = size[0] * 0.75, size[1] * 0.75
         for pg in w.pages:
@@ -605,7 +658,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     rd = PdfReader(path)
     rep = report_of(rd, title)
     rep.update({"mode": "write",
-                **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0)} if halo else {}),
+                **({"halo_paths": steps.get("halo_paths", 0), "halo_forms": steps.get("halo_forms", 0), "halo_skipped": steps.get("halo_skipped", 0), "type3_dropped": steps.get("type3_dropped", 0)} if halo else {}),
                 **({"actual_text": steps.get("actual_text", []), "actual_text_missing": [x for x in own if x not in steps.get("actual_text", [])]} if own else {}),
                 **({"outline_titles": steps.get("outline_titles", [])} if own or outline else {}),
                 **({"ua": dict(steps.get("ua", {}), pdfuaid_part=b"<pdfuaid:part>1</pdfuaid:part>" in rd.trailer["/Root"]["/Metadata"].get_object().get_data())} if ua else {})})

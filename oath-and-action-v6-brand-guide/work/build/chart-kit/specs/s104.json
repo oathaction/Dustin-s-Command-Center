@@ -24,15 +24,12 @@
   "reader_question": "How much does one household have left after the bills?",
   "evidence": "illustration",
   "evidence_label": "Illustration",
-  "title": [
-    "One household keeps 20 of its 100 units",
-    "after the bills."
-  ],
+  "title": "One household keeps 20 of its 100 units after the bills.",
   "measure_line": "Units of one household’s income in one month, each one percent of what it brings in.",
   "notes": [
-    "Those 20 units are a flow, an amount that arrives over a period. Saved, they add to a stock, an amount built up over time, such as savings. When the service is open only while the household works, as page 7 shows, unpaid time off to use it comes out of what is left over."
+    "Those 20 units are a flow. Saved, they add to a stock, such as savings. When the service is open only while she works, as page 7 shows, unpaid time off to use it comes out of what is left over."
   ],
-  "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
+  "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s month. Every figure, place, record and date is invented for this example.",
   "illustrative": "Illustrative data",
   "alt": "The figure 20, units left after the bills, beside three bars on a scale of 100: housing 35, other costs 45 and left over 20.",
   "encode": {
@@ -82,6 +79,6 @@
   "domain": "D08",
   "states": [],
   "notes_internal": [
-    "Chat 15, data lead: DV15a-9, DV15-1. Big number in its context (Rule 14.85): 20 in the text’s ink, the three shares on the form’s 0 to 100 track; no red, no house icon. The household has no record of its own, so the source line is the data file’s own line. The table set apart on the page is S105."
+    "Chat 15, data lead: DV15a-9, DV15-1, DV15-10. Big number in its context (Rule 14.85): the case study template’s form for other issues; page 6 of the twenty-page edition draws S108. No red, no house icon."
   ]
 }
