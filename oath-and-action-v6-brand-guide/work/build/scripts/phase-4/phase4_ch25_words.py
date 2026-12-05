@@ -78,16 +78,18 @@ PIECES = {
                 {'label': '01 The rule now',
                  # ST-3, CE-10 and ST-4: "As of" before a status (Rule 13.10); the 15 is a real count, so it sits
                  # here, outside block 03's label.
-                 # DR-414 (Dustin, December 5, by name): the Question 3 line, real and so unlabeled, in his approved
-                 # wording while its scope waits on him (Q15b-8): ten lines of 160 pt (static Inter 400, 11 pt, greedy
-                 # wrap). Ready if he takes the evidence reader's form, also ten lines: "…and a voter in no party
-                 # chooses one party’s ballot. …which would have put every candidate for Congress and state office
-                 # on one primary ballot, 61 to 39 percent." (with "an unenrolled voter, in no party," it sets eleven).
+                 # DR-414 (Dustin, December 5, by name): the Question 3 line, real and so unlabeled. DR-417 applied
+                 # (Q15b-8, "As recommended", chat 15c): the evidence reader's scope, "every candidate for Congress
+                 # and state office", since a Massachusetts state election includes Congress (M.G.L. c. 50, § 1), with
+                 # the first sentence trimmed to "a voter in no party" so the block keeps ten lines of 160 pt (static
+                 # Inter 400, 11 pt, greedy wrap; "an unenrolled voter, in no party," would set eleven). The block no
+                 # longer says "unenrolled"; slide 2's speaker notes define it on their own.
                  # The state counts leave the front for the back, whose chart title gives the eight and whose bars
                  # give the 15 (the pointer sends the reader there).
-                 'text': [_run('In Massachusetts, a party’s members vote only in its primary, and an unenrolled voter, '
-                               'in no party, chooses one party’s ballot. On November 3, 2026, voters rejected Question '
-                               '3, which would have put every candidate on one primary ballot, 61 to 39 percent.')]},
+                 'text': [_run('In Massachusetts, a party’s members vote only in its primary, and a voter in no party '
+                               'chooses one party’s ballot. On November 3, 2026, voters rejected Question 3, which '
+                               'would have put every candidate for Congress and state office on one primary ballot, '
+                               '61 to 39 percent.')]},
                 # Blocks 01 to 03 set 10, 7 and 9 lines at 160 pt (static Inter 400, 11 pt, greedy wrap), within the
                 # slot's ten lines (text from 247.5 to 412.5 pt).
                 # NB-1's head, "02 Who votes in which primary", sets 194 pt in the label style's capitals against the
