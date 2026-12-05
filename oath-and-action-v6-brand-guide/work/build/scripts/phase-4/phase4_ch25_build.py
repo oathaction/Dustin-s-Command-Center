@@ -187,7 +187,8 @@ BASE = (f'.w{{{ctx.ty("body")};color:var(--oa-color-text-primary);max-width:100%
         f'.tb td{{padding:8px 12px 8px 0;border-bottom:1px solid {ctx.v("oa.color.border.hairline.onNewsprint")};'
         'vertical-align:middle}.tb td.n{text-align:right;font-variant-numeric:tabular-nums}'
         f'.sw{{display:inline-block;width:32px;height:32px;border:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
-        '.sc svg{display:block;width:100%;max-width:40rem;height:auto}'
+        '.sc svg{display:block;width:100%;max-width:40rem;height:auto}.sc.fw svg{max-width:none}'
+        '.tb.nw{width:auto}.tb.nw th,.tb.nw td{white-space:nowrap}'
         # a wide table stacks on phones, each cell named by its head (the shell's table.stack pattern), so nothing
         # runs past the column at 390 and 360 px (the four-width probe, 02:46 UTC)
         '@media (max-width:35.49em){.st,.st tbody,.st tr,.st td{display:block;width:100%}.st thead{display:none}'
@@ -214,8 +215,8 @@ def spec(sid, html, rule, alt, **kw):
     return sid
 
 
-def svg(vw, vh, body):
-    return (f'<div class="sc"><svg viewBox="0 0 {vw} {vh}" width="{vw}" height="{vh}" aria-hidden="true" focusable="false">'
+def svg(vw, vh, body, cls=''):
+    return (f'<div class="sc{" " + cls if cls else ""}"><svg viewBox="0 0 {vw} {vh}" width="{vw}" height="{vh}" aria-hidden="true" focusable="false">'
             f'{body}</svg></div>')
 
 
@@ -244,7 +245,11 @@ SHEET = (f'.sh{{display:flex;gap:16px;flex-wrap:wrap}}.sh>div{{width:12rem;aspec
          '.sh>div.ld{aspect-ratio:792/612;width:14rem}.mk{display:inline-block;line-height:0}.mk img{display:block}'
          f'.sh .ln{{{ctx.ty("caption")};margin-top:8px;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
          f'.tt{{{ctx.ty("h4")};margin:0 0 12px}}.br{{display:block;height:12px;margin:0 0 8px;background:{ctx.v("oa.color.tint.stoneN55")}}}'
-         f'.cd{{{ctx.ty("figure", fixed="floor")};letter-spacing:-0.08em;overflow-wrap:anywhere}}'
+         f'.dc{{container-type:inline-size;padding:16px;background:{ctx.v("oa.color.surface.newsprint")};'
+         f'color:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
+         '.cd,.cd2{margin:0;white-space:nowrap;font-size:min(48px,6.8cqi);line-height:1.25;font-style:normal}'
+         '.cd{font-family:var(--oa-type-title-font-family);font-weight:800;letter-spacing:-0.03em}'
+         '.cd2{font-family:var(--oa-type-body-font-family);font-weight:700;letter-spacing:0.03em;margin-top:12px}'
          f'.xr{{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;'
          f'background:{ctx.v("oa.color.palette.pillarRed")};outline:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}')
 
@@ -260,7 +265,7 @@ RULES = {
     '25.4': dict(apps=[('A46', ['letter'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
     '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
-    '25.7': dict(apps=[('A48', ['poster'])], fail='crowded_date', related=(['06'], ['06.1', '06.4'])),
+    '25.7': dict(apps=[('A48', ['poster'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4'])),   # CR-M4
     '25.8': dict(apps=[('A49', ['flat', 'standing'])], fail='upside_down', related=(['03'], ['03.2'])),
     '25.9': dict(apps=[], drawing='preflight', fail='type3', related=(['19'], [])),
 }
@@ -289,14 +294,16 @@ def d_swatches():
     for k in BRAND:
         tok = f'oa.color.palette.{k}'
         hx = ctx.hx(tok).lstrip('#')
-        rgb = ', '.join(str(int(hx[i:i + 2], 16)) for i in (0, 2, 4))
+        rgb = ',\u00a0'.join(str(int(hx[i:i + 2], 16)) for i in (0, 2, 4))   # CR-S11: each value whole
         cmyk = by_tok.get(tok, {}).get('cmyk', [0, 0, 0, 0] if k == 'white' else None)
         if cmyk is None:
             raise Waiting(f'the print inks file has no value for {tok}')
-        cm = ' '.join(f'{a}{b}' for a, b in zip('CMYK', cmyk))
+        cm = '\u00a0'.join(f'{a}{b}' for a, b in zip('CMYK', cmyk))
         rows += (f'<tr><td><span class="sw" style="background:{ctx.v(tok)}"></span></td><td>{_esc(names.get(k, k))}</td>'
                  f'<td class="n">{rgb}</td><td class="n">{cm}</td></tr>')
-    return '<table class="tb">' + '<thead><tr>' + ''.join(f'<th>{_esc(h)}</th>' for h in head) + '</tr></thead>' + f'<tbody>{rows}</tbody></table>'
+    # CR-S11 (chat 15b): no cell wraps, so on a phone the table scrolls in its frame as a whole
+    return ('<table class="tb nw">' + '<thead><tr>' + ''.join(f'<th scope="col">{_esc(h)}</th>' for h in head) + '</tr></thead>'
+            + f'<tbody>{rows}</tbody></table>')
 
 
 def _pf_fields(col, c):
@@ -385,14 +392,19 @@ def f_red_on_prussian():
 def f_red_blue():
     labels = w('R.25.6.fail_labels', None)
     a, b = (labels[0], labels[1]) if isinstance(labels, (list, tuple)) and len(labels) == 2 else ('⟦R.25.6.fail_labels⟧', '')
+    # CR-M6 and CD-M8 (chat 15b): the lines end at x 150 and each label starts 6 units after its line's end, inside the
+    # frame, so "Party A" and "Party B" print whole; the frame runs the plate's width (.fw)
     return svg(240, 136, '<rect class="pg" x="1" y="1" width="238" height="134"/>'
-               + '<polyline class="rl" points="14,100 60,90 110,70 160,74 200,50"/><polyline class="bl" points="14,60 60,72 110,80 160,96 200,98"/>'
-               + f'<text class="fo" x="204" y="52">{_esc(a)}</text><text class="fo" x="204" y="102">{_esc(b)}</text>')
+               + '<polyline class="rl" points="14,100 48,90 86,70 122,74 150,50"/><polyline class="bl" points="14,60 48,72 86,80 122,96 150,98"/>'
+               + f'<text class="fo" x="156" y="54">{_esc(a)}</text><text class="fo" x="156" y="102">{_esc(b)}</text>', 'fw')
 
 
 def f_crowded_date():
-    """A poster date in heavy type with its letters nearly touching (the date is the editor's)."""
-    return f'<div class="sh"><div><p class="cd">{_esc(w("R.25.7.fail_date"))}</p></div></div>'
+    """CD-M8 and AX-13 (chat 15b): the poster's date on one line in the display face, Inter Tight 800, at its own -0.03 em
+    (the caption's value), where the letters nearly touch; under it the same date in Inter 700 at +0.03 em, the setting
+    Rule 25.7 asks, at the same size (the date is the editor's)."""
+    d = _esc(w('R.25.7.fail_date'))
+    return f'<div class="dc"><p class="cd">{d}</p><p class="cd2">{d}</p></div>'
 
 
 def f_upside_down():
@@ -410,7 +422,33 @@ def f_type3():
 
 
 FAILS = {k[2:]: v for k, v in globals().items() if k.startswith('f_')}
-DRAWINGS = {'swatches': d_swatches, 'preflight': d_preflight}
+def d_signscale():
+    """CR-M4 (chat 15b): the poster's sign scale as a table under the poster: each style's size and leading in points,
+    read from Engineer P's renderer (print-piece.mjs, SIGN), so the table cannot drift from the poster; its cap height
+    in inches at Inter's 0.7275 em; and the distance it reads from under ADA 703.5.5's table as a benchmark (5/8 in
+    under 6 ft, then 1/8 in more for each foot). Every word is the editor's: R['25.7']['scale_head'] (four heads),
+    ['scale_rows'] {style key: name}, ['scale_close'] and ['scale_ft'] (with {ft})."""
+    src = (ROOT / 'work/build/app-kit/renderers/print-piece.mjs').read_text()
+    sign = {k: (int(s), int(l)) for k, s, l in re.findall(r"\b(s[a-z]+): \['(?:it|inter)', \d+, (\d+), (\d+)", src)}
+    head, names = w('R.25.7.scale_head', None), w('R.25.7.scale_rows', None)
+    close, ft = w('R.25.7.scale_close', None), w('R.25.7.scale_ft', None)
+    if not isinstance(head, (list, tuple)) or not isinstance(names, dict):
+        return '<p>⟦R.25.7.scale_head⟧ ⟦R.25.7.scale_rows⟧</p>'
+    miss = [k for k in names if k not in sign]
+    if miss:
+        raise SystemExit(f'Rule 25.7: the sign scale names styles the poster renderer does not set: {miss}')
+    rows = ''
+    for k, name in names.items():
+        size, lead = sign[k]
+        cap = size * 0.7275 / 72
+        dist = str(close) if cap < 0.625 else str(ft).replace('{ft}', f'{6 + (cap - 0.625) / 0.125:.1f}')
+        rows += (f'<tr><td>{_esc(name)}</td><td class="n">{size}/{lead}</td><td class="n">{cap:.2f}</td>'
+                 f'<td>{_esc(dist)}</td></tr>')
+    return ('<div class="mt24"><table class="tb">' + '<thead><tr>' + ''.join(f'<th scope="col">{_esc(h)}</th>' for h in head)
+            + '</tr></thead>' + f'<tbody>{rows}</tbody></table></div>')
+
+
+DRAWINGS = {'swatches': d_swatches, 'preflight': d_preflight, 'signscale': d_signscale}
 
 
 def correct(rid):

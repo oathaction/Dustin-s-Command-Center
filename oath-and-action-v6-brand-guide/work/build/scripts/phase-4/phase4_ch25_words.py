@@ -61,9 +61,10 @@ PIECES = {
         'front': {
             'masthead': 'Explain',
             'alt': ('The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, '
-                    'explained., three numbered blocks on the rule now, which primary a voter can choose and the bill, a tracker for '
-                    'H.99011, an Illustrative bill, at step 2 of 6, and a card under a red band asking for written '
-                    'testimony by December 14. Its words follow below.'),
+                    'explained., three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the '
+                    'last under an Illustrative label, a tracker for H.99011, an Illustrative bill, at step 2 of 6, and '
+                    'a card under a red band, with an Illustrative label, asking for written testimony by December '
+                    '14.'),
             'masthead_read_aloud': 'Oath & Action, Explain',
             # Rule 01.21 (addendum 7.2, ED15-1): the short line above the headline is the kicker; the date moves to the
             # foot. The sheet is dated December 5, 2026, the day its last source was read (Louisiana's page, ST-1),
@@ -122,8 +123,9 @@ PIECES = {
         },
         'back': {
             'alt': ('The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on December 1, '
-                    '2026, with Massachusetts’s type the dark bar, what each type means and the sources. Its words '
-                    'follow below.'),
+                    '2026, closed 9, partially closed 9, partially open 4, open to unaffiliated voters 8, the dark bar '
+                    'for Massachusetts’s type, open 15 and multi-party 5, then what each type means, a note on '
+                    'Louisiana and the sources.'),
             'kicker': 'Primary types by state',
             'evidence_label': 'Finding',
             'grade_line': 'Documented: a federal table of state laws and two newer laws',
@@ -344,6 +346,8 @@ PIECES = {
         'ask': [_run('Save a seat at oathandaction.org/workshop.', LABEL)],
         'icon_read_aloud': 'Testify',
         'pillars': list(PILLARS),
+        # BR-S1: the mark between the pillars, set aria-hidden as the middle dot was (Master Brief section 3).
+        'pillar_separator': '→',
         'masthead_read_aloud': WORDMARK_READ,
         'lockmark_read_aloud': LOCKMARK_READ,
     },
@@ -454,10 +458,12 @@ W = {
         'address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be '
         'proofed on press before a run.',
     ],
-    'opener_caption': ('The pieces that travel with a report: the explainer’s two faces, the letterhead, three slides, the '
-                       'poster and the tent.'),
-    'opener_alt': ('Seven printed and presented pieces side by side at small size: a two-sided explainer, a letterhead, '
-                   'three slides, a tall poster and a folded table tent.'),
+    # CD-S10: the design director draws the family on one stage at one scale, each piece named with its size.
+    'opener_caption': ('The pieces that travel with a report, drawn at one scale, each named with its size: the '
+                       'explainer’s two faces, the letterhead, three slides, the poster and the tent.'),
+    'opener_alt': ('The printed and presented pieces side by side at one small scale, each named with its size: a '
+                   'two-sided explainer and a letterhead on Letter sheets, three slides at 16:9, a poster of 24 by 36 '
+                   'in and a folded table tent.'),
     'groups': [
         ('25.1', 'Print', 'The shared scale and the brand’s colors in CMYK.'),
         ('25.3', 'The pieces', 'The explainer, the letterhead, the slides, the poster and the tent.'),
@@ -575,12 +581,13 @@ R['25.3'] = {
               ('Labels', 'One at the head of a block or card whose every item is invented; elsewhere one beside each '
                          'invented item, such as the bill, the check date and the web address')],
     'builders': ['Write the chart’s title from its bars, and check that the title and the bars agree.'],
-    'correct_caption': 'The explainer’s two faces, the front and the back.',
+    'correct_caption': 'The explainer’s two faces, the front and the back, at about two-fifths of true size.',
     'correct_alt': ('Two Letter pages side by side: the front with three numbered blocks, a bill tracker and a card '
                     'under a red band; the back with a bar chart of states by primary type and its notes.'),
     'failure_caption': ('<strong>Fails Rule 25.3.</strong> The chart’s title says closed primaries are the largest '
                         'group, and its own bars show open primaries the longest.'),
-    'failure_alt': 'A bar chart whose title names one bar as the largest while another bar is longer.',
+    'failure_alt': ('A bar chart titled Closed primaries are the largest group., while another bar is longer than '
+                    'the one the title names.'),
     'fail_title': 'Closed primaries are the largest group.',
 }
 R['25.4'] = {
@@ -598,12 +605,13 @@ R['25.4'] = {
               ('Footer', 'The lockmark and the tagline at the left, the editorial commitment at the right'),
               ('Contact', 'The editor, with the web address labeled Illustrative')],
     'builders': ['Set the office app’s margins from the table before typing the first line.'],
-    'correct_caption': 'The letterhead with a letter set in its text area.',
+    'correct_caption': 'The letterhead with a letter set in its text area, a little under true size.',
     'correct_alt': ('A Letter page with the wordmark at its head, a dated letter in its text area and a footer with '
                     'the tagline and the editorial commitment.'),
     'failure_caption': ('<strong>Fails Rule 25.4.</strong> The letterhead prints a street address and an email address '
                         'the colophon has not settled.'),
-    'failure_alt': 'A letterhead whose head prints a street address and an email address under the wordmark.',
+    'failure_alt': ('A letterhead whose head prints, under the wordmark, Oath & Action, the street address 14 Elm '
+                    'Street, Wrenfield, Massachusetts, Illustrative, and the email address hello@oathandaction.org.'),
     # The failure's unsettled lines: an invented street in our invented town (D2-300), and the email V5 printed.
     'fail_lines': ['Oath & Action', '14 Elm Street, Wrenfield, Massachusetts', 'hello@oathandaction.org'],
 }
@@ -656,15 +664,15 @@ R['25.6'] = {
                     'four age groups and a short source line.'),
     'failure_caption': ('<strong>Fails Rule 25.6.</strong> An election chart draws one party’s line in red and the '
                         'other’s in blue.'),
-    'failure_alt': 'A line chart with a red line and a blue line, each named for a party.',
+    'failure_alt': 'A line chart with a red line named Party A and a blue line named Party B.',
     # Stand-in party names, so the failure drawing makes no claim about a real party's figures.
     'fail_labels': ['Party A', 'Party B'],
 }
 R['25.7'] = {
     'title': 'Size a poster’s lines for the distance they are read from.',
     'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign '
-             'scale by the distance it is read from: the headline from about 16 ft, the date, time and place from '
-             'about 9 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
+             'scale by the distance it is read from: the headline from about 16 ft, the date from about 9 ft, the '
+             'time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
              'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.'],
     'why': ('A poster is read from across a room by someone deciding whether to stop. The lines they need, the date '
             'and place, have to read first and from farthest.'),
@@ -673,16 +681,18 @@ R['25.7'] = {
     'specs': [('Size', '24 by 36 in, 1728 by 2592 pt, with 9 pt of bleed'),
               ('Grid', 'Margins 96 pt; twelve columns of 106 pt with 24 pt gutters; a 48 pt baseline'),
               ('Headline', 'Inter Tight 800, 192 pt, read from about 16 ft'),
-              ('Date, time and place', 'Inter 700 at +0.03 em, 96 and 64 pt'),
+              ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
+                                       'place 64 pt, from about 6 ft'),
               ('Smallest', '30 pt'),
               ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
     'builders': ['Print a corner of the poster at full size and read it from across the room.'],
-    'correct_caption': 'The poster with its distance table: each line’s size and the distance it reads from.',
+    'correct_caption': ('The poster at about a third of true size, with its distance table: each line’s size and the '
+                        'distance it reads from.'),
     'correct_alt': ('A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place '
                     'in large type, a three-part agenda and a card under a red band, beside a table of sizes.'),
     'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date sets in the display face at −0.03 em, and its '
                         'letters crowd under the benchmark’s spacing.'),
-    'failure_alt': 'A poster date in heavy type with letters nearly touching.',
+    'failure_alt': 'The poster’s date, Thursday, November 5, Illustrative, in heavy type with its letters nearly touching.',
     'fail_date': 'Thursday, November 5',
 }
 R['25.8'] = {
@@ -733,11 +743,11 @@ R['25.9'] = {
     'table_head': ['Piece', 'Size and boxes', 'Fonts', 'Images', 'Ink', 'Reading file'],
     # Each cell's words, filled with the summary's figures by the generator, then "Passes." or "Fails."
     'cells': {
-        'size': '{trim} in; {pages} pages; bleed {bleed} in; {pdfx}.',
+        'size': '{trim} in; pages: {pages}; bleed {bleed} in; {pdfx}.',
         'fonts': 'Fonts embedded: {count}; as Type 3: {type3}.',
         'images': 'Images placed: {count}.',
         'ink': 'Inks: {count}; highest total ink: {tac} percent.',
-        'reading': 'Tagged; {pages} pages; language {lang}; bookmarks: {bookmarks}.',
+        'reading': 'Tagged; pages: {pages}; language {lang}; bookmarks: {bookmarks}.',
         'pass': 'Passes.',
         'fail': 'Fails.',
         'none': 'No press file',
@@ -748,7 +758,7 @@ R['25.9'] = {
     'fail_row': 'Explainer, press file: Inter embedded as Type 3. Fails.',
     'failure_caption': ('<strong>Fails Rule 25.9.</strong> The press file embeds Inter as Type 3 glyphs, so a printer’s '
                         'preflight rejects it.'),
-    'failure_alt': 'A preflight report with one row marked as failed: a font embedded as Type 3.',
+    'failure_alt': 'A preflight report with one row marked as failed: Explainer, press file: Inter embedded as Type 3. Fails.',
 }
 
 

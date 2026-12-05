@@ -16,6 +16,7 @@
 //                           In the HTML Chromium prints, hide the running foot, the folio and decoration with
 //                           aria-hidden="true": Chromium leaves them out of the tags, and this step marks them as artifacts.
 //                           Returns { ok, report, faults }.
+//   drop_measures(out)      (chat 15b, PR-9) the checks' measuring attributes out of build_views()'s guide views.
 //   heading_words(page)     (chat 15b, AX-6) each heading's own words, lines joined by a space, for reading_pdf's o.outline.
 //   verapdf(file)           veraPDF's PDF/UA-1 report (/opt/verapdf/verapdf --flavour ua1): { ok, failed: [{rule, clause,
 //                           test, description, count}] }.
@@ -88,8 +89,22 @@ export async function heading_words(page) {
     const c = h.cloneNode(true);
     c.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
     c.querySelectorAll('[class*="chip"]').forEach((x) => x.replaceWith(' ' + x.textContent + ' '));
+    // a mark that stands for a word (the poster's ampersand B, role img, aria-label "and") reads as that word
+    c.querySelectorAll('[role="img"][aria-label], img[alt]').forEach((x) => x.replaceWith(x.getAttribute('aria-label') || x.getAttribute('alt') || ''));
     return c.textContent.replace(/\s+/g, ' ').trim();
   }).filter(Boolean));
+}
+
+// PR-9 (chat 15b): the measuring attributes the checks read in Chromium (data-bl, data-artifact, data-template) leave each
+// guide view's markup once the checks have run; no script or style on the guide's page reads them. Returns the bytes saved.
+export function drop_measures(out) {
+  let saved = 0;
+  for (const v of (out && out.guide && out.guide.views) || []) {
+    const before = v.html.length;
+    v.html = v.html.replace(/ data-(?:bl|artifact|template)="[^"]*"/g, '');
+    saved += before - v.html.length;
+  }
+  return saved;
 }
 
 export const exists = (p) => fs.existsSync(p);

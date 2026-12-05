@@ -17,7 +17,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
-import { heading_words, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
+import { drop_measures, heading_words, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'slide-deck';
 // the chart's own table, as the chart kit writes it in its figure (K.figure), for the data slide's notes page: the values
@@ -121,7 +121,8 @@ ${Object.entries(STY).map(([k, s]) => `.sd-${k}{font-family:${FAM[s.face]};font-
 .sd-notes{position:relative;box-sizing:border-box;width:${W}px;height:${H}px;padding:96px 120px;background:var(--oa-color-surface-white);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family)}
 .sd-notes h2,.sd-notes h3{margin:0 0 24px;font-family:var(--oa-type-title-font-family);font-weight:800;font-size:48px;line-height:72px}
 .sd-notes p{margin:0 0 16px;font-size:26px;line-height:36px;max-width:1680px}
-.sd-notes{min-height:${H}px;height:auto}
+.sd-notes{min-height:${H}px;height:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sd-notes .sd-table{break-inside:avoid}
 .sd-table table{border-collapse:collapse;font-size:26px;line-height:36px;font-variant-numeric:tabular-nums}
 .sd-table caption{text-align:left;font-weight:700;padding-bottom:8px}
 .sd-table th,.sd-table td{padding:4px 32px 4px 0;text-align:left;border-bottom:1px solid var(--oa-color-border-hairline-on-newsprint)}
@@ -306,7 +307,9 @@ export async function build(args) {
   const heads = await heading_words(p);   // AX-6 (chat 15b): the bookmarks keep a space where a title breaks its line
   await p.close();
   const npages = +(((spawnSync('pdfinfo', [dest], { encoding: 'utf8' }).stdout || '').match(/Pages:\s+(\d+)/) || [])[1] || 0);
-  if (npages !== r.decks.length * 2) faults.push(`slide PDF: ${npages} pages; each slide and its notes page make ${r.decks.length * 2}`);
+  // chat 15b: a slide's notes may run to a second page (the data slide's notes and its table); each slide still opens its own
+  // page, then its notes, so the file holds at least two pages a slide
+  if (npages < r.decks.length * 2) faults.push(`slide PDF: ${npages} pages; each slide and its notes page make ${r.decks.length * 2} at least`);
   const ur = reading_pdf(dest, { title, w: W, h: H, date, foot_zone: 0, outline: heads });
   faults.push(...ur.faults.map((x) => `slide PDF: ${x}`));
   const vp = verapdf(dest);
@@ -314,7 +317,10 @@ export async function build(args) {
   const pdff = spawnSync('pdffonts', [dest], { encoding: 'utf8' }).stdout || '';
   if (/Type 3/.test(pdff)) faults.push('slide PDF: a Type 3 font');
   facts.slide_pdf = { file, bytes: fs.statSync(dest).size, verapdf_ua1: vp.ok ? 'compliant' : vp.failed, tags: ur.report };
-  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, table: true, title, pages: r.decks.length * 2, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
-  console.log(`  ${spec.id} slide PDF: ${file}, ${facts.slide_pdf.bytes.toLocaleString('en-US')} bytes, ${r.decks.length * 2} pages; veraPDF PDF/UA-1 ${vp.ok ? 'compliant' : 'fails ' + vp.failed.length + ' rule(s)'}`);
+  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, table: true, title, pages: npages, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
+  console.log(`  ${spec.id} slide PDF: ${file}, ${facts.slide_pdf.bytes.toLocaleString('en-US')} bytes, ${npages} pages; veraPDF PDF/UA-1 ${vp.ok ? 'compliant' : 'fails ' + vp.failed.length + ' rule(s)'}`);
+  // PR-9 (chat 15b): the plate's views drop the checks' measuring attributes, after every check above has read them
+  facts.measures_dropped_bytes = drop_measures(out);
+  if (facts.measures_dropped_bytes) console.log(`  ${spec.id}: ${facts.measures_dropped_bytes.toLocaleString('en-US')} bytes of measuring attributes left out of the plate`);
   return { ...out, faults };
 }

@@ -177,7 +177,7 @@ RULES = {
     '24.4': dict(views=['p02-map'], fail='dark_facing',
                  tokens=['oa.color.surface.charcoal', 'oa.color.surface.prussian'],
                  related=(['05'], ['05.1'])),
-    '24.5': dict(views=['p01-masthead', 'p01-crop'], fail='photo_and_b',
+    '24.5': dict(views=['p01-masthead', 'p01'], fail='photo_and_b',   # CD-S9 (chat 15b): the whole cover, not its crop
                  tokens=['oa.type.title', 'oa.color.text.primary.onNewsprint'],
                  related=(['04', '12', '16'], ['04.8', '12.4', '16.8'])),
     '24.6': dict(views=['p03-finding'], fail='withheld',
@@ -199,7 +199,7 @@ RULES = {
     '24.11': dict(views=['p16-card'], fail='band_no_keyline',
                   tokens=['oa.color.action.ask.fill.onNewsprint', 'oa.color.border.strong.onNewsprint'],
                   related=(['05'], ['05.3', '05.5'])),
-    '24.12': dict(views=['p19-strip'], fail='wrong_tagline',
+    '24.12': dict(views=['p19-strip'], fail='wrong_tagline', table='lengths',   # CD-M7, PR-4 (chat 15b)
                   tokens=['oa.color.identity.signature.onNewsprint', 'oa.color.surface.charcoal'],
                   related=(['02', '03', '08'], ['03.2', '08.2'])),
     '24.13': dict(views=['p18-table'], fail='imposed_reading',
@@ -394,9 +394,10 @@ def f_photo_and_b():
 
 
 def f_withheld():
-    """A summary page of three paragraphs with no figures in them."""
-    return svg(PW + 2, PH + 2, page(1, 1) + lines(12, 18, 110, 2, 9, 6, 'tx2') + lines(12, 52, 125, 6, 6.5)
-               + lines(12, 100, 125, 6, 6.5) + lines(12, 148, 125, 6, 6.5))
+    """CD-M5 (chat 15b): a key finding as a vague summary sets it, its head and its sentence at page 3's styles and no
+    figure, so the missing figure is what the reader sees (the editor's words, R['24.6']['fail_head'] and ['fail_text'])."""
+    return (f'<div class="fw"><p class="fh">{_esc(w("R.24.6.fail_head"))}</p>'
+            f'<p class="ft">{_esc(w("R.24.6.fail_text"))}</p></div>')
 
 
 def f_red_opener():
@@ -487,6 +488,44 @@ VS = ('.vs{display:flex;flex-wrap:wrap;gap:16px 8px}.vw{display:flex}'
       f'font-variant-numeric:tabular-nums;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
 
 
+# CR-M5 (chat 15b): a Newsprint card under each drawing, as the kit's frames sit on their own pages (s-24-4-correct)
+NC = (f'.nc{{background:{ctx.v("oa.color.surface.newsprint")};color:{ctx.v("oa.color.text.primary.onNewsprint")};'
+      f'--oa-color-text-primary:{ctx.v("oa.color.text.primary.onNewsprint")};'
+      f'--oa-color-text-secondary:{ctx.v("oa.color.text.secondary.onNewsprint")};padding:16px}}'
+      f'.fw{{max-width:24rem}}.fh{{{ctx.ty("h4")};margin:0 0 8px}}.ft{{{ctx.ty("body")}}}')
+# CD-M7 (chat 15b): the tables under Rule 24.12's plate
+TB = (f'.lt{{{ctx.ty("body")};margin-top:16px}}.tb td.f{{font-variant-numeric:tabular-nums;white-space:nowrap}}'
+      '.tc{caption-side:top;text-align:left;margin-bottom:8px}')
+
+
+def t_lengths():
+    """CD-M7 and PR-4 (chat 15b): hand-over 5.1's lengths table and its rules for any length, then the seventeen
+    templates, each with the pages of Research brief 01 that show it (from the running order) and what it holds. Every
+    word is the editor's: R['24.12']['lengths'] {"head": 3 heads, "rows": [[pages, sheets, pages in order]], "rules"}
+    and R['24.12']['templates'] {"head": 3 heads, "rows": {template slug: [name, what it holds]}}."""
+    L, Tm = w('R.24.12.lengths', None), w('R.24.12.templates', None)
+    if not isinstance(L, dict) or not isinstance(Tm, dict) or not isinstance(Tm.get('rows'), dict):
+        return '<p>⟦R.24.12.lengths⟧ ⟦R.24.12.templates⟧</p>'
+    rows = L.get('rows') or []
+    counts = [str(r_[0]).strip() for r_ in rows]
+    if not counts or any(not c.isdigit() or int(c) % 4 for c in counts) or '20' not in counts:
+        raise SystemExit(f'Rule 24.12: the lengths table\u2019s page counts must be multiples of four and include 20; got {counts}')
+    pages = {}
+    for p_ in order():
+        pages.setdefault(p_['template'], []).append(str(p_['n']))
+    named = Tm['rows']
+    miss, extra = sorted(set(pages) - set(named)), sorted(set(named) - set(pages))
+    if miss or extra:
+        raise SystemExit(f'Rule 24.12: the templates table and the running order disagree (missing {miss}, not in the order {extra})')
+    head = lambda hs: '<thead><tr>' + ''.join(f'<th scope="col">{_esc(h)}</th>' for h in hs) + '</tr></thead>'
+    return ('<table class="tb">' + head(L.get('head') or [])
+            + '<tbody>' + ''.join(f'<tr><td class="f">{_esc(a)}</td><td>{_esc(b)}</td><td>{_esc(c)}</td></tr>' for a, b, c in rows)
+            + '</tbody></table>' + (f'<p class="lt">{_esc(L["rules"])}</p>' if L.get('rules') else '')
+            + '<table class="tb mt24">' + head(Tm.get('head') or [])
+            + '<tbody>' + ''.join(f'<tr><td>{_esc(named[k][0])}</td><td class="f">{", ".join(v)}</td><td>{_esc(named[k][1])}</td></tr>'
+                                  for k, v in pages.items()) + '</tbody></table>')
+
+
 # ------------------------------------------------------------------------------------------------ the plates
 def s_opener():
     body = app('A44', ['pacing']) + '<div class="mt24">' + app('A44', [], mode='reader') + '</div>'
@@ -500,8 +539,11 @@ def correct(rid):
     if r['views']:
         parts.append(app('A44', r['views'], r.get('switch')))
     if r.get('drawing') == 'spreads':
-        parts.append(d_spreads())
-    html = css(SC + (VS if r.get('drawing') == 'spreads' else '')) + '<div class="w">' + ''.join(parts) + '</div>'
+        parts.append('<div class="nc">' + d_spreads() + '</div>')   # CR-M5: on its own Newsprint card
+    if r.get('table') == 'lengths':
+        parts.append('<div class="nc mt24">' + t_lengths() + '</div>')   # on Newsprint, so its rules keep their edges
+    html = (css(SC + NC + (VS if r.get('drawing') == 'spreads' else '') + (TB if r.get('table') else ''))
+            + '<div class="w">' + ''.join(parts) + '</div>')
     return spec(f's-24-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
                 notes=f'Drawn by the application kit (A44: {", ".join(r["views"]) or "none"})'
                       + (' and a table of the editor’s words' if r.get('table') else '') + '.')
@@ -509,7 +551,9 @@ def correct(rid):
 
 def failure(rid):
     r = RULES[rid]
-    html = css(SC) + '<div class="w" inert>' + FAILS[r['fail']]() + '</div>'
+    # CR-M5 (chat 15b): every failure drawing on its own Newsprint card, so its dark pages and its words keep their
+    # edges on the Charcoal stage
+    html = css(SC + NC) + '<div class="w" inert><div class="nc">' + FAILS[r['fail']]() + '</div></div>'
     return spec(f's-24-{rid.split(".")[1]}-failure', html, rid, w(f'R.{rid}.failure_alt'), readable=False,
                 exempt=['red', 'contrast'], notes='A drawing of a fault, set as a picture and heard once by its alt.')
 
@@ -593,6 +637,9 @@ def view_alts(pacing_alt=None):
                 alt = rw.get('correct_alt')
             if alt is None:
                 alt = (rw.get('view_alts') or {}).get(key)
+            if alt is None and re.fullmatch(r'p\d\d', key):
+                # a whole page placed as a view (CD-S9: Rule 24.5's cover) reads as that page's own alt
+                alt = next((pg.get('alt') for pg in WD.page_words('all') if int(pg.get('number', 0)) == int(key[1:])), None)
             if alt:
                 out[key] = alt
     return out

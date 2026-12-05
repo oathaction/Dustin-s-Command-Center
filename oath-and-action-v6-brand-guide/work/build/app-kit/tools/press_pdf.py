@@ -70,6 +70,10 @@ OUTPUT_CONDITION_ID = 'CGATS21_CRPC3'
 OUTPUT_CONDITION = 'GRACoL 2013 uncoated, CGATS.21-2 CRPC3, white uncoated stock'
 THIN = 1.0          # pt: a Charcoal line, rule or keyline this thin or thinner paints from the black plate alone
 TAC_MAX = 280.0     # percent, the profile's total ink (DD15a-2.8)
+# PR-7 (chat 15b): the separations' reading may pass TAC_MAX by their 8-bit rounding alone: half a step of 255 on each of
+# the four plates (4 x 0.5 / 2.55 = 0.78 percent); the proof is Ghostscript's tiffsep with overprint simulated, so a
+# black-plate line overprinting a ground counts with the ground under it
+PROOF_ROUNDING = 4 * 0.5 / 2.55
 PPI_MIN = 300.0
 EPS = 0.01
 
@@ -992,8 +996,10 @@ def preflight(path, bleed, inks_table, proof=True, work=None):
     if proof:
         rep['proof'] = separations(path, work or os.path.dirname(path))
         for p in rep['proof']['pages']:
-            if p['tac_max'] > TAC_MAX + 1.0:
-                F.append(f'page {p["page"]}: total ink {p["tac_max"]:.1f} percent at its darkest, over {TAC_MAX:.0f} (tiffsep, 150 dpi)')
+            if p['tac_max'] > TAC_MAX + PROOF_ROUNDING:
+                F.append(f'page {p["page"]}: total ink {p["tac_max"]:.1f} percent at its darkest, over {TAC_MAX:.0f} (tiffsep, 150 dpi, overprint simulated)')
+        pg = max(rep['proof']['pages'], key=lambda p: p['tac_max'], default=None)
+        rep['tac_max_with_overprint'] = {'percent': pg['tac_max'], 'page': pg['page']} if pg else None
     return rep
 
 

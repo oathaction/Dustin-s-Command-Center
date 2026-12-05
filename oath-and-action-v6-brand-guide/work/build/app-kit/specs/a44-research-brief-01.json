@@ -139,15 +139,6 @@
     "title"
    ]
   },
-  "p01-crop": {
-   "page": 1,
-   "parts": [
-    "dek",
-    "acts",
-    "date",
-    "crop-of-b"
-   ]
-  },
   "p03-finding": {
    "page": 3,
    "parts": [
@@ -175,7 +166,11 @@
     "head",
     "evidence",
     "headline",
-    "measure"
+    "measure",
+    "reading-guide",
+    "chart",
+    "notes",
+    "source"
    ]
   },
   "s06-figures": {

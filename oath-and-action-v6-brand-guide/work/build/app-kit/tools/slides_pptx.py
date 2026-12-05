@@ -18,11 +18,13 @@ order the slide draws them, each with its place in px on the 1,920 by 1,080 slid
     the wordmark with its alt (descr), the lockmarks marked decorative (Office's decorative flag);
   - the speaker notes, one paragraph each;
   - the file's title in its core properties.
-Chat 15b (Engineer P, D4-1170): python-pptx dates each zip entry by the clock and its template's core properties carry 2013
-dates, the template author's name and "generated using python-pptx". The core properties' created and modified dates are
-now the deck's date (DECK.json's "date", the export's, midnight UTC; else SOURCE_DATE_EPOCH), their last-modified-by and
-description are empty, and every zip entry is dated the same, in python-pptx's order and compression, so the same deck
-writes the same bytes.
+Chat 15b (Engineer P, D4-1170, PR-2, PR-5): python-pptx dates each zip entry by the clock, and its template's properties
+carry 2013 dates, the template author's name, "generated using python-pptx", "Microsoft Macintosh PowerPoint", "On-screen
+Show (4:3)", zero slides and a 4:3 slide size type. Now: the core properties' author and last editor "Oath & Action",
+created and modified at the deck's date (DECK.json's "date", the export's, midnight UTC; else SOURCE_DATE_EPOCH), revision
+1, no description; the app properties written from the deck (Widescreen, its slides, its notes, the slide titles); sldSz's
+type custom; every zip entry dated the deck's date, in python-pptx's order and compression, so the same deck writes the same
+bytes. report() reads them back and faults on any python-pptx default left.
 Then reads the file back and prints a JSON report: slides, titles, shapes in order, fonts, pictures with alt or decorative,
 notes, and faults (a slide with no title, two slides with one title, a picture with neither alt nor the decorative flag).
 Fonts are named, not embedded: python-pptx cannot embed a font (PowerPoint embeds at save, "Embed fonts in the file").
@@ -30,6 +32,7 @@ Fonts are named, not embedded: python-pptx cannot embed a font (PowerPoint embed
 import datetime
 import json
 import os
+import re
 import sys
 import zipfile
 
@@ -155,15 +158,53 @@ def build(deck, out):
         notes.text = '\n'.join(sd.get('notes') or [])
     prs.core_properties.title = deck['title']
     prs.core_properties.language = 'en-US'
-    # D4-1170 (chat 15b): no clock and no template author in the file
+    # D4-1170, PR-2 (chat 15b): no clock and no template author in the file
     when = deck_date(deck)
-    prs.core_properties.created = when
-    prs.core_properties.modified = when
-    prs.core_properties.last_modified_by = ''
-    prs.core_properties.comments = ''
-    prs.core_properties.revision = 1
+    cp = prs.core_properties
+    cp.author = OWNER
+    cp.last_modified_by = OWNER
+    cp.created = when
+    cp.modified = when
+    cp.comments = ''
+    cp.revision = 1
+    prs.part._element.find(qn('p:sldSz')).set('type', 'custom')
     prs.save(out)
-    pin_zip(out, when)
+    theme = 'Office Theme'
+    with zipfile.ZipFile(out) as z:
+        th = z.read('ppt/theme/theme1.xml') if 'ppt/theme/theme1.xml' in z.namelist() else b''
+        mm = re.search(rb'<a:theme[^>]*\sname="([^"]*)"', th)
+        if mm:
+            theme = mm.group(1).decode('utf8')
+    titles = [plain_title(sd) for sd in deck['slides']]
+    pin_zip(out, when, {'docProps/app.xml': app_xml(titles, len(deck['slides']), theme)})
+
+
+OWNER = 'Oath & Action'
+APP = 'Oath & Action application kit'
+DEFAULTS = {'author': ('', None), 'last_modified_by': ('Steve Canny', 'python-pptx'), 'comments': ('generated using python-pptx',)}
+
+
+def plain_title(sd):
+    """The slide's title as one line (DECK.json's "title", which the title placeholder prints)."""
+    return ' '.join(str(sd.get('title') or '').split())
+
+
+def app_xml(titles, n, theme):
+    """docProps/app.xml from the deck: the format, the slides and notes it holds, the theme and the slide titles."""
+    from xml.sax.saxutils import escape
+    parts = [theme] + titles
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+            '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" '
+            'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+            f'<Application>{escape(APP)}</Application><PresentationFormat>Widescreen</PresentationFormat>'
+            f'<Slides>{n}</Slides><Notes>{n}</Notes><HiddenSlides>0</HiddenSlides><MMClips>0</MMClips><ScaleCrop>false</ScaleCrop>'
+            '<HeadingPairs><vt:vector size="4" baseType="variant"><vt:variant><vt:lpstr>Theme</vt:lpstr></vt:variant>'
+            '<vt:variant><vt:i4>1</vt:i4></vt:variant><vt:variant><vt:lpstr>Slide Titles</vt:lpstr></vt:variant>'
+            f'<vt:variant><vt:i4>{len(titles)}</vt:i4></vt:variant></vt:vector></HeadingPairs>'
+            f'<TitlesOfParts><vt:vector size="{len(parts)}" baseType="lpstr">'
+            + ''.join(f'<vt:lpstr>{escape(x)}</vt:lpstr>' for x in parts)
+            + '</vt:vector></TitlesOfParts><Company></Company><LinksUpToDate>false</LinksUpToDate><SharedDoc>false</SharedDoc>'
+            '<HyperlinksChanged>false</HyperlinksChanged></Properties>').encode('utf8')
 
 
 def deck_date(deck):
@@ -175,8 +216,9 @@ def deck_date(deck):
     raise SystemExit('slides_pptx.py: DECK.json has no "date" and SOURCE_DATE_EPOCH is not set; the file would carry the clock')
 
 
-def pin_zip(path, when):
-    """Rewrite the .pptx with every entry dated `when`, in the order, compression and attributes python-pptx wrote."""
+def pin_zip(path, when, replace=None):
+    """Rewrite the .pptx with every entry dated `when`, in the order, compression and attributes python-pptx wrote; an
+    entry named in `replace` takes those bytes."""
     tmp = path + '.part'
     stamp = (when.year, when.month, when.day, when.hour, when.minute, when.second)
     with zipfile.ZipFile(path) as zi, zipfile.ZipFile(tmp, 'w') as zo:
@@ -185,7 +227,7 @@ def pin_zip(path, when):
             z.compress_type = i.compress_type
             z.external_attr = i.external_attr
             z.create_system = i.create_system
-            zo.writestr(z, zi.read(i.filename))
+            zo.writestr(z, (replace or {}).get(i.filename) or zi.read(i.filename))
     os.replace(tmp, path)
 
 
@@ -218,6 +260,33 @@ def report(out):
                               'fonts': sorted(fonts), 'pictures': pics, 'notes_chars': len(notes)})
     if len(set(titles)) != len(titles):
         rep['faults'].append('two slides share a title')
+    # PR-2 (chat 15b): the file's own properties, read back; any python-pptx default left is a fault
+    cp = prs.core_properties
+    with zipfile.ZipFile(out) as z:
+        app = z.read('docProps/app.xml').decode('utf8')
+        pres = z.read('ppt/presentation.xml').decode('utf8')
+        times = sorted({i.date_time for i in z.infolist()})
+    sld = re.search(r'<p:sldSz[^>]*/>', pres)
+    from xml.sax.saxutils import unescape
+    tag = lambda k: unescape((re.search(rf'<{k}>([^<]*)</{k}>', app) or [None, ''])[1])
+    rep['properties'] = {'author': cp.author, 'last_modified_by': cp.last_modified_by, 'created': cp.created.isoformat() if cp.created else None,
+                         'modified': cp.modified.isoformat() if cp.modified else None, 'revision': cp.revision, 'description': cp.comments,
+                         'application': tag('Application'), 'format': tag('PresentationFormat'), 'slides': tag('Slides'), 'notes': tag('Notes'),
+                         'sldSz': sld.group(0) if sld else None, 'zip_times': [list(t) for t in times]}
+    pr = rep['properties']
+    for k, bad in DEFAULTS.items():
+        if getattr(cp, k) in bad:
+            rep['faults'].append(f'core properties: {k} is python-pptx\u2019s default ({getattr(cp, k)!r})')
+    if cp.author != OWNER or cp.last_modified_by != OWNER:
+        rep['faults'].append(f'core properties: author and last editor are not {OWNER}')
+    if not cp.created or cp.created.year < 2020 or cp.created != cp.modified or cp.revision != 1:
+        rep['faults'].append('core properties: created and modified are not the export date, or revision is not 1')
+    if pr['application'] != APP or pr['format'] != 'Widescreen' or pr['slides'] != str(len(prs.slides)) or pr['notes'] != str(sum(1 for s in prs.slides if s.has_notes_slide)):
+        rep['faults'].append(f'app properties: {pr["application"]}, {pr["format"]}, {pr["slides"]} slides, {pr["notes"]} notes; not the deck\u2019s')
+    if not sld or 'type="custom"' not in sld.group(0) or 'screen4x3' in sld.group(0):
+        rep['faults'].append(f'presentation: slide size {pr["sldSz"]}, not custom')
+    if len(times) != 1:
+        rep['faults'].append(f'zip entries carry {len(times)} dates, not one')
     return rep
 
 

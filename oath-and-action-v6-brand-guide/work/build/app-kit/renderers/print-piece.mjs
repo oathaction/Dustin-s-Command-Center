@@ -21,7 +21,7 @@ import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { STYLES, blo } from './report-page.mjs';
-import { heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
+import { drop_measures, heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'print-piece';
 export const GEN25 = 'work/build/scripts/phase-4/phase4_ch25_build.py';
@@ -111,11 +111,11 @@ const sign_css = () => Object.entries(SIGN).map(([k, [f, w, size, lh, tr, caps, 
 
 export function css() {
   return `
-.pp{position:relative;box-sizing:border-box;width:816px;height:1056px;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
-.pp>*{position:absolute;margin:0}
-.pp p,.pp h1,.pp h2,.pp h3,.pp ol,.pp li{margin:0;padding:0}
+.pp-piece{position:relative;box-sizing:border-box;width:816px;height:1056px;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures;font-feature-settings:"kern" 1,"liga" 1,"calt" 1;font-synthesis:none}
+.pp-piece>*{position:absolute;margin:0}
+.pp-piece p,.pp-piece h1,.pp-piece h2,.pp-piece h3,.pp-piece ol,.pp-piece li{margin:0;padding:0}
 .pp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
-.pp h1.pp-t,.pp h2.pp-t{text-wrap:wrap}
+.pp-piece h1.pp-t,.pp-piece h2.pp-t{text-wrap:wrap}
 ${style_css()}
 ${sign_css()}
 .pp-chip-s{display:inline-block;box-sizing:content-box;margin-left:18pt;padding:6pt 13.5pt 3pt;border:2pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:30pt;line-height:21.75pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}
@@ -126,7 +126,7 @@ ${sign_css()}
 .pp-crop{position:absolute;display:block;background:var(--oa-color-border-strong-on-newsprint)}
 .pp-flip{transform:rotate(180deg);transform-origin:50% 50%}
 .pp-face{position:absolute;left:0;width:100%;overflow:hidden}
-.pp.pp-white{background:var(--oa-color-surface-white)}
+.pp-piece.pp-white{background:var(--oa-color-surface-white)}
 .pp-rule{position:absolute;display:block}
 .pp-flow p{margin:0}
 .pp-flow p+p{margin-top:16.5pt}
@@ -143,7 +143,7 @@ ${sign_css()}
 .pp-action{font-family:var(--oa-type-body-font-family);font-style:normal;font-weight:700;font-size:14pt;line-height:16.5pt;letter-spacing:0}
 .pp-chart{display:block}
 .pp-chart .oac-svg{display:block;max-width:none}
-.pp .pp-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
+.pp-piece .pp-chart{--oa-chart-color-secondary:var(--oa-chart-color-label-on-newsprint)}
 .pp-stand{box-sizing:border-box;border:0.75pt dashed var(--oa-color-border-strong-on-newsprint);display:flex;align-items:center;justify-content:center}
 .pp-ev{display:block;white-space:nowrap}
 .pp-ev .pp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
@@ -158,7 +158,7 @@ ${sign_css()}
 .pp-backflow .pp-sources{margin-top:13.75pt}
 .pp-cols p+p{margin-top:13.75pt}
 .pp-sources p{margin:0}
-.pp-sources p+p{margin-top:13.75pt}
+.pp-sources p+p{margin-top:0}
 .pp-sp{word-spacing:calc(6pt - 0.1825em)}
 .pp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 `;
@@ -228,10 +228,13 @@ async function p01_front(spec, W0, faults) {
     h += T('label', x, U(14), SPAN(4), b.label_chip ? runs([{ text: b.label, label: b.label_chip }]) : tx(b.label), { tag: 'h2', attrs: 'data-part="block-label"' });
     h += T('body', x, U(15), SPAN(4), runs(b.text), { k: `blocks.${i}`, attrs: 'data-part="block"' });
   });
-  // chat 15b (CR-S5): the pointer one unit higher (U 25), so two units stand between it and the tracker head; the blocks must
-  // end two units above it (a build fault past U 23)
-  h += T('caption', 54, U(25), SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
-  blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: U(23), what: `block 0${i + 1}` }));
+  // chat 15b (CR-S5): the craft reader asks one more unit above the tracker head. The front has none to spare below it (the
+  // ask card ends on 708, the foot zone starts at 709.75), and block 01 now runs to U 25, so the pointer stays on U 26 until
+  // the blocks end by U 23; then it moves to U(25) here (Requests, the editor and the design director). A block that runs
+  // past U 25 meets the pointer: a build fault.
+  const POINTER = U(26);
+  h += T('caption', 54, POINTER, SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
+  blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: POINTER - 16.5, what: `block 0${i + 1}` }));
   // the tracker (DV15a-14, S107): its head (the bill and its label in H4, the step in body strong), the kit's drawing of the
   // six steps, the hearing line in body with its hard break, the check date in caption
   const t = W.tracker || {};
@@ -515,7 +518,7 @@ export async function render(spec) {
     if (!aw) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
     const sc = vd.scale || P.scale || 2, lv = P.live || 36, vw = vd.w, vh = vd.h;
     views.push({ key: f, w: vw * PX, h: vh * PX, scale: sc, theme: 'light', alt,
-      html: `<div class="pp${g}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(vw * PX)}px;height:${r3(vh * PX)}px">${vd.inner}</div>`,
+      html: `<div class="pp-piece${g}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(vw * PX)}px;height:${r3(vh * PX)}px">${vd.inner}</div>`,
       // the live box and the floor at the view's scale (build_views reads words at the view's scale): 36 pt in, 10 pt
       live: [lv * PX * sc, lv * PX * sc, (vw - 2 * lv) * PX * sc, (vh - 2 * lv) * PX * sc], floor_px: vd.turned ? null : r3((P.floor || 10) * PX * sc),
       export: { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
@@ -540,7 +543,7 @@ function pdf_page({ title, fonts, tokens, kit_css, body_css, pages, w_pt, h_pt, 
   const gv = `var(--oa-color-surface-${ground})`;
   const page_css = `@page{size:${mw / 72}in ${mh / 72}in;margin:0}html,body{margin:0;padding:0;background:${gv}}
 .pp-sheet{position:relative;width:${r3(mw * PX)}px;height:${r3(mh * PX)}px;overflow:hidden;background:${gv};break-after:page}
-.pp-sheet:last-child{break-after:auto}.pp-sheet>.pp{position:absolute;left:${r3(bleed * PX)}px;top:${r3(bleed * PX)}px}`;
+.pp-sheet:last-child{break-after:auto}.pp-sheet>.pp-piece{position:absolute;left:${r3(bleed * PX)}px;top:${r3(bleed * PX)}px}`;
   return `<!doctype html>
 <html lang="en-US" data-oa-theme="light">
 <head>
@@ -564,7 +567,7 @@ ${pages.map((p) => `<div class="pp-sheet">${p}</div>`).join('\n')}
 // the line check (DD15a-1.7, chat 15): each running block's rendered lines, read in the page
 function lines_of() {
   // the leaf blocks: a flow's paragraphs each count as a block (DD15a-1.7's tests are a paragraph's)
-  return [...document.querySelectorAll('.pp [data-k]')].filter((el) => !el.querySelector('[data-k]')).map((el) => {
+  return [...document.querySelectorAll('.pp-piece [data-k]')].filter((el) => !el.querySelector('[data-k]')).map((el) => {
     const lines = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let cur = null;
@@ -590,9 +593,9 @@ function lines_of() {
 }
 function baselines_of() {
   const out = [];
-  document.querySelectorAll('.pp [data-bl]').forEach((el) => {
+  document.querySelectorAll('.pp-piece [data-bl]').forEach((el) => {
     if (el.closest('.pp-flip')) return;   // a turned face is measured where it stands upright, in its own view
-    const page = (el.closest('.pp-face') || el.closest('.pp')).getBoundingClientRect();
+    const page = (el.closest('.pp-face') || el.closest('.pp-piece')).getBoundingClientRect();
     const pr = document.createElement('span');
     pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
     const first = el.querySelector('.pp-evchip') || (getComputedStyle(el).display === 'flex' ? el.firstElementChild : null) || el;
@@ -609,7 +612,7 @@ function baselines_of() {
 // on each block's drawn line boxes (and each label's box), in pt from the piece's top-left corner
 // chat 15b (CR-S7): the space between the last ink of the left block's words and the first of the right block's (pt)
 function gutters_of(list) {
-  const root = document.querySelector('.pp');
+  const root = document.querySelector('.pp-piece');
   const ext = (sel) => {
     const els = [...root.querySelectorAll(sel)];
     if (!els.length) return null;
@@ -622,7 +625,7 @@ function gutters_of(list) {
 
 // chat 15b (CR-S5): the space (pt) between a chip's border and the words before and after it on its line
 function chip_gaps_of(list) {
-  const root = document.querySelector('.pp');
+  const root = document.querySelector('.pp-piece');
   return list.map((c) => {
     const el = root.querySelector(c.sel);
     if (!el) return { ...c, before: null, after: null };
@@ -644,7 +647,7 @@ function chip_gaps_of(list) {
 
 function boxes_of(foot_top) {
   const out = { items: [], faults: [] };
-  const root = document.querySelector('.pp');
+  const root = document.querySelector('.pp-piece');
   if (!root || root.querySelector('.pp-flip')) return out;
   const o = root.getBoundingClientRect();
   const pt = (r) => [(r.left - o.left) * 0.75, (r.top - o.top) * 0.75, (r.right - o.left) * 0.75, (r.bottom - o.top) * 0.75];
@@ -738,7 +741,7 @@ export async function build(args) {
     for (const c of r.checks) {
       const last = await (async () => { const p2 = await browser.newPage({ viewport: { width: Math.round(v.w), height: Math.round(v.h) } });
         await p2.goto('file://' + pf, { waitUntil: 'load' }); await p2.evaluate(() => document.fonts.ready);
-        const got = await p2.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const pg = (el.closest('.pp-face') || el.closest('.pp')).getBoundingClientRect();
+        const got = await p2.evaluate((sel) => { const el = document.querySelector(sel); if (!el) return null; const pg = (el.closest('.pp-face') || el.closest('.pp-piece')).getBoundingClientRect();
           const ps = [...el.querySelectorAll('p')]; const lastp = ps[ps.length - 1] || el; const pr = document.createElement('span'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
           lastp.appendChild(pr); const y = (pr.getBoundingClientRect().top - pg.top) * 0.75; pr.remove(); return Math.round(y * 100) / 100; }, c.sel);
         await p2.close(); return got; })();
@@ -770,9 +773,9 @@ export async function build(args) {
     const g = r.piece.ground === 'white' ? ' pp-white' : '';
     const sh = kind === 'press' && r.piece.sheet;
     // a folded piece prints as its flat sheet: each face in its place, face A turned 180 degrees so both stand upright
-    const pages = sh ? [`<div class="pp${g}" data-oa-view="sheet" style="width:${r3(sh.size[0] * PX)}px;height:${r3(sh.size[1] * PX)}px">`
+    const pages = sh ? [`<div class="pp-piece${g}" data-oa-view="sheet" style="width:${r3(sh.size[0] * PX)}px;height:${r3(sh.size[1] * PX)}px">`
       + sh.place.map(([f, y, flip]) => `<div class="pp-face${flip ? ' pp-flip' : ''}" style="top:${r3(y * PX)}px;height:${r3(th * PX)}px">${face(f)}</div>`).join('') + `</div>`]
-      : r.faces.map((f) => `<div class="pp${g}" data-oa-view="${f}" style="width:${r3(tw * PX)}px;height:${r3(th * PX)}px">${face(f)}</div>`);
+      : r.faces.map((f) => `<div class="pp-piece${g}" data-oa-view="${f}" style="width:${r3(tw * PX)}px;height:${r3(th * PX)}px">${face(f)}</div>`);
     const [pw, ph] = sh ? sh.size : [tw, th];
     const page = pdf_page({ title, fonts: pfonts, tokens, kit_css: r.kit_css, body_css: r.css, ground: r.piece.ground, pages, w_pt: pw, h_pt: ph, bleed });
     const pf = path.join(dir, `pdf-${kind}.html`);
@@ -809,5 +812,8 @@ export async function build(args) {
       console.log(`  ${spec.id} press PDF: ${file}, ${facts.press_pdf.bytes.toLocaleString('en-US')} bytes; fonts ${(rep.fonts || []).map((x) => x.type).join(', ')}; TAC ${rep.proof ? rep.proof.pages.map((x) => x.tac_max).join('/') : '?'}; ${pr.faults.length} fault(s)`);
     }
   }
+  // PR-9 (chat 15b): the plate's views drop the checks' measuring attributes, after every check above has read them
+  facts.measures_dropped_bytes = drop_measures(out);
+  if (facts.measures_dropped_bytes) console.log(`  ${spec.id}: ${facts.measures_dropped_bytes.toLocaleString('en-US')} bytes of measuring attributes left out of the plate`);
   return { ...out, faults };
 }

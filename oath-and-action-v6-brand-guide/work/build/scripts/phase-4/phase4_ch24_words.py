@@ -206,13 +206,13 @@ _PAGES = {
         'quote': '“I finally understood why the council meeting mattered while there was still time to speak.”',
         'attribution': 'Maria T., a resident and home health aide',
         'columns': [
-            {'head': 'The hours a service keeps shape her day',
+            {'head': 'Who sets the hours',
              'text': ('Her question asks who sets the hours and on what evidence, so an office can answer it. Page '
                       '{route} names that office and the steps its procedure sets.')},
             {'head': 'Where to take part',
              'text': ('The town clerk’s procedure gives a resident two ways in: a question placed on the council’s '
                       'agenda, and a turn to speak during public comment, which opens each meeting. The council '
-                      'office then publishes the answer with its reasons.')},
+                      'office, the council’s staff, then publishes the answer with its reasons.')},
             {'head': 'After the decision',
              'text': ('Once the council decides, we go back to the record and report whether the step it named '
                       'happened, as page {after} sets out.')},
@@ -249,7 +249,7 @@ _PAGES = {
         'kicker': 'One household',
         'label': LABEL,
         'headline': ['What remains', 'after the bills?'],
-        'intro': 'Each month 100 units flow into Maria T.’s household, and what it saves adds to a stock.',
+        'intro': 'Each month 100 units flow into Maria T.’s household, and what it saves adds to her savings, a stock.',
         'evidence_label': 'Illustration',
         'grade_line': 'From her household’s budget for one month',
         'figure': '20',
@@ -263,7 +263,7 @@ _PAGES = {
             {'label': 'Other costs', 'value': 45},
             {'label': 'Left over', 'value': 20},
         ],
-        'source_line': 'Source: Her household’s budget, one month.',
+        'source_line': 'Source: Her household’s budget, October 2026.',
         # The table sits in the rail (hand-over 3), its names at most 14 characters.
         'table': {'head': ['One month', 'Units'],
                   'rows': [['Income', '100'], ['Housing', '35'], ['Other costs', '45']],
@@ -271,8 +271,10 @@ _PAGES = {
         'rail': [
             # The atlas glossary's words for the two terms (chat 15a's R09.13).
             {'kind': 'definition', 'head': 'Flow', 'anchor': 'intro', 'text': 'An amount arriving or leaving over a period.'},
-            # One line, so the rail ends by 693 (Engineer R, 02:28 UTC); the glossary's own words, shortened.
-            {'kind': 'definition', 'head': 'Stock', 'anchor': 'intro', 'text': 'Built up over time.'},
+            # One line, so the rail ends by 693 (Engineer R, 02:28 UTC): 92 pt of the rail's 117 (static Inter 400,
+            # 10 pt). The glossary's "An amount built up over time" in Flow's form; the intro gives savings as the
+            # example (CE-5).
+            {'kind': 'definition', 'head': 'Stock', 'anchor': 'intro', 'text': 'An amount built up.'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 7, Case study, 2
@@ -339,7 +341,7 @@ _PAGES = {
         'kicker': 'Reading the evidence',
         'label': LABEL,
         # Answers page 8's question across the spread (the creative director's Should 11).
-        'headline': ['The record shows', 'what its label allows.'],
+        'headline': ['A label says how much', 'a chart’s record can show.'],
         'intro': ('Every chart that follows has these parts in this order. Red marks one thing: the step on page '
                   '{meeting}.'),
         'example': 'page {budget}',
@@ -357,12 +359,13 @@ _PAGES = {
             {'name': 'Source line', 'explain': 'whose record it is'},
         ],
         'labels_head': 'Every chart opens on one of four labels.',
-        # Rule 13.1's four, each with a plain gloss (30 to 66 characters).
+        # Rule 13.1's four, each with a plain gloss of two lines at most in the band's 117 pt (static Inter 400,
+        # 10 pt, greedy wrap; CE-4: the band now draws all four).
         'labels': [
             {'label': 'Finding', 'gloss': 'A measured result, with a source and a period'},
-            {'label': 'Association', 'gloss': 'Two measures that move together, with no cause shown'},
+            {'label': 'Association', 'gloss': 'A pattern, with no cause shown'},
             {'label': 'Estimate', 'gloss': 'A figure that rests on a model’s assumptions'},
-            {'label': 'Illustration', 'gloss': 'Invented values that show how something works'},
+            {'label': 'Illustration', 'gloss': 'Invented values that show how a brief works'},
         ],
         'invented_pointer': 'Page {sources} lists what in this brief is invented.',
     },
@@ -393,7 +396,7 @@ _PAGES = {
             {'number': '4', 'name': 'Decision published', 'lane': 'Council office',
              'text': 'The council office publishes the decision with its reasons.', 'public': None},
         ],
-        'source_line': 'Source: Town clerk, public comment procedure, section 3.',
+        'source_line': 'Source: Town clerk, public comment procedure, section 3, revised March 2026.',
     },
     # ---------------------------------------------------------------------------------------------- 11, Evidence
     'budget': {
@@ -417,11 +420,11 @@ _PAGES = {
             {'label': 'Access', 'value': 25, 'value_text': '25 units', 'named': False},
         ],
         'notes': 'How much a town sets aside for a service does not, by itself, show how good the service is.',
-        'source_line': 'Source: Town budget, table 4.',
+        'source_line': 'Source: Town budget for fiscal 2026, table 4.',
         'aside': {'head': 'What the units can’t show',
-                  'text': ('The units can’t show whether residents can use the hours the money buys. Pages {household} '
-                           'and {day} follow one resident who can’t. The town’s counter log would count visits per '
-                           'open hour, and page {after} says we have asked for it.')},
+                  'text': ('Pages {household} and {day} follow one resident who can’t use the hours the money buys. '
+                           'The town’s counter log would count visits per open hour, and page {after} says we have '
+                           'asked for it.')},
         # The table sits in the rail (hand-over 4), then one definition.
         'table': {'head': ['Use', 'Units'],
                   'rows': [['Public hours', '40'], ['Facilities', '35'], ['Access', '25']],
@@ -429,6 +432,9 @@ _PAGES = {
         'rail': [
             {'kind': 'definition', 'head': 'Unit', 'anchor': 'measure_line',
              'text': 'One percent of the service’s budget for fiscal 2026, the town’s budget year.'},
+            # CE-14: what the third bar buys, in the invented record; Facilities reads as it says.
+            {'kind': 'definition', 'head': 'Access', 'anchor': 'measure_line',
+             'text': 'Help to reach the service, such as translation.'},
         ],
     },
     # ---------------------------------------------------------------------------------------------- 12, Comparison
@@ -438,6 +444,9 @@ _PAGES = {
         'tone': 'light',
         'kicker': 'The revised route',
         'label': LABEL,
+        # CR-S2: page 12's evidence line, as pages 10, 11 and 13 carry one.
+        'evidence_label': 'Illustration',
+        'grade_line': 'From the town clerk’s procedure, before and after March 2026',
         'headline': ['One step shorter,', 'with the results still to check.'],
         'intro': ('The town revised its route in March 2026, and a question now takes four recorded steps, one fewer '
                   'than before.'),
@@ -502,7 +511,7 @@ _PAGES = {
         ],
         'today': 'This brief',
         'scheduled': 'Scheduled',
-        'notes': 'Dates after October 26, 2026 are scheduled, and the council can move any of them.',
+        'notes': 'Dates after this brief’s date, October 26, 2026, are scheduled, and the council can move any of them.',
         'source_line': ('Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment '
                         'procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January '
                         '2027.'),
@@ -586,7 +595,8 @@ _PAGES = {
         },
         'bring': {'head': 'What to bring',
                   'items': ['Your question, written in a sentence or two, with your name.',
-                            'The measure you want answered, such as visits per open hour in fiscal 2025 and 2026.',
+                            'The figure you want the council to give, such as visits per open hour in fiscal 2025 '
+                            'and 2026.',
                             'A copy for the town clerk, who adds it to the meeting’s record.']},
         'comment': {'head': 'How public comment runs',
                     'text': ('Public comment opens the meeting, and each speaker has three minutes, as section 3 of the '
@@ -634,17 +644,21 @@ _PAGES = {
                 ['The service’s budget',
                  'Town budget, fiscal 2026, table 4, shown in units of one percent of the service’s budget'],
                 ['The service’s hours', 'Town website, the service’s posted hours, October 2026'],
-                ['Household example',
-                 'Illustrative arithmetic for one month, and the household’s work schedules, October 2026'],
+                ['Household example', 'Her household’s budget and her work schedule, October 2026'],
                 ['Council agenda', 'Town clerk, council agenda for November 10, 2026'],
                 ['Use of the service',
                  'Counter log, visits per open hour and residents served, fiscal 2025 and 2026. We have asked the town '
                  'for it, for our follow-up.'],
             ],
+            # ST-12: the date we read each record, in row order, for the table's third column (the design director's
+            # template, Engineer R's renderer). Invented, under the page's label; the counter log is asked for, not read.
+            'read_head': 'Read',
+            'read': ['October 19, 2026', 'October 19, 2026', 'October 19, 2026', 'October 20, 2026', 'October 19, 2026',
+                     'Asked for October 26, 2026'],
         },
         'method': {'head': 'Method',
                    'text': ('We name every quantity and give it a period or a budget line. Bars start at zero on one '
-                            'scale, and a table beside each chart gives its values as text. The budget’s dollars '
+                            'scale, and each chart prints its values on its marks or in a table beside it. The budget’s dollars '
                             'become units of one percent of the service’s budget, and hours come from the posted times '
                             'of one weekday.')},
         'invented': {'head': 'What is invented',
@@ -662,8 +676,8 @@ _PAGES = {
         'headline': ['This brief is', 'a worked example.'],
         'made_head': 'How we made it',
         'made_text': ('Research brief 01 is an issue of The Public Record, our series that follows a decision through '
-                      'its record. Oath & Action wrote and designed it. Every figure, place, person, date and source in '
-                      'it is invented to show how a brief works, and the label at the head of each page says so.'),
+                      'its record. Oath & Action wrote and designed it as a worked example, and page {sources} says what '
+                      'is invented.'),
         'cite_head': 'How to cite it',
         'citation': ('Oath & Action, “The decision behind the service,” Research brief 01, The Public Record, October '
                      '2026.'),
@@ -687,6 +701,8 @@ _PAGES = {
         'tagline': ['A country', 'that answers', 'to its people.'],
         'promise': LOCKED['promise'],
         'pillars': list(LOCKED['pillars']),
+        # BR-S1: the mark between the pillars, set aria-hidden as the middle dot was; the pillars read in order.
+        'pillar_separator': '→',
         'foot': None,
     },
 }
@@ -701,29 +717,32 @@ _ALTS = {
               'and its date, and a large ampersand running off the lower right corner. Every figure, place and person '
               'in the brief is Illustrative, and the page’s words follow below.'),
     'contents': ('Page {n} of Research brief 01, the contents on Newsprint: the headline, one line on what the brief '
-                 'follows, the brief’s three parts side by side, each under its numeral with its pages, and a small '
-                 'map of the booklet’s twenty pages. The page’s words follow below.'),
+                 'follows, the entry for the key findings, the brief’s three parts side by side, each under its '
+                 'numeral with its pages, the two back pages, and a small map of the booklet’s twenty pages. The brief '
+                 'is Illustrative, and the page’s words follow below.'),
     'summary': ('Page {n} of Research brief 01, key findings on Newsprint: the headline, an intro and three findings, '
                 'one for each part of the brief, each led by a large figure, 0, 40 and 3, under one Illustrative data '
                 'label. The page’s words follow below.'),
     'opener_1': ('Page {n} of Research brief 01, the opener of part one on Charcoal: the question Who do they answer '
                  'to? set large, the numeral 01, the Explain pillar icon and a line on what the part covers. The '
-                 'page’s words follow below.'),
+                 'part is Illustrative, and the page’s words follow below.'),
     'question': ('Page {n} of Research brief 01, a narrative page on Newsprint: a resident’s words set large as the '
-                 'page’s head, her name under them, a column of text and notes in the margin. The quote and the '
-                 'resident are Illustrative, and the page’s words follow below.'),
-    'household': ('Page {n} of Research brief 01, one household on Newsprint: the figure 20 set large, the steps '
-                  'from 100 units of income to 20 left over, and in the margin a table of the household’s month and '
-                  'two definitions. Every figure is Illustrative, and the page’s words follow below.'),
+                 'page’s head, her name under them, three short sections headed Who sets the hours, Where to take '
+                 'part and After the decision, and notes in the margin. The quote and the resident are Illustrative, '
+                 'and the page’s words follow below.'),
+    'household': ('Page {n} of Research brief 01, one household on Newsprint: the figure 20 set large, the chart’s '
+                  'title, and three bars, housing 35 units, other costs 45 and left over 20, the last one dark, with a '
+                  'table of the month and two definitions in the margin. Every figure is Illustrative, and the page’s '
+                  'words follow below.'),
     'day': ('Page {n} of Research brief 01, one day, hour by hour, on Newsprint: the figure 0 set large, and a grid '
             'of one weekday, hour by hour, with the service open from 9 a.m. to 5 p.m. and the resident free from '
             '7 to 9 p.m. Every figure is Illustrative, and the page’s words follow below.'),
     'opener_2': ('Page {n} of Research brief 01, the opener of part two on Prussian, our dark blue: the question What '
                  'does the record show? set large, the numeral 02, the Track pillar icon and a line on what the part '
-                 'covers. The page’s words follow below.'),
+                 'covers. The part is Illustrative, and the page’s words follow below.'),
     'reading_key': ('Page {n} of Research brief 01, how to read the evidence on Newsprint: a small copy of one chart '
                     'with its parts named in the margin, the four evidence labels with what each means, and a line on '
-                    'what red marks. The page’s words follow below.'),
+                    'what red marks. The chart’s figures are Illustrative, and the page’s words follow below.'),
     'route': ('Page {n} of Research brief 01, the route to an answer on Newsprint, the left half of the center spread: '
               'four numbered steps across the whole page in four lanes, for the resident, the town clerk, the council '
               'and the council office, joined by arrows, with notes at steps 2 and 3 where the public can take part. '
@@ -733,31 +752,33 @@ _ALTS = {
                'section on what the units can’t show, and the table in the margin. Every figure on it is Illustrative, '
                'and the page’s words follow below.'),
     'revised_route': ('Page {n} of Research brief 01, the revised route on Newsprint: the counts 5 and 4 set large '
-                      'over two cards, the earlier route of five steps and the route now of four, each listing '
-                      'its steps and who acts, then a closing section. Every figure is Illustrative, and the page’s '
-                      'words follow below.'),
-    'timeline': ('Page {n} of Research brief 01, the decision date by date on Newsprint: seven dated steps from '
+                      'with a note under each, over two cards, the earlier route of five steps and the route now of '
+                      'four, each listing its steps and who acts. Every figure is Illustrative, and the page’s words '
+                      'follow below.'),
+    'timeline': ('Page {n} of Research brief 01, the decision date by date on Newsprint: six dated steps from '
                  'December 2025 to January 2027, each with who acts, the council meeting of November 10, 2026 among '
-                 'them and the dates after this brief marked as scheduled, with the clerk’s reason for the March '
-                 'change in the margin. Every date is Illustrative, and the page’s words follow below.'),
+                 'them, a note that dates after this brief’s date of October 26, 2026 are scheduled, and the clerk’s '
+                 'reason for the March change in the margin. Every date is Illustrative, and the page’s words follow '
+                 'below.'),
     'opener_3': ('Page {n} of Research brief 01, the opener of part three on Charcoal: the question How do you take '
-                 'part? set large, the numeral 03, the Act pillar icon and a line on what the part covers. The page’s '
-                 'words follow below.'),
+                 'part? set large, the numeral 03, the Act pillar icon and a line on what the part covers. The part '
+                 'is Illustrative, and the page’s words follow below.'),
     'action': ('Page {n} of Research brief 01, four moves on Newsprint: the headline and four numbered moves split by '
-               'the ampersand divider, with a page to turn to beside each in the margin. The page’s words follow '
-               'below.'),
-    'meeting': ('Page {n} of Research brief 01, the meeting on Newsprint: a card under a red band with the date '
-                'November 10 set large, the day, year, time and room, and the step to sign in by 6:45 p.m., then '
-                'how public comment runs and what to bring. The date and room are Illustrative, and the page’s words '
-                'follow below.'),
-    'after': ('Page {n} of Research brief 01, after the meeting on Newsprint: the headline, a checklist of what we will '
-              'check, and two short sections on what the record can’t show yet and when we report. The page’s words '
-              'follow below.'),
-    'sources': ('Page {n} of Research brief 01, sources and methods on Newsprint: a table of six records and their '
-                'sources across the page, and two short sections on our method and on what is invented. The sources '
+               'the ampersand divider, with a page to turn to beside each in the margin. The moves are Illustrative, '
+               'and the page’s words follow below.'),
+    'meeting': ('Page {n} of Research brief 01, the meeting on Newsprint: a card under a red band headed Town council '
+                'meeting, with the day 10 set large beside Tuesday, November 2026 and 7 p.m., the room, and the step '
+                'to sign in by 6:45 p.m., then what to bring and how public comment runs. The date and room are '
+                'Illustrative, and the page’s words follow below.'),
+    'after': ('Page {n} of Research brief 01, after the meeting on Newsprint: the headline, an intro, a short section '
+              'on what the count leaves open, when we report with its date, January 12, 2027, set large, and a '
+              'checklist of what we will check. The page is Illustrative, and the page’s words follow below.'),
+    'sources': ('Page {n} of Research brief 01, sources and methods on Newsprint: a table of six records, their '
+                'sources and the date we read each across the page, and two short sections on our method and on what is invented. The sources '
                 'are Illustrative, and the page’s words follow below.'),
     'notes': ('Page {n} of Research brief 01, about this brief on Newsprint: how we made it, how to cite it, the '
-              'colophon, and our editorial signature across the foot. The page’s words follow below.'),
+              'colophon, and our editorial signature across the foot. The brief is Illustrative, and the page’s words '
+              'follow below.'),
     'back': ('Page {n} of Research brief 01, the back cover on Charcoal: the wordmark, a large ampersand in signature '
              'red, our tagline set large, our reader promise and the four pillars. The page’s words follow below.'),
 }
@@ -768,7 +789,8 @@ _ALTS_PHOTOGRAPH = {
               'person in the brief is Illustrative, and the page’s words follow below.'),
     'question': ('Page {n} of Research brief 01, a narrative page on Newsprint in its photograph form: the headline, a '
                  'pull quote from an Illustrative resident with her name under it, a 3:1 placeholder for a photograph '
-                 'of a kitchen table at night, and three short columns of text. The page’s words follow below.'),
+                 'of a kitchen table at night, and three short columns headed Who sets the hours, Where to take part '
+                 'and After the decision. The page’s words follow below.'),
 }
 
 # ================================================================================================ hyphenation
@@ -894,6 +916,9 @@ CHARTS = {
                 'from 9 a.m. to 5 p.m. and Maria T. is free for the two hours from 7 to 9 p.m., so no hour holds '
                 'both.'),
         'table_caption': 'One weekday, hour by hour',
+        # CD-M3 (closing CR-S15 and AX-4): each marked span takes its hours as a label on the drawing, by the data
+        # file's owner key, so the fill is not the only carrier.
+        'span_labels': {'service': '9\u00a0a.m. to 5\u00a0p.m.', 'household': '7 to 9\u00a0p.m.'},
         'table_head': ['Row', 'Hours'],
         'phone_note': 'Where the hours do not fit across, each row lists its marked hours by name.',
     },
@@ -901,10 +926,10 @@ CHARTS = {
         'page': 'timeline',
         'title': 'Eleven months separate the budget from the meeting.',
         'reader_question': 'When did each step happen, and what is still to come?',
-        'alt': ('A timeline of seven dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s '
-                'revision of the route, the resident’s question, its place on the agenda, this brief, the council '
-                'meeting of November 10, 2026 and our report, with the dates after October 26, 2026 marked as '
-                'scheduled.'),
+        # The drawing holds six steps (its six short lines); this brief's own date stays in the measure line.
+        'alt': ('A timeline of six dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s '
+                'revision of the route, the resident’s question, its place on the agenda, the council meeting of '
+                'November 10, 2026 and our report.'),
         'measure_line': ('The dated steps of one decision, December 2025 to January 2027; steps after October 26, 2026, '
                          'the date of this brief, are scheduled'),
         # One line a step in the drawing (DV15-14), 45 characters at most; the full sentences print in the table.
@@ -988,14 +1013,16 @@ W = {
     'title': 'Reports',
     'instruction': 'Build a report from named page templates on one grid, ending on one dated step a reader can take.',
     'intro': [
-        'This chapter sets how Oath & Action prints a research brief: a booklet of Letter pages stitched in the fold, '
-        'and a tagged file of the same pages for reading on a screen. Research brief 01, our worked example, runs to '
+        'This chapter sets how Oath & Action prints a research brief, the numbered study we publish under the '
+        'content label Report (Rule 01.21). A brief prints as a booklet of Letter pages stapled through the fold, '
+        'which printers call saddle stitching, and goes to screens as a tagged PDF of the same pages, a file whose '
+        'text carries the structure a screen reader follows. Research brief 01, our worked example, runs to '
         '20 pages in three parts, the question, the record and what you can do, and each of its pages is a template '
         'another issue can fill with its own decision.',
         'Every figure, place, person, date and source in Research brief 01 is invented to show how a brief works, so '
         'each page carries one Illustrative label at its head and each chart carries Illustrative data. The reader '
-        'below shows the pages as the booklet opens, two at a time on a wide screen and one at a time on a phone, '
-        'with each page’s words as text under it.',
+        'below shows the pages as the booklet opens, each spread, the two pages a reader sees at once, side by side '
+        'on a wide screen and one page at a time on a phone, with each page’s words as text under it.',
     ],
     'groups': [
         ('24.1', 'The page', 'One grid, one baseline and one type scale on every page, with a rail for notes.'),
@@ -1004,8 +1031,8 @@ W = {
         ('24.9', 'The evidence', 'Charts from the kit, counted from one file.'),
         ('24.11', 'The close and the press', 'The step, the back cover, the series and the files that go to press.'),
     ],
-    'opener_caption': ('Research brief 01’s twenty pages as the booklet opens: four dark pages turn its three parts, '
-                       'and the record sits at the center spread.'),
+    'opener_caption': ('Research brief 01’s twenty pages as the booklet opens: three dark pages open its three parts '
+                       'and a fourth closes it, and the record sits at the center spread.'),
     # Rule 24.3's code plate, in chapter 18's form (Rule 18.21's "Report reader").
     'reader_code': {
         'name': 'Report reader, spreads',
@@ -1019,14 +1046,14 @@ W = {
         ('04', 'The crop of ampersand B on a cover, and the hinge divider on the moves.'),
         ('05', 'Newsprint, the dark grounds and the one working red.'),
         ('06', 'Type in points, and the 10 pt floor in print.'),
-        ('07', 'The 8 px steps that set every horizontal measure (DR-403).'),
+        ('07', 'The 8 px steps that set every horizontal measure.'),
         ('09', 'The pillar icon on each part’s opener.'),
         ('13', 'Evidence labels, grade lines, source lines and the Illustrative label.'),
-        ('14', 'The chart forms the report draws.'),
+        ('14', 'The chart forms the brief draws.'),
         ('16', 'The placeholder and the shot list.'),
         ('18', 'The report reader (Rule 18.21).'),
         ('19', 'The tagged reading file.'),
-        ('25', 'The brand’s colors in CMYK, and the print scale the report shares.'),
+        ('25', 'The brand’s colors in CMYK, and the print scale the brief shares.'),
     ],
     'sources': [
         'Source: U.S. Government Publishing Office, GPO Publishing Guidelines, for bleed; Programs 242-S and 520-S, '
@@ -1048,16 +1075,20 @@ R = {}
 # ---- Group 1, the page
 R['24.1'] = {
     'title': 'Build every page on Letter, with mirrored margins and twelve columns.',
-    'rule': ['Set each page at US Letter, 612 by 792 pt, with 9 pt of bleed on every side. The margins mirror across '
-             'the fold, 48 pt at the spine and 60 pt at the outside edge, so the two inside margins of an open spread '
-             'read as one gutter of 96 pt. Twelve columns of 31 pt with 12 pt gutters fill the 504 pt between them. '
-             'Running text takes eight columns, the rail takes the three at the outside edge, and the column between '
-             'them stays empty.'],
-    'why': ('A report is read open, so the two pages of a spread work as one surface. Narrow inside margins keep the '
+    'rule': ['Set each page at US Letter, 612 by 792 pt, its trim, the edge where the printer cuts. Add 9 pt of '
+             'bleed on every side, ink that runs past the trim so no white shows once the sheet is cut, and keep '
+             'every word inside the live line, 36 pt in from the trim. The margins mirror across the fold, 48 pt at '
+             'the spine and 60 pt at the outside edge, so a verso, the left-hand page, mirrors a recto, the '
+             'right-hand page, and the two inside margins of an open spread read as one gutter of 96 pt. Twelve '
+             'columns of 31 pt with 12 pt gutters fill the 504 pt between them. Running text takes eight columns, the '
+             'rail, a narrow column for notes, takes the three at the outside edge, and the column between them stays '
+             'empty.'],
+    'why': ('A brief is read open, so the two pages of a spread work as one surface. Narrow inside margins keep the '
             'spread from splitting at the fold, and one grid on every page lets a reader who learns page 3 read page '
             '18 the same way.'),
-    'basis': ('Rule 07.1’s 8 px steps for every horizontal measure (DR-403); the Government Publishing Office’s pages '
-              'on bleed and margins, read December 1, 2026'),
+    'basis': ('Rule 07.1’s 8 px steps for every horizontal measure, as our founder and editor read it for print on '
+              'December 5, 2026; the Government Publishing Office’s pages on bleed and margins, read December 1, '
+              '2026'),
     'specs': [('Trim', '8.5 by 11 in, 612 by 792 pt'),
               ('Bleed', '0.125 in, 9 pt, on every side'),
               ('Margins', '48 pt at the spine, 60 pt at the outside edge'),
@@ -1065,12 +1096,13 @@ R['24.1'] = {
               ('Columns', 'Twelve of 31 pt, with 12 pt gutters, across 504 pt'),
               ('Running text', 'Eight columns, 332 pt, about 59 characters of 11 pt Inter a line'),
               ('Rail', 'The three columns at the outside edge, 117 pt, with one empty column beside it'),
-              ('Creep', 'About 0.8 pt at the center sheet, which the printer shingles')],
+              ('Creep', 'About 0.8 pt at the center sheet, as nested sheets push the inner pages outward; the printer '
+                        'shingles, shifting each inner page toward the fold by as much')],
     'builders': ['Draw a new template on the twelve columns first, and set nothing but the ground in the 48 pt beside '
                  'the fold.'],
     'correct_caption': ('A verso and a recto with the grid drawn over them: the trim, the bleed, the live line, the '
                         'mirrored margins and the twelve columns.'),
-    'correct_alt': ('Two facing report pages under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at '
+    'correct_alt': ('Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at '
                     'each outside edge and 48 pt at the fold, and twelve columns across each page.'),
     'failure_caption': ('<strong>Fails Rule 24.1.</strong> Equal margins of 54 pt put two wide margins side by side at '
                         'the fold, so the spread splits in two and the gutter outweighs the text.'),
@@ -1079,8 +1111,8 @@ R['24.1'] = {
 }
 R['24.2'] = {
     'title': 'Set every line on the 16.5 pt baseline, in the print scale, at 10 pt or more.',
-    'rule': ['Every line of text and every rule sits on a baseline grid of 16.5 pt, so a Letter page holds exactly 48 '
-             'units. Small text runs on a sixth of a unit, 2.75 pt, and returns to the grid by its last line. Type '
+    'rule': ['Every line of text and every rule sits on a baseline grid, the lines the letters sit on, set 16.5 pt '
+             'apart, so a Letter page holds exactly 48 units. Small text runs on a sixth of a unit, 2.75 pt, and returns to the grid by its last line. Type '
              'takes the print scale’s styles in points, from the 10 pt caption to the figures set at 198 pt, and '
              'nothing prints under Rule 06.2’s 10 pt floor. Print sets horizontal measures on Rule 07.1’s '
              'steps and vertical space in baseline units, as Rule 06.2 sends print type to points.',
@@ -1088,7 +1120,7 @@ R['24.2'] = {
              'serves, so the eye moves straight across from the text to it. The text carries no superior figures.'],
     'why': ('One grid lets a column of text, a chart’s bars and a table’s rows line up across a spread. At 16.5 pt the '
             'chart kit’s smallest words print at 10.2 pt, and two units still equal a bar’s pitch.'),
-    'basis': ('Rules 06.2 and 07.1, as our founder and editor read them for print on December 5, 2026 (DR-403); '
+    'basis': ('Rules 06.2 and 07.1, as our founder and editor read them for print on December 5, 2026; '
               'chapter 06’s faces and tracking'),
     'specs': [('Baseline', '16.5 pt; 48 units a Letter page'),
               ('Fine step', '2.75 pt, a sixth of a unit, for small text and display lines'),
@@ -1124,9 +1156,10 @@ R['24.3'] = {
     'why': ('A reader sees two pages at once, so the spread is the unit a design is judged by. One lockmark and one '
             'red a view keep each mark doing its own job, and a red that appears once in a brief reads as the place '
             'to act.'),
-    'basis': 'Rules 05.3 and 08.2; the data lead’s ruling on the budget page’s bar (DV15-7)',
+    'basis': 'Rules 05.3 and 08.2; our data lead’s ruling of December 5, 2026, on the budget page’s bar',
     'specs': [('Views', 'Page 1 alone; then pages 2 and 3 to 18 and 19 as pairs; page 20 alone'),
-              ('Lockmark', 'Once a view, at the head of the recto; L3 on the cover and L6 on page 19'),
+              ('Lockmark', 'Once a view, at the head of the recto; L3, our print masthead, on the cover and L6, our '
+                           'editorial signature, on page 19'),
               ('Working red', 'At most one a view; in Research brief 01, page 16’s ask band alone'),
               ('Center spread', 'Pages 10 and 11, printed whole on one side of the innermost sheet'),
               ('Fold', 'No drawing crosses it; a chart across a spread is drawn on one page with its table on the '
@@ -1145,18 +1178,27 @@ R['24.4'] = {
              'so no two dark pages ever face each other, and the back cover closes the book in Charcoal. Research '
              'brief 01 has three parts, the question, the record and what you can do, and the part that holds the '
              'record may open on Prussian, one opener an issue at most.',
-             'Large figures carry the pace between the openers: three findings at 99 pt on page 3, then two figures '
-             'at 198 pt on each of the case study spread, the figure spread and the meeting’s page.'],
+             # DR-409, Rule 05.1 read for print, approved by name on December 5, 2026; chapter 05 keeps its words.
+             'In print, the cover keeps Rule 05.1’s three limits on its own, each part’s dark opener is that part’s '
+             'one dark panel, every page keeps Pillar Red within 5 percent, and Newsprint covers 60 to 85 percent of '
+             'the whole brief; we measure every spread and report its shares as they stand.',
+             'Large figures carry the pace between the openers: three findings at 99 pt on page 3, one figure at 198 '
+             'pt on each of pages 6 and 7, two counts at 198 pt on page 12 and the meeting’s day at 198 pt on page '
+             '16.'],
     'why': ('Twenty pages need turns a reader can feel in the hand. A dark page marks where an argument changes '
             'course, and a figure set at scale shows where its evidence lands.'),
-    'basis': 'Rules 05.1 and 05.3; the creative director’s review of the running order, December 5, 2026',
+    'basis': ('Rule 05.1, as our founder and editor read it for print on December 5, 2026; Rule 05.3; our creative '
+              'director’s review of the running order, December 5, 2026'),
     'specs': [('Parts', 'Three in Research brief 01: pages 4 to 7, 8 to 13 and 14 to 17'),
               ('Openers', 'Dark versos facing their part’s first page; never two dark pages facing'),
               ('Prussian', 'The opener of the part that holds the record, one an issue, in a brief of 16 pages or '
                            'more'),
               ('Front and end', 'The cover, contents and key findings before the parts; sources and methods and About '
                                 'this brief after them'),
-              ('Scale', 'Figures at 99 and 198 pt where the evidence lands')],
+              ('Scale', 'Figures at 99 and 198 pt where the evidence lands'),
+              ('Color in print', 'The cover within Rule 05.1’s three limits on its own; one dark opener in each part; '
+                                 'Pillar Red within 5 percent on every page; Newsprint 60 to 85 percent across the '
+                                 'brief; every spread measured and reported')],
     'builders': ['Draw the booklet map first, with the dark pages filled, and check that no two face each other.'],
     'correct_caption': ('The booklet map: Research brief 01’s twenty pages in pairs, the four dark pages filled and '
                         'each part bracketed over its pages.'),
@@ -1185,16 +1227,16 @@ R['24.5'] = {
               ('Crop of B', 'In the surface’s ink, never red, with 25 to 40 percent of its ink outside the trim'),
               ('In a series', 'No two issues in a row take the same form when the next can take another')],
     'builders': ['Until a photograph is commissioned, print the crop-of-B form, since a placeholder never prints.'],
-    'correct_caption': ('The cover’s masthead, issue number, kicker and title at true size, beside the cover in its '
-                        'crop-of-B form.'),
-    'correct_alt': ('The top of a report cover with the Oath & Action masthead, the number 01 and a two-line title, '
-                    'beside a small cover with a large ampersand cut by its lower right corner.'),
+    'correct_caption': ('The cover’s masthead, issue number, kicker and title, beside the whole cover in its '
+                        'crop-of-B form, both reduced.'),
+    'correct_alt': ('The top of a brief’s cover with the Oath & Action masthead, the number 01 and a two-line title, '
+                    'beside the whole cover with a large ampersand cut by its lower right corner.'),
     'failure_caption': ('<strong>Fails Rule 24.5.</strong> A photograph and the crop of B on one cover pull the eye '
                         'two ways, and the title loses to both.'),
-    'failure_alt': 'A report cover with a photograph across its middle and a large ampersand cut by its corner.',
+    'failure_alt': 'A brief’s cover with a photograph across its middle and a large ampersand cut by its corner.',
     # Rule 24.5's plate holds two views, each named by its own alt (the same words as VIEW_ALTS below).
     'view_alts': {
-        'p01-masthead': ('The top of the cover at true size: the Oath & Action masthead, the issue number 01 at the '
+        'p01-masthead': ('The top of the cover: the Oath & Action masthead, the issue number 01 at the '
                          'right, the kicker Report · The Public Record and the title The decision behind the service.'),
         'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the '
                      'three parts and the date at the lower left, and a large Charcoal ampersand running off the lower '
@@ -1214,14 +1256,22 @@ R['24.6'] = {
               ('Findings', 'One for each part, led by its figure at 99 pt'),
               ('Figures', 'Read from the data file, never typed twice'),
               ('Source line', 'The brief’s own pages that hold each figure’s record'),
-              ('Shorter issues', 'In 12 or 16 pages, the summary may set four figures in the kit’s indicator row')],
+              ('Shorter issues', 'In 12 or 16 pages, the key findings may set four figures in the kit’s indicator '
+                                 'row')],
     'builders': ['Write the findings last, from the pages they summarize.'],
     'correct_caption': 'Page 3’s first finding: its figure, its part’s pages, its head and its sentences.',
     'correct_alt': ('A large 0 above the words “hours a week”, then the head “Open while Maria T. is free” and two '
                     'sentences.'),
-    'failure_caption': ('<strong>Fails Rule 24.6.</strong> The summary says the budget “shows a clear pattern” and '
-                        'gives no figure, so a reader has nothing to check.'),
-    'failure_alt': 'A summary page of three paragraphs with no figures in them.',
+    'failure_caption': ('<strong>Fails Rule 24.6.</strong> The key findings say the budget “shows a clear pattern” '
+                        'and give no figure, so a reader has nothing to check.'),
+    'failure_alt': ('A key finding with no figure: the head A clear pattern in the budget over the sentence The '
+                    'budget shows a clear pattern, and spending on the service leans away from the hours residents can '
+                    'use.'),
+    # CD-M5: the failure drawing's finding, set in words with no figure (the design director's fit: a head of 40
+    # characters at most, a sentence of about 140).
+    'fail_head': 'A clear pattern in the budget',
+    'fail_text': ('The budget shows a clear pattern, and spending on the service leans away from the hours residents '
+                  'can use.'),
 }
 R['24.7'] = {
     'title': 'Open each part on a dark page with its question, its numeral and no red.',
@@ -1270,12 +1320,13 @@ R['24.9'] = {
     'title': 'Draw the evidence with the chart kit, its anatomy whole and its headline a finding.',
     'rule': ['Every chart in a brief comes from the chart kit at the print scale and keeps its anatomy whole: the '
              'evidence label and grade line, a title that states the finding, the measure line, the reading guide, '
-             'Illustrative data where the numbers are invented, the notes, the source line and a table. A drawing '
+             'Illustrative data where the numbers are invented, the notes, the source line, and the values, printed '
+             'on the marks or in a table beside the chart. A drawing '
              'that needs the kit’s full width takes all twelve columns; a page can give a whole page to one drawing '
              'and set the spread’s headline on the facing page.'],
     'why': ('A reader judges a chart by its parts before its marks. The kit draws the same parts in the same order on '
             'every page, so the reading key on page 9 holds for every chart after it.'),
-    'basis': 'Rules 13.1, 13.6, 13.8, 14.2 and 14.135; the data lead’s print scale (DV15-2)',
+    'basis': 'Rules 13.1, 13.6, 13.8, 14.2 and 14.135; our data lead’s print scale of December 5, 2026',
     'specs': [('Scale', '0.786 pt a kit px, so a bar’s 42 px pitch is 33 pt, two units'),
               ('Width', 'Twelve columns, 504 pt, for a chart that needs the kit’s desk arrangement; eight columns, '
                         '332 pt, beside the rail'),
@@ -1297,7 +1348,7 @@ R['24.10'] = {
              'household keeps 20 units wherever it appears. An invented record is still one record.'],
     'why': ('A reader who finds two pages that disagree stops trusting both. One file makes a disagreement a fault '
             'the build catches before a reader does.'),
-    'basis': 'The data lead’s ruling DV15a-10; chapter 13',
+    'basis': 'Our data lead’s ruling of December 1, 2026, that one file holds a brief’s figures; chapter 13',
     'specs': [('File', 'One data file and its sidecar for the brief, of kind illustrative where its records are '
                        'invented'),
               ('Readers', 'Every chart spec, and every figure set as type'),
@@ -1307,7 +1358,7 @@ R['24.10'] = {
                         'both read from the data file.'),
     'correct_alt': ('Two facing pages, a large 20 on the left over a flow of units and a large 0 on the right over a '
                     'grid of the hours in one day.'),
-    'failure_caption': ('<strong>Fails Rule 24.10.</strong> The summary counts four steps and the comparison counts '
+    'failure_caption': ('<strong>Fails Rule 24.10.</strong> The key findings count four steps and page 12 counts '
                         'three for the same route.'),
     'fail_figures': ['4', '3'],
     'failure_alt': 'Two pages side by side, one printing the figure 4 and the other the figure 3 for the same route.',
@@ -1321,8 +1372,8 @@ R['24.11'] = {
              'band across its top, with the date set large inside it. No words sit on the red. The page then says '
              'what to bring and what to do if the reader can’t be there, and the next page says what we will check '
              'after the meeting.'],
-    'why': ('Our reader promise, “We explain how a decision is made and give you a practical way to take part.”, '
-            'ends on the step, so the brief gives the step a page of its own.'),
+    'why': ('Our reader promise ends on taking part, so the brief gives the step a page of its own: “We explain how '
+            'a decision is made and give you a practical way to take part.”'),
     'basis': 'Rules 02.24, 05.3 and 05.5; chapter 02’s rule W08',
     'specs': [('Card', 'A 0.75 pt Charcoal keyline round the whole card'),
               ('Band', 'Pillar Red, one baseline unit tall, wordless, with a 0.75 pt Charcoal rule at its foot'),
@@ -1335,16 +1386,19 @@ R['24.11'] = {
                     'and the words “Sign in with the town clerk by 6:45 p.m. to speak during public comment.”'),
     'failure_caption': ('<strong>Fails Rule 24.11.</strong> The red band carries the words “Save the date” and no '
                         'keyline, so the type sits on red and the band bleeds into the page.'),
-    'failure_alt': 'A card with a red band that holds white words and has no dark edge.',
+    'failure_alt': 'A card with a red band that holds the white words Save the date and has no dark edge.',
     'fail_band_words': 'Save the date',
 }
 R['24.12'] = {
     'title': 'Close with the back cover’s locked lines, and keep the series from issue to issue.',
     'rule': ['Page 19 tells how the brief was made and how to cite it, with the colophon and L6, our editorial '
              'signature, across its foot. The back cover prints our tagline, our reader promise and the four pillars '
-             'word for word, with ampersand B whole in signature red. Every issue keeps the grid, the scale, the head '
-             'and foot, the order of the templates and the back cover, and makes its own title, cover form, numeral, '
-             'pillars and photographs.'],
+             'word for word, with ampersand B whole in signature red. Every issue keeps the grid, the scale, each '
+             'page’s head and its running foot, the line along the page’s foot that names the brief or the part '
+             'beside the folio, the page number. It keeps the order of the templates and the back cover too, and '
+             'makes its own title, cover form, numeral, pillars and photographs.',
+             'Every length draws from the same seventeen templates. The tables below give each length’s pages in '
+             'order and what each template holds.'],
     'why': ('A reader who picks up the second issue should know the series at a glance, and the locked lines end '
             'every issue on the same promise.'),
     'basis': 'Chapter 02’s house rule H01; Rules 03.2, 04.2 and 08.2',
@@ -1354,35 +1408,125 @@ R['24.12'] = {
               ('Colophon', 'The issue, its date, the contact (the editor) and the typefaces'),
               ('Lengths', '4, 8, 12, 16, 20 or 24 pages, in fours for saddle stitching')],
     'builders': ['Copy the back cover from the template, never retype it.'],
-    'correct_caption': 'Page 19’s colophon and L6 strip at true size.',
-    'correct_alt': ('Two lines of small type naming the issue, its date, the contact and the typefaces, over the '
-                    'wordmark, the tagline and the lockmark in one strip.'),
+    'correct_caption': ('Page 19’s colophon and L6 strip at true size, then the lengths a brief can take and the '
+                        'seventeen templates.'),
+    'correct_alt': ('The colophon’s five lines over the wordmark, the tagline and the lockmark in one strip, then a '
+                    'table of the lengths a brief can take, from 4 to 24 pages, with each length’s pages in order, and '
+                    'a table of the seventeen page templates with what each holds.'),
     'failure_caption': ('<strong>Fails Rule 24.12.</strong> The back cover’s tagline reads “A country that answers to '
                         'the people,” one word off the locked line.'),
-    'failure_alt': 'A dark back cover with a tagline whose last words differ from the locked line.',
+    'failure_alt': ('A dark back cover with the tagline A country that answers to the people., whose last words '
+                    'differ from the locked line.'),
     'fail_tagline': 'A country that answers to the people.',
+    # CD-M7 and PR-4: the design director's hand-over 5.1 and template list, in the guide's words, for Rule 24.12's
+    # plate (the design director's generator prints them; its Words-for row sets the shape). Saddle stitching takes
+    # pages in fours, so each length is a multiple of four.
+    'lengths': {
+        'head': ['Pages', 'Sheets of 11 by 17 in', 'Pages in order'],
+        'rows': [
+        ['4', 'One, its own cover',
+         'Cover; Key findings; Evidence; Sources and methods with our editorial signature across its foot, which '
+         'serves as the back'],
+        ['8', 'Two',
+         'Cover; Contents and Key findings on one page; Narrative; System map and Evidence as the center spread, each '
+         'on one page; Action with its ask card; Sources and methods with our editorial signature; Back cover'],
+        ['12', 'Three',
+         'Cover; Contents; Key findings; Section opener; Narrative; System map and Evidence as the center spread; '
+         'Comparison; Case study; Action with its ask card; Sources and methods with our editorial signature; Back '
+         'cover'],
+        ['16', 'Four',
+         'Cover; Contents; Key findings; the opener of part one; Narrative; Case study on one page; Reading key; '
+         'System map and Evidence as the center spread, pages 8 and 9; Comparison; Timeline; the opener of part '
+         'three; Action; The ask; Sources and methods; About this brief; Back cover. Part two opens at the center '
+         'spread with no opener of its own, and no page takes Prussian'],
+        ['20', 'Five',
+         'Cover; Contents; Key findings; the opener of part one; Narrative; Case study as a spread; the opener of part '
+         'two, on Prussian; Reading key; System map and Evidence as the center spread, pages 10 and 11; Comparison; '
+         'Timeline; the opener of part three; Action; The ask; Follow-through; Sources and methods; About this brief; '
+         'Back cover. This is Research brief 01'],
+        ['24', 'Six, or a four-page cover on cover stock and five text sheets',
+         'As 20, with a second case study spread in part one and a two-page timeline or evidence spread in part two, '
+         'so the center spread falls on pages 12 and 13 and holds the evidence'],
+        ],
+        'rules': ('At any length, an opener sits on a verso and faces its part’s first page, and the evidence takes '
+                  'the center spread where it can. Page 2 is the contents, with the key findings at 8 pages. Sources '
+                  'and methods sits on a verso after the last part, facing About this brief, and one working red '
+                  'inside the brief marks the step a reader can take now. A piece shorter than four pages is a '
+                  'one-page explainer (chapter 25).'),
+    },
+    'templates': {
+        'head': ['Template', 'Pages in Research brief 01', 'What it holds, in reading order'],
+        'rows': {
+            'cover': ['Cover', 'The masthead, the issue number, the kicker with its label, the title, a line on what '
+                               'the brief follows, its parts and date, and one focal element'],
+            'contents': ['Contents', 'The kicker, the headline, an intro, the key findings, each part under its numeral '
+                                     'with its pages, the back pages and the booklet map'],
+            'summary': ['Key findings', 'The kicker, the headline, an intro, the evidence line, and one finding for '
+                                        'each part, each a figure, its unit, a head, a sentence or two and its pages, '
+                                        'then a source line'],
+            'opener': ['Section opener', 'The part’s name as kicker, its question set large, its numeral, its pillar and '
+                                         'a line on what the part covers, on a dark page'],
+            'narrative': ['Narrative', 'A quote set large with its speaker, or a headline and a photograph, then three '
+                                       'short sections with their heads, and the rail'],
+            'case-study': ['Case study', 'The kicker, a headline, an intro, the evidence line, one figure set large '
+                                         'with its unit, the chart with its title, measure line and source line, a '
+                                         'table and the rail'],
+            'reading-key': ['Reading key', 'The kicker, a headline, an intro, one chart with its parts numbered and '
+                                           'named, the four evidence labels with what each means, and where the '
+                                           'invented items are listed'],
+            'system-map': ['System map', 'The kicker, the evidence line, the route in lanes across the page, each step '
+                                         'with who acts and where the public can take part, and the source line; its '
+                                         'headline sits on the facing page'],
+            'evidence': ['Evidence', 'The kicker, the evidence line, the headline, the reading guide, the chart with '
+                                     'its title, measure line, notes and source line, an aside on what the figures '
+                                     'can’t show, and the table and a definition in the rail'],
+            'comparison': ['Comparison', 'The kicker, a headline, an intro, two counts set large with a note under '
+                                         'each, two cards side by side and a source line'],
+            'timeline': ['Timeline', 'The kicker, the evidence line, a headline, an intro, the dated steps with who '
+                                     'acts, a note on which dates are scheduled, the source line and the rail'],
+            'action': ['Action', 'The kicker, a headline, four numbered moves split by the hinge, and the rail; a card '
+                                 'form where the step has no page of its own'],
+            'ask': ['The ask', 'The kicker, a headline, the ask card with the meeting’s name, day, date, time, place '
+                               'and step, then what to bring and how to take part from away'],
+            'follow-through': ['Follow-through', 'The kicker, a headline, an intro, what the count leaves open, when we '
+                                                 'report with its date set large, what we will check, and the rail'],
+            'sources': ['Sources and methods', 'The kicker, a headline, a table of every record with its source and the '
+                                               'date we read it, the method and what is invented'],
+            'about': ['About this brief', 'The kicker, a headline, how we made it, how to cite it, the colophon and our '
+                                          'editorial signature across the foot'],
+            'back-cover': ['Back cover', 'The wordmark, ampersand B whole in signature red, our tagline, our reader '
+                                         'promise and the four pillars'],
+        },
+    },
 }
 R['24.13'] = {
     'title': 'Print a stitched booklet and a tagged reading file from the same pages, with every record listed.',
-    'rule': ['A brief goes to press as single pages in reading order, in a PDF/X-4 file in CMYK with the GRACoL 2013 '
-             'uncoated profile as its output intent, each page 630 by 810 pt with its trim and bleed boxes. The '
-             'printer imposes the pages on 11 by 17 in sheets, stitches them in the fold and shingles for creep. The '
-             'same pages go to screen as a tagged PDF at trim, with its title, language, bookmarks and reading order, '
-             'aiming at PDF/UA. Page 18 lists every record behind the brief with its source, then the method.'],
+    'rule': ['A brief goes to press as single pages in reading order in its press file, a PDF/X-4 file, the ISO '
+             'standard for files sent to press. The file prints in CMYK, the four process inks, cyan, magenta, '
+             'yellow and black, and names the GRACoL 2013 uncoated profile as its output intent, the profile that '
+             'predicts how each color prints on this paper and press. Each page is 630 by 810 pt with its trim and '
+             'bleed boxes. The printer imposes the pages, arranging them on 11 by 17 in sheets so they fall in order '
+             'once folded, then stitches them in the fold and shingles for creep.',
+             'The same pages go to screens as the reading file, a tagged PDF at trim with its title, language, '
+             'bookmarks and reading order, aiming at PDF/UA, the ISO standard for accessible PDF files. Page 18 lists '
+             'every record behind the brief with its source and the date we read it, then the method.'],
     'why': ('A press file carries color and bleed for the printer, and a screen reader needs tags; no source we read '
             'lets one file claim both standards. Listing every record lets a reader check any figure in a minute.'),
     'basis': ('The Library of Congress pages on PDF/X-4 and PDF/UA, the Government Publishing Office’s page counts and '
               'paper grades, and the International Color Consortium’s registry, read December 1, 2026'),
     'specs': [('Sheets', 'Five 11 by 17 in sheets for 20 pages, folded once and nested'),
-              ('Stock', 'Uncoated text, 80 lb; uncoated cover, 65 lb, scored before folding'),
-              ('Ink', 'Four-color process, total ink 280 percent at most; Charcoal type from the black plate alone, '
-                      'overprinting'),
-              ('Press file', 'PDF/X-4, CMYK, GRACoL 2013 uncoated output intent, fonts embedded and never Type 3'),
+              ('Stock', 'Uncoated text, 80 lb; uncoated cover, 65 lb, scored, creased along the fold, before '
+                        'folding'),
+              ('Ink', 'Four-color process, total ink 280 percent at most; Charcoal type from the black ink alone, '
+                      'overprinting, printed over the inks below so no gap shows if the plates shift'),
+              ('Press file', 'PDF/X-4, CMYK, GRACoL 2013 uncoated output intent, fonts embedded and never Type 3, an '
+                             'older font form that draws each letter as a picture and that printers reject'),
               ('Reading file', 'Tagged, Letter pages at trim, RGB, aiming at PDF/UA-1'),
               ('Proof', 'One press proof on the chosen stocks before the run')],
-    'builders': ['Preflight both files against the list in Rule 25.9 before either leaves the studio.'],
-    'correct_caption': 'Page 18’s first two records and their sources, at true size.',
-    'correct_alt': 'The top of a table with two rows, each naming a record and its source.',
+    'builders': ['Preflight both files, checking each against the list in Rule 25.9, before either goes to the '
+                 'printer or online.'],
+    'correct_caption': 'Page 18’s first two records, their sources and the dates we read them, at true size.',
+    'correct_alt': 'The top of a table with two rows, each naming a record, its source and the date we read it.',
     'failure_caption': ('<strong>Fails Rule 24.13.</strong> The reading file is the press file’s imposed spreads, so a '
                         'screen reader meets page 20 beside page 1.'),
     'failure_alt': 'A PDF page showing the back cover beside the cover, as a printer’s sheet lays them out.',
@@ -1538,7 +1682,7 @@ VIEW_ALTS = {
                  'starts on the line of the sentence it explains.'),
     'p02-map': ('The booklet map: Research brief 01’s twenty pages as small outlines in pairs, the four dark pages '
                 'filled, each part bracketed by its name over its pages, and the page numbers underneath.'),
-    'p01-masthead': ('The top of the cover at true size: the Oath & Action masthead, the issue number 01 at the right, '
+    'p01-masthead': ('The top of the cover: the Oath & Action masthead, the issue number 01 at the right, '
                      'the kicker Report · The Public Record and the title The decision behind the service.'),
     'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the three '
                  'parts and the date at the lower left, and a large Charcoal ampersand running off the lower right '

@@ -46,7 +46,9 @@ def verapdf(path):
 
 
 def press_cells(path):
-    rep = run_json(['python3', '-I', os.path.join(TOOLS, 'press_pdf.py'), '--check', path, '--no-proof'])
+    # PR-7 (chat 15b): with the separations (tiffsep, overprint simulated), so the ink cell reads the largest total ink the
+    # press prints, overprint included, and its page, not the largest single vector ink
+    rep = run_json(['python3', '-I', os.path.join(TOOLS, 'press_pdf.py'), '--check', path])
     if 'error' in rep:
         return [{'error': rep['error']}] * 4
     pages = rep.get('pages') or []
@@ -77,9 +79,13 @@ def press_cells(path):
         seen.add(name)
         cm = [0, 0, 0, 100] if name.startswith('K100') else by_tok.get(name, v['cmyk'])
         inks.append({'ink': name, 'cmyk': cm, 'total': sum(cm), 'cmyk_in_file': v['cmyk']})
-    tac = max([x['total'] for x in inks] + [rep.get('vector_tac_max') or 0])
-    ink = {'inks': inks, 'count': len(inks), 'tac_max': tac, 'tac_limit': 280, 'passes': tac <= 280 and not any('RGB' in f for f in rep.get('faults', [])),
-           'tac_max_vector': rep.get('vector_tac_max'), 'tac_limit': 280,
+    tac_vec = max([x['total'] for x in inks] + [rep.get('vector_tac_max') or 0])
+    ov = rep.get('tac_max_with_overprint') or {}
+    tac = ov.get('percent', tac_vec)
+    over = any(re.match(r'page \d+: total ink', f) for f in rep.get('faults', []))
+    ink = {'inks': inks, 'count': len(inks), 'tac_max': tac, 'tac_max_page': ov.get('page'), 'tac_max_read': 'separations, 150 dpi, overprint simulated' if ov else 'vector inks',
+           'tac_limit': 280, 'passes': not over and tac_vec <= 280 and not any('RGB' in f for f in rep.get('faults', [])),
+           'tac_max_vector': tac_vec,
            'black_plate_overprinting': sum(n for k, n in paints.items() if k.startswith('black plate') and 'overprinting' in k),
            'black_plate_knocking_out': sum(n for k, n in paints.items() if k.startswith('black plate') and 'knocking out' in k),
            'rgb': sum(1 for f in rep.get('faults', []) if 'RGB' in f), 'color_spaces': rep.get('color_spaces'),

@@ -21,7 +21,8 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, frame, identity_sprite, mark, plate, symbolize } from '../lib.mjs';
 import { chart_still, self_close } from './kit-frame.mjs';
-import { print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
+import { alt_misses } from './video-frame.mjs';
+import { heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'report-page';
 export const GEN24 = 'work/build/scripts/phase-4/phase4_ch24_build.py';
@@ -503,10 +504,15 @@ function booklet_map(n) {
   const W = cur + 2 * PW_, H = NUM + 4 - y0;
   const Y = (y) => r3(y - y0);
   let g = '';
-  for (const o of ord) {
-    const fill = o.tone === 'prussian' ? 'rp-map-pr' : o.tone === 'dark' ? 'rp-map-dk' : 'rp-map-lt';
-    const lt = fill === 'rp-map-lt';
+  // PR-7 (chat 15b): the light pages' outlines first and the dark pages over them, so where a light page's Charcoal keyline
+  // meets a dark neighbour the dark ground knocks it out, and no black-plate line overprints Prussian (280.8 percent on the
+  // press proof at page 8's edge); the numbers last
+  const tone_of = (o) => (o.tone === 'prussian' ? 'rp-map-pr' : o.tone === 'dark' ? 'rp-map-dk' : 'rp-map-lt');
+  for (const o of [...ord.filter((q) => tone_of(q) === 'rp-map-lt'), ...ord.filter((q) => tone_of(q) !== 'rp-map-lt')]) {
+    const fill = tone_of(o), lt = fill === 'rp-map-lt';
     g += `<rect class="${fill}" x="${r3(vx[o.n] + (lt ? 0.375 : 0))}" y="${r3(Y(OT) + (lt ? 0.375 : 0))}" width="${lt ? PW_ - 0.75 : PW_}" height="${r3(lt ? PH_ - 0.75 : PH_)}"/>`;
+  }
+  for (const o of ord) {
     // CR-S4 (chat 15b): each number at its page's outer edge, as a folio sits (a verso's flush left, a recto's flush right),
     // so a spread's two numbers stand a page's width less their own apart, never run together ("1011")
     g += o.n % 2 ? `<text class="rp-map-n rp-map-r" x="${r3(vx[o.n] + PW_)}" y="${r3(Y(NUM))}">${o.n}</text>`
@@ -850,14 +856,16 @@ TEMPLATES['system-map'] = async (n, P, ctx) => {
 // a rail band: notes, the source line and the aside in columns 1 to 8, the table and its definition in the rail
 TEMPLATES.evidence = async (n, P, ctx) => {
   const x = X0(n);
-  let h = head(n, P) + evidence(n, U(4));
+  // CR-S13 (chat 15b): the evidence line leaves the head for the chart label's row, ending in the "Illustrative data" chip as
+  // page 10's does, 16.5 pt over the drawing (Rule 13.8); the head holds the kicker and the headline alone
+  let h = head(n, P);
   const hl = wd(n, 'headline', 'lines'), d2 = hl.length < 3 ? -U(2) : 0;
   h += T('headline', x, U(7), SPAN(10), lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
   // Rule 14.2's order (the data lead's R-a): the measure line, then the reading guide under it
   const ml = LN('measure_line', 2);
   h += T('caption', x, U(13) + d2, SPAN(8), tx(wd(n, 'measure_line')), { k: 'measure_line', attrs: 'data-part="measure"' });
   h += T('body', x, Math.ceil((U(13) + d2 + (ml - 1) * 13.75 + U(2)) / SYS.b - 1e-6) * SYS.b, SPAN(8), tx(wd(n, 'reading_guide')), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
-  h += chart_chip(n, x, U(20) + d2);
+  h += evidence(n, U(20) + d2, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
   h += d ? place_chart(d, x, U(21) + d2, opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(21) + d2, LIVE_W, 96, 'the budget’s bars');
   h += T('caption', x, U(29), MAIN_W, tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
@@ -881,7 +889,8 @@ TEMPLATES.comparison = async (n, P, ctx) => {
   let h = head(n, P);
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  h += chart_chip(n, x, U(15));
+  // CR-S2 (chat 15b): the evidence line on the chart label's row, 247.5, level with page 13's, ending in the chart label
+  h += evidence(n, U(15), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const cards = wd(n, 'cards', 'list'), counts = opt(n, 'counts') || [];
   data_check(n, 'the counts', counts.map((c) => c.figure), 'routes', 'value', ctx);
   // the main session's call (02:34 UTC, on the data lead's Chart fits): each card's note one unit under its count, on 478.5,
@@ -901,6 +910,9 @@ TEMPLATES.comparison = async (n, P, ctx) => {
       + (note ? T('caption', cx, U(29), SPAN(6), tx(note), { k: `note.${i}` }) : '');
   }).join('') + `</div>`;
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+  // CD-S5 (chat 15b): the count words over each card name it ("steps on the earlier route"), so the cards drop their own
+  // names, which repeated them; each card's list follows its name in the reading order
+  if (d && d.card) d.svg = d.svg.replace(/<p\b[^>]*class="oac-h-name"[^>]*>[\s\S]*?<\/p>/g, '');
   h += d ? place_chart(d, x, U(30), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(30), LIVE_W, U(41) - U(30), 'the two routes, the kit’s comparison cards');
   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   return h + foot(n);
@@ -911,20 +923,23 @@ TEMPLATES.comparison = async (n, P, ctx) => {
 // what follows it down three units
 TEMPLATES.timeline = async (n, P, ctx) => {
   const x = X0(n);
-  let h = head(n, P) + evidence(n, U(4));
-  const hl = wd(n, 'headline', 'lines'), dd = Math.max(0, hl.length - 2) * U(3);
-  h += T('headxl', x, U(7), LIVE_W, lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
-  h += T('intro', x, U(12) + dd, SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  const il = LN('intro', 2), top = U(12) + dd + (il - 1) * 22 + U(2);
-  const cl = Math.max(U(16) + dd, Math.ceil(top / SYS.b - 1e-6) * SYS.b);
-  h += chart_chip(n, x, cl);
+  // CR-S3 and CR-S13 (chat 15b): page 12's head, so the figure spread's heads, intros and evidence lines share their
+  // baselines: Headline 32/33 on 115.5 and 148.5, the intro on 181.5 and 203.5, the evidence line (ending in the chart label)
+  // 44 pt under the intro on 247.5 and 16.5 pt over the drawing; a third headline line moves what follows down a line (33)
+  let h = head(n, P);
+  const hl = wd(n, 'headline', 'lines'), dd = Math.max(0, hl.length - 2) * U(2);
+  const snap = (y) => Math.ceil(y / SYS.b - 1e-6) * SYS.b;
+  h += T('headline', x, U(7), SPAN(10), lines_html(hl), { tag: 'h2', attrs: 'data-part="headline"' });
+  h += T('intro', x, U(11) + dd, SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
+  const il = LN('intro', 2), cl = Math.max(U(15) + dd, snap(U(11) + dd + (il - 1) * 22 + 44));
+  h += evidence(n, cl, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
   h += d ? place_chart(d, x, cl + SYS.b, opt(n, 'chart_alt')) : chart_stand(P.chart, x, cl + SYS.b, LIVE_W, U(33) - cl - SYS.b, 'the decision in time');
-  const below = d ? Math.ceil((cl + SYS.b + d.h * K_PRINT + U(2)) / SYS.b - 1e-6) * SYS.b : U(35);
-  const nb = Math.max(U(35), below);
-  if (nb > U(38) && CTX.pass > 1) ctx.faults.push(`page ${n}: the timeline ends at ${r3(cl + SYS.b + (d ? d.h * K_PRINT : 0))} pt, so the notes start on ${nb} past hand-over 4's 577.5 and crowd the foot`);
+  // the notes on the first unit 33 pt or more under the drawing's foot (561 on S110 as built), the source line 49.5 pt under
+  const nb = Math.max(U(34), d ? snap(cl + SYS.b + d.h * K_PRINT + 33) : U(34));
+  if (nb > U(35) && CTX.pass > 1) ctx.faults.push(`page ${n}: the timeline ends at ${r3(cl + SYS.b + (d ? d.h * K_PRINT : 0))} pt, so the notes start on ${nb}, under the specs' 561 and crowding the foot`);
   h += T('caption', x, nb, MAIN_W, tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
-  h += T('caption', x, Math.max(U(38), nb + U(3)), MAIN_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+  h += T('caption', x, nb + U(3), MAIN_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
   h += rail(n, ctx, nb, nb);
   return h + foot(n);
 };
@@ -1781,7 +1796,7 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     // CE-16 (chat 15b): pdf_tags.py finds each run by its capitals, so two runs whose capitals match and whose own case differs
     // would both read as one of them; the build fails on such a pair rather than tag either wrongly
     const by_caps = {};
-    for (const w of own) (by_caps[w.toUpperCase().replace(/\s+/g, '')] = by_caps[w.toUpperCase().replace(/\s+/g, '')] || new Set()).add(w);
+    for (const w of own) { const key = w.toUpperCase().replace(/\s+/g, ''); (by_caps[key] = by_caps[key] || new Set()).add(w.trim().replace(/\s+/g, ' ')); }
     for (const ws of Object.values(by_caps)) if (ws.size > 1) faults.push(`reading PDF: the capitalised runs ${[...ws].map((w) => `"${w}"`).join(' and ')} share their capitals, so pdf_tags.py would read them alike`);
     const rf = path.join(dir, 'reading.html');
     const pfonts = print_font_css();
@@ -1793,12 +1808,14 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     const p = await browser.newPage({ viewport: { width: W_PX, height: H_PX } });
     await p.goto('file://' + rf, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
+    // PR-6 (chat 15b): each heading's own words, its lines joined by a space, for the bookmarks (Engineer P's heading_words, AX-6)
+    const outline = await heading_words(p);
     await p.pdf({ path: dest, width: '8.5in', height: '11in', printBackground: true, tagged: true, outline: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
     await p.close();
     // Engineer P's last step (print-parts.mjs reading_pdf: pdf_tags.py --write --ua): content outside the tags becomes an
     // artifact (the running foot and folio, which the page hides with aria-hidden, as pagination in the 74 pt band under the foot's hairline at 726, Engineer P's contract),
     // the XMP says PDF/UA-1, links get their words; then veraPDF's PDF/UA-1 checks
-    const rp = reading_pdf(dest, { title, w: W_PX, h: H_PX, date: spec.export_date, actual: own.length ? own : null, foot_zone: 74 });
+    const rp = reading_pdf(dest, { title, w: W_PX, h: H_PX, date: spec.export_date, actual: own.length ? own : null, outline: outline.length ? outline : null, foot_zone: 74 });
     if (!rp.ok) faults.push(...rp.faults.map((x) => 'reading PDF, pdf_tags.py: ' + x));
     const tags = rp.report;
     const vr = verapdf(dest);
@@ -1909,8 +1926,7 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
       if (until) { const u = document.querySelector(until); if (u) y1 = u.getBoundingClientRect().bottom - o.top; else found = false; }
       return [x0, y0, x1, y1, found];
     }, def.until || null);
-    await p.close();
-    if (!box[4]) { faults.push(`part view ${key}: its crop's end, ${def.until}, is not on page ${pnums.join(' and ')}`); continue; }
+    if (!box[4]) { await p.close(); faults.push(`part view ${key}: its crop's end, ${def.until}, is not on page ${pnums.join(' and ')}`); continue; }
     const pad = (def.pad ?? 18) * PX;
     let X = Math.max(0, Math.floor(box[0] - pad)), Y = Math.max(0, Math.floor(box[1] - pad));
     let X1 = Math.min(SW, Math.ceil(box[2] + pad)), Y1 = Math.min(H_PX, Math.ceil(box[3] + (def.until ? (def.until_pad != null ? def.until_pad * PX : 2) : pad)));
@@ -1918,10 +1934,31 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     if (def.y) { Y = Math.round(def.y[0] * PX); Y1 = Math.round(def.y[1] * PX); }
     if (def.x_full) { X = 0; X1 = SW; }
     const Wd = X1 - X, Hd = Y1 - Y;
+    // AX-3 (chat 15b): every run of words the crop draws, in drawing order, for its alt (D4-211, D4-299); the arrows between
+    // the pillars are separators, not words
+    const runs = await p.evaluate(([cx0, cy0, cx1, cy1]) => {
+      const o = document.querySelector('.rp-spreadrow').getBoundingClientRect(), out = [];
+      const tw = document.createTreeWalker(document.querySelector('.rp-spreadrow'), NodeFilter.SHOW_TEXT);
+      for (let t = tw.nextNode(); t; t = tw.nextNode()) {
+        const text = t.data.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
+        if (!text || t.parentElement.closest('.rp-sep, defs, symbol, title, desc')) continue;
+        const r = document.createRange(); r.selectNodeContents(t);
+        if ([...r.getClientRects()].some((q) => q.width > 0.5 && q.height > 0.5 && q.left - o.left < cx1 && q.right - o.left > cx0 && q.top - o.top < cy1 && q.bottom - o.top > cy0)) out.push({ text });
+      }
+      return out;
+    }, [X, Y, X1, Y1]);
+    await p.close();
     const inner = `<div style="position:relative;width:${Wd}px;height:${Hd}px;overflow:hidden"><div style="position:absolute;left:${-X}px;top:${-Y}px">${part_html}</div></div>`;
     const sym = symbolize(inner);
     Object.assign(symbols, sym.symbols);
-    const alt = view_alt(key);
+    let alt = view_alt(key);
+    if (!/⟦/.test(alt)) {
+      const miss = alt_misses(runs, alt);
+      if (miss.length) alt = `${String(alt).trim().replace(/([^.?!”’)])$/, '$1.')} Its words: ${miss.map((x) => `“${x}”`).join('; ')}.`;
+      const still = alt_misses(runs, alt);
+      if (still.length) faults.push(`part view ${key}: the alt still lacks ${still.length} of the view's words (AX-3): ${still.slice(0, 4).map((x) => `"${x.slice(0, 40)}"`).join(', ')}`);
+      if (miss.length) console.log(`  ${spec.id} ${key}: ${miss.length} run(s) the alt did not carry, appended (AX-3)`);
+    }
     let fr = frame({ w: Wd, h: Hd, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
     // a view with the baseline grid (Rule 24.2's p05-rail): a hairline on every unit and the columns, as an overlay its plate's
     // switch shows (lib.mjs's .oa-app-safe, the last child of the frame's drawing)
@@ -2006,6 +2043,13 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
   }
   for (const [k, v] of Object.entries(symbols)) if (canon[k] && canon[k] !== v && self_close(canon[k]) === self_close(v)) symbols[k] = canon[k];
   fs.writeFileSync(path.join(dir, 'views-as-drawn.json'), JSON.stringify({ written: new Date().toISOString(), views, symbols, css: r.css }));
+  // PR-9 (chat 15b): the measuring attributes (data-bl, data-artifact, data-template) serve the checks in Chromium, which have
+  // run; no script or style on the guide's page reads them, so the plate's views and frames go without them
+  const unmeasure = (h) => h.replace(/ data-(?:bl|artifact|template)="[^"]*"/g, '');
+  const before = views.reduce((a, v) => a + Buffer.byteLength(v.html), 0);
+  for (const v of views) v.html = unmeasure(v.html);
+  for (let i = 0; i < frames.length; i++) frames[i] = unmeasure(frames[i]);
+  console.log(`  ${spec.id}: the measuring attributes left the views: ${(before - views.reduce((a, v) => a + Buffer.byteLength(v.html), 0)).toLocaleString('en-US')} bytes saved (PR-9)`);
   facts.faults = faults;
   facts.held = held;
   if (held.length) {
