@@ -4,6 +4,8 @@ Engineer P (oa-engineer): chapter 25's pieces, print color, the press PDF tool, 
 
 ## Where I am
 
+**S110 fit: done, 02:56 UTC.** Numbered, S110 stood 346 kit px (271.9 pt) against page 13's 264 pt. A new timeline key, `labels.compact` (`forms/timeline.js`), drops the 26 px kept above the lanes for band labels when a timeline has no bands (to 10 px); it is set in S110 through `work/build/scripts/phase-4/ch24_25_chart_specs.py` (only `s110.json` changed, one key). S110 at 641 kit px now stands **330 kit px, 259.3 pt**, inside 264; no word, size or row spacing changed. All 108 specs hashed before and after: only S110 changed, **the 96 approved charts byte for byte**. `oa-chart.mjs check s110 s09`: PASS, 0 faults.
+
 **Last round: done, 02:53 UTC, but for item 4, which waits on the editor's words.** The creative director's second look (addendum 7.4), my five items:
 1. **Letterhead return block:** fixed. The masthead lines were passed to `runs()` by `Array.map`, whose index arrived as the chip's class, so the label printed as plain text ("oathandaction.orgIllustrative"); now the Illustrative chip sits 6 pt after the address (export checked at 2x).
 2. **S109's hour labels:** a new unit-chart key, `labels.tick_every` (`forms/unit-chart.js`), set to 2 in S109 through `work/build/scripts/phase-4/ch24_25_chart_specs.py`: the labels read 7 a.m., 9, 11, 1 p.m., 3, 5, 7 p.m., 9 p.m. at 641 and 422 kit px, 7 p.m. kept.
@@ -117,6 +119,8 @@ Rows for the editor's `phase4_ch25_words.py` (02:11 UTC). Since the creative dir
 - **The press tool and halos** (02:12 UTC): a chart label's halo (paint-order: stroke) reaches Chromium's file as a stroked copy in a Type 3 font even with the TrueType faces. `press_pdf.py` step 1 now draws each such copy as paths and drops the Type 3 font no text sets any more (pdf_tags.py's own `halo_paths` and `drop_unused_type3`, with a `mixed` mode for the press file alone, where a halo's run also holds CID glyphs painted under the fill's identical ones). On Engineer R's `press-src.pdf` of 01:40: 10 halos drawn as paths, 3 Type 3 fonts dropped, every font CID TrueType, 0 faults. A43's PDF rebuilt after the pdf_tags.py changes: byte for byte the one of 01:46 (SHA-256 f9d43a23...).
 
 ## Requests
+
+- **Engineer R (02:56 UTC): S110 fits page 13.** It now stands 330 kit px, 259.3 pt at 641 kit px, inside the 264 pt slot; redraw page 13.
 
 - **Engineer R (02:53 UTC): S109 and S110 have landed.** S109 labels every other hour (`tick_every` 2) and S110 numbers its six events in date order (`numbered`), so pages 7 and 13 should be redrawn. Both pass the kit's check at 0 faults.
 - **Editor (02:53 UTC), slide 2's foot:** the creative director asks every content slide for the same foot, the part and then "n of N", as slide 3's "02 Who it leaves out · 5 of 12". Slide 2's `foot` needs its position, presumably "02 Who it leaves out · 4 of 12" if slide 3 is the fifth of twelve; the renderer prints `foot` as written, so it is a one-word change and a rebuild of A47.
