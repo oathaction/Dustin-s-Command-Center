@@ -182,12 +182,13 @@ const stand = (id, x, top, w, h, what) => `<div class="pp-stand" data-part="char
 // ------------------------------------------------------------------------------------------------- P01, the explainer
 // DD15a-4.0: Rule 08.2's footer on a single sheet. The lockmark's 24 px master at 0.25 in (18 pt), its centre on the
 // caption's capitals, 9 pt, the tagline; at the right the web address and its label. An artifact in the reading PDF
-function sheet_foot(W, id, pre = 'front.') {
+function sheet_foot(W, id, pre = 'front.', date = false) {
   const cap = 10 * 0.7275, y0 = 742.5 - cap / 2 - 9;
   return RULE(54, U(44), 504, 0.75, '--oa-color-border-hairline-on-newsprint')
     + mk(LOCK24, 54, y0, 18, 18, { red: 'signature', part: 'lockmark', artifact: 'pagination', label: null })
     + T('caption', 81, U(45), 240, tx(wd(W, id, pre + 'foot.tagline')), { attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' })
-    + T('caption', 558 - 236, U(45), 236, runs(wd(W, id, pre + 'foot.address')), { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
+    + T('caption', 558 - 300, U(45), 300, (date ? `${tx(wd(W, id, pre + 'foot.date'))}<span style="margin-left:12pt">` : '') + runs(wd(W, id, pre + 'foot.address')) + (date ? '</span>' : ''),
+      { cls: 'pp-right', attrs: 'data-part="foot" data-artifact="pagination"', style: 'white-space:nowrap' });
 }
 
 async function p01_front(spec, W0, faults) {
@@ -203,7 +204,9 @@ async function p01_front(spec, W0, faults) {
   h += VRULE(hx, 49.5, 16.5, 0.75, '--oa-color-border-strong-on-newsprint');
   const word = W.masthead || (read.includes(', ') ? read.split(', ').pop() : F('masthead'));
   h += T('label', hx + 12, 66, 120, tx(word), { cls: 'pp-masthead-word', attrs: 'aria-hidden="true" data-part="masthead"', style: 'font-weight:600;letter-spacing:0.06em' });
-  h += T('caption', 558 - 240, 66, 240, tx(F('series_line')), { cls: 'pp-right', attrs: 'data-part="series"' });
+  // ED15-1 (addendum 7.2): the short line above the headline is its kicker, in the label style, opening with the content
+  // label ("Explainer · Reform 101"); the masthead keeps no series line and the date moves to the foot
+  h += T('label', 54, U(6), 504, runs(W.kicker || F('kicker')), { attrs: 'data-part="kicker"' });
   h += RULE(54, 82.5, 504, 0.75, '--oa-color-border-hairline-on-newsprint');
   h += T('headline', 54, U(8), 504, tx(F('headline')), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
   h += T('intro', 54, 165, SPAN(10), tx(F('standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
@@ -240,7 +243,7 @@ async function p01_front(spec, W0, faults) {
   h += T('label', 66, 630, 480, tx(y.label || F('your_move.label')), { tag: 'h2', attrs: 'data-part="ask-label"' });
   h += T('body', 66, 646.5, 480, runs(y.text || F('your_move.text')), { k: 'ask', attrs: 'data-part="ask-text"' });
   h += T('action', 66, 693, 480, tx(y.action || F('your_move.action')), { attrs: 'data-part="ask-action"' });
-  h += sheet_foot(W0, id);
+  h += sheet_foot(W0, id, 'front.', true);   // ED15-1: the issue's date in the foot
   return h;
 }
 
@@ -263,7 +266,7 @@ async function p01_back(spec, W0, faults) {
   // the Louisiana note and the sources, two balanced columns of 246 pt from 594 (unit 36), ending by 693
   h += `<div class="pp-t pp-caption pp-cols" data-bl="${U(36)}" data-part="sources" style="left:54pt;top:${top_px('caption', U(36))}px;width:504pt"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p></div>`;
   // DD15a-4.1: the back's foot is face A's
-  h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.');
+  h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
   return h;
 }
 
