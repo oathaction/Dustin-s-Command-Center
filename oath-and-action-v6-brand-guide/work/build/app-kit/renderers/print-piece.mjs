@@ -343,7 +343,8 @@ function hinge(line, cap) {
 }
 function placeholder6(x, top, w, hgt, label, lines) {
   const m = (cx, cy, dx, dy) => `<i class="pp-crop" style="left:${r3(cx + (dx < 0 ? -36 : 12))}pt;top:${r3(cy - 1)}pt;width:24pt;height:2pt"></i><i class="pp-crop" style="left:${r3(cx - 1)}pt;top:${r3(cy + (dy < 0 ? -36 : 12))}pt;width:2pt;height:24pt"></i>`;
-  const body = T('slabel', x + 48, top + 48 + 30, w - 96, tx(label), { tag: 'p' }) + lines.map((l, i) => T('sph', x + 48, top + 48 + 30 + 48 + i * 36 + (i ? 12 * i : 0), w - 96, tx(l))).join('');
+  const body = T('slabel', x + 48, top + 48 + 30, w - 96, tx(label), { tag: 'p', attrs: 'data-part="placeholder-label"' })
+    + lines.map((l, i) => T('sph', x + 48, top + 48 + 30 + 48 + i * 36 + (i ? 12 * i : 0), w - 96, tx(l), { attrs: 'data-part="placeholder-line"' })).join('');
   // the frame and its crop marks are decoration (artifacts in the reading PDF); its words are the placeholder's content
   return `<div class="pp-ph" aria-hidden="true" data-artifact="layout" data-part="placeholder" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(hgt)}pt"></div>${body}`
     + `<div aria-hidden="true" data-artifact="layout">${m(x, top, -1, -1)}${m(x + w, top, 1, -1)}${m(x, top + hgt, -1, 1)}${m(x + w, top + hgt, 1, 1)}</div>`;
@@ -578,8 +579,13 @@ function boxes_of(foot_top) {
   root.querySelectorAll('.pp-t').forEach((el) => {
     const k = ++id, part = el.getAttribute('data-part') || '';
     const rr = document.createRange(); rr.selectNodeContents(el);
-    // a line box is its glyphs' extent: the font's ascent and descent around the baseline, not the leading
-    [...rr.getClientRects()].filter((b) => b.width > 0.5 && b.height > 0.5).forEach((b) => out.items.push({ k, kind: 'text', part, box: pt(b), text: el.textContent.trim().slice(0, 30) }));
+    // a line's box is its type's extent, the ascenders (0.77 em) over the baseline and the descenders (0.22 em) under it,
+    // not the font's whole ascent and descent (0.97 and 0.24 em), which would make a 192 pt line meet the kicker over it
+    const fs = parseFloat(getComputedStyle(el).fontSize) * 0.75;
+    [...rr.getClientRects()].filter((b) => b.width > 0.5 && b.height > 0.5).forEach((b) => {
+      const q = pt(b), lf = Math.min(fs, (q[3] - q[1]) / 1.21);
+      out.items.push({ k, kind: 'text', part, box: [q[0], q[1] + 0.2 * lf, q[2], q[3] - 0.02 * lf], text: el.textContent.trim().slice(0, 30) });
+    });
   });
   root.querySelectorAll('.pp-chart, .pp-mk, .pp-ask, .pp-ph').forEach((el) => {
     const kind = el.classList.contains('pp-ask') ? 'card' : el.classList.contains('pp-ph') ? 'frame' : el.classList.contains('pp-chart') ? 'chart' : 'mark';
