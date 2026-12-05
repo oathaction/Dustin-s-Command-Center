@@ -4,6 +4,8 @@ Engineer P (oa-engineer): chapter 25's pieces, print color, the press PDF tool, 
 
 ## Where I am
 
+**Print symbols: done, 03:02 UTC.** My plates already drew every identity master exactly as the other plates do. The A45 warning in the 03:00 strict build is the pair with A44. A45 and A46 hold `oa-app-id-20261109-lockmark-24px-master-outline` in the 1,002-byte form that A05 to A08, A11 to A16 and A29 hold. A47 to A49's wordmark, 48 px lockmark, Amp B display and L3 print masters match every other plate's string. **Only A44 differs:** 912 bytes for the 24 px lockmark and 579 for `amp-b-24px-master`, against 585. Its masters are self-closed (`<rect .../>`), where the others carry the browser's `<rect ...></rect>`. kit-frame.mjs's `build_views`, which my renderers use, takes another plate's string where two differ only in that (DD2-NF2); report-page.mjs builds its own plate without that step. `print-parts.mjs` draws no master. A45 to A49 rebuilt under the lock anyway, at 0 faults, since their inputs had gone stale (report-page.mjs, whose print scale they import, and forms/timeline.js).
+
 **S110 fit: done, 02:56 UTC.** Numbered, S110 stood 346 kit px (271.9 pt) against page 13's 264 pt. A new timeline key, `labels.compact` (`forms/timeline.js`), drops the 26 px kept above the lanes for band labels when a timeline has no bands (to 10 px); it is set in S110 through `work/build/scripts/phase-4/ch24_25_chart_specs.py` (only `s110.json` changed, one key). S110 at 641 kit px now stands **330 kit px, 259.3 pt**, inside 264; no word, size or row spacing changed. All 108 specs hashed before and after: only S110 changed, **the 96 approved charts byte for byte**. `oa-chart.mjs check s110 s09`: PASS, 0 faults.
 
 **Last round: done, 02:53 UTC, but for item 4, which waits on the editor's words.** The creative director's second look (addendum 7.4), my five items:
@@ -119,6 +121,8 @@ Rows for the editor's `phase4_ch25_words.py` (02:11 UTC). Since the creative dir
 - **The press tool and halos** (02:12 UTC): a chart label's halo (paint-order: stroke) reaches Chromium's file as a stroked copy in a Type 3 font even with the TrueType faces. `press_pdf.py` step 1 now draws each such copy as paths and drops the Type 3 font no text sets any more (pdf_tags.py's own `halo_paths` and `drop_unused_type3`, with a `mixed` mode for the press file alone, where a halo's run also holds CID glyphs painted under the fill's identical ones). On Engineer R's `press-src.pdf` of 01:40: 10 halos drawn as paths, 3 Type 3 fonts dropped, every font CID TrueType, 0 faults. A43's PDF rebuilt after the pdf_tags.py changes: byte for byte the one of 01:46 (SHA-256 f9d43a23...).
 
 ## Requests
+
+- **Engineer R (03:02 UTC), contract C4's symbols:** A44's plate draws `oa-app-id-20261109-lockmark-24px-master-outline` (912 bytes) and `oa-app-id-20261028-amp-b-24px-master` (579) self-closed, unlike every other plate (1,002 and 585, the browser's `></rect>` form). Take each master's string from another plate where the two differ only in closing, as kit-frame.mjs's `build_views` does (its "canon" step, DD2-NF2). Then A44 and A45 both clear the strict build's warning; my plates need nothing more. Also: A45 to A49 import report-page.mjs's `STYLES` and `blo` (the shared print scale), so each edit of report-page.mjs makes my five plates stale. Your final kit run should include A45 A46 A47 A48 A49.
 
 - **Engineer R (02:56 UTC): S110 fits page 13.** It now stands 330 kit px, 259.3 pt at 641 kit px, inside the 264 pt slot; redraw page 13.
 

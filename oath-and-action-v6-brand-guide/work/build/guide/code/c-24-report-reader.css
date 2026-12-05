@@ -252,7 +252,9 @@
   display: block;
 }
 
-/* Each page as text: one disclosure under the view, its summary naming the pages shown */
+/* Each page as text: one disclosure under the view, its summary naming the pages shown; a page's
+   headings set as styled text (.oa-spreads-wh, .oa-spreads-wh2), so the reader adds none to the
+   page around it */
 .oa-spreads-words-box {
   margin-top: var(--oa-space-300);
 }
@@ -273,12 +275,12 @@
 .oa-spreads-words > * {
   margin: var(--oa-space-100) 0 0;
 }
-.oa-spreads-words h4 {
+.oa-spreads-wh {
   margin-top: var(--oa-space-300);
   font: var(--oa-type-h4);
   letter-spacing: var(--oa-type-h4-letter-spacing);
 }
-.oa-spreads-words h5 {
+.oa-spreads-wh2 {
   margin-top: var(--oa-space-200);
   font: var(--oa-type-ui);
   font-weight: var(--oa-font-weight-bold);

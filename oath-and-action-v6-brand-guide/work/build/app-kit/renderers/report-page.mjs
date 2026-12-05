@@ -1275,7 +1275,7 @@ function reader_html(spec, pages, total) {
   const own = set_named() ? '' : `<style>${fs.readFileSync(path.join(ROOT, READER_SET + '.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`
     + `<script>${fs.readFileSync(path.join(ROOT, READER_SET + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*\n/g, '\n')}</script>`;
   return `<div class="oa-spreads" data-oa-spreads ${Object.entries(attrs).map(([k, v]) => `data-oa-${k}="${esc(v)}"`).join(' ')}>`
-    + `<h3 class="oa-spreads-h">${tx(w('heading'))}</h3><p class="oa-spreads-above">${tx(w('above'))}</p>`
+    + `<p class="oa-spreads-h">${tx(w('heading'))}</p><p class="oa-spreads-above">${tx(w('above'))}</p>`
     + `<div class="oa-spreads-view" data-oa-size="fit" aria-describedby="${id}-hint"><div class="oa-spreads-sheet">`
     + pages.map((pg) => `<div class="oa-spreads-page" data-oa-page="${pg.n}" data-oa-title="${esc(pg.name)}">${pg.frame}</div>`).join('')
     + `</div></div><p class="oa-spreads-hint" id="${id}-hint" hidden>${tx(w('scroll_hint'))}</p>`
@@ -1296,6 +1296,13 @@ function reader_html(spec, pages, total) {
 // ------------------------------------------------------------------------------------------------- build
 // What a page tells the checks, in the page: each block's first baseline measured against the one it was placed on; every
 // word's text, boxes, size (an SVG word at its drawn size) and inks; every mark's box; the reds
+// contract C4: an identity master's symbol is the same bytes in every plate. The other renderers symbolize the browser's own
+// serialization, which writes an SVG shape's end tag ("<rect ...></rect>"); this renderer's markup comes from the masters'
+// files, which close shapes themselves ("<rect .../>"), so each identity master's shapes are written the browser's way
+// before its symbol is taken (the strict build of 03:00 UTC: "A44 draws ... unlike another plate")
+function svg_closed(html) {
+  return html.replace(/<svg\b[^>]*\sdata-oa-master="[^"]+"[^>]*>[\s\S]*?<\/svg>/g, (m) => m.replace(/<(rect|path|circle|ellipse|line|polyline|polygon|stop|use)\b([^<>]*?)\s*\/>/g, '<$1$2></$1>'));
+}
 function page_facts() {
   const root = document.querySelector('.oa-app-art');
   const page = root.querySelector('.rp');
@@ -1436,8 +1443,10 @@ function words_block(base) {
       if (svg) out.push(`<p>${esc(svg.getAttribute('aria-label') || '')}</p>`);
     } else if (el.classList.contains('rp-ph')) {
       out.push(`<p>${[...el.querySelectorAll('p')].map((q) => esc(q.textContent.trim())).join(' ')}</p>`);
-    } else if (tag === 'H1' || tag === 'H2') out.push(`<h${base}>${text(el)}</h${base}>`);
-    else if (tag === 'H3') out.push(`<h${base + 1}>${text(el)}</h${base + 1}>`);
+    // the guide's heading rule (map section 5): a specimen adds no heading to the guide's outline, so a page's headings read
+    // here as styled text, in their order and words
+    } else if (tag === 'H1' || tag === 'H2') out.push(`<p class="oa-spreads-wh">${text(el)}</p>`);
+    else if (tag === 'H3') out.push(`<p class="oa-spreads-wh2">${text(el)}</p>`);
     else if (el.classList.contains('rp-railhead')) out.push(`<aside class="oa-spreads-aside"><p><b>${text(el)}</b>`);
     else if (el.classList.contains('rp-railtext')) out.push(` ${text(el)}</p></aside>`);
     else out.push(`<p>${text(el)}</p>`);
@@ -1594,7 +1603,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
       words: f.words.map((x) => ({ ...x, size: +(x.size * 2).toFixed(2), rects: x.rects.map(X2) })), marks: f.marks.map((m) => ({ ...m, rect: X2(m.rect) })), reds: f.reds,
       baselines: f.baselines, craft: cr, faults: vf, shares });
     const alt = (PG(n) || {}).alt || `⟦A44.${n}.alt⟧`;
-    const sym = symbolize(pg.html);
+    const sym = symbolize(svg_closed(pg.html));
     Object.assign(symbols, sym.symbols);
     const fr = frame({ w: W_PX, h: H_PX, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
     views.push({ key, w: W_PX, h: H_PX, theme: 'light', alt, html: fr });
@@ -1714,7 +1723,7 @@ print(json.dumps({'newsprint': round(E.share(px, E.NEWSPRINT) * 100, 1), 'charco
     if (def.x_full) { X = 0; X1 = SW; }
     const Wd = X1 - X, Hd = Y1 - Y;
     const inner = `<div style="position:relative;width:${Wd}px;height:${Hd}px;overflow:hidden"><div style="position:absolute;left:${-X}px;top:${-Y}px">${part_html}</div></div>`;
-    const sym = symbolize(inner);
+    const sym = symbolize(svg_closed(inner));
     Object.assign(symbols, sym.symbols);
     const alt = view_alt(key);
     let fr = frame({ w: Wd, h: Hd, html: sym.html, alt, layers: [], page: { id: spec.id, key, type } });
