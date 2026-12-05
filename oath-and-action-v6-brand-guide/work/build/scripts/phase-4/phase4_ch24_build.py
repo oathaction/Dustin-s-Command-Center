@@ -27,7 +27,8 @@ does not hold yet prints as a stand-in, ⟦key⟧, and is listed under "Words fo
            its "number", "slug", "side", "name", "template", "tone", "kicker", "label", "alt", "foot" and its template's
            slots as the editor names them; "reader": READER with reader_lists() merged in; "report": the PDF's title and
            the label words; "pacing_alt"; "order": the running order as the twenty-page specs set it, one entry a page,
-           {"n", "slug", "template", "side", "tone", "act", "red", "lockmark"}}}
+           {"n", "slug", "template", "side", "tone", "act", "red", "lockmark"}; "view_alts"; "hyphenation": the
+           editor's HYPHENATION unchanged, {word: word with its allowed breaks as hyphens} (DD15-8, chat 15b)}}
     A03   {"A03": the kit sample's keys, page 3 on the report's system}
     all   both
 """
@@ -569,6 +570,8 @@ def a44():
         d['report'] = full.get('report')
         d['pacing_alt'] = full.get('pacing_alt')
     d['view_alts'] = view_alts(d.get('pacing_alt'))
+    # DD15-8 (chat 15b): the editor's break list, printed unchanged; the renderer places a soft hyphen only where it allows
+    d['hyphenation'] = dict(getattr(WD, 'HYPHENATION', {}) or {})
     return d
 
 
