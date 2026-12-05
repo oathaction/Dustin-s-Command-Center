@@ -353,7 +353,9 @@ PIECES = {
                 'Photograph to commission',
                 'A resident testifying at a microphone in a state house hearing room, seen from the side at eye level, '
                 'with the committee’s dais in frame.',
-                'About 2:1, cropped from a 3:2 original · Black and white · Shot list, row 4',
+                # AX-12 (chat 15c): the frame is 1536 by 576 pt, exactly 8:3, so "About" goes; Rule 16.8's words name
+                # the ratio and the treatment, and no file size (the specs' row holds 6,400 by 2,400 px at 300 ppi).
+                '8:3, cropped from a 3:2 original · Black and white · Shot list, row 4',
                 'Focal point: the witness and the microphone on the left third, the dais across the top third.',
                 'Light: available light, as the room has it.',
                 'Caption to write from the record: who, what, where and when, then the credit.',

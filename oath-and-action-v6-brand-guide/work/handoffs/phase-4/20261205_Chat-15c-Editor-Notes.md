@@ -4,9 +4,12 @@ Written December 5, 2026 by the editor. Brief: `20261205_Chat-15c-Brief.md`, sec
 
 phase4_ch25_words.py: DR-417 done, 06:27 UTC
 
+AX-12 words done, 06:38 UTC
+
 ## Where I am
 
 - 06:27 UTC: item 1 (DR-417) written; `phase4_ch25_build.py --page-words A45` prints the new block 01.
+- 06:38 UTC: AX-12's words (the poster's placeholder ratio line), at the design director's request relayed by the main session. Handing back.
 - 06:34 UTC: item 1's read-through, item 2 (CD-S16), item 3's CR-S14 (the main session's relay of the design director's request) and item 4 (ED15b-1) done. Item 3's CD-S14 waits on a request from the engineer; AX-12 and CD-S15 need no words. Handing back.
 
 ## Routine calls
@@ -15,12 +18,14 @@ phase4_ch25_words.py: DR-417 done, 06:27 UTC
 - D4-xxx | Rule 25.6 now says the slide's measure line takes one line and names what the chart counts, its period, its place and where its scale starts; its "On the slide" and "In the notes" rows say the same | The rule and its plate must agree once slide 3 prints the short form
 - D4-xxx | ED15b-1: Rule 24.4's "Color in print" row keeps no measured figure, and D4-1206 stands | This round rebuilds A44 (DD15b-1, CD-S14), so 04:54 UTC's build stops being the build of record, and nothing checks a figure in a rule against the build that follows. The build already fails outside 60 to 85 percent, which is what the rule asks, and board 3 shows the shares from the new build of record
 - D4-xxx | CD-S16: Rule 24.9's caption, its correct alt and the `p11-head` view's alt name the crop from the kicker to the source line, in the page's order | CD-S9 took the crop down to the source line; the alts follow the caption so a screen reader hears what the picture shows
+- D4-xxx | The poster's placeholder ratio line reads "8:3, cropped from a 3:2 original · Black and white · Shot list, row 4" and names no file size | AX-12 makes the frame 1536 by 576 pt, exactly 8:3, so "About" goes. Rule 16.8's placeholder words are the ratio and the treatment, as A44's placeholders print them; the 6,400 by 2,400 px file stays in the specs' row
 - D4-xxx | `HYPHENATION` keeps "unenrolled", which the explainer no longer prints | The list goes into every chapter 25 piece's words, so removing an entry changes every piece's words for no change in any drawing
 
 ## Words for
 
 - **Engineer, A47 (CR-S14):** `PIECES['P05']['measure_line']` is "Citizens who reported voting, percent, by age, November 2020 and 2024, U.S.; scale from 40". It is 90 characters and 1,598.9 px at Inter 400, 36 px (Inter 4.0's advance widths, no kerning), 81 px inside the 1,680 px line. `speaker_notes` gain one paragraph, S04's whole measure line (154 characters), as the third, after S04's title and before its notes. The slide PDF's notes page, the `.pptx` notes and the reading PDF's text grow by it; D4-1231 lets notes run to a second page. The module stops with an error if S04's measure line loses any part the short form names, or if the short form passes 90 characters.
 - **Engineer, A45 (DR-417):** block 01 sets ten lines by a greedy wrap at 160 pt (Inter 4.0 Regular, 11 pt, no kerning). The tightest line is the fifth, "ballot. On November 3, 2026," at 153.6 pt, and "voters rejected Question 3," sits whole on the sixth. If the proof splits "November 3" or "Question 3" across lines, or breaks "Ques-tion" at the soft hyphen (a name, which the hyphenation rule never breaks), tell me and I glue them with no-break spaces, as block 03's dates are.
+- **Engineer, A48 (AX-12):** `PIECES['P06']['photograph']['lines'][2]` is "8:3, cropped from a 3:2 original · Black and white · Shot list, row 4": one line of 935.8 pt in the frame's 1,440 pt (Inter 4.0 Regular, 30 pt, no kerning), 86.5 pt shorter than the old line. No other line changes, so the placeholder's flow keeps its height.
 - **Design director, chapter 25:** Rule 25.6's rule text and its "On the slide" and "In the notes" rows changed (CR-S14). The "In the notes" row names the whole measure line, as your Requests line suggested.
 - **Evidence reader (later):** sign slide 3's short measure line against S04 (above) and DR-417's block 01. S04's own words and figures did not change.
 
@@ -40,7 +45,8 @@ Every change is in `work/build/scripts/phase-4/phase4_ch25_words.py` or `phase4_
 3. **Item 3.**
    - **CR-S14:** written as the design director asked (Words for, above). Rule 25.6's rule now reads "...with its evidence label and grade line. ... On the slide, the measure line takes one line and names what the chart counts, its period, its place and where its scale starts. A short source line names the publisher and the survey. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own title, its whole measure line, its notes and its whole source line." The row "On the slide" now reads "The measure line in one line, 90 characters or fewer; the publisher and the survey, in 60 characters or fewer", and "In the notes" now reads "The chart’s scope first, then its own title, its whole measure line, its notes and its whole source line".
    - **CD-S14:** no request yet. The engineer starts page 12's chip flush first.
-   - **AX-12, CD-S15:** no words needed, and none asked for.
+   - **AX-12 (06:38 UTC):** the poster's placeholder ratio line was "About 2:1, cropped from a 3:2 original · Black and white · Shot list, row 4" and now reads "8:3, cropped from a 3:2 original · Black and white · Shot list, row 4". I checked every place in both modules that names the photograph: the poster's alt ("a placeholder for a photograph of a resident at a hearing microphone") and Rule 25.7's correct alt ("a placeholder for a photograph") give no ratio or size and stay. No rule text or caption in chapters 24 and 25 names the poster photograph's ratio or file size, and chapter 16's shot list row gives no ratio. The poster's own size, 24 by 36 in, does not change.
+   - **CD-S15:** no words needed, and none asked for.
 4. **Item 4, ED15b-1.** I kept D4-1206: a figure in a rule changes with each build, and this round's A44 rebuild replaces the build of record the figure would come from (routine call above).
 
 ## Requests

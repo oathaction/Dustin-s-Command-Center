@@ -14,6 +14,10 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 
 - D4-xxx | Slide 3's evidence line moves left, under the section label, on baseline 192, with the title on 288 and the measure line on one line on 360; S04 keeps 408 to 970.8 | One place for the evidence line in every piece (CR-S14); a one-line measure line frees the 48 px the move needs, while moving S04 down would end it on 1,018.8, past 984; baseline 180 would put the chip 2.9 px under the lockmark
 
+- D4-xxx | Rule 25.9's ink cell prints the summary's `tac_max` (the separations' largest total, overprint simulated) and passes only where the summary's `passes` holds and `tac_max` is at or under `tac_limit` | PR-7: the largest single vector ink (261) understated A45's front (276.1); a cell never prints a figure over 280 beside "Passes."
+- D4-xxx | A48's date sets in two lines, "Thursday," on 1584 and "November 5" with its 64 pt label on 1680, and the photograph frame shortens to 1536 by 576 pt (864 to 1440) | AX-12's 64 pt label cannot follow the date on one line (1,734 pt against 1,536), the poster has no slack under the time (the ask's card ends on the bottom margin), and a label alone on its own line would start a line, which DD15a-2.1 forbids
+- D4-xxx | A45's notes and sources keep the full measure (CD-S15 measured, not made) | The two columns need about two more units than the back holds; they would come from the reading guide's words or the glossary's band, and each citation already reads as its own paragraph
+
 ## Words for
 
 | Key | Where | What I need | Fit |
@@ -33,6 +37,24 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 - Recorded in `20261201_Chapter-24-25-Specs.md`, DD15a-4.3, the P05 data row, marked "(chat 15c, CR-S14)". The evidence chip and grade line move from the header row's right end to the left, at x 120 on baseline 192 (unit 8); the title moves from 240 to 288 (unit 12); the measure line sets one line on 360 (unit 15), the slide's own short form; S04 keeps 408 to 970.8; the footer row keeps 1032.
 - Measured (Inter 4.0 static faces, fontTools; the current line's widths checked against the export's pixels, 1,610 px computed against about 1,601 seen): the chip's box runs 33.1 px above its baseline to 3.9 px below (158.9 to 195.9 on 192), 14.9 px under the lockmark's foot and 26.9 px under the section label's baseline; the title's caps (0.728 em) start on 229.8, 30.3 px under the grade line's "y" (199.5) and 33.9 px under the chip; the measure line's caps sit 28.5 px under the title's descenders, the gap the slide has today.
 
+- 06:40 UTC: slide 3 as the engineer drew it (scratch `engineer/b2`, 06:33 UTC, with the editor's 90-character measure line) read at true size and on a crop of its head: the chip's box at x 120 under the lockmark, the grade line beside it, the title on 288 and the measure line on one line ending about x 1,719 (1,599 px of words), S04 from 408 unchanged. Matches DD15a-4.3's row. The repository's A47 comes with chapter 25's run order; I read it again then.
+
+### PR-7, Rule 25.9's ink cell, 06:33 UTC
+
+- `phase4_ch25_build.py`, `_pf_fields` column 3: the cell's `tac` is the summary's `tac_max` (the separations' largest total, overprint simulated, read at 150 dpi) in place of the largest single vector ink; a new field `page` carries `tac_max_page` for the editor's template if wanted (`R['25.9']['cells']['ink']` holds `{count}` and `{tac}` today; an unused field is harmless); `ok` is the summary's `passes` and `tac_max` at or under `tac_limit` (280). A press cell with no `tac_max` stops the chapter as waiting, so a stale summary cannot print the old figure.
+- On today's summary (written in chat 15b): A45 276.1 Passes, A46 261.2, A48 261.2, A49 261.2 Passes, A47 no press file; **A44 280.8 Fails** (page 2, the map's black-plate line over page 8's thumbnail, Engineer P's chat 15b request to Engineer R). The table reads true only after the engineer's builds and `preflight_summary.py --write` (brief 4.3, items 8 and 9); if A44 still reads over 280 then, the chapter page prints "Fails" for it, which is the truth and a fault for the engineer, not the table.
+- Ran: `flock … phase4_ch25_build.py --check` (06:33 UTC): 9 rules, 19 specimens, 0 waiting, 0 words not written, no stand-ins; nothing written. The chapter's own outputs come from the engineer's run order.
+
+### 15b-MS-3, the explainer's moves recorded in DD15a-4.1, 06:35 UTC
+
+- Read from `print-piece.mjs` and the build of record (`20261205_Explainer-Open-Primaries-Reading-Letter.pdf`, `pdftotext -bbox-layout`; `plates/a45.json`'s chart boxes). Marked "(chat 15b)" in DD15a-4.1: the front's block labels on 214.5 (U 13) and their words from 231 (U 14), ending by 379.5 (U 23); the pointer on 412.5 (U 25, CR-S5); S106's top on 231 (U 14), 194.9 pt tall, its foot on 425.9; the notes from the first unit 16.5 pt or more under that foot, 445.5 (U 27); the Louisiana note and sources at the full measure, their first line 5.5 pt under the definitions (533.5), ending on 698.5. Also recorded as built: S107 from 455.5, 90.4 pt tall, and the check date on 577.5 (U 35), the ask card on 594.
+- Added "(chat 15c)": CD-S15 measured and kept (the engineer's figures).
+
+### AX-12, the poster's labels: the engineer's question answered, 06:37 UTC
+
+- DD15a-4.4's photograph and date rows, marked "(chat 15c, AX-12)": the frame 864 to 1440 (1536 by 576 pt, about 8:3, file at least 6,400 by 2,400 px); the date on 1584 and 1680, the label glued to "November 5"; the no-photograph form's date on 1104 and 1200 with the rows under it 96 pt lower. Measured (fontTools, Inter 4.0 static Bold, no kerning, the chip's 30 pt numbers scaled): the date with a 64 pt label needs about 1,748 pt (the engineer's Chromium figure 1,734); "November 5" with the label about 1,168; a 48 pt label after the date still needs about 1,595. The placeholder's lines end about 1,255 (read on the proof), inside the shorter frame.
+- Not yet checked: the drawn poster against the row (waits on the engineer's build).
+
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
@@ -40,8 +62,13 @@ Started 06:26 UTC, December 5, 2026. Owner: oa-design-director. Brief: `20261205
 
 ## Tested
 
+- 06:40 UTC: slide 3 from the engineer's scratch build `b2`, read at true size (1,920 by 1,080) and its head cropped at true size.
+- 06:36 UTC: the poster's date, venue and ask lines with labels at 64, 48 and 30 pt (fontTools, Inter 4.0 static Bold); the placeholder's extent on the build of record's proof.
+- 06:35 UTC: A45's line positions from its reading PDF (`pdftotext -bbox-layout`), and S106's and S107's boxes from `plates/a45.json`.
+- 06:33 UTC: `phase4_ch25_build.py --check` under the lock; `_pf_fields(3, …)` on every row of today's preflight summary; the Rule 25.9 table's ink cells built in memory.
 - 06:29 UTC: widths of S04's measure line and the grade line at 36 px from Inter 4.0's static Regular advance widths (no kerning), checked against `20261205_Slides-Open-Primaries-Briefing-3-Data-1920x1080.png`.
 
 ## Not tested
 
-- The drawn slide 3 (the engineer draws it; I check the proof when it lands).
+- Slide 3, the poster and page 10 as the repository's run orders build them (waiting on the engineer).
+- The .pptx's slide 3 (positions in pt) and the slide PDF: not opened.

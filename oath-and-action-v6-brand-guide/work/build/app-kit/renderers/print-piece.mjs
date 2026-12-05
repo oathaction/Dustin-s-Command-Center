@@ -147,8 +147,8 @@ const sign_css = () => Object.entries(SIGN).map(([k, [f, w, size, lh, tr, caps, 
 
 // chat 15c (AX-12): a sign label one step under its item on the sign scale (the design director's row "(chat 15b, AX-12)"):
 // the 30 pt chip (.pp-chip-s) with every measure scaled by size / 30, so its padding, keyline and space keep their proportion;
-// a rule for each size a piece sets (the venue's 48 pt), none for a size no piece sets
-const SIGN_CHIPS = [48];
+// a rule for each size a piece sets (the venue's 48 pt, the date's 64), none for a size no piece sets
+const SIGN_CHIPS = [48, 64];
 const chip_sign = (size) => {
   const k = size / 30, n = (v) => r3(v * k);
   return `.pp-chip-s${size}{display:inline-block;box-sizing:content-box;margin-left:${n(18)}pt;padding:${n(6)}pt ${n(13.5)}pt ${n(3)}pt;border:${n(2)}pt solid var(--oa-color-border-strong-on-newsprint);font-family:var(--oa-type-label-font-family);font-style:normal;font-weight:700;font-size:${size}pt;line-height:${n(21.75)}pt;letter-spacing:0.06em;text-transform:uppercase;color:var(--oa-color-text-primary-on-newsprint);vertical-align:baseline;white-space:nowrap}`;
@@ -410,6 +410,7 @@ async function p02_sheet(spec, W, faults) {
 const CHECKS = [];   // blocks whose last baseline a piece caps: { sel, last_max (pt), what }
 const CHIPS = [];    // chat 15b (CR-S5): a label chip whose space before and after must match: { sel, what }
 const GUTTERS = [];  // chat 15b (CR-S7): two blocks side by side and the least space (pt) between their words: { left, right, min, what }
+const LINESETS = []; // chat 15c (AX-12): a block's lines as set, each line's words and its labels' boxes: { sel, lines, texts, what }
 
 // ------------------------------------------------------------------------------------------------- P06, the poster
 // DD15a-4.4 with chat 15's corrections: 24 by 36 in, trim 1728 by 2592 pt, 9 pt of bleed, 96 pt margins, twelve columns of
@@ -450,13 +451,25 @@ async function p06_poster(spec, W, faults) {
   h += T('sdisplay', 96, 432, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
   h += T('sread', 96, 720, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
   const ph = W.photograph || {};
-  h += placeholder6(96, 864, 1536, 672, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
-  h += T('sinfol', 96, 1680, PS6(12), runs(wd(W, id, 'date'), 'pp-chip-s'), { attrs: 'data-part="date"' });
+  // chat 15c (AX-12, DD15a-4.4's photograph row): the frame 96 pt shorter, 864 to 1440 (1536 by 576 pt, about 8:3), so the
+  // date takes two lines with its 64 pt label
+  h += placeholder6(96, 864, 1536, 576, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
+  // chat 15c (AX-12, DD15a-4.4's date row): each Illustrative label one step under its item on the sign scale. The date and
+  // its 64 pt label need 1,734 pt on one line against 1,536, so the date sets two lines, on 1584 and 1680: it breaks after
+  // its first comma ("Thursday,") and the rest ("November 5", a no-break space) carries the label glued to it, so the chip
+  // never starts a line alone (DD15a-2.1). A build fault if it sets other than those two lines
+  const dt = wd(W, id, 'date');
+  const dr = Array.isArray(dt) ? dt.map((r) => (typeof r === 'string' ? { text: r } : r)) : [{ text: String(dt) }];
+  const d0 = dr[0].text || '', cut = d0.indexOf(', ');
+  const date_html = cut < 0 ? runs(dr, 'pp-chip-s64') : `${tx(d0.slice(0, cut + 1))} <br>${runs([{ ...dr[0], text: d0.slice(cut + 2) }, ...dr.slice(1)], 'pp-chip-s64')}`;
+  h += T('sinfol', 96, 1584, PS6(12), date_html, { attrs: 'data-part="date"' });
+  LINESETS.push({ sel: '[data-part="date"]', lines: cut < 0 ? 1 : 2, texts: cut < 0 ? null : [d0.slice(0, cut + 1), d0.slice(cut + 2)], what: 'the date and its label' });
   h += T('sinfo', 96, 1776, PS6(12), tx(wd(W, id, 'time')), { attrs: 'data-part="time"' });
   // chat 15c (AX-12): the venue's label one step under the venue, 48 pt, after it on its line (it ends on 1,346 pt of 1,632);
   // the line may not wrap (a build fault)
   h += T('sinfo', 96, 1848, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s48'), { attrs: 'data-part="place"' });
   CHECKS.push({ sel: '[data-part="place"]', last_max: 1848, what: 'the venue and its label (one line)' });
+  LINESETS.push({ sel: '[data-part="place"]', lines: 1, what: 'the venue and its label' });
   // chat 15b (15-MS-2; CR-S7 as the main session ruled it with CD-S8): "Bring a question" starts at the third agenda
   // column's edge (column 9, 1,136 pt) over columns 9 to 12, its label on the room's baseline, its line wrapping to two
   // lines (1968 and 2016); the room keeps columns 1 to 8, and their words stand 24 pt apart at least (a build fault)
@@ -477,6 +490,7 @@ async function p06_poster(spec, W, faults) {
   // foot rule, a 2 pt keyline round the card, the ask on 2447 in sign information, small
   h += `<div class="pp-ask" data-part="ask" style="left:96pt;top:2352pt;width:1536pt;height:141pt;border-width:2pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take: save a seat" style="height:24pt;box-shadow:inset 0 -2pt var(--oa-color-border-strong-on-newsprint)"></i></div>`;
   h += T('sinfos', 96 + 36, 2447, 1536 - 72, runs(wd(W, id, 'ask'), 'pp-chip-s'), { attrs: 'data-part="ask-text"' });
+  LINESETS.push({ sel: '[data-part="ask-text"]', lines: 1, what: 'the ask and its label' });
   return h;
 }
 
@@ -568,6 +582,7 @@ export async function render(spec) {
   CHECKS.length = 0;
   GUTTERS.length = 0;
   CHIPS.length = 0;
+  LINESETS.length = 0;
   const [tw, th] = P.size;
   const views = [];
   const html = {};
@@ -597,7 +612,7 @@ export async function render(spec) {
   }
   if (!W.switch) STANDS.push(`⟦${spec.id}.switch⟧`);
   const stands = [...new Set(STANDS)];
-  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS], chips: [...CHIPS],
+  return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS], chips: [...CHIPS], linesets: [...LINESETS],
     words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
     plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: W.switch || '⟦legend switch⟧' };
 }
@@ -688,6 +703,37 @@ function gutters_of(list) {
     return [Math.min(...xs.map((b) => b.left)) - o.left, Math.max(...xs.map((b) => b.right)) - o.left].map((v) => v * 0.75);
   };
   return list.map((g) => { const a = ext(g.left), b = ext(g.right); return { ...g, gap: a && b ? Math.round((b[0] - a[1]) * 10) / 10 : null }; });
+}
+
+// chat 15c (AX-12): each listed block's lines as set (pt from the piece's corner): a line's words (a label's letters left
+// out), where its words start and end, and each label's size, baseline and right edge
+function line_sets_of(list) {
+  const root = document.querySelector('.pp-piece'), o = root.getBoundingClientRect();
+  const r1 = (v) => Math.round(v * 0.75 * 10) / 10;
+  return list.map((c) => {
+    const el = root.querySelector(c.sel);
+    if (!el) return { ...c, got: null };
+    const lines = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (n.parentElement.closest('[class^="pp-chip"]')) continue;
+      for (let i = 0; i < n.length; i++) {
+        const rr = document.createRange(); rr.setStart(n, i); rr.setEnd(n, i + 1);
+        const b = [...rr.getClientRects()].filter((x) => x.width > 0).pop();
+        if (!b) continue;
+        let L = lines.find((l) => Math.abs(l.top - b.top) < 4);
+        if (!L) { L = { top: b.top, text: '', left: b.left, right: b.right }; lines.push(L); }
+        L.text += n.data[i]; L.left = Math.min(L.left, b.left); L.right = Math.max(L.right, b.right);
+      }
+    }
+    const labels = [...el.querySelectorAll('[class^="pp-chip"]')].map((ch) => {
+      const b = ch.getBoundingClientRect(), pr = document.createElement('span');
+      pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      ch.appendChild(pr); const bl = pr.getBoundingClientRect().top; pr.remove();
+      return { size: Math.round(parseFloat(getComputedStyle(ch).fontSize) * 0.75 * 10) / 10, baseline: r1(bl - o.top), left: r1(b.left - o.left), right: r1(b.right - o.left), top: r1(b.top - o.top), bottom: r1(b.bottom - o.top) };
+    });
+    return { ...c, got: { lines: lines.map((l) => ({ text: l.text.replace(/\s+/g, ' ').trim(), from: r1(l.left - o.left), to: r1(l.right - o.left), width: r1(l.right - l.left) })), labels } };
+  });
 }
 
 // chat 15b (CR-S5): the space (pt) between a chip's border and the words before and after it on its line
@@ -798,7 +844,16 @@ export async function build(args) {
     const bx = await p.evaluate(boxes_of, r.piece.foot_zone ? r.size[1] - r.piece.foot_zone - 8.25 + 0 : 0);
     const gu = (r.gutters || []).length ? await p.evaluate(gutters_of, r.gutters) : [];
     const cg = (r.chips || []).length ? await p.evaluate(chip_gaps_of, r.chips) : [];
+    const ls = (r.linesets || []).length ? await p.evaluate(line_sets_of, r.linesets) : [];
     await p.close();
+    for (const c of ls) {
+      facts[`lines_${f}_${c.what}`] = c.got;
+      if (!c.got) { faults.push(`${f}: ${c.what}: the block is missing`); continue; }
+      const L = c.got.lines;
+      if (L.length !== c.lines) faults.push(`${f}: ${c.what} sets ${L.length} line(s), not ${c.lines}`);
+      else if (c.texts && c.texts.some((t, i) => t.replace(/\s+/g, ' ').trim() !== L[i].text)) faults.push(`${f}: ${c.what} sets "${L.map((l) => l.text).join(' / ')}", not "${c.texts.join(' / ')}"`);
+      console.log(`  ${spec.id} ${f}: ${c.what}: ${L.map((l) => `"${l.text}" ${l.from} to ${l.to} pt (${l.width})`).join('; ')}; ${c.got.labels.map((x) => `label ${x.size} pt on ${x.baseline}, ${x.left} to ${x.right} pt`).join('; ') || 'no label'}`);
+    }
     for (const c of cg) {
       facts[`chip_${f}_${c.what}`] = [c.before, c.after];
       if (c.before == null) continue;   // the view does not draw it
