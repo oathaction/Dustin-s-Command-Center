@@ -80,12 +80,12 @@ PIECES = {
                  'text': [_run('Where the general election is easy to predict, the primary decides the seat. A voter '
                                'enrolled in another party has no say in that primary.')]},
                 # Every item in block 03 is invented (the bill, its hearing, its deadline), so the block takes one
-                # Illustrative label at its head, on the block label's line, and its dates stand whole (the main
+                # Illustrative label at its head, on the block label's line, and each date keeps its day with a no-break space (the main
                 # session's ruling, 02:34 UTC, after DR-97 and DR-360); invented items elsewhere keep their own.
                 {'label': '03 The bill', 'label_chip': LABEL,
                  'text': [_run('H.99011 would let a voter enrolled in one party choose any party’s primary ballot, as '
                                'the 15 states with open primaries do. The committee hears it on '
-                               'Tuesday,\u00a0December\u00a015. Written testimony is due by Monday,\u00a0December\u00a014.')]},
+                               'Tuesday, December\u00a015. Written testimony is due by Monday, December\u00a014.')]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
             'tracker': {

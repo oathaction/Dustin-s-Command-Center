@@ -166,8 +166,8 @@ _PAGES = {
                       'is free from 7 to 9 p.m., after it closes.'),
              'pages': 'Part one, pages {opener_1} to {day}'},
             {'figure': '40', 'unit': 'units of 100', 'head': 'Pay for public hours',
-             'text': ('The council sets the service’s hours, and 40 of its 100 units pay for them. A resident’s '
-                      'question reaches the council in four steps, one fewer since March 2026.'),
+             'text': ('The council sets the service’s hours, and 40 of its 100 units pay for them. Since March 2026, '
+                      'a resident’s question reaches the council in four steps, one fewer than before.'),
              'pages': 'Part two, pages {opener_2} to {timeline}'},
             {'figure': '3', 'unit': 'minutes a speaker', 'head': 'At public comment on November 10',
              'text': ('Public comment opens the council’s meeting at 7 p.m. Sign in by 6:45 p.m. to speak, and page '
@@ -499,7 +499,7 @@ _PAGES = {
         ],
         'today': 'This brief',
         'scheduled': 'Scheduled',
-        'notes': 'Dates after October 26, 2026 are scheduled, and the council can move them.',
+        'notes': 'Dates after October 26, 2026 are scheduled, and the council can move any of them.',
         'source_line': ('Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment '
                         'procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January '
                         '2027.'),
@@ -536,7 +536,7 @@ _PAGES = {
         'moves': [
             {'numeral': '1', 'head': 'Find the office that decides.',
              'text': ('For the hours, that office is the town council. Read the procedure its clerk publishes for '
-                      'public comment, which says when a resident can speak and what to hand in.')},
+                      'public comment, which says when a resident can speak and what to hand to the clerk.')},
             {'numeral': '2', 'head': 'Name the evidence.',
              'text': ('Choose one measure and its period, such as visits per open hour in fiscal 2025 and 2026. Then '
                       'say what the record shows and where it stops.')},
