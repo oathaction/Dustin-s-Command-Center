@@ -83,9 +83,9 @@ PIECES = {
                  'text': [_run('H.99011', LABEL),
                           _run(' would let a voter enrolled in one party choose any party’s primary ballot, as the 15 '
                                'states with open primaries do.'),
-                          # No-break spaces keep each weekday with its date and label (Engineer P's line check).
-                          _run(' The committee hears it on Tuesday,\u00a0December\u00a015.', LABEL),
-                          _run(' Written testimony is due by Monday,\u00a0December\u00a014.', LABEL)]},
+                          # A no-break space keeps each date with its label; the line may break after the weekday.
+                          _run(' The committee hears it on Tuesday, December\u00a015.', LABEL),
+                          _run(' Written testimony is due by Monday, December\u00a014.', LABEL)]},
             ],
             'pointer': 'The back counts states by primary type and names each source.',
             'tracker': {
@@ -142,9 +142,8 @@ PIECES = {
             'notes': ('Closed: only a party’s members vote in its primary. Partially closed: each party decides whether '
                       'unaffiliated voters may vote in it. Partially open: a voter may choose another party’s primary by '
                       'declaring it, which may change their party. Open to unaffiliated voters: voters in no party '
-                      'choose one party’s primary; members vote in their own. Open: any voter chooses one party’s '
-                      'primary. Multi-party: one ballot lists every party’s candidates; the top two or four advance, or '
-                      'the state sets its rules.'),
+                      'choose one party’s primary. Open: any voter picks one party’s primary. Multi-party: one ballot '
+                      'lists all candidates; the top two or four advance, or the state sets its rules.'),
             'louisiana_note': ('Louisiana, multi-party: closed primaries for Congress, its top court, utility regulator '
                                'and school board.'),
             'source_line': (
@@ -189,7 +188,7 @@ PIECES = {
             [_run('Thank you for scheduling the hearing on H.99011', LABEL),
              _run(' for December 15. I enclose the one-page explainer we give residents and our 90-second testimony '
                   'script. Both explain the current rule and what the bill would change, and they show residents how '
-                  'to testify for or against it.')],
+                  'to testify for or against the bill.')],
             [_run('Several of our readers plan to testify in person, some for the first time.')],
         ],
         'close': 'With respect,',

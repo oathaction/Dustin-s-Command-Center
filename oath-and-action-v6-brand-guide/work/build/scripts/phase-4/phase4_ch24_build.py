@@ -555,7 +555,30 @@ def a44():
         full = WD.a44_words()
         d['report'] = full.get('report')
         d['pacing_alt'] = full.get('pacing_alt')
+    d['view_alts'] = view_alts(d.get('pacing_alt'))
     return d
+
+
+def view_alts(pacing_alt=None):
+    """Each rule-plate view's alt, in the editor's words (Engineer R's request, 02:28 UTC): the editor's VIEW_ALTS where
+    the module holds one; else, for a rule whose plate shows one view, that rule's correct_alt; for a rule whose plate
+    shows two, R[rid]['view_alts'][key]; the pacing strip's pacing_alt. A view with none is left out, so the kit prints
+    its stand-in and the plate stays a draft until the editor writes it."""
+    own = dict(getattr(WD, 'VIEW_ALTS', {}) or {})
+    out = {}
+    if pacing_alt:
+        out['pacing'] = own.get('pacing', pacing_alt)
+    for rid, r in RULES.items():
+        rw = getattr(WD, 'R', {}).get(rid, {})
+        for key in r['views']:
+            alt = own.get(key)
+            if alt is None and len(r['views']) == 1:
+                alt = rw.get('correct_alt')
+            if alt is None:
+                alt = (rw.get('view_alts') or {}).get(key)
+            if alt:
+                out[key] = alt
+    return out
 
 
 def page_words(aid):
