@@ -1,0 +1,39 @@
+{
+ "file": "eac-primary-types-by-state.csv",
+ "kind": "secondary",
+ "publisher": "U.S. Election Assistance Commission, a secondary source compiling state laws",
+ "title_or_table": "Spreadsheet of State Primary Types and Associated Election Laws (Primary_Types_and_Laws_by_State.xlsx), linked from the commission’s Primary Election Types page",
+ "table_id": "Sheet1, 50 rows: State, Primary Type, Citation",
+ "url": [
+  "https://www.eac.gov/sites/default/files/2024-04/Primary_Types_and_Laws_by_State.xlsx",
+  "https://www.eac.gov/voters/primary-election-types"
+ ],
+ "observation_period": "State law as the commission compiled it, dated April 2024 by the file’s path",
+ "geography": "50 states, one row each; the file holds no row for the District of Columbia",
+ "universe_or_base": "Each state’s primary type for its whole system, as the commission names it, with the statute it cites",
+ "unit": "one primary type per state, in the commission’s words; citations as the file prints them, line breaks joined by \"; \"",
+ "date_retrieved": "2026-12-05",
+ "vintage": "The commission’s April 2024 file, downloaded December 5, 2026 at 01:20:36 UTC by chat 15’s data lead (SHA-256 ec075b26737fb6c59006487ff6101887b7928de8c89776341c3e7f6652481fd8); the research lead read the same address on December 1, 2026 at 20:46:57 UTC, and chat 15a’s counts of their copy match this file’s",
+ "qualification": "The commission compiles state laws; it does not make them. Two states changed type by law after the file: New Mexico (Senate Bill 16 of 2025, in effect July 1, 2025) and Louisiana (Act 1 of the 2024 First Extraordinary Session, closed party primaries for some offices from 2026). The derived file eac-primary-types-2026-counts applies them",
+ "columns": {
+  "state": {
+   "type": "text",
+   "description": "the state, as the file names it"
+  },
+  "primary_type": {
+   "type": "category",
+   "description": "the commission’s primary type: Closed, Partially Closed, Partially Open, Open to Unaffiliated, Open or Multi-Party"
+  },
+  "citation": {
+   "type": "text",
+   "description": "the statutes the commission cites, as the file prints them"
+  }
+ },
+ "printed_source_line": "Source: U.S. Election Assistance Commission, a secondary source compiling state laws, Primary Types and Laws by State, April 2024, 50 states. Retrieved December 5, 2026. Parties set some of these rules, and a state’s type can change between elections.",
+ "ledger_row": "none: the research lead’s figure check, work/research/20261201_Report-Figure-Check.md, rows 56 and 118 and its sources table",
+ "domain": "D02",
+ "states": [],
+ "notes": [
+  "Read by chat 15’s data lead with openpyxl (make_data.py in the data lead’s scratch): 50 rows; no-break spaces trimmed; a citation’s line breaks joined by \"; \""
+ ]
+}

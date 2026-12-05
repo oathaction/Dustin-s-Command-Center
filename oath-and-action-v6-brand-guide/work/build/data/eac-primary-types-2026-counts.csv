@@ -1,0 +1,7 @@
+order,primary_type,eac_type,states,state_list,includes_massachusetts
+1,Closed,Closed,9,Delaware; Florida; Kentucky; Nevada; New Jersey; New York; Pennsylvania; Tennessee; Wyoming,no
+2,Partially closed,Partially Closed,9,Connecticut; Idaho; Kansas; Maryland; Oklahoma; Oregon; South Dakota; Utah; West Virginia,no
+3,Partially open,Partially Open,4,Illinois; Indiana; Iowa; Ohio,no
+4,Open to unaffiliated voters,Open to Unaffiliated,8,Arizona; Colorado; Maine; Massachusetts; New Hampshire; New Mexico; North Carolina; Rhode Island,yes
+5,Open,Open,15,Alabama; Arkansas; Georgia; Hawaii; Michigan; Minnesota; Mississippi; Missouri; Montana; North Dakota; South Carolina; Texas; Vermont; Virginia; Wisconsin,no
+6,Multi-party,Multi-Party,5,Alaska; California; Louisiana; Nebraska; Washington,no

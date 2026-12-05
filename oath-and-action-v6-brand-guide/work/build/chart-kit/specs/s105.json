@@ -1,0 +1,77 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "same",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true,
+    "nbsp": true
+  },
+  "id": "S105",
+  "form": "plain-table",
+  "family": "tables-and-plain-words",
+  "dataset": "illustrative-research-brief-01",
+  "where": {
+    "part": "household"
+  },
+  "sort": [
+    {
+      "field": "key",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "How much does one household have left after the bills?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "title": [
+    "One household keeps 20 of its 100 units",
+    "after the bills."
+  ],
+  "measure_line": "Units of one household’s income in one period, each one percent of what it brings in.",
+  "source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
+  "illustrative": "Illustrative data",
+  "alt": "The figure 20, units left after the bills, beside three bars on a scale of 100: housing 35, other costs 45 and left over 20.",
+  "show": [
+    "chart"
+  ],
+  "encode": {
+    "row": "name",
+    "columns": [
+      "value"
+    ]
+  },
+  "labels": {
+    "heads": {
+      "name": "One period",
+      "value": "Units"
+    },
+    "named": [
+      "Left over"
+    ]
+  },
+  "formats": {
+    "value": "integer"
+  },
+  "table": {
+    "caption": "One household’s period, in units of its 100",
+    "columns": [
+      {
+        "field": "name",
+        "label": "One period",
+        "format": "text",
+        "row_header": true
+      },
+      {
+        "field": "value",
+        "label": "Units",
+        "format": "integer"
+      }
+    ]
+  },
+  "domain": "D08",
+  "states": [],
+  "notes_internal": [
+    "Chat 15, data lead: SO-19, Rule 14.133. S104’s table set apart in columns 10 to 12: income, housing, other costs, and what is left over under a hairline as the remainder."
+  ]
+}

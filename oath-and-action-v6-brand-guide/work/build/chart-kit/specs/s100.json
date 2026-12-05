@@ -1,0 +1,124 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "differs",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true,
+    "nbsp": true
+  },
+  "id": "S100",
+  "form": "process-explainer",
+  "family": "infographics",
+  "dataset": "illustrative-research-brief-01",
+  "where": {
+    "part": "route_now"
+  },
+  "sort": [
+    {
+      "field": "key",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "Who acts at each step from a resident’s question to a published answer, and where can the public take part?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "grade_line": "From the town clerk’s procedure, revised March 2026",
+  "title": "Every step belongs to someone.",
+  "measure_line": "The steps from a resident’s question to a published answer, with who acts at each and where the public can take part",
+  "reading_guide": "Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.",
+  "source_line": "Source: Town clerk, public comment procedure, section 3.",
+  "illustrative": "Illustrative data",
+  "alt": "A drawing of four steps in four lanes, one for each who acts: 1, question filed, by the resident; 2, on the agenda, by the town clerk, where the public can ask for a place on the agenda; 3, council meeting, by the council, where the public can speak during public comment; 4, decision published, by the council office.",
+  "show": [
+    "evidence",
+    "title",
+    "guide",
+    "chart",
+    "notes",
+    "source",
+    "table"
+  ],
+  "phone_note": "Where four lanes do not fit, the steps run down one column, each naming who acts.",
+  "encode": {
+    "key": "key",
+    "path": "path",
+    "step": "name",
+    "level": "level",
+    "who": "who",
+    "limit": "public_part"
+  },
+  "labels": {
+    "main": "main",
+    "lanes": [
+      {
+        "levels": [
+          "resident"
+        ],
+        "label": "Resident",
+        "share": 1
+      },
+      {
+        "levels": [
+          "clerk"
+        ],
+        "label": "Town clerk",
+        "share": 1
+      },
+      {
+        "levels": [
+          "council"
+        ],
+        "label": "Council",
+        "share": 1
+      },
+      {
+        "levels": [
+          "council_office"
+        ],
+        "label": "Council office",
+        "share": 1
+      }
+    ],
+    "lane_min": 165,
+    "limit_words": "{limit}"
+  },
+  "table": {
+    "caption": "The four steps from a question to a published answer, in order",
+    "columns": [
+      {
+        "field": "key",
+        "label": "Step",
+        "format": "integer"
+      },
+      {
+        "field": "name",
+        "label": "Name",
+        "format": "text",
+        "row_header": true
+      },
+      {
+        "field": "owner",
+        "label": "Who acts",
+        "format": "text"
+      },
+      {
+        "field": "who",
+        "label": "What happens",
+        "format": "text"
+      },
+      {
+        "field": "public_part",
+        "label": "Where you can take part",
+        "format": "text",
+        "empty": "Not at this step"
+      }
+    ]
+  },
+  "domain": "D04",
+  "states": [],
+  "notes_internal": [
+    "Chat 15, data lead: DV15a-5, DV15-1. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3 (the editor’s R06.17 and R06.20), no icons, no red. The page’s headline is the chart’s title (DV15a-1 item 3). The measure line is kept for the alt and the table and left unprinted (show), as R06’s template sets none. lane_min 165 (DV15-8): at the print width, 641 px, the steps run down one column, each naming who acts (308 pt tall), since the four lanes stand 597 pt tall there, more than a Letter page holds under a headline; from a 696 px drawing the lanes return."
+  ]
+}

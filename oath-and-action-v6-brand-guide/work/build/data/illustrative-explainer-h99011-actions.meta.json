@@ -1,0 +1,38 @@
+{
+ "file": "illustrative-explainer-h99011-actions.csv",
+ "kind": "illustrative",
+ "publisher": "Oath & Action (invented values)",
+ "title_or_table": "The actions on H.99011, an invented bill, as the explainer’s tracker draws them",
+ "table_id": "none: invented for the one-page explainer (DR-357, Rule 11.1’s count from H.99001)",
+ "url": [],
+ "observation_period": "March 3, 2025 to October 20, 2026, the date the explainer says it was checked",
+ "geography": "Massachusetts, where the explainer is set; the bill is invented",
+ "universe_or_base": "One invented bill’s recorded actions",
+ "unit": "actions, by date",
+ "date_retrieved": "2026-12-05",
+ "vintage": "Invented December 5, 2026 by chat 15’s data lead for the tracker; the hearing’s date, time and room are the editor’s (P01.22)",
+ "qualification": "H.99011 and every action on it are invented; Room A-1 is a real State House room, and the hearing in it is invented",
+ "columns": {
+  "date": {
+   "type": "date",
+   "description": "the action’s date, invented"
+  },
+  "action_code": {
+   "type": "code",
+   "description": "filed or hearing_set; the tracker’s steps list the codes that mark them done"
+  },
+  "action": {
+   "type": "text",
+   "description": "the action, in words"
+  }
+ },
+ "printed_source_line": "Source: Oath & Action, an invented bill, H.99011, and its actions, March 3, 2025 to October 20, 2026. Invented for this example.",
+ "ledger_row": "none: invented data (DR-357), told to the research lead through the data lead’s chat 15 notes",
+ "domain": "D02",
+ "states": [
+  "MA"
+ ],
+ "notes": [
+  "Spec S107 draws it; the bill is at its hearing, step 2 of 6 (Rule 11.1)"
+ ]
+}

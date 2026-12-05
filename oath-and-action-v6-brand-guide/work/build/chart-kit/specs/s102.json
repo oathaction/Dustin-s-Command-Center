@@ -1,0 +1,75 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "same",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true,
+    "nbsp": true
+  },
+  "id": "S102",
+  "form": "plain-table",
+  "family": "tables-and-plain-words",
+  "dataset": "illustrative-research-brief-01",
+  "where": {
+    "part": "allocation"
+  },
+  "sort": [
+    {
+      "field": "key",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "How does the service’s budget split among its uses?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "grade_line": "From the town’s budget for fiscal 2026",
+  "title": "Public hours get 40 of the service’s 100 units.",
+  "measure_line": "Units of the service’s budget, each one percent of the 100 units the town sets aside.",
+  "source_line": "Source: Town budget, table 4.",
+  "illustrative": "Illustrative data",
+  "alt": "Table of the service’s 100 units by use: public hours 40, facilities 35, access 25, total 100.",
+  "show": [
+    "chart"
+  ],
+  "encode": {
+    "row": "name",
+    "columns": [
+      "value"
+    ]
+  },
+  "labels": {
+    "heads": {
+      "name": "Use",
+      "value": "Units"
+    },
+    "named": [
+      "Total"
+    ]
+  },
+  "formats": {
+    "value": "integer"
+  },
+  "table": {
+    "caption": "The service’s 100 units by use",
+    "columns": [
+      {
+        "field": "name",
+        "label": "Use",
+        "format": "text",
+        "row_header": true
+      },
+      {
+        "field": "value",
+        "label": "Units",
+        "format": "integer"
+      }
+    ]
+  },
+  "domain": "D04",
+  "states": [],
+  "notes_internal": [
+    "Chat 15, data lead: SO-16, DV15a-1 item 6, Rule 14.133. S101’s table set apart in columns 1 to 4, with its total row from the data file (allocation Total, 100) under a hairline; figures right-aligned under a right-aligned head. Only the table prints (show), since S101 carries the anatomy."
+  ]
+}

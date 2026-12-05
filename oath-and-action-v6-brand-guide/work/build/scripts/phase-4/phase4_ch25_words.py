@@ -45,8 +45,10 @@ def _s04():
 
 
 S04 = _s04()
-_SHORT = 'Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024.'
-for _p in ('U.S. Census Bureau', 'Current Population Survey', 'Table A-1', 'November 2020 and 2024'):
+# The footer row's short line (60 characters at most): the publisher and the survey; the period and the place print in
+# the measure line above it, and the whole line goes to the speaker notes and the reading PDF (DR-373's form).
+_SHORT = 'Source: U.S. Census Bureau, Current Population Survey.'
+for _p in ('U.S. Census Bureau', 'Current Population Survey'):
     if _p not in S04['source_line']:
         raise SystemExit(f'S04’s source line no longer holds “{_p}”: the data slide’s short line must change')
 

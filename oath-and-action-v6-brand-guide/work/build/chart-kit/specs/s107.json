@@ -1,0 +1,116 @@
+{
+  "kit": 1,
+  "tier": "core",
+  "phone": "same",
+  "artboard": "reading",
+  "credit": "Chart: Oath & Action",
+  "typography": {
+    "curl_quotes": true,
+    "nbsp": true
+  },
+  "id": "S107",
+  "form": "step-tracker",
+  "family": "gauges-and-indicators",
+  "dataset": "illustrative-explainer-h99011-actions",
+  "sort": [
+    {
+      "field": "date",
+      "order": "asc"
+    }
+  ],
+  "reader_question": "Where is H.99011 on its way to becoming law?",
+  "evidence": "illustration",
+  "evidence_label": "Illustration",
+  "title": "On October 20, 2026, H.99011, an invented bill, was at its hearing, the second of six steps.",
+  "measure_line": "The six steps from filing to the governor, with the date each step was done, as of October 20, 2026",
+  "illustrative": "Illustrative data",
+  "alt": "A row of six numbered steps for H.99011, an invented bill: 1, filed, done on March 3, 2025; 2, hearing, now; 3, committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet.",
+  "show": [
+    "chart",
+    "table"
+  ],
+  "encode": {
+    "date": "date",
+    "code": "action_code",
+    "action": "action"
+  },
+  "labels": {
+    "steps": [
+      {
+        "name": "Filed",
+        "codes": [
+          "filed"
+        ]
+      },
+      {
+        "name": "Hearing",
+        "codes": [
+          "hearing_held"
+        ]
+      },
+      {
+        "name": "Committee vote",
+        "codes": [
+          "committee_vote"
+        ]
+      },
+      {
+        "name": "First chamber",
+        "codes": [
+          "first_chamber"
+        ]
+      },
+      {
+        "name": "Second chamber",
+        "codes": [
+          "second_chamber"
+        ]
+      },
+      {
+        "name": "Governor",
+        "codes": [
+          "governor"
+        ]
+      }
+    ],
+    "states": {
+      "done": "Done",
+      "now": "Now",
+      "ahead": "Not yet",
+      "never": "Never happened"
+    },
+    "now_words": "Step {n} of 6: {step}"
+  },
+  "table": {
+    "caption": "The actions on H.99011, an invented bill",
+    "columns": [
+      {
+        "field": "date",
+        "label": "Date",
+        "format": "date",
+        "row_header": true
+      },
+      {
+        "field": "action_code",
+        "label": "Step",
+        "format": "text",
+        "words": {
+          "filed": "1, Filed",
+          "hearing_set": "2, Hearing, set"
+        }
+      },
+      {
+        "field": "action",
+        "label": "Action",
+        "format": "text"
+      }
+    ]
+  },
+  "domain": "D02",
+  "states": [
+    "MA"
+  ],
+  "notes_internal": [
+    "Chat 15, data lead: DV15a-14, DV15-1. The six steps of Rule 11.1 (DR-108) for H.99011, an invented bill; done steps filled, the hearing ringed as now, the rest open; no red (the explainer’s step holds it), no grid and no \"Stage\" words. The filing date is invented (the data file)."
+  ]
+}

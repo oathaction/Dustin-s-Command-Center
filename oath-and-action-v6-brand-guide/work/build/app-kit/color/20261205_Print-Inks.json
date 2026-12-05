@@ -1,0 +1,1516 @@
+{
+ "about": "Print inks for the press file: each sRGB value of the tokens to CMYK percent through GRACoL2013UNC_CRPC3.icc, relative colorimetric with black point compensation, to be proofed (DD15a-5). Written by work/build/app-kit/color/print_inks.py --write; read by tools/press_pdf.py.",
+ "profile": "work/build/app-kit/color/GRACoL2013UNC_CRPC3.icc",
+ "profile_sha256": "0c0d5b0893c6637244a1d47108e50046c7e570c296dcf639aaa04ce2f884265c",
+ "intent": "relative colorimetric, black point compensation",
+ "engines": {
+  "pillow": "LittleCMS 2.19, 8 bits",
+  "ghostscript": "10.02.1 pdfwrite, float"
+ },
+ "black_plate": {
+  "token": "oa.color.palette.charcoal",
+  "cmyk": [
+   0,
+   0,
+   0,
+   100
+  ],
+  "rule": "type, and lines, rules and keylines of 1 pt or less, overprinting (DD15a-1.8)"
+ },
+ "dd15a5_tokens_not_in_tokens_json": [],
+ "differences": [
+  {
+   "token": "oa.color.palette.charcoal",
+   "hex": "#121212",
+   "dd15a5": [
+    84,
+    58,
+    27,
+    92
+   ],
+   "pillow": [
+    83.5,
+    57.6,
+    27.5,
+    92.2
+   ],
+   "ghostscript": [
+    83.5,
+    57.3,
+    27.1,
+    91.8
+   ],
+   "differs_pillow": [
+    "Y"
+   ],
+   "differs_ghostscript": [
+    "M"
+   ]
+  },
+  {
+   "token": "oa.color.palette.prussian",
+   "hex": "#1F2D5A",
+   "dd15a5": [
+    100,
+    79,
+    2,
+    46
+   ],
+   "pillow": [
+    100.0,
+    78.8,
+    1.6,
+    46.3
+   ],
+   "ghostscript": [
+    100.0,
+    78.8,
+    0.8,
+    46.3
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "Y"
+   ]
+  },
+  {
+   "token": "oa.color.tint.stoneC60",
+   "hex": "#2E3034",
+   "dd15a5": [
+    73,
+    54,
+    32,
+    75
+   ],
+   "pillow": [
+    72.5,
+    54.1,
+    31.8,
+    75.3
+   ],
+   "ghostscript": [
+    72.5,
+    54.1,
+    31.4,
+    75.3
+   ],
+   "differs_pillow": [
+    "C"
+   ],
+   "differs_ghostscript": [
+    "C",
+    "Y"
+   ]
+  },
+  {
+   "token": "oa.color.tint.verdigrisC25",
+   "hex": "#3C5F59",
+   "dd15a5": [
+    73,
+    29,
+    45,
+    45
+   ],
+   "pillow": [
+    73.3,
+    28.6,
+    45.5,
+    45.5
+   ],
+   "ghostscript": [
+    73.3,
+    28.2,
+    45.5,
+    45.1
+   ],
+   "differs_pillow": [
+    "Y",
+    "K"
+   ],
+   "differs_ghostscript": [
+    "M",
+    "Y"
+   ]
+  },
+  {
+   "token": "oa.color.tint.verdigrisC5p75",
+   "hex": "#47756E",
+   "dd15a5": [
+    71,
+    23,
+    43,
+    31
+   ],
+   "pillow": [
+    70.6,
+    22.7,
+    43.1,
+    30.6
+   ],
+   "ghostscript": [
+    70.2,
+    22.7,
+    42.7,
+    30.2
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C",
+    "K"
+   ]
+  },
+  {
+   "token": "oa.color.palette.verdigris",
+   "hex": "#4A7C74",
+   "dd15a5": [
+    70,
+    21,
+    43,
+    26
+   ],
+   "pillow": [
+    69.8,
+    20.8,
+    42.7,
+    26.3
+   ],
+   "ghostscript": [
+    69.4,
+    20.8,
+    42.4,
+    26.3
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C",
+    "Y"
+   ]
+  },
+  {
+   "token": "oa.color.tint.prussianN29",
+   "hex": "#505C7D",
+   "dd15a5": [
+    74,
+    55,
+    13,
+    26
+   ],
+   "pillow": [
+    74.1,
+    54.9,
+    12.9,
+    25.9
+   ],
+   "ghostscript": [
+    74.1,
+    54.5,
+    12.9,
+    25.5
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "M"
+   ]
+  },
+  {
+   "token": "oa.color.tint.stoneC10",
+   "hex": "#555A63",
+   "dd15a5": [
+    61,
+    45,
+    30,
+    42
+   ],
+   "pillow": [
+    61.2,
+    45.5,
+    30.2,
+    42.4
+   ],
+   "ghostscript": [
+    60.8,
+    45.1,
+    29.8,
+    42.4
+   ],
+   "differs_pillow": [
+    "M"
+   ],
+   "differs_ghostscript": []
+  },
+  {
+   "token": "oa.color.palette.stone",
+   "hex": "#5D636D",
+   "dd15a5": [
+    59,
+    43,
+    29,
+    36
+   ],
+   "pillow": [
+    59.2,
+    43.1,
+    28.6,
+    35.7
+   ],
+   "ghostscript": [
+    58.8,
+    42.7,
+    28.2,
+    35.7
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "Y"
+   ]
+  },
+  {
+   "token": "oa.color.tint.verdigrisN23p5",
+   "hex": "#6D9189",
+   "dd15a5": [
+    56,
+    20,
+    36,
+    16
+   ],
+   "pillow": [
+    55.7,
+    20.4,
+    36.5,
+    16.1
+   ],
+   "ghostscript": [
+    55.3,
+    20.0,
+    36.1,
+    16.1
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C"
+   ]
+  },
+  {
+   "token": "oa.color.tint.prussianN56",
+   "hex": "#828A9D",
+   "dd15a5": [
+    49,
+    34,
+    17,
+    13
+   ],
+   "pillow": [
+    48.6,
+    33.7,
+    16.9,
+    13.3
+   ],
+   "ghostscript": [
+    48.2,
+    33.3,
+    16.9,
+    12.9
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C",
+    "M"
+   ]
+  },
+  {
+   "token": "oa.color.tint.verdigrisN52p75",
+   "hex": "#97ACA4",
+   "dd15a5": [
+    39,
+    18,
+    29,
+    7
+   ],
+   "pillow": [
+    39.2,
+    17.6,
+    28.6,
+    7.5
+   ],
+   "ghostscript": [
+    39.2,
+    17.3,
+    28.2,
+    7.1
+   ],
+   "differs_pillow": [
+    "K"
+   ],
+   "differs_ghostscript": [
+    "M",
+    "Y"
+   ]
+  },
+  {
+   "token": "oa.color.derived.dimNewsprint",
+   "hex": "#A3A19C",
+   "dd15a5": [
+    32,
+    25,
+    27,
+    11
+   ],
+   "pillow": [
+    31.8,
+    25.1,
+    27.5,
+    10.6
+   ],
+   "ghostscript": [
+    31.4,
+    25.1,
+    27.1,
+    10.6
+   ],
+   "differs_pillow": [
+    "Y"
+   ],
+   "differs_ghostscript": [
+    "C"
+   ]
+  },
+  {
+   "token": "oa.color.tint.stoneN70",
+   "hex": "#B4B4B3",
+   "dd15a5": [
+    27,
+    20,
+    20,
+    5
+   ],
+   "pillow": [
+    27.5,
+    20.4,
+    20.4,
+    5.1
+   ],
+   "ghostscript": [
+    27.1,
+    20.4,
+    20.4,
+    4.7
+   ],
+   "differs_pillow": [
+    "C"
+   ],
+   "differs_ghostscript": []
+  },
+  {
+   "token": "oa.color.tint.verdigrisN82",
+   "hex": "#C1C8C0",
+   "dd15a5": [
+    24,
+    14,
+    20,
+    2
+   ],
+   "pillow": [
+    23.9,
+    13.7,
+    20.4,
+    1.6
+   ],
+   "ghostscript": [
+    23.5,
+    13.3,
+    20.0,
+    1.2
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "M",
+    "K"
+   ]
+  },
+  {
+   "token": "oa.color.tint.stoneN88",
+   "hex": "#CCCAC5",
+   "dd15a5": [
+    20,
+    15,
+    17,
+    1
+   ],
+   "pillow": [
+    19.6,
+    15.3,
+    17.3,
+    1.2
+   ],
+   "ghostscript": [
+    19.2,
+    14.9,
+    17.3,
+    0.8
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C"
+   ]
+  },
+  {
+   "token": "oa.color.tint.stoneN90",
+   "hex": "#CECDC7",
+   "dd15a5": [
+    19,
+    14,
+    17,
+    1
+   ],
+   "pillow": [
+    18.8,
+    14.1,
+    17.3,
+    0.8
+   ],
+   "ghostscript": [
+    18.4,
+    13.7,
+    16.9,
+    0.4
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C",
+    "K"
+   ]
+  },
+  {
+   "token": "oa.color.palette.newsprint",
+   "hex": "#DCD9D2",
+   "dd15a5": [
+    14,
+    11,
+    14,
+    0
+   ],
+   "pillow": [
+    13.7,
+    11.0,
+    14.1,
+    0.0
+   ],
+   "ghostscript": [
+    13.3,
+    10.6,
+    14.1,
+    0.0
+   ],
+   "differs_pillow": [],
+   "differs_ghostscript": [
+    "C"
+   ]
+  },
+  {
+   "token": "oa.color.tint.whiteN55",
+   "hex": "#ECEAE6",
+   "dd15a5": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "pillow": [
+    7.5,
+    5.9,
+    7.5,
+    0.0
+   ],
+   "ghostscript": [
+    7.1,
+    5.5,
+    7.5,
+    0.0
+   ],
+   "differs_pillow": [
+    "C",
+    "Y"
+   ],
+   "differs_ghostscript": [
+    "Y"
+   ]
+  }
+ ],
+ "inks": {
+  "#121212": {
+   "tokens": [
+    "oa.color.palette.charcoal"
+   ],
+   "cmyk": [
+    84,
+    58,
+    27,
+    92
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    83.5,
+    57.6,
+    27.5,
+    92.2
+   ],
+   "ghostscript": [
+    83.5,
+    57.3,
+    27.1,
+    91.8
+   ],
+   "total_ink": 261
+  },
+  "#1F2D5A": {
+   "tokens": [
+    "oa.color.palette.prussian"
+   ],
+   "cmyk": [
+    100,
+    79,
+    2,
+    46
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    100.0,
+    78.8,
+    1.6,
+    46.3
+   ],
+   "ghostscript": [
+    100.0,
+    78.8,
+    0.8,
+    46.3
+   ],
+   "total_ink": 227
+  },
+  "#202122": {
+   "tokens": [
+    "oa.color.tint.stoneC80"
+   ],
+   "cmyk": [
+    78,
+    56,
+    30,
+    86
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    78.4,
+    55.7,
+    30.2,
+    85.5
+   ],
+   "ghostscript": [
+    78.0,
+    55.3,
+    29.8,
+    85.5
+   ],
+   "total_ink": 250
+  },
+  "#202A28": {
+   "tokens": [
+    "oa.color.tint.verdigrisC75"
+   ],
+   "cmyk": [
+    79,
+    49,
+    38,
+    81
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    78.8,
+    49.0,
+    37.6,
+    81.2
+   ],
+   "ghostscript": [
+    78.8,
+    49.0,
+    37.3,
+    81.2
+   ],
+   "total_ink": 247
+  },
+  "#232426": {
+   "tokens": [
+    "oa.color.tint.stoneC75"
+   ],
+   "cmyk": [
+    77,
+    56,
+    30,
+    84
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    77.3,
+    55.7,
+    30.2,
+    83.5
+   ],
+   "ghostscript": [
+    77.3,
+    55.7,
+    30.2,
+    83.5
+   ],
+   "total_ink": 247
+  },
+  "#252729": {
+   "tokens": [
+    "oa.color.tint.stoneC72"
+   ],
+   "cmyk": [
+    76,
+    55,
+    31,
+    82
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    76.5,
+    54.9,
+    31.4,
+    82.0
+   ],
+   "ghostscript": [
+    76.5,
+    54.5,
+    31.0,
+    82.0
+   ],
+   "total_ink": 244
+  },
+  "#2E3034": {
+   "tokens": [
+    "oa.color.tint.stoneC60"
+   ],
+   "cmyk": [
+    73,
+    54,
+    32,
+    75
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    72.5,
+    54.1,
+    31.8,
+    75.3
+   ],
+   "ghostscript": [
+    72.5,
+    54.1,
+    31.4,
+    75.3
+   ],
+   "total_ink": 234
+  },
+  "#2E4340": {
+   "tokens": [
+    "oa.color.tint.verdigrisC50"
+   ],
+   "cmyk": [
+    73,
+    39,
+    44,
+    65
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    72.9,
+    38.8,
+    43.5,
+    65.1
+   ],
+   "ghostscript": [
+    72.9,
+    38.4,
+    43.1,
+    65.1
+   ],
+   "total_ink": 221
+  },
+  "#323438": {
+   "tokens": [
+    "oa.color.tint.stoneC55"
+   ],
+   "cmyk": [
+    70,
+    53,
+    32,
+    73
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    70.2,
+    53.3,
+    32.5,
+    72.9
+   ],
+   "ghostscript": [
+    70.2,
+    52.9,
+    32.2,
+    72.5
+   ],
+   "total_ink": 228
+  },
+  "#36544F": {
+   "tokens": [
+    "oa.color.tint.verdigrisC35"
+   ],
+   "cmyk": [
+    74,
+    32,
+    46,
+    53
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    73.7,
+    32.2,
+    45.9,
+    52.9
+   ],
+   "ghostscript": [
+    73.7,
+    31.8,
+    45.9,
+    52.9
+   ],
+   "total_ink": 205
+  },
+  "#393C41": {
+   "tokens": [
+    "oa.color.tint.stoneC45"
+   ],
+   "cmyk": [
+    68,
+    51,
+    33,
+    67
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    67.5,
+    51.4,
+    33.3,
+    66.7
+   ],
+   "ghostscript": [
+    67.5,
+    51.4,
+    32.5,
+    66.7
+   ],
+   "total_ink": 219
+  },
+  "#3C5F59": {
+   "tokens": [
+    "oa.color.tint.verdigrisC25"
+   ],
+   "cmyk": [
+    73,
+    29,
+    45,
+    45
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    73.3,
+    28.6,
+    45.5,
+    45.5
+   ],
+   "ghostscript": [
+    73.3,
+    28.2,
+    45.5,
+    45.1
+   ],
+   "total_ink": 192
+  },
+  "#3D4046": {
+   "tokens": [
+    "oa.color.tint.stoneC40"
+   ],
+   "cmyk": [
+    67,
+    51,
+    33,
+    63
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    66.7,
+    51.0,
+    32.9,
+    63.1
+   ],
+   "ghostscript": [
+    66.3,
+    50.6,
+    32.5,
+    63.1
+   ],
+   "total_ink": 214
+  },
+  "#3F655E": {
+   "tokens": [
+    "oa.color.tint.verdigrisC20"
+   ],
+   "cmyk": [
+    72,
+    27,
+    46,
+    41
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    72.5,
+    26.7,
+    45.9,
+    41.2
+   ],
+   "ghostscript": [
+    72.5,
+    26.7,
+    45.5,
+    41.2
+   ],
+   "total_ink": 186
+  },
+  "#47756E": {
+   "tokens": [
+    "oa.color.tint.verdigrisC5p75"
+   ],
+   "cmyk": [
+    71,
+    23,
+    43,
+    31
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    70.6,
+    22.7,
+    43.1,
+    30.6
+   ],
+   "ghostscript": [
+    70.2,
+    22.7,
+    42.7,
+    30.2
+   ],
+   "total_ink": 168
+  },
+  "#4A7C74": {
+   "tokens": [
+    "oa.color.palette.verdigris"
+   ],
+   "cmyk": [
+    70,
+    21,
+    43,
+    26
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    69.8,
+    20.8,
+    42.7,
+    26.3
+   ],
+   "ghostscript": [
+    69.4,
+    20.8,
+    42.4,
+    26.3
+   ],
+   "total_ink": 160
+  },
+  "#4E535B": {
+   "tokens": [
+    "oa.color.derived.deepStone"
+   ],
+   "cmyk": [
+    63,
+    47,
+    31,
+    48
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    62.7,
+    46.7,
+    31.4,
+    47.8
+   ],
+   "ghostscript": [
+    62.7,
+    46.7,
+    31.0,
+    47.8
+   ],
+   "total_ink": 189
+  },
+  "#505C7D": {
+   "tokens": [
+    "oa.color.tint.prussianN29"
+   ],
+   "cmyk": [
+    74,
+    55,
+    13,
+    26
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    74.1,
+    54.9,
+    12.9,
+    25.9
+   ],
+   "ghostscript": [
+    74.1,
+    54.5,
+    12.9,
+    25.5
+   ],
+   "total_ink": 168
+  },
+  "#555A63": {
+   "tokens": [
+    "oa.color.tint.stoneC10"
+   ],
+   "cmyk": [
+    61,
+    45,
+    30,
+    42
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    61.2,
+    45.5,
+    30.2,
+    42.4
+   ],
+   "ghostscript": [
+    60.8,
+    45.1,
+    29.8,
+    42.4
+   ],
+   "total_ink": 178
+  },
+  "#5D636D": {
+   "tokens": [
+    "oa.color.palette.stone"
+   ],
+   "cmyk": [
+    59,
+    43,
+    29,
+    36
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    59.2,
+    43.1,
+    28.6,
+    35.7
+   ],
+   "ghostscript": [
+    58.8,
+    42.7,
+    28.2,
+    35.7
+   ],
+   "total_ink": 167
+  },
+  "#6D9189": {
+   "tokens": [
+    "oa.color.tint.verdigrisN23p5"
+   ],
+   "cmyk": [
+    56,
+    20,
+    36,
+    16
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    55.7,
+    20.4,
+    36.5,
+    16.1
+   ],
+   "ghostscript": [
+    55.3,
+    20.0,
+    36.1,
+    16.1
+   ],
+   "total_ink": 128
+  },
+  "#6F938B": {
+   "tokens": [
+    "oa.color.tint.verdigrisN25"
+   ],
+   "cmyk": [
+    55,
+    20,
+    36,
+    15
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    54.9,
+    20.0,
+    36.1,
+    15.3
+   ],
+   "ghostscript": [
+    54.9,
+    19.6,
+    35.7,
+    15.3
+   ],
+   "total_ink": 126
+  },
+  "#828A9D": {
+   "tokens": [
+    "oa.color.tint.prussianN56"
+   ],
+   "cmyk": [
+    49,
+    34,
+    17,
+    13
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    48.6,
+    33.7,
+    16.9,
+    13.3
+   ],
+   "ghostscript": [
+    48.2,
+    33.3,
+    16.9,
+    12.9
+   ],
+   "total_ink": 113
+  },
+  "#878A8F": {
+   "tokens": [
+    "oa.color.tint.stoneN35"
+   ],
+   "cmyk": [
+    42,
+    31,
+    26,
+    18
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    42.4,
+    31.4,
+    25.9,
+    17.6
+   ],
+   "ghostscript": [
+    42.0,
+    31.0,
+    25.5,
+    17.6
+   ],
+   "total_ink": 117
+  },
+  "#8E94A4": {
+   "tokens": [
+    "oa.color.tint.prussianN62"
+   ],
+   "cmyk": [
+    43,
+    30,
+    17,
+    11
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    43.1,
+    30.2,
+    16.9,
+    11.0
+   ],
+   "ghostscript": [
+    42.7,
+    30.2,
+    16.9,
+    11.0
+   ],
+   "total_ink": 101
+  },
+  "#97ACA4": {
+   "tokens": [
+    "oa.color.tint.verdigrisN52p75"
+   ],
+   "cmyk": [
+    39,
+    18,
+    29,
+    7
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    39.2,
+    17.6,
+    28.6,
+    7.5
+   ],
+   "ghostscript": [
+    39.2,
+    17.3,
+    28.2,
+    7.1
+   ],
+   "total_ink": 93
+  },
+  "#9AAEA6": {
+   "tokens": [
+    "oa.color.tint.verdigrisN55"
+   ],
+   "cmyk": [
+    38,
+    17,
+    28,
+    7
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    38.4,
+    17.3,
+    27.8,
+    6.7
+   ],
+   "ghostscript": [
+    38.0,
+    16.9,
+    27.8,
+    6.7
+   ],
+   "total_ink": 90
+  },
+  "#A1A2A3": {
+   "tokens": [
+    "oa.color.tint.stoneN55"
+   ],
+   "cmyk": [
+    33,
+    25,
+    23,
+    10
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    32.9,
+    24.7,
+    23.1,
+    10.2
+   ],
+   "ghostscript": [
+    32.9,
+    24.7,
+    22.7,
+    10.2
+   ],
+   "total_ink": 91
+  },
+  "#A3A19C": {
+   "tokens": [
+    "oa.color.derived.dimNewsprint"
+   ],
+   "cmyk": [
+    32,
+    25,
+    27,
+    11
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    31.8,
+    25.1,
+    27.5,
+    10.6
+   ],
+   "ghostscript": [
+    31.4,
+    25.1,
+    27.1,
+    10.6
+   ],
+   "total_ink": 95
+  },
+  "#B4B4B3": {
+   "tokens": [
+    "oa.color.tint.stoneN70"
+   ],
+   "cmyk": [
+    27,
+    20,
+    20,
+    5
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    27.5,
+    20.4,
+    20.4,
+    5.1
+   ],
+   "ghostscript": [
+    27.1,
+    20.4,
+    20.4,
+    4.7
+   ],
+   "total_ink": 72
+  },
+  "#C1C8C0": {
+   "tokens": [
+    "oa.color.tint.verdigrisN82"
+   ],
+   "cmyk": [
+    24,
+    14,
+    20,
+    2
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    23.9,
+    13.7,
+    20.4,
+    1.6
+   ],
+   "ghostscript": [
+    23.5,
+    13.3,
+    20.0,
+    1.2
+   ],
+   "total_ink": 60
+  },
+  "#C8C6C2": {
+   "tokens": [
+    "oa.color.tint.stoneN85"
+   ],
+   "cmyk": [
+    21,
+    16,
+    18,
+    2
+   ],
+   "basis": "script (not on DD15a-5)",
+   "pillow_8bit": [
+    20.8,
+    16.1,
+    18.0,
+    1.6
+   ],
+   "ghostscript": [
+    20.8,
+    16.1,
+    17.6,
+    1.2
+   ],
+   "total_ink": 57
+  },
+  "#CCCAC5": {
+   "tokens": [
+    "oa.color.tint.stoneN88"
+   ],
+   "cmyk": [
+    20,
+    15,
+    17,
+    1
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    19.6,
+    15.3,
+    17.3,
+    1.2
+   ],
+   "ghostscript": [
+    19.2,
+    14.9,
+    17.3,
+    0.8
+   ],
+   "total_ink": 53
+  },
+  "#CECDC7": {
+   "tokens": [
+    "oa.color.tint.stoneN90"
+   ],
+   "cmyk": [
+    19,
+    14,
+    17,
+    1
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    18.8,
+    14.1,
+    17.3,
+    0.8
+   ],
+   "ghostscript": [
+    18.4,
+    13.7,
+    16.9,
+    0.4
+   ],
+   "total_ink": 51
+  },
+  "#DCD9D2": {
+   "tokens": [
+    "oa.color.palette.newsprint"
+   ],
+   "cmyk": [
+    14,
+    11,
+    14,
+    0
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    13.7,
+    11.0,
+    14.1,
+    0.0
+   ],
+   "ghostscript": [
+    13.3,
+    10.6,
+    14.1,
+    0.0
+   ],
+   "total_ink": 39
+  },
+  "#E1C9C1": {
+   "tokens": [
+    "oa.color.derived.errorBand"
+   ],
+   "cmyk": [
+    11,
+    20,
+    18,
+    0
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    11.0,
+    19.6,
+    18.0,
+    0.4
+   ],
+   "ghostscript": [
+    10.6,
+    19.6,
+    18.0,
+    0.4
+   ],
+   "total_ink": 49
+  },
+  "#E63946": {
+   "tokens": [
+    "oa.color.palette.pillarRed"
+   ],
+   "cmyk": [
+    0,
+    96,
+    80,
+    0
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    0.0,
+    96.5,
+    79.6,
+    0.4
+   ],
+   "ghostscript": [
+    0.0,
+    96.5,
+    79.6,
+    0.4
+   ],
+   "total_ink": 176
+  },
+  "#ECEAE6": {
+   "tokens": [
+    "oa.color.tint.whiteN55"
+   ],
+   "cmyk": [
+    7,
+    6,
+    7,
+    0
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    7.5,
+    5.9,
+    7.5,
+    0.0
+   ],
+   "ghostscript": [
+    7.1,
+    5.5,
+    7.5,
+    0.0
+   ],
+   "total_ink": 20
+  },
+  "#FFFFFF": {
+   "tokens": [
+    "oa.color.palette.white"
+   ],
+   "cmyk": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "basis": "DD15a-5",
+   "pillow_8bit": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ghostscript": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_ink": 0
+  }
+ }
+}

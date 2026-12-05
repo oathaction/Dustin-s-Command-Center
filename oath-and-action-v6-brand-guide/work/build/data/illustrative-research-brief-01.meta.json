@@ -1,0 +1,92 @@
+{
+ "file": "illustrative-research-brief-01.csv",
+ "kind": "illustrative",
+ "publisher": "Oath & Action (invented values)",
+ "title_or_table": "Research brief 01’s worked example: the service’s 100 units, the two routes from a question to a published answer, one household’s period and the summary’s four figures",
+ "table_id": "none: invented for Research brief 01 by chat 15a (V5’s worked example, DR-353) and set in one file by chat 15’s data lead (DV15a-10, DV15-5)",
+ "url": [],
+ "observation_period": "One invented fiscal year, fiscal 2026, and one invented period for the household",
+ "geography": "An invented town, unnamed",
+ "universe_or_base": "One public service’s budget of 100 units; the town clerk’s public comment procedure; one invented household",
+ "unit": "units: each one percent of the service’s 100 (allocation) or of the household’s 100 (household); steps for the routes",
+ "date_retrieved": "2026-12-05",
+ "vintage": "Invented December 1, 2026 (chat 15a’s words) and written to this file December 5, 2026",
+ "qualification": "Every value is invented to show how a research brief reads; no real town, service, procedure or household is shown. The parts agree by construction: the allocation’s three uses sum to its total of 100, the household’s housing, other costs and what is left sum to its income of 100, the route now has four recorded steps and the earlier route five, one of them never held, and the summary rail’s four figures equal the parts they name",
+ "columns": {
+  "id": {
+   "type": "id",
+   "description": "the row’s key, unique in the file"
+  },
+  "part": {
+   "type": "category",
+   "description": "the chart or page part the row feeds: rail, allocation, route_earlier, route_now, routes or household"
+  },
+  "key": {
+   "type": "integer",
+   "description": "the row’s order within its part"
+  },
+  "name": {
+   "type": "text",
+   "description": "the row’s printed name: a use of the budget, a step, a route or a line of the household’s period"
+  },
+  "value": {
+   "type": "integer",
+   "description": "the row’s count: units of the service’s 100, units of the household’s 100, or a route’s recorded steps"
+  },
+  "figure": {
+   "type": "text",
+   "description": "the summary rail’s figure as printed (part rail only)"
+  },
+  "caption": {
+   "type": "text",
+   "description": "the summary rail’s caption as printed (part rail only)"
+  },
+  "path": {
+   "type": "category",
+   "description": "main for a step on the route (parts route_now and route_earlier)"
+  },
+  "level": {
+   "type": "text",
+   "description": "the lane of the step’s owner in the route drawing: resident, clerk, committee, council or council_office"
+  },
+  "owner": {
+   "type": "text",
+   "description": "who acts at the step, as the cards print it"
+  },
+  "who": {
+   "type": "text",
+   "description": "what happens at the step, naming who acts and who owns the next step"
+  },
+  "public_part": {
+   "type": "text",
+   "description": "where the public can take part at the step, if it can"
+  },
+  "held": {
+   "type": "category",
+   "description": "held, or never held, for a recorded step"
+  },
+  "steps": {
+   "type": "text",
+   "description": "a route’s steps in order with who acts, as the cards print them (part routes only)"
+  },
+  "never_held": {
+   "type": "text",
+   "description": "a route’s steps that were never held, as the cards print them (part routes only)"
+  }
+ },
+ "printed_source_line": "Source: Oath & Action, Research brief 01’s worked example: an invented town’s budget for one public service, its clerk’s procedure before and after a revision in March 2026, and one household’s period. Every figure, place, record and date is invented for this example.",
+ "source_line_variants": {
+  "rail": "Source: pages 6, 7 and 9 of this brief, which name their invented records.",
+  "route_now": "Source: Town clerk, public comment procedure, section 3.",
+  "allocation": "Source: Town budget, table 4.",
+  "routes": "Source: Town clerk, public comment procedure, section 3, before and after its March 2026 revision."
+ },
+ "ledger_row": "none: invented data (DR-353, DR-360), told to the research lead through the data lead’s chat 15 notes",
+ "domain": "D04",
+ "states": [],
+ "notes": [
+  "Written by chat 15’s data lead (make_data.py in the data lead’s scratch), from chat 15a’s words (20261201_Chapter-24-25-Words.md, R03, R06 to R09) and DV15a-10",
+  "Every report chart reads this file with where: {\"part\": ...}; specs S99 to S105, and the 20-page edition’s added charts",
+  "The source line variants are the editor’s words for each page’s source line (R03.22, R06.23, R07.15, R08.26), each naming an invented record; the household has none of its own"
+ ]
+}
