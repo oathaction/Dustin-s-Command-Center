@@ -1123,16 +1123,24 @@ TEMPLATES.sources = async (n, P, ctx) => {
   // ST-12 (chat 15b): where the words give a third column ("Read", the date each record was read), the sources take
   // columns 4 to 9 (246 pt) and the date columns 10 to 12 (117 pt), in body, tabular, on the row's first baseline
   const read = (t.head || []).length >= 3;
+  // the specs' row (twenty-page specs, page 18): where the rows do not fit by 495, the sources set in caption, 10/13.75, and
+  // the rows sit on the fine grid; the choice holds for the page's later passes (ctx.sticky), and making it sets the page once
+  // more, so the page is never left in the form that overflows
+  const cap = !!(ctx.sticky && ctx.sticky.src_caption), sst = cap ? 'caption' : 'body', slh = cap ? 13.75 : SYS.b;
   t.rows.forEach((r, i) => {
-    const ln = Math.max(LN(`src.${i}.r`, 1), LN(`src.${i}.s`, 1), read ? LN(`src.${i}.d`, 1) : 1), hgt = (ln + 1) * SYS.b;
+    const last = Math.max((LN(`src.${i}.r`, 1) - 1) * SYS.b, (LN(`src.${i}.s`, 1) - 1) * slh, read ? (LN(`src.${i}.d`, 1) - 1) * SYS.b : 0);
+    const hgt = Math.ceil((last + 2 * SYS.b) / SYS.fine - 1e-6) * SYS.fine;
     if (read && LN(`src.${i}.d`, 1) > 1 && CTX.pass > 1) ctx.faults.push(`page ${n}: row ${i + 1}'s date sets in ${LN(`src.${i}.d`, 1)} lines, over 1`);
-    rows += `<tr><th scope="row" class="rp-cell rp-strong" data-k="src.${i}.r" data-bl="${r3(y)}" style="height:${hgt}pt;padding-top:${pad('strong')}pt">${tx(r[0])}</th>`
-      + `<td class="rp-cell rp-body" data-k="src.${i}.s" style="padding-top:${pad('body')}pt${read ? ';padding-right:12pt' : ''}">${tx(r[1])}</td>`
+    rows += `<tr><th scope="row" class="rp-cell rp-strong" data-k="src.${i}.r" data-bl="${r3(y)}" style="height:${r3(hgt)}pt;padding-top:${pad('strong')}pt">${tx(r[0])}</th>`
+      + `<td class="rp-cell rp-${sst}" data-k="src.${i}.s" style="padding-top:${pad(sst)}pt${read ? ';padding-right:12pt' : ''}">${tx(r[1])}</td>`
       + (read ? `<td class="rp-cell rp-body" data-k="src.${i}.d" style="padding-top:${pad('body')}pt;font-variant-numeric:tabular-nums">${tx(r[2] || `⟦A44.${n}.table.rows.${i}.2⟧`)}</td>` : '') + `</tr>`;
-    rules += RULE(x, y + ln * SYS.b, LIVE_W, 0.75, '--oa-color-border-hairline-on-newsprint');
+    rules += RULE(x, y - SYS.b + hgt, LIVE_W, 0.75, '--oa-color-border-hairline-on-newsprint');
     y += hgt;
   });
-  if (y - SYS.b > U(30) + 0.01 && CTX.pass > 1) ctx.faults.push(`page ${n}: the sources table's last rule falls on ${r3(y - SYS.b)} pt, past 495`);
+  if (y - SYS.b > U(30) + 0.01 && CTX.pass > 1) {
+    if (!cap) ctx.sticky = { ...(ctx.sticky || {}), src_caption: true };
+    else ctx.faults.push(`page ${n}: the sources table's last rule falls on ${r3(y - SYS.b)} pt, past 495, with the sources in caption`);
+  }
   h += `<table class="rp-srctbl" data-part="table" style="left:${x}pt;top:${U(10)}pt;width:${LIVE_W}pt"><colgroup><col style="width:${SPAN(3) + SYS.gut}pt">${read ? `<col style="width:${SPAN(6) + SYS.gut}pt"><col style="width:${SPAN(3)}pt">` : `<col style="width:${sw}pt">`}</colgroup>`
     + `<thead><tr><th scope="col" class="rp-cell rp-label" data-bl="${U(11)}" style="height:33pt;padding-top:${pad('label')}pt">${tx(t.head[0] || '')}</th><th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[1] || '')}</th>${read ? `<th scope="col" class="rp-cell rp-label" style="padding-top:${pad('label')}pt">${tx(t.head[2])}</th>` : ''}</tr></thead>`
     + `<tbody>${rows}</tbody></table><div class="rp-grp" data-part="table" aria-hidden="true">${rules}</div>`;
@@ -1717,6 +1725,7 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
     // what follows it; a narrow block that fails the rag test may take a listed soft hyphen), until a pass changes nothing
     let ctx = { faults: [], lines: {}, hyph: new Set(), anchors: {}, pass: 1, report: r.report }, pg = pg0, p = null, f = null, pfaults = pg0.faults || [];
     for (let pass = 1; pass <= 4; pass++) {
+      const sticky0 = JSON.stringify(ctx.sticky || {});
       if (pass > 1) { ctx.faults = []; pg = { ...pg0, html: await page(n, pg0.P, ctx) }; pfaults = ctx.faults; }
       fs.writeFileSync(pf, export_html({ title: `${spec.id} ${key}`, fonts, tokens, kit_css: KIT_CSS.css || kit_css, body_css: r.css, page_css: `.oa-app-art{position:relative;overflow:hidden;width:${W_PX}px;height:${H_PX}px}`, body: `<div class="oa-app-art">${pg.html}</div>` }));
       if (p) await p.close();
@@ -1730,7 +1739,8 @@ export async function build({ r, spec, o, browser, dir, facts, manifest, stem, f
         const chars = b.w * 0.75 / (0.516 * (parseFloat(b.size) * 0.75));
         if (chars < 40 && rag_fails(b) && Object.keys(words_all().hyphenation || {}).length) hyph.add(b.k);
       }
-      const same = JSON.stringify(lines) === JSON.stringify(ctx.lines) && hyph.size === ctx.hyph.size && JSON.stringify(f.anchors) === JSON.stringify(ctx.anchors || {});
+      // a template's sticky choice made on this pass (page 18's sources in caption) sets the page once more
+      const same = JSON.stringify(lines) === JSON.stringify(ctx.lines) && hyph.size === ctx.hyph.size && JSON.stringify(f.anchors) === JSON.stringify(ctx.anchors || {}) && JSON.stringify(ctx.sticky || {}) === sticky0;
       ctx = { ...ctx, lines, hyph, anchors: f.anchors, inks: f.inks, pass: pass + 1 };
       if (same) break;
     }
