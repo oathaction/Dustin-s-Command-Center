@@ -331,7 +331,7 @@
       "id": "25.6",
       "title": "Put a real chart on a data slide, its short source on the slide and its whole source in the notes.",
       "rule": [
-        "A data slide draws an approved chart from the chart kit at its width on the slide divided by 2.8, so its smallest labels print at 36 px or more, with its evidence label, grade line and measure line. Its title states the finding in a line or two, and its section names what the chart measures. A short source line naming the publisher and the survey sits on the slide. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own title, its notes and its whole source line. An election chart never pairs a red line with a blue one."
+        "A data slide draws an approved chart from the chart kit at its width on the slide divided by 2.8, so its smallest labels print at 36 px or more, with its evidence label and grade line. Its title states the finding in a line or two, and its section names what the chart measures. On the slide, the measure line takes one line and names what the chart counts, its period, its place and where its scale starts. A short source line names the publisher and the survey. The speaker notes and the reading file’s text open on the chart’s scope, then carry its own title, its whole measure line, its notes and its whole source line. An election chart never pairs a red line with a blue one."
       ],
       "tokens": [
         "oa.chart.color.chip.fill.onNewsprint"
@@ -365,11 +365,11 @@
         },
         {
           "label": "On the slide",
-          "value": "The publisher and the survey, in 60 characters or fewer"
+          "value": "The measure line in one line, 90 characters or fewer; the publisher and the survey, in 60 characters or fewer"
         },
         {
           "label": "In the notes",
-          "value": "The chart’s scope first, then its own title, its notes and its whole source line"
+          "value": "The chart’s scope first, then its own title, its whole measure line, its notes and its whole source line"
         }
       ],
       "related": [

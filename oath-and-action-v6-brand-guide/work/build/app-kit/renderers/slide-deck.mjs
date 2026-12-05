@@ -12,12 +12,21 @@
 // Inter, Inter SemiBold, Inter Tight ExtraBold and Lora, every slide's title in its title placeholder, the shapes in reading
 // order, alt text on the pictures, the lockmark and rules marked decorative, the speaker notes; then LibreOffice renders the
 // .pptx headless, as the proof that it opens and draws.
+//
+// A producer's own deck (PR-3's slide half, chat 15c, DR-418): a content file with an id from A90 to A99 and a "words" key
+// carries its words itself, in the shape phase4_ch25_build.py --page-words A47 prints (its "slides" list, one entry a
+// slide, and the deck's title and switch), the entry under its id or under the guide deck's id it was copied from; this
+// renderer reads them in place of chapter 25's generator and records no generator. Its "slides" key lists the slides' kinds
+// in order ("cover", "content", "data"; A47's three when it is left out), so a deck may hold one slide. Its "chart" (the
+// data slide's) names a spec in the content file's folder first (s192.json), its dataset read from that folder too.
+// README.md, "A slide"
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { drop_measures, heading_words, share_faults, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
+import { own_chart_still, own_table } from './own-chart.mjs';
 
 export const type = 'slide-deck';
 // the chart's own table, as the chart kit writes it in its figure (K.figure), for the data slide's notes page: the values
@@ -156,7 +165,7 @@ function content(s, deck, where) {
   h += T(deck, 'footer', 1800 - SPAN(4), 1032, SPAN(4), wd(s, 'foot', where), { role: 'footer', align: 'right' });
   return { html: h, ground: 'newsprint' };
 }
-async function data(s, deck, where, faults, spec) {
+async function data(s, deck, where, faults, spec, key = 'data') {
   let h = head(s, deck, where);
   // chat 15c (CR-S14, DD15a-4.3's P05 row): the evidence chip and grade line leave the header row's right end and set at the
   // left, under the section label, at x 120 on baseline 192 (unit 8), one line in columns 1 to 12, as the report and the
@@ -169,11 +178,13 @@ async function data(s, deck, where, faults, spec) {
   // full 600 kit px from 408 (it stands 201 kit px at every width), ending 970.8, by 984
   h += T(deck, 'title', 120, 288, SPAN(12), wd(s, 'title', where), { tag: 'h1', lines: true, role: 'title' });
   h += T(deck, 'caption', 120, 360, SPAN(12), wd(s, 'measure_line', where), { role: 'measure', attrs: 'data-part="measure"' });
-  ONE_LINE.push({ view: 'data', sel: '[data-part="measure"]', what: 'the measure line' }, { view: 'data', sel: '[data-part="evidence"]', what: 'the evidence line' });
+  ONE_LINE.push({ view: key, sel: '[data-part="measure"]', what: 'the measure line' }, { view: key, sel: '[data-part="evidence"]', what: 'the evidence line' });
   const id = String(spec.chart || 's04').toLowerCase();
   // EP15-3 (the design director, chat 15): S04 at 498 kit px across columns 1 to 10 (1,396 px) from 504; if it passes 984,
   // the next narrower width that ends by 984, never under the desk arrangement's 480 kit px
-  const kpx = 600, d = await chart_still(id, kpx), TOP = 408;
+  // PR-3 (chat 15c): a producer's chart spec in the content file's folder comes first, its dataset read from that folder
+  const own_sp = OWN ? path.join(OWN.dir, `${id}.json`) : null;
+  const kpx = 600, d = own_sp && fs.existsSync(own_sp) ? await own_chart_still(own_sp, kpx, OWN.dir) : await chart_still(id, kpx), TOP = 408;
   faults.push(...d.faults.map((x) => `${id} at ${kpx} kit px: ${x}`));
   const cw = r3(d.w * S), ch = r3(d.h * S);
   if (TOP + ch > 984 + 0.5) faults.push(`data: ${id} draws ${ch} px tall at ${kpx} kit px from ${TOP}, past 984 (A47 fit)`);
@@ -188,25 +199,43 @@ async function data(s, deck, where, faults, spec) {
 }
 
 const KEYS = ['cover', 'content', 'data'];
+// PR-3 (chat 15c): a producer's content file (A90 to A99) with its own words, and its folder; set by render()
+let OWN = null;
+function own_words(spec) {
+  const w = spec.words || {};
+  if (w[spec.id]) return w[spec.id];
+  const ks = Object.keys(w);
+  return ks.length === 1 && /^A\d\d$/.test(ks[0]) && w[ks[0]] && typeof w[ks[0]] === 'object' ? w[ks[0]] : w;
+}
 export async function render(spec) {
   STANDS.length = 0;
   NOTES.length = 0;
   ONE_LINE.length = 0;
+  TABLE.html = '';
+  OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
   let all = {};
-  try { all = page_words(GEN25); } catch (e) { all = {}; }
-  const Wd = all[spec.id] || {};
-  const slides = Wd.slides || [{}, {}, {}];
+  if (!OWN) { try { all = page_words(GEN25); } catch (e) { all = {}; } }
+  const Wd = OWN ? own_words(spec) : (all[spec.id] || {});
+  // the slides' kinds in order: the content file's "slides" (a producer's deck), else A47's three
+  const kinds = Array.isArray(spec.slides) && spec.slides.length ? spec.slides : KEYS;
   const faults = [], views = [], decks = [], html = {};
+  for (const k of kinds) if (!KEYS.includes(k)) faults.push(`${spec.id}: "slides" names ${JSON.stringify(k)}; a slide is "cover", "content" or "data"`);
+  const slides = Wd.slides || kinds.map(() => ({}));
   let kit_css = '';
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < kinds.length; i++) {
+    const kind = KEYS.includes(kinds[i]) ? kinds[i] : 'content';
+    // a kind drawn twice takes its place in the deck after its name, so each view and export keeps its own key
+    const key = kinds.filter((k) => k === kinds[i]).length > 1 ? `${kind}-${i + 1}` : kind;
     const s = slides[i] || {}, deck = [], where = `${spec.id}.slides.${i}`;
-    const out = i === 0 ? cover(s, deck, where) : i === 1 ? content(s, deck, where) : await data(s, deck, where, faults, spec);
+    const out = kind === 'cover' ? cover(s, deck, where) : kind === 'content' ? content(s, deck, where) : await data(s, deck, where, faults, spec, key);
     if (out.kit_css) kit_css = out.kit_css;
-    const key = KEYS[i];
     html[key] = `<div class="sd${out.ground === 'prussian' ? ' sd-prussian' : ''}" data-oa-application="${esc(spec.id)}" data-oa-view="${key}">${out.html}</div>`;
     const alt = s.alt || `⟦${where}.alt⟧`;
     if (!s.alt) STANDS.push(`⟦${where}.alt⟧`);
-    if (i === 2) TABLE.html = await kit_table(String(spec.chart || 's04').toLowerCase());
+    if (kind === 'data') {
+      const cid = String(spec.chart || 's04').toLowerCase(), own_sp = OWN ? path.join(OWN.dir, `${cid}.json`) : null;
+      TABLE.html = own_sp && fs.existsSync(own_sp) ? await own_table(own_sp, OWN.dir) : await kit_table(cid);
+    }
     decks.push({ key, ground: out.ground, title: plain(Array.isArray(s.title) ? s.title.join(' ') : s.title || `⟦${where}.title⟧`), notes: (s.speaker_notes || []).map(plain), shapes: deck, name: s.name || key });
     views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
       export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export' },
@@ -215,7 +244,7 @@ export async function render(spec) {
   }
   return { id: spec.id, type, css: css(), kit_css, place_kit_css: false, views, faults, html, decks, W: Wd, stands: [...new Set(STANDS)],
     one_line: [...ONE_LINE],
-    words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: Wd.switch || (Wd.deck && Wd.deck.switch) || (STANDS.push(`⟦${spec.id}.switch⟧`), `⟦${spec.id}.switch⟧`) };
+    words_records: OWN ? [] : [{ generator: GEN25, id: spec.id }], words_from: OWN ? `${spec.id}'s content file` : GEN25, plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: Wd.switch || (Wd.deck && Wd.deck.switch) || (STANDS.push(`⟦${spec.id}.switch⟧`), `⟦${spec.id}.switch⟧`) };
 }
 
 // ------------------------------------------------------------------------------------------------- build
@@ -334,7 +363,7 @@ export async function build(args) {
   // headings: the cover's title is the file's one H1; each other slide's title an H2; each notes page's head one level under
   // its slide's (veraPDF 7.4.2: H1 first, no level skipped)
   const pdfbody = r.decks.map((d, i) => `<section aria-label="${esc(`Slide ${i + 1}`)}">${i ? r.html[d.key].replace(/<h1 /g, '<h2 ').replace(/<\/h1>/g, '</h2>') : r.html[d.key]}</section>`
-    + `<section class="sd-notes"><h${i ? 3 : 2}>${esc(`Notes for slide ${i + 1}`)}</h${i ? 3 : 2}>${d.notes.map((n) => `<p>${esc(n)}</p>`).join('') || `<p>${esc(`⟦${spec.id}.slides.${i}.speaker_notes⟧`)}</p>`}${d.key === 'data' && TABLE.html ? `<div class="sd-table">${TABLE.html}</div>` : ''}</section>`).join('');
+    + `<section class="sd-notes"><h${i ? 3 : 2}>${esc(`Notes for slide ${i + 1}`)}</h${i ? 3 : 2}>${d.notes.map((n) => `<p>${esc(n)}</p>`).join('') || `<p>${esc(`⟦${spec.id}.slides.${i}.speaker_notes⟧`)}</p>`}${/^data/.test(d.key) && TABLE.html ? `<div class="sd-table">${TABLE.html}</div>` : ''}</section>`).join('');
   const pdfhtml = `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${fonts}</style><style>${tokens}</style><style>${r.kit_css}</style><style>@page{size:${W}px ${H}px;margin:0}html,body{margin:0;padding:0}section{break-after:page}section:last-child{break-after:auto}${r.css}</style></head><body><main>${pdfbody}</main></body></html>`;
   const pf = path.join(dir, 'slides-pdf.html');
   fs.writeFileSync(pf, pdfhtml);
@@ -357,7 +386,12 @@ export async function build(args) {
   const pdff = spawnSync('pdffonts', [dest], { encoding: 'utf8' }).stdout || '';
   if (/Type 3/.test(pdff)) faults.push('slide PDF: a Type 3 font');
   facts.slide_pdf = { file, bytes: fs.statSync(dest).size, verapdf_ua1: vp.ok ? 'compliant' : vp.failed, tags: ur.report };
-  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, table: true, title, pages: npages, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
+  // PR-3 (chat 15c): the data slide's notes carry the chart's table, so the entry says a table only where the deck holds a
+  // data slide; a deck that draws no picture with a name (a lone content slide: its lockmark is decoration) says so
+  // ("figures": 0), and check-dimensions.py then asks for no Figure
+  const has_data = r.decks.some((d) => /^data/.test(d.key));
+  const named_pics = r.decks.reduce((n, d) => n + d.shapes.filter((x) => x.kind === 'chart' || (x.kind === 'mark' && !x.decorative)).length, 0);
+  if (o.export) manifest.files.push({ file, spec: spec.id, platform: null, format: 'pdf', tagged: true, ...(has_data ? { table: true } : {}), ...(named_pics ? {} : { figures: 0 }), title, pages: npages, expect: { width: W, height: H }, note: 'each slide, then its notes page; tagged, aiming at PDF/UA-1 (AL15a-10)' });
   console.log(`  ${spec.id} slide PDF: ${file}, ${facts.slide_pdf.bytes.toLocaleString('en-US')} bytes, ${npages} pages; veraPDF PDF/UA-1 ${vp.ok ? 'compliant' : 'fails ' + vp.failed.length + ' rule(s)'}`);
   // PR-9 (chat 15b): the plate's views drop the checks' measuring attributes, after every check above has read them
   facts.measures_dropped_bytes = drop_measures(out);

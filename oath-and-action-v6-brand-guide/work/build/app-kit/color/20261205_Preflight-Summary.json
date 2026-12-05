@@ -172,7 +172,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 147,
+    "black_plate_overprinting": 154,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
@@ -826,6 +826,22 @@
       ]
      },
      {
+      "ink": "oa.color.palette.white",
+      "cmyk": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "total": 0,
+      "cmyk_in_file": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0,
@@ -855,22 +871,6 @@
        25.0,
        23.0,
        10.0
-      ]
-     },
-     {
-      "ink": "oa.color.palette.white",
-      "cmyk": [
-       0,
-       0,
-       0,
-       0
-      ],
-      "total": 0,
-      "cmyk_in_file": [
-       0.0,
-       0.0,
-       0.0,
-       0.0
       ]
      },
      {
@@ -923,19 +923,17 @@
      }
     ],
     "count": 10,
-    "tac_max": 280.8,
-    "tac_max_page": 2,
+    "tac_max": 276.1,
+    "tac_max_page": 16,
     "tac_max_read": "separations, 150 dpi, overprint simulated",
     "tac_limit": 280,
-    "passes": false,
+    "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 717,
+    "black_plate_overprinting": 707,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
-    "faults": [
-     "page 2: total ink 280.8 percent at its darkest, over 280 (tiffsep, 150 dpi, overprint simulated)"
-    ]
+    "faults": []
    },
    {
     "file": "20261205_Research-Brief-01-Reading-Letter.pdf",

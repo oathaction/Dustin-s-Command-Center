@@ -353,7 +353,9 @@ async function p01_back(spec, W0, faults) {
   const id = spec.id, B = W0.back || {};
   const F = (k) => wd(W0, id, `back.${k}`);
   let h = '';
-  h += T('label', 54, U(3), 504, tx(F('kicker')), { tag: 'h2', attrs: 'data-part="kicker"' });
+  // PR-3 (chat 15c): the back's kicker takes a run list as the front's does, so a producer's piece sets its one Illustrative
+  // label there (DR-360); a plain string draws as before
+  h += T('label', 54, U(3), 504, runs(F('kicker')), { tag: 'h2', attrs: 'data-part="kicker"' });
   h += `<div class="pp-t pp-ev pp-caption" data-bl="66" data-part="evidence" style="left:54pt;top:${top_px('caption', 66)}px;width:504pt"><span class="pp-evchip pp-label">${tx(F('evidence_label'))}</span><span class="pp-caption pp-evgrade">${tx(F('grade_line'))}</span></div>`;
   // EP15-2 (the design director's re-fit, chat 15): the head one unit higher, chart title 99, measure 148.5, guide 181.5
   h += T('h4', 54, U(6), 504, tx(F('chart_title')), { tag: 'h2', attrs: 'data-part="chart-title"' });
@@ -577,7 +579,8 @@ function grid_view(W, spec) {
 
 const PIECES = {
   P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792], bleed: 9, ground: 'newsprint', foot_zone: 74,
-    views: (h, W, spec) => [{ key: 'front', w: 612, h: 792, inner: h.front }, { key: 'back', w: 612, h: 792, inner: h.back }, grid_view(W, spec)] },
+    // a producer's explainer (PR-3, chat 15c) draws its two faces only: the grid view is the guide's plate of Rule 25.1
+    views: (h, W, spec) => [{ key: 'front', w: 612, h: 792, inner: h.front }, { key: 'back', w: 612, h: 792, inner: h.back }, ...(OWN ? [] : [grid_view(W, spec)])] },
   P02: { faces: { letter: p02_sheet }, size: [612, 792], bleed: 9, ground: 'white', foot_zone: 74 },   // bleed of bare paper: nothing bleeds, the press file keeps the row's 9 pt
   P07: { faces: { face_a: tent_face('face_a'), face_b: tent_face('face_b') }, size: [792, 612], bleed: 9, ground: 'newsprint', foot_zone: 0, live: 36,
     sheet: { size: [792, 1224], place: [['face_a', 0, true], ['face_b', 612, false]] },
@@ -616,8 +619,7 @@ export async function render(spec) {
   for (const f of faces) html[f] = await P.faces[f](spec, W, faults);
   // the views the guide places (DD15-C4): a piece's faces as they print, or the piece's own views (the tent's flat sheet and
   // the two faces standing; the explainer's grid)
-  // a producer's explainer (PR-3) draws its faces only: the grid view is the guide's plate of Rule 25.1
-  const vdefs = P.views ? P.views(html, W, spec).filter((v) => !(OWN && v.key === 'grid')) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
+  const vdefs = P.views ? P.views(html, W, spec) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
   for (const vd of vdefs) {
     const f = vd.key;
     const aw = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || (vdefs.length === 1 && typeof W.alt === 'string' ? W.alt : null);

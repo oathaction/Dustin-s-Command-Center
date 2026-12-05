@@ -76,7 +76,7 @@ A content file is a JSON object. These keys go in every one:
 | Key | What it holds |
 |---|---|
 | `id` | `A` and a number. The guide's own applications take A01 to A89 (A01 to A49 today). **A content file of your own takes an id from A90 to A99** |
-| `type` | The renderer: `social-post` (a one-figure card), `video-frame` (video stills, caption files, a transcript), `report-page` (a research brief on US Letter, next section but one), and the guide's own types (`social`, `substack`, `email`, `document`, `web-site`, `atlas-page`, `web-page`, `print-piece`, `slide-deck`, `share-image`, `favicon-set`) |
+| `type` | The renderer: `social-post` (a one-figure card), `video-frame` (video stills, caption files, a transcript), `report-page` (a research brief on US Letter, "A research brief"), `print-piece` (an explainer, a letterhead, a poster or a table tent, "A print piece"), `slide-deck` (slides, "A slide"), and the guide's own types (`social`, `substack`, `email`, `document`, `web-site`, `atlas-page`, `web-page`, `share-image`, `favicon-set`) |
 | `guide` | `false` for anything that is not one of the guide's applications |
 | `export_date` | The date at the head of every file name, `YYYYMMDD` |
 | `export_name` | The rest of the file name, in Title-Case words joined by hyphens, ending with the size (for example `LinkedIn-Child-Poverty-S02-1080x1350`) |
@@ -250,6 +250,80 @@ Every person, place, figure and date you invent carries "Illustrative" at its pa
 **What the run needs.** Chromium through Playwright; Ghostscript for the press PDF; veraPDF installed at `/opt/verapdf`
 for the PDF/UA-1 check; the GRACoL 2013 uncoated profile in `color/` (in the repository); and, for a chart drawn from the
 atlas, the atlas extract `work/extract/atlas-v7-data.json`, which sits outside `work/build`.
+
+## A print piece
+
+For chapter 25's printed pieces: a one-page explainer on US Letter, printed both sides (P01, as A45), a letterhead (P02,
+as A46), an event poster at 24 by 36 in (P06, as A48) or a table tent (P07, as A49). Each face gets its proof PNG at twice
+size, a tagged reading PDF and a press PDF with 9 pt of bleed. The renderer is `renderers/print-piece.mjs`, the one that
+draws A45, A46, A48 and A49; it reads a piece of your own from your content file and your folder.
+
+1. **The starter.** Copy the guide's content file for the piece into a folder of your own, for example
+   `specs/a45-explainer.json` as `a91-explainer-library-hours.json`, with an id from A90 to A99, `"guide": false` and your
+   own `export_name`, `plate_head` and `plate_line`. Keep `piece`, `faces` and `platform` as they are, and `line_check`
+   (`"fault"` stops the build on a widow, a line under 60 percent of its measure or two hyphenated lines in a row).
+   `spec_source`: write your own, where your words, figures and charts come from; the kit prints it nowhere.
+   `words_generator`: leave it out. The guide's own pieces read their words from chapter 25's generator; a content file
+   from A90 to A99 that carries `words` is read from its own file, and the renderer reads no generator for it.
+2. **The words.** Print the guide's piece's words to see their shape:
+   `python3 -I work/build/scripts/phase-4/phase4_ch25_build.py --page-words A45` (or A46, A48, A49). Put the whole printed
+   object under `"words"` in your content file, and change its key from `"A45"` to your id (the renderer also reads it
+   under the guide's id, if that is its only key). Then write every value as your own. For the explainer: `front` (the
+   masthead word and its read-aloud name, `kicker`, `headline` on one line, `standfirst`, three `blocks`, each ending by
+   its tenth line, `pointer`, `tracker`, `your_move`, `foot`, `alt`), `back` (`kicker`, `evidence_label`, `grade_line`,
+   `chart_title`, `chart_alt`, `measure_line`, a `reading_guide` of three lines at most, `bars` with each bar's label,
+   `notes` written as "Label: what it means." for each bar in the bars' order, so the back sets them as its two-column
+   glossary, `louisiana_note`, the note that follows the definitions whatever it is about, `source_line`, `alt`), `title`
+   (the PDFs' title), `switch`, `legend`, `legends` (one line for each face) and `hyphenation` (`{}` will do). Leave out
+   `grid`: your explainer draws its two faces, and the grid view is the guide's.
+3. **The charts.** The explainer names two: `chart_front` (a step tracker, as S107) and `chart_back` (a ranked bar, as
+   S106). Copy a chart kit spec into your folder under an id of your own (S190 and up), point its `dataset` at your data
+   file, and put the data file and its `.meta.json` sidecar beside it, as the chart kit's README says. The renderer reads
+   the spec and its dataset from your folder before the chart kit's own.
+4. **The run.** `node work/build/app-kit/oa-app.mjs build A91 --spec-dir MY-FOLDER --out MY-OUT --exports MY-EXPORTS
+   --no-plates`. The proofs, `<date>_<export_name>-Reading-Letter.pdf` and `-Press-PDFX4.pdf` reach `MY-EXPORTS` with a
+   manifest only when the build holds no fault; until then they wait in `MY-OUT/a91/staged-exports`.
+5. **The checks.** The build stops on: a block off its baseline by more than 0.1 pt; text that meets other text, a
+   drawing, a mark or a card, or reaches the foot zone; a block past its last line (the explainer's blocks by 379.5 pt);
+   the line check above; a stand-in `⟦key⟧`; a second dark panel or red past 5 percent (Rule 05.1 in print, DR-416);
+   veraPDF's PDF/UA-1 on the reading PDF; the press PDF's preflight. Then
+   `python3 -I work/build/app-kit/check-dimensions.py --exports MY-EXPORTS` and
+   `python3 -I work/build/app-kit/tools/export_checks.py MY-OUT MY-EXPORTS`.
+
+Every person, place, figure and date you invent carries "Illustrative": the one label on each face's kicker line (a run
+list, `[{"text": "Explainer · Town services", "label": "Illustrative"}]`), as Rule 13.8 and DR-360 set for a page; in a
+piece that mixes record and invention, each invented item keeps its own label, as A45's bill and tracker do.
+
+## A slide
+
+For chapter 25's slides at 1,920 by 1,080 px: a cover (P03), a content slide (P04) and a data slide with a chart (P05), as
+A47 draws them, in any number and order. Each slide gets its PNG; the deck gets a `.pptx` with live text and speaker notes
+(LibreOffice renders it in the build as the proof that it opens) and a tagged PDF of each slide followed by its notes
+page. The renderer is `renderers/slide-deck.mjs`.
+
+1. **The starter.** Copy `specs/a47-slides.json` into your folder as, for example, `a92-slide-library-hours.json`, with
+   an id from A90 to A99, `"guide": false` and your own `export_name`, `plate_head` and `plate_line`. Add `"slides"`, the
+   kinds in order: `["content"]` for one content slide, `["cover", "content", "data"]` for A47's three. `spec_source` and
+   `words_generator` as for a print piece (your own; leave it out). `"chart"` names the data slide's chart; a deck with
+   no data slide needs none.
+2. **The words.** `python3 -I work/build/scripts/phase-4/phase4_ch25_build.py --page-words A47` prints A47's; put the
+   object under `"words"` with your id as its key. `deck` (`title`, `switch`), `title`, `switch`, and `slides`: one entry
+   for each kind in your `"slides"`, in the same order, in the shape of A47's entry of that kind: a content slide's
+   `section_label` (a run list, to carry the slide's one Illustrative label), `section_number`, `title` as a list of
+   lines, `body`, `source_line` (one line, 60 characters at most), `foot`, `alt`, `legends` (keyed by the kind),
+   `speaker_notes` and `name`; a data slide's adds `evidence_label`, `grade_line`, `measure_line` (one line, 90 characters
+   at most: the build fails a second line), `chart_alt`; a cover's `wordmark_read_aloud`, `kicker`, `title`, `tagline`,
+   `audience`.
+3. **The chart.** A data slide's chart: your spec in your folder (S192), as for a print piece; its table goes on the
+   slide's notes page.
+4. **The run.** `node work/build/app-kit/oa-app.mjs build A92 --spec-dir MY-FOLDER --out MY-OUT --exports MY-EXPORTS
+   --no-plates`: the slides' PNGs, `<date>_<export_name>.pptx` and `.pdf`.
+5. **The checks.** The build stops on a word outside the slide's live area, under 28 px or a stand-in; a data slide's
+   measure line or evidence line on a second line; a chart past 984 px; a .pptx python-pptx or LibreOffice cannot read; a
+   slide PDF with fewer than two pages a slide or failing veraPDF's PDF/UA-1. Then `check-dimensions.py --exports
+   MY-EXPORTS` and `export_checks.py MY-OUT MY-EXPORTS`, as for a print piece.
+
+A worked example of each, built with both checks and veraPDF (chat 15c): `work/handoffs/phase-4/chat-15c-producer-route/`.
 
 ## The checks
 

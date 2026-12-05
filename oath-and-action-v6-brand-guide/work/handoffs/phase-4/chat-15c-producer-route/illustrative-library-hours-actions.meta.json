@@ -1,0 +1,36 @@
+{
+ "file": "illustrative-library-hours-actions.csv",
+ "kind": "illustrative",
+ "publisher": "Oath & Action (invented values)",
+ "title_or_table": "The actions on an invented proposal to open the Wrenfield Public Library two evenings a week, as the explainer’s tracker draws them",
+ "table_id": "none: invented for chat 15c’s producer test (DR-418)",
+ "url": [],
+ "observation_period": "October 6, 2026 to December 1, 2026, the date the explainer says it was checked",
+ "geography": "An invented town, Wrenfield (DR-359’s invented library)",
+ "universe_or_base": "One invented proposal’s recorded actions",
+ "unit": "actions, by date",
+ "date_retrieved": "2026-12-05",
+ "vintage": "Invented December 5, 2026 by chat 15c’s engineer for the producer test",
+ "qualification": "The proposal and every action on it are invented, the hearing and its date among them",
+ "columns": {
+  "date": {
+   "type": "date",
+   "description": "the action’s date, invented"
+  },
+  "action_code": {
+   "type": "code",
+   "description": "proposed or hearing_set; the tracker’s steps list the codes that mark them done"
+  },
+  "action": {
+   "type": "text",
+   "description": "the action, in words"
+  }
+ },
+ "printed_source_line": "Source: Oath & Action, an invented proposal for the Wrenfield Public Library and its actions, October 6 to December 1, 2026. Invented for this example.",
+ "ledger_row": "none: invented data (DR-357)",
+ "domain": "D08",
+ "states": [],
+ "notes": [
+  "Spec S191 draws it; the proposal is at its hearing, step 2 of 4"
+ ]
+}

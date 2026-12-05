@@ -1,0 +1,143 @@
+{
+ "id": "A91",
+ "export_date": "20261205",
+ "type": "print-piece",
+ "guide": false,
+ "piece": "P01",
+ "faces": [
+  "front",
+  "back"
+ ],
+ "platform": "print.letter",
+ "chart_front": "S191",
+ "chart_back": "S190",
+ "line_check": "fault",
+ "spec_source": "Chat 15c's producer test (PR-3, DR-418): a copy of A45's content file with an id of its own, its words under words in the shape phase4_ch25_build.py --page-words A45 prints, and two charts of its own in this folder: S191 (a step tracker copied from S107, invented actions) and S190 (chat 15b's producer's ranked bar, invented budget). Every name, figure and date is invented (DR-360).",
+ "export_name": "Explainer-Library-Hours",
+ "plate_head": "One-page explainer: library hours",
+ "plate_line": "A producer's explainer on an invented subject.",
+ "words": {
+  "A91": {
+   "piece": "P01",
+   "name": "One-page explainer",
+   "title": "Town services: Library hours, explained",
+   "front": {
+    "masthead": "Explain",
+    "masthead_read_aloud": "Oath & Action, Explain",
+    "alt": "The front of a one-page explainer on Newsprint under an Illustrative label: our Explain masthead, the headline Library hours, explained., three numbered blocks headed 01 The hours now, 02 Who it leaves out and 03 The plan, a tracker for the evening hours plan at step 2 of 4, and a card under a red band asking for a written comment by December 14.",
+    "kicker": [
+     {
+      "text": "Explainer · Town services",
+      "label": "Illustrative"
+     }
+    ],
+    "headline": "Library hours, explained.",
+    "standfirst": "What the library’s hours are, who they leave out and how to tell the trustees what you think of a plan to change them.",
+    "blocks": [
+     {
+      "label": "01 The hours now",
+      "text": [
+       {
+        "text": "The Wrenfield Public Library opens from 9 a.m. to 5 p.m. on weekdays and closes every evening. A resident who works those hours can reach it only on a Saturday morning."
+       }
+      ]
+     },
+     {
+      "label": "02 Who it leaves out",
+      "text": [
+       {
+        "text": "Residents who work days are at work while the library is open. Saturday morning is the one time they can come in, and the wait for a computer is longest then."
+       }
+      ]
+     },
+     {
+      "label": "03 The plan",
+      "text": [
+       {
+        "text": "The library director proposes staying open until 8 p.m. on Tuesdays and Thursdays. The trustees hear it on Tuesday, December 15. Written comments are due by Monday, December 14."
+       }
+      ]
+     }
+    ],
+    "pointer": "The back shows where the library’s budget goes and names its source.",
+    "tracker": {
+     "bill": [
+      {
+       "text": "Evening hours"
+      }
+     ],
+     "step": "Step 2 of 4: Hearing",
+     "checked": [
+      {
+       "text": "As of December 1, 2026"
+      }
+     ]
+    },
+    "your_move": {
+     "label": "Your move",
+     "text": [
+      {
+       "text": "Write to the trustees at oathandaction.org/act/library-hours to say what evening hours would mean for you, for or against."
+      }
+     ],
+     "action": "Send a written comment to the trustees by December 14"
+    },
+    "foot": {
+     "tagline": "A country that answers to its people.",
+     "date": "December 5, 2026",
+     "address": [
+      {
+       "text": "oathandaction.org",
+       "label": "Illustrative"
+      }
+     ],
+     "lockmark_read_aloud": "Oath and Action mechanism grid"
+    }
+   },
+   "back": {
+    "alt": "The back of the explainer on Newsprint under an Illustrative label: a bar chart of the library’s budget in units of its 100, staff hours 62, the dark bar, books and media 23 and building 15, then what each use pays for, a note that every figure is invented, and the sources.",
+    "kicker": [
+     {
+      "text": "Where the budget goes",
+      "label": "Illustrative"
+     }
+    ],
+    "evidence_label": "Illustration",
+    "grade_line": "An invented library budget, for this example",
+    "chart_title": "Staff hours get 62 of the library’s 100 units.",
+    "chart_alt": "Bar chart of the library’s budget in units of its 100: staff hours 62, the dark bar, books and media 23 and building 15.",
+    "measure_line": "Units of the library’s budget, each one percent of the 100 units the library spends.",
+    "reading_guide": "Each bar is one use of the library’s budget, from the largest to the smallest. Staff hours, the dark bar, set when the doors are open, so evening hours would draw on this bar.",
+    "bars": [
+     {
+      "label": "Staff hours",
+      "value": 62
+     },
+     {
+      "label": "Books and media",
+      "value": 23
+     },
+     {
+      "label": "Building",
+      "value": 15
+     }
+    ],
+    "notes": "Staff hours: pay for the people who keep the library open, by the hour. Books and media: what the library buys to lend, in print and online. Building: heat, light, repairs and cleaning.",
+    "louisiana_note": "Every figure on this sheet is invented to show how an explainer reads; no real town, library or board is shown.",
+    "source_line": "Source: Wrenfield Public Library, budget, fiscal 2027, table 2. Invented for this example. The evening hours plan: Oath & Action, an invented proposal and its actions, October 6 to December 1, 2026. Invented for this example.",
+    "foot": null
+   },
+   "switch": "Show the live area",
+   "legend": "Live area: every word sits 0.5 in or more inside the trim.",
+   "legends": {
+    "front": [
+     "Live area: every word sits 0.5 in or more inside the trim."
+    ],
+    "back": [
+     "Live area: every word sits 0.5 in or more inside the trim."
+    ]
+   },
+   "hyphenation": {}
+  }
+ }
+}

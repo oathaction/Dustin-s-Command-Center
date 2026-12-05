@@ -581,7 +581,7 @@
       },
       "correct": {
         "specimen": "s-24-9-correct",
-        "caption": "Page 11’s head: the kicker, the evidence line, the spread’s headline and the measure line."
+        "caption": "Page 11 from its kicker to its source line: the headline that states the chart’s finding, the measure line and the reading guide, then the evidence line, the bars with their values, the notes and the source line."
       },
       "failure": {
         "specimen": "s-24-9-failure",

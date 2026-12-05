@@ -324,7 +324,9 @@ def check_pdf_px(path, row, ent):
             walk(st)
             facts["structure"] = sorted(kinds)
             facts["figures"] = [figs, alts]
-            if not figs or alts < figs:
+            # chat 15c (PR-3): an entry that says it draws no picture with a name ("figures": 0, a producer's lone content
+            # slide) is asked for none; every Figure there is still asks for its alt
+            if (not figs and ent.get("figures") != 0) or alts < figs:
                 faults.append(f"{figs} Figure(s), {alts} with /Alt; every Figure carries its alt (AL-67)")
             # chat 15 (Engineer P's request): a table is AL-67's for LinkedIn's document post (A43), and any entry that says it
             # holds one ("table": true); a reading file with no table (the tent's) is not asked for one

@@ -1,0 +1,64 @@
+{
+ "id": "A92",
+ "export_date": "20261205",
+ "type": "slide-deck",
+ "guide": false,
+ "slides": [
+  "content"
+ ],
+ "platform": "slides.layout",
+ "spec_source": "Chat 15c's producer test (PR-3, DR-418): a copy of A47's content file with an id of its own, one content slide (\"slides\": [\"content\"]), its words under words in the shape phase4_ch25_build.py --page-words A47 prints. Every name, hour and date is invented (DR-360).",
+ "export_name": "Slide-Library-Hours",
+ "plate_head": "Slide: library hours",
+ "plate_line": "A producer's single content slide on an invented subject.",
+ "words": {
+  "A92": {
+   "deck": {
+    "title": "Who can reach the library after work?",
+    "switch": "Show the slide grid"
+   },
+   "title": "Who can reach the library after work?",
+   "switch": "Show the slide grid",
+   "slides": [
+    {
+     "piece": "P04",
+     "name": "Slide, content",
+     "section_label": [
+      {
+       "text": "Library hours",
+       "label": "Illustrative"
+      }
+     ],
+     "alt": "A slide on Newsprint headed Library hours, under an Illustrative label, with the section number 01, the title The library closes before most residents get home., a sentence on the library’s weekday hours and one on the plan to stay open two evenings a week, and a source line.",
+     "legends": {
+      "content": [
+       "The slide grid’s margins: 120 px at the sides, 96 px at the top and foot."
+      ]
+     },
+     "section_number": "01",
+     "title": [
+      "The library closes before",
+      "most residents get home."
+     ],
+     "body": "The Wrenfield Public Library opens from 9 a.m. to 5 p.m. on weekdays. A plan before the trustees would keep it open until 8 p.m. on Tuesdays and Thursdays.",
+     "source_line": "Source: Wrenfield library hours, invented.",
+     "foot": "01 Library hours · 1 of 1",
+     "lockmark_read_aloud": "Oath and Action mechanism grid",
+     "speaker_notes": [
+      [
+       {
+        "text": "Every name, hour and date on this slide is invented to show how a single slide reads: the Wrenfield Public Library, its weekday hours from 9 a.m. to 5 p.m., and the plan to stay open until 8 p.m. on Tuesdays and Thursdays."
+       }
+      ],
+      [
+       {
+        "text": "The trustees hear the plan on Tuesday, December 15, and take written comments until Monday, December 14. Both dates are invented."
+       }
+      ]
+     ]
+    }
+   ],
+   "hyphenation": {}
+  }
+ }
+}

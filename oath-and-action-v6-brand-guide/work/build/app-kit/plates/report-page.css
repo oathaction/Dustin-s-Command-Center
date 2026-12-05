@@ -41,6 +41,8 @@
 .rp-ev{display:block;white-space:nowrap}
 .rp-ev .rp-evchip{display:inline-block;padding:2pt 4.5pt 1pt;line-height:7.25pt;background:var(--oa-chart-color-chip-fill-on-newsprint);color:var(--oa-chart-color-chip-label-on-newsprint);vertical-align:baseline}
 .rp-ev .rp-evgrade{margin-left:6pt;line-height:13.75pt;white-space:normal}
+.rp-ev .rp-evsp{white-space:normal;word-spacing:calc(6pt - 0.28125em)}
+.rp-ev .rp-evsp+.rp-chip{margin-left:0}
 .rp-foot{display:flex;align-items:baseline;gap:12pt;white-space:nowrap}
 .rp-foot-r{justify-content:flex-end}
 .rp-folio{font-weight:600;font-variant-numeric:tabular-nums}

@@ -1,0 +1,102 @@
+{
+ "kit": 1,
+ "tier": "core",
+ "phone": "same",
+ "artboard": "reading",
+ "credit": "Chart: Oath & Action",
+ "typography": {
+  "curl_quotes": true,
+  "nbsp": true
+ },
+ "id": "S191",
+ "form": "step-tracker",
+ "family": "gauges-and-indicators",
+ "dataset": "illustrative-library-hours-actions",
+ "sort": [
+  {
+   "field": "date",
+   "order": "asc"
+  }
+ ],
+ "reader_question": "Where is the evening hours proposal on its way to a decision?",
+ "evidence": "illustration",
+ "evidence_label": "Illustration",
+ "title": "On December 1, 2026, the evening hours proposal was at step 2 of 4, its hearing.",
+ "measure_line": "The four steps from the proposal to the new hours, with the date each step was done, as of December 1, 2026",
+ "illustrative": "Illustrative data",
+ "alt": "A row of four numbered steps for an Illustrative proposal to open the Wrenfield Public Library two evenings a week: 1, proposed, done on October 6, 2026; 2, hearing, now; 3, trustees’ vote; 4, in effect, each not yet.",
+ "show": [
+  "chart",
+  "table"
+ ],
+ "encode": {
+  "date": "date",
+  "code": "action_code",
+  "action": "action"
+ },
+ "labels": {
+  "steps": [
+   {
+    "name": "Proposed",
+    "codes": [
+     "proposed"
+    ]
+   },
+   {
+    "name": "Hearing",
+    "codes": [
+     "hearing_held"
+    ]
+   },
+   {
+    "name": "Trustees’ vote",
+    "codes": [
+     "trustees_vote"
+    ]
+   },
+   {
+    "name": "In effect",
+    "codes": [
+     "in_effect"
+    ]
+   }
+  ],
+  "states": {
+   "done": "Done",
+   "now": "Now",
+   "ahead": "Not yet",
+   "never": "Never happened"
+  },
+  "now_words": ""
+ },
+ "table": {
+  "caption": "The actions on the evening hours proposal",
+  "columns": [
+   {
+    "field": "date",
+    "label": "Date",
+    "format": "date",
+    "row_header": true
+   },
+   {
+    "field": "action_code",
+    "label": "Step",
+    "format": "text",
+    "words": {
+     "proposed": "1, Proposed",
+     "hearing_set": "2, Hearing, set"
+    }
+   },
+   {
+    "field": "action",
+    "label": "Action",
+    "format": "text"
+   }
+  ]
+ },
+ "domain": "D08",
+ "states": [],
+ "notes_internal": [
+  "Chat 15c, the engineer: PR-3’s producer test (DR-418), copied from S107 with an invented proposal; every value is invented (DR-357)"
+ ]
+}

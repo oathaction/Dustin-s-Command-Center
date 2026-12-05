@@ -1,0 +1,7 @@
+id,part,key,name,value,figure,caption,date
+rail-evening,rail,1,Evening hours a week,4,4,evening hours a week,
+rail-staff,rail,2,Units for staff hours,62,62,units for staff hours,
+budget-staff,budget,1,Staff hours,62,62,staff hours,
+budget-media,budget,2,Books and media,23,23,books and media,
+budget-building,budget,3,Building,15,15,building,
+meeting-trustees,meeting,1,Trustees take up the fiscal 2028 budget,,14,January 14 2027,2027-01-14
