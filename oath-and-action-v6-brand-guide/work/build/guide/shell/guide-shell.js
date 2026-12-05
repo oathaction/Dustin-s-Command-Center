@@ -259,11 +259,32 @@
 
   // A flowing stage whose content cannot shrink to the column (a wide table on a 360 px phone) grows to hold it, so the
   // keyline always encloses the content and the frame scrolls in its place (B1).
+  // Q14d-7 (DR-400): content that runs past its specimen box (.sx-w) only into the inset's padding never makes the stage
+  // overflow, so the stage also grows by the in-flow content's reach past its box, and the frame keeps both margins.
+  // Marks placed absolutely (crop marks drawn outside a photograph by design), a drawing's inside and anything a box
+  // clips are not counted.
+  function inflowOver(box) {
+    var cs = getComputedStyle(box), r = box.getBoundingClientRect();
+    var edge = r.left + box.clientLeft + box.clientWidth - parseFloat(cs.paddingRight), max = edge;
+    (function walk(el) {
+      for (var i = 0; i < el.children.length; i++) {
+        var c = el.children[i], cc = getComputedStyle(c);
+        if (cc.position === 'absolute' || cc.position === 'fixed' || cc.display === 'none' || c.tagName === 'STYLE') continue;
+        var cr = c.getBoundingClientRect();
+        if (cr.width > 0 && cr.right > max) max = cr.right;
+        if (c.namespaceURI !== 'http://www.w3.org/2000/svg' && cc.overflowX === 'visible') walk(c);
+      }
+    })(box);
+    return max - edge;
+  }
   function hugFlowing() {
     $$('.plate-stage:not([data-width]):not([data-pending])').forEach(function (st) {
       st.style.minWidth = '';
       var over = st.scrollWidth - st.clientWidth;
       if (over > 1) st.style.minWidth = Math.ceil(st.offsetWidth + over + parseFloat(getComputedStyle(st).paddingRight)) + 'px';
+      var inner = 0;
+      $$('.sx-w', st).forEach(function (box) { if (box.scrollWidth > box.clientWidth + 1) inner = Math.max(inner, inflowOver(box)); });
+      if (inner > 1) st.style.minWidth = Math.ceil(st.offsetWidth + inner) + 'px';
     });
   }
 
