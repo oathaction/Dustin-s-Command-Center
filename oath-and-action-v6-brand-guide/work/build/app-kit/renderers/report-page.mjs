@@ -425,22 +425,26 @@ TEMPLATES.contents = async (n, P, ctx) => {
   let h = head(n, P);
   h += T('headline', x, U(7), SPAN(10), lines_html(wd(n, 'headline', 'lines')), { tag: 'h2', attrs: 'data-part="headline"' });
   h += T('intro', x, U(11), SPAN(10), tx(wd(n, 'intro')), { k: 'intro', attrs: 'data-part="intro"' });
-  // front and end matter in one row of three entries (Key findings; Sources and methods; About this brief), each a name in
-  // H4 and its page in H4 tabular at the column's right edge, a Stone hairline 8.25 pt under it
-  const fe = [...(opt(n, 'before_groups') || []), ...(opt(n, 'after_groups') || [])];
-  const entry = (st, pst, cx, w, bl, e, rule_ink = '--oa-color-border-hairline-on-newsprint') => T(st, cx, bl, w - 24, tx(e.name), { cls: 'rp-entry', k: `entry.${e.page}` })
-    + T(pst, cx + w - 24, bl, 24, tx(e.page), { cls: 'rp-entry-p' }) + RULE(cx, bl + 8.25, w, 0.75, rule_ink);
-  h += `<div class="rp-grp" data-part="front">` + fe.slice(0, 3).map((e, i) => entry('h4', 'h4', CX(n, 1 + 4 * i), SPAN(4), U(15), e)).join('') + `</div>`;
-  const groups = opt(n, 'groups') || [];
+  const entry = (st, pst, cx, w, bl, e, k) => T(st, cx, bl, w - 24, tx(e.name), { cls: 'rp-entry', k })
+    + T(pst, cx + w - 24, bl, 24, tx(e.page), { cls: 'rp-entry-p' }) + RULE(cx, bl + 8.25, w, 0.75, '--oa-color-border-hairline-on-newsprint');
+  const groups = opt(n, 'acts') || opt(n, 'groups') || [];
+  const in_acts = new Set(groups.flatMap((g) => [String(g.page), ...(g.entries || []).map((e) => String(e.page))]));
+  const first_act = Math.min(...groups.map((g) => +g.page));
+  const loose = (opt(n, 'entries') || []).filter((e) => !in_acts.has(String(e.page)));
+  const front = loose.filter((e) => +e.page < first_act), end = loose.filter((e) => +e.page > first_act);
+  // (first look) Key findings alone above the acts, on 247.5
+  h += `<div class="rp-grp" data-part="front">` + front.slice(0, 3).map((e, i) => entry('h4', 'h4', CX(n, 1 + 4 * i), SPAN(4), U(15), e, `front.${i}`)).join('') + `</div>`;
+  // the three acts side by side: rules on 280.5, numerals on 346.5, names on 379.5, entries two units apart from 429
   h += `<div class="rp-grp" data-part="acts">` + groups.map((g, i) => {
     const cx = CX(n, 1 + 4 * i), w = SPAN(4);
-    // rules on 280.5 (with page 3's), numerals on 346.5, act names on 379.5, entries two units apart from 445.5
     let c = RULE(cx, U(17), w, 1.5, '--oa-color-border-strong-on-newsprint');
     c += T('figl', cx - SB * 66, U(21), w, tx(g.numeral), { cls: 'rp-actnum-l', attrs: 'aria-hidden="true"' });
     c += T('h3', cx, U(23), w - 36, tx(g.name), { tag: 'h3', k: `groups.${i}.name` }) + T('h3', cx + w - 36, U(23), 36, tx(g.page), { cls: 'rp-entry-p' });
-    c += (g.entries || []).map((e, j) => entry('body', 'strong', cx, w, U(27 + 2 * j), e)).join('');
+    c += (g.entries || []).map((e, j) => entry('body', 'strong', cx, w, U(26 + 2 * j), e, `act.${i}.${j}`)).join('');
     return c;
   }).join('') + `</div>`;
+  // (first look) the end matter under the acts: its label on 594, its entries on 610.5 in columns 1 to 4 and 5 to 8
+  if (end.length) h += `<div class="rp-grp" data-part="end">` + T('label', x, U(36), SPAN(4), tx(wd(n, 'map_end'))) + end.slice(0, 3).map((e, i) => entry('body', 'strong', CX(n, 1 + 4 * i), SPAN(4), U(37), e, `end.${i}`)).join('') + `</div>`;
   h += booklet_map(n);
   return h + foot(n);
 };
@@ -451,23 +455,26 @@ TEMPLATES.contents = async (n, P, ctx) => {
 function booklet_map(n) {
   const ord = words_all().order || [];
   if (!ord.length) return '';
-  const x = X0(n), top = U(39) - U(38) + 8.25;   // the outlines' top, 643.5, from the drawing's top on 627 - 8.25 = 618.75
-  const y0 = U(38) - 8.25;                        // the drawing's top: the act labels' caps sit under it
+  // (first look) each page 15 by 19.4 pt, views of 30 pt 6 pt apart; labels on 643.5, brackets on 651.75, outlines from 660
+  // to 679.4, numbers on 690.25
+  const x = X0(n), PW_ = 15, PH_ = 19.4, LAB = U(39), BR = 651.75, OT = U(40), NUM = 690.25;
+  const y0 = LAB - 9.5;                           // the drawing's top: the labels' caps sit under it
   const vx = [];                                   // each page's x in the drawing
   let cur = 0, prev_view = null;
   for (const o of ord) {
     const view = Math.floor(o.n / 2);
-    if (prev_view !== null && view !== prev_view) cur += 34 + 6;
-    vx[o.n] = cur + (o.n % 2 ? 17 : 0);
+    if (prev_view !== null && view !== prev_view) cur += 2 * PW_ + 6;
+    vx[o.n] = cur + (o.n % 2 ? PW_ : 0);
     prev_view = view;
   }
-  const W = cur + 34, H = U(42) - y0;
+  const W = cur + 2 * PW_, H = NUM + 4 - y0;
   const Y = (y) => r3(y - y0);
   let g = '';
   for (const o of ord) {
     const fill = o.tone === 'prussian' ? 'rp-map-pr' : o.tone === 'dark' ? 'rp-map-dk' : 'rp-map-lt';
-    g += `<rect class="${fill}" x="${vx[o.n] + (fill === 'rp-map-lt' ? 0.375 : 0)}" y="${Y(U(39)) + (fill === 'rp-map-lt' ? 0.375 : 0)}" width="${fill === 'rp-map-lt' ? 16.25 : 17}" height="${fill === 'rp-map-lt' ? 21.25 : 22}"/>`;
-    g += `<text class="rp-map-n" x="${vx[o.n] + 8.5}" y="${Y(679.25)}">${o.n}</text>`;
+    const lt = fill === 'rp-map-lt';
+    g += `<rect class="${fill}" x="${r3(vx[o.n] + (lt ? 0.375 : 0))}" y="${r3(Y(OT) + (lt ? 0.375 : 0))}" width="${lt ? PW_ - 0.75 : PW_}" height="${r3(lt ? PH_ - 0.75 : PH_)}"/>`;
+    g += `<text class="rp-map-n" x="${r3(vx[o.n] + PW_ / 2)}" y="${r3(Y(NUM))}">${o.n}</text>`;
   }
   // the acts: a hairline over each act's pages, its numeral and name on unit 38 at the hairline's left end
   const acts = {};
@@ -475,16 +482,15 @@ function booklet_map(n) {
   // an act with an opener takes a bracket and its numeral; the end matter, with none, takes neither
   Object.entries(acts).forEach(([a, ns]) => {
     const op = ord.find((o) => o.template === 'opener' && String(o.act) === String(a));
-    const x0 = vx[Math.min(...ns)], x1 = vx[Math.max(...ns)] + 17;
+    const x0 = vx[Math.min(...ns)], x1 = vx[Math.max(...ns)] + PW_;
     if (!op) {
-      // the end matter: its bracket and its words, the editor's (contents.end_label)
-      const el = opt(n, 'end_label');
-      g += `<rect class="rp-map-dk" x="${x0}" y="${r3(Y(635.25) - 0.375)}" width="${r3(x1 - x0)}" height="0.75"/>`;
-      g += `<text class="rp-map-a" x="${x0}" y="${Y(U(38))}">${esc(el || '⟦A44.2.end_label⟧')}</text>`;
+      // the end matter: its bracket and its words, the editor's (contents.map_end)
+      g += `<rect class="rp-map-dk" x="${r3(x0)}" y="${r3(Y(BR) - 0.375)}" width="${r3(x1 - x0)}" height="0.75"/>`;
+      g += `<text class="rp-map-a" x="${r3(x0)}" y="${r3(Y(LAB))}">${esc(wd(n, 'map_end'))}</text>`;
       return;
     }
-    g += `<rect class="rp-map-dk" x="${x0}" y="${r3(Y(635.25) - 0.375)}" width="${r3(x1 - x0)}" height="0.75"/>`;
-    g += `<text class="rp-map-a" x="${x0}" y="${Y(U(38))}">${esc((PG(op.n) || {}).section_number || a)}</text>`;
+    g += `<rect class="rp-map-dk" x="${r3(x0)}" y="${r3(Y(BR) - 0.375)}" width="${r3(x1 - x0)}" height="0.75"/>`;
+    g += `<text class="rp-map-a" x="${r3(x0)}" y="${r3(Y(LAB))}">${esc((PG(op.n) || {}).section_number || a)}</text>`;
   });
   return `<svg class="rp-map" data-part="map" aria-hidden="true" viewBox="0 0 ${W} ${r3(H)}" style="left:${x}pt;top:${r3(y0)}pt;width:${W}pt;height:${r3(H)}pt">${g}</svg>`;
 }
