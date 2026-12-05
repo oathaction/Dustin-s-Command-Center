@@ -748,7 +748,7 @@ R['25.7'] = {
               ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
                                        'place 64 pt, from about 6 ft. Each Illustrative label sets one step under '
                                        'its item on the sign scale, 64 pt on the 96 pt date, 48 pt on the 64 pt venue '
-                                       'and 30 pt on the 48 pt kicker and address, after its item on the same line. Where it '
+                                       'and 30 pt on the 48 pt kicker and web address, after its item on the same line. Where it '
                                        'does not fit, it moves to the next baseline with the item’s last words, so '
                                        'it never starts a line alone'),
               ('Smallest', '30 pt'),
@@ -774,7 +774,7 @@ R['25.7'] = {
     # the sizes from the poster renderer and prints each one's cap height and distance. "Labels" above became "Small
     # heads and pillars", what that style sets (Placeholder, Bring a question and the pillars).
     'scale_labels': {'64': 'Illustrative label on the date', '48': 'Illustrative label on the venue',
-                     '30': 'Illustrative label on the kicker and address'},
+                     '30': 'Illustrative label on the kicker and web address'},
     'scale_close': 'Close, under the 6 ft benchmark',
     'scale_ft': 'About {ft} ft',
 }

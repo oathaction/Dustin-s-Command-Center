@@ -10,6 +10,8 @@ Second pass words: the spec row and CD15c-S1 done, 07:09 UTC
 
 second pass words done, 07:18 UTC
 
+CD15c-S3 done, 07:30 UTC
+
 ## Where I am
 
 - 07:18 UTC: the second pass is done. The design director's figures (its "Words for, the second pass", 07:16 UTC) are in: the distance table's rows and every chapter 25 caption that names a scale. Handing back.
@@ -72,6 +74,7 @@ None. The main session already relayed CR-S14.
   - 25.7 (0.313): "The poster at about a third of true size on a 1,440 px screen, with its distance table…"
   - The opener (0.153 to 0.154; at 390 px, 0.081 for the Letter pieces and 0.058 for the rest, by the main session's ruling on 15c-DD-1): "The pieces that travel with a report: the explainer’s front, the letterhead, the cover slide, the poster and the table tent standing, each named with its size. On a 1,440 px screen all five share one scale, about a seventh of true size; on a phone the two Letter pieces draw larger than the other three." The opener's alt drops "at one small scale" for "reduced to fit".
   - No other alt names a scale. Rule 25.8's caption names none, so it stays as it is.
+- **CD15c-S3 (07:30 UTC), from the creative director's second look.** The poster prints no street address, so Rule 25.7 now says "web address" in two places: `scale_labels['30']` reads "Illustrative label on the kicker and web address", and the "Date, time and place" row reads "…and 30 pt on the 48 pt kicker and web address…". No other chapter 25 string mentions the poster's address.
 - **CD15c-S1 (07:09 UTC).** Rule 24.9's caption and the `p11-head` view's alt end with "The reading guide serves the whole spread, so it also names the lanes on page 10." The correct alt ends with "…so it also names the lanes drawn on the facing page", since that alt does not name page 11. This closes ED15c-1.
 - **DR-417, after the build.** The engineer's A45 proof sets block 01 in ten lines as my wrap did, and "Question 3," is whole on line 6. The soft hyphen in "Question" is in the markup but does not break, so the name stays whole.
 
