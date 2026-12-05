@@ -15,12 +15,20 @@
 //
 // Content keys: id, type "print-piece", piece ("P01"...), faces (the faces to draw, in order), export_date, export_name,
 // platform, plate_head, plate_line, chart_front, chart_back (the chart kit's ids), line_check ("fault" or "report").
+//
+// A producer's own piece (PR-3's print half, chat 15c, DR-418): a content file with an id from A90 to A99 and a "words" key
+// carries its words itself, in the shape phase4_ch25_build.py --page-words A45 (A46, A48, A49) prints, the entry under its
+// id or under the guide piece's id it was copied from, and this renderer reads them in place of chapter 25's generator and
+// records no generator for them. Its chart ids (chart_front, chart_back) name a spec in the content file's folder first
+// (s191.json), its dataset read from that folder too, else the chart kit's own. The explainer draws its two faces only (the
+// grid view is the guide's). README.md, "A print piece"
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { STYLES, blo } from './report-page.mjs';
+import { own_chart_still } from './own-chart.mjs';
 import { drop_measures, heading_words, share_faults, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'print-piece';
@@ -62,6 +70,14 @@ let WORDS = null;
 function words(id) {
   if (!WORDS) { try { WORDS = page_words(GEN25); } catch (e) { WORDS = {}; } }
   return WORDS[id] || {};
+}
+// PR-3 (chat 15c): a producer's content file (A90 to A99) with its own words, and its folder; set by render()
+let OWN = null;
+export function own_words(spec) {
+  const w = spec.words || {};
+  if (w[spec.id]) return w[spec.id];
+  const ks = Object.keys(w);
+  return ks.length === 1 && /^A\d\d$/.test(ks[0]) && w[ks[0]] && typeof w[ks[0]] === 'object' ? w[ks[0]] : w;
 }
 const at = (o, keys) => keys.reduce((v, k) => (v == null ? v : v[k]), o);
 function wd(W, id, key) {
@@ -214,6 +230,15 @@ const KCSS = { css: '' };
 const facts_front = {};
 const NOTES = [];   // layout faults a provisional build reports and places (content file "provisional": true)
 async function kit_chart(id, kit_px, faults) {
+  // PR-3 (chat 15c): a producer's chart spec in the content file's folder comes first, its dataset read from that folder
+  const own_sp = OWN && id ? path.join(OWN.dir, `${String(id).toLowerCase()}.json`) : null;
+  if (own_sp && fs.existsSync(own_sp)) {
+    const d = await own_chart_still(own_sp, kit_px, OWN.dir);
+    KCSS.css = d.css;
+    const nosrc = Array.isArray(d.spec.show) && !d.spec.show.includes('source');
+    faults.push(...d.faults.filter((x) => !(nosrc && /wrote no source (line|block)/.test(x))).map((x) => `${id} at ${kit_px} kit px: ${x}`));
+    return d;
+  }
   if (!id || !fs.existsSync(path.join(ROOT, 'work/build/chart-kit/specs', `${String(id).toLowerCase()}.json`))) {
     STANDS.push(`⟦chart ${id || 'to come'}⟧`);   // a stand-in until the data lead's spec lands; the plate is provisional
     return null;
@@ -574,7 +599,8 @@ const PIECES = {
 export async function render(spec) {
   const P = PIECES[spec.piece];
   if (!P) throw new Error(`print-piece: no piece ${spec.piece}`);
-  const W = words(spec.id);
+  OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
+  const W = OWN ? own_words(spec) : words(spec.id);
   const faults = [];
   HYPH = hyph_breaks(W.hyphenation);
   STANDS.length = 0;
@@ -590,7 +616,8 @@ export async function render(spec) {
   for (const f of faces) html[f] = await P.faces[f](spec, W, faults);
   // the views the guide places (DD15-C4): a piece's faces as they print, or the piece's own views (the tent's flat sheet and
   // the two faces standing; the explainer's grid)
-  const vdefs = P.views ? P.views(html, W, spec) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
+  // a producer's explainer (PR-3) draws its faces only: the grid view is the guide's plate of Rule 25.1
+  const vdefs = P.views ? P.views(html, W, spec).filter((v) => !(OWN && v.key === 'grid')) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
   for (const vd of vdefs) {
     const f = vd.key;
     const aw = (W[f] && W[f].alt) || (W.alts && W.alts[f]) || (vdefs.length === 1 && typeof W.alt === 'string' ? W.alt : null);
@@ -613,7 +640,7 @@ export async function render(spec) {
   if (!W.switch) STANDS.push(`⟦${spec.id}.switch⟧`);
   const stands = [...new Set(STANDS)];
   return { id: spec.id, type, css: css(), kit_css: KCSS.css, place_kit_css: false, views, faults, faces, html, W, stands, size: P.size, piece: P, checks: [...CHECKS], gutters: [...GUTTERS], chips: [...CHIPS], linesets: [...LINESETS],
-    words_records: [{ generator: GEN25, id: spec.id }], words_from: GEN25,
+    words_records: OWN ? [] : [{ generator: GEN25, id: spec.id }], words_from: OWN ? `${spec.id}'s content file` : GEN25,
     plate: { head: spec.plate_head, line: spec.plate_line }, switch_words: W.switch || '⟦legend switch⟧' };
 }
 
