@@ -255,7 +255,7 @@ async function p01_front(spec, W0, faults) {
   let lb = Math.max(528, Math.ceil((foot + 16.5) / 16.5) * 16.5);
   facts_front.tracker = { drawing_foot_pt: r3(foot), first_bl: lb };
   if (Array.isArray(t.hearing) && t.hearing.length) {
-    h += T('body', 54, lb, 504, t.hearing.map(tx).join('<br>'), { attrs: 'data-part="hearing"' });
+    h += T('body', 54, lb, 504, t.hearing.map(tx).join(' <br>'), { attrs: 'data-part="hearing"' });
     lb += 16.5 * t.hearing.length + 16.5;
   }
   h += T('caption', 54, lb, 504, runs(t.checked || F('tracker.checked')), { attrs: 'data-part="checked"' });
@@ -332,7 +332,7 @@ async function p02_sheet(spec, W, faults) {
   const k = 13.75 / 100;
   h += mk(WORDMARK, 54, 66 - 104 * k, r3(978.31 * k), 108 * k, { red: 'signature', part: 'wordmark', label: plain(wd(W, id, 'wordmark_read_aloud')) });
   const mh = Array.isArray(W.masthead) ? W.masthead : [[{ text: `⟦${id}.masthead.0⟧` }], [{ text: `⟦${id}.masthead.1⟧` }]];
-  h += T('caption', 558 - 280, 52.25, 280, mh.map((x) => runs(x)).join('<br>'), { cls: 'pp-right', attrs: 'data-part="masthead"' });
+  h += T('caption', 558 - 280, 52.25, 280, mh.map((x) => runs(x)).join(' <br>'), { cls: 'pp-right', attrs: 'data-part="masthead"' });
   h += T('body', 54, U(9), SPAN(9), tx(wd(W, id, 'date')), { attrs: 'data-part="date"' });
   h += T('body', 54, 181.5, SPAN(9), runs(wd(W, id, 'salutation')), { attrs: 'data-part="salutation"' });
   const paras = Array.isArray(W.paragraphs) ? W.paragraphs : [`⟦${id}.paragraphs⟧`];
@@ -386,7 +386,7 @@ async function p06_poster(spec, W, faults) {
   h += T('skicker', 96, 240, PS6(12), runs(wd(W, id, 'kicker'), 'pp-chip-s'), { attrs: 'data-part="kicker"' });
   const hl = Array.isArray(W.headline) ? W.headline : [wd(W, id, 'headline')];
   const cap = r3(0.7275 * 192);
-  h += T('sdisplay', 96, 432, PS6(12), hl.map((l) => hinge(l, cap)).join('<br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
+  h += T('sdisplay', 96, 432, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
   h += T('sread', 96, 720, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
   const ph = W.photograph || {};
   h += placeholder6(96, 864, 1536, 672, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
@@ -405,7 +405,7 @@ async function p06_poster(spec, W, faults) {
   const ag = Array.isArray(W.agenda) ? W.agenda : [0, 1, 2].map((i) => ({ time: `⟦${id}.agenda.${i}.time⟧`, head: `⟦${id}.agenda.${i}.head⟧`, text: `⟦${id}.agenda.${i}.text⟧` }));
   ag.forEach((a, i) => {
     const x = PX6(1 + 4 * i);
-    h += T('sheads', x, 2064, PS6(4), `${tx(a.time)}<br>${tx(a.head)}`, { tag: 'h2', attrs: 'data-part="agenda-head"' });
+    h += T('sheads', x, 2064, PS6(4), `${tx(a.time)} <br>${tx(a.head)}`, { tag: 'h2', attrs: 'data-part="agenda-head"' });
     h += T('stext', x, 2160, PS6(4), tx(a.text), { k: `agenda.${i}`, attrs: 'data-part="agenda"' });
     CHECKS.push({ sel: `[data-k="agenda.${i}"]`, last_max: 2304, what: `agenda ${i + 1}` });
   });

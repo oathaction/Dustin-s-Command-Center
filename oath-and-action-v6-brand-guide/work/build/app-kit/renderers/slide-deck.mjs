@@ -89,7 +89,7 @@ const plain = (v) => runs_of(v).map((r) => `${r.text || ''}${r.label ? ` (${r.la
 // one text block by its first baseline (px), and its record for the .pptx
 function T(deck, st, x, bl, w, v, o = {}) {
   const lines = Array.isArray(v) && v.length && typeof v[0] === 'string' && o.lines ? v : null;
-  const html = lines ? lines.map(tx).join('<br>') : runs(v);
+  const html = lines ? lines.map(tx).join(' <br>') : runs(v);   // PR-6 (chat 15b): a space before each break, so the tags read whole words
   deck.push({ kind: 'text', style: st, x, bl, top: top_px(st, bl), w, lines: lines || null, runs: lines ? null : runs_of(v), align: o.align || 'left',
     role: o.role || 'text', ink: o.ink || null, ...SREC(st) });
   const tag = o.tag || 'p';
