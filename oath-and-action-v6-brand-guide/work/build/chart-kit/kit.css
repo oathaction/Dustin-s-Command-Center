@@ -130,11 +130,6 @@
 /* steps: the number on a 24 px disc in the subject ink, its numeral in the label ink on the subject, the discs joined by a
    line in the subject ink (the data lead's ruling (b)); an optional step (.oac-h-branch) on a disc edged in the context ink
    with a text-ink numeral, named optional in its words */
-/* chat 15b (CR-S14): a step's figure in the numeral key the process explainer draws, a 22 px square in the subject ink */
-.oac-h-key { display: inline-block; min-width: 22px; height: 22px; margin-right: 2px; padding: 0 5px; box-sizing: border-box; vertical-align: 1px;
-  background: var(--oa-chart-color-subject); color: var(--oa-chart-color-label-on-subject);
-  font: var(--oa-font-weight-bold) var(--oa-chart-type-tick)/22px var(--oa-font-family-reading); text-align: center; font-variant-numeric: tabular-nums; text-indent: 0; }
-.oac-h-keyed { padding-left: 28px; text-indent: -28px; }
 .oac-h-steps { counter-reset: oac-step; }
 .oac-h-steps > .oac-h-item { position: relative; counter-increment: oac-step; padding: 0 0 18px 40px; min-height: 24px; }
 .oac-h-steps > .oac-h-item::before { content: counter(oac-step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%;

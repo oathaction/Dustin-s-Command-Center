@@ -460,6 +460,95 @@ def _mcid_runs(page):
     return {k: [(y, t) for y, t, _ in v] for k, v in out.items()}
 
 
+def space_glyphs(page, rep):
+    """AX-6, PR-6 (chat 15b), with --ua: where a marked-content sequence's words wrap to a new line, Chromium draws no space
+    (the line's last space hangs), so a tag's text joins two words ("What youcan do"). After the last run of each line whose
+    words end in a letter, figure or punctuation (not a space and not a hyphen, soft or hard), and before a next line in the
+    same sequence that starts with no space, this writes one space glyph in the run's own font: `<code> Tj`, the code the
+    font's /ToUnicode maps to U+0020. A space has no ink, and the next line is placed by Td, TD, T* or Tm from the line
+    matrix, so nothing moves on the page. A font with no space in its subset is left as it is (counted)."""
+    fonts = page["/Resources"].get_object().get("/Font") or {}
+    dec = _decoder(fonts)
+    spaces, wide = {}, {}
+    for name, f in fonts.items():
+        f = f.get_object()
+        code = next((c for c, u in _cmap(f).items() if u == " "), None)
+        if code is not None:
+            spaces[str(name)] = code
+            wide[str(name)] = 2 if f.get("/Subtype") == "/Type0" else 1
+    ops = ContentStream(page.get_contents(), page.pdf).operations
+    ctm, cst = [1, 0, 0, 1, 0, 0], []
+    tm, tlm, tl = [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0], 0.0
+    fl = lambda v: float(v)
+    stack, font, prev, inserts, missing = [], None, None, [], 0
+    for i, (args, op) in enumerate(ops):
+        if op == b"q":
+            cst.append(list(ctm))
+        elif op == b"Q" and cst:
+            ctm = cst.pop()
+        elif op == b"cm":
+            ctm = _mul([fl(x) for x in args], ctm)
+        elif op == b"BT":
+            tm, tlm = [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, 0, 0]
+        elif op == b"Tm":
+            tm = [fl(x) for x in args]; tlm = list(tm)
+        elif op in (b"Td", b"TD"):
+            if op == b"TD":
+                tl = -fl(args[1])
+            tlm = _mul([1, 0, 0, 1, fl(args[0]), fl(args[1])], tlm); tm = list(tlm)
+        elif op == b"TL":
+            tl = fl(args[0])
+        elif op == b"T*":
+            tlm = _mul([1, 0, 0, 1, 0, -tl], tlm); tm = list(tlm)
+        elif op in (b"BDC", b"BMC"):
+            props = args[1] if op == b"BDC" and len(args) > 1 else None
+            props = props.get_object() if hasattr(props, "get_object") else props
+            stack.append(props.get("/MCID") if isinstance(props, dict) else None)
+            prev = None
+        elif op == b"EMC":
+            if stack:
+                stack.pop()
+            prev = None
+        elif op == b"Tf":
+            font = str(args[0])
+        elif op in (b"Tj", b"TJ") and font:
+            mc = next((x for x in reversed(stack) if x is not None), None)
+            if op == b"Tj":
+                t = dec(font, args[0]) or ""
+            else:
+                t = "".join(dec(font, x) or "" for x in args[0] if not isinstance(x, (int, float, FloatObject, NumberObject)))
+            y = round(_mul(tm, ctm)[5], 1)
+            if mc is not None and prev and prev[0] == mc and abs(prev[1] - y) > 1 and t and not t[0].isspace():
+                pt = prev[2]
+                if pt and not pt[-1].isspace() and pt[-1] not in "-\u00ad\u2010\u2011":
+                    if prev[3] in spaces:
+                        inserts.append((prev[4], prev[3]))
+                    else:
+                        missing += 1
+            if mc is not None and t:
+                prev = (mc, y, t, font, i)
+    if not inserts:
+        rep["space_glyphs"] = rep.get("space_glyphs", 0)
+        rep["space_glyphs_missing"] = rep.get("space_glyphs_missing", 0) + missing
+        return 0
+    after = {}
+    for j, f in inserts:
+        after[j] = f
+    new = []
+    for j, (args, op) in enumerate(ops):
+        new.append((args, op))
+        if j in after:
+            f = after[j]
+            code = spaces[f].to_bytes(wide[f], "big")
+            new.append(([ByteStringObject(code)], b"Tj"))
+    cs = ContentStream(None, page.pdf)
+    cs.operations = new
+    page[NameObject("/Contents")] = page.pdf._add_object(cs) if hasattr(page.pdf, "_add_object") else cs
+    rep["space_glyphs"] = rep.get("space_glyphs", 0) + len(inserts)
+    rep["space_glyphs_missing"] = rep.get("space_glyphs_missing", 0) + missing
+    return len(inserts)
+
+
 def line_spaces(writer, rep):
     """AX-6, PR-6 (chat 15b), with --ua: Chromium leaves out the space where a line wraps, so a reading file's tags join the
     last word of one line to the first of the next ("hoursfrom 9 a.m."). Each structure element whose kids are marked
@@ -920,6 +1009,7 @@ def main(path, title, size=None, own=None, halo=False, write=False, date=None, o
     if ua:
         ua_rep = {}
         for pg in w.pages:
+            space_glyphs(pg, ua_rep)   # AX-6, PR-6 (chat 15b): a space glyph at each wrapped line, before the artifacts step
             ua_artifacts(pg, w, foot_zone, ua_rep)
             ua_links(pg, list(links) if links else None, ua_rep)
             pg.compress_content_streams()

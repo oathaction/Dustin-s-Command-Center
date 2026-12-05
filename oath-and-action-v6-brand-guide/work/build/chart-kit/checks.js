@@ -866,7 +866,8 @@ function id_types() {
 const HTML_TAGS = ['ul', 'ol', 'li', 'dl', 'dt', 'dd', 'p', 'span', 'strong', 'time'];
 const HTML_CLASSES = ['oac-h-cards', 'oac-h-rows', 'oac-h-facts', 'oac-h-steps', 'oac-h-dates', 'oac-h-item', 'oac-h-branch', 'oac-h-name', 'oac-h-big', 'oac-h-body',
   'oac-h-small', 'oac-h-src', 'oac-h-fields', 'oac-h-k', 'oac-h-v', 'oac-h-tag', 'oac-h-tag-strong', 'oac-h-mark', 'oac-nw', 'oa-id',
-  'oac-h-key', 'oac-h-keyed',   // chat 15b (CR-S14): a step's figure in the numeral key, its line hung after it
+  'oac-h-key', 'oac-h-keyed',   // chat 15b (CR-S14): a step's figure in the numeral key, its line hung after it; kit.css stays
+  // as approved (G3-02), so the page that places such a card styles the two (report-page.css, for S103 on A44's page 12)
   'oac-h-limit', 'oac-h-sq', 'oac-h-sq-strong', 'oac-h-fluid', 'oac-h-plain',   // IM-E7; the design director's facts variant
   'oac-h-desk', 'oac-h-phone',   // CD-S1 (fix pass after rounds 4 and 5): one mark for a 600 px column and up, one under it
   'oac-h-mid'];                   // RS-3 (second pass): the desk mark again, for a column from 480 to 599 px

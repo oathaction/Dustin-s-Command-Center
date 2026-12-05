@@ -6,7 +6,8 @@
  * labels: fields ([{field, label, format (a kit format, default text), notes ({key: a line printed under that card's
  * value})}]), in the order every card prints them; rows (true: each field on one line across the cards that stand side
  * by side, kit.css .oac-h-rows). A "lines" field with key: true sets each line's opening figure in the numeral key, a
- * square in the subject ink (kit.css .oac-h-key), as the process explainer numbers its steps (chat 15b, CR-S14). */
+ * square in the subject ink (.oac-h-key, its line .oac-h-keyed), as the process explainer numbers its steps (chat 15b,
+ * CR-S14); kit.css stays as approved, so the page that places the card carries the two rules (report-page.css for S103). */
 (function (K) {
   'use strict';
   K.register_chart({
