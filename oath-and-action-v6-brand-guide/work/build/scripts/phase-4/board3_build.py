@@ -75,16 +75,16 @@ listed = B2.listed
 # ================================================================ the editor's words for the board (W1 to W3)
 # The studio's drafts stand until the editor's words land in its notes ("## Board 3", "Words for the board"); each landed
 # entry replaces the draft it names. None keeps the draft.
-# Landed 07:51 UTC: the editor's "## Board 3", "Words for the board" (W1 to W3), copied by script.
+# Landed 07:51 UTC, with A1_why (07:58) and A4_why (08:00) changed: the editor's "## Board 3", "Words for the board" (W1 to W3), copied by script.
 EDITOR = {
     'A1_rec': 'Approve chapters 24 and 25 and the application kit’s files A44 to A49, with the poster as your answer to item A3 sets it, so they join the settled list.',
-    'A1_why': 'The creative director passed all 32 items at 4 or more on all six criteria at chat 15b’s second look. This chat’s looks passed every change the short round made but one, chapter 25’s opener on a phone, which the design director has since redrawn. All 228 exports pass the kit’s size check.',
+    'A1_why': 'The creative director scored every item of chapters 24 and 25 at 4 or more on all six criteria, and this chat’s three looks passed all nine items the short round changed. All 228 exports pass the kit’s size check. The pass that applies your answers also completes the list of words that ends each piece’s alt in chapter 25, which today leaves out a word glued to an Illustrative label.',
     'A2_rec': 'Approve the seven values as the values a printer proofs: Newsprint as a light ink on white uncoated stock, and no Pantone ink until a printed proof shows one is needed.',
     'A2_why': 'The values come from the published profile for this paper and leave every screen color as it is. Only a printed proof can show whether one needs to move.',
     'A3_rec': 'Print the poster with no photograph until one is commissioned. The guide keeps the placeholder as the poster’s photograph form, so a producer with a commissioned picture knows its frame.',
     'A3_why': 'Rule 16.8 already says a published piece with no photograph runs without one and keeps placeholders to the guide, templates and drafts. The placeholder’s words are notes for a photographer, and a resident at the library door has no use for them.',
     'A4_rec': 'Keep the headline in Inter Tight 800 at chapter 06’s spacing. The lines a reader acts on, the date, time and place, already set in Inter 700 and meet the benchmark.',
-    'A4_why': 'At 192 pt the headline’s capitals stand 1.94 in tall and read from about 16.5 ft. Set in Inter 700, it loses the display face that marks the poster as ours, and the change would rewrite Rules 06.1 and 06.4 for one kind of piece.',
+    'A4_why': 'At 192 pt the headline’s capitals stand 1.94 in tall and read from about 16.5 ft. On the poster with no photograph that item A3 recommends, the headline sets at 288 pt, with capitals 2.91 in tall that read from about 24 ft. Set in Inter 700, it would lose the display face that marks the poster as ours, and the change would rewrite Rules 06.1 and 06.4 for one kind of piece.',
     'A5_rec': 'Nothing to answer. A producer can now make a research brief, a print piece or a slide from the README’s recipes, and a new simulated producer tests the route again in chat 16.',
     'A5_why': 'The engineer built one explainer and one slide by the route, and both pass every check. Chat 16’s producer has never seen the kit, so its run tests the README on its own.',
     'B1_rec': 'Add Inter’s four arrows, left, up, right and down (U+2190 to U+2193), to the guide’s two Latin font files.',
@@ -420,7 +420,7 @@ def scores_counts():
     resc = sum(1 for x in items if ok((x.get('rescore') or {}).get('scores')))
     final = sum(1 for x in items if ok(((x.get('second_look') or {}).get('scores')) or (x.get('rescore') or {}).get('scores')))
     look = I['s15c']['items']
-    lk = [((x.get('second_look') or {}).get('scores')) or x['scores'] for x in look]
+    lk = [((x.get('third_look') or {}).get('scores')) or ((x.get('second_look') or {}).get('scores')) or x['scores'] for x in look]
     return len(items), first, resc, final, len(look), sum(1 for s in lk if ok(s))
 
 
@@ -432,8 +432,8 @@ def sec_decisions():
                   'sets a one-page explainer printed on both sides, a letterhead, three slides, an event poster and a table '
                   f'tent. The creative director scored {tot} items on six criteria: {first} passed at the first pass, '
                   f'{resc} after the fix pass and {final} after the second look. This chat’s look scored the {num(nlook)} '
-                  f'items its short round changed, and after its second pass {num(look_ok)} of {num(nlook)} pass on every '
-                  'criterion.')
+                  'items its short round changed, and after its second pass and the opener’s fix '
+                  + (f'all {num(nlook)} pass' if look_ok == nlook else f'{num(look_ok)} of {num(nlook)} pass') + ' on every criterion.')
     plain_ = [d['id'] for d in DECISIONS if not d.get('byname') and not d.get('info')]
     named = [d['id'] for d in DECISIONS if d.get('byname')]
     reply = say('W3', f'Board 3: items {listed(plain_)} as recommended; and by name, items {listed(named)} as recommended.')
@@ -851,13 +851,13 @@ def sec_scores():
         r = (x.get('rescore') or {}).get('scores')
         s2 = (x.get('second_look') or {}).get('scores')
         lk = look.get(x['key'])
-        lks = ((lk.get('second_look') or {}).get('scores') or lk['scores']) if lk else None
+        lks = ((lk.get('third_look') or {}).get('scores') or (lk.get('second_look') or {}).get('scores') or lk['scores']) if lk else None
         rows_.append(f'<tr><th scope="row">{e(re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])", "’", x["name"]))}<span class="iname">{e(x["key"])}</span></th><td data-k="First pass">{fmt(x["scores"])}</td>'
                      f'<td data-k="Rescore">{fmt(r)}</td><td data-k="Second look">{fmt(s2)}</td><td data-k="This chat">{fmt(lks)}</td></tr>')
     return ('<h3 id="scores">The creative director’s scores</h3>'
             '<p>Every item on six criteria, in this order: craft, clarity, brand fidelity, usefulness, evidence honesty and '
             'accessibility; 4 is the bar. The rescore followed the fix pass, the second look the short second pass, and this '
-            'chat’s look scored only what its short round changed (its second look where it took one). An empty cell means '
+            'chat’s looks scored only what its short round changed (the latest score where an item was looked at again). An empty cell means '
             'the item was not scored again.</p>'
             '<table class="scores stack"><thead><tr><th scope="col">Item</th><th scope="col">First pass</th><th scope="col">Rescore</th>'
             '<th scope="col">Second look</th><th scope="col">This chat</th></tr></thead><tbody>' + ''.join(rows_) + '</tbody></table>')
