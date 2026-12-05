@@ -149,9 +149,9 @@
      "The trustees set the hours",
      "that 62 of 100 units buy."
     ],
-    "reading_guide": "Each bar is one use of the library’s 100 units. Staff hours is the dark bar.",
+    "reading_guide": "Each bar is one use of the library’s 100 units, and staff hours is the dark bar.",
     "chart_title": "Staff hours get 62 of the library’s 100 units.",
-    "measure_line": "Units of the library’s budget, each one percent of the 100 units it spends.",
+    "measure_line": "Units of the library’s budget, each one percent of the 100 units the library spends.",
     "chart_label": "Illustrative data",
     "bars": [
      {
@@ -345,5 +345,6 @@
   },
   "pacing_alt": null,
   "view_alts": {}
- }
+ },
+ "shares": "report"
 }

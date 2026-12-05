@@ -675,10 +675,11 @@ def process_fragment(src, sid, where, literal_ok=False):
     # heading rule: no h1 to h6 inside a specimen (map section 5); the one plate in HEADING_PLATES holds its own level only.
     # Chat 11 (contract C4): a page's own headings inside the kit's page frames, inert and hidden, are allowed
     allowed = HEADING_PLATES.get(sid, {}).get("fragment")
-    hs = [h for h in re.findall(r"<h([1-6])\b", app_plates.outside_frames(s), re.I) if int(h) != allowed]
+    allowed = set(allowed) if isinstance(allowed, (list, tuple)) else {allowed}
+    hs = [h for h in re.findall(r"<h([1-6])\b", app_plates.outside_frames(s), re.I) if int(h) not in allowed]
     if hs:
         R.warn(where, f"{sid}: {len(hs)} heading element(s) inside the specimen; use styled text (heading rule)"
-                      + (f"; this plate holds h{allowed} headings only (board 3, reply 8)" if allowed else ""))
+                      + (f"; this plate holds h{'/h'.join(str(a) for a in sorted(x for x in allowed if x))} headings only (board 3, reply 8)" if any(allowed) else ""))
     if "—" in re.sub(r"<[^>]+>", "", s) and "data-allow-emdash" not in s:
         R.warn(where, f"{sid}: an em dash in the text (DR-79); only W21's labeled specimen may show one, with data-allow-emdash")
     # colors only through var(--oa-...): look for literal colors outside var() fallbacks
@@ -881,7 +882,11 @@ LITERAL_HALF = {"s-14-124-sketch": 0}
 # Board 3, reply 8 (RP-14, A3): the one plate that holds headings. Chapter 14's "Choose a chart" sits at the head of its
 # chapter with no frame (DD-G6), so its label prints as an h3 under the chapter's h2 and its fragment's question lines are
 # h4s; every other plate's fragment holds no heading (map section 5), and guide_check.js holds the same one plate.
-HEADING_PLATES = {"s-14-selection-guide": {"label": 3, "fragment": 4}}
+HEADING_PLATES = {"s-14-selection-guide": {"label": 3, "fragment": 4},
+                  # Chat 15b (AX-2, D4-1184): the report reader's words, the text of Research brief 01's twenty pages, carry
+                  # their own outline: the block's head at h3, each page's head at h4, its subheads at h5; the plate's label
+                  # stays a paragraph
+                  "s-24-opener": {"label": None, "fragment": [3, 4, 5]}}
 # Call 11, as the main session ruled it (18:27): the words a stage's fragment holds and the words its alt carries, by the
 # test that counted the 321 (the engineer's reach11.py): a run of letters and digits, case folded; text inside style, script
 # or defs, or under an element marked aria-hidden="true" or hidden, is left out; an inner aria-label's words are counted.
@@ -1029,7 +1034,7 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
         # broke into one flex item per ID once D2-975 held IDs whole, which set a .6em gap for a space and kept the
         # label from wrapping at 200 percent text.
         # board 3, reply 8 (A3): the heading plate's label is a heading over its fragment's headings, in the same look
-        ht = f'h{HEADING_PLATES[spec_id]["label"]}' if spec_id in HEADING_PLATES else "p"
+        ht = f'h{HEADING_PLATES[spec_id]["label"]}' if (HEADING_PLATES.get(spec_id) or {}).get("label") else "p"
         head.append(f'<{ht} class="plate-label">{g}<span class="plate-label-t">{e(lab)}</span></{ht}>')
     size_bits = []
     if width:

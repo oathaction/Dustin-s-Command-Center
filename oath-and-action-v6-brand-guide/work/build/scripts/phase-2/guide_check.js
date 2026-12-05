@@ -202,7 +202,8 @@ const ALIASES = [['grid', 'lockmark'], ['topic-icons', 'symbols'], ['data', 'dat
 const CLOSERS = ['Specifications', 'Related chapters', 'For builders'];
 // Board 3, reply 8 (RP-14, A3): the one plate allowed headings: its label is an h3 and its question lines h4s. A heading
 // in any other specimen still fails (specimenHeadings). guide_build.py holds the same plate (HEADING_PLATES).
-const HEADING_PLATES = ['s-14-selection-guide'];
+// Chat 15b (AX-2, D4-1184): the report reader's words in s-24-opener carry the twenty pages' own outline, h3 to h5.
+const HEADING_PLATES = ['s-14-selection-guide', 's-24-opener'];
 // D2-254: fixed artboards up to 600 px take each style's phone floor; from 1,200 px its desktop ceiling.
 const SCALE_FLOOR = [56, 44, 48, 26, 20, 24, 19, 17, 15, 14, 13];
 const SCALE_CEIL = [110, 80, 104, 32, 24, 22, 19, 17, 15, 14, 13];
