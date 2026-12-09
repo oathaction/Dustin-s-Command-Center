@@ -1,6 +1,6 @@
 {
- "page": "/tmp/claude-0/s/910317477988/scratchpad/c15d/main/rec2/guide.html",
- "built": "2026-12-09T01:51:38",
+ "page": "/tmp/claude-0/s/910317477988/scratchpad/c15d/main/rec3/guide.html",
+ "built": "2026-12-09T02:22:30",
  "chapters": [
   "01",
   "02",
@@ -34,9 +34,9 @@
  "specimens_placed": 888,
  "tokens": "tokens.css",
  "demo": false,
- "bytes": 15396356,
+ "bytes": 15395211,
  "weight": {
-  "bytes": 15396356,
+  "bytes": 15395211,
   "budget_page": 15500000.0,
   "limit": 16000000,
   "parts": {
@@ -147,7 +147,7 @@
     "budget": 520000
    },
    "25": {
-    "bytes": 241950,
+    "bytes": 240805,
     "budget": 240000
    },
    "26": {
@@ -416,7 +416,7 @@
    }
   },
   "pass": {
-   "before": 16454055,
+   "before": 16452910,
    "css": {
     "bytes_saved": 60757,
     "blocks": 1248
@@ -426,11 +426,11 @@
     "images": 9,
     "shown_pngs": 13
    },
-   "after": 16392742,
+   "after": 16391597,
    "bytes_saved": 61313
   },
   "c1": {
-   "before": 16392742,
+   "before": 16391597,
    "steps": [
     "3a",
     "3b",
@@ -982,7 +982,7 @@
     "text": 40085,
     "attribute_values": 1037
    },
-   "after": 15396356,
+   "after": 15395211,
    "bytes_saved": 996386
   },
   "sprites": {
@@ -993,7 +993,7 @@
   },
   "fonts_files": 256208,
   "projection": {
-   "page_bytes": 15396356,
+   "page_bytes": 15395211,
    "unbuilt": {
     "27": 200000,
     "28": 200000
@@ -1001,7 +1001,7 @@
    "held_to_allocation": {
     "24": 92593
    },
-   "projected_bytes": 15888949,
+   "projected_bytes": 15887804,
    "budget": 15500000.0,
    "chapter_14_with_kit": 2858103,
    "chart_kit": 706149,
@@ -1049,9 +1049,9 @@
      "room": 92593
     },
     "25": {
-     "bytes": 241950,
+     "bytes": 240805,
      "allocation": 240000,
-     "room": -1950
+     "room": -805
     }
    },
    "chapter_14_rules": {
@@ -1392,10 +1392,10 @@
     "mid": 2183170,
     "high": 3733704
    },
-   "projection": 15888949,
+   "projection": 15887804,
    "projection_with_forecast": {
-    "low": 15696356,
-    "mid": 15796356,
+    "low": 15695211,
+    "mid": 15795211,
     "high": 16368150
    }
   },
@@ -2404,11 +2404,11 @@
   "chapter 22: weighs 352,945 bytes against its allocation of 386,000 (91 percent), 33,055 bytes to spare",
   "chapter 23: weighs 794,373 bytes against its allocation of 875,000 (91 percent), 80,627 bytes to spare",
   "chapter 24: weighs 427,407 bytes against its allocation of 520,000 (82 percent), 92,593 bytes to spare",
-  "chapter 25: weighs 241,950 bytes against its allocation of 240,000 (101 percent), over it, reported (DR-271)",
+  "chapter 25: weighs 240,805 bytes against its allocation of 240,000 (100 percent), over it, reported (DR-271)",
   "chapter 14: with the chart kit weighs 2,858,103 bytes (2.858 MB), over its stop of 2,803,941 bytes (DR-227, raised by DR-238), reported; the studio raises it and logs the raise (DR-271)",
   "chapter 14: round 5's plates as placed, with their frames: s-14-selection-guide 152,269 bytes; s-14-palette-spec 84,937 bytes; Rule 14.142 34,757 bytes; Rule 14.143 45,653 bytes; Rule 14.144 69,866 bytes",
-  "page weight: early warning: the projected page weighs 15.89 MB (today's 15.40 MB plus 0.40 MB for the chapters not yet built and 0.09 MB still to come in chapters being built), past the 15.5 MB line, 388,949 bytes over it and 111,051 under the 16 MB limit; reported, not failed (Gate 3 report, section 9; DR-271)",
-  "page weight: 1b's forecast beside the projection (DR-331): chapters 22 to 25, 27 and 28 from units measured on this page come to low 1,729,890, mid 2,183,170 and high 3,733,704 bytes against 2,421,000 allocated; with them in place of the allocations the page projects to low 15,696,356 (303,644 under 16 MB), mid 15,796,356 (203,644 under 16 MB) and high 16,368,150 (368,150 past 16 MB), beside the build's 15,888,949. Mid by chapter: 22 379,423; 23 868,868; 24 302,813; 25 232,066; 27 200,000; 28 200,000. Units (low / mid / high): a rule's words and frames 6,726 / 7,777 / 8,994; a failure plate 3,980 / 4,426 / 5,113; a web page frame 14,498 / 24,152 / 29,016; a renderer's style 2,011 / 17,752 / 75,909; a detail plate 9,109 / 20,566 / 43,457",
+  "page weight: early warning: the projected page weighs 15.89 MB (today's 15.40 MB plus 0.40 MB for the chapters not yet built and 0.09 MB still to come in chapters being built), past the 15.5 MB line, 387,804 bytes over it and 112,196 under the 16 MB limit; reported, not failed (Gate 3 report, section 9; DR-271)",
+  "page weight: 1b's forecast beside the projection (DR-331): chapters 22 to 25, 27 and 28 from units measured on this page come to low 1,729,890, mid 2,183,170 and high 3,733,704 bytes against 2,421,000 allocated; with them in place of the allocations the page projects to low 15,695,211 (304,789 under 16 MB), mid 15,795,211 (204,789 under 16 MB) and high 16,368,150 (368,150 past 16 MB), beside the build's 15,887,804. Mid by chapter: 22 379,423; 23 868,868; 24 302,813; 25 232,066; 27 200,000; 28 200,000. Units (low / mid / high): a rule's words and frames 6,726 / 7,777 / 8,994; a failure plate 3,980 / 4,426 / 5,113; a web page frame 14,498 / 24,152 / 29,016; a renderer's style 2,011 / 17,752 / 75,909; a detail plate 9,109 / 20,566 / 43,457",
   "chapter 14's plates: all 95 finished specimens are placed, none still to come; -201,509 bytes of room under its 2,803,941 byte stop, after the renderer grown to 97 forms, 573,032, the parts that are not plates, 280,464, and the chapter as built, 2,151,954",
   "chart s-14-s05 weighs 30,312 bytes, over three times its tier's average of 8,192; approved on board 1 at up to 31,961 bytes, so listed here and not failed",
   "chart s-14-s13 weighs 33,488 bytes, over three times its tier's average of 8,192; approved on board 1 at up to 47,212 bytes, so listed here and not failed"
