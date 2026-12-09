@@ -7,7 +7,7 @@ The main session wrote MAP, MOVES and BUNDLES below after reading all 253 findin
   A    inside approved scope; made in the apply pass after Dustin approves the plan
   A2   inside approved scope, example copy or spacing inside an approved export; the export is drawn again
   G    an answer Dustin has already given and no chat has made
-  B    approved work, by name: the bundle it belongs to (B01 to B36)
+  B    approved work, by name: the bundle it belongs to (B01 to B38)
   C    locked identity, by name (C1 to C5)
   D    left for Dustin's finishing pass (DR-454)
   H    held for another step: 17 (Phase 5's first chat), R (relaunch), V (the atlas's V7.1 list), P (a printed proof)
@@ -73,6 +73,8 @@ BUNDLES = OrderedDict([
     ('B34', (0, 'The loop page’s drawing at one and a half times', 'Exports A14 and A19; chapter 21’s loop plates', False, 'Hold until the apply pass weighs the page: it costs about 30,000 bytes for each set of frames')),
     ('B35', (9, 'The icons at the sizes they live at', 'The pillar icons CL-019 to CL-022 (DC-02, DR-111), Rules 09.3, 10.4 and 10.9 (DR-179, DR-209), the 24 px fits of CL-032 and CL-039, and the Search icon (DR-168)', True, 'Yes: the shapes stay as approved; the line and the pixel fit change')),
     ('B36', (9, 'The Act icon as a person taking part', 'The Act icon, CL-022, which Dustin chose twice with its set', True, 'On sight of the drawing: the studio recommends it if the sketch holds at 16 and 24 px')),
+    ('B37', (0, 'Chapter 26: the token table hands over the name the chapter teaches', 'Rules 06.10, 26.5 and 26.7 (Gate 2) and chapter 26\u2019s opener', False, 'Yes')),
+    ('B38', (8, 'The report reader: a way to jump, a full size that shows a page, words first on a phone', 'The reader\u2019s design, approved with chapter 24 (G4-01), and Rule 18.21\u2019s control', True, 'Yes')),
     ('C1', (9, 'The lockmark: smooth masters on the approved proportions', 'Locked identity: the lockmark’s geometry (DR-131, DR-181)', True, 'Yes, on sight of the five sizes')),
     ('C2', (9, 'The wordmark’s 16 px and 24 px masters redrawn', 'Locked identity: the wordmark’s small masters', True, 'Yes, on sight of the five sizes')),
     ('C3', (9, 'Master files for lockups L4, L5, L6 and L7', 'Locked identity: new master files drawn from the approved masters', True, 'Yes')),
@@ -167,6 +169,13 @@ MAP = {
  'FE6-18': (5, 'A2', _, 'The tracker’s digits hold at 13 px. With FE10-07'), 'FE6-19': (0, 'A', _, 'The rail keeps its current row in view'),
  'FE6-20': (4, 'A2', _, 'The atlas intro leads with the reader. With FE12-04'), 'FE6-21': (0, 'A2', _, 'Escape closes the atlas’s Views list'),
  'FE6-22': (0, 'A', _, 'Rule 18.6’s caption and one specimen size'), 'FE6-23': (0, 'A', _, 'The cover line holds its break at 320 px'),
+ 'FE6-24': (0, 'B', 'B37', 'One sentence above the table is inside scope; what Copy hands over is by name'),
+ 'FE6-25': (0, 'A', _, 'Chapter 26 prints the token version its files carry, and the build stops when the two differ'),
+ 'FE6-26': (0, 'B', 'B37', 'The opener\u2019s answer line names its surface class (inside scope); the five boxes as five choices are by name'),
+ 'FE6-27': (0, 'B', 'B37', 'A product serves the package\u2019s own font files'),
+ 'FE6-28': (0, 'A', _, 'A fifth worked row in Rule 26.4\u2019s table: the ask on Newsprint with its states'),
+ 'FE6-29': (0, 'A', _, 'Examples under the token search, and whole-word matches first'),
+ 'FE6-30': (8, 'B', 'B38', ''), 'FE6-31': (8, 'B', 'B38', 'It answers FE8-21'), 'FE6-32': (8, 'B', 'B38', ''),
  'FE7-01': (10, 'B', 'B32', ''), 'FE7-02': (10, 'B', 'B32', ''), 'FE7-03': (10, 'B', 'B31', ''), 'FE7-04': (2, 'B', 'B06', ''), 'FE7-05': (3, 'B', 'B07', ''),
  'FE7-06': (10, 'B', 'B32', ''), 'FE7-07': (10, 'B', 'B32', ''),
  'FE7-08': (2, 'H', 'R', 'It needs one screenshot from a live account before a build (with FE9-10)'),
@@ -182,7 +191,7 @@ MAP = {
  'FE8-11': (8, 'B', 'B28', ''), 'FE8-12': (8, 'B', 'B28', ''), 'FE8-13': (8, 'A2', _, 'Page 9’s promise matches the pages; the rail drops its second numerals'),
  'FE8-14': (8, 'A2', _, 'The apostrophe is kerned in display styles'), 'FE8-15': (8, 'B', 'B28', ''), 'FE8-16': (8, 'B', 'B13', ''), 'FE8-17': (8, 'B', 'B28', ''),
  'FE8-18': (8, 'A', _, 'Labels on Rule 24.1’s drawing and a builder’s note'), 'FE8-19': (8, 'B', 'B24', ''),
- 'FE8-20': (8, 'A2', _, 'Slide 2’s source line'), 'FE8-21': (0, 'D', _, 'The report reader at full size in a wide window; no reviewer tested it'),
+ 'FE8-20': (8, 'A2', _, 'Slide 2’s source line'), 'FE8-21': (8, 'B', 'B38', 'FE6\u2019s second turn ran the reader and answers this in FE6-31'),
  'FE9-01': (2, 'B', 'B05', ''), 'FE9-02': (3, 'B', 'B08', ''), 'FE9-03': (4, 'A2', _, 'With FE4-08'),
  'FE9-04': (7, 'D', _, 'A state chart as a short carousel is a new export; weigh it at the finishing pass'),
  'FE9-05': (2, 'B', 'B06', ''), 'FE9-06': (3, 'B', 'B08', 'Photo 3’s words are inside scope; photo 5’s order is by name'),

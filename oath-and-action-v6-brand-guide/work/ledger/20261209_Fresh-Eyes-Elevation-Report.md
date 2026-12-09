@@ -4,7 +4,7 @@ Oath & Action Brand Guide, Edition 06. Between Gate 4 and Phase 5's first chat, 
 
 You asked for the whole rebuild to be seen by specialists who did not live through the chats that made it, held to the bar of the best branding and design firm in the world and to what a member of the public would notice, feel and do. Thirteen reviewers read it cold and then against the record. They trust the work and say so in almost the same words: every figure has an address, every invented item carries its label, and nothing shouts. They also agree on what is missing. A stranger who lands on the home page, a social card or a video frame is never told what Oath & Action is, and most of the pieces that travel carry no name. The work explains everything except itself.
 
-This report asks you to approve an elevation plan in four packages. Package A is inside approved scope and can be made on your word. Package B changes approved work, in 34 named decisions. Package C refines locked identity, in five named decisions, each shown at 16, 24, 48 and 96 px and at display size. Package D is three items left for your finishing pass. One decision is yours alone: the panel's trust reviewer asks you to reopen the editor's disclosure, which you have settled twice. Section 8 lists every decision with the studio's recommendation and one reply line.
+This report asks you to approve an elevation plan in four packages. Package A is inside approved scope and can be made on your word. Package B changes approved work, in 38 named decisions. Package C refines locked identity, in five named decisions, each shown at 16, 24, 48 and 96 px and at display size. Package D is three items left for your finishing pass. One decision is yours alone: the panel's trust reviewer asks you to reopen the editor's disclosure, which you have settled twice. Section 8 lists every decision with the studio's recommendation and one reply line.
 
 Your decisions carry DR numbers and the studio's routine calls carry D5 numbers, both in `work/ledger/20261020_Decision-Log.md`. Paths are relative to `oath-and-action-v6-brand-guide/`. Every audience reading in this report is simulated, and no real person was asked (DR-202).
 
@@ -24,11 +24,11 @@ The session opened on "Oath & Action Brand Polish - Round 2" and proved the cont
 | The evidence pack, its index and the cold-read lists | Main session, by three scripts | `work/build/scripts/fresh-eyes/`; the pack in scratch |
 | The brief | Main session | `work/handoffs/fresh-eyes/20261209_Fresh-Eyes-Brief.md` |
 | FE1, brand strategist | Subagent | `20261209_FE1-Brand-Strategist-Review.md`, 19 findings |
-| FE2, identity designer and typographer | Subagent, with a resumed turn on chapters 09 to 11 | `20261209_FE2-Identity-Designer-Review.md`, 18, and its second turn's findings |
+| FE2, identity designer and typographer | Subagent, with a resumed turn on chapters 09 to 11 | `20261209_FE2-Identity-Designer-Review.md`, 27 findings |
 | FE3, civic educator | Subagent | `20261209_FE3-Civic-Educator-Review.md`, 23 findings |
 | FE4, storyteller | Subagent | `20261209_FE4-Storyteller-Review.md`, 19 findings |
 | FE5, information designer | Subagent | `20261209_FE5-Information-Designer-Review.md`, 23 findings |
-| FE6, digital product designer | Subagent, with a resumed turn on chapter 26 and the report reader | `20261209_FE6-Digital-Product-Designer-Review.md`, 23, and its second turn's findings |
+| FE6, digital product designer | Subagent, with a resumed turn on chapter 26 and the report reader | `20261209_FE6-Digital-Product-Designer-Review.md`, 32 findings |
 | FE7, motion and video director | Subagent | `20261209_FE7-Motion-Director-Review.md`, 17 findings |
 | FE8, editorial and print designer | Subagent | `20261209_FE8-Editorial-Print-Designer-Review.md`, 21 findings |
 | FE9, social creative director | Subagent | `20261209_FE9-Social-Creative-Director-Review.md`, 14 findings |
@@ -43,7 +43,7 @@ The session opened on "Oath & Action Brand Polish - Round 2" and proved the cont
 
 All files in the third column without a folder are in `work/handoffs/fresh-eyes/`. All files in all thirteen reviews follow the return form: first impressions, scores, findings in nine columns, three moves, what to leave alone, Tested and Not tested.
 
-**The cost.** Thirteen reviewer runs and two resumed turns, about 5.3 million tokens by the harness's count, each run 15 to 28 minutes and all thirteen inside one hour. The pack took about 70 minutes of machine time, 23 of them a recapture after the chart fault. The creative director's read and the board's three agents are still to come when this draft is written.
+**The cost.** Thirteen reviewer runs and two resumed turns, about 6.2 million tokens by the harness's count, each run 15 to 28 minutes and all thirteen inside one hour. The pack took about 70 minutes of machine time, 23 of them a recapture after the chart fault. The creative director's read and the board's three agents are still to come when this draft is written.
 
 ## 2. What the brand says to a stranger today
 
@@ -85,13 +85,13 @@ Ranked by their effect on a member of the public and on the scores. Each names t
 
 **7. Bring the drawing up to the reader.** A median of 75 words stands before each chart's drawing, by the information designer's count, and on eight of twenty charts at 390 px no mark of the drawing shows in the first screen. Two rule rows fix the cause: a title states one finding in about 16 words, and the window's reason moves from the measure line to the first note. Write large amounts the way people say them, "$7.4 trillion" for "$7,395.8 billion". On a card, make the figure the largest type. Decisions B21 to B23. Each chart whose title or drawing moves comes to you before and after on Phase 5 board 1, in the same pass as the data refresh, so no chart is opened twice.
 
-**8. Finish the report and the print pieces at the level of their best pages.** The print designer's verdict on your bar: far better than V5's, plainly; the cover, the three openers, pages 6, 7 and 16 and the back cover clear "exceptional"; the booklet whole is a strong 4. Five things hold it there. The center spread reads out of order, the timeline's labels run 1, 2, 6, 5, 4, 3 down the page, page 19 has a 3 in hole, the spaces between words close up in every headline, and the press file would meet trouble on its first run. The storyteller adds that the brief introduces Maria T. and drops her at page 7, and never prints her question. Decisions B24 to B28, and a new plate of three covers side by side.
+**8. Finish the report and the print pieces at the level of their best pages.** The print designer's verdict on your bar: far better than V5's, plainly; the cover, the three openers, pages 6, 7 and 16 and the back cover clear "exceptional"; the booklet whole is a strong 4. Five things hold it there. The center spread reads out of order, the timeline's labels run 1, 2, 6, 5, 4, 3 down the page, page 19 has a 3 in hole, the spaces between words close up in every headline, and the press file would meet trouble on its first run. The storyteller adds that the brief introduces Maria T. and drops her at page 7, and never prints her question. The reader that pages through the brief on a web page shows body type at 5 to 7.5 px at its fitted size and never a whole page at full size, by the product designer's measure; it gains a way to jump to a page and a full size that shows one. Decisions B24 to B28 and B38, and a new plate of three covers side by side.
 
-**9. Draw each mark once for the screens people use, and protect the beak.** On a phone the masthead draws the 24 px pixel master at 48 device pixels, with a squared ampersand. Research brief 01 prints two different lockmarks. The cover's crop cuts off ampersand B's beak, the one feature that makes B ours. Decisions B29 and B30, and the five locked-identity refinements of package C.
+**9. Draw each mark once for the screens people use, and protect the beak.** On a phone the masthead draws the 24 px pixel master at 48 device pixels, with a squared ampersand. Research brief 01 prints two different lockmarks. The cover's crop cuts off ampersand B's beak, the one feature that makes B ours. The four pillar icons stand near the top of pages at 48 px, the one size the family has no drawing for, and the Act icon shows a finger on a button where the brand means a person taking part. Decisions B29, B30, B35 and B36, and the five locked-identity refinements of package C.
 
 **10. Let motion direct the eye, and set the clock by the voice.** One still chart holds 42 of the video's 65 seconds. Build the chart as the voice reads it, and slide a dot only where the chart's own label reports a change, so a viewer feels the difference between "down 3.7 points" and "too close to call". The cue list is timed by characters, so the first figures would be read at about 259 words a minute; time it by the voice. In both identity motions the red mark lands last and moves nothing; let it move first. Decisions B31 and B32. Nobody on the panel saw motion play, since no video exists.
 
-**Outside the ten, and worth their place.** The guide gets its own search and loads in about half the time (B33 and one inside-scope style rule). Thirty-four hidden descriptions that repeat live words are cut to a sentence each, which serves a screen reader user and returns about 56,000 bytes. Two answers you gave are made at last: the sixteen example questions for "Choose a chart" (DR-291) and the carousel and chart still types for producers (DR-379).
+**Outside the ten, and worth their place.** The guide gets its own search and loads in about half the time (B33 and one inside-scope style rule). Thirty-four hidden descriptions that repeat live words are cut to a sentence each, which serves a screen reader user and returns about 56,000 bytes. The token table's Copy button hands a builder a name that chapter 26's own failure plate measures at 1.00 to 1 in the dark theme; it should hand over the name the chapter teaches (B37). Two answers you gave are made at last: the sixteen example questions for "Choose a chart" (DR-291) and the carousel and chart still types for producers (DR-379).
 
 ### Where reviewers disagreed, and what the studio takes
 
@@ -125,7 +125,9 @@ Cr craft, Cl clarity, BF brand fidelity, U usefulness, EH evidence honesty, A ac
 | 06 Type | 4 5 4 5 4 4 | Cr 4 defended (FE2): two joined pairs in the tagline | Cr: B26, the opener's labels (A) | 5 5 4 5 4 4 | BF and EH: nothing raised |
 | 07 Layout and spacing | 4 4 4 4 4 4 | Agreed, at contact-sheet size (FE2) | Nothing in this pass | 4 4 4 4 4 4 | Read at contact-sheet size only |
 | 08 The lockmark | 4 4 4 4 4 4 | Cr 3, BF 3 (FE2): one report prints two drawings of the mark; at 16 px it reads as a menu sign | Cr: C1, B30. Cl: B30's "Never a control". BF: C1, and B05 sets the name beside it | 5 5 4 4 4 4 | BF: nine dots at 16 px still resemble a common menu sign |
-| 09 to 11, the icons | 4 4 5 4 4 4; 4 4 4 5 4 4; 4 4 4 5 4 4 | Pending FE2's second turn | A: chapter 11's trackers read item by item, and its token names stay whole | Pending | Pending |
+| 09 Pillar icons | 4 4 5 4 4 4 | BF 4 (FE2): a book, a magnifier, two rings and a tapping finger point to no one | Cr: B35's drawing for 48 px. BF: B36 | 5 4 5 4 4 4 | Cl and U: nothing raised |
+| 10 Topic and atlas symbols | 4 4 4 5 4 4 | Agreed (FE2): usefulness earns its 5 | Cr: B35. Cl: B35's look-alike group, the opener's caption (A) | 5 5 4 5 4 4 | BF: at 24 px in a list the drawings could come from any outline set |
+| 11 Status and utility icons | 4 4 4 5 4 4 | Cl 5 and BF 5 (FE2): the tracker is ours with the wordmark covered | Cr: B35's Search ring. A: the trackers read item by item (A) | 5 5 5 5 4 4 | EH: nothing raised |
 | 12 Graphic devices and patterns | 4 4 4 4 4 4 | Agreed, at contact-sheet size (FE2) | BF: B29, the watermark keeps the beak | 4 4 5 4 4 4 | Read at contact-sheet size only |
 | 13 Evidence and sourcing | 4 4 4 4 4 4 | BF 5 and EH 5 (FE5): the evidence tag is the system's most ownable device. EH 4 (FE11) | Cl: B11, B21's estimate lines, the opener's caption (A). EH: B17, one law by its number (A) | 4 5 5 4 5 4 | Cr and U: nothing raised |
 | 14 Data visualization | 4 4 5 5 5 4 | Cl 3 at 390 px, U 4 (FE5): a median of 75 words before the drawing. EH 4 (FE11): thirteen charts count the atlas's own records | Cl and U: B21, B22, the example questions (G). Cr: B21's guard, small spacing (A). EH: B19 | 5 5 5 5 5 4 | Reached only after Phase 5 board 1 shows each moved chart. A: G4-05 |
@@ -141,10 +143,10 @@ Cr craft, Cl clarity, BF brand fidelity, U usefulness, EH evidence honesty, A ac
 | 23 Social: the cards and series | 4 4 4 4 5 4 | BF 3 (FE1, FE9): a card names nobody. Cl 3 for TikTok, the chart card and slide 1 (FE9, FE5, FE12). EH 4 (FE11) | BF: B05. Cl: B08, B23, six word changes (A2). EH: B19 | 4 5 5 4 5 4 | Cr: no card was read in a live feed |
 | 23 Video frames and YouTube | 4 4 4 5 5 4 | The video system Cl 3, BF 3, U 3 (FE7). YouTube BF 3 (FE9): the thumbnail carries no mark | BF: B06. Cl: B07, B32. U: B32 | 4 5 5 5 5 4 | Cr: no video exists to judge |
 | 24 Reports: Research brief 01 | 4 4 4 4 4 4 | Pages 10 and 13 Cl 3; pages 13 and 19 Cr 3; Rules 24.9 to 24.13 U 3 (FE8). Page 5 Cl 3 (FE4) | Cl: B24, B25, eight word changes (A2). Cr: B24, B26, B29. BF: three covers (A). U: B27. EH: B11 | 4 5 5 5 5 4 | Cr: a 5 in print waits on a printed proof (DR-412) |
-| The report reader | 4 4 4 4 4 4 | Pending FE6's second turn | Pending | Pending | Pending |
+| The report reader | 4 4 4 4 4 4 | Cl 3 (FE6): no page's body type can be read at the fitted size, and full size never shows a whole page | Cl and Cr: B38 | 5 5 4 4 4 4 | A: close to 5 by FE6's reading; it waits on real devices |
 | 25 Print: the poster | 4 5 4 4 5 4 | BF 3 (FE3, FE4): its headline is Rule 02.27's failure example | BF and U: B13 | 4 5 5 5 5 4 | Cr: a printed proof |
 | 25 Print: the explainer, the letterhead, the slides, the tent | 4 4 4 4 4 4 | The explainer Cr 3 (FE8) and EH 3 (FE11). The letterhead and the slides U 3 (FE8) | Cr and U: B28. EH: B19's reading guide, and B20 if you reopen it | 4 4 4 5 4 4 | EH: the explainer stays at the trust reviewer's 3 or 4 until B20 is answered |
-| 26 Tokens and how to choose them | 4 4 4 4 4 4 | Pending FE6's second turn | Pending | Pending | Pending |
+| 26 Tokens and how to choose them | 4 4 4 4 4 4 | U 3 and EH 3 (FE6): Copy hands over the name the failure plate warns against; the chapter prints one token version and its files carry another | U and Cl: B37, a fifth worked row (A). EH: the version read from the files, with a build check (A) | 4 5 4 5 5 4 | Cr and BF: nothing raised |
 | The identity masters and proofs | 4 4 5 4 4 4 | Cr 3, BF 4 (FE2) | Cr: C1, C2, C4, B30. U: C3 | 5 4 5 5 4 4 | Cl: nothing raised |
 | The application kit, for a producer | 4 4 4 5 4 4 | BF 3 for the exports A22 to A43 (FE9) | BF: B05, B06. U: the two producer types (G), B32's clean frames, B28 | 4 4 5 5 4 4 | Cl and EH: nothing raised |
 
@@ -161,14 +163,14 @@ Cr craft, Cl clarity, BF brand fidelity, U usefulness, EH evidence honesty, A ac
 
 ## 5. The elevation plan
 
-The panel brought 253 findings. `work/build/scripts/fresh-eyes/fe_synthesis.py` gives each one outcome and proves none is left out, and `work/handoffs/fresh-eyes/20261209_Synthesis-Map.json` holds the result with each finding's full words.
+The panel brought 271 findings. `work/build/scripts/fresh-eyes/fe_synthesis.py` gives each one outcome and proves none is left out, and `work/handoffs/fresh-eyes/20261209_Synthesis-Map.json` holds the result with each finding's full words.
 
 | Package | What it is | Findings |
 |---|---|---|
-| A | Inside approved scope: instructions, captions, alts, plates' example copy, spacing and repairs in the guide's own chapters and shell | 47 |
+| A | Inside approved scope: instructions, captions, alts, plates' example copy, spacing and repairs in the guide's own chapters and shell | 51 |
 | A, inside an approved export | Inside approved scope: example copy, spacing and repairs inside a kit export, which is then drawn again | 48 |
 | Answers you have already given | Two decisions no chat has made (DR-291, DR-379) | 2 |
-| B | Approved work, by name, in 34 decisions | 129 |
+| B | Approved work, by name, in 38 decisions | 143 |
 | C | Locked identity, by name, in five decisions | 6 |
 | D | Left for your finishing pass (DR-454) | 3 |
 | Held for another step | Phase 5's first chat, the relaunch checklist, the atlas's V7.1 list, a printed proof | 15 |
@@ -189,6 +191,7 @@ Made after you approve this plan, through each generator, words module, renderer
 | FE2-13 | Chapter 03, plates s-03-3-correct and s-03-3-failure | A line break in two plates | Under 100 bytes. Design director. Small. |
 | FE2-14 | Chapter 05, plates s-05-5-correct and s-05-5-failure | A month joined to its year in two plates | Under 100 bytes. Design director. Small. |
 | FE2-15 | Chapter 13's opener plate | The opening mark hangs in chapter 13’s opener | Under 200 bytes. Design director. Small. |
+| FE2-26 | Chapter 10's opener plate, s-10-opener | A caption for chapter 10’s opener | Under 300 bytes. Editor. Small. |
 | FE3-20 | Chapter 13, the opener's caption | Chapter 13’s opener caption reads as one sentence | Under 300 bytes. One generator. The editor. Small. |
 | FE3-21 | Chapter 01: the opener's Explain and Connect pieces and Rule 01.22's correct plate | Three plates in chapter 01 gloss "rate case" and name the meeting | Under 600 bytes. One generator. The editor. Small. |
 | FE4-06 | Chapter 02, a new Extra plate after `s-02-sound` | A new plate in chapter 02, "What a piece of ours holds", about 8,000 bytes | 6,000 to 10,000 bytes, an HTML table plate; one generator; the editor and the design director; medium |
@@ -203,6 +206,9 @@ Made after you approve this plan, through each generator, words module, renderer
 | FE6-19 | The guide's shell | The rail keeps its current row in view | No bytes. One shared script; the rail checked at 1440 and 1024 px. Engineer. Small. |
 | FE6-22 | Chapter 18, Rules 18.6 and 18.14 | Rule 18.6’s caption and one specimen size | Under 300 bytes. Chapter 18's build and one code set. Editor. Small. |
 | FE6-23 | The guide's cover | The cover line holds its break at 320 px | Under 100 bytes of style. Shell style. Design director. Small. |
+| FE6-25 | Chapter 26, Rules 26.7 and 26.8. `work/build/scripts/phase-2/stage_c_ch26_build.py`, and a check in `phase-2/… | Chapter 26 prints the token version its files carry, and the build stops when the two differ | No net bytes. Two scripts; chapter 26's plates recaptured. Engineer. Small. |
+| FE6-28 | Chapter 26, Rule 26.4's table and Rule 26.3's State row. `stage_c_ch26_build.py` | A fifth worked row in Rule 26.4’s table: the ask on Newsprint with its states | About 500 bytes. One chapter build. Editor and engineer. Small. |
+| FE6-29 | Chapter 26, the token table's search. `token_table_build.py` | Examples under the token search, and whole-word matches first | About 120 bytes of words and 200 of script. The table's build. Engineer and editor. Small. |
 | FE7-14 | Chapter 17, Rule 17.6's "Hinge" and "Lever" rows | Rule 17.6’s rows name two intervals | Under 300 bytes; the editor; small |
 | FE7-17 | Chapter 23, Rule 23.13's "Landscape" row | Rule 23.13’s Landscape row gives the size on a phone | Under 200 bytes; the editor; small |
 | FE8-03 | Chapter 24, Rule 24.5 and Rule 24.12 | A new plate: three covers side by side, issues 02 and 03 labeled Illustrative; about 25,000 bytes, the largest inside-scope item | 15,000 to 30,000 bytes, the largest ask in my list. Two files. Design director and editor. Medium. |
@@ -330,6 +336,10 @@ Each decision changes something you approved, so each is named in the reply line
 | B32 | The video rules | Rules 16.10, 16.11 and 23.13; DR-380 and DR-381; exports A21 and A38 with their caption files | FE4-04, FE7-01, FE7-02, FE7-06, FE7-07, FE7-09, FE7-10, FE7-11, FE7-12, FE10-08, FE10-09 (3 reviewers) | Yes |
 | B33 | The guide’s own search | The guide’s shell and chapter 20’s long plates | FE6-04 (1 reviewer) | Yes |
 | B34 | The loop page’s drawing at one and a half times | Exports A14 and A19; chapter 21’s loop plates | FE13-12 (1 reviewer) | Hold until the apply pass weighs the page: it costs about 30,000 bytes for each set of frames |
+| B35 | The icons at the sizes they live at | The pillar icons CL-019 to CL-022 (DC-02, DR-111), Rules 09.3, 10.4 and 10.9 (DR-179, DR-209), the 24 px fits of CL-032 and CL-039, and the Search icon (DR-168) | FE2-19, FE2-21, FE2-22, FE2-23, FE2-24, FE2-25 (1 reviewer) | Yes: the shapes stay as approved; the line and the pixel fit change |
+| B36 | The Act icon as a person taking part | The Act icon, CL-022, which Dustin chose twice with its set | FE2-20 (1 reviewer) | On sight of the drawing: the studio recommends it if the sketch holds at 16 and 24 px |
+| B37 | Chapter 26: the token table hands over the name the chapter teaches | Rules 06.10, 26.5 and 26.7 (Gate 2) and chapter 26’s opener | FE6-24, FE6-26, FE6-27 (1 reviewer) | Yes |
+| B38 | The report reader: a way to jump, a full size that shows a page, words first on a phone | The reader’s design, approved with chapter 24 (G4-01), and Rule 18.21’s control | FE6-30, FE6-31, FE6-32, FE8-21 (2 reviewers) | Yes |
 
 **Today and proposed, in brief.** The findings and the board carry the full words.
 
@@ -369,6 +379,10 @@ Each decision changes something you approved, so each is named in the reply line
 | B32 | Rule 16.10 has no frame rate, pace or sound level. The chart holds still for 42 of 65 seconds. The wide cut uses the upright cut's one-line cues. The storyboard draws a dark title card the kit does not make | Rows for 30 frames a second, cuts only, a pace the kit checks, and the voice's level over music. The chart builds with the voice, under the video's question. Two-line cues for the wide cut. The storyboard in the kit's own scheme. Clean frames and overlays for an editor |
 | B33 | The guide stands nearly two million pixels tall and has no search of its own | The guide's own Rule 18.15 search in the masthead, "Find a rule", built at load from the headings and token names on the page. Chapter 20's and 21's full-length frames fold under a disclosure |
 | B34 | On the loop page at 1440 px the loop drawing is about 300 by 260 px, the page's smallest object | The loop at one and a half times, strokes and type unchanged |
+| B35 | The pillar row stands at 48 px and draws from a master made for larger sizes, so on a 1x screen 37 to 43 percent of its ink reaches full color. From 2x, the 24 px symbols thin to a hairline. Two 24 px fits are far darker than the rest, and the Search ring sits between pixels | A drawing for 48 px with a 2 px line, as the row already has at 16 and 24 px. From 2x, the 24 px symbols draw with a line of 4.3 units. The two fits lose 12 to 19 ink pixels each. The ring's radius becomes 7.5. Rule 10.9 gains a seventh look-alike group, Explain and Education. No shape changes |
+| B36 | Act is a pointing finger with a ring at its tip; the guide's own alt calls it "a finger pressing a round control". It is the smallest of the four pillar icons | An open right hand raised from the wrist, palm forward, with today's three short rays, sized to its neighbors: how a person asks to speak at a meeting, and how a person takes an oath |
+| B37 | The token table's Copy puts a surface-named token on the clipboard, the kind of name Rule 26.6's failure plate warns against. The opener gives a short name and no surface class. Rule 26.5 links fonts from another host | Copy hands over the short name, with its surface class in the status line. The opener's answer names its class, and its five boxes become five choices. A product serves the package's own font files, with the rules to copy |
+| B38 | At its fitted size the reader draws body type at 5.0 to 7.5 px, and at full size it never shows a whole page. It has no way to jump to a page. On a phone both button labels wrap | A "Go to page" choice, and a link to the page with the dated step. The reader takes the column's full width, and full size shows one whole page where the view is 816 px or wider. Under 48em it opens on the page's words |
 
 ### Package C: locked identity, by name
 
@@ -389,7 +403,7 @@ The identity designer's case for C1, which changes a locked mark's drawing: toda
 | Finding | Where | What changes | Owner and cost, as the reviewer gave them |
 |---|---|---|---|
 | FE2-18 | Chapter 06, Rule 06.2 and chapter 26's tokens | Worth doing only if tokens 6.0.0 reopens line heights | No page bytes, but every plate and export reflows and is proved again. Engineer. Large. |
-| FE8-21 | Chapter 24's opener, the report reader, at 1,440 px. FE6 owns the reader, and I pass this on. | The report reader at full size in a wide window; no reviewer tested it | Under 1,000 bytes. `c-24-report-reader` and the shell. Engineer. Small to medium. |
+| FE2-27 | Chapter 10, Household income, CL-061 | Household income as a banknote in place of an envelope: one reviewer’s reading of an approved drawing | One master in four editions and one fit. Plates s-10-lib-03, s-10-9-correct and s-10-list-41 proved again. Ic… |
 | FE9-04 | Chapter 23, Rule 23.9 | A state chart as a short carousel is a new export; weigh it at the finishing pass | A new export costs the page its link; one new plate if the guide shows it, 15,000 to 30,000 bytes; generator,… |
 
 ### Held for another step
@@ -454,7 +468,7 @@ Of the 101 rows that waited on a past board or pass, the analyst found a DR, G o
 
 If the measured total passes 150,000 bytes, the apply pass stops and reports before it goes on. B34 fits only if an allocation moves, which is why it is held.
 
-**Files and run orders.** Package A touches about 30 generators, words modules and shell files. Package B touches every chapter's generator from 01 to 25 but 05, 07, 09 and 10, eleven of the kit's renderers, about 40 specs and 20 chart specs. Every kit chapter's run order reruns (20 to 25), chapters 05 to 07 rebuild through the systems chain, and B26 moves a headline in most exports, so its proof is a pixel comparison that shows only headlines moved. Package C adds master files and redraws chapter 03's and 08's plates.
+**Files and run orders.** Package A touches about 30 generators, words modules and shell files. Package B touches every chapter's generator from 01 to 26 but 05 and 07, eleven of the kit's renderers, about 40 specs and 20 chart specs. Every kit chapter's run order reruns (20 to 25), chapters 05 to 07 rebuild through the systems chain, and B26 moves a headline in most exports, so its proof is a pixel comparison that shows only headlines moved. Package C adds master files and redraws chapter 03's and 08's plates.
 
 **Agent runs.** So far: thirteen reviewers and two resumed turns. Still to come in this chat: the creative director, the board's builder and the editor. The apply pass uses the studio's own agents as owners, about five runs a chat.
 
@@ -462,9 +476,9 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 
 | Chat | What it makes | Ends with |
 |---|---|---|
-| Apply 1: words, rules and the shell | Package A in the guide's chapters; the answers already given; B11, B12, B14, B15, B17 to B19, B21's rule rows, B33; the shell pass | A strict build and the quick check |
+| Apply 1: words, rules and the shell | Package A in the guide's chapters; the answers already given; B11, B12, B14, B15, B17 to B19, B21's rule rows, B33, B37; the shell pass | A strict build and the quick check |
 | Apply 2: the kit's screens | B01 to B10, B16, B23, B31, B32, and package A inside the web, atlas, social and video exports | Chapters 20 to 23's run orders; the closing checks |
-| Apply 3: print and identity | B13, B24 to B30, package C, and package A inside the report and print exports | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check; the creative director's rescore; version 22 |
+| Apply 3: print and identity | B13, B24 to B30, B35, B36, B38, package C, and package A inside the report and print exports | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check; the creative director's rescore; version 22 |
 | Chat 17, Phase 5's first | Its own work as the Gate 4 report sets it, with B21's title pass and B22's redraws beside the data refresh | Phase 5 board 1 shows every moved chart before and after |
 
 **The effect on Phase 5's plan** (Gate 4 report, section 9). Three chats are added before chat 17. Chat 17 keeps your Gate 4 answers, the data refresh, tokens 6.0.0, the export links and the package, and gains the chart pass. Three of its items change shape: the hinge headline card (DR-372) takes the strategist's second device with it; tokens 6.0.0 gains a higher-contrast block (FE10-11) and a plain header (FE13-14), each by name there; and the number form (G4-09) runs after the apply chats, so it reads the new words. Chat 19's reviews then read a guide this panel has already read once, which should shorten them.
@@ -475,7 +489,7 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 
 | Risk | What the studio does |
 |---|---|
-| The plan is large: 39 named decisions and 97 inside-scope changes | Three apply chats under one brief each, one writer per file, every unnamed export proved byte for byte, and a weigh-in after each chat |
+| The plan is large: 43 named decisions and 99 inside-scope changes | Three apply chats under one brief each, one writer per file, every unnamed export proved byte for byte, and a weigh-in after each chat |
 | The room under 16 MB is the tightest it has been | Each change is measured before it lands; the pass stops at 150,000 bytes; B34 is held |
 | Reviewers wrote some proposed facts from memory: what the TAKE IT DOWN Act does, a public law number, a think tank's funders, H.R. 7008's sections | Every such line is marked for the research lead, who reads the record before a word prints. Nothing in this report was verified online |
 | A reviewer's scores are one reading | The creative director rescores every changed item in the apply pass, and says plainly where 4 stands |
@@ -488,7 +502,7 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 - The opening: the tools, the three keys with one request each, and a strict build of 15,400,150 bytes with 0 warnings that matches version 21's page byte for byte but for four characters of its build time (D5-01).
 - The pack's index counted against the page: 2,664 plate captures in three modes, none failed; eight cut at the script's limit and named; 878 of 888 plates differ between the light and the dark captures; no reading picture passes 1,568 px on a side.
 - Each of the thirteen reviews against the return form, by `fe_findings.py`: six sections, every finding in nine columns, no repeated ID.
-- Every finding given one outcome, by `fe_synthesis.py --check`: 253 findings mapped, no bundle empty.
+- Every finding given one outcome, by `fe_synthesis.py --check`: 271 findings mapped, no bundle empty.
 - Seven of the panel's claims, checked by the main session against the files: the home page holds no reader promise, and Rule 02.23's plate places it there; the poster's headline is Rule 02.27's failure example; the article's markup closes its end-mark span inside a hidden phrase; two hatch references on the home page find no id; U+2713 is in none of the six embedded font files, and the page prints it 446 times; the colophon holds six rows and no editorial commitment; "Rejected option" and "away from voters" are in the atlas's own data, and the three part questions are in the guide's generator alone.
 - The analyst's triage against the register's groups: 381 rows, each once.
 
@@ -498,7 +512,7 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 - No fact was verified online, by the panel or by the main session.
 - Motion and sound. No video exists; the motion director judged step lists, tokens, cue files and stills.
 - Safari, Firefox, real screen readers, real phones, mail apps and a printed sheet. The product designer and the accessibility lead ran headless Chromium only.
-- Chapters 05, 07, 12 and 15 at true size, and most plates in the dark theme and at 390 px outside chapters 14, 20 and 21.
+- Chapters 05, 07, 12 and 15 at true size, and most plates in the dark theme and at 390 px outside chapters 14, 20 and 21. The identity designer found the pack's dark pictures of chapter 10 drawn as black boxes, a fault of the capture, and raised nothing on them.
 - The pack's full-page pictures of the website under forced colors. The accessibility lead found they differ from viewport captures and did not isolate why; its own findings rest on its own captures.
 - The 228 register rows the script counts as closed. The analyst read them cut to code, fault and status.
 - The byte estimates in section 7.
@@ -510,7 +524,7 @@ Reply with the line under the list to take every recommendation, or name an item
 
 **The plan.** Package A as listed, the two answers already given, package D, the holds and the three declines, as recommended; and the apply pass in three chats before chat 17, with the chart pass in chat 17.
 
-**By name, approved work.** B01 to B19 and B21 to B33 as recommended in section 5, which includes four choices the recommendation makes for you unless you say otherwise: the bio's order (B04), the poster's headline (B13), the three part questions' words (B16), and, in B30, that ampersand B under 32 px in a hinge headline on Newsprint takes the headline's ink. B34 is held.
+**By name, approved work.** B01 to B19, B21 to B33 and B35 to B38 as recommended in section 5, which includes four choices the recommendation makes for you unless you say otherwise: the bio's order (B04), the poster's headline (B13), the three part questions' words (B16), and, in B30, that ampersand B under 32 px in a hinge headline on Newsprint takes the headline's ink. B34 is held.
 
 **By name, locked identity.** C1 to C5 as recommended. Each original stays in force until you answer.
 
@@ -524,7 +538,7 @@ The studio recommends the second. It is one line, it leaves DR-223's equal treat
 
 **One reply that takes every recommendation:**
 
-> Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33 and C1 to C5 as recommended; B20, option 2.
+> Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35 to B38 and C1 to C5 as recommended; B20, option 2.
 
 The board is being built when this draft is written.
 

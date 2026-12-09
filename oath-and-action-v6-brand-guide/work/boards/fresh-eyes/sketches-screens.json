@@ -1,0 +1,124 @@
+[
+ {
+  "id": "B01-home-first-screen",
+  "sketch_no": 1,
+  "decision": "B01",
+  "also": [
+   "B02"
+  ],
+  "move": 1,
+  "title": "The home page’s first screen says what Oath & Action is",
+  "today": [
+   {
+    "file": "img/20261209_B01-Home-First-Screen-1440-Today.webp",
+    "label": "Today, 1,440 by 900 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B01-Home-First-Screen-390-Today.webp",
+    "label": "Today, 390 by 780 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B01-Home-First-Screen-1440-Proposed.webp",
+    "label": "Proposed, 1,440 by 900 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B01-Home-First-Screen-390-Proposed.webp",
+    "label": "Proposed, 390 by 780 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1,440 px and on three lines at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. On the phone the open step, its date and its link stand 179 px down, where today the step’s link sits 2,045 px down. The masthead returns to 81 px from 141, since the theme switch moves to the footer (B02).",
+  "alt_today": "Today’s home page at 1,440 px and at 390 px. The masthead, a row with three theme buttons, then a Charcoal band with the words Explain, Track, Connect and Act, then four cards. No sentence says what Oath & Action is.",
+  "alt_proposed": "The proposed home page at 1,440 px and at 390 px. Under the masthead one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it, such as “How a rule or a decision works”. On the phone a line reads “You can take part now. Comments on the FDA’s proposed rule on NAC close January 19, 2027.” with the link “How to send a comment”.",
+  "how_made": "The kit’s own website renderer (web-site.mjs) changed in the scratch copy, then A06 built by the kit’s command with no fault. Both pictures are first screens captured from the kit’s exported page at device scale 2. Today’s page is the scratch kit’s build before the change, byte for byte the repository’s export.",
+  "fits": "Yes, with one change of size. Two of the four pillar lines take two lines in a 322 px cell at 1,440 px (“How a rule or a decision works” and “Who decides and how to reach them”), so the band stands 148 px tall where today’s stands 112, and the Act card’s link sits at 815 px of the 900 px screen where today it sits at 750. The promise holds one line at 1,440 px at 22 px type, 867 px wide, inside FE6-01’s eight columns. The open step shows only under 90em, where the pillar row wraps, as FE6-02 sets it.",
+  "findings": [
+   "FE1-01",
+   "FE3-01",
+   "FE6-01",
+   "FE6-02",
+   "FE12-01",
+   "FE6-08",
+   "FE6-10",
+   "FE3-07"
+  ]
+ },
+ {
+  "id": "B02-home-frame",
+  "sketch_no": 1,
+  "decision": "B02",
+  "move": 1,
+  "title": "The theme switch moves to the footer from 64em",
+  "today": [
+   {
+    "file": "img/20261209_B02-Home-Masthead-1440-Today.webp",
+    "label": "Today: the masthead at 1,440 px, 141 px tall",
+    "px": [
+     2880,
+     320
+    ],
+    "shown_at": "half its pixels: true size, the page’s top 160 px"
+   },
+   {
+    "file": "img/20261209_B02-Home-Footer-1440-Today.webp",
+    "label": "Today: the footer at 1,440 px, four groups",
+    "px": [
+     2880,
+     874
+    ],
+    "shown_at": "half its pixels: true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B02-Home-Masthead-1440-Proposed.webp",
+    "label": "Proposed: the masthead at 1,440 px, 81 px tall",
+    "px": [
+     2880,
+     320
+    ],
+    "shown_at": "half its pixels: true size, the page’s top 160 px"
+   },
+   {
+    "file": "img/20261209_B02-Home-Footer-1440-Proposed.webp",
+    "label": "Proposed: the footer with a fifth group, Theme",
+    "px": [
+     2880,
+     874
+    ],
+    "shown_at": "half its pixels: true size"
+   }
+  ],
+  "caption": "Studio sketch. From 64em the switch leaves the masthead’s second row and stands in the footer as a fifth group named Theme, with its three choices unchanged. The masthead falls from 141 px to 81 px. Under 64em the switch stays at the top of the phone menu, as today. The pillar cells as links and the trackers’ disclosure, “The six steps in words”, show in B01’s pictures.",
+  "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device. Today’s footer: four groups of links and a Charcoal strip with the tagline.",
+  "alt_proposed": "The proposed masthead at 1,440 px: one row, the wordmark and seven parts, then the reader promise. The proposed footer: the four groups, then a fifth headed Theme with the buttons Light, Dark and Match my device.",
+  "how_made": "The same scratch build of A06 as B01’s sketch. The kit’s theme check presses the footer’s switch in the scratch copy and passes: the choice holds after a reload.",
+  "fits": "Yes. The four link groups take two columns each and the Theme group four, 421 px wide at 1,440 px, so the three buttons hold one line. Not drawn: the arrow’s new place at 1,024 px, where two cells share a line.",
+  "findings": [
+   "FE6-08",
+   "FE6-10",
+   "FE3-07"
+  ]
+ }
+]

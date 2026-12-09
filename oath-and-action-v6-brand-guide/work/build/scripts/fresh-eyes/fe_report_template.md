@@ -4,7 +4,7 @@ Oath & Action Brand Guide, Edition 06. Between Gate 4 and Phase 5's first chat, 
 
 You asked for the whole rebuild to be seen by specialists who did not live through the chats that made it, held to the bar of the best branding and design firm in the world and to what a member of the public would notice, feel and do. Thirteen reviewers read it cold and then against the record. They trust the work and say so in almost the same words: every figure has an address, every invented item carries its label, and nothing shouts. They also agree on what is missing. A stranger who lands on the home page, a social card or a video frame is never told what Oath & Action is, and most of the pieces that travel carry no name. The work explains everything except itself.
 
-This report asks you to approve an elevation plan in four packages. Package A is inside approved scope and can be made on your word. Package B changes approved work, in 34 named decisions. Package C refines locked identity, in five named decisions, each shown at 16, 24, 48 and 96 px and at display size. Package D is three items left for your finishing pass. One decision is yours alone: the panel's trust reviewer asks you to reopen the editor's disclosure, which you have settled twice. Section 8 lists every decision with the studio's recommendation and one reply line.
+This report asks you to approve an elevation plan in four packages. Package A is inside approved scope and can be made on your word. Package B changes approved work, in 38 named decisions. Package C refines locked identity, in five named decisions, each shown at 16, 24, 48 and 96 px and at display size. Package D is three items left for your finishing pass. One decision is yours alone: the panel's trust reviewer asks you to reopen the editor's disclosure, which you have settled twice. Section 8 lists every decision with the studio's recommendation and one reply line.
 
 Your decisions carry DR numbers and the studio's routine calls carry D5 numbers, both in `work/ledger/20261020_Decision-Log.md`. Paths are relative to `oath-and-action-v6-brand-guide/`. Every audience reading in this report is simulated, and no real person was asked (DR-202).
 
@@ -85,13 +85,13 @@ Ranked by their effect on a member of the public and on the scores. Each names t
 
 **7. Bring the drawing up to the reader.** A median of 75 words stands before each chart's drawing, by the information designer's count, and on eight of twenty charts at 390 px no mark of the drawing shows in the first screen. Two rule rows fix the cause: a title states one finding in about 16 words, and the window's reason moves from the measure line to the first note. Write large amounts the way people say them, "$7.4 trillion" for "$7,395.8 billion". On a card, make the figure the largest type. Decisions B21 to B23. Each chart whose title or drawing moves comes to you before and after on Phase 5 board 1, in the same pass as the data refresh, so no chart is opened twice.
 
-**8. Finish the report and the print pieces at the level of their best pages.** The print designer's verdict on your bar: far better than V5's, plainly; the cover, the three openers, pages 6, 7 and 16 and the back cover clear "exceptional"; the booklet whole is a strong 4. Five things hold it there. The center spread reads out of order, the timeline's labels run 1, 2, 6, 5, 4, 3 down the page, page 19 has a 3 in hole, the spaces between words close up in every headline, and the press file would meet trouble on its first run. The storyteller adds that the brief introduces Maria T. and drops her at page 7, and never prints her question. Decisions B24 to B28, and a new plate of three covers side by side.
+**8. Finish the report and the print pieces at the level of their best pages.** The print designer's verdict on your bar: far better than V5's, plainly; the cover, the three openers, pages 6, 7 and 16 and the back cover clear "exceptional"; the booklet whole is a strong 4. Five things hold it there. The center spread reads out of order, the timeline's labels run 1, 2, 6, 5, 4, 3 down the page, page 19 has a 3 in hole, the spaces between words close up in every headline, and the press file would meet trouble on its first run. The storyteller adds that the brief introduces Maria T. and drops her at page 7, and never prints her question. The reader that pages through the brief on a web page shows body type at 5 to 7.5 px at its fitted size and never a whole page at full size, by the product designer's measure; it gains a way to jump to a page and a full size that shows one. Decisions B24 to B28 and B38, and a new plate of three covers side by side.
 
-**9. Draw each mark once for the screens people use, and protect the beak.** On a phone the masthead draws the 24 px pixel master at 48 device pixels, with a squared ampersand. Research brief 01 prints two different lockmarks. The cover's crop cuts off ampersand B's beak, the one feature that makes B ours. Decisions B29 and B30, and the five locked-identity refinements of package C.
+**9. Draw each mark once for the screens people use, and protect the beak.** On a phone the masthead draws the 24 px pixel master at 48 device pixels, with a squared ampersand. Research brief 01 prints two different lockmarks. The cover's crop cuts off ampersand B's beak, the one feature that makes B ours. The four pillar icons stand near the top of pages at 48 px, the one size the family has no drawing for, and the Act icon shows a finger on a button where the brand means a person taking part. Decisions B29, B30, B35 and B36, and the five locked-identity refinements of package C.
 
 **10. Let motion direct the eye, and set the clock by the voice.** One still chart holds 42 of the video's 65 seconds. Build the chart as the voice reads it, and slide a dot only where the chart's own label reports a change, so a viewer feels the difference between "down 3.7 points" and "too close to call". The cue list is timed by characters, so the first figures would be read at about 259 words a minute; time it by the voice. In both identity motions the red mark lands last and moves nothing; let it move first. Decisions B31 and B32. Nobody on the panel saw motion play, since no video exists.
 
-**Outside the ten, and worth their place.** The guide gets its own search and loads in about half the time (B33 and one inside-scope style rule). Thirty-four hidden descriptions that repeat live words are cut to a sentence each, which serves a screen reader user and returns about 56,000 bytes. Two answers you gave are made at last: the sixteen example questions for "Choose a chart" (DR-291) and the carousel and chart still types for producers (DR-379).
+**Outside the ten, and worth their place.** The guide gets its own search and loads in about half the time (B33 and one inside-scope style rule). Thirty-four hidden descriptions that repeat live words are cut to a sentence each, which serves a screen reader user and returns about 56,000 bytes. The token table's Copy button hands a builder a name that chapter 26's own failure plate measures at 1.00 to 1 in the dark theme; it should hand over the name the chapter teaches (B37). Two answers you gave are made at last: the sixteen example questions for "Choose a chart" (DR-291) and the carousel and chart still types for producers (DR-379).
 
 ### Where reviewers disagreed, and what the studio takes
 
@@ -168,7 +168,7 @@ The panel brought {{TOTAL}} findings. `work/build/scripts/fresh-eyes/fe_synthesi
 | A | Inside approved scope: instructions, captions, alts, plates' example copy, spacing and repairs in the guide's own chapters and shell | {{NA}} |
 | A, inside an approved export | Inside approved scope: example copy, spacing and repairs inside a kit export, which is then drawn again | {{NA2}} |
 | Answers you have already given | Two decisions no chat has made (DR-291, DR-379) | {{NG}} |
-| B | Approved work, by name, in 34 decisions | {{NB}} |
+| B | Approved work, by name, in 38 decisions | {{NB}} |
 | C | Locked identity, by name, in five decisions | {{NC}} |
 | D | Left for your finishing pass (DR-454) | {{ND}} |
 | Held for another step | Phase 5's first chat, the relaunch checklist, the atlas's V7.1 list, a printed proof | {{NH}} |
@@ -234,6 +234,10 @@ Each decision changes something you approved, so each is named in the reply line
 | B32 | Rule 16.10 has no frame rate, pace or sound level. The chart holds still for 42 of 65 seconds. The wide cut uses the upright cut's one-line cues. The storyboard draws a dark title card the kit does not make | Rows for 30 frames a second, cuts only, a pace the kit checks, and the voice's level over music. The chart builds with the voice, under the video's question. Two-line cues for the wide cut. The storyboard in the kit's own scheme. Clean frames and overlays for an editor |
 | B33 | The guide stands nearly two million pixels tall and has no search of its own | The guide's own Rule 18.15 search in the masthead, "Find a rule", built at load from the headings and token names on the page. Chapter 20's and 21's full-length frames fold under a disclosure |
 | B34 | On the loop page at 1440 px the loop drawing is about 300 by 260 px, the page's smallest object | The loop at one and a half times, strokes and type unchanged |
+| B35 | The pillar row stands at 48 px and draws from a master made for larger sizes, so on a 1x screen 37 to 43 percent of its ink reaches full color. From 2x, the 24 px symbols thin to a hairline. Two 24 px fits are far darker than the rest, and the Search ring sits between pixels | A drawing for 48 px with a 2 px line, as the row already has at 16 and 24 px. From 2x, the 24 px symbols draw with a line of 4.3 units. The two fits lose 12 to 19 ink pixels each. The ring's radius becomes 7.5. Rule 10.9 gains a seventh look-alike group, Explain and Education. No shape changes |
+| B36 | Act is a pointing finger with a ring at its tip; the guide's own alt calls it "a finger pressing a round control". It is the smallest of the four pillar icons | An open right hand raised from the wrist, palm forward, with today's three short rays, sized to its neighbors: how a person asks to speak at a meeting, and how a person takes an oath |
+| B37 | The token table's Copy puts a surface-named token on the clipboard, the kind of name Rule 26.6's failure plate warns against. The opener gives a short name and no surface class. Rule 26.5 links fonts from another host | Copy hands over the short name, with its surface class in the status line. The opener's answer names its class, and its five boxes become five choices. A product serves the package's own font files, with the rules to copy |
+| B38 | At its fitted size the reader draws body type at 5.0 to 7.5 px, and at full size it never shows a whole page. It has no way to jump to a page. On a phone both button labels wrap | A "Go to page" choice, and a link to the page with the dated step. The reader takes the column's full width, and full size shows one whole page where the view is 816 px or wider. Under 48em it opens on the page's words |
 
 ### Package C: locked identity, by name
 
@@ -289,7 +293,7 @@ Of the 101 rows that waited on a past board or pass, the analyst found a DR, G o
 
 If the measured total passes 150,000 bytes, the apply pass stops and reports before it goes on. B34 fits only if an allocation moves, which is why it is held.
 
-**Files and run orders.** Package A touches about 30 generators, words modules and shell files. Package B touches every chapter's generator from 01 to 25 but 05, 07, 09 and 10, eleven of the kit's renderers, about 40 specs and 20 chart specs. Every kit chapter's run order reruns (20 to 25), chapters 05 to 07 rebuild through the systems chain, and B26 moves a headline in most exports, so its proof is a pixel comparison that shows only headlines moved. Package C adds master files and redraws chapter 03's and 08's plates.
+**Files and run orders.** Package A touches about 30 generators, words modules and shell files. Package B touches every chapter's generator from 01 to 26 but 05 and 07, eleven of the kit's renderers, about 40 specs and 20 chart specs. Every kit chapter's run order reruns (20 to 25), chapters 05 to 07 rebuild through the systems chain, and B26 moves a headline in most exports, so its proof is a pixel comparison that shows only headlines moved. Package C adds master files and redraws chapter 03's and 08's plates.
 
 **Agent runs.** So far: thirteen reviewers and two resumed turns. Still to come in this chat: the creative director, the board's builder and the editor. The apply pass uses the studio's own agents as owners, about five runs a chat.
 
@@ -297,9 +301,9 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 
 | Chat | What it makes | Ends with |
 |---|---|---|
-| Apply 1: words, rules and the shell | Package A in the guide's chapters; the answers already given; B11, B12, B14, B15, B17 to B19, B21's rule rows, B33; the shell pass | A strict build and the quick check |
+| Apply 1: words, rules and the shell | Package A in the guide's chapters; the answers already given; B11, B12, B14, B15, B17 to B19, B21's rule rows, B33, B37; the shell pass | A strict build and the quick check |
 | Apply 2: the kit's screens | B01 to B10, B16, B23, B31, B32, and package A inside the web, atlas, social and video exports | Chapters 20 to 23's run orders; the closing checks |
-| Apply 3: print and identity | B13, B24 to B30, package C, and package A inside the report and print exports | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check; the creative director's rescore; version 22 |
+| Apply 3: print and identity | B13, B24 to B30, B35, B36, B38, package C, and package A inside the report and print exports | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check; the creative director's rescore; version 22 |
 | Chat 17, Phase 5's first | Its own work as the Gate 4 report sets it, with B21's title pass and B22's redraws beside the data refresh | Phase 5 board 1 shows every moved chart before and after |
 
 **The effect on Phase 5's plan** (Gate 4 report, section 9). Three chats are added before chat 17. Chat 17 keeps your Gate 4 answers, the data refresh, tokens 6.0.0, the export links and the package, and gains the chart pass. Three of its items change shape: the hinge headline card (DR-372) takes the strategist's second device with it; tokens 6.0.0 gains a higher-contrast block (FE10-11) and a plain header (FE13-14), each by name there; and the number form (G4-09) runs after the apply chats, so it reads the new words. Chat 19's reviews then read a guide this panel has already read once, which should shorten them.
@@ -310,7 +314,7 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 
 | Risk | What the studio does |
 |---|---|
-| The plan is large: 39 named decisions and 97 inside-scope changes | Three apply chats under one brief each, one writer per file, every unnamed export proved byte for byte, and a weigh-in after each chat |
+| The plan is large: 43 named decisions and 99 inside-scope changes | Three apply chats under one brief each, one writer per file, every unnamed export proved byte for byte, and a weigh-in after each chat |
 | The room under 16 MB is the tightest it has been | Each change is measured before it lands; the pass stops at 150,000 bytes; B34 is held |
 | Reviewers wrote some proposed facts from memory: what the TAKE IT DOWN Act does, a public law number, a think tank's funders, H.R. 7008's sections | Every such line is marked for the research lead, who reads the record before a word prints. Nothing in this report was verified online |
 | A reviewer's scores are one reading | The creative director rescores every changed item in the apply pass, and says plainly where 4 stands |
@@ -333,7 +337,7 @@ If the measured total passes 150,000 bytes, the apply pass stops and reports bef
 - No fact was verified online, by the panel or by the main session.
 - Motion and sound. No video exists; the motion director judged step lists, tokens, cue files and stills.
 - Safari, Firefox, real screen readers, real phones, mail apps and a printed sheet. The product designer and the accessibility lead ran headless Chromium only.
-- Chapters 05, 07, 12 and 15 at true size, and most plates in the dark theme and at 390 px outside chapters 14, 20 and 21.
+- Chapters 05, 07, 12 and 15 at true size, and most plates in the dark theme and at 390 px outside chapters 14, 20 and 21. The identity designer found the pack's dark pictures of chapter 10 drawn as black boxes, a fault of the capture, and raised nothing on them.
 - The pack's full-page pictures of the website under forced colors. The accessibility lead found they differ from viewport captures and did not isolate why; its own findings rest on its own captures.
 - The 228 register rows the script counts as closed. The analyst read them cut to code, fault and status.
 - The byte estimates in section 7.
@@ -345,7 +349,7 @@ Reply with the line under the list to take every recommendation, or name an item
 
 **The plan.** Package A as listed, the two answers already given, package D, the holds and the three declines, as recommended; and the apply pass in three chats before chat 17, with the chart pass in chat 17.
 
-**By name, approved work.** B01 to B19 and B21 to B33 as recommended in section 5, which includes four choices the recommendation makes for you unless you say otherwise: the bio's order (B04), the poster's headline (B13), the three part questions' words (B16), and, in B30, that ampersand B under 32 px in a hinge headline on Newsprint takes the headline's ink. B34 is held.
+**By name, approved work.** B01 to B19, B21 to B33 and B35 to B38 as recommended in section 5, which includes four choices the recommendation makes for you unless you say otherwise: the bio's order (B04), the poster's headline (B13), the three part questions' words (B16), and, in B30, that ampersand B under 32 px in a hinge headline on Newsprint takes the headline's ink. B34 is held.
 
 **By name, locked identity.** C1 to C5 as recommended. Each original stays in force until you answer.
 
@@ -359,7 +363,7 @@ The studio recommends the second. It is one line, it leaves DR-223's equal treat
 
 **One reply that takes every recommendation:**
 
-> Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33 and C1 to C5 as recommended; B20, option 2.
+> Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35 to B38 and C1 to C5 as recommended; B20, option 2.
 
 {{BOARDLINE}}
 
