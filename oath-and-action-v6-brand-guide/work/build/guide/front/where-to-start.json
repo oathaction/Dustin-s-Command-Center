@@ -80,9 +80,9 @@
           "later": false
         },
         {
-          "text": "Chapters 20 to 25, which come later, will show each kind of piece in full, from a web page to a printed report.",
-          "href": null,
-          "later": true
+          "text": "See each kind of piece in full, from a web page to a printed report, in chapters 20 to 25.",
+          "href": "#web",
+          "later": false
         }
       ]
     },

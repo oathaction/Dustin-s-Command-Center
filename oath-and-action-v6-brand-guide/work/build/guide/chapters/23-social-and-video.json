@@ -339,7 +339,7 @@
         },
         {
           "label": "Bio",
-          "value": "160 characters at most on X, and 150 on every platform we use; ours repeats the tagline"
+          "value": "160 characters at most on X, 150 on Instagram and 80 on TikTok (Rule 23.18); ours repeats the tagline"
         }
       ],
       "related": [
@@ -712,7 +712,7 @@
       "title": "Keep a video frame’s words inside the area every app leaves clear, and leave the caption zone to the captions.",
       "rule": [
         "Set every word and mark of a video frame inside its safe area, the part of the frame no app’s buttons or crops cover. On a 1,920 by 1,080 px frame, that is the graphics-safe area of EBU R 95, the broadcast standard: 96 px in from each side and 54 px from the top and foot. On a 1,080 by 1,920 px frame, it takes on each side the largest margin YouTube, TikTok or Instagram publishes for its vertical video ads, which we use for organic posts too; YouTube calls its vertical videos Shorts and Instagram calls them Reels. The margins are 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.",
-        "Leave the caption zone, the caption-safe area Rule 16.11 names, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame carries none, since each app shows our avatar and handle beside it (Rule 12.3)."
+        "Leave the caption zone, where a player’s or an app’s captions land, to the captions alone, and lay the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame carries none, since each app shows our avatar and handle beside it (Rule 12.3)."
       ],
       "tokens": [
         "oa.color.surface.newsprint",

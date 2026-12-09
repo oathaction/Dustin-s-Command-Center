@@ -592,7 +592,11 @@ function grid_view(W, spec) {
     prev = bl; prev_size = S.size;
   }
   return { key: 'grid', w: 1092, h: 792, scale: 1, inner: `<div class="pp-face" style="left:0;top:0;width:${r3(612 * PX)}px;height:${r3(792 * PX)}px;background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 0.75pt var(--oa-color-border-hairline-on-newsprint)">${h}</div>${side}`,
-    layers: [{ x: 54 * PX, y: 0, w: 504 * PX, h: 792 * PX, label: '⟦legend: twelve columns, x 54 to 558⟧' }] };
+    // R16-08 (chat 16, DR-449, option A): the live area first, 36 pt in from the page's trim, keyed 1 as on the front and
+    // back (the kit numbers a key by its words across an application's views), then the twelve columns, keyed 2, so the
+    // switch "Show the live area" shows the box it names and the legend reads from 1
+    layers: [{ x: 36 * PX, y: 36 * PX, w: 540 * PX, h: 720 * PX, label: '⟦legend: the live area⟧' },
+      { x: 54 * PX, y: 0, w: 504 * PX, h: 792 * PX, label: '⟦legend: twelve columns, x 54 to 558⟧' }] };
 }
 
 // 15c-GC-2 (chat 15d): a view chapter 25's plate sets beside an equal one draws narrower than ROW_MIN at a 360 px window,
@@ -622,7 +626,12 @@ const PIECES = {
     // A3 (DR-424, chat 15d): a printed form also draws the photograph form, for the guide's plate only (no export); a
     // producer's poster (A90 to A99) draws its own form alone
     extra: (spec) => (spec.form === NO_PHOTO && !OWN ? { photograph: p06_photograph } : {}),
-    views: (h) => [{ key: 'poster', w: 1728, h: 2592, inner: h.poster, ...(h.photograph ? { min_draw: TWO_UP } : {}) }, ...(h.photograph ? [{ key: 'photograph', w: 1728, h: 2592, inner: h.photograph, export: false, min_draw: TWO_UP }] : [])] },
+    // CD16-S1 (chat 16, inside CD15d-N1, DR-436): the photograph form's key sat on the headline's cap line and read as a
+    // footnote mark; it is named a place on open ground, the placeholder frame's lower right inside its 48 pt padding (the
+    // frame 96 to 1632 by 864 to 1440 pt; the chip about 370 by 400 px at 2,304 px wide). The kit still tests the place
+    // against every word and mark, and takes its next free place if this one meets one
+    views: (h) => [{ key: 'poster', w: 1728, h: 2592, inner: h.poster, ...(h.photograph ? { min_draw: TWO_UP } : {}) }, ...(h.photograph ? [{ key: 'photograph', w: 1728, h: 2592, inner: h.photograph, export: false, min_draw: TWO_UP,
+      layers: [{ x: 36 * PX, y: 36 * PX, w: 1656 * PX, h: 2520 * PX, label: '⟦legend: the live area⟧', lx: (1632 - 48) * PX - 370, ly: (1440 - 48) * PX - 400 }] }] : [])] },
 };
 
 // ------------------------------------------------------------------------------------------------- render

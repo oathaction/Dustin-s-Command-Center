@@ -1079,7 +1079,7 @@ R['24.1'] = {
     'title': 'Build every page on Letter, with mirrored margins and twelve columns.',
     'rule': ['Set each page at US Letter, 612 by 792 pt, its trim, the edge where the printer cuts. Add 9 pt of '
              'bleed on every side, ink that runs past the trim so no white shows once the sheet is cut, and keep '
-             'every word inside the live line, 36 pt in from the trim. The margins mirror across the fold, 48 pt at '
+             'every word inside the live area, 36 pt in from the trim. The margins mirror across the fold, 48 pt at '
              'the spine and 60 pt at the outside edge, so a verso, the left-hand page, mirrors a recto, the '
              'right-hand page, and the two inside margins of an open spread read as one gutter of 96 pt. Twelve '
              'columns of 31 pt with 12 pt gutters fill the 504 pt between them. Running text takes eight columns, the '
@@ -1094,7 +1094,7 @@ R['24.1'] = {
     'specs': [('Trim', '8.5 by 11 in, 612 by 792 pt'),
               ('Bleed', '0.125 in, 9 pt, on every side'),
               ('Margins', '48 pt at the spine, 60 pt at the outside edge'),
-              ('Live line', 'Every word 0.5 in, 36 pt, inside the trim'),
+              ('Live area', 'Every word 0.5 in, 36 pt, inside the trim'),
               ('Columns', 'Twelve of 31 pt, with 12 pt gutters, across 504 pt'),
               ('Running text', 'Eight columns, 332 pt, about 59 characters of 11 pt Inter a line'),
               ('Rail', 'The three columns at the outside edge, 117 pt, with one empty column beside it'),
@@ -1102,7 +1102,7 @@ R['24.1'] = {
                         'shingles, shifting each inner page toward the fold by as much')],
     'builders': ['Draw a new template on the twelve columns first, and set nothing but the ground in the 48 pt beside '
                  'the fold.'],
-    'correct_caption': ('A verso and a recto with the grid drawn over them: the trim, the bleed, the live line, the '
+    'correct_caption': ('A verso and a recto with the grid drawn over them: the trim, the bleed, the live area, the '
                         'mirrored margins and the twelve columns.'),
     'correct_alt': ('Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at '
                     'each outside edge and 48 pt at the fold, and twelve columns across each page.'),

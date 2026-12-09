@@ -3,7 +3,7 @@
  "type": "print-piece",
  "title": null,
  "css": "print-piece.css",
- "written": "2026-12-09T15:02:12.137Z",
+ "written": "2026-12-09T15:49:11.392Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the two faces",
  "words": [
@@ -79,7 +79,7 @@
   "work/build/app-kit/renderers/kit-frame.mjs": "f3a788788adde20a707557b0d92ef5d41813bf31824edc4f3720cc564e084b69",
   "work/build/app-kit/renderers/own-chart.mjs": "0f56ce8004021d41b4878139a58be0fd73af8ef2b3a8828434f9e2cd0be14c6f",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
-  "work/build/app-kit/renderers/print-piece.mjs": "732302288facd56242172a3d3e4e52e705e54f64ac1ce9522693943d1f0d8f51",
+  "work/build/app-kit/renderers/print-piece.mjs": "22b998d63459bcc3ce13f77ed09255531d654f8d96b90c3a9eea288339dd378d",
   "work/build/app-kit/renderers/report-page.mjs": "9acbc300af1a6ef60351501e9cdfb698a19ff1cab610a040b128f7282433a346",
   "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",
   "work/build/app-kit/specs/a49-table-tent.json": "ce308bc7f72a21c8dbc81721d82a6f0e7979b72c8716e42ce4b32705279f6b63",

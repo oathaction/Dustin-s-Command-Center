@@ -49,7 +49,7 @@
       "id": "24.1",
       "title": "Build every page on Letter, with mirrored margins and twelve columns.",
       "rule": [
-        "Set each page at US Letter, 612 by 792 pt, its trim, the edge where the printer cuts. Add 9 pt of bleed on every side, ink that runs past the trim so no white shows once the sheet is cut, and keep every word inside the live line, 36 pt in from the trim. The margins mirror across the fold, 48 pt at the spine and 60 pt at the outside edge, so a verso, the left-hand page, mirrors a recto, the right-hand page, and the two inside margins of an open spread read as one gutter of 96 pt. Twelve columns of 31 pt with 12 pt gutters fill the 504 pt between them. Running text takes eight columns, the rail, a narrow column for notes, takes the three at the outside edge, and the column between them stays empty."
+        "Set each page at US Letter, 612 by 792 pt, its trim, the edge where the printer cuts. Add 9 pt of bleed on every side, ink that runs past the trim so no white shows once the sheet is cut, and keep every word inside the live area, 36 pt in from the trim. The margins mirror across the fold, 48 pt at the spine and 60 pt at the outside edge, so a verso, the left-hand page, mirrors a recto, the right-hand page, and the two inside margins of an open spread read as one gutter of 96 pt. Twelve columns of 31 pt with 12 pt gutters fill the 504 pt between them. Running text takes eight columns, the rail, a narrow column for notes, takes the three at the outside edge, and the column between them stays empty."
       ],
       "tokens": [
         "oa.color.surface.newsprint",
@@ -63,7 +63,7 @@
       },
       "correct": {
         "specimen": "s-24-1-correct",
-        "caption": "A verso and a recto with the grid drawn over them: the trim, the bleed, the live line, the mirrored margins and the twelve columns."
+        "caption": "A verso and a recto with the grid drawn over them: the trim, the bleed, the live area, the mirrored margins and the twelve columns."
       },
       "failure": {
         "specimen": "s-24-1-failure",
@@ -83,7 +83,7 @@
           "value": "48 pt at the spine, 60 pt at the outside edge"
         },
         {
-          "label": "Live line",
+          "label": "Live area",
           "value": "Every word 0.5 in, 36 pt, inside the trim"
         },
         {

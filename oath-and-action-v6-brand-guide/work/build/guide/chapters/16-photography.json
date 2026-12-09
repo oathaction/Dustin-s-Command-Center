@@ -767,7 +767,7 @@
         },
         {
           "label": "Name plate",
-          "value": "“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it in the lower third, clear of each platform’s buttons and the captions"
+          "value": "“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions"
         },
         {
           "label": "Signature",
@@ -779,7 +779,7 @@
         },
         {
           "label": "Title and end frames",
-          "value": "Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its caption-safe area, the part no app button or crop covers (Rule 16.11)"
+          "value": "Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its safe area, the part no app button or crop covers, and its caption zone (Rules 16.11 and 23.11)"
         },
         {
           "label": "Music",
@@ -806,7 +806,7 @@
       "title": "Caption every video, and have a person check every word.",
       "rule": [
         "Every video carries closed captions, made from the final script and checked word for word against the final cut by a person before it posts. Captions, in the W3C’s words, are a “synchronized visual and/or text alternative for both speech and non-speech audio information needed to understand the media content”. A viewer can turn closed captions on and off in the player. Open captions are burned into the picture itself.",
-        "Upload a caption file, a text file of timed lines in one of two formats, WebVTT (.vtt) or SubRip (.srt), wherever a platform takes one: WebVTT on our own pages, either on YouTube, and SubRip on LinkedIn and X. On TikTok and Instagram, where we found no way to upload a file, turn on the app’s own captions and correct every word before publishing. Treat any automatic caption as a first draft. Burn captions in only where a platform offers neither, inside chapter 23’s caption-safe area, the part of the frame no app button or crop covers, and leave closed captions off that video, so each line shows once. Put a sound that matters, such as a gavel, in square brackets, and name a speaker who is off screen."
+        "Upload a caption file, a text file of timed lines in one of two formats, WebVTT (.vtt) or SubRip (.srt), wherever a platform takes one: WebVTT on our own pages, either on YouTube, and SubRip on LinkedIn and X. On TikTok and Instagram, where we found no way to upload a file, turn on the app’s own captions and correct every word before publishing. Treat any automatic caption as a first draft. Burn captions in only where a platform offers neither, inside chapter 23’s caption zone, the band where a player’s or an app’s captions land, and leave closed captions off that video, so each line shows once. Put a sound that matters, such as a gavel, in square brackets, and name a speaker who is off screen."
       ],
       "tokens": [
         "oa.color.surface.charcoal",
@@ -822,7 +822,7 @@
       },
       "correct": {
         "specimen": "s-16-11-correct",
-        "caption": "A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform that takes no caption file and draws no captions of its own. We burned its captions in from the checked WebVTT file beside it, inside the caption-safe area on a Charcoal band, and left closed captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
+        "caption": "A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform that takes no caption file and draws no captions of its own. We burned its captions in from the checked WebVTT file beside it, inside the caption zone on a Charcoal band, and left closed captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
       },
       "failure": {
         "specimen": "s-16-11-failure",
@@ -847,7 +847,7 @@
         },
         {
           "label": "Burned-in captions",
-          "value": "Only where a platform offers neither, inside chapter 23’s caption-safe area, with closed captions off"
+          "value": "Only where a platform offers neither, inside chapter 23’s caption zone, with closed captions off"
         },
         {
           "label": "Lines",

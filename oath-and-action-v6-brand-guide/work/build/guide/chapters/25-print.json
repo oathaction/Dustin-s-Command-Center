@@ -9,7 +9,7 @@
   },
   "instruction": "Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.",
   "intro": [
-    "This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each shares the report’s print scale, its 10 pt floor and its 0.125 in bleed, and prints in four-color process through the GRACoL 2013 uncoated profile.",
+    "This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each printed piece takes the report’s 10 pt floor and prints in four-color process through the GRACoL 2013 uncoated profile, with 0.125 in of bleed wherever its ground reaches an edge. The Letter pieces share the report’s print scale, the poster and the tent take sign sizes, and the slides take a grid of their own.",
     "These pieces set real records beside invented examples. A real count, such as our count of primary types from the Election Assistance Commission’s table, carries its full source, and each invented bill, date, place and web address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be proofed on press before a run."
   ],
   "groups": [
@@ -35,7 +35,7 @@
   "rules": [
     {
       "id": "25.1",
-      "title": "Set every printed piece on the shared print scale, at 10 pt or more, with 0.125 in of bleed.",
+      "title": "Set every Letter piece on the shared print scale, and every printed piece at 10 pt or more, with 0.125 in of bleed.",
       "rule": [
         "A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and no text prints under 10 pt. A poster and a tent take sign sizes of their own (Rules 25.7 and 25.8).",
         "We measure each printed piece as Rule 24.4 reads a brief’s text pages and report its Newsprint share as it stands; a piece holds one dark panel at most and keeps Pillar Red within 5 percent, and we add no ink only to meet a figure."
@@ -97,7 +97,7 @@
         "07.1"
       ],
       "builders": [
-        "Print a proof on an office printer: nothing inside the 0.5 in line should clip."
+        "Print a proof on an office printer: nothing inside the live area should clip."
       ]
     },
     {
@@ -276,7 +276,7 @@
       "id": "25.5",
       "title": "Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.",
       "rule": [
-        "A slide is 1920 by 1080 px, 13.333 by 7.5 inches in the .pptx file. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the presenter reads and a screen reader reaches, carry what the slide has no room for."
+        "A slide is 1920 by 1080 px, and the .pptx file sets it at 13.333 by 7.5 in. Its margins are 120 px at the sides and 96 px at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a 24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A cover slide may take Prussian, with every word and mark in White and no red; every other slide is Newsprint. Each slide has its own title, and the speaker notes, the text under each slide that the presenter reads and a screen reader reaches, carry what the slide has no room for."
       ],
       "tokens": [
         "oa.color.surface.prussian"

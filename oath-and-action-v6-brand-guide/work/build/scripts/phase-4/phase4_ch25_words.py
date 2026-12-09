@@ -239,7 +239,10 @@ PIECES = {
         },
         # One line for each overlay layer, by view, in the order the renderer draws them.
         'legends': {'front': ['Live area: every word sits 0.5 in or more inside the trim.'], 'back': ['Live area: every word sits 0.5 in or more inside the trim.'],
-                    'grid': ['Twelve columns of 31 pt, from x 54 to 558.']},
+                    # R16-08 option A (DR-449): the kit draws the grid's live area first, so it takes key 1; CD16-S2: a
+                    # no-break space keeps "to 558" on one line
+                    'grid': ['Live area: every word sits 0.5 in or more inside the trim.',
+                             'Twelve columns of 31 pt, from x 54 to\u00a0558.']},
     },
     # ============================================================================== P02, the letterhead
     'P02': {
@@ -528,9 +531,10 @@ W = {
     'instruction': 'Print each piece in the brand’s CMYK values on the shared scale, and set slides on their own grid.',
     'intro': [
         'This chapter sets the pieces we print and present beside a report: a one-page explainer printed on both '
-        'sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each shares the report’s '
-        'print scale, its 10 pt floor and its 0.125 in bleed, and prints in four-color process through the GRACoL 2013 '
-        'uncoated profile.',
+        'sides, a letterhead, three slide layouts, a poster for a workshop and a table tent. Each printed piece takes '
+        'the report’s 10 pt floor and prints in four-color process through the GRACoL 2013 uncoated profile, with '
+        '0.125 in of bleed wherever its ground reaches an edge. The Letter pieces share the report’s print scale, the '
+        'poster and the tent take sign sizes, and the slides take a grid of their own.',
         'These pieces set real records beside invented examples. A real count, such as our count of primary types '
         'from the Election Assistance Commission’s table, carries its full source, and each invented bill, date, place and web '
         'address carries the Illustrative label beside it. Every color value here is the profile’s prediction, to be '
@@ -545,10 +549,10 @@ W = {
                        'the cover slide, the poster and the table tent standing, each named with its size. The scale is '
                        'about a seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone.'),
     'opener_alt': ('Five printed and presented pieces drawn at one scale, each named with its size: the '
-                   'explainer’s front and the letterhead on Letter sheets, the cover slide at 13.33 by 7.5 in, the '
+                   'explainer’s front and the letterhead on Letter sheets, the cover slide at 13.333 by 7.5 in, the '
                    'poster at 24 by 36 in and the table tent standing, each face 11 by 8.5 in.'),
     'opener_pieces': {'A45': 'Explainer, 8.5 by 11 in', 'A46': 'Letterhead, 8.5 by 11 in',
-                      'A47': 'Slide, 13.33 by 7.5 in', 'A48': 'Poster, 24 by 36 in',
+                      'A47': 'Slide, 13.333 by 7.5 in', 'A48': 'Poster, 24 by 36 in',
                       'A49': 'Table tent, 11 by 8.5 in a face'},
     # CD15d-S1 (chat 16, DR-436): Rule 25.7's two pieces, each named under its frame in the opener's form, the printed
     # poster first, then the photograph form a commissioned picture fills (DR-424). The names are the rule's own terms,
@@ -601,7 +605,8 @@ R = {}
 
 # ---- Group 1, print
 R['25.1'] = {
-    'title': 'Set every printed piece on the shared print scale, at 10 pt or more, with 0.125 in of bleed.',
+    'title': ('Set every Letter piece on the shared print scale, and every printed piece at 10 pt or more, with '
+              '0.125 in of bleed.'),
     'rule': ['A Letter piece takes the report’s print scale and its 16.5 pt baseline. A single sheet has no spine, so '
              'its margins are 54 pt on both sides, with twelve columns of 31 pt and 12 pt gutters between them. Every '
              'ground that reaches an edge runs 0.125 in past it, every word sits 0.5 in or more inside the trim, and '
@@ -623,7 +628,7 @@ R['25.1'] = {
               ('Words', 'Every word 0.5 in or more inside the trim'),
               ('Color', 'Newsprint measured and reported as it stands; one dark panel at most; Pillar Red within 5 '
                         'percent; no ink added only to meet a figure')],
-    'builders': ['Print a proof on an office printer: nothing inside the 0.5 in line should clip.'],
+    'builders': ['Print a proof on an office printer: nothing inside the live area should clip.'],
     # CD15c-M1 (chat 15c): each caption's scale as the plate draws it at 1,440 px (the design director, 07:16 UTC).
     'correct_caption': ('The single-sheet grid on Letter, with the scale’s styles beside it, both at about half of true '
                         'size on a 1,440 px screen.'),
@@ -730,7 +735,7 @@ R['25.4'] = {
 }
 R['25.5'] = {
     'title': 'Set slides at 1920 by 1080 on the slide grid, with Prussian for covers alone.',
-    'rule': ['A slide is 1920 by 1080 px, 13.333 by 7.5 inches in the .pptx file. Its margins are 120 px at the sides and 96 px '
+    'rule': ['A slide is 1920 by 1080 px, and the .pptx file sets it at 13.333 by 7.5 in. Its margins are 120 px at the sides and 96 px '
              'at the top and foot, twelve columns of 118 px with 24 px gutters run across it, and its words sit on a '
              '24 px baseline. Titles set at 72 px or more, body text at 48, chart words at 36 and the footer at 28. A '
              'cover slide may take Prussian, with every word and mark in White and no red; every other slide is '

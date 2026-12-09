@@ -1196,7 +1196,7 @@ R['23.4'] = {
               ('Avatar’s box', 'The lower left, 400 by 200 px, our estimate'),
               ('Tagline', 'The section style at 80 px, right-aligned, two lines broken after “answers”'),
               ('Foot strip', 'Charcoal, 60 px, inside the bottom crop band'),
-              ('Bio', '160 characters at most on X, and 150 on every platform we use; ours repeats the tagline')],
+              ('Bio', '160 characters at most on X, 150 on Instagram and 80 on TikTok (Rule 23.18); ours repeats the tagline')],
     'builders': ['Look at the profile on a phone and a desktop after you upload the header.'],
     'correct_caption': 'The X header at true size, and the profile on a desktop and a phone, every position estimated.',
     'correct_alt': 'A Newsprint header with the tagline at the right over a thin Charcoal strip, and two X profiles with '
@@ -1356,7 +1356,7 @@ R['23.11'] = {
              'each side the largest margin YouTube, TikTok or Instagram publishes for its vertical video ads, which we use for organic posts too; YouTube calls its vertical videos '
              'Shorts and Instagram calls them Reels. The margins are 288 px at the top, 672 px at the foot, 120 px at the left and 192 px at the '
              'right, with TikTok’s buttons at the right from 840 px down. LinkedIn publishes no figure.',
-             'Leave the caption zone, the caption-safe area Rule 16.11 names, where a player’s or an app’s captions land, to the captions alone, and lay '
+             'Leave the caption zone, where a player’s or an app’s captions land, to the captions alone, and lay '
              'the frame’s one Charcoal band under it, so captions in any style a viewer sets land on a dark ground. '
              # DR-392 (Q14d-1): the L8 sentence in its approved words (DR-392 says "Rule 23.12's"; the words are this rule's)
              'L8 signs a landscape frame’s top right corner, the one mark outside the safe area, and an upright frame '

@@ -322,7 +322,7 @@ page. The renderer is `renderers/slide-deck.mjs`.
    slide's notes page.
 4. **The run.** `node work/build/app-kit/oa-app.mjs build A92 --spec-dir MY-FOLDER --out MY-OUT --exports MY-EXPORTS
    --no-plates`: the slides' PNGs, `<date>_<export_name>.pptx` and `.pdf`.
-5. **The checks.** The build stops on a word outside the slide's live area, under 28 px or a stand-in; a data slide's
+5. **The checks.** The build stops on a word outside the slide grid's margins, under 28 px or a stand-in; a data slide's
    measure line or evidence line on a second line; a chart past 984 px; a .pptx python-pptx or LibreOffice cannot read; a
    slide PDF with fewer than two pages a slide or failing veraPDF's PDF/UA-1. Then `check-dimensions.py --exports
    MY-EXPORTS` and `export_checks.py MY-OUT MY-EXPORTS`, as for a print piece.

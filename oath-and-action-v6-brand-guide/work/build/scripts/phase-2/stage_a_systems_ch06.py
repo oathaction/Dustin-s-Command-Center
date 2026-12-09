@@ -580,7 +580,7 @@ def build(ctx):
                 'id': '06.2', 'title': 'Take every size from the type scale.',
                 'rule': ['Set text in the fourteen styles of the scale, with no sizes between them. On a web page, display '
                          'styles grow with the window from 390 to 1440 px wide, and every size is in rem so it follows the '
-                         'reader’s text setting. A fixed artboard, such as a card, an email or a social image, takes fixed '
+                         'reader’s text setting. A fixed artboard, such as a card or a social image, and an email take fixed '
                          'sizes from the same scale: up to 600 px wide, each style’s phone floor, and from 1,200 px wide, its '
                          'desktop ceiling. Print pieces set type in points.'],
                 'tokens': [f'oa.type.{k}' for k, _, _ in STYLES],
@@ -803,8 +803,8 @@ def build(ctx):
             {
                 'id': '06.9', 'title': 'Set email type in the system font stack.',
                 'rule': ['Many mail apps ignore web fonts, so email sets headlines and body text in Helvetica, Arial, '
-                         'sans-serif, and quotations in Georgia Italic. An email is a fixed artboard 600 px wide, so it takes '
-                         'the scale’s phone floor sizes, as Rule 06.2 sets out. Chapter 22 shows the full template.'],
+                         'sans-serif, and quotations in Georgia Italic. An email runs to 600 px wide and narrows with a phone’s screen '
+                         '(Rule 22.8), so it takes the scale’s phone floor sizes, as Rule 06.2 sets out. Chapter 22 shows the full template.'],
                 'tokens': ['oa.font.family.emailSans', 'oa.font.family.emailQuote'],
                 'why': {'text': ['A mail app that cannot load a web font falls back to a face of its own choosing, often a '
                                  'serif. The system stack names the fallback in advance, so every reader sees a face we chose. '
@@ -820,7 +820,7 @@ def build(ctx):
                 'specs': [
                     {'label': 'Headlines and body', 'value': 'Helvetica, Arial, sans-serif', 'token': 'oa.font.family.emailSans'},
                     {'label': 'Quotation', 'value': 'Georgia, serif, italic', 'token': 'oa.font.family.emailQuote'},
-                    {'label': 'Width', 'value': '600 px', 'token': None},
+                    {'label': 'Width', 'value': 'At most 600 px, narrowing to 375 px (Rule 22.8)', 'token': None},
                     {'label': 'Sizes', 'value': 'The phone floor: headline 26 px, quote 24 px, body 17 px', 'token': 'oa.type.h3'},
                 ],
                 'related': ['02', '22'],
@@ -864,8 +864,8 @@ def build(ctx):
         ],
         'extras': [
             {'after_rule': '06.2', 'specimen': 's-06-artboards', 'label': 'Sizes for fixed artboards',
-             'caption': 'Every style’s size on a web page and on a fixed artboard, such as a card, an email or a social '
-                        'image. Between 600 and 1,200 px, take each style’s size from either column. Print pieces set type '
+             'caption': 'Every style’s size on a web page and on a fixed artboard, such as a card or a social image, and '
+                        'in an email. Between 600 and 1,200 px, take each style’s size from either column. Print pieces set type '
                         'in points, with all text at 10 pt or larger.'},
         ],
         'sources': [src,

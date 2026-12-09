@@ -700,7 +700,7 @@
       },
       "correct": {
         "specimen": "s-22-10-correct",
-        "caption": "The email’s end on a phone: the step and its ask, the sign-off and the footer with its slots."
+        "caption": "The email’s end on a phone: the step and its ask, the lockmark and tagline, and the footer with its slots."
       },
       "failure": {
         "specimen": "s-22-10-failure",
@@ -716,7 +716,7 @@
           "value": "Newsprint, under a 1 px Stone hairline, 32 px above and below"
         },
         {
-          "label": "Sign-off",
+          "label": "Lockmark and tagline",
           "value": "The lockmark at 24 px, 12 px of space and the tagline"
         },
         {

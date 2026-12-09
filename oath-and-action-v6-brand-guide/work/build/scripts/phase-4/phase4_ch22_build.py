@@ -938,7 +938,7 @@ R['22.10'] = {
     'specs': [('Ask', 'Pillar Red, White words at 19 px bold, 12 by 16 px of padding, 48 px tall, a 1 px Charcoal keyline '
                       'on Newsprint'),
               ('Footer', 'Newsprint, under a 1 px Stone hairline, 32 px above and below'),
-              ('Sign-off', 'The lockmark at 24 px, 12 px of space and the tagline'),
+              ('Lockmark and tagline', 'The lockmark at 24 px, 12 px of space and the tagline'),
               ('Postal address', '“the sender’s current street address, a Post Office box the sender has accurately '
                                  'registered with the United States Postal Service, or a private mailbox the sender has '
                                  'accurately registered with a commercial mail receiving agency that is established pursuant to '
@@ -948,7 +948,7 @@ R['22.10'] = {
               ('Slots', 'Sample words with the Illustrative label; the comment above each names it')],
     'builders': ['Fill every slot with your sending service’s merge tags, then search the file for the word Illustrative '
                  'before you send.'],
-    'correct_caption': 'The email’s end on a phone: the step and its ask, the sign-off and the footer with its slots.',
+    'correct_caption': 'The email’s end on a phone: the step and its ask, the lockmark and tagline, and the footer with its slots.',
     'correct_alt': 'The end of the email at 375 px: the step and the red Comment button, then a footer on Newsprint with '
                    'the lockmark, the tagline, why the reader gets the email, a labeled postal address and three links.',
     'failure_caption': '<strong>Fails Rule 22.10.</strong> The footer shows a raw merge token, and no postal address.',

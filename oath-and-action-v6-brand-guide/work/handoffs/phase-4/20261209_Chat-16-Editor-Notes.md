@@ -10,6 +10,8 @@ S1 done, 15:11 UTC
 
 List written, 15:25 UTC
 
+Apply words done, 15:40 UTC (section 7.1; the file-by-file lines are under "## Apply pass").
+
 ## Routine calls
 
 - D4-xxx | Rule 25.7's two pieces are named "Printed poster, 24 by 36 in" and "Photograph form, 24 by 36 in", with the switches "the printed poster" and "the photograph form" | The rule's own two terms, as its specification rows and its distance table already use them ("Headline, printed poster", "Headline, photograph form"), in the opener's "Poster, 24 by 36 in" form.
@@ -110,3 +112,20 @@ By category: (a) one fact with two values, R16-04, R16-09 and R16-12; (b) one th
 - **Rule 04.7’s why** says a lettered avatar would set its capitals “under the 14 px floor”, where Rule 06.3 sets 13 px for text. Chapter 04 lies outside the read; I did not check it against chapter 03’s minimums.
 
 List written, 15:25 UTC
+
+## Apply pass (section 7.1; DR-442 to DR-453)
+
+Dustin answered "Read list: R16-01 to R16-12 by name as recommended" (R16-08 option A, the kit's, no words of mine). Each file below takes only its row's proposed words.
+
+- `work/build/guide/front/edition.json` (R16-01, `type_row`): done, 15:38 UTC. JSON loads; one line changed.
+- `work/build/guide/front/where-to-start.json` (R16-02, `routes[1].steps[6]`): done, 15:38 UTC. JSON loads; `#web` is chapter 20's section id on `c16/m2/guide.html`.
+- `work/build/scripts/phase-4/phase4_ch16_build.py` (R16-03: 16.10 "Title and end frames", 16.11 rule, "Burned-in captions" and correct caption; R16-10: 16.10 "Name plate"): done, 15:38 UTC. `--check` builds 13 rules and 28 specimens with no fault; 16.11's alt already said "caption zone" and needed nothing.
+- `work/build/scripts/phase-4/phase4_ch23_build.py` (R16-03: 23.11 rule; R16-09: 23.4 "Bio"): done, 15:38 UTC. `--check` builds 24 rules and 51 specimens, 0 waiting.
+- `work/build/scripts/phase-2/stage_a_systems_ch06.py` (R16-04: Rule 06.2's rule, Rule 06.9's rule and Width row, and `s-06-artboards`' caption): done, 15:39 UTC. The file parses; it has no `--check`, so the main session's systems chain is its first full run. The plate's caption reads "Every style’s size on a web page and on a fixed artboard, such as a card or a social image, and in an email." It takes "in" before "an email", which the rule's words do not need, so that the line never reads "on an email". Nothing else in chapters 05 to 07 changed; the extra plate's label "Sizes for fixed artboards" and Rule 06.2's builders line ("On a fixed artboard, override only the size") name no email and stand.
+- `work/build/scripts/phase-4/phase4_ch24_words.py` (R16-06: Rule 24.1's rule, spec label and correct caption): done, 15:39 UTC. `--check`: 13 rules, 27 specimens, 0 waiting, 0 words not written. The plate draws the live area as a box with no label of its own, so no plate word changes. The kit's renderer `report-page.mjs` still says "live line" in its comments and in one fault message ("words outside the live line"), which a producer can read. That is the main session's to rename with the README line, if it wants.
+- `work/build/scripts/phase-4/phase4_ch25_words.py` (R16-05: the intro and Rule 25.1's title; R16-06: Rule 25.1's builders line; R16-12: the opener's slide name and alt, and Rule 25.5's rule; R16-08 option A, DR-449, with CD16-S2: `PIECES['P01']['legends']['grid']`): done, 15:40 UTC. The grid now has two lines. First comes "Live area: every word sits 0.5 in or more inside the trim.", word for word as the front's and back's, so the kit numbers it 1. Then comes "Twelve columns of 31 pt, from x 54 to 558.", with a no-break space between "to" and "558". The order matches the kit's new layers in `print-piece.mjs`. `--check`: 9 rules, 19 specimens, 0 waiting, 0 words not written. The legends print in the guide only after the main session's kit build of A45.
+- `work/build/scripts/phase-4/phase4_ch22_build.py` (R16-07: Rule 22.10's spec label and correct caption): done, 15:40 UTC. `--check`: 11 rules, 25 specimens, 0 waiting. The rule's verb, "Sign off with the lockmark and the tagline", stands, as the list proposed.
+- `work/build/scripts/phase-4/phase4_ch20_build.py` (R16-11: Rule 20.10's why): done, 15:40 UTC. `--check`: 11 rules, 24 specimens.
+- Every new word, read by script over the diff of the eight files (`/tmp/claude-0/s/882756474319/scratchpad/c16/editor/apply.diff`, 37 lines added): no em or en dash, no stand-in, no filler word or corporate verb; the two JSON files load. Read by eye against chapter 02. Each word is the read list's, except the "in" in `s-06-artboards`' caption, explained above. I made no change outside these rows. The README line (R16-06), the kit's key (R16-08) and every generator, chain and run order belong to the main session.
+
+Apply words done, 15:40 UTC

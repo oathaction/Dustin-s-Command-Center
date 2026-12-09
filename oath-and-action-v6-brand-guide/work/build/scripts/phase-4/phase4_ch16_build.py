@@ -669,11 +669,11 @@ R['16.10'] = {
               ('Forms', 'Dustin on camera as host; his voice over charts and atlas views'),
               ('First sentence', 'Asks or answers the question'),
               ('Charts', 'From the chart kit, each with its source line on screen while it shows (Rule 13.6)'),
-              ('Name plate', '“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it in the lower third, clear of each platform’s buttons and the captions'),
+              ('Name plate', '“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions'),
               # DR-392 (Q14d-1): the Signature row in its approved words
               ('Signature', 'L8, the monogram, on a landscape frame, 24 px in from the side and wholly above the graphics-safe area; an upright frame carries none (Rule 12.3)'),
               ('Ending', 'The step, then the end frame. A process piece names the step and leaves the position to the viewer (Rule 01.22); a position piece shows its label before the ask (Rule 01.23)'),
-              ('Title and end frames', 'Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its caption-safe area, the part no app button or crop covers (Rule 16.11)'),
+              ('Title and end frames', 'Chapter 23, at 1920 by 1080 and 1080 by 1920, each with its safe area, the part no app button or crop covers, and its caption zone (Rules 16.11 and 23.11)'),
               ('Music', 'Under the voice, and silent while a figure is read')],
     'builders': 'Write the question first, then the one sentence that answers it, and build the script from that '
                 'sentence outward.',
@@ -743,7 +743,7 @@ R['16.11'] = {
              'TikTok and Instagram, where we '
              'found no way to upload a file, turn on the app’s own captions and correct every word before publishing. '
              'Treat any automatic caption as a first draft. Burn captions in only where a platform offers neither, inside '
-             'chapter 23’s caption-safe area, the part of the frame no app button or crop covers, and leave closed '
+             'chapter 23’s caption zone, the band where a player’s or an app’s captions land, and leave closed '
              'captions off that video, so each line shows once. Put a sound that matters, such as a gavel, in square brackets, and name a speaker who is '
              'off screen.'],
     'why': 'Automatic captions mishear names and numbers, and a misheard number tells a viewer who cannot hear something '
@@ -754,7 +754,7 @@ R['16.11'] = {
               ('Files', 'WebVTT (<code>.vtt</code>) on our pages; YouTube takes <code>.vtt</code>, <code>.srt</code> and other formats (YouTube Help, retrieved November 21, 2026); LinkedIn takes <code>.srt</code> on desktop (LinkedIn Help, retrieved November 21, 2026); X takes <code>.srt</code> (X Help, from a search, since it would not open to us)'),
               ('TikTok and Instagram', 'The app’s own captions, corrected word for word; we found no caption file upload on either (each from a search of its help pages, November 21, 2026)'),
               ('Automatic captions', 'A first draft only'),
-              ('Burned-in captions', 'Only where a platform offers neither, inside chapter 23’s caption-safe area, with closed captions off'),
+              ('Burned-in captions', 'Only where a platform offers neither, inside chapter 23’s caption zone, with closed captions off'),
               ('Lines', 'Two at most, broken at a phrase, about 34 characters each in a 1080 by 1920 frame and about 42 in a 1920 by 1080 frame'),
               ('Type', f'Inter 600 in Newsprint on a Charcoal band, {R_NC} to 1; 37.5 px on a 43.125 px line in a 1080 by 1920 frame, the type scale’s 20 px phone step and its 1.15 line height drawn 1.875 times, so a 390 px phone plays it at 13.5 px; 40 px on a 46 px line in a 1920 by 1080 frame, the same step drawn twice; chapter 23 sets the size for any other frame', 'oa.color.surface.charcoal'),
               ('Sounds and speakers', 'Sounds in square brackets when they carry meaning; speakers named when off screen'),
@@ -764,7 +764,7 @@ R['16.11'] = {
                 'it uploads.',
     'correct_caption': 'A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform '
                        'that takes no caption file and draws no captions of its own. We burned its captions in from the '
-                       'checked WebVTT file beside it, inside the caption-safe area on a Charcoal band, and left closed '
+                       'checked WebVTT file beside it, inside the caption zone on a Charcoal band, and left closed '
                        'captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, '
                        'TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.11.</strong> Nobody checked the automatic caption, so a fall of 3.7 points '
