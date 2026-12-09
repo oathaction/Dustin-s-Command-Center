@@ -78,11 +78,17 @@ PIECES = {
         'title': 'Reform 101: Open primaries, explained',
         'front': {
             'masthead': 'Explain',
+            # ED15c-2 (chat 15d): the alt names each line the front draws, so the kit's list after it ("Its words:")
+            # holds no word cut from its line: the tracker's six steps in S107's form, the as-of date and the card's
+            # head with their labels, and the footer's labeled web address.
             'alt': ('The front of a one-page explainer on Newsprint: our Explain masthead, the headline Open primaries, '
-                    'explained., three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, the '
-                    'last under an Illustrative label, a tracker for H.99011, an Illustrative bill, at step 2 of 6, and '
-                    'a card under a red band, with an Illustrative label, asking for written testimony by December '
-                    '14.'),
+                    'explained., and three numbered blocks headed 01 The rule now, 02 Which primary and 03 The bill, '
+                    'the last under an Illustrative label. A tracker for H.99011, an Illustrative bill, follows at Step '
+                    '2 of 6: Hearing, with six numbered steps: 1, filed, done on March 3, 2025; 2, hearing, now; 3, '
+                    'committee vote; 4, first chamber; 5, second chamber; 6, governor, each not yet, as of December 1, '
+                    '2026, under an Illustrative label. A card under a red band, headed Your move with an Illustrative '
+                    'label, asks for written testimony by December 14, and a footer holds our tagline, the date and our '
+                    'web address with its Illustrative label.'),
             'masthead_read_aloud': 'Oath & Action, Explain',
             # Rule 01.21 (addendum 7.2, ED15-1): the short line above the headline is the kicker; the date moves to the
             # foot. The sheet is dated December 5, 2026, the day its last source was read (Louisiana's page, ST-1),
@@ -153,7 +159,8 @@ PIECES = {
             'alt': ('The back of the explainer on Newsprint: a bar chart of the 50 states by primary type on December 1, '
                     '2026, closed 9, partially closed 9, partially open 4, open to unaffiliated voters 8, the dark bar '
                     'for Massachusetts’s type, open 15 and multi-party 5, then what each type means, a note on '
-                    'Louisiana and the sources.'),
+                    'Louisiana and the sources, and a footer with our tagline, the date and our web address with its '
+                    'Illustrative label.'),
             'kicker': 'Primary types by state',
             'evidence_label': 'Finding',
             'grade_line': 'Documented: a federal table of state laws and two newer laws',
@@ -214,11 +221,19 @@ PIECES = {
         'legend': 'Live area: every word sits 0.5 in or more inside the trim.',
         # The grid view (Rule 25.1's plate): its alt and each style's name, printed with its size and leading.
         'grid': {
-            'alt': ('The explainer’s front beside the print scale: the twelve-column grid from x 54 to 558 drawn over the '
-                    'sheet, and each type style named with its size and leading in points, set in the explainer’s own '
-                    'words.'),
+            # ED15c-2 (chat 15d): the view draws a blank Letter sheet, not the front; the alt says so.
+            'alt': ('A blank Letter sheet beside the print scale: twelve columns from x 54 to 558, the 16.5 pt baselines '
+                    'and a line 0.5 in inside the trim drawn over the sheet, and each type style named with its size and '
+                    'leading in points, its sample set in the explainer’s own words.'),
             'styles': {'display': 'Display', 'headline': 'Headline', 'h3': 'Subhead H3', 'quote': 'Quote',
                        'intro': 'Intro', 'h4': 'Subhead H4', 'body': 'Body', 'caption': 'Caption', 'label': 'Label'},
+            # ED15c-2 (chat 15d): three samples set whole. Quote: the cut to two words left What the hanging; 18
+            # characters, under the engineer's estimate of about 30 at 21 pt in 360 pt. Subhead H3 and Body: their cuts
+            # repeated the Headline's and the Intro's words, which the kit's list keeps once, so each name stood in it
+            # with no sample; H3 takes the whole headline (26 characters at 20 pt) and Body a block's own words (60
+            # characters at 11 pt). The other samples keep the cut.
+            'samples': {'h3': 'Open primaries, explained.', 'quote': 'What the rule says',
+                        'body': 'In Massachusetts, a party’s members vote only in its primary'},
         },
         # One line for each overlay layer, by view, in the order the renderer draws them.
         'legends': {'front': ['Live area: every word sits 0.5 in or more inside the trim.'], 'back': ['Live area: every word sits 0.5 in or more inside the trim.'],
@@ -227,9 +242,11 @@ PIECES = {
     # ============================================================================== P02, the letterhead
     'P02': {
         'name': 'Letterhead',
-        'alt': ('A Letter page on white with the wordmark at its head and the web address at the right, a letter dated '
-                'December 5, 2026 to an Illustrative committee chair, signed by Dustin Cathcart, Founder and Editor, and '
-                'a footer with our tagline and our editorial commitment.'),
+        # ED15c-2 (chat 15d): the alt names our name beside the web address and each of the three Illustrative labels.
+        'alt': ('A Letter page on white: the wordmark at its head, with our name and web address at the right; a letter '
+                'dated December 5, 2026 to a committee chair about the hearing on H.99011, signed by Dustin Cathcart, '
+                'Founder and Editor; and a footer with our tagline and our editorial commitment. The web address, the '
+                'chair and the bill carry Illustrative labels.'),
         'switch': 'Show the live area',
         'legends': {'letter': ['Live area: every word sits 0.5 in or more inside the trim.']},
         'masthead': [[_run('Oath & Action')], [_run(ADDRESS, LABEL)]],
@@ -256,9 +273,11 @@ PIECES = {
     # ============================================================================== P03, slide: cover
     'P03': {
         'name': 'Slide, cover',
+        # ED15c-2 (chat 15d): the alt holds the hearing's line whole, as the slide draws it either side of the bill's
+        # label, so the kit's list keeps no half of it.
         'alt': ('A slide on Prussian, our dark blue, with the wordmark, the kicker Explainer · Open primaries, the title '
-                'Who votes in the primary that decides the seat?, our tagline and a line naming the hearing on H.99011, '
-                'an Illustrative bill, on December 15, 2026.'),
+                'Who votes in the primary that decides the seat?, our tagline and the line For the committee’s hearing '
+                'on H.99011, an Illustrative bill, on December 15, 2026.'),
         'legends': {'cover': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'wordmark_read_aloud': WORDMARK_READ,
         # Rule 01.21: a content label, then the topic after a middle dot; the hearing's date moves to the audience line.
@@ -313,8 +332,8 @@ PIECES = {
         # ST-10 and CE-2: the slide's own title; the figures stay in the chart's sentence.
         'alt': ('A slide on Newsprint headed 03 Who votes, with the evidence label Finding, the title The age gap in '
                 'reported voting grew., a dumbbell chart of reported voting by age group in the 2020 and 2024 general '
-                'elections, in which the gap between citizens 18 to 24 and 65 and over grows from 23 to 27 points, and '
-                'a short source line naming the Census Bureau’s survey.'),
+                'elections, in which the gap between the youngest and the oldest groups grows from 23 to 27 points, '
+                'and a short source line naming the Census Bureau’s survey.'),
         'legends': {'data': ['The slide grid’s margins: 120 px at the sides, 96 px at the top and foot.']},
         'evidence_label': S04['evidence_label'],
         'grade_line': S04['grade_line'],
@@ -408,12 +427,16 @@ PIECES = {
     'P07': {
         'name': 'Table tent',
         'alts': {
-            'flat': ('The tent’s flat sheet, 11 by 17 in: face A upside down above the dashed score at 8.5 in, reading '
-                     'Write your name beside the hearing you will speak at., and face B upright below it, reading Sign in here before '
-                     'the workshop starts., each with the Illustrative workshop’s place and our wordmark.'),
-            'standing': ('The tent’s two faces standing upright side by side: face A, for people arriving, reads Write '
-                         'your name beside the hearing you will speak at., and face B, toward the room, reads Sign in here before the '
-                         'workshop starts., each naming the Illustrative workshop at Wrenfield Public Library.'),
+            # ED15c-2 (chat 15d): each face's kicker named on its own face, so Sign in here and Testifying for the first
+            # time? each read where they print.
+            'flat': ('The tent’s flat sheet, 11 by 17 in: face A upside down above the dashed score at 8.5 in, its '
+                     'kicker Sign in here over Write your name beside the hearing you will speak at., and face B upright '
+                     'below it, its kicker Testifying for the first time? over Sign in here before the workshop starts., '
+                     'each with the Illustrative workshop’s place and our wordmark.'),
+            'standing': ('The tent’s two faces standing upright side by side. Face A, for people arriving, has the kicker '
+                         'Sign in here over Write your name beside the hearing you will speak at. Face B, toward the '
+                         'room, has the kicker Testifying for the first time? over Sign in here before the workshop '
+                         'starts. Each names the Illustrative workshop at Wrenfield Public Library.'),
         },
         'switch': 'Show the two faces',
         'legends': {'flat': ['Face A, turned upside down above the score.', 'Face B, upright; the score at 8.5 in.'],
@@ -798,9 +821,12 @@ R['25.7'] = {
               ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
     'builders': ['Print a corner of the poster at full size and read it from across the room.'],
     # DR-424 and the main session's call (chat 15d): the plate draws the two forms at one scale, the printed form first,
-    # then the distance table. The scale's words wait on the plate's measure at 1,440 and 390 px (the editor's Requests).
+    # then the distance table. ED15d-1 (the main session's measure on a built page, 01:19 UTC): each view draws at 0.152
+    # of true size at 1,440 px, 0.117 at 1,024, 0.127 at 390 (one to a row under 35.5em) and 0.114 at 360. The caption
+    # names the scale at 1,440 and 390 px, in the opener caption's words for its 0.153 and 0.125.
     'correct_caption': ('First the printed poster, with no photograph and its headline at 288 pt, then its photograph '
-                        'form, whose labeled frame holds a commissioned picture’s place, both at one scale. Under them, '
+                        'form, whose labeled frame holds a commissioned picture’s place, both at one scale: about a '
+                        'seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone. Under them, '
                         'the distance table gives each line’s size and the distance it reads from.'),
     'correct_alt': ('Two tall posters at one scale. The printed poster comes first, with a two-line headline set large '
                     'at the top, then the date, time and place in large type, a three-part agenda and a card under a '

@@ -205,6 +205,14 @@ SC = (f'.pg{{fill:{ctx.v("oa.color.surface.newsprint")};stroke:{ctx.v("oa.color.
 WM = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
 
 
+# Rule 25.7's plate on phones (chat 15d, the engineer's measure, the main session's edit): under 35.5em the poster's two
+# views stack one to a row at the column's full width, as the opener sets the poster on its own row (CD15c-M2). At 390 px
+# each draws 294 px wide (0.128 of true size), at 360 px 264 px (0.115); from 35.5em up the pair stays side by side.
+# Attribute selectors, since the page renames specimen classes; div...[data-oa-app] outranks the plate style's nowrap.
+PHONE_STACK_257 = ('@media (max-width:35.49em){div[data-oa-app="A48"][data-oa-app]{flex-wrap:wrap}'
+                   '[data-oa-app="A48"]>[data-oa-page-frame]{min-width:100%}}')
+
+
 def css(extra=''):
     return f'<style>{BASE}{extra}</style>'
 
@@ -278,7 +286,7 @@ RULES = {
     '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
     # DR-424 (chat 15d): the printed form (no photograph) first, then the photograph form a commissioned picture fills
-    '25.7': dict(apps=[('A48', ['poster', 'photograph'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4'])),   # CR-M4
+    '25.7': dict(apps=[('A48', ['poster', 'photograph'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4']), css=PHONE_STACK_257),   # CR-M4
     # 15c-GC-2 (chat 15d): the tent's views share one row, 80.6 and 163.4 px wide at a 360 px window, too narrow for a 13 px
     # key with a place clear of the standing faces' words, so the plate places them with no overlay (DD12b-Q3)
     '25.8': dict(apps=[('A49', ['flat', 'standing'])], switch='none', fail='upside_down', related=(['03'], ['03.2'])),
@@ -538,7 +546,7 @@ def correct(rid):
     parts = [app(a, keys, r.get('switch')) for a, keys in r['apps']]
     if r.get('drawing'):
         parts.append(DRAWINGS[r['drawing']]())
-    html = css(SC) + '<div class="w">' + ''.join(parts) + '</div>'
+    html = css(SC + r.get('css', '')) + '<div class="w">' + ''.join(parts) + '</div>'
     return spec(f's-25-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
                 notes='Drawn by the application kit.' if r['apps'] else 'A table this generator writes from the files it names.')
 

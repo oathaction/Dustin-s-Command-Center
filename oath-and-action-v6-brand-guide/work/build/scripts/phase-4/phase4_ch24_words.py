@@ -1239,7 +1239,8 @@ R['24.5'] = {
     # Rule 24.5's plate holds two views, each named by its own alt (the same words as VIEW_ALTS below).
     'view_alts': {
         'p01-masthead': ('The top of the cover: the Oath & Action masthead, the issue number 01 at the '
-                         'right, the kicker Report · The Public Record and the title The decision behind the service.'),
+                         'right, the kicker Report · The Public Record with its Illustrative label, and the title The '
+                         'decision behind the service.'),
         'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the '
                      'three parts and the date at the lower left, and a large Charcoal ampersand running off the lower '
                      'right corner.'),
@@ -1696,33 +1697,48 @@ VIEW_ALTS = {
     'system': ('A verso and a recto of the report with the grid drawn over them: the trim and bleed, a 60 pt margin at '
                'each outside edge and 48 pt at the fold, and twelve columns across each page.'),
     'p05-rail': ('Page 5’s main column beside its margin rail at true size, under the baseline grid: each definition '
-                 'starts on the line of the sentence it explains.'),
+                 'starts on the line of the sentence it explains, and the rail ends on the pointer See page 10, every '
+                 'step and owner.'),
     'p02-map': ('The booklet map: Research brief 01’s twenty pages as small outlines in pairs, the four dark pages '
-                'filled, each part bracketed by its name over its pages, and the page numbers underneath.'),
+                'filled, each part’s pages bracketed under its numeral, 01, 02 or 03, the two last pages under the '
+                'words Back pages, and each page’s number underneath.'),
+    # ED15c-2 (chat 15d): each part view's alt names every line it draws, so no run hangs alone in the words list
+    # the kit adds after it ("Its words:"): a kicker with its Illustrative label, a two-line headline whole, a bar's
+    # value with its unit.
     'p01-masthead': ('The top of the cover: the Oath & Action masthead, the issue number 01 at the right, '
-                     'the kicker Report · The Public Record and the title The decision behind the service.'),
+                     'the kicker Report · The Public Record with its Illustrative label, and the title The decision '
+                     'behind the service.'),
     'p01-crop': ('The cover in its crop-of-B form: the masthead, the title, a line on what the brief follows, the three '
                  'parts and the date at the lower left, and a large Charcoal ampersand running off the lower right '
                  'corner.'),
     'p03-finding': ('Page 3’s first finding at true size: the figure 0 with its unit, hours a week, the head Open while '
                     'Maria T. is free, two sentences and the line Part one, pages 4 to 7.'),
-    'p04-numeral': ('Page 4’s question and numeral on Charcoal at true size: Who do they answer to? in large light type '
-                    'with the numeral 01 and the Explain pillar icon.'),
-    'p05-photo': ('Page 5 in its photograph form: the headline, the quote, a 3:1 frame marked Placeholder with the shot '
-                  'written in it, and three short columns of text.'),
+    'p04-numeral': ('Page 4’s question and numeral on Charcoal at true size: the numeral 01 and the Explain pillar icon '
+                    'with its name, then the kicker The question with its Illustrative label over Who do they answer '
+                    'to? in large light type.'),
+    'p05-photo': ('Page 5 in its photograph form: the kicker A resident’s question with its Illustrative label, the '
+                  'headline The hours a service keeps shape a resident’s day., the quote and the resident’s name, a 3:1 '
+                  'frame marked Placeholder with the shot written in it, three short columns of text, and the running '
+                  'foot Part one: The question.'),
     # CD-S16 (chat 15c): the view runs from the kicker to the source line (CD-S9), in the page's order.
-    'p11-head': ('Page 11 at true size from its kicker to its source line: the spread’s headline The council sets the '
-                 'hours that 40 of 100 units buy., the measure line and the reading guide, then the evidence label '
-                 'Illustration with its grade line, three bars, public hours 40 units, the dark bar, facilities 35 and '
-                 'access 25, the notes and the source line. The reading guide serves the whole spread, so it also '
-                 'names the lanes on page 10.'),
-    's06-figures': ('The case study spread’s two figures on one baseline: 20, units of 100 left after the bills, on the '
-                    'left, and 0, hours a week open while she is free, on the right, each beside its chart’s title.'),
-    'p16-card': ('Page 16’s ask card at true size: a thin red band across its top, the day 10 set large beside Tuesday, '
-                 'November 2026 and 7 p.m., the place, and the step to sign in with the town clerk by 6:45 p.m.'),
+    'p11-head': ('Page 11 at true size from its kicker to its source line: the kicker The budget with its Illustrative '
+                 'label, the spread’s headline The council sets the hours that 40 of 100 units buy., the measure line '
+                 'and the reading guide, then the evidence label Illustration with its grade line and the Illustrative '
+                 'data label, three bars, public hours 40 units, the dark bar, facilities 35 units and access 25 units, '
+                 'the notes and the source line. The reading guide serves the whole spread, so it also names the lanes '
+                 'on page 10.'),
+    's06-figures': ('The case study spread’s two figures on one baseline, each under the evidence label Illustration '
+                    'with its grade line and beside its chart’s title: 20 on the left, beside Maria T.’s household '
+                    'keeps 20 units of 100 after the bills., and 0 on the right, beside She is free for none of the 40 '
+                    'hours a week the service is open.'),
+    'p16-card': ('Page 16’s ask card at true size: a thin red band across its top, the head Town council meeting, the '
+                 'day 10 set large beside Tuesday, November 2026 and 7 p.m., the place, and the step to sign in with '
+                 'the town clerk by 6:45 p.m.'),
     'p19-strip': ('The foot of page 19 at true size: the colophon’s five lines over our editorial signature, the '
                   'wordmark and the tagline, with the lockmark at the right.'),
-    'p18-table': 'The top of page 18’s sources table at true size: two rows, each naming a record and its source.',
+    'p18-table': ('The top of page 18 at true size: the kicker Sources and methods with its Illustrative label, the '
+                  'headline Where each figure in this brief comes from., and the sources table’s first two rows under '
+                  'its heads Record, Source and Read, each naming a record, its source and the date we read it.'),
 }
 
 if __name__ == '__main__':
