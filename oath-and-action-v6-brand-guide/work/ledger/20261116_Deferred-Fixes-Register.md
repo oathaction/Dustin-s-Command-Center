@@ -1514,3 +1514,40 @@ Rows from chat 15c's notes ("Not fixed" in `work/handoffs/phase-4/20261205_Chat-
 | DD15b-1 | Page 10's evidence line on 82.5 pt, the drawing from 99 | Closed (C-275) |
 | ED15b-1 | The editor keeps D4-1206: no measured figure in Rule 24.4 | Closed |
 | DD15-2 | The four-width check on 0a2a7db1 fails on six faults in chapters 24 and 25 (D4-1282); none is a sideways scroll or a word under 13 px outside a picture; it closes with the apply pass's passing check | Open, chat 15d |
+
+## Chat 15d: board 3's apply pass, the six check faults and version 20 (December 9, 2026)
+
+Rows from chat 15d's notes ("Not fixed" in `work/handoffs/phase-4/20261209_Chat-15d-Editor-Notes.md`, `-Engineer-Notes.md` and `-Main-Session-Notes.md`), the creative director's look (`20261209_Chat-15d-CD-Look.md`) and the main session's calls (the decision log's chat 15d section, D4-1288 to D4-1342). Written by the main session; this chat ran no clerk.
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| B2 | Board 3, B2 (DR-428); the engineer's list (its notes, "B2 list") | `renderers/video-frame.mjs`, `alt_misses()` behind `OA_ALT_WHOLE_RUN` (off); one approved alt, A35's x-grid | The whole-run alt rule holds for A44 to A49 only; turned on for every application, it changes one approved alt (A35's x-grid gains a period) | Turn the switch on by default, run chapter 23's order, and write the README line (EN15d-2) | DR-432 (Q15d-3) holds that one change for Dustin's word on the list | For Dustin: reply "B2 list approved" |
+| EN15d-2 | The engineer, item 8 | `work/build/app-kit/README.md`, "The checks" | The section does not say the whole-run rule yet | One line, written when B2 lands | Waits on B2 | Open, with B2 |
+| EN15d-3 | The strict build's note (DR-271) | Chapter 25 | 241,950 bytes against its 240,000 allocation (101 percent), reported, not failed | Trim inside the chapter, or move allocation from chapter 24 (92,639 bytes to spare) on Dustin's word | The allocations are approved figures (G3-07, DR-405 to DR-407); DR-271 fixes only the page's 16 MB, and the page of record is 15,395,211 bytes (D4-1334; C-283) | Note, Phase 5's weight pass |
+| CD15d-S1 | The creative director's look, C25-7 | `s-25-7-correct` at 390 and 360 px | Stacked on a phone, the two posters carry no names, and the caption that tells them apart comes only after the 13-row table | Name each form under its frame, as the opener names its pieces: the printed poster first, then the photograph form. The editor writes the words; the main session or the engineer writes the markup inside the kit's row | It needs new words and markup the generator does not hold, and another look before a four-width check (D4-1337) | Open, chat 16 |
+| CD15d-N1 | The creative director's look, a text search of the page of record | Every chapter 25 plate with "Show the live area": Rules 25.1, 25.4, 25.5, 25.6 and 25.7 | The overlay's legend ("Live area: every word sits 0.5 in or more inside the trim.") never prints, so the key "1" names nothing a reader can read. True before this pass | Print the legend beside the switch, by the legend path chapter 23's generator uses, or draw the overlay with no numeral where it has one key | Outside this pass's changes; not checked in chapters 16 to 23 (D4-1337) | Open, chat 16 |
+| MS15d-1 | The main session, at version 20's publish (D4-1341) | `work/build/scripts/phase-2/guide_build.py`, the page's head | The page carries no `<meta name="claude:search">`, the tag the host asks every published page to carry: two to four plain sentences on what the page is | Write the tag into the build's head after `<title>`, in chapter 02's voice, and carry it in the next strict build and check | Adding it to version 20 alone would make the published page differ from the checked one | Open, chat 16's next build |
+
+### Outcomes of earlier rows
+
+| Code | Outcome | Status |
+|---|---|---|
+| Board 3 | Answered December 9, "Please proceed with all recommendations" (DR-422 to DR-434) | Closed |
+| B1 | Inter's four arrows mapped in the two Latin files (DR-427, DR-431); 10 of the 150 approved A01 to A43 exports differ, each by B1 alone (D4-1322) | Closed |
+| ED15c-2 | The whole-run alt rule for A44 to A49 (the engineer's `whole_runs()`), the editor's read of every A44 to A49 alt whole against the proofs, 17 alts changed and three of A45's grid samples set whole; A46's first sentence one run across the bill's label; A48's pillar line read "Explain, Track, Connect, Act" | Closed |
+| ED15d-1 | Rule 25.7's caption names the scale: about a seventh of true size at 1,440 px and about an eighth at 390 px, from a built page (0.152 and 0.127) | Closed |
+| EN15d-1 | Found by the engineer at item 6; made by the main session: the size choice under forced colors takes ButtonFace and ButtonText, as the turn buttons do; probed at 21 to 1 for its words and check and 14.9 to 1 for its edge on Newsprint, in both schemes | Closed |
+| CD15d-M1 | Rule 25.3's plate places A45's faces with no overlay, as Rule 25.8's does; the second look scores it 4 or more | Closed |
+| CD15d-S2 | A45's Headline sample reads "Open primaries", without the cut comma; the second look scores it 4 or more | Closed |
+| 15c-GC-1 | `check_exempt: ["scale"]` with a print note on the 24 plates the check named (`PRINT_SCALE` in both generators) | Closed (D4-1339) |
+| 15c-GC-2 | Keys sized from each frame's least draw (`min_draw` 122 for A45, A47 and A48); no overlay on Rule 25.8's plate | Closed (D4-1339) |
+| 15c-GC-3 | The folios' own Newsprint ground in Rule 24.3's drawing (`VS`, `.vn`) | Closed (D4-1339) |
+| 15c-GC-4 | The poster's red job named as the explainer's: "the step a reader can take" | Closed (D4-1339) |
+| 15c-GC-5 | `locked` on `s-24-12-failure`; the editor's caption and alt name the changed word without the whole wrong line | Closed (D4-1339) |
+| 15c-GC-6 | The turn buttons take ButtonFace and ButtonText under forced colors: the disabled arrow 13.98 to 1 in forced dark and 14.02 in forced light, from 1.07 | Closed (D4-1339) |
+| DD15-2 | The four-width check of the page of record passed: 4 widths, 466 rules, 946 specimen stages, 0 failures | Closed (D4-1339) |
+| Version 20 | Published privately at 03:42:03 UTC, version 1796787723-0b22, every served hash proved | Closed (D4-1340) |
+| D4-1290 | Round 2's setup script installs `brotli` (D4-1342); unproven until a fresh container builds | Closed, to be seen at chat 16's start |
+| CD-S11 (part), 15b-EV-1, ED15b-2, 15b-MS-2, ER15b-4, ST-6, EP15-4 | Each takes its default (DR-430, board 3's C1): CD-S11 Phase 5's finishing pass; 15b-EV-1 at the file's next write; ED15b-2 if a later review asks; 15b-MS-2 the next shell change; ER15b-4 a check at Phase 5, any fix on Dustin's word; ST-6 a known limit, labeled; EP15-4 Phase 5 | Open, each on its default |
+| EV15c-2 | `pdf_tags.py` not touched this chat | Open, the engineer, at the file's next touch |
+| EN15c-1 | Not touched this chat | Open, chat 16's producer rerun, then Phase 5 |
