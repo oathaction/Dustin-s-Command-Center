@@ -9535,3 +9535,32 @@ DR-417 applied, the open rows that change board 3's pictures, the closing checks
 | D4-1285 | D4-1257 stands as written though CD15c-M2 replaced it: the opener now holds one scale at every width and its caption says so (D4-1275) | The log keeps a call as it was made |
 | D4-1286 | The board's apply pass, the six check faults, ED15c-2 and version 20 run in a fresh chat 15d once Dustin answers board 3; this chat logs his answers and revises handoff V44 in place (V41's precedent, D4-1086) | The apply pass touches approved fonts if B1 is taken and needs a 65-minute check; a fresh context carries it more safely |
 | D4-1287 | Dustin asked for the next chat's prompt on December 8 before answering board 3, so his answers come with chat 15d's first message: V44 is revised in place (no chat has started from it), and chat 15d logs the answers from DR-422 on before any work, asking for them first if the message carries none | D4-1086's precedent; DR-419 |
+
+## Chat 15d, December 8 and 9, 2026 (Phase 4)
+
+Board 3's answers applied, the six check faults and the alt word lists fixed, the four-width guide check, then the chapters page as version 20, on "Oath & Action Brand Polish - Round 2" (DR-300). Handoff V44 sets the chat.
+
+| # | Decision | Source |
+|---|---|---|
+| DR-422 | Board 3, A1: chapters 24 and 25 and the application kit's files A44 to A49 approved as built, with the poster as A3 sets it; they join the settled list once the apply pass's four-width guide check passes | Dustin, December 9: "Please proceed with all recommendations", in answer to the opening reply, which put board 3's reply line before him with A2, B1 and B2 named |
+| DR-423 | Board 3, A2, by name (DR-356): the seven brand colors' print values approved as the values a printer proofs, each marked "to be proofed"; Newsprint prints as a light ink on white uncoated stock; no Pantone ink until a printed proof shows one is needed | The same message |
+| DR-424 | Board 3, A3: the poster prints with no photograph until one is commissioned (A48 as DD15a-4.4's chat 15c A3 sketch sets it, the headline at 288 pt); the guide keeps the labeled placeholder as the poster's photograph form, so a producer with a commissioned picture knows its frame; Q-04 stays open | The same message |
+| DR-425 | Board 3, A4: the poster's headline stays in Inter Tight 800 at chapter 06's spacing; the date, time and place stay in Inter 700; Rules 06.1 and 06.4 keep their words | The same message |
+| DR-426 | Board 3, A5 (information): the producer route for a print piece and a slide stands as built; chat 16's fresh simulated producer reruns it (DR-418) | The same message |
+| DR-427 | Board 3, B1, by name, settled work moved: Inter's four arrows, U+2190 to U+2193, join the guide's two Latin font files (Inter and Inter Tight); every approved chapter and export that draws an arrow is proved and listed; the font manifest and rights rows record the change | The same message |
+| DR-428 | Board 3, B2, by name, settled work moved: at this shared change the kit's alt check counts a run of words as carried only when the alt holds the whole run; every approved alt the change touches is listed for Dustin before it lands | The same message |
+| DR-429 | Board 3, B3 (information): nothing else in approved work | The same message |
+| DR-430 | Board 3, C1: each low item takes its default (CD-S11 Phase 5's finishing pass; 15b-EV-1 at the file's next write; ED15b-2 if a later review asks; 15b-MS-2 the next shell change; ER15b-4 a check at Phase 5, any fix on Dustin's word; ST-6 a known limit, labeled; EP15-4 Phase 5) | The same message |
+| DR-431 | Q15d-2: B1 as described, the variable Inter file's arrows carrying every weight, the two files becoming modified copies of Google's (OFL 1.1; Inter has no reserved name), the manifest and rights rows recording it, and any approved export that draws an arrow listed | The same message |
+| DR-432 | Q15d-3: B2's list of approved alts is posted in this chat as soon as it is known and only that change waits for Dustin's word; the rest of the pass carries on | The same message |
+| DR-433 | Q15d-4: three agent runs (one engineer for every renderer item, the editor, the creative director's look); the main session writes the generators' two declarations (15c-GC-1's print-scale exemptions, 15c-GC-5's "locked" mark) and the specs' markings; the evidence reader runs only if a word that states a figure changes | The same message |
+| DR-434 | Chat 15d's plan as posted: the answers logged; the apply pass under one brief, one lock, one writer per file (board 3's answers, 15c-GC-1 to 15c-GC-6, ED15c-2 with every A44 to A49 alt read whole, B1 and B2); the run orders with every approved export byte for byte except what B1 moves by name; the strict build on a clean worktree; the creative director's look; the four-width guide check after every look; version 20 by patch; the ledgers, the register and handoff V45 | The same message |
+
+### Main session
+
+| # | Decision | Reason |
+|---|---|---|
+| D4-1288 | Chat 15d works on `claude/friendly-brahmagupta-tonmfa` at 89457589 (handoff V44). `get_environment` shows Round 2. The setup script's tools were in place: Ghostscript 10.02.1, veraPDF 1.30.4, `work/extract/atlas-v7-data.json` (2,538,030 bytes), axe-core and the Python packages. The three key tests at 23:27 UTC on December 8: FEC 200, Congress 200, Census 200. The strict build at 23:28 UTC: exit 0, 0 warnings, 15,389,482 bytes, 466 rules, 888 specimens, 0a2a7db1's figures. The browser gate copied to `c15d/browsers.sh` and proved ("OK to open one") | V44 section 2A |
+| D4-1289 | Dustin's opening message carried no board 3 answers, so the main session asked for them before any work, as V44 section 2A and D4-1287 set | V44 section 2A |
+| D4-1290 | The Python `brotli` package installed in this container (pip), since fontTools cannot read or write WOFF2 without it and B1 needs both; proposed for Round 2's setup script at the close | B1 cannot be made or measured without it |
+| D4-1291 | The opening's strict build (`c15d/open/guide.html`) is the before page for the creative director's look, and `git archive` of 89457589's exports and plates into `c15d/before/` holds the before files | DR-394's form: before and after at true size |
