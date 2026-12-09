@@ -9,7 +9,21 @@ Written December 9, 2026 by the chat 15d engineer (one engineer, DR-433). Brief:
 
 ## B2 list
 
-Not written yet.
+**Written 00:32 UTC. For the main session, to go to Dustin (DR-428, DR-432). The switch stays off until his word.**
+
+**The rule as built** (`renderers/video-frame.mjs`, `alt_misses(words, alt, o)`; off by default; on for a build with `OA_ALT_WHOLE_RUN=1`, or for one call with `{ whole: true }`): before the alt is read, the pieces a line draws side by side in one style join into one run (two text pieces join when neither is an axis tick, they share size, weight, ink, ground, part and label, and the second starts on the line the first ends on, at most 0.35 of the line's height after the first's last letter, so a word space joins and a label chip, with its margin, keyline and padding, stays a run of its own). The alt must then hold each run whole, a space or none between its pieces. With the switch off, every alt reads as before.
+
+**How the list was found.** A scratch copy of the project (`$EN/proj`, taken at 00:26 UTC), every application whose renderer calls `alt_misses()` built with the switch off and `--out`, `--exports` and `--plates` in `$EN/b2/` (chapter 22: A22, A23, A25 to A29; chapter 16: A21; chapter 23: s95 first, then A30 to A37 and A38 to A41, A43), each call's drawn words logged, then the rule applied to each approved alt as the kit wrote it (`$EN/b2/analyse.mjs`, results `$EN/b2/all.json`). Every one of the 116 alts the kit read matched its plate in `c15d/before/` word for word, so the survey read the approved alts. A01, A02, A04 to A20 (web pages, the site, the share image, the favicons, the atlas pages) and A03 call no alt check, so the rule touches none of them; A26, A28 and A29 keep the editor's own whole alts and take no kit check.
+
+**What the rule fails: one approved alt.**
+
+| Application and view | The alt as it reads (its end) | The run it misses | Where the alt's words live |
+|---|---|---|---|
+| A35 `x-grid` (chapter 23, Rule 23.5's plate, X's grid of four; a guide view only, no export and no manifest entry) | "… Its words: “…”; “President”; “Step 6 · May 19, 2025”; “The President signed it, and it became”; “Public Law 119-12”; “4 of 4”." | “Public Law 119-12.” (the drawn line ends on a period set in its own piece; the alt's list gives “Public Law 119-12” without it) | The alt's own sentence: `work/build/scripts/phase-4/phase4_ch23_build.py`, `PAGES['A35']['view_alts']['x-grid']` (lines 1044 to 1049, with the AX-1 estimate line added at 1056). The list "Its words: …" is the kit's (`kit-frame.mjs`, AX-3): with the rule on it writes “Public Law 119-12.” in place of “Public Law 119-12” by itself, so no one need write a word; the one byte added is the period. |
+
+**What changes when the switch goes on.** `plates/a35.json`'s `x-grid` alt gains that period; no export, no manifest entry and no other approved alt changes (A21's and A38's source lines, A40's photo 5 and A43's page 6 join pieces under the rule and their alts already hold the whole runs). The joins the rule makes, for the record: A21's four frames and A38's two (the source line's "Table" + "A-1" + ", reported voting …"), A35 slide 5 and x-4 ("Public Law 119-12" + "."), A40 photo 5 (the source's two sentences), A43 page 6 ("oathandaction.org/" + "charts/").
+
+**Chapters 24 and 25** use the rule now (item 7), whatever the switch says.
 
 ## Routine calls
 
@@ -20,6 +34,8 @@ Not written yet.
 ## Done
 
 ## Requests
+
+- **Main session, 15c-GC-3 (item 4), 00:33 UTC: the fault is in `phase4_ch24_build.py`, not in `report-page.mjs`.** The four numbers the check read at 1 to 1 (1.41 on 8) are `s-24-3-correct`'s, which is `d_spreads()` (Rule 24.3's drawing, the generator's `VS` style): each `<b class="vn">` sits inside its page's `<span class="vp vd">` (or `vr`), absolutely placed at `top:56px` under the 52 px page, so it draws on the Newsprint card, but the check's `bgOf()` walks the element's ancestors and finds the dark page's background first. A44's own folios are already light ink on its dark pages (`.rp-dark .rp-foot{color:…on-charcoal}`, `.rp-prussian .rp-foot` white), in the PNGs, PDFs and the reader, so `report-page.mjs` needs no change. **The smallest fix, in `VS`:** give `.vn` its own ground, `background:{ctx.v("oa.color.surface.newsprint")}` (it already spans the page's width, `left:0;right:0`, and draws on Newsprint, so the picture does not change), or place each number outside its page's span. Light ink on the number would make it a real fault (light on Newsprint). Key: `VS`, `.vn`.
 
 ## Not fixed
 
