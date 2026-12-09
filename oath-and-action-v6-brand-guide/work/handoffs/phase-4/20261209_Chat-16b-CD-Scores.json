@@ -6,21 +6,49 @@
  "review": "work/handoffs/phase-4/20261209_Chat-16b-CD-Board-Review.md",
  "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
  "criteria": [
-  {"key": "craft", "name": "Craft"},
-  {"key": "clarity", "name": "Clarity"},
-  {"key": "brand_fidelity", "name": "Brand fidelity"},
-  {"key": "usefulness", "name": "Usefulness"},
-  {"key": "evidence_honesty", "name": "Evidence honesty"},
-  {"key": "accessibility", "name": "Accessibility"}
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
  ],
  "confirmations": [
   {
    "key": "K4",
    "name": "Rule 16.11's plates and A21 with S04 at scale 2.4 (DR-381); the failure plate s-16-11-failure after D4-1031",
    "anchor": "#rule-16-11 (s-16-11-failure)",
-   "widths": [1440, 390],
+   "widths": [
+    1440,
+    390
+   ],
    "after": "Chat 14d look, clarity 3",
-   "scores": {"craft": 4, "clarity": 4, "brand_fidelity": 4, "usefulness": 4, "evidence_honesty": 5, "accessibility": 4},
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
    "reasons": {
     "craft": "The caption zone draws as a dashed outline (x 63.5 to 416.5, y 601 to 666 of the 576 by 1,024 frame); TikTok's hatch stops at x 416 beside it and the misheard lines sit 4 px inside its top. At 2x the safe area's left dash still meets the chart labels' first letters, as at chat 14d's look.",
     "clarity": "'Citizens 18 to 24 reported voting / at 47.7 percent, down 37 points' reads clean on Charcoal inside the outline at 1,440 and 390 px (the frame is 270 px, a quarter, at both), so the plate reads first as the misheard caption its caption names, the safe areas second.",
@@ -36,9 +64,19 @@
    "key": "C25-7",
    "name": "Rule 25.7's plate, two named pieces with a switch each, both switches on, after CD16-M2 (D4-1362)",
    "anchor": "#rule-25-7 (s-25-7-correct)",
-   "widths": [1440, 390],
+   "widths": [
+    1440,
+    390
+   ],
    "after": "Chat 16 second look, craft 3",
-   "scores": {"craft": 4, "clarity": 5, "brand_fidelity": 4, "usefulness": 5, "evidence_honesty": 4, "accessibility": 4},
+   "scores": {
+    "craft": 4,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
    "reasons": {
     "craft": "The photograph form's chip runs x 1,764 to 2,134, y 1,575 to 1,896, 24 px above the frame's foot at 1,920; a pixel scan under the chip finds the foot line whole at 1,440 px (100 of 100 px dark) and 390 px (94 of 94). The numeral keeps its size (46 px at 1,440, 39 at 390) and clears the notes.",
     "clarity": "Unchanged from chat 16: each piece named under its frame, each switch named for its picture, each legend under its frame; the key reads as a key.",
@@ -54,7 +92,14 @@
  "board": {
   "key": "G4-B",
   "name": "The Gate 4 board as a page (work/boards/phase-4/gate-4/20261209_Gate-4-Board.html, build of 19:23 UTC)",
-  "scores": {"craft": 3, "clarity": 4, "brand_fidelity": 4, "usefulness": 4, "evidence_honesty": 3, "accessibility": 4},
+  "scores": {
+   "craft": 3,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 3,
+   "accessibility": 4
+  },
   "reasons": {
    "craft": "B1's explainer crops (crop = (240, 190, 1600, 900)) start below the evidence line and cut the left margin, so both 'true-size' crops are identical and show no chip; every bordered picture draws 2 px under its file and is resampled (border-box with a 1 px border); the slide crop cuts '62 units'.",
    "clarity": "Eleven cards open on words, each with facts, one recommendation and its reason; group B marked by name; one reply line. The cards cite report sections the board does not have.",
@@ -63,29 +108,79 @@
    "evidence_honesty": "The four-width table prints 'Sideways scroll 6, 15, 15' for elements inside chapter 18's scroll-region and code-block specimens, under a check that passed with the page's scroll width equal to the window; '22 of 190 files' beside A1's 192; B1's crop alts describe a chip the picture does not hold. Every sketch labeled; B2 matches its proof file.",
    "accessibility": "Every alt carries its words, scroll regions take focus with names; the builder reports axe 0 at 1,440, 390 and 360 px in both themes (not rerun here)."
   },
-  "must_fix": ["BM1", "BM2", "BM3", "BM4"],
+  "must_fix": [
+   "BM1",
+   "BM2",
+   "BM3",
+   "BM4"
+  ],
   "ready": false
  },
  "must_fix": {
-  "BM1": {"owner": "Board builder (gate4_build.py, B1's crop)", "what_and_fix": "Set B1's explainer crop to x 128 to 1,488, y 140 to 880 of the 1,632 by 2,112 px back proofs, so both crops hold the evidence line from the margin (the proposed one with 'Illustrative data') through the bars and '62 units', 680 by 370 px at true size."},
-  "BM2": {"owner": "Board builder (gate4_build.py, four-width table)", "what_and_fix": "Print the page's own sideways scroll (scroll width less client width, 0 at every width); if the overflow list stays, label it as inside chapter 18's scroll-region and code-block specimens, which scroll by design."},
-  "BM3": {"owner": "Board builder (gate4_build.py, CSS)", "what_and_fix": "Draw each picture at its file's pixels: .pic img {box-sizing: content-box}, or the rule as outline; check one plate and the pillar row by pixel."},
-  "BM4": {"owner": "Board builder (gate4_build.py, n_exp)", "what_and_fix": "Match the exports manifest by its full name so the two Web-Manifest icons count: '22 of 192 files'."},
-  "RM1": {"owner": "Main session (report section 9, Chats and boards)", "what_and_fix": "Give Phase 5's chats as a range sized from Phase 4's record (review chats of two or three chapters; a pass per board's answers) and name chat 19 as the likeliest to split, so A2 approves a cost Dustin can see."},
-  "RM2": {"owner": "Main session (report section 10, B4)", "what_and_fix": "State how many places change and in which chapters (chapter 02's H06; chapter 06's 'Between 600 and 1,200 px', through the systems chain, D4-1357), that the script must tell sizes from other numbers, and either make it in chat 17 or say why it is Dustin's work."}
+  "BM1": {
+   "owner": "Board builder (gate4_build.py, B1's crop)",
+   "what_and_fix": "Set B1's explainer crop to x 128 to 1,488, y 140 to 880 of the 1,632 by 2,112 px back proofs, so both crops hold the evidence line from the margin (the proposed one with 'Illustrative data') through the bars and '62 units', 680 by 370 px at true size."
+  },
+  "BM2": {
+   "owner": "Board builder (gate4_build.py, four-width table)",
+   "what_and_fix": "Print the page's own sideways scroll (scroll width less client width, 0 at every width); if the overflow list stays, label it as inside chapter 18's scroll-region and code-block specimens, which scroll by design."
+  },
+  "BM3": {
+   "owner": "Board builder (gate4_build.py, CSS)",
+   "what_and_fix": "Draw each picture at its file's pixels: .pic img {box-sizing: content-box}, or the rule as outline; check one plate and the pillar row by pixel."
+  },
+  "BM4": {
+   "owner": "Board builder (gate4_build.py, n_exp)",
+   "what_and_fix": "Match the exports manifest by its full name so the two Web-Manifest icons count: '22 of 192 files'."
+  },
+  "RM1": {
+   "owner": "Main session (report section 9, Chats and boards)",
+   "what_and_fix": "Give Phase 5's chats as a range sized from Phase 4's record (review chats of two or three chapters; a pass per board's answers) and name chat 19 as the likeliest to split, so A2 approves a cost Dustin can see."
+  },
+  "RM2": {
+   "owner": "Main session (report section 10, B4)",
+   "what_and_fix": "State how many places change and in which chapters (chapter 02's H06; chapter 06's 'Between 600 and 1,200 px', through the systems chain, D4-1357), that the script must tell sizes from other numbers, and either make it in chat 17 or say why it is Dustin's work."
+  }
  },
  "should_fix": {
-  "BS1": {"owner": "Board builder; the editor for the words", "what_and_fix": "A48's pair: each crop's scale to the poster (about a third, about a seventh) and what moved since board 3 (the chip broke the card's rule; now the frame's foot stays whole)."},
-  "BS2": {"owner": "Board builder", "what_and_fix": "A 'Why' column for the 22 changed exports, from the decision log."},
-  "BS3": {"owner": "Board builder", "what_and_fix": "The slide's true-size crop to x 1,780, starting below the mark it slices."},
-  "BS4": {"owner": "Board builder", "what_and_fix": "Rule 25.8's tent plate before and after; name the text table's '1', '12', '34' to 'None' rows as removed keys."},
-  "BS5": {"owner": "Board builder", "what_and_fix": "Map the report's sections 3, 4 and 9 to the board's panels; say a phone shrinks the 'true size' plates; mend 'Item C1: item C1' and 'L8, L8'."},
-  "RS1": {"owner": "Main session (A1)", "what_and_fix": "PDF/UA-1 is not a Gate 3 section 9 check; say the section 9 checks that ran all pass and the PDF/UA-1 check added since fails on A43 alone."},
-  "RS2": {"owner": "Main session (section 9, Page weight)", "what_and_fix": "Say chat 17 measures the bytes of Phase 5's chapter-changing items before they land."},
-  "RS3": {"owner": "Main session (section 3)", "what_and_fix": "Put the board's page scores in section 3 beside the other boards', not section 7."}
+  "BS1": {
+   "owner": "Board builder; the editor for the words",
+   "what_and_fix": "A48's pair: each crop's scale to the poster (about a third, about a seventh) and what moved since board 3 (the chip broke the card's rule; now the frame's foot stays whole)."
+  },
+  "BS2": {
+   "owner": "Board builder",
+   "what_and_fix": "A 'Why' column for the 22 changed exports, from the decision log."
+  },
+  "BS3": {
+   "owner": "Board builder",
+   "what_and_fix": "The slide's true-size crop to x 1,780, starting below the mark it slices."
+  },
+  "BS4": {
+   "owner": "Board builder",
+   "what_and_fix": "Rule 25.8's tent plate before and after; name the text table's '1', '12', '34' to 'None' rows as removed keys."
+  },
+  "BS5": {
+   "owner": "Board builder",
+   "what_and_fix": "Map the report's sections 3, 4 and 9 to the board's panels; say a phone shrinks the 'true size' plates; mend 'Item C1: item C1' and 'L8, L8'."
+  },
+  "RS1": {
+   "owner": "Main session (A1)",
+   "what_and_fix": "PDF/UA-1 is not a Gate 3 section 9 check; say the section 9 checks that ran all pass and the PDF/UA-1 check added since fails on A43 alone."
+  },
+  "RS2": {
+   "owner": "Main session (section 9, Page weight)",
+   "what_and_fix": "Say chat 17 measures the bytes of Phase 5's chapter-changing items before they land."
+  },
+  "RS3": {
+   "owner": "Main session (section 3)",
+   "what_and_fix": "Put the board's page scores in section 3 beside the other boards', not section 7."
+  }
  },
  "low_items": {
-  "CD16b-L1": {"owner": "Editor, for the register (chapter 16, approved)", "what_and_fix": "K4's legend at 390 px breaks 'from y / 840' and 'y / 1,128'; bind with no-break spaces at the finishing pass."}
+  "CD16b-L1": {
+   "owner": "Editor, for the register (chapter 16, approved)",
+   "what_and_fix": "K4's legend at 390 px breaks 'from y / 840' and 'y / 1,128'; bind with no-break spaces at the finishing pass."
+  }
  },
  "tested": [
   "Browser run 1 (19:26 UTC, after 'OK to open one'): version 21, one tab, DPR 2, 1,440 and 390 px; K4 switch on, C25-7 both switches ticked; boxes, sideways scroll, crops, a pixel scan of the frame's foot under the chip; closed.",
@@ -98,5 +193,64 @@
   "B4's counts; the register's counts; gate_4_scores.py on this file.",
   "Each text-change row against the pages; each changed export's reason.",
   "Chapter 02's writing rules were not read; words are the editor's."
- ]
+ ],
+ "rescore": {
+  "date": "2026-12-09",
+  "basis": "The builder's fix turn, commit 35cfb39b; the board at 163,752 bytes, 36 pictures; its text by script, the B1 and slide crops as files, and one browser run after 'OK to open one' (one tab, DPR 1, 1,440 and 390 px, closed): every picture's drawn width against its file and Rule 25.8's pair.",
+  "scores": {
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4
+  },
+  "first_read": {
+   "craft": 3,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 3,
+   "accessibility": 4
+  },
+  "reasons": {
+   "craft": "Both explainer crops hold the evidence line from the margin, the chip on the proposed one and the bars through '62 units'; the slide crop starts below the mark and holds '62 units'; at 1,440 px the 32 one-to-one pictures draw at their files' pixels and the four 2x files at half by design.",
+   "clarity": "A line under 'What you decide' maps the report's sections 3, 4, 7 and 9 to their panels; A48's pair says what moved since board 3; the removed keys are named in the text table.",
+   "brand_fidelity": "Unchanged.",
+   "usefulness": "Rule 25.8's plate before and after; a reason for each of the 22 changed exports.",
+   "evidence_honesty": "The four-width table prints the page's own sideways scroll (0 at every width) and labels the scroll-region count; 22 of 192 files; the B1 alts match their pictures. The Why column's seven rows that rest on the builder's own comparison do not say so (BM5).",
+   "accessibility": "Alts true to their pictures; no sideways scroll at 1,440 or 390 px; the builder reports axe 0 after the fix at 1,440, 390 and 360 px in both themes (not rerun here)."
+  },
+  "landed": [
+   "BM1",
+   "BM2",
+   "BM3",
+   "BM4",
+   "BS1",
+   "BS2",
+   "BS3",
+   "BS4",
+   "BS5",
+   "RM1",
+   "RM2",
+   "RS2"
+  ],
+  "waiting": {
+   "RS3": "The main session's fill of section 3."
+  },
+  "must_fix_open": {
+   "BM5": {
+    "owner": "Board builder (gate4_build.py, the exports' Why column)",
+    "what_and_fix": "The six chapter 24 and 25 PDFs ('The embedded Inter and Inter Tight subsets alone … every page's drawing is the same') and page 20's proof ('Page 20's pillar line with Inter's own arrows') give reasons the record does not hold; D4-1322 covers only the nine pages and A43. Add 'found by the board builder's comparison in chat 16b' to those seven rows, or cite the D4 number once the builder's routine call is logged."
+   }
+  },
+  "ready": false,
+  "ready_when": "BM5 lands; every score is already 4 or more.",
+  "tested": [
+   "The fixed board's text by script; the B1 and slide crops viewed as files; one browser run at 1,440 and 390 px measuring all 36 pictures against their files and capturing Rule 25.8's pair; the report's section 9 'Chats and boards', B4 and the page weight lines read."
+  ],
+  "not_tested": [
+   "axe, the dark theme, 360 and 1,024 px; the editor's W-1 to W-48 one by one; new text-table rows beyond the removed keys."
+  ]
+ }
 }

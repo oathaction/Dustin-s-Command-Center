@@ -1588,3 +1588,31 @@ Rows from chat 16's notes ("Not fixed" in `work/handoffs/phase-4/20261209_Chat-1
 | The closing checks (DR-438) | The four-width check of the page of record passed (D4-1366; its first run stopped on a 30 s page load and was not counted, D4-1364); `closing_checks.cjs --guide` 0 failures; `check-dimensions.py` 228 of 228; `export_checks.py` 160 of 160; the press preflight 0 faults on five PDFs; veraPDF UA-1 on six of seven reading PDFs (A43, CL16-1); the quick check with photographs not run (D4-1367) | Closed but CL16-1 |
 | Version 21 | Published privately at 18:24 UTC, version 1796840643-2332, `index.html` alone, every served hash proved (D4-1368) | Closed |
 | D4-1342 | Round 2's setup script stopped at `apt-get update` on a mirror mid-sync when this container was built; `apt-get update` now retries (D4-1343, C-287); unproven until the next fresh container | Open, to be seen at the next chat's start |
+
+## Chat 16b: the Gate 4 report, its board and the Phase 5 proposal (December 9, 2026)
+
+Rows from chat 16b's notes ("Not fixed" in `work/handoffs/phase-4/20261209_Chat-16b-Editor-Notes.md` and `-Board-Builder-Notes.md`), the creative director's review (`20261209_Chat-16b-CD-Board-Review.md`) and the main session's calls (the decision log's chat 16b section). Written by the main session; this chat ran no clerk.
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| MS16b-1 | `gate_4_register.py` (this chat) | This register | 101 rows sent to a board Dustin answered or to a pass that ran were never marked with their outcome; the outcomes tables name boards and passes, not each row's code | Phase 5's sort writes each row's outcome back from the decision log before the register goes to Dustin (DR-454); from now on an outcomes table names every code it closes | A sort of the whole register is Phase 5's step 6 | Open, Phase 5 (chat 19) |
+| MS16b-2 | The board builder's A45 to A49 proof (its routine calls) | `work/build/app-kit/tools/press_pdf.py`, the press PDF's document IDs | Built in one run with A45 to A49, A48's press PDF carried three document IDs seeded from Chromium's intermediate PDF, which differed between runs; built alone, A48 writes all three files byte for byte | Seed the IDs from the page content's hash, as `pdf_tags.py` pins its dates, so a press PDF's bytes never depend on the run | Outside this chat's answers; no approved export moved | Open, Phase 5's finishing pass |
+| MS16b-3 | `gate_4_scores.py` (this chat) | The creative director's score files | Codes reused across chats: C25-L is the letterhead in chat 15b and the legends in chat 16; B1 is board 3's arrows and this gate's R16-13 | Qualify a reused code by its chat in the score files, or never reuse one within a phase; the script reads the two as C25-LG and "B1, board 3" | A note for later reviews | Note |
+| MS16b-4 | The main session (this chat) | `work/build/scripts/` | B4's count (about 147 places) came from an inline script; chat 17 needs a script that tells a size from other numbers ("1,080 by 1,350 px" has no unit after its first figure), with a text diff that shows only the numbers moved | Write `number_form.py` in chat 17, if Dustin approves B4, with its list of places shown before it writes | Waits on Dustin's answer to B4 | Open, Phase 5 (chat 17) |
+| CD16b-L1 | The creative director's review, low | A21's legend words (`specs/a21-video-s04.json`), `s-16-11-correct` at 390 px | K4's legend breaks "from y / 840" and "y / 1,128" | Bind both with no-break spaces | Low; an approved spec | Open, Phase 5's finishing pass |
+| ED16b-N3 | The editor's report read | The Gate 4 report, sections 1, 5 and 9 | Codes stand bare in the history and the order of work (S04, L8, EQ14-1, DF3, ER15b-4, EP15-4, CD-S8) | The board glosses each where it shows it; the report, a gate record, keeps them with their decision numbers | The board carries the gloss Dustin reads | Set aside, the report |
+| ED16b-N4 | The editor's report read | The Gate 4 report, section 4's Result cells | Four cells open on a script name | None: chapter 02's scope lets table cells be phrases | A phrase in a table | Set aside |
+
+### Outcomes of earlier rows
+
+| Code | Outcome | Status |
+|---|---|---|
+| D4-1342 | Round 2's setup script, with its retries, ran whole on a fresh container at chat 16b's opening, with no failure marker (D4-1370) | Closed (D4-1371) |
+| K4 | Confirmed by the creative director on version 21's page at 1,440 and 390 px: 4 4 4 4 5 4 (`20261209_Chat-16b-CD-Scores.json`) | Closed |
+| C25-7 | Confirmed by the creative director on version 21's page at 1,440 and 390 px: 4 5 4 5 4 4 | Closed |
+| CL16-1 | Proved in a scratch worktree: the one added step (`pdf_tags.py --ua` in `document.mjs`) passes veraPDF PDF/UA-1 with the six pages identical pixel for pixel (`20261209_Chat-16b-CL16-1-Proof.json`); on the Gate 4 board as B2 | For the Gate 4 board, by name |
+| R16-13 (PT16-1, EN15c-1) | Drawn as a studio sketch on the Gate 4 board (B1): the chip at the evidence line's end on the explainer's back and the data slide; A45 to A49 byte for byte on the patched kit | For the Gate 4 board, by name |
+| ED16-S1 | On the Gate 4 board as B4, sized at about 147 places, made in Phase 5's first chat if approved | For the Gate 4 board, by name |
+| Q-12 (and Research Summary item 7) | On the Gate 4 board as B3: "release" read as the public relaunch | For the Gate 4 board, by name |
+| CE5 (part) | On the Gate 4 board's group C: no change to S20's approved note (SB-1) | For the Gate 4 board, low |
+| EN15d-3, MS16-1, ED16-S2, PT16-2 to PT16-6 | On the Gate 4 board's group C, each with its default | For the Gate 4 board, low |

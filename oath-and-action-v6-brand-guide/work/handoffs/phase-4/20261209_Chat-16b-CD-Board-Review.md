@@ -74,3 +74,23 @@ Written December 9, 2026, 19:26 to 19:37 UTC, by the creative director (oa-creat
 - B4's counts, the register's counts, and `gate_4_scores.py` run on this file.
 - Each text-change row against the two pages; the reason for each changed export.
 - Chapter 02's writing rules: not read. The words of the report and the board are the editor's.
+
+## Rescore
+
+Written December 9, 2026, 19:45 to 19:48 UTC, on the builder's fix turn (commit 35cfb39b; the board 163,752 bytes, 36 pictures). I looked only at what changed: the fixed board's text by script, the B1 and slide crops as files, and one browser run after browsers.sh said "OK to open one" (one tab, DPR 1, 1,440 and 390 px, closed). In that run I measured every picture against its file and captured Rule 25.8's pair.
+
+| Criterion | Score | Reason |
+|---|---|---|
+| Craft | 4 | Both explainer crops hold the evidence line from the margin, the chip on the proposed one and the bars through "62 units". The slide crop starts below the mark and holds "62 units". At 1,440 px the 32 one-to-one pictures draw at their files' pixels, and the four 2x files draw at half by design. |
+| Clarity | 4 | A line under "What you decide" maps the report's sections 3, 4, 7 and 9 to their panels. A48's pair says what moved since board 3, and the removed keys are named in the text table. |
+| Brand fidelity | 4 | Unchanged. |
+| Usefulness | 4 | Rule 25.8's plate stands before and after. The exports table now gives a reason for each of the 22 files. |
+| Evidence honesty | 4 | The four-width table prints the page's own sideways scroll (0 at every width) and labels the scroll-region count. The count reads 22 of 192 files, and the B1 alts now match their pictures. The exports' Why column needs BM5. |
+| Accessibility | 4 | The alts are true to their pictures. Neither width scrolls sideways. The builder reports axe at 0 after the fix at 1,440, 390 and 360 px in both themes; I did not run axe. |
+
+**Landed:** BM1 to BM4 and BS1 to BS5. Also landed in the report: RM1 (six to nine chats, with chat 19 the likeliest to split), RM2 (about 147 places, Phase 5's first chat, chapter 06 through the systems chain) and RS2. RS3 waits on the main session's fill.
+
+**Still open, one Must:**
+- **BM5 (builder).** BS2's Why column gives seven reasons that are not in the record. The six chapter 24 and 25 PDFs read "The embedded Inter and Inter Tight subsets alone, the arrow change (DR-427); every page's drawing is the same", and page 20's proof reads "Page 20's pillar line with Inter's own arrows (DR-427)". The record has no row for them: D4-1322 covers only the nine pages and A43. The PDFs' reason comes from the builder's own object comparison in this chat, and page 20's from the builder too. Add to those seven rows "found by the board builder's comparison in chat 16b", or cite its D4 number once the main session logs the builder's routine call. Then the board is ready.
+
+**Not tested in the rescore:** axe, the dark theme, 360 and 1,024 px; the editor's W-1 to W-48 one by one; the new text-table rows beyond the removed keys.

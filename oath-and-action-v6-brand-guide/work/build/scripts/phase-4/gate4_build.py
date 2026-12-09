@@ -972,14 +972,15 @@ ANCH = {}
 
 # BS2: why each export moved since board 3, from the record: D4-1322 proved the nine pages' and A43's differences are the
 # fonts' embedded data alone; for the other PDFs the board's own object comparison finds only the embedded Inter and
-# Inter Tight subsets changed, every page's drawing the same (19:45 UTC)
+# Inter Tight subsets changed, every page's drawing the same (19:45 UTC). BM5 (the creative director's rescore; made by the main
+# session, 19:46 UTC): the rows that rest on that comparison say so
 WHY = [
     (r'_(Web|Atlas)-.*\.html$', 'web', 'The guide’s Inter and Inter Tight files with Inter’s own arrows (DR-427): only the fonts’ embedded data and their character range changed, 374 bytes a page (D4-1322)'),
     (r'LinkedIn-Document.*\.pdf$', 'a43', 'The same font change (DR-427): one object, the embedded Inter Tight ExtraBold, one byte (D4-1322)'),
     (r'Explainer-Open-Primaries-Grid-Proof', 'grid', 'Rule 25.1’s keys, the live area as 1 and the twelve columns as 2 (DR-449), and the Headline sample without its comma (CD15d-S2)'),
     (r'Poster-Hearing-Workshop', 'poster', 'The printed poster with no photograph (DR-424)'),
-    (r'Research-Brief-01-Page-20-Proof', 'p20', 'Page 20’s pillar line with Inter’s own arrows (DR-427)'),
-    (r'\.pdf$', 'pdf', 'The embedded Inter and Inter Tight subsets alone, the arrow change (DR-427); every page’s drawing is the same'),
+    (r'Research-Brief-01-Page-20-Proof', 'p20', 'Page 20’s pillar line with Inter’s own arrows (DR-427), found by the board builder’s comparison in chat 16b'),
+    (r'\.pdf$', 'pdf', 'The embedded Inter and Inter Tight subsets alone, the arrow change (DR-427); every page’s drawing is the same, found by the board builder’s comparison in chat 16b'),
 ]
 
 

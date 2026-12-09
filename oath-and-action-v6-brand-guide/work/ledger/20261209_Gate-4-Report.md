@@ -62,7 +62,7 @@ Every page is private, so each stays with you until you choose to share it.
 
 | Page | Address | What to look at |
 |---|---|---|
-| The Gate 4 board | GATE4_URL | Panel 1, what you decide; then R16-13 and CL16-1 before and after; what changed since each board; the closing checks; the scores and the page weight; the Phase 5 proposal; Tested and Not tested |
+| The Gate 4 board | https://claude.ai/artifact/1TgBrykzDaJeQCViP6CVn3 | Panel 1, what you decide; then R16-13 and CL16-1 before and after; what changed since each board; the closing checks; the scores and the page weight; the Phase 5 proposal; Tested and Not tested |
 | The chapters page, version 21 | https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF | Chapters 16 and 20 to 25 as Phase 4 leaves them; chapter 25's legends with each switch on; Rule 25.7's two named posters; the colophon's Type row |
 | Board 3, as you answered it | https://claude.ai/artifact/Swyxo6jZyLVRgiCKGWygs1 | The record of chapters 24 and 25 and DR-422 to DR-436 |
 | Board 2 | https://claude.ai/artifact/1MKuzzmfofDuT9LA2pZ1k8 | The record of chapters 22 and 23 and DR-371 to DR-390 |
@@ -163,7 +163,7 @@ All 81 items stand at 4 or more on all six criteria.
 
 The two items closed on the main session's look were confirmed in this chat: the creative director scored K4 (Rule 16.11's failure plate) and C25-7 (Rule 25.7's plate, both switches on) on version 21's page at 1,440 and 390 px, K4 at 4 on every criterion with 5 on evidence honesty, and C25-7 at 4 or more on every criterion with 5 on clarity and usefulness (`work/handoffs/phase-4/20261209_Chat-16b-CD-Scores.json`). The table reads both from that file.
 
-**The boards as pages.** The creative director scored board 2 at Craft 3, Clarity 4, Brand fidelity 4, Usefulness 3, Evidence honesty 3 and Accessibility 3 on its first read; its rescore after the fix turn left Craft at 3, and after a second pass it stood at 4 on all six (`work/handoffs/phase-4/20261204_Chat-14c-CD-Board-Review.md`). Board 3 scored 4 or more on all six at its first read, Evidence honesty at 5, with two must-fix changes made before it went out (`20261205_Chat-15c-CD-Board-Review.md`). Board 1 carries no page score: the creative director in chat 12b rescored C16-V, chapter 16's video rules, and ran the wall test again, which looks at chapter 21's views with the wordmark covered (DR-315), and the board went out after the main session's read. BOARD_SCORE
+**The boards as pages.** The creative director scored board 2 at Craft 3, Clarity 4, Brand fidelity 4, Usefulness 3, Evidence honesty 3 and Accessibility 3 on its first read; its rescore after the fix turn left Craft at 3, and after a second pass it stood at 4 on all six (`work/handoffs/phase-4/20261204_Chat-14c-CD-Board-Review.md`). Board 3 scored 4 or more on all six at its first read, Evidence honesty at 5, with two must-fix changes made before it went out (`20261205_Chat-15c-CD-Board-Review.md`). Board 1 carries no page score: the creative director in chat 12b rescored C16-V, chapter 16's video rules, and ran the wall test again, which looks at chapter 21's views with the wordmark covered (DR-315), and the board went out after the main session's read. The Gate 4 board, read by the creative director as a page, scored Craft 3, Clarity 4, Brand fidelity 4, Usefulness 4, Evidence honesty 3 and Accessibility 4 on its first read, with four must-fix changes for its builder. After the builder's fix turn it stood at 4 on all six, with one more must-fix change: seven reasons in its exports table rest on the builder's own comparison and now say so, made by the main session before the board went out (`work/handoffs/phase-4/20261209_Chat-16b-CD-Board-Review.md`).
 
 What the creative director asked you to weigh, from the looks since board 2:
 
@@ -273,7 +273,7 @@ Of the rows still standing, two wait for this gate by name (R16-13 and CL16-1). 
 - The simulated producer's test (DR-418): an explainer and a data slide made from the README and chapters 24 and 25 alone, 0 faults, "made without asking"; simulated, as DR-202 sets (D4-1355).
 - The LinkedIn document's fix, CL16-1, in a scratch worktree (this chat): built without the change, the scratch kit writes the approved A43 byte for byte; with `pdf_tags.py`'s PDF/UA step added, veraPDF passes, and all six pages match the approved file in all four channels at 1,080 by 1,350 px.
 - This report's scores table and the register's counts, read from the records by `gate_4_scores.py` and `gate_4_register.py`.
-- BOARD_TESTED
+- The Gate 4 board's own check (`gate4_build.py --check`): axe 0 violations at 1,440, 390 and 360 px in the light and dark themes, on a copy wrapped as the host wraps the page; no sideways scroll; every in-page link resolving; every picture loading at its file's size; no straight quote in its text. R16-13's sketch built on the kit as it stands and on a scratch copy with the slot, 0 faults each, with A45 to A49 byte for byte on the patched copy (A48 built alone, since its press PDF's document IDs vary from run to run, MS16b-2).
 
 ### Not tested
 
@@ -285,7 +285,7 @@ Of the rows still standing, two wait for this gate by name (R16-13 and CL16-1). 
 - The quick check with photographs on version 21 (D4-1367), and every capture at 1,024 and 360 px with photographs.
 - A scripted check of each avatar, favicon and thumbnail at its platform's smallest size at the close.
 - The chart label slot, R16-13, in the kit itself: the board shows a studio sketch from a scratch copy, and no approved file changed.
-- BOARD_NOT_TESTED
+- The Gate 4 board at 1,024 px, and in Safari and Firefox.
 
 ## 8. Risks
 
@@ -337,7 +337,7 @@ The application kit's place in the package is new: Gate 3 placed the chart kit t
 ### The order of work, with your finishing pass inside it (DR-454)
 
 1. Your Gate 4 answers: R16-13 and CL16-1 if approved, each proved by its run order with every other export byte for byte, and the number form (B4) through each chapter's generator, proved by a text diff.
-2. The items already set for Phase 5: Rule 13.4's sentence on dashed lines (DR-339); a hinge headline on one card in each social series where the record holds a true pair, as DR-372 allows; Inter weighed for the working email's web-font readers, with Helvetica behind it (DR-377); L8's minimum on a video frame shown below true size (DR-398); EQ14-1, EQ14-3 and DF3 (DR-390); the slide file's fonts (EP15-4) and the atlas style's reach (ER15b-4) (DR-430); the token release 6.0.0 with the chart roles (G3-04); the placeholder words in chapter 27 (CD-S8).
+2. The items already set for Phase 5: Rule 13.4's sentence on dashed lines (DR-339); a hinge headline on one card in each social series where the record holds a true pair, as DR-372 allows; Inter weighed for the working email's web-font readers, with Helvetica behind it (DR-377); L8's minimum on a video frame shown below true size (DR-398); EQ14-1, EQ14-3 and DF3 (DR-390); the slide file's fonts (EP15-4) and the atlas style's reach (ER15b-4) (DR-430); the token release 6.0.0 with the chart roles (G3-04); the placeholder words in chapter 27 (CD-S8). With them comes the one data refresh the approved plan set for Phase 5: each round's data was frozen for its round, "with one refresh at Phase 5" (the Gate 2 report's section 9). The research lead reads every chart's source again with the data keys, and the evidence reader and the data visualization lead sign each figure that moves before it lands. The refresh carries Missouri's certified November 3, 2026 result onto Rule 01.11's plate in place of the unofficial returns (D2-832, D2-838) and the Business Formation Statistics revision for S24 and A37 (D3-476, ST-4). Any figure in an approved chart that moves comes to you on Phase 5 board 1, before and after.
 3. The assembly and the package (step 1 of the prompt): the single file, every download wired to a dated descriptive file name, the package generated from the same sources.
 4. Chapters 27 and 28, the asset index and the AI builder brief.
 5. The reviews of the assembled guide (steps 3 to 6): the accessibility lead's manual review of reading order, focus, keyboard, reduced motion and the diagram equivalents; the editor's whole read with the locked lines checked word for word; the research lead's ledgers and rights; the design director and the creative director chapter by chapter at 1,440 and 390 px against the rubric and section 24's definition of done. Then the fix pass (step 7).
@@ -352,8 +352,8 @@ Phase 4 took nineteen chats against a plan of seven: each review chat covered tw
 
 | Chat | What it does | Ends with |
 |---|---|---|
-| 17 | Order steps 1 to 3: your Gate 4 answers, the items set for Phase 5, tokens 6.0.0, the export links pointed into the package, the package's first build | A progress page that asks nothing |
-| 18 | Step 4: chapters 27 and 28, the asset index, the AI builder brief; the package complete | Phase 5 board 1: chapters 27 and 28, the package's tree and index, the brief, tokens 6.0.0 |
+| 17 | Order steps 1 to 3: your Gate 4 answers, the items set for Phase 5, the data refresh, tokens 6.0.0, the export links pointed into the package, the package's first build | A progress page that asks nothing |
+| 18 | Step 4: chapters 27 and 28, the asset index, the AI builder brief; the package complete | Phase 5 board 1: chapters 27 and 28, the package's tree and index, the brief, tokens 6.0.0, and any refreshed figure before and after |
 | 19 | Steps 5 and 6: the reviews, the fix pass, the register sorted | Phase 5 board 2: what the reviews found and fixed, and the register handed to you |
 | Your finishing pass | Step 7, in your own sessions | Your word that it is done |
 | 20 | Steps 8 and 9: the matrix once, your device results, the report, the deliverables | Gate 5 |
@@ -364,7 +364,7 @@ Today's page weighs 15,400,150 bytes, 599,850 under 16 MB. Chapters 27 and 28 ho
 
 ### Team and checks
 
-The engineer assembles the guide and the package and runs the matrix. The accessibility lead, the editor, the research lead, the design director and the creative director review the assembled guide as the prompt sets them. The data visualization lead signs any chart a Phase 5 item changes. Every review's unmade fix goes into the register (DR-282).
+The engineer assembles the guide and the package and runs the matrix. The accessibility lead, the editor, the research lead, the design director and the creative director review the assembled guide as the prompt sets them. The data visualization lead and the evidence reader sign every chart a Phase 5 item or the data refresh changes. Every review's unmade fix goes into the register (DR-282).
 
 | Section 22 check | How Phase 5 runs it |
 |---|---|
@@ -425,4 +425,16 @@ Reply with the line under the tables to take every recommendation below, or name
 
 ## 11. Change log
 
-CHANGE_LOG
+### This chat (chat 16b)
+
+**Created**
+- `work/ledger/20261209_Gate-4-Report.md` (this report)
+- `work/build/scripts/phase-4/`: `gate_4_scores.py`, `gate_4_register.py`, `gate4_build.py`
+- `work/boards/phase-4/gate-4/`: `20261209_Gate-4-Board.html` and 36 pictures in `img/`
+- `work/handoffs/phase-4/`: `20261209_Chat-16b-Brief.md`, `20261209_Chat-16b-CL16-1-Proof.json`, `20261209_Chat-16b-Editor-Notes.md`, `20261209_Chat-16b-Board-Builder-Notes.md`, `20261209_Chat-16b-CD-Board-Review.md`, `20261209_Chat-16b-CD-Scores.json`
+
+**Modified**
+- `work/ledger/`: the decision log (the chat 16b section, DR-454 to DR-457, D4-1370 to D4-1397), the change ledger (C-295 to C-298), the deferred fixes register (the chat 16b section)
+- Outside the repository: the Gate 4 board, new and private, published twice (the second adds Phase 5's data refresh); the work tracker's rows for chat 16b and Phase 5
+
+No chapter, kit file, export or the chapters page changed in this chat; version 21 stands. Every commit is on `claude/friendly-brahmagupta-tonmfa`, pushed. `source/` and `deliverables/` are unchanged.
