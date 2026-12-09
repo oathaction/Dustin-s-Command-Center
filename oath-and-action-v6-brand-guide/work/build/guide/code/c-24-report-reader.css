@@ -370,7 +370,7 @@
   .oa-spreads-prev, .oa-spreads-next, .oa-spreads-size-face {
     border-color: ButtonText;
   }
-  .oa-spreads-prev, .oa-spreads-next {
+  .oa-spreads-prev, .oa-spreads-next, .oa-spreads-size-face {
     background-color: ButtonFace;
     color: ButtonText;
   }
