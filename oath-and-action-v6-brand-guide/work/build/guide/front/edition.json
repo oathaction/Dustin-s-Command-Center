@@ -1,5 +1,5 @@
 {
- "about": "The preview's edition line, cover folio, page title and description, the colophon's Type row and the three license titles, in the editor's words (work/handoffs/phase-2/20261111_Gate-2-Editor-Notes.md, sections 2 and 3), placed by the guide engineer for guide_build.py. {date} is the build's date, {scope} the chapters the page holds as the build words them (\"Chapters 01 to 12, 17 to 19 and 26\"), {scope_lower} the same starting in lower case. The build adds the appendix's words after the edition line.",
+ "about": "The preview's edition line, cover folio, page title and description, the host's search tag (MS15d-1, chat 16), the colophon's Type row and the three license titles, in the editor's words (work/handoffs/phase-2/20261111_Gate-2-Editor-Notes.md, sections 2 and 3), placed by the guide engineer for guide_build.py. {date} is the build's date, {scope} the chapters the page holds as the build words them (\"Chapters 01 to 12, 17 to 19 and 26\"), {scope_lower} the same starting in lower case. The build adds the appendix's words after the edition line.",
  "cover_folio": "Preview for approval, built {date}",
  "edition": "{scope}, in a preview for approval, built {date}",
  "title": "preview of {scope_lower}",
@@ -10,5 +10,5 @@
   "Inter": "The license for Inter",
   "Lora": "The license for Lora"
  },
- "search": "The Oath & Action brand guide, Edition 06, on one page: the rules for the name and marks, color, type, layout, charts and the atlas, and for each place Oath & Action publishes, from the website and newsletter to social video, reports and print. Each rule shows a correct use beside a failure, with the sizes, tokens and files a producer needs. This copy holds {scope_lower}, in a preview for approval."
+ "search": "The Oath & Action brand guide, Edition 06, sets out on one page the rules for the name and marks, voice, color, type, layout, charts and the systems atlas, and for each place Oath & Action publishes, from the website and newsletter to social posts, video, reports and print. Most rules show a correct use beside a failure. The rules for each place give a producer the sizes, tokens and files a piece needs. This copy holds {scope_lower}, in a preview for approval."
 }
