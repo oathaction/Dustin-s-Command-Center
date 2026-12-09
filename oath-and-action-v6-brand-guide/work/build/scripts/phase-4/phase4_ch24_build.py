@@ -275,8 +275,21 @@ def css(extra=''):
     return f'<style>{BASE}{extra}</style>'
 
 
+# 15c-GC-1 (chat 15d, the main session): the plates the four-width check found drawing print at true points declare
+# the build's print exemption from the screen sizes, with the reason in notes (guide_build.py allows it for a print piece)
+PRINT_SCALE = {'s-24-6-correct', 's-24-11-correct', 's-24-5-correct', 's-24-7-correct', 's-24-11-failure', 's-24-8-correct', 's-24-10-correct', 's-24-4-correct', 's-24-12-correct', 's-24-opener', 's-24-9-correct', 's-24-2-correct', 's-24-10-failure', 's-24-13-correct'}
+PRINT_SCALE_NOTE = "It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d)."
+# 15c-GC-5 (chat 15d): Rule 24.12's failure plate misquotes the tagline on purpose, a failure case the build allows
+LOCKED = {'s-24-12-failure'}
+
+
 def spec(sid, html, rule, alt, kit=(), **kw):
     kw.setdefault('readable', True)
+    if sid in PRINT_SCALE:
+        kw['exempt'] = list(kw.get('exempt') or []) + ['scale']
+        kw['notes'] = ((kw.get('notes') or '').rstrip() + ' ' + PRINT_SCALE_NOTE).strip()
+    if sid in LOCKED:
+        kw['exempt'] = list(kw.get('exempt') or []) + ['locked']
     ctx.spec(sid, prune(html), CH, rule, alt, **kw)
     return sid
 

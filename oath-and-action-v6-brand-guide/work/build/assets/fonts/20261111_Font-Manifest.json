@@ -1,5 +1,5 @@
 {
- "about": "The guide's three typefaces as Google Fonts serves them, unmodified, with their OFL 1.1 texts (Gate 2, D2-1697). Written by work/build/scripts/phase-2/fonts_fetch.py; guide_build.py embeds every file listed here as an @font-face data URL.",
+ "about": "The guide's three typefaces as Google Fonts serves them, with their OFL 1.1 texts (Gate 2, D2-1697). Written by work/build/scripts/phase-2/fonts_fetch.py; guide_build.py embeds every file listed here as an @font-face data URL. Chat 15d (DR-427): fonts_arrows.py maps U+2190 and U+2192 in the Inter and Inter Tight Latin files; each entry's \"modified\" says how.",
  "stylesheet": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@800&family=Lora:ital,wght@1,400;1,500&display=swap",
  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
  "fetched": "2026-11-11",
@@ -79,12 +79,23 @@
     700
    ],
    "subset": "latin",
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD",
    "display": "swap",
    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
-   "bytes": 48256,
-   "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
-   "fetched": "2026-11-11"
+   "bytes": 48452,
+   "sha256": "85d832d02cca297c52f92be02164efaeb5158b86b42a54eab4d6ca5e01930cf7",
+   "fetched": "2026-11-11",
+   "modified": {
+    "by": "work/build/scripts/phase-4/fonts_arrows.py",
+    "decision": "DR-427 (board 3, B1)",
+    "date": "2026-12-09",
+    "change": "cmap maps U+2190 to arrowleft and U+2192 to arrowright, glyphs the file already held for its ligatures; nothing else changed",
+    "proved_against": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+    "proved_against_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "served_bytes": 48256,
+    "served_sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "license": "OFL 1.1 allows modified versions; Inter and Inter Tight have no Reserved Font Name"
+   }
   },
   {
    "file": "inter/20261111_Inter-Latin-Ext.woff2",
@@ -111,12 +122,23 @@
     800
    ],
    "subset": "latin",
-   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+   "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD",
    "display": "swap",
    "url": "https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjjwiaWy5S.woff2",
-   "bytes": 22696,
-   "sha256": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
-   "fetched": "2026-11-11"
+   "bytes": 22788,
+   "sha256": "6fcfaa593b7829d26d7cea22636372c7973b419a4bdd6b1e068a0cb1244f1f88",
+   "fetched": "2026-11-11",
+   "modified": {
+    "by": "work/build/scripts/phase-4/fonts_arrows.py",
+    "decision": "DR-427 (board 3, B1)",
+    "date": "2026-12-09",
+    "change": "cmap maps U+2190 to arrowleft and U+2192 to arrowright, glyphs the file already held for its ligatures; nothing else changed",
+    "proved_against": "https://raw.githubusercontent.com/google/fonts/main/ofl/intertight/InterTight%5Bwght%5D.ttf",
+    "proved_against_sha256": "b81b73dcb64df3c230cabade7df6c5773bf863233f24c9ee51087519f1f88b6f",
+    "served_bytes": 22696,
+    "served_sha256": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+    "license": "OFL 1.1 allows modified versions; Inter and Inter Tight have no Reserved Font Name"
+   }
   },
   {
    "file": "inter-tight/20261111_Inter-Tight-Latin-Ext.woff2",
