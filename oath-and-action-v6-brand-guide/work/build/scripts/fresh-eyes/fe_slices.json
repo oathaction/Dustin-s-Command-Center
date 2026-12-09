@@ -1,0 +1,116 @@
+{
+ "_note": "The cold-read list for each fresh-eyes reviewer, as globs inside the evidence pack (DR-458). fe_pack.py's 'cold' step resolves each glob, fails on one that matches nothing, and writes <pack>/cold/FE<n>.txt in this order.",
+ "FE1": [
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/00-top-second-screen-1440-light.png", "shell/*-contents-1440-light.png", "shell/*-start-1440-light.png", "shell/*-top-1440-dark.png",
+  "guide/read/1440-light/s-01-opener*.png", "guide/read/1440-light/s-02-opener*.png", "guide/read/1440-light/s-03-opener*.png", "guide/read/1440-light/s-04-opener*.png",
+  "guide/sheets/ch01_1440-light_01.png", "guide/sheets/ch02_1440-light_01.png", "guide/sheets/ch03_1440-light_01.png", "guide/sheets/ch04_1440-light_01.png",
+  "web/read/Web-Home-Page-1440-light*.png", "web/read/Web-Home-Page-390-light_t1.png", "web/read/Atlas-Home-Page-1440-light_t1.png",
+  "exports/sheets/instagram_01.png", "exports/sheets/x-and-threads_01.png", "exports/sheets/tiktok_01.png", "exports/sheets/youtube_01.png", "exports/sheets/linkedin_01.png",
+  "exports/sheets/substack-and-email_01.png", "exports/sheets/video_01.png", "exports/sheets/report_01.png", "exports/sheets/print-and-slides_01.png",
+  "exports/read/*Substack-Welcome-Page-1440x900.png", "exports/read/*Email-Working-Issue-600-Light.png", "exports/read/*Research-Brief-01-Page-01-Proof*.png", "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png"
+ ],
+ "FE2": [
+  "identity/read/identity-masters-1x*.png", "identity/read/identity-masters-2x*.png",
+  "guide/read/1440-light/s-03-opener*.png", "guide/read/1440-light/s-04-opener*.png", "guide/read/1440-light/s-05-opener*.png", "guide/read/1440-light/s-06-opener*.png",
+  "guide/read/1440-light/s-07-opener*.png", "guide/read/1440-light/s-08-opener*.png", "guide/read/1440-light/s-12-opener*.png",
+  "guide/sheets/ch03_1440-light_*.png", "guide/sheets/ch04_1440-light_*.png", "guide/sheets/ch06_1440-light_*.png", "guide/sheets/ch07_1440-light_01.png", "guide/sheets/ch08_1440-light_01.png", "guide/sheets/ch12_1440-light_01.png",
+  "guide/sheets/ch03_390-light_01.png", "guide/sheets/ch06_390-light_01.png",
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png",
+  "exports/read/*Research-Brief-01-Page-01-Proof*.png", "exports/read/*Research-Brief-01-Page-05-Proof*.png", "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png",
+  "exports/read/*X-Header-1500x500.png", "exports/read/*Video-Title-Frame-1920x1080.png", "exports/read/*Substack-Wordmark-3180x288.png", "exports/read/*Web-Share-Preview*.png"
+ ],
+ "FE3": [
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/*-start-1440-light.png", "shell/*-start-390-light.png",
+  "web/read/Web-Home-Page-390-light_t1.png", "web/read/Web-Home-Page-1440-light_t1.png", "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-390-light_t1.png", "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-1440-light_t1.png",
+  "web/read/Web-Article-Page-Special-Districts-390-light_t1.png", "web/read/Atlas-Home-Page-390-light_t1.png", "web/read/Atlas-How-To-Read-Page-390-light_t1.png",
+  "guide/read/1440-light/s-01-opener*.png", "guide/read/1440-light/s-02-opener*.png", "guide/read/1440-light/s-13-opener*.png", "guide/read/1440-light/s-21-opener*.png", "guide/read/1440-light/s-22-opener*.png", "guide/read/1440-light/s-24-opener*.png",
+  "guide/sheets/ch01_1440-light_01.png", "guide/sheets/ch13_1440-light_01.png",
+  "exports/read/*Email-Working-Issue-600-Light.png", "exports/read/*Substack-Welcome-Page-1440x900.png",
+  "exports/read/*Research-Brief-01-Page-01-Proof*.png", "exports/read/*Research-Brief-01-Page-03-Proof*.png", "exports/read/*Research-Brief-01-Page-15-Proof*.png", "exports/read/*Research-Brief-01-Page-16-Proof*.png",
+  "exports/read/*Explainer-Open-Primaries-Front-Proof*.png", "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png", "exports/read/*Video-Title-Frame-1080x1920.png", "exports/read/*Video-End-Frame-1080x1920.png"
+ ],
+ "FE4": [
+  "shell/*-top-1440-light.png", "shell/*-start-1440-light.png", "shell/*-contents-1440-light.png",
+  "guide/read/1440-light/s-01-opener*.png", "guide/read/1440-light/s-02-opener*.png", "guide/sheets/ch02_1440-light_*.png", "guide/sheets/ch16_1440-light_*.png",
+  "exports/sheets/report_01.png", "exports/sheets/report_02.png",
+  "exports/read/*Research-Brief-01-Page-01-Proof*.png", "exports/read/*Research-Brief-01-Page-04-Proof*.png", "exports/read/*Research-Brief-01-Page-05-Proof*.png", "exports/read/*Research-Brief-01-Page-08-Proof*.png",
+  "exports/read/*Research-Brief-01-Page-14-Proof*.png", "exports/read/*Research-Brief-01-Page-16-Proof*.png", "exports/read/*Research-Brief-01-Page-20-Proof*.png",
+  "exports/sheets/instagram_01.png", "exports/sheets/x-and-threads_01.png", "exports/sheets/tiktok_01.png", "exports/sheets/video_01.png", "exports/sheets/video_02.png",
+  "exports/read/*Video-Title-Frame-1920x1080.png", "exports/read/*Video-End-Frame-1920x1080.png", "exports/read/*Email-Working-Issue-600-Light.png", "exports/read/*Substack-Welcome-Page-1440x900.png",
+  "web/read/Web-Home-Page-1440-light_t1.png", "web/read/Web-Article-Page-Special-Districts-1440-light_t1.png"
+ ],
+ "FE5": [
+  "guide/read/1440-light/s-13-opener*.png", "guide/read/1440-light/s-14-opener*.png", "guide/read/1440-light/s-15-opener*.png", "guide/read/1440-light/s-21-opener*.png",
+  "guide/sheets/ch13_1440-light_*.png", "guide/sheets/ch14_1440-light_01.png", "guide/sheets/ch14_1440-light_02.png", "guide/sheets/ch14_1440-light_03.png", "guide/sheets/ch14_1440-light_04.png",
+  "guide/sheets/ch14_1440-light_06.png", "guide/sheets/ch14_1440-light_08.png", "guide/sheets/ch14_1440-light_10.png",
+  "guide/sheets/ch15_1440-light_*.png", "guide/sheets/ch21_1440-light_01.png", "guide/sheets/ch14_390-light_01.png", "guide/sheets/ch14_390-light_03.png", "guide/sheets/ch15_390-light_01.png",
+  "web/read/Atlas-Home-Page-1440-light_t1.png", "web/read/Atlas-Home-Page-390-light_t1.png", "web/read/Atlas-Loop-R18-Page-1440-light_t1.png", "web/read/Atlas-Register-D04-Page-1440-light_t1.png",
+  "exports/read/*Substack-Post-Chart-S28*.png", "exports/read/*Email-Chart-S29-1104x1624.png", "exports/read/*Instagram-Post-Imprisonment-Rates-S95-1080x1350.png", "exports/read/*X-Post-Laws-By-Congress*.png",
+  "exports/read/*LinkedIn-Post-House-Campaign-Money*.png", "exports/read/*Video-Frame-S04-Vertical-1080x1920.png", "exports/read/*Research-Brief-01-Page-06-Proof*.png", "exports/read/*Research-Brief-01-Page-09-Proof*.png",
+  "exports/read/*Research-Brief-01-Page-13-Proof*.png", "exports/read/*Slides-Open-Primaries-Briefing-3-Data*.png", "exports/read/*Explainer-Open-Primaries-Back-Proof*.png"
+ ],
+ "FE6": [
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/*-top-1440-dark.png", "shell/*-top-390-dark.png", "shell/00-top-second-screen-1440-light.png", "shell/00-top-second-screen-390-light.png",
+  "shell/00-menu-open-390-light.png", "shell/*-contents-1440-light.png", "shell/*-contents-390-light.png", "shell/*-start-390-light.png", "shell/*-color-1440-light.png", "shell/*-data-visualization-390-light.png", "shell/*-web-1440-dark.png",
+  "web/read/Web-Home-Page-1440-light_t1.png", "web/read/Web-Home-Page-1024-light_t1.png", "web/read/Web-Home-Page-390-light_t1.png", "web/read/Web-Home-Page-360-light_t1.png", "web/read/Web-Home-Page-1440-dark_t1.png", "web/read/Web-Home-Page-390-dark_t1.png",
+  "web/read/Web-Home-Page-390-light-menu-open.png", "web/read/Web-Article-Page-Special-Districts-1440-light_t1.png", "web/read/Web-Article-Page-Special-Districts-390-light_t1.png", "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-390-light_t1.png",
+  "web/read/Atlas-Home-Page-1440-light_t1.png", "web/read/Atlas-Home-Page-390-light_t1.png", "web/read/Atlas-Reform-R-23-Page-390-light_t1.png", "web/read/Atlas-Register-D04-Page-1440-light_t1.png", "web/read/Atlas-Loop-R18-Page-390-dark_t1.png",
+  "guide/sheets/ch17_1440-light_01.png", "guide/sheets/ch18_1440-light_01.png", "guide/sheets/ch19_1440-light_01.png", "guide/sheets/ch20_1440-light_01.png"
+ ],
+ "FE7": [
+  "exports/sheets/video_01.png", "exports/sheets/video_02.png", "exports/sheets/youtube_01.png", "exports/sheets/tiktok_01.png",
+  "exports/read/*Video-Title-Frame-1920x1080.png", "exports/read/*Video-Title-Frame-1080x1920.png", "exports/read/*Video-End-Frame-1920x1080.png", "exports/read/*Video-End-Frame-1080x1920.png",
+  "exports/read/*Video-Host-Frame-Name-Plate-1920x1080.png", "exports/read/*Video-Host-Frame-Name-Plate-1080x1920.png", "exports/read/*Video-Frame-S04-Storyboard-0-08-1920x1080.png", "exports/read/*Video-Frame-S04-Storyboard-0-30-1920x1080.png",
+  "exports/read/*Video-Frame-S04-Title-Safe-Width-1920x1080.png", "exports/read/*Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png", "exports/read/*Video-Frame-S04-Vertical-Misheard-Caption-1080x1920.png",
+  "exports/read/*Video-Title-Frame-Safe-Areas-1080x1920.png", "exports/read/*YouTube-Thumbnail*.png", "exports/read/*YouTube-Shorts-Cover*.png", "exports/read/*YouTube-Channel-Page*.png",
+  "guide/read/1440-light/s-16-opener*.png", "guide/read/1440-light/s-17-opener*.png", "guide/sheets/ch16_1440-light_*.png", "guide/sheets/ch17_1440-light_*.png", "guide/sheets/ch23_1440-light_03.png", "guide/sheets/ch23_1440-light_04.png"
+ ],
+ "FE8": [
+  "exports/sheets/report_01.png", "exports/sheets/report_02.png", "exports/sheets/print-and-slides_01.png",
+  "exports/read/*Research-Brief-01-Page-*-Proof*.png",
+  "exports/read/*Explainer-Open-Primaries-Front-Proof*.png", "exports/read/*Explainer-Open-Primaries-Back-Proof*.png", "exports/read/*Letterhead-Letter-Proof*.png",
+  "exports/read/*Slides-Open-Primaries-Briefing-1-Cover*.png", "exports/read/*Slides-Open-Primaries-Briefing-2-Content*.png", "exports/read/*Slides-Open-Primaries-Briefing-3-Data*.png",
+  "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png", "exports/read/*Table-Tent-Sign-In-Flat-Proof*.png", "exports/read/*Table-Tent-Sign-In-Standing-Proof*.png",
+  "v5/V5-Report-Page-*.png",
+  "guide/read/1440-light/s-24-opener*.png", "guide/read/1440-light/s-25-opener*.png", "guide/sheets/ch24_1440-light_*.png", "guide/sheets/ch25_1440-light_*.png", "guide/sheets/ch24_390-light_01.png"
+ ],
+ "FE9": [
+  "exports/sheets/instagram_01.png", "exports/sheets/x-and-threads_01.png", "exports/sheets/tiktok_01.png", "exports/sheets/youtube_01.png", "exports/sheets/linkedin_01.png", "exports/sheets/linkedin-pdf_01.png",
+  "exports/sheets/substack-and-email_01.png", "exports/sheets/substack-and-email_02.png", "exports/sheets/video_01.png",
+  "exports/read/*Carousel-Take-It-Down-Act-Slide-1*.png", "exports/read/*Carousel-Take-It-Down-Act-Slide-3*.png", "exports/read/*Carousel-Take-It-Down-Act-Slide-6*.png",
+  "exports/read/*X-Post-Take-It-Down-Act-1-Of-4*.png", "exports/read/*X-Post-Laws-By-Congress*.png", "exports/read/*X-Header-1500x500.png", "exports/read/*Threads-Post-Minimum-Wage*.png",
+  "exports/read/*Instagram-Post-Imprisonment-Rates-S95-1080x1350.png", "exports/read/*Instagram-Story-Imprisonment-Rates*.png", "exports/read/*TikTok-Photo-1-Of-5*.png", "exports/read/*TikTok-Photo-3-Of-5*.png",
+  "exports/read/*YouTube-Thumbnail*.png", "exports/read/*YouTube-Channel-Page*.png", "exports/read/*LinkedIn-Post-House-Campaign-Money*.png", "exports/read/*LinkedIn-Company-Page*.png",
+  "exports/read/*Substack-Post-First-Screen*.png", "exports/read/*Substack-Welcome-Page*.png", "exports/read/*Share-Image-Business-Applications-S24*.png", "exports/read/*Avatar-Ampersand-B-Charcoal-Tile-400x400.png",
+  "guide/read/1440-light/s-22-opener*.png", "guide/read/1440-light/s-23-opener*.png", "guide/sheets/ch23_1440-light_01.png"
+ ],
+ "FE10": [
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/*-top-1440-dark.png", "shell/90-top-forced-colors.png", "shell/90-color-forced-colors.png", "shell/90-data-visualization-forced-colors.png", "shell/90-top-320.png", "shell/90-identity-320.png",
+  "web/read/Web-Home-Page-1440-forced-colors*.png", "web/read/Web-Home-Page-390-forced-colors_t1.png", "web/read/Web-Home-Page-320-light_t1.png", "web/read/Web-Home-Page-1440-type-doubled_t1.png", "web/read/Web-Home-Page-1440-third-tab-stop.png",
+  "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-320-light_t1.png", "web/read/Atlas-Home-Page-390-forced-colors_t1.png", "web/read/Atlas-Home-Page-320-light_t1.png", "web/read/Atlas-Reform-R-23-Page-1440-type-doubled_t1.png",
+  "web/read/Web-Home-Page-390-dark_t1.png", "web/read/Web-Home-Page-390-light-menu-open.png",
+  "exports/read/*Email-Working-Issue-375-Images-Off.png", "exports/read/*Email-Working-Issue-375-Dark.png", "exports/read/*Video-Frame-S04-Vertical-Misheard-Caption*.png", "exports/read/*Video-Title-Frame-1080x1920.png",
+  "guide/read/1440-light/s-19-opener*.png", "guide/sheets/ch19_1440-light_*.png", "guide/sheets/ch18_1440-light_01.png", "guide/sheets/ch19_1440-dark_01.png", "guide/sheets/ch05_1440-dark_01.png", "guide/sheets/ch14_1440-dark_01.png"
+ ],
+ "FE11": [
+  "shell/*-top-1440-light.png", "guide/sheets/ch01_1440-light_*.png", "guide/sheets/ch13_1440-light_*.png", "guide/sheets/ch14_1440-light_01.png", "guide/sheets/ch14_1440-light_05.png", "guide/sheets/ch14_1440-light_09.png",
+  "guide/read/1440-light/s-01-11-*.png", "guide/read/1440-light/s-01-22-*.png",
+  "web/read/Web-Home-Page-1440-light_t1.png", "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-1440-light_t1.png", "web/read/Atlas-Reform-R-23-Page-1440-light_t1.png", "web/read/Atlas-Home-Page-1440-light_t1.png",
+  "exports/read/*X-Post-Laws-By-Congress*.png", "exports/read/*LinkedIn-Post-House-Campaign-Money*.png", "exports/read/*Threads-Post-Minimum-Wage*.png", "exports/read/*Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
+  "exports/read/*TikTok-Photo-1-Of-5*.png", "exports/read/*TikTok-Photo-3-Of-5*.png", "exports/read/*Substack-Post-Chart-S28*.png", "exports/read/*Email-Working-Issue-600-Light.png",
+  "exports/read/*Explainer-Open-Primaries-Front-Proof*.png", "exports/read/*Explainer-Open-Primaries-Back-Proof*.png", "exports/read/*Research-Brief-01-Page-03-Proof*.png", "exports/read/*Research-Brief-01-Page-09-Proof*.png",
+  "exports/read/*Carousel-Take-It-Down-Act-Slide-6*.png", "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png", "exports/sheets/linkedin-pdf_01.png"
+ ],
+ "FE12": [
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png",
+  "web/read/Web-Home-Page-390-light_t1.png",
+  "exports/read/*Carousel-Take-It-Down-Act-Slide-1*.png",
+  "exports/read/*Video-Title-Frame-1080x1920.png",
+  "exports/read/*Substack-Welcome-Page-1440x900.png",
+  "exports/read/*Research-Brief-01-Page-01-Proof*.png", "exports/read/*Research-Brief-01-Page-03-Proof*.png",
+  "exports/read/*Explainer-Open-Primaries-Front-Proof*.png",
+  "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png",
+  "web/read/Atlas-Home-Page-390-light_t1.png", "web/read/Atlas-Home-Page-1440-light_t1.png"
+ ],
+ "FE13": []
+}
