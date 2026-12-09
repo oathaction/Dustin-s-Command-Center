@@ -42,3 +42,20 @@ Checked after the cold read, with measures from the master files in `work/build/
 - Phone masthead (`shell/01-top-390-light.png`, boxes 30,20,470,75 and 30,540,720,100): the 24 px master drawn at 48 device pixels sits 500 px above the display master on the same screen. The masthead's ampersand is squarer and 9 percent taller than its capitals on each side; the cover's is round.
 - Lockmark: node diameter over the distance between node centers is 0.60 (16 px), 0.625 (24 px), 0.368 (48 px) and 0.152 (display). At 48 px a node is 7 px; at 49 px, from the display master, 3.0 px. At 96 px the display master's node would be 5.9 px, and the doubled 48 px master's is 14 px with 2 px steps (crop of `exports/true/20261121_Web-Share-Preview-Special-Districts-1200x630.png`, box 1010,440,150,140).
 - Substack wordmark, A23: the 24 px master drawn 12 times, by design (`renderers/substack.mjs`, line 37).
+
+Findings in draft, to be set out in the table below (written here first so a cut run keeps them):
+
+1. Masters are chosen by CSS pixels, so a 2x phone draws the 24 px wordmark master at 48 device pixels. Choose by device pixels. Files: Rules 03.1, 03.4 and 03.6 in `phase-2/stage_a_identity_chapters.py`; `guide-shell.css`; `renderers/web-site.mjs`; `renderers/substack.mjs` (A23).
+2. The lockmark has two weights. Redraw the display master on the 48 px master's proportions with round nodes and links that scale. Locked identity, the lockmark.
+3. The large crop and the watermark cut B's beak off. Keep the beak inside the trim. Rule 04.8, Rule 12.2, A44's cover.
+4. The 16 px and 24 px wordmark masters: twin letters differ and stems sit between pixels. Locked identity, the wordmark's small masters.
+5. Every joined letter pair measured in a headline starts with r (ry, rs, rv, ro, re, rt). Restore the font's own space after r in the title, section and figure styles. Rule 06.4 and the kit.
+6. The keyline inside B in a hinge headline turns B half black at 26 px. Give the keyline a floor of 32 px of B's height. Rule 04.3.
+7. At 24 px before a label on a screen, the lockmark reads as an "apps" button. Rule 08.2's page header and footer places.
+8. L4, L5 and L7 have no master file (register row "SA, L4, L5 and L7 masters").
+9. The chapter 03 opener teaches seven codes at once. Lead with the four masters by name.
+10. Rule 03.1's row "One width, 9.78x at every size" is wrong for the 24 px and 16 px masters (10.05x and 10.86x).
+11. The avatar centers B by its box, and B's ink sits 45 px low on the 1,080 px tile. Raise B by 22 px.
+12. The chapter 06 opener breaks two labels at their dot and leaves "what" alone on a line.
+13. Ampersand B's display master carries five stray nodes on the arm's inner edge.
+14. Poster information lines carry plus 3 percent tracking at 96 pt (FE8's lane), and the colon in "6:30" sits low.

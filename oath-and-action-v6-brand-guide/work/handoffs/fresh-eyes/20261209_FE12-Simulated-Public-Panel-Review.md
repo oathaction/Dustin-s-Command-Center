@@ -240,8 +240,59 @@ Simulated readings (DR-202): no real person was asked.
 
 ### What the ten simulated readings agree on
 
-These points recur across the readings I wrote. They are my inventions, so they show where to look and prove nothing about real readers.
+These points recur across the readings I wrote. I invented every reading, so the points only say where to look. They are evidence of nothing about real readers.
 
-No first screen among the ten tells a stranger in one sentence what Oath & Action is. The welcome page comes closest, and several personas wished that sentence stood on the home page. The pieces that give a date, a place and one step drew the most intent to act: the poster and the explainer's card. The boxed word "Illustrative" did not read as "invented example" for any persona at first sight. Readings ranged from "has pictures" to "sample" to "fake", and on the poster and page 3 the label made the persona doubt the whole piece. The atlas's everyday questions were the most welcome words in the set, and on a phone they sit below a paragraph about variables and loops. The carousel and the video name no maker in letters, and every sighted persona said so. No piece shows a person. Headlines built on abstraction ("The decision behind the service", "A useful question has a clear address") stopped most personas, while headlines that name a thing ("Open primaries, explained", "What a special district does") did not. The name drew a different association from almost every persona, and none could say from the name what the publisher does.
+No first screen among the ten tells a stranger in one sentence what Oath & Action is. The welcome page comes closest, and several personas wished that sentence stood on the home page. The pieces that give a date, a place and one step drew the most intent to act: the poster and the explainer's card. The boxed word "Illustrative" did not read as "invented example" for any persona at first sight. Readings ranged from "has pictures" to "sample" to "fake", and on the poster and page 3 the label made the persona doubt the whole piece. The atlas's everyday questions were the most welcome words in the set, and on a phone they sit below a paragraph about variables and loops. The carousel and the video name no maker in letters, and every sighted persona said so. No piece shows a person. Headlines built on abstraction ("The decision behind the service", "A useful question has a clear address") stopped most personas. Headlines that name a thing ("Open primaries, explained", "What a special district does") read at once. The name drew a different association from almost every persona, and none could say from the name what the publisher does.
 
 *First impressions written by 23:00 UTC, before I read Part 2 of the brief or any record.*
+
+### What the record changed about these readings
+
+I read the rest of the brief and the record after the section above, and I left the hundred readings as I wrote them. Six facts from the record qualify them.
+
+1. The upright video frame carries no mark by decision. DR-382 took the L8 monogram off upright frames because each app shows our avatar and handle beside the video, and Dustin accepted the stated cost that a cut posted elsewhere names us only in a chart frame's source line. The personas saw the frame alone, so "who made it" reads worse here than it would in an app.
+2. A social card signs off with the lockmark at 96 px by Rule 08.2 and Rule 23.2, and the platform prints the account's handle above the card. The personas saw the card alone.
+3. Research brief 01, the explainer and the poster are specimens. Chapter 24 says "Every figure, place, person, date and source in Research brief 01 is invented to show how a brief works". A member of the public would meet these forms with real contents, so the readings of their labels apply to the specimens and to any future piece that mixes real and invented items (Rule 13.8 expects such pieces).
+4. The italic line on the welcome page's picture is a measure legend on the proof (DR-378). Substack's live page would not print it.
+5. The poster prints at 24 by 36 in. Its agenda sets at the sign scale, and I showed the personas a picture about a seventh of that size, so persona 4's remark on the agenda's size describes the picture.
+6. The plates' frame alts for the two home pages are one line each, and the rules' plate alts are full (chapter 20, Rule 20.6: "The home page at six sizes. Under the masthead, the pillar row on Charcoal..."). Persona 8 heard the short ones, as the brief asked.
+
+## Scores for my slice
+
+Simulated readings (DR-202): no real person was asked.
+
+These are first-impression scores. A five-second reading can judge clarity, brand fidelity and accessibility. It cannot judge craft at twice size, a producer's use of the kit, or a source line's accuracy, so I give no score for craft, usefulness or evidence honesty and mark them "not judged". The last scores come from `PACK/record/scores.md`, in the order Cr, Cl, BF, U, EH, A.
+
+| Artifact | Last score (row in scores.md) | My clarity | My brand fidelity | My accessibility | Craft, usefulness, evidence honesty | One reason for each score that differs or that I defend |
+|---|---|---|---|---|---|---|
+| 1. The guide's first screen | 4, 4, 4, 4, 4, 4 (Gate 2 preview: Where to start, the font license and the colophon; the cover has no row of its own) | 4 | 4 | 4 | Not judged | The cover says what the guide holds and whom it serves. It does not say what Oath & Action is, so a stranger to the name learns the guide's job before the publisher's. |
+| 2. The website home at 390 px | 4, 5, 5, 4, 5, 4 (C20-P) | 3 | 4 | 4 | Not judged | Clarity drops two points at this width. Rule 20.6's reason is that "A first-time reader sees in one screen what each pillar does and one thing they can do now". On a 390 by 844 px screen the reader sees one pillar, and the Act cell starts 1,610 px down. No sentence on the page says what the site is. Brand fidelity is 4 because the reader promise, which Rule 02.23's plate puts under the wordmark on the home page, is absent. |
+| 3. The carousel's first slide | 4, 4, 4, 4, 5, 4 (C23-I) | 3 | 4 | 4 | Not judged | Rule 23.7 asks that a slide make sense alone. Slide 1 names no bill, and every simulated reading asked which bill it was. The full alt is the best-written equivalent in my slice. |
+| 4. The video's title frame, upright | 4, 4, 4, 5, 5, 4 (C23-V) | 4 | 3 | 4 | Not judged | The question reads at once. Met alone, the frame shows nothing of ours beyond the ground and the type, and the only name on it is the host's in a caption. DR-382 accepted that cost with the app's avatar in view, so the 3 describes the frame outside an app. |
+| 5. The newsletter's welcome page | 4, 4, 4, 5, 5, 4 (C22-S) | 4 | 5 | 4 | Not judged | This is the one first screen in my slice that says what we do, in the locked promise, under the wordmark. It says nothing of how often an issue comes or what it costs (register rows ED2-NF4 and CE7). |
+| 6. The report's cover | 4, 4, 5, 4, 4, 4 (C24-P01) | 3 | 5 | 4 | Not judged | "The decision behind the service." drew four meanings of "service" in the readings and no picture of the subject. The crop of the ampersand is the most recognizable thing in the set with the wordmark covered. |
+| 7. The report's page 3 | 4, 4, 4, 4, 4, 4 (C24-P03) | 3 | 4 | 4 | Not judged | The headline is an abstraction, the first finding splits its meaning between a numeral and two labels, and "100 units" leaves its base unclear. "Key findings" beside "invented records" cost trust in three readings. |
+| 8. The explainer's front | 4, 4, 4, 4, 4, 4 (C25-X) | 4 | 4 | 4 | Not judged | The order of rule, choice, bill and step held for every persona who read on. Five Illustrative labels on a sheet that also holds real facts left two personas unsure which was which. |
+| 9. The poster | 4, 5, 4, 4, 5, 4 (C25-P) | 4 | 5 | 4 | Not judged | This is the strongest piece in the readings. I hold clarity at 4 because "testifying" read as a courtroom to two personas, and the label beside the date made two doubt the event. The hinge headline with the ampersand marks it as ours without the wordmark. |
+| 10. The atlas home at 390 and 1440 px | 4, 4, 4, 4, 5, 4 (C21-W) | 3 at 390, 4 at 1440 | 4 | 4 | Not judged | On the phone the first screen is a count of variables and one card that reads "5 variables, no connections inside". The everyday questions start 2,478 px down, about three screens. At 1440 px the drawing and the questions share the first two screens and the reading improves. |
+
+### Resonance, beside the rubric
+
+Simulated readings (DR-202): no real person was asked.
+
+The brief asks whether a member of the public feels welcomed, respected, curious and able to act. This table reports the readings I wrote and measures nothing.
+
+| Artifact | Welcomed | Respected | Curious | Able to act |
+|---|---|---|---|---|
+| 1. Guide's first screen | Low: it addresses staff | Mixed | Low | Low |
+| 2. Website home, 390 px | Low: no greeting and no statement of purpose | High: plain definitions, dated, sourced | Mixed: the tracker drew taps, the explainer did not | Low on the first screen, since the step sits two screens down |
+| 3. Carousel, slide 1 | Mixed | Mixed: two personas read "never happened" as a hint | High: "which bill?" | Not asked of this slide |
+| 4. Video title frame | Low | Mixed | Low for the youngest persona, higher for those who work with the data | Not asked of this frame |
+| 5. Welcome page | Mixed | High: "Not now" in plain words | Low: no example of an issue | Mixed |
+| 6. Report cover | Mixed | Mixed | Low | Mixed: "What you can do" is on the cover |
+| 7. Report page 3 | Low | Mixed: the labels read as anxious or as fake | Mixed: Maria T. drew recognition | Mixed: the sign-in time is useful and invented |
+| 8. Explainer front | Mixed: dense | High: "for or against" | Mixed | High for a reader in that state |
+| 9. Poster | High: "where to sit" | High | Mixed | High, with doubts about language, hours and children |
+| 10. Atlas home | Low at the top, high at the questions | Mixed: two personas read a lean in the part questions | High at the questions | Low on a phone |
+
+*Scores written at 23:10 UTC.*
