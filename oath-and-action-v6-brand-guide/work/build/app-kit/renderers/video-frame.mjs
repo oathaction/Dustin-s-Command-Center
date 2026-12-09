@@ -363,11 +363,68 @@ const pct = (s) => s.replace(/(\d)\s*%/g, '$1 percent');
 // a word is carried when the alt holds it whole: "50" is not carried by "2050", nor "4.7" by "47.7"
 const carried = (A, t) => { const x = pct(norm(t)); const e = x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^\\w.])${e}(?![\\w]|\\.\\d)`).test(A) || (/^\W|\W$/.test(x) && A.includes(x)); };
-export function alt_misses(words, alt) {
+
+// B2 (DR-428, chat 15d): the whole-run rule, behind a switch that is off by default until Dustin's word on B2's list
+// (DR-432). Off, a word is each text node the frame draws, as above, so a run split by markup ("03 The" and "bill" glued
+// to its label chip) passes when its pieces stand anywhere in the alt. On, the pieces a line draws side by side in one
+// style join into one run first, and the alt must hold the whole run, as the line draws it: "03 The" with "bill"
+// elsewhere fails. Switched on for a whole build by OA_ALT_WHOLE_RUN=1 (oa-app.mjs passes the environment to each
+// application's process), or for one call by alt_misses(words, alt, { whole: true }).
+export const WHOLE_RUN = /^(1|on|true|yes)$/i.test(process.env.OA_ALT_WHOLE_RUN || '');
+// Two drawn pieces are one run when neither is an axis tick, they share size, weight, ink, ground, part and label, and the
+// second starts on the line the first ends on (their boxes overlap by half the shorter's height), at most 0.35 of that
+// height after the first's last letter (a word space is about 0.23 of it; a label chip's margin, keyline and padding put
+// its words further off, so a chip stays a run of its own). Pieces with no boxes never join.
+const RUN_GAP = 0.35;
+const same_style = (a, b) => ['size', 'weight', 'color', 'bg', 'svg', 'part', 'label'].every((k) => (a[k] ?? null) === (b[k] ?? null));
+function joins(a, b) {
+  if (a.tick || b.tick || !same_style(a, b)) return false;
+  const ra = a.rects && a.rects[a.rects.length - 1], rb = b.rects && b.rects[0];
+  if (!ra || !rb) return false;
+  const h = Math.min(ra[3], rb[3]);
+  const over = Math.min(ra[1] + ra[3], rb[1] + rb[3]) - Math.max(ra[1], rb[1]);
+  if (over < 0.5 * h) return false;
+  const gap = rb[0] - (ra[0] + ra[2]);
+  return gap > -0.5 && gap <= RUN_GAP * h;
+}
+// the drawn pieces as runs: [{ text, parts, tick }], in drawing order; a run's text puts a space between its pieces unless
+// the second opens on a closing mark or the first ends on a hyphen, slash or opening mark
+export function line_runs(words) {
+  const out = [];
+  let cur = null, last = null;
+  for (const x of words) {
+    if (cur && last && joins(last, x)) {
+      const sp = /^[,.;:!?)\]’”]/.test(x.text) || /[-‐/(\[‘“]$/.test(cur.text) ? '' : ' ';
+      cur.text += sp + x.text; cur.parts.push(x.text);
+    } else {
+      cur = { text: x.text, parts: [x.text], tick: !!x.tick };
+      out.push(cur);
+    }
+    last = x;
+  }
+  return out;
+}
+// a run is carried when the alt holds its pieces in order, a space or none between each, bounded as carried() bounds a word
+const carried_run = (A, parts) => {
+  if (parts.length === 1) return carried(A, parts[0]);
+  const xs = parts.map((p) => pct(norm(p)));
+  const e = xs.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join(' ?');
+  const re = new RegExp(`(^|[^\\w.])${e}(?![\\w]|\\.\\d)`);
+  return re.test(A) || ((/^\W/.test(xs[0]) || /\W$/.test(xs[xs.length - 1])) && new RegExp(e).test(A));
+};
+export function alt_misses(words, alt, o = {}) {
+  const whole = o.whole ?? WHOLE_RUN;
   const A = pct(norm(alt));
   const ticks = words.filter((x) => x.tick).map((x) => x.text);
   const ends = ticks.length >= 2 && carried(A, ticks[0]) && carried(A, ticks[ticks.length - 1]);
   const miss = [];
+  if (whole) {
+    for (const r of line_runs(words)) {
+      if (r.tick && ends) continue;
+      if (!carried_run(A, r.parts)) miss.push(r.text);
+    }
+    return [...new Set(miss)];
+  }
   for (const x of words) {
     if (x.tick && ends) continue;
     if (!carried(A, x.text)) miss.push(x.text);

@@ -64,6 +64,12 @@ for _p in ('Citizens who reported voting', 'percent', 'by age group', '2020 and 
 if len(_SHORT_MEASURE) > 90:
     raise SystemExit('The data slide’s short measure line runs past 90 characters (CR-S14)')
 
+# DR-424 (chat 15d): the printed poster's alt, for A48's one export view and for Rule 25.7's plate, where it stands first.
+_POSTER_ALT = ('A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the headline '
+               'The hearing & the vote. set large at the top and a line on what the workshop covers, then the date '
+               'Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part agenda and a card under a '
+               'red band to save a seat.')
+
 PIECES = {
     # ============================================================================== P01, the one-page explainer, two faces
     'P01': {
@@ -334,12 +340,22 @@ PIECES = {
     # ============================================================================== P06, the event poster
     'P06': {
         'name': 'Event poster',
-        'alt': ('A tall poster on Newsprint for a free, Illustrative workshop on testifying for the first time: the '
-                'headline The hearing & the vote., a placeholder for a photograph of a resident at a hearing '
-                'microphone, the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public Library, a three-part '
-                'agenda and a card under a red band to save a seat.'),
+        # DR-424 (board 3, A3, chat 15d): the poster prints with no photograph until one is commissioned, so A48 and its
+        # `poster` view are the printed form, with today's headline and the line under it; the guide keeps the labeled
+        # placeholder as the photograph form, a view of its own on Rule 25.7's plate. `alt` is the printed form's, and
+        # `alts` carries both views by key (the view keys are the engineer's; `photograph` until its Contracts name one).
+        'alt': _POSTER_ALT,
+        'alts': {
+            'poster': _POSTER_ALT,
+            'photograph': ('The poster’s photograph form on Newsprint, for the same free, Illustrative workshop: the '
+                           'headline The hearing & the vote. and a line on what the workshop covers, a labeled '
+                           'placeholder for a photograph of a resident at a hearing microphone with notes for the '
+                           'photographer, then the date Thursday, November 5, 6:30 to 8 p.m. at Wrenfield Public '
+                           'Library, a three-part agenda and a card under a red band to save a seat.'),
+        },
         'switch': 'Show the live area',
-        'legends': {'poster': ['Live area: every word sits 0.5 in or more inside the trim.']},
+        'legends': {'poster': ['Live area: every word sits 0.5 in or more inside the trim.'],
+                    'photograph': ['Live area: every word sits 0.5 in or more inside the trim.']},
         # Rule 01.21 and Rule 01.22: an Act piece's kicker is its label alone; the workshop is invented, so the label
         # follows it, and "Free" moves to the time line.
         'kicker': [_run('Act · How to take part', LABEL)],
@@ -524,7 +540,9 @@ W = {
         ('11', 'The bill tracker the explainer carries (Rule 11.1).'),
         ('13', 'Source lines and the Illustrative label beside an invented item.'),
         ('14', 'The charts the explainer and the data slide draw.'),
-        ('16', 'The poster’s placeholder and its shot.'),
+        # DR-424 (chat 15d): the printed poster carries no placeholder; the photograph form keeps it.
+        ('16', 'Why the poster prints with no photograph until one is commissioned, and the shot its photograph form '
+               'names.'),
         ('19', 'The tagged reading file and the slides’ titles.'),
         ('24', 'The report these pieces travel with, and its page grid.'),
     ],
@@ -591,21 +609,30 @@ R['25.2'] = {
              'converts from its own screen value through the GRACoL 2013 uncoated profile by relative colorimetric '
              'intent with black point compensation, a conversion that keeps each color the press can reach, measured '
              'against the paper’s white, moves any other to the nearest one it can print and sets our darkest black '
-             'at the darkest the paper holds. Each value is marked to be proofed until a press proof measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so '
+             # DR-423 (board 3, A2, by name, chat 15d): the seven values approved as the values a printer proofs, still
+             # to be proofed; Newsprint as a light ink on white uncoated stock; no Pantone ink until a proof needs one.
+             # No figure changes.
+             'at the darkest the paper holds. Our founder and editor approved the seven brand colors’ print values on '
+             'December 9, 2026, as the values a printer proofs, and each stays marked to be proofed until a press proof '
+             'measures it. Newsprint prints as a light ink on white uncoated stock, and we use no Pantone ink until a '
+             'printed proof shows one is needed. Text in print takes the primary ink, so '
              'captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal.'],
     'why': ('A screen color sent to press unconverted prints dull or wrong. The secondary text inks fall under 4.5 to '
             '1 once printed on uncoated paper, so print sets hierarchy by size and weight.'),
-    'basis': ('The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer '
-              'of December 1, 2026, on print values marked to be proofed; our accessibility lead’s ruling of December '
-              '1, 2026, on contrast in print'),
+    'basis': ('The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answers '
+              'of December 1, 2026, on print values marked to be proofed, and of December 9, 2026, approving the seven '
+              'brand colors’ values as the values a printer proofs; our accessibility lead’s ruling of December 1, '
+              '2026, on contrast in print'),
     'specs': [('Profile', 'GRACoL2013UNC_CRPC3, GRACoL 2013 uncoated'),
               ('Intent', 'Relative colorimetric, with black point compensation'),
-              ('Values', 'The seven brand colors and every chart token, by script, each to be proofed'),
-              ('Spot colors', 'None until a printer proofs'),
+              ('Values', 'The seven brand colors and every chart token, by script, each to be proofed; the seven '
+                         'approved as the values a printer proofs'),
+              ('Spot colors', 'No Pantone ink until a printed proof shows one is needed'),
               ('Text in print', 'The primary ink only'),
               ('Total ink', '280 percent at most')],
     'builders': ['Take a value from the table, never from a color picker on a screen.'],
-    'correct_caption': 'The seven brand colors with their screen values and their CMYK values, each to be proofed.',
+    'correct_caption': ('The seven brand colors with their screen values and their approved CMYK values, each to be '
+                        'proofed.'),
     'correct_alt': 'Seven color swatches, each labeled with its name, its screen value and its four print values.',
     'failure_caption': ('<strong>Fails Rule 25.2.</strong> Stone at 40 percent stands in for a light tint of it, and '
                         'prints as a gray screen of dots.'),
@@ -733,17 +760,33 @@ R['25.6'] = {
 }
 R['25.7'] = {
     'title': 'Size a poster’s lines for the distance they are read from.',
-    'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign '
-             'scale by the distance it is read from: the headline from about 16 ft, the date from about 9 ft, the '
-             'time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
-             'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.'],
-    'why': ('A poster is read from across a room by someone deciding whether to stop. The lines they need, the date '
-            'and place, have to read first and from farthest.'),
+    # DR-424 (board 3, A3, chat 15d): the poster prints with no photograph until one is commissioned, its headline at the
+    # sign scale's 288 pt (2.91 in capitals, about 24 ft by 703.5.5's table); the guide keeps the photograph form, whose
+    # labeled frame is 1,536 by 576 pt (8:3, AX-12), with the headline at 192 pt (about 16 ft). DD15a-4.4's no-photograph
+    # column (chat 15c, A3 sketch) keeps the masthead, the kicker and every line from the date down where the photograph
+    # form sets them.
+    'rule': ['A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until '
+             'one is commissioned. Each line takes a size from the sign scale by the distance it is read from: the '
+             'headline, at 288 pt, from about 24 ft, the date from about 9 ft, the time and place from about 6 ft, and '
+             'the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so '
+             'their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.',
+             'The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame '
+             'of 1,536 by 576 pt, 8:3, holds the picture’s place across the twelve columns, below the line under the '
+             'headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every '
+             'line from the date down keep their places in both forms.'],
+    'why': ('A poster is read from across a room by someone deciding whether to stop, so its headline reaches farthest '
+            'and the date and place they act on read next. A placeholder’s words are notes for a photographer, and a '
+            'passerby has no use for them. Until a picture is commissioned, the printed poster leaves the frame out, '
+            'and the guide keeps it to show a producer where the picture goes.'),
     'basis': ('The 2010 ADA Standards for Accessible Design, sections 703.5.5 and 703.5.8, as a benchmark, read '
-              'December 1, 2026; Rules 06.1 and 06.4'),
+              'December 1, 2026; Rules 06.1, 06.4 and 16.8; our founder and editor’s answer of December 9, 2026, on '
+              'the poster with no photograph'),
     'specs': [('Size', '24 by 36 in, 1728 by 2592 pt, with 9 pt of bleed'),
               ('Grid', 'Margins 96 pt; twelve columns of 106 pt with 24 pt gutters; a 48 pt baseline'),
-              ('Headline', 'Inter Tight 800, 192 pt, read from about 16 ft'),
+              ('Headline', 'Inter Tight 800: 288 pt on the printed poster, read from about 24 ft; 192 pt in the '
+                           'photograph form, from about 16 ft'),
+              ('Photograph', 'None on the printed poster until one is commissioned; in the photograph form, a labeled '
+                             'frame of 1,536 by 576 pt, 8:3, across the twelve columns'),
               # CD15c-M1 (chat 15c): AX-12's step-under labels, so a producer who follows the row keeps them.
               ('Date, time and place', 'Inter 700 at +0.03 em: the date 96 pt, read from about 9 ft; the time and '
                                        'place 64 pt, from about 6 ft. Each Illustrative label sets one step under '
@@ -754,10 +797,16 @@ R['25.7'] = {
               ('Smallest', '30 pt'),
               ('Ask', 'The one ask card, its band wordless, inside the 96 pt margin')],
     'builders': ['Print a corner of the poster at full size and read it from across the room.'],
-    'correct_caption': ('The poster at about a third of true size on a 1,440 px screen, with its distance table: each '
-                        'line’s size and the distance it reads from.'),
-    'correct_alt': ('A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place '
-                    'in large type, a three-part agenda and a card under a red band, beside a table of sizes.'),
+    # DR-424 and the main session's call (chat 15d): the plate draws the two forms at one scale, the printed form first,
+    # then the distance table. The scale's words wait on the plate's measure at 1,440 and 390 px (the editor's Requests).
+    'correct_caption': ('First the printed poster, with no photograph and its headline at 288 pt, then its photograph '
+                        'form, whose labeled frame holds a commissioned picture’s place, both at one scale. Under them, '
+                        'the distance table gives each line’s size and the distance it reads from.'),
+    'correct_alt': ('Two tall posters at one scale. The printed poster comes first, with a two-line headline set large '
+                    'at the top, then the date, time and place in large type, a three-part agenda and a card under a '
+                    'red band. Its photograph form follows, with a smaller headline over a labeled placeholder for a '
+                    'photograph and the same date, agenda and card. A table of each line’s size and the distance it '
+                    'reads from comes last.'),
     'failure_caption': ('<strong>Fails Rule 25.7.</strong> The date above sets in the display face at −0.03 em, and '
                         'its letters crowd under the benchmark’s spacing; under it, the same date in Inter 700 at +0.03 '
                         'em, as the rule sets it.'),

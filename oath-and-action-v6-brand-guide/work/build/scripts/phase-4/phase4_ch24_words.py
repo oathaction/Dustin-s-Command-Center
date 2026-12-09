@@ -1422,10 +1422,13 @@ R['24.12'] = {
     'correct_alt': ('The colophon’s five lines over the wordmark, the tagline and the lockmark in one strip, then a '
                     'table of the lengths a brief can take, from 4 to 24 pages, with each length’s pages in order, and '
                     'a table of the seventeen page templates with what each holds.'),
-    'failure_caption': ('<strong>Fails Rule 24.12.</strong> The back cover’s tagline reads “A country that answers to '
-                        'the people,” one word off the locked line.'),
-    'failure_alt': ('A dark back cover with the tagline A country that answers to the people., whose last words '
-                    'differ from the locked line.'),
+    # 15c-GC-5 (chat 15d): the caption and alt name the one changed word and never set the wrong line whole, so the
+    # guide check meets no near miss of the tagline outside the drawing; the drawing keeps its misquote (`fail_tagline`),
+    # which the generator marks `locked` as a failure case.
+    'failure_caption': ('<strong>Fails Rule 24.12.</strong> The back cover’s tagline changes one word of the locked '
+                        'line, printing “the people” for “its people”.'),
+    'failure_alt': ('A dark back cover whose tagline changes one word of the locked line: it ends on the people, where '
+                    'the locked line ends on its people.'),
     'fail_tagline': 'A country that answers to the people.',
     # CD-M7 and PR-4: the design director's hand-over 5.1 and template list, in the guide's words, for Rule 24.12's
     # plate (the design director's generator prints them; its Words-for row sets the shape). Saddle stitching takes
