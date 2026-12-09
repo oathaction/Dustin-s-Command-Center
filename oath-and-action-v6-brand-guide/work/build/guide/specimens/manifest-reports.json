@@ -26,7 +26,10 @@
   "width_px": null,
   "alt": "Two facing pages, a large 20 on the left over a flow of units and a large 0 on the right over a grid of the hours in one day.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: s06-figures).",
+  "notes": "Drawn by the application kit (A44: s06-figures). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-10-failure": {
@@ -35,10 +38,11 @@
   "width_px": null,
   "alt": "Failure case: do not publish. Two pages side by side, one printing the figure 4 and the other the figure 3 for the same route.",
   "illustrative": false,
-  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
    "red",
-   "contrast"
+   "contrast",
+   "scale"
   ]
  },
  "s-24-11-correct": {
@@ -47,7 +51,10 @@
   "width_px": null,
   "alt": "A card under a thin red band, with the day 10 set large beside Tuesday, November 2026 and 7 p.m., and the words “Sign in with the town clerk by 6:45 p.m. to speak during public comment.”",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p16-card).",
+  "notes": "Drawn by the application kit (A44: p16-card). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-11-failure": {
@@ -56,10 +63,11 @@
   "width_px": null,
   "alt": "Failure case: do not publish. A card with a red band that holds the white words Save the date and has no dark edge.",
   "illustrative": false,
-  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
    "red",
-   "contrast"
+   "contrast",
+   "scale"
   ]
  },
  "s-24-12-correct": {
@@ -68,19 +76,23 @@
   "width_px": null,
   "alt": "The colophon’s five lines over the wordmark, the tagline and the lockmark in one strip, then a table of the lengths a brief can take, from 4 to 24 pages, with each length’s pages in order, and a table of the seventeen page templates with what each holds.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p19-strip) and a table of the editor’s words.",
+  "notes": "Drawn by the application kit (A44: p19-strip) and a table of the editor’s words. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-12-failure": {
   "chapter": "24",
   "rule": "24.12",
   "width_px": null,
-  "alt": "Failure case: do not publish. A dark back cover with the tagline A country that answers to the people., whose last words differ from the locked line.",
+  "alt": "Failure case: do not publish. A dark back cover whose tagline changes one word of the locked line: it ends on the people, where the locked line ends on its people.",
   "illustrative": false,
   "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
   "check_exempt": [
    "red",
-   "contrast"
+   "contrast",
+   "locked"
   ]
  },
  "s-24-13-correct": {
@@ -89,7 +101,10 @@
   "width_px": null,
   "alt": "The top of a table with two rows, each naming a record, its source and the date we read it.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p18-table).",
+  "notes": "Drawn by the application kit (A44: p18-table). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-13-failure": {
@@ -110,7 +125,10 @@
   "width_px": null,
   "alt": "A column of text with a narrow column of notes beside it and thin horizontal lines every 16.5 pt: each note starts on the same line as the sentence it explains.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p05-rail).",
+  "notes": "Drawn by the application kit (A44: p05-rail). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-2-failure": {
@@ -152,7 +170,10 @@
   "width_px": null,
   "alt": "Twenty small page outlines in pairs, four filled dark, three of them on the left of a pair, with a bracket over each part’s pages.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p02-map).",
+  "notes": "Drawn by the application kit (A44: p02-map). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-4-failure": {
@@ -173,7 +194,10 @@
   "width_px": null,
   "alt": "The top of a brief’s cover with the Oath & Action masthead, the number 01 and a two-line title, beside the whole cover with a large ampersand cut by its lower right corner.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p01-masthead, p01).",
+  "notes": "Drawn by the application kit (A44: p01-masthead, p01). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-5-failure": {
@@ -194,7 +218,10 @@
   "width_px": null,
   "alt": "A large 0 above the words “hours a week”, then the head “Open while Maria T. is free” and two sentences.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p03-finding).",
+  "notes": "Drawn by the application kit (A44: p03-finding). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-6-failure": {
@@ -215,7 +242,10 @@
   "width_px": null,
   "alt": "The words “Who do they answer to?” in large light type on a dark ground, over the numeral 01.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p04-numeral).",
+  "notes": "Drawn by the application kit (A44: p04-numeral). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-7-failure": {
@@ -236,7 +266,10 @@
   "width_px": null,
   "alt": "A narrative page with a wide frame marked Placeholder, its lines naming a kitchen table at night, the ratio, the focal point and the light.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p05-photo).",
+  "notes": "Drawn by the application kit (A44: p05-photo). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-8-failure": {
@@ -257,7 +290,10 @@
   "width_px": null,
   "alt": "An evidence page from its kicker to its source line: a two-line headline, a line naming the units counted and a short reading guide, then a label reading Illustration with a line naming the town’s budget, three bars with their values, a note and a source line. The reading guide serves the whole spread, so it also names the lanes drawn on the facing page.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A44: p11-head).",
+  "notes": "Drawn by the application kit (A44: p11-head). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-24-9-failure": {
@@ -278,7 +314,10 @@
   "width_px": null,
   "alt": "The 20 pages of Research brief 01 in a row, small, paired as the booklet opens, with the cover and the back cover alone. Four pages are dark: page 4 opens part one on Charcoal, page 8 opens part two on Prussian, our dark blue, page 14 opens part three on Charcoal and page 20, the back cover, closes the brief on Charcoal.",
   "illustrative": false,
-  "notes": "Drawn by the application kit: the pacing strip above the report reader (DD15a-3, R15-C3).",
+  "notes": "Drawn by the application kit: the pacing strip above the report reader (DD15a-3, R15-C3). It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  }
 }

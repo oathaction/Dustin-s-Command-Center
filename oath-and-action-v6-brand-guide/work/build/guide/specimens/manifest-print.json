@@ -5,7 +5,10 @@
   "width_px": null,
   "alt": "A Letter sheet with twelve columns and baseline lines drawn over it, beside a column of type samples from 10 pt up.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-1-failure": {
@@ -47,7 +50,10 @@
   "width_px": null,
   "alt": "Two Letter pages side by side: the front with three numbered blocks, a bill tracker and a card under a red band; the back with a bar chart of states by primary type and its notes.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-3-failure": {
@@ -68,7 +74,10 @@
   "width_px": null,
   "alt": "A Letter page with the wordmark at its head, a dated letter in its text area and a footer with the tagline and the editorial commitment.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-4-failure": {
@@ -89,7 +98,10 @@
   "width_px": null,
   "alt": "Two slides: a dark blue cover with a white title and the wordmark, and a light slide with a two-line title, a short paragraph and a source line.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-5-failure": {
@@ -110,7 +122,10 @@
   "width_px": null,
   "alt": "A light slide with the one-line title The age gap in reported voting grew., a dumbbell chart of four age groups and a short source line.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-6-failure": {
@@ -119,19 +134,23 @@
   "width_px": null,
   "alt": "Failure case: do not publish. A line chart with a red line named Party A and a blue line named Party B.",
   "illustrative": false,
-  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
    "red",
-   "contrast"
+   "contrast",
+   "scale"
   ]
  },
  "s-25-7-correct": {
   "chapter": "25",
   "rule": "25.7",
   "width_px": null,
-  "alt": "A tall poster with a two-line headline, a placeholder for a photograph, the date, time and place in large type, a three-part agenda and a card under a red band, beside a table of sizes.",
+  "alt": "Two tall posters at one scale. The printed poster comes first, with a two-line headline set large at the top, then the date, time and place in large type, a three-part agenda and a card under a red band. Its photograph form follows, with a smaller headline over a labeled placeholder for a photograph and the same date, agenda and card. A table of each line’s size and the distance it reads from comes last.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-7-failure": {
@@ -140,10 +159,11 @@
   "width_px": null,
   "alt": "Failure case: do not publish. The poster’s date, Thursday, November 5, Illustrative, set twice: above in heavy display type with its letters nearly touching, and under it in bold type with room between its letters.",
   "illustrative": false,
-  "notes": "A drawing of a fault, set as a picture and heard once by its alt.",
+  "notes": "A drawing of a fault, set as a picture and heard once by its alt. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
   "check_exempt": [
    "red",
-   "contrast"
+   "contrast",
+   "scale"
   ]
  },
  "s-25-8-correct": {
@@ -152,7 +172,10 @@
   "width_px": null,
   "alt": "A tall sheet with two faces, the upper one upside down, and the same sheet folded into a tent with both faces upright.",
   "illustrative": false,
-  "notes": "Drawn by the application kit.",
+  "notes": "Drawn by the application kit. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  },
  "s-25-8-failure": {
@@ -194,7 +217,10 @@
   "width_px": null,
   "alt": "Five printed and presented pieces drawn at one scale, each named with its size: the explainer’s front and the letterhead on Letter sheets, the cover slide at 13.33 by 7.5 in, the poster at 24 by 36 in and the table tent standing, each face 11 by 8.5 in.",
   "illustrative": false,
-  "notes": "Drawn by the application kit: the five pieces at one physical scale, each named with its size.",
+  "notes": "Drawn by the application kit: the five pieces at one physical scale, each named with its size. It draws print at true points (1 pt as 1.333 px), so its type sits off the screen type scale by design (D2-254's print exemption, 15c-GC-1, chat 15d).",
+  "check_exempt": [
+   "scale"
+  ],
   "readable": true
  }
 }

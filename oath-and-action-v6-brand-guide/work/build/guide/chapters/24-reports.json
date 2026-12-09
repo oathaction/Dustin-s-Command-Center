@@ -750,7 +750,7 @@
       },
       "failure": {
         "specimen": "s-24-12-failure",
-        "caption": "<strong>Fails Rule 24.12.</strong> The back cover’s tagline reads “A country that answers to the people,” one word off the locked line."
+        "caption": "<strong>Fails Rule 24.12.</strong> The back cover’s tagline changes one word of the locked line, printing “the people” for “its people”."
       },
       "specs": [
         {

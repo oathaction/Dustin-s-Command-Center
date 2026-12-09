@@ -262,6 +262,10 @@ draws A45, A46, A48 and A49; it reads a piece of your own from your content file
    `specs/a45-explainer.json` as `a91-explainer-library-hours.json`, with an id from A90 to A99, `"guide": false` and your
    own `export_name`, `plate_head` and `plate_line`. Keep `piece`, `faces` and `platform` as they are, and `line_check`
    (`"fault"` stops the build on a widow, a line under 60 percent of its measure or two hyphenated lines in a row).
+   A poster (P06) takes one more field, `form`: `"no-photograph"` draws the printed form, the headline at 288 pt with no
+   photograph, as A48 prints; leave it out for the photograph form, whose placeholder names the shot to commission at
+   poster size (Rule 16.8). Your poster draws its one form; the guide's A48 also draws the photograph form for Rule
+   25.7's plate, which no export carries.
    `spec_source`: write your own, where your words, figures and charts come from; the kit prints it nowhere.
    `words_generator`: leave it out. The guide's own pieces read their words from chapter 25's generator; a content file
    from A90 to A99 that carries `words` is read from its own file, and the renderer reads no generator for it.

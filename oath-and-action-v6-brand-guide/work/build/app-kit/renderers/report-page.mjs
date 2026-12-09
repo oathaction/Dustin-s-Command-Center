@@ -2038,9 +2038,10 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     const Wd = X1 - X, Hd = Y1 - Y;
     // AX-3 (chat 15b): every run of words the crop draws, in drawing order, for its alt (D4-211, D4-299); the arrows between
     // the pillars are separators, not words. ED15c-2 (chat 15d): each piece with its boxes and its type, so the whole-run
-    // rule (video-frame.mjs, line_runs) joins the pieces a line draws side by side in one style
+    // rule (video-frame.mjs, line_runs) joins the pieces a line draws side by side in one style; a drawing's <text>
+    // elements are each a run of their own (the map's page numbers sit close but name separate pages)
     const runs = await p.evaluate(([cx0, cy0, cx1, cy1]) => {
-      const o = document.querySelector('.rp-spreadrow').getBoundingClientRect(), out = [];
+      const o = document.querySelector('.rp-spreadrow').getBoundingClientRect(), out = [], texts = new Map();
       const tw = document.createTreeWalker(document.querySelector('.rp-spreadrow'), NodeFilter.SHOW_TEXT);
       for (let t = tw.nextNode(); t; t = tw.nextNode()) {
         const text = t.data.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
@@ -2048,8 +2049,9 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
         const r = document.createRange(); r.selectNodeContents(t);
         const qs = [...r.getClientRects()].filter((q) => q.width > 0.5 && q.height > 0.5);
         if (!qs.some((q) => q.left - o.left < cx1 && q.right - o.left > cx0 && q.top - o.top < cy1 && q.bottom - o.top > cy0)) continue;
-        const cs = getComputedStyle(t.parentElement);
-        out.push({ text, size: Math.round(parseFloat(cs.fontSize) * 100) / 100, weight: cs.fontWeight, color: cs.color,
+        const cs = getComputedStyle(t.parentElement), te = t.parentElement.closest('svg text');
+        if (te && !texts.has(te)) texts.set(te, `text-${texts.size}`);
+        out.push({ text, size: Math.round(parseFloat(cs.fontSize) * 100) / 100, weight: cs.fontWeight, color: cs.color, part: te ? texts.get(te) : null,
           rects: qs.map((q) => [q.left - o.left, q.top - o.top, q.width, q.height].map((v) => Math.round(v * 100) / 100)) });
       }
       return out;

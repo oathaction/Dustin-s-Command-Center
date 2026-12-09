@@ -104,7 +104,7 @@
       "id": "25.2",
       "title": "Print the brand in its CMYK values through GRACoL 2013 uncoated, to be proofed.",
       "rule": [
-        "Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token converts from its own screen value through the GRACoL 2013 uncoated profile by relative colorimetric intent with black point compensation, a conversion that keeps each color the press can reach, measured against the paper’s white, moves any other to the nearest one it can print and sets our darkest black at the darkest the paper holds. Each value is marked to be proofed until a press proof measures it. Newsprint prints as a light four-color ground. Text in print takes the primary ink, so captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal."
+        "Every printed piece runs in four-color process on white uncoated stock. Each brand color and chart token converts from its own screen value through the GRACoL 2013 uncoated profile by relative colorimetric intent with black point compensation, a conversion that keeps each color the press can reach, measured against the paper’s white, moves any other to the nearest one it can print and sets our darkest black at the darkest the paper holds. Our founder and editor approved the seven brand colors’ print values on December 9, 2026, as the values a printer proofs, and each stays marked to be proofed until a press proof measures it. Newsprint prints as a light ink on white uncoated stock, and we use no Pantone ink until a printed proof shows one is needed. Text in print takes the primary ink, so captions, notes and source lines print in Charcoal on Newsprint and in Newsprint on Charcoal."
       ],
       "tokens": [
         "oa.color.palette.newsprint",
@@ -119,11 +119,11 @@
         "text": [
           "A screen color sent to press unconverted prints dull or wrong. The secondary text inks fall under 4.5 to 1 once printed on uncoated paper, so print sets hierarchy by size and weight."
         ],
-        "basis": "The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answer of December 1, 2026, on print values marked to be proofed; our accessibility lead’s ruling of December 1, 2026, on contrast in print"
+        "basis": "The International Color Consortium’s registry, read December 1, 2026; our founder and editor’s answers of December 1, 2026, on print values marked to be proofed, and of December 9, 2026, approving the seven brand colors’ values as the values a printer proofs; our accessibility lead’s ruling of December 1, 2026, on contrast in print"
       },
       "correct": {
         "specimen": "s-25-2-correct",
-        "caption": "The seven brand colors with their screen values and their CMYK values, each to be proofed."
+        "caption": "The seven brand colors with their screen values and their approved CMYK values, each to be proofed."
       },
       "failure": {
         "specimen": "s-25-2-failure",
@@ -140,11 +140,11 @@
         },
         {
           "label": "Values",
-          "value": "The seven brand colors and every chart token, by script, each to be proofed"
+          "value": "The seven brand colors and every chart token, by script, each to be proofed; the seven approved as the values a printer proofs"
         },
         {
           "label": "Spot colors",
-          "value": "None until a printer proofs"
+          "value": "No Pantone ink until a printed proof shows one is needed"
         },
         {
           "label": "Text in print",
@@ -386,20 +386,21 @@
       "id": "25.7",
       "title": "Size a poster’s lines for the distance they are read from.",
       "rule": [
-        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline. Each line takes a size from the sign scale by the distance it is read from: the headline from about 16 ft, the date from about 9 ft, the time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt."
+        "A poster is 24 by 36 in, with 96 pt margins and a 48 pt baseline, and it prints with no photograph until one is commissioned. Each line takes a size from the sign scale by the distance it is read from: the headline, at 288 pt, from about 24 ft, the date from about 9 ft, the time and place from about 6 ft, and the agenda close up. The date, time and place set in Inter 700, tracked at +0.03 em, so their letters meet the ADA standards’ spacing as a benchmark; nothing on the poster prints under 30 pt.",
+        "The guide keeps the poster’s photograph form for a producer with a commissioned picture. A labeled frame of 1,536 by 576 pt, 8:3, holds the picture’s place across the twelve columns, below the line under the headline, and the headline sets at 192 pt, read from about 16 ft. The masthead, the kicker and every line from the date down keep their places in both forms."
       ],
       "tokens": [
         "oa.type.title"
       ],
       "why": {
         "text": [
-          "A poster is read from across a room by someone deciding whether to stop. The lines they need, the date and place, have to read first and from farthest."
+          "A poster is read from across a room by someone deciding whether to stop, so its headline reaches farthest and the date and place they act on read next. A placeholder’s words are notes for a photographer, and a passerby has no use for them. Until a picture is commissioned, the printed poster leaves the frame out, and the guide keeps it to show a producer where the picture goes."
         ],
-        "basis": "The 2010 ADA Standards for Accessible Design, sections 703.5.5 and 703.5.8, as a benchmark, read December 1, 2026; Rules 06.1 and 06.4"
+        "basis": "The 2010 ADA Standards for Accessible Design, sections 703.5.5 and 703.5.8, as a benchmark, read December 1, 2026; Rules 06.1, 06.4 and 16.8; our founder and editor’s answer of December 9, 2026, on the poster with no photograph"
       },
       "correct": {
         "specimen": "s-25-7-correct",
-        "caption": "The poster at about a third of true size on a 1,440 px screen, with its distance table: each line’s size and the distance it reads from."
+        "caption": "First the printed poster, with no photograph and its headline at 288 pt, then its photograph form, whose labeled frame holds a commissioned picture’s place, both at one scale. Under them, the distance table gives each line’s size and the distance it reads from."
       },
       "failure": {
         "specimen": "s-25-7-failure",
@@ -416,7 +417,11 @@
         },
         {
           "label": "Headline",
-          "value": "Inter Tight 800, 192 pt, read from about 16 ft"
+          "value": "Inter Tight 800: 288 pt on the printed poster, read from about 24 ft; 192 pt in the photograph form, from about 16 ft"
+        },
+        {
+          "label": "Photograph",
+          "value": "None on the printed poster until one is commissioned; in the photograph form, a labeled frame of 1,536 by 576 pt, 8:3, across the twelve columns"
         },
         {
           "label": "Date, time and place",
@@ -591,7 +596,7 @@
     },
     {
       "chapter": "16",
-      "reason": "The poster’s placeholder and its shot."
+      "reason": "Why the poster prints with no photograph until one is commissioned, and the shot its photograph form names."
     },
     {
       "chapter": "19",
