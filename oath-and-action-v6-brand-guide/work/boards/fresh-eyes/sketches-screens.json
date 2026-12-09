@@ -88,6 +88,15 @@
      874
     ],
     "shown_at": "half its pixels: true size"
+   },
+   {
+    "file": "img/20261209_B02-Home-Track-Card-Today.webp",
+    "label": "Today: the Track card at 1,440 px",
+    "px": [
+     620,
+     1550
+    ],
+    "shown_at": "half its pixels: true size, 310 px wide"
    }
   ],
   "proposed": [
@@ -108,17 +117,187 @@
      874
     ],
     "shown_at": "half its pixels: true size"
+   },
+   {
+    "file": "img/20261209_B02-Home-Track-Card-Proposed.webp",
+    "label": "Proposed: the Track card with “The six steps in words” open",
+    "px": [
+     620,
+     2070
+    ],
+    "shown_at": "half its pixels: true size, 310 px wide"
    }
   ],
-  "caption": "Studio sketch. From 64em the switch leaves the masthead’s second row and stands in the footer as a fifth group named Theme, with its three choices unchanged. The masthead falls from 141 px to 81 px. Under 64em the switch stays at the top of the phone menu, as today. The pillar cells as links and the trackers’ disclosure, “The six steps in words”, show in B01’s pictures.",
-  "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device. Today’s footer: four groups of links and a Charcoal strip with the tagline.",
-  "alt_proposed": "The proposed masthead at 1,440 px: one row, the wordmark and seven parts, then the reader promise. The proposed footer: the four groups, then a fifth headed Theme with the buttons Light, Dark and Match my device.",
+  "caption": "Studio sketch. From 64em the switch leaves the masthead’s second row and stands in the footer as a fifth group named Theme, with its three choices unchanged. The masthead falls from 141 px to 81 px. Under 64em the switch stays at the top of the phone menu, as today. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears, and the bill’s status line gains “Step 2, the hearing, never happened.”",
+  "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device. Today’s footer: four groups of links and a Charcoal strip with the tagline. Today’s Track card: six numbered circles with no names in sight.",
+  "alt_proposed": "The proposed masthead at 1,440 px: one row, the wordmark and seven parts, then the reader promise. The proposed footer: the four groups, then a fifth headed Theme with the buttons Light, Dark and Match my device. The proposed Track card: under the status line, “The six steps in words” stands open and lists Filed, Hearing, Committee vote, First chamber, Second chamber and President, each with its state.",
   "how_made": "The same scratch build of A06 as B01’s sketch. The kit’s theme check presses the footer’s switch in the scratch copy and passes: the choice holds after a reload.",
   "fits": "Yes. The four link groups take two columns each and the Theme group four, 421 px wide at 1,440 px, so the three buttons hold one line. Not drawn: the arrow’s new place at 1,024 px, where two cells share a line.",
   "findings": [
    "FE6-08",
    "FE6-10",
    "FE3-07"
+  ]
+ },
+ {
+  "id": "B05-carousel-slide-1",
+  "sketch_no": 2,
+  "decision": "B05",
+  "move": 2,
+  "title": "The carousel’s first slide with the wordmark in its foot band",
+  "today": [
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Today.webp",
+    "label": "Today",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Today.webp",
+    "label": "Today, in a 360 px feed",
+    "px": [
+     720,
+     900
+    ],
+    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Proposed.webp",
+    "label": "Proposed",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Proposed.webp",
+    "label": "Proposed, in a 360 px feed",
+    "px": [
+     720,
+     900
+    ],
+    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
+   }
+  ],
+  "caption": "Studio sketch. The first and last slides of a series carry the wordmark, 456 px wide, over the record line; the slides between keep the lockmark alone, as FE1-02 sets it. The band grows from 224 px to 298 px.",
+  "alt_today": "Today’s first carousel slide, “From bill to law in four months.”, with the six-step tracker. The foot band reads “Record: Congress.gov, S. 146, 2025” and “Slide 1 of 6”, with the lockmark.",
+  "alt_proposed": "The same slide with the Oath & Action wordmark at the top left of the foot band, above the record line. A second picture shows the slide a third of its size.",
+  "how_made": "The kit’s social renderer (social.mjs) changed in the scratch copy behind the same switch, then A35 built by the kit’s command: 0 faults on all six slides and the four squares, Newsprint 72.1 percent on slide 1.",
+  "fits": "Yes. 152 px wide in a 360 px feed, L1’s minimum.",
+  "findings": [
+   "FE1-02",
+   "FE9-01",
+   "FE12-09"
+  ]
+ },
+ {
+  "id": "B05-x-card",
+  "sketch_no": 2,
+  "decision": "B05",
+  "move": 2,
+  "title": "The X card with the wordmark in its foot band",
+  "today": [
+   {
+    "file": "img/20261209_B05-X-Card-Today.webp",
+    "label": "Today",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B05-X-Card-Feed-360-Today.webp",
+    "label": "Today, in a 360 px feed",
+    "px": [
+     720,
+     900
+    ],
+    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B05-X-Card-Proposed.webp",
+    "label": "Proposed",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B05-X-Card-Feed-360-Proposed.webp",
+    "label": "Proposed, in a 360 px feed",
+    "px": [
+     720,
+     900
+    ],
+    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
+   }
+  ],
+  "caption": "Studio sketch. The wordmark in its Newsprint edition, with the red ampersand, stands at the band’s top left, 456 px wide, over the source line. The band grows 74 px into the empty Newsprint above it. The lockmark keeps its 96 px size and its corner.",
+  "alt_today": "Today’s X card, “Fewest laws in ten Congresses.”, with the figure 274. The Charcoal foot band holds the source line and the nine-dot lockmark. No name is on the card.",
+  "alt_proposed": "The same card with the Oath & Action wordmark at the top left of the foot band, above the source line, and the lockmark at the lower right. A second picture shows the card a third of its size.",
+  "how_made": "The kit’s one-figure card renderer (social-post.mjs) changed in the scratch copy behind a switch, then A33 built by the kit’s command: 0 faults, Newsprint 68.7 percent. Captured from the kit’s own page at device scale 2. With the switch off the scratch kit writes today’s card byte for byte.",
+  "fits": "Yes, at FE1-02’s width. The wordmark draws 456 px wide and 50 px tall, so a 360 px feed draws it 152 px wide, L1’s minimum exactly. FE9-01’s other measure, a 36 px cap height, would draw it 352 px wide and 117 px in that feed, under the minimum, so the sketch takes 456 px.",
+  "findings": [
+   "FE1-02",
+   "FE9-01",
+   "FE12-09"
+  ]
+ },
+ {
+  "id": "B08-carousel-slide-6",
+  "sketch_no": 5,
+  "decision": "B08",
+  "move": 3,
+  "title": "The carousel’s last slide ends on a step",
+  "today": [
+   {
+    "file": "img/20261209_B08-Carousel-Slide-6-Today.webp",
+    "label": "Today",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B08-Carousel-Slide-6-Proposed.webp",
+    "label": "Proposed",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B08-Carousel-Slide-6-Option-With-Wordmark.webp",
+    "label": "Proposed, with B05’s wordmark too: the kit’s check stops this one",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   }
+  ],
+  "caption": "Studio sketch. Under the finding, the hinge divider in Charcoal, “What you can do” and one step in the section style at 56 px: “Read Public Law 119-12 at Congress.gov, where each of these steps carries its date.” The words are FE1-03’s, from facts the cards already print. Fact to be confirmed by the research lead.",
+  "alt_today": "Today’s last carousel slide. It holds the finding on the TAKE IT DOWN Act, then a foot band with the source line and “Slide 6 of 6”. No step follows the finding.",
+  "alt_proposed": "The last slide with an ampersand between two rules under the finding, then “What you can do” and the step “Read Public Law 119-12 at Congress.gov, where each of these steps carries its date.” A second picture adds the wordmark to the foot band.",
+  "how_made": "The kit’s social renderer (social.mjs) changed in the scratch copy behind a switch, then A35 built by the kit’s command. The slide’s alt was left as today’s, so the kit’s check of an alt against its words did not read the new lines.",
+  "fits": "Yes alone: the step takes three lines and ends 143 px above the band, and the kit finds 0 faults (Newsprint 64.2 percent). With B05’s wordmark on the same slide the band grows 74 px and the kit stops the slide: Rule 05.1, Newsprint 59.4 percent, under the 60 percent floor. Both decisions fit together only if the last slide’s source line or step gives up a line.",
+  "findings": [
+   "FE9-02",
+   "FE1-03"
   ]
  }
 ]
