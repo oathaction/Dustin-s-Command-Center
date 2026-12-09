@@ -1,0 +1,35 @@
+# FE6 review: digital product and web design
+
+Oath & Action Brand Guide, Edition 06. Fresh-eyes panel, reviewer FE6, a digital product and web designer. Started December 9, 2026, 22:54 UTC.
+
+## First impressions
+
+Written after the cold read of 32 pictures and before Part 2 of the brief or any record. I had read no rule and no reason.
+
+**What a first-time viewer meets.** Two things share one look. The first is a brand guide, a single long page with a wordmark, the line "Brand Guide, Edition 06", a large headline that says "A country that answers to its people." and four words joined by arrows: Explain, Track, Connect, Act. A label at the top right says "Preview for approval, built December 9, 2026", so I know it is a working draft. The second is a website and a systems atlas called "Who Do They Answer To?". From the guide's cover I can tell within a few seconds that Oath & Action is a publication with rules for its own work. From the website's home page I cannot tell what Oath & Action is. The first screen gives me a black band with the four words, then four story cards of equal weight. It names the filing system before it says what the publication does or who it is for. The sentence that would tell me, "A country that answers to its people.", sits on the guide's cover and is absent from the home page's first screen.
+
+**The first five seconds, and after a minute.** In five seconds I feel order and seriousness. Warm gray paper, near-black type, heavy tight headlines, hairline rules, one red ampersand. It reads like a public record kept by careful people. After a minute the feeling cools. I have seen no photograph and no drawing of a person or a place, and red has almost left the page. On the home page a source note runs longer than the story above it, and the four columns end at four different depths. The desktop masthead gives a whole second row to a theme switch of three bordered buttons, and those buttons are the heaviest objects in the header. On a phone each of the four words becomes a black block about 88 points tall with a down arrow. It looks like a control that opens something. I cannot tell from the picture whether it does.
+
+**Trust, and the next step.** I would trust it. Every figure carries a source, a date and an "as of" line, the bill trackers show their steps, and the words are plain. A skeptic would see the care. I am less sure I would do anything. The home page's first screen has no button. The one invitation to act is a small underlined link, "How to send a comment", at the bottom of the fourth column. "Subscribe" is a plain word in the navigation. The atlas does better: "Start from a question" offers boxed questions in a neighbor's words, such as "Why did my rent go up?", and I would press one. Those questions sit below a dense diagram of boxes, arrows and counts, which a newcomer meets first.
+
+**With the wordmark covered.** I would know the guide and the atlas. The warm gray ground, the black bands, the numbered step trackers, the boxed record chips and the small map of the atlas at the top right of each atlas page belong to one hand. I would be less sure of the home page and the article page. Heavy tight grotesque headlines on off-white are common in editorial design, and the text face looks like one that many products use. The small grid of dots with one red dot beside the wordmark is distinctive, and it appears once per page at a small size.
+
+**The strongest thing.** The atlas. It has a real idea of its reader: a diagram of the whole system that turns into a readable list on a phone, a table of counts a reader can check line by line, and everyday questions as the way in. The components chapter of the guide comes second. Its plates name each part of a control with numbered callouts, and each failure plate shows a fault I have seen ship in real products.
+
+**The weakest thing.** The website's home page, first screen, at every width. It has no statement of purpose and no lead story. The eye has four equal places to start and a theme switch above them. The phone version spends its first screen on two black bands and one short explainer. Three smaller things also caught my eye. The pictures of the guide in its dark theme look the same as the light ones, so I do not yet know whether the guide's own shell has a dark theme. The guide's left rail cuts a row in half behind a "More below" label. The cover says "Chapters 01 to 26" while a chapter page says "Chapter 05 of 28".
+
+## Working notes (kept while the review runs; the sections below replace them when the review is whole)
+
+Measured in a browser on December 9, 2026, on the kit's pages in `work/build/exports/phase-4/` and on version 21 of the guide. Scripts and results are in `/tmp/claude-0/s/609202627849/scratchpad/fe/work/FE6/`.
+
+- Home page, 1440 px: the file is 614,748 bytes with 5.5 KB of script and six font files inside it, and it loaded in under 0.1 seconds from disk. It has 33 Tab stops, no search field and no form. The four pillar cells are headings inside `div.ws-cell`; none is a link.
+- Home page, 390 px: the page is 5,660 px tall. The Act card's headline sits at 1,748 px and its link "How to send a comment" at 2,045 px, on the third screen of an 844 px phone. The first atlas question sits at 2,556 px.
+- Theme switch: three radio buttons; Dark sets `data-oa-theme="dark"` and stores `oa-theme=dark`; a reload keeps it; arrow keys move the choice.
+- Phone menu: a modal dialog; focus lands on Close the menu on the home page; Escape closes it and returns focus to Menu.
+- Root type doubled on the home page: the tracker's six circles stay 24 px while their digits double, so each digit spills out of its circle. Picture: `home-1440-doubled-tracker.png` in my work folder.
+- Article, 1440 px: the closing line draws two ampersands. The page's CSS hides one of the two marks under `.ws-end`, and neither mark sits inside `.ws-end` in the markup, so both show at every pixel density. Picture: `article-ending.png`.
+- Atlas home, 1440 px: pressing "Why did my rent go up?" leaves the page where it was (scroll position 729 px before and after). The reached parts gain a 13 px line of words and the other five parts change only the color of a 1 px edge, from Charcoal to Stone. With the question in view, the top row of the drawing is off the screen.
+- Atlas home, 390 px: "Start from a question" begins at 2,502 px, on the third screen. The Views list stays open after Escape.
+- Guide, 1440 px: 21.0 seconds to DOMContentLoaded from disk in this container, 174,776 elements, 1,974,427 px tall, 4,067 inline SVG drawings, 721 KB of script. The shell has no search field of its own. The rail scrolls the current chapter to its bottom edge, under the "More below" fade (row top 783 px in a rail that ends at 900 px). A jump to `#rule-20-6` lands the rule 23 px under the masthead and moves focus to its heading. The copy button copies and says "Copied 33 lines to the clipboard."
+- The guide's own page stays light by decision (DR-204, D2-1133), and the pack's `shell/*-dark.png` pictures are byte-for-byte copies of the light ones.
+

@@ -1,0 +1,44 @@
+# FE11, trust and nonpartisanship red team: review notes
+
+Oath & Action Brand Guide, Edition 06. Fresh-eyes panel, December 9, 2026. Reviewer FE11. I read four times: as a skeptical conservative, a skeptical progressive, a working journalist and a civics teacher. Cold read started 22:54 UTC (`date -u`).
+
+## First impressions
+
+Written after the 34 pictures on my cold-read list and before Part 2 of the brief or any record. I had read no rule and no reason.
+
+**What a first-time viewer meets.** A brand guide for a civic publication called Oath & Action, with heavy black headlines on a warm gray ground and one red ampersand. The first screen carries the line "A country that answers to its people." and four words joined by arrows: Explain, Track, Connect, Act. Under the guide sit a website, a systems atlas named "Who Do They Answer To?", social cards, an email, a printed explainer, a research brief and a poster. The byline on the one article I saw names Dustin Cathcart, Founder and Editor. I saw no funder, no board and no masthead of staff.
+
+**Five seconds, then a minute.** In five seconds the work feels sober and a little stern, closer to a wire service than a campaign. After a minute the thing I notice most is the source line. Almost every card names its record, its period, its place, the day it was retrieved and what the figure cannot show. I have seen few newsrooms do that on a social card.
+
+**With the wordmark covered.** After three or four pieces, yes: the gray ground, the tight heavy headline that ends in a period, the black band that holds the source and the nine-dot grid with one red corner. On a single card seen cold, I would guess a policy shop and could not say which.
+
+**The skeptical conservative.** I came looking for the tell, and the chapter 01 plates made me work for it. The stock trading plate gives both parties' voters the same ink. The map-drawing plate sets Texas beside California in equal words, then counts seven maps to one against Republican-led bodies and prints how it counted. I can live with a count that is shown. Three things still raise my guard. First, the atlas home asks "Who holds the cards?" under Wealth, "Who pays for influence?" under Voice and "Whose side are the rules on?" under Policy. Those questions hold their answer before I have seen a source. Second, the one reform page I saw, an indexed minimum wage, lists four neighbors: paid family leave insurance, a full child tax credit, automatic recession aid and childcare pay. Five for five grow a program or a mandate, and I want to see the other 45. Third, the Texas line names Governor Greg Abbott and the California line names no one and ends on "voters approved it". The one plate about a finding that falls on one side concerns the 2020 election suits. Its sourcing to a review by conservative lawyers and judges is shrewd, and I saw no sibling plate where the record falls on Democrats.
+
+**The skeptical progressive.** I came looking for false balance and comfort for the powerful. The guide does state the lopsided count on maps and states the 2020 court record flatly, which I did not expect. My guard goes up at the LinkedIn card "Individuals gave the most money." It counts money given to House candidates' own campaigns, and its source strip does not say that super PAC and other outside spending sit outside the figure. A reader will take away that campaign money is a story about ordinary givers. The imprisonment card gives a state range with no word on who is imprisoned. The examples I saw stay on cool ground: electric bills, backyard cottages, a supplement rule, library hours. I saw no worked example on abortion, guns, immigration, policing or climate, so I cannot tell whether the standard holds when the subject is hot. The tracker card joins a stock trading limit to a photo ID rule for federal elections in one flat sentence, and that pairing needs a second look.
+
+**The working journalist.** The sourcing is better than I am used to, and it made me read harder. Four things I would chase. One: the home page prints "Finding. Documented: the atlas's own register of graded claims" over a headline that says about three in four of the atlas's claims are documented. The house is grading its own grading and giving the result its top evidence label. Two: the open primaries explainer puts a real ballot result with vote totals beside an invented bill, H.99011, and the word "Illustrative" sits in the footer beside the web address, so I cannot tell what on the sheet is real. Three: H.R. 7008 is described as limiting lawmakers' stock purchases and requiring photo ID to vote. I would call the Clerk before I repeated that. Four: I found no page in my cold read that says who pays for this, who sits on the editorial board named in the "Our position" plate, or how a reader files a correction.
+
+**The civics teacher.** I would use several of these on Monday: "What a special district does", the six-step tracker, the "Who decides, what each side has said, what you can do" card, the table of primary types with its definitions and the hearing workshop poster. The cloture sentence is the clearest I have read. My worries are practical. The source lines are long and small, and a fifteen-year-old will skip them. The atlas speaks in variables, loops and connections, which is graduate vocabulary. In a public school I cannot hand out a sheet with a red button that asks a student to contact an official on one side, so the "Our position" pieces would stay out of my room, and a parent who opened the atlas at "Who holds the cards?" would ask me whose curriculum this is.
+
+**Would they trust it, and would they do anything next?** On how it handles evidence, yes, and more than most outlets. On whether its choice of subjects is even-handed, the conservative and the teacher are not yet persuaded and the progressive wants to see it tested on harder ground. The Act pieces give a date, a place and a step, and I believe a reader would take one.
+
+**Strongest thing seen.** The Rule 01.11 plate: two cases in equal words, the count as the record has it, and a note headed "How we counted".
+
+**Weakest thing seen.** The atlas home's three question lines, which ask a reader to accept a story about wealth and influence before the evidence arrives, and the sheet that mixes a real vote with an invented bill under one footer label.
+
+
+## Running notes (kept while I work; the final sections below replace them)
+
+Written 23:00 UTC (`date -u`), part way through the record.
+
+- The editor's disclosure. The atlas data carries a disclosure of the editor's work for the Yes on 3 campaign in Massachusetts (`work/extract/atlas-v7-data.json`, the Question 3 note). DR-100 retired the disclosure from every page and DR-223 kept that. The kit's explainer (A45) is about open primaries in Massachusetts and cites Question 3. It carries no disclosure. Approved work, by Dustin's name, and my first finding all the same.
+- "Toward voters" and "away from voters". Charts S03 and S08 print the atlas's own direction codes. The coding note counts a limit on political money and an automatic benefit as "toward voters", so Citizens United and Congress's vote to cancel an overdraft rule are "away from voters". A supporter of either would reject the words, which is Rule 01.17's test.
+- Law names. H12's own example is "Public Law 119-21, the July 2025 tax law", and the chart kit names four laws by number. Plate s-13-8 prints "the Inflation Reduction Act" by its short title. One standard, applied unevenly.
+- The 50 reforms. By my count of the coalition that usually backs each, most come from one side, and the one reform filed as "Rejected option" is term limits. Rule 01.12 asks for the coalition field; the atlas pages do not print it.
+- Atlas home question lines (DR-35, Dustin's own): "Who holds the cards?", "Who pays for influence?", "Whose side are the rules on?" fail Rules 01.14 and 01.15 as I read them.
+- Pathway question "Why isn't my pay keeping up with what my work produces?" states one reading of a claim Rule 01.16's plate shows as contested.
+- Rule 01.11's plate names Governor Greg Abbott and names no one for California. The count's window (2025 and 2026) leaves out the maps passed after the 2020 census, and the plate does not say so in the body.
+- Both demonstrations of "the record falls on one side" in chapter 01 fall on Republicans (the map count and the 2020 suits).
+- Site footer: About and Subscribe only. No corrections, funding, standards or positions link, though Rules 13.13 and 01.23 promise a corrections page, a position log and bios.
+- S10's title on the home page states the atlas's own grading as plain fact; S39 uses the fairer form "The atlas grades".
+- Tracker name "Stop Insider Trading Act Tracker" carries the sponsors' short title for a bill that also sets a photo ID rule.
