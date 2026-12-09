@@ -19,15 +19,25 @@ async function shot(page, sel, file) {
     const r = e.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }, sel);
   let box = await measure();
   if (!box || !box.w) return { missing: true };
-  const H = Math.min(Math.ceil(box.h) + 2, 16000);
-  if (H > vp.height) { await page.setViewportSize({ width: vp.width, height: H }); await page.waitForTimeout(250); box = await measure(); }
-  const sy = await page.evaluate((y) => { window.scrollTo(0, Math.floor(y)); return window.scrollY; }, box.y);
+  // A chart plate draws when it scrolls into view and grows, so scroll first, let the height settle, then size the window to it.
+  let sy = 0, grew = false;
+  for (let i = 0; i < 6; i++) {
+    sy = await page.evaluate((y) => { window.scrollTo(0, Math.floor(y)); return window.scrollY; }, box.y);
+    await page.waitForTimeout(i ? 250 : 350);
+    let b2 = await measure();
+    const need = Math.min(Math.ceil(b2.h) + 2, 16000);
+    if (need > page.viewportSize().height) { await page.setViewportSize({ width: vp.width, height: need }); grew = true; await page.waitForTimeout(300); b2 = await measure(); }
+    const steady = Math.abs(b2.h - box.h) <= 1 && Math.abs(b2.y - box.y) <= 1;
+    box = b2;
+    if (steady && i) break;
+  }
+  sy = await page.evaluate((y) => { window.scrollTo(0, Math.floor(y)); return window.scrollY; }, box.y);
   await page.waitForTimeout(150);
-  const b2 = await measure(); box = b2;
+  box = await measure();
   const cur = page.viewportSize();
   const clip = { x: Math.max(0, box.x), y: box.y - sy, width: Math.min(Math.ceil(box.w), cur.width), height: Math.min(Math.ceil(box.h), cur.height - (box.y - sy)) };
   await page.screenshot({ path: file, clip, animations: 'disabled' });
-  if (H > vp.height) await page.setViewportSize(vp);
+  if (grew) await page.setViewportSize(vp);
   return { w: Math.round(clip.width), h: Math.round(clip.height), truncated: box.h > clip.height + 1 };
 }
 (async () => {
@@ -52,7 +62,7 @@ async function shot(page, sel, file) {
     let n = 0;
     for (const id of figs) {
       const name = id.replace(/^fig-/, ''); const key = `${mode}/${name}.png`;
-      if (idx[key] && idx[key].w && fs.existsSync(path.join(dir, name + '.png'))) continue;
+      if (idx[key] && idx[key].w && !idx[key].truncated && fs.existsSync(path.join(dir, name + '.png'))) continue;
       try { idx[key] = await shot(page, '#' + id, path.join(dir, name + '.png')); } catch (e) { idx[key] = { error: String(e).slice(0, 200) }; }
       if (++n % 10 === 0) save();
     }
