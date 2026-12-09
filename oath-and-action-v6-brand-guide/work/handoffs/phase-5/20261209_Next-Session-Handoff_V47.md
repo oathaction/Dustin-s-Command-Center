@@ -17,6 +17,8 @@ Written December 9, 2026, at the close of chat 16b, after Dustin approved Gate 4
 
 **Page weight:** 15,400,150 bytes, 599,850 under 16 MB; chapters 27 and 28 at Gate 3's 200,000 bytes each put the page at 15,800,150.
 
+**Before chat 17, by Dustin's direction:** a fresh-eyes elevation review of the whole rebuild runs in its own session from `brief/phase-prompts/20261209_V6-Fresh-Eyes-Elevation-Review.md` (DR-458 once logged). If that session has run, its handoff V48 replaces this one and carries a revised starting prompt for chat 17; read V48 instead.
+
 ## 2. Next, in order: chat 17, Phase 5's first chat
 
 Section 9 of the Gate 4 report sets Phase 5's order of work and its four chats (six to nine likely). Chat 17 does order steps 1 to 3.
