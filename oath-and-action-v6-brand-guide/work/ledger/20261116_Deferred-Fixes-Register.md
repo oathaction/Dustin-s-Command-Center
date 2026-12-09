@@ -1616,3 +1616,17 @@ Rows from chat 16b's notes ("Not fixed" in `work/handoffs/phase-4/20261209_Chat-
 | Q-12 (and Research Summary item 7) | On the Gate 4 board as B3: "release" read as the public relaunch | For the Gate 4 board, by name |
 | CE5 (part) | On the Gate 4 board's group C: no change to S20's approved note (SB-1) | For the Gate 4 board, low |
 | EN15d-3, MS16-1, ED16-S2, PT16-2 to PT16-6 | On the Gate 4 board's group C, each with its default | For the Gate 4 board, low |
+
+### Gate 4's answers (December 9, 2026)
+
+| Code | Outcome | Status |
+|---|---|---|
+| R16-13 (PT16-1, EN15c-1) | Approved by name (G4-06): the `chart_label` slot on a producer's explainer back and data slide; the sketch's patch is `work/handoffs/phase-4/20261209_R16-13-Sketch.patch` | Approved; Phase 5's first chat makes it |
+| CL16-1 | Approved by name (G4-07): `pdf_tags.py --ua` in `document.mjs`'s call | Approved; Phase 5's first chat makes it |
+| ED16-S1 | Approved by name (G4-09): sizes without a comma, other numbers from 1,000 with one, about 147 places, through each generator | Approved; Phase 5's first chat makes it |
+| Q-12 (and Research Summary item 7) | Answered (G4-08): the clearance runs before the public relaunch; Gate 5 does not wait | Closed for Phase 5; the clearance waits for relaunch |
+| MS16b-4 | `number_form_count.py` committed (read only); chat 17 writes the change through the generators | Open, Phase 5 (chat 17) |
+| EN15d-3 | Phase 5's weight pass sets each allocation to its built chapter (G4-10) | Open, Phase 5 |
+| MS16-1, ED16-S2, PT16-2 to PT16-5 | Dustin's finishing pass (G4-10) | Open, the finishing pass |
+| PT16-6 | Phase 5's design review (G4-10) | Open, Phase 5 |
+| CE5 (part) | No change to S20's approved note (G4-10, SB-1) | Closed |
