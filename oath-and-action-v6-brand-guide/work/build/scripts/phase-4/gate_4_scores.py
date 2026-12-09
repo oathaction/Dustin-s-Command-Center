@@ -37,7 +37,7 @@ K_ITEMS = [  # key, name, scores; 20261204_Chat-14d-CD-Look.md, "## Scores", lin
 C15C_LATER = {
     "C24-C": ("Chat 15c second look", FOUR, "line 87"),
     "C24": ("Chat 15c second look", FOUR, "line 88"),
-    "C25": ("Chat 15c third look", FOUR, "'## Third look': 'C25 now scores 4 4 4 4 4 4'"),
+    "C25": ("Chat 15c third look", FOUR, 'its "Third look" section'),
 }
 # Closed on the main session's look, with the creative director's last score under 4 (each says so in the gate report).
 MAIN_SESSION_CLOSED = {

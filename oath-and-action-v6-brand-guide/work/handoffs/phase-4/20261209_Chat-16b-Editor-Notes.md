@@ -6,7 +6,7 @@ Editor: oa-editor, December 9, 2026, under `work/handoffs/phase-4/20261209_Chat-
 
 18:57 UTC: started item 1, the read of the Gate 4 report's draft. Role file, brief sections 1 to 4.1 and 5, handoff V46 sections 1 and 2 and chapter 02's writing rules read.
 
-19:06 UTC: item 1 read done, the rows below written. 19:09 UTC: the main session's commit 0aa983b6 changed the exports sentence, the paragraph on keys and the alt and Rule 01.9 rows; R-4 and R-23 now quote the new words, and R-8 and R-9 are withdrawn, since the commit made their fix. The main session's 18:57 message named four places it changed after I started (section 8's second risk row, section 9's first deliverable row, the chat 17 row, section 9's "Page weight" paragraph); I read all four from the file as it stands, and R-43 is on one of them. Item 2, the board's words, waits for the builder's "Words ready for the editor".
+19:06 UTC: item 1 read done, the rows below written. 19:09 UTC: the main session's commit 0aa983b6 changed the exports sentence, the paragraph on keys and the alt and Rule 01.9 rows; R-4 and R-23 now quote the new words, and R-8 and R-9 are withdrawn, since the commit made their fix. The main session's 18:57 message named four places it changed after I started (section 8's second risk row, section 9's first deliverable row, the chat 17 row, section 9's "Page weight" paragraph); I read all four from the file as it stands, and R-43 is on one of them. Item 2 started at 19:24 UTC on the main session's word that the builder's text was ready.
 
 ## Routine calls
 
@@ -72,15 +72,117 @@ The four markers (CONFIRM_PARAGRAPH, BOARD_TESTED, BOARD_NOT_TESTED, GATE4_URL, 
 
 ## Words for: the board
 
-Waiting for the builder's "Words ready for the editor".
+Read from the builder's dump, `/tmp/claude-0/s/325848479074/scratchpad/c16b/builder/20261209_Gate-4-Board-Text.md` (847 lines, built 19:23 UTC), whole, with the built page checked where the dump could not show a character. W-1 to W-27 replace the whole value of the key named; W-28 to W-48 are lines the dump prints with no key that are the builder's own words, not the report's, so each needs a key or a change in the script. The words use curly quotes and apostrophes, as the board prints them.
+
+| W-n | Where (section and key) | Today's words | Your words |
+|---|---|---|---|
+| W-1 | [x-b1] p `b1_intro` | A producer’s explainer back and data slide print the chart kit’s drawing alone, so a chart of invented data carries no “Illustrative data” on the chart itself; the piece carries its Illustrative label at the kicker and the section label. The research brief has a chart_label slot that prints the label at the end of the evidence line. The sketch gives the explainer’s back and the data slide the same slot, in a scratch copy of the kit: the label sits where the research brief sets it, at the end of the evidence line, in the piece’s own label chip, and the evidence line and the chart keep their places. | A producer’s explainer back and data slide print the chart kit’s drawing alone, so a chart of invented data carries no “Illustrative data” on the chart itself; the explainer carries its Illustrative chip at each face’s kicker, and the slide at its section label. The research brief has a chart_label slot that prints the label at the end of the evidence line. The sketch gives the explainer’s back and the data slide the same slot, in a scratch copy of the kit: the label sits in the piece’s own label chip, and the evidence line and the chart keep their places. |
+| W-2 | [x-b1] figcaption `cap_b1_backc_t` | Today. Studio sketch. The evidence line and the chart, at true size. Studio sketch: no file in the guide or the kit has changed. | Today. The evidence line and the chart, at true size. Studio sketch: no file in the guide or the kit has changed. |
+| W-3 | [x-b1] figcaption `cap_b1_backc_p` | Proposed. Studio sketch. The evidence line with its Illustrative data chip, and the chart, at true size. Studio sketch: no file in the guide or the kit has changed. | Proposed. The evidence line with its Illustrative data chip, and the chart, at true size. Studio sketch: no file in the guide or the kit has changed. |
+| W-4 | [x-b1] figcaption `cap_b1_back_t` | Today. Studio sketch. A producer’s explainer back, built on the kit as it stands, at true size. Studio sketch: no file in the guide or the kit has changed. | Today. A producer’s explainer back, built on the kit as it stands, at true size. Studio sketch: no file in the guide or the kit has changed. |
+| W-5 | [x-b1] figcaption `cap_b1_back_p` | Proposed. Studio sketch. The same content file on the kit with the slot, at true size. Studio sketch: no file in the guide or the kit has changed. | Proposed. The same content file on the kit with the slot, at true size. Studio sketch: no file in the guide or the kit has changed. |
+| W-6 | [x-b1] figcaption `cap_b1_slide_t` | Today. Studio sketch. A producer’s data slide on the kit as it stands, at half size. Studio sketch: no file in the guide or the kit has changed. | Today. A producer’s data slide on the kit as it stands, at half size. Studio sketch: no file in the guide or the kit has changed. |
+| W-7 | [x-b1] figcaption `cap_b1_slide_p` | Proposed. Studio sketch. The same slide on the kit with the slot, at half size. Studio sketch: no file in the guide or the kit has changed. | Proposed. The same slide on the kit with the slot, at half size. Studio sketch: no file in the guide or the kit has changed. |
+| W-8 | [x-b1] figcaption `cap_b1_slidec_t` | Today. Studio sketch. The slide’s evidence line and chart, at true size. Studio sketch: no file in the guide or the kit has changed. At true size in a box that scrolls sideways. | Today. The slide’s evidence line and chart, at true size, in a box that scrolls sideways. Studio sketch: no file in the guide or the kit has changed. |
+| W-9 | [x-b1] figcaption `cap_b1_slidec_p` | Proposed. Studio sketch. The slide’s evidence line with its Illustrative data chip, at true size. Studio sketch: no file in the guide or the kit has changed. At true size in a box that scrolls sideways. | Proposed. The slide’s evidence line with its Illustrative data chip, at true size, in a box that scrolls sideways. Studio sketch: no file in the guide or the kit has changed. |
+| W-10 | [x-b1] li `b1_build` | Both pieces built at 0 faults on the patched kit, as on the kit as it stands; both reading PDFs pass veraPDF’s PDF/UA-1. The slide’s evidence line stays one line with the chip, its words ending at 1633.2 px where the live area ends at 1,800 (1191.3 px without it). | Both pieces built at 0 faults on the patched kit, as on the kit as it stands, and both reading PDFs pass veraPDF’s PDF/UA-1. With the chip, the slide’s evidence line stays on one line: its words end at 1,633.2 px, inside the slide grid’s margin at 1,800 px, and at 1,191.3 px without the chip. |
+| W-11 | [x-b1] li `b1_proof` | A45 to A49 built on the patched kit into scratch: 19 of their 20 exports match the exports of record byte for byte. The poster’s press PDF matched in every byte but its three identifiers, which the press step seeds from the browser’s intermediate PDF, and that intermediate differs from run to run. Built again alone on the same patched kit, A48’s three files match byte for byte (three of three), as they do on the kit without the patch. So every approved export of chapter 25 stays byte for byte with the slot in place. | Built on the patched kit in scratch, A45 to A49 match the exports of record byte for byte in 19 of their 20 files. The poster’s press PDF matched in every byte but its three identifiers, which the press step seeds from the browser’s intermediate PDF, and that intermediate differs from run to run. Built again alone on the same patched kit, A48’s three files match byte for byte, as they do on the kit without the patch, so every approved export of chapter 25 stays byte for byte with the slot in place. |
+| W-12 | [x-b1] li `b1_readme` | Not in the sketch: the README’s two recipes would name the key, and the change would be made in Phase 5’s first chat if you approve it (DR-455). | Not in the sketch: the README line each recipe gains, which item B1 gives word for word. Phase 5’s first chat makes the change if you approve it (DR-455). |
+| W-13 | [x-b2] p `b2_intro` | A43, the LinkedIn document, was built in chat 14 as a tagged PDF and approved on board 2, before chat 15’s tools brought PDF/UA-1, the accessible PDF standard, to the reading PDFs. The closing checks found that it fails two of veraPDF’s PDF/UA-1 clauses. The fix adds to its build the PDF/UA step chapters 24 and 25’s reading PDFs already run. The main session proved it in a scratch copy of the project; no new build was made for this board. | The LinkedIn document, A43, was built in chat 14 as a tagged PDF and approved on board 2, before chat 15’s tools brought PDF/UA-1, the accessible PDF standard, to the reading PDFs. The closing checks found that it fails two of veraPDF’s PDF/UA-1 clauses. The fix adds to its build the PDF/UA step chapters 24 and 25’s reading PDFs already run. The main session proved it in a scratch copy of the project; no new build was made for this board. |
+| W-14 | [x-b2] alt `alt_b2_sheet` | A43, the LinkedIn document on household income by fifth of households in 2025, its six pages in two rows of three at a quarter of their size: the cover, then the pages of its chart and its reading, each on Newsprint. | The LinkedIn document, A43, on household income by fifth of households in 2025: its six pages in two rows of three at a quarter of their size, the cover, then the pages of its chart and its reading, each on Newsprint. |
+| W-15 | [changed] p `changed_intro` | Board 3’s page of record beside version 21, the page of record now, each at 1,440 px and true size: the plates that changed to the eye since board 3, then every text change between the two pages. Board 2’s changes were shown in chat 14d’s what-changed page beside version 18, and board 1’s on board 2. | Board 3’s page of record and version 21, the page of record now, stand side by side here, each at 1,440 px and true size. The plates that changed to the eye since board 3 come first, then every text change between the two pages. Board 2’s changes were shown in chat 14d’s what-changed page beside version 18, and board 1’s on board 2. |
+| W-16 | [changed] figcaption `cap_a48_b` | Board 3. The photograph form at board 3, cropped from its plate at 1,440 px. | Board 3. The photograph form, cropped from its plate at 1,440 px. |
+| W-17 | [changed] figcaption `cap_a48_a` | Version 21. The photograph form on version 21, cropped from its plate at 1,440 px. | Version 21. The photograph form, cropped from its plate at 1,440 px. |
+| W-18 | [changed] figcaption `cap_a45_b` | Board 3. The Headline sample at board 3, cropped at true size. | Board 3. The Headline sample, cropped at true size. |
+| W-19 | [changed] figcaption `cap_a45_a` | Version 21. The Headline sample on version 21, cropped at true size. | Version 21. The Headline sample, cropped at true size. |
+| W-20 | [changed] figcaption `cap_arr_b` | Board 3. One arrow with its neighbours, the row set at eight times its 22 px. | Board 3. One arrow with its neighbors, the row set at eight times its 22 px. |
+| W-21 | [changed] p `changed_exp` | Board 3’s exports (commit 2a2b5d81) against the exports of record, byte for byte: 22 of 190 files differ, and none is new or gone. | Board 3’s exports (commit 2a2b5d81) against the exports of record, byte for byte: 22 of the 192 files differ, the manifest is unchanged, and no file is new or gone. |
+| W-22 | [sheet] p `sheet_intro` | Each Phase 4 chapter’s opener plate as version 21 draws it at 1,440 px, shown at two-fifths of its size. Each picture and name opens its chapter on version 21 of the chapters page. | Each Phase 4 chapter’s opener plate appears here as version 21 draws it at 1,440 px, at two-fifths of its size. Each picture and name opens its chapter on version 21 of the chapters page. |
+| W-23 | [checks] p `checks_intro` | Read by script from the closing checks’ results (2026-12-09, pass, 0 failures) and the four-width check’s (2026-12-09, pass, 0 failures), both on version 21’s page of record, then the report’s section 4 with each check and its result. | A script reads the tables below from the closing checks’ results and the four-width check’s, both run on version 21’s page of record on December 9, 2026, each a pass with 0 failures. The report’s section 4 follows, with each check and its result. |
+| W-24 | [scores] p `scores_intro` | The creative director’s last score for each item on six criteria, read by gate_4_scores.py from the score files in time order, at this build: craft (Cr), clarity (Cl), brand fidelity (BF), usefulness (U), evidence honesty (EH) and accessibility (A); 4 is the bar. 79 of 81 items stand at 4 or more on all six. | The table gives each item’s last score from the creative director on six criteria, read by gate_4_scores.py from the score files in time order when this board was built: craft (Cr), clarity (Cl), brand fidelity (BF), usefulness (U), evidence honesty (EH) and accessibility (A). The bar is 4 on each, and 79 of the 81 items meet it on all six. |
+| W-25 | [scores] p `scores_under` | Under 4 at the creative director’s last score: K4 and C25-7. Closed on the main session’s look: K4 and C25-7. | K4 and C25-7 last scored under 4 with the creative director, and each closed on the main session’s look. |
+| W-26 | [phase5] p `gloss_phase5` | Codes in this section: L8, L8, the monogram; EQ14-1, a legend whose numbers start at 2 or 3 on a later view; EQ14-3, the numbered keys set mid-card on A35’s slides; DF3, the kit’s stand-ins that still say “our estimate, not measured”; ER15b-4, the atlas style’s line rules may reach other kit plates on the page; EP15-4, the slide file embeds its fonts only when saved from PowerPoint; CD-S8, the words that hold chapter 27’s place until it is written. | Codes in this section: L8, the monogram; EQ14-1, a legend whose numbers start at 2 or 3 on a later view; EQ14-3, the numbered keys set mid-card on A35’s slides; DF3, the kit’s stand-ins that still say “our estimate, not measured”; ER15b-4, whether the atlas style’s line rules reach other kit plates on the page; EP15-4, the slide file embeds its fonts only when saved from PowerPoint; CD-S8, the words that hold chapter 27’s place until it is written. |
+| W-27 | [decide] p `approve` | What you approve at this gate. Phase 4 as built, with the application kit and its exports; R16-13 and CL16-1, each made in Phase 5’s first chat; the trademark clearance before relaunch; the number form; and the Phase 5 proposal with its defaults. Phase 5 starts in a new chat after your reply. | What you approve at this gate. Phase 4 as built, with the application kit and its exports; the chart label slot (R16-13) and the LinkedIn document’s fix (CL16-1), each made in Phase 5’s first chat; the trademark clearance before relaunch; the number form; and the Phase 5 proposal with its defaults. Phase 5 starts in a new chat after your reply. |
+| W-28 | [top] nav li, no key | B1: R16-13 | B1: the chart label slot (R16-13) |
+| W-29 | [top] nav li, no key | B2: CL16-1 | B2: the LinkedIn document’s PDF (CL16-1) |
+| W-30 | [decide] A3’s code line, no key | DR-365 | DR-365, your answer that the handles and the address stay labeled until relaunch |
+| W-31 | [decide] A4’s code line, no key | Q-04 | Q-04, the question of a photograph commission, answered “not decided” |
+| W-32 | [decide] A5’s code line, no key | DR-279, DR-213 | DR-279, these tests held for Phase 5; DR-213, chapter 19’s four device scripts |
+| W-33 | [decide] B1’s code line and [x-b1]’s, no key | R16-13, PT16-1, EN15c-1, DR-360, DR-455 | R16-13, the read’s item; PT16-1 and EN15c-1, the simulated producer’s and the engineer’s notes of the gap; DR-360, “Illustrative data” on each chart; DR-455, made in Phase 5’s first chat if approved |
+| W-34 | [decide] B2’s code line, no key | CL16-1, DR-371, DR-455 | CL16-1, the closing checks’ row; DR-371, board 2’s approval of A43; DR-455, made in Phase 5’s first chat if approved |
+| W-35 | [x-b2] code line, no key | CL16-1, DR-371, DR-455, D4-1363 | CL16-1, the closing checks’ row; DR-371, board 2’s approval of A43; DR-455, made in Phase 5’s first chat if approved; D4-1363, the check that found it |
+| W-36 | [decide] B3’s code line, no key | Q-12, DR-291 | Q-12, the question of trademark clearance; DR-291, your answer, “before Phase 5’s release” |
+| W-37 | [decide] B4’s code line, no key | ED16-S1 | ED16-S1, the editor’s note from chat 16’s read |
+| W-38 | [decide] C1’s code line, no key | EN15d-3, MS16-1, ED16-S2, PT16-2 to PT16-5, PT16-6, CE5 | The register’s rows in the table below: EN15d-3, MS16-1, ED16-S2, PT16-2 to PT16-5, PT16-6 and CE5 |
+| W-39 | [decide] C1’s h4, no key (`gate4_build.py` line 328 takes it from the report’s group C heading) | Item C1: item C1, the low items, each with its default | Item C1: the low items, each with its default |
+| W-40 | [changed] h4, no key | A48’s photograph form and its key (CD16-M2) | The poster’s photograph form and its key (A48, CD16-M2) |
+| W-41 | [changed] h4, no key | A45’s Headline sample (CD15d-S2) | The explainer’s Headline sample (A45, CD15d-S2) |
+| W-42 | [checks] the nine pages’ table, every Keyboard walk cell, no key | 1440 px: 23 stops, 0 unnamed, 0 unmarked; 390 px: 16 stops, 0 unnamed, 0 unmarked | 1,440 px: 23 stops, 0 unnamed, 0 unmarked; 390 px: 16 stops, 0 unnamed, 0 unmarked (the figure’s form only, in every row) |
+| W-43 | [checks] the nine pages’ table, every Menu and theme cell, no key | menu opened and closed by keyboard, focus returned; theme kept after a reload (dark) | menu opened and closed by keyboard, focus returned; the dark theme kept after a reload |
+| W-44 | [checks] the report reader’s first line, no key | The report reader at 1440 px: | The report reader at 1,440 px: |
+| W-45 | [checks] the four-width table’s row heads, no key | 1440 px; 1024 px | 1,440 px; 1,024 px |
+| W-46 | [checks] the four-width table’s last column head, no key | Sideways scroll | Inside scroll regions, with one line under the table: “The page never scrolls sideways at any width. This column counts the elements inside chapter 18’s scroll-region and code-block specimens, which scroll sideways on purpose.” |
+| W-47 | [tested] the board’s browser line, no key | axe 0 violations at 1440, 390 and 360 px | axe 0 violations at 1,440, 390 and 360 px |
+| W-48 | [tested] the sketch line, no key | R16-13’s sketch in a scratch worktree: | The chart label sketch, R16-13, in a scratch worktree: |
+
+Why, by row:
+
+- W-1: The producer’s notes put the chip at each face’s kicker and the slide’s section label (PT16-1); the draft said “the kicker” for both. The paragraph also gave “at the end of the evidence line” twice.
+- W-2: “Studio sketch” printed twice in one caption.
+- W-3: The same.
+- W-4: The same.
+- W-5: The same.
+- W-6: The same.
+- W-7: The same.
+- W-8: The same, and the box’s note joins the sentence it belongs to.
+- W-9: The same.
+- W-10: One sentence wrote 1633.2 and 1,800; the board writes sizes with a comma until Dustin answers B4. A slide has the slide grid’s margins, and “live area” is the print term (DR-447).
+- W-11: The first line had no verb, and “(three of three)” repeated “three files”.
+- W-12: Item B1 now gives the README’s words (R-46).
+- W-13: The paragraph opened on a code.
+- W-14: The alt opened on a code.
+- W-15: The first line had no verb.
+- W-16: “At board 3” repeated the label.
+- W-17: “On version 21” repeated the label.
+- W-18: “At board 3” repeated the label.
+- W-19: “On version 21” repeated the label.
+- W-20: American spelling, as the guide uses.
+- W-21: Both commits hold 192 exports and the manifest (git ls-tree, 193 paths each); `git diff --name-only` finds 22, the manifest not among them. “190” matched neither.
+- W-22: The first line had no verb.
+- W-23: The line had no verb and wrote dates as figures (H05).
+- W-24: The first line had no verb. Keep the script’s own counts if the confirmation file changes them.
+- W-25: Two lines on one frame repeated the pair. Keep the script’s lists if the confirmation file changes them.
+- W-26: “L8, L8” printed the code twice, and ER15b-4’s gloss read as a claim; the record holds it as a question to check (DR-430).
+- W-27: Two bare codes; R-55 gives the report the same words.
+- W-28 to W-38: bare codes given a few words each where they stand (ED16b-N3), from the decision log and the register.
+- W-39: “Item C1: item C1” printed the item twice; drop the report heading’s “item C1, ” when the title is taken.
+- W-40, W-41: the headings opened on a code.
+- W-42 to W-45, W-47: sizes with a comma, as every other line of the board and the report writes them until Dustin answers B4; “(dark)” said which theme only in passing.
+- W-46: at 1,024, 390 and 360 px the column read 6, 15 and 15 under a checks table that passed, which reads as a fault. The four-width results show each page’s scroll width equal to its window at every width (scrollWidth = clientWidth), and every counted element sits in a c-18 scroll-region or code-block specimen.
+- W-48: the line opened on a code.
+
+## Words for: the report, second read
+
+Lines the board prints with no key that are the report's own words. The report keeps straight quotes.
+
+| R-n | Section and the sentence's first words | Today's words | Your words | Why |
+|---|---|---|---|---|
+| R-51 | Section 10, B1, Proposed, "the README's recipes" | each gain the line "A chart drawn from invented data carries "Illustrative data" (`chart_label`)." | each gain the line "A chart drawn from invented data carries 'Illustrative data' (`chart_label`)." | My R-46 nested double quotes, and the board prints them as one quote closing early, “… carries “Illustrative data” (chart_label).” |
+| R-52 | Section 10, B1, Today, "The piece carries" | The piece carries its Illustrative chip at the face and the section label | The explainer carries its Illustrative chip at each face's kicker, and the slide at its section label | The producer's notes (PT16-1) put the chip "on each face's kicker and on the slide's section label"; the board's own panel said "at the kicker", and W-1 now matches these words. |
+| R-53 | Section 4 table, the Illustrative label row, Result | the producer's pieces carry it at the face and the section label | the producer's pieces carry it at each face's kicker and the slide's section label | The same record as R-52. |
+| R-54 | Section 3 table, the C25 row, Last scored in | Chat 15c third look; 20261205_Chat-15c-CD-Look.md, '## Third look': 'C25 now scores 4 4 4 4 4 4' | Chat 15c third look; 20261205_Chat-15c-CD-Look.md, its "Third look" section | A Markdown heading mark and a pasted quote print on the board for Dustin. The string is `gate_4_scores.py`'s `C15C_LATER` entry for C25, so the change goes there and the report's table follows. |
+| R-55 | Section 10, "What you approve at this gate." | R16-13 and CL16-1, each made in Phase 5's first chat | the chart label slot (R16-13) and the LinkedIn document's fix (CL16-1), each made in Phase 5's first chat | Two bare codes; the board's `approve` key takes the same words (W-27). |
 
 ## Done
 
 Report read, 19:09 UTC. Rows R-1 to R-50, with R-8 and R-9 withdrawn: 48 fixes for the main session to place.
 
+Board words done, 19:30 UTC. W-1 to W-48 for the builder (W-28 to W-48 need a key or a script change), R-51 to R-55 for the report, two requests for the builder.
+
 ## Requests
 
-None.
+- For the builder, the text-change table: inline runs join with no space ("partIllustrative", "November 5Illustrative", "LibraryIllustrative", "25.Chapter 20 · Web", "videoThe poster’s", "videoWhy the poster"), one cell gains a space inside "( Rule 22.8)", and Rule 25.6's row prints with nothing in either column. A space or " / " between runs, as the poster's cell already uses, would mend the first.
+- For the builder, typography: the scores table's item names print straight apostrophes as `&#x27;` ("Rule 12.3's plate" and about fifteen more, from `gate_4_scores.py`'s names) and the C25 cell prints two, and a code span followed by "s" prints a left quote ("export_checks.py‘s", "pdf_tags.py‘s"). The board's Tested line "0 straight quotes" therefore claims more than the page holds: mend both, then let the text check count `&#x27;` as a straight quote before the line stands.
 
 ## Not fixed
 
@@ -105,6 +207,8 @@ None.
 - The draft by script: 0 em dashes, 0 en dashes, 0 of the listed fillers and corporate verbs, no locked line quoted.
 - These notes by script: every row's today's words found exactly once in the report as it stands at 19:09 UTC (commit 0aa983b6); 0 em dashes, 0 en dashes, 0 curly quotes, 0 of the listed fillers and corporate verbs.
 - A full read of the draft by eye against chapter 02 and CLAUDE.md's writing rules, the four changed places included.
+- Item 2: the board's dump read whole, all 847 lines. The built page checked by grep for the apostrophes and code spans (`&#x27;` in the scores table, "py</code>‘s") and for the four-width table's columns; the four-width results' `overflow` read at each width (scroll width equal to the window at all four, the counted elements all in chapter 18's scroll-region and code-block specimens); board 3's commit 2a2b5d81 against HEAD by `git ls-tree` and `git diff --name-only` (193 paths each, 22 differing, the manifest not among them); `gate4_build.py` line 328 for C1's title; the producer's notes for PT16-1's words.
+- Every W row's today's words taken by script from the dump by its key (W-1 to W-27), and every R-51 to R-55 today's words found once in the report; my W and R words by script for dashes, fillers, corporate verbs and quote marks: 0 problems at 19:30 UTC, the W words with no straight quote.
 
 ## Not tested
 
