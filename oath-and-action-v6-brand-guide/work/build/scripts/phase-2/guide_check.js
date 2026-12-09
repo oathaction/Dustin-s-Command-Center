@@ -174,6 +174,9 @@ const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+// Chat 16 (D4-1364): every page load waits up to 180 s. The 15.4 MB page once took past Playwright's 30 s default to load
+// in the key paths' fresh pages (17:00 UTC), and the check stopped; the wait changes no test
+const NAV_TIMEOUT = 180000;
 
 const ROOT = path.resolve(__dirname, '../../../..');
 const AXE_CANDIDATES = [process.env.AXE_PATH, path.join(ROOT, 'work/build/node_modules/axe-core/axe.min.js'),
@@ -1746,7 +1749,7 @@ async function codeMatch(page) {
 // codeMatch on a page of its own, loaded fresh (D2-1470)
 async function codeMatchFresh(ctx, file) {
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load' });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the fonts' requests may linger; the page itself has loaded
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
@@ -2003,7 +2006,7 @@ const KEY_STEP_READ = ({ stageSel, step }) => {
 async function keyPaths(browser, file, widths, opts = {}) {
   const probe = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const pg = await probe.newPage();
-  await pg.goto('file://' + file, { waitUntil: 'load' });
+  await pg.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
   const sets = await pg.evaluate(() => [...document.querySelectorAll('.plate--code[data-code-set]')].map((f) => ({ set: f.getAttribute('data-code-set'), themes: [...f.querySelectorAll('.code-stage[data-code-theme]')].map((s) => s.getAttribute('data-code-theme')) })));
   // R4-5: a specimen stage that names a keys file is walked once, as it draws (no theme)
   const specs = await pg.evaluate(() => [...document.querySelectorAll('.plate-stage[data-oa-keys]')].map((st) => ({ set: st.getAttribute('data-oa-keys'), themes: [null], spec: true })));
@@ -2028,7 +2031,7 @@ async function keyPaths(browser, file, widths, opts = {}) {
             try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: no, write: no, readText: no }, configurable: true }); } catch (e) { /* the page keeps its own */ }
           });
         }
-        await page.goto('file://' + file, { waitUntil: 'load' });
+        await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
         await page.evaluate(() => document.fonts.ready);
         if (opts.mutate) await page.evaluate(opts.mutate);
         for (const theme of themes.filter((t) => !p.themes || p.themes.includes(t))) {
@@ -2071,7 +2074,7 @@ async function motionAudit(browser, file, opts = {}) {
   const open = async (reduced) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: reduced ? 'reduce' : 'no-preference' });
     const page = await ctx.newPage();
-    await page.goto('file://' + file, { waitUntil: 'load' });
+    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
     await page.evaluate(() => document.fonts.ready);
     if (opts.mutate) await page.evaluate(opts.mutate);
     return { ctx, page };
@@ -2175,7 +2178,7 @@ async function redPrussian(browser, file, opts = {}) {
   const out = { stages: 0, captured: 0, forms: 0, sends: 0, exempt: 0, hits: [] };
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load' });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   if (opts.mutate) await page.evaluate(opts.mutate);
@@ -2455,7 +2458,7 @@ async function checkPage(browser, file, widths, opts = {}) {
     page.on('pageerror', (e) => errors.push(String(e.message || e).slice(0, 200)));
     // Round 1: the page's own load event first. At 9 MB the parser outlasts the network's 500 ms of quiet, so networkidle
     // alone hands the checks a page whose last chapters are not yet in the DOM; then the fonts and other requests settle.
-    await page.goto('file://' + file, { waitUntil: 'load' });
+    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the fonts' requests may linger; the page itself has loaded
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
@@ -2621,7 +2624,7 @@ async function checkPage(browser, file, widths, opts = {}) {
   for (const [width, dpr] of (opts.hiDpi || [])) {
     const ctx = await browser.newContext({ viewport: { width, height: { 1440: 900, 390: 844 }[width] || 900 }, deviceScaleFactor: dpr });
     const page = await ctx.newPage();
-    await page.goto('file://' + file, { waitUntil: 'load' });
+    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the fonts' requests may linger; the page itself has loaded
     await page.evaluate(() => document.fonts.ready);
     if (opts.mutate) await page.evaluate(opts.mutate);
@@ -2685,7 +2688,7 @@ async function fontsLocal(browser, file, width, opts = {}) {
   const blocked = [];
   await ctx.route(/^https?:/, (route) => { blocked.push(route.request().url().slice(0, 120)); route.abort(); });
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load' });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
   await page.evaluate(() => document.fonts.ready);
   if (opts.mutate) { await page.evaluate(opts.mutate); await page.waitForTimeout(600); await page.evaluate(() => document.fonts.ready); }
   const r = await page.evaluate(async (faces) => {
@@ -2726,7 +2729,7 @@ async function fontsLocal(browser, file, width, opts = {}) {
 async function startAudit(browser, file, width, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: { 1440: 900, 1024: 768, 390: 844, 360: 780 }[width] || 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load' });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   if (opts.mutate) await page.evaluate(opts.mutate);
