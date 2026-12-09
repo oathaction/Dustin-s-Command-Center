@@ -1585,4 +1585,6 @@ Rows from chat 16's notes ("Not fixed" in `work/handoffs/phase-4/20261209_Chat-1
 | CD16-S2 | "to 558" bound with a no-break space | Closed |
 | R16-01 to R16-12 | Applied as Dustin answered (DR-442 to DR-453; D4-1357 to D4-1361) | Closed |
 | DR-418 | The fresh simulated producer made an explainer and a data slide from the README and chapters 24 and 25 alone, at 0 faults, "made without asking" (simulated, DR-202); its rows are above | Closed |
+| The closing checks (DR-438) | The four-width check of the page of record passed (D4-1366; its first run stopped on a 30 s page load and was not counted, D4-1364); `closing_checks.cjs --guide` 0 failures; `check-dimensions.py` 228 of 228; `export_checks.py` 160 of 160; the press preflight 0 faults on five PDFs; veraPDF UA-1 on six of seven reading PDFs (A43, CL16-1); the quick check with photographs not run (D4-1367) | Closed but CL16-1 |
+| Version 21 | Published privately at 18:24 UTC, version 1796840643-2332, `index.html` alone, every served hash proved (D4-1368) | Closed |
 | D4-1342 | Round 2's setup script stopped at `apt-get update` on a mirror mid-sync when this container was built; `apt-get update` now retries (D4-1343, C-287); unproven until the next fresh container | Open, to be seen at the next chat's start |

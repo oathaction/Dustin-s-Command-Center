@@ -1,0 +1,7081 @@
+{
+ "file": "../../../../tmp/claude-0/s/882756474319/scratchpad/c16/rec/guide.html",
+ "checked": "2026-12-09T17:00:35.555Z",
+ "axe": "work/build/node_modules/axe-core/axe.min.js",
+ "runs": [
+  {
+   "width": 1440,
+   "structure": {
+    "headings": 632,
+    "h1": [
+     "Oath & Action Brand Guide, Edition 06"
+    ],
+    "skips": [],
+    "inSpecimen": [],
+    "badH3": [],
+    "ruleIds": [],
+    "ruleAnchors": [],
+    "rulesWithoutH3": [],
+    "rules": 466
+   },
+   "anchors": {
+    "ids": 4295,
+    "duplicates": [],
+    "links": 5678,
+    "broken": [],
+    "relatedLinks": 1065,
+    "relatedBad": [],
+    "relatedRuleLinks": 681,
+    "relatedRuleBad": [],
+    "aliases": [],
+    "inFrames": 394
+   },
+   "specimens": {
+    "stages": 946,
+    "pending": [],
+    "noAlt": [],
+    "imgNoAlt": [],
+    "photoUndrawn": [],
+    "svgUnnamed": [],
+    "exemptions": [
+     {
+      "specimen": "s-01-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-4-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-01-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-18-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-22-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-24-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-03-1-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-7-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-3-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-4-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-05-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-3-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-05-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-7-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-06-2-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-06-3-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-07-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-10-5-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-10-10-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-11-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-11-7-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-11-17-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-11-18-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-marker-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-key-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-12-locator-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-16-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-4-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-13-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-hinge-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-17-8-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-11-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-01-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-15-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-20-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-21-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-22-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-5-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-9-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-11-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-12-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-13-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-14-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-16-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-17-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-18-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-19-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-21-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-22-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-23-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-24-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-2-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-6-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-7-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-9-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-10-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-10-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-11-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-11-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-12-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-12-failure",
+      "skips": "red contrast locked"
+     },
+     {
+      "specimen": "s-24-13-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-13-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-3-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-6-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-7-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-2-failure",
+      "skips": "red literal"
+     },
+     {
+      "specimen": "s-26-3-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-4-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-26-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-proofs-letterhead",
+      "skips": "scale"
+     }
+    ],
+    "pictures": 468,
+    "picturesHidden": 152,
+    "picturesOpen": 316,
+    "pictureOpen": [],
+    "pictureControl": [],
+    "pictureAltShort": [],
+    "landmarks": [],
+    "pageFrames": 240,
+    "pageFrameBad": [],
+    "kitReach": []
+   },
+   "names": {
+    "entities": [],
+    "count": 0
+   },
+   "typeScale": {
+    "stages": 883,
+    "exempt": 63,
+    "off": [],
+    "fluid": [
+     110,
+     80,
+     32,
+     24,
+     22,
+     17,
+     15,
+     14,
+     13,
+     104,
+     19
+    ]
+   },
+   "codes": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredWords": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredClasses": {
+    "hits": [],
+    "count": 0,
+    "where": [],
+    "exemptInFailurePlates": [
+     "specimen s-08-3-failure"
+    ]
+   },
+   "partOrder": [],
+   "ruleRefs": [],
+   "ruleRefCount": 0,
+   "illusTwice": [],
+   "text": {
+    "texts": 54179,
+    "inPictures": 11604,
+    "inFrames": 10509,
+    "minSize": 12.99,
+    "under13": [],
+    "lowContrast": [],
+    "skipped": 253
+   },
+   "imageMarks": [],
+   "overlayKeys": {
+    "switches": 62,
+    "labels": 136,
+    "under13": [],
+    "unkeyed": 2,
+    "unkeyedUnder13": 1,
+    "keyedWords": [],
+    "unkeyedOutside": [],
+    "count": 0
+   },
+   "overflow": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "overflowing": []
+   },
+   "red": {
+    "marks": 583,
+    "unmarked": [],
+    "pageJobs": [],
+    "specimenJobs": [],
+    "onPrussian": []
+   },
+   "writing": {
+    "emDashes": [],
+    "locked": [
+     {
+      "line": "tagline",
+      "exact": 252
+     },
+     {
+      "line": "mission",
+      "exact": 12
+     },
+     {
+      "line": "reader promise",
+      "exact": 46
+     },
+     {
+      "line": "editorial commitment",
+      "exact": 32
+     }
+    ],
+    "nearMisses": [],
+    "pillarOrder": []
+   },
+   "height": 1974427,
+   "fonts": [
+    "Inter",
+    "Inter Tight",
+    "Lora"
+   ],
+   "nbHyphen": [],
+   "idsHeld": 1040,
+   "openers": [
+    {
+     "specimen": "s-01-opener",
+     "chapter": "purpose",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-02-opener",
+     "chapter": "voice",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-03-opener",
+     "chapter": "identity",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-04-opener",
+     "chapter": "ampersand",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-05-opener",
+     "chapter": "color",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-06-opener",
+     "chapter": "type",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-07-opener",
+     "chapter": "layout",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-08-opener",
+     "chapter": "lockmark",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-09-opener",
+     "chapter": "pillar-icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-10-opener",
+     "chapter": "symbols",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-11-opener",
+     "chapter": "icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-12-index",
+     "chapter": "graphic-devices",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-13-opener",
+     "chapter": "evidence",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-14-opener",
+     "chapter": "data-visualization",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-15-opener",
+     "chapter": "systems-graphics",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-16-opener",
+     "chapter": "photography",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-17-opener",
+     "chapter": "motion-and-states",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-18-opener",
+     "chapter": "components",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-19-opener",
+     "chapter": "accessibility",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-20-opener",
+     "chapter": "web",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-21-opener",
+     "chapter": "atlas",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-22-opener",
+     "chapter": "newsletter-and-email",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-23-opener",
+     "chapter": "social-and-video",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-24-opener",
+     "chapter": "reports",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-25-opener",
+     "chapter": "print",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-26-opener",
+     "chapter": "tokens",
+     "inHead": true,
+     "scrolls": false
+    }
+   ],
+   "code": {
+    "plates": 29,
+    "stages": 58,
+    "styled": 2256,
+    "results": [
+     {
+      "set": "c-18-button",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 689,
+      "tall": false
+     },
+     {
+      "set": "c-18-button",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 689,
+      "tall": false
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 306,
+      "tall": false
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 306,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 181,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 181,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 221,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 221,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 481,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 481,
+      "tall": false
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 120,
+      "max": 6,
+      "total": 92232,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 114,
+      "max": 7,
+      "total": 92232,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-location",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 34,
+      "max": 175,
+      "total": 220590,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-location",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 85,
+      "max": 185,
+      "total": 221235,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 298,
+      "tall": false
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 58,
+      "max": 9,
+      "total": 102557,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "light",
+      "same": true,
+      "w": 755,
+      "h": 206,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 66,
+      "max": 145,
+      "total": 156492,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 2,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-table",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 102,
+      "max": 24,
+      "total": 563220,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-table",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 100,
+      "max": 28,
+      "total": 563220,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 1074,
+      "max": 52,
+      "total": 110376,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 984,
+      "max": 52,
+      "total": 110376,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 2,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "light",
+      "same": true,
+      "w": 755,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "dark",
+      "same": true,
+      "w": 755,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 179,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 2,
+      "max": 1,
+      "total": 61740,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-download",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 258,
+      "tall": false
+     },
+     {
+      "set": "c-18-download",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 258,
+      "tall": false
+     },
+     {
+      "set": "c-18-search",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 66,
+      "max": 24,
+      "total": 316692,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-search",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 66,
+      "max": 28,
+      "total": 317618,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "light",
+      "same": true,
+      "w": 755,
+      "h": 539,
+      "tall": false
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "dark",
+      "same": true,
+      "w": 755,
+      "h": 539,
+      "tall": false
+     },
+     {
+      "set": "c-18-form",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 408,
+      "tall": false
+     },
+     {
+      "set": "c-18-form",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 408,
+      "tall": false
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 73,
+      "max": 26,
+      "total": 109782,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 151,
+      "max": 30,
+      "total": 110103,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 94,
+      "max": 8,
+      "total": 59166,
+      "flat": 0,
+      "big": 0,
+      "ring": 24,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 98,
+      "max": 12,
+      "total": 59339,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 530,
+      "max": 60,
+      "total": 780948,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 518,
+      "max": 49,
+      "total": 780948,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 66,
+      "max": 31,
+      "total": 480060,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 79,
+      "max": 30,
+      "total": 480060,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "light",
+      "same": true,
+      "w": 755,
+      "h": 641,
+      "tall": false
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "dark",
+      "same": true,
+      "w": 755,
+      "h": 641,
+      "tall": false
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 20,
+      "max": 9,
+      "total": 391608,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 20,
+      "max": 9,
+      "total": 390852,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 191,
+      "tall": false
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 191,
+      "tall": false
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "light",
+      "same": true,
+      "w": 755,
+      "h": 632,
+      "tall": false
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "dark",
+      "same": true,
+      "w": 755,
+      "h": 632,
+      "tall": false
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 204,
+      "tall": false
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 204,
+      "tall": false
+     },
+     {
+      "set": "c-26-download",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 188,
+      "tall": false
+     },
+     {
+      "set": "c-26-download",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 188,
+      "tall": false
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "light",
+      "same": true,
+      "w": 341,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "dark",
+      "same": true,
+      "w": 341,
+      "h": 171,
+      "tall": false
+     }
+    ],
+    "bad": [],
+    "tolerance": {
+     "edge": 49,
+     "span": 48,
+     "rows": 4
+    }
+   },
+   "lightOnDark": {
+    "elements": 174749,
+    "attribute": "light",
+    "scheme": "light only",
+    "deviceDark": true,
+    "changed": 0,
+    "first": []
+   },
+   "fitSwitch": {
+    "dpr": 1,
+    "glyphs": 81,
+    "pairs": 81,
+    "fitShown": 81,
+    "masterShown": 0,
+    "fixed": 0,
+    "problems": []
+   },
+   "builderBlocks": [],
+   "fixPass": {
+    "failurePlates": 342,
+    "badCaps": [],
+    "fileItems": 150,
+    "studioFiles": []
+   },
+   "tokenTable": {
+    "rows": 545,
+    "count": 545,
+    "version": "6.0.0-gate3.3",
+    "swatches": 336,
+    "undef": [],
+    "undefCount": 0,
+    "off": [],
+    "offCount": 0,
+    "file": {
+     "count": 545,
+     "version": "6.0.0-gate3.3"
+    },
+    "problems": []
+   },
+   "selectionGuide": {
+    "links": 127,
+    "road": 6,
+    "skips": 17,
+    "questions": 16,
+    "symbols": 133,
+    "pictures": 164,
+    "problems": []
+   },
+   "paletteSpec": {
+    "swatches": 51,
+    "off": [],
+    "offCount": 0,
+    "version": "6.0.0-gate3.3",
+    "problems": []
+   },
+   "frames": {
+    "snugPx": 32,
+    "frames": 888,
+    "scrolling": 2,
+    "snug": [
+     {
+      "specimen": "s-08-2-correct",
+      "sides": 32,
+      "hint": false,
+      "scrolls": false
+     },
+     {
+      "specimen": "s-16-3-correct",
+      "sides": 32,
+      "hint": false,
+      "scrolls": false
+     }
+    ],
+    "hintNoScroll": [],
+    "scrollNoHint": [],
+    "couldFit": [],
+    "offCenter": [],
+    "couldBreakOut": [],
+    "breakout": [
+     {
+      "specimen": "s-03-l6",
+      "left": 65,
+      "width": 1089,
+      "scrolls": false,
+      "overlaps": true,
+      "railShown": false
+     },
+     {
+      "specimen": "s-06-8-failure",
+      "left": 65,
+      "width": 1089,
+      "scrolls": false,
+      "overlaps": true,
+      "railShown": false
+     },
+     {
+      "specimen": "s-26-token-table",
+      "left": 65,
+      "width": 1089,
+      "scrolls": false,
+      "overlaps": true,
+      "railShown": false
+     }
+    ]
+   },
+   "fit": {
+    "offered": [],
+    "under": []
+   },
+   "stageB": {
+    "icons": 707,
+    "stateStages": 34,
+    "statePictures": [
+     {
+      "where": "s-08-3-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-12-signature-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-20-opener frame A06 1440-light-screen",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-opener frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-light-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 1440-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 1024-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 360-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-dark",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 1440-dark",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-23-5-correct frame A35 x-grid",
+      "short": "S-done 4 of 16, S-never-happened 2 of 8"
+     }
+    ],
+    "inlineTargets": 2,
+    "missingFamily": [],
+    "markReaders": {
+     "ring-now": 87,
+     "ring-ahead": 205,
+     "slash": 56,
+     "halo": 56,
+     "line-reached": 287,
+     "line-ahead": 94,
+     "take-part-disc": 38,
+     "take-part-keyline": 40,
+     "take-part-cut": 40
+    },
+    "glyphParts": 772,
+    "useParts": 479,
+    "menu": "not shown at this width",
+    "forcedWordmark": "one color in dark and light"
+   },
+   "chartEdges": {
+    "drawings": 199,
+    "outside": []
+   },
+   "axe": [],
+   "focusStops": 60,
+   "focusProblems": [],
+   "typed": {
+    "fields": 9,
+    "shown": [
+     {
+      "where": "s-11-14-correct",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--light",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--dark",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "s-19-criteria",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     }
+    ]
+   }
+  },
+  {
+   "width": 1024,
+   "structure": {
+    "headings": 632,
+    "h1": [
+     "Oath & Action Brand Guide, Edition 06"
+    ],
+    "skips": [],
+    "inSpecimen": [],
+    "badH3": [],
+    "ruleIds": [],
+    "ruleAnchors": [],
+    "rulesWithoutH3": [],
+    "rules": 466
+   },
+   "anchors": {
+    "ids": 4295,
+    "duplicates": [],
+    "links": 5678,
+    "broken": [],
+    "relatedLinks": 1065,
+    "relatedBad": [],
+    "relatedRuleLinks": 681,
+    "relatedRuleBad": [],
+    "aliases": [],
+    "inFrames": 394
+   },
+   "specimens": {
+    "stages": 946,
+    "pending": [],
+    "noAlt": [],
+    "imgNoAlt": [],
+    "photoUndrawn": [],
+    "svgUnnamed": [],
+    "exemptions": [
+     {
+      "specimen": "s-01-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-4-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-01-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-18-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-22-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-24-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-03-1-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-7-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-3-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-4-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-05-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-3-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-05-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-7-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-06-2-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-06-3-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-07-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-10-5-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-10-10-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-11-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-11-7-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-11-17-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-11-18-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-marker-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-key-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-12-locator-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-16-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-4-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-13-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-hinge-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-17-8-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-11-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-01-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-15-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-20-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-21-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-22-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-5-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-9-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-11-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-12-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-13-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-14-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-16-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-17-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-18-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-19-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-21-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-22-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-23-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-24-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-2-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-6-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-7-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-9-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-10-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-10-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-11-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-11-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-12-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-12-failure",
+      "skips": "red contrast locked"
+     },
+     {
+      "specimen": "s-24-13-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-13-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-3-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-6-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-7-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-2-failure",
+      "skips": "red literal"
+     },
+     {
+      "specimen": "s-26-3-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-4-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-26-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-proofs-letterhead",
+      "skips": "scale"
+     }
+    ],
+    "pictures": 468,
+    "picturesHidden": 152,
+    "picturesOpen": 316,
+    "pictureOpen": [],
+    "pictureControl": [],
+    "pictureAltShort": [],
+    "landmarks": [],
+    "pageFrames": 240,
+    "pageFrameBad": [],
+    "kitReach": []
+   },
+   "names": {
+    "entities": [],
+    "count": 0
+   },
+   "typeScale": {
+    "stages": 883,
+    "exempt": 63,
+    "off": [],
+    "fluid": [
+     88.61,
+     65.74,
+     29.62,
+     22.41,
+     28.83,
+     20.81,
+     17,
+     15,
+     14,
+     13,
+     81.81,
+     19
+    ]
+   },
+   "codes": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredWords": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredClasses": {
+    "hits": [],
+    "count": 0,
+    "where": [],
+    "exemptInFailurePlates": [
+     "specimen s-08-3-failure"
+    ]
+   },
+   "partOrder": [],
+   "ruleRefs": [],
+   "ruleRefCount": 0,
+   "illusTwice": [],
+   "text": {
+    "texts": 53196,
+    "inPictures": 11604,
+    "inFrames": 10509,
+    "minSize": 12.99,
+    "under13": [],
+    "lowContrast": [],
+    "skipped": 253
+   },
+   "imageMarks": [],
+   "overlayKeys": {
+    "switches": 62,
+    "labels": 136,
+    "under13": [],
+    "unkeyed": 2,
+    "unkeyedUnder13": 2,
+    "keyedWords": [],
+    "unkeyedOutside": [],
+    "count": 0
+   },
+   "overflow": {
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "overflowing": [
+     {
+      "tag": "OL",
+      "cls": "oa-scroll-wide",
+      "right": 1059,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 1059,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "OL",
+      "cls": "oa-scroll-wide",
+      "right": 1059,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 1059,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "CODE",
+      "cls": "",
+      "right": 1405,
+      "where": "specimen c-18-code-block--light"
+     },
+     {
+      "tag": "CODE",
+      "cls": "",
+      "right": 1405,
+      "where": "specimen c-18-code-block--dark"
+     }
+    ]
+   },
+   "red": {
+    "marks": 581,
+    "unmarked": [],
+    "pageJobs": [],
+    "specimenJobs": [],
+    "onPrussian": []
+   },
+   "writing": {
+    "emDashes": [],
+    "locked": [
+     {
+      "line": "tagline",
+      "exact": 252
+     },
+     {
+      "line": "mission",
+      "exact": 12
+     },
+     {
+      "line": "reader promise",
+      "exact": 46
+     },
+     {
+      "line": "editorial commitment",
+      "exact": 32
+     }
+    ],
+    "nearMisses": [],
+    "pillarOrder": []
+   },
+   "height": 2053412,
+   "fonts": [
+    "Inter",
+    "Inter Tight",
+    "Lora"
+   ],
+   "nbHyphen": [],
+   "idsHeld": 1040,
+   "openers": [
+    {
+     "specimen": "s-01-opener",
+     "chapter": "purpose",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-02-opener",
+     "chapter": "voice",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-03-opener",
+     "chapter": "identity",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-04-opener",
+     "chapter": "ampersand",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-05-opener",
+     "chapter": "color",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-06-opener",
+     "chapter": "type",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-07-opener",
+     "chapter": "layout",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-08-opener",
+     "chapter": "lockmark",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-09-opener",
+     "chapter": "pillar-icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-10-opener",
+     "chapter": "symbols",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-11-opener",
+     "chapter": "icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-12-index",
+     "chapter": "graphic-devices",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-13-opener",
+     "chapter": "evidence",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-14-opener",
+     "chapter": "data-visualization",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-15-opener",
+     "chapter": "systems-graphics",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-16-opener",
+     "chapter": "photography",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-17-opener",
+     "chapter": "motion-and-states",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-18-opener",
+     "chapter": "components",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-19-opener",
+     "chapter": "accessibility",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-20-opener",
+     "chapter": "web",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-21-opener",
+     "chapter": "atlas",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-22-opener",
+     "chapter": "newsletter-and-email",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-23-opener",
+     "chapter": "social-and-video",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-24-opener",
+     "chapter": "reports",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-25-opener",
+     "chapter": "print",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-26-opener",
+     "chapter": "tokens",
+     "inHead": true,
+     "scrolls": false
+    }
+   ],
+   "code": {
+    "plates": 29,
+    "stages": 58,
+    "styled": 2256,
+    "results": [
+     {
+      "set": "c-18-button",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 613,
+      "tall": false
+     },
+     {
+      "set": "c-18-button",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 613,
+      "tall": false
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 230,
+      "tall": false
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 230,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 105,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 105,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 145,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 145,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 399,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 382,
+      "max": 202,
+      "total": 236000,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 2,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 121,
+      "tall": false
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 121,
+      "tall": false
+     },
+     {
+      "set": "c-18-location",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 644,
+      "max": 202,
+      "total": 287920,
+      "flat": 0,
+      "big": 0,
+      "ring": 2,
+      "shiftedRows": 2,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-location",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 487,
+      "tall": false
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 274,
+      "tall": false
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 274,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 206,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 206,
+      "tall": false
+     },
+     {
+      "set": "c-18-table",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 86,
+      "max": 16,
+      "total": 439550,
+      "flat": 0,
+      "big": 0,
+      "ring": 35,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-table",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 86,
+      "max": 16,
+      "total": 439550,
+      "flat": 0,
+      "big": 0,
+      "ring": 36,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 174,
+      "tall": false
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 174,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 127,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 127,
+      "tall": false
+     },
+     {
+      "set": "c-18-download",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 234,
+      "tall": false
+     },
+     {
+      "set": "c-18-download",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 234,
+      "tall": false
+     },
+     {
+      "set": "c-18-search",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 57,
+      "max": 24,
+      "total": 379960,
+      "flat": 0,
+      "big": 0,
+      "ring": 6,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-search",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 55,
+      "max": 28,
+      "total": 379960,
+      "flat": 0,
+      "big": 0,
+      "ring": 6,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 560,
+      "tall": false
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 560,
+      "tall": false
+     },
+     {
+      "set": "c-18-form",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 378,
+      "tall": false
+     },
+     {
+      "set": "c-18-form",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 378,
+      "tall": false
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 247,
+      "tall": false
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 51,
+      "max": 19,
+      "total": 146320,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 110,
+      "max": 26,
+      "total": 87320,
+      "flat": 0,
+      "big": 0,
+      "ring": 34,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 83,
+      "max": 28,
+      "total": 87320,
+      "flat": 0,
+      "big": 0,
+      "ring": 34,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 463,
+      "max": 60,
+      "total": 623630,
+      "flat": 0,
+      "big": 0,
+      "ring": 34,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 473,
+      "max": 190,
+      "total": 623630,
+      "flat": 0,
+      "big": 0,
+      "ring": 34,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 50,
+      "max": 35,
+      "total": 387630,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 55,
+      "max": 28,
+      "total": 387630,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 732,
+      "tall": true
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 732,
+      "tall": true
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 536,
+      "tall": false
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 536,
+      "tall": false
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 167,
+      "tall": false
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 167,
+      "tall": false
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 526,
+      "tall": false
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 526,
+      "tall": false
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 204,
+      "tall": false
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 204,
+      "tall": false
+     },
+     {
+      "set": "c-26-download",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 188,
+      "tall": false
+     },
+     {
+      "set": "c-26-download",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 188,
+      "tall": false
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "light",
+      "same": true,
+      "w": 590,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "dark",
+      "same": true,
+      "w": 590,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 37,
+      "max": 10,
+      "total": 86730,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 28,
+      "max": 10,
+      "total": 87320,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     }
+    ],
+    "bad": [],
+    "tolerance": {
+     "edge": 49,
+     "span": 48,
+     "rows": 4
+    }
+   },
+   "lightOnDark": {
+    "elements": 174749,
+    "attribute": "light",
+    "scheme": "light only",
+    "deviceDark": true,
+    "changed": 0,
+    "first": []
+   },
+   "fitSwitch": {
+    "dpr": 1,
+    "glyphs": 81,
+    "pairs": 81,
+    "fitShown": 81,
+    "masterShown": 0,
+    "fixed": 0,
+    "problems": []
+   },
+   "frames": {
+    "snugPx": 32,
+    "frames": 888,
+    "scrolling": 18,
+    "snug": [
+     {
+      "specimen": "s-02-lines",
+      "sides": 32,
+      "hint": false,
+      "scrolls": false
+     },
+     {
+      "specimen": "s-03-1-failure",
+      "sides": 32,
+      "hint": false,
+      "scrolls": false
+     }
+    ],
+    "hintNoScroll": [],
+    "scrollNoHint": [],
+    "couldFit": [],
+    "offCenter": [],
+    "couldBreakOut": [],
+    "breakout": []
+   },
+   "fit": {
+    "offered": [],
+    "under": []
+   },
+   "stageB": {
+    "icons": 707,
+    "stateStages": 34,
+    "statePictures": [
+     {
+      "where": "s-08-3-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-12-signature-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-20-opener frame A06 1440-light-screen",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-opener frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-light-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 1440-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 1024-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 360-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-dark",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 1440-dark",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-23-5-correct frame A35 x-grid",
+      "short": "S-done 4 of 16, S-never-happened 2 of 8"
+     }
+    ],
+    "inlineTargets": 2,
+    "missingFamily": [],
+    "markReaders": {
+     "ring-now": 87,
+     "ring-ahead": 205,
+     "slash": 56,
+     "halo": 56,
+     "line-reached": 287,
+     "line-ahead": 94,
+     "take-part-disc": 38,
+     "take-part-keyline": 40,
+     "take-part-cut": 40
+    },
+    "glyphParts": 774,
+    "useParts": 479,
+    "menu": "not shown at this width",
+    "forcedWordmark": "one color in dark and light"
+   },
+   "chartEdges": {
+    "drawings": 190,
+    "outside": []
+   },
+   "axe": [],
+   "focusStops": null,
+   "focusProblems": null,
+   "typed": {
+    "fields": 9,
+    "shown": [
+     {
+      "where": "s-11-14-correct",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--light",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--dark",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "s-19-criteria",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     }
+    ]
+   }
+  },
+  {
+   "width": 390,
+   "structure": {
+    "headings": 632,
+    "h1": [
+     "Oath & Action Brand Guide, Edition 06"
+    ],
+    "skips": [],
+    "inSpecimen": [],
+    "badH3": [],
+    "ruleIds": [],
+    "ruleAnchors": [],
+    "rulesWithoutH3": [],
+    "rules": 466
+   },
+   "anchors": {
+    "ids": 4295,
+    "duplicates": [],
+    "links": 5678,
+    "broken": [],
+    "relatedLinks": 1065,
+    "relatedBad": [],
+    "relatedRuleLinks": 681,
+    "relatedRuleBad": [],
+    "aliases": [],
+    "inFrames": 394
+   },
+   "specimens": {
+    "stages": 946,
+    "pending": [],
+    "noAlt": [],
+    "imgNoAlt": [],
+    "photoUndrawn": [],
+    "svgUnnamed": [],
+    "exemptions": [
+     {
+      "specimen": "s-01-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-4-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-01-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-18-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-22-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-24-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-03-1-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-7-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-3-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-4-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-05-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-3-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-05-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-7-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-06-2-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-06-3-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-07-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-10-5-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-10-10-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-11-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-11-7-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-11-17-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-11-18-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-marker-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-key-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-12-locator-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-16-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-4-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-13-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-hinge-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-17-8-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-11-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-01-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-15-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-20-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-21-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-22-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-5-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-9-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-11-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-12-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-13-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-14-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-16-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-17-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-18-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-19-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-21-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-22-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-23-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-24-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-2-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-6-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-7-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-9-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-10-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-10-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-11-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-11-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-12-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-12-failure",
+      "skips": "red contrast locked"
+     },
+     {
+      "specimen": "s-24-13-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-13-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-3-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-6-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-7-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-2-failure",
+      "skips": "red literal"
+     },
+     {
+      "specimen": "s-26-3-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-4-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-26-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-proofs-letterhead",
+      "skips": "scale"
+     }
+    ],
+    "pictures": 468,
+    "picturesHidden": 152,
+    "picturesOpen": 316,
+    "pictureOpen": [],
+    "pictureControl": [],
+    "pictureAltShort": [],
+    "landmarks": [],
+    "pageFrames": 240,
+    "pageFrameBad": [],
+    "kitReach": []
+   },
+   "names": {
+    "entities": [],
+    "count": 0
+   },
+   "typeScale": {
+    "stages": 883,
+    "exempt": 63,
+    "off": [],
+    "fluid": [
+     56,
+     44,
+     26,
+     20,
+     24,
+     19,
+     17,
+     15,
+     14,
+     13,
+     48
+    ]
+   },
+   "codes": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredWords": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredClasses": {
+    "hits": [],
+    "count": 0,
+    "where": [],
+    "exemptInFailurePlates": [
+     "specimen s-08-3-failure"
+    ]
+   },
+   "partOrder": [],
+   "ruleRefs": [],
+   "ruleRefCount": 0,
+   "illusTwice": [],
+   "text": {
+    "texts": 49243,
+    "inPictures": 7767,
+    "inFrames": 6672,
+    "minSize": 13,
+    "under13": [],
+    "lowContrast": [],
+    "skipped": 253
+   },
+   "imageMarks": [],
+   "overlayKeys": {
+    "switches": 62,
+    "labels": 135,
+    "under13": [],
+    "unkeyed": 2,
+    "unkeyedUnder13": 2,
+    "keyedWords": [],
+    "unkeyedOutside": [],
+    "count": 0
+   },
+   "overflow": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowing": [
+     {
+      "tag": "OL",
+      "cls": "oa-scroll-wide",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 393,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 513,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 438,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 633,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 558,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 678,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "OL",
+      "cls": "oa-scroll-wide",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 393,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 513,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 438,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 633,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 558,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--dark"
+     }
+    ]
+   },
+   "red": {
+    "marks": 568,
+    "unmarked": [],
+    "pageJobs": [],
+    "specimenJobs": [],
+    "onPrussian": []
+   },
+   "writing": {
+    "emDashes": [],
+    "locked": [
+     {
+      "line": "tagline",
+      "exact": 252
+     },
+     {
+      "line": "mission",
+      "exact": 12
+     },
+     {
+      "line": "reader promise",
+      "exact": 46
+     },
+     {
+      "line": "editorial commitment",
+      "exact": 32
+     }
+    ],
+    "nearMisses": [],
+    "pillarOrder": []
+   },
+   "height": 2493100,
+   "fonts": [
+    "Inter",
+    "Inter Tight",
+    "Lora"
+   ],
+   "nbHyphen": [],
+   "idsHeld": 1040,
+   "openers": [
+    {
+     "specimen": "s-01-opener",
+     "chapter": "purpose",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-02-opener",
+     "chapter": "voice",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-03-opener",
+     "chapter": "identity",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-04-opener",
+     "chapter": "ampersand",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-05-opener",
+     "chapter": "color",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-06-opener",
+     "chapter": "type",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-07-opener",
+     "chapter": "layout",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-08-opener",
+     "chapter": "lockmark",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-09-opener",
+     "chapter": "pillar-icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-10-opener",
+     "chapter": "symbols",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-11-opener",
+     "chapter": "icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-12-index",
+     "chapter": "graphic-devices",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-13-opener",
+     "chapter": "evidence",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-14-opener",
+     "chapter": "data-visualization",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-15-opener",
+     "chapter": "systems-graphics",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-16-opener",
+     "chapter": "photography",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-17-opener",
+     "chapter": "motion-and-states",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-18-opener",
+     "chapter": "components",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-19-opener",
+     "chapter": "accessibility",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-20-opener",
+     "chapter": "web",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-21-opener",
+     "chapter": "atlas",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-22-opener",
+     "chapter": "newsletter-and-email",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-23-opener",
+     "chapter": "social-and-video",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-24-opener",
+     "chapter": "reports",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-25-opener",
+     "chapter": "print",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-26-opener",
+     "chapter": "tokens",
+     "inHead": true,
+     "scrolls": false
+    }
+   ],
+   "code": {
+    "plates": 29,
+    "stages": 58,
+    "styled": 2256,
+    "results": [
+     {
+      "set": "c-18-button",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 689,
+      "tall": false
+     },
+     {
+      "set": "c-18-button",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 689,
+      "tall": false
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 306,
+      "tall": false
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 306,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 14,
+      "max": 6,
+      "total": 59332,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 181,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 221,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 221,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 481,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 11,
+      "max": 30,
+      "total": 157132,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 49,
+      "max": 8,
+      "total": 39772,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 121,
+      "tall": false
+     },
+     {
+      "set": "c-18-location",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 22,
+      "max": 9,
+      "total": 216464,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-location",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 7,
+      "max": 156,
+      "total": 216138,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 21,
+      "max": 17,
+      "total": 97474,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 298,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 276,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 276,
+      "tall": false
+     },
+     {
+      "set": "c-18-table",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 114,
+      "max": 24,
+      "total": 404566,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-table",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 103,
+      "max": 28,
+      "total": 404566,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 195,
+      "tall": false
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 195,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 179,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 179,
+      "tall": false
+     },
+     {
+      "set": "c-18-download",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 20,
+      "max": 10,
+      "total": 84108,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-download",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 258,
+      "tall": false
+     },
+     {
+      "set": "c-18-search",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 57,
+      "max": 24,
+      "total": 301876,
+      "flat": 0,
+      "big": 0,
+      "ring": 6,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-search",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 55,
+      "max": 28,
+      "total": 301876,
+      "flat": 0,
+      "big": 0,
+      "ring": 6,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 842,
+      "tall": true
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 842,
+      "tall": true
+     },
+     {
+      "set": "c-18-form",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 399,
+      "tall": false
+     },
+     {
+      "set": "c-18-form",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 399,
+      "tall": false
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 71,
+      "max": 27,
+      "total": 104320,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 65,
+      "max": 19,
+      "total": 104320,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 130,
+      "max": 26,
+      "total": 56072,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 127,
+      "max": 30,
+      "total": 56398,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 335,
+      "max": 60,
+      "total": 430646,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 2,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 330,
+      "max": 49,
+      "total": 430972,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 72,
+      "max": 36,
+      "total": 261778,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 46,
+      "max": 5,
+      "total": 261778,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 33,
+      "max": 34,
+      "total": 401632,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 32,
+      "max": 34,
+      "total": 401958,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 683,
+      "tall": false
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 683,
+      "tall": false
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 191,
+      "tall": false
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 191,
+      "tall": false
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 40,
+      "max": 18,
+      "total": 199512,
+      "flat": 0,
+      "big": 0,
+      "ring": 20,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 40,
+      "max": 19,
+      "total": 199512,
+      "flat": 0,
+      "big": 0,
+      "ring": 20,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 225,
+      "tall": false
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 225,
+      "tall": false
+     },
+     {
+      "set": "c-26-download",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 16,
+      "max": 23,
+      "total": 61288,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-download",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 16,
+      "max": 23,
+      "total": 61614,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "light",
+      "same": true,
+      "w": 326,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "dark",
+      "same": true,
+      "w": 326,
+      "h": 171,
+      "tall": false
+     }
+    ],
+    "bad": [],
+    "tolerance": {
+     "edge": 49,
+     "span": 48,
+     "rows": 4
+    }
+   },
+   "lightOnDark": {
+    "elements": 174749,
+    "attribute": "light",
+    "scheme": "light only",
+    "deviceDark": true,
+    "changed": 0,
+    "first": []
+   },
+   "fitSwitch": {
+    "dpr": 1,
+    "glyphs": 81,
+    "pairs": 81,
+    "fitShown": 81,
+    "masterShown": 0,
+    "fixed": 0,
+    "problems": []
+   },
+   "frames": {
+    "snugPx": 32,
+    "frames": 888,
+    "scrolling": 67,
+    "snug": [],
+    "hintNoScroll": [],
+    "scrollNoHint": [],
+    "couldFit": [],
+    "offCenter": [],
+    "couldBreakOut": [],
+    "breakout": []
+   },
+   "fit": {
+    "offered": [],
+    "under": []
+   },
+   "stageB": {
+    "icons": 707,
+    "stateStages": 30,
+    "statePictures": [
+     {
+      "where": "s-08-3-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-12-signature-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-20-opener frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-light-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 360-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-dark",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-23-5-correct frame A35 x-grid",
+      "short": "S-done 4 of 16, S-never-happened 2 of 8"
+     }
+    ],
+    "inlineTargets": 2,
+    "missingFamily": [],
+    "markReaders": {
+     "ring-now": 87,
+     "ring-ahead": 205,
+     "slash": 56,
+     "halo": 56,
+     "line-reached": 287,
+     "line-ahead": 94,
+     "take-part-disc": 38,
+     "take-part-keyline": 40,
+     "take-part-cut": 40
+    },
+    "glyphParts": 775,
+    "useParts": 480,
+    "menu": "opens, holds focus, closes by Escape and Close, returns focus",
+    "forcedWordmark": "one color in dark and light"
+   },
+   "chartEdges": {
+    "drawings": 159,
+    "outside": []
+   },
+   "axe": [],
+   "focusStops": 60,
+   "focusProblems": [],
+   "typed": {
+    "fields": 9,
+    "shown": [
+     {
+      "where": "s-11-14-correct",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--light",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--dark",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "s-19-criteria",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     }
+    ]
+   }
+  },
+  {
+   "width": 360,
+   "structure": {
+    "headings": 632,
+    "h1": [
+     "Oath & Action Brand Guide, Edition 06"
+    ],
+    "skips": [],
+    "inSpecimen": [],
+    "badH3": [],
+    "ruleIds": [],
+    "ruleAnchors": [],
+    "rulesWithoutH3": [],
+    "rules": 466
+   },
+   "anchors": {
+    "ids": 4295,
+    "duplicates": [],
+    "links": 5678,
+    "broken": [],
+    "relatedLinks": 1065,
+    "relatedBad": [],
+    "relatedRuleLinks": 681,
+    "relatedRuleBad": [],
+    "aliases": [],
+    "inFrames": 394
+   },
+   "specimens": {
+    "stages": 946,
+    "pending": [],
+    "noAlt": [],
+    "imgNoAlt": [],
+    "photoUndrawn": [],
+    "svgUnnamed": [],
+    "exemptions": [
+     {
+      "specimen": "s-01-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-4-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-01-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-01-18-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-22-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-02-24-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-03-1-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-7-failure",
+      "skips": "contrast scale"
+     },
+     {
+      "specimen": "s-03-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-3-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-4-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-04-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-04-8-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-05-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-3-failure",
+      "skips": "contrast red"
+     },
+     {
+      "specimen": "s-05-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-05-7-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-06-2-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-06-3-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-07-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-10-5-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-10-10-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-11-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-11-7-failure",
+      "skips": "size scale"
+     },
+     {
+      "specimen": "s-11-17-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-11-18-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-marker-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-12-key-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-12-locator-failure",
+      "skips": "red"
+     },
+     {
+      "specimen": "s-16-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-4-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-16-13-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-hinge-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-17-8-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-17-11-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-01-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-18-15-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-20-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-21-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-21-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-22-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-22-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-2-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-4-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-5-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-6-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-7-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-8-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-9-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-10-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-11-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-12-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-13-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-14-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-15-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-16-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-17-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-18-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-19-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-21-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-22-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-23-23-failure",
+      "skips": "scale size"
+     },
+     {
+      "specimen": "s-24-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-2-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-6-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-7-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-9-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-24-10-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-10-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-11-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-11-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-24-12-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-12-failure",
+      "skips": "red contrast locked"
+     },
+     {
+      "specimen": "s-24-13-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-24-13-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-opener",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-1-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-2-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-3-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-4-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-5-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-5-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-6-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-6-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-7-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-7-failure",
+      "skips": "red contrast scale"
+     },
+     {
+      "specimen": "s-25-8-correct",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-25-8-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-25-9-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-2-failure",
+      "skips": "red literal"
+     },
+     {
+      "specimen": "s-26-3-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-1-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-2-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-26-4-3-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-4-4-failure",
+      "skips": "red contrast"
+     },
+     {
+      "specimen": "s-26-5-failure",
+      "skips": "scale"
+     },
+     {
+      "specimen": "s-26-6-failure",
+      "skips": "contrast"
+     },
+     {
+      "specimen": "s-proofs-letterhead",
+      "skips": "scale"
+     }
+    ],
+    "pictures": 468,
+    "picturesHidden": 152,
+    "picturesOpen": 316,
+    "pictureOpen": [],
+    "pictureControl": [],
+    "pictureAltShort": [],
+    "landmarks": [],
+    "pageFrames": 240,
+    "pageFrameBad": [],
+    "kitReach": []
+   },
+   "names": {
+    "entities": [],
+    "count": 0
+   },
+   "typeScale": {
+    "stages": 883,
+    "exempt": 63,
+    "off": [],
+    "fluid": [
+     56,
+     44,
+     26,
+     20,
+     24,
+     19,
+     17,
+     15,
+     14,
+     13,
+     48
+    ]
+   },
+   "codes": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredWords": {
+    "hits": [],
+    "count": 0,
+    "where": []
+   },
+   "retiredClasses": {
+    "hits": [],
+    "count": 0,
+    "where": [],
+    "exemptInFailurePlates": [
+     "specimen s-08-3-failure"
+    ]
+   },
+   "partOrder": [],
+   "ruleRefs": [],
+   "ruleRefCount": 0,
+   "illusTwice": [],
+   "text": {
+    "texts": 49251,
+    "inPictures": 7767,
+    "inFrames": 6672,
+    "minSize": 12.99,
+    "under13": [],
+    "lowContrast": [],
+    "skipped": 253
+   },
+   "imageMarks": [],
+   "overlayKeys": {
+    "switches": 62,
+    "labels": 135,
+    "under13": [],
+    "unkeyed": 2,
+    "unkeyedUnder13": 2,
+    "keyedWords": [],
+    "unkeyedOutside": [],
+    "count": 0
+   },
+   "overflow": {
+    "scrollWidth": 360,
+    "clientWidth": 360,
+    "overflowing": [
+     {
+      "tag": "OL",
+      "cls": "oa-scroll-wide",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 393,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 513,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 438,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 633,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 558,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 678,
+      "where": "specimen c-18-scroll-region--light"
+     },
+     {
+      "tag": "OL",
+      "cls": "oa-scroll-wide",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 393,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 513,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 438,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 633,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "SPAN",
+      "cls": "oa-scroll-n",
+      "right": 558,
+      "where": "specimen c-18-scroll-region--dark"
+     },
+     {
+      "tag": "LI",
+      "cls": "oa-scroll-step",
+      "right": 753,
+      "where": "specimen c-18-scroll-region--dark"
+     }
+    ]
+   },
+   "red": {
+    "marks": 568,
+    "unmarked": [],
+    "pageJobs": [],
+    "specimenJobs": [],
+    "onPrussian": []
+   },
+   "writing": {
+    "emDashes": [],
+    "locked": [
+     {
+      "line": "tagline",
+      "exact": 252
+     },
+     {
+      "line": "mission",
+      "exact": 12
+     },
+     {
+      "line": "reader promise",
+      "exact": 46
+     },
+     {
+      "line": "editorial commitment",
+      "exact": 32
+     }
+    ],
+    "nearMisses": [],
+    "pillarOrder": []
+   },
+   "height": 2573419,
+   "fonts": [
+    "Inter",
+    "Inter Tight",
+    "Lora"
+   ],
+   "nbHyphen": [],
+   "idsHeld": 1040,
+   "openers": [
+    {
+     "specimen": "s-01-opener",
+     "chapter": "purpose",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-02-opener",
+     "chapter": "voice",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-03-opener",
+     "chapter": "identity",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-04-opener",
+     "chapter": "ampersand",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-05-opener",
+     "chapter": "color",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-06-opener",
+     "chapter": "type",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-07-opener",
+     "chapter": "layout",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-08-opener",
+     "chapter": "lockmark",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-09-opener",
+     "chapter": "pillar-icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-10-opener",
+     "chapter": "symbols",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-11-opener",
+     "chapter": "icons",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-12-index",
+     "chapter": "graphic-devices",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-13-opener",
+     "chapter": "evidence",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-14-opener",
+     "chapter": "data-visualization",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-15-opener",
+     "chapter": "systems-graphics",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-16-opener",
+     "chapter": "photography",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-17-opener",
+     "chapter": "motion-and-states",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-18-opener",
+     "chapter": "components",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-19-opener",
+     "chapter": "accessibility",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-20-opener",
+     "chapter": "web",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-21-opener",
+     "chapter": "atlas",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-22-opener",
+     "chapter": "newsletter-and-email",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-23-opener",
+     "chapter": "social-and-video",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-24-opener",
+     "chapter": "reports",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-25-opener",
+     "chapter": "print",
+     "inHead": true,
+     "scrolls": false
+    },
+    {
+     "specimen": "s-26-opener",
+     "chapter": "tokens",
+     "inHead": true,
+     "scrolls": false
+    }
+   ],
+   "code": {
+    "plates": 29,
+    "stages": 58,
+    "styled": 2256,
+    "results": [
+     {
+      "set": "c-18-button",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 707,
+      "tall": true
+     },
+     {
+      "set": "c-18-button",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 707,
+      "tall": true
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 14,
+      "max": 6,
+      "total": 90872,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-toggle",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 306,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 181,
+      "tall": false
+     },
+     {
+      "set": "c-18-choice",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 181,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 221,
+      "tall": false
+     },
+     {
+      "set": "c-18-theme-switch",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 221,
+      "tall": false
+     },
+     {
+      "set": "c-18-link",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 1,
+      "max": 170,
+      "total": 142376,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-link",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 266,
+      "max": 202,
+      "total": 142672,
+      "flat": 0,
+      "big": 0,
+      "ring": 2,
+      "shiftedRows": 2,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 153,
+      "tall": false
+     },
+     {
+      "set": "c-18-masthead",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 153,
+      "tall": false
+     },
+     {
+      "set": "c-18-location",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 681,
+      "tall": false
+     },
+     {
+      "set": "c-18-location",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 1,
+      "max": 202,
+      "total": 201872,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 298,
+      "tall": false
+     },
+     {
+      "set": "c-18-disclosure",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 298,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 276,
+      "tall": false
+     },
+     {
+      "set": "c-18-tabs",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 276,
+      "tall": false
+     },
+     {
+      "set": "c-18-table",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 120,
+      "max": 28,
+      "total": 367336,
+      "flat": 0,
+      "big": 0,
+      "ring": 56,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-table",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 103,
+      "max": 28,
+      "total": 367336,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 195,
+      "tall": false
+     },
+     {
+      "set": "c-18-scroll-region",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 195,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-code-block",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 317,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 232,
+      "tall": false
+     },
+     {
+      "set": "c-18-copy",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 232,
+      "tall": false
+     },
+     {
+      "set": "c-18-download",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 274,
+      "tall": false
+     },
+     {
+      "set": "c-18-download",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 274,
+      "tall": false
+     },
+     {
+      "set": "c-18-search",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 57,
+      "max": 24,
+      "total": 281496,
+      "flat": 0,
+      "big": 0,
+      "ring": 6,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-search",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 55,
+      "max": 28,
+      "total": 281200,
+      "flat": 0,
+      "big": 0,
+      "ring": 6,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 866,
+      "tall": true
+     },
+     {
+      "set": "c-18-filter-bar",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 866,
+      "tall": true
+     },
+     {
+      "set": "c-18-form",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 423,
+      "tall": false
+     },
+     {
+      "set": "c-18-form",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 423,
+      "tall": false
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 55,
+      "max": 26,
+      "total": 94720,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-messages",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 56,
+      "max": 33,
+      "total": 94720,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 105,
+      "max": 24,
+      "total": 50912,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loading-empty",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 112,
+      "max": 28,
+      "total": 50912,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 477,
+      "max": 60,
+      "total": 413512,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-tracker",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 339,
+      "max": 60,
+      "total": 413512,
+      "flat": 0,
+      "big": 0,
+      "ring": 54,
+      "shiftedRows": 1,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 57,
+      "max": 31,
+      "total": 250712,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-report-reader",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": true,
+      "nudge": null,
+      "pixels": 65,
+      "max": 28,
+      "total": 250712,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 1327,
+      "tall": true
+     },
+     {
+      "set": "c-18-loop-stepper",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 1327,
+      "tall": true
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 723,
+      "tall": true
+     },
+     {
+      "set": "c-18-diagram-controls",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 723,
+      "tall": true
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 191,
+      "tall": false
+     },
+     {
+      "set": "c-18-id-chip",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 191,
+      "tall": false
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 40,
+      "max": 18,
+      "total": 169608,
+      "flat": 0,
+      "big": 0,
+      "ring": 20,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-24-report-reader",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 40,
+      "max": 19,
+      "total": 169608,
+      "flat": 0,
+      "big": 0,
+      "ring": 20,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 225,
+      "tall": false
+     },
+     {
+      "set": "c-26-caption",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 225,
+      "tall": false
+     },
+     {
+      "set": "c-26-download",
+      "theme": "light",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 16,
+      "max": 23,
+      "total": 55648,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-download",
+      "theme": "dark",
+      "same": false,
+      "edgesOnly": true,
+      "tall": false,
+      "nudge": null,
+      "pixels": 16,
+      "max": 23,
+      "total": 55944,
+      "flat": 0,
+      "big": 0,
+      "ring": 0,
+      "shiftedRows": 0,
+      "shiftedCols": 0,
+      "firstOff": null
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-chart",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 171,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "light",
+      "same": true,
+      "w": 296,
+      "h": 195,
+      "tall": false
+     },
+     {
+      "set": "c-26-warning",
+      "theme": "dark",
+      "same": true,
+      "w": 296,
+      "h": 195,
+      "tall": false
+     }
+    ],
+    "bad": [],
+    "tolerance": {
+     "edge": 49,
+     "span": 48,
+     "rows": 4
+    }
+   },
+   "lightOnDark": {
+    "elements": 174749,
+    "attribute": "light",
+    "scheme": "light only",
+    "deviceDark": true,
+    "changed": 0,
+    "first": []
+   },
+   "fitSwitch": {
+    "dpr": 1,
+    "glyphs": 81,
+    "pairs": 81,
+    "fitShown": 81,
+    "masterShown": 0,
+    "fixed": 0,
+    "problems": []
+   },
+   "frames": {
+    "snugPx": 32,
+    "frames": 888,
+    "scrolling": 75,
+    "snug": [],
+    "hintNoScroll": [],
+    "scrollNoHint": [],
+    "couldFit": [],
+    "offCenter": [],
+    "couldBreakOut": [],
+    "breakout": []
+   },
+   "fit": {
+    "offered": [],
+    "under": []
+   },
+   "stageB": {
+    "icons": 707,
+    "stateStages": 30,
+    "statePictures": [
+     {
+      "where": "s-08-3-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-12-signature-correct",
+      "short": "S-done 0 of 3, S-now 0 of 1, S-not-yet 0 of 2"
+     },
+     {
+      "where": "s-20-opener frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-light-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-5-correct frame A06 390-dark-screen",
+      "short": "S-done 0 of 3, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 360-light",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-20-6-correct frame A06 390-dark",
+      "short": "S-done 0 of 5, S-never-happened 0 of 1, S-now 0 of 1, S-not-yet 0 of 4, S-take-part 0 of 1"
+     },
+     {
+      "where": "s-23-5-correct frame A35 x-grid",
+      "short": "S-done 4 of 16, S-never-happened 2 of 8"
+     }
+    ],
+    "inlineTargets": 2,
+    "missingFamily": [],
+    "markReaders": {
+     "ring-now": 87,
+     "ring-ahead": 205,
+     "slash": 56,
+     "halo": 56,
+     "line-reached": 287,
+     "line-ahead": 94,
+     "take-part-disc": 38,
+     "take-part-keyline": 40,
+     "take-part-cut": 40
+    },
+    "glyphParts": 775,
+    "useParts": 480,
+    "menu": "opens, holds focus, closes by Escape and Close, returns focus",
+    "forcedWordmark": "one color in dark and light"
+   },
+   "chartEdges": {
+    "drawings": 159,
+    "outside": []
+   },
+   "axe": [],
+   "focusStops": null,
+   "focusProblems": null,
+   "typed": {
+    "fields": 9,
+    "shown": [
+     {
+      "where": "s-11-14-correct",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--light",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "c-18-search--dark",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     },
+     {
+      "where": "s-19-criteria",
+      "tag": "button",
+      "text": "",
+      "label": "Clear the search",
+      "w": 44,
+      "h": 44
+     }
+    ]
+   }
+  }
+ ],
+ "failures": [],
+ "fonts": "embedded",
+ "hiDpi": [
+  {
+   "width": 1440,
+   "dpr": 2,
+   "glyphs": 81,
+   "pairs": 81,
+   "masterShown": 81,
+   "fixed": 0,
+   "problems": []
+  },
+  {
+   "width": 390,
+   "dpr": 3,
+   "glyphs": 81,
+   "pairs": 81,
+   "masterShown": 81,
+   "fixed": 0,
+   "problems": []
+  }
+ ],
+ "keys": {
+  "widths": [
+   1440,
+   390
+  ],
+  "sets": 29,
+  "specimens": 4,
+  "withKeys": 29,
+  "paths": 43,
+  "walks": 152,
+  "steps": 834,
+  "missing": [
+   "c-24-report-reader",
+   "c-26-caption",
+   "c-26-chart",
+   "c-26-warning"
+  ],
+  "problems": []
+ },
+ "motion": {
+  "players": 7,
+  "failurePlates": 0,
+  "reduced": [
+   {
+    "where": "s-17-1-correct",
+    "finalAtOnce": true
+   },
+   {
+    "where": "s-17-4-correct",
+    "finalAtOnce": true
+   },
+   {
+    "where": "s-17-5-correct",
+    "finalAtOnce": true
+   },
+   {
+    "where": "s-17-5-correct",
+    "finalAtOnce": true
+   },
+   {
+    "where": "s-17-5-correct",
+    "finalAtOnce": true
+   },
+   {
+    "where": "s-17-hinge-correct",
+    "finalAtOnce": true
+   },
+   {
+    "where": "s-17-lever-correct",
+    "finalAtOnce": true
+   }
+  ],
+  "problems": []
+ },
+ "redPrussian": {
+  "width": 1440,
+  "stages": 946,
+  "captured": 50,
+  "exempt": 44,
+  "forms": 3,
+  "sends": 3,
+  "hits": []
+ },
+ "fontsLocal": [
+  {
+   "width": 1440,
+   "rules": 6,
+   "dataRules": 6,
+   "loads": [
+    {
+     "face": "400 16px \"Inter\"",
+     "faces": 1,
+     "loaded": 1
+    },
+    {
+     "face": "700 16px \"Inter\"",
+     "faces": 1,
+     "loaded": 1
+    },
+    {
+     "face": "800 16px \"Inter Tight\"",
+     "faces": 1,
+     "loaded": 1
+    },
+    {
+     "face": "italic 400 16px \"Lora\"",
+     "faces": 1,
+     "loaded": 1
+    }
+   ],
+   "loaded": [
+    "Inter normal 400 700 U+0-FF",
+    "Inter Tight normal 800 U+0-FF",
+    "Lora italic 400 500 U+0-FF"
+   ],
+   "blocked": 0,
+   "problems": []
+  },
+  {
+   "width": 390,
+   "rules": 6,
+   "dataRules": 6,
+   "loads": [
+    {
+     "face": "400 16px \"Inter\"",
+     "faces": 1,
+     "loaded": 1
+    },
+    {
+     "face": "700 16px \"Inter\"",
+     "faces": 1,
+     "loaded": 1
+    },
+    {
+     "face": "800 16px \"Inter Tight\"",
+     "faces": 1,
+     "loaded": 1
+    },
+    {
+     "face": "italic 400 16px \"Lora\"",
+     "faces": 1,
+     "loaded": 1
+    }
+   ],
+   "loaded": [
+    "Inter normal 400 700 U+0-FF",
+    "Inter Tight normal 800 U+0-FF",
+    "Lora italic 400 500 U+0-FF"
+   ],
+   "blocked": 0,
+   "problems": []
+  }
+ ],
+ "start": [
+  {
+   "width": 1440,
+   "routes": [
+    {
+     "id": "newcomer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "designer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "builder",
+     "steps": 7,
+     "later": 0
+    }
+   ],
+   "links": 24,
+   "targets": {
+    "#purpose": "purpose",
+    "#rule-01-21": "rule-01-21",
+    "#rule-01-23": "rule-01-23",
+    "#s-02-22-correct--h08": "rule-02-22",
+    "#s-02-22-correct--h03": "rule-02-22",
+    "#rule-11-1": "rule-11-1",
+    "#rule-02-24": "rule-02-24",
+    "#rule-03-2": "rule-03-2",
+    "#color": "color",
+    "#rule-05-3": "rule-05-3",
+    "#rule-06-2": "rule-06-2",
+    "#layout": "layout",
+    "#proofs": "proofs",
+    "#web": "web",
+    "#rule-26-8": "rule-26-8",
+    "#rule-26-5": "rule-26-5",
+    "#rule-26-3": "rule-26-3",
+    "#rule-26-6": "rule-26-6",
+    "#components": "components",
+    "#rule-17-8": "rule-17-8",
+    "#rule-19-7": "rule-19-7"
+   },
+   "focusStops": 21,
+   "controls": 21,
+   "ringed": 21,
+   "steps": 21,
+   "opened": 21,
+   "returned": 21,
+   "problems": []
+  },
+  {
+   "width": 1024,
+   "routes": [
+    {
+     "id": "newcomer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "designer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "builder",
+     "steps": 7,
+     "later": 0
+    }
+   ],
+   "links": 24,
+   "targets": {
+    "#purpose": "purpose",
+    "#rule-01-21": "rule-01-21",
+    "#rule-01-23": "rule-01-23",
+    "#s-02-22-correct--h08": "rule-02-22",
+    "#s-02-22-correct--h03": "rule-02-22",
+    "#rule-11-1": "rule-11-1",
+    "#rule-02-24": "rule-02-24",
+    "#rule-03-2": "rule-03-2",
+    "#color": "color",
+    "#rule-05-3": "rule-05-3",
+    "#rule-06-2": "rule-06-2",
+    "#layout": "layout",
+    "#proofs": "proofs",
+    "#web": "web",
+    "#rule-26-8": "rule-26-8",
+    "#rule-26-5": "rule-26-5",
+    "#rule-26-3": "rule-26-3",
+    "#rule-26-6": "rule-26-6",
+    "#components": "components",
+    "#rule-17-8": "rule-17-8",
+    "#rule-19-7": "rule-19-7"
+   },
+   "focusStops": 24,
+   "controls": 24,
+   "ringed": 24,
+   "steps": 21,
+   "opened": 21,
+   "returned": 21,
+   "problems": []
+  },
+  {
+   "width": 390,
+   "routes": [
+    {
+     "id": "newcomer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "designer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "builder",
+     "steps": 7,
+     "later": 0
+    }
+   ],
+   "links": 24,
+   "targets": {
+    "#purpose": "purpose",
+    "#rule-01-21": "rule-01-21",
+    "#rule-01-23": "rule-01-23",
+    "#s-02-22-correct--h08": "rule-02-22",
+    "#s-02-22-correct--h03": "rule-02-22",
+    "#rule-11-1": "rule-11-1",
+    "#rule-02-24": "rule-02-24",
+    "#rule-03-2": "rule-03-2",
+    "#color": "color",
+    "#rule-05-3": "rule-05-3",
+    "#rule-06-2": "rule-06-2",
+    "#layout": "layout",
+    "#proofs": "proofs",
+    "#web": "web",
+    "#rule-26-8": "rule-26-8",
+    "#rule-26-5": "rule-26-5",
+    "#rule-26-3": "rule-26-3",
+    "#rule-26-6": "rule-26-6",
+    "#components": "components",
+    "#rule-17-8": "rule-17-8",
+    "#rule-19-7": "rule-19-7"
+   },
+   "focusStops": 24,
+   "controls": 24,
+   "ringed": 24,
+   "steps": 21,
+   "opened": 21,
+   "returned": 21,
+   "problems": []
+  },
+  {
+   "width": 360,
+   "routes": [
+    {
+     "id": "newcomer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "designer",
+     "steps": 7,
+     "later": 0
+    },
+    {
+     "id": "builder",
+     "steps": 7,
+     "later": 0
+    }
+   ],
+   "links": 24,
+   "targets": {
+    "#purpose": "purpose",
+    "#rule-01-21": "rule-01-21",
+    "#rule-01-23": "rule-01-23",
+    "#s-02-22-correct--h08": "rule-02-22",
+    "#s-02-22-correct--h03": "rule-02-22",
+    "#rule-11-1": "rule-11-1",
+    "#rule-02-24": "rule-02-24",
+    "#rule-03-2": "rule-03-2",
+    "#color": "color",
+    "#rule-05-3": "rule-05-3",
+    "#rule-06-2": "rule-06-2",
+    "#layout": "layout",
+    "#proofs": "proofs",
+    "#web": "web",
+    "#rule-26-8": "rule-26-8",
+    "#rule-26-5": "rule-26-5",
+    "#rule-26-3": "rule-26-3",
+    "#rule-26-6": "rule-26-6",
+    "#components": "components",
+    "#rule-17-8": "rule-17-8",
+    "#rule-19-7": "rule-19-7"
+   },
+   "focusStops": 24,
+   "controls": 24,
+   "ringed": 24,
+   "steps": 21,
+   "opened": 21,
+   "returned": 21,
+   "problems": []
+  }
+ ],
+ "pass": true
+}
