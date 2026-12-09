@@ -277,7 +277,8 @@ RULES = {
     '25.4': dict(apps=[('A46', ['letter'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
     '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
-    '25.7': dict(apps=[('A48', ['poster'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4'])),   # CR-M4
+    # DR-424 (chat 15d): the printed form (no photograph) first, then the photograph form a commissioned picture fills
+    '25.7': dict(apps=[('A48', ['poster', 'photograph'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4'])),   # CR-M4
     '25.8': dict(apps=[('A49', ['flat', 'standing'])], fail='upside_down', related=(['03'], ['03.2'])),
     '25.9': dict(apps=[], drawing='preflight', fail='type3', related=(['19'], [])),
 }
