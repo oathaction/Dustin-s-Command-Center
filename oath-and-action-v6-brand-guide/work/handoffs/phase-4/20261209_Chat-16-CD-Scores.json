@@ -1,0 +1,185 @@
+{
+ "title": "Creative director’s scores for Phase 4, chat 16 look: CD15d-S1 and CD15d-N1",
+ "date": "2026-12-09",
+ "author": "Creative director (oa-creative-director), subagent of the main session",
+ "basis": "work/handoffs/phase-4/20261209_Chat-16-Brief.md sections 2, 5 and 6.1; the chat 15d look and scores; the main session's probe c16/main/probe-m2.json; the before page c16/open/guide.html (commit ab096266, 15,395,211 bytes) and the after page c16/m2/guide.html (strict build, exit 0, 0 warnings, 15,398,857 bytes), seen at DPR 2 in three browser runs, one tab each; pictures and measures in /tmp/claude-0/s/882756474319/scratchpad/c16/cd/pics/.",
+ "review": "work/handoffs/phase-4/20261209_Chat-16-CD-Look.md",
+ "pass_of": "chat 16 look (DR-439: only the changed items)",
+ "previous": "work/handoffs/phase-4/20261209_Chat-15d-CD-Scores.json, second look (all 10 items at 4 or more)",
+ "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "items": [
+  {
+   "key": "C25-7",
+   "name": "Rule 25.7's plate, two named pieces with a switch each, off and on, at 1,440, 1,024, 390 and 360 px",
+   "anchor": "#rule-25-7 (s-25-7-correct)",
+   "stage": "Phase 4, chat 16 look",
+   "scores": {
+    "craft": 4,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Both pieces keep one scale (0.153, 0.118, 0.128, 0.115) and start on one line even where the switch names wrap at 1,024 px; each name sits under its own frame, its legend after it; the photograph form's key '1' stands on the headline's cap line and reads as a footnote mark (CD16-S1).",
+    "clarity": "Each piece names itself under its frame at every width, 'Printed poster, 24 by 36 in' then 'Photograph form, 24 by 36 in', so on a phone the two read apart before the distance table; each switch says which picture it marks.",
+    "brand_fidelity": "The names take the opener's form and the caption style in the secondary text color; the switches keep the kit's control; no new red.",
+    "usefulness": "A producer turns on one form's live area at a time and reads its 0.5 in line in words under it, beside the distance table's two headline rows.",
+    "evidence_honesty": "The names follow the caption's order ('First the printed poster … then its photograph form') and the table's rows; the legend's 0.5 in matches the dashed line drawn 48 px inside the 2,304 px trim.",
+    "accessibility": "Each switch has its own accessible name (AL13b-7) and a 44 px tall target; no sideways scroll at any width; names and legend words at 14 px and 5.49:1, legend numbers at 13.29:1."
+   },
+   "chat_15d": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD16-S1"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-L",
+   "name": "The legends under Rules 25.1, 25.4, 25.5, 25.6 and 25.7's frames with the switch on, at 1,440 and 390 px (CD15d-N1)",
+   "anchor": "#rule-25-1, #rule-25-4 to #rule-25-7 (s-25-1-correct, s-25-4-correct, s-25-5-correct, s-25-6-correct, s-25-7-correct)",
+   "stage": "Phase 4, chat 16 look",
+   "scores": {
+    "craft": 4,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Chapter 23's form exactly: the number in the label style, the words in the caption style, 31 px under each frame and shown only while the switch is ticked; at 390 px Rule 25.1's line breaks 'from x 54 to / 558.' (CD16-S2).",
+    "clarity": "Four plates read right, but Rule 25.1's switch says 'Show the live area' while it draws the twelve columns' field keyed 2, and its legend names the columns; the 2 has no 1 anywhere in chapter 25 (CD16-M1).",
+    "brand_fidelity": "Type and color come from the caption, label and text tokens; no red, no new mark.",
+    "usefulness": "The 0.5 in live area and the slide grid's 120 and 96 px margins now print under the plate that draws them, where a producer looks.",
+    "evidence_honesty": "Each legend's figure matches its drawing: the dashed line 0.5 in inside the trim on A46 and A48, the slide grid's margins on A47, and A45's dashed box at 54 to 558 pt (72 to 744 px at 96 an inch).",
+    "accessibility": "Words at 14 px and 5.49:1, numbers at 13 px bold and 13.29:1 on the plate's ground; hidden from every reader while the switch is off, when the keys are hidden too; no sideways scroll."
+   },
+   "chat_15d": null,
+   "specimens_under_the_bar": [
+    "s-25-1-correct"
+   ],
+   "must_fix": [
+    "CD16-M1"
+   ],
+   "should_fix": [
+    "CD16-S2"
+   ],
+   "must_fix_count": 1,
+   "should_fix_count": 1,
+   "ready": false,
+   "to_lift": {
+    "clarity": "Make Rule 25.1's switch, key and legend name one thing: a switch named for the columns, and the key numbered 1 (or chapter 23's numbering sentence)."
+   },
+   "fell_from_pass": false
+  }
+ ],
+ "totals": {
+  "items": 2,
+  "must_fix": 1,
+  "should_fix": 2,
+  "not_fixed": 0,
+  "under_4": [
+   "C25-L.clarity"
+  ],
+  "ready": [
+   "C25-7"
+  ],
+  "not_ready": [
+   "C25-L"
+  ],
+  "fell_from_pass": [],
+  "specimens_under_the_bar": [
+   "s-25-1-correct"
+  ]
+ },
+ "lowest_score_by_item": {
+  "C25-7": 4,
+  "C25-L": 3
+ },
+ "must_fix": {
+  "CD16-M1": {
+   "title": "Rule 25.1's switch names the live area; its overlay and legend show the columns.",
+   "owner": "The main session (the plate's markup, `RULES['25.1']` and `app(..., name=)` in `phase4_ch25_build.py`; the kit's content file for the key number, `app-kit/plates/a45.json` `grid.legend`), with the editor for the words (`phase4_ch25_words.py`, a grid-only switch word beside `P01.switch`)",
+   "items": [
+    "C25-L"
+   ],
+   "what_and_fix": "Where: s-25-1-correct, A45's grid view. What: with the switch off the plate already draws the 0.5 in live line; ticking 'Show the live area' adds a dashed box at x 54 to 558 pt and a lone '2', and the legend now reads '2 Twelve columns of 31 pt, from x 54 to 558.', so the switch and the legend name two things and a producer can take the 0.75 in box for the live area; no key 1 shows in chapter 25 since 25.3 has no switch. Fix: name the switch for what it draws, in 'Show the slide grid's form (for example 'Show the columns'), and number the grid's one key 1; if the kit's numbering across views stands, add chapter 23's sentence ('The numbers run across every view of one application, so a view’s legend can start past 1.') to Rule 25.1 instead.",
+   "status": "Open. The main session's call whether it falls under CD15d-N1 (DR-436); if not, to the read's list for Dustin."
+  }
+ },
+ "should_fix": {
+  "CD16-S1": {
+   "what_and_fix": "Rule 25.7's photograph form, switch on, every width: the key '1' stands on the headline's cap line just right of 'The hearing' and reads as a footnote mark. Move it to open ground clear of type, for example the placeholder frame's lower right below its notes, at 13 px or more at 360 px.",
+   "owner": "The main session (the kit this chat: `print-piece.mjs`, A48 `photograph` key position)",
+   "items": [
+    "C25-7"
+   ],
+   "status": "Open; the key's place predates this pass."
+  },
+  "CD16-S2": {
+   "what_and_fix": "Rule 25.1's legend at 390 px breaks 'from x 54 to / 558.'; bind 'to 558' with a no-break space.",
+   "owner": "The editor (`P01.legends.grid` in `phase4_ch25_words.py`, carried into `a45.json`); can ride with CD16-M1",
+   "items": [
+    "C25-L"
+   ],
+   "status": "Open."
+  }
+ },
+ "not_fixed": {},
+ "earlier_shoulds": {
+  "CD15d-S1": "Closed: each poster form is named under its frame with its own switch, at all four widths.",
+  "CD15d-N1": "Made: legends print under every chapter 25 frame with a switch; CD16-M1 is what remains on Rule 25.1."
+ },
+ "tested": [
+  "Read my role file, the chat 16 brief sections 2, 5 and 6.1, the chat 15d look and scores, and the main session's probe of the after page.",
+  "Read the build's legend(), placed() and pieces() and PIECES_CSS, the A45 to A48 kit plates' legends, and Rule 25.1's overlay markup on the after page.",
+  "Three browser runs, each after browsers.sh said 'OK to open one', one tab at DPR 2, closed each time: before and after, Rule 25.7 off and on at 1,440, 1,024, 390 and 360 px, Rule 25.1 off at 1,440, and Rules 25.1, 25.4, 25.5 and 25.6 on at 1,440 and 390; then the after page's Rule 25.7 from its second piece to its caption at 360 and 390.",
+  "In the same runs, measured each frame's scale, each key's drawn size, each name's, switch's and legend's box, size and color, and any sideways scroll; computed contrast from the computed colors."
+ ],
+ "not_tested": [
+  "Rule 25.4's legend at 1,440 px by picture (the clip was cut short by a layout shift); its measures and its 390 px picture were checked.",
+  "A keyboard walk, a screen reader, forced colors and the dark theme.",
+  "Any plate outside chapter 25."
+ ]
+}
