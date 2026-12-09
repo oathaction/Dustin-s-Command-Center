@@ -227,7 +227,9 @@ export function key_layers(layers, o) {
     if (!o.nums.has(kw)) o.nums.set(kw, o.nums.size + 1);
     const n = o.nums.get(kw);
     if (!o.legend.some((e) => e.n === n && e.words === L.label)) o.legend.push({ n, words: L.label });
-    const cw = Math.round(String(n).length * ls * 0.68 + ls * 0.8), ch = Math.round(ls * 1.6), m = Math.max(4, Math.round(ls / 4));
+    // CD16-M2 (chat 16): a layer may name a shorter chip (chip_h, in the view's px), where its one free place lies between a
+    // line of words and a frame's line; the numeral keeps its size and centres in it (lib.mjs). No other layer names one
+    const cw = Math.round(String(n).length * ls * 0.68 + ls * 0.8), ch = L0.chip_h ? Math.round(L0.chip_h) : Math.round(ls * 1.6), m = Math.max(4, Math.round(ls / 4));
     const b = L0.kind === 'circle' ? { x: L0.cx - L0.r, y: L0.cy - L0.r, w: 2 * L0.r, h: 2 * L0.r } : L0;
     const cands = [];
     if (L0.lx !== undefined || L0.ly !== undefined) cands.push([L0.lx ?? b.x + m, L0.ly ?? b.y + m]);

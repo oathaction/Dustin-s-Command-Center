@@ -3,7 +3,7 @@
  "type": "report-page",
  "title": null,
  "css": "report-page.css",
- "written": "2026-12-09T15:48:25.062Z",
+ "written": "2026-12-09T16:05:45.275Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the page grid",
  "words": [
@@ -300,9 +300,9 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "0dcf05ec87c9b8217bc87efab7e3359606e91c221b0a3a952ba551efb9d25765",
+  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
   "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
-  "work/build/app-kit/renderers/kit-frame.mjs": "f3a788788adde20a707557b0d92ef5d41813bf31824edc4f3720cc564e084b69",
+  "work/build/app-kit/renderers/kit-frame.mjs": "f84b71effbb189ae5d895037b883a6c1d4cce6b3b4bc8acc9d65b3ba95976083",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
   "work/build/app-kit/renderers/report-page.mjs": "9acbc300af1a6ef60351501e9cdfb698a19ff1cab610a040b128f7282433a346",
   "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",

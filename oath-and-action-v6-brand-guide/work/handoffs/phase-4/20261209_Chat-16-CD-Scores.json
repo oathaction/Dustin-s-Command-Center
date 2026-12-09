@@ -145,7 +145,16 @@
     "C25-L"
    ],
    "what_and_fix": "Where: s-25-1-correct, A45's grid view. What: with the switch off the plate already draws the 0.5 in live line; ticking 'Show the live area' adds a dashed box at x 54 to 558 pt and a lone '2', and the legend now reads '2 Twelve columns of 31 pt, from x 54 to 558.', so the switch and the legend name two things and a producer can take the 0.75 in box for the live area; no key 1 shows in chapter 25 since 25.3 has no switch. Fix: name the switch for what it draws, in 'Show the slide grid's form (for example 'Show the columns'), and number the grid's one key 1; if the kit's numbering across views stands, add chapter 23's sentence ('The numbers run across every view of one application, so a view’s legend can start past 1.') to Rule 25.1 instead.",
-   "status": "Open. The main session's call whether it falls under CD15d-N1 (DR-436); if not, to the read's list for Dustin."
+   "status": "Closed in the second look (R16-08 option A, DR-442 to DR-453; build m3)."
+  },
+  "CD16-M2": {
+   "title": "A48 photograph's key chip breaks the placeholder frame's foot.",
+   "owner": "The main session (the kit this chat: `print-piece.mjs`, A48 `photograph` key chip)",
+   "items": [
+    "C25-7"
+   ],
+   "what_and_fix": "Where: s-25-7-correct, the photograph form, switch on, every width. What: the chip at x 1,764 to 2,134, y 1,575 to 1,975 in the 2,304 by 3,456 px view runs 55 px past the frame's foot at y 1,920, and its Newsprint fill erases 370 px of the bottom rule. Fix: keep the place and the numeral (x 1,864, baseline 1,855); end the chip at x 1,764 to 2,134, y 1,575 to 1,896 (370 by 321 px): 98 px above the glyph's 182 px cap height, 41 px below its baseline, 20 px above the frame's rule, 7 px below the notes line that runs to x 1,882 (line boxes read at 1,440 px, to within about 7 px). No free 370 by 400 px place on this view sits clear of type without sitting beside the headline or the date.",
+   "status": "Open."
   }
  },
  "should_fix": {
@@ -155,7 +164,7 @@
    "items": [
     "C25-7"
    ],
-   "status": "Open; the key's place predates this pass."
+   "status": "Superseded by CD16-M2 in the second look."
   },
   "CD16-S2": {
    "what_and_fix": "Rule 25.1's legend at 390 px breaks 'from x 54 to / 558.'; bind 'to 558' with a no-break space.",
@@ -163,7 +172,7 @@
    "items": [
     "C25-L"
    ],
-   "status": "Open."
+   "status": "Closed in the second look (build m3)."
   }
  },
  "not_fixed": {},
@@ -181,5 +190,102 @@
   "Rule 25.4's legend at 1,440 px by picture (the clip was cut short by a layout shift); its measures and its 390 px picture were checked.",
   "A keyboard walk, a screen reader, forced colors and the dark theme.",
   "Any plate outside chapter 25."
+ ],
+ "second_look": {
+  "C25-7": {
+   "scores": {
+    "craft": 3,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "first_look": {
+    "craft": 4,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The photograph form's key now stands at the placeholder frame's lower right, clear of type and in the printed form's band, but its chip (y 1,575 to 1,975) runs past the frame's foot at 1,920 and its fill erases 370 px of the bottom rule, so the frame draws open at 1,440 and 390 px (CD16-M2).",
+    "clarity": "The key no longer reads as a footnote to the headline; names, switches and legends unchanged.",
+    "brand_fidelity": "Unchanged from the first look.",
+    "usefulness": "Unchanged from the first look.",
+    "evidence_honesty": "Unchanged from the first look; the frame's figures are right in the specification table, only its drawing breaks with the switch on.",
+    "accessibility": "The key draws 46 px at 1,440 and 39 px at 390, the same sizes; no sideways scroll."
+   },
+   "must_fix": [
+    "CD16-M2"
+   ],
+   "should_fix": [],
+   "ready": false,
+   "to_lift": {
+    "craft": "End A48 photograph's key chip above the frame's foot: x 1,764 to 2,134, y 1,575 to 1,896, the numeral unchanged."
+   }
+  },
+  "C25-L": {
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "first_look": {
+    "craft": 4,
+    "clarity": 3,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Rule 25.1's legend now holds two lines in key order, and 'to 558' stays on one line at 360 px.",
+    "clarity": "Rule 25.1's switch, its keys 1 (the 0.5 in line) and 2 (the column field) and the legend name the same two things, and the numbering starts at 1.",
+    "brand_fidelity": "Unchanged from the first look.",
+    "usefulness": "Rule 25.1's plate now teaches both the live area and the column field in words.",
+    "evidence_honesty": "Key 1 sits on the 0.5 in line and key 2 on the 54 to 558 pt field, as the legend says.",
+    "accessibility": "Keys 44, 18 and 16 px at 1,440, 390 and 360; legend unchanged in size and contrast; no sideways scroll."
+   },
+   "must_fix": [],
+   "should_fix": [],
+   "ready": true,
+   "to_lift": {}
+  }
+ },
+ "second_look_basis": "Before c16/m2/guide.html; after c16/m3/guide.html (strict, exit 0, 0 warnings, 15,400,147 bytes), after Dustin's answers DR-442 to DR-453 (R16-08 option A). s-25-1-correct on at 1,440, 390 and 360 px; s-25-7-correct on at 1,440 and 390 px; one browser, one tab, DPR 2; pictures in /tmp/claude-0/s/882756474319/scratchpad/c16/cd/pics2/.",
+ "second_look_closed": {
+  "CD16-M1": "Closed: A45's grid view keys the live area 1 and the columns 2; the legend reads both in order under 'Show the live area'.",
+  "CD16-S2": "Closed: 'to 558' bound with a no-break space; seen at 360 px, measured at 390.",
+  "CD16-S1": "Superseded by CD16-M2: the new place is right; the chip's height is wrong."
+ },
+ "second_look_totals": {
+  "items": 2,
+  "must_fix": 1,
+  "under_4": [
+   "C25-7.craft"
+  ],
+  "ready": [
+   "C25-L"
+  ],
+  "not_ready": [
+   "C25-7"
+  ],
+  "specimens_under_the_bar": [
+   "s-25-7-correct"
+  ]
+ },
+ "second_look_tested": [
+  "One browser after browsers.sh said 'OK to open one', one tab at DPR 2, closed at the end: s-25-1-correct on at 1,440, 390 and 360 px and s-25-7-correct on at 1,440 and 390 px, before and after; each key's number, size and chip, each legend's lines, sideways scroll, and A48 photograph's line boxes, placeholder frame and ask box in view px.",
+  "Checked the proposed chip's edges against those line boxes and the numeral's attributes by hand."
+ ],
+ "second_look_not_tested": [
+  "The proposed chip drawn; its figures come from line boxes and attributes.",
+  "Rules 25.4, 25.5 and 25.6 again (unchanged); either plate with switches off; 1,024 px; 360 px for Rule 25.7.",
+  "A keyboard walk, a screen reader and forced colors."
  ]
 }

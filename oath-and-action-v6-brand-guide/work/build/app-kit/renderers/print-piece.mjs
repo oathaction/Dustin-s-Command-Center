@@ -627,11 +627,13 @@ const PIECES = {
     // producer's poster (A90 to A99) draws its own form alone
     extra: (spec) => (spec.form === NO_PHOTO && !OWN ? { photograph: p06_photograph } : {}),
     // CD16-S1 (chat 16, inside CD15d-N1, DR-436): the photograph form's key sat on the headline's cap line and read as a
-    // footnote mark; it is named a place on open ground, the placeholder frame's lower right inside its 48 pt padding (the
-    // frame 96 to 1632 by 864 to 1440 pt; the chip about 370 by 400 px at 2,304 px wide). The kit still tests the place
-    // against every word and mark, and takes its next free place if this one meets one
+    // footnote mark; it is named a place on open ground at the placeholder frame's lower right (the frame 96 to 1632 by 864
+    // to 1440 pt). The kit still tests the place against every word and mark, and takes its next free place if this one
+    // meets one
     views: (h) => [{ key: 'poster', w: 1728, h: 2592, inner: h.poster, ...(h.photograph ? { min_draw: TWO_UP } : {}) }, ...(h.photograph ? [{ key: 'photograph', w: 1728, h: 2592, inner: h.photograph, export: false, min_draw: TWO_UP,
-      layers: [{ x: 36 * PX, y: 36 * PX, w: 1656 * PX, h: 2520 * PX, label: '⟦legend: the live area⟧', lx: (1632 - 48) * PX - 370, ly: (1440 - 48) * PX - 400 }] }] : [])] },
+      // CD16-M2 (the creative director's second look): the full 400 px chip covered 370 px of the frame's foot line, so the
+      // chip is named at x 1,764, y 1,575 and 321 px tall, clear of the notes above by about 7 px and of the line by 20
+      layers: [{ x: 36 * PX, y: 36 * PX, w: 1656 * PX, h: 2520 * PX, label: '⟦legend: the live area⟧', lx: 1764, ly: 1575, chip_h: 321 }] }] : [])] },
 };
 
 // ------------------------------------------------------------------------------------------------- render

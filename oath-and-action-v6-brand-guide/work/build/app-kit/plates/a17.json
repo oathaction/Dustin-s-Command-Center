@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Atlas home | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-09T15:44:37.649Z",
+ "written": "2026-12-09T16:02:02.041Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -51,7 +51,7 @@
   "work/boards/phase-2/atlas-editorial/01-times-explainer/build_system.py": "d2e305429df32e8eeff73ed187524786a1e9be8e8baef2595ff659521d555e7f",
   "work/boards/phase-2/atlas-editorial/shared/20261105_Atlas-Editorial-Data.json": "e8e36a9fbe6100c3a88bfaad14038a2f8797ef5de0e864b465eb1ba538a2f74c",
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
-  "work/build/app-kit/lib.mjs": "0dcf05ec87c9b8217bc87efab7e3359606e91c221b0a3a952ba551efb9d25765",
+  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
   "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
   "work/build/app-kit/renderers/atlas-page.mjs": "7f3513f92c80c405790086b81287295cb7d710f8d00ab32d50a6c9fc87aa688f",
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
@@ -110,7 +110,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-09T15:45:35.176Z",
+  "ran": "2026-12-09T16:02:56.551Z",
   "pass": 48,
   "fail": 0,
   "first_fail": null,

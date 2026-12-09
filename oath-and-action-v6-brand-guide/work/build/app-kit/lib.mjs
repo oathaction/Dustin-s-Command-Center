@@ -132,7 +132,10 @@ export function overlay(w, h, layers = []) {
     if (L.kind !== 'cols' && L.kind !== 'circle' && L.kind !== 'hatch-in' && L.kind !== 'label') p.push(`<rect class="${L.kind === 'solid' ? 'solid' : 'edge'}" x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" stroke-width="${sw}"${L.kind === 'solid' ? '' : ` stroke-dasharray="${6 * sw} ${4 * sw}"`}/>`);
     if (L.label) {
       const tx = L.lx ?? L.x + 8, ty = L.ly ?? L.y + 8, tw = Math.round(L.label.length * ls * 0.68 + ls * 0.8);
-      p.push(`<rect class="chip" x="${tx}" y="${ty}" width="${tw}" height="${Math.round(ls * 1.6)}"/><text x="${tx + ls * 0.4}" y="${ty + ls * 1.12}" font-size="${ls}">${esc(L.label)}</text>`);
+      // CD16-M2 (chat 16): a named chip height (chip_h) centres the numeral on its cap height (Inter's 0.727 em); every other
+      // chip draws as before
+      const chh = L.chip_h ? Math.round(L.chip_h) : Math.round(ls * 1.6), base = L.chip_h ? Math.round((ty + (chh + ls * 0.727) / 2) * 100) / 100 : ty + ls * 1.12;
+      p.push(`<rect class="chip" x="${tx}" y="${ty}" width="${tw}" height="${chh}"/><text x="${tx + ls * 0.4}" y="${base}" font-size="${ls}">${esc(L.label)}</text>`);
     }
   }
   const hatch = layers.some((L) => L.kind === 'hatch' || L.kind === 'hatch-in') ? '<defs><pattern id="oa-app-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8" style="fill:var(--oa-color-text-primary);fill-opacity:.45"/></pattern></defs>' : '';
