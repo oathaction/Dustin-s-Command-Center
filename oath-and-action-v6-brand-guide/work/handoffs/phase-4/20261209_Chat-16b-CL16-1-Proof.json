@@ -1,0 +1,39 @@
+{
+ "item": "CL16-1",
+ "date": "2026-12-09",
+ "by": "the main session (chat 16b), in a scratch worktree of commit 2f0e345f",
+ "change": "work/build/app-kit/renderers/document.mjs: pdf_tags.py's call gains '--ua' (PDF/UA-1's step: the PDF/UA marker in XMP, content outside the tags marked as artifacts, link contents), as chapters 24 and 25's reading PDFs already run it (15a-119)",
+ "approved": {
+  "file": "work/build/exports/phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf",
+  "bytes": 179122,
+  "sha256": "254c32ad462a4ea73f70c80876c3dcea8d4f0dfcf2d7fc091a1ff2b65637fc12",
+  "verapdf_ua1": "FAIL",
+  "compliant": false,
+  "failed_rules": [
+   {
+    "clause": "7.1",
+    "test": 3,
+    "failed_checks": 13,
+    "description": "Content shall be marked as Artifact or tagged as real content"
+   },
+   {
+    "clause": "5",
+    "test": 1,
+    "failed_checks": 1,
+    "description": "The PDF/UA version and conformance level of a file shall be specified using the PDF/UA Identification extension schema"
+   }
+  ]
+ },
+ "proposed": {
+  "file": "scratch c16b/cl161/exports/ (same name)",
+  "bytes": 179871,
+  "sha256": "a87c1dfbb446a09b0d25c0e7a857cfea1f23e62463ae81c6104db292a994de69",
+  "verapdf_ua1": "PASS",
+  "compliant": true,
+  "failed_rules": []
+ },
+ "baseline": "The scratch worktree built without the change writes the approved file byte for byte (SHA-256 254c32ad462a4ea7...), so the one added step is the whole difference",
+ "pixels": "pdftoppm at 96 dpi: all six pages 1,080 by 1,350 px, identical in all four channels (PIL ImageChops.difference getbbox None)",
+ "kit_report": "A43 PDF: 6 pages; tagged true, lang en-US, title \"Household income by fifth of households, 2025\", figures 7/7, headings H1 H2 H2 H2 H2 H2, table true; each page 0 faults",
+ "not_done": "No file in the repository changed; the change waits for Dustin by name on the Gate 4 board (DR-455: Phase 5's first chat makes it if approved)"
+}
