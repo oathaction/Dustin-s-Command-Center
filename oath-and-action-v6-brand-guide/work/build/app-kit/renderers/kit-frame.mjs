@@ -126,9 +126,14 @@ function view_facts() {
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / scale / svg.viewBox.baseVal.width;
     size *= scale;
     const lab = el.closest('[data-kit-label]');
+    // ED15c-2 (chat 15d): a print piece's label chip (pp-chip) and a mark hidden from a screen reader (no letter or figure,
+    // as the pillars' arrow, BR-S1), each flagged only where drawn; only chapters 24 and 25's whole-run reading reads the
+    // flags (video-frame.mjs, line_runs), so no other application's alt or check changes
+    const chip = !!el.closest('[class^="pp-chip"]'), hid = !!el.closest('[aria-hidden="true"]') && !/[\p{L}\p{N}]/u.test(t);
     // EV14-5 (chat 14): the run's whole text, so a run past 200 characters still matches its alt word for word
     out.words.push({ text: t, size: +size.toFixed(2), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg,
-      tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''), label: lab ? lab.getAttribute('data-kit-label') : null, rects });
+      tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''), label: lab ? lab.getAttribute('data-kit-label') : null, rects,
+      ...(chip ? { chip: true } : {}), ...(hid ? { hidden_mark: true } : {}) });
   }
   root.querySelectorAll('svg').forEach((s) => {
     if (s.closest('defs, symbol')) return;

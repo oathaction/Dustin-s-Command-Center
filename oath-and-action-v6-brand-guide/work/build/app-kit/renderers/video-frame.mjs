@@ -375,38 +375,82 @@ export const WHOLE_RUN = /^(1|on|true|yes)$/i.test(process.env.OA_ALT_WHOLE_RUN 
 // rule now, whatever the switch says: each calls whole_runs() as it renders, in its application's own process, so every
 // alt_misses() call of that build (kit-frame.mjs's AX-3 list and alt check included) reads whole runs
 let WHOLE_NOW = WHOLE_RUN;
-export function whole_runs(on = true) { WHOLE_NOW = !!on || WHOLE_RUN; }
+// ED15c-2 (chat 15d, the editor's two asks): with whole_runs() the rule also reads a line as the page reads it. A label
+// chip set inside a line (A46's "H.99011 [ILLUSTRATIVE] for December 15") stays a run of its own, and the line's pieces
+// on either side of it join as one run, so the sentence reads whole and the chip's word is left to the description; a
+// mark hidden from a screen reader between two pieces (the pillars' arrow, BR-S1) leaves the run, which reads its pieces
+// as a list, a comma between each. B2's switch alone (OA_ALT_WHOLE_RUN) reads neither, so the list sent to Dustin stands
+let AS_PAGE = false;
+export function whole_runs(on = true) { WHOLE_NOW = !!on || WHOLE_RUN; AS_PAGE = !!on; }
 // Two drawn pieces are one run when neither is an axis tick, they share size, weight, ink, ground, part and label, and the
 // second starts on the line the first ends on (their boxes overlap by half the shorter's height), at most 0.35 of that
 // height after the first's last letter (a word space is about 0.23 of it; a label chip's margin, keyline and padding put
 // its words further off, so a chip stays a run of its own). Pieces with no boxes never join.
 const RUN_GAP = 0.35;
 const same_style = (a, b) => ['size', 'weight', 'color', 'bg', 'svg', 'part', 'label'].every((k) => (a[k] ?? null) === (b[k] ?? null));
-function joins(a, b) {
-  if (a.tick || b.tick || !same_style(a, b)) return false;
+// b after a on a's last line: the space between a's last letter and b's first (gap) and the shorter line's height (h), or
+// null where b does not start on that line (their boxes overlap by less than half the shorter's height), starts before a
+// ends, or either has no box
+function after(a, b) {
   const ra = a.rects && a.rects[a.rects.length - 1], rb = b.rects && b.rects[0];
-  if (!ra || !rb) return false;
+  if (!ra || !rb) return null;
   const h = Math.min(ra[3], rb[3]);
   const over = Math.min(ra[1] + ra[3], rb[1] + rb[3]) - Math.max(ra[1], rb[1]);
-  if (over < 0.5 * h) return false;
+  if (over < 0.5 * h) return null;
   // a face turned 180 degrees (the tent's face A on its flat sheet, its sizes read negative) draws its line right to left
   const gap = a.size < 0 && b.size < 0 ? ra[0] - (rb[0] + rb[2]) : rb[0] - (ra[0] + ra[2]);
-  return gap > -0.5 && gap <= RUN_GAP * h;
+  return gap > -0.5 ? { gap, h } : null;
 }
+function joins(a, b) {
+  if (a.tick || b.tick || !same_style(a, b)) return false;
+  const g = after(a, b);
+  return g !== null && g.gap <= RUN_GAP * g.h;
+}
+// a label chip's word sits its margin, keyline and padding after the run's last letter (0.90 to 0.95 of the shorter line
+// on every chip of A45 to A49 as built), and the line's next piece continues the run when it starts within the chip's
+// padding and keyline and a word space after the chip's word (A46's "for December 15", 0.44); a piece set further off
+// (A45's tracker head, "Step 2 of 6: Hearing" 0.94 after the bill's chip) stays a run of its own
+const CHIP_BEFORE = 1.25, CHIP_AFTER = 0.7;
+const near = (a, b, k) => { const g = after(a, b); return g !== null && g.gap <= k * g.h; };
 // the drawn pieces as runs: [{ text, parts, tick }], in drawing order; a run's text puts a space between its pieces unless
 // the second opens on a closing mark or the first ends on a hyphen, slash or opening mark. A soft hyphen (a break the
 // renderer allows, drawn only where the line breaks there) is no letter of the run
 const shy = (t) => String(t).replace(/\u00ad/g, '');
 export function line_runs(words) {
   const out = [];
-  let cur = null, last = null;
+  let cur = null, last = null, held = null;
+  const add = (run, t, sep) => {
+    const sp = sep || (/^[,.;:!?)\]’”]/.test(t) || /[-‐/(\[‘“]$/.test(run.text) ? '' : ' ');
+    run.text += sp + t;
+    if (sep) run.parts.push(sep.trim());
+    run.parts.push(t);
+  };
   for (const x of words) {
-    if (cur && last && joins(last, x)) {
-      const t = shy(x.text);
-      const sp = /^[,.;:!?)\]’”]/.test(t) || /[-‐/(\[‘“]$/.test(cur.text) ? '' : ' ';
-      cur.text += sp + t; cur.parts.push(t);
-    } else {
-      cur = { text: shy(x.text), parts: [shy(x.text)], tick: !!x.tick };
+    const t = shy(x.text);
+    // as the page reads it (whole_runs()): the piece after a chip or a hidden mark joins the run before it
+    if (held) {
+      const h = held; held = null;
+      if (!x.tick && same_style(h.last, x) && (h.mark ? joins(h.mark, x) : near(h.chip, x, CHIP_AFTER))) {
+        add(h.run, t, h.mark ? ', ' : ''); cur = h.run; last = x;
+        continue;
+      }
+      if (h.chip) { cur = h.chip_run; last = h.chip; }
+    }
+    if (AS_PAGE && x.hidden_mark) {
+      // a hidden mark is never a run; one set after a run's last piece holds the run open for the piece after it
+      if (cur && last && !last.chip && !last.tick && joins(last, x)) held = { run: cur, last, mark: x };
+      continue;
+    }
+    if (AS_PAGE && x.chip && cur && last && !last.chip && !last.tick && near(last, x, CHIP_BEFORE)) {
+      // a chip set on a run's line, its margin after the run's last letter: a run of its own, the line's run held open
+      const chip_run = { text: t, parts: [t], tick: false };
+      out.push(chip_run);
+      held = { run: cur, last, chip: x, chip_run };
+      continue;
+    }
+    if (cur && last && joins(last, x)) add(cur, t);
+    else {
+      cur = { text: t, parts: [t], tick: !!x.tick };
       out.push(cur);
     }
     last = x;

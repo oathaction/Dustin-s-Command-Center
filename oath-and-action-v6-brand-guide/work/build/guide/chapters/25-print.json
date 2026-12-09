@@ -400,7 +400,7 @@
       },
       "correct": {
         "specimen": "s-25-7-correct",
-        "caption": "First the printed poster, with no photograph and its headline at 288 pt, then its photograph form, whose labeled frame holds a commissioned picture’s place, both at one scale. Under them, the distance table gives each line’s size and the distance it reads from."
+        "caption": "First the printed poster, with no photograph and its headline at 288 pt, then its photograph form, whose labeled frame holds a commissioned picture’s place, both at one scale: about a seventh of true size on a 1,440 px screen and about an eighth on a 390 px phone. Under them, the distance table gives each line’s size and the distance it reads from."
       },
       "failure": {
         "specimen": "s-25-7-failure",

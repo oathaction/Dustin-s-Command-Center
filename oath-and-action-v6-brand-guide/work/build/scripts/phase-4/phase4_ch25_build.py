@@ -209,8 +209,10 @@ WM = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
 # views stack one to a row at the column's full width, as the opener sets the poster on its own row (CD15c-M2). At 390 px
 # each draws 294 px wide (0.128 of true size), at 360 px 264 px (0.115); from 35.5em up the pair stays side by side.
 # Attribute selectors, since the page renames specimen classes; div...[data-oa-app] outranks the plate style's nowrap.
+# The row holds only its frames (app_plates.py), so >* selects them; naming the frame's attribute here would trip the
+# build's C4 check, which reads that text anywhere in a specimen as the kit's frame markup (the engineer, 01:45 UTC).
 PHONE_STACK_257 = ('@media (max-width:35.49em){div[data-oa-app="A48"][data-oa-app]{flex-wrap:wrap}'
-                   '[data-oa-app="A48"]>[data-oa-page-frame]{min-width:100%}}')
+                   'div[data-oa-app="A48"][data-oa-app]>*{min-width:100%}}')
 
 
 def css(extra=''):

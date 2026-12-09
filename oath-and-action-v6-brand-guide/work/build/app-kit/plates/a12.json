@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Reform R-23, Minimum wage that rises with an index | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-05T04:58:35.337Z",
+ "written": "2026-12-09T01:32:03.761Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -626,11 +626,11 @@
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "db5754cac8ddda90b9c2d6976c02abe9bb01997412e5ac4af3c2ee20b07fffa1",
   "work/build/app-kit/tools/atlas_test.py": "52728addd31a10af673614cf19879f003b5b3af4ca4b892e001790c583edfc27",
-  "work/build/assets/fonts/20261111_Font-Manifest.json": "af9eb0878f22ccf83553ebd0c400f5d308c4c6c913a83a558bc379297345d910",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
-  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "6fcfaa593b7829d26d7cea22636372c7973b419a4bdd6b1e068a0cb1244f1f88",
   "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
-  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "85d832d02cca297c52f92be02164efaeb5158b86b42a54eab4d6ca5e01930cf7",
   "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
   "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
   "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg": "209ec533cd490ee4c7047c9b22a2a4169b64593fb4c2dad32a66c96f526dbc8a",
@@ -674,7 +674,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-05T05:00:35.733Z",
+  "ran": "2026-12-09T01:34:08.043Z",
   "pass": 208,
   "fail": 0,
   "first_fail": null,

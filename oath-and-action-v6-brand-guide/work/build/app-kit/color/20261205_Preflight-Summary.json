@@ -461,22 +461,6 @@
       ]
      },
      {
-      "ink": "K100, the black plate alone",
-      "cmyk": [
-       0,
-       0,
-       0,
-       100
-      ],
-      "total": 100,
-      "cmyk_in_file": [
-       0.0,
-       0.0,
-       0.0,
-       100.0
-      ]
-     },
-     {
       "ink": "oa.color.palette.pillarRed",
       "cmyk": [
        0,
@@ -490,6 +474,22 @@
        96.1,
        80.1,
        0.0
+      ]
+     },
+     {
+      "ink": "K100, the black plate alone",
+      "cmyk": [
+       0,
+       0,
+       0,
+       100
+      ],
+      "total": 100,
+      "cmyk_in_file": [
+       0.0,
+       0.0,
+       0.0,
+       100.0
       ]
      },
      {
@@ -532,7 +532,7 @@
     "tac_limit": 280,
     "passes": true,
     "tac_max_vector": 261,
-    "black_plate_overprinting": 42,
+    "black_plate_overprinting": 33,
     "black_plate_knocking_out": 0,
     "rgb": 0,
     "color_spaces": {},
