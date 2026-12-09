@@ -550,6 +550,11 @@ W = {
     'opener_pieces': {'A45': 'Explainer, 8.5 by 11 in', 'A46': 'Letterhead, 8.5 by 11 in',
                       'A47': 'Slide, 13.33 by 7.5 in', 'A48': 'Poster, 24 by 36 in',
                       'A49': 'Table tent, 11 by 8.5 in a face'},
+    # CD15d-S1 (chat 16, DR-436): Rule 25.7's two pieces, each named under its frame in the opener's form, the printed
+    # poster first, then the photograph form a commissioned picture fills (DR-424). The names are the rule's own terms,
+    # as its specification rows and distance table use them. `switch` reads after "Show the live area: " (AL13b-7).
+    'poster_forms': {'poster': {'name': 'Printed poster, 24 by 36 in', 'switch': 'the printed poster'},
+                     'photograph': {'name': 'Photograph form, 24 by 36 in', 'switch': 'the photograph form'}},
     'groups': [
         ('25.1', 'Print', 'The shared scale and the brand’s colors in CMYK.'),
         ('25.3', 'The pieces', 'The explainer, the letterhead, the slides, the poster and the tent.'),
