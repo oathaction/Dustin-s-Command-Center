@@ -25,14 +25,17 @@ def cells(line):
 
 
 def klass(s):
+    """The class a cell names first; a cell that names two ("inside scope for the caption; approved work for the frames") is 'mixed'."""
     t = s.lower()
-    if 'locked' in t:
-        return 'locked identity'
-    if 'approved' in t:
-        return 'approved work'
-    if 'inside' in t or 'scope' in t:
-        return 'inside scope'
-    return None
+    pos = {}
+    for name, keys in (('locked identity', ('locked identity',)), ('approved work', ('approved work',)), ('inside scope', ('inside scope', 'inside approved scope'))):
+        hits = [t.find(k) for k in keys if t.find(k) >= 0]
+        if hits:
+            pos[name] = min(hits)
+    if not pos:
+        return None
+    first = min(pos, key=pos.get)
+    return first if len(pos) == 1 else f'mixed, {first} first'
 
 
 def priority(s):
@@ -88,6 +91,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out')
     ap.add_argument('--md')
+    ap.add_argument('--compact', help='write a short table for the synthesis: ID, where, the elevation, criteria, class, cost, priority, each cell cut')
     a = ap.parse_args()
     files = sorted(glob.glob(f'{DIR}/*_FE*-Review.md'), key=lambda p: int(re.search(r'_FE(\d+)-', p).group(1)))
     allf, reviews = [], []
@@ -96,7 +100,9 @@ def main():
         reviews.append(r)
         allf += r['findings']
         by_p = {k: sum(1 for f in r['findings'] if f['priority'] == k) for k in ('transformative', 'high', 'polish')}
-        by_c = {k: sum(1 for f in r['findings'] if f['class'] == k) for k in ('inside scope', 'approved work', 'locked identity')}
+        by_c = {}
+        for f in r['findings']:
+            by_c[f['class']] = by_c.get(f['class'], 0) + 1
         print(f'{r["who"]:5s} {r["bytes"]:7d} bytes  findings {len(r["findings"]):3d}  {by_p}  {by_c}' + (f'  triage rows {len(r["triage"])}' if r['triage'] else ''))
         if r['missing']:
             print(f'      missing sections: {", ".join(r["missing"])}')
@@ -105,6 +111,14 @@ def main():
     print(f'{len(files)} reviews, {len(allf)} findings')
     if a.out:
         json.dump({'reviews': [{k: v for k, v in r.items() if k != 'findings'} for r in reviews], 'findings': allf}, open(a.out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    if a.compact:
+        def cut(s, n):
+            return s if len(s) <= n else s[:n - 1] + '…'
+        L = []
+        for r in reviews:
+            L += ['', f'## {r["who"]} ({len(r["findings"])} findings)', '', '| ID | Where | The elevation | Criteria | Class | Cost | Priority |', '|---|---|---|---|---|---|---|']
+            L += ['| ' + ' | '.join([f['id'], cut(f['where'], 140), cut(f['elevation'], 420), cut(f['criteria'], 70), cut(f['class_text'], 60), cut(f['cost'], 80), f['priority'] or f['priority_text']]) + ' |' for f in r['findings']]
+        Path(a.compact).write_text('\n'.join(L) + '\n', encoding='utf-8')
     if a.md:
         L = ['| ID | Where | What a first-time viewer meets | The elevation | Criteria | Evidence | Class | Cost | Priority |', '|---|---|---|---|---|---|---|---|---|']
         L += ['| ' + ' | '.join(f[k] for k in ('id', 'where', 'meets', 'elevation', 'criteria', 'evidence', 'class_text', 'cost', 'priority_text')) + ' |' for f in allf]

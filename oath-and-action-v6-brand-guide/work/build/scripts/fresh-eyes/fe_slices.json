@@ -10,9 +10,9 @@
   "exports/read/*Substack-Welcome-Page-1440x900.png", "exports/read/*Email-Working-Issue-600-Light.png", "exports/read/*Research-Brief-01-Page-01-Proof*.png", "exports/read/*Poster-Hearing-Workshop-Poster-Proof*.png"
  ],
  "FE2": [
-  "identity/read/identity-masters-1x*.png", "identity/read/identity-masters-2x*.png",
+  "identity/read/identity-masters-1x*.png",
   "guide/read/1440-light/s-03-opener*.png", "guide/read/1440-light/s-04-opener*.png", "guide/read/1440-light/s-05-opener*.png", "guide/read/1440-light/s-06-opener*.png",
-  "guide/read/1440-light/s-07-opener*.png", "guide/read/1440-light/s-08-opener*.png", "guide/read/1440-light/s-12-opener*.png",
+  "guide/read/1440-light/s-07-opener*.png", "guide/read/1440-light/s-08-opener*.png", "guide/read/1440-light/s-12-index*.png",
   "guide/sheets/ch03_1440-light_*.png", "guide/sheets/ch04_1440-light_*.png", "guide/sheets/ch06_1440-light_*.png", "guide/sheets/ch07_1440-light_01.png", "guide/sheets/ch08_1440-light_01.png", "guide/sheets/ch12_1440-light_01.png",
   "guide/sheets/ch03_390-light_01.png", "guide/sheets/ch06_390-light_01.png",
   "shell/*-top-1440-light.png", "shell/*-top-390-light.png",

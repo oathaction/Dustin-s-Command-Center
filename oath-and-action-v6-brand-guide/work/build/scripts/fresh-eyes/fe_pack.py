@@ -322,7 +322,10 @@ def step_identity(pack):
     d = pack / 'identity'
     rec = json.load(open(d / 'index-identity.json')) if (d / 'index-identity.json').exists() else {}
     (d / 'read').mkdir(parents=True, exist_ok=True)
-    for p in sorted(d.glob('identity-masters-*.png')):
+    for stale in (d / 'read').glob('identity-masters-2x*.png'):
+        stale.unlink()
+    rec = {k: v for k, v in rec.items() if 'read/identity-masters-2x' not in k}
+    for p in sorted(d.glob('identity-masters-1x.png')):  # the twice-size sheet is 2,800 px wide: crop it, do not read it whole
         im = Image.open(p).convert('RGB')
         for f in tiles(im, str(d / 'read' / p.stem)):
             rec[str(Path(f).relative_to(pack))] = {'source': 'work/build/assets/identity masters, drawn by fe_capture_web.cjs', 'scale': 'true size' if '-1x' in p.name else 'twice size', 'zoom': f'identity/{p.name}'}
