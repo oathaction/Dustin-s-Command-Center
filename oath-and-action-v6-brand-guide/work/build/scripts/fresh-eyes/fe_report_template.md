@@ -277,7 +277,7 @@ Of the 101 rows that waited on a past board or pass, the analyst found a DR, G o
 
 **Four things the register shows that Phase 5 should meet early.** Rule 01.11 and charts S03 and S08 still say election results are unofficial or uncertified, which the data refresh already holds. Two dated steps will have passed: AmeriCorps's comment request closes December 29, 2026, and the video's Census Bureau step closes January 4, 2027. One legal line on chart S92 was never read against the statute. Chapter 19's second gap, 3.3.4, is closed by B14.
 
-**For the register itself.** The analyst scored it as an instrument: honest (5) and hard to use (3). It asks for a head table of today's counts, five fixed status words, an owner for each open row, and a chat number inside every code. The main session makes those when it writes this review's outcomes back, before the register comes to you (DR-454).
+**For the register itself.** The analyst scored it as an instrument: honest (5) and hard to use (3). It asks for a head table of today's counts, five fixed status words, an owner for each open row, and a chat number inside every code. Phase 5's sort makes those when it writes the analyst's outcomes back, before the register comes to you (DR-454). This review's own findings are in the register now, in a new section: one row for each named decision and one for each finding outside them (DR-282).
 
 ## 7. The cost
 
