@@ -45,7 +45,8 @@ MAIN_SESSION_CLOSED = {
     "C25-7": ("Main session's look after CD16-M2 at the look's figures (D4-1362)", "craft 3 in chat 16's second look"),
 }
 # Chat 16 reused the code C25-L for the legends; chat 15b's C25-L is the letterhead (A46). The legends read as C25-LG.
-RENAME = {("Chat 16", "C25-L"): "C25-LG"}
+# Chat 15d's B1 is board 3's arrow item; it reads as "B1, board 3", apart from the Gate 4 board's B1.
+RENAME = {("Chat 16", "C25-L"): "C25-LG", ("Chat 15d", "B1"): "B1, board 3"}
 CONFIRM = H + "20261209_Chat-16b-CD-Scores.json"   # chat 16b's creative director: confirmations of K4 and C25-7
 
 
