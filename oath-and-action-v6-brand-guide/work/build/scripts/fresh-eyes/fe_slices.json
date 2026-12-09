@@ -1,7 +1,7 @@
 {
  "_note": "The cold-read list for each fresh-eyes reviewer, as globs inside the evidence pack (DR-458). fe_pack.py's 'cold' step resolves each glob, fails on one that matches nothing, and writes <pack>/cold/FE<n>.txt in this order.",
  "FE1": [
-  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/00-top-second-screen-1440-light.png", "shell/*-contents-1440-light.png", "shell/*-start-1440-light.png", "shell/*-top-1440-dark.png",
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/00-top-second-screen-1440-light.png", "shell/*-contents-1440-light.png", "shell/*-start-1440-light.png",
   "guide/read/1440-light/s-01-opener*.png", "guide/read/1440-light/s-02-opener*.png", "guide/read/1440-light/s-03-opener*.png", "guide/read/1440-light/s-04-opener*.png",
   "guide/sheets/ch01_1440-light_01.png", "guide/sheets/ch02_1440-light_01.png", "guide/sheets/ch03_1440-light_01.png", "guide/sheets/ch04_1440-light_01.png",
   "web/read/Web-Home-Page-1440-light*.png", "web/read/Web-Home-Page-390-light_t1.png", "web/read/Atlas-Home-Page-1440-light_t1.png",
@@ -50,8 +50,8 @@
   "exports/read/*Research-Brief-01-Page-13-Proof*.png", "exports/read/*Slides-Open-Primaries-Briefing-3-Data*.png", "exports/read/*Explainer-Open-Primaries-Back-Proof*.png"
  ],
  "FE6": [
-  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/*-top-1440-dark.png", "shell/*-top-390-dark.png", "shell/00-top-second-screen-1440-light.png", "shell/00-top-second-screen-390-light.png",
-  "shell/00-menu-open-390-light.png", "shell/*-contents-1440-light.png", "shell/*-contents-390-light.png", "shell/*-start-390-light.png", "shell/*-color-1440-light.png", "shell/*-data-visualization-390-light.png", "shell/*-web-1440-dark.png",
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/00-top-second-screen-1440-light.png", "shell/00-top-second-screen-390-light.png",
+  "shell/00-menu-open-390-light.png", "shell/*-contents-1440-light.png", "shell/*-contents-390-light.png", "shell/*-start-390-light.png", "shell/*-color-1440-light.png", "shell/*-data-visualization-390-light.png",
   "web/read/Web-Home-Page-1440-light_t1.png", "web/read/Web-Home-Page-1024-light_t1.png", "web/read/Web-Home-Page-390-light_t1.png", "web/read/Web-Home-Page-360-light_t1.png", "web/read/Web-Home-Page-1440-dark_t1.png", "web/read/Web-Home-Page-390-dark_t1.png",
   "web/read/Web-Home-Page-390-light-menu-open.png", "web/read/Web-Article-Page-Special-Districts-1440-light_t1.png", "web/read/Web-Article-Page-Special-Districts-390-light_t1.png", "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-390-light_t1.png",
   "web/read/Atlas-Home-Page-1440-light_t1.png", "web/read/Atlas-Home-Page-390-light_t1.png", "web/read/Atlas-Reform-R-23-Page-390-light_t1.png", "web/read/Atlas-Register-D04-Page-1440-light_t1.png", "web/read/Atlas-Loop-R18-Page-390-dark_t1.png",
@@ -85,7 +85,7 @@
   "guide/read/1440-light/s-22-opener*.png", "guide/read/1440-light/s-23-opener*.png", "guide/sheets/ch23_1440-light_01.png"
  ],
  "FE10": [
-  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/*-top-1440-dark.png", "shell/90-top-forced-colors.png", "shell/90-color-forced-colors.png", "shell/90-data-visualization-forced-colors.png", "shell/90-top-320.png", "shell/90-identity-320.png",
+  "shell/*-top-1440-light.png", "shell/*-top-390-light.png", "shell/90-top-forced-colors.png", "shell/90-color-forced-colors.png", "shell/90-data-visualization-forced-colors.png", "shell/90-top-320.png", "shell/90-identity-320.png",
   "web/read/Web-Home-Page-1440-forced-colors*.png", "web/read/Web-Home-Page-390-forced-colors_t1.png", "web/read/Web-Home-Page-320-light_t1.png", "web/read/Web-Home-Page-1440-type-doubled_t1.png", "web/read/Web-Home-Page-1440-third-tab-stop.png",
   "web/read/Web-Act-Page-Comment-On-A-Proposed-Rule-320-light_t1.png", "web/read/Atlas-Home-Page-390-forced-colors_t1.png", "web/read/Atlas-Home-Page-320-light_t1.png", "web/read/Atlas-Reform-R-23-Page-1440-type-doubled_t1.png",
   "web/read/Web-Home-Page-390-dark_t1.png", "web/read/Web-Home-Page-390-light-menu-open.png",

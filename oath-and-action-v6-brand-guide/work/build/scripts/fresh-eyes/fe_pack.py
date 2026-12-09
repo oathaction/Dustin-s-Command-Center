@@ -373,7 +373,7 @@ A picture under a `read/` folder never passes 1,568 px on a side, so you see it 
 | `guide/read/1440-dark/` | The same plates in the guide's dark theme | True size at a 1,440 px window |
 | `guide/newsprint-2x-1440/`, `guide/newsprint-2x-390/`, `guide/charcoal-1x-1440/` | The captures the reading pictures come from, whole | Twice size (light), true size (dark); crop these to zoom |
 | `guide/sheets/` | Contact sheets, `ch<NN>_<mode>_<k>.png`, each plate labeled with its id | Thumbnails, for finding your way |
-| `shell/` | The guide's own first screens as a reader meets them, masthead and rail in place: the top, the contents, Where to start, each part and chapter; the phone menu open; forced colors; 320 px | True size at 1440 by 900; twice size at 390 by 780 and 320 |
+| `shell/` | The guide's own first screens as a reader meets them, masthead and rail in place: the top, the contents, Where to start, each part and chapter; the phone menu open; forced colors; 320 px. Light theme only: the guide's own page stays on Newsprint whatever the device asks (D2-1133), and the plates' dark theme is `guide/read/1440-dark/` | True size at 1440 by 900; twice size at 390 by 780 and 320 |
 | `web/read/` | The website's and the atlas's nine pages, whole, at 1440, 1024, 390 and 360 px in both themes; five pages' states (forced colors, 320 px, root type doubled, the third Tab stop, the menu open) | True size at 1440 and 1024; twice size at 390, 360 and 320 |
 | `web/zoom/` | The same pages uncut | Twice size |
 | `exports/true/` | The 192 export files themselves (a link to `work/build/exports/phase-4/`): PNG and WebP at their platform's pixel size, PDFs, HTML pages, captions, the slide file | True size |

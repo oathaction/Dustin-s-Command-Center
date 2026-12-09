@@ -4,7 +4,7 @@
 //           and five pages' states: forced colors, 320 px, root type doubled (a stand-in for 200 percent text), the menu open,
 //           two Tab stops. Writes <pack>/web/zoom/*.png and <pack>/web/index.json.
 // shell:    the guide's own first screens (the top, the contents, Where to start, each part and chapter) as a reader meets
-//           them, masthead and rail in place, at 1440 by 900 and 390 by 844, light and dark. Writes <pack>/shell/.
+//           them, masthead and rail in place, at 1440 by 900 and 390 by 780, in the light theme, the only one the guide's own page has (D2-1133). Writes <pack>/shell/.
 // identity: the identity masters drawn from their files at 16, 24, 48, 96 px and display size on Newsprint and Charcoal.
 // One browser, one tab at a time.
 const { chromium } = require('playwright');
@@ -107,7 +107,9 @@ async function web(browser) {
 async function shell(browser) {
   const out = path.join(PACK, 'shell'); fs.mkdirSync(out, { recursive: true });
   const idx = {};
-  const SETS = [[1440, 900, 'light'], [390, 780, 'light'], [1440, 900, 'dark'], [390, 780, 'dark']];
+  // The guide's own page stays on Newsprint whatever the device asks (D2-1133), so there is no dark shell to capture;
+  // the plates' dark theme is fe_capture.cjs's charcoal mode.
+  const SETS = [[1440, 900, 'light'], [390, 780, 'light']];
   for (const [width, height, theme] of SETS) {
     const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: width >= 1024 ? 1 : 2, reducedMotion: 'reduce', colorScheme: 'light' });
     await ctx.addInitScript((t) => { try { localStorage.setItem('oa-theme', t); } catch (e) {} }, theme);
