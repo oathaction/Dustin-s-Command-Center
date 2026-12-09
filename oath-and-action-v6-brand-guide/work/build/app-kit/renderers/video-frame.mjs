@@ -371,6 +371,11 @@ const carried = (A, t) => { const x = pct(norm(t)); const e = x.replace(/[.*+?^$
 // elsewhere fails. Switched on for a whole build by OA_ALT_WHOLE_RUN=1 (oa-app.mjs passes the environment to each
 // application's process), or for one call by alt_misses(words, alt, { whole: true }).
 export const WHOLE_RUN = /^(1|on|true|yes)$/i.test(process.env.OA_ALT_WHOLE_RUN || '');
+// ED15c-2 (chat 15d): chapters 24 and 25's renderers (report-page.mjs for A44, print-piece.mjs, slide-deck.mjs) use the
+// rule now, whatever the switch says: each calls whole_runs() as it renders, in its application's own process, so every
+// alt_misses() call of that build (kit-frame.mjs's AX-3 list and alt check included) reads whole runs
+let WHOLE_NOW = WHOLE_RUN;
+export function whole_runs(on = true) { WHOLE_NOW = !!on || WHOLE_RUN; }
 // Two drawn pieces are one run when neither is an axis tick, they share size, weight, ink, ground, part and label, and the
 // second starts on the line the first ends on (their boxes overlap by half the shorter's height), at most 0.35 of that
 // height after the first's last letter (a word space is about 0.23 of it; a label chip's margin, keyline and padding put
@@ -384,20 +389,24 @@ function joins(a, b) {
   const h = Math.min(ra[3], rb[3]);
   const over = Math.min(ra[1] + ra[3], rb[1] + rb[3]) - Math.max(ra[1], rb[1]);
   if (over < 0.5 * h) return false;
-  const gap = rb[0] - (ra[0] + ra[2]);
+  // a face turned 180 degrees (the tent's face A on its flat sheet, its sizes read negative) draws its line right to left
+  const gap = a.size < 0 && b.size < 0 ? ra[0] - (rb[0] + rb[2]) : rb[0] - (ra[0] + ra[2]);
   return gap > -0.5 && gap <= RUN_GAP * h;
 }
 // the drawn pieces as runs: [{ text, parts, tick }], in drawing order; a run's text puts a space between its pieces unless
-// the second opens on a closing mark or the first ends on a hyphen, slash or opening mark
+// the second opens on a closing mark or the first ends on a hyphen, slash or opening mark. A soft hyphen (a break the
+// renderer allows, drawn only where the line breaks there) is no letter of the run
+const shy = (t) => String(t).replace(/\u00ad/g, '');
 export function line_runs(words) {
   const out = [];
   let cur = null, last = null;
   for (const x of words) {
     if (cur && last && joins(last, x)) {
-      const sp = /^[,.;:!?)\]’”]/.test(x.text) || /[-‐/(\[‘“]$/.test(cur.text) ? '' : ' ';
-      cur.text += sp + x.text; cur.parts.push(x.text);
+      const t = shy(x.text);
+      const sp = /^[,.;:!?)\]’”]/.test(t) || /[-‐/(\[‘“]$/.test(cur.text) ? '' : ' ';
+      cur.text += sp + t; cur.parts.push(t);
     } else {
-      cur = { text: x.text, parts: [x.text], tick: !!x.tick };
+      cur = { text: shy(x.text), parts: [shy(x.text)], tick: !!x.tick };
       out.push(cur);
     }
     last = x;
@@ -413,8 +422,8 @@ const carried_run = (A, parts) => {
   return re.test(A) || ((/^\W/.test(xs[0]) || /\W$/.test(xs[xs.length - 1])) && new RegExp(e).test(A));
 };
 export function alt_misses(words, alt, o = {}) {
-  const whole = o.whole ?? WHOLE_RUN;
-  const A = pct(norm(alt));
+  const whole = o.whole ?? WHOLE_NOW;
+  const A = pct(norm(whole ? shy(alt) : alt));
   const ticks = words.filter((x) => x.tick).map((x) => x.text);
   const ends = ticks.length >= 2 && carried(A, ticks[0]) && carried(A, ticks[ticks.length - 1]);
   const miss = [];

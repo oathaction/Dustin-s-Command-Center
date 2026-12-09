@@ -279,7 +279,9 @@ RULES = {
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
     # DR-424 (chat 15d): the printed form (no photograph) first, then the photograph form a commissioned picture fills
     '25.7': dict(apps=[('A48', ['poster', 'photograph'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4'])),   # CR-M4
-    '25.8': dict(apps=[('A49', ['flat', 'standing'])], fail='upside_down', related=(['03'], ['03.2'])),
+    # 15c-GC-2 (chat 15d): the tent's views share one row, 80.6 and 163.4 px wide at a 360 px window, too narrow for a 13 px
+    # key with a place clear of the standing faces' words, so the plate places them with no overlay (DD12b-Q3)
+    '25.8': dict(apps=[('A49', ['flat', 'standing'])], switch='none', fail='upside_down', related=(['03'], ['03.2'])),
     '25.9': dict(apps=[], drawing='preflight', fail='type3', related=(['19'], [])),
 }
 TOKENS = {'25.1': ['oa.type.body', 'oa.type.caption'], '25.2': ['oa.color.palette.newsprint', 'oa.color.palette.charcoal',
@@ -533,7 +535,7 @@ DRAWINGS = {'swatches': d_swatches, 'preflight': d_preflight, 'signscale': d_sig
 
 def correct(rid):
     r = RULES[rid]
-    parts = [app(a, keys) for a, keys in r['apps']]
+    parts = [app(a, keys, r.get('switch')) for a, keys in r['apps']]
     if r.get('drawing'):
         parts.append(DRAWINGS[r['drawing']]())
     html = css(SC) + '<div class="w">' + ''.join(parts) + '</div>'

@@ -27,6 +27,7 @@ import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { drop_measures, heading_words, share_faults, print_font_css, reading_pdf, verapdf } from './print-parts.mjs';
 import { own_chart_still, own_table } from './own-chart.mjs';
+import { whole_runs } from './video-frame.mjs';
 
 export const type = 'slide-deck';
 // the chart's own table, as the chart kit writes it in its figure (K.figure), for the data slide's notes page: the values
@@ -208,6 +209,8 @@ function own_words(spec) {
   return ks.length === 1 && /^A\d\d$/.test(ks[0]) && w[ks[0]] && typeof w[ks[0]] === 'object' ? w[ks[0]] : w;
 }
 export async function render(spec) {
+  // ED15c-2 (chat 15d): chapter 25's renderers read their alts by whole runs (video-frame.mjs, alt_misses)
+  whole_runs();
   STANDS.length = 0;
   NOTES.length = 0;
   ONE_LINE.length = 0;
@@ -237,7 +240,10 @@ export async function render(spec) {
       TABLE.html = own_sp && fs.existsSync(own_sp) ? await own_table(own_sp, OWN.dir) : await kit_table(cid);
     }
     decks.push({ key, ground: out.ground, title: plain(Array.isArray(s.title) ? s.title.join(' ') : s.title || `⟦${where}.title⟧`), notes: (s.speaker_notes || []).map(plain), shapes: deck, name: s.name || key });
+    // 15c-GC-2 (chat 15d): Rule 25.5's plate sets the cover and the content slide two to a row, about 122 px each at a 360 px
+    // window, so their overlay keys are sized to that width (min_draw); a data slide drawn alone keeps ROW_MIN
     views.push({ key, w: W, h: H, theme: out.ground === 'prussian' ? 'dark' : 'light', alt, html: html[key], live: [120, 96, 1680, 888 + 96], floor_px: 28,
+      ...(kind === 'data' ? {} : { min_draw: 122 }),
       export: { name: `${spec.export_name}-${i + 1}-${key[0].toUpperCase()}${key.slice(1)}-1920x1080`, platform: 'slides.png_export' },
       // the legend line is the editor's (ED15-R5: each slide's `legends`, by view)
       layers: [{ x: 120, y: 96, w: 1680, h: 888, label: ((s.legends || {})[key] || [])[0] || (STANDS.push(`⟦${where}.legends.${key}.0⟧`), `⟦${where}.legends.${key}.0⟧`) }] });

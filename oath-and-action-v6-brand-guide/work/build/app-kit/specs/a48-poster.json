@@ -4,13 +4,14 @@
  "type": "print-piece",
  "guide": true,
  "piece": "P06",
+ "form": "no-photograph",
  "faces": [
   "poster"
  ],
  "platform": "print.poster",
  "line_check": "fault",
- "spec_source": "Chapter 25's event poster, P06, 24 by 36 in, the photograph form (DD15a-4.4 with the design director's chat 15 corrections). Words: phase4_ch25_build.py --page-words A48.",
+ "spec_source": "Chapter 25's event poster, P06, 24 by 36 in, the printed form with no photograph until one is commissioned (DR-424; DD15a-4.4's no-photograph column, chat 15c's A3 sketch), with the photograph form beside it in the guide's plate only. Words: phase4_ch25_build.py --page-words A48.",
  "export_name": "Poster-Hearing-Workshop",
  "plate_head": "Event poster, 24 by 36 in",
- "plate_line": "The photograph form, its placeholder frame waiting for the commissioned picture."
+ "plate_line": "The printed form, with no photograph until one is commissioned; the photograph form beside it holds the commissioned picture's frame."
 }

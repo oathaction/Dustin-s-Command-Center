@@ -29,6 +29,7 @@ import { ROOT, esc, mark } from '../lib.mjs';
 import { build_views, chart_still, page_words } from './kit-frame.mjs';
 import { STYLES, blo } from './report-page.mjs';
 import { own_chart_still } from './own-chart.mjs';
+import { whole_runs } from './video-frame.mjs';
 import { drop_measures, heading_words, share_faults, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'print-piece';
@@ -51,7 +52,7 @@ const ADHOC = { action: [14, 16.5, 'inter'] };
 // DD15a-4.4 and 4.5: the sign scales of the poster (48 pt baseline) and the tent (18 pt baseline), as (face, weight, size,
 // leading, tracking, caps, tabular)
 const SIGN = {
-  sdisplay: ['it', 800, 192, 192, -0.03], sinfol: ['inter', 700, 96, 96, 0.03, false, true], sinfo: ['inter', 700, 64, 72, 0.03],
+  sdisplay: ['it', 800, 192, 192, -0.03], sdisplayl: ['it', 800, 288, 288, -0.03], sinfol: ['inter', 700, 96, 96, 0.03, false, true], sinfo: ['inter', 700, 64, 72, 0.03],
   sinfos: ['inter', 700, 48, 72, 0.03], skicker: ['inter', 700, 48, 48, 0.06, true], sread: ['inter', 400, 48, 72, 0],
   sheads: ['it', 800, 40, 48, -0.005], stext: ['inter', 400, 30, 48, 0], slabel: ['inter', 700, 30, 48, 0.06, true],
   sbring: ['inter', 400, 40, 48, 0], sph: ['inter', 400, 30, 36, 0],
@@ -462,8 +463,18 @@ function placeholder6(x, top, w, hgt, label, lines) {
   return `<div class="pp-ph" aria-hidden="true" data-artifact="layout" data-part="placeholder" style="left:${r3(x)}pt;top:${r3(top)}pt;width:${r3(w)}pt;height:${r3(hgt)}pt"></div>${body}`
     + `<div aria-hidden="true" data-artifact="layout">${m(x, top, -1, -1)}${m(x + w, top, 1, -1)}${m(x, top + hgt, -1, 1)}${m(x + w, top + hgt, 1, 1)}</div>`;
 }
-async function p06_poster(spec, W, faults) {
+// A3 (DR-424, chat 15d): the poster prints with no photograph until one is commissioned. Its content file's "form":
+// "no-photograph" draws the printed form, DD15a-4.4's no-photograph column ("(chat 15c, A3 sketch)"): the headline at the sign
+// scale's 288 pt (sdisplayl) on 528 and 816, the line under it on 960 and 1032, no frame, and the date, time, venue, room,
+// "Bring a question", the agenda and the ask where the photograph form keeps them. With no "form" the poster draws the
+// photograph form, the labeled placeholder holding a commissioned picture's frame (1,536 by 576 pt, 8:3). The guide's A48
+// draws both: its view "poster" is the printed form (its PNG and both PDFs), "photograph" the photograph form (the guide's
+// plate only, no export), for Rule 25.7's correct plate
+const NO_PHOTO = 'no-photograph';
+const p06_photograph = (spec, W, faults) => p06_poster(spec, W, faults, 'photograph');
+async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PHOTO : 'photograph') {
   const id = spec.id;
+  const printed = form === NO_PHOTO;
   let h = '';
   const k = 48 / 100;
   h += mk(L3P, 96, 144 - 159.09 * k, r3(1256.49 * k), r3(218.18 * k), { red: 'signature', part: 'masthead', label: plain(wd(W, id, 'masthead_read_aloud')) });
@@ -474,13 +485,18 @@ async function p06_poster(spec, W, faults) {
   h += T('slabel', 1632 - 700, 144, 700, pil, { cls: 'pp-right', attrs: 'data-part="pillars"' });
   h += T('skicker', 96, 240, PS6(12), runs(wd(W, id, 'kicker'), 'pp-chip-s'), { attrs: 'data-part="kicker"' });
   const hl = Array.isArray(W.headline) ? W.headline : [wd(W, id, 'headline')];
-  const cap = r3(0.7275 * 192);
-  h += T('sdisplay', 96, 432, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
-  h += T('sread', 96, 720, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
-  const ph = W.photograph || {};
-  // chat 15c (AX-12, DD15a-4.4's photograph row): the frame 96 pt shorter, 864 to 1440 (1536 by 576 pt, about 8:3), so the
-  // date takes two lines with its 64 pt label
-  h += placeholder6(96, 864, 1536, 576, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
+  // the printed form's headline at 288 pt from 528, the photograph form's at 192 pt from 432; ampersand B at the type's cap
+  const hs = printed ? 'sdisplayl' : 'sdisplay', cap = r3(0.7275 * (printed ? 288 : 192));
+  h += T(hs, 96, printed ? 528 : 432, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
+  h += T('sread', 96, printed ? 960 : 720, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
+  LINESETS.push({ sel: '[data-part="headline"]', lines: hl.length, what: 'the headline' });
+  LINESETS.push({ sel: '[data-part="standfirst"]', lines: 2, what: 'the line under the headline' });
+  if (!printed) {
+    const ph = W.photograph || {};
+    // chat 15c (AX-12, DD15a-4.4's photograph row): the frame 96 pt shorter, 864 to 1440 (1536 by 576 pt, about 8:3), so the
+    // date takes two lines with its 64 pt label
+    h += placeholder6(96, 864, 1536, 576, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
+  }
   // chat 15c (AX-12, DD15a-4.4's date row): each Illustrative label one step under its item on the sign scale. The date and
   // its 64 pt label need 1,734 pt on one line against 1,536, so the date sets two lines, on 1584 and 1680: it breaks after
   // its first comma ("Thursday,") and the rest ("November 5", a no-break space) carries the label glued to it, so the chip
@@ -515,7 +531,7 @@ async function p06_poster(spec, W, faults) {
   });
   // the ask (DD15a-2.1's form at poster size, chat 15's numbers): card 2352 to 2493, band 2352 to 2376 with its 2 pt Charcoal
   // foot rule, a 2 pt keyline round the card, the ask on 2447 in sign information, small
-  h += `<div class="pp-ask" data-part="ask" style="left:96pt;top:2352pt;width:1536pt;height:141pt;border-width:2pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take: save a seat" style="height:24pt;box-shadow:inset 0 -2pt var(--oa-color-border-strong-on-newsprint)"></i></div>`;
+  h += `<div class="pp-ask" data-part="ask" style="left:96pt;top:2352pt;width:1536pt;height:141pt;border-width:2pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:24pt;box-shadow:inset 0 -2pt var(--oa-color-border-strong-on-newsprint)"></i></div>`;
   h += T('sinfos', 96 + 36, 2447, 1536 - 72, runs(wd(W, id, 'ask'), 'pp-chip-s'), { attrs: 'data-part="ask-text"' });
   LINESETS.push({ sel: '[data-part="ask-text"]', lines: 1, what: 'the ask and its label' });
   return h;
@@ -566,9 +582,11 @@ function grid_view(W, spec) {
     const bl = r3(name_bl + 3.5 + 0.97 * S.size);
     const name = (G.styles || {})[st] || `⟦${id}.grid.styles.${st}⟧`;
     if (!(G.styles || {})[st]) STANDS.push(`⟦${id}.grid.styles.${st}⟧`);
-    // each sample the explainer's own words, its first words only where the style is display size, so it fits 360 pt
+    // each sample the explainer's own words, its first words only where the style is display size, so it fits 360 pt;
+    // ED15c-2 (chat 15d): the editor may set a style's sample whole (grid.samples[style]), where the first words leave a
+    // phrase hanging ("What the")
     const ws = String(words || `⟦${id}.front⟧`).split(' ');
-    const sample = S.size >= 20 ? ws.slice(0, S.size >= 60 ? 1 : 2).join(' ') : ws.slice(0, 7).join(' ');
+    const sample = (G.samples || {})[st] || (S.size >= 20 ? ws.slice(0, S.size >= 60 ? 1 : 2).join(' ') : ws.slice(0, 7).join(' '));
     side += T('caption', 660, name_bl, 360, `${tx(name)} · ${S.size}/${S.lh} pt`, { attrs: 'data-part="grid-name"' });
     side += T(st, 660, bl, 360, tx(sample), { attrs: 'data-part="grid-sample"', style: 'white-space:nowrap' });
     prev = bl; prev_size = S.size;
@@ -577,10 +595,15 @@ function grid_view(W, spec) {
     layers: [{ x: 54 * PX, y: 0, w: 504 * PX, h: 792 * PX, label: '⟦legend: twelve columns, x 54 to 558⟧' }] };
 }
 
+// 15c-GC-2 (chat 15d): a view chapter 25's plate sets beside an equal one draws narrower than ROW_MIN at a 360 px window,
+// about 122 px (the row's 260 px less its 16 px gap, halved), so its overlay key is sized to that width (min_draw, as
+// social.mjs's slides). The tent keeps ROW_MIN: keys sized to its 80.6 and 163.4 px draws find no place clear of the
+// standing faces' words, so Rule 25.8's plate places it with no overlay (DD12b-Q3, the chapter's generator)
+const TWO_UP = 122;
 const PIECES = {
   P01: { faces: { front: p01_front, back: p01_back }, size: [612, 792], bleed: 9, ground: 'newsprint', foot_zone: 74,
     // a producer's explainer (PR-3, chat 15c) draws its two faces only: the grid view is the guide's plate of Rule 25.1
-    views: (h, W, spec) => [{ key: 'front', w: 612, h: 792, inner: h.front }, { key: 'back', w: 612, h: 792, inner: h.back }, ...(OWN ? [] : [grid_view(W, spec)])] },
+    views: (h, W, spec) => [{ key: 'front', w: 612, h: 792, inner: h.front, min_draw: TWO_UP }, { key: 'back', w: 612, h: 792, inner: h.back, min_draw: TWO_UP }, ...(OWN ? [] : [grid_view(W, spec)])] },
   P02: { faces: { letter: p02_sheet }, size: [612, 792], bleed: 9, ground: 'white', foot_zone: 74 },   // bleed of bare paper: nothing bleeds, the press file keeps the row's 9 pt
   P07: { faces: { face_a: tent_face('face_a'), face_b: tent_face('face_b') }, size: [792, 612], bleed: 9, ground: 'newsprint', foot_zone: 0, live: 36,
     sheet: { size: [792, 1224], place: [['face_a', 0, true], ['face_b', 612, false]] },
@@ -595,13 +618,20 @@ const PIECES = {
         + `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:792pt;top:0;width:24pt;height:612pt;background:var(--oa-color-surface-white)"></i>`,
         layers: [{ x: 0, y: 0, w: 792 * PX, h: 612 * PX, label: '⟦legend: face A, toward arrivals⟧' }, { x: 816 * PX, y: 0, w: 792 * PX, h: 612 * PX, label: '⟦legend: face B, toward the room⟧' }] },
     ] },
-  P06: { faces: { poster: p06_poster }, size: [1728, 2592], bleed: 9, ground: 'newsprint', foot_zone: 0, scale: 1, live: 36 },
+  P06: { faces: { poster: p06_poster }, size: [1728, 2592], bleed: 9, ground: 'newsprint', foot_zone: 0, scale: 1, live: 36,
+    // A3 (DR-424, chat 15d): a printed form also draws the photograph form, for the guide's plate only (no export); a
+    // producer's poster (A90 to A99) draws its own form alone
+    extra: (spec) => (spec.form === NO_PHOTO && !OWN ? { photograph: p06_photograph } : {}),
+    views: (h) => [{ key: 'poster', w: 1728, h: 2592, inner: h.poster, ...(h.photograph ? { min_draw: TWO_UP } : {}) }, ...(h.photograph ? [{ key: 'photograph', w: 1728, h: 2592, inner: h.photograph, export: false, min_draw: TWO_UP }] : [])] },
 };
 
 // ------------------------------------------------------------------------------------------------- render
 export async function render(spec) {
   const P = PIECES[spec.piece];
   if (!P) throw new Error(`print-piece: no piece ${spec.piece}`);
+  // ED15c-2 (chat 15d): chapter 25's renderers read their alts by whole runs (video-frame.mjs, alt_misses), so a run glued
+  // to its label chip ("part", "Library") stays in its line's run in the alt's list of words
+  whole_runs();
   OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
   const W = OWN ? own_words(spec) : words(spec.id);
   const faults = [];
@@ -617,6 +647,10 @@ export async function render(spec) {
   const html = {};
   const g = P.ground === 'white' ? ' pp-white' : '';
   for (const f of faces) html[f] = await P.faces[f](spec, W, faults);
+  // A3 (chat 15d): a form the guide shows beside the piece's own (the poster's photograph form); never a page of the PDFs,
+  // which print r.faces. Its checks are the same blocks', so each is kept once
+  for (const [f, fn] of Object.entries(P.extra ? P.extra(spec) : {})) html[f] = await fn(spec, W, faults);
+  for (const A of [CHECKS, GUTTERS, CHIPS, LINESETS]) { const seen = new Set(); const keep = A.filter((x) => { const k = JSON.stringify(x); if (seen.has(k)) return false; seen.add(k); return true; }); A.length = 0; A.push(...keep); }
   // the views the guide places (DD15-C4): a piece's faces as they print, or the piece's own views (the tent's flat sheet and
   // the two faces standing; the explainer's grid)
   const vdefs = P.views ? P.views(html, W, spec) : faces.map((f) => ({ key: f, w: tw, h: th, inner: html[f] }));
@@ -626,11 +660,11 @@ export async function render(spec) {
     const alt = aw || `⟦${spec.id}.${f}.alt⟧`;
     if (!aw) STANDS.push(`⟦${spec.id}.${f}.alt⟧`);
     const sc = vd.scale || P.scale || 2, lv = P.live || 36, vw = vd.w, vh = vd.h;
-    views.push({ key: f, w: vw * PX, h: vh * PX, scale: sc, theme: 'light', alt,
+    views.push({ key: f, w: vw * PX, h: vh * PX, scale: sc, theme: 'light', alt, ...(vd.min_draw ? { min_draw: vd.min_draw } : {}),
       html: `<div class="pp-piece${g}" data-oa-application="${esc(spec.id)}" data-oa-view="${f}" style="width:${r3(vw * PX)}px;height:${r3(vh * PX)}px">${vd.inner}</div>`,
       // the live box and the floor at the view's scale (build_views reads words at the view's scale): 36 pt in, 10 pt
       live: [lv * PX * sc, lv * PX * sc, (vw - 2 * lv) * PX * sc, (vh - 2 * lv) * PX * sc], floor_px: vd.turned ? null : r3((P.floor || 10) * PX * sc),
-      export: { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
+      export: vd.export === false ? null : { name: `${spec.export_name}-${f.split(/[_-]/).map((x) => x[0].toUpperCase() + x.slice(1)).join('-')}-Proof-${Math.round(vw * PX * sc)}x${Math.round(vh * PX * sc)}`, platform: null, expect: { width: Math.round(vw * PX * sc), height: Math.round(vh * PX * sc) }, note: `the view at ${sc}x (${96 * sc} px to the inch), a proof of the printed piece` },
       layers: vd.layers || [{ x: lv * PX, y: lv * PX, w: (vw - 2 * lv) * PX, h: (vh - 2 * lv) * PX, label: '⟦legend: the live area⟧' }] });
     // the overlay's legend lines are the editor's (ED15-R5: `legends`, by view, in the layers' order)
     const lg = (W.legends || {})[f] || [];

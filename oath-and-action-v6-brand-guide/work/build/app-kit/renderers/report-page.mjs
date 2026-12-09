@@ -30,7 +30,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, frame, identity_sprite, mark, plate, symbolize } from '../lib.mjs';
 import { chart_still, self_close } from './kit-frame.mjs';
-import { alt_misses } from './video-frame.mjs';
+import { alt_misses, whole_runs } from './video-frame.mjs';
 import { heading_words, print_font_css, press_pdf, reading_pdf, verapdf } from './print-parts.mjs';
 
 export const type = 'report-page';
@@ -1369,6 +1369,8 @@ export async function render(spec) {
   // PR-3: a producer's content file (A90 to A99) with its own words reads them, its data and its charts from its own folder
   OWN = /^A9\d$/.test(String(spec.id)) && spec.words ? { spec, dir: spec.__dir || process.cwd() } : null;
   if (OWN) { WORDS = null; ROWS = null; }
+  // ED15c-2 (chat 15d): chapter 24's brief (and a producer's) reads its alts by whole runs; A03 keeps the kit's switch
+  if (spec.id === 'A44' || OWN) whole_runs();
   const { report, pages } = order(spec);
   STANDS.length = 0;
   const html = [], all = [];
@@ -2035,7 +2037,8 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
     if (def.x_full) { X = 0; X1 = SW; }
     const Wd = X1 - X, Hd = Y1 - Y;
     // AX-3 (chat 15b): every run of words the crop draws, in drawing order, for its alt (D4-211, D4-299); the arrows between
-    // the pillars are separators, not words
+    // the pillars are separators, not words. ED15c-2 (chat 15d): each piece with its boxes and its type, so the whole-run
+    // rule (video-frame.mjs, line_runs) joins the pieces a line draws side by side in one style
     const runs = await p.evaluate(([cx0, cy0, cx1, cy1]) => {
       const o = document.querySelector('.rp-spreadrow').getBoundingClientRect(), out = [];
       const tw = document.createTreeWalker(document.querySelector('.rp-spreadrow'), NodeFilter.SHOW_TEXT);
@@ -2043,7 +2046,11 @@ print(json.dumps({'newsprint': round(c['newsprint'] * 100, 1), 'charcoal': round
         const text = t.data.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
         if (!text || t.parentElement.closest('.rp-sep, defs, symbol, title, desc')) continue;
         const r = document.createRange(); r.selectNodeContents(t);
-        if ([...r.getClientRects()].some((q) => q.width > 0.5 && q.height > 0.5 && q.left - o.left < cx1 && q.right - o.left > cx0 && q.top - o.top < cy1 && q.bottom - o.top > cy0)) out.push({ text });
+        const qs = [...r.getClientRects()].filter((q) => q.width > 0.5 && q.height > 0.5);
+        if (!qs.some((q) => q.left - o.left < cx1 && q.right - o.left > cx0 && q.top - o.top < cy1 && q.bottom - o.top > cy0)) continue;
+        const cs = getComputedStyle(t.parentElement);
+        out.push({ text, size: Math.round(parseFloat(cs.fontSize) * 100) / 100, weight: cs.fontWeight, color: cs.color,
+          rects: qs.map((q) => [q.left - o.left, q.top - o.top, q.width, q.height].map((v) => Math.round(v * 100) / 100)) });
       }
       return out;
     }, [X, Y, X1, Y1]);

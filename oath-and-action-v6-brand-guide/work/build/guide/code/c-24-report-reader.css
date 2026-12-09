@@ -370,6 +370,10 @@
   .oa-spreads-prev, .oa-spreads-next, .oa-spreads-size-face {
     border-color: ButtonText;
   }
+  .oa-spreads-prev, .oa-spreads-next {
+    background-color: ButtonFace;
+    color: ButtonText;
+  }
   .oa-spreads-prev[aria-disabled="true"], .oa-spreads-next[aria-disabled="true"] {
     border-color: GrayText;
     color: GrayText;
