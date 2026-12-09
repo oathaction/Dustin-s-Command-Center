@@ -9642,6 +9642,14 @@ Board 3's answers applied, the six check faults and the alt word lists fixed, th
 
 B2 made in the opening, then the items before the read, the read across the seven Phase 4 chapters, the closing checks, the chapters page, the Gate 4 report and board, and the Phase 5 proposal, on "Oath & Action Brand Polish - Round 2" (DR-300). Handoff V45 sets the chat.
 
+| # | Decision | Source |
+|---|---|---|
+| DR-437 | Q16-1: the read's list of anything stated two ways comes to Dustin in this chat as soon as it is written, each item with today's words beside the proposed words, as B2's list did (DR-432); only those items wait for his word, the rest of the chat carries on, and his answers land before the final checks, so the closing checks and version 21 run once | Dustin, December 9: "As recommended", to the opening reply |
+| DR-438 | Q16-2: the closing checks rerun every scripted check of the Gate 3 report's section 9 table on the final build and exports, and the keyboard walks of the site's menu and the report reader by script; the accessibility lead's walks from boards 1 to 3 stand, since no control changed after them; DR-418's fresh simulated producer runs as one agent | The same message |
+| DR-439 | Q16-3: the creative director scores only what changed since each board (CD15d-N1, CD15d-S1 and the read's fixes), then scores the Gate 4 board; no full rescore of the seven chapters, since Phase 5's step 6 reviews every chapter | The same message |
+| DR-440 | Q16-4: where the Gate 4 report, board and Phase 5 proposal are built is decided by the room this chat has left after version 21, as DR-419 set for board 3; the main session says plainly when to hand off | The same message |
+| DR-441 | Chat 16's plan as posted: CD15d-N1 (chapter 25 prints each plate's numbered legend, shown while the switch is ticked, by chapter 23's path), CD15d-S1 (Rule 25.7's two posters as two named pieces, the editor's names), MS15d-1 (the main session's draft, the editor's read), the creative director's look, a strict build and the four-width check; the read by one editor run beside the check; Dustin's answers applied; the closing checks; version 21 by patch; the register, ledgers and handoff V46; about three agent runs with short resumed turns | The same message |
+
 ### Main session
 
 | # | Decision | Reason |

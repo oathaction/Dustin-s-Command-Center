@@ -3735,6 +3735,7 @@ def build(args):
     folio_right = f"Draft of {EDITION_DATE}"
     title_words = "Foundations draft" if only_foundations else "draft of " + scope[0].lower() + scope[1:]
     desc_words = f"{scope_long}, in draft."
+    search_words = ""
     # Gate 2 (D2-1702): the edition line, the cover's folio and the title in the editor's words, with the build's date
     if ed:
         # CD-A4: month, day and year joined by no-break spaces, so the date never breaks across a line
@@ -3744,6 +3745,8 @@ def build(args):
         folio_right = fill(ed["cover_folio"])
         title_words = fill(ed["title"])
         desc_words = fill(ed["description"])
+        # MS15d-1 (chat 16): the host's search tag, two to four plain sentences on what the page is, in the editor's words
+        search_words = fill(ed["search"]) if ed.get("search") else ""
     type_row = ("Inter Tight for display, Inter for reading and interface, Lora Italic for quoted lines. All three are published under the SIL Open "
                 "Font License 1.1 and load from Google Fonts in this draft.")
     if ed and fonts.ok:
@@ -3772,7 +3775,7 @@ def build(args):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Oath &amp; Action Brand Guide, Edition 06: {e(title_words)}</title>
-<meta name="description" content="Oath &amp; Action Brand Guide, Edition 06: the rules for everything Oath &amp; Action publishes. {e(desc_words)}">
+{f'<meta name="claude:search" content="{e(search_words)}">' + chr(10) if search_words else ""}<meta name="description" content="Oath &amp; Action Brand Guide, Edition 06: the rules for everything Oath &amp; Action publishes. {e(desc_words)}">
 <meta name="generator" content="work/build/scripts/phase-2/guide_build.py">
 <meta name="guide-build" content="{e(json.dumps({"chapters": sorted(chapters), "placeholders": sorted(set(STAGE_A) - set(chapters)), "tokens": "tokens.css" if tokens.final else "draft", "demo": bool(args.demo), "fonts": "embedded" if fonts.ok else "google", "start": bool(start)}))}">
 {fonts.head()}

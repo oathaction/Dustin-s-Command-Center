@@ -118,14 +118,67 @@ def kit_plate(aid):
     return json.loads(f.read_text())
 
 
-def app(aid, keys, switch=None):
+def app(aid, keys, switch=None, name=None):
     have = {v['key'] for v in kit_plate(aid).get('views', [])}
     miss = [k for k in keys if k not in have]
     if miss:
         raise Waiting(f'{aid} has no view {", ".join(miss)} yet (the design director’s Contracts, DD15-C4)')
     v = f' data-oa-app-views="{" ".join(keys)}"' if keys else ''
     sw = f' data-oa-app-switch="{switch}"' if switch else ''
-    return f'<div data-oa-app="{aid}"{v}{sw}></div>'
+    # AL13b-7: where a plate holds two switches, each names its picture ("Show the live area: …")
+    nm = f' data-oa-app-name="{_esc(name)}"' if name else ''
+    return f'<div data-oa-app="{aid}"{v}{sw}{nm}></div>'
+
+
+# CD15d-N1 (chat 16, DR-436, DR-441): the kit numbers each overlay's boxes and writes their words into the plate's views
+# (`legend`), but this chapter printed none, so a key named nothing a reader could read. Each placed frame with a switch now
+# prints its legend under it, by chapter 23's path (`legend()` there): a numbered list, the plate's own words, shown while
+# the switch is ticked and hidden with it, since the keys show only then. A frame placed with no switch prints none.
+LG_CSS = (f'.lg{{display:none;margin:8px 0 0;padding:0;list-style:none;{ctx.ty("caption")};color:var(--oa-color-text-secondary)}}'
+          '.lg li{margin:4px 0 0}.lw:has(input:checked) .lg{display:block}'
+          f'.lgn{{display:inline-block;min-width:1.5em;{ctx.ty("label")};color:var(--oa-color-text-primary)}}')
+
+
+def legend(aid, keys):
+    by = {v['key']: v for v in kit_plate(aid).get('views', [])}
+    seen = []
+    for k in keys:
+        for e in by.get(k, {}).get('legend', []):
+            if (e['n'], e['words']) not in seen:
+                seen.append((e['n'], e['words']))
+    return ('<ul class="lg">' + ''.join(f'<li><span class="lgn">{n}</span> {_esc(t)}</li>' for n, t in sorted(seen))
+            + '</ul>') if seen else ''
+
+
+def placed(aid, keys, switch=None):
+    """A frame and, where it has a switch, its legend (CD15d-N1)."""
+    a = app(aid, keys, switch)
+    lg = '' if switch == 'none' else legend(aid, keys)
+    return f'<div class="lw">{a}{lg}</div>' if lg else a
+
+
+# CD15d-S1 (chat 16, DR-436, DR-441): Rule 25.7's two posters stand as two named pieces, as the opener names its pieces:
+# the printed poster first, then the photograph form. Each piece holds its own frame and switch (named for its picture),
+# its name under the frame, then its legend. Side by side from 35.5em at one scale, the gap the kit's row draws (16 px);
+# under it, one to a row at the column's full width, as PHONE_STACK_257 stacked them (chat 15d). The editor's words:
+# W['poster_forms'][view] = {'name': the line under the frame, 'switch': the switch's name}
+PIECES_CSS = ('.pr2{display:flex;gap:16px;align-items:flex-start}.pr2>.pc2{flex:1 1 0;min-width:0}'
+              '@media (max-width:35.49em){.pr2{flex-direction:column}.pr2>.pc2{width:100%}}'
+              f'.pn2{{{ctx.ty("caption")};color:var(--oa-color-text-secondary);margin-top:8px}}')
+
+
+def pieces(aid, keys, switch=None):
+    names = w('W.poster_forms', None)
+    out = ''
+    for k in keys:
+        nm = names.get(k) if isinstance(names, dict) else None
+        if not isinstance(nm, dict) or not nm.get('name') or not nm.get('switch'):
+            STANDS.append(f'W.poster_forms.{k}')
+            nm = {'name': f'⟦W.poster_forms.{k}.name⟧', 'switch': f'⟦W.poster_forms.{k}.switch⟧'}
+        lg = '' if switch == 'none' else legend(aid, [k])
+        out += (f'<div class="pc2 lw">{app(aid, [k], switch, name=nm["switch"])}'
+                f'<p class="pn2">{_esc(nm["name"])}</p>{lg}</div>')
+    return f'<div class="pr2">{out}</div>'
 
 
 def _split_top(sel):
@@ -291,7 +344,8 @@ RULES = {
     '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),
     # DR-424 (chat 15d): the printed form (no photograph) first, then the photograph form a commissioned picture fills
-    '25.7': dict(apps=[('A48', ['poster', 'photograph'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4']), css=PHONE_STACK_257),   # CR-M4
+    # CD15d-S1 (chat 16): the two forms as two named pieces (pieces=True), in place of one row stacked by PHONE_STACK_257
+    '25.7': dict(apps=[('A48', ['poster', 'photograph'])], drawing='signscale', fail='crowded_date', related=(['06'], ['06.1', '06.4']), pieces=True, css=PIECES_CSS),   # CR-M4
     # 15c-GC-2 (chat 15d): the tent's views share one row, 80.6 and 163.4 px wide at a 360 px window, too narrow for a 13 px
     # key with a place clear of the standing faces' words, so the plate places them with no overlay (DD12b-Q3)
     '25.8': dict(apps=[('A49', ['flat', 'standing'])], switch='none', fail='upside_down', related=(['03'], ['03.2'])),
@@ -548,10 +602,11 @@ DRAWINGS = {'swatches': d_swatches, 'preflight': d_preflight, 'signscale': d_sig
 
 def correct(rid):
     r = RULES[rid]
-    parts = [app(a, keys, r.get('switch')) for a, keys in r['apps']]
+    # CD15d-N1 and S1 (chat 16): each frame with a switch prints its legend; Rule 25.7 places named pieces
+    parts = [(pieces if r.get('pieces') else placed)(a, keys, r.get('switch')) for a, keys in r['apps']]
     if r.get('drawing'):
         parts.append(DRAWINGS[r['drawing']]())
-    html = css(SC + r.get('css', '')) + '<div class="w">' + ''.join(parts) + '</div>'
+    html = css(SC + LG_CSS + r.get('css', '')) + '<div class="w">' + ''.join(parts) + '</div>'
     return spec(f's-25-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
                 notes='Drawn by the application kit.' if r['apps'] else 'A table this generator writes from the files it names.')
 
