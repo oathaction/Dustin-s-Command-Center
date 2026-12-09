@@ -75,7 +75,7 @@ The files behind version 21: `work/boards/phase-4/chat-16/20261209_Guide-Preview
 
 Master Brief section 6 sets the ship threshold at 4 on each of six criteria: Cr craft, Cl clarity, BF brand fidelity, U usefulness, EH evidence honesty and A accessibility. The creative director scored every Phase 4 item after its review, rescored after each fix pass, and looked again at the items each board's apply pass changed. In chat 16 the creative director scored only Rule 25.7's plate and chapter 25's legends again, so the read's other word changes carry no new score; Phase 5's reviews read every chapter (DR-439). The table gives each item's last score, read by `work/build/scripts/phase-4/gate_4_scores.py` from the score files in time order. Three later looks wrote their scores only in their Markdown reviews; the script copies those rows with the line each comes from.
 
-79 of the 81 items stand at 4 or more on all six criteria. The other two, K4 and C25-7, last scored under 4 by the creative director; each was then fixed at the creative director's own figures and closed on the main session's look, as the table says.
+All 81 items stand at 4 or more on all six criteria.
 
 | Item | Group | Cr | Cl | BF | U | EH | A | Last scored in |
 |---|---|---|---|---|---|---|---|---|
@@ -112,7 +112,7 @@ Master Brief section 6 sets the ship threshold at 4 on each of six criteria: Cr 
 | L8 on a landscape frame, Rule 12.3's plate (DR-382) (K1) | Board 2 apply pass | 4 | 4 | 4 | 4 | 5 | 4 | Chat 14d look |
 | L8 off the upright frames; the landscape exports (DR-382) (K2) | Board 2 apply pass | 4 | 4 | 4 | 5 | 5 | 4 | Chat 14d look |
 | Rule 16.10's storyboard with A38's opening and dated step (DR-380) (K3) | Board 2 apply pass | 4 | 5 | 4 | 5 | 4 | 4 | Chat 14d look |
-| Rule 16.11's plates and A21 with S04 at scale 2.4 (DR-381) (K4) | Board 2 apply pass | 4 | 3 | 4 | 4 | 5 | 4 | Chat 14d look; clarity 3 in chat 14d's look; closed on the main session's look after its one-word fix (D4-1031), not rescored by the creative director |
+| Rule 16.11's plates and A21 with S04 at scale 2.4 (DR-381) (K4) | Board 2 apply pass | 4 | 4 | 4 | 4 | 5 | 4 | Chat 16b confirmation; after clarity 3 in chat 14d's look |
 | Measure notes as legends under eleven frames (DR-378) (K5) | Board 2 apply pass | 4 | 4 | 4 | 4 | 5 | 5 | Chat 14d look |
 | S04's upright frame, version B (DR-373) (K6) | Board 2 apply pass | 4 | 4 | 4 | 5 | 5 | 4 | Chat 14d look |
 | S17's title and S95's card words (DR-386) (K7) | Board 2 apply pass | 4 | 4 | 4 | 4 | 5 | 4 | Chat 14d look |
@@ -150,7 +150,7 @@ Master Brief section 6 sets the ship threshold at 4 on each of six criteria: Cr 
 | A49, the table tent, flat and standing (C25-T) | Board 3 | 4 | 4 | 4 | 4 | 4 | 4 | Chat 15b rescore |
 | Chapter 25 whole, Rules 25.1 to 25.9 with its opener (C25) | Board 3 | 4 | 4 | 4 | 4 | 4 | 4 | Chat 15c third look; 20261205_Chat-15c-CD-Look.md, its "Third look" section |
 | The kit's exports A44 to A49 (AK3) | Board 3 | 4 | 4 | 4 | 4 | 4 | 4 | Chat 15c look |
-| Rule 25.7's plate, two named pieces with a switch each, off and on, at 1,440, 1,024, 390 and 360 px (C25-7) | Board 3 apply pass | 3 | 5 | 4 | 5 | 4 | 4 | Chat 16 second look; craft 3 in chat 16's second look; closed on the main session's look after CD16-M2 at the look's figures (D4-1362), not rescored by the creative director |
+| Rule 25.7's plate, two named pieces with a switch each, off and on, at 1,440, 1,024, 390 and 360 px (C25-7) | Board 3 apply pass | 4 | 5 | 4 | 5 | 4 | 4 | Chat 16b confirmation; after craft 3 in chat 16's second look |
 | Rule 24.3's drawing, the folios of pages 4, 8, 14 and 20 (15c-GC-3) (C24-3) | Board 3 apply pass | 4 | 4 | 4 | 4 | 4 | 4 | Chat 15d look |
 | Rule 25.8's tent plate with no overlay (15c-GC-2) (C25-8) | Board 3 apply pass | 4 | 4 | 4 | 4 | 4 | 4 | Chat 15d look |
 | Rule 25.3's explainer plate with its live-area keys (15c-GC-2) (C25-3) | Board 3 apply pass | 4 | 4 | 4 | 4 | 4 | 4 | Chat 15d look |
@@ -161,9 +161,9 @@ Master Brief section 6 sets the ship threshold at 4 on each of six criteria: Cr 
 | The arrow in Inter's own glyphs (DR-427) (B1, board 3) | Board 3 apply pass | 5 | 4 | 5 | 4 | 4 | 4 | Chat 15d look |
 | The legends under Rules 25.1, 25.4, 25.5, 25.6 and 25.7's frames with the switch on, at 1,440 and 390 px (CD15d-N1) (C25-LG) | Board 3 apply pass | 4 | 4 | 4 | 4 | 4 | 4 | Chat 16 second look |
 
-CONFIRM_PARAGRAPH
+The two items closed on the main session's look were confirmed in this chat: the creative director scored K4 (Rule 16.11's failure plate) and C25-7 (Rule 25.7's plate, both switches on) on version 21's page at 1,440 and 390 px, K4 at 4 on every criterion with 5 on evidence honesty, and C25-7 at 4 or more on every criterion with 5 on clarity and usefulness (`work/handoffs/phase-4/20261209_Chat-16b-CD-Scores.json`). The table reads both from that file.
 
-**The boards as pages.** The creative director scored board 2 at Craft 3, Clarity 4, Brand fidelity 4, Usefulness 3, Evidence honesty 3 and Accessibility 3 on its first read; its rescore after the fix turn left Craft at 3, and after a second pass it stood at 4 on all six (`work/handoffs/phase-4/20261204_Chat-14c-CD-Board-Review.md`). Board 3 scored 4 or more on all six at its first read, Evidence honesty at 5, with two must-fix changes made before it went out (`20261205_Chat-15c-CD-Board-Review.md`). Board 1 carries no page score: the creative director in chat 12b rescored C16-V, chapter 16's video rules, and ran the wall test again, which looks at chapter 21's views with the wordmark covered (DR-315), and the board went out after the main session's read. The Gate 4 board's score is in section 7 once the creative director has read it.
+**The boards as pages.** The creative director scored board 2 at Craft 3, Clarity 4, Brand fidelity 4, Usefulness 3, Evidence honesty 3 and Accessibility 3 on its first read; its rescore after the fix turn left Craft at 3, and after a second pass it stood at 4 on all six (`work/handoffs/phase-4/20261204_Chat-14c-CD-Board-Review.md`). Board 3 scored 4 or more on all six at its first read, Evidence honesty at 5, with two must-fix changes made before it went out (`20261205_Chat-15c-CD-Board-Review.md`). Board 1 carries no page score: the creative director in chat 12b rescored C16-V, chapter 16's video rules, and ran the wall test again, which looks at chapter 21's views with the wordmark covered (DR-315), and the board went out after the main session's read. BOARD_SCORE
 
 What the creative director asked you to weigh, from the looks since board 2:
 
@@ -336,7 +336,7 @@ The application kit's place in the package is new: Gate 3 placed the chart kit t
 
 ### The order of work, with your finishing pass inside it (DR-454)
 
-1. Your Gate 4 answers: R16-13 and CL16-1 if approved, each proved by its run order with every other export byte for byte.
+1. Your Gate 4 answers: R16-13 and CL16-1 if approved, each proved by its run order with every other export byte for byte, and the number form (B4) through each chapter's generator, proved by a text diff.
 2. The items already set for Phase 5: Rule 13.4's sentence on dashed lines (DR-339); a hinge headline on one card in each social series where the record holds a true pair, as DR-372 allows; Inter weighed for the working email's web-font readers, with Helvetica behind it (DR-377); L8's minimum on a video frame shown below true size (DR-398); EQ14-1, EQ14-3 and DF3 (DR-390); the slide file's fonts (EP15-4) and the atlas style's reach (ER15b-4) (DR-430); the token release 6.0.0 with the chart roles (G3-04); the placeholder words in chapter 27 (CD-S8).
 3. The assembly and the package (step 1 of the prompt): the single file, every download wired to a dated descriptive file name, the package generated from the same sources.
 4. Chapters 27 and 28, the asset index and the AI builder brief.
@@ -348,7 +348,7 @@ The application kit's place in the package is new: Gate 3 placed the chart kit t
 
 ### Chats and boards
 
-Phase 4 took nineteen chats against a plan of seven. Phase 5 is planned in four chats, with each one saying plainly when it should split.
+Phase 4 took nineteen chats against a plan of seven: each review chat covered two or three chapters, and each board's answers took a pass of their own. Phase 5 is planned in four chats and is likely to take six to nine. Chat 19 is the likeliest to split, into two or three, since its five reviews read all 28 chapters, two of them chapter by chapter at two widths. Chat 17 may split once if your answers and the items set for Phase 5 run long. Each chat says plainly when it should hand off.
 
 | Chat | What it does | Ends with |
 |---|---|---|
@@ -360,7 +360,7 @@ Phase 4 took nineteen chats against a plan of seven. Phase 5 is planned in four 
 
 ### Page weight
 
-Today's page weighs 15,400,150 bytes, 599,850 under 16 MB. Chapters 27 and 28 hold Gate 3's 200,000 bytes each until chat 17 measures their units, which puts the page at 15,800,150 bytes, 199,850 under 16 MB. Pointing the export links into the package lengthens their 77 paths, which by our estimate adds a few thousand bytes. Chapter 27 lists the package by class and links into it; the package's index lists every file. Every allocation stays a figure the build reports (DR-271).
+Today's page weighs 15,400,150 bytes, 599,850 under 16 MB. Chapters 27 and 28 hold Gate 3's 200,000 bytes each until chat 17 measures their units, which puts the page at 15,800,150 bytes, 199,850 under 16 MB. Pointing the export links into the package lengthens their 77 paths, which by our estimate adds a few thousand bytes. The Phase 5 items that change chapters (a hinge headline card, L8's minimum on a scaled video frame, Rule 13.4's sentence) are measured in chat 17 before they land. Chapter 27 lists the package by class and links into it; the package's index lists every file. Every allocation stays a figure the build reports (DR-271).
 
 ### Team and checks
 
@@ -390,7 +390,7 @@ Reply with the line under the tables to take every recommendation below, or name
 
 | # | Decision | The studio's recommendation |
 |---|---|---|
-| A1 | Phase 4 as built: chapters 16 and 20 to 25, the application kit's 47 content files (A01 to A49) and its 192 exports, the closing checks, as version 21 shows them | Approve them. 79 of the 81 scored items stand at 4 or more on all six criteria, and the other two are named in section 3. Every scripted check in the Gate 3 report's section 9 that ran passes but one, A43's PDF/UA-1, which is item B2; the quick check with photographs did not run (section 4); and the four-width check passes on version 21's page with 0 failures |
+| A1 | Phase 4 as built: chapters 16 and 20 to 25, the application kit's 47 content files (A01 to A49) and its 192 exports, the closing checks, as version 21 shows them | Approve them. Every one of the 81 scored items stands at 4 or more on all six criteria (section 3). Every scripted check in the Gate 3 report's section 9 that ran passes, the four-width check among them with 0 failures on version 21's page, and the quick check with photographs did not run (section 4). The PDF/UA-1 check, which came with chat 15's tools after Gate 3 (DR-402), fails on A43 alone, which is item B2 |
 | A2 | The Phase 5 proposal (section 9), with the application kit in the package | Approve it as proposed |
 | A3 | The handles and the web address while the newsletter and website are on hold (DR-365) | They ship in the delivered guide with their Illustrative label, and the relaunch checklist goes into the change and validation report's questions for you, each line naming where its answer lands |
 | A4 | The photograph commission (Q-04) | No commission before Gate 5. The labeled placeholders ship, chapter 16's rules stand, and Q-04 stays "not decided" until relaunch |
@@ -403,7 +403,7 @@ Reply with the line under the tables to take every recommendation below, or name
 | B1 | R16-13, the approved kit (PT16-1, EN15c-1): a chart label slot for a producer's explainer and data slide | A producer's explainer back and data slide drawn from invented data print no "Illustrative data" on the chart (DR-360). Both place the chart kit's SVG alone (`print-piece.mjs` `place_chart`, `slide-deck.mjs` `data`), and the label lives in the kit's HTML figure. The research brief has a `chart_label` slot; these two have none. The explainer carries its Illustrative chip at each face's kicker, and the slide at its section label | A `chart_label` slot on the explainer's chart and the data slide that prints "Illustrative data" in a chip, as the research brief draws it, for a producer's files (A90 to A99); A45 to A49 leave it empty, so every approved export stays byte for byte; the README's recipes "A print piece" and "A slide" each gain the line "A chart drawn from invented data carries 'Illustrative data' (`chart_label`)." Recommended: yes, made in Phase 5's first chat (DR-455) |
 | B2 | CL16-1, an approved export: A43, the LinkedIn document, and PDF/UA-1 | The LinkedIn document, A43, fails veraPDF's PDF/UA-1 check on two clauses: no PDF/UA identification (clause 5), and 13 pieces of content neither tagged nor marked as artifacts (clause 7.1). Chat 14 built it as a tagged PDF before chat 15's tools brought PDF/UA-1 to the reading PDFs, and board 2 approved it (DR-371) | The kit's document renderer, `document.mjs`, adds the PDF/UA step that chapters 24 and 25's reading PDFs already run (`pdf_tags.py --ua`). Proved in scratch this chat: veraPDF passes, and the six pages match today's file pixel for pixel; the file grows from 179,122 to 179,871 bytes. Recommended: yes, made in Phase 5's first chat (DR-455) |
 | B3 | Q-12, when the trademark clearance runs | Your answer: a trademark attorney clears OATH & ACTION, the monogram and the standalone ampersand "before Phase 5's release", and chapter 04 says the clearance is pending until the attorney reports (DR-291) | Read "release" as the public relaunch. Gate 5 does not wait on the attorney: the deliverables come to you with chapter 04's sentence as it stands, and the clearance runs before the marks go public. Recommended: yes |
-| B4 | ED16-S1, how four-digit sizes are written, in approved chapters | Sizes print with and without a comma, sometimes in one rule: 1,440 ten times and 1440 52 times; 1,080 51 times and 1080 13; 1,920 23 times and 1920 seven times. No rule sets the form | Pixel and point sizes without a comma, as file names and code write them ("1440 px", "1080 by 1350 px"); every other number from 1,000 up with one ("15,400,150 bytes", "1,036,345 votes"). Your finishing pass applies it by script, and chapter 02's H06 gains one sentence: "Write a pixel or point size without a comma, as in 1440 px, and every other number from 1,000 up with one, as in a 1,200-word article." This report keeps today's form until you answer. Recommended: yes |
+| B4 | ED16-S1, how four-digit sizes are written, in approved chapters | Sizes print with and without a comma, sometimes in one rule: 1,440 ten times and 1440 52 times; 1,080 51 times and 1080 13; 1,920 23 times and 1920 seven times. No rule sets the form | Pixel and point sizes without a comma, as file names and code write them ("1440 px", "1080 by 1350 px"); every other number from 1,000 up with one ("15,400,150 bytes", "1,036,345 votes"). Phase 5's first chat applies it by script through each chapter's generator, chapter 06 through the systems chain, and proves by a text diff that only the numbers moved. A script's count finds about 147 places: 130 in the words of chapters 06, 09, 12, 16, 22, 23 (102 of them) and 25, and 17 in alts and captions. Words drawn inside the kit's frames and exports are listed first and wait for your word. Chapter 02's H06 gains one sentence: "Write a pixel or point size without a comma, as in 1440 px, and every other number from 1,000 up with one, as in a 1,200-word article." This report keeps today's form until you answer. Recommended: yes |
 | B5 | Anything else in approved work | Nothing else came up in this chat. Version 21 stands as the closing checks passed it | Nothing to answer |
 
 ### Group C: the low items, each with its default
@@ -421,7 +421,7 @@ Reply with the line under the tables to take every recommendation below, or name
 
 > Gate 4: items A1 to A5 and C1 as recommended; and by name, items B1, B2, B3 and B4 as recommended.
 
-**What you approve at this gate.** Phase 4 as built, with the application kit and its exports; the chart label slot (R16-13) and the LinkedIn document's fix (CL16-1), each made in Phase 5's first chat; the trademark clearance before relaunch; the number form; and the Phase 5 proposal with its defaults. Phase 5 starts in a new chat after your reply.
+**What you approve at this gate.** Phase 4 as built, with the application kit and its exports; the chart label slot (R16-13) and the LinkedIn document's fix (CL16-1), each made in Phase 5's first chat; the trademark clearance before relaunch; the number form, made in Phase 5's first chat; and the Phase 5 proposal with its defaults. Phase 5 starts in a new chat after your reply.
 
 ## 11. Change log
 
