@@ -364,13 +364,13 @@ const pct = (s) => s.replace(/(\d)\s*%/g, '$1 percent');
 const carried = (A, t) => { const x = pct(norm(t)); const e = x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(^|[^\\w.])${e}(?![\\w]|\\.\\d)`).test(A) || (/^\W|\W$/.test(x) && A.includes(x)); };
 
-// B2 (DR-428, chat 15d): the whole-run rule, behind a switch that is off by default until Dustin's word on B2's list
-// (DR-432). Off, a word is each text node the frame draws, as above, so a run split by markup ("03 The" and "bill" glued
-// to its label chip) passes when its pieces stand anywhere in the alt. On, the pieces a line draws side by side in one
-// style join into one run first, and the alt must hold the whole run, as the line draws it: "03 The" with "bill"
-// elsewhere fails. Switched on for a whole build by OA_ALT_WHOLE_RUN=1 (oa-app.mjs passes the environment to each
-// application's process), or for one call by alt_misses(words, alt, { whole: true }).
-export const WHOLE_RUN = /^(1|on|true|yes)$/i.test(process.env.OA_ALT_WHOLE_RUN || '');
+// B2 (DR-428, chat 15d; on by default since chat 16, DR-435): the whole-run rule. The pieces a line draws side by side
+// in one style join into one run first, and the alt must hold the whole run, as the line draws it: "03 The" with "bill"
+// elsewhere fails. Off, a word is each text node the frame draws, as above, so a run split by markup ("03 The" and "bill"
+// glued to its label chip) passes when its pieces stand anywhere in the alt. The rule is on for every application; set
+// OA_ALT_WHOLE_RUN=0 for one build only to compare against the old reading (oa-app.mjs passes the environment to each
+// application's process). alt_misses(words, alt, { whole: true }) turns it on for one call.
+export const WHOLE_RUN = !/^(0|off|false|no)$/i.test(process.env.OA_ALT_WHOLE_RUN || '');
 // ED15c-2 (chat 15d): chapters 24 and 25's renderers (report-page.mjs for A44, print-piece.mjs, slide-deck.mjs) use the
 // rule now, whatever the switch says: each calls whole_runs() as it renders, in its application's own process, so every
 // alt_misses() call of that build (kit-frame.mjs's AX-3 list and alt check included) reads whole runs

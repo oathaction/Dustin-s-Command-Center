@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-09T01:35:29.724Z",
+ "written": "2026-12-09T14:54:59.453Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -58,7 +58,7 @@
   "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
   "work/build/app-kit/renderers/social-post.mjs": "37a0e93686e058c7570af08f00fcca170142c44eb386052d330a061675271e4c",
   "work/build/app-kit/renderers/social.mjs": "63028e83ab7cfb131fe4ee3ba37f2b3824d6cd661b1e696bf24600ba94fa0fe5",
-  "work/build/app-kit/renderers/video-frame.mjs": "792c97248dd0b37fcca793b0cfe416cb008ab9f7a1c34d180e580ced23ad5c49",
+  "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
   "work/build/app-kit/specs/a36-instagram-story.json": "2a4c66f5a4bc18d84757dd6fde6021083d9091be492dd95e2ff204d97ed88f71",

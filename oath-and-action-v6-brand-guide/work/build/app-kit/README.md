@@ -348,6 +348,10 @@ python3 -I work/build/app-kit/tools/pdf_tags.py FILE.pdf ["Document title"] [--m
   card, the feed test on a card's sign-off, a card's short source line in three lines or fewer, each video frame's
   safe-area twin and the email's full captures. An application the kit faulted fails here too, and its views are not read.
 - **`tools/pdf_tags.py`** without `--write` reports and never writes; `--write` is the PDF's last step in the build.
+- **The alt check**, inside every build, reads whole runs. The pieces a line draws side by side in one style join into
+  one run first, and the alt carries the run only when it holds all of it as the line draws it, so "03 The" fails when
+  "bill" stands elsewhere in the alt. It runs on every application (DR-435). `OA_ALT_WHOLE_RUN=0` turns it off for one
+  build, only to compare a result against the old reading.
 
 ## When a check fails
 

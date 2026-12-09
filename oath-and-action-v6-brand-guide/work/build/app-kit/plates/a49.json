@@ -3,7 +3,7 @@
  "type": "print-piece",
  "title": null,
  "css": "print-piece.css",
- "written": "2026-12-09T01:28:58.226Z",
+ "written": "2026-12-09T15:02:12.137Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the two faces",
  "words": [
@@ -81,7 +81,7 @@
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
   "work/build/app-kit/renderers/print-piece.mjs": "732302288facd56242172a3d3e4e52e705e54f64ac1ce9522693943d1f0d8f51",
   "work/build/app-kit/renderers/report-page.mjs": "9acbc300af1a6ef60351501e9cdfb698a19ff1cab610a040b128f7282433a346",
-  "work/build/app-kit/renderers/video-frame.mjs": "792c97248dd0b37fcca793b0cfe416cb008ab9f7a1c34d180e580ced23ad5c49",
+  "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",
   "work/build/app-kit/specs/a49-table-tent.json": "ce308bc7f72a21c8dbc81721d82a6f0e7979b72c8716e42ce4b32705279f6b63",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
