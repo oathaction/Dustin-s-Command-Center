@@ -7,7 +7,7 @@ The main session wrote MAP, MOVES and BUNDLES below after reading all 253 findin
   A    inside approved scope; made in the apply pass after Dustin approves the plan
   A2   inside approved scope, example copy or spacing inside an approved export; the export is drawn again
   G    an answer Dustin has already given and no chat has made
-  B    approved work, by name: the bundle it belongs to (B01 to B34)
+  B    approved work, by name: the bundle it belongs to (B01 to B36)
   C    locked identity, by name (C1 to C5)
   D    left for Dustin's finishing pass (DR-454)
   H    held for another step: 17 (Phase 5's first chat), R (relaunch), V (the atlas's V7.1 list), P (a printed proof)
@@ -71,6 +71,8 @@ BUNDLES = OrderedDict([
     ('B32', (10, 'The video rules', 'Rules 16.10, 16.11 and 23.13; DR-380 and DR-381; exports A21 and A38 with their caption files', True, 'Yes')),
     ('B33', (0, 'The guide’s own search', 'The guide’s shell and chapter 20’s long plates', False, 'Yes')),
     ('B34', (0, 'The loop page’s drawing at one and a half times', 'Exports A14 and A19; chapter 21’s loop plates', False, 'Hold until the apply pass weighs the page: it costs about 30,000 bytes for each set of frames')),
+    ('B35', (9, 'The icons at the sizes they live at', 'The pillar icons CL-019 to CL-022 (DC-02, DR-111), Rules 09.3, 10.4 and 10.9 (DR-179, DR-209), the 24 px fits of CL-032 and CL-039, and the Search icon (DR-168)', True, 'Yes: the shapes stay as approved; the line and the pixel fit change')),
+    ('B36', (9, 'The Act icon as a person taking part', 'The Act icon, CL-022, which Dustin chose twice with its set', True, 'On sight of the drawing: the studio recommends it if the sketch holds at 16 and 24 px')),
     ('C1', (9, 'The lockmark: smooth masters on the approved proportions', 'Locked identity: the lockmark’s geometry (DR-131, DR-181)', True, 'Yes, on sight of the five sizes')),
     ('C2', (9, 'The wordmark’s 16 px and 24 px masters redrawn', 'Locked identity: the wordmark’s small masters', True, 'Yes, on sight of the five sizes')),
     ('C3', (9, 'Master files for lockups L4, L5, L6 and L7', 'Locked identity: new master files drawn from the approved masters', True, 'Yes')),
@@ -105,6 +107,12 @@ MAP = {
  'FE2-14': (0, 'A', _, 'A month joined to its year in two plates'), 'FE2-15': (0, 'A', _, 'The opening mark hangs in chapter 13’s opener'),
  'FE2-16': (9, 'B', 'B30', 'Rule 08.2 gains "Never a control"'), 'FE2-17': (8, 'B', 'B13', 'The poster’s date and its colon'),
  'FE2-18': (0, 'D', _, 'Worth doing only if tokens 6.0.0 reopens line heights'),
+ 'FE2-19': (9, 'B', 'B35', 'A drawing for the pillar row at 48 px with a 2 px line'), 'FE2-20': (9, 'B', 'B36', ''),
+ 'FE2-21': (9, 'B', 'B35', 'From 2x, the 24 px symbols draw with a heavier line'), 'FE2-22': (9, 'B', 'B35', 'Rule 10.9 gains a seventh look-alike group'),
+ 'FE2-23': (9, 'B', 'B35', 'Rule 10.9: in a list where three rows carry a page or a card, the words stand alone'),
+ 'FE2-24': (9, 'B', 'B35', 'Two 24 px fits brought toward the rest'), 'FE2-25': (9, 'B', 'B35', 'The Search ring on whole pixels'),
+ 'FE2-26': (0, 'A', _, 'A caption for chapter 10\u2019s opener'),
+ 'FE2-27': (0, 'D', _, 'Household income as a banknote in place of an envelope: one reviewer\u2019s reading of an approved drawing'),
  'FE3-01': (1, 'B', 'B01', ''),
  'FE3-02': (3, 'A2', _, 'The Act page’s "How to send a comment" in six steps; the research lead confirms the statute’s words'),
  'FE3-03': (4, 'B', 'B10', 'Its intro words and link are inside scope (FE12-04, FE6-20)'), 'FE3-04': (3, 'B', 'B09', ''), 'FE3-05': (5, 'B', 'B13', ''),
