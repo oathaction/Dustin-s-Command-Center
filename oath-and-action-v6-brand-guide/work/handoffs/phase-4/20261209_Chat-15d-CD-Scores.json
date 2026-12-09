@@ -171,9 +171,9 @@
    "key": "C25-3",
    "name": "Rule 25.3's explainer plate with its live-area keys (15c-GC-2)",
    "anchor": "#rule-25-3 (s-25-3-correct)",
-   "stage": "Phase 4, chat 15d look",
+   "stage": "Phase 4, chat 15d second pass",
    "scores": {
-    "craft": 3,
+    "craft": 4,
     "clarity": 4,
     "brand_fidelity": 4,
     "usefulness": 4,
@@ -181,34 +181,52 @@
     "accessibility": 4
    },
    "reasons": {
-    "craft": "With the live area on, the back's key '1' now sits inside the bar chart beside the 9s of Closed and Partially closed, at 38 px on a 1,440 px screen the largest numeral on that face; it left the top corner to make room (2x crop).",
-    "clarity": "The overlay is off when the page loads, and its dashed line shows with the key, so the default view reads as before.",
-    "brand_fidelity": "The plate's faces are unchanged.",
-    "usefulness": "The plate still shows both faces at a little over two-fifths of true size.",
-    "evidence_honesty": "The default view is the explainer as printed; the risk to the chart's reading is the craft fault above.",
-    "accessibility": "The keys now read at 38.3, 14.9 and 13.3 px at 1,440, 390 and 360 px, up from 18.1, 7.1 and 6.3, so 15c-GC-2 is met."
+    "craft": "The plate places the front and back with no overlay and no switch at 1,440, 390 and 360 px, so no mark sits inside the back's bar chart (true size, and the back at 2x).",
+    "clarity": "The back's chart shows its six bars and their values and nothing else, and the caption names both faces.",
+    "brand_fidelity": "The faces are unchanged.",
+    "usefulness": "The plate shows both faces at a little over two-fifths of true size, and Rule 25.1's grid plate still teaches the 0.5 in line on the same sheet.",
+    "evidence_honesty": "The chart carries only its data and labels.",
+    "accessibility": "The page offers no control whose result a reader cannot read, and the frames keep their scales (0.431, 0.168, 0.150) with no sideways scroll."
    },
    "chat_15c": null,
-   "specimens_under_the_bar": [
-    "s-25-3-correct"
-   ],
-   "must_fix": [
-    "CD15d-M1"
-   ],
+   "specimens_under_the_bar": [],
+   "must_fix": [],
    "should_fix": [],
-   "must_fix_count": 1,
+   "must_fix_count": 0,
    "should_fix_count": 0,
-   "ready": false,
-   "to_lift": {
-    "craft": "CD15d-M1: take the switch off this plate as for 25.8, or place the back's key outside the chart's plot area at 13 px or more at 360 px."
-   },
-   "fell_from_pass": false
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false,
+   "first_look": {
+    "scores": {
+     "craft": 3,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "reasons": {
+     "craft": "With the live area on, the back's key '1' now sits inside the bar chart beside the 9s of Closed and Partially closed, at 38 px on a 1,440 px screen the largest numeral on that face; it left the top corner to make room (2x crop).",
+     "clarity": "The overlay is off when the page loads, and its dashed line shows with the key, so the default view reads as before.",
+     "brand_fidelity": "The plate's faces are unchanged.",
+     "usefulness": "The plate still shows both faces at a little over two-fifths of true size.",
+     "evidence_honesty": "The default view is the explainer as printed; the risk to the chart's reading is the craft fault above.",
+     "accessibility": "The keys now read at 38.3, 14.9 and 13.3 px at 1,440, 390 and 360 px, up from 18.1, 7.1 and 6.3, so 15c-GC-2 is met."
+    },
+    "must_fix": [
+     "CD15d-M1"
+    ],
+    "to_lift": {
+     "craft": "CD15d-M1: take the switch off this plate as for 25.8, or place the back's key outside the chart's plot area at 13 px or more at 360 px."
+    }
+   }
   },
   {
    "key": "C25-G",
    "name": "A45's grid proof with the editor's samples",
    "anchor": "work/build/exports/phase-4/20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png",
-   "stage": "Phase 4, chat 15d look",
+   "stage": "Phase 4, chat 15d second pass",
    "scores": {
     "craft": 4,
     "clarity": 4,
@@ -219,7 +237,7 @@
    },
    "reasons": {
     "craft": "The H3, Quote and Body samples set whole phrases, and the longest, the Body line, ends well inside the panel (proof at 0.5 and 1x).",
-    "clarity": "Each style now shows a phrase a reader can finish; the Headline sample still ends on a comma (CD15d-S2).",
+    "clarity": "Every sample now ends on a word: the Headline sample reads 'Open primaries' above the whole line in H3 (new proof at 1x).",
     "brand_fidelity": "Each sample sets in the explainer's own words and faces.",
     "usefulness": "A producer sees each style at work in a full phrase.",
     "evidence_honesty": "The samples quote the front as printed.",
@@ -228,14 +246,25 @@
    "chat_15c": null,
    "specimens_under_the_bar": [],
    "must_fix": [],
-   "should_fix": [
-    "CD15d-S2"
-   ],
+   "should_fix": [],
    "must_fix_count": 0,
-   "should_fix_count": 1,
+   "should_fix_count": 0,
    "ready": true,
    "to_lift": {},
-   "fell_from_pass": false
+   "fell_from_pass": false,
+   "first_look": {
+    "scores": {
+     "craft": 4,
+     "clarity": 4,
+     "brand_fidelity": 4,
+     "usefulness": 4,
+     "evidence_honesty": 4,
+     "accessibility": 4
+    },
+    "should_fix": [
+     "CD15d-S2"
+    ]
+   }
   },
   {
    "key": "C24-O",
@@ -394,7 +423,7 @@
   "C25-7": 4,
   "C24-3": 4,
   "C25-8": 4,
-  "C25-3": 3,
+  "C25-3": 4,
   "C25-G": 4,
   "C24-O": 4,
   "C24-12F": 4,
@@ -408,7 +437,8 @@
    "items": [
     "C25-3"
    ],
-   "what_and_fix": "Where: s-25-3-correct with 'Show the live area' on. What: 15c-GC-2's fix sized the keys from the frame's least draw (13.3 px at 360 px) and moved the back's key from the top corner to 572,286, inside the bar chart beside the 9s of Closed and Partially closed; at 1,440 px it draws 38 px, the largest numeral on the face, and the guide prints no legend for it. Fix: take the switch off this plate as the engineer did for 25.8 (DD12b-Q3); Rule 25.1's grid plate already draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay, so no word changes. If the switch must stay, place the back's key on ground outside the chart's plot area at 13 px or more at 360 px."
+   "what_and_fix": "Where: s-25-3-correct with 'Show the live area' on. What: 15c-GC-2's fix sized the keys from the frame's least draw (13.3 px at 360 px) and moved the back's key from the top corner to 572,286, inside the bar chart beside the 9s of Closed and Partially closed; at 1,440 px it draws 38 px, the largest numeral on the face, and the guide prints no legend for it. Fix: take the switch off this plate as the engineer did for 25.8 (DD12b-Q3); Rule 25.1's grid plate already draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay, so no word changes. If the switch must stay, place the back's key on ground outside the chart's plot area at 13 px or more at 360 px.",
+   "status": "Closed in the second pass: made by the main session (RULES['25.3'], switch='none', commit 9f2ef36a); s-25-3-correct checked at 1,440, 390 and 360 px."
   }
  },
  "should_fix": {
@@ -417,21 +447,23 @@
    "owner": "The main session (the plate's markup), the editor (the words)",
    "items": [
     "C25-7"
-   ]
+   ],
+   "status": "Open; to the register for chat 16 (the main session's call: new words and kit markup)."
   },
   "CD15d-S2": {
    "what_and_fix": "A45's grid: the Headline sample reads 'Open primaries,' and its trailing comma now sits over the whole line in H3. Set `grid.samples.headline` to 'Open primaries'.",
    "owner": "The editor (`phase4_ch25_words.py`)",
    "items": [
     "C25-G"
-   ]
+   ],
+   "status": "Closed in the second pass: made (grid.samples.headline 'Open primaries', commit 9f2ef36a); the new grid proof checked at 1x."
   }
  },
  "not_fixed": {
   "CD15d-N1": {
    "what_and_fix": "The live-area legend ('Live area: every word sits 0.5 in or more inside the trim.') never prints on the page, so the key '1' on chapter 25's live-area plates names nothing a reader can read; true before this pass. Print the legend beside the switch, or draw the overlay with no numeral where it has one key.",
    "owner": "The main session to decide",
-   "status": "Open; outside this pass's changes; chapters 16 to 23 not checked"
+   "status": "Open; to the register for chat 16 (the main session's call: it predates the pass and reaches five plates)."
   }
  },
  "earlier_shoulds": {
@@ -455,5 +487,45 @@
   "The editor's alts against their plates; none looked wrong in a picture.",
   "A keyboard walk, a screen reader and 1,024 px.",
   "A contrast probe of my own beyond computed colors; the figures quoted are the main session's."
+ ],
+ "second_look": "chat 15d",
+ "second_look_basis": "Commit 9f2ef36a; the page of record work/boards/phase-4/chat-15d/20261209_Guide-Preview-V20.html (strict, 0 warnings, 15,395,211 bytes); the specimen file s-25-3-correct.html read first; the new grid proof work/build/exports/phase-4/20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png at 1x; one browser after browsers.sh said 'OK to open one', s-25-3-correct at 1,440, 390 and 360 px at DPR 2, closed at the end. Finished 02:24 UTC by date -u. Only C25-3 and C25-G are rescored.",
+ "second_look_closed": {
+  "CD15d-M1": "Closed in the second pass: made by the main session (RULES['25.3'], switch='none', commit 9f2ef36a); s-25-3-correct checked at 1,440, 390 and 360 px.",
+  "CD15d-S2": "Closed in the second pass: made (grid.samples.headline 'Open primaries', commit 9f2ef36a); the new grid proof checked at 1x."
+ },
+ "second_look_totals": {
+  "items_rescored": 2,
+  "pass": 10,
+  "under_4": [],
+  "open_shoulds": [
+   "CD15d-S1"
+  ],
+  "open_not_fixed": [
+   "CD15d-N1"
+  ],
+  "ready": [
+   "C25-P",
+   "C25-7",
+   "C24-3",
+   "C25-8",
+   "C25-3",
+   "C25-G",
+   "C24-O",
+   "C24-12F",
+   "C25-O",
+   "B1"
+  ],
+  "not_ready": []
+ },
+ "second_look_tested": [
+  "Read s-25-3-correct.html's attributes: data-oa-app-switch=\"none\".",
+  "Viewed the new grid proof's samples at 1x.",
+  "One browser after browsers.sh said 'OK to open one', closed at the end: s-25-3-correct at 1,440, 390 and 360 px at DPR 2, viewed at true size and the back at 2x; each frame's scale, the count of switches and keys (0 and 0) and any sideways scroll."
+ ],
+ "second_look_not_tested": [
+  "The half-size grid picture, written but not opened.",
+  "Rule 25.1's plate on the page.",
+  "The grid proof's PDFs."
  ]
 }

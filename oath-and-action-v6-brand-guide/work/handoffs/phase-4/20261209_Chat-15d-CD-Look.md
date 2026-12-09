@@ -68,20 +68,20 @@ All pictures are in `/tmp/claude-0/s/910317477988/scratchpad/c15d/cd/pics/`. The
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| CD15d-M1 | This look, C25-3 craft 3 | `s-25-3-correct`, A45 `back` overlay key at 572,286 (`print-piece.mjs`; plate switch in `phase4_ch25_build.py` `RULES['25.3']`) | With the live area on, the back's "1" (38 px at 1,440) sits inside the bar chart beside two value labels. It is the largest numeral on the face and reads as a value. The guide prints no legend for the key | **Owner: the main session.** Take the switch off this plate, `switch='none'` as for 25.8 (DD12b-Q3): Rule 25.1's grid plate already draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay. If the switch must stay, the engineer moves the back's key onto ground outside the chart's plot area and keeps 13 px at 360 | A creative director makes no edits | Open |
+| CD15d-M1 | This look, C25-3 craft 3 | `s-25-3-correct`, A45 `back` overlay key at 572,286 (`print-piece.mjs`; plate switch in `phase4_ch25_build.py` `RULES['25.3']`) | With the live area on, the back's "1" (38 px at 1,440) sits inside the bar chart beside two value labels. It is the largest numeral on the face and reads as a value. The guide prints no legend for the key | **Owner: the main session.** Take the switch off this plate, `switch='none'` as for 25.8 (DD12b-Q3): Rule 25.1's grid plate already draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay. If the switch must stay, the engineer moves the back's key onto ground outside the chart's plot area and keeps 13 px at 360 | A creative director makes no edits | Made by the main session (`switch='none'`, commit 9f2ef36a); closed in the second pass |
 
 ## Shoulds
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| CD15d-S1 | This look, C25-7 | `s-25-7-correct` at 390 and 360 px | Stacked, the two posters carry no names, and the caption that tells them apart comes only after the 13-row table | Name each form under its frame, as the opener names its pieces: the printed poster first, then the photograph form. Main session for the markup, the editor for the words | No edits in a look | Open |
-| CD15d-S2 | This look, C25-G | A45 `grid`, `grid.samples` in `phase4_ch25_words.py` | The Headline sample reads "Open primaries," and its trailing comma now sits over the whole line in H3 | Editor: set the Headline sample to "Open primaries" | No edits in a look | Open |
+| CD15d-S1 | This look, C25-7 | `s-25-7-correct` at 390 and 360 px | Stacked, the two posters carry no names, and the caption that tells them apart comes only after the 13-row table | Name each form under its frame, as the opener names its pieces: the printed poster first, then the photograph form. Main session for the markup, the editor for the words | No edits in a look | Open; to the register for chat 16 (main session's call) |
+| CD15d-S2 | This look, C25-G | A45 `grid`, `grid.samples` in `phase4_ch25_words.py` | The Headline sample reads "Open primaries," and its trailing comma now sits over the whole line in H3 | Editor: set the Headline sample to "Open primaries" | No edits in a look | Made (`grid.samples.headline`, commit 9f2ef36a); closed in the second pass |
 
 ## Not fixed
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| CD15d-N1 | This look, a text search of the page of record | Every chapter 25 plate with "Show the live area" | The A45 plate's legend, "Live area: every word sits 0.5 in or more inside the trim.", never prints on the page, so the key "1" names nothing a reader can read. This was true before this pass | Print the legend beside the switch, or draw the overlay with no numeral where it has one key. Main session to decide | Outside this pass's changes; not checked in chapters 16 to 23 | Open, for the main session |
+| CD15d-N1 | This look, a text search of the page of record | Every chapter 25 plate with "Show the live area" | The A45 plate's legend, "Live area: every word sits 0.5 in or more inside the trim.", never prints on the page, so the key "1" names nothing a reader can read. This was true before this pass | Print the legend beside the switch, or draw the overlay with no numeral where it has one key. Main session to decide | Outside this pass's changes; not checked in chapters 16 to 23 | Open; to the register for chat 16 (main session's call) |
 
 ## Risks for Dustin to weigh
 
@@ -110,3 +110,40 @@ The printed poster leaves about 470 pt of Newsprint between the line under the h
 - I did not read the editor's alts against their plates, since none looked wrong in a picture.
 - No keyboard walk, no screen reader, no 1,024 px view.
 - No contrast probe of my own beyond the computed colors. The figures quoted are the main session's.
+
+## Second pass
+
+Written December 9, 2026, finished at 02:24 UTC by `date -u`, on commit 9f2ef36a and its page of record (15,395,211 bytes, strict, 0 warnings). DR-394 allows a second look at an item under 4, and this one covers two items, C25-3 and C25-G.
+
+**CD15d-M1 is closed.** `s-25-3-correct` now carries `data-oa-app-switch="none"`. At 1,440, 390 and 360 px the plate places A45's front and back with no switch and no overlay, at the same scales as before (0.431, 0.168, 0.150), with no sideways scroll. The back's chart now shows its six bars and their values and nothing else. Rule 25.1's grid plate still teaches the 0.5 in line.
+
+**CD15d-S2 is closed.** A45's grid proof sets the Headline sample as "Open primaries", with no trailing comma, above the whole line in H3.
+
+| Item | First look | Second pass | Why |
+|---|---|---|---|
+| C25-3, the explainer plate | 3 4 4 4 4 4 | 4 4 4 4 4 4 | No mark sits in the chart, and no control is left whose result a reader cannot read |
+| C25-G, A45's grid proof | 4 4 4 4 4 4 | 4 4 4 4 4 4 | Every sample now ends on a word |
+
+**All 10 changed items now pass.** S1 and N1 go to the register for chat 16, by the main session's call.
+
+Pictures, in `/tmp/claude-0/s/910317477988/scratchpad/c15d/cd/pics/`:
+
+- `pairs/pass2-s-25-3-all-1x.png`, the plate at all three widths at true size
+- `pairs/pass2-s-25-3-1440-back-2x.png`, the back at 2x
+- `a45-grid-samples-pass2-1x.png` and `a45-grid-pass2-half.png`, the grid proof
+- `shots-pass2/measures.json`
+
+**Tested.**
+
+- Read the specimen file's attributes.
+- Viewed the new grid proof's samples at 1x.
+- Opened one browser after browsers.sh said "OK to open one" and closed it at the end.
+  - It covered `s-25-3-correct` at 1,440, 390 and 360 px at DPR 2.
+  - It read each frame's scale, the count of switches and keys (0 and 0) and any sideways scroll.
+
+**Not tested.**
+
+- The half-size grid picture, which I wrote but did not open.
+- Rule 25.1's plate on the page.
+- The grid proof's PDFs.
+
