@@ -283,7 +283,10 @@ SHEET = (f'.sh{{display:flex;gap:16px;flex-wrap:wrap}}.sh>div{{width:12rem;aspec
 RULES = {
     '25.1': dict(apps=[('A45', ['grid'])], fail='small_foot', related=(['06', '07'], ['06.2', '07.1'])),
     '25.2': dict(apps=[], drawing='swatches', fail='screen_tint', related=(['05'], ['05.1', '05.2'])),
-    '25.3': dict(apps=[('A45', ['front', 'back'])], fail='wrong_title', related=(['13', '14'], ['13.2', '14.2'])),
+    # CD15d-M1 (chat 15d): with the keys sized for 13 px (15c-GC-2), the back's key could find room only inside the bar
+    # chart, where its numeral read as a value; the plate places the faces with no overlay (DD12b-Q3), as 25.8 does. Rule
+    # 25.1's grid plate draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay
+    '25.3': dict(apps=[('A45', ['front', 'back'])], switch='none', fail='wrong_title', related=(['13', '14'], ['13.2', '14.2'])),
     '25.4': dict(apps=[('A46', ['letter'])], fail='address', related=(['03', '08'], ['03.2', '08.2'])),
     '25.5': dict(apps=[('A47', ['cover', 'content'])], fail='red_on_prussian', related=(['05'], ['05.3'])),
     '25.6': dict(apps=[('A47', ['data'])], fail='red_blue', related=(['14'], ['14.7'])),

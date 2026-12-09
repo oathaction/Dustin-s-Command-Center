@@ -231,8 +231,10 @@ PIECES = {
             # characters, under the engineer's estimate of about 30 at 21 pt in 360 pt. Subhead H3 and Body: their cuts
             # repeated the Headline's and the Intro's words, which the kit's list keeps once, so each name stood in it
             # with no sample; H3 takes the whole headline (26 characters at 20 pt) and Body a block's own words (60
-            # characters at 11 pt). The other samples keep the cut.
-            'samples': {'h3': 'Open primaries, explained.', 'quote': 'What the rule says',
+            # characters at 11 pt). The other samples keep the cut. CD15d-S2 (chat 15d, set by the main session after the
+            # editor's run): the Headline's cut ended on the comma, "Open primaries,", just above H3's whole line, so it
+            # takes the same words without the comma.
+            'samples': {'headline': 'Open primaries', 'h3': 'Open primaries, explained.', 'quote': 'What the rule says',
                         'body': 'In Massachusetts, a party’s members vote only in its primary'},
         },
         # One line for each overlay layer, by view, in the order the renderer draws them.

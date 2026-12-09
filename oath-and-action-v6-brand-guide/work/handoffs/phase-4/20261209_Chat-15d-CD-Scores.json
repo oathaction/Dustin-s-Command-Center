@@ -1,0 +1,459 @@
+{
+ "title": "Creative director’s scores for Phase 4, chat 15d look: the items the apply pass changed",
+ "date": "2026-12-09",
+ "author": "Creative director (oa-creative-director), subagent of the main session",
+ "basis": "work/handoffs/phase-4/20261209_Chat-15d-Brief.md sections 2, 5 and 6.1; the engineer's, editor's and main session's chat 15d notes; the three changed PNG exports (A48's poster, A44 page 20, A45's grid) against /tmp/claude-0/s/910317477988/scratchpad/c15d/before/work/build/exports/phase-4/ at reading distance, true size and 2x; B1's 14 arrow crops in c15d/main/arrows/; the before page c15d/open/guide.html (commit 89457589) and the page of record work/boards/phase-4/chat-15d/20261209_Guide-Preview-V20.html (strict build of 97e7e02f, 15,396,356 bytes), 17 views of each at DPR 2 in one browser, then the guide's dark theme in a second; pictures in /tmp/claude-0/s/910317477988/scratchpad/c15d/cd/pics/.",
+ "review": "work/handoffs/phase-4/20261209_Chat-15d-CD-Look.md",
+ "pass_of": "chat 15d look",
+ "previous": "work/handoffs/phase-4/20261205_Chat-15c-CD-Scores.json, third look (all 9 items at 4 or more)",
+ "threshold": "4 on every criterion; an item is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "items": [
+  {
+   "key": "C25-P",
+   "name": "A48, the poster in its printed form (DR-424)",
+   "anchor": "work/build/exports/phase-4/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 5,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The 288 pt headline's first line runs across the measure, its ink ending 12 pt inside the right margin, and at 288 on 288 pt the g's tail ends 13.5 pt above the second line's tallest ink with nothing under it (proof at half size and 2x).",
+    "clarity": "From reading distance (0.25) the headline now leads by a full step, then the date, time and place, the agenda and the ask, with no placeholder text to stop a passerby.",
+    "brand_fidelity": "Inter Tight 800 at chapter 06's spacing; the pillar line's arrows now draw in Inter at the caps' weight and height, and the red stays on the ask alone.",
+    "usefulness": "The printed form is the poster a library can hang today, and the date band sits where the photograph form puts it, so a producer can switch forms without moving a line.",
+    "evidence_honesty": "Every invented item keeps its Illustrative label at its own reading size, and the poster no longer prints a note to a photographer as if it were content.",
+    "accessibility": "The headline's capitals stand 2.91 in tall, about 24 ft by the benchmark; the lines a reader acts on keep their sizes."
+   },
+   "chat_15c": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-7",
+   "name": "Rule 25.7's plate, both poster forms, and its phone stack",
+   "anchor": "#rule-25-7 (s-25-7-correct)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 5,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Printed form first, photograph form second, at one scale (0.152 at 1,440 px); the date band holds its height in both, so the difference reads at once; at 2x the plate draws the 288 pt headline crisp inside its frame.",
+    "clarity": "The caption names the order and the scale, and its 'about a seventh' and 'about an eighth' match the measured 0.152 and 0.127; on a phone the two forms carry no names of their own (CD15d-S1).",
+    "brand_fidelity": "Both forms keep the masthead, kicker and pillar line in place, and the table's type sizes come from the sign scale.",
+    "usefulness": "One look answers what prints now and where a commissioned picture goes, and the distance table gives each headline its own row (288 pt about 24.3 ft, 192 pt about 16.5 ft).",
+    "evidence_honesty": "The table computes cap heights and distances from the poster's own sizes, and the rule's 'about 24 ft' and 'about 16 ft' round them.",
+    "accessibility": "Under 35.5em the posters stack at 0.127 (390 px) and 0.114 (360 px), up from 0.059 side by side, with no sideways scroll; the table stacks to label and value rows."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD15d-S1"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C24-3",
+   "name": "Rule 24.3's drawing, the folios of pages 4, 8, 14 and 20 (15c-GC-3)",
+   "anchor": "#rule-24-3 (s-24-3-correct)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "Before and after are the same pixels at 2x; the fix gave each number its own Newsprint ground and moved nothing.",
+    "clarity": "Each page number reads under its page, the dark ones included.",
+    "brand_fidelity": "The four dark openers and the Prussian page 8 draw as approved.",
+    "usefulness": "A producer still reads the booklet's pacing from one drawing.",
+    "evidence_honesty": "The drawing states nothing new.",
+    "accessibility": "The numbers sit in Charcoal on Newsprint, now on a ground the check can read."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-8",
+   "name": "Rule 25.8's tent plate with no overlay (15c-GC-2)",
+   "anchor": "#rule-25-8 (s-25-8-correct)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "With the switch gone the flat sheet and the standing faces draw clean, with no 4.6 px keys over the type.",
+    "clarity": "The caption names face A above the fold and face B below it, and the standing faces read by their kickers.",
+    "brand_fidelity": "The tent keeps its wordmark and dot mark on each face, with no red.",
+    "usefulness": "The plate still shows how the sheet folds and what each side of the table sees.",
+    "evidence_honesty": "No word on the page refers to the removed switch (text search: 'Show the two faces' 0 times).",
+    "accessibility": "The page offers no control whose result a reader cannot read; the keys were 4.6 px at 390."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-3",
+   "name": "Rule 25.3's explainer plate with its live-area keys (15c-GC-2)",
+   "anchor": "#rule-25-3 (s-25-3-correct)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 3,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "With the live area on, the back's key '1' now sits inside the bar chart beside the 9s of Closed and Partially closed, at 38 px on a 1,440 px screen the largest numeral on that face; it left the top corner to make room (2x crop).",
+    "clarity": "The overlay is off when the page loads, and its dashed line shows with the key, so the default view reads as before.",
+    "brand_fidelity": "The plate's faces are unchanged.",
+    "usefulness": "The plate still shows both faces at a little over two-fifths of true size.",
+    "evidence_honesty": "The default view is the explainer as printed; the risk to the chart's reading is the craft fault above.",
+    "accessibility": "The keys now read at 38.3, 14.9 and 13.3 px at 1,440, 390 and 360 px, up from 18.1, 7.1 and 6.3, so 15c-GC-2 is met."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [
+    "s-25-3-correct"
+   ],
+   "must_fix": [
+    "CD15d-M1"
+   ],
+   "should_fix": [],
+   "must_fix_count": 1,
+   "should_fix_count": 0,
+   "ready": false,
+   "to_lift": {
+    "craft": "CD15d-M1: take the switch off this plate as for 25.8, or place the back's key outside the chart's plot area at 13 px or more at 360 px."
+   },
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-G",
+   "name": "A45's grid proof with the editor's samples",
+   "anchor": "work/build/exports/phase-4/20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The H3, Quote and Body samples set whole phrases, and the longest, the Body line, ends well inside the panel (proof at 0.5 and 1x).",
+    "clarity": "Each style now shows a phrase a reader can finish; the Headline sample still ends on a comma (CD15d-S2).",
+    "brand_fidelity": "Each sample sets in the explainer's own words and faces.",
+    "usefulness": "A producer sees each style at work in a full phrase.",
+    "evidence_honesty": "The samples quote the front as printed.",
+    "accessibility": "Sizes and leading unchanged; the grid's labels stay at their sizes."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [
+    "CD15d-S2"
+   ],
+   "must_fix_count": 0,
+   "should_fix_count": 1,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C24-O",
+   "name": "s-24-opener under forced colors, dark and light, and in the dark scheme (15c-GC-6, EN15d-1)",
+   "anchor": "#chapter-24 opener (s-24-opener)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 5
+   },
+   "reasons": {
+    "craft": "Under forced dark the turn buttons and size choices draw as black faces with white words and borders; under forced light, white faces with black words, so each control reads as a button against the kept Newsprint stage.",
+    "clarity": "'Previous page' on the first page takes the disabled GrayText in both palettes, so a reader sees at once which way the reader can turn.",
+    "brand_fidelity": "The stage keeps its Newsprint under forced colors (DR-389), and outside forced colors nothing changed but page 20's thumbnail (B1).",
+    "usefulness": "The size choice's check mark draws in currentColor and follows the face in both palettes.",
+    "evidence_honesty": "The reader's words and pages are unchanged.",
+    "accessibility": "Computed colors: words white on black in forced dark and black on white in forced light; the main session's probe reads 21 to 1 inside the face and 14.9 to 1 at its edge, which my pictures agree with."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C24-12F",
+   "name": "Rule 24.12's failure plate and caption (15c-GC-5)",
+   "anchor": "#rule-24-12 (s-24-12-failure)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 5,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The plate is unchanged; the caption runs two lines at 1,440 px.",
+    "clarity": "The caption names the change, printing 'the people' for 'its people', so a reader sees the fault without reading a wrong line whole.",
+    "brand_fidelity": "The misquote stays in the drawing, marked locked, where a failure plate needs it.",
+    "usefulness": "A producer learns which word to check on a back cover.",
+    "evidence_honesty": "The guide no longer sets the wrong tagline as running text, and the locked line is quoted only in its own words (H01).",
+    "accessibility": "The alt names the two endings the same way."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "C25-O",
+   "name": "Chapter 25's opener with the printed poster",
+   "anchor": "#chapter-25 opener (s-25-opener)",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 4,
+    "clarity": 4,
+    "brand_fidelity": 4,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The printed poster's headline is the strongest mark on the plate, and the pieces keep one scale (0.153 at 1,440 px, 0.125 at 390).",
+    "clarity": "Every name sits inside its piece at both widths, and the caption's scales hold.",
+    "brand_fidelity": "The pieces read as one family; the Prussian slide and the red band sit on different pieces, as approved before.",
+    "usefulness": "The opener now shows the poster a producer would print.",
+    "evidence_honesty": "No placeholder reads as content on the opener.",
+    "accessibility": "Names and sizes as before."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  },
+  {
+   "key": "B1",
+   "name": "The arrow in Inter's own glyphs (DR-427)",
+   "anchor": "Chapters 01, 02, 04, 05, 09, 11; A44 page 20; A48",
+   "stage": "Phase 4, chat 15d look",
+   "scores": {
+    "craft": 5,
+    "clarity": 4,
+    "brand_fidelity": 5,
+    "usefulness": 4,
+    "evidence_honesty": 4,
+    "accessibility": 4
+   },
+   "reasons": {
+    "craft": "The arrows now sit on the middle of the words beside them and match their weight, 400 beside 400 and 700 beside 700, where the fallback drew thin and low (B1's crops and the pillar plate at 1x and 2x; page 20 and the poster at 2x).",
+    "clarity": "The pillar sequence reads as one line in every place it appears.",
+    "brand_fidelity": "Every arrow a reader sees in text now comes from the family itself; the phone row's down arrows were Inter's already, so the pillar plate matches at every width.",
+    "usefulness": "The shell's corrective labels and chapter 11's testimony links read the same in every chapter.",
+    "evidence_honesty": "Chapter 09's arrow sits in a code span in the monospace face and stays as written, as code should.",
+    "accessibility": "The arrows stay hidden from screen readers where they were."
+   },
+   "chat_15c": null,
+   "specimens_under_the_bar": [],
+   "must_fix": [],
+   "should_fix": [],
+   "must_fix_count": 0,
+   "should_fix_count": 0,
+   "ready": true,
+   "to_lift": {},
+   "fell_from_pass": false
+  }
+ ],
+ "totals": {
+  "items": 10,
+  "must_fix": 1,
+  "should_fix": 2,
+  "not_fixed": 1,
+  "under_4": [
+   "C25-3.craft"
+  ],
+  "ready": [
+   "C25-P",
+   "C25-7",
+   "C24-3",
+   "C25-8",
+   "C25-G",
+   "C24-O",
+   "C24-12F",
+   "C25-O",
+   "B1"
+  ],
+  "not_ready": [
+   "C25-3"
+  ],
+  "fell_from_pass": [],
+  "specimens_under_the_bar": [
+   "s-25-3-correct"
+  ]
+ },
+ "lowest_score_by_item": {
+  "C25-P": 4,
+  "C25-7": 4,
+  "C24-3": 4,
+  "C25-8": 4,
+  "C25-3": 3,
+  "C25-G": 4,
+  "C24-O": 4,
+  "C24-12F": 4,
+  "C25-O": 4,
+  "B1": 4
+ },
+ "must_fix": {
+  "CD15d-M1": {
+   "title": "The explainer's back key sits inside its bar chart.",
+   "owner": "The main session (`phase4_ch25_build.py`, `RULES['25.3']`, `switch='none'`); the engineer if the switch stays (`print-piece.mjs`, A45 `back` key position)",
+   "items": [
+    "C25-3"
+   ],
+   "what_and_fix": "Where: s-25-3-correct with 'Show the live area' on. What: 15c-GC-2's fix sized the keys from the frame's least draw (13.3 px at 360 px) and moved the back's key from the top corner to 572,286, inside the bar chart beside the 9s of Closed and Partially closed; at 1,440 px it draws 38 px, the largest numeral on the face, and the guide prints no legend for it. Fix: take the switch off this plate as the engineer did for 25.8 (DD12b-Q3); Rule 25.1's grid plate already draws the same sheet's 0.5 in line, and Rule 25.3's words never name the overlay, so no word changes. If the switch must stay, place the back's key on ground outside the chart's plot area at 13 px or more at 360 px."
+  }
+ },
+ "should_fix": {
+  "CD15d-S1": {
+   "what_and_fix": "Rule 25.7's plate at 390 and 360 px: the stacked posters carry no names, and the caption that tells them apart comes only after the 13-row table. Name each form under its frame, as the opener names its pieces: the printed poster, then the photograph form.",
+   "owner": "The main session (the plate's markup), the editor (the words)",
+   "items": [
+    "C25-7"
+   ]
+  },
+  "CD15d-S2": {
+   "what_and_fix": "A45's grid: the Headline sample reads 'Open primaries,' and its trailing comma now sits over the whole line in H3. Set `grid.samples.headline` to 'Open primaries'.",
+   "owner": "The editor (`phase4_ch25_words.py`)",
+   "items": [
+    "C25-G"
+   ]
+  }
+ },
+ "not_fixed": {
+  "CD15d-N1": {
+   "what_and_fix": "The live-area legend ('Live area: every word sits 0.5 in or more inside the trim.') never prints on the page, so the key '1' on chapter 25's live-area plates names nothing a reader can read; true before this pass. Print the legend beside the switch, or draw the overlay with no numeral where it has one key.",
+   "owner": "The main session to decide",
+   "status": "Open; outside this pass's changes; chapters 16 to 23 not checked"
+  }
+ },
+ "earlier_shoulds": {
+  "CD-S11 (part)": "Not looked at in this pass; stays as the chat 15c third look left it."
+ },
+ "tested": [
+  "Read my role file, CLAUDE.md, chapter 02's writing rules, the chat 15d brief sections 2, 5 and 6.1, the chat 15c look and scores, and the three owners' chat 15d notes.",
+  "Listed every export that differs from the before files; three PNGs moved (A48's poster, A44 page 20, A45's grid), and I boxed each pixel change by script.",
+  "Viewed the poster before and after at 0.25, its head at half size and 2x, and its pillar line at 1x and 2x; measured the headline's ink against the right margin and the gap between its two lines.",
+  "Viewed page 20's foot at true size and its pillar line at 2x; the grid proof at 0.5 and its samples at 1x.",
+  "Viewed B1's 14 arrow crops at 1x and 2x; run 13's pair is pixel for pixel the same.",
+  "Read the cmap of both Latin font files after (U+2190 to U+2193 mapped) and before (U+2191 and U+2193 only).",
+  "One browser after browsers.sh said 'OK to open one', one tab at a time, closed at the end: 17 views of each page at DPR 2, with forced colors emulated dark and light; each frame's drawn scale, each live-area key's drawn size and the reader's controls' computed colors.",
+  "A second browser after browsers.sh said 'OK to open one', closed at the end: the guide's dark theme set on both pages, s-24-opener plain, forced dark and forced light, and s-24-3-correct.",
+  "Text searches of the page of record for the live-area legend and for Rule 25.8's switch words."
+ ],
+ "not_tested": [
+  "The live-area overlays of A47 (s-25-6) and A48 (s-25-7), whose keys also moved.",
+  "Rule 25.1's plate on the page; only A45's grid proof.",
+  "Any PDF, the A43 LinkedIn PDF and the nine HTML exports B1 changed.",
+  "The editor's alts against their plates; none looked wrong in a picture.",
+  "A keyboard walk, a screen reader and 1,024 px.",
+  "A contrast probe of my own beyond computed colors; the figures quoted are the main session's."
+ ]
+}
