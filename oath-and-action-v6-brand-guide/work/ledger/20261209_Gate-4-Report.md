@@ -8,7 +8,7 @@ DR numbers are your decisions and D4 numbers are the studio's routine calls, bot
 
 ## 1. What Phase 4 did
 
-Phase 4 began when you approved Gate 3 on November 21, 2026 (G3-01 to G3-09). It built the seven chapters Gate 3 proposed for the eight channels you named (DR-292): chapter 16, Photography, illustration and video; 20, Web; 21, The atlas; 22, Newsletter and email; 23, Social and video; 24, Reports; and 25, Print and presentation. Behind them stands the application kit: 47 content files, A01 to A49, each drawn at build time into the guide at true size and written out as export files beside it (DR-297). The exports folder holds 192 files and their manifest: 191 PNG pictures, 12 HTML pages, 12 PDFs, the slide deck as a PowerPoint file, the caption files and the transcript among them. The page grew from 12,210,634 bytes at version 14 to 15,400,150 at version 21, with 466 rules and 888 specimens. Along the way you made 158 decisions (DR-300 to DR-457) and the studio logged 1,371 routine calls (D4-01 to D4-1371), with 120 more from chat 15a, which ran beside chat 14 (15a-1 on).
+Phase 4 began when you approved Gate 3 on November 21, 2026 (G3-01 to G3-09). It built the seven chapters Gate 3 proposed for the eight channels you named (DR-292): chapter 16, Photography, illustration and video; 20, Web; 21, The atlas; 22, Newsletter and email; 23, Social and video; 24, Reports; and 25, Print and presentation. Behind them stands the application kit: 47 content files, A01 to A49, each drawn at build time into the guide at true size and written out as export files beside it (DR-297). The exports folder holds 192 files and their manifest: 156 PNG and 5 WebP pictures, 12 PDFs, 11 HTML pages, the slide deck as a PowerPoint file, two WebVTT and two SubRip caption files, the working email's plain-text part, and the favicon's SVG and ICO files. The page grew from 12,210,634 bytes at version 14 to 15,400,150 at version 21, with 466 rules and 888 specimens. Along the way you made 158 decisions (DR-300 to DR-457) and the studio logged 1,371 routine calls (D4-01 to D4-1371), with 120 more from chat 15a, which ran beside chat 14 (15a-1 on).
 
 | Dates | Chats | What the studio built | What you settled |
 |---|---|---|---|
@@ -32,7 +32,7 @@ The applications are drawn live at true size, each with its exports and its chec
 
 Each board's answers needed their own pass: the kit's run orders, a strict build, and a four-width check of 65 to 81 minutes on a 15 MB page. Chats 13b, 14d and 15d did that work.
 
-Several chats opened on the environment without the data keys. Twice the work moved to a new chat on your word (DR-341, DR-349), and a third time you chose to proceed where the work needed no key (DR-346).
+Several chats opened on the environment without the data keys. Once the work moved to a new chat on your word (DR-341), and twice you chose to proceed where the work needed no key (DR-346, DR-348). Chat 14 split in two for room (DR-349).
 
 The studio handed off before each board so the board met a fresh context, and once ran a second session beside the first (chat 15a, DR-352). Container restarts cut short several runs, which were rerun and never counted.
 
@@ -191,8 +191,8 @@ The Gate 3 report's section 9 set the checks for Phase 4. Each result below was 
 | Print preflight for every print piece | Bleed, fonts, image resolution, ink values | `press_pdf.py --check`: 0 faults on each of the five press PDFs; the highest total ink 276.1 percent (D4-1363) |
 | Each web and atlas page in the dark mode at 1,440 and 390 px | Captured; the switch reached by keyboard and remembered | axe 0 in the dark theme at both widths; the theme chosen by keyboard and kept after a reload (D4-1366) |
 | Keyboard walks of the site's menu and the report reader | Every control reached and named | The menu opened and closed by keyboard, focus returned to its button, no Tab left the open menu; every stop named and marked (D4-1366) |
-| Alt text on every export; captions and a transcript for every video frame set | Every one | The kit's whole-run alt rule on every application (DR-435); A21 and A38's WebVTT and SubRip files and the transcript, checked by the closing checks (D4-1366) |
-| Rule 01.9's spread, the locked lines, a rights row for every image and platform mark | 0 faults | Rule 01.9 counted at board 2 (DR-387) and for chapter 25 (DR-415); the build checks the locked lines on every plate and fails any change outside a failure plate marked `locked`; the rights ledger holds the two public-domain photographs, the fonts with B1's modified copies (DR-431) and no platform mark, since applications name platforms in words (D4-21). Phase 5's research lead confirms the ledger whole |
+| Alt text on every export; captions and a transcript for every video frame set | Every one | The kit's whole-run alt rule on every application (DR-435); A38's WebVTT and SubRip files, landscape and vertical, and its transcript page, which the closing checks ran axe on with 0 violations (D4-1366); A21's frames carry their captions burned in from the checked file (D4-492) |
+| Rule 01.9's spread, the locked lines, a rights row for every image and platform mark | 0 faults | Rule 01.9 counted at board 2 (DR-387) and for chapter 25 (DR-415); the guide check reads the locked lines character for character wherever a fragment of one appears, outside the failure plates marked `locked`, and passed in the four-width check; the rights ledger holds the two public-domain photographs, the fonts with B1's modified copies (DR-431) and no platform mark, since applications name platforms in words (D4-21). Phase 5's research lead confirms the ledger whole |
 | Safari, Firefox, real screen readers and other mail apps | Listed as not tested | Not tested (DR-279); section 9 proposes how Phase 5 reaches them |
 
 **Reading PDFs.** veraPDF checked every reading PDF against PDF/UA-1, the accessible PDF standard. The six of A44 to A49 pass; A43's LinkedIn document fails on two clauses, which is CL16-1 (D4-1363).
@@ -292,7 +292,7 @@ Of the rows still standing, two wait for this gate by name (R16-13 and CL16-1). 
 | Risk | What the studio does |
 |---|---|
 | The page has 599,850 bytes left under 16 MB, and chapter 27 must reach every file the package holds | Chapter 27 lists the files by class with counts and links into the package, whose index lists every file (Master Brief section 20); chapters 27 and 28 are sized from measured units before they are built |
-| The page saves 35 files through the host's download feature today, and 77 links open an `exports/` folder beside it; the final file has no host | Phase 5 gives every download button a way to save its file with no host, points every export link into the package, and clicks each one in the verification |
+| 77 links on the page open an `exports/` folder beside it, which the deliverables do not have | Phase 5 points every export link into the package's `applications/` folder and clicks each one in the verification. The page's own download buttons already fall back to plain links when no host is present (the shell's download code), and the verification clicks each of them with no host too |
 | Safari, Firefox and real screen readers are untested | Section 10's item A5: chapter 19's device scripts on your own devices, with the results in the change and validation report |
 | Platform specifications change often; ours were read from November 21 to December 5 | Phase 5's research lead reads each platform's help page again on the day the deliverables are cut and dates the table; any change comes to you before it lands |
 | The register's bookkeeping lags its answers: 101 rows answered or applied, not yet marked | Phase 5 sorts the register before it comes to you (DR-454), each outcome written back from the decision log |
@@ -307,7 +307,7 @@ Phase 5 assembles the final guide, the asset package and the verification, under
 
 | Deliverable | What it holds |
 |---|---|
-| `deliverables/YYYYMMDD_Oath-And-Action-Brand-Guide_V6.html` | The guide as one self-contained file under 16 MB, named with the execution date: every font, vector, style and script inside it, with chapters 27 and 28 written and every download working with no host |
+| `deliverables/YYYYMMDD_Oath-And-Action-Brand-Guide_V6.html` | The guide as one self-contained file under 16 MB, named with the execution date: every font, vector, style and script inside it, with chapters 27 and 28 written, every download button working with no host, and every export link pointing into the package |
 | `deliverables/oath-and-action-v6-asset-package/` | The package in Master Brief section 20's tree, built from the same sources as the guide, with its index and the AI builder brief |
 | `deliverables/YYYYMMDD_Oath-And-Action-V6-Change-And-Validation-Report.md` | Resolved conflicts and tensions with their places; the identity refinements before and after; the new assets by class; the tests run and not run; the questions still yours |
 | Chapter 27, Assets and downloads | "Download the file for your size and surface, and see which chapter governs it": the package's files by class, with each class's governing rule and the downloads the page carries (the architecture map's row 27) |
@@ -352,7 +352,7 @@ Phase 4 took nineteen chats against a plan of seven. Phase 5 is planned in four 
 
 | Chat | What it does | Ends with |
 |---|---|---|
-| 17 | Order steps 1 to 3: your Gate 4 answers, the items set for Phase 5, tokens 6.0.0, the downloads that work with no host, the package's first build | A progress page that asks nothing |
+| 17 | Order steps 1 to 3: your Gate 4 answers, the items set for Phase 5, tokens 6.0.0, the export links pointed into the package, the package's first build | A progress page that asks nothing |
 | 18 | Step 4: chapters 27 and 28, the asset index, the AI builder brief; the package complete | Phase 5 board 1: chapters 27 and 28, the package's tree and index, the brief, tokens 6.0.0 |
 | 19 | Steps 5 and 6: the reviews, the fix pass, the register sorted | Phase 5 board 2: what the reviews found and fixed, and the register handed to you |
 | Your finishing pass | Step 7, in your own sessions | Your word that it is done |
@@ -360,7 +360,7 @@ Phase 4 took nineteen chats against a plan of seven. Phase 5 is planned in four 
 
 ### Page weight
 
-Today's page weighs 15,400,150 bytes, 599,850 under 16 MB. Chapters 27 and 28 hold Gate 3's 200,000 bytes each until chat 17 measures their units, which puts the page at about 15,800,150. The downloads that work with no host reuse the files the page already embeds. Chapter 27 lists the package by class and links into it; the package's index lists every file. Every allocation stays a figure the build reports (DR-271).
+Today's page weighs 15,400,150 bytes, 599,850 under 16 MB. Chapters 27 and 28 hold Gate 3's 200,000 bytes each until chat 17 measures their units, which puts the page at about 15,800,150. Pointing the export links into the package adds no bytes. Chapter 27 lists the package by class and links into it; the package's index lists every file. Every allocation stays a figure the build reports (DR-271).
 
 ### Team and checks
 
