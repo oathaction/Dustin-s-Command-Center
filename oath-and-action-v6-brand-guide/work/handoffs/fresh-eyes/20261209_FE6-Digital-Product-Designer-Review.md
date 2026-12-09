@@ -119,3 +119,20 @@ Seen in other lanes, one line each, with no finding of mine:
 - The Menu test past three seconds. My later probes went unanswered while the page parsed, and that run's long load is an artifact of the probes, so I report only the two presses that answered.
 - Any proposed change. I built and drew none of them.
 - The guide's shell in a dark theme. It has none (DR-204, D4-851), and the pack's `shell/*-dark.png` pictures are byte-for-byte copies of the light ones, so no reviewer should read them as a dark shell.
+
+## Second turn: chapter 26 and the report reader
+
+The coordinator asked for a second turn on December 9, 2026: chapter 26, Tokens and how to choose them, and the report reader in chapter 24, which no reviewer's slice held. Started at 23:28 UTC.
+
+### First impressions of chapter 26
+
+Written from four pictures alone, before the chapter's words, its scores or the token files: the two contact sheets at 1440 px, the opener at true size and the contact sheet at 390 px.
+
+**Could a builder who has never met this brand choose the right token from the first screen?** They could say how a token is chosen, and they could not yet choose one. The opener shows five boxes in a row, Surface, Role, Emphasis, State and Component, filled in for one case, a caption on a Charcoal panel, and under them the answer: `--oa-color-text-secondary`, Dim Newsprint on Charcoal, 7.26 to 1. In five seconds I know that choosing is five questions asked in a fixed order, and that the first question is the ground the thing sits on. That is a good lesson for a first screen. What the opener leaves out is the list of answers each box may hold. I see "Charcoal" under Surface and I do not see which other surfaces exist, so I can follow the example and I cannot yet work one of my own.
+
+**One thing in the opener could send a newcomer wrong.** It gives a short name with no surface in it and says the result on Charcoal. Two plates further on, the correct plate for the third rule prints the same short name with a condition, "inside .oa-surface-charcoal", and a longer name that ends "-on-charcoal". The failure plate beside it shows what the wrong token costs: 1.72 to 1. So the short name is right only where a surface class is set, and the first screen does not say so. A builder who copies the opener's name onto a dark band with no class has a fair chance of shipping the failure case.
+
+**What I feel.** In the first five seconds, order and care: a method, numbered, with a measured contrast at the end of it. After a minute, the weight of it. The table near the end says "All 545 tokens, in 17 groups", and 217 of them belong to charts. The chapter teaches by worked cases, each beside a failure with its measure, and the cases are well chosen: a caption, a button that cannot run yet, a chart's emphasis, a warning on Prussian. I would trust these numbers. I would also want to stop reading and start asking, and the page gives me a static picture of five boxes where I expected to press one.
+
+**The strongest thing and the weakest.** The strongest is the pairing of each choice with its failure and a measured ratio, such as 5.49 to 1 beside 4.29 to 1 for a chart's caption. It turns a naming scheme into a reason. The token table with its search field and its 17 named groups looks like the tool a builder will live in. The weakest is the first screen's distance from that tool: the opener explains, and the thing that answers sits far down the chapter, closed. One smaller thing caught my eye. The plate that shows the head of a page loads its type from another company's font service, while every page I tested in my first turn carried its fonts inside the file.
+

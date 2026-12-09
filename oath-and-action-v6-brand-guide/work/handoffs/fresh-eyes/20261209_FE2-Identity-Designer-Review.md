@@ -138,3 +138,27 @@ Why FE2-02 is substantive and necessary, since it asks to change a locked mark's
 - Lockmark, node diameter over the distance between centers: 3 over 5 (16 px), 5 over 8 (24 px), 7 over 19 (48 px), 7.6 over 50 (display).
 - Ampersand B: box 93.29 by 102.68 units; ink centroid 2.0 units left of the box's center and 7.2 units below it; beak from x 64.71 to 84.14 and y 44.57 to 54.
 - Cover crop, as built: right trim at 60.8 units, bottom trim at 91.4 units, 34.7 percent of the ink outside. With the right trim at 86.5 units: 40.5 percent outside at a bottom trim of 70 units, 34.5 at 75 and 31.2 at 78.
+
+## 7. Second turn: chapters 09 to 11
+
+Asked by the coordinator after the first review: the pillar icons, the Civic Line topic and atlas symbols, and the status and utility icons, which no slice held. Started December 9, 2026, 23:28 UTC (from `date -u`).
+
+### 7.1 First impressions
+
+Written from the pictures alone: the contact sheets of chapters 09, 10 and 11 at 1,440 px, their three openers, and the first phone sheet of each. I had read none of these chapters' words when I wrote this.
+
+**What a first-time viewer meets.** Three kinds of small drawing. Chapter 09 shows four outline icons, each beside a word: an open book with rays for Explain, a winding path with a pin and a magnifier for Track, two overlapping rings for Connect and a pointing hand for Act. Chapter 10 shows a large library of line drawings of civic things: a ballot box, a witness at a table below a bench of three officials, a folder of papers, a tall block beside a house, a newspaper, a chamber of seats. Some carry one red part, such as a door. Chapter 11 shows a tracker, six numbered circles on a line with a word under each, and a set of eighteen interface glyphs such as close, search and download.
+
+**Do they read as one family?** The topic drawings do. They share one line, round ends, a flat front view and a habit of building a scene from two or three simple objects. The pillar icons sit a little apart: their line looks thinner beside their bold words, and at 24 px they turn into pale gray wisps. The tracker speaks another language, solid black discs with numbers, and that suits it, because it reports a state and the drawings name a subject. The interface glyphs are the plain ones every product uses, which is right for controls.
+
+**With the wordmark covered, are they ours?** The tracker is. Six numbered steps with the same words on every bill, and one small red disc that says "you can take part now", is an idea I have not seen drawn this way, and it carries the brand's promise in a mark. The topic drawings are ours at 96 px and up, where the red door and the quiet, level drawing show. At 24 px in a list they could come from any outline set. The pillar icons are the least ours. A book, a magnifier, two rings and a tapping finger are the stock pictures for learn, search, link and click, and a stranger would not connect them to a publication about public decisions.
+
+**The strongest thing.** The tracker's opener. In five seconds I know there are six steps, the bill is at the second, the first is done, and the public can take part now. The states differ by shape as well as by color, so the row would survive gray print.
+
+**The weakest things.**
+
+- The pillar icons at 16 and 24 px. In the plate that shows them without words they are four faint marks, and Track is a tangle. Beside a 700-weight word the 48 px icon also looks underweight.
+- The Act icon. A finger tapping reads as "click here". Acting, in this brand, means sending testimony or speaking at a meeting, and the picture says none of that.
+- Sameness inside the library. Many drawings are three small figures, a building or a sheet of paper with a small sign beside it. Testify, Public meeting, Representation and Cross-cutting civic ties look like four views of one group of people at contact-sheet size, and I expect a stranger needs the word every time.
+- The chips "VARIABLE B2" and "REFORM R-13" under two of the opener's six drawings. A newcomer meets codes on the first plate before anything says what a variable is.
+- Topic drawings at 24 px in a long list look gray and soft, and the red accent is gone, so the list reads as decoration beside the words.
