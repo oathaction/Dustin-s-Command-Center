@@ -816,7 +816,10 @@ R['25.7'] = {
     # CR-M4: the sign scale's distance table under the poster. The build computes each cap height (size times
     # 0.7275, over 72) and its distance by the ADA standards' table 703.5.5, read as a benchmark.
     'scale_head': ['Style', 'Size and leading, pt', 'Cap height, in', 'Read from'],
-    'scale_rows': {'sdisplay': 'Headline', 'sinfol': 'Date', 'sinfo': 'Time, place and room', 'sinfos': 'The step',
+    # DR-424 (chat 15d): the printed poster's 288 pt headline is `sdisplayl` (the engineer's key, relayed by the main
+    # session); `sdisplay` stays the photograph form's 192 pt. The printed form's row comes first, as on the plate.
+    'scale_rows': {'sdisplayl': 'Headline, printed poster', 'sdisplay': 'Headline, photograph form', 'sinfol': 'Date',
+                   'sinfo': 'Time, place and room', 'sinfos': 'The step',
                    'skicker': 'Kicker', 'sread': 'Line under the headline', 'sheads': 'Agenda heads',
                    'stext': 'Agenda text', 'slabel': 'Small heads and pillars'},
     # CD15c-M1 (chat 15c): one row for each Illustrative label size the poster sets, after the styles; the build reads
