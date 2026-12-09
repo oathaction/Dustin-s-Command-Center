@@ -140,65 +140,9 @@
   ]
  },
  {
-  "id": "B05-carousel-slide-1",
-  "sketch_no": 2,
-  "decision": "B05",
-  "move": 2,
-  "title": "The carousel’s first slide with the wordmark in its foot band",
-  "today": [
-   {
-    "file": "img/20261209_B05-Carousel-Slide-1-Today.webp",
-    "label": "Today",
-    "px": [
-     2160,
-     2700
-    ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
-   },
-   {
-    "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Today.webp",
-    "label": "Today, in a 360 px feed",
-    "px": [
-     720,
-     900
-    ],
-    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
-   }
-  ],
-  "proposed": [
-   {
-    "file": "img/20261209_B05-Carousel-Slide-1-Proposed.webp",
-    "label": "Proposed",
-    "px": [
-     2160,
-     2700
-    ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
-   },
-   {
-    "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Proposed.webp",
-    "label": "Proposed, in a 360 px feed",
-    "px": [
-     720,
-     900
-    ],
-    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
-   }
-  ],
-  "caption": "Studio sketch. The first and last slides of a series carry the wordmark, 456 px wide, over the record line; the slides between keep the lockmark alone, as FE1-02 sets it. The band grows from 224 px to 298 px.",
-  "alt_today": "Today’s first carousel slide, “From bill to law in four months.”, with the six-step tracker. The foot band reads “Record: Congress.gov, S. 146, 2025” and “Slide 1 of 6”, with the lockmark.",
-  "alt_proposed": "The same slide with the Oath & Action wordmark at the top left of the foot band, above the record line. A second picture shows the slide a third of its size.",
-  "how_made": "The kit’s social renderer (social.mjs) changed in the scratch copy behind the same switch, then A35 built by the kit’s command: 0 faults on all six slides and the four squares, Newsprint 72.1 percent on slide 1.",
-  "fits": "Yes. 152 px wide in a 360 px feed, L1’s minimum.",
-  "findings": [
-   "FE1-02",
-   "FE9-01",
-   "FE12-09"
-  ]
- },
- {
   "id": "B05-x-card",
   "sketch_no": 2,
+  "ord": 1,
   "decision": "B05",
   "move": 2,
   "title": "The X card with the wordmark in its foot band",
@@ -254,6 +198,64 @@
   ]
  },
  {
+  "id": "B05-carousel-slide-1",
+  "sketch_no": 2,
+  "ord": 2,
+  "decision": "B05",
+  "move": 2,
+  "title": "The carousel’s first slide with the wordmark in its foot band",
+  "today": [
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Today.webp",
+    "label": "Today",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Today.webp",
+    "label": "Today, in a 360 px feed",
+    "px": [
+     720,
+     900
+    ],
+    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Proposed.webp",
+    "label": "Proposed",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+   },
+   {
+    "file": "img/20261209_B05-Carousel-Slide-1-Feed-360-Proposed.webp",
+    "label": "Proposed, in a 360 px feed",
+    "px": [
+     720,
+     900
+    ],
+    "shown_at": "half its pixels: 360 by 450 px, a third of the card’s size, as a 360 px feed draws it"
+   }
+  ],
+  "caption": "Studio sketch. The first and last slides of a series carry the wordmark, 456 px wide, over the record line; the slides between keep the lockmark alone, as FE1-02 sets it. The band grows from 224 px to 298 px.",
+  "alt_today": "Today’s first carousel slide, “From bill to law in four months.”, with the six-step tracker. The foot band reads “Record: Congress.gov, S. 146, 2025” and “Slide 1 of 6”, with the lockmark.",
+  "alt_proposed": "The same slide with the Oath & Action wordmark at the top left of the foot band, above the record line. A second picture shows the slide a third of its size.",
+  "how_made": "The kit’s social renderer (social.mjs) changed in the scratch copy behind the same switch, then A35 built by the kit’s command: 0 faults on all six slides and the four squares, Newsprint 72.1 percent on slide 1.",
+  "fits": "Yes. 152 px wide in a 360 px feed, L1’s minimum.",
+  "findings": [
+   "FE1-02",
+   "FE9-01",
+   "FE12-09"
+  ]
+ },
+ {
   "id": "B08-carousel-slide-6",
   "sketch_no": 5,
   "decision": "B08",
@@ -298,6 +300,152 @@
   "findings": [
    "FE9-02",
    "FE1-03"
+  ]
+ },
+ {
+  "id": "B10-atlas-home-phone",
+  "sketch_no": 6,
+  "ord": 1,
+  "decision": "B10",
+  "move": 4,
+  "title": "The atlas home on a phone: the questions before the drawing",
+  "today": [
+   {
+    "file": "img/20261209_B10-Atlas-Home-390-Today.webp",
+    "label": "Today: the first screen",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   },
+   {
+    "file": "img/20261209_B10-Atlas-Answer-390-Today.webp",
+    "label": "Today: the answer to “Why did my rent go up?”",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B10-Atlas-Home-390-Proposed.webp",
+    "label": "Proposed: the first screen, the intro’s counts moved under the questions",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   },
+   {
+    "file": "img/20261209_B10-Atlas-Answer-390-Proposed.webp",
+    "label": "Proposed: the answer opens with the locator",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   },
+   {
+    "file": "img/20261209_B10-Atlas-Home-390-Option-As-Written.webp",
+    "label": "As the findings give it: all four sentences before the questions",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "caption": "Studio sketch. Under 48em the questions stand before the drawing, in the markup too. “Start from a question” rises from 2,502 px to 461 px, and “Why did my rent go up?” shows on the first screen. The intro leads with the reader, in FE12-04’s words, and “a question you bring” links to the questions. A pressed question’s answer opens with the locator, its three reached parts filled, the sentence “This question reaches Wealth, Your household and Technology.” and the link “See these parts on the drawing”. The answer ends on “Who can change this”, from the atlas’s own record of decision makers.",
+  "alt_today": "Today’s atlas home at 390 px. The first screen holds the title, the button “Show every variable”, a sentence that counts 51 variables and 118 connections, and a card that reads “Outside forces”. The second picture shows today’s short answer on rent, a heading and a paragraph.",
+  "alt_proposed": "The proposed atlas home at 390 px. Under the title, two sentences that start “Our systems atlas answers 16 everyday questions”, then the band “Start from a question” and the questions “Why did my rent go up?”, “Why is my grocery bill higher?” and “Why is my electric bill going up?”. The second picture shows the answer on rent, opening with a small drawing of eight boxes, three filled, and ending on “Who can change this”. The third picture shows the first screen with all four intro sentences, where the first question falls at the screen’s foot.",
+  "how_made": "The kit’s atlas renderer (atlas-page.mjs) and chapter 21’s words changed in the scratch copy behind a switch, then A11 built by the kit’s command with no fault. First screens and the pressed state captured from the kit’s exported page at device scale 2; the question was pressed by the page’s own script. From 48em the sketch keeps today’s order by style.",
+  "fits": "In part. With FE12-04’s four sentences before the questions, the heading stands at 597 px and the first question at 767 px, so 13 px of it shows in a 780 px screen. The first picture is the nearest thing that fits: the first two sentences stay above the questions and the two that count variables and loops move to the head of the drawing, which puts the first question at 631 px and three questions on the first screen. The answer still opens under all sixteen questions, 1,415 px below the question pressed, since no finding moves it; the picture is scrolled to it.",
+  "findings": [
+   "FE3-03",
+   "FE6-03",
+   "FE6-09",
+   "FE12-03",
+   "FE12-04",
+   "FE3-11"
+  ]
+ },
+ {
+  "id": "B16-atlas-part-questions",
+  "sketch_no": 7,
+  "ord": 1,
+  "decision": "B16",
+  "move": 6,
+  "title": "The atlas’s three part questions",
+  "today": [
+   {
+    "file": "img/20261209_B16-Atlas-Drawing-1440-Today.webp",
+    "label": "Today: “Who holds the cards?”, “Who pays for influence?”, “Whose side are the rules on?”",
+    "px": [
+     2624,
+     1116
+    ],
+    "shown_at": "half its pixels: true size, 1,312 by 558 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B16-Policy-Box-Today.webp",
+    "label": "Today: Policy",
+    "px": [
+     460,
+     450
+    ],
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B16-Atlas-Drawing-1440-Option-A.webp",
+    "label": "Option A, recommended: “Who owns what?”, “Who gets heard?”, “Who do the rules serve?”",
+    "px": [
+     2624,
+     1116
+    ],
+    "shown_at": "half its pixels: true size, 1,312 by 558 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B16-Policy-Box-Option-A.webp",
+    "label": "Option A: Policy, “Who do the rules serve?” (FE1-08)",
+    "px": [
+     460,
+     450
+    ],
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+   },
+   {
+    "file": "img/20261209_B16-Policy-Box-Option-B.webp",
+    "label": "Option B: Policy, “Who gains from the rules?” (FE11-04)",
+    "px": [
+     460,
+     450
+    ],
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+   },
+   {
+    "file": "img/20261209_B16-Policy-Box-Option-C.webp",
+    "label": "Option C: Policy, “Whom do the rules serve?” (FE3-17)",
+    "px": [
+     460,
+     450
+    ],
+    "shown_at": "half its pixels: true size, a 230 by 225 px crop of the Policy box at 1,440 px"
+   }
+  ],
+  "caption": "Studio sketch. Wealth asks “Who owns what?” and Voice asks “Who gets heard?” in all three options; the three reviewers differ only on Policy’s line. The other four questions stay. The words are yours to choose (DR-35).",
+  "alt_today": "Today’s drawing of the atlas’s eight parts at 1,440 px. Wealth reads “Who holds the cards?”, Voice “Who pays for influence?” and Policy “Whose side are the rules on?”.",
+  "alt_proposed": "The same drawing with Wealth reading “Who owns what?”, Voice “Who gets heard?” and Policy “Who do the rules serve?”. Three crops of the Policy box show the three lines offered for it.",
+  "how_made": "Chapter 21’s words changed in the scratch copy behind a switch, then A11 built by the kit’s command with no fault for each option. The drawing captured from the kit’s exported page at 1,440 px, device scale 2.",
+  "fits": "Yes. Each proposed line holds one line in its box at 1,440 px, as today’s lines do.",
+  "findings": [
+   "FE1-08",
+   "FE11-04",
+   "FE3-17"
   ]
  }
 ]

@@ -1,0 +1,334 @@
+{
+ "items": [
+  {
+   "item": "The front pages and the guide's own shell",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4: the cover's cropped B and the shell pass are new work nobody has drawn. BF 4: FE1 put it at 3, and one crop on the cover earns one step. U 4: the load time falls from 23 seconds to about 12 in the trial, which is still slow for a working tool. EH 4: the newcomer's promise of a step on every piece stays untrue on X until the board counts the post's characters (FE4-05)."
+  },
+  {
+   "item": "01 Purpose",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "BF 4: nothing in the plan changes it, and the 5 is one reviewer's reading of today's chapter. U 4: Rule 01.22's new sentence closes one gap, and no producer run tested the rest."
+  },
+  {
+   "item": "02 Voice",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "BF 4: nothing in the plan changes it. EH 4: H09's new sentence opens a question on DR-64 that the board has to settle first (B19)."
+  },
+  {
+   "item": "03 Identity",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 5,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4: two locked masters are redrawn from a starting sketch (C2), and the display master has not been seen at 16 and 24 px on a dense screen."
+  },
+  {
+   "item": "04 The Ampersand and the hinge",
+   "craft": 5,
+   "clarity": 4,
+   "brand_fidelity": 5,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Same as the report, with B30's floor written by type style and B29 shown on the cover two ways."
+  },
+  {
+   "item": "05 Color",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 5,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Same as the report."
+  },
+  {
+   "item": "06 Type",
+   "craft": 5,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Same as the report, once B26 names DR-425 and its pixel proof shows only headlines moved."
+  },
+  {
+   "item": "07 Layout and spacing",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Same as the report."
+  },
+  {
+   "item": "08 The lockmark",
+   "craft": 5,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cl 4: a row that tells a producer the mark is never a control does not tell a stranger what nine dots mean."
+  },
+  {
+   "item": "09 Pillar icons",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4: the 48 px fits of four icons are new drawings, and the reviewer names Track's tangle and Act's knuckles as risks. BF 4: I refuse B36's raised palm, so FE2's reading of 4 stands."
+  },
+  {
+   "item": "10 Topic and atlas symbols",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4: FE2-21 keeps today's line for any drawing whose gaps fill, so one list may carry two line weights. Cl 4: the new rows manage the sameness of 19 page-and-card drawings and leave it in the drawings."
+  },
+  {
+   "item": "11 Status and utility icons",
+   "craft": 5,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cl 4 and BF 4: the plan changes neither, and the 5s are one reviewer's reading from a twelve-minute second turn. I reread the chapter in the apply pass."
+  },
+  {
+   "item": "12 Graphic devices and patterns",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "BF 4: one watermark's crop changes, and no reviewer read the chapter at true size."
+  },
+  {
+   "item": "13 Evidence and sourcing",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 5,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Same as the report."
+  },
+  {
+   "item": "14 Data visualization",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 5,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4: nine redraws and a title pass are still to be drawn, in Phase 5. Cl 4: FE5-01 itself projects 3 to 4 at 390 px. EH 4: the charts that count the atlas's own records take public data in Phase 5, and FE11's 4 stands until then."
+  },
+  {
+   "item": "15 Systems graphics",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 5,
+   "usefulness": 5,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Same as the report."
+  },
+  {
+   "item": "16 Photography, illustration and video",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "U 4: B32's sound level and pace have no source yet, and its two paces and two caption lengths disagree."
+  },
+  {
+   "item": "17 Motion and states",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cl 4 and BF 4: nobody has watched either motion, and I take the hinge's new order only on sight of both orders."
+  },
+  {
+   "item": "18 Components and interaction",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "BF 4: the guide's own switch obeying Rule 18.3 repairs a breach and adds nothing that makes the components more ours."
+  },
+  {
+   "item": "19 Accessibility",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cl 4: B14 adds five checks and three scripts and simplifies nothing on the first screen but the counts. EH 4: the three new device scripts are written from the makers' menus and not run."
+  },
+  {
+   "item": "20 Web: the home page",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 5,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Same figures. Cl reaches 5 only if the cards take the short source line (my reversal of the FE6-15 decline); with thirteen lines of source on the Track card I hold 4. FE12-01 itself projects 4 at 390 px."
+  },
+  {
+   "item": "20 Web: the article and the Act page",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 5,
+   "usefulness": 5,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Same as the report."
+  },
+  {
+   "item": "21 The atlas",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cl 4: the panel's 3 is a phone score, FE12-03 projects 4, and B10's order in the markup is not settled."
+  },
+  {
+   "item": "22 Newsletter and email",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Same as the report."
+  },
+  {
+   "item": "23 Social: the cards and series",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Cl 4: three pieces stood at 3, and I forecast one step. BF 4: the rubric's test covers the wordmark, and with it covered a single card still carries no device of ours until Phase 5's hinge card (DR-372)."
+  },
+  {
+   "item": "23 Video frames and YouTube",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Cl 4 and BF 4: FE7-01 projects the video system from 3 to 4, and no video exists. U 4: the clean frames help, and the pace and sound rows are not settled."
+  },
+  {
+   "item": "24 Reports: Research brief 01",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Cl 5 holds only if the cover's title changes (FE12-07); with today's title I hold 4. BF 4: the cover's B has to shrink or the contents have to move to bring the beak in, and the board has not shown which. U 4: no printer has read the press rows."
+  },
+  {
+   "item": "The report reader",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4 and Cl 4: body type at the fitted size stays at 5.0 to 7.5 px by design, and full size shows a whole page only where the view is 816 px or wider."
+  },
+  {
+   "item": "25 Print: the poster",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "BF 4: no headline both passes Rule 02.27 and holds 288 pt on two lines. With my pick the poster keeps every rule and loses the ampersand in its headline."
+  },
+  {
+   "item": "25 Print: the explainer, the letterhead, the slides, the tent",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "U 4: five slide layouts of a twelve-slide deck still leave a presenter to invent seven. EH 4 is the studio's score; the trust reviewer's 3 for the explainer stands until Dustin answers B20."
+  },
+  {
+   "item": "26 Tokens and how to choose them",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cl 4 and U 4: the chooser is unbuilt and the chart roles wait on tokens 6.0.0. EH 4: FE6-25 itself projects 3 to 4."
+  },
+  {
+   "item": "The identity masters and proofs",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 5,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "Cr 4: FE2-01, FE2-02 and FE2-04 each project the masters' craft from 3 to 4."
+  },
+  {
+   "item": "The application kit, for a producer",
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 5,
+   "evidence_honesty": 4,
+   "accessibility": 4,
+   "note": "BF 4: the same reason as the cards. A name in the band answers who made a card; the rubric asks whether the card is ours with the name covered."
+  }
+ ]
+}
