@@ -497,8 +497,11 @@ VS = ('.vs{display:flex;flex-wrap:wrap;gap:16px 8px}.vw{display:flex}'
       f'.vl{{position:absolute;top:4px;right:4px;width:6px;height:6px;background:{ctx.v("oa.color.text.primary.onNewsprint")}}}'
       f'.vx{{position:absolute;left:5px;right:5px;top:26px;height:5px;background:{ctx.v("oa.color.palette.pillarRed")};'
       f'outline:1px solid {ctx.v("oa.color.border.strong.onNewsprint")}}}'
+      # 15c-GC-3 (chat 15d): a number sits under its page on the Newsprint card, so it takes the card's ground as its
+      # own; the check read it against the dark page it is nested in. The picture does not change
       f'.vn{{position:absolute;left:0;right:0;top:56px;text-align:center;{ctx.ty("caption")};font-weight:400;'
-      f'font-variant-numeric:tabular-nums;color:{ctx.v("oa.color.text.primary.onNewsprint")}}}')
+      f'font-variant-numeric:tabular-nums;color:{ctx.v("oa.color.text.primary.onNewsprint")};'
+      f'background:{ctx.v("oa.color.surface.newsprint")}}}')
 
 
 # CR-M5 (chat 15b): a Newsprint card under each drawing, as the kit's frames sit on their own pages (s-24-4-correct)
