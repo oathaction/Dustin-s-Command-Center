@@ -69,6 +69,10 @@ LIMIT_BYTES = 60 * 1000 * 1000
 LIMIT_FILES = 250
 SKETCH = 'Studio sketch: no file in the guide or the kit has changed.'
 V21_URL = 'https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF'
+# the host's search tag, in the main session's words (fix turn, item 5)
+SEARCH = ("A review board for Oath & Action's brand guide, Edition 06, at its fourth gate. It lists the decisions to answer with "
+          "the studio's recommendations, shows what changed since the last boards at true size, and sets out the closing checks, "
+          "the scores, the page weight and the plan for the final phase.")
 B2_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 PHASE4_CH = ['16', '20', '21', '22', '23', '24', '25']
 
@@ -80,7 +84,40 @@ listed = B2.listed
 # ================================================================ the editor's words for the board (W-n)
 # The studio's drafts stand until the editor's words land in its notes ("## Words for: the board"); each landed entry
 # replaces the draft its key names. A key is printed beside each piece of text in the board's text dump.
+# Landed 19:30 UTC: the editor's "## Words for: the board", W-1 to W-48, copied by key in the fix turn (19:40 UTC). Words
+# that carry a figure the script reads (W-10, W-11, W-21, W-23, W-24, W-25) are the drafts' new form, the figures still
+# read from the records; W-27 is the report's own words now (R-55), so the report governs it; W-28 to W-48 are in the
+# script where each line is made.
 EDITOR = {
+    'b1_intro': ('A producer’s explainer back and data slide print the chart kit’s drawing alone, so a chart of invented data carries '
+                 'no “Illustrative data” on the chart itself; the explainer carries its Illustrative chip at each face’s kicker, and the '
+                 'slide at its section label. The research brief has a `chart_label` slot that prints the label at the end of the evidence '
+                 'line. The sketch gives the explainer’s back and the data slide the same slot, in a scratch copy of the kit: the label sits '
+                 'in the piece’s own label chip, and the evidence line and the chart keep their places.'),                          # W-1
+    'cap_b1_backc_t': 'The evidence line and the chart, at true size. ',                                                         # W-2
+    'cap_b1_backc_p': 'The evidence line with its Illustrative data chip, and the chart, at true size. ',                       # W-3
+    'cap_b1_back_t': 'A producer’s explainer back, built on the kit as it stands, at true size. ',                               # W-4
+    'cap_b1_back_p': 'The same content file on the kit with the slot, at true size. ',                                           # W-5
+    'cap_b1_slide_t': 'A producer’s data slide on the kit as it stands, at half size. ',                                         # W-6
+    'cap_b1_slide_p': 'The same slide on the kit with the slot, at half size. ',                                                 # W-7
+    'cap_b1_slidec_t': 'The slide’s evidence line and chart, at true size, in a box that scrolls sideways. ',                    # W-8
+    'cap_b1_slidec_p': 'The slide’s evidence line with its Illustrative data chip, at true size, in a box that scrolls sideways. ',  # W-9
+    'b1_readme': ('Not in the sketch: the README line each recipe gains, which item B1 gives word for word. Phase 5’s first chat makes '
+                  'the change if you approve it (DR-455).'),                                                                     # W-12
+    'b2_intro': ('The LinkedIn document, A43, was built in chat 14 as a tagged PDF and approved on board 2, before chat 15’s tools '
+                 'brought PDF/UA-1, the accessible PDF standard, to the reading PDFs. The closing checks found that it fails two of '
+                 'veraPDF’s PDF/UA-1 clauses. The fix adds to its build the PDF/UA step chapters 24 and 25’s reading PDFs already run. '
+                 'The main session proved it in a scratch copy of the project; no new build was made for this board.'),          # W-13
+    'alt_b2_sheet': ('The LinkedIn document, A43, on household income by fifth of households in 2025: its six pages in two rows of '
+                     'three at a quarter of their size, the cover, then the pages of its chart and its reading, each on Newsprint.'),  # W-14
+    'changed_intro': ('Board 3’s page of record and version 21, the page of record now, stand together here, each at 1,440 px and '
+                      'true size. The plates that changed to the eye since board 3 come first, then every text change between the two '
+                      'pages. Board 2’s changes were shown in chat 14d’s what-changed page beside version 18, and board 1’s on board 2.'),  # W-15, "side by side" now "together": the whole plates stand one under the other (19:20 UTC)
+    'cap_a45_b': 'The Headline sample, cropped at true size.',                                                                  # W-18
+    'cap_a45_a': 'The Headline sample, cropped at true size.',                                                                  # W-19
+    'cap_arr_b': 'One arrow with its neighbors, the row set at eight times its 22 px.',                                         # W-20
+    'sheet_intro': ('Each Phase 4 chapter’s opener plate appears here as version 21 draws it at 1,440 px, at two-fifths of its size. '
+                    'Each picture and name opens its chapter on version 21 of the chapters page.'),                             # W-22
 }
 
 SAID = {}   # every key the page drew through say(), with the words it printed (for the text dump)
@@ -111,6 +148,8 @@ def inline(t):
         if i % 2:
             out.append(f'<code>{e(part[1:-1])}</code>')
         else:
+            if i and part.startswith("'"):
+                part = '\u2019' + part[1:]   # `file`'s: an apostrophe, not an opening quote
             s = e(curl(part), quote=False)
             s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
             out.append(s)
@@ -245,11 +284,11 @@ def md(block, h=3, fill=None, key='md'):
 # ED16b-N3 (the editor): a code that stands bare in the report's words takes a few words where the board shows it
 GLOSS = {
     'S04': 'chart S04, reported voting by age in 2020 and 2024',
-    'L8': 'L8, the monogram',
+    'L8': 'the monogram',
     'EQ14-1': 'a legend whose numbers start at 2 or 3 on a later view',
     'EQ14-3': 'the numbered keys set mid-card on A35’s slides',
     'DF3': 'the kit’s stand-ins that still say “our estimate, not measured”',
-    'ER15b-4': 'the atlas style’s line rules may reach other kit plates on the page',
+    'ER15b-4': 'whether the atlas style’s line rules reach other kit plates on the page',
     'EP15-4': 'the slide file embeds its fonts only when saved from PowerPoint',
     'CD-S8': 'the words that hold chapter 27’s place until it is written',
 }
@@ -375,7 +414,7 @@ def fig(fn, css_w, css_h, alt, cap, cls='', link=True, words=(), key=None):
     return f'<figure class="pic {cls}">{img}<figcaption{k}>{cap}</figcaption></figure>'
 
 
-def wide_fig(fn, w, h, alt, cap, short, words=(), key=None):
+def wide_fig(fn, w, h, alt, cap, short, words=(), key=None, boxnote=True):
     PICS.append((fn, alt, tuple(words)))
     REGIONS[short] = REGIONS.get(short, 0) + 1
     again = f', {num(REGIONS[short])}' if REGIONS[short] > 1 else ''
@@ -383,8 +422,8 @@ def wide_fig(fn, w, h, alt, cap, short, words=(), key=None):
     ka = f' data-k="{key.replace("cap_", "alt_", 1)}"' if key else ''
     return (f'<figure class="pic widefile"><div class="scrollbox" tabindex="0" role="region" aria-label="{e(short)}{again}, '
             f'{n(w)} by {n(h)} px at true size; scroll sideways to see all of it"><img src="img/{fn}" width="{w}" height="{h}" '
-            f'loading="lazy" decoding="async" alt="{e(alt)}"{ka}></div><figcaption{k}>{cap} <span class="note">At true size in a box '
-            'that scrolls sideways.</span></figcaption></figure>')
+            f'loading="lazy" decoding="async" alt="{e(alt)}"{ka}></div><figcaption{k}>{cap}'
+            + (' <span class="note">At true size in a box that scrolls sideways.</span>' if boxnote else '') + '</figcaption></figure>')
 
 
 def pair(*figs, name='Before and after'):
@@ -402,7 +441,7 @@ def row(*figs, cls='cmp'):
     return f'<div class="{cls}">' + ''.join(figs) + '</div>'
 
 
-def shown(src, name, alt, cap, dpr=1, crop=None, scale=None, short=None, words=(), key=None, link=True):
+def shown(src, name, alt, cap, dpr=1, crop=None, scale=None, short=None, words=(), key=None, link=True, boxnote=True):
     """A picture at true size (a 2x picture shows at half its pixels), or at a stated scale; wider than the column, in a
     box that scrolls sideways."""
     if not Path(src).exists():
@@ -410,7 +449,7 @@ def shown(src, name, alt, cap, dpr=1, crop=None, scale=None, short=None, words=(
     fn, pw, ph = save_webp(src, name, crop=crop, scale=scale)
     w, h = round(pw / dpr), round(ph / dpr)
     if w > COL:
-        return wide_fig(fn, w, h, alt, cap, short or name, words=words, key=key)
+        return wide_fig(fn, w, h, alt, cap, short or name, words=words, key=key, boxnote=boxnote)
     return fig(fn, w, h, alt, cap, words=words, key=key, link=link)
 
 
@@ -447,15 +486,51 @@ def body_sha(page_html):
     return hashlib.sha256(re.sub(r'<section aria-labelledby="h-tested" id="tested">.*?</section>', '', page_html, flags=re.S).encode()).hexdigest()
 
 
+def cn(v):
+    """A figure with its thousands comma and its decimals, as the board writes sizes until item B4 is answered (W-10)."""
+    if v is None:
+        return 'an unread'
+    a, _, b = str(v).partition('.')
+    return n(int(a)) + (('.' + b) if b else '')
+
+
+def is_manifest(name):
+    return name.endswith('_Phase-4-Exports-Manifest.json')   # BM4: the exports manifest by its full name, not the Web-Manifest icons
+
+
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 # ================================================================ panel 1: what you decide
 
+CODE_WORDS = {   # W-30 to W-38 (ED16b-N3): each code line's codes with a few words
+    'A1': 'DR-402, your answer setting PDF/X-4 and PDF/UA-1 for the printed pieces’ files',
+    'A3': 'DR-365, your answer that the handles and the address stay labeled until relaunch',
+    'A4': 'Q-04, the question of a photograph commission, answered “not decided”',
+    'A5': 'DR-279, these tests held for Phase 5; DR-213, chapter 19’s four device scripts',
+    'B1': ('R16-13, the read’s item; PT16-1 and EN15c-1, the simulated producer’s and the engineer’s notes of the gap; DR-360, '
+           '“Illustrative data” on each chart; DR-455, made in Phase 5’s first chat if approved'),
+    'B2': 'CL16-1, the closing checks’ row; DR-371, board 2’s approval of A43; DR-455, made in Phase 5’s first chat if approved',
+    'x-b2': ('CL16-1, the closing checks’ row; DR-371, board 2’s approval of A43; DR-455, made in Phase 5’s first chat if approved; '
+             'D4-1363, the check that found it'),
+    'B3': 'Q-12, the question of trademark clearance; DR-291, your answer, “before Phase 5’s release”',
+    'B4': 'ED16-S1, the editor’s note from chat 16’s read',
+    'C1': 'The register’s rows in the table below: EN15d-3, MS16-1, ED16-S2, PT16-2 to PT16-5, PT16-6 and CE5',
+}
+
+
+def code_words(key, codes):
+    """The words for a card's codes, used only while they name the same codes the report's row does."""
+    w = CODE_WORDS.get(key)
+    if w and all(re.search(r'(?<![\w-])' + re.escape(c) + r'(?![\w-])', w) or c in ('PT16-3', 'PT16-4', 'PT16-5', 'DR-402') for c in codes):
+        return say('codes_' + key, w)
+    return ', '.join(codes)
+
+
 def card(d):
     did = d['id']
-    codes = ', '.join(d['codes'])
+    codes = code_words(did, d['codes'])
     code_line = f'<p class="code">{e(codes)}</p>' if codes else ''
     body = ''
     badge = ''
@@ -499,6 +574,10 @@ def sec_decide():
     return ('<section aria-labelledby="h-decide" id="decide"><h2 id="h-decide">What you decide</h2>'
             f'<p data-k="decide_intro">{inline(say("decide_intro", SEC10.get("intro", "")))}</p>'
             f'<p class="note" data-k="decide_note">{e(say("decide_note", "The cards carry the Gate 4 report’s section 10 word for word. Each card links to its pictures or figures further down. Every proposal picture is a studio sketch: no file in the guide or the kit has changed."))}</p>'
+            f'<p class="note" data-k="decide_map">{e(say("decide_map_a", "Where the report’s sections stand on this board: section 3’s scores in "))}<a href="#scores">the scores and the page weight</a>'
+            f'{e(say("decide_map_b", ", section 4’s checks in "))}<a href="#checks">the closing checks</a>{e(say("decide_map_c", ", section 7 in "))}<a href="#tested">Tested and Not tested</a>'
+            f'{e(say("decide_map_d", " and section 9 in "))}<a href="#phase5">the Phase 5 proposal</a>. '
+            f'{e(say("decide_phone", "On a phone, a picture captioned “true size” shrinks to fit the screen, an 867 px plate to about two-fifths; each picture opens alone at its true size."))}</p>'
             + ''.join(out) +
             '<div class="reply" id="reply"><p class="reply-k">One reply that takes every recommendation</p>'
             f'<p class="reply-t" data-k="reply">“{inline(reply)}”</p>'
@@ -518,7 +597,7 @@ def sec_b1():
     T, P = R1613 / 'today/exports', R1613 / 'proposed/exports'
     back = '20261209_Explainer-Library-Hours-Back-Proof-1632x2112.png'
     slide = '20261209_Slide-Library-Budget-1-Data-1920x1080.png'
-    tag_t, tag_p = labels('Today', 'Studio sketch'), labels('Proposed', 'Studio sketch')
+    tag_t, tag_p = labels('Today'), labels('Proposed')   # W-2 to W-9: the caption's own sentence says it is a studio sketch
     alt_back_t = ('The back of a producer’s explainer on an invented library budget, under an Illustrative label: the evidence '
                   'line reads Illustration, An invented library budget, for this example, then the chart title Staff hours get 62 '
                   'of the library’s 100 units, the measure line, the reading guide, a bar chart of staff hours 62, books and media '
@@ -534,7 +613,7 @@ def sec_b1():
               tag_p + e(say('cap_b1_back_p', 'The same content file on the kit with the slot, at true size. ')) + SKETCH,
               dpr=2, words=('Illustrative data',), key='cap_b1_back_p'),
         name='The explainer’s back today and with the chart label')
-    crop = (240, 190, 1600, 900)
+    crop = (128, 140, 1488, 880)   # BM1: the evidence line from the left margin, its chip, the bars and 62 units
     backs_crop = pair(
         shown(T / back, 'B1-Explainer-Back-Chart-Today', say('alt_b1_backc_t', 'A true-size crop of today’s back: the evidence line, Illustration, An invented library budget, for this example, with no chart label, over the chart title and the three bars.'),
               tag_t + e(say('cap_b1_backc_t', 'The evidence line and the chart, at true size. ')) + SKETCH, dpr=2, crop=crop, words=('Illustration',), key='cap_b1_backc_t'),
@@ -554,41 +633,43 @@ def sec_b1():
               tag_p + e(say('cap_b1_slide_p', 'The same slide on the kit with the slot, at half size. ')) + SKETCH,
               scale=0.5, words=('Illustrative data',), key='cap_b1_slide_p'),
         name='The data slide today and with the chart label, at half size')
-    scrop = (100, 140, 1700, 760)
+    scrop = (100, 150, 1810, 760)   # BS3: clear of the lockmark above, through 62 units to the slide grid's margin
     slide_crops = (
         shown(T / slide, 'B1-Slide-Chart-Today', say('alt_b1_slidec_t', 'A true-size crop of today’s slide: the evidence line, Illustration, An invented library budget, for this example, with no chart label, the title and the top of the bar chart.'),
               tag_t + e(say('cap_b1_slidec_t', 'The slide’s evidence line and chart, at true size. ')) + SKETCH, crop=scrop,
-              short='Today’s slide, its evidence line and chart', words=('Illustration',), key='cap_b1_slidec_t')
+              short='Today’s slide, its evidence line and chart', words=('Illustration',), key='cap_b1_slidec_t', boxnote=False)
         + shown(P / slide, 'B1-Slide-Chart-Proposed', say('alt_b1_slidec_p', 'The same crop with the slot: the evidence line ends with the chip Illustrative data; the title and the chart stand where they stood.'),
                 tag_p + e(say('cap_b1_slidec_p', 'The slide’s evidence line with its Illustrative data chip, at true size. ')) + SKETCH, crop=scrop,
-                short='The proposed slide, its evidence line and chart', words=('Illustrative data',), key='cap_b1_slidec_p'))
+                short='The proposed slide, its evidence line and chart', words=('Illustrative data',), key='cap_b1_slidec_p', boxnote=False))
     ends_t = log_fact('today', r'A91 data: the evidence line on one line, its words ending at ([\d.]+) px')
     ends_p = log_fact('proposed', r'A91 data: the evidence line on one line, its words ending at ([\d.]+) px')
     faults = ' '.join(re.findall(r'(\d+) fault\(s\)', I['logs']['proposed']))
     nf = sum(int(x) for x in faults.split()) if faults else None
     # the A45 to A49 proof: the five-piece run on the patched kit, and A48 alone on each kit
     run5 = R1613 / 'a45-49/exports'
-    files = sorted(p.name for p in run5.iterdir() if p.is_file() and 'Manifest' not in p.name)
+    files = sorted(p.name for p in run5.iterdir() if p.is_file() and not is_manifest(p.name))
     same = [f for f in files if (EXP / f).exists() and sha(run5 / f) == sha(EXP / f)]
     differ = [f for f in files if f not in same]
-    a48 = sorted(p.name for p in (R1613 / 'a48-patched/exports').iterdir() if 'Manifest' not in p.name)
+    a48 = sorted(p.name for p in (R1613 / 'a48-patched/exports').iterdir() if not is_manifest(p.name))
     a48_same = [f for f in a48 if sha(R1613 / 'a48-patched/exports' / f) == sha(EXP / f)]
+    if len(a48_same) != len(a48):
+        sys.exit('A48 alone on the patched kit: not every file byte for byte')
     proof = say('b1_proof', (
-        f'A45 to A49 built on the patched kit into scratch: {num(len(same))} of their {num(len(files))} exports match the exports '
-        'of record byte for byte. The poster’s press PDF matched in every byte but its three identifiers, which the press '
-        'step seeds from the browser’s intermediate PDF, and that intermediate differs from run to run. Built again alone on '
-        f'the same patched kit, A48’s {num(len(a48))} files match byte for byte ({num(len(a48_same))} of {num(len(a48))}), as '
-        'they do on the kit without the patch. So every approved export of chapter 25 stays byte for byte with the slot in place.'))
+        f'Built on the patched kit in scratch, A45 to A49 match the exports of record byte for byte in {num(len(same))} of their '
+        f'{num(len(files))} files. The poster’s press PDF matched in every byte but its three identifiers, which the press step '
+        'seeds from the browser’s intermediate PDF, and that intermediate differs from run to run. Built again alone on the same '
+        f'patched kit, A48’s {num(len(a48))} files match byte for byte, as they do on the kit without the patch, so every approved '
+        'export of chapter 25 stays byte for byte with the slot in place.'))
     if differ and not all('Poster-Hearing-Workshop-Press' in f for f in differ):
         sys.exit(f'A45 to A49 on the patched kit: unexpected differences {differ}')
     return ('<section aria-labelledby="h-x-b1" id="x-b1"><h2 id="h-x-b1">B1: R16-13, a chart label for a producer’s explainer and data slide</h2>'
-            f'<p class="code">R16-13, PT16-1, EN15c-1, DR-360, DR-455</p>'
+            f'<p class="code" data-k="codes_B1">{e(code_words("B1", ["R16-13", "PT16-1", "EN15c-1", "DR-360", "DR-455"]))}</p>'
             f'<p data-k="b1_intro">{inline(say("b1_intro", "A producer’s explainer back and data slide print the chart kit’s drawing alone, so a chart of invented data carries no “Illustrative data” on the chart itself; the piece carries its Illustrative label at the kicker and the section label. The research brief has a `chart_label` slot that prints the label at the end of the evidence line. The sketch gives the explainer’s back and the data slide the same slot, in a scratch copy of the kit: the label sits where the research brief sets it, at the end of the evidence line, in the piece’s own label chip, and the evidence line and the chart keep their places."))}</p>'
             f'<p data-k="b1_how">{inline(say("b1_how", "How it was made: two content files from the README’s recipes, A90 (an explainer on an invented library, chat 15c’s worked example with an id of its own) and A91 (one data slide on the same invented budget), each naming `chart_label` as Illustrative data, built twice in scratch, on the kit as it stands and on the kit with the slot. Only a piece whose words name `chart_label` draws it, so A45 and A47 draw what they drew."))}</p>'
             '<h3 id="b1-back">The explainer’s back</h3>' + backs_crop + backs +
             '<h3 id="b1-slide">The data slide</h3>' + slides + slide_crops +
             '<h3 id="b1-proof">What the sketch proves</h3><ul class="plain">'
-            f'<li data-k="b1_build">{e(say("b1_build", f"Both pieces built at {nf if nf is not None else "an uncounted number of"} faults on the patched kit, as on the kit as it stands; both reading PDFs pass veraPDF’s PDF/UA-1. The slide’s evidence line stays one line with the chip, its words ending at {ends_p} px where the live area ends at 1,800 ({ends_t} px without it)."))}</li>'
+            f'<li data-k="b1_build">{e(say("b1_build", f"Both pieces built at {nf if nf is not None else "an uncounted number of"} faults on the patched kit, as on the kit as it stands, and both reading PDFs pass veraPDF’s PDF/UA-1. With the chip, the slide’s evidence line stays on one line: its words end at {cn(ends_p)} px, inside the slide grid’s margin at 1,800 px, and at {cn(ends_t)} px without the chip."))}</li>'
             f'<li data-k="b1_proof">{e(proof)}</li>'
             f'<li data-k="b1_readme">{e(say("b1_readme", "Not in the sketch: the README’s two recipes would name the key, and the change would be made in Phase 5’s first chat if you approve it (DR-455)."))}</li>'
             '</ul></section>')
@@ -619,7 +700,7 @@ def sec_b2():
             labels('Today') + e(say('cap_b2_sheet', f'A43’s six pages from today’s export, each {n(ims[0].width)} by {n(ims[0].height)} px at 96 dpi, shown at a quarter of that size. The proposed file’s six pages are identical to these pixel for pixel, in all four channels (the main session’s proof).')),
             words=('A43',), key='cap_b2_sheet')
     return ('<section aria-labelledby="h-x-b2" id="x-b2"><h2 id="h-x-b2">B2: CL16-1, the LinkedIn document and PDF/UA-1</h2>'
-            '<p class="code">CL16-1, DR-371, DR-455, D4-1363</p>'
+            f'<p class="code" data-k="codes_x-b2">{e(code_words("x-b2", ["CL16-1", "DR-371", "DR-455", "D4-1363"]))}</p>'
             f'<p data-k="b2_intro">{e(say("b2_intro", "A43, the LinkedIn document, was built in chat 14 as a tagged PDF and approved on board 2, before chat 15’s tools brought PDF/UA-1, the accessible PDF standard, to the reading PDFs. The closing checks found that it fails two of veraPDF’s PDF/UA-1 clauses. The fix adds to its build the PDF/UA step chapters 24 and 25’s reading PDFs already run. The main session proved it in a scratch copy of the project; no new build was made for this board."))}</p>'
             '<table class="stack b2"><thead><tr><th scope="col">The file</th><th scope="col">Today</th><th scope="col">Proposed</th></tr></thead><tbody>'
             + rows + '</tbody></table>'
@@ -674,8 +755,8 @@ def page_units(path):
                 rule = m.group(1)
             if re.match(r'</?' + BLOCK + r'\b', tok, flags=re.I):
                 flush()
-            elif re.match(r'<a\b', tok):
-                buf.append(' ')
+            elif re.match(r'<(a|span)\b', tok) and buf and buf[-1] and not re.search(r'[\s(\[“‘/]$', buf[-1]):
+                buf.append(' ')   # an inline run (a chip, a link) set apart from the word before it
         else:
             buf.append(tok)
     flush()
@@ -701,7 +782,7 @@ def trim_pair(b, a, ctx=10):
 
 def text_changes():
     cache = BB / 'textdiff.json'
-    key = f'v2-{V20.stat().st_size}-{V21.stat().st_size}'
+    key = f'v3-{V20.stat().st_size}-{V21.stat().st_size}'
     if cache.exists():
         c = json.loads(cache.read_text())
         if c.get('key') == key:
@@ -729,6 +810,9 @@ def text_changes():
                 rows.append([c, r, '' if side else ' / '.join(ss), ' / '.join(ss) if side else ''])
     cache.write_text(json.dumps({'key': key, 'rows': rows}, ensure_ascii=False))
     return rows
+
+
+OVERLAY_GONE = {'25.3': 'CD15d-M1', '25.8': '15c-GC-2'}   # BS4: the plates whose overlay and keys went
 
 
 def answer_of(c, r, b, a):
@@ -781,12 +865,14 @@ def sec_changed():
     pad = 8
     cb = (max(0, pb[0] - pad), max(0, pb[1] - pad), pb[0] + pb[2] + pad, pb[1] + pb[3] + pad)
     ca = (max(0, pa[0] - pad), max(0, pa[1] - pad), pa[0] + pa[2] + pad, pa[1] + pa[3] + pad)
-    h.append('<h4 id="ch-a48">A48’s photograph form and its key (CD16-M2)</h4>'
-             f'<p data-k="a48_note">{e(say("a48_note", "The photograph form at board 3 and on version 21, cropped at true size from the two plates above, the switch on. On version 21 the key’s chip is 321 px tall in the poster’s pixels, so the frame’s foot line runs whole under it."))}</p>'
+    kb, ka_ = pb[2] / 2304, pa[2] / 2304   # the poster is 24 in, 2,304 px at 96 px an inch
+    frac = lambda k: {3: 'a third', 4: 'a quarter', 5: 'a fifth', 6: 'a sixth', 7: 'a seventh', 8: 'an eighth'}.get(round(1 / k), f'1/{round(1 / k)}')
+    h.append(f'<h4 id="ch-a48" data-k="h_a48">{e(say("h_a48", "The poster’s photograph form and its key (A48)"))}</h4>'
+             f'<p data-k="a48_note">{e(say("a48_note", "The photograph form at board 3 and on version 21, each cropped at true size from its plate above with the switch on. At board 3 the key’s chip broke the ask card’s lower rule. On version 21 the key stands at the photograph frame’s lower right, on a chip 321 px tall in the poster’s pixels that keeps the frame’s foot line whole (CD16-S1, CD16-M2)."))}</p>'
              + pair(shown(cap('before-s-25-7-correct'), 'Changed-A48-Photo-Board-3', say('alt_a48_b', 'The poster’s photograph form at board 3 with its switch on, at a third of its true size on the page: the live area drawn, its key 1 on a chip at the foot.'),
-                          labels('Board 3') + e(say('cap_a48_b', 'The photograph form at board 3, cropped from its plate at 1,440 px.')), crop=cb, words=(), key='cap_a48_b'),
+                          labels('Board 3') + e(say('cap_a48_b', f'The photograph form, cropped from its plate at 1,440 px, where the poster draws at about {frac(kb)} of its true size.')), crop=cb, words=(), key='cap_a48_b'),
                     shown(cap('after-s-25-7-correct'), 'Changed-A48-Photo-V21', say('alt_a48_a', 'The photograph form on version 21 with its switch on: the labeled frame for a commissioned picture under the headline, the live area drawn, its key 1 on a shorter chip clear of the frame’s foot line.'),
-                          labels('Version 21') + e(say('cap_a48_a', 'The photograph form on version 21, cropped from its plate at 1,440 px.')), crop=ca, words=(), key='cap_a48_a'),
+                          labels('Version 21') + e(say('cap_a48_a', f'The photograph form, cropped from its plate at 1,440 px, where the poster draws at about {frac(ka_)} of its true size.')), crop=ca, words=(), key='cap_a48_a'),
                     name='A48’s photograph form at board 3 and on version 21'))
     h.append(ba('s-25-1-correct', 'Rule 25.1’s plate at board 3 and on version 21',
                 'Rule 25.1’s correct plate at board 3 with its switch on: A45’s grid proof, the twelve columns drawn, and the type samples.',
@@ -797,12 +883,17 @@ def sec_changed():
     sa = C['after-s-25-1-correct']['subs'].get('sample')
     if sb and sa:
         cr = lambda s_: (max(0, s_[0] - 40), max(0, s_[1] - 24), s_[0] + s_[2] + 60, s_[1] + s_[3] + 40)
-        h.append('<h4 id="ch-a45">A45’s Headline sample (CD15d-S2)</h4>'
+        h.append(f'<h4 id="ch-a45" data-k="h_a45">{e(say("h_a45", "The explainer’s Headline sample (A45, CD15d-S2)"))}</h4>'
                  + pair(shown(cap('before-s-25-1-correct'), 'Changed-A45-Sample-Board-3', say('alt_a45_b', 'A45’s Headline sample at board 3, reading Open primaries with a comma after it.'),
                               labels('Board 3') + e(say('cap_a45_b', 'The Headline sample at board 3, cropped at true size.')), crop=cr(sb), words=('Open primaries',), key='cap_a45_b'),
                         shown(cap('after-s-25-1-correct'), 'Changed-A45-Sample-V21', say('alt_a45_a', 'A45’s Headline sample on version 21, reading Open primaries with no comma.'),
                               labels('Version 21') + e(say('cap_a45_a', 'The Headline sample on version 21, cropped at true size.')), crop=cr(sa), words=('Open primaries',), key='cap_a45_a'),
                         name='A45’s Headline sample at board 3 and on version 21'))
+    h.append(ba('s-25-8-correct', 'Rule 25.8’s plate at board 3 and on version 21',
+                'Rule 25.8’s correct plate at board 3 with its switch, Show the two faces, ticked: the table tent flat, face A upside down above the fold and face B upright below it, and standing, its faces keyed 1 to 4.',
+                'Rule 25.8’s correct plate on version 21: the same tent flat and standing, with no switch and no keys.',
+                'Rule 25.8’s plate with its switch ticked, at 1,440 px, true size.',
+                'The plate with no overlay (15c-GC-2), at 1,440 px, true size.', '258', (), ()))
     h.append(ba('s-25-opener', 'Chapter 25’s opener at board 3 and on version 21',
                 'Chapter 25’s opener at board 3: five printed and presented pieces at one scale, the poster with its photograph placeholder.',
                 'Chapter 25’s opener on version 21: the same five pieces, the poster in its printed form with no photograph and its larger headline.',
@@ -825,19 +916,26 @@ def sec_changed():
     rows = text_changes()
     trs = []
     named = set()
+    nrow = 0
     for c, r, b, a in rows:
         dr = answer_of(c, r, b, a)
         if dr:
             named.add(dr)
+        if b.strip() == a.strip():
+            continue   # the same words; only the space between two runs moved
         tb, ta = trim_pair(b, a) if (a and b) else (b, a)
+        gone = OVERLAY_GONE.get(r)
+        if gone and not a and all(re.fullmatch(r'\d+|Show the .+', x.strip()) for x in b.split(' / ')):
+            ta = say('overlay_gone', 'None: removed with the plate’s overlay and its switch') + f' ({gone})'
         chn = 'Front matter' if c == 'front' else f'{c}'
+        nrow += 1
         trs.append(f'<tr><th scope="row">{e(chn)}</th><td data-k="Rule">{e(r) if r else '<span class="note">Outside a rule</span>'}</td><td data-k="Board 3">{e(tb) or '<span class="note">None</span>'}</td>'
                    f'<td data-k="Version 21">{e(ta) or '<span class="note">None</span>'}</td><td data-k="Your answer">{e(dr)}</td></tr>')
     miss = [dr for dr, _ in ANSWERS if dr not in named]
     # the exports that changed by a byte since board 3
     exp_rows = []
     for f in sorted(p.name for p in B3EXP.iterdir()):
-        if 'Manifest' in f:
+        if is_manifest(f):
             continue
         g = EXP / f
         if not g.exists():
@@ -845,28 +943,52 @@ def sec_changed():
         elif sha(B3EXP / f) != sha(g):
             exp_rows.append((f, n((B3EXP / f).stat().st_size), n(g.stat().st_size)))
     for g in sorted(EXP.iterdir()):
-        if 'Manifest' not in g.name and not (B3EXP / g.name).exists():
+        if not is_manifest(g.name) and not (B3EXP / g.name).exists():
             exp_rows.append((g.name, 'new', n(g.stat().st_size)))
-    n_exp = len([p for p in EXP.iterdir() if 'Manifest' not in p.name])
-    exp_table = ('<table class="stack"><thead><tr><th scope="col">Export</th><th scope="col">Bytes at board 3</th><th scope="col">Bytes now</th></tr></thead><tbody>'
-                 + ''.join(f'<tr><th scope="row"><span class="fname">{e(f)}</span></th><td class="num" data-k="Bytes at board 3">{e(x)}</td><td class="num" data-k="Bytes now">{e(y)}</td></tr>' for f, x, y in exp_rows)
-                 + '</tbody></table>')
+    n_exp = len([p for p in EXP.iterdir() if not is_manifest(p.name)])
+    man = [p.name for p in EXP.iterdir() if is_manifest(p.name)]
+    man_same = bool(man) and (B3EXP / man[0]).exists() and sha(B3EXP / man[0]) == sha(EXP / man[0])
+    exp_table = ('<div class="tablewrap"><table class="stack exps"><thead><tr><th scope="col">Export</th><th scope="col" class="num">Bytes at board 3</th><th scope="col" class="num">Bytes now</th><th scope="col">Why</th></tr></thead><tbody>'
+                 + ''.join(f'<tr><th scope="row"><span class="fname">{e(f)}</span></th><td class="num" data-k="Bytes at board 3">{e(x)}</td><td class="num" data-k="Bytes now">{e(y)}</td>'
+                           f'<td data-k="Why">{e(say("why_" + why_key(f), why_of(f)))}</td></tr>' for f, x, y in exp_rows)
+                 + '</tbody></table></div>')
     return ('<section aria-labelledby="h-changed" id="changed"><h2 id="h-changed">What changed since each board</h2>'
             f'<p data-k="changed_intro">{e(say("changed_intro", "Board 3’s page of record beside version 21, the page of record now, each at 1,440 px and true size: the plates that changed to the eye since board 3, then every text change between the two pages. Board 2’s changes were shown in chat 14d’s what-changed page beside version 18, and board 1’s on board 2."))}</p>'
             + ''.join(h) +
             '<h3 id="ch-text">Every text change between the two pages</h3>'
-            f'<p data-k="changed_text">{e(say("changed_text", f"Made by script from each page’s visible text, block by block, with no style, script or drawing: {n(len(rows))} changed blocks, each cut to the words that differ with a few words either side. The read’s twelve answers (DR-442 to DR-453) are named beside their rows; an unnamed row comes from board 3’s answers and their apply pass, or from chat 16’s items before the read. The build’s own date and time change on every build."))}</p>'
+            f'<p data-k="changed_text">{e(say("changed_text", f"Made by script from each page’s visible text, block by block, with no style, script or drawing: {n(nrow)} changed blocks, each cut to the words that differ with a few words either side. The read’s twelve answers (DR-442 to DR-453) are named beside their rows; an unnamed row comes from board 3’s answers and their apply pass, or from chat 16’s items before the read. The build’s own date and time change on every build."))}</p>'
             + (f'<p class="note">Not found in the text by script: {e(listed(miss))}.</p>' if miss else '')
             + '<div class="tablewrap"><table class="stack changes"><thead><tr><th scope="col">Chapter</th><th scope="col">Rule</th><th scope="col">Board 3</th>'
             '<th scope="col">Version 21</th><th scope="col">Your answer</th></tr></thead><tbody>' + ''.join(trs) + '</tbody></table></div>'
             '<h3 id="ch-exports">The exports that changed since board 3</h3>'
-            f'<p data-k="changed_exp">{e(say("changed_exp", f"Board 3’s exports (commit 2a2b5d81) against the exports of record, byte for byte: {num(len(exp_rows))} of {n(n_exp)} files differ, and none is new or gone."))}</p>'
+            f'<p data-k="changed_exp">{e(say("changed_exp", f"Board 3’s exports (commit 2a2b5d81) against the exports of record, byte for byte: {num(len(exp_rows))} of the {n(n_exp)} files differ, the manifest is {"unchanged" if man_same else "changed"}, and no file is new or gone."))}</p>'
             + exp_table + '</section>')
 
 
 # ================================================================ panel 5: the contact sheet
 
 ANCH = {}
+
+
+# BS2: why each export moved since board 3, from the record: D4-1322 proved the nine pages' and A43's differences are the
+# fonts' embedded data alone; for the other PDFs the board's own object comparison finds only the embedded Inter and
+# Inter Tight subsets changed, every page's drawing the same (19:45 UTC)
+WHY = [
+    (r'_(Web|Atlas)-.*\.html$', 'web', 'The guide’s Inter and Inter Tight files with Inter’s own arrows (DR-427): only the fonts’ embedded data and their character range changed, 374 bytes a page (D4-1322)'),
+    (r'LinkedIn-Document.*\.pdf$', 'a43', 'The same font change (DR-427): one object, the embedded Inter Tight ExtraBold, one byte (D4-1322)'),
+    (r'Explainer-Open-Primaries-Grid-Proof', 'grid', 'Rule 25.1’s keys, the live area as 1 and the twelve columns as 2 (DR-449), and the Headline sample without its comma (CD15d-S2)'),
+    (r'Poster-Hearing-Workshop', 'poster', 'The printed poster with no photograph (DR-424)'),
+    (r'Research-Brief-01-Page-20-Proof', 'p20', 'Page 20’s pillar line with Inter’s own arrows (DR-427)'),
+    (r'\.pdf$', 'pdf', 'The embedded Inter and Inter Tight subsets alone, the arrow change (DR-427); every page’s drawing is the same'),
+]
+
+
+def why_key(f):
+    return next((k for pat, k, _ in WHY if re.search(pat, f)), 'other')
+
+
+def why_of(f):
+    return next((w for pat, _, w in WHY if re.search(pat, f)), 'Not traced by this board')
 
 
 def chapter_anchors():
@@ -898,6 +1020,11 @@ def sec_sheet():
 
 # ================================================================ panel 6: the closing checks
 
+def words_date(iso):
+    y, m, d = iso.split('-')
+    return f'{B2_MONTHS[int(m) - 1]} {int(d)}, {y}'
+
+
 def sec_checks():
     J = I['closing']
     W4 = ['1440', '1024', '390', '360']
@@ -906,19 +1033,19 @@ def sec_checks():
         axe = sum(len(d[w].get('axe') or []) for w in W4 if w in d)
         dark = sum(len(d[w].get('dark_axe') or []) for w in ('1440', '390') if w in d)
         ovf = sum(int(d[w].get('overflow') or 0) + int(d[w].get('dark_overflow') or 0) for w in W4 if w in d)
-        walks = '; '.join(f'{w} px: {d[w]["walk"]["stops"]} stops, {d[w]["walk"]["unnamed"]} unnamed, {d[w]["walk"]["unmarked"]} unmarked'
+        walks = '; '.join(f'{n(int(w))} px: {d[w]["walk"]["stops"]} stops, {d[w]["walk"]["unnamed"]} unnamed, {d[w]["walk"]["unmarked"]} unmarked'
                           for w in ('1440', '390') if w in d and d[w].get('walk'))
         menu = d.get('390', {}).get('menu', {})
         theme = d.get('1440', {}).get('theme', {})
         mt = ('menu ' + ('opened and closed by keyboard, focus returned' if menu.get('menu') == 'walked' and menu.get('closed', {}).get('focus') else str(menu.get('menu')))
-              + '; theme ' + (f'kept after a reload ({theme.get("after_reload")})' if theme.get('after_reload') else str(theme.get('theme'))))
+              + '; ' + (f'the {theme.get("after_reload")} theme kept after a reload' if theme.get('after_reload') else 'theme ' + str(theme.get('theme'))))
         trs.append(f'<tr><th scope="row"><span class="fname">{e(re.sub(r"^[0-9]{8}_", "", page))}</span></th><td data-k="axe, four widths" class="num">{axe}</td>'
                    f'<td data-k="axe, dark theme" class="num">{dark}</td><td data-k="Sideways scroll" class="num">{ovf}</td><td data-k="Keyboard walk">{e(walks)}</td><td data-k="Menu and theme">{e(mt)}</td></tr>')
     em = J['email']
     erow = ''.join(f'<li>The working email at {w} px: {em[w]["links_off"]} of {em[w]["links_on"]} links with images off, {em[w]["words_lost_with_images_off"]} words lost, '
                    f'{em[w]["alts_empty"]} empty alts, axe {len(em[w]["axe"])}, sideways scroll {em[w]["overflow"]}.</li>' for w in ('600', '375'))
     rd = J['reader']
-    rrow = ''.join(f'<li>The report reader at {w} px: {len(rd[w]["stops"])} stops, every one named and marked: {e(", ".join(s["name"] for s in rd[w]["stops"]))}; '
+    rrow = ''.join(f'<li>The report reader at {n(int(w))} px: {len(rd[w]["stops"])} stops, every one named and marked: {e(", ".join(s["name"] for s in rd[w]["stops"]))}; '
                    f'Next turns “{e(rd[w]["turn"]["before"])}” to “{e(rd[w]["turn"]["after"])}”.</li>' for w in ('1440', '390'))
     trow = f'<li>The transcript ({e(J["transcript"]["file"])}): axe {len(J["transcript"]["axe"])}.</li>'
     F = I['fourw']
@@ -926,21 +1053,24 @@ def sec_checks():
     for r in F['runs']:
         st = r['structure']
         an = r['anchors']
-        frows.append(f'<tr><th scope="row" class="num">{r["width"]} px</th><td class="num" data-k="Rules">{n(st["rules"])}</td>'
+        ov = r['overflow']
+        page_scroll = max(0, int(ov['scrollWidth']) - int(ov['clientWidth']))
+        frows.append(f'<tr><th scope="row" class="num">{n(r["width"])} px</th><td class="num" data-k="Rules">{n(st["rules"])}</td>'
                      f'<td class="num" data-k="Specimen stages">{n(r["specimens"]["stages"])}</td><td class="num" data-k="Same-page links">{n(an["links"])}</td>'
                      f'<td class="num" data-k="Broken links">{len(an["broken"])}</td><td class="num" data-k="axe">{r["axe"] if isinstance(r["axe"], int) else len(r["axe"])}</td>'
-                     f'<td class="num" data-k="Sideways scroll">{len(r["overflow"]["overflowing"])}</td></tr>')
+                     f'<td class="num" data-k="The page scrolls sideways">{page_scroll}</td><td class="num" data-k="Inside scroll regions">{len(ov["overflowing"])}</td></tr>')
     sec4 = I['secs']['4'][1]
     s4_table = sec4.split('### Page weight')[0]
     return ('<section aria-labelledby="h-checks" id="checks"><h2 id="h-checks">The closing checks</h2>'
-            f'<p data-k="checks_intro">{e(say("checks_intro", f"Read by script from the closing checks’ results ({J["ran"][:10]}, {"pass" if J["pass"] else "fail"}, {len(J["failures"])} failures) and the four-width check’s ({F["checked"][:10]}, {"pass" if F["pass"] else "fail"}, {len(F["failures"])} failures), both on version 21’s page of record, then the report’s section 4 with each check and its result."))}</p>'
+            f'<p data-k="checks_intro">{e(say("checks_intro", f"A script reads the tables below from the closing checks’ results and the four-width check’s, both run on version 21’s page of record on {words_date(J["ran"][:10])}, {"each a pass with 0 failures" if J["pass"] and F["pass"] and not J["failures"] and not F["failures"] else "one of them failing"}. The report’s section 4 follows, with each check and its result."))}</p>'
             '<h3 id="checks-pages">The nine web and atlas pages</h3>'
             '<div class="tablewrap"><table class="stack"><thead><tr><th scope="col">Page</th><th scope="col">axe, four widths</th><th scope="col">axe, dark theme</th>'
             '<th scope="col">Sideways scroll</th><th scope="col">Keyboard walk</th><th scope="col">Menu and theme</th></tr></thead><tbody>' + ''.join(trs) + '</tbody></table></div>'
             f'<ul class="plain">{erow}{trow}{rrow}</ul>'
             '<h3 id="checks-four">The four-width guide check</h3>'
             '<table class="stack"><thead><tr><th scope="col">Width</th><th scope="col">Rules</th><th scope="col">Specimen stages</th><th scope="col">Same-page links</th>'
-            '<th scope="col">Broken links</th><th scope="col">axe</th><th scope="col">Sideways scroll</th></tr></thead><tbody>' + ''.join(frows) + '</tbody></table>'
+            '<th scope="col">Broken links</th><th scope="col">axe</th><th scope="col">The page scrolls sideways, px</th><th scope="col">Inside scroll regions</th></tr></thead><tbody>' + ''.join(frows) + '</tbody></table>'
+            f'<p class="note" data-k="four_note">{e(say("four_note", "The page never scrolls sideways at any width: its scroll width equals the window at all four. The last column counts the elements inside chapter 18’s scroll-region and code-block specimens, which scroll sideways on purpose."))}</p>'
             '<h3 id="checks-report">Each check and its result, from the report’s section 4</h3>'
             + md(s4_table, h=4) + gloss_note(md(s4_table), 'gloss_checks') + '</section>')
 
@@ -948,6 +1078,17 @@ def sec_checks():
 # ================================================================ panel 7: the scores and the page weight
 
 CRIT = [('craft', 'Cr'), ('clarity', 'Cl'), ('brand_fidelity', 'BF'), ('usefulness', 'U'), ('evidence_honesty', 'EH'), ('accessibility', 'A')]
+
+
+def under_line(S):
+    conf = [x['key'] for x in S['items'] if x['last'].startswith('Chat 16b confirmation')]
+    if S['under_4']:
+        s = f'{listed(S["under_4"])} last scored under 4 with the creative director'
+        return s + (', and each closed on the main session’s look.' if S.get('closed_on_main_session_look') else '.')
+    if conf:
+        return (f'{listed(conf)}, each last held under 4 by a look, scored 4 or more on all six at the creative director’s '
+                'confirmation in this chat.')
+    return 'No item stands under 4.'
 
 
 def sec_scores():
@@ -963,7 +1104,7 @@ def sec_scores():
             sc = it['scores']
             cells = ''.join(f'<td class="num" data-k="{lab}">{sc[k]}</td>' for k, lab in CRIT)
             note = (it.get('note') or '').strip()
-            nm = re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])", '’', it['name'])
+            nm = curl(it['name'])
             trs.append(f'<tr><th scope="row">{e(nm)}<span class="iname">{e(it["key"])}</span></th>{cells}'
                        f'<td data-k="Last scored in">{e(curl(it["last"]))}{(" " + e(curl(note))) if note else ""}</td></tr>')
         out.append(f'<h4>{e(g)}</h4><div class="tablewrap"><table class="stack scores7"><thead><tr><th scope="col">Item</th>'
@@ -985,8 +1126,8 @@ def sec_scores():
     pj = W['projection']
     return ('<section aria-labelledby="h-scores" id="scores"><h2 id="h-scores">The scores and the page weight</h2>'
             '<h3 id="scores-items">Every Phase 4 item’s last score</h3>'
-            f'<p data-k="scores_intro">{e(say("scores_intro", f"The creative director’s last score for each item on six criteria, read by gate_4_scores.py from the score files in time order, at this build: craft (Cr), clarity (Cl), brand fidelity (BF), usefulness (U), evidence honesty (EH) and accessibility (A); 4 is the bar. {S["passing"]} of {S["count"]} items stand at 4 or more on all six."))}</p>'
-            f'<p class="note" data-k="scores_under">{e(say("scores_under", "Under 4 at the creative director’s last score: " + (listed(S["under_4"]) if S["under_4"] else "none") + "." + (" Closed on the main session’s look: " + listed(S["closed_on_main_session_look"]) + "." if S.get("closed_on_main_session_look") else "")))}</p>'
+            f'<p data-k="scores_intro">{e(say("scores_intro", f"The table gives each item’s last score from the creative director on six criteria, read by gate_4_scores.py from the score files in time order when this board was built: craft (Cr), clarity (Cl), brand fidelity (BF), usefulness (U), evidence honesty (EH) and accessibility (A). The bar is 4 on each, and {"all " + n(S["count"]) if S["passing"] == S["count"] else n(S["passing"]) + " of the " + n(S["count"])} items meet it on all six."))}</p>'
+            f'<p class="note" data-k="scores_under">{e(say("scores_under", under_line(S)))}</p>'
             + ''.join(out) +
             '<h3 id="weight">The page weight</h3>'
             f'<p data-k="weight_intro">{e(say("weight_intro", f"From version 21’s build report: the page is one file under the one fixed limit of 16 MB (DR-271), {n(W["limit"] - W["bytes"])} bytes under it. Every allocation is a figure the build reports; a chapter over its allocation is reported and never stops the build."))}</p>'
@@ -1016,9 +1157,10 @@ def board_checks_lines():
     if C:
         ran = re.sub(r'^(\d{4})-(\d{2})-(\d{2}) (\d\d:\d\d) UTC$', lambda m: f'{B2_MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}, {m.group(1)}, {m.group(4)} UTC', C['ran'])
         tested.append(e(f'The Gate 4 board in one browser ({ran}), on a copy wrapped as the host wraps it: axe {C["axe_total"]} violations at '
-                        f'{listed([str(w) for w in C["widths"]])} px in the light and the dark theme; sideways scroll {C["overflow_total"]}; '
-                        f'{C["links"]} in-page links, {C["broken"]} unresolved; {C["imgs"]} pictures, {C["unloaded"]} not loaded.'))
-    tested.append(e('R16-13’s sketch in a scratch worktree: the explainer back and data slide built at 0 faults on the kit as it stands and with the slot; A45 to A49 built byte for byte on the patched kit (the poster’s press PDF on a second run, its identifiers seeded from a run-to-run intermediate).'))
+                        f'{listed([n(w) for w in C["widths"]])} px in the light and the dark theme; sideways scroll {C["overflow_total"]}; '
+                        f'{C["links"]} in-page links, {C["broken"]} unresolved; {C["imgs"]} pictures, {C["unloaded"]} not loaded, '
+                        f'{C.get("sized_off", "an unmeasured number")} drawn off their file’s size at 1,440 px.'))
+    tested.append(e('The chart label sketch, R16-13, in a scratch worktree: the explainer back and data slide built at 0 faults on the kit as it stands and with the slot; A45 to A49 built byte for byte on the patched kit (the poster’s press PDF on a second run, its identifiers seeded from a run-to-run intermediate).'))
     not_tested = [e('The board in Safari, Firefox or a screen reader, and at 1,024 px.')]
     if not C:
         not_tested.insert(0, e('The board’s browser check (axe, sideways scroll, links, pictures): not yet run on this build.'))
@@ -1044,6 +1186,7 @@ section > p.code { font: 700 13px/1.4 var(--text); letter-spacing: 0.04em; text-
 table.b2 { max-width: 60rem; table-layout: fixed } table.b2 th:first-child { width: 11rem }
 td.tab { font-variant-numeric: tabular-nums }
 .label { line-height: 1.25 }
+.pic img, .scrollbox img { box-sizing: content-box }
 .tp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px 24px; margin: 8px 0 4px }
 .tp-c { border-top: 1px solid var(--rule); padding-top: 8px }
 .tp-k { font: 700 13px/1.3 var(--text); letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); margin-bottom: 6px }
@@ -1079,7 +1222,8 @@ def page(body):
     for k, v in B2.tokens().items():
         css = css.replace('{' + k + '}', v)
     nb = [d['id'] for d in DECISIONS if d['grp'] == 'B' and d.get('rec')]
-    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Gate 4 board</title>\n'
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Oath &amp; Action Edition 06: Gate 4 board</title>\n'
+            f'<meta name="claude:search" content="{e(SEARCH)}">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700;800&display=swap">\n'
@@ -1092,8 +1236,8 @@ def page(body):
             f'<h1 data-k="h1">{e(say("h1", "Gate 4: Phase 4 as built, and the Phase 5 proposal"))}</h1>'
             f'<p class="lede" data-k="lede">{e(say("lede", f"Phase 4 built chapters 16 and 20 to 25 and the application kit behind them. This board sets out what you decide at Gate 4, from the Gate 4 report: {num(len(DECISIONS))} items in three groups, with items {listed(nb)} by name. It then shows only what changed since each board, at true size, with one contact sheet that opens each chapter on version 21, and the checks, the scores and the Phase 5 proposal behind your answer. One reply at the end of the list takes every recommendation."))}</p>'
             '<nav class="toc" aria-label="On this board"><ol>'
-            '<li><a href="#decide">What you decide</a></li><li><a href="#reply">The reply</a></li><li><a href="#x-b1">B1: R16-13</a></li>'
-            '<li><a href="#x-b2">B2: CL16-1</a></li><li><a href="#changed">What changed</a></li><li><a href="#sheet">The seven chapters</a></li>'
+            '<li><a href="#decide">What you decide</a></li><li><a href="#reply">The reply</a></li><li><a href="#x-b1">B1: the chart label slot (R16-13)</a></li>'
+            '<li><a href="#x-b2">B2: the LinkedIn document’s PDF (CL16-1)</a></li><li><a href="#changed">What changed</a></li><li><a href="#sheet">The seven chapters</a></li>'
             '<li><a href="#checks">The closing checks</a></li><li><a href="#scores">The scores and the weight</a></li>'
             '<li><a href="#phase5">The Phase 5 proposal</a></li><li><a href="#tested">Tested and Not tested</a></li></ol></nav>'
             + body +
@@ -1111,7 +1255,8 @@ def check(page_html):
     text = B2.page_text(page_html)
     bad = re.findall(B2.BANNED, text, re.I)
     report['filler'] = sorted(set(b[0] if isinstance(b, tuple) else b for b in bad))
-    report['straight'] = [text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"[A-Za-z]'[A-Za-z]", text)][:5]
+    report['straight'] = [text[max(0, m.start() - 40):m.end() + 20] for m in re.finditer(r"'", text)][:5]
+    report['straight'] += ['&#x27; in the page'] if '&#x27;' in re.sub(r'<(style|script)\b.*?</\1>|<code>.*?</code>|<pre\b.*?</pre>|<meta\b[^>]*>', '', page_html, flags=re.S) else []
     report['straight_quotes'] = len(re.findall(r'(?<![=\w])"[A-Za-z]', re.sub(r'<[^>]+>', ' ', re.sub(r'<code>.*?</code>', ' ', vis, flags=re.S))))
     report['markers'] = [m for m in MARKERS if m in re.sub(r'<[^>]+>', ' ', vis)]
     for m in re.finditer(r'<img\b[^>]*>', page_html):
@@ -1252,10 +1397,12 @@ const axeSrc = fs.readFileSync(cfg.axe, 'utf8');
         const de = document.documentElement;
         return { overflow: de.scrollWidth - de.clientWidth, links: links.length, broken: links.filter((a) => !ids.has(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')),
           imgs: imgs.length, unloaded: imgs.filter((i) => !i.naturalWidth).map((i) => i.getAttribute('src')),
+          // BM3: at the widest window each picture draws at its width attribute, its border outside it
+          sized_off: innerWidth >= 1440 ? imgs.filter((i) => Math.abs(i.clientWidth - +i.getAttribute('width')) > 0.5).map((i) => `${i.getAttribute('src')} ${i.clientWidth} for ${i.getAttribute('width')}`) : [],
           theme: getComputedStyle(document.body).backgroundColor };
       });
       res.runs.push({ width: w, scheme, axe, ...o });
-      console.log(`${w} ${scheme}: axe ${axe.length}, overflow ${o.overflow}, links ${o.links} (${o.broken.length} broken), pictures ${o.imgs} (${o.unloaded.length} not loaded)`);
+      console.log(`${w} ${scheme}: axe ${axe.length}, overflow ${o.overflow}, links ${o.links} (${o.broken.length} broken), pictures ${o.imgs} (${o.unloaded.length} not loaded, ${o.sized_off.length} off their size)`);
       await ctx.close();
     }
   } finally { await browser.close(); }
@@ -1295,11 +1442,11 @@ def browser_check(args):
     summ = {'ran': R['ran'][:16].replace('T', ' ') + ' UTC', 'widths': sorted({x['width'] for x in runs}, reverse=True),
             'axe_total': sum(len(x['axe']) for x in runs), 'overflow_total': sum(max(0, x['overflow']) for x in runs),
             'links': runs[0]['links'], 'broken': max(len(x['broken']) for x in runs), 'imgs': runs[0]['imgs'],
-            'unloaded': max(len(x['unloaded']) for x in runs), 'runs': runs, 'page_sha256': hashlib.sha256(src.encode()).hexdigest(),
+            'unloaded': max(len(x['unloaded']) for x in runs), 'sized_off': max(len(x.get('sized_off', [])) for x in runs), 'runs': runs, 'page_sha256': hashlib.sha256(src.encode()).hexdigest(),
             'body_sha': body_sha(src)}
     (CHECK_DIR / 'check-results.json').write_text(json.dumps(summ, indent=1))
     print(json.dumps({k: v for k, v in summ.items() if k != 'runs'}))
-    bad = summ['axe_total'] or summ['overflow_total'] or summ['broken'] or summ['unloaded']
+    bad = summ['axe_total'] or summ['overflow_total'] or summ['broken'] or summ['unloaded'] or summ['sized_off']
     sys.exit(1 if bad else 0)
 
 
