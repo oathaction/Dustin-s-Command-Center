@@ -671,6 +671,9 @@
   // line are written together, 200 ms after the last key, in one write each, and focus stays in the field. Escape or
   // Clear empties the field. The masthead's panel shows while its field holds text and focus is inside the search, and
   // closes on Escape, on Clear, when focus leaves and on a press outside. The shell takes no shortcut key.
+  // Fix turn (the accessibility lead's check 2.3): the panel opens and closes with the class is-open and never carries
+  // hidden, so its status region is in the accessibility tree from the start, as the menu's is. The no-match line
+  // takes the editor's words (S3): it names what the search reads, since it has no list to show it.
   var findIndex = [];
   function fold(t) { return t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim(); }
   function buildFind() {
@@ -724,11 +727,11 @@
     });
     list.hidden = !hits.length;
     status.textContent = !q ? '' : hits.length ? hits.length + (hits.length === 1 ? ' rule matches ' : ' rules match ') + '\u201c' + q + '\u201d.'
-      : 'No rule matches \u201c' + q + '\u201d. Check the spelling or try one word.';
+      : 'No rule number, title or token name matches \u201c' + q + '\u201d. Check the spelling or try one word.';
   }
   $$('search.find').forEach(function (f) {
     var input = $('input', f), clear = $('.find-clear', f), panel = $('.find-panel', f), box = f.closest('dialog'), timer = null, esc = false;
-    function show(on) { if (panel) panel.hidden = !on; }
+    function show(on) { if (panel) panel.classList.toggle('is-open', on); }
     function reset() { clearTimeout(timer); input.value = ''; clear.hidden = true; renderFind(f, ''); show(false); input.focus(); }
     input.addEventListener('input', function () {
       var q = input.value.replace(/\s+/g, ' ').trim();

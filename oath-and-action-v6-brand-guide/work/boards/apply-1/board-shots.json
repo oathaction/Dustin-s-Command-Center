@@ -5,9 +5,9 @@
    "label": "the strict build of 03:59 UTC",
    "missing": 0,
    "path": "/tmp/claude-0/s/452455676017/scratchpad/a1/build1/guide.html",
-   "ran": "2026-12-10T04:10:45.115Z",
+   "ran": "2026-12-10T04:52:50.290Z",
    "sha256": "7577c01ab7ecb183d024574e3490721f61d2e6b2aa5b62d3ba39fb0882d3bcb0",
-   "taken": 65
+   "taken": 67
   },
   "before": {
    "bytes": 15400153,
@@ -1737,6 +1737,40 @@
     1688
    ],
    "side": "before"
+  },
+  "img/20261210_Find-Bar-After-1440.webp": {
+   "box": [
+    360,
+    44
+   ],
+   "css": [
+    384,
+    68
+   ],
+   "dsf": 2,
+   "measure": null,
+   "px": [
+    766,
+    136
+   ],
+   "side": "after"
+  },
+  "img/20261210_Find-Menu-After-390.webp": {
+   "box": [
+    349,
+    142
+   ],
+   "css": [
+    349,
+    142
+   ],
+   "dsf": 2,
+   "measure": null,
+   "px": [
+    698,
+    284
+   ],
+   "side": "after"
   },
   "img/20261210_Masthead-After-1024.webp": {
    "box": [

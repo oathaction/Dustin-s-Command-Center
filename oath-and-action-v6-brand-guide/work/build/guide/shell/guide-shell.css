@@ -218,14 +218,15 @@ main:focus { outline: none }
    64 stood, and the cover's foot 8 px under the links where 48 stood, so the Contents rule and B rise 88 px and B's
    top shows on a 1440 by 900 px first screen. S1: the master's box ends at the foot serif, which the cut removes, and
    above the cut the ink ends 9.15 units short of it (the bar's end, x 84.14 of 93.29, in a box 102.69 units tall).
-   The frame moves right by that much of its 26rem, into the page margin, so the ink ends on the rule's right end. */
+   The drawing moves right by that much of its 26rem inside the frame, which cuts the empty strip, so the frame is
+   as wide as the ink and the ink ends on the rule's right end. Nothing passes the column, at any text size. */
 .cover { position: relative }
 .cover-amp { display: none }
 @media (min-width: 90em) {
   .cover { padding-bottom: var(--oa-space-100) }
   .cover-start { padding-top: var(--oa-space-200) }
-  .cover-amp { display: block; position: absolute; right: calc(-26rem * 9.15 / 102.69); bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
-  .cover-amp svg { display: block; width: auto; height: 26rem }
+  .cover-amp { display: block; position: absolute; right: 0; bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover-amp svg { display: block; width: auto; height: 26rem; margin-right: calc(-26rem * 9.15 / 102.69) }
 }
 
 /* ---------------------------------------------------------------- Section openers */

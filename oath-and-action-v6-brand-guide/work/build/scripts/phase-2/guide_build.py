@@ -1194,6 +1194,19 @@ def first_words(text, n=8):
     return " ".join(w[:n]).rstrip(",.;:") + ("…" if len(w) > n else "")
 
 
+def frame_words(text, n=6, least=3, most=8):
+    """The name of a plate that has no label, from its description (Apply 1, fix turn; the accessibility lead's check
+    7.6). A group says its name aloud on entry, and the first six words cut "The five steps that choose a token" before
+    its last word. Where the description's first clause, up to its first comma, colon, semicolon or full stop, has three
+    to eight words, the clause is the name, whole. A longer first clause still gives its first six words and an
+    ellipsis."""
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    m = re.match(r"(.+?)(?:[,;:](?=\s)|\.(?=\s|$))", t)
+    if m and least <= len(m.group(1).split(" ")) <= most:
+        return m.group(1)
+    return first_words(t, n)
+
+
 def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, frame_ctx=None, contents=False, bare=False):
     """One specimen in its frame. The frame, its label, size line and caption belong to the shell; the fragment is the
     maker's. Specimens do not count toward the page's red (D2-102), so the stage carries data-red="specimen".
@@ -1253,7 +1266,7 @@ def plate(kind, spec_id, caption, specs, ctx, where, label=None, rule_id=None, f
         fit = False
     surface = meta.get("surface")
     rule_bit = f", Rule {rule_id}" if rule_id else (f", {html.unescape(str(frame_ctx))}" if frame_ctx else "")
-    frame_name = (lab or first_words(alt, 6) or "Specimen") + rule_bit
+    frame_name = (lab or frame_words(alt) or "Specimen") + rule_bit
     head = []
     if lab:
         g = f'<span class="plate-glyph" aria-hidden="true">{glyph}</span>' if glyph is not None else ""
@@ -3878,7 +3891,9 @@ def find_block(key, sprites):
     results = f'<ul class="find-list" id="{fid}-list" aria-label="{FIND_LIST}" hidden></ul>'
     hint = f'<p class="find-hint" id="{fid}-hint">{FIND_HINT}</p>'
     if key == "d":
-        return f'<search class="find find--bar" hidden>{label}{box}<div class="find-panel oa-surface-white" hidden>{status}{results}{hint}</div></search>'
+        # fix turn (the accessibility lead's check 2.3): the panel carries no hidden, so its status region is in the
+        # accessibility tree from the start; the shell's style draws nothing of it until the script sets is-open
+        return f'<search class="find find--bar" hidden>{label}{box}<div class="find-panel oa-surface-white">{status}{results}{hint}</div></search>'
     return f'<search class="find find--menu" hidden>{label}{box}{hint}{status}{results}</search>'
 
 
@@ -5269,6 +5284,16 @@ def _self_test():
                         and f'<ul class="find-list" id="find-{k}-list" aria-label="Rules that match" hidden></ul>' in pg
                         and f'<p class="find-hint" id="find-{k}-hint">Type a word, a rule number or a token name.</p>' in pg for k in "dm")
                      and pg.count('aria-label="Clear the search" hidden>') == 2),
+                    ("fix turn (check 2.3): the masthead's status region stands in a panel that carries no hidden, so it is in the tree from the start", lambda pg:
+                     '<div class="find-panel oa-surface-white"><p class="find-status" id="find-d-status" role="status"></p>' in pg
+                     and 'find-panel oa-surface-white" hidden' not in pg),
+                    ("fix turn (check 7.6): a plate with no label takes its description's first clause whole, where that has three to eight words", lambda pg:
+                     frame_words("The five steps that choose a token, for a caption on a Charcoal panel.") == "The five steps that choose a token"
+                     and frame_words("Five steps to a token. Change a step to see the token it leads to.") == "Five steps to a token"
+                     and frame_words("A line before and after Rule 02.19, then our four locked lines.") == "A line before and after Rule 02.19"
+                     and frame_words("The 20 pages of Research brief 01 in a row, small.") == "The 20 pages of Research brief…"
+                     and frame_words("Left, a phone and a desktop side by side.") == "Left, a phone and a desktop…"
+                     and frame_words("") == ""),
                     ("the search holds no placeholder, no heading and no list of rules", lambda pg: all(
                         "placeholder" not in m and "<h" not in m and "<li" not in m for m in re.findall(r"<search.*?</search>", pg, re.S))),
                     ("the masthead's copy stands between the edition and the part links, the menu's first in the menu's scroller", lambda pg:

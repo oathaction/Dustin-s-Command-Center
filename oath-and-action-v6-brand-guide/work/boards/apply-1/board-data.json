@@ -31,7 +31,7 @@
    {
     "code": "DR-473",
     "title": "Short titles outside the places you named (DR-473)",
-    "asks": "Do seven rows of the list below change, and do the other eight stand? The editor found fifteen groups of places, outside the ones your answer to B18 named, where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow house rule H12’s new sentence, quoted below, each in the chat that next opens its files: H.R. 7008 in chapters 01, 02 and 20 and S. 146, the law the carousel follows, in Apply 2, and charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 would stay as they are.",
+    "asks": "Do seven rows of the list of short titles change, and do the other eight stand? The editor found fifteen groups of places, outside the ones your answer to B18 named, where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow house rule H12’s new sentence, quoted below, each in the chat that next opens its files: H.R. 7008 in chapters 01, 02 and 20 and S. 146, the law the carousel follows, in Apply 2, and charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 would stay as they are.",
     "h12": "A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what the measure does. Print the short title once, as the measure’s own title, when a reader would search for it."
    }
   ]
@@ -334,9 +334,9 @@
    "source": "FE1-11, B15",
    "where": "The cover, 1024 to 1439 px wide",
    "wrong": "No cropped B draws there. The column cannot hold the paragraph, one line of clear space and a 26rem B",
-   "fix": "A smaller B, about 19rem tall, set under the paragraph and standing on the Contents rule",
-   "why": "Nobody has drawn it, and the board showed B at 1440 px alone. It needs a look before it is specified",
-   "status": "Open"
+   "fix": "A smaller B, 15.5rem tall, under the paragraph and standing on the Contents rule, as the creative director's S2 sketches it",
+   "why": "Nobody had drawn it when the cover was built. I drew it in turn 3 at 1024, 1100, 1280, 1366 and 1439 px, and its spec stands under Spec 4",
+   "status": "Specified in turn 3; Engineer S builds it in this chat"
   },
   {
    "owner": "Design",
@@ -344,9 +344,9 @@
    "source": "FE1-11, B15",
    "where": "The cover's first screen, 1440 by 900 px",
    "wrong": "None of B shows before the first scroll (the sketch showed 78 px)",
-   "fix": "None inside Rule 04.8: a B tall enough to show would pass the column's width",
-   "why": "The crop's edge is the Contents rule (Spec 4)",
-   "status": "Open, for Dustin to see on the board"
+   "fix": "From 90em the Contents rule comes up 88 px, as the creative director's M2 rules, and 79 px of B show",
+   "why": "In turn 2 I held the built spacing and left B where the rule stood. The creative director ruled that the cover changes, and the spec stands under Spec 4",
+   "status": "Specified in turn 3; Engineer S builds it in this chat"
   },
   {
    "owner": "Editor",
@@ -831,13 +831,13 @@
    }
   ],
   "rows_by_owner": {
-   "EC": 23147,
+   "EC": 22528,
    "ED": -3998,
    "DV": 2748,
    "RL": 16075,
    "ES": 27955
   },
-  "row_count": 77
+  "row_count": 80
  },
  "tested": [],
  "not_tested": []

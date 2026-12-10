@@ -1524,14 +1524,21 @@ async function sbSpacing(page, modes = ['spacing', 'zoom'], zoomScroll = false) 
     // the shell sizes its frames on resize; a reader who sets a larger text size reloads or resizes, so it runs here too
     if (mode === 'zoom' && zoomScroll) { await page.evaluate(() => window.dispatchEvent(new Event('resize'))); await page.waitForTimeout(400); }
     const r = await page.evaluate(({ mode, zoomScroll }) => {
-      const { rendered, picture, CONTROLS, desc } = window.__sb;
+      const { rendered, picture, CONTROLS, desc, vhidden } = window.__sb;
       const bad = [];
       for (const el of document.querySelectorAll(CONTROLS)) {
         if (picture(el) || !rendered(el) || el.matches('.skip') || el.closest('[aria-hidden="true"]')) continue;
+        // Apply 1, fix turn (the four-width run of December 10, 2026): a link drawn at 1 px until it takes focus, such as
+        // "Skip this specimen" (FE10-21), is read as a reader meets it, with focus on it. At 1 px it clips by design, so
+        // the test flagged all six correct links and never read the box a keyboard reader sees. A link that stays at
+        // 1 px with focus on it is still read as it stands, and still fails.
+        const onFocus = el.matches('a[href]') && vhidden(el);
+        if (onFocus) el.focus({ preventScroll: true });
         const cs = getComputedStyle(el);
         const clipsX = /hidden|clip/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
         const clipsY = /hidden|clip/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
-        if (clipsX || clipsY) bad.push({ ...desc(el), mode, why: 'clips its words' });
+        if (onFocus) el.blur();
+        if (clipsX || clipsY) bad.push({ ...desc(el), mode, why: onFocus ? 'clips its words when it takes focus' : 'clips its words' });
         const g = el.querySelector('[data-icon]');
         if (g && rendered(g)) {
           const gb = g.getBoundingClientRect(); const range = document.createRange();
@@ -2604,6 +2611,14 @@ async function findAudit(page) {
       if (!hint || !f.contains(hint) || !hint.textContent.trim()) why.push(`${which}: the field is not described by a hint inside the search`);
       if (!status || status.getAttribute('role') !== 'status') why.push(`${which} has no status region`);
       else if (status.textContent !== '') why.push(`${which}: the status region holds words before anything is typed`);
+      // fix turn (the accessibility lead's check 2.3): a region inside a hidden part enters the accessibility tree only
+      // when that part shows, so the region stands in no hidden part and is drawn wherever its copy of the search is
+      if (status) {
+        const part = status.closest('[hidden]');
+        if (part && part !== f) why.push(`${which}: the status region sits inside a part that carries hidden, so it is not in the page before the first key`);
+        else if (f.getClientRects().length && getComputedStyle(f).visibility !== 'hidden' && (getComputedStyle(status).display === 'none' || getComputedStyle(status).visibility === 'hidden'))
+          why.push(`${which}: the status region is not drawn before the first key, so a screen reader does not hold it yet`);
+      }
       if (!list || !list.getAttribute('aria-label')) why.push(`${which}: the list of results has no name`);
       if (!clear || clear.getAttribute('aria-label') !== 'Clear the search') why.push(`${which} has no "Clear the search" control`);
       if (f.querySelector('h1, h2, h3, h4, h5, h6')) why.push(`${which} holds a heading`);
@@ -2645,7 +2660,7 @@ async function findAudit(page) {
   if (!(await type('zzqxj'))) return out;
   await page.waitForTimeout(380);
   const none = await read(); out.none = none.status;
-  if (none.status !== 'No rule matches \u201czzqxj\u201d. Check the spelling or try one word.') add(`a word no rule holds brings the status line "${none.status.slice(0, 70)}"; it gives the advice in the same line`);
+  if (none.status !== 'No rule number, title or token name matches \u201czzqxj\u201d. Check the spelling or try one word.') add(`a word no rule holds brings the status line "${none.status.slice(0, 70)}"; it gives the advice in the same line`);
   if (none.hrefs.length || !none.listHidden) add('a word no rule holds still shows a list of results');
   await page.press(sel, 'Escape'); await page.waitForTimeout(120);
   const esc = await read();
@@ -3095,6 +3110,7 @@ const PLANTS = [
   { key: 'findRule', fault: 'the search with its status region gone (B33)', js: () => { document.querySelectorAll('.find-status').forEach((x) => x.removeAttribute('role')); } },
   { key: 'findRule', fault: 'the search with a placeholder standing in for its label (B33)', js: () => { document.querySelectorAll('search.find').forEach((f) => { f.querySelector('label').remove(); f.querySelector('input').placeholder = 'Find a rule'; }); } },
   { key: 'findRule', fault: 'the search still hidden after the script has run, a field no reader can reach (B33)', js: () => { document.querySelectorAll('search.find').forEach((f) => { f.hidden = true; }); } },
+  { key: 'findRule', fault: 'the masthead search\'s panel hidden until the first key, with its status region inside it (the accessibility lead\'s check 2.3)', js: () => { document.querySelector('.find-panel').hidden = true; } },
   { key: 'findRule', widths: [390], fault: 'on a phone, Escape in a field that holds text closes the menu with it (B33)', js: () => { document.getElementById('find-m').addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('menu').close(); }, true); } },
   { key: 'loadingAid', fault: 'the loading aid left on the root, so far chapters leave the accessibility tree (FE6-05, ruling R5)', js: () => { document.documentElement.classList.add('oa-loading'); } },
   { key: 'colophonRow', fault: 'the colophon with no Editorial commitment row (FE13-01)', js: () => { [...document.querySelectorAll('#colophon .colophon-list > div')].find((d) => d.querySelector('dt').textContent.trim() === 'Editorial commitment').remove(); } },
@@ -3391,6 +3407,12 @@ const PLANTS = [
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<div><button type="button" class="sb-seg" aria-pressed="true" style="background:#121212;color:#DCD9D2;text-decoration:underline">On</button><button type="button" class="sb-seg" aria-pressed="false">Off</button></div>'); } },
   { key: 'textSpacing', fault: 'a link held to 20 px by 80 px with its overflow hidden, which clips with text spacing (F-1)', widths: [390], js: () => {
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><a href="#top" style="display:inline-block;height:20px;width:80px;overflow:hidden">Back to the top</a></p>'); } },
+  { key: 'textSpacing', fault: 'a "Skip this specimen" link whose shown box, 60 px wide on one line, clips its words (FE10-21, fix turn)', widths: [390], js: () => {
+    document.querySelector('figure.plate .plate-head').insertAdjacentHTML('beforeend', '<a class="skip-spec" href="#top" style="max-width:60px;overflow:hidden;white-space:nowrap">Skip this specimen</a>'); } },
+  { key: 'textSpacing', fault: 'a "Skip this specimen" link that stays at 1 px with focus on it, which no keyboard reader can see (FE10-21, fix turn)', widths: [390], js: () => {
+    document.querySelector('figure.plate .plate-head').insertAdjacentHTML('beforeend', '<a class="skip-spec" href="#top" style="position:absolute;width:1px;height:1px;overflow:hidden">Skip this specimen</a>'); } },
+  { key: 'textSpacing', fault: 'a "Skip this specimen" link as the build writes it, 1 px until it takes focus, fix turn (allowed: must not be flagged)', expect: false, widths: [390], js: () => {
+    document.querySelector('figure.plate .plate-head').insertAdjacentHTML('beforeend', '<a class="skip-spec" href="#top">Skip this specimen</a>'); } },
   { key: 'markTokens', fault: 'a tracker\'s now ring drawn at 2.5 px in a correct plate, off its 3 px token (D2-402)', js: () => {
     document.querySelector('.plate--correct [data-specimen]').insertAdjacentHTML('beforeend', '<svg class="sx-mk" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><circle cx="15" cy="15" r="13.75" class="sx-fb sx-si" stroke-width="2.5" fill="none" stroke="#121212"/></svg>'); } },
   { key: 'markTokens', fault: 'the same ring drawn at 3 px, which the shell sets from its token (allowed: must not be flagged)', expect: false, js: () => {

@@ -14,6 +14,7 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - **Turn 2, part B. "The look" is in, 04:06 UTC.** I looked at every drawing of the ten specs on the build of record (`S/a1/build1/guide.html`, the strict build of 03:59 UTC) at 1440 and 390 px, at Engineer C's Q-EC3 and Q-EC7, and at Engineer S's four routes and masthead. All ten stand as specified. The list holds five fixes, none a Must for the board, and three design points for the creative director.
 - **Turn 2, part B. The board's pictures are placed, 04:13 UTC.** `work/boards/apply-1/20261210_Apply-1-Board.html` stands at 211,530 bytes with 144 pictures and no labeled gap: 55 of today's page from version 21's build, 65 of the build of record, and 24 of the data visualization lead's 28 chart pictures (chart S09 did not change, so its four stay in the folder and off the page). Its own text check passes. Its browser check (`--check`) has not run, as the main session asked. I looked at the page by eye at 1440, 390 and 360 px: no sideways scroll at any of the three, and every picture loaded.
 - **Turn 3, part one. The cover's amendment is in for ES, 04:40 UTC.** "Spec 4, amended in turn 3" holds the creative director's M2, S1 and S2, each tried by injection over the build of record. M2 and S1 stand as the creative director gives them, set on the spacing scale: 79 px of B show on a 1440 by 900 px first screen. One point differs from the review's arithmetic: the space under the links comes from the gap between the cover and Contents, since the cover's bottom padding would leave the links 6 px above the foot of a tall window. **S2 stands on its first trial, and its spec is in the same block**, so ES can build the three in one turn. At 1728 by 1117 px 247 px of B show, where the review expected 294.
+- **Turn 3, part one. The board holds S9 and the main session's four points, 04:53 UTC.** `work/boards/apply-1/20261210_Apply-1-Board.html` stands at 234,079 bytes with 146 pictures and no labeled gap. Panel 1 holds four cards, and the four asks stand as four linked lines under the opening paragraph. Seventeen of the editor's rows for the board's words are placed by script; four wait for their retakes. Every picture has a description and every caption a phrase of what to look for. The board's own check (`--check`) has still not run; it is part two's.
 
 ## Specs
 
@@ -444,6 +445,19 @@ Written in turn 2, part A. Four files are mine: the script `work/build/scripts/a
 **What the script reads by itself:** the editor's notes for the list of short titles, word for word, and the measures file for B37's own rows and for what the shorter descriptions returned.
 
 **Pictures.** Each is taken at two device pixels a CSS pixel and shown at half its pixels, as the data visualization lead's are; long plates are taken at one. Mine are WebP at quality 92, named `20261210_<View>-<Before|After>-<width>.webp`. Each pair stands side by side, each figure at its picture's width; two that pass the column stand reduced and say by how much.
+**Turn 3, part one: what changed on the board.**
+
+- **The top (S9).** Under the opening paragraph each thing Dustin decides stands as one linked line: the question that opens its asking line in the data file, linked to its card. Four lines today. Each link's row is 44 px tall where the question holds one line.
+- **Panel 1, four cards.** The script reads the count from the data file, so the opening paragraph, the panel's first line and the reply's label all say four. The new card, `r1815`, prints the rule's two pairs of words in one table (the item's `today` and `proposed`, then each pair in `more`) and two new pictures side by side at true size: the search alone in the masthead at 1440 px (`Find-Bar`, 383 px wide) and in the phone menu at 390 px (`Find-Menu`, 349 px wide). Both are from the build of record and are retaken in part two.
+- **The list of short titles (S9).** The house rule's words from the data file (`h12`) stand in a quotation over the list. The list's fifteen numbered rows print as two tables under two headings, "Rows 1 to 5, 7 and 8: the seven the studio recommends changing" and "Rows 6 and 9 to 15: the eight that would stay as they are". Each row keeps its number and the editor's words. The manifest names the seven rows (`split` on the card `titles`); if the editor's table loses a number, the list prints whole.
+- **Captions (S9).** Each of the 79 views carries one phrase of what to look for (`look` in the manifest), printed after the picture's label on both pictures of a pair.
+- **Descriptions.** All 146 pictures now have one. The editor's eleven pairs went in word for word from its notes. I wrote the other seven pairs from the two pictures and from the builds' text diff: `Ch14-Choose-A-Chart`, `Ch19-Matrix`, `Ch19-Devices`, `Ch19-Results`, `Ch11-Tracker`, `Ch26-Version` and `Ch26-Search-Examples`.
+- **The editor's rows for the board's words.** Seventeen placed, each by a script that first counted today's words once in its file: rows 1, 2, 3, 6, 11, 29, 30 and 31 in the board's script, and rows 5 and 12 to 19 in the manifest. Rows 20, 25, 26 and 27 describe pictures that wait for a retake, and go in with part two. Two rows differ from the editor's words, each for a fact:
+  - Row 2. The editor's sentence tells a reader to scroll a wide pair sideways. This board's pairs wrap: I looked at 390 px, and today's picture stands first with the built one under it. The paragraph says that in its place: "On a narrow screen today's picture comes first and the built one stands under it."
+  - Rows 2 and 3 say "four" where the editor wrote "three", since panel 1 now holds four items.
+- **The fold's label.** "Each page at full length" stands in the manifest's four places where the old words stood. The pictures of the fold still show the old label until part two's retake.
+- **Panel 4.** The data file gives 57 rows, and the board groups them as before: Apply 2 (8), Apply 3 (2), chat 17 (8), chat 18 (1), Phase 5 (5), for Dustin's eye on this board (9), open with no chat named yet (17), made or closed since it was flagged (7). My own two rows changed status in this file in turn 3 and will read so at the data script's next run.
+- **New fields the script reads.** In the manifest: `look` on a view, `together` on a card (its built pictures stand in one row) and `split` on the card `titles`. In the data file: `more` and `h12` on an item.
 
 ## The look
 
@@ -525,13 +539,23 @@ Five, in order of what a reader would notice first. None is a Must for the board
 - D5-xxx | Panel 4 groups the rows by each row's own status, then its fix and its reason, with a group for rows that name no chat | The brief's five places do not cover the rows marked for Dustin's eye, for chat 18 or with no chat named
 - D5-xxx | B37's bytes on the board count the six measured rows that open with its code, 10,398 bytes | A seventh row names B37 beside three other changes, so its 240 bytes are not B37's alone
 - D5-xxx | The table of marks' picture at 1440 px takes the page from its left margin | The built plate reaches over the rail's place, and a picture of the column alone cut it in half
+- D5-xxx | M2's space under the links comes from the gap between the cover and Contents, 104 to 64 px from 90em, and the cover keeps its bottom padding | Taken from the padding, the links stand 6 px above the foot of a window taller than the cover, measured at 1728 by 1117 and 1920 by 1080 px
+- D5-xxx | M2's two measures sit on the spacing scale, 38 and 124 px where the review gives 40 and 123 | The scale holds no step of 18 px or 63 px, and its values show 79 px of B where the review asks for 78
+- D5-xxx | S1's shift is 2.317rem, 37 px, where the review gives 38 | The master's box ends 37 px past the ink that stays above the cut; a count of pixels at eight sizes puts the ink's end on the rule's end
+- D5-xxx | The smaller B keeps the built gap and spacing from 64em to 89.99em | M2 rules from 90em, and with nothing moved B's top stands 77 px under the paragraph
+- D5-xxx | The board's top lists each ask as the question that opens its asking line, linked to its card | The creative director's S9; the question is the main session's own sentence, so the top and the card say the same thing
+- D5-xxx | The list of short titles prints as two tables, each under a heading that gives its rows' numbers | S9; each row keeps its number and the editor's words, and the manifest names the seven rows that would change
+- D5-xxx | Every picture's caption carries one phrase of what to look for, the same phrase on both pictures of a pair | S9 counts 46 captions that only name a plate; a phrase on every view keeps one caption form across the board
+- D5-xxx | The editor's row 2 goes in without its sentence on scrolling a pair sideways; the board says a narrow screen sets today's picture first and the built one under it | This board's pairs wrap, today's first; the row style the editor read is in the frame's style sheet, and this board does not use it
+- D5-xxx | The editor's rows 2 and 3 print the count of asks from the data file, four today | Panel 1 holds four items since the main session's message, and the rows were written for three
+- D5-xxx | Rule 18.15's card shows two new pictures, the search alone in the masthead and in the phone menu, side by side at true size | The masthead's strip is 1,440 px wide and cannot stand beside the menu's picture, and the question is where the label stands
 
 ## Not made
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| DD-A1-1 | FE1-11, B15 | The cover, 1024 to 1439 px wide | No cropped B draws there. The column cannot hold the paragraph, one line of clear space and a 26rem B | A smaller B, about 19rem tall, set under the paragraph and standing on the Contents rule | Nobody has drawn it, and the board showed B at 1440 px alone. It needs a look before it is specified | Open |
-| DD-A1-2 | FE1-11, B15 | The cover's first screen, 1440 by 900 px | None of B shows before the first scroll (the sketch showed 78 px) | None inside Rule 04.8: a B tall enough to show would pass the column's width | The crop's edge is the Contents rule (Spec 4) | Open, for Dustin to see on the board |
+| DD-A1-1 | FE1-11, B15 | The cover, 1024 to 1439 px wide | No cropped B draws there. The column cannot hold the paragraph, one line of clear space and a 26rem B | A smaller B, 15.5rem tall, under the paragraph and standing on the Contents rule, as the creative director's S2 sketches it | Nobody had drawn it when the cover was built. I drew it in turn 3 at 1024, 1100, 1280, 1366 and 1439 px, and its spec stands under Spec 4 | Specified in turn 3; Engineer S builds it in this chat |
+| DD-A1-2 | FE1-11, B15 | The cover's first screen, 1440 by 900 px | None of B shows before the first scroll (the sketch showed 78 px) | From 90em the Contents rule comes up 88 px, as the creative director's M2 rules, and 79 px of B show | In turn 2 I held the built spacing and left B where the rule stood. The creative director ruled that the cover changes, and the spec stands under Spec 4 | Specified in turn 3; Engineer S builds it in this chat |
 
 ## Tested
 
@@ -555,6 +579,18 @@ All in headless Chromium in this container, by adding style and markup to versio
 - My own look at the board's page at 1440, 390 and 360 px in one browser: 144 pictures loaded, and the page is no wider than the window at any of the three.
 - "The look": every drawing of the ten specs seen on the build of record at 1440 and 390 px, with the measures the table gives. The table of marks also at 1024 and 1280 px, and Where to start at 1024 px, on Engineer C's scratch build of 03:55 UTC.
 - The word lists on the board: each "today" and "now" pulled by script from the two builds' own markup, then read against the text diff tool's result (`apply_text_diff.py`, 599 changed units).
+
+**Turn 3, part one.**
+
+- The cover, by injection over the build of record with the loading aid on (`a1/DD/m2/proto4.cjs`, `proto5.cjs` and `proto6.cjs` in scratch; no project file changed): the built form at five sizes; the creative director's figures with the space taken from the cover's bottom padding at six sizes, and that form on the two nearest tokens at three; the space taken from the gap at six sizes; and the block in Spec 4's amendment, as one style, at eight sizes (1440 by 900, 1440 by 800, 1728 by 1117, 1024 by 768, 1280 by 800, 1366 by 768, 1439 by 900 and 1100 by 800 px). Measured each time: the paragraph, the links, the rule, B's frame, what shows on the first screen and sideways scroll. Every figure in the amendment's tables is one of these measures.
+- The ink's right end against the rule's right end: counted on the pictures of the last run at all eight sizes. They meet to the pixel at each.
+- Seen by eye in the trial's pictures: the first screen and the cover's foot at 1440 by 900 px in both forms; the first screen at 1728 by 1117 px in both forms; the smaller B on the rule at 1024, 1280, 1366 and 1439 px.
+- The manifest's changes: one script (`a1/DD/t3/t3_manifest.py` in scratch) placed nine of the editor's rows after counting each row's old words once, changed the fold's label in four places, set 36 descriptions and 79 phrases, and added the card `r1815`. It reported no view without a phrase and no picture without a description.
+- The board's script: each of eight rows placed by an exact replacement that first counted its old words once.
+- The board, built three times in this part; the last build's own text check reports 0 dashes, 0 filler words in the board's own lines, 0 straight apostrophes, every picture with a description of 12 characters or more and its size, no heading skip, no duplicate id, no unresolved link and no labeled gap.
+- The two tables of short titles, read back from the built page: rows 1, 2, 3, 4, 5, 7 and 8 in the first and rows 6 and 9 to 15 in the second.
+- My own look at the board's page at 1440, 390 and 360 px in one browser, before the last change to the linked lines' height: 146 pictures loaded, none broken, and the page no wider than the window at any of the three. At 390 px a pair's two pictures stand one over the other, today's first. Seen by eye: the top with its four linked lines at 390 px, Rule 18.15's card at 1440 px, the first table of short titles at 390 px and a stacked pair at 390 px.
+- The two new pictures of the search, taken from the build of record and seen side by side.
 
 ## Not tested
 
@@ -580,3 +616,14 @@ All in headless Chromium in this container, by adding style and markup to versio
 - The four routes and the table of marks at 1024 and 1280 px on the build of record; I saw those two widths on Engineer C's scratch build alone.
 - Chapter 21's folds beyond the home page's plate, and any fold open at 390 px.
 - A written description for every picture: 98 of the 144 carry one (74 of mine and the 24 chart pictures), and the other 46 name their plate and their side.
+
+**Turn 3, part one.**
+
+- M2, S1 and S2 as Engineer S builds them. Every measure above is of my own style added to the build of record.
+- The cover's amendment in Firefox and Safari, in forced colors, in print, and with the browser's text size changed. By arithmetic the smaller B's top stays more than 33 px under the paragraph at a 20 px text size, since every measure but the links' 44 px height is in rem. I did not try it.
+- The cover between the eight sizes I ran, and on a window wider than 1920 px.
+- The board's own browser check (axe, links, pictures at their stated sizes). It is part two's.
+- The board after the last change, which made each linked line's row 44 px tall: built and text-checked, and not seen in a browser.
+- The board in the dark theme and at 1024 px.
+- The seven descriptions I wrote, by a second reader. Each is from the two pictures and the text diff; the editor has not read them.
+- The picture of the phone menu's search inside a full run of pictures. Taken after a wider shot in the same tab, the menu button did not answer the click within 8 seconds; taken alone it worked twice. Part two's full retake will show whether the order matters.

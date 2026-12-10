@@ -1,7 +1,7 @@
 """The Apply 1 board: what was built from Dustin's answers on the fresh-eyes board, today beside the change (brief
 work/handoffs/apply-1/20261210_Apply-1-Board-Brief.md; section 2.5 of 20261210_Apply-1-Brief.md).
 
-Six panels, in this order: what Dustin decides by name (B37 as built, Rule 14.20, the other short titles), with the
+Six panels, in this order: what Dustin decides by name (B37 as built, Rules 14.20 and 18.15, the short titles), with the
 reply line; what a reader now sees, one card a decision, each pair of pictures side by side; what was made in a nearest
 form; what was found and not made; the bytes; Tested and Not tested.
 
@@ -19,7 +19,7 @@ What it reads at each build:
   work/boards/apply-1/board-shots.json       what --shoot wrote: each picture's size, the measures taken with it, the build it came from
   work/boards/apply-1/img/                   the pictures (--shoot writes the WebP files; the six charts' PNG files are the data visualization lead's)
   work/boards/apply-1/board-data.json        the main session's file, written by apply1_board_data.py and never by hand:
-                                             panel 1's three items and the reply line, panel 3's rows, panel 4's rows and
+                                             panel 1's items and the reply line, panel 3's rows, panel 4's rows and
                                              what moved to later chats, panel 5's bytes, panel 6's two lists
   work/handoffs/apply-1/20261210_Apply-1-Measures.json          what the shorter descriptions returned, and B37's own rows
   work/handoffs/apply-1/20261210_Apply-1-Editor-Notes.md        the list of short titles (DR-473), word for word
@@ -70,7 +70,7 @@ TEXT_DUMP = SCRATCH / '20261210_Apply-1-Board-Text.md'
 SHOOTER = Path(__file__).resolve().parent / 'apply1_board_shots.cjs'
 
 SEARCH = ('A private review board for the Oath & Action brand guide, Edition 06. It shows what the first apply pass built from '
-          'Dustin Cathcart’s answers on the fresh-eyes board, today’s page beside the change, and asks him three things by name.')
+          'Dustin Cathcart’s answers on the fresh-eyes board, today’s page beside each change, and the things that need his word, by name.')
 
 e = html.escape
 n, num, listed = B2.n, B2.num, B2.listed
@@ -162,15 +162,18 @@ def figure(c, v, side, reduced=None):
     alt = v.get(f'alt_{side}') or f'{kind}. {v["label"]}.'
     rec = I['shots']['pictures'].get(f, {})
     cap = f'<span class="label">{e(kind)}</span><span class="vh">. </span>' + inline(v['label']) + ('' if v['label'].rstrip().endswith(('.', '?', '”')) else '.')
+    look = v.get(f'look_{side}') or v.get('look')   # S9: what to look for, said once in the caption
+    if look:
+        cap += ' ' + inline(look)
     bits = []
     d = v.get('shown_div') or v.get('dsf') or 2
     taken = v.get('dsf') or 2
     if reduced:
-        bits.append(f'Reduced here to stand side by side, about {reduced} percent at a 1440 px window; it opens alone at full size.')
+        bits.append(f'Reduced here to stand side by side, about {reduced} percent at a 1440 px window. Press the picture to see it alone at full size.')
     elif taken != d:
         bits.append(f'Enlarged {num(taken // d)} times, {n(w)} px wide here.')
     elif w > COLW:
-        bits.append(f'Drawn at the column’s width here; it opens alone at its true size, {n(w)} px wide.')
+        bits.append(f'Drawn at the column’s width here. Press it to see it alone at its true size, {n(w)} px wide.')
     else:
         bits.append(f'True size, {n(w)} px wide.')
     for k, words in (v.get('say') or {}).items():   # a measure taken with the picture, said in the view's own words
@@ -236,17 +239,22 @@ def card(c, h=3, tag=None):
     if c.get('bytes_label'):
         b = bytes_for(c['bytes_label'])
         if b:
-            out.append(f'<p class="rec">On the page, {e(c["bytes_label"])} measures {e(signed(b[0]))} bytes across {num(b[1])} measured {"change" if b[1] == 1 else "changes"}, by the owners’ own measures of the files their generators wrote. A row that names {e(c["bytes_label"])} beside other changes is left out.</p>')
+            out.append(f'<p class="rec">In the files its generators wrote, {e(c["bytes_label"])} measures {e(signed(b[0]))} bytes across {num(b[1])} measured {"change" if b[1] == 1 else "changes"}, by the owners’ own count. A count that names {e(c["bytes_label"])} beside other changes is left out.</p>')
         else:
             out.append(gap(f'The bytes of {c["bytes_label"]}: no measure carries its name yet.'))
     words = c.get('words')
     if item.get('today') and item.get('proposed'):
-        out.append(words_table([{'where': item.get('code') or c['title'], 'before': item['today'], 'after': item['proposed']}], now='Proposed'))
+        pairs = [{'where': item.get('code') or c['title'], 'before': item['today'], 'after': item['proposed']}]
+        pairs += [{'where': x['label'], 'before': x['today'], 'after': x['proposed']} for x in item.get('more') or []]
+        out.append(words_table(pairs, now='Proposed'))
         words = None
     if words and not c.get('words_last'):
         out.append(words_table(words))
-    for v in c.get('views', []):
-        out.append(view_row(c, v))
+    if c.get('together'):   # two built pictures to compare with each other, such as the search in the masthead and in the phone menu
+        out.append('<div class="cmp">' + ''.join(figure(c, v, c['together']) for v in c.get('views', [])) + '</div>')
+    else:
+        for v in c.get('views', []):
+            out.append(view_row(c, v))
     if words and c.get('words_last'):   # a card whose pictures are its subject: the words that changed beside them follow
         out.append(f'<h{h + 1}>The words that changed with it</h{h + 1}>' + words_table(words))
     if c.get('words_from'):
@@ -265,9 +273,39 @@ def card(c, h=3, tag=None):
         if i < 0:
             out.append(gap('The editor’s list of short titles (its notes, “DR-473: where a bill’s or a law’s short title prints”) was not found at this build.'))
         else:
-            out.append(f'<h{h + 1}>The editor’s list, word for word</h{h + 1}>' + md(sec[i:], h=h + 2))
+            if item.get('h12'):
+                out.append(f'<p>{e(say("h12_k", "House rule H12’s new words, which each row of the list is read against:"))}</p><blockquote><p>{inline(item["h12"])}</p></blockquote>')
+            out.append(f'<h{h + 1}>The editor’s list, word for word</h{h + 1}>' + short_titles(sec[i:], c.get('split') or {}, h + 2))
     out.append('</div>')
     return ''.join(x for x in out if x)
+
+
+def short_titles(text, split, h):
+    """The editor's list, word for word. The creative director's S9: its table of numbered rows prints as two tables, the
+    rows the studio recommends changing and the rows that would stand, each row under its own number. If the list no
+    longer holds a numbered table, or a number the manifest names is gone, it prints as it stands."""
+    lines = text.split('\n')
+    k = next((i for i, l in enumerate(lines) if l.startswith('| # |')), None)
+    change = set(split.get('change') or [])
+    if k is None or not change:
+        return md(text, h=h)
+    j = k + 2
+    while j < len(lines) and lines[j].startswith('|'):
+        j += 1
+    head, rows = lines[k:k + 2], lines[k + 2:j]
+
+    def number(line):
+        m = re.match(r'\|\s*(\d+)\s*\|', line)
+        return int(m.group(1)) if m else None
+
+    a = [l for l in rows if number(l) in change]
+    b = [l for l in rows if number(l) not in change]
+    if len(a) != len(change) or not b:
+        return md(text, h=h)
+    return (md('\n'.join(lines[:k]), h=h)
+            + f'<h{h}>{e(say("st_change", split["change_head"]))}</h{h}>' + md('\n'.join(head + a), h=h)
+            + f'<h{h}>{e(say("st_stand", split["stand_head"]))}</h{h}>' + md('\n'.join(head + b), h=h)
+            + md('\n'.join(lines[j:]), h=h))
 
 
 def signed(v):
@@ -282,18 +320,19 @@ def cards_of(panel):
 
 def sec_decide():
     D = I['data'].get('decisions') or {}
-    out = [f'<section aria-labelledby="h-decide" id="decide"><h2 id="h-decide">{e(say("h_decide", "What you decide, by name"))}</h2>',
-           f'<p class="lede">{e(say("decide_lede", "Three things need your word. Each stands below with today’s words or drawing beside the change. Everything after them on this board is a report of what was built."))}</p>']
     items = {x.get('code'): x for x in D.get('items') or []}
+    k = num(len(items)) if items else 'three'
+    out = [f'<section aria-labelledby="h-decide" id="decide"><h2 id="h-decide">{e(say("h_decide", "What you decide, by name"))}</h2>',
+           f'<p class="lede">{e(say("decide_lede", f"{k.capitalize()} things need your word. Each stands below with today’s words or drawing beside the change. One reply line at the end of this panel answers all {k}. Everything after it on this board is a report of what was built."))}</p>']
     if not items:
         out.append(gap('The three items and the reply line come from the main session’s data file (board-data.json, “decisions”).'))
     for c in cards_of('decide'):
         c['_item'] = items.get(c.get('data_code')) or {}
         out.append(card(c, tag=say('tag_decide', 'For your answer')))
     reply = D.get('reply_line') or I['m'].get('reply') or ''
-    out.append(f'<div class="reply" id="reply"><p class="reply-k">{e(say("reply_k", "The reply, if you agree with all three"))}</p>'
+    out.append(f'<div class="reply" id="reply"><p class="reply-k">{e(say("reply_k", f"The reply, if you agree with all {k}"))}</p>'
                f'<p class="reply-t">{inline(reply)}</p>'
-               f'<p class="note">{e(say("reply_note", "Change any part by name. A no to B37 takes its commits out and leaves the rest of this pass as it is."))}</p></div>')
+               f'<p class="note">{e(say("reply_note", "To change a part, name it. If you say no to B37, we take that work out and the rest of this pass stays as it is."))}</p></div>')
     return ''.join(out) + '</section>'
 
 
@@ -357,7 +396,7 @@ def sec_notmade():
     if not rows:
         out.append(gap('The rows found and not made come from the main session’s data file (board-data.json, “not_made”).'))
         return ''.join(out) + '</section>'
-    out.append(f'<p class="lede">{e(say("notmade_lede", f"The owners flagged {num(len(rows))} things in this chat and did not make them. Each row is in its owner’s words. They stand below by where each goes next, read from the row’s own status and reason."))}</p>')
+    out.append(f'<p class="lede">{e(say("notmade_lede", f"The owners flagged {num(len(rows))} things in this chat that they could not make as asked. Each row is in its owner’s words, and two letters stand for an owner: ED the editor, DD the design director, DV the data visualization lead, RL the research lead, AL the accessibility lead, EC and ES Engineers C and S, CD the creative director. The rows stand below in groups, by where each goes next; the last group holds the rows made or closed since."))}</p>')
     groups = {}
     for r in rows:
         groups.setdefault(dest_of(r), []).append(r)
@@ -400,7 +439,7 @@ def sec_bytes():
     M = I['measures']
     short = [r for r in (M or {}).get('rows', []) if re.search(r'FE10-04|FE13-06|short description', r.get('label', ''), re.I) and r['bytes'] < 0]
     if short:
-        out.append(f'<p>The shorter descriptions (FE10-04 with FE13-06) returned {e(signed(sum(r["bytes"] for r in short)))} bytes in the files their generators wrote, across {num(len(short))} measured {"change" if len(short) == 1 else "changes"}.</p>')
+        out.append(f'<p>The shorter descriptions (FE10-04 with FE13-06) changed the files their generators wrote by {e(signed(sum(r["bytes"] for r in short)))} bytes, across {num(len(short))} measured {"change" if len(short) == 1 else "changes"}.</p>')
     out.append(f'<p class="note">{e(say("bytes_note", "Figures from the main session’s weigh-ins of the built page. An owner’s own measure counts the files a generator wrote, which runs over what reaches the page."))}</p>')
     return ''.join(out) + '</section>'
 
@@ -463,15 +502,35 @@ table.words td, table.words th, table.nf td, table.nm td { overflow-wrap: anywhe
 table.words th[scope="row"], table.nf th[scope="row"] { font-weight: 600 }
 .dcard .cmp { margin-top: 20px }
 .reply { margin-top: 48px }
+ol.asks { margin: 12px 0 8px; padding-left: 1.5em; max-width: 46rem; font-size: 17px; line-height: 1.4 }
+ol.asks li { margin: 0; padding: 0 }
+ol.asks a { display: inline-block; padding: 10px 0; font-weight: 600; vertical-align: top }   /* a row 44 px tall where the question holds one line */
 '''
+
+
+def ask_lines(items):
+    """The creative director's S9: each thing Dustin decides as one linked line under the opening paragraph, in the
+    question that opens its own asking line (the main session's words)."""
+    cards = {c.get('data_code'): c for c in cards_of('decide')}
+    out = []
+    for it in items:
+        c = cards.get(it.get('code'))
+        if not c:
+            continue
+        m = re.match(r'[^?]*\?', it.get('asks') or '')
+        out.append(f'<li><a href="#c-{e(c["id"])}">{inline(m.group(0) if m else it.get("title") or c["title"])}</a></li>')
+    return '<ol class="asks">' + ''.join(out) + '</ol>' if out else ''
 
 
 def page(body):
     css = B2.CSS + CSS_EXTRA
     for k, v in B2.tokens().items():
         css = css.replace('{' + k + '}', v)
-    lede = say('lede', 'You approved the fresh-eyes plan on December 10. This board shows what its first apply pass built in the guide’s own chapters and shell, '
-                       'today’s page beside the change. It opens on the three things that need your word.')
+    items = (I['data'].get('decisions') or {}).get('items') or []
+    k = num(len(items)) if items else 'three'
+    lede = say('lede', 'You approved the fresh-eyes plan on December 10. This board shows what Apply 1, the first of three passes that carry out that plan, built in the '
+                       'guide’s chapters and in its shell, the page around them: today’s page beside each change. On a narrow screen today’s picture comes first and '
+                       f'the built one stands under it. The board opens on the {k} things that need your word.')
     toc = [('decide', 'What you decide'), ('reply', 'The reply'), ('reader', 'What a reader now sees'), ('nearest', 'Made in a nearest form'),
            ('notmade', 'Found and not made'), ('bytes', 'The bytes'), ('tested', 'Tested and Not tested')]
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Oath &amp; Action Edition 06: Apply 1 board</title>\n'
@@ -486,7 +545,7 @@ def page(body):
             '<button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></header><main>'
             f'<p class="kick" style="margin-top:32px">{e(say("for", "For Dustin Cathcart, Founder and Editor. Private."))}</p>'
             f'<h1>{e(say("h1", "Apply 1, as built"))}</h1>'
-            f'<p class="lede">{e(lede)}</p>'
+            f'<p class="lede">{e(lede)}</p>' + ask_lines(items) +
             '<nav class="toc" aria-label="On this board"><ol>' + ''.join(f'<li><a href="#{a}">{e(say("toc_" + a, t))}</a></li>' for a, t in toc) + '</ol></nav>'
             + body +
             '</main><footer class="foot"><p>Built by <code>work/build/scripts/apply/apply1_board_build.py</code> from '
@@ -501,7 +560,8 @@ def own_words():
     for c in I['m']['cards']:
         out += [c['title']] + c.get('text', [])
         for v in c.get('views', []):
-            out += [v['label'], v.get('alt_before') or '', v.get('alt_after') or '', v.get('note_before') or '', v.get('note_after') or ''] + list((v.get('say') or {}).values())
+            out += [v['label'], v.get('alt_before') or '', v.get('alt_after') or '', v.get('note_before') or '', v.get('note_after') or '',
+                    v.get('look') or '', v.get('look_before') or '', v.get('look_after') or ''] + list((v.get('say') or {}).values())
         for w in c.get('words') or []:
             out += [w['where']]
     for rows in (I['m'].get('word_lists') or {}).values():
