@@ -613,6 +613,19 @@ function audit(page) {
         const own = parseFloat(getComputedStyle(fig).fontSize);
         return size === own && Number.isInteger(own) && own >= 106 && own <= 240 && fig.getBoundingClientRect().height / scaleOf(art) <= own * 1.5;
       };
+      // Apply 2 (B07, DR-466; the design director's Spec 7.1; the main session's ruling of December 10, 2026): the step on
+      // the upright end frame sets at 72 px of the 1,080 by 1,920 px frame, which is 38.4 px on the frame's 576 by 1,024 px
+      // layout and sits on no D2-254 size. Allowed, and nothing wider: that one paragraph as the kit writes it
+      // (p.vf38-q[data-vf21-part="step"]) in the page of a video frame 576 by 1,024 px, at 38.4 px, on four lines or fewer.
+      // The same step at another size or on a fifth line, another part of the frame at that size, and the step in a frame
+      // of another shape are read as before
+      const endStep = (el, art, size) => {
+        if (!art || !el.matches('p.vf38-q[data-vf21-part="step"]')) return false;
+        const fr = art.closest('[data-oa-page-frame]');
+        if (!fr || fr.getAttribute('data-oa-app-type') !== 'video-frame' || parseFloat(fr.getAttribute('data-w')) !== 576 || parseFloat(fr.getAttribute('data-h')) !== 1024) return false;
+        const lh = parseFloat(getComputedStyle(el).lineHeight) || size * 1.2;
+        return Math.abs(size - 38.4) <= 0.05 && el.getBoundingClientRect().height / scaleOf(art) <= lh * 4.3;
+      };
       const offHere = new Map();
       stage.querySelectorAll('*').forEach((el) => {
         if (['SCRIPT', 'STYLE', 'TITLE', 'DESC', 'DEFS', 'OPTION'].includes(el.tagName.toUpperCase()) || el.closest('title,desc,defs,.vh')) return;
@@ -626,7 +639,7 @@ function audit(page) {
         const fart = pageArt(el);
         if (fart && (inImage(el, fart) || platformType(el, fart))) return;   // chat 14, DQ-1 and DQ-3
         const size = drawnSize(el, fart);
-        if (cardFigure(el, fart, size)) return;
+        if (cardFigure(el, fart, size) || endStep(el, fart, size)) return;
         if (fart ? !frameOk(fart, size) : !ok(size)) { const k = +size.toFixed(2); if (!offHere.has(k)) offHere.set(k, own.slice(0, 40)); }
       });
       if (offHere.size) ts.off.push({ specimen: id, width: w, scale: sc === 1 ? undefined : sc, sizes: [...offHere.keys()], sample: [...offHere.values()][0] });
@@ -3386,6 +3399,12 @@ const PLANTS = [
   { key: 'typeScale', fault: 'the same card figure at 172 px on two lines (Apply 2)', js: pageFramePlant('feedFigTwo') },
   { key: 'typeScale', fault: 'another word of the same card, its counts line, at 172 px (Apply 2)', js: pageFramePlant('feedFigOther') },
   { key: 'typeScale', fault: 'the fitted figure paragraph at 172 px in a 1,024 px web page frame, which is no card (Apply 2)', js: pageFramePlant('figNoCard') },
+  // Apply 2 (B07, DR-466): the upright end frame's step at 38.4 px of its 576 px layout is allowed, and nothing wider
+  { key: 'typeScale', expect: false, fault: 'a 576 by 1,024 px video frame whose end step sets at 38.4 px on three lines, 72 px exported (Apply 2, DR-466; allowed: must not be flagged)', js: pageFramePlant('vstep') },
+  { key: 'typeScale', fault: 'the same end step at 40 px (Apply 2)', js: pageFramePlant('vstepSize') },
+  { key: 'typeScale', fault: 'the same end step at 38.4 px on six lines, past Spec 7.1\'s four (Apply 2)', js: pageFramePlant('vstepLines') },
+  { key: 'typeScale', fault: 'another part of the same frame, its question, at 38.4 px (Apply 2)', js: pageFramePlant('vstepOther') },
+  { key: 'typeScale', fault: 'the end step at 38.4 px in a 960 by 540 px video frame, the wide shape (Apply 2)', js: pageFramePlant('vstepWide') },
   { key: 'typeScale', fault: 'a 390 px page frame whose word takes the title token as the guide\'s window computes it, 110 px at 1440, off the phone floor (chat 14)', js: tokenPlant('noCqi') },
   { key: 'typeScale', expect: false, fault: 'the same word where the page restates the title token in cqi, 56 px at the frame\'s width (chat 14; allowed: must not be flagged)', js: tokenPlant('cqi') },
   { key: 'overlayKeys', fault: 'a keyed overlay numeral at 13 px of a 1,080 px frame drawn at the column\'s width, about 8 px, its switch off at load (chat 14, DQ-4)', js: overlayPlant('keyed') },
@@ -3678,7 +3697,10 @@ function pageFramePlant(variant) {
   // 22:07 call: 'small' sets 12 px words in a 300 px frame drawn at the column's width, so the frame's scale draws them
   // larger than 13 px on screen and only a reading at the frame's own width catches them; 'smallOutside' sets the same
   // words in the stage beside a 1,024 px frame; 'notInert' keeps the page hidden but not inert; 'noAlt' empties the alt
-  const W = variant === 'small' ? 300 : /^feed/.test(variant) ? 1080 : 1024;
+  const W = variant === 'small' ? 300 : /^feed/.test(variant) ? 1080 : variant === 'vstepWide' ? 960 : /^vstep/.test(variant) ? 576 : 1024;
+  // Apply 2: the video frame plants take a video frame's own shape, 576 by 1,024 px upright and 960 by 540 px wide
+  const H = variant === 'vstepWide' ? 540 : /^vstep/.test(variant) ? 1024 : 600;
+  const vstep = (part, px, words) => `<p class="vf38-q section" data-vf21-part="${part}" style="position:static;font-size:${px}px;line-height:1.03;margin:0;width:352px">${words}</p>`;
   const hidden = variant === 'open' ? '' : variant === 'notInert' ? ' aria-hidden="true" data-oa-picture' : ' inert aria-hidden="true" data-oa-picture';
   const role = variant === 'imageStage' ? 'role="img" aria-label="A web page fixture at 1,024 px, a picture."' : 'role="group" aria-label="A web page fixture, specimen"';
   const alt = variant === 'noAlt' ? '' : 'A fixture web page at 1,024 px, on Newsprint.';
@@ -3698,6 +3720,10 @@ function pageFramePlant(variant) {
   const off = variant === 'offScale' ? '<p style="font-size:21.3px;margin:0">A line at a size no token takes.</p>'
     : variant === 'platform' ? plat : variant === 'platformOurs' ? platOurs
     : variant === 'image' ? img(true) : variant === 'imageUnmarked' ? img(false)
+    : variant === 'vstep' || variant === 'vstepWide' ? vstep('step', 38.4, 'Comment on the survey by January 4, 2027.')
+    : variant === 'vstepSize' ? vstep('step', 40, 'Comment on the survey by January 4, 2027.')
+    : variant === 'vstepLines' ? vstep('step', 38.4, 'Comment on the American Community Survey and the Puerto Rico Community Survey by January 4, 2027.')
+    : variant === 'vstepOther' ? vstep('question', 38.4, 'Which age groups reported voting?')
     : variant === 'feedFig' || variant === 'figNoCard' ? '<div class="sp"><p class="sp-fig sp-fig--fit" style="font-size:172px;line-height:1;margin:0;white-space:nowrap">$<span class="sp-fig-1">1</span>.38</p></div>'
     : variant === 'feedFigBig' ? '<div class="sp"><p class="sp-fig sp-fig--fit" style="font-size:250px;line-height:1;margin:0;white-space:nowrap">274</p></div>'
     : variant === 'feedFigTwo' ? '<div class="sp"><p class="sp-fig sp-fig--fit" style="font-size:172px;line-height:1;margin:0;width:300px">27 4</p></div>'
@@ -3708,14 +3734,14 @@ function pageFramePlant(variant) {
     : variant === 'glyphInside' ? glyph : variant === 'tracker' ? tracker : '';
   const beside = variant === 'smallOutside' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>' : variant === 'glyphBeside' ? glyph : variant === 'trackerBeside' ? tracker : variant === 'platformLive' ? plat : variant === 'imageLive' ? img(true) : '';
   const second = variant === 'twoArts' ? `<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" aria-hidden="true" hidden style="width:${W}px;height:600px"><p style="font-size:17px;margin:0">A second page.</p></div>` : '';
-  const type = variant === 'atlas' ? 'atlas-page' : 'web-page';
+  const type = variant === 'atlas' ? 'atlas-page' : /^vstep/.test(variant) ? 'video-frame' : 'web-page';
   const html = `<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-app" ${role}>`
-    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="${W === 1024 ? 'flex:1024 1 0;max-width:1024px' : 'max-width:none'}" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="${type}" data-w="${W}" data-h="600"${variant === 'feed' || /^feedFig/.test(variant) ? ' data-feed-w="390"' : ''}>`
-    + `<svg class="oa-app-scale" viewBox="0 0 ${W} 600" role="img" aria-label="${alt}" style="display:block;width:100%;height:auto">`
-    + `<foreignObject x="0" y="0" width="${W}" height="600"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"${hidden} style="width:${W}px;height:600px">`
+    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="${W === 1024 ? 'flex:1024 1 0;max-width:1024px' : 'max-width:none'}" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="${type}" data-w="${W}" data-h="${H}"${variant === 'feed' || /^feedFig/.test(variant) ? ' data-feed-w="390"' : ''}>`
+    + `<svg class="oa-app-scale" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}" style="display:block;width:100%;height:auto">`
+    + `<foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"${hidden} style="width:${W}px;height:${H}px">`
     + '<div class="wa" style="container:wa/inline-size;--oa-type-title-font-size:clamp(3.5rem, 2.2464rem + 5.1429cqi, 6.875rem);background:var(--oa-color-surface);color:var(--oa-color-text-primary)">'
     + '<header><a href="#s-demo-app--main" style="font-size:17px">Home</a> <a href="#a90-1024-light-nowhere" style="font-size:17px">A link to no id</a></header><main id="s-demo-app--main">'
-    + '<h1 style="font-size:var(--oa-type-title-font-size);line-height:1;margin:0">A page title</h1><h2 style="font-size:32px;margin:0">A section</h2>'
+    + '<h1 style="font-size:var(--oa-type-title-font-size);line-height:1;margin:0">A page title</h1><h2 style="font-size:' + (W === 576 ? 26 : 32) + 'px;margin:0">A section</h2>'
     + `<p style="font-size:17px;margin:0">Words of the page.</p>${off}`
     + '<svg viewBox="0 0 240 24" width="240" height="24" style="display:block"><text x="0" y="18" style="font-size:15px;fill:currentColor">A 15 px label</text></svg>'
     + '</main><footer><p style="font-size:15px;margin:0">A footer.</p></footer></div>'
