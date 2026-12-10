@@ -305,7 +305,7 @@
   "work/build/guide/shell/guide-shell.css": 95112,
   "work/build/guide/shell/guide-shell.js": 50780,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
-  "work/build/guide/specimens/s-26-opener.html": 11262,
+  "work/build/guide/specimens/s-26-opener.html": 11160,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
   "work/build/guide/specimens/s-26-5-failure.html": 2337,
   "work/build/scripts/phase-2/guide_build.py": 404940,
@@ -2065,6 +2065,19 @@
    "label": "The close, chapter 21: plates A11 to A20, the atlas test's record and the atlas plates' style after the run order",
    "bytes": 0,
    "files": []
+  },
+  {
+   "time": "2026-12-10T06:03:40Z",
+   "owner": "EC",
+   "label": "B37, the last fix: the swatch with the color's whole name is one unit and the contrast with its ground another (the creative director, on the board's first pictures)",
+   "bytes": -102,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 11262,
+     "after": 11160
+    }
+   ]
   }
  ],
  "pages": [
