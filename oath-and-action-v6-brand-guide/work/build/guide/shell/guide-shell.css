@@ -69,7 +69,7 @@ a:hover { text-decoration-thickness: var(--oa-border-width-underline-hover) }
   outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
 [tabindex="-1"]:focus { outline: none }
 code, pre, kbd { font-family: var(--mono); font-size: .875rem; overflow-wrap: anywhere }
-.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.vh, .find-panel:not(.is-open) > .find-status { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 /* D2-975 (round 3): a run of text that never breaks at a line end, such as an ID the build writes as <span class="nw">CL-001</span> */
 .nw { white-space: nowrap }
 [hidden] { display: none !important }
@@ -109,6 +109,11 @@ html.oa-loading section.chapter:not(.oa-live) { content-visibility: auto; contai
 /* CA-S17 (round 3): with large text the part links drop to a line of their own under the wordmark and wrap there, so
    the bar never pushes the page sideways. At the default text size everything still fits on one line. */
 .mh-bar { min-height: var(--bar-h); display: flex; flex-wrap: wrap; align-items: center; gap: var(--oa-space-150) var(--oa-space-300) }
+/* Apply 1, fix turn (the creative director's M1): from 64em the first row stood on the window's top edge, so the focus
+   ring of the search field, and of the wordmark, had no top side. The row now starts 8 px down, which clears the 2 px
+   ring and its 2 px offset, and the 8 px come out of the gap between the two rows (12 px to 4 px), so the masthead
+   stands 101 px as before and --head-floor stays true. */
+@media (min-width: 64em) { .mh-bar { padding-top: var(--oa-space-100); row-gap: var(--oa-space-050) } }
 .home { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); color: var(--ink); flex: none }
 .home .wm { display: block }
 .home .wm-16 { display: none }
@@ -208,11 +213,18 @@ main:focus { outline: none }
    stands at the cover's right edge, 26rem tall (the cover wordmark's width), on the 2 px rule that opens Contents,
    which is the frame: three quarters of its height above the rule and the lowest quarter, 6.5rem, cut by it. The
    wrapper makes the cut, so the cover clips nothing else. The cut is at the foot alone, so the beak is whole. Under
-   90em the paragraph and B have no room for one line between them, and B does not draw. */
+   90em the paragraph and B have no room for one line between them, and B does not draw.
+   Fix turn (the creative director's M2 and S1). M2: from 90em the links stand 16 px under the paragraph's box where
+   64 stood, and the cover's foot 8 px under the links where 48 stood, so the Contents rule and B rise 88 px and B's
+   top shows on a 1440 by 900 px first screen. S1: the master's box ends at the foot serif, which the cut removes, and
+   above the cut the ink ends 9.15 units short of it (the bar's end, x 84.14 of 93.29, in a box 102.69 units tall).
+   The frame moves right by that much of its 26rem, into the page margin, so the ink ends on the rule's right end. */
 .cover { position: relative }
 .cover-amp { display: none }
 @media (min-width: 90em) {
-  .cover-amp { display: block; position: absolute; right: 0; bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover { padding-bottom: var(--oa-space-100) }
+  .cover-start { padding-top: var(--oa-space-200) }
+  .cover-amp { display: block; position: absolute; right: calc(-26rem * 9.15 / 102.69); bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
   .cover-amp svg { display: block; width: auto; height: 26rem }
 }
 
@@ -624,8 +636,13 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 .fit-switch label:hover span { text-decoration: underline }
 /* Apply 1 (FE10-21, the accessibility lead's ruling R2): "Skip this specimen", last in the head of a plate whose stage
    holds more than 20 Tab stops. Hidden as the page's two skip links are, and shown in place on focus, underlined, with
-   the shell's ring, so the sticky masthead never covers it. It lands on the plate's caption, which keeps its ring. */
-.skip-spec { flex-basis: 100%; font: var(--oa-type-ui); overflow-wrap: anywhere }
+   the shell's ring, so the sticky masthead never covers it. It lands on the plate's caption, which keeps its ring.
+   Fix turn (the design director's L3, the accessibility lead's check 1.2): shown, the link's box hugs its words, so the
+   ring draws around three words and no longer around the plate's whole width, and it stands 24 px tall at least. It
+   keeps a row of its own through a right margin as wide as the head: with that margin it fits beside nothing, and it
+   never shrinks. */
+.skip-spec { font: var(--oa-type-ui); overflow-wrap: anywhere }
+.skip-spec:focus { flex: none; display: flex; align-items: center; max-width: 100%; min-height: var(--oa-size-target-minimum); margin-inline-end: 100% }
 .skip-spec:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 /* Apply 1 (FE6-13; the design director's spec 6): "Skip to the failure case", on row one of the head of a plate taller
    than 3,000 px, straight after its label. A link as Rule 18.5 draws one, underlined, its target 24 px tall at least.
@@ -881,6 +898,7 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
    a column of its own. The status line is in the page from the start and takes no room while it is empty. */
 .find { display: none }
 .find-label, .find-status { margin: 0; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }
+.find-status { text-wrap: balance }
 .find-box { display: flex; align-items: center; min-height: var(--oa-size-target-touch); border: var(--oa-border-width-hairline) solid var(--rule-strong);
   background: var(--oa-color-field-ground-on-newsprint); color: var(--ink) }
 .find-box svg { flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium) }
@@ -911,9 +929,14 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
   .find--bar .find-label { white-space: nowrap }
   .find--bar .find-box { width: 17rem }
 }
+/* Fix turn (the accessibility lead's check 2.3): the panel no longer carries hidden, which kept its status region out
+   of the accessibility tree until the first key. It is in the page from the start. Closed, it is a box of no height
+   that draws nothing: its list and hint are not drawn, and its status line is clipped to 1 px, as .vh clips, so a
+   screen reader holds the region before its words arrive. The script opens it with is-open. */
 .find-panel { position: absolute; top: calc(100% + var(--oa-space-100)); right: 0; z-index: 1; width: min(30rem, calc(100vw - 2 * var(--m)));
-  max-height: calc(100vh - var(--head-h) - var(--oa-space-300)); overflow-y: auto; overscroll-behavior: contain; padding: var(--oa-space-200);
-  border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong) }
+  max-height: calc(100vh - var(--head-h) - var(--oa-space-300)); overflow-y: auto; overscroll-behavior: contain }
+.find-panel.is-open { padding: var(--oa-space-200); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong) }
+.find-panel:not(.is-open) > :not(.find-status) { display: none }
 .find-panel .find-list a { display: flex; gap: var(--oa-space-100); align-items: baseline; min-height: var(--oa-size-target-touch);
   padding: calc(var(--oa-space-100) + 2px) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline);
   font: var(--oa-type-body-small); line-height: 1.4; text-decoration: none }
