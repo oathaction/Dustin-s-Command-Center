@@ -480,6 +480,23 @@
     },
     {
      "name": "Cover-Foot",
+     "w": 1280,
+     "h": 800,
+     "label": "The cover’s foot at 1280 px",
+     "look": "Look at the right for the smaller ampersand on the rule.",
+     "before": {
+      "at": "#contents",
+      "offset": 500
+     },
+     "after": {
+      "at": "#contents",
+      "offset": 500
+     },
+     "alt_before": "Today’s cover foot at 1280 px: the paragraph, two links, and empty Newsprint down to the rule and title of Contents.",
+     "alt_after": "The cover’s foot as built at 1280 px: the paragraph and two links at the left, and at the right end of the rule that opens Contents a smaller black ampersand, cut by the rule three quarters of the way down, with its beak’s edge on the rule’s right end."
+    },
+    {
+     "name": "Cover-Foot",
      "w": 390,
      "h": 844,
      "label": "The cover’s foot at 390 px",
@@ -656,6 +673,36 @@
      "alt_before": "Today’s masthead at 1728 px: one row, with the wordmark and the edition at the left and the eight part links at the right.",
      "alt_after": "The masthead as built at 1728 px: two rows. The label “Find a rule” and its field end the first, and the part links take the second.",
      "look": "Look for the second row. At this width the bar stood one row tall."
+    },
+    {
+     "name": "Find-Focus",
+     "w": 1440,
+     "h": 900,
+     "label": "The search field with focus in it at 1440 px",
+     "look": "Look for the focus ring on all four sides of the field.",
+     "before": null,
+     "after": {
+      "steps": [
+       {
+        "focus": "#find-d"
+       },
+       {
+        "press": "Shift+Tab"
+       },
+       {
+        "press": "Tab"
+       }
+      ],
+      "undo": [
+       {
+        "eval": "document.activeElement && document.activeElement.blur()"
+       }
+      ],
+      "sel": ".find--bar",
+      "pad": 12,
+      "fixed": true
+     },
+     "alt_after": "The masthead’s search as built at 1440 px, with focus in the field: a green ring 2 px wide stands 2 px off the field on all four sides, and the field’s top edge stands 8 px under the window’s top."
     },
     {
      "name": "Search-Results",
