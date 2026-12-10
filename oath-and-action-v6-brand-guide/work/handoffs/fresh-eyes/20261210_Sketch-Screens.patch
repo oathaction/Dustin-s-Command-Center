@@ -1,0 +1,1037 @@
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/oa-app.mjs b/work/build/app-kit/oa-app.mjs
+--- a/work/build/app-kit/oa-app.mjs	2026-12-09 18:36:11.102246558 +0000
++++ b/work/build/app-kit/oa-app.mjs	2026-12-10 00:10:40.447133920 +0000
+@@ -720,7 +720,9 @@
+             f.checks = await web_checks(p, pf, wv.w, wv.vh);
+             if (wv.w === 1440) {
+               const other = t === 'light' ? 'dark' : 'light';
+-              await p.click(`.oa-site-switch-bar .oa-theme-input[value="${other}"]`, { force: true });
++              const swsel = (await p.$('.oa-site-switch-foot')) ? '.oa-site-switch-foot' : '.oa-site-switch-bar';   // FE-SKETCH S1
++              await p.evaluate(() => document.querySelectorAll('.ws-theme-c').forEach((d) => { d.open = true; }));
++              await p.click(`${swsel} .oa-theme-input[value="${other}"]`, { force: true });
+               await p.reload({ waitUntil: 'load' });
+               f.checks.theme_after_reload = { chose: other, root: await p.evaluate(() => document.documentElement.getAttribute('data-oa-theme')), stored: await p.evaluate(() => { try { return localStorage.getItem('oa-theme'); } catch (e) { return 'unreadable'; } }),
+                 checked: await p.evaluate(() => [...document.querySelectorAll('.oa-theme-input:checked')].map((x) => x.value)) };
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/atlas-page.mjs b/work/build/app-kit/renderers/atlas-page.mjs
+--- a/work/build/app-kit/renderers/atlas-page.mjs	2026-12-09 18:36:11.118246558 +0000
++++ b/work/build/app-kit/renderers/atlas-page.mjs	2026-12-10 00:28:20.456512622 +0000
+@@ -636,21 +636,30 @@
+     + `<p class="ct">${count(p_.variables.length, `part-variables:${p_.id}`, esc(fill(wd(P, 'variables', 'A11'), { n: p_.variables.length })))}`
+     + ` ${p_.inside ? count(p_.inside, `part-inside:${p_.id}`, esc(fill(wd(P, 'inside', 'A11'), { n: p_.inside }))) : count(0, `part-inside:${p_.id}`, esc(wd(P, 'inside_none', 'A11')))}</p>`;
+ }
++// FE-SKETCH S6 (B10): the switch, and the atlas's own record of who can change the rules for an everyday answer
++const FE_B10 = process.env.OA_FE_B10 === '1';
++let FE_MODEL = null;
++const fe_changers = (id) => { FE_MODEL = FE_MODEL || JSON.parse(fs.readFileSync(path.join(ROOT, 'work/extract/atlas-v7-data.json'), 'utf8'));
++  const p = FE_MODEL.pathways.find((x) => x.id === id); return p ? p.decision_makers.filter((d) => d.can_change_rule).map((d) => d.who) : []; };
+ function view_home({ pid, P, A, F, panels, spec, frame, load = false }) {
+   const v = F.view, I = F.ids;
+   // R19 (CD-M2): the working page loads with no question pressed and every part at full strength; the content file's
+   // pressed question is the plates' state (frames)
+   const lit_now = frame && !load ? v.lit : [];
+   const lit_of = (id) => (lit_now.length ? ` data-lit="${lit_now.includes(id)}"` : '');
+-  const intro = fill_html(wd(P, 'intro', 'A11'), {
++  let intro = fill_html(wd(P, 'intro', 'A11'), {
+     variables: count(F.counts.variables, 'atlas:variables', String(F.counts.variables)), connections: count(F.counts.connections, 'atlas:connections', String(F.counts.connections)),
+     loops: count(F.counts.loops, 'atlas:loops', String(F.counts.loops)), reforms: count(F.counts.reforms, 'atlas:reforms', String(F.counts.reforms)),
+     issues: count(F.counts.issues, 'atlas:issues', String(F.counts.issues)) });
++  if (FE_B10) intro = intro.replace('a question you bring', `<a href="#${pid}-s2">a question you bring</a>`);   // FE3-03
++  const FE_SPLIT = FE_B10 && process.env.OA_FE_B10_SPLIT === '1';
++  const cut = intro.indexOf(' The atlas holds');
++  const intro_a = cut > 0 ? intro.slice(0, cut) : intro, intro_b = cut > 0 ? intro.slice(cut + 1) : '';
+   const tsrc = fs.readFileSync(path.join(CODE, 'c-18-toggle.html'), 'utf8');
+   const tcheck = sprite_icons(tsrc.match(/<svg\s+class="oa-toggle-check"[\s\S]*?<\/svg>/)[0]).replace(/\s*\n\s*/g, ' ');
+   const sw = `<button type="button" class="oa-toggle wa-switch" aria-pressed="${v.every_variable}">${tcheck}<span class="oa-toggle-label">${esc(wd(P, 'switch', 'A11'))}</span></button>`;
+   const band = `<div class="wa-hband${panels.includes('System') ? ' oa-surface-charcoal ws-panel' : ''}"><div class="ws-g"><h1 class="ws-h1 wa-hh" id="${pid}-h1">${esc(wd(P, 'h1', 'A11'))}</h1>`
+-    + `<p class="ws-p wa-hi wa-wide64">${intro}</p><div class="wa-hs">${sw}</div></div></div><div class="ws-g wa-narrow64 wa-hi2"><p class="ws-p">${intro}</p></div>`;
++    + `<p class="ws-p wa-hi wa-wide64">${intro}</p><div class="wa-hs">${sw}</div></div></div><div class="ws-g wa-narrow64 wa-hi2"><p class="ws-p">${FE_SPLIT ? intro_a + '<span class="wa-rest48"> ' + intro_b + '</span>' : intro}</p></div>`;
+   // the drawing (specs 12.2): HTML boxes over the figure step's arrows, closed and open; the switch shows one
+   // every variable shown (A17): the open drawing alone, shown whatever the switch's place in the page (a crop to the
+   // drawing carries no switch)
+@@ -670,7 +679,7 @@
+   // each sample held to its words, so a phone's narrow key never leaves a line sample at the end of the line before
+   const kp = (cls, t) => `<span class="wa-kp"><span class="wa-ks ${cls}"></span>${esc(t)}</span>`;
+   const key = `<p class="wa-key">${kp('mc', wd(P, 'key_main', 'A11'))} ${kp('of', wd(P, 'key_other', 'A11'))} <span>${esc(wd(P, 'key_counts', 'A11'))}</span></p>`;
+-  const drawing = `<div class="ws-g"><div class="wa-col12 wa-sysw" role="group" aria-label="${esc(wd(P, 'drawing_label', 'A11'))}" data-oa-part="drawing">`
++  const drawing = `<div class="ws-g"><div class="wa-col12 wa-sysw" id="${pid}-drawing" tabindex="-1" role="group" aria-label="${esc(wd(P, 'drawing_label', 'A11'))}" data-oa-part="drawing">`
+     + `<div class="wa-wide">${v.every_variable ? draw(v.drawing_open, true) : draw(v.drawing, false) + draw(v.drawing_open, true)}</div>`
+     + `<ol class="wa-plist">${cards}</ol>${key}</div></div>`;
+   // the questions under their hubs (Rule 21.3): toggles, one pressed at a time, the parts each lights in data-parts
+@@ -705,13 +714,23 @@
+         + [['grade', `<b>${esc(r.grade.word)}</b>, ${esc(r.grade.gloss)}`], ['population', curl(r.population)], ['jurisdiction', curl(r.jurisdiction)], ['period', curl(r.period)], ['limitation', curl(r.limitation)],
+           ['sources', r.sources.map((s_) => curl([s_.publisher, s_.title, s_.year].filter(Boolean).join(', '))).join('; ')]]
+           .map(([k, val]) => `<div><dt>${esc(wd(P.claim_labels || {}, k, 'A11.claim_labels'))}</dt><dd>${val}</dd></div>`).join('') + `</dl></div></details>`; }).join('');
+-    return `<div class="wa-answer" id="${aid(a.id)}" data-pathway-answer="${esc(a.id)}"${a.id === pressed ? '' : ' hidden'}><h3 class="wa-ah">${head}</h3>`
+-      + `<p class="ws-p wa-stored" data-atlas-field="short_answer">${txt}</p>${discs}</div>`;
++    // FE-SKETCH S6 (FE6-03, FE3-11): the answer opens with the locator, its reached parts filled, the status sentence beside
++    // it and a link to the drawing; it ends on who can change this, from the atlas's own decision makers
++    const reach = FE_B10 && q ? `<div class="wa-reach"><svg class="wa-reach-loc" viewBox="0 0 88 41" width="88" height="41" aria-hidden="true" focusable="false">`
++      + Object.entries(LOC).map(([k, [x, y, w, h]]) => `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}"${q.parts.includes(k) ? ' data-current' : ''}/>`).join('') + `</svg>`
++      + `<p class="wa-small">${esc(fill(wd(P, 'status', 'A11'), { parts: say_parts(q) }))} <a href="#${pid}-drawing">See these parts on the drawing</a></p></div>` : '';
++    const who = FE_B10 ? fe_changers(a.id) : [];
++    const changers = who.length ? `<p class="ws-p wa-who"><b>Who can change this:</b> ${who.map(curl).join('; ')}.</p>` : '';
++    return `<div class="wa-answer" id="${aid(a.id)}" data-pathway-answer="${esc(a.id)}"${a.id === pressed ? '' : ' hidden'}>${reach}<h3 class="wa-ah">${head}</h3>`
++      + `<p class="ws-p wa-stored" data-atlas-field="short_answer">${txt}</p>${changers}${discs}</div>`;
+   };
+   const shown = frame ? (v.answers || []).filter((a) => a.id === pressed) : (v.answers || []);
+   const answer = shown.length ? `<div class="wa-answers" data-oa-part="answer">${shown.map(region).join('')}</div>` : '';
++  const qsec = bsec('Questions', `${pid}-s2`, wd(P, 'questions_heading', 'A11'), `<p>${esc(wd(P, 'questions_lede', 'A11'))}</p>`, `<div class="ws-g"><div class="wa-col12">${hubs}${status}</div><div class="wa-col8">${answer}</div></div>`);
++  // FE-SKETCH S6 (B10): the questions before the drawing in the markup; from 48em the style keeps today's order
++  if (FE_B10) return `<div class="wa-qfirst"><section class="wa-sec" data-oa-section="System" aria-labelledby="${pid}-h1">${band}</section>${qsec}<div class="wa-qfirst-d">${FE_SPLIT ? `<div class="ws-g wa-counts48"><p class="ws-p">${intro_b}</p></div>` : ''}${drawing}</div></div>`;
+   return `<section class="wa-sec" data-oa-section="System" aria-labelledby="${pid}-h1">${band}${drawing}</section>`
+-    + bsec('Questions', `${pid}-s2`, wd(P, 'questions_heading', 'A11'), `<p>${esc(wd(P, 'questions_lede', 'A11'))}</p>`, `<div class="ws-g"><div class="wa-col12">${hubs}${status}</div><div class="wa-col8">${answer}</div></div>`);
++    + qsec;
+ }
+ 
+ // the atlas's own script, beside chapter 18's: one question pressed at a time, the parts it lights and the line that names
+@@ -757,7 +776,19 @@
+ export function atlas_css(fig_css) {
+   const W = '.ws.wa';
+   return `
+-/* the title bar (specs 2) */
++${FE_B10 ? `/* FE-SKETCH S6 (B10) */
++${W} .wa-qfirst{display:flex;flex-direction:column}
++${W} .wa-qfirst>*{min-width:0}
++${process.env.OA_FE_B10_ALL === '1' ? `${W} .wa-qfirst>.wa-bsec .wa-sband{margin-top:32px}` : at(BP.tablet, `${W} .wa-qfirst-d{order:2}${W} .wa-qfirst>.wa-bsec{order:3}`)}
++${under(BP.tablet, `${W} .wa-qfirst>.wa-bsec .wa-sband{margin-top:24px}${W} .wa-qfirst-d{margin-top:48px}`)}
++${W} .wa-counts48{display:none;margin-bottom:24px}
++${under(BP.tablet, `${W} .wa-rest48{display:none}${W} .wa-counts48{display:grid}`)}
++${W} .wa-reach{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
++${W} .wa-reach-loc{display:block;flex:none;margin-top:2px}
++${W} .wa-reach-loc rect{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-subtle);stroke-width:1px}
++${W} .wa-reach-loc rect[data-current]{fill:var(--oa-color-graphic-essential);stroke:var(--oa-color-graphic-essential)}
++${W} .wa-reach a{display:inline-block;text-decoration-thickness:1px;text-underline-offset:.2em}
++` : ''}/* the title bar (specs 2) */
+ ${W} .wa-bar{display:block;padding-block:8px}
+ ${dark('.wa-bar', 'box-shadow:inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)')}
+ ${W} .wa-bar-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:32px;min-height:40px;padding-inline:var(--m)}
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/social-post.mjs b/work/build/app-kit/renderers/social-post.mjs
+--- a/work/build/app-kit/renderers/social-post.mjs	2026-12-09 18:36:11.122246558 +0000
++++ b/work/build/app-kit/renderers/social-post.mjs	2026-12-10 00:13:51.634973904 +0000
+@@ -12,6 +12,13 @@
+ const SIGN = 96;       // Rule 08.2's sign-off: the 48 px master at exactly twice its size (DR-211)
+ const GAP = 32;        // between the source line and the sign-off (--oa-space-400)
+ const FLOOR = 36;      // every word at 36 px or more (Rule 14.141; R4-4)
++// FE-SKETCH S2 and S3: B05's wordmark in the foot band (456 px wide, FE1-02) and B23's figure as the largest type (FE9-08)
++const FE_B05 = process.env.OA_FE_B05 === '1', FE_B23 = process.env.OA_FE_B23 === '1';
++const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
++const WM_W = 456, WM_H = +(WM_W * 108 / 978.31).toFixed(2), WM_GAP = 24;
++// the largest size from 106 to 240 px at which the figure holds one line of the 952 px live box, by the figure style's
++// measured advance (0.60 em a character for digits and capitals in Inter Tight 800, the sketch's estimate)
++const fig_px = (t) => Math.max(106, Math.min(240, Math.floor(952 / (0.6 * String(t).length))));
+ 
+ export function render(spec) {
+   const row = platform(spec.platform);
+@@ -23,7 +30,9 @@
+     attrs: `data-red-job="${esc(spec.hinge_job)}"` }), 'sp-b-keyline');
+   // the sign-off: the 48 px master's own paints set to tokens for a dark ground (Rule 08.2's dark card: the links take the
+   // nodes' color), as the chart kit's social card paints it, on whole pixels
+-  const sign = mark(LOCK48, { cls: 'sp-sign', width: SIGN, height: SIGN, red: 'signature',
++  // FE-SKETCH (C1, the identity builder's proposed smooth master, a copy in scratch): OA_FE_C1=1 draws it as the sign-off
++  const sign = process.env.OA_FE_C1 === '1' ? mark('work/build/assets/identity/lockmark/FE-C1-Lockmark-Smooth-Display-Proposed.svg', { cls: 'sp-sign', width: SIGN, height: SIGN, red: 'signature', attrs: 'data-oa-sign-off="lockmark-smooth-at-96"' })
++    : mark(LOCK48, { cls: 'sp-sign', width: SIGN, height: SIGN, red: 'signature',
+     attrs: 'data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges"' });
+   const css = `
+ .sp{position:relative;width:${W}px;height:${H}px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
+@@ -34,7 +43,8 @@
+ .sp-hl{margin-top:40px !important;${type_css('title', { size: '110px' })};color:var(--oa-color-text-primary-on-newsprint)}
+ .sp-hl .ln{display:block;white-space:nowrap}
+ .sp-b{display:inline-block;vertical-align:-1.08px;color:var(--oa-color-palette-pillar-red)}
+-.sp-fig{margin-top:80px !important;${type_css('figure', { size: '104px' })};color:var(--oa-color-text-primary-on-newsprint)}
++.sp-fig{margin-top:${FE_B23 ? 64 : 80}px !important;${type_css('figure', { size: FE_B23 ? `${fig_px(spec.figure)}px` : '104px' })};color:var(--oa-color-text-primary-on-newsprint)}
++.sp-wm{display:block;margin-bottom:${WM_GAP}px;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+ .sp-what{margin-top:16px !important;font-family:var(--oa-type-body-font-family);font-weight:600;font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-primary-on-newsprint)}
+ .sp-ctx{margin-top:8px !important;font-family:var(--oa-type-body-font-family);font-weight:400;font-size:${FLOOR}px;line-height:47px;color:var(--oa-color-text-primary-on-newsprint)}
+ .sp-band{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:${M}px ${M}px ${M}px ${M}px;background:var(--oa-color-surface-charcoal);color-scheme:dark}
+@@ -53,7 +63,7 @@
+     + `<p class="sp-what">${esc(spec.counts)}</p>`
+     + `<p class="sp-ctx">${esc(spec.context)}</p>`
+     + `</div>`
+-    + `<div class="sp-band"><p class="sp-src">${esc(spec.source)}</p></div>`
++    + `<div class="sp-band">${FE_B05 ? mark(WORDMARK, { cls: 'sp-wm', width: WM_W, height: WM_H, label: 'Oath & Action', red: 'signature' }) : ''}<p class="sp-src">${esc(spec.source)}</p></div>`
+     + sign
+     + `</div>`;
+   // the overlay's layers: the margin, and the grid's centered crop from the platform row's safe area
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/social.mjs b/work/build/app-kit/renderers/social.mjs
+--- a/work/build/app-kit/renderers/social.mjs	2026-12-09 18:36:11.122246558 +0000
++++ b/work/build/app-kit/renderers/social.mjs	2026-12-09 23:44:54.078992359 +0000
+@@ -28,6 +28,12 @@
+ const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
+ const r2 = (x) => +(+x).toFixed(2);
+ const M = 64, SIGN = 96, FLOOR = 36;
++// FE-SKETCH S2 and S5: B05's wordmark on a series' first and last slides, B08's ending on the last slide
++const FE_B05 = process.env.OA_FE_B05 === '1', FE_B08 = process.env.OA_FE_B08 === '1';
++const WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
++const WM_W = 456, WM_H = +(WM_W * 108 / 978.31).toFixed(2), WM_GAP = 24, WM_ADD = Math.round(WM_H + WM_GAP);
++const band_wm = () => mark(WORDMARK, { cls: 'so-wm', width: WM_W, height: WM_H, label: 'Oath & Action', red: 'signature', attrs: `style="position:absolute;left:${M}px;top:${M}px"` });
++const FE_STEP = 'Read Public Law 119-12 at Congress.gov, where each of these steps carries its date.';
+ 
+ // A ruling's form where the generator still prints the draft the ruling bars; the generator's word once the editor changes it
+ function ruled(where, gen, draft, form) { if (gen === draft) { composed(where, form); return form; } return gen; }
+@@ -114,6 +120,10 @@
+ .so-t.b{font-weight:700}.so-t.sb{font-weight:600}
+ .so-band{position:absolute;left:0;right:0;box-sizing:border-box;background:var(--oa-color-surface-charcoal);color-scheme:dark}
+ .so-band .so-t{color:var(--oa-color-text-secondary-on-charcoal)}
++.so-wm{color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
++.so-hinge{display:flex;align-items:center;gap:24px;color:var(--oa-color-text-primary-on-newsprint)}
++.so-hinge::before,.so-hinge::after{content:"";flex:1;height:2px;background:currentColor}
++.so-hinge svg{display:block;flex:none}
+ .so-sign{color:var(--oa-color-text-primary-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal)}
+ .so-sign--np{color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-text-primary-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint)}
+ .so-av{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;overflow:hidden;background:var(--oa-component-app-icon-tile)}
+@@ -254,12 +264,17 @@
+     exhibit = `<div style="position:absolute;left:${M}px;top:${r2(H - band_h - 80 - 32 * ROW_K)}px;width:${1080 - 2 * M}px">${trow}</div>`;
+   } else {
+     top = `<p class="so-t"><span style="font-weight:700">${esc(s62.evidence_label)}</span> · ${esc(s62.grade_line)}</p>`
+-      + `<p class="so-t sb" style="margin-top:32px;font-size:48px;line-height:1.25">${esc(W.finding)}</p>`;
++      + `<p class="so-t sb" style="margin-top:32px;font-size:48px;line-height:1.25">${esc(W.finding)}</p>`
++      + (FE_B08 ? `<div class="so-hinge" style="margin-top:56px" aria-hidden="true">${mark(AMP, { width: r2(93.29 * 56 / 102.69), height: 56 })}</div>`
++        + `<p class="so-k" style="margin-top:40px">What you can do</p>`
++        + `<p style="margin-top:20px;${type_css('section', { size: '56px', lh: '1.1' })};color:var(--oa-color-text-primary-on-newsprint);text-wrap:balance">${law_whole(FE_STEP)}</p>` : '');
+     band_h = 64 + 3 * 47 + 16 + 96 + 64;
+   }
+   const place = fmt(S.place, n, 6);
+-  band = `<div class="so-band" style="top:${H - band_h}px;height:${band_h}px">`
+-    + (n === 6 ? `<p class="so-t" style="position:absolute;left:${M}px;top:${M}px;width:${1080 - 2 * M}px">${esc(S.source)}</p>` : '')
++  const wm_on = FE_B05 && (n === 1 || n === 6);   // FE1-02: the first and last slides carry the name
++  if (wm_on) band_h += WM_ADD;
++  band = `<div class="so-band" style="top:${H - band_h}px;height:${band_h}px">` + (wm_on ? band_wm() : '')
++    + (n === 6 ? `<p class="so-t" style="position:absolute;left:${M}px;top:${M + (wm_on ? WM_ADD : 0)}px;width:${1080 - 2 * M}px">${esc(S.source)}</p>` : '')
+     + `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px">${n < 6 ? `<p class="so-t">${esc(S.record)}</p>` : ''}<p class="so-t">${esc(place)}</p></div></div>`;
+   return `<div class="so" style="width:1080px;height:${H}px"><div style="position:absolute;left:${M}px;top:${M}px;width:${1080 - 2 * M}px">${top}</div>${exhibit}${band}${sign_off(920, 1190)}</div>`;
+ }
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/web-site.mjs b/work/build/app-kit/renderers/web-site.mjs
+--- a/work/build/app-kit/renderers/web-site.mjs	2026-12-09 18:36:11.122246558 +0000
++++ b/work/build/app-kit/renderers/web-site.mjs	2026-12-10 00:27:13.687542623 +0000
+@@ -18,7 +18,7 @@
+ import { spawnSync } from 'child_process';
+ import { ROOT, esc, fluid_cqi, mark, touch, type_css } from '../lib.mjs';
+ import { chart_figure, res_switch_css, sprite } from './web-page.mjs';
+-import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, switch_css, switch_head_js, switch_js } from './site-parts.mjs';
++import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
+ 
+ export const type = 'web-site';
+ const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
+@@ -30,6 +30,18 @@
+ const BP = { phone: 24.375, tablet: 48, desktop: 64, wide: 90 };   // chapter 07's breakpoints, in em
+ const NAV_BP = 64;                                                // the parts sit in the bar from 64em (spec 2.2)
+ const PILLAR_SYMS = ['cl-019', 'cl-020', 'cl-021', 'cl-022'];
++const FE_S1 = process.env.OA_FE_S1 === '1';   // FE-SKETCH S1's switch
++const FE_B02 = FE_S1 ? (process.env.OA_FE_B02 || 'compact') : null;   // 'compact': one Theme control in the bar; 'footer': a fifth footer group
++// the Track card's short source line: runs of today's whole line, word for word (the studio's cut, for the research lead)
++const FE_SHORT_SRC = 'Source: Office of the Clerk, U.S. House of Representatives, roll call 280, July 22, 2026; U.S. Senate, roll call vote 253, September 30, 2026.';
++// FE-SKETCH S9 (B09): the words as FE3-02 and FE10-10 give them
++const FE_B09 = process.env.OA_FE_B09 === '1';
++const FE_STEPS = (today) => [today[0],
++  'Anyone may comment: a person, a business or a group. The law’s words are “interested persons” (5 U.S.C. 553(c)).',
++  'Write in your own words. Say how the rule would affect you and what you want the FDA to do, and give any facts you have with where they come from. The FDA asks one question by name: whether selling NAC as a supplement has hurt work on NAC as a drug, or will. Include the docket number, FDA-2025-N-2699, which files your comment with this rule.',
++  today[2], today[3],
++  'After comments close, the law tells the FDA to consider them before it publishes a final rule (5 U.S.C. 553(c)). The panel at the top of this page shows the step the rule has reached.'];
++const FE_SHORT = 'The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. Anyone may send the FDA a comment until January 19, 2027. This page shows where to send it and what to include.';
+ 
+ // ---------------------------------------------------------------------------------------------------------------- words
+ let WORDS = null;
+@@ -201,7 +213,50 @@
+ .ws-h3{${type_css('h4')};text-wrap:balance;margin:0 0 16px !important}
+ /* Rule 07.4: a heading after a block of the section sits 48 px under it and 16 px over its own text */
+ .ws-body>.ws-h3:not(:first-child),.ws-body+.ws-body>.ws-h3:first-child{margin-top:48px !important}
+-/* the home page (spec 5) */
++${FE_S1 ? `/* FE-SKETCH S1: the reader promise (B01), the open step where the pillar row wraps, the pillar lines, the cell as a link */
++.ws-main.ws-main--home{padding-top:0}
++.ws-promise{${type_css('intro')};text-wrap:pretty;color:var(--oa-color-text-primary);margin:24px 0 !important}
++${at(BP.desktop, '.ws-promise{grid-column:1/9}')}
++.ws-open-step{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;${type_css('body-small')};color:var(--oa-color-text-primary);border-bottom:1px solid var(--oa-color-border-hairline);margin:-12px 0 24px !important;padding-bottom:4px}
++.ws-open-step .tpm{display:inline-block;vertical-align:-2px;margin-right:8px;width:16px;height:16px;border-radius:50%;background:var(--oa-color-text-primary)}
++.ws-open-step b{font-weight:var(--oa-font-weight-bold)}
++.ws-open-step a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('ui')};text-decoration-thickness:1px;text-underline-offset:.2em}
++${at(BP.wide, '.ws-open-step{display:none}')}
++.ws-cell .tx{display:block;min-width:0}
++.ws-cell .ln{${type_css('body-small')};color:var(--oa-color-text-primary);margin-top:2px !important}
++.ws-cell h2 a{color:inherit;text-decoration:none}
++.ws-cell h2 a::after{content:"";position:absolute;inset:0}
++.ws-cell h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
++.ws-cell h2 a:focus-visible{outline:none}
++.ws-cell h2 a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:calc(-1 * var(--oa-border-width-focus-ring))}
++.ws-cell>svg[data-icon]{color:var(--oa-color-text-primary);margin-right:12px}
++${under(BP.tablet, '.ws .ws-cell h2 .ar{position:static;margin:0;top:auto;right:auto}')}
++${at(BP.wide, '.ws-home>.ws-sec .ws-cell{min-height:148px}')}
++@container ws (min-width: 64em) and (max-width: 89.99em){.ws .ws-home>.ws-sec:nth-child(2) .ws-cell h2 .ar{position:static;transform:rotate(90deg);margin:0}}
++.ws-stepsw{${type_css('body-small')}}
++.ws-stepsw summary{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
++.ws-stepsw ol{margin:0 0 8px !important;padding-left:1.4em}
++/* the switch in the footer from 64em (B02): a fifth group named Theme */
++.ws-foot .grp-theme{display:none}
++.ws .ws-theme-c{display:none}
++${FE_B02 === 'compact' ? at(NAV_BP, `.ws .oa-masthead-bar{padding-bottom:0;flex-wrap:nowrap}
++ .ws .ws-theme-c{display:flex;align-items:center;position:relative;height:80px;margin-left:var(--ws-part-gap,16px);padding-left:var(--ws-part-gap,16px)}
++ .ws .ws-theme-c::before{content:"";position:absolute;left:0;top:30px;width:1px;height:20px;background:var(--oa-color-border-hairline)}
++ .ws .ws-theme-c>summary{display:inline-flex;align-items:center;gap:6px;min-height:var(--oa-size-target-touch);cursor:pointer;list-style:none;${type_css('ui')};color:var(--oa-color-text-primary)}
++ .ws .ws-theme-c>summary::-webkit-details-marker{display:none}
++ .ws .ws-theme-c>summary svg{width:16px;height:16px;transform:rotate(90deg)}
++ .ws .ws-theme-c[open]>summary svg{transform:rotate(-90deg)}
++ .ws .ws-theme-c>summary:focus-visible{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);outline-offset:var(--oa-border-focus-offset)}
++ .ws .ws-theme-pop{position:absolute;right:0;top:68px;z-index:5;width:max-content;white-space:nowrap;padding:16px;background:var(--oa-color-surface);border:1px solid var(--oa-color-border-strong)}
++ .ws .ws-theme-pop .oa-site-switch-bar{display:flex !important;flex:none;height:auto;gap:8px;margin:0;padding:0;border:0;min-width:0}
++ .ws .ws-theme-pop .oa-theme-legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
++ .ws .ws-theme-pop .oa-theme-row{flex-wrap:nowrap}`) : ''}
++${at(NAV_BP, `.ws .oa-masthead-bar{padding-bottom:0}${FE_B02 === 'footer' ? '.ws .oa-site-switch-bar{display:none !important}' : ''}
++ .ws-foot .grp{grid-column:span 2}.ws-foot .grp-theme{display:block;grid-column:span 4}
++ .ws-foot .grp-theme .oa-theme{border:0;padding:0;margin:0;min-width:0}
++ .ws-foot .grp-theme .oa-theme-legend{${type_css('label')};color:var(--oa-color-text-secondary);margin:0 0 8px;padding:0;float:none}
++ .ws-foot .grp-theme .oa-theme-row{flex-wrap:nowrap}`)}
++` : ''}/* the home page (spec 5) */
+ .ws-home{row-gap:48px}
+ .ws-sec{display:block;min-width:0}
+ .ws-cell{position:relative;display:flex;align-items:center;min-height:88px;padding:20px}
+@@ -393,6 +448,17 @@
+ .ws-stepbox{padding:24px;color:var(--oa-color-text-primary)}
+ .ws-stepbox .ws-p{color:var(--oa-color-text-primary)}
+ ${at(BP.tablet, '.ws-stepbox{padding:32px}')}
++${FE_B09 ? `.ws-short{${type_css('body')};padding:16px 20px;border-left:2px solid var(--oa-color-border-strong);max-width:var(--oa-layout-measure-body-ideal)}
++.ws-short b{font-weight:var(--oa-font-weight-bold)}
++.ws-wycd{${type_css('label')};color:var(--oa-color-text-secondary);margin:0 0 8px !important}
++.ws-art .ws-hinge{margin:80px 0 48px}
++.ws-art .ws-hinge+.ws-wycd+.ws-h2{margin-top:0 !important}
++` : ''}.ws-slot{border:2px dashed var(--oa-color-border-strong);padding:16px 20px;max-width:var(--oa-layout-measure-body-ideal)}
++.ws-slot .k{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}
++.ws-lock{display:flex;align-items:center;gap:24px;${type_css('h4')};margin-bottom:16px !important}
++.ws-lock svg{flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature)}
++.ws-about .ws-hinge{margin:80px 0 48px}.ws-about .ws-hinge+.ws-wycd{${type_css('label')};color:var(--oa-color-text-secondary);margin:0 0 8px !important}.ws-about .ws-hinge+.ws-wycd+.ws-h2{margin-top:0 !important}
++.ws-about .ws-h2{margin-top:64px !important}
+ .ws-body:empty{display:none}
+ .ws-h2--tight{margin-bottom:24px !important}
+ .ws-mail{margin-top:24px !important}
+@@ -469,10 +535,11 @@
+ }
+ 
+ // chat 11c: exported for the atlas pages (renderers/atlas-page.mjs), which draw the website's own footer by import
+-export function footer(W) {
++export function footer(W, sw_html = '') {
+   const f = W.footer;
+   const groups = f.groups.map(([h, links], i) => `<div class="grp"><h2 id="{pid}-fg${i}">${esc(h)}</h2><ul aria-labelledby="{pid}-fg${i}">`
+-    + links.map(([w, href]) => `<li><a href="${esc(href)}">${esc(w)}</a></li>`).join('') + `</ul></div>`).join('');
++    + links.map(([w, href]) => `<li><a href="${esc(href)}">${esc(w)}</a></li>`).join('') + `</ul></div>`).join('')
++    + (FE_B02 === 'footer' && sw_html ? `<div class="grp grp-theme">${sw_html}</div>` : '');
+   // DD-4, 10.1: the lists on the page's own ground under a 2 px rule, then the closing strip, the footer's one dark panel
+   return `<footer class="ws-foot" data-oa-section="Footer"><div class="ws-g"><div class="ws-foot-lists">`
+     + `<nav aria-label="${esc(f.nav_label)}"><div class="ws-g">${groups}</div></nav></div></div>`
+@@ -494,7 +561,10 @@
+       t = t.slice(0, i) + a + t.slice(i + lw.length);
+     }
+   }
+-  if (b.end_mark) {
++  if (b.end_mark && FE_B09 && /<\/a>[.,;:!?]*$/.test(t)) {
++    const m = t.match(/<\/a>([.,;:!?]*)$/);
++    t = t.slice(0, t.length - m[1].length) + `<span class="ws-end">${m[1]}${mark(AMP14FIT, { cls: 'f14', width: 13, height: 13 })}${mark(AMP16, { cls: 'm16', width: 14, height: 16 })}</span>`;
++  } else if (b.end_mark) {
+     const m = t.match(/(\S+)$/);
+     t = t.slice(0, m.index) + `<span class="ws-end">${m[1]}${mark(AMP14FIT, { cls: 'f14', width: 13, height: 13 })}${mark(AMP16, { cls: 'm16', width: 14, height: 16 })}</span>`;
+   }
+@@ -524,17 +594,25 @@
+   return `<div class="ws-trk">${svg}<ol class="vh">${say}</ol></div>`;
+ }
+ 
++// FE-SKETCH S1: the proposed words, as the findings give them (FE1-01, FE3-01, FE6-02, FE3-07)
++const READER_PROMISE = 'We explain how a decision is made and give you a practical way to take part.';
++const PILLAR_LINES = { explain: 'How a rule or a decision works', track: 'Where a decision stands', connect: 'Who decides and how to reach them', act: 'One step you can take now' };
++const OPEN_STEP = 'Comments on the FDA’s proposed rule on NAC close January 19, 2027.';
+ function home_main(A, figs, pid, cols, marks, w) {
+   const secs = A.pillars.map((p, i) => {
+     // status words: runs of [text, bold] (DD-3), Rule 11.1's status words and Rule 11.4's "You can take part now." in bold
+-    const st = p.status ? `<p class="st">${p.status.map(([t, bold]) => (bold ? `<b>${esc(t)}</b>` : esc(t))).join(' ')}</p>` : '';
++    const st = p.status ? `<p class="st">${p.status.map(([t, bold]) => (bold ? `<b>${esc(t)}</b>` : esc(t))).join(' ')}${FE_S1 && p.pillar === 'track' ? ' Step 2, the hearing, never happened.' : ''}</p>` : '';
+     return `<section class="ws-sec" data-oa-section="${esc(p.word)}" aria-labelledby="${pid}-p${i}">`
+-      + `<div class="ws-cell oa-surface-charcoal ws-panel"><h2 id="${pid}-p${i}">${cl48(p.icon)}<span>${esc(p.word)}</span></h2>`
+-      + (i < 3 ? use('u-arrow-24px', 24, 'ar') : '') + `</div>`
++      + (FE_S1 ? `<div class="ws-cell oa-surface-charcoal ws-panel">${cl48(p.icon)}<div class="tx"><h2 id="${pid}-p${i}"><a href="/${esc(p.pillar)}">${esc(p.word)}</a>`
++        + (i < 3 ? use('u-arrow-24px', 24, 'ar') : '') + `</h2><p class="ln">${esc(PILLAR_LINES[p.pillar])}</p></div></div>`
++        : `<div class="ws-cell oa-surface-charcoal ws-panel"><h2 id="${pid}-p${i}">${cl48(p.icon)}<span>${esc(p.word)}</span></h2>`
++        + (i < 3 ? use('u-arrow-24px', 24, 'ar') : '') + `</div>`)
+       + `<div class="ws-card">${kicker(p.kicker, p.symbol)}<h3><a href="${esc(p.href)}">${esc(p.headline)}</a></h3>`
+       + `<p class="dek">${esc(p.dek)}</p>` + (p.tracker ? card_tracker(p.tracker, marks, w) : '') + st
++      + (FE_S1 && p.tracker && !(p.tracker.pending || []).length ? `<details class="ws-stepsw"><summary>The six steps in words</summary><ol>`
++        + p.tracker.steps.map((x) => `<li>${esc(x.name)}: ${esc(STEP_SAY(marks.words, ch11_state(x)))}.</li>`).join('') + `</ol></details>` : '')
+       + (p.dateline ? `<p class="dt">${esc(p.dateline)}</p>` : '')
+-      + (p.source ? `<p class="src">${esc(p.source)}</p>` : '')
++      + (p.source ? `<p class="src">${esc(FE_S1 && p.pillar === 'track' ? FE_SHORT_SRC : p.source)}</p>` : '')
+       + (p.link ? `<a class="go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '')
+       + `</div></section>`;
+   }).join('');
+@@ -547,7 +625,12 @@
+     + `<h2 id="${pid}-atlas">${esc(at_.heading)}</h2></div><div class="ws-g"><p class="intro">${esc(at_.intro)}</p></div>`
+     + `<div class="pair"><div class="ws-qs"><p class="lab">${esc(at_.panel_label)}</p><ul>${qs}</ul>`
+     + `<a class="open" href="${esc(at_.open[1])}">${esc(at_.open[0])}</a></div>${figure(figs[at_.chart], pid, cols ? cols.atlas : null)}</div></section>`;
+-  return `<div class="ws-g ws-home">${secs}<div class="ws-atlas-w" style="grid-column:1/-1">${atlas.replace('class="pair"', 'class="pair"')}</div></div>`;
++  // FE-SKETCH S1 (B01): the reader promise under the masthead, then the open step where the pillar row wraps (under 90em)
++  const act = A.pillars.find((p) => p.pillar === 'act');
++  const promise = `<div class="ws-g ws-promise-w"><p class="ws-promise">${esc(READER_PROMISE)}</p></div>`
++    + `<div class="ws-g ws-open-step-w"><p class="ws-open-step"><span><span class="tpm" aria-hidden="true"></span><b>You can take part now.</b> ${esc(OPEN_STEP)}</span>`
++    + `<a href="${esc(act.link[1])}">${esc(act.link[0])}</a></p></div>`;
++  return `${FE_S1 ? promise : ''}<div class="ws-g ws-home">${secs}<div class="ws-atlas-w" style="grid-column:1/-1">${atlas.replace('class="pair"', 'class="pair"')}</div></div>`;
+ }
+ 
+ function article_main(A, figs, pid, cols) {
+@@ -572,7 +655,7 @@
+     + s.blocks.reduce((acc, b) => { if (b.chart) acc.push({ fig: b.chart }); else if (acc.length && acc[acc.length - 1].ps) acc[acc.length - 1].ps.push(b); else acc.push({ ps: [b] }); return acc; }, [])
+       // DD-5, 11.2: the closing step (the paragraph that ends on B) stands in a step box, the section's one dark panel
+       .map((g, j) => (g.fig ? (j === 0 ? `<div class="ws-body"><h2 class="ws-h2" id="${pid}-s${i}">${esc(s.heading)}</h2></div>` : '') + figure(figs[g.fig], pid, cols ? cols.figure : null)
+-        : `<div class="ws-body">${j === 0 ? `<h2 class="ws-h2" id="${pid}-s${i}">${esc(s.heading)}</h2>` : ''}${g.ps.filter((b) => !b.end_mark).map(paragraph).join('')}</div>`
++        : `<div class="ws-body">${j === 0 ? (FE_B09 && i === A.sections.length - 1 ? `<div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div><p class="ws-wycd">What you can do</p>` : '') + `<h2 class="ws-h2" id="${pid}-s${i}">${esc(s.heading)}</h2>` : ''}${g.ps.filter((b) => !b.end_mark).map(paragraph).join('')}</div>`
+           + g.ps.filter((b) => b.end_mark).map((b) => `<div class="ws-body ws-stepbox-w"><div class="ws-stepbox oa-surface-charcoal ws-panel">${paragraph(b)}</div></div>`).join(''))
+         + (j === 0 && s.key === 'Count' ? fact : '')).join('')
+     + (i === A.sections.length - 1 ? `<div class="ws-body"><p class="ws-src">${esc(A.def_source)}</p></div>` : '')
+@@ -580,6 +663,25 @@
+   return `<article class="ws-art">${head}${secs}</article>`;
+ }
+ 
++// FE-SKETCH S8 (B03): the About page, from words the guide already holds (its words file); each fact only Dustin holds
++// is a slot marked as waiting for his words
++const LOCK48_ABOUT = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
++function about_main(A, pid) {
++  const slot = (x) => `<div class="ws-slot"><p class="k">${esc(A.slot_label)}</p><p class="ws-p">${esc(x)}</p></div>`;
++  const head = `<div class="ws-g ws-head"><div class="ws-kick-w">${kicker(A.kicker)}</div>`
++    + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${esc(A.headline)}</h1></div>`
++    + `<div class="ws-lead" style="margin-top:32px"><p class="ws-intro">${esc(A.intro)}</p></div></div>`;
++  const secs = A.sections.map((x, i) => `<section class="ws-g" data-oa-section="${esc(x.key)}" aria-labelledby="${pid}-s${i}"><div class="ws-body">`
++    + (x.hinge ? `<div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div><p class="ws-wycd">${esc(x.hinge)}</p>` : '')
++    + `<h2 class="ws-h2" id="${pid}-s${i}">${esc(x.heading)}</h2>`
++    + (x.lock ? `<p class="ws-lock">${mark(LOCK48_ABOUT, { width: 96, height: 96, red: 'signature', attrs: 'shape-rendering="crispEdges"' })}<span>${esc(x.lock)}</span></p>` : '')
++    + (x.ps || []).map((t) => `<p class="ws-p">${esc(t)}</p>`).join('')
++    + (x.list ? `<ol class="ws-ol">${x.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : '')
++    + (x.slot ? slot(x.slot) : '')
++    + (x.link ? `<p class="ws-p"><a href="${esc(x.link[1])}">${esc(x.link[0])}</a></p>` : '')
++    + `</div></section>`).join('');
++  return `<article class="ws-art ws-about">${head}${secs}</article>`;
++}
+ function ask(A) {
+   return `<div class="ws-ask-w">${ask_link(A)}</div>`;
+ }
+@@ -610,6 +712,7 @@
+   const by = `<p class="ws-by"><span class="nm">${esc(A.byline[0])}</span><time datetime="${esc(A.byline[2])}">${esc(A.byline[1])}</time></p>`;
+   // specs 13.1 (chat 12, CR-12): the heading's last two words held together, so no line of it holds one word
+   const head = `<div class="ws-g ws-head"><div class="ws-op ws-open-col">${pillar_row(A.current)}${kicker(A.kicker)}<h1 class="ws-h1">${join_last(A.headline)}</h1>`
++    + (FE_B09 ? `<p class="ws-short"><b>In short:</b> ${esc(FE_SHORT)}</p>` : '')
+     + `<p class="ws-intro">${esc(A.intro)}</p></div>${status}<div class="ws-op ws-open-col ws-op2"><p class="ws-checked">${esc(A.checked)}</p>${by}</div></div>`;
+   const P = A.proposal;
+   // specs 13.2 (chat 12, CR-14): a paragraph that opens on a short sentence of its own ("The request.") sets it as a run-in
+@@ -629,7 +732,7 @@
+   const comm = `<section class="ws-g" data-oa-section="Comment" aria-labelledby="${pid}-comment">`
+     + `<div class="ws-body"><div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div>`
+     + `<h2 class="ws-h2 ws-h2--tight" id="${pid}-comment">${esc(C.heading)}</h2>`
+-    + `<ol class="ws-ol">${C.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`
++    + `<ol class="ws-ol">${(FE_B09 ? FE_STEPS(C.steps) : C.steps).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`
+     // DD-4, 10.5: the comment panel right after the steps, so it stands in the section's opening screen
+     + `<div class="ws-cpanel oa-surface-charcoal ws-panel"><p class="lab">${esc(C.panel_label)}</p><p class="line">${esc(C.deadline)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p></div>`
+     + `<div class="ws-body"><p class="ws-p ws-sec-end">${esc(C.mail)}</p><h3 class="ws-h3">${esc(C.others_heading)}</h3><p class="ws-p ws-sec-end">${esc(C.others)}</p>`
+@@ -673,6 +776,8 @@
+     .replace(/(id="[^"]*-menu-name">)Menu</, `$1${esc(site.menu.title)}<`)
+     .replace(/<span>Close the menu<\/span>/, `<span>${esc(site.menu.close)}</span>`)
+     .replace(/aria-label="Parts of the site, in the menu"/, `aria-label="${esc(site.menu.nav_label)}"`);
++  if (FE_B02 === 'compact') head = head.replace(/(<fieldset class="oa-theme oa-site-switch-bar"[\s\S]*?<\/fieldset>)/,
++    `<details class="ws-theme-c"><summary><span>Theme</span>${use('u-arrow-16px', 16)}</summary><div class="ws-theme-pop">$1</div></details>`);
+   if (home_page) head = head.replace(/(<a class="oa-masthead-home"[^>]*)>/, '$1 aria-current="page">').replace(/(<a class="oa-masthead-home"[\s\S]*?<\/a>)/, '<h1 class="ws-h1home">$1</h1>');
+   if (open) head = head.replace(/<dialog\b/, '<dialog open');
+   if (width) head = frame_masthead(head, width, open);
+@@ -757,15 +862,15 @@
+     const fw = width || fig_w;
+     const cols = fw ? columns(spec, fw) : null;
+     const F = fw && figs_at[fw] ? figs_at[fw] : figs;
+-    let main = part !== 'page' ? '' : page === 'home' ? home_main(pw, F, pid, cols, marks, fw) : page === 'article' ? article_main(pw, F, pid, cols) : act_main(pw, F, pid, cols, marks);
++    let main = part !== 'page' ? '' : page === 'about' ? about_main(pw, pid) : page === 'home' ? home_main(pw, F, pid, cols, marks, fw) : page === 'article' ? article_main(pw, F, pid, cols) : act_main(pw, F, pid, cols, marks);
+     // W3 (2.1.1): on a working page each chart table's scroll frame is a Tab stop, a named group (the guide's pattern,
+     // D4-92); a guide frame is a picture and takes none
+     if (!width) main = main.replace(/<div class="oac-tw" role="group"/g, '<div class="oac-tw" role="group" tabindex="0"');
+     main = hold(main);   // CR-13, CD-S11
+     const parts_ = {
+       masthead: head,
+-      main: `<main id="${pid}-main" class="ws-main" tabindex="-1">${main}</main>`,
+-      footer: footer(site).replace(/\{pid\}/g, pid),
++      main: `<main id="${pid}-main" class="ws-main${FE_S1 && page === 'home' ? ' ws-main--home' : ''}" tabindex="-1">${main}</main>`,
++      footer: footer(site, theme_switch({ ...sw, group: `${group}-foot`, cls: 'oa-site-switch-foot' })).replace(/\{pid\}/g, pid),
+     };
+     const inner = part === 'masthead' ? parts_.masthead : part === 'footer' ? parts_.footer
+       : `<a class="ws-skip" href="#${pid}-main">${esc(site.skip)}</a>${parts_.masthead}${parts_.main}${parts_.footer}`;
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/assets/identity/lockmark/FE-C1-Lockmark-Smooth-Display-Proposed.svg b/work/build/assets/identity/lockmark/FE-C1-Lockmark-Smooth-Display-Proposed.svg
+--- a/work/build/assets/identity/lockmark/FE-C1-Lockmark-Smooth-Display-Proposed.svg	1970-01-01 00:00:00.000000000 +0000
++++ b/work/build/assets/identity/lockmark/FE-C1-Lockmark-Smooth-Display-Proposed.svg	2026-12-10 00:13:51.616324062 +0000
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><title>Lockmark, smooth display master: the approved 48 px master drawn with true circles (decision C1, finding FE2-02). Proposed, a studio sketch of December 9, 2026. Not a master: the approved masters stay in force until Dustin Cathcart answers by name. Field 48 units; node centers at 4.5, 23.5 and 42.5; nodes radius 3.5; lever radius 4.5; links 1 unit wide, which scale with the mark</title><g fill="var(--link,#5D636D)"><rect x="4.5" y="4" width="38" height="1"/><rect x="4" y="4.5" width="1" height="38"/><rect x="4.5" y="23" width="38" height="1"/><rect x="23" y="4.5" width="1" height="38"/><rect x="4.5" y="42" width="38" height="1"/><rect x="42" y="4.5" width="1" height="38"/></g><g fill="currentColor"><circle cx="4.5" cy="4.5" r="3.5"/><circle cx="23.5" cy="4.5" r="3.5"/><circle cx="42.5" cy="4.5" r="3.5"/><circle cx="4.5" cy="23.5" r="3.5"/><circle cx="23.5" cy="23.5" r="3.5"/><circle cx="42.5" cy="23.5" r="3.5"/><circle cx="4.5" cy="42.5" r="3.5"/><circle cx="23.5" cy="42.5" r="3.5"/></g><circle cx="42.5" cy="42.5" r="4.5" fill="var(--lever,#E63946)"/></svg>
+\ No newline at end of file
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/chart-kit/specs/s25.json b/work/build/chart-kit/specs/s25.json
+--- a/work/build/chart-kit/specs/s25.json	2026-12-09 18:36:12.234246598 +0000
++++ b/work/build/chart-kit/specs/s25.json	2026-12-10 00:27:54.914495587 +0000
+@@ -1,139 +1,141 @@
+ {
+-  "kit": 1,
+-  "id": "S25",
+-  "form": "diverging-bar",
+-  "family": "shift-and-swing",
+-  "tier": "core",
+-  "dataset": "opm-federal-employment-by-agency",
+-  "sort": [
+-    {
+-      "field": "change",
+-      "order": "asc"
+-    }
+-  ],
+-  "reader_question": "Which federal agencies gained or lost civilian employees?",
+-  "evidence": "finding",
+-  "evidence_label": "Finding",
+-  "grade_line": "Documented: the Office of Personnel Management’s records of federal employees",
+-  "title": "Agencies that report to the Office of Personnel Management had 130,369 fewer civilian employees in August 2026 than in January 2022, and 33 of the 37 largest in January 2022 shrank.",
+-  "reading_guide": "A bar to the left of zero is an agency that lost employees, and a bar to the right one that gained. Each figure sits across the zero line from its bar.",
+-  "measure_line": "Change in federal civilian employees by department or agency, January 31, 2022 to August 31, 2026, people, for the 37 agencies with 1,000 or more employees on either date. The window starts in January 2022, as the guide’s jobs charts do, and ends in August 2026, the latest month the Office of Personnel Management did not flag as incomplete.",
+-  "notes": [
+-    "Each bar nets every hire and departure between January 31, 2022 and August 31, 2026, so it hides any rise and fall inside the window.",
+-    "In all, the files counted 2,155,201 employees on January 31, 2022, 2,304,585 on January 31, 2025 and 2,024,832 on August 31, 2026; the table gives each agency on all three dates.",
+-    "The 37 agencies drawn, those with 1,000 or more employees on either date, held 99.4 percent of employees in January 2022. The table lists all 129 agencies in the files. Their January 2025 counts sum to 2,304,166; the total also counts 419 people under two codes with no row here, 416 under “No Data Reported” and three in the Office of Pandemic Preparedness and Response Policy.",
+-    "The files count people on the rolls on one day, full-time and part-time alike. They leave out intelligence agencies, the Postal Service and some others that do not report to the Office of Personnel Management.",
+-    "Oath & Action shortened the agency names from the August 2026 file, which names the largest the Department of Defense."
+-  ],
+-  "credit": "Chart: Oath & Action",
+-  "illustrative": false,
+-  "alt": "Diverging bar chart of the change in civilian employees at 37 federal agencies from January 2022 to August 2026. Defense lost 73,248, the most, followed by Health and Human Services, Treasury and the Social Security Administration. Four gained: Veterans Affairs 21,956, Homeland Security 14,584, Interior 275 and the Government Publishing Office 88. All agencies in the files together lost 130,369.",
+-  "table": {
+-    "caption": "Federal civilian employees by agency, January 2022, January 2025 and August 2026, and the change from January 2022 to August 2026",
+-    "columns": [
+-      {
+-        "field": "agency",
+-        "label": "Agency",
+-        "format": "text",
+-        "row_header": true
+-      },
+-      {
+-        "field": "employees_2022_01",
+-        "label": "January 2022",
+-        "format": "integer"
+-      },
+-      {
+-        "field": "employees_2025_01",
+-        "label": "January 2025",
+-        "format": "integer"
+-      },
+-      {
+-        "field": "employees_2026_08",
+-        "label": "August 2026",
+-        "format": "integer"
+-      },
+-      {
+-        "field": "change",
+-        "label": "Change",
+-        "format": "signed:0"
+-      }
+-    ]
++ "kit": 1,
++ "id": "S25",
++ "form": "diverging-bar",
++ "family": "shift-and-swing",
++ "tier": "core",
++ "dataset": "opm-federal-employment-by-agency",
++ "sort": [
++  {
++   "field": "change",
++   "order": "asc"
++  }
++ ],
++ "reader_question": "Which federal agencies gained or lost civilian employees?",
++ "evidence": "finding",
++ "evidence_label": "Finding",
++ "grade_line": "Documented: the Office of Personnel Management’s records of federal employees",
++ "title": "Agencies that report to the Office of Personnel Management had 130,369 fewer civilian employees in August 2026 than in January 2022.",
++ "reading_guide": "A bar to the left of zero is an agency that lost employees, and a bar to the right one that gained. Each figure sits across the zero line from its bar.",
++ "measure_line": "Change in federal civilian employees by department or agency, January 31, 2022 to August 31, 2026, for the 37 agencies with 1,000 or more employees on either date.",
++ "notes": [
++  "The window starts in January 2022, as the guide’s jobs charts do, and ends in August 2026, the latest month the Office of Personnel Management did not flag as incomplete.",
++  "Of the 37 largest in January 2022, 33 shrank.",
++  "Each bar nets every hire and departure between January 31, 2022 and August 31, 2026, so it hides any rise and fall inside the window.",
++  "In all, the files counted 2,155,201 employees on January 31, 2022, 2,304,585 on January 31, 2025 and 2,024,832 on August 31, 2026; the table gives each agency on all three dates.",
++  "The 37 agencies drawn, those with 1,000 or more employees on either date, held 99.4 percent of employees in January 2022. The table lists all 129 agencies in the files. Their January 2025 counts sum to 2,304,166; the total also counts 419 people under two codes with no row here, 416 under “No Data Reported” and three in the Office of Pandemic Preparedness and Response Policy.",
++  "The files count people on the rolls on one day, full-time and part-time alike. They leave out intelligence agencies, the Postal Service and some others that do not report to the Office of Personnel Management.",
++  "Oath & Action shortened the agency names from the August 2026 file, which names the largest the Department of Defense."
++ ],
++ "credit": "Chart: Oath & Action",
++ "illustrative": false,
++ "alt": "Diverging bar chart of the change in civilian employees at 37 federal agencies from January 2022 to August 2026. Defense lost 73,248, the most, followed by Health and Human Services, Treasury and the Social Security Administration. Four gained: Veterans Affairs 21,956, Homeland Security 14,584, Interior 275 and the Government Publishing Office 88. All agencies in the files together lost 130,369.",
++ "table": {
++  "caption": "Federal civilian employees by agency, January 2022, January 2025 and August 2026, and the change from January 2022 to August 2026",
++  "columns": [
++   {
++    "field": "agency",
++    "label": "Agency",
++    "format": "text",
++    "row_header": true
++   },
++   {
++    "field": "employees_2022_01",
++    "label": "January 2022",
++    "format": "integer"
++   },
++   {
++    "field": "employees_2025_01",
++    "label": "January 2025",
++    "format": "integer"
++   },
++   {
++    "field": "employees_2026_08",
++    "label": "August 2026",
++    "format": "integer"
++   },
++   {
++    "field": "change",
++    "label": "Change",
++    "format": "signed:0"
++   }
++  ]
++ },
++ "chart_notes": [
++  "Bars: Prussian blue to the left of zero for a loss, Verdigris green to the right for a gain. Losses and gains share one scale.",
++  "Above the bars: all agencies in the files, −130,369."
++ ],
++ "phone": "same",
++ "artboard": "reading",
++ "domain": "D04",
++ "states": [],
++ "encode": {
++  "key": "department_code",
++  "label": "agency",
++  "value": "change",
++  "include": "size_1000_plus"
++ },
++ "formats": {
++  "value": "signed:0",
++  "tick": "signed:0"
++ },
++ "labels": {
++  "names": {
++   "DOD": "Defense",
++   "HE": "Health and Human Services",
++   "TR": "Treasury",
++   "SZ": "Social Security Administration",
++   "DJ": "Justice",
++   "CM": "Commerce",
++   "AG": "Agriculture",
++   "SB": "Small Business Administration",
++   "AM": "Agency for International Development",
++   "GS": "General Services Administration",
++   "DL": "Labor",
++   "NN": "NASA",
++   "EP": "Environmental Protection Agency",
++   "HU": "Housing and Urban Development",
++   "ED": "Education",
++   "ST": "State",
++   "DN": "Energy",
++   "FD": "Federal Deposit Insurance Corporation",
++   "SE": "Securities and Exchange Commission",
++   "FR": "Federal Reserve System",
++   "OM": "Office of Personnel Management",
++   "IB": "Agency for Global Media",
++   "NF": "National Science Foundation",
++   "EE": "Equal Employment Opportunity Commission",
++   "SM": "Smithsonian Institution",
++   "NU": "Nuclear Regulatory Commission",
++   "FC": "Federal Communications Commission",
++   "CU": "National Credit Union Administration",
++   "NQ": "National Archives",
++   "TD": "Transportation",
++   "NL": "National Labor Relations Board",
++   "FQ": "Court Services and Offender Supervision",
++   "FT": "Federal Trade Commission",
++   "LP": "Government Publishing Office",
++   "IN": "Interior",
++   "HS": "Homeland Security",
++   "VA": "Veterans Affairs"
+   },
+-  "chart_notes": [
+-    "Bars: Prussian blue to the left of zero for a loss, Verdigris green to the right for a gain. Losses and gains share one scale.",
+-    "Above the bars: all agencies in the files, −130,369."
+-  ],
+-  "phone": "same",
+-  "artboard": "reading",
+-  "domain": "D04",
+-  "states": [],
+-  "encode": {
+-    "key": "department_code",
+-    "label": "agency",
+-    "value": "change",
+-    "include": "size_1000_plus"
+-  },
+-  "formats": {
+-    "value": "signed:0",
+-    "tick": "signed:0"
+-  },
+-  "labels": {
+-    "names": {
+-      "DOD": "Defense",
+-      "HE": "Health and Human Services",
+-      "TR": "Treasury",
+-      "SZ": "Social Security Administration",
+-      "DJ": "Justice",
+-      "CM": "Commerce",
+-      "AG": "Agriculture",
+-      "SB": "Small Business Administration",
+-      "AM": "Agency for International Development",
+-      "GS": "General Services Administration",
+-      "DL": "Labor",
+-      "NN": "NASA",
+-      "EP": "Environmental Protection Agency",
+-      "HU": "Housing and Urban Development",
+-      "ED": "Education",
+-      "ST": "State",
+-      "DN": "Energy",
+-      "FD": "Federal Deposit Insurance Corporation",
+-      "SE": "Securities and Exchange Commission",
+-      "FR": "Federal Reserve System",
+-      "OM": "Office of Personnel Management",
+-      "IB": "Agency for Global Media",
+-      "NF": "National Science Foundation",
+-      "EE": "Equal Employment Opportunity Commission",
+-      "SM": "Smithsonian Institution",
+-      "NU": "Nuclear Regulatory Commission",
+-      "FC": "Federal Communications Commission",
+-      "CU": "National Credit Union Administration",
+-      "NQ": "National Archives",
+-      "TD": "Transportation",
+-      "NL": "National Labor Relations Board",
+-      "FQ": "Court Services and Offender Supervision",
+-      "FT": "Federal Trade Commission",
+-      "LP": "Government Publishing Office",
+-      "IN": "Interior",
+-      "HS": "Homeland Security",
+-      "VA": "Veterans Affairs"
+-    },
+-    "apart": "ALL",
+-    "apart_words": "All agencies in the files: {value} employees",
+-    "value": "{value}"
+-  },
+-  "notes_internal": [
+-    "Maker B, round 1. Data plan row 13, rule 14.27, with the data lead's change 1 (window from January 2022) and the fix pass S14 size rule (chart draws the 37 agencies of 1,000 or more, the table every agency). Domain D04 from the sidecar; no state named.",
+-    "Checked by script against opm-federal-employment-by-agency.csv: ALL 2,155,201 to 2,024,832, −130,369; 37 agencies with size_1000_plus, 33 with a loss and 4 with a gain; their January 2022 share 99.37 percent, '99.4 percent'; 129 agencies besides ALL; Defense −73,248, Veterans Affairs +21,956, Homeland Security +14,584, Interior +275, Government Publishing Office +88.",
+-    "H09: the window has no split at an inauguration and matches S13 and S14's start; the note says each bar nets the whole window, as the sidecar asks. Read from the left and the right: the title gives the net count and the number of agencies that shrank, names no administration and claims no cause.",
+-    "Short names are labels.names in the chart; R-B5 landed, so the table prints the file's readable agency column.",
+-    "Pair B's end steps (div-1 for a loss, div-5 for a gain) repeat the direction that position and sign already carry (review fix pass, brand S8: the middle steps read as the light fill that marks 'not named' elsewhere). Before the fix pass the bars took the middle steps, div-2 and div-4.",
+-    "Weight (R1-C5): the table drops the 'In the chart' column, which note 2's size rule already states, to keep the plate under three times the core average (26,172 bytes before, by the kit's load-table fragment).",
+-    "Data lead DL-B2 and DL-B3 applied: chart note 1 no longer names a scale the form does not draw; note 4 drops 'still'.",
+-    "Words pass (editor 6): the editor's title said '33 of the 37 largest shrank'. Checked by script: the 37 drawn are exactly the 37 largest in January 2022, but not in August 2026 (the Agency for International Development had 229 then, below agencies outside the 37 with up to 724), so the title says 'largest in January 2022'.",
+-    "Review fix pass: the title names the universe the files hold, agencies that report to the Office of Personnel Management (statistics S4, the reviewer’s words); the two blank percent cells print \"Not defined: none in January 2022\" (access S6); the names sit flush left, as the family’s long lists set them (brand S13); the scale ends 8 px inside the drawing, so the Veterans Affairs bar no longer meets the edge (brand S8). Figures checked again by script (maker_b_figure_checks.py, check S25): all agencies 2,155,201 to 2,024,832, a change of −130,369; 33 of the 37 drawn shrank; the 37 are the 37 largest in January 2022; two agencies had none in January 2022.",
+-    "Review fix pass (brand S20, statistics S3): note 2 and a January 2025 table column give OPM’s January 31, 2025 count, so the record shows when the change came while the drawing stays whole across the window (H09, Rule 14.10); the note gives both spans as counts, with no verb of credit or blame, and says the count’s day falls 11 days after the inauguration. The source line is the sidecar’s with_january_2025 variant, which names each file’s version (the vintage). Checked by script (maker_b_figure_checks.py, check S25): all agencies 2,155,201, 2,304,585 and 2,024,832; +149,384 and −279,753, which sum to −130,369.",
+-    "Review fix pass, weight (strict build): with the January 2025 column the plate weighed 25,523 bytes, over three times the core average (24,576). The table drops its \"Change, percent\" column, which neither the drawing, the title, the notes nor BC S20 uses, and whose unrounded values the island had to carry; the plate measures 22,572 bytes by the kit's load-table fragment. The two agencies with no employees in January 2022 then print no blank cell (access S6 needs no empty words), and note 2 drops \"where a small agency can show a large percent change\".",
+-    "Second pass (data lead, held item; D3-619; statistics N5): note 2 prints the data lead’s three dated totals, with no change split at January 2025 and no tie to the inauguration (H09). Note 3 says why the January 2025 column’s 129 rows sum to 2,304,166 against the total 2,304,585: the sidecar’s 419 people under \"No Data Reported\" (416) and the Office of Pandemic Preparedness and Response Policy (3), codes with no row. The 2022 and 2026 columns sum to their totals exactly. Checked by script (maker_b_figure_checks.py, check S25)."
+-  ],
+-  "source_line": "Source: U.S. Office of Personnel Management, Federal Workforce Data, employment status files, January 2022 and January 2025 (version 4 of each, October 3, 2026) and August 2026 (version 1, October 4, 2026), federal civilian workforce. Retrieved November 11 and 12, 2026. People on the rolls on the last day of each month; some agencies, including intelligence agencies and the Postal Service, are not in the files."
++  "apart": "ALL",
++  "apart_words": "All agencies in the files: {value} employees",
++  "value": "{value}"
++ },
++ "notes_internal": [
++  "Maker B, round 1. Data plan row 13, rule 14.27, with the data lead's change 1 (window from January 2022) and the fix pass S14 size rule (chart draws the 37 agencies of 1,000 or more, the table every agency). Domain D04 from the sidecar; no state named.",
++  "Checked by script against opm-federal-employment-by-agency.csv: ALL 2,155,201 to 2,024,832, −130,369; 37 agencies with size_1000_plus, 33 with a loss and 4 with a gain; their January 2022 share 99.37 percent, '99.4 percent'; 129 agencies besides ALL; Defense −73,248, Veterans Affairs +21,956, Homeland Security +14,584, Interior +275, Government Publishing Office +88.",
++  "H09: the window has no split at an inauguration and matches S13 and S14's start; the note says each bar nets the whole window, as the sidecar asks. Read from the left and the right: the title gives the net count and the number of agencies that shrank, names no administration and claims no cause.",
++  "Short names are labels.names in the chart; R-B5 landed, so the table prints the file's readable agency column.",
++  "Pair B's end steps (div-1 for a loss, div-5 for a gain) repeat the direction that position and sign already carry (review fix pass, brand S8: the middle steps read as the light fill that marks 'not named' elsewhere). Before the fix pass the bars took the middle steps, div-2 and div-4.",
++  "Weight (R1-C5): the table drops the 'In the chart' column, which note 2's size rule already states, to keep the plate under three times the core average (26,172 bytes before, by the kit's load-table fragment).",
++  "Data lead DL-B2 and DL-B3 applied: chart note 1 no longer names a scale the form does not draw; note 4 drops 'still'.",
++  "Words pass (editor 6): the editor's title said '33 of the 37 largest shrank'. Checked by script: the 37 drawn are exactly the 37 largest in January 2022, but not in August 2026 (the Agency for International Development had 229 then, below agencies outside the 37 with up to 724), so the title says 'largest in January 2022'.",
++  "Review fix pass: the title names the universe the files hold, agencies that report to the Office of Personnel Management (statistics S4, the reviewer’s words); the two blank percent cells print \"Not defined: none in January 2022\" (access S6); the names sit flush left, as the family’s long lists set them (brand S13); the scale ends 8 px inside the drawing, so the Veterans Affairs bar no longer meets the edge (brand S8). Figures checked again by script (maker_b_figure_checks.py, check S25): all agencies 2,155,201 to 2,024,832, a change of −130,369; 33 of the 37 drawn shrank; the 37 are the 37 largest in January 2022; two agencies had none in January 2022.",
++  "Review fix pass (brand S20, statistics S3): note 2 and a January 2025 table column give OPM’s January 31, 2025 count, so the record shows when the change came while the drawing stays whole across the window (H09, Rule 14.10); the note gives both spans as counts, with no verb of credit or blame, and says the count’s day falls 11 days after the inauguration. The source line is the sidecar’s with_january_2025 variant, which names each file’s version (the vintage). Checked by script (maker_b_figure_checks.py, check S25): all agencies 2,155,201, 2,304,585 and 2,024,832; +149,384 and −279,753, which sum to −130,369.",
++  "Review fix pass, weight (strict build): with the January 2025 column the plate weighed 25,523 bytes, over three times the core average (24,576). The table drops its \"Change, percent\" column, which neither the drawing, the title, the notes nor BC S20 uses, and whose unrounded values the island had to carry; the plate measures 22,572 bytes by the kit's load-table fragment. The two agencies with no employees in January 2022 then print no blank cell (access S6 needs no empty words), and note 2 drops \"where a small agency can show a large percent change\".",
++  "Second pass (data lead, held item; D3-619; statistics N5): note 2 prints the data lead’s three dated totals, with no change split at January 2025 and no tie to the inauguration (H09). Note 3 says why the January 2025 column’s 129 rows sum to 2,304,166 against the total 2,304,585: the sidecar’s 419 people under \"No Data Reported\" (416) and the Office of Pandemic Preparedness and Response Policy (3), codes with no row. The 2022 and 2026 columns sum to their totals exactly. Checked by script (maker_b_figure_checks.py, check S25)."
++ ],
++ "source_line": "Source: U.S. Office of Personnel Management, Federal Workforce Data, employment status files, January 2022 and January 2025 (version 4 of each, October 3, 2026) and August 2026 (version 1, October 4, 2026), federal civilian workforce. Retrieved November 11 and 12, 2026. People on the rolls on the last day of each month; some agencies, including intelligence agencies and the Postal Service, are not in the files."
+ }
+\ No newline at end of file
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/chart-kit/specs/s95.json b/work/build/chart-kit/specs/s95.json
+--- a/work/build/chart-kit/specs/s95.json	2026-12-09 18:36:12.234246598 +0000
++++ b/work/build/chart-kit/specs/s95.json	2026-12-10 00:14:30.399511739 +0000
+@@ -1,129 +1,133 @@
+ {
+-  "kit": 1,
+-  "id": "S95",
+-  "form": "social-data-card",
+-  "family": "infographics",
+-  "tier": "core",
+-  "dataset": "bjs-imprisonment-rate-by-state",
+-  "where": {
+-    "code": {
+-      "not": [
+-        "US",
+-        "FED"
+-      ]
+-    }
+-  },
+-  "sort": [
+-    {
+-      "field": "rate_2023",
+-      "order": "desc"
+-    }
+-  ],
+-  "reader_question": "How many residents per 100,000 does each state hold in prison?",
+-  "evidence": "finding",
+-  "evidence_label": "Finding",
+-  "grade_line": "Documented: counts the states report to the Bureau of Justice Statistics",
+-  "title": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
+-  "measure_line": "Imprisonment rate: prisoners serving sentences of more than one year under each state’s authority, per 100,000 state residents, December 31, 2023, 50 states.",
+-  "notes": [
+-    "The card shows each state as a dot, ranked from the highest rate to the lowest, and labels only the two states in the title; the table below gives every state’s rate, as Rule 14.18’s dot plot does."
+-  ],
+-  "credit": "Chart: Oath & Action",
+-  "illustrative": false,
+-  "alt": "Dots for the 50 states’ imprisonment rates at the end of 2023, highest at the left, beside a dashed line for all states together at 318 per 100,000. Mississippi held the most, 652 per 100,000 residents, and Massachusetts the fewest, 96.",
+-  "table": {
+-    "caption": "Imprisonment rate by state, year-end 2023",
+-    "columns": [
+-      {
+-        "field": "name",
+-        "label": "State",
+-        "format": "text",
+-        "row_header": true,
+-        "words": {
+-          "State": "All states together"
+-        },
+-        "words_pass": true
+-      },
+-      {
+-        "field": "rate_2023",
+-        "label": "Prisoners per 100,000 residents",
+-        "format": "integer"
+-      },
+-      {
+-        "field": "footnote",
+-        "label": "Reporting difference",
+-        "format": "text",
+-        "words": {
+-          "b": "Prisons and jails form one system; includes jail populations",
+-          "c": "Leaves out its own prisoners held in federal or other states’ prisons",
+-          "d": "Includes a few sentences of one year or less",
+-          "d,f": "Includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails",
+-          "e": "Includes people waiting in county jail to move to a state prison",
+-          "g": "Leaves out people in residential confinement"
+-        },
+-        "empty": "None"
+-      }
+-    ]
+-  },
+-  "chart_notes": [
+-    "The dashed line marks all states together, 318 per 100,000. Open dots mark the six states whose prisons and jails form one system."
+-  ],
+-  "phone": "same",
+-  "artboard": "reading",
+-  "domain": "D05",
+-  "states": [
+-    "MS",
+-    "MA"
+-  ],
+-  "encode": {
+-    "of": "dot-plot",
+-    "key": "code",
+-    "label": "name",
+-    "value": "rate_2023",
+-    "status": "footnote"
+-  },
+-  "labels": {
+-    "reference": "STATE",
+-    "reference_label": "All states together: {value}",
+-    "open": "b",
+-    "key_open": "Prisons and jails form one system, so the rate includes jail populations",
+-    "named": [
+-      "MS",
+-      "MA"
+-    ],
+-    "card_source": "Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action",
+-    "card_inner": {
+-      "label": "named",
+-      "ranks": "across"
++ "kit": 1,
++ "id": "S95",
++ "form": "social-data-card",
++ "family": "infographics",
++ "tier": "core",
++ "dataset": "bjs-imprisonment-rate-by-state",
++ "where": {
++  "code": {
++   "not": [
++    "US",
++    "FED"
++   ]
++  }
++ },
++ "sort": [
++  {
++   "field": "rate_2023",
++   "order": "desc"
++  }
++ ],
++ "reader_question": "How many residents per 100,000 does each state hold in prison?",
++ "evidence": "finding",
++ "evidence_label": "Finding",
++ "grade_line": "Documented: counts the states report to the Bureau of Justice Statistics",
++ "title": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi.",
++ "measure_line": "Imprisonment rate: prisoners serving sentences of more than one year under each state’s authority, per 100,000 state residents, December 31, 2023, 50 states.",
++ "notes": [
++  "The card shows each state as a dot, ranked from the highest rate to the lowest, and labels only the two states in the title; the table below gives every state’s rate, as Rule 14.18’s dot plot does."
++ ],
++ "credit": "Chart: Oath & Action",
++ "illustrative": false,
++ "alt": "Dots for the 50 states’ imprisonment rates at the end of 2023, highest at the left, beside a dashed line for all states together at 318 per 100,000. Mississippi held the most, 652 per 100,000 residents, and Massachusetts the fewest, 96.",
++ "table": {
++  "caption": "Imprisonment rate by state, year-end 2023",
++  "columns": [
++   {
++    "field": "name",
++    "label": "State",
++    "format": "text",
++    "row_header": true,
++    "words": {
++     "State": "All states together"
+     },
+-    "card_note": "Each dot is a state, highest at the left."
+-  },
+-  "formats": {
+-    "value": "integer",
+-    "tick": "integer"
+-  },
+-  "scale": {
+-    "x": [
+-      0,
+-      700
+-    ]
+-  },
+-  "card": {
+-    "crops": [
+-      [
+-        1080,
+-        1350
+-      ],
+-      [
+-        1080,
+-        1080
+-      ]
+-    ],
+-    "post": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. All states together held 318 per 100,000. The Bureau of Justice Statistics’ Prisoners in 2023, Table 7, gives every state’s rate. The rates count prisoners serving sentences of more than one year under each state’s authority. Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form one system, so their rates include jail populations."
+-  },
+-  "notes_internal": [
+-    "Infographics maker, round 4. Data plan row 127, rule 14.141: S19's chart and finding redrawn as a social card at 1080 by 1350 and 1080 by 1080 (DR-268), from S19's frozen file (P7-003). Title, grade line, measure line, table and key words are S19's (data lead (a): the card keeps S19's title, finding and marks).",
+-    "Inner form: dot-plot in its card mode (IM-E5, the data lead's five conditions): only Mississippi and Massachusetts named, in the subject ink; the 48 others as dots in rank order; the all-states line; S19's open dots and key.",
+-    "Every figure checked by script: python3 -I work/build/scripts/phase-3/maker_i_round4_derive.py --figures S95."
++    "words_pass": true
++   },
++   {
++    "field": "rate_2023",
++    "label": "Prisoners per 100,000 residents",
++    "format": "integer"
++   },
++   {
++    "field": "footnote",
++    "label": "Reporting difference",
++    "format": "text",
++    "words": {
++     "b": "Prisons and jails form one system; includes jail populations",
++     "c": "Leaves out its own prisoners held in federal or other states’ prisons",
++     "d": "Includes a few sentences of one year or less",
++     "d,f": "Includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails",
++     "e": "Includes people waiting in county jail to move to a state prison",
++     "g": "Leaves out people in residential confinement"
++    },
++    "empty": "None"
++   }
+   ]
+-}
++ },
++ "chart_notes": [
++  "The dashed line marks all states together, 318 per 100,000. Open dots mark the six states whose prisons and jails form one system."
++ ],
++ "phone": "same",
++ "artboard": "reading",
++ "domain": "D05",
++ "states": [
++  "MS",
++  "MA"
++ ],
++ "encode": {
++  "of": "dot-plot",
++  "key": "code",
++  "label": "name",
++  "value": "rate_2023",
++  "status": "footnote"
++ },
++ "labels": {
++  "reference": "STATE",
++  "reference_label": "All states together: {value}",
++  "open": "b",
++  "key_open": "In six states prisons and jails form one system, so the rate includes people in jail",
++  "named": [
++   "MS",
++   "MA"
++  ],
++  "card_source": "Every state’s rate: Bureau of Justice Statistics, Prisoners in 2023, Table 7. States count prisoners in different ways. Chart: Oath & Action",
++  "card_inner": {
++   "label": "named",
++   "ranks": "across"
++  },
++  "card_note": "Each dot is a state, highest at the left.",
++  "card_title": [
++   48,
++   40
++  ]
++ },
++ "formats": {
++  "value": "integer",
++  "tick": "integer"
++ },
++ "scale": {
++  "x": [
++   0,
++   700
++  ]
++ },
++ "card": {
++  "crops": [
++   [
++    1080,
++    1350
++   ],
++   [
++    1080,
++    1080
++   ]
++  ],
++  "post": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. All states together held 318 per 100,000. The Bureau of Justice Statistics’ Prisoners in 2023, Table 7, gives every state’s rate. The rates count prisoners serving sentences of more than one year under each state’s authority. Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form one system, so their rates include jail populations."
++ },
++ "notes_internal": [
++  "Infographics maker, round 4. Data plan row 127, rule 14.141: S19's chart and finding redrawn as a social card at 1080 by 1350 and 1080 by 1080 (DR-268), from S19's frozen file (P7-003). Title, grade line, measure line, table and key words are S19's (data lead (a): the card keeps S19's title, finding and marks).",
++  "Inner form: dot-plot in its card mode (IM-E5, the data lead's five conditions): only Mississippi and Massachusetts named, in the subject ink; the 48 others as dots in rank order; the all-states line; S19's open dots and key.",
++  "Every figure checked by script: python3 -I work/build/scripts/phase-3/maker_i_round4_derive.py --figures S95."
++ ]
++}
+\ No newline at end of file
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/scripts/phase-4/phase4_ch21_build.py b/work/build/scripts/phase-4/phase4_ch21_build.py
+--- a/work/build/scripts/phase-4/phase4_ch21_build.py	2026-12-09 18:36:12.818246619 +0000
++++ b/work/build/scripts/phase-4/phase4_ch21_build.py	2026-12-09 23:54:37.290036477 +0000
+@@ -194,11 +194,11 @@
+ # titles print beneath them, read by the kit. Outside forces has no question of its own (DR-35 gives none).
+ PARTS = {
+     'X': ['Outside forces', None],
+-    'A': ['Wealth', 'Who holds the cards?'],
+-    'B': ['Voice', 'Who pays for influence?'],
++    'A': ['Wealth', 'Who owns what?' if __import__('os').environ.get('OA_FE_B16') in ('1', '2', '3') else 'Who holds the cards?'],
++    'B': ['Voice', 'Who gets heard?' if __import__('os').environ.get('OA_FE_B16') in ('1', '2', '3') else 'Who pays for influence?'],   # FE-SKETCH S7
+     'C': ['Elections', 'Who picks them?'],
+     'D': ['Checks', 'Who checks their work?'],
+-    'E': ['Policy', 'Whose side are the rules on?'],
++    'E': ['Policy', {'1': 'Who do the rules serve?', '2': 'Who gains from the rules?', '3': 'Whom do the rules serve?'}.get(__import__('os').environ.get('OA_FE_B16'), 'Whose side are the rules on?')],
+     'EC': ['Your household', 'Who lives with the results?'],
+     'TC': ['Technology', 'Who controls the machines?'],
+ }
+@@ -245,7 +245,12 @@
+         'crumbs': None,
+         'page': {
+             'h1': 'Who do they answer to?',
+-            'intro': 'Our systems atlas holds {variables} variables, the quantities and conditions that can rise or fall, '
++            'intro': ('Our systems atlas answers 16 everyday questions with who decides, what the evidence shows and who can '
++                      'change the rules. Start from a question you bring, or from the drawing of the whole system. The atlas '
++                      'holds {variables} variables, the quantities and conditions that can rise or fall, and {connections} '
++                      'connections between them. It traces {loops} loops, weighs {reforms} reforms and files {issues} issue '
++                      'records.') if __import__('os').environ.get('OA_FE_B10') == '1' else
++                     'Our systems atlas holds {variables} variables, the quantities and conditions that can rise or fall, '
+                      'and {connections} connections between them. It traces {loops} loops, weighs {reforms} reforms and '
+                      'files {issues} issue records. Start from the drawing of the whole system, or from a question you '
+                      'bring.',

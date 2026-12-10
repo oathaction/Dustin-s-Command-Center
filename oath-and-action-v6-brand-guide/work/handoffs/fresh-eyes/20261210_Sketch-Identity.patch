@@ -1,0 +1,35 @@
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/report-page.mjs b/work/build/app-kit/renderers/report-page.mjs
+--- a/work/build/app-kit/renderers/report-page.mjs	2026-12-09 18:36:11.120129639 +0000
++++ b/work/build/app-kit/renderers/report-page.mjs	2026-12-09 23:52:33.197588472 +0000
+@@ -35,8 +35,8 @@
+ 
+ export const type = 'report-page';
+ export const GEN24 = 'work/build/scripts/phase-4/phase4_ch24_build.py';
+-const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
+-const L3P = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Print-Master.svg';   // viewBox 0 -55.09 1256.49 218.18; cap 4 to 104
++const LOCK24 = 'work/boards/fresh-eyes/proposed-masters/20261209_Lockmark-Smooth-Small-Proposed.svg';   // C1 sketch, scratch only
++const L3P = 'work/boards/fresh-eyes/proposed-masters/20261209_L3-Horizontal-Print-Proposed.svg';   // viewBox 0 -55.09 1256.49 218.18; cap 4 to 104
+ const AMPB = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';      // viewBox 0 -1.34 93.29 102.69; cap 0 to 100
+ const WMD = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';     // viewBox 0 0 978.31 108; cap 4 to 104
+ const DATA = 'work/build/data/illustrative-research-brief-01.csv';
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/social.mjs b/work/build/app-kit/renderers/social.mjs
+--- a/work/build/app-kit/renderers/social.mjs	2026-12-09 18:36:11.122246558 +0000
++++ b/work/build/app-kit/renderers/social.mjs	2026-12-10 00:29:05.413652025 +0000
+@@ -25,7 +25,7 @@
+ export const type = 'social';
+ const GEN20 = 'work/build/scripts/phase-4/phase4_ch20_build.py';
+ const AMP = 'work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg';
+-const LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg';
++const LOCK48 = 'work/boards/fresh-eyes/proposed-masters/20261209_Lockmark-Smooth-Display-Proposed.svg';   // C1 sketch, scratch only
+ const r2 = (x) => +(+x).toFixed(2);
+ const M = 64, SIGN = 96, FLOOR = 36;
+ 
+@@ -35,7 +35,7 @@
+ // ------------------------------------------------------------------------------------------------------------- parts
+ // chat 14 (Engineer V): the sign-off, the hinge headline's B and the kicker are exported for A43's pages (document.mjs)
+ export function sign_off(x, y, ground = 'charcoal') {
+-  return mark(LOCK48, { cls: `so-sign${ground === 'newsprint' ? ' so-sign--np' : ''}`, width: SIGN, height: SIGN, red: 'signature', attrs: `data-oa-sign-off="lockmark-48-at-96" shape-rendering="crispEdges" style="position:absolute;left:${x}px;top:${y}px"` });
++  return mark(LOCK48, { cls: `so-sign${ground === 'newsprint' ? ' so-sign--np' : ''}`, width: SIGN, height: SIGN, red: 'signature', attrs: `data-oa-sign-off="lockmark-48-at-96" style="position:absolute;left:${x}px;top:${y}px"` });
+ }
+ // a hinge headline's B in the view's one working red with DR-330's keyline (the card is Newsprint)
+ export function hinge_b(size, id) {

@@ -1,0 +1,833 @@
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/print-piece.mjs b/work/build/app-kit/renderers/print-piece.mjs
+--- a/work/build/app-kit/renderers/print-piece.mjs	2026-12-09 18:36:11.120129639 +0000
++++ b/work/build/app-kit/renderers/print-piece.mjs	2026-12-10 00:26:44.220339779 +0000
+@@ -52,7 +52,7 @@
+ // DD15a-4.4 and 4.5: the sign scales of the poster (48 pt baseline) and the tent (18 pt baseline), as (face, weight, size,
+ // leading, tracking, caps, tabular)
+ const SIGN = {
+-  sdisplay: ['it', 800, 192, 192, -0.03], sdisplayl: ['it', 800, 288, 288, -0.03], sinfol: ['inter', 700, 96, 96, 0.03, false, true], sinfo: ['inter', 700, 64, 72, 0.03],
++  sdisplay: ['it', 800, 192, 192, -0.03], sdisplayl: ['it', 800, 288, 288, -0.03], sdisplaym: ['it', 800, 272, 288, -0.03], sdisplayn: ['it', 800, 176, 192, -0.03], sinfol: ['inter', 700, 96, 96, 0.03, false, true], sinfo: ['inter', 700, 64, 72, 0.03],
+   sinfos: ['inter', 700, 48, 72, 0.03], skicker: ['inter', 700, 48, 48, 0.06, true], sread: ['inter', 400, 48, 72, 0],
+   sheads: ['it', 800, 40, 48, -0.005], stext: ['inter', 400, 30, 48, 0], slabel: ['inter', 700, 30, 48, 0.06, true],
+   sbring: ['inter', 400, 40, 48, 0], sph: ['inter', 400, 30, 36, 0],
+@@ -305,7 +305,9 @@
+   // chat 15b (CR-S5): one more unit above the tracker head. The front has none to spare below it (the ask card ends on 708,
+   // the foot zone starts at 709.75), so the pointer moves up to U 25, two units over the tracker head; every block must end
+   // one unit above it, by U 23 (a build fault past it), as the editor's words now do (379.5 at most)
+-  const POINTER = U(25);
++  const SKE = new Set(String(process.env.OA_SKETCH || '').split(',').map((x) => x.trim()));
++  if (SKE.has('label')) h += T('caption', 54, 396, 504, `<span class="pp-chip" style="margin-left:0">Illustrative</span>${tx(': we invented bill H.99011 and its hearing to show how an explainer works. The rule and the vote on Question 3 are on the public record.')}`, { attrs: 'data-part="label-meaning"' });
++  const POINTER = SKE.has('label') ? U(26) : U(25);
+   h += T('caption', 54, POINTER, SPAN(8), tx(F('pointer')), { attrs: 'data-part="pointer"' });
+   blocks.forEach((b, i) => CHECKS.push({ sel: `[data-k="blocks.${i}"]`, last_max: POINTER - 33, what: `block 0${i + 1}` }));
+   // the tracker (DV15a-14, S107): its head (the bill and its label in H4, the step in body strong), the kit's drawing of the
+@@ -400,8 +402,15 @@
+     // breaking only between citations, the note and the sources take 16 lines in the taller column (11 and 16 as built,
+     // ending 44 pt into the foot zone); run on inside each column, the best whole-citation split takes about 15 by those
+     // lines, against the 13 lines of the full measure, where the back has about 9 pt left above the foot zone (Not fixed)
+-    + glossary + `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(F('source_line'))}</p>`
+-    + (B.front_source_line ? `<p>${tx(B.front_source_line)}</p>` : '') + `</div></div>`;
++    + glossary + (() => {
++      const src = String(F('source_line')), cut = src.indexOf('Our count from');
++      if (!(String(process.env.OA_SKETCH || '').split(',').includes('b28') && cut > 0))
++        return `<div class="pp-sources" data-part="sources"><p>${tx(F('louisiana_note'))}</p><p>${tx(src)}</p>` + (B.front_source_line ? `<p>${tx(B.front_source_line)}</p>` : '') + `</div></div>`;
++      // the split FE8-11 names (the count's limits heading the right column) sets 14 lines against 11 and ends in the foot zone,
++      // so the same paragraphs flow in two balanced columns
++      return `<div class="pp-sources pp-cols" data-part="sources" style="column-gap:12pt"><p>${tx(F('louisiana_note'))}</p><p style="margin-top:0">${tx(src.slice(0, cut).trim())}</p><p style="margin-top:0">${tx(src.slice(cut))}</p>`
++        + (B.front_source_line ? `<p style="margin-top:0">${tx(B.front_source_line)}</p>` : '') + `</div></div>`;
++    })();
+   // DD15a-4.1: the back's foot is face A's
+   h += sheet_foot(W0, id, B.foot ? 'back.' : 'front.', true);
+   return h;
+@@ -475,65 +484,81 @@
+ async function p06_poster(spec, W, faults, form = spec.form === NO_PHOTO ? NO_PHOTO : 'photograph') {
+   const id = spec.id;
+   const printed = form === NO_PHOTO;
++  // fresh-eyes sketch (B13): the words' "sketch" object; null draws today's poster
++  const SK = W.sketch || null;
++  const up = SK ? (SK.up || 0) : 0;            // the date, time, place and room rise by this many points
++  const aup = SK ? (SK.agenda_up || 0) : 0;    // the agenda rises by this many
++  const grow = SK ? (SK.card_grow || 0) : 0;   // the ask card grows upward by this many
++  const colon = (html) => (SK && SK.colon ? html.replace(/(\d):(\d)/g, `$1<span style="position:relative;top:-${SK.colon}em">:</span>$2`) : html);
+   let h = '';
+   const k = 48 / 100;
+   h += mk(L3P, 96, 144 - 159.09 * k, r3(1256.49 * k), r3(218.18 * k), { red: 'signature', part: 'masthead', label: plain(wd(W, id, 'masthead_read_aloud')) });
+-  // BR-S1 (chat 15b): the locked line's own mark between the pillars, the editor's `pillar_separator` ("→"), hidden from a
+-  // screen reader as the report's is, so it reads the four words; the print faces carry U+2192 (print_fonts.py SUPPLEMENT)
+   const sep = W.pillar_separator || '·';
+   const pil = Array.isArray(W.pillars) ? W.pillars.map(tx).join(` <span class="pp-sep" aria-hidden="true">${esc(sep)}</span> `) : tx(wd(W, id, 'pillars'));
+   h += T('slabel', 1632 - 700, 144, 700, pil, { cls: 'pp-right', attrs: 'data-part="pillars"' });
+-  h += T('skicker', 96, 240, PS6(12), runs(wd(W, id, 'kicker'), 'pp-chip-s'), { attrs: 'data-part="kicker"' });
++  // B11 (FE12-02): the first Illustrative label keeps its box and its meaning follows in the sign scale's text style
++  h += T('skicker', 96, 240, PS6(12), runs(wd(W, id, 'kicker'), 'pp-chip-s') + (SK && SK.first_label ? `<span data-part="label-meaning" style="font-weight:400;font-size:30pt;letter-spacing:0;text-transform:none">${tx(SK.first_label)}</span>` : ''), { attrs: 'data-part="kicker"' });
+   const hl = Array.isArray(W.headline) ? W.headline : [wd(W, id, 'headline')];
+   // the printed form's headline at 288 pt from 528, the photograph form's at 192 pt from 432; ampersand B at the type's cap
+-  const hs = printed ? 'sdisplayl' : 'sdisplay', cap = r3(0.7275 * (printed ? 288 : 192));
+-  h += T(hs, 96, printed ? 528 : 432, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' });
+-  h += T('sread', 96, printed ? 960 : 720, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
++  const big = SK && SK.headline_pt ? SK.headline_pt === 288 : printed;
++  const hs = SK && SK.headline_style ? SK.headline_style : (big ? 'sdisplayl' : 'sdisplay'), cap = r3(0.7275 * SIGN[hs][2]);
++  const hbl = SK && SK.headline_bl ? SK.headline_bl : (big ? 528 : 432);
++  h += T(hs, 96, hbl, PS6(12), hl.map((l) => hinge(l, cap)).join(' <br>'), { tag: 'h1', attrs: 'data-part="headline"', style: 'white-space:nowrap' + (SK && SK.word_space ? `;word-spacing:${SK.word_space}em` : '') });
++  const dbl = SK && SK.deck_bl ? SK.deck_bl : (big ? 960 : 720);
++  h += T('sread', 96, dbl, PS6(9), tx(wd(W, id, 'standfirst')), { k: 'standfirst', attrs: 'data-part="standfirst"' });
+   LINESETS.push({ sel: '[data-part="headline"]', lines: hl.length, what: 'the headline' });
+-  LINESETS.push({ sel: '[data-part="standfirst"]', lines: 2, what: 'the line under the headline' });
++  LINESETS.push({ sel: '[data-part="standfirst"]', lines: SK && SK.deck_lines ? SK.deck_lines : 2, what: 'the line under the headline' });
+   if (!printed) {
+     const ph = W.photograph || {};
+-    // chat 15c (AX-12, DD15a-4.4's photograph row): the frame 96 pt shorter, 864 to 1440 (1536 by 576 pt, about 8:3), so the
+-    // date takes two lines with its 64 pt label
+     h += placeholder6(96, 864, 1536, 576, ph.label || wd(W, id, 'photograph.label'), Array.isArray(ph.lines) ? ph.lines : [wd(W, id, 'photograph.lines')]);
+   }
+-  // chat 15c (AX-12, DD15a-4.4's date row): each Illustrative label one step under its item on the sign scale. The date and
+-  // its 64 pt label need 1,734 pt on one line against 1,536, so the date sets two lines, on 1584 and 1680: it breaks after
+-  // its first comma ("Thursday,") and the rest ("November 5", a no-break space) carries the label glued to it, so the chip
+-  // never starts a line alone (DD15a-2.1). A build fault if it sets other than those two lines
+   const dt = wd(W, id, 'date');
+   const dr = Array.isArray(dt) ? dt.map((r) => (typeof r === 'string' ? { text: r } : r)) : [{ text: String(dt) }];
+   const d0 = dr[0].text || '', cut = d0.indexOf(', ');
+   const date_html = cut < 0 ? runs(dr, 'pp-chip-s64') : `${tx(d0.slice(0, cut + 1))} <br>${runs([{ ...dr[0], text: d0.slice(cut + 2) }, ...dr.slice(1)], 'pp-chip-s64')}`;
+-  h += T('sinfol', 96, 1584, PS6(12), date_html, { attrs: 'data-part="date"' });
++  // FE2-17: the date's tracking eased at 96 pt (0.01 em in place of 0.03)
++  h += T('sinfol', 96, 1584 - up, PS6(12), date_html, { attrs: 'data-part="date"', ...(SK && SK.date_track != null ? { style: `letter-spacing:${SK.date_track}em` } : {}) });
+   LINESETS.push({ sel: '[data-part="date"]', lines: cut < 0 ? 1 : 2, texts: cut < 0 ? null : [d0.slice(0, cut + 1), d0.slice(cut + 2)], what: 'the date and its label' });
+-  h += T('sinfo', 96, 1776, PS6(12), tx(wd(W, id, 'time')), { attrs: 'data-part="time"' });
+-  // chat 15c (AX-12): the venue's label one step under the venue, 48 pt, after it on its line (it ends on 1,346 pt of 1,632);
+-  // the line may not wrap (a build fault)
+-  h += T('sinfo', 96, 1848, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s48'), { attrs: 'data-part="place"' });
+-  CHECKS.push({ sel: '[data-part="place"]', last_max: 1848, what: 'the venue and its label (one line)' });
++  h += T('sinfo', 96, 1776 - up, PS6(12), colon(tx(wd(W, id, 'time'))), { attrs: 'data-part="time"' });
++  h += T('sinfo', 96, 1848 - up, PS6(12), runs(wd(W, id, 'place'), 'pp-chip-s48'), { attrs: 'data-part="place"' });
++  CHECKS.push({ sel: '[data-part="place"]', last_max: 1848 - up, what: 'the venue and its label (one line)' });
+   LINESETS.push({ sel: '[data-part="place"]', lines: 1, what: 'the venue and its label' });
+-  // chat 15b (15-MS-2; CR-S7 as the main session ruled it with CD-S8): "Bring a question" starts at the third agenda
+-  // column's edge (column 9, 1,136 pt) over columns 9 to 12, its label on the room's baseline, its line wrapping to two
+-  // lines (1968 and 2016); the room keeps columns 1 to 8, and their words stand 24 pt apart at least (a build fault)
+-  h += T('sinfo', 96, 1920, PS6(8), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
++  h += T('sinfo', 96, 1920 - up, PS6(8), tx(wd(W, id, 'room')), { attrs: 'data-part="room"' });
++  if (W.access) {
++    // FE3-18: the access line under the place, in the sign scale's small reading style (40 pt on 48), across the twelve columns
++    h += T('sbring', 96, SK && SK.access_bl ? SK.access_bl : 1968 - up, PS6(12), runs(W.access, 'pp-chip-s'), { k: 'access', attrs: 'data-part="access"' });
++    LINESETS.push({ sel: '[data-part="access"]', lines: 2, what: 'the access line and its label' });
++  }
+   const br = W.bring || {};
+-  h += T('slabel', PX6(9), 1920, PS6(4), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
+-  h += T('sbring', PX6(9), 1968, PS6(4), tx(br.line || wd(W, id, 'bring.line')), { k: 'bring', attrs: 'data-part="bring"' });
+-  CHECKS.push({ sel: '[data-k="bring"]', last_max: 2016, what: 'the "Bring a question" line' });
+-  GUTTERS.push({ left: '[data-part="room"]', right: '[data-part="bring"]', min: 24, what: 'the room and "Bring a question"' });
++  if (!(SK && SK.no_bring)) {
++    h += T('slabel', PX6(9), 1920, PS6(4), tx(br.label || wd(W, id, 'bring.label')), { tag: 'h2', attrs: 'data-part="bring"' });
++    h += T('sbring', PX6(9), 1968, PS6(4), tx(br.line || wd(W, id, 'bring.line')), { k: 'bring', attrs: 'data-part="bring"' });
++    CHECKS.push({ sel: '[data-k="bring"]', last_max: 2016, what: 'the "Bring a question" line' });
++    GUTTERS.push({ left: '[data-part="room"]', right: '[data-part="bring"]', min: 24, what: 'the room and "Bring a question"' });
++  }
+   const ag = Array.isArray(W.agenda) ? W.agenda : [0, 1, 2].map((i) => ({ time: `⟦${id}.agenda.${i}.time⟧`, head: `⟦${id}.agenda.${i}.head⟧`, text: `⟦${id}.agenda.${i}.text⟧` }));
+   ag.forEach((a, i) => {
+     const x = PX6(1 + 4 * i);
+-    h += T('sheads', x, 2064, PS6(4), `${tx(a.time)} <br>${tx(a.head)}`, { tag: 'h2', attrs: 'data-part="agenda-head"' });
+-    h += T('stext', x, 2160, PS6(4), tx(a.text), { k: `agenda.${i}`, attrs: 'data-part="agenda"' });
+-    CHECKS.push({ sel: `[data-k="agenda.${i}"]`, last_max: 2304, what: `agenda ${i + 1}` });
++    h += T('sheads', x, 2064 - aup, PS6(4), `${colon(tx(a.time))} <br>${tx(a.head)}`, { tag: 'h2', attrs: 'data-part="agenda-head"' });
++    h += T('stext', x, 2160 - aup, PS6(4), tx(a.text), { k: `agenda.${i}`, attrs: 'data-part="agenda"' });
++    CHECKS.push({ sel: `[data-k="agenda.${i}"]`, last_max: 2304 - aup, what: `agenda ${i + 1}` });
+   });
+-  // the ask (DD15a-2.1's form at poster size, chat 15's numbers): card 2352 to 2493, band 2352 to 2376 with its 2 pt Charcoal
+-  // foot rule, a 2 pt keyline round the card, the ask on 2447 in sign information, small
+-  h += `<div class="pp-ask" data-part="ask" style="left:96pt;top:2352pt;width:1536pt;height:141pt;border-width:2pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:24pt;box-shadow:inset 0 -2pt var(--oa-color-border-strong-on-newsprint)"></i></div>`;
+-  h += T('sinfos', 96 + 36, 2447, 1536 - 72, runs(wd(W, id, 'ask'), 'pp-chip-s'), { attrs: 'data-part="ask-text"' });
+-  LINESETS.push({ sel: '[data-part="ask-text"]', lines: 1, what: 'the ask and its label' });
++  const ctop = 2352 - grow, ch = 141 + grow;
++  h += `<div class="pp-ask" data-part="ask" style="left:96pt;top:${ctop}pt;width:1536pt;height:${ch}pt;border-width:2pt"><i class="pp-ask-band" aria-hidden="true" data-artifact="layout" data-red="working" data-red-job="the step a reader can take" style="height:24pt;box-shadow:inset 0 -2pt var(--oa-color-border-strong-on-newsprint)"></i></div>`;
++  if (SK && SK.ask_lines) {
++    // the ask on two lines beside the code's place: the address alone on its line, its label glued to it
++    h += T('sinfos', 96 + 36, SK.ask_bl, 1536 - 72 - 180, SK.ask_lines.map((l) => runs(l, 'pp-chip-s')).join(' <br>'), { attrs: 'data-part="ask-text"', style: 'white-space:nowrap' });
++    LINESETS.push({ sel: '[data-part="ask-text"]', lines: SK.ask_lines.length, what: 'the ask and its label' });
++  } else {
++    h += T('sinfos', 96 + 36, 2447, 1536 - 72, runs(wd(W, id, 'ask'), 'pp-chip-s'), { attrs: 'data-part="ask-text"' });
++    LINESETS.push({ sel: '[data-part="ask-text"]', lines: 1, what: 'the ask and its label' });
++  }
++  if (SK && SK.code) {
++    // FE12-16: a labeled place for a code at the ask card's right end, a square of SK.code.size pt
++    const z = SK.code.size, cx = 1596 - z, cy = r3(ctop + 24 + (ch - 24 - z) / 2);
++    h += `<i class="pp-rule" aria-hidden="true" data-artifact="layout" style="left:${cx}pt;top:${cy}pt;width:${z}pt;height:${z}pt;box-sizing:border-box;border:2pt dashed var(--oa-color-border-strong-on-newsprint)"></i>`;
++    h += `<p class="pp-t" data-part="ask-code-label" style="left:${cx + 12}pt;top:${r3(cy + 12)}pt;width:${z - 24}pt;font-family:var(--oa-type-body-font-family);font-weight:400;font-size:${SK.code.pt}pt;line-height:${SK.code.lh}pt;letter-spacing:0">${tx(SK.code.label)}</p>`;
++  }
+   return h;
+ }
+ 
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/app-kit/renderers/report-page.mjs b/work/build/app-kit/renderers/report-page.mjs
+--- a/work/build/app-kit/renderers/report-page.mjs	2026-12-09 18:36:11.120129639 +0000
++++ b/work/build/app-kit/renderers/report-page.mjs	2026-12-10 00:24:49.832216532 +0000
+@@ -129,8 +129,13 @@
+   return ps ? ps[String(n)] || null : null;
+ }
+ // a page's word by its key path; a stand-in where the editor has not written it yet
++const SK_WORDS = { title2: { '1.title': ['Who sets', 'the hours?'], '1.dek': 'We follow one town’s budget for its service counter to the office that sets the counter’s hours, and to the meeting where you can ask about them.' },
++  'issue=02': { '1.title': ['The bids behind', 'the road.'], '1.issue_numeral': '02', '1.figure': '3', '1.figure_label': 'bids the town received for one mile of road' },
++  'issue=03': { '1.title': ['The vote behind', 'the bus route.'], '1.issue_numeral': '03', '1.photograph.lines': ['Photograph to commission', 'A library bulletin board with meeting notices. Flat, overhead or straight on. Pins and paper.', '3:2 · Black and white · Shot list, row 10', 'Caption to write from the record: who, what, where and when, then the credit.'] },
++  p5: { '5.quote': '“The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?”' } };
++function sk_word(n, key) { for (const [f, m] of Object.entries(SK_WORDS)) if (SK(f) && m[`${+n}.${key}`] != null) return m[`${+n}.${key}`]; return undefined; }
+ function wd(n, key, shape = 'text') {
+-  const v = at(PG(n), key.split('.'));
++  const v = sk_word(n, key) ?? at(PG(n), key.split('.'));
+   if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v;
+   const k = `⟦A44.${n}.${key}⟧`;
+   STANDS.push(k);
+@@ -202,11 +207,21 @@
+   }
+   return parts.join('');
+ }
++// fresh-eyes sketch (FE2-05): each r that a letter follows is wrapped in a span with letter-spacing 0
++function r_own(html, track) {
++  // rr1: the finding's builders note, a span with letter-spacing 0 round each r a letter follows. In Chromium the span starts a
++  // new shaping run, so the pair's own kerning is dropped. rr: the r (or rs) and the letter after it in one span with
++  // letter-spacing 0, and the span's right margin set to the style's tracking, so the pair keeps its kerning and the letter
++  // after it keeps the style's space to the next
++  return html.split(/(<[^>]*>|&[#\w]+;)/).map((p, i) => (i % 2 ? p : SK('rr1') ? p.replace(/r(?=\p{L})/gu, '<span style="letter-spacing:0">r</span>')
++    : p.replace(/r+\p{L}/gu, (m) => `<span style="letter-spacing:0;margin-right:${track}em">${m}</span>`))).join('');
++}
+ // one text block placed by its first baseline: x and w in pt, bl the baseline in pt; k names the block for the line check
+ function T(st, x, bl, w, html, o = {}) {
+   const tag = o.tag || 'p';
+   const at_ = (o.k ? ` data-k="${esc(o.k)}"` : '') + (o.attrs ? ' ' + o.attrs : '');
+-  const body = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
++  const body0 = o.k && CTX.hyph.has(o.k) ? soft_hyphens(html) : html;
++  const body = (SK('rr') || SK('rr1')) && ['title', 'section', 'figure'].includes(STYLES[st].tok) ? r_own(body0, STYLES[st].track) : body0;
+   if (o.k && CTX.blocks) CTX.blocks[o.k] = bl;
+   // a block's part names a slot a rail entry may anchor to (data-part="source" is the slot source_line, and so on)
+   const part = (o.attrs || '').match(/data-part="([^"]+)"/);
+@@ -370,6 +385,10 @@
+ // ------------------------------------------------------------------------------------------------- templates
+ // Each takes (n, P, ctx) and returns the page's inner markup in reading order. P is the running order's entry.
+ const TEMPLATES = {};
++// fresh-eyes sketches: flags from OA_SKETCH
++const SKF = new Set(String(process.env.OA_SKETCH || '').split(',').map((x) => x.trim()).filter(Boolean));
++const SK = (k) => SKF.has(k);
++const SKV = (k) => { for (const f of SKF) if (f.startsWith(k + '=')) return f.slice(k.length + 1); return null; };
+ 
+ // ------------------------------------------------------------------------------------------------- the data file
+ // DV15-5: the worked example's one data file; every figure a page sets as live text is checked against it
+@@ -484,15 +503,23 @@
+   // the numeral's box ends 1.9 pt past x 552, the "1"'s right side bearing, so its ink is flush with the edge
+   h += T('figm', 553.9 - 160, 75.75, 160, tx(wd(n, 'issue_numeral')), { cls: 'rp-num', attrs: 'data-part="numeral" aria-hidden="true"' });
+   const lw = opt(n, 'label');
+-  h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' });
++  if (SK('label') && lw) h += T('label', x, U(6), LIVE_W, glue_chip(tx(wd(n, 'kicker')), lw) + `<span class="rp-caption" data-part="label-meaning" style="text-transform:none">${tx(': we invented everything in this brief, from the town to its figures, to show how a brief works.')}</span>`, { cls: 'rp-kicker', attrs: 'data-part="kicker"' });
++  else h += T('label', x, U(7), LIVE_W, lw ? glue_chip(tx(wd(n, 'kicker')), lw) : tx(wd(n, 'kicker')), { cls: 'rp-kicker', attrs: 'data-part="kicker"' });
+   h += T('cover', x, U(11), LIVE_W, lines_html(wd(n, 'title', 'lines')), { tag: 'h1', attrs: 'data-part="title"' });
+-  h += T('intro', x, U(17), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
+-  if (P.form === 'photograph') return h + placeholder(x, U(24.636), LIVE_W, 336, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
+-  h += mk(AMPB, 320, 840 - 101.34 * 4.8, 93.29 * 4.8, 102.69 * 4.8, { cls: 'rp-bcrop', part: 'crop-of-b' });
++  const ISS = SKV('issue');
++  if (!ISS) h += T('intro', x, U(17), SPAN(8), tx(wd(n, 'dek')), { k: 'dek', attrs: 'data-part="dek"' });
++  if (ISS === '02') {
++    // the one-figure form: the figure at the act numeral's size, its ink on the left margin, the label under it in the intro style
++    h += T('numeral', x - SB * 264, U(36), LIVE_W, tx(wd(n, 'figure')), { cls: 'rp-fig', attrs: 'data-part="figure"' });
++    return h + T('intro', x, U(38), SPAN(8), tx(wd(n, 'figure_label')), { attrs: 'data-part="figure-label"' });
++  }
++  if (P.form === 'photograph' || ISS === '03') return h + placeholder(x, U(24.636), LIVE_W, 336, wd(n, 'photograph.label'), wd(n, 'photograph.lines', 'lines'));
++  const BC = SKV('bcrop') ? SKV('bcrop').split('/').map(Number) : [320, 840 - 101.34 * 4.8, 4.8];
++  h += mk(AMPB, BC[0], BC[1], 93.29 * BC[2], 102.69 * BC[2], { cls: 'rp-bcrop', part: 'crop-of-b' });
+   // the acts, from the openers' own words: a 0.75 pt Charcoal hairline 24.75 pt over each line, the numeral in the label
+   // style (10 pt, Rule 06.2's floor), then the act's name in H4, on units 38, 40 and 42 (two acts: 40 and 42)
+   const acts = the_openers();
+-  const start = 44 - 2 * acts.length;
++  const start = SKV('acts') ? +SKV('acts') : 44 - 2 * acts.length;
+   h += `<div class="rp-grp" data-part="acts">` + acts.map((a, i) => {
+     const bl = U(start + 2 * i);
+     return RULE(x, bl - 24.75, SPAN(5), 0.75, '--oa-color-border-strong-on-newsprint')
+@@ -670,7 +697,7 @@
+   const x = X0(n), mx = MAIN_X(n);
+   let h = head(n, P);
+   const ql = LN('quote', 5), qlast = U(7) + (ql - 1) * U(3);
+-  h += T('quotexxl', x, U(7), SPAN(10), tx(wd(n, 'quote')), { tag: 'blockquote', k: 'quote', cls: 'rp-hang', attrs: 'data-part="quote"' });
++  h += T('quotexxl', x, U(7), SK('p5w') ? LIVE_W : SPAN(10), tx(wd(n, 'quote')), { tag: 'blockquote', k: 'quote', cls: 'rp-hang', attrs: 'data-part="quote"' });
+   const att = Math.ceil((qlast + 33) / SYS.b - 1e-6) * SYS.b;
+   h += T('caption', x, att, SPAN(10), tx(wd(n, 'attribution')), { attrs: 'data-part="attribution"' });
+   let y = att + U(3);
+@@ -906,10 +933,17 @@
+ TEMPLATES['system-map'] = async (n, P, ctx) => {
+   if (opt(n, 'headline')) return sysmap_one(n, P, ctx);
+   const x = X0(n);
+-  let h = head(n, P) + evidence(n, U(5), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
++  let h = head(n, P) + evidence(n, SK('p10') && SK('p10ev4') ? U(4) : U(5), x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+-  if (d && d.h * K_PRINT > U(41) - U(6) + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the 577.5 pt from 99 to 676.5 (DD15b-1)`);
+-  h += d ? place_chart(d, x, U(6), opt(n, 'chart_alt')) : chart_stand(P.chart, x, U(6), LIVE_W, U(41) - U(6), 'the route in its four lanes');
++  const sk10 = SK('p10') && d;
++  const ctop = sk10 ? U(8) : U(6);
++  if (sk10) {
++    // FE8-01: the chart's own title in the kit's title style under the evidence line, and its reading guide on one line
++    h += T('h3', x, SK('p10ev4') ? U(6) : U(5) + 24.75, LIVE_W, tx(d.spec.title), { tag: 'h2', attrs: 'data-part="chart-title"' });
++    h += T('caption', x, SK('p10ev4') ? U(7) : U(5) + 41.25, LIVE_W, tx(d.spec.reading_guide), { k: 'reading_guide', attrs: 'data-part="reading-guide"' });
++  }
++  if (d && d.h * K_PRINT > U(41) - ctop + 0.01) ctx.faults.push(`page ${n}: ${P.chart} stands ${r3(d.h * K_PRINT)} pt at 641 kit px, past the ${r3(U(41) - ctop)} pt from ${ctop} to 676.5 (DD15b-1)`);
++  h += d ? place_chart(d, x, ctop, opt(n, 'chart_alt')) : chart_stand(P.chart, x, ctop, LIVE_W, U(41) - ctop, 'the route in its four lanes');
+   h += T('caption', x, U(42), LIVE_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+   return h + foot(n);
+ };
+@@ -1002,8 +1036,24 @@
+   h += evidence(n, cl, x, LIVE_W, chip(wd(n, 'chart_label'), 'rp-chip rp-chip-data'));
+   const d = P.chart ? await kit_chart(P.chart, 641, ctx.faults) : null;
+   h += d ? place_chart(d, x, cl + SYS.b, opt(n, 'chart_alt')) : chart_stand(P.chart, x, cl + SYS.b, LIVE_W, U(33) - cl - SYS.b, 'the decision in time');
++  // FE8-04 (sketch): where the chart's labels are listed, the six events set under the axis as a numbered list in time
++  // order, two columns of three across the eight text columns, 10/13.75 pt, the number and date in Inter 600
++  let list_end = 0;
++  if (SK('p13') && d && d.spec.labels && d.spec.labels.listed) {
++    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
++    const evs = data_rows('timeline').filter((r) => r.kind === 'step' && r.id !== 'timeline-5').sort((a, b) => +a.key - +b.key);
++    const colw = (MAIN_W - SYS.gut) / 2, l0 = snap(cl + SYS.b + d.h * K_PRINT + 22), pitch = +(SKV('p13pitch') || 3) * SYS.b;
++    h += `<div class="rp-grp" data-part="timeline-list" role="list">` + evs.map((r, i) => {
++      const [yy, mm, dd_] = r.date.split('-').map(Number);
++      const cx = x + (i < 3 ? 0 : colw + SYS.gut), bl = l0 + (i % 3) * pitch;
++      return T('caption', cx, bl, 12, `<b style="font-weight:600">${i + 1}</b>`, { cls: 'rp-tnum', attrs: 'aria-hidden="true"' })
++        + T('caption', cx + 14, bl, colw - 14, `<b style="font-weight:600">${tx(`${MON[mm - 1]} ${dd_}, ${yy}.`)}</b> ${tx(r.short)}${/\.$/.test(r.short) ? '' : '.'}`, { k: `timeline.${i}`, attrs: `role="listitem" aria-label="${i + 1}"` });
++    }).join('') + `</div>`;
++    list_end = l0 + 2 * pitch + (LN('timeline.2', 2) - 1) * 13.75;
++    list_end = Math.max(list_end, l0 + 2 * pitch + (LN('timeline.5', 2) - 1) * 13.75);
++  }
+   // the notes on the first unit 33 pt or more under the drawing's foot (561 on S110 as built), the source line 49.5 pt under
+-  const nb = Math.max(U(34), d ? snap(cl + SYS.b + d.h * K_PRINT + 33) : U(34));
++  const nb = list_end ? snap(list_end + 33) : Math.max(U(34), d ? snap(cl + SYS.b + d.h * K_PRINT + 33) : U(34));
+   if (nb > U(35) && CTX.pass > 1) ctx.faults.push(`page ${n}: the timeline ends at ${r3(cl + SYS.b + (d ? d.h * K_PRINT : 0))} pt, so the notes start on ${nb}, under the specs' 561 and crowding the foot`);
+   h += T('caption', x, nb, MAIN_W, tx(wd(n, 'notes')), { k: 'notes', attrs: 'data-part="notes"' });
+   h += T('caption', x, nb + U(3), MAIN_W, tx(wd(n, 'source_line')), { cls: 'rp-source', attrs: 'data-part="source"' });
+@@ -1179,6 +1229,16 @@
+   if (cl > 3 && CTX.pass > 1) ctx.faults.push(`page ${n}: the citation sets in ${cl} lines, over 3`);
+   h += `<div class="rp-grp" data-part="made">` + T('h4', x, U(11), MAIN_W, tx(wd(n, 'made_head')), { tag: 'h3' }) + T('body', x, U(12), MAIN_W, tx(wd(n, 'made_text')), { k: 'made_text' }) + `</div>`;
+   h += `<div class="rp-grp" data-part="cite">` + T('h4', x, ch, MAIN_W, tx(wd(n, 'cite_head')), { tag: 'h3' }) + T('body', x, ch + SYS.b, MAIN_W, tx(wd(n, 'citation')), { k: 'citation' }) + `</div>`;
++  if (SK('p19')) {
++    // FE8-08 (sketch): each a head and up to four lines in the main column, hung from the citation on the upper mass's 33 pt
++    const slots = [['How to correct it', 'If a figure or a date in this brief is wrong, write to the editor with the page number and the record you read. We print each correction in the reading file with its date.'],
++      ['What comes next', 'On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out.']];
++    let sb = snap(ch + SYS.b + (cl - 1) * SYS.b + 33);
++    slots.forEach(([hd, txt], i) => {
++      h += `<div class="rp-grp" data-part="slot-${i}">` + T('h4', x, sb, MAIN_W, tx(hd), { tag: 'h3' }) + T('body', x, sb + SYS.b, MAIN_W, tx(txt), { k: `slot_${i}` }) + `</div>`;
++      sb = snap(sb + SYS.b + (LN(`slot_${i}`, 3) - 1) * SYS.b + 33);
++    });
++  }
+   const col = wd(n, 'colophon', 'list') || [];
+   // CR-S16 (chat 15b): the strip is placed by the lockmark's ink, not its box: the display master's ink runs from 7.95 to 116.5
+   // of its 123.5 viewBox (the red dot reaches furthest), so in the composition's 93.45 px box from 6.016 to 88.153
+@@ -1239,6 +1299,7 @@
+ .rp-t{position:absolute;margin:0;display:block;white-space:normal;text-wrap:pretty;hyphens:manual;overflow-wrap:normal}
+ .rp h2.rp-t,.rp h3.rp-t{text-wrap:wrap;hyphens:manual}
+ ${style_css()}
++${SK('ws') || SKV('ws') ? Object.entries(STYLES).filter(([, s]) => s.face === 'it' && s.size >= 32).map(([k]) => `.rp-${k}`).join(',') + `{word-spacing:${SKV('ws') || 0.05}em}` : ''}
+ .rp-rule{position:absolute;display:block}
+ .rp-grp{position:absolute;left:0;top:0;width:100%;height:100%}
+ .rp-lock{position:absolute;width:18pt;height:18pt;color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature-on-newsprint)}
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/chart-kit/forms/timeline.js b/work/build/chart-kit/forms/timeline.js
+--- a/work/build/chart-kit/forms/timeline.js	2026-12-09 18:36:12.226246598 +0000
++++ b/work/build/chart-kit/forms/timeline.js	2026-12-10 00:24:49.832816563 +0000
+@@ -7,7 +7,7 @@
+   K.register_chart({
+     form: 'timeline', name: 'Timeline', family: 'change-over-time',
+     encode: { date: 'date', lane: 'category', label: 'text', key: 'id' },
+-    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact', 'dot_numbers'],
++    labels: ['lanes', 'bands', 'axis_years', 'cut_at', 'domain', 'date_format', 'numbered', 'compact', 'dot_numbers', 'listed'],
+     phone: 'differs',
+     draw: function (c) {
+       var rows = c.rows, ed = c.field('date'), el = c.field('lane'), et = c.field('label'), ek = c.field('key'), L = c.labels, W = c.width;
+@@ -119,6 +119,15 @@
+       }
+       lanes.forEach(function (ln) {
+         var evs = rows.filter(function (r) { return r[el] === ln.value; }).sort(function (a, b) { return a[ed] < b[ed] ? -1 : 1; });
++        if (L.listed) {
++          // fresh-eyes sketch (FE8-04): the page lists the events under the drawing, so the lane holds its line and discs only
++          var baseL = y + 12;
++          laneTops.push([y, 12]);
++          c.line(x0, baseL, x1, baseL, { stroke: 'gridline', width: c.t('line-hairline'), mark: false });
++          evs.forEach(function (r, i) { discs.push([{ x: xs(K.time(r[ed])), r: r }, baseL, i + 1]); });
++          y = baseL + 26;
++          return;
++        }
+         // stack labels in rows above the lane's line so none overlap and no leader runs through a label (D3-93). A few
+         // layouts are tried (labels right of their event where they fit, or left first; three wrap widths) and the first
+         // with no leader through a label is kept, else the one with fewest
+@@ -181,6 +190,7 @@
+         if (yr < lo || yr > hi) return;
+         var yw = c.measure(String(yr), 'tick');
+         c.text(Math.min(xs(yr), W - yw / 2), ay, String(yr), { role: 'tick', anchor: 'middle' });
++        if (L.listed) c.line(xs(yr), ay - small - 6, xs(yr), ay - small + 1, { stroke: 'baseline', width: c.t('line-baseline'), mark: false });   // a tick at each January 1
+       });
+       c.line(x0, ay - small - 6, x1, ay - small - 6, { stroke: 'baseline', width: c.t('line-baseline'), mark: false });
+       draw_discs();
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/chart-kit/specs/s100.json b/work/build/chart-kit/specs/s100.json
+--- a/work/build/chart-kit/specs/s100.json	2026-12-09 18:36:12.233696362 +0000
++++ b/work/build/chart-kit/specs/s100.json	2026-12-10 00:24:49.833237862 +0000
+@@ -1,129 +1,129 @@
+ {
+-  "kit": 1,
+-  "tier": "core",
+-  "phone": "differs",
+-  "artboard": "reading",
+-  "credit": "Chart: Oath & Action",
+-  "typography": {
+-    "curl_quotes": true,
+-    "nbsp": true
+-  },
+-  "id": "S100",
+-  "form": "process-explainer",
+-  "family": "infographics",
+-  "dataset": "illustrative-research-brief-01",
+-  "where": {
+-    "part": "route_now"
+-  },
+-  "sort": [
+-    {
+-      "field": "key",
+-      "order": "asc"
+-    }
+-  ],
+-  "reader_question": "Who acts at each step from a resident’s question to a published answer, and where can the public take part?",
+-  "evidence": "illustration",
+-  "evidence_label": "Illustration",
+-  "grade_line": "From the town clerk’s procedure, revised March 2026",
+-  "title": "Every step belongs to someone.",
+-  "measure_line": "The steps from a resident’s question to a published answer, with who acts at each and where the public can take part",
+-  "reading_guide": "Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.",
+-  "source_line": "Source: Town clerk, public comment procedure, section 3, revised March 2026.",
+-  "illustrative": "Illustrative data",
+-  "alt": "A drawing of the four steps from a resident’s question to a published answer, each naming who acts: 1, question filed, by the resident; 2, on the agenda, by the town clerk, where the public can ask for a place on the agenda; 3, council meeting, by the council, where the public can speak during public comment; 4, decision published, by the council office.",
+-  "show": [
+-    "evidence",
+-    "title",
+-    "guide",
+-    "chart",
+-    "notes",
+-    "source",
+-    "table"
+-  ],
+-  "phone_note": "Where four lanes do not fit, the steps run down one column, each naming who acts.",
+-  "encode": {
+-    "key": "key",
+-    "path": "path",
+-    "step": "name",
+-    "level": "level",
+-    "who": "who",
+-    "limit": "public_detail"
+-  },
+-  "labels": {
+-    "main": "main",
+-    "lanes": [
+-      {
+-        "levels": [
+-          "resident"
+-        ],
+-        "label": "Resident",
+-        "share": 1
+-      },
+-      {
+-        "levels": [
+-          "clerk"
+-        ],
+-        "label": "Town clerk",
+-        "share": 1.02
+-      },
+-      {
+-        "levels": [
+-          "council"
+-        ],
+-        "label": "Council",
+-        "share": 1
+-      },
+-      {
+-        "levels": [
+-          "council_office"
+-        ],
+-        "label": "Council office",
+-        "share": 1
+-      }
++ "kit": 1,
++ "tier": "core",
++ "phone": "differs",
++ "artboard": "reading",
++ "credit": "Chart: Oath & Action",
++ "typography": {
++  "curl_quotes": true,
++  "nbsp": true
++ },
++ "id": "S100",
++ "form": "process-explainer",
++ "family": "infographics",
++ "dataset": "illustrative-research-brief-01",
++ "where": {
++  "part": "route_now"
++ },
++ "sort": [
++  {
++   "field": "key",
++   "order": "asc"
++  }
++ ],
++ "reader_question": "Who acts at each step from a resident’s question to a published answer, and where can the public take part?",
++ "evidence": "illustration",
++ "evidence_label": "Illustration",
++ "grade_line": "From the town clerk’s procedure, revised March 2026",
++ "title": "Every step belongs to someone.",
++ "measure_line": "The steps from a resident’s question to a published answer, with who acts at each and where the public can take part",
++ "reading_guide": "Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.",
++ "source_line": "Source: Town clerk, public comment procedure, section 3, revised March 2026.",
++ "illustrative": "Illustrative data",
++ "alt": "A drawing of the four steps from a resident’s question to a published answer, each naming who acts: 1, question filed, by the resident; 2, on the agenda, by the town clerk, where the public can ask for a place on the agenda; 3, council meeting, by the council, where the public can speak during public comment; 4, decision published, by the council office.",
++ "show": [
++  "evidence",
++  "title",
++  "guide",
++  "chart",
++  "notes",
++  "source",
++  "table"
++ ],
++ "phone_note": "Where four lanes do not fit, the steps run down one column, each naming who acts.",
++ "encode": {
++  "key": "key",
++  "path": "path",
++  "step": "name",
++  "level": "level",
++  "who": "who",
++  "limit": "public_detail"
++ },
++ "labels": {
++  "main": "main",
++  "lanes": [
++   {
++    "levels": [
++     "resident"
+     ],
+-    "lane_min": 150,
+-    "lines": {
+-      "2": "You can take part",
+-      "3": "You can take part"
+-    },
+-    "limit_words": "{limit}",
+-    "row_gap": 27
+-  },
+-  "table": {
+-    "caption": "The four steps from a question to a published answer, in order",
+-    "columns": [
+-      {
+-        "field": "key",
+-        "label": "Step",
+-        "format": "integer"
+-      },
+-      {
+-        "field": "name",
+-        "label": "Name",
+-        "format": "text",
+-        "row_header": true
+-      },
+-      {
+-        "field": "owner",
+-        "label": "Who acts",
+-        "format": "text"
+-      },
+-      {
+-        "field": "who",
+-        "label": "What happens",
+-        "format": "text"
+-      },
+-      {
+-        "field": "public_part",
+-        "label": "Where you can take part",
+-        "format": "text",
+-        "empty": "Not at this step"
+-      }
+-    ]
++    "label": "Resident",
++    "share": 1
++   },
++   {
++    "levels": [
++     "clerk"
++    ],
++    "label": "Town clerk",
++    "share": 1.02
++   },
++   {
++    "levels": [
++     "council"
++    ],
++    "label": "Council",
++    "share": 1
++   },
++   {
++    "levels": [
++     "council_office"
++    ],
++    "label": "Council office",
++    "share": 1
++   }
++  ],
++  "lane_min": 150,
++  "lines": {
++   "2": "You can take part",
++   "3": "You can take part"
+   },
+-  "domain": "D04",
+-  "states": [],
+-  "notes_internal": [
+-    "Chat 15, data lead: DV15a-5, DV15-1, DV15-11. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3, no icons, no red. Four lanes equal to within 3 px at the print width, 641 px (the creative director’s change 10; the town clerk’s lane 2 percent wider, 157 px against 154, so its box takes one line fewer and the drawing stands 742 px, inside page 10’s 756, Chart fits 02:34 UTC): the public’s two places marked by the run-in \"You can take part\" over steps 2 and 3 (labels.lines, the editor’s words before the colon), the words after it under the step; no red, no icon (the form draws none). The measure line is kept for the alt and the table and left unprinted (show)."
++  "limit_words": "{limit}",
++  "row_gap": 13
++ },
++ "table": {
++  "caption": "The four steps from a question to a published answer, in order",
++  "columns": [
++   {
++    "field": "key",
++    "label": "Step",
++    "format": "integer"
++   },
++   {
++    "field": "name",
++    "label": "Name",
++    "format": "text",
++    "row_header": true
++   },
++   {
++    "field": "owner",
++    "label": "Who acts",
++    "format": "text"
++   },
++   {
++    "field": "who",
++    "label": "What happens",
++    "format": "text"
++   },
++   {
++    "field": "public_part",
++    "label": "Where you can take part",
++    "format": "text",
++    "empty": "Not at this step"
++   }
+   ]
+-}
++ },
++ "domain": "D04",
++ "states": [],
++ "notes_internal": [
++  "Chat 15, data lead: DV15a-5, DV15-1, DV15-11. Process explainer (Rule 14.135): four lanes named in words, steps numbered by the form, the public’s two parts inside steps 2 and 3, no icons, no red. Four lanes equal to within 3 px at the print width, 641 px (the creative director’s change 10; the town clerk’s lane 2 percent wider, 157 px against 154, so its box takes one line fewer and the drawing stands 742 px, inside page 10’s 756, Chart fits 02:34 UTC): the public’s two places marked by the run-in \"You can take part\" over steps 2 and 3 (labels.lines, the editor’s words before the colon), the words after it under the step; no red, no icon (the form draws none). The measure line is kept for the alt and the table and left unprinted (show)."
++ ]
++}
+\ No newline at end of file
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/chart-kit/specs/s110.json b/work/build/chart-kit/specs/s110.json
+--- a/work/build/chart-kit/specs/s110.json	2026-12-09 18:36:12.233696362 +0000
++++ b/work/build/chart-kit/specs/s110.json	2026-12-10 00:24:49.833595177 +0000
+@@ -1,94 +1,95 @@
+ {
+-  "kit": 1,
+-  "tier": "core",
+-  "phone": "differs",
+-  "artboard": "reading",
+-  "credit": "Chart: Oath & Action",
+-  "typography": {
+-    "curl_quotes": true
+-  },
+-  "id": "S110",
+-  "form": "timeline",
+-  "family": "change-over-time",
+-  "dataset": "illustrative-research-brief-01",
+-  "where": {
+-    "part": "timeline",
+-    "kind": "step",
+-    "id": {
+-      "not": [
+-        "timeline-5"
+-      ]
+-    }
+-  },
+-  "sort": [
+-    {
+-      "field": "key",
+-      "order": "asc"
+-    }
++ "kit": 1,
++ "tier": "core",
++ "phone": "differs",
++ "artboard": "reading",
++ "credit": "Chart: Oath & Action",
++ "typography": {
++  "curl_quotes": true
++ },
++ "id": "S110",
++ "form": "timeline",
++ "family": "change-over-time",
++ "dataset": "illustrative-research-brief-01",
++ "where": {
++  "part": "timeline",
++  "kind": "step",
++  "id": {
++   "not": [
++    "timeline-5"
++   ]
++  }
++ },
++ "sort": [
++  {
++   "field": "key",
++   "order": "asc"
++  }
++ ],
++ "reader_question": "When did each step happen, and what is still to come?",
++ "evidence": "illustration",
++ "evidence_label": "Illustration",
++ "grade_line": "From the town’s records, December 2025 to October 2026",
++ "title": "Eleven months pass from budget to meeting.",
++ "measure_line": "The dated steps of one decision, December 2025 to January 2027; steps after October 26, 2026, the date of this brief, are scheduled",
++ "notes": [
++  "Dates after this brief’s date, October 26, 2026, are scheduled, and the council can move its meeting."
++ ],
++ "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027.",
++ "illustrative": "Illustrative data",
++ "alt": "A timeline of six dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place on the agenda, the council meeting of November 10, 2026 and our report.",
++ "phone_note": "On a phone the events run down the page as a dated list.",
++ "encode": {
++  "date": "date",
++  "lane": "kind",
++  "label": "short",
++  "key": "id"
++ },
++ "labels": {
++  "lanes": [
++   {
++    "value": "step",
++    "label": ""
++   }
+   ],
+-  "reader_question": "When did each step happen, and what is still to come?",
+-  "evidence": "illustration",
+-  "evidence_label": "Illustration",
+-  "grade_line": "From the town’s records, December 2025 to October 2026",
+-  "title": "Eleven months pass from budget to meeting.",
+-  "measure_line": "The dated steps of one decision, December 2025 to January 2027; steps after October 26, 2026, the date of this brief, are scheduled",
+-  "notes": [
+-    "Dates after this brief’s date, October 26, 2026, are scheduled, and the council can move its meeting."
++  "domain": [
++   "2025-11-01",
++   "2027-02-01"
+   ],
+-  "source_line": "Source: Town budget for fiscal 2026, adopted December 9, 2025; Town clerk, public comment procedure, section 3; Council agenda for November 10, 2026; our plan for the follow-up, January 2027.",
+-  "illustrative": "Illustrative data",
+-  "alt": "A timeline of six dated steps from December 9, 2025 to January 12, 2027: the budget, the clerk’s revision of the route, the resident’s question, its place on the agenda, the council meeting of November 10, 2026 and our report.",
+-  "phone_note": "On a phone the events run down the page as a dated list.",
+-  "encode": {
+-    "date": "date",
+-    "lane": "kind",
+-    "label": "short",
+-    "key": "id"
+-  },
+-  "labels": {
+-    "lanes": [
+-      {
+-        "value": "step",
+-        "label": ""
+-      }
+-    ],
+-    "domain": [
+-      "2025-11-01",
+-      "2027-02-01"
+-    ],
+-    "axis_years": [
+-      2026,
+-      2027
+-    ],
+-    "date_format": "date",
+-    "numbered": true,
+-    "compact": true,
+-    "dot_numbers": true
+-  },
+-  "table": {
+-    "caption": "The decision, date by date",
+-    "columns": [
+-      {
+-        "field": "date",
+-        "label": "Date",
+-        "format": "date",
+-        "row_header": true
+-      },
+-      {
+-        "field": "owner",
+-        "label": "Who acts",
+-        "format": "text"
+-      },
+-      {
+-        "field": "name",
+-        "label": "What happens",
+-        "format": "text"
+-      }
+-    ]
+-  },
+-  "domain": "D04",
+-  "states": [],
+-  "notes_internal": [
+-    "Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b)."
++  "axis_years": [
++   2026,
++   2027
++  ],
++  "date_format": "date",
++  "numbered": true,
++  "compact": true,
++  "dot_numbers": true,
++  "listed": true
++ },
++ "table": {
++  "caption": "The decision, date by date",
++  "columns": [
++   {
++    "field": "date",
++    "label": "Date",
++    "format": "date",
++    "row_header": true
++   },
++   {
++    "field": "owner",
++    "label": "Who acts",
++    "format": "text"
++   },
++   {
++    "field": "name",
++    "label": "What happens",
++    "format": "text"
++   }
+   ]
+-}
++ },
++ "domain": "D04",
++ "states": [],
++ "notes_internal": [
++  "Chat 15, data lead: DV15-17, the creative director’s change 13. One axis from November 2025 to January 2027, six dated events labeled with their whole date and short words, each on a leader to its dot; the scheduled steps follow this brief’s date, as the measure line and the note say. 314 px, 246.7 pt at 641 px. Needs the timeline form’s labels.domain and labels.date_format (Request 1b)."
++ ]
++}
+\ No newline at end of file
+diff -ruN '--exclude=node_modules' '--exclude=exports' '--exclude=.cache' '--exclude=*.png' '--exclude=*.webp' '--exclude=*.pdf' '--exclude=*.pptx' '--exclude=__pycache__' '--exclude=fresh-eyes' a/work/build/fe_cap.cjs b/work/build/fe_cap.cjs
+--- a/work/build/fe_cap.cjs	1970-01-01 00:00:00.000000000 +0000
++++ b/work/build/fe_cap.cjs	2026-12-10 00:07:58.546994887 +0000
+@@ -0,0 +1,24 @@
++// Fresh-eyes print builder: capture clips of kit pages. node fe_cap.cjs CONFIG.json
++// CONFIG: [{html, viewport:[w,h], dsf, clip:[x,y,w,h]|null, out, eval?}]
++const { chromium } = require('playwright');
++const fs = require('fs');
++(async () => {
++  const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
++  const browser = await chromium.launch();
++  try {
++    for (const j of jobs) {
++      const ctx = await browser.newContext({ viewport: { width: j.viewport[0], height: j.viewport[1] }, deviceScaleFactor: j.dsf || 2 });
++      const p = await ctx.newPage();
++      await p.goto(j.html.startsWith('file:') ? j.html : 'file://' + j.html, { waitUntil: 'load' });
++      await p.evaluate(() => document.fonts.ready);
++      if (j.eval) { const r = await p.evaluate(j.eval); if (r !== undefined) console.log(j.tag || j.out, JSON.stringify(r)); }
++      if (j.out) {
++        const o = { path: j.out };
++        if (j.clip) o.clip = { x: j.clip[0], y: j.clip[1], width: j.clip[2], height: j.clip[3] }; else o.fullPage = true;
++        await p.screenshot(o);
++        console.log('wrote', j.out);
++      }
++      await ctx.close();
++    }
++  } finally { await browser.close(); }
++})().catch((e) => { console.error(e); process.exit(1); });

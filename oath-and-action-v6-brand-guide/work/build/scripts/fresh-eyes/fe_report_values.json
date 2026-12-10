@@ -13,5 +13,6 @@
  "LASTD5": "D5-19",
  "MORECL": "",
  "RUNS": "The session ran thirteen reviewers with two resumed turns, the creative director, three board builders and the editor. That makes 18 runs against the 16 the plan named, since the board’s sketches took three builders (D5-18). A container restart stopped the three builders and the editor in the middle of their runs, and each resumed from its own transcript (D5-24).",
- "B29PICK": "Ampersand B at today’s scale, moved left so its beak stands 18 pt inside the trim, with the contents list above it. The two-thirds drawing fails Rule 05.1, at 87.4 percent Newsprint against 60 to 85 for a cover"
+ "B29PICK": "Ampersand B at today’s scale, moved left so its beak stands 18 pt inside the trim, with the contents list above it. The two-thirds drawing fails Rule 05.1, at 87.4 percent Newsprint against 60 to 85 for a cover",
+ "BOARDTEST": "The board, by its script's own check at 00:36 UTC on December 10: axe finds 0 faults at 1440, 390 and 360 px in the light and the dark theme, no width scrolls sideways, 376 of 376 in-page links resolve and 294 of 294 pictures load."
 }
