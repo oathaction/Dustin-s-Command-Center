@@ -262,7 +262,7 @@
       "code": {
         "set": "c-24-report-reader",
         "name": "Report reader, spreads",
-        "caption": "A twenty-page brief, live, two pages at a time on a wide screen. Press Next page until the last page: the button keeps its place and says why it waits."
+        "caption": "A twenty-page brief, live, two pages at a time on a wide screen. Choose a page under Go to page, or press Next page until the last page: the button keeps its place and says why it waits."
       }
     },
     {

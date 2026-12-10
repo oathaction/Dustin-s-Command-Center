@@ -1974,6 +1974,10 @@ KEYS = {
                                           st('[id$="oa-reader-why"]', text='This is the last page.')],
              status='Page 4 of 4: Who decides the list', status_el='.oa-reader-status'),
         step('Enter', '.oa-reader-next', status='Page 4 of 4: Who decides the list', status_el='.oa-reader-status'),
+        # Apply 2 (B38; the accessibility lead's R19): Go to page follows Next page in the Tab order; a choice turns the
+        # page, the status line says so and focus stays on the select
+        step('Tab', '.oa-reader-goto'),
+        step('ArrowUp', '.oa-reader-goto', status='Page 3 of 4: Repairs that wait', status_el='.oa-reader-status'),
         step('Tab', '.oa-reader-size-input[value="fit"]', [st('.oa-reader-size-input[value="fit"]', prop='checked', **{'is': True})]),
         step('ArrowRight', '.oa-reader-size-input[value="full"]', [st('.oa-reader-size-input[value="full"]', prop='checked', **{'is': True})])])],
     22: [path('Step by hand; the line says each step, and no button moves focus', [

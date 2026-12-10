@@ -3,14 +3,14 @@
  "type": "report-page",
  "title": null,
  "css": "report-page.css",
- "written": "2026-12-10T05:48:31.696Z",
+ "written": "2026-12-10T17:09:00.338Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the page grid",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch24_build.py",
    "id": "A44",
-   "sha256": "0e5920b79cc051fb6dfc10b3058c52fc99296395ddc31ef09f8e6c9af909f243"
+   "sha256": "17a9c2ce2af43d67bd3e8520156a44a991af888e4f56340e8799b10fba89b1b4"
   }
  ],
  "symbols": {
@@ -300,12 +300,12 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
-  "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
-  "work/build/app-kit/renderers/kit-frame.mjs": "f84b71effbb189ae5d895037b883a6c1d4cce6b3b4bc8acc9d65b3ba95976083",
+  "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
+  "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
+  "work/build/app-kit/renderers/kit-frame.mjs": "868c24d5080cc8d55a6481667177dadcf5187d5289d97ecdbe356cef4dcf275c",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
   "work/build/app-kit/renderers/report-page.mjs": "9acbc300af1a6ef60351501e9cdfb698a19ff1cab610a040b128f7282433a346",
-  "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",
+  "work/build/app-kit/renderers/video-frame.mjs": "949d79432706a8ca06b0871c16518ff24fa96aacaaf4706902f281826e02b3e2",
   "work/build/app-kit/specs/a44-research-brief-01.json": "126dc691507dd6ff5b868a5bc1f4d590512326d2493ed964dbd5d28bd9029222",
   "work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-CL-019-Explain-Newsprint.svg": "f9690ff861cf99ebb659e9ed306f9c352eda05e8feb1282a07fabb7ef0dac4c0",
   "work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-CL-020-Track-Newsprint.svg": "ac580862c3f74862fe24cd40f0f7f0a1e3633badf080069261f570c57c5cf563",
@@ -439,7 +439,7 @@
   "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
   "work/build/data/illustrative-research-brief-01.csv": "204ca94c4d29ac0d08ef3dbc9ffbef234aba4d018f48efac443106c4817d7af4",
   "work/build/data/illustrative-research-brief-01.meta.json": "83bb58dce06cba41bc7747305e9ca8e8f34cbc0e94e2884d9f996013c323045e",
-  "work/build/guide/chapters/24-reports.json": "6b7d4b458a39e7b9fa2134ea9f94b884d768c5f286afbced085febd85744373b",
+  "work/build/guide/chapters/24-reports.json": "177ee1c9b4ee87bb52ebcd3c912985ce8d3f33ccc73c15b77caea34ba8357789",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2"
  }

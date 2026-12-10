@@ -73,6 +73,16 @@
     },
     {
      "key": "Tab",
+     "focus": ".oa-reader-goto"
+    },
+    {
+     "key": "ArrowUp",
+     "focus": ".oa-reader-goto",
+     "status": "Page 3 of 4: Repairs that wait",
+     "status_el": ".oa-reader-status"
+    },
+    {
+     "key": "Tab",
      "focus": ".oa-reader-size-input[value=\"fit\"]",
      "states": [
       {
