@@ -114,7 +114,7 @@
   border: 0;
   border-radius: var(--oa-radius-none);
   background: transparent;
-  color: var(--oa-color-text-primary-on-newsprint);
+  color: var(--oa-color-text-primary);
   font: var(--oa-type-caption);
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -186,8 +186,11 @@
    over its right end that takes no press */
 .oa-spreads-goto-w {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--oa-space-100);
+  min-width: 0;
+  max-width: 100%;
   margin-inline-end: var(--oa-space-100);
 }
 .oa-spreads-goto-l {
@@ -199,7 +202,9 @@
 .oa-spreads-goto-f {
   position: relative;
   display: block;
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
 }
 .oa-spreads-goto-f::after {
   content: "";
@@ -464,6 +469,11 @@
 }
 .oa-spreads-words > * {
   margin: var(--oa-space-100) 0 0;
+}
+/* a page's words as text wrap where the column ends, also where the page's own style holds a
+   phrase on one line, so larger text never pushes the window wide */
+.oa-spreads-words span {
+  white-space: normal;
 }
 .oa-spreads-wh {
   margin-top: var(--oa-space-300);
