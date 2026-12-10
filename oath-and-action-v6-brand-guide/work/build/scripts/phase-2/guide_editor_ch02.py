@@ -586,7 +586,8 @@ def build(book):
                  ".ed .holds>thead th:nth-child(1){width:28%}.ed .holds>thead th:nth-child(2){width:22%}"
                  f".ed .holds th[scope=row]{{{fx('body-small', weight='700')}}}"
                  f".ed .holds td:nth-child(3){{min-width:14rem;{fx('body')}}}@media (max-width:47.99em){{.ed .holds td:nth-child(3){{min-width:0}}}}"
-                 ".ed .holds a{color:inherit}"
+                 # the design director's fix L4: a rule's name never breaks between "Rule" and its number
+                 ".ed .holds a{color:inherit;white-space:nowrap}"
                  f".ed .holds .hsrc{{{fx('caption')};color:var(--oa-color-text-secondary);margin:4px 0 0}}")
     holds_rows = "".join(
         f'<tr><th scope="row">{e(a)}</th><td data-k="The rule">{b}</td><td data-k="A line of ours"><span class="lk">{e(q(c))}</span>'

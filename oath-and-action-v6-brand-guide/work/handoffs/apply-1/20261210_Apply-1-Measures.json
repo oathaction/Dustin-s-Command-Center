@@ -219,7 +219,7 @@
   "work/build/guide/specimens/s-20-8-correct.html": 3649,
   "work/build/guide/specimens/manifest-web.json": 16486,
   "work/build/guide/chapters/20-web.json": 45786,
-  "work/build/guide/specimens/s-02-holds.html": 9209,
+  "work/build/guide/specimens/s-02-holds.html": 9228,
   "work/build/guide/chapters/21-atlas.json": 55948,
   "work/build/guide/specimens/s-21-home.html": 3030,
   "work/build/guide/specimens/s-21-reform.html": 3044,
@@ -1646,6 +1646,19 @@
      "path": "work/build/guide/specimens/s-26-token-table.html",
      "before": 381197,
      "after": 381272
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:20:27Z",
+   "owner": "ED",
+   "label": "L4 (the design director's fix: rule links hold on one line in s-02-holds)",
+   "bytes": 19,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-02-holds.html",
+     "before": 9209,
+     "after": 9228
     }
    ]
   }
