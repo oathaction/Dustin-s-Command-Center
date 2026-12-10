@@ -49,6 +49,9 @@ Checks, per file:
           the low end of the BBC Subtitle Guidelines' 160 to 180), and each cue on screen its "seconds_a_word" (0.3) or
           longer for each spoken word. A numeral counts as the words a voice says ("47.7 percent" is four); a speaker's
           name set before a cue's words is not spoken. The kit writes the entry's pace from the content file
+  TIERS   (Apply 2; the accessibility lead's R30) this check reads no word's size. The kit holds every word of a video
+          frame to the tiers of AL-55 inside its build (renderers/video-frame.mjs, dd4_word_faults), with one row of
+          its own there: The end frame's place line: 36 px upright, 40 px wide (DR-466)
   LAYER   (Apply 2, Engineer M; FE7-12) an entry marked "alpha" is one part of a video frame on a clear ground, to lay
           over footage: the PNG carries an alpha channel, some of it is clear and some of it is drawn
   CLEAN   (Apply 2; FE7-12) an entry with "clean_of" is a frame with no caption drawn, for the edit: the captioned frame

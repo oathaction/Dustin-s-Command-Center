@@ -208,11 +208,12 @@ def at_word(e, n, at, glue=False):
     pin(e, n, at)
 
 
-def bracket(e, n, up=False):
+def bracket(e, n, up=False, tall44=False):
     """A bracket down the target's left edge, with its callout: the height a finger or pointer can hit. up=True sets the
-    callout above the bracket, where words sit close before the target."""
+    callout above the bracket, where words sit close before the target. tall44=True (Apply 2, the design director's L10
+    and F8): the bracket is 44 px tall, centered on a target whose own box is shorter, as a chip that stands alone is."""
     e.add_cls('ax-p')
-    t = El('span', {'class': 'ax-t ax-tup' if up else 'ax-t'})
+    t = El('span', {'class': ('ax-t ax-tup' if up else 'ax-t') + (' ax-t44' if tall44 else '')})
     b = El('span', {'class': 'ax-n'})
     b.k = [str(n)]
     t.k = [b]
@@ -1163,7 +1164,7 @@ def p24():
     pin(plain, 1, 'up')
     pin(q(plain, 'oa-chip-id'), 2, 'up')
     pin(plain, 3, 'lm')
-    bracket(link, 4)
+    bracket(link, 4, tall44=True)
     pin(link, 5, 'tr')
     key = [(1, 'Type word', 'Loop, Variable, Reform or Domain, before the code'),
            # board 3, reply 12 (CR-S17): the code chip drops tabular figures, which widened the ID's hyphen
@@ -1171,7 +1172,9 @@ def p24():
            (3, 'Edge', 'A hairline in the strong border color'),
            (4, 'Target', 'As a link, 44 px tall where the chip stands alone, and at least 24 px inside a sentence'),
            (5, 'As a link', 'It opens the record; its words keep a 1 px underline, 2 px under a pointer, as here')]
-    return ['id-chip'], r, key, 'typed ID chips', '', False, '.oa-chip-row{padding:20px 0 24px}'
+    return ['id-chip'], r, key, 'typed ID chips', '', False, ('.oa-chip-row{padding:20px 0 24px}'
+                                                             # L10: the chip's 44 px target, 10 px over its box and 10 px under
+                                                             '.ax-t.ax-t44{top:50%;bottom:auto;height:44px;margin-top:-22px;box-sizing:border-box}')
 
 
 PLATES = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21,

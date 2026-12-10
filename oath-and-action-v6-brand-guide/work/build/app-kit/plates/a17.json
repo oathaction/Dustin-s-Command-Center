@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Atlas home | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T19:09:03.313Z",
+ "written": "2026-12-10T19:18:18.112Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -55,7 +55,7 @@
   "work/build/app-kit/renderers/atlas-page.mjs": "23c27928ef62e284c1b1a5078c9950d55450b653e3620ac830ce37841667c0e0",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "473ca002d00b9aaa9feccbe95e9d0d4184df16c3fb8e02056a76545c931b6966",
+  "work/build/app-kit/renderers/web-site.mjs": "74e5524a5bbc6c68819b0b1d112ad76db7391e95082efe741d42fd4aa80c473a",
   "work/build/app-kit/specs/a17-atlas-home-every-variable.json": "18bd32c780199a536c45ba36a867eace5c4ee215ccda68ceb9c811c4eca0a260",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
@@ -78,7 +78,7 @@
   "work/build/guide/code/c-18-disclosure.js": "ebcdba473bf43a6a3694fd43acbfdde429ff9e3f6d197f896e810b43a3dc7250",
   "work/build/guide/code/c-18-filter-bar.css": "0b7c07d6aca6242ef6669c44989f2874ff09b8e3c91e1f428fc5f38a38114acb",
   "work/build/guide/code/c-18-filter-bar.js": "ade77e0863269fefa8d66f1a3ede86cc583fd9ffb7b64f9cd65067809169d70e",
-  "work/build/guide/code/c-18-id-chip.css": "059dfb23f0818395efead402a03cd41131a9c9d6c4e879bec2d0688dd483dfe9",
+  "work/build/guide/code/c-18-id-chip.css": "e88e921a57c9fb46cfb597de44f9aaecbd6fd90009e467b26ff5200ae3e547cb",
   "work/build/guide/code/c-18-loop-stepper.css": "30b60a8fb013a550a2a38f3e0bbf335557226826395e6ee1d88871167ef263a1",
   "work/build/guide/code/c-18-loop-stepper.js": "d08d8c8be1af2410fdf461f57c53b9f30efb6bdcb38b146c6700e6dd2d1e54b6",
   "work/build/guide/code/c-18-masthead.css": "b2e2e49e15cf1b7610f212d4b75c0ec59e88aeb8447b973397ecb50e6569ab6b",
@@ -102,14 +102,14 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 85344,
-  "placed": 61799,
+  "full": 85423,
+  "placed": 61878,
   "rules_kept": 481,
   "rules_dropped": 107,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T19:09:55.577Z",
+  "ran": "2026-12-10T19:19:17.317Z",
   "pass": 48,
   "fail": 0,
   "first_fail": null,

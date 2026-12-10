@@ -52,7 +52,8 @@
 .oa-chip--link::after {
   content: "";
   position: absolute;
-  inset: calc((var(--oa-size-target-minimum) - var(--oa-size-target-touch)) / 2) 0;
+  inset: calc((var(--oa-size-target-minimum) - var(--oa-size-target-touch)) / 2 - var(--oa-border-width-hairline))
+    calc(-1 * var(--oa-border-width-hairline));
 }
 .oa-chip--link:hover {
   text-decoration-thickness: var(--oa-border-width-underline-hover);

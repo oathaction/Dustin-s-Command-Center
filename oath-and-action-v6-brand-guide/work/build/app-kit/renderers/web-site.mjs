@@ -307,7 +307,9 @@ ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
 .ws-card>.ws-trk-w{margin-top:0 !important}
 .ws-card>.ws-trk-w:not([open]){margin-bottom:-10px}
 .ws .ws-trk-w>.ws-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
-.ws .ws-trk-w ol{margin:0;padding-left:1.4em}
+/* the design director's F1, the accessibility lead's R28: each item says its own number ("Step 1, Filed: done."), so
+   the list draws no marker and no indent; it stays an ol and says role="list", so a screen reader still counts six */
+.ws .ws-trk-w ol{margin:0;padding:0;list-style:none}
 .ws .ws-trk-w ol+p{margin-top:8px !important}
 /* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
    system's ground; these three take the system's text color there. An svg also keeps a ground of its own, so the seam
@@ -731,7 +733,7 @@ function steps_words(t, marks, label, notes) {
   if ((t.pending || []).length) return '';
   const say = t.steps.map((x) => `<li>Step ${x.n}, ${esc(x.name)}: ${esc(STEP_SAY(marks.words, ch11_state(x)))}.</li>`).join('');
   return `<details class="ws-disclosure ws-trk-w"><summary class="ws-disclosure-summary"><span class="ws-disclosure-label">${esc(label)}</span>${set_icon('disclosure', 'oa-disclosure-chevron', 'ws-disclosure')}</summary>`
-    + `<div class="ws-disclosure-body"><ol>${say}</ol>${notes ? `<p>${esc(notes)}</p>` : ''}</div></details>`;
+    + `<div class="ws-disclosure-body"><ol role="list">${say}</ol>${notes ? `<p>${esc(notes)}</p>` : ''}</div></details>`;
 }
 
 function home_main(A, figs, pid, cols, marks, w) {

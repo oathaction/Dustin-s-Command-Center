@@ -32,6 +32,11 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by EA, Enginee
   - F3: the label takes `white-space:nowrap;flex:none` and, under 48em, the select's holder `flex:1 1 0;min-width:0`. At 360 px the label is 79 by 21 px on one line and the select 241 px; at 390 px the select is 263 px.
   - F4: chapter 18's select takes `width:auto;min-width:240px;max-width:100%`. At 1440 and 390 px it is 309 px wide and holds its longest name, “1 Where the money comes from”, whole. **At 360 px it does not:** the reader there is 296 px wide, the select fills it, and the longest name still wants 13 px more than the 242 px the select has for words.
 
+- **The accessibility lead's five Shoulds for EA: done, 19:24 UTC.**
+  - S1 (ordinary work; `c-18-id-chip.css` alone): the chip's target is set from its outer edge, `inset` −11 px and −1 px by the tokens, so it stands 44 px tall. Outputs that moved with it: `s-18-24-anatomy.html` (same size), the atlas plates' shared style `plates/atlas-page.css`, the ten atlas plates' records and `atlas-test.json`, and the six atlas HTML exports in their style text. No capture moved. Chapter 21's run order: 0 faults, the atlas test 1,408 PASS and 0 FAIL, self-test PASS.
+  - S2, S3, S4 and S8 (B38's; `c-24-report-reader.js`, `c-24-report-reader.css`, `c-18-report-reader.css`, and `plates/a44.json` in its record alone): after a size choice the radio that has focus is scrolled back into the window; from 48em chapter 24's select takes its words' width; in both readers a name too long for its select ends on an ellipsis; a size group that hides while it holds focus hands focus to Go to page. Chapter 24's run order ran and A44's 22 exports print “same”.
+  - Measured on a strict page build to scratch at 1440, 390 and 360 px (`S/a2/EA/tools/b38_should.cjs`): the chip's target reaches 2 px further than before by the same probe (45 rows where it read 43), with its overlay at −11 px and −1 px; chapter 24's select is 252 px at 1440 px with 198 px for words, which is what “18 Sources and methods” needs, 263 px at 390 px (209 px for words), and 241 px at 360 px (187 px, so that one name ends on an ellipsis there); chapter 18's select holds its longest name at 1440 and 390 px and ends it on an ellipsis at 360 px, seen in a picture as “1 Where the money comes f…”; at Full size, Fit width chosen by keyboard left the checked radio 124 px from the window's top with focus on it; with Full size on and focus on a radio, a window narrowed to 760 px moved focus to Go to page, hid the group and returned the view to Fit width. No sideways scroll at any of the three widths.
+
 ## Contracts
 
 **W-EA1, for EW: the kit's pruning step, to take about 23,000 characters out of two crop frames. A patch for `work/build/app-kit/oa-app.mjs`; I did not edit the file.**
@@ -170,6 +175,9 @@ Rule 18.21's control is the four-page reader of chapter 18 (`c-18-report-reader`
 
 - B38, the design director's fixes F2, F3 and F4: +449 bytes in 3 changed file(s) of 12 named (EA). `guide-shell.css` +340, `c-24-report-reader.css` +52, `c-18-report-reader.css` +57.
 
+- the accessibility lead's S1, the chip's target at 44 px: +158 bytes in 2 changed file(s) of 18 named (EA).
+- B38, the accessibility lead's S2, S3, S4 and S8: +614 bytes in 3 changed file(s) of 10 named (EA).
+
 ## Moved exports
 
 Compared with f2c641cf by `apply_export_compare.py --only Atlas-` at 16:53 UTC: 1 same, 25 moved, 0 new, 0 gone, of 26 files. The tool gives no pixel boxes where a picture's height changed, so the regions below are from my own row comparer (`S/a2/EA/tools/band_diff.py`, results in `S/a2/EA/bands.txt`), which matches the rows that are the same in both pictures, in order, and prints each band that is not.
@@ -220,6 +228,8 @@ B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new
 - The last turn: `stage_c_ch18_build.py` and `stage_c_ch18_anatomy_build.py`, then chapter 21's run order at 17:32 UTC (0 faults; 1,408 PASS, 0 FAIL; self-test PASS); `git status` on the exports (six atlas HTML files, no capture); the compare against f2c641cf (1 same, 25 moved). W-EA1's function on the two pair frames, as its table gives.
 
 - The three fixes, on a strict page build to scratch at 1440, 390 and 360 px (`S/a2/EA/tools/b38_fix.cjs`, `edge.cjs`): the figures under Status; no sideways scroll at any of the three; by eye, one sheet with the opener at 390 and 1440 px and chapter 18's reader at 1440 px. The build's warnings are stale plates and other owners' generators.
+
+- The five Shoulds, as the Status line gives them. Not looked at: chapter 24's select at 360 px with page 18 chosen (its ellipsis is measured by the room it has, 187 px against 198 px, and seen only on chapter 18's reader).
 
 ## Not tested
 

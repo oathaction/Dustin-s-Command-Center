@@ -1166,7 +1166,9 @@ _R24 = {a: _f1(_S04_RATES[a]) for a in S04['spec']['where']['age_group']}
 _B_HEAD = 'reported voting by age group on a scale from 40 to 80 percent, '
 _B_FIRST = (f'18 to 24, an open dot at {_R20["18_to_24"]} for 2020 and a solid dot at {_R24["18_to_24"]} for 2024, down '
             f'{_D24} points')
-_B_OLD = f'65 and over, {_R20["65_and_over"]} for 2020 and {_R24["65_and_over"]} for 2024, no clear change'
+# the research lead's U1: the row's label whole, as the frame prints it ("No clear change (+0.2)"), read from S04's row words
+_B_OLD = (f'65 and over, {_R20["65_and_over"]} for 2020 and {_R24["65_and_over"]} for 2024, '
+          + _ROWW['65_and_over'][0].lower() + _ROWW['65_and_over'][1:])
 _S04_STATES = {
     '0': (_B_HEAD + f'before the voice has built a row: the open dot for 2020 alone at {_R20["18_to_24"]} for 18 to 24, '
           f'{_R20["25_to_44"]} for 25 to 44, {_R20["45_to_64"]} for 45 to 64 and {_R20["65_and_over"]} for 65 and over'),
@@ -1204,7 +1206,7 @@ def a38_chart_state(time='0:08', cut='cues_landscape'):
         if not hit:
             stop('phase4_ch23_build.py', f'no cue of A38’s {cut} names the row {k}, so the chart’s build has no time for it')
         land.append(hit[0])
-    return order, sum(1 for x in land if int(x) <= t)
+    return order, sum(1 for x in land if x <= t)
 
 
 _XW, _, _XL = PAGES['A35']['x_post'].rpartition('\n')

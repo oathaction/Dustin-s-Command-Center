@@ -32,10 +32,12 @@
 // alone on a clear ground at the frame's size, and new_export_date, the date a file first made in this pass takes.
 // B32: build_order (the chart's row keys in the voice's order); a view's build (A21: how many rows its chart has built) or
 // builds [{n, name}] (A38: a clean frame for each build state). A dd4 chart view draws the chart as it stands at its own
-// time (the words' frames.<view>.time): a row is built from the second the first cue that names it starts, in the view's
+// time (the words' frames.<view>.time): a row is built from the start of the first cue that names it, in the view's
 // own cut's list. Its clean_name is then the whole chart, the last state, and the build state it shows is its clean twin.
 // A build's name may carry its row's time as At-M-SS, which the kit holds to the cue list. The words' build_alts
-// {<cut>: {<rows built>: alt}} give each state frame its alt in the manifest, {at} standing for the state's time. A wide chart view's question {x, top, px, style} (the
+// {<cut>: {<rows built>: alt}} give each state frame its alt in the manifest, {at} standing for the state's time, the
+// cue's own start to the tenth of a second. keep_whole lists the phrases a caption line keeps whole (a name, a figure
+// with its unit, a date); keep_whole_breaks [{phrase, cut, at}] records each break a ruling lets stand, by its cue's time. A wide chart view's question {x, top, px, style} (the
 // video's question above the chart, in exported px); captions.<cut>.size and .lh (a cut's caption type); the words'
 // cues_landscape (the wide cut's own cue list; without it both cuts share cues); captions.<cut>.width (the px a caption
 // line may run, read against each line as drawn).
@@ -944,6 +946,8 @@ export const cue_text = (c) => (Array.isArray(c.lines) && c.lines.length ? c.lin
 // own time, so a row counts as built from the second its cue starts.
 const secs_of = (x) => String(x).split(':').reduce((a, n) => a * 60 + +n, 0);
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+// the research lead's U2: a state's time is its cue's own start, with its tenth where it has one (0:13.8)
+const mmss_t = (t) => { const d = Math.round(t * 10) % 10; return mmss(Math.round(t * 10) / 10) + (d ? `.${d}` : ''); };
 export function build_times(cs, order, list) {
   const cats = (cs.labels || {}).categories || {};
   return order.map((k) => { const c = cats[k] ? list.find((x) => norm(cue_text(x)).includes(norm(cats[k]))) : null; return c ? c.start : null; });
@@ -1115,7 +1119,7 @@ async function render_dd4(spec) {
         const lost = spec.build_order.filter((x, i) => land[i] == null);
         if (lost.length) throw new Error(`A38 ${v.key}: no cue of the ${ori} cut names the row(s) ${lost.join(', ')}, so the chart's build has no time for them`);
         if (land.some((t, i) => i && t < land[i - 1])) throw new Error(`A38 ${v.key}: the ${ori} cut's cues name the chart's rows in another order than build_order [${spec.build_order}]`);
-        state = v.build != null ? v.build : land.filter((t) => Math.floor(t) <= secs_of(fw.time || v.moment || '0:00')).length;
+        state = v.build != null ? v.build : land.filter((t) => t <= secs_of(fw.time || v.moment || '0:00') + 1e-9).length;
         shown = chart_build(dr.svg, dr.spec, spec.build_order, state);
       }
       if (v.builds) {
@@ -1123,11 +1127,11 @@ async function render_dd4(spec) {
         // the editor's M52: each state frame's alt, by its cut and the count of rows built, with the state's time set in
         const alts = (W.build_alts || {})[ori] || {};
         const alt_of = (n, at) => (alts[n] ? { alt: String(alts[n]).replace(/\{at\}/g, at) } : {});
-        builds = { alt_of, full: shown, whole: dr.svg, state, rows: (spec.build_order || []).length, open: mmss(open), whole_at: land && land.length ? mmss(land[land.length - 1]) : null,
-          states: v.builds.map((b) => ({ ...b, at: b.n && land ? mmss(land[b.n - 1]) : mmss(open), svg: chart_build(dr.svg, dr.spec, spec.build_order || [], b.n) })) };
+        builds = { alt_of, full: shown, whole: dr.svg, state, rows: (spec.build_order || []).length, open: mmss_t(open), whole_at: land && land.length ? mmss_t(land[land.length - 1]) : null,
+          states: v.builds.map((b) => ({ ...b, at: b.n && land ? mmss_t(land[b.n - 1]) : mmss_t(open), named: b.n && land ? mmss(land[b.n - 1]) : mmss(open), svg: chart_build(dr.svg, dr.spec, spec.build_order || [], b.n) })) };
         for (const b of builds.states) {
           const m = String(b.name).match(/-At-(\d+)-(\d\d)-/);
-          if (m && `${+m[1]}:${m[2]}` !== b.at) chart_faults.push(`${v.key}: the build state ${b.name} names ${+m[1]}:${m[2]}, and its row lands at ${b.at} in the ${ori} cut's cue list`);
+          if (m && `${+m[1]}:${m[2]}` !== b.named) chart_faults.push(`${v.key}: the build state ${b.name} names ${+m[1]}:${m[2]}, and its row lands at ${b.at} in the ${ori} cut's cue list`);
         }
       }
       if (v.question) parts.push(chart_question(v.question, question, q));
@@ -1215,8 +1219,9 @@ function dd4_word_faults(v, x) {
   if (x.part === 'captions') { need = v.cap_px || (land ? 40 : 37.5); why = 'Rule 16.11’s caption size'; }
   else if (x.svg || x.part === 'source') { need = 13 * v.scale; why = 'the chart kit’s 13 px at the frame’s scale'; }
   else if (x.part === 'question' || x.part === 'step') { need = land ? 100 : 56; why = 'the large size, bold (AL-55)'; }
-  // Apply 2, B07 (DR-466; Spec 7.2): the end frame's place line, 36 px upright and 40 px wide, the floor for other words
-  else if (x.part === 'place') { need = land ? 40 : 36; why = 'the place line’s size (B07), the floor for other words (AL-55)'; }
+  // Apply 2, B07 (Spec 7.2) and the accessibility lead's R30, a row of its own in AL-55's tiers:
+  // The end frame's place line: 36 px upright, 40 px wide (DR-466)
+  else if (x.part === 'place') { need = land ? 40 : 36; why = 'the end frame’s place line: 36 px upright, 40 px wide (DR-466)'; }
   else if (v.kind === 'title' || v.kind === 'end') { need = land ? 64 : 36; why = 'a title or end frame’s floor (AL-55)'; }
   else { need = land ? 40 : 36; why = 'the floor for other words (AL-55)'; }
   if (px < need - 0.05) out.push(`${t} at ${px} px, under ${+need.toFixed(2)} px, ${why}`);
@@ -1331,6 +1336,27 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
       for (const [cut2, c2] of Object.entries(spec.captions)) { if (cut && cut2 !== cut) continue; const ls = cue_lines(c, c2.chars); if (ls.length > 2 || ls.some((x) => x.length > c2.chars)) faults.push(`${who}cue ${i + 1} does not set in two lines of ${c2.chars} characters for the ${cut2} cut (AL-57)`); }
       if (i && c.start < list[i - 1].end - 1e-6) faults.push(`${who}cue ${i + 1} overlaps cue ${i}`);
     });
+    // The accessibility lead's R25, item 2, with R32: a line never breaks inside a phrase the content file keeps whole
+    // (keep_whole: a name, a figure with its unit, a date), and the phrase stands inside one cue. A phrase longer than a
+    // line breaks once, where a ruling's record names it by its cut and its cue's time (keep_whole_breaks)
+    const cutname = cut || 'both';
+    for (const ph of spec.keep_whole || []) {
+      const has = (t) => norm(t).includes(norm(ph));
+      list.forEach((c, i) => {
+        const cuts2 = cut ? [cut] : Object.keys(spec.captions);
+        if (has(cue_text(c))) {
+          for (const c2 of cuts2) {
+            if (cue_lines(c, spec.captions[c2].chars).some(has)) continue;
+            const let_ = (spec.keep_whole_breaks || []).some((r) => norm(r.phrase) === norm(ph) && (!r.cut || r.cut === c2) && Math.abs(secs_of(r.at) - c.start) < 0.05);
+            if (!let_) faults.push(`${who}cue ${i + 1} breaks a line inside “${ph}” for the ${c2} cut, and no record lets that break stand`);
+          }
+        } else if (i && !has(cue_text(list[i - 1])) && has(cue_text(list[i - 1]) + ' ' + cue_text(c))) faults.push(`${who}cues ${i} and ${i + 1} part “${ph}” between them; a phrase kept whole stands inside one cue`);
+      });
+    }
+    for (const r of spec.keep_whole_breaks || []) {
+      if (r.cut && cut && r.cut !== cut) continue;
+      if (!list.some((c) => Math.abs(secs_of(r.at) - c.start) < 0.05 && norm(cue_text(c)).includes(norm(r.phrase)))) faults.push(`the record of a break inside “${r.phrase}” at ${r.at} names no cue of the ${cutname} list that holds it`);
+    }
     // Apply 2, B32 (Rule 16.11's row "Pace"): the script's spoken words a minute across the video, and each cue's time
     // on screen for its spoken words; the speaker's name in a caption is not spoken
     let speaker = null, total = 0;

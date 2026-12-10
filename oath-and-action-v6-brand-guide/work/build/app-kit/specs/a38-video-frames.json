@@ -458,6 +458,29 @@
    "name": "Video-S04-Captions-Vertical"
   }
  },
+ "keep_whole": [
+  "Dustin Cathcart",
+  "Census Bureau",
+  "American Community Survey",
+  "Regulations.gov",
+  "Table A-1",
+  "January 4, 2027",
+  "47.7 percent",
+  "60.2 percent",
+  "75 percent",
+  "3.7 points",
+  "2.4 points",
+  "1.0 point",
+  "23 points"
+ ],
+ "keep_whole_breaks": [
+  {
+   "phrase": "American Community Survey",
+   "cut": "vertical",
+   "at": "0:56",
+   "why": "The name draws 665.8 px at 47 px and an upright line holds 660 px, so it breaks once, between whole words, inside one cue (the accessibility lead’s ruling of December 10, 2026)"
+  }
+ ],
  "transcript": {
   "name": "Video-S04-Transcript"
  },

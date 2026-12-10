@@ -93,7 +93,7 @@
   "work/build/app-kit/plates/a08.json": 262908,
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
-  "work/build/app-kit/plates/web-site.css": 67859,
+  "work/build/app-kit/plates/web-site.css": 68103,
   "work/build/app-kit/plates/a38.json": 81092,
   "work/build/app-kit/plates/a21.json": 65496,
   "work/build/guide/chapters/16-photography.json": 58219,
@@ -148,16 +148,16 @@
   "work/build/app-kit/plates/a18.json": 55127,
   "work/build/app-kit/plates/a19.json": 19810,
   "work/build/app-kit/plates/a20.json": 14291,
-  "work/build/app-kit/plates/atlas-page.css": 61799,
+  "work/build/app-kit/plates/atlas-page.css": 61878,
   "work/build/guide/code/c-18-loop-stepper.css": 5041,
   "work/build/guide/code/c-18-loop-stepper.html": 4776,
   "work/build/guide/code/c-18-loop-stepper.js": 4202,
   "work/build/guide/code/c-18-loop-stepper.keys.json": 3682,
-  "work/build/guide/code/c-18-id-chip.css": 2373,
+  "work/build/guide/code/c-18-id-chip.css": 2452,
   "work/build/guide/code/c-18-id-chip.html": 831,
   "work/build/guide/code/c-18-id-chip.keys.json": 1211,
   "work/build/guide/specimens/s-18-22-anatomy.html": 8598,
-  "work/build/guide/specimens/s-18-24-anatomy.html": 3843,
+  "work/build/guide/specimens/s-18-24-anatomy.html": 3989,
   "work/build/guide/specimens/s-18-04-anatomy.html": 6682,
   "work/build/guide/specimens/manifest-anatomy.json": 22858,
   "work/build/app-kit/plates/video-frame.css": 3750,
@@ -191,10 +191,10 @@
   "work/build/app-kit/plates/social-post.css": 0,
   "work/build/app-kit/plates/document.css": 4591,
   "work/build/app-kit/plates/substack.css": 7092,
-  "work/build/guide/code/c-24-report-reader.css": 15481,
+  "work/build/guide/code/c-24-report-reader.css": 15644,
   "work/build/guide/code/c-24-report-reader.html": 4280,
-  "work/build/guide/code/c-24-report-reader.js": 14591,
-  "work/build/guide/code/c-18-report-reader.css": 9719,
+  "work/build/guide/code/c-24-report-reader.js": 14972,
+  "work/build/guide/code/c-18-report-reader.css": 9789,
   "work/build/guide/code/c-18-report-reader.html": 5747,
   "work/build/guide/code/c-18-report-reader.js": 2862,
   "work/build/guide/code/c-18-report-reader.keys.json": 2949,
@@ -1767,6 +1767,87 @@
      "after": 67859
     }
    ]
+  },
+  {
+   "time": "2026-12-10T19:23:03Z",
+   "owner": "EW",
+   "label": "F1 (R28): the tracker's open list drops its marker and takes role=list; chapter 20's files",
+   "bytes": 0,
+   "files": []
+  },
+  {
+   "time": "2026-12-10T19:23:03Z",
+   "owner": "EW",
+   "label": "F1 (R28): the kit's plates for A04 to A10 and A50, and the site's style",
+   "bytes": 244,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/web-site.css",
+     "before": 67859,
+     "after": 68103
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T19:23:03Z",
+   "owner": "EW",
+   "label": "F8 (L10): Rule 18.24's anatomy bracket at 44 px",
+   "bytes": 146,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-18-24-anatomy.html",
+     "before": 3843,
+     "after": 3989
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T19:24:30Z",
+   "owner": "EA",
+   "label": "the accessibility lead's S1: the chip's target at 44 px (FE10-13)",
+   "bytes": 158,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-18-id-chip.css",
+     "before": 2373,
+     "after": 2452
+    },
+    {
+     "path": "work/build/app-kit/plates/atlas-page.css",
+     "before": 61799,
+     "after": 61878
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T19:24:30Z",
+   "owner": "EA",
+   "label": "B38, the accessibility lead's S2, S3, S4 and S8",
+   "bytes": 614,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-24-report-reader.css",
+     "before": 15481,
+     "after": 15644
+    },
+    {
+     "path": "work/build/guide/code/c-24-report-reader.js",
+     "before": 14591,
+     "after": 14972
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.css",
+     "before": 9719,
+     "after": 9789
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T19:24:50Z",
+   "owner": "EM",
+   "label": "The research lead's U1 and U2 and the accessibility lead's R30 and R32: the state frames' alts and times in the exports manifest, the place line's tier row, the caption check's record of one break; nothing on the page",
+   "bytes": 0,
+   "files": []
   }
  ],
  "pages": [
