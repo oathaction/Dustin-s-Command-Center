@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T16:23:35.977Z",
+ "written": "2026-12-10T16:36:03.563Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -341,7 +341,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 2,018 px"
+   "size": "1,440 by 2,225 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-1440-Dark.png",
@@ -349,7 +349,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 2,018 px"
+   "size": "1,440 by 2,225 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-390-Light.png",
@@ -357,7 +357,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 4,717 px"
+   "size": "390 by 4,967 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-390-Dark.png",
@@ -365,7 +365,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 4,717 px"
+   "size": "390 by 4,967 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page.html",
@@ -439,7 +439,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 13,430 px"
+   "size": "390 by 13,438 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page-390-Dark.png",
@@ -447,7 +447,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 13,430 px"
+   "size": "390 by 13,438 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page.html",
@@ -480,7 +480,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 6,647 px"
+   "size": "390 by 6,697 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page-390-Dark.png",
@@ -488,7 +488,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 6,647 px"
+   "size": "390 by 6,697 px"
   },
   {
    "file": "20261122_Atlas-Loop-Index-Page.html",
