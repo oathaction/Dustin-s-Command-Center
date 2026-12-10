@@ -229,6 +229,12 @@ O_SHORT, O_SURFACE = _tt.short_name(css(O_TOKEN))
 assert O_SURFACE == O_OPEN[0].lower() and o_color(O_TOKEN) == "Dim Newsprint"
 for _t in o_model()[0] + o_model()[1]:
     o_color(_t["path"])                                         # every color the chooser can name has a name or a hex
+# each contrast the table prints for a token the chooser can reach reads "<ratio> to 1 on <ground>", with one " on ",
+# which is where the script parts the ratio it holds together from its ground
+_toks = _tt.flatten(TREE)
+for _t in o_model()[0] + o_model()[1]:
+    _r = re.search(r'<span class="tt-r">([^<]+)</span>', _tt.contrast_html(_t["path"], _toks))
+    assert not _r or re.fullmatch(r"[0-9.]+ to 1 on (?:(?! on ).)+", _r.group(1)), (_t["path"], _r.group(1))
 # no choice holds more tokens than the lead line has a number word for
 _held = {}
 for _t in o_model()[0] + o_model()[1]:
@@ -369,7 +375,7 @@ var start = () => {
   T.querySelectorAll('tbody tr').forEach(tr => {
     var q = c => (c = tr.querySelector(c)) ? c.textContent : '';
     var name = q('.tt-n'), p = name.split('.'), n = p[p.length - 1];
-    var t = by[name] = { p, n, css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r').replace(/ on .*/, '') };
+    var t = by[name] = { p, n, css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r').split(' on ') };
     if (!/^on[A-Z]/.test(n)) return;
     t.on = n.slice(2);
     // the key is role, emphasis, state: a state token's next part is its state, and any other role's is its emphasis
@@ -397,7 +403,8 @@ var start = () => {
     c = sel[4].value;
     return (c ? cs.filter(t => t.c === c) : role.filter(t => eq(t, 3))).filter(t => t.on === sel[0].value);
   };
-  // one line for each token, in the opening line's form: the short name, its surface class, the color and its contrast.
+  // one line for each token, in the opening line's form: the short name, its surface class, the color and its contrast
+  // with the ground it was measured on, in the table's own words ("7.26 to 1 on Charcoal", "4.17 to 1 on fill Newsprint").
   // Two or more tokens take one lead line, and each of their lines opens with its name. The swatch stays with the color's
   // first word and the contrast holds together, so the line can wrap between them at any text size
   var show = ts => {
@@ -411,7 +418,8 @@ var start = () => {
       h = /^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex; at = (h + ' ').indexOf(' ');
       c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), h.slice(0, at));
       c.firstChild.style.background = 'var(' + t.css + ')'; c.firstChild.setAttribute('aria-hidden', 'true');
-      w.append(ts[1] ? '' : __LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c, h.slice(at) + (t.r ? ', ' : ''), t.r ? el('span', t.r, 'c26o-c') : '');
+      w.append(ts[1] ? '' : __LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c, h.slice(at));
+      if (t.r[1]) w.append(', ', el('span', t.r[0], 'c26o-c'), ' on ' + t.r[1]);
       b.lastChild.textContent = ' ' + n;
     });
   };
@@ -498,6 +506,11 @@ def specimens():
     o_script = "\n".join(line.strip() for line in O_SCRIPT.splitlines() if line.strip() and not line.strip().startswith("//"))
     o_first, _, o_rest = o_color(O_TOKEN).partition(" ")        # the swatch stays with the color's first word
     o_rest = " " + o_rest if o_rest else ""
+    # The fix turn (the creative director's review, section 2, at the main session's word): the contrast keeps its ground
+    # in words, as the table's own cell has it, since the swatch draws on the plate's Newsprint and the ratio is against
+    # another ground. The script prints each row's cell; the opening line is the same cell, read here
+    o_ratio, o_ground = re.search(r'<span class="tt-r">([^<]+)</span>', _tt.contrast_html(O_TOKEN, _tt.flatten(TREE))).group(1).split(" on ")
+    assert o_ratio == f'{F["dim_c"]} to 1' and o_ground == O_OPEN[0], (o_ratio, o_ground)
     for key, val in (("__ROLES__", list(O_ROLES)), ("__HEAD__", O_HEAD_LIVE), ("__NO__", O_NO_TOKEN), ("__LEAD__", O_LEAD), ("__INSIDE__", O_INSIDE),
                      ("__NONE__", O_NONE), ("__THEME__", _tt.THEME), ("__TABLE__", _tt.SID), ("__INVITE__", O_INVITE), ("__COUNT__", list(O_COUNT)),
                      ("__MANY__", O_MANY)):
@@ -509,7 +522,7 @@ def specimens():
         f'<div class="c26o"><p class="c26o-t">{O_HEAD_STILL}</p><ol class="c26o-s">{o_fields}</ol>'
         f'<div class="c26o-a"><p class="c26o-l" role="status"></p><div class="c26o-r"><p class="c26o-w" role="status">{O_LEAD}<code>{O_SHORT}</code>{O_INSIDE}'
         f'<code>.oa-surface-{O_SURFACE}</code>, <span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>'
-        f'{o_first}</span>{o_rest}, <span class="c26o-c">{F["dim_c"]} to 1</span></p>'
+        f'{o_first}</span>{o_rest}, <span class="c26o-c">{o_ratio}</span> on {o_ground}</p>'
         f'<button type="button" class="c26o-copy">Copy<span class="vh"> {O_SHORT}</span></button></div></div>'
         f'<p class="c26o-m" role="status">{mark("c26o-ok", "success")}{mark("c26o-er", "error")}<span class="c26o-mt"></span></p></div>\n'
         f"<script>\n{o_script}\n</script>\n")
