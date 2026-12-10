@@ -2,7 +2,7 @@
 
 Written December 9 and 10, 2026 (UTC) by the design director, acting as the screens builder (brief `20261209_Board-Brief.md`, sections 4 and 6; D5-18). The work ran past midnight UTC. Every file keeps the brief's 20261209 name.
 
-Status: finished for this turn, 00:37 UTC on December 10. One fix turn follows the editor's and the creative director's reads.
+Status: the fix turn is done, 01:04 UTC on December 10. Section 12 says what it changed. Sections 3 to 5 keep the first turn's account, corrected where the fix turn drew something they list as missing.
 
 - Scratch copy of the project: `/tmp/claude-0/s/609202627849/scratchpad/fe/sketch/screens/oath-and-action-v6-brand-guide/`
 - Working folder (patches, capture configs, captures, manifest entries, the board's check files and its text for the editor): `/tmp/claude-0/s/609202627849/scratchpad/fe/sketch/screens/w/`
@@ -11,10 +11,10 @@ Status: finished for this turn, 00:37 UTC on December 10. One fix turn follows t
 
 | File | What it is |
 |---|---|
-| `work/boards/fresh-eyes/sketches-screens.json` | The manifest: 23 sketches, 87 pictures, for B01 to B10, B15, B16, B21, B23 and B31 to B33 |
-| `work/boards/fresh-eyes/img/20261209_B*.webp` (my 87) | Lossless WebP, captured at device scale 2 unless the entry says otherwise |
+| `work/boards/fresh-eyes/sketches-screens.json` | The manifest: 23 sketches, 94 pictures, for B01 to B10, B15, B16, B21, B23 and B31 to B33 |
+| `work/boards/fresh-eyes/img/20261209_B*.webp` (my 94) | Lossless WebP, captured at device scale 2 unless the entry says otherwise |
 | `work/build/scripts/fresh-eyes/elevation_board_build.py` | The board's script |
-| `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html` | The board: 636,137 bytes at 00:36 UTC, 294 pictures placed from the three manifests, 53 sketches, no labeled gap |
+| `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html` | The board: 601,323 bytes at 01:03 UTC, 229 pictures placed from the three manifests, 54 sketches, no labeled gap |
 | This file | Notes |
 
 ## 2. Where I am
@@ -82,12 +82,12 @@ One line each, for the report's Not tested.
 - B06: the upright end frame with its safe areas drawn; the host's plate on three lines.
 - B07: the wide end frame's line at 40 px.
 - B08: the X thread's last post with its character count; LinkedIn's page 6; TikTok's photo 5. Slide 6 alone is drawn.
-- B09: the phone link from the first ask to the steps; the calendar file's name and size.
+- B09: the calendar file's name and size.
 - B10: the questions beside the drawing from 64em; both forms of Rule 21.1's locator under 48em.
 - B15: the writer's route; chapter 01's new opening order.
 - B16: the seven questions as a set at 390 px.
 - B21: the rule row's words, the rule for a difference between rounded amounts, the title guard's list.
-- B31: the lever's two orders; the two players.
+- B31: the two players.
 - B32: the chart's build with the voice; one pace and one caption length; the storyboard in the kit's scheme; clean frames and overlays.
 - B33: the field in the phone menu; the results list; the folded frames.
 
@@ -168,5 +168,63 @@ One line each, for the report's Not tested.
 
 **In scratch only**
 - The scratch copy's `web-site.mjs`, `oa-app.mjs`, `social-post.mjs`, `social.mjs`, `atlas-page.mjs`, `phase4_ch21_build.py`, and the specs of charts S95 and S25; the copied handoffs and boards named in section 3; `w/` with its patches, pages, captures and entries.
+
+No git command was run.
+
+## 12. The fix turn, 00:52 to 01:04 UTC, December 10
+
+On the creative director's board review (`20261210_CD-Board-Review.md`: craft 3, every other criterion 4) and the coordinator's list.
+
+**The two Musts**
+
+- **BM-1.** Each figure now takes its picture's width, with its caption inside it (`--w` on the figure). Every picture of one view stands in one row, today's first. A manifest may name a picture's view (`"view"`); without it, a proposed picture joins today's picture of its own place in the list when their pixel widths match, or the first of today's pictures of its width, or a row of its own width. Wide strips (900 px or wider and no taller than 0.45 of their width) stand in a column. Two pictures too wide for the column stand side by side reduced, and each caption gives the percent and says the picture opens alone at full size. Three or more hold their row at three quarters of their size or more, or start a new row. Checked on the four cards the review names, by measure in the browser at 1,440 px: B13's three posters in one row at 453 px each, 79 percent; B29's three covers in one row at their stated 408 px; B01's four pairs side by side, the 390 px pair at its stated size and the other three at 692 px each; B02's mastheads in one column. The page stands 180,101 px tall at 1,440 px, where it stood 347,690 px, and 273,975 px at 390 px.
+- **BM-2.** B02's card shows the masthead at 1,024 px today, in Option B and in Option A. Option B's row holds every part on one line. Option A's breaks "Who Do They Answer To?" onto two.
+
+**The Shoulds**
+
+- **BS-1.** Under each of the ten moves the board draws one pair, the move's first sketch, and links to each card with its count of sketches. Picture placements fell from 294 to 229.
+- **BS-2.** The stranger row's captions give the decision's name and "Reduced here", with a link to the card, and no pixel size.
+- **BS-3.** B02's caption and alt count today's source as twelve lines, read back from the page. The short source line is now "Source: U.S. Senate, roll call vote 253, September 30, 2026; H.R. 7008, United States Congress.", three lines in the 310 px card, marked for the research lead.
+- **BS-6.** All three drawn. The carousel's last slide with the wordmark and "Slide 6 of 6" on one row: the kit finds 0 faults, Newsprint 67.7 percent, and it is B08's first proposed picture. The Act page's phone first screen with "In short" in the intro's place and the link "How to send a comment" under it: built by the kit with no fault; the first ask stands at 1,477 px, 39 px higher than today. The lever in five stills of each order, at 0, 140, 280, 420 and 560 ms, on Newsprint and on Charcoal, from `s-17-lever-correct`.
+- **B07.** Both frames redrawn with the editor's words, "Go to Regulations.gov, docket USBC-2026-0760." The nearest fit is first, labeled the studio's pick. B06's end frame now carries the wordmark alone.
+- **Relabels.** B02's Option B, the footer group, is first and labeled the studio's pick, and B01's four proposed screens were captured again with that masthead. B06's 80 px drawing is labeled the pick. B10's `fits` line no longer speaks of the questions beside the drawing.
+
+**Words changed in the manifest**, only where the coordinator's message asked or a redrawn picture made a line untrue: B01 (one alt, one caption sentence), B02 (title, labels, caption, alts, `fits`), B06 (labels; the end frame's caption and alt), B07 (labels, caption, alts), B08 (labels, alt, `fits`, `how_made`), B09 (one new picture's label and alt, `fits`), B10 at 1,440 px (`fits`), B31 (title, caption, `how_made`). The editor's rows on the other lines have not been placed by me.
+
+**Routine calls in the fix turn**
+
+- D5-xxx | A pair too wide for the column stands side by side reduced, and says so, in place of stacking at full size | The review's Must asks for today beside the proposed, and each picture still opens alone at full size
+- D5-xxx | Strips stand in a column | The review asks that the eye run down B02's mastheads
+- D5-xxx | The lever's five stills fall at 0, 140, 280, 420 and 560 ms | The review gives no times for the lever; these are even steps of its 560 ms
+- D5-xxx | In the lever's proposed order the links' origin moves to the lever's side | The finding says the links draw outward from the lever
+- D5-xxx | The About page's styles sit behind a switch in the scratch renderer (`OA_FE_ABOUT`) | They had made today's three website pages differ by bytes of unused style; with the switch off the scratch kit writes A06, A07 and A08 byte for byte again
+
+**Tested in the fix turn**
+
+- `--check` at 01:03 UTC on the last build: axe 0 at 1,440, 390 and 360 px in light and dark on the wrapped copy; sideways scroll 0; 444 of 444 in-page links; 229 of 229 pictures loaded; 0 drawn larger than their stated size. The page stands 180,101 px tall at 1,440 px, 273,975 px at 390 px and 280,980 px at 360 px.
+- The four cards' rows, by each picture's place and drawn width in the browser at 1,440 px.
+- The scratch kit with every switch off: A06, A07, A08 and the carousel's slide 6 byte for byte with the repository's exports.
+- The kit's own checks on the three new kit builds (A06 in both options, A35 with the one-row band, A08 with the phone form): no fault.
+- The lever stills' transforms at each time, read back from the browser: both orders end on the identity at 560 ms.
+- A look by eye at 1,440 px at B13's posters, B02's card and move 2.
+
+**Not tested in the fix turn**
+
+- The new layout at 1,024 px and between 1,100 and 1,440 px, where a reduced pair draws smaller than its caption's percent.
+- The board's dark theme by eye.
+- The B07 and B06 frames and the lever stills by any kit check: they are drawn by script over a kit page, or by hand.
+
+**Left undone**
+
+- Everything still listed in section 5.
+- The editor's rows on the board's own lines and on my manifest's other lines: the coordinator places them and rebuilds.
+
+**Files changed in the fix turn**
+
+- `work/build/scripts/fresh-eyes/elevation_board_build.py`: the picture layout, the moves panel, the stranger row, the page's height in the check.
+- `work/boards/fresh-eyes/sketches-screens.json`: the entries named above.
+- `work/boards/fresh-eyes/img/`: 19 of my pictures written again or added (B01's four proposed screens; B02's three 1,440 px mastheads, three 1,024 px mastheads, Option B's footer and the Track card; B06's end frame; B07's two frames; B08's one-row slide; B09's phone screen; B31's two lever strips). No other builder's picture was touched.
+- `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html`: rebuilt.
+- In scratch: `w/patches/fix_turn.py`, the lever page and the capture configs.
 
 No git command was run.

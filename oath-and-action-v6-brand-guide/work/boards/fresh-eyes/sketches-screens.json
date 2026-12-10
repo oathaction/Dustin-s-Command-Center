@@ -87,10 +87,10 @@
      1896
     ],
     "shown_at": "half its pixels: true size, 1,440 by 900 px and 48 px under it, where the window allows",
-    "alt": "The proposed home page at 1,440 px. Under a one-row masthead that ends in a control named Theme, one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it: “How a rule or a decision works”, “Where a decision stands”, “Who decides and how to reach them” and “One step you can take now”. The four cards follow. A dashed line marks the screen’s bottom edge."
+    "alt": "The proposed home page at 1,440 px. Under a one-row masthead, one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it: “How a rule or a decision works”, “Where a decision stands”, “Who decides and how to reach them” and “One step you can take now”. The four cards follow. A dashed line marks the screen’s bottom edge."
    }
   ],
-  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1,440 px, two at 1,024 px and three at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. Where the pillar row wraps, a line gives the open step, its date and its link, with its take-part mark in ink. On each of the four screens the one working red is the Act card’s take-part dot, or none; the wordmark’s ampersand and the lockmark’s lever are signature red. On the phone the step’s link stands about 250 px down, where today it sits 2,045 px down. The masthead is B02’s first option, one row 81 px tall.",
+  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1,440 px, two at 1,024 px and three at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. Where the pillar row wraps, a line gives the open step, its date and its link, with its take-part mark in ink. On each of the four screens the one working red is the Act card’s take-part dot, or none; the wordmark’s ampersand and the lockmark’s lever are signature red. On the phone the step’s link stands about 250 px down, where today it sits 2,045 px down. The masthead is B02’s pick, one row 81 px tall with the theme switch in the footer.",
   "alt_today": "Today’s home page at 390 px: the wordmark and Menu, a Charcoal cell that reads Explain and one explainer card, then the cell Track. A dashed line marks the screen’s bottom edge at 844 px.",
   "alt_proposed": "The proposed home page at 390 px. Under the masthead the promise takes three lines. Then, after a Charcoal dot, “You can take part now. Comments on the FDA’s proposed rule on NAC close January 19, 2027.” and the link “How to send a comment”. Then the cell Explain with “How a rule or a decision works” under the word, and its card. A dashed line marks the screen’s bottom edge.",
   "how_made": "The kit’s own website renderer (web-site.mjs) changed in the scratch copy behind a switch, then A06 built by the kit’s command with no fault. Each picture is captured from the kit’s exported page at device scale 2, 48 px taller than the screen, with the screen’s bottom edge drawn as a dashed line by script. With the switch off the scratch kit writes today’s page byte for byte.",
@@ -112,16 +112,28 @@
   "ord": 2,
   "decision": "B02",
   "move": 1,
-  "title": "The theme switch as one control in the masthead’s first row, or as a footer group",
+  "title": "The theme switch as a footer group, or as one control in the masthead’s first row",
   "today": [
    {
     "file": "img/20261209_B02-Home-Masthead-1440-Today.webp",
-    "label": "Today: the masthead at 1,440 px, 141 px tall. The switch is the 10th Tab stop",
+    "label": "Today at 1,440 px: the masthead is 141 px tall. The switch is the 10th Tab stop",
     "px": [
      2880,
      320
     ],
-    "shown_at": "half its pixels: true size, the page’s top 160 px"
+    "shown_at": "half its pixels: true size, the page’s top 160 px",
+    "view": "mast-1440"
+   },
+   {
+    "file": "img/20261209_B02-Home-Masthead-1024-Today.webp",
+    "label": "Today at 1,024 px: the same two rows",
+    "px": [
+     2048,
+     320
+    ],
+    "shown_at": "half its pixels: true size, the page’s top 160 px at 1,024 px",
+    "alt": "Today’s masthead at 1,024 px: the wordmark and seven parts on one row, with “Who Do They Answer To?” on one line, then a second row with the three theme buttons.",
+    "view": "mast-1024"
    },
    {
     "file": "img/20261209_B02-Home-Footer-1440-Today.webp",
@@ -131,48 +143,43 @@
      874
     ],
     "shown_at": "half its pixels: true size",
-    "alt": "Today’s footer at 1,440 px: four groups of links, Our work, The atlas, Oath & Action and Help, over a Charcoal strip with the tagline."
+    "alt": "Today’s footer at 1,440 px: four groups of links, Our work, The atlas, Oath & Action and Help, over a Charcoal strip with the tagline.",
+    "view": "footer"
    },
    {
     "file": "img/20261209_B02-Home-Track-Card-Today.webp",
-    "label": "Today: the Track card at 1,440 px",
+    "label": "Today: the Track card at 1,440 px, its source on twelve lines",
     "px": [
      620,
      1550
     ],
     "shown_at": "half its pixels: true size, 310 px wide",
-    "alt": "Today’s Track card: six numbered circles with no names in sight, three lines of status and a source that runs thirteen lines."
+    "alt": "Today’s Track card: six numbered circles with no names in sight, three lines of status and a source that runs twelve lines.",
+    "view": "track"
    }
   ],
   "proposed": [
    {
-    "file": "img/20261209_B02-Home-Masthead-1440-Option-A.webp",
-    "label": "Option A, recommended: one control named Theme in the masthead’s first row, 81 px tall. It is the 10th Tab stop",
+    "file": "img/20261209_B02-Home-Masthead-1440-Option-B.webp",
+    "label": "Option B, the studio’s pick, at 1,440 px: the masthead with no switch, 81 px tall",
     "px": [
      2880,
      320
     ],
-    "shown_at": "half its pixels: true size, the page’s top 160 px"
+    "shown_at": "half its pixels: true size, the page’s top 160 px",
+    "alt": "The masthead in one row with the wordmark and seven parts and no theme control. The reader promise stands under it.",
+    "view": "mast-1440"
    },
    {
-    "file": "img/20261209_B02-Home-Footer-1440-Option-B.webp",
-    "label": "Option B: the switch as a fifth footer group, Theme. It is the 36th Tab stop of 36",
+    "file": "img/20261209_B02-Home-Masthead-1440-Option-A.webp",
+    "label": "Option A at 1,440 px: one control named Theme in the masthead’s first row, 81 px tall. It is the 10th Tab stop",
     "px": [
      2880,
-     874
+     320
     ],
-    "shown_at": "half its pixels: true size",
-    "alt": "The footer with a fifth group headed Theme after Help, holding the buttons Light, Dark and Match my device."
-   },
-   {
-    "file": "img/20261209_B02-Home-Track-Card-Proposed.webp",
-    "label": "Proposed: the Track card with a short source line and “The six steps in words” open",
-    "px": [
-     620,
-     1734
-    ],
-    "shown_at": "half its pixels: true size, 310 px wide",
-    "alt": "The proposed Track card. Its status ends “Step 2, the hearing, never happened.” Under it “The six steps in words” stands open and lists Filed, Hearing, Committee vote, First chamber, Second chamber and President, each with its state. The source takes four lines."
+    "shown_at": "half its pixels: true size, the page’s top 160 px",
+    "alt": "The masthead in one row with the wordmark, seven parts and, after a short rule, a control named Theme with a small arrow.",
+    "view": "mast-1440"
    },
    {
     "file": "img/20261209_B02-Home-Masthead-1440-Option-A-Open.webp",
@@ -182,24 +189,59 @@
      400
     ],
     "shown_at": "half its pixels: true size, the page’s top 200 px",
-    "alt": "The masthead with the Theme control pressed. A small panel under it holds the buttons Light, Dark and Match my device, the last one checked."
+    "alt": "The masthead with the Theme control pressed. A small panel under it holds the buttons Light, Dark and Match my device, the last one checked.",
+    "view": "mast-1440"
    },
    {
-    "file": "img/20261209_B02-Home-Masthead-1440-Option-B.webp",
-    "label": "Option B: the masthead with no switch, 81 px tall",
+    "file": "img/20261209_B02-Home-Masthead-1024-Option-B.webp",
+    "label": "Option B at 1,024 px: one row, every part on one line",
     "px": [
-     2880,
+     2048,
      320
     ],
-    "shown_at": "half its pixels: true size, the page’s top 160 px",
-    "alt": "The masthead in one row with the wordmark and seven parts and no theme control."
+    "shown_at": "half its pixels: true size, the page’s top 160 px at 1,024 px",
+    "alt": "The masthead at 1,024 px in Option B: the wordmark and seven parts on one row, “Who Do They Answer To?” on one line.",
+    "view": "mast-1024"
+   },
+   {
+    "file": "img/20261209_B02-Home-Masthead-1024-Option-A.webp",
+    "label": "Option A at 1,024 px: the Theme control joins the row, and “Who Do They Answer To?” breaks onto two lines",
+    "px": [
+     2048,
+     320
+    ],
+    "shown_at": "half its pixels: true size, the page’s top 160 px at 1,024 px",
+    "alt": "The masthead at 1,024 px in Option A: with the Theme control at the row’s end, the part “Who Do They Answer To?” takes two lines.",
+    "view": "mast-1024"
+   },
+   {
+    "file": "img/20261209_B02-Home-Footer-1440-Option-B.webp",
+    "label": "Option B: the switch as a fifth footer group, Theme. It is the 36th Tab stop of 36",
+    "px": [
+     2880,
+     874
+    ],
+    "shown_at": "half its pixels: true size",
+    "alt": "The footer with a fifth group headed Theme after Help, holding the buttons Light, Dark and Match my device.",
+    "view": "footer"
+   },
+   {
+    "file": "img/20261209_B02-Home-Track-Card-Proposed.webp",
+    "label": "Proposed: the Track card with a short source line on three lines and “The six steps in words” open",
+    "px": [
+     620,
+     1692
+    ],
+    "shown_at": "half its pixels: true size, 310 px wide",
+    "alt": "The proposed Track card. Its status ends “Step 2, the hearing, never happened.” Under it “The six steps in words” stands open and lists Filed, Hearing, Committee vote, First chamber, Second chamber and President, each with its state. The source takes three lines.",
+    "view": "track"
    }
   ],
-  "caption": "Studio sketch. Both options return the masthead to one row, 81 px tall where today’s is 141. Option A keeps the switch in the masthead as one control named Theme, which opens the three choices; a keyboard reader reaches it in ten Tab presses, as today. Option B moves the three buttons to the footer, where they are the last Tab stop of 36. Under 64em the switch stays at the top of the phone menu in both. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears. The Track card’s source runs four lines where today’s runs thirteen; the short line is the studio’s cut from runs of today’s line. Fact to be confirmed by the research lead.",
+  "caption": "Studio sketch. Both options return the masthead to one row, 81 px tall where today’s is 141. Option B, the studio’s pick, moves the three buttons to the footer as a fifth group named Theme, where they are the last Tab stop of 36; the choice is remembered. Option A keeps the switch in the masthead as one control named Theme, which opens the three choices; a keyboard reader reaches it in ten Tab presses, as today. At 1,024 px Option B’s row holds every part on one line, and Option A’s breaks “Who Do They Answer To?” onto two. Under 64em the switch stays at the top of the phone menu in both. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears. The Track card’s source runs three lines where today’s runs twelve: “Source: U.S. Senate, roll call vote 253, September 30, 2026; H.R. 7008, United States Congress.” The short line is the studio’s cut from runs of today’s line. Fact to be confirmed by the research lead.",
   "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device.",
-  "alt_proposed": "The proposed masthead at 1,440 px: one row with the wordmark, seven parts and, after a short rule, a control named Theme with a small arrow. The reader promise stands under it.",
+  "alt_proposed": "The masthead in one row with the wordmark and seven parts and no theme control. The reader promise stands under it.",
   "how_made": "The same scratch renderer as B01’s sketch, built twice by the kit’s command with no fault, once for each option. The kit’s theme check presses the switch where each option draws it and passes: the choice holds after a reload. Tab stops counted by script on the exported page at 1,440 px.",
-  "fits": "Yes at 1,440 px. At 1,024 px Option A’s control joins a full row, and the part “Who Do They Answer To?” breaks onto two lines. In Option B the four link groups take two columns each and the Theme group four, 421 px wide, so the three buttons hold one line. At 1,024 px the arrow after Track now follows its word, as FE6-10 asks for an arrow at a line’s end.",
+  "fits": "Yes for Option B at 1,440 and 1,024 px: the four link groups take two columns each and the Theme group four, 421 px wide, so the three buttons hold one line. Option A fits at 1,440 px and breaks the row at 1,024 px. The short source line holds three lines in the 310 px card, inside Rule 23.2’s three. At 1,024 px the arrow after Track now follows its word, as FE6-10 asks for an arrow at a line’s end.",
   "findings": [
    "FE6-08",
    "FE6-10",
@@ -505,7 +547,7 @@
   "proposed": [
    {
     "file": "img/20261209_B06-YouTube-Thumbnail-Proposed.webp",
-    "label": "Proposed: the wordmark at an 80 px cap height on the 1,920 px layout",
+    "label": "The studio’s pick: the wordmark at an 80 px cap height on the 1,920 px layout",
     "px": [
      1920,
      1080
@@ -514,7 +556,7 @@
    },
    {
     "file": "img/20261209_B06-YouTube-Thumbnail-390-Proposed.webp",
-    "label": "Proposed, 390 px wide: the wordmark 17.6 px tall",
+    "label": "The pick, 390 px wide: the wordmark 17.6 px tall",
     "px": [
      780,
      438
@@ -524,7 +566,7 @@
    },
    {
     "file": "img/20261209_B06-YouTube-Thumbnail-168-Proposed.webp",
-    "label": "Proposed, 168 px wide: the wordmark 7.6 px tall, under L1’s minimum",
+    "label": "The pick, 168 px wide: the wordmark 7.6 px tall, under L1’s minimum",
     "px": [
      336,
      188
@@ -596,9 +638,9 @@
     "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
    }
   ],
-  "caption": "Studio sketch. The wordmark sits on the Charcoal band above the caption zone, Newsprint with its red ampersand, 64 px tall and 580 px wide, at x 120 with its foot at y 1,072. No other upright frame carries a mark. The hinge would play here once; a still cannot show it. The line under the step is B07’s, here at the finding’s 30 px; B07’s card shows it at 36 px.",
+  "caption": "Studio sketch. The wordmark sits on the Charcoal band above the caption zone, Newsprint with its red ampersand, 64 px tall and 580 px wide, at x 120 with its foot at y 1,072. No other upright frame carries a mark. The hinge would play here once; a still cannot show it. The line that says where to act is B07’s, on its own card.",
   "alt_today": "Today’s upright end frame: “Comment on the American Community Survey by January 4, 2027.”, then the tagline, then a Charcoal band with one caption line. No name is on the frame.",
-  "alt_proposed": "The same frame with the line “At Regulations.gov, docket USBC-2026-0760.” under the step, and the Oath & Action wordmark on the Charcoal band above the caption.",
+  "alt_proposed": "The same frame with the Oath & Action wordmark on the Charcoal band above the caption. The step and the tagline are as today’s.",
   "how_made": "The kit’s own end frame page (A38, built in the scratch copy), with the wordmark and the line added to the page by script before the capture. The kit’s renderer was not changed, so the kit’s safe-area and caption checks did not read the new parts.",
   "fits": "Yes for the wordmark, by measure on the capture: its foot at y 1,072 leaves 117 px above the caption line at y 1,189. The frame’s safe areas were not drawn over it, and the host’s plate on three lines was not drawn.",
   "findings": [
@@ -628,7 +670,7 @@
   "proposed": [
    {
     "file": "img/20261209_B07-End-Frame-36-Fit.webp",
-    "label": "The nearest thing that fits: the line at 36 px, the step at 72 px",
+    "label": "The studio’s pick: the step at 72 px, the line at 36 px on two lines",
     "px": [
      2160,
      3840
@@ -637,18 +679,18 @@
    },
    {
     "file": "img/20261209_B07-End-Frame-36-As-Given.webp",
-    "label": "As the report gives it: the line at 36 px under today’s step. The tagline runs into the band",
+    "label": "As the report gave it: the line at 36 px under today’s step. The tagline runs into the band",
     "px": [
      2160,
      3840
     ],
     "shown_at": "half its pixels: true size, 1,080 by 1,920 px",
-    "alt": "The end frame with the line at 36 px on two lines under today’s step. The tagline’s second line sits on the Charcoal band’s top edge."
+    "alt": "The end frame with the line “Go to Regulations.gov, docket USBC-2026-0760.” at 36 px on two lines under today’s step. The tagline’s second line sits on the Charcoal band’s top edge."
    }
   ],
-  "caption": "Studio sketch. Under the step, “At Regulations.gov, docket USBC-2026-0760.” in Inter 400 at 36 px, 24 px under the step, with the tagline 48 px under that. Our own address stays in the description. The wordmark on the band is B06’s. Fact to be confirmed by the research lead, who reads the docket page before the line prints.",
+  "caption": "Studio sketch. Under the step, “Go to Regulations.gov, docket USBC-2026-0760.” in Inter 400 at 36 px, 24 px under the step, with the tagline 48 px under that. Our own address stays in the description. The wordmark on the band is B06’s. Fact to be confirmed by the research lead, who reads the docket page before the line prints.",
   "alt_today": "Today’s upright end frame: “Comment on the American Community Survey by January 4, 2027.”, then the tagline, then a Charcoal band with one caption line.",
-  "alt_proposed": "The end frame with the step in slightly smaller type on four lines, then “At Regulations.gov, docket USBC-2026-0760.” on two lines, then the tagline, all above the Charcoal band, which carries the wordmark.",
+  "alt_proposed": "The end frame with the step in slightly smaller type on four lines, then “Go to Regulations.gov, docket USBC-2026-0760.” on two lines, then the tagline, all above the Charcoal band, which carries the wordmark.",
   "how_made": "The kit’s own end frame page (A38, built in the scratch copy), with the line and the wordmark added and the sizes set by script before the capture. The kit’s renderer was not changed, so its checks did not read the new parts.",
   "fits": "No, as given. At 36 px the line takes two lines of the 660 px column. Under today’s step, at 82.5 px, the step, the line and the tagline need 696 px, and the frame’s zone for words runs 624 px, from y 288 to y 912: the tagline ends at y 993, 33 px into the band. The first picture is the nearest thing that fits: the step at 72 px on four lines, from y 288, which ends the tagline at y 855. At the finding’s 30 px the line holds one line, and the tagline still ends at y 940, 28 px past the zone.",
   "findings": [
@@ -674,8 +716,18 @@
   ],
   "proposed": [
    {
+    "file": "img/20261209_B08-Carousel-Slide-6-With-Wordmark-One-Row.webp",
+    "label": "The studio’s pick, B05 with B08: the step, and the wordmark with “Slide 6 of 6” on one row",
+    "px": [
+     2160,
+     2700
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px",
+    "alt": "The last slide with the hinge divider, “What you can do” and the step under the finding. In the foot band the wordmark stands at the left and “Slide 6 of 6” at the right of one row, the source line under them and the lockmark at the lower right."
+   },
+   {
     "file": "img/20261209_B08-Carousel-Slide-6-Proposed.webp",
-    "label": "Proposed",
+    "label": "B08 alone, on today’s band",
     "px": [
      2160,
      2700
@@ -684,19 +736,20 @@
    },
    {
     "file": "img/20261209_B08-Carousel-Slide-6-Option-With-Wordmark.webp",
-    "label": "Proposed, with B05’s wordmark too: the kit’s check stops this one",
+    "label": "B05 with B08 as first drawn, the place on its own line: the kit’s check stops this one",
     "px": [
      2160,
      2700
     ],
-    "shown_at": "half its pixels: true size, 1,080 by 1,350 px"
+    "shown_at": "half its pixels: true size, 1,080 by 1,350 px",
+    "alt": "The last slide with the step, and a taller foot band holding the wordmark, the source line and “Slide 6 of 6” on its own line."
    }
   ],
   "caption": "Studio sketch. Under the finding, the hinge divider in Charcoal, “What you can do” and one step in the section style at 56 px: “Read Public Law 119-12 at Congress.gov, where each of these steps carries its date.” The words are FE1-03’s, from facts the cards already print. Fact to be confirmed by the research lead.",
   "alt_today": "Today’s last carousel slide. It holds the finding on the TAKE IT DOWN Act, then a foot band with the source line and “Slide 6 of 6”. No step follows the finding.",
-  "alt_proposed": "The last slide with an ampersand between two rules under the finding, then “What you can do” and the step “Read Public Law 119-12 at Congress.gov, where each of these steps carries its date.” A second picture adds the wordmark to the foot band.",
-  "how_made": "The kit’s social renderer (social.mjs) changed in the scratch copy behind a switch, then A35 built by the kit’s command. The slide’s alt was left as today’s, so the kit’s check of an alt against its words did not read the new lines.",
-  "fits": "Yes alone: the step takes three lines and ends 143 px above the band, and the kit finds 0 faults (Newsprint 64.2 percent). With B05’s wordmark on the same slide the band grows 74 px and the kit stops the slide: Rule 05.1, Newsprint 59.4 percent, under the 60 percent floor. Both decisions fit together only if the last slide’s source line or step gives up a line.",
+  "alt_proposed": "The last slide with the hinge divider, “What you can do” and the step under the finding. In the foot band the wordmark stands at the left and “Slide 6 of 6” at the right of one row, the source line under them and the lockmark at the lower right.",
+  "how_made": "The kit’s social renderer (social.mjs) changed in the scratch copy behind switches, then A35 built by the kit’s command for each picture. The slide’s alt was left as today’s, so the kit’s check of an alt against its words did not read the new lines.",
+  "fits": "Yes. With the wordmark and “Slide 6 of 6” on one row the band stands 343 px tall, and the kit finds 0 faults: Newsprint 67.7 percent, inside Rule 05.1’s 60 to 85. B08 alone on today’s band also passes, at 64.2 percent. With the place on a line of its own the band grows to 455 px and the kit stops the slide at 59.4 percent.",
   "findings": [
    "FE9-02",
    "FE1-03"
@@ -815,7 +868,7 @@
   "alt_today": "Today’s atlas home at 1,440 px: the masthead, the atlas’s title band with its intro, then the drawing of eight parts filling the screen. The questions are under it.",
   "alt_proposed": "The proposed atlas home at 1,440 px: the title band with the reader-first intro, then the band “Start from a question” and the sixteen questions in their groups. The drawing starts under the screen’s foot.",
   "how_made": "The same scratch renderer as the phone sketch, with a switch that keeps the questions first at every width. A11 built by the kit’s command with no fault; first screens captured from the exported page at device scale 2.",
-  "fits": "In part. The questions come first in the markup and on the screen at every width. “Beside the drawing from 64em” is not drawn and does not fit as it stands: the drawing is authored 1,312 px wide, the full twelve columns at 1,440 px. With the questions in four columns beside it, the drawing would have about 866 px, two thirds of its size, and its 13 px words would draw at about 8.6 px. It needs a narrower drawing from the atlas’s figure step, which this sketch did not make.",
+  "fits": "Yes. The questions stand above the drawing at every width, in the markup and on the screen. At 1,440 px the drawing then starts at 979 px, under a 900 px first screen.",
   "findings": [
    "FE6-09",
    "FE6-03",
@@ -1042,13 +1095,23 @@
      1560
     ],
     "shown_at": "half its pixels: true size, 390 by 780 px"
+   },
+   {
+    "file": "img/20261209_B09-Act-First-Screen-390-In-Short-Alone.webp",
+    "label": "The studio’s pick on a phone: “In short” in the intro’s place, with the link to the steps",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px",
+    "alt": "The Act page’s first screen at 390 px. Under the headline the block that begins “In short:” stands where the intro stood, with the link “How to send a comment” under it. The status panel starts under the link."
    }
   ],
   "caption": "Studio sketch. The list grows from four steps to six, in FE3-02’s words: who may comment, what to write, what to leave out, the deadline and what happens next. Under the headline a block reads “In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. Anyone may send the FDA a comment until January 19, 2027. This page shows where to send it and what to include.” Fact to be confirmed by the research lead: the statute’s words, the FDA’s question and each fact in the block.",
   "alt_today": "Today’s Act page. The section “How to send a comment” lists four steps; the second reads “Write your comment, and include the docket number”. Two more pictures show the page’s first screen at 1,440 px and at 390 px, the headline followed by the intro.",
   "alt_proposed": "The proposed section with six numbered steps, from “Open the docket’s comment page on Regulations.gov” to “After comments close, the law tells the FDA to consider them before it publishes a final rule”. Two more pictures show the first screen with a block that begins “In short:” between the headline and the intro.",
   "how_made": "The kit’s website renderer (web-site.mjs) changed in the scratch copy behind a switch, then A08 built by the kit’s command with no fault. Captured from the kit’s exported page at device scale 2.",
-  "fits": "Yes at 1,440 px: the six steps stand 542 px tall where four stand 266. On a phone the “In short” block works against B09’s own aim: it takes 222 px and moves the page’s first ask from 1,516 px down to 1,763 px, from 1.9 screens to 2.3 at 780 px. The phone link to the steps (FE6-11) and the calendar file were not drawn.",
+  "fits": "Yes at 1,440 px: the six steps stand 542 px tall where four stand 266. On a phone, with “In short” above the intro, the block takes 222 px and moves the page’s first ask from 1,516 px down to 1,763 px. With “In short” in the intro’s place and the link under it, the last picture, the first ask stands at 1,477 px, 39 px higher than today. The calendar file was not drawn.",
   "findings": [
    "FE3-02",
    "FE3-04",
@@ -1178,7 +1241,7 @@
   "ord": 2,
   "decision": "B31",
   "move": 10,
-  "title": "The hinge in five stills of each order",
+  "title": "The hinge and the lever in five stills of each order",
   "today": [],
   "proposed": [
    {
@@ -1199,12 +1262,32 @@
     ],
     "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows",
     "alt": "The same ten stills on Charcoal, the letters in Newsprint and the ampersand in its red for dark grounds."
+   },
+   {
+    "file": "img/20261209_B31-Lever-Stills-Newsprint.webp",
+    "label": "The lever on Newsprint: today’s order above, the proposed under it, at 0, 140, 280, 420 and 560 ms",
+    "px": [
+     2520,
+     762
+    ],
+    "shown_at": "half its pixels: true size, 1,260 px wide, the lockmark 120 px, where the window allows",
+    "alt": "Ten stills of the lockmark in two rows. Today’s order: an empty frame at 0 ms; the links half drawn at 140 ms; links and eight nodes at 280 ms; the red lever arriving at 420 ms; the whole mark at 560 ms. The proposed order: the red lever alone at 0 and 140 ms; links growing out from it at 280 ms; the nodes arriving at 420 ms; the whole mark at 560 ms."
+   },
+   {
+    "file": "img/20261209_B31-Lever-Stills-Charcoal.webp",
+    "label": "The lever on Charcoal: the same ten stills",
+    "px": [
+     2520,
+     764
+    ],
+    "shown_at": "half its pixels: true size, 1,260 px wide, where the window allows",
+    "alt": "The same ten stills of the lockmark on Charcoal."
    }
   ],
-  "caption": "Studio sketch. Each row is one moment, with today’s order at the left and the proposed at the right. Today OATH and ACTION slide in from 54 px apart and settle by 320 ms, and the ampersand lands from 480 ms. In the proposed order the ampersand lands first, alone, by 200 ms, and from 360 ms OATH and ACTION appear 54 px apart and close on it. Both end on the master at 680 ms. The tokens are the same in both: 200 ms with the enter easing for the ampersand, 320 ms with the standard easing for the words.",
+  "caption": "Studio sketch. Each row is one moment, with today’s order at the left and the proposed at the right. Today OATH and ACTION slide in from 54 px apart and settle by 320 ms, and the ampersand lands from 480 ms. In the proposed order the ampersand lands first, alone, by 200 ms, and from 360 ms OATH and ACTION appear 54 px apart and close on it. Both end on the master at 680 ms. The tokens are the same in both: 200 ms with the enter easing for the ampersand, 320 ms with the standard easing for the words. The lever’s stills follow, at 0, 140, 280, 420 and 560 ms. Today its links draw, its eight nodes land from 240 ms and the lever lands from 360 ms. In the proposed order the lever lands first, its links draw out from it from 240 ms and the nodes land from 360 ms. Both end on the master at 560 ms.",
   "alt_today": "",
   "alt_proposed": "Ten stills of the wordmark in two columns. At the left, today’s order: at 0 ms OATH and ACTION stand apart with a gap between them; at 200 ms they are nearly closed; at 360 ms they are closed with no ampersand; at 520 ms the red ampersand has arrived, slightly large; at 680 ms the wordmark is whole. At the right, the proposed order: at 0 and 200 ms the red ampersand stands alone; at 360 ms OATH and ACTION appear apart on either side of it; at 520 ms they are nearly closed; at 680 ms the wordmark is whole.",
-  "how_made": "Drawn by hand in HTML from Rule 17.6’s own code set: the player’s tracks and its two drawings read from the specimen s-17-hinge-correct, each track paused at the stated time by the browser’s animation clock, with the durations and easings read from tokens.css. The proposed order moves two delays and changes no token. The lever was not drawn, and nobody has seen either order play.",
+  "how_made": "Drawn by hand in HTML from Rule 17.6’s own code set: the player’s tracks and its two drawings read from the specimen s-17-hinge-correct, each track paused at the stated time by the browser’s animation clock, with the durations and easings read from tokens.css. The proposed order moves two delays and changes no token. The lever’s stills are made the same way from s-17-lever-correct, with its links’ origin moved to the lever’s side in the proposed order. Nobody has seen either motion play.",
   "fits": "Yes. Both orders end on the master at 680 ms, pixel for pixel in the last row. In the proposed order the words are hidden until 360 ms, which the finding’s “holds alone” implies and does not state.",
   "findings": [
    "FE7-03"

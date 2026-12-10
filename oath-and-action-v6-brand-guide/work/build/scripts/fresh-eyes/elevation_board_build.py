@@ -267,29 +267,50 @@ def gap(what, who=None):
             + (f' The {e(who)} builder draws it.' if who else '') + '</p></div>')
 
 
-def picture(p, alt, kind):
-    global PICS
+COLW = 1408    # the column a 1,440 px window gives the pictures
+GAP = 24       # between two pictures of one row
+
+
+def size_of(p):
+    """A picture's drawn size in CSS px (half its pixels, or its own pixels where its manifest line says so); None if
+    its file is not there or cannot be read."""
     f = OUT / p.get('file', '')
-    label = p.get('label') or kind
     if not p.get('file') or not f.is_file():
-        return gap(f'The picture “{label}” ({p.get("file", "no file named")}) is not in the board’s folder at this build.')
+        return None
     try:
         with Image.open(f) as im:
             pw, ph = im.size
     except OSError:
-        return gap(f'The picture “{label}” ({p["file"]}) could not be read at this build.')
+        return None
+    own = 'its own pixels' in p.get('shown_at', '')
+    return (pw, ph) if own else (round(pw / 2), round(ph / 2))
+
+
+def picture(p, alt, kind, reduced=None, brief=None):
+    global PICS
+    label = p.get('label') or kind
+    wh = size_of(p)
+    if not wh:
+        return gap(f'The picture “{label}” ({p.get("file") or "no file named"}) is not in the board’s folder, or could not be read, at this build.')
+    w, h = wh
     shown = p.get('shown_at', '')
-    own = 'its own pixels' in shown
-    w, h = (pw, ph) if own else (round(pw / 2), round(ph / 2))
     cls = ' class="px"' if 'one pixel' in shown else ''
     PICS += 1
     alt = p.get('alt') or alt
     chip = f'<span class="label">{e(kind)}</span><span class="vh">. </span>'
-    return (f'<figure class="pic"><a class="imglink" href="{e(p["file"])}" target="_blank" rel="noopener">'
+    stop = lambda t: '' if t.rstrip().endswith(('.', '?', '”')) else '.'
+    if brief is not None:
+        cap = chip + brief
+    else:
+        cap = chip + inline(label) + stop(label)
+        if reduced:
+            cap += (f' <span class="note">{e(say("k_reduced", "Reduced here to stand side by side, about"))} {reduced} {e(say("k_reduced2", "percent at a 1,440 px window; it opens alone at full size."))}'
+                    + (f' {e(say("k_full", "At its stated size:"))} {inline(shown)}{stop(shown)}' if shown else '') + '</span>')
+        elif shown:
+            cap += f' <span class="note">{e(say("k_shown", "Shown at"))} {inline(shown)}{stop(shown)}</span>'
+    return (f'<figure class="pic" style="--w:{w}px"><a class="imglink" href="{e(p["file"])}" target="_blank" rel="noopener">'
             f'<img src="{e(p["file"])}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(alt)}"{cls}>'
-            f'<span class="vh"> (opens the picture alone)</span></a>'
-            f'<figcaption>{chip}{inline(label)}{"" if label.rstrip().endswith((".", "?", "”")) else "."}'
-            + (f' <span class="note">Shown at {inline(shown)}{"" if shown.rstrip().endswith(".") else "."}</span>' if shown else '') + '</figcaption></figure>')
+            f'<span class="vh"> (opens the picture alone)</span></a><figcaption>{cap}</figcaption></figure>')
 
 
 def side_alt(x, side, i, p):
@@ -300,17 +321,84 @@ def side_alt(x, side, i, p):
     return f'{label}. One of the pictures of the sketch “{x.get("title", "")}”; the first picture’s description sets out the change.'
 
 
+def views_of(x):
+    """A sketch's pictures as views, each one row: today's picture first, then each proposed picture of the same view.
+    A manifest may name a picture's view ("view"); otherwise a proposed picture joins today's picture of its own place
+    in the list when their pixel widths match, or the first of today's pictures of its width, or a row of its own width."""
+    T = [('today', i, p) for i, p in enumerate(x.get('today') or [])]
+    P = [('proposed', i, p) for i, p in enumerate(x.get('proposed') or [])]
+    if any('view' in p for _, _, p in T + P):
+        rows, order = {}, []
+        for it in T + P:
+            k = it[2].get('view') or f'_{it[0]}{it[1]}'
+            if k not in rows:
+                rows[k] = []
+                order.append(k)
+            rows[k].append(it)
+        return [rows[k] for k in order]
+    wid = lambda p: (p.get('px') or [0])[0]
+    rows, extra = [[t] for t in T], []
+    for it in P:
+        _, j, p = it
+        if j < len(T) and wid(T[j][2]) == wid(p):
+            rows[j].append(it)
+            continue
+        r = next((r for r in rows if wid(r[0][2]) == wid(p)), None) or next((r for r in extra if wid(r[0][2]) == wid(p)), None)
+        if r is not None:
+            r.append(it)
+        else:
+            extra.append([it])
+    return rows + extra
+
+
+def row_html(x, row):
+    """One view as one or more rows. Wide strips stand in a column, so the eye runs down them. Two pictures that are
+    too wide for the column stand side by side reduced, and say so; three or more hold their row at three quarters of
+    their size or more, or start a new row."""
+    sized = [(it, size_of(it[2])) for it in row]
+    fig = lambda it, red=None: picture(it[2], side_alt(x, it[0], it[1], it[2]), 'Today' if it[0] == 'today' else 'Studio sketch', reduced=red)
+    known = [(it, wh) for it, wh in sized if wh]
+    if any(w >= 900 and h <= 0.45 * w for _, (w, h) in known):
+        return '<div class="cmp col">' + ''.join(fig(it) for it, _ in sized) + '</div>'
+    out, chunk = [], []
+
+    def total(c):
+        return sum(w for _, (w, h) in c) + GAP * (len(c) - 1)
+
+    def flush():
+        if not chunk:
+            return
+        t = total(chunk)
+        if t <= COLW or len(chunk) == 1:   # one picture wider than the column draws at the column's width, as its line says
+            out.append('<div class="cmp">' + ''.join(fig(it) for it, _ in chunk) + '</div>')
+        else:
+            red = round(100 * (COLW - GAP * (len(chunk) - 1)) / sum(w for _, (w, h) in chunk))
+            out.append('<div class="cmp fit">' + ''.join(fig(it, red) for it, _ in chunk) + '</div>')
+        chunk.clear()
+    for it, wh in sized:
+        if not wh:
+            flush()
+            out.append('<div class="cmp">' + fig(it) + '</div>')
+            continue
+        trial = chunk + [(it, wh)]
+        if len(trial) > 2 and total(trial) > COLW / 0.75:
+            flush()
+        chunk.append((it, wh))
+    flush()
+    return ''.join(out)
+
+
 def pictures(x, first_only=False):
-    T, P = x.get('today') or [], x.get('proposed') or []
-    rows = []
-    for i in range(max(len(T), len(P)) if not first_only else min(1, max(len(T), len(P)))):
-        figs = ''
-        if i < len(T):
-            figs += picture(T[i], side_alt(x, 'today', i, T[i]), 'Today')
-        if i < len(P):
-            figs += picture(P[i], side_alt(x, 'proposed', i, P[i]), 'Studio sketch')
-        rows.append(f'<div class="cmp">{figs}</div>')
-    return ''.join(rows)
+    rows = views_of(x)
+    if first_only:
+        first = rows[:1]
+        if first:
+            r = first[0]
+            t = [it for it in r if it[0] == 'today'][:1]
+            pr = [it for it in r if it[0] == 'proposed'][:1]
+            first = [t + pr]
+        rows = first
+    return ''.join(row_html(x, r) for r in rows if r)
 
 
 def sketch(x, h=4, full=True, anchor=False):
@@ -325,11 +413,7 @@ def sketch(x, h=4, full=True, anchor=False):
         if x.get('how_made'):
             out.append(f'<p class="note"><strong>{e(say("k_made", "How it was made."))}</strong> {inline(x["how_made"])}</p>')
     else:
-        more = len(x.get('today') or []) + len(x.get('proposed') or []) - 2
-        codes = [c for c in [x.get('decision')] + list(x.get('also') or []) if c in DEC]
-        if codes:
-            out.append(f'<p class="note">{e(say("k_more", "Every picture of this sketch, with how it was made and whether it fits, is on its card"))}: '
-                       + ', '.join(f'<a href="#d-{c.lower()}">{c}</a>' for c in codes) + ('' if more <= 0 else f' ({num(more)} more)') + '.</p>')
+        pass
     out.append('</div>')
     return ''.join(out)
 
@@ -427,9 +511,10 @@ def sec_stranger():
     for code in TODAY_PICKS:
         x = next((x for x in entries_for(code) if x.get('today')), None)
         if x:
-            figs += picture(x['today'][0], side_alt(x, 'today', 0, x['today'][0]), 'Today')
+            figs += picture(x['today'][0], side_alt(x, 'today', 0, x['today'][0]), 'Today',
+                            brief=f'{inline(DEC[code]["title"]) if code in DEC else ""}. {e(say("stranger_cap", "Reduced here. It stands at its stated size on its card,"))} <a href="#d-{code.lower()}">{code}</a>.')
     if figs:
-        out.append(f'<p class="note">{e(say("stranger_note", "Pictures of today’s work, as the kit draws it now. Each stands again beside its studio sketch further down."))}</p><div class="cmp todayrow">{figs}</div>')
+        out.append(f'<p class="note">{e(say("stranger_note", "Pictures of today’s work, as the kit draws it now, each reduced to one row. Each stands again beside its studio sketch on its card."))}</p><div class="cmp todayrow">{figs}</div>')
     else:
         out.append(gap('No picture of today’s work is in the manifests at this build.'))
     out.append(md(text))
@@ -450,8 +535,15 @@ def sec_moves():
         xs = [x for x in I['entries'] if x.get('move') == no]
         codes = [c for c, v in I['map'].get('bundles', {}).items() if v.get('move') == no and c in DEC]
         drawn = {c for x in xs for c in [x.get('decision')] + list(x.get('also') or [])}
-        for x in xs:
-            out.append(sketch(x, h=4, full=False))
+        if xs:
+            out.append(sketch(xs[0], h=4, full=False))
+            cards = []
+            for c in codes:
+                k = len(entries_for(c))
+                if k:
+                    cards.append(f'<a href="#d-{c.lower()}">{c}</a> ({num(k)})')
+            if cards:
+                out.append(f'<p class="note">{e(say("k_move_cards", "Each sketch of this move stands once, on its decision’s card. The cards, with their count of sketches"))}: ' + ', '.join(cards) + '.</p>')
         owed = [c for c in codes if c not in drawn and I['map']['bundles'][c].get('sketch') and owes(c)]
         if owed:
             out.append(gap(f'No sketch for {listed(owed)} is in the manifests at this build.'))
@@ -647,7 +739,8 @@ def board_lines():
         ran = f'{MONTHS[int(m.group(2)) - 1]} {int(m.group(3))}, {m.group(1)}, {m.group(4)} UTC' if m else C['ran']
         tested.append(e(f'This board in one browser ({ran}), on a copy wrapped as the host wraps it: axe {C["axe_total"]} violations at '
                         f'{listed([n(w) for w in C["widths"]])} px in the light and the dark theme; sideways scroll {C["overflow_total"]}; '
-                        f'{C["links"]} in-page links, {C["broken"]} unresolved; {C["imgs"]} pictures, {C["unloaded"]} not loaded, {C["upscaled"]} drawn larger than their stated size.'))
+                        f'{C["links"]} in-page links, {C["broken"]} unresolved; {C["imgs"]} pictures, {C["unloaded"]} not loaded, {C["upscaled"]} drawn larger than their stated size.'
+                        + (' The page stands ' + listed([f'{n(h)} px tall at {n(int(w))} px' for w, h in C['heights'].items() if h]) + '.' if C.get('heights') else '')))
     not_tested = [e(say('nt_browsers', 'This board in Safari, Firefox or a screen reader, at 1,024 px, and inside the host’s real wrapper (the check copies its base style).'))]
     if not C:
         not_tested.insert(0, e(say('nt_check', 'This board’s browser check (axe, sideways scroll, links, pictures): not yet run on this build.')))
@@ -674,10 +767,13 @@ def sec_tested():
 # ================================================================ page
 
 CSS_EXTRA = G4.CSS_EXTRA + r'''
-.cmp { gap: 28px 32px }
-.cmp > .pic { max-width: 100% }
-.cmp > .pic figcaption { max-width: min(46rem, 100%) }
-.todayrow > .pic { flex: 0 1 300px }
+.cmp { gap: 28px 24px }
+/* BM-1 (the creative director's board review): a figure is as wide as its picture, its caption held inside it */
+.cmp > .pic { flex: 0 1 auto; width: max(calc(var(--w) + 2px), min(240px, 100%)); max-width: 100%; min-width: 0 }
+.cmp > .pic figcaption { max-width: none }
+.cmp.col { flex-direction: column; flex-wrap: nowrap }
+@media (min-width: 1100px) { .cmp.fit { flex-wrap: nowrap } .cmp.fit > .pic { flex: 0 1 calc(var(--w) + 2px); width: auto } }
+.todayrow > .pic { flex: 0 1 300px; width: 300px }
 .dn { display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums }
 .move { margin-top: 48px; padding-top: 4px; border-top: 1px solid var(--rule) }
 .dcard { margin-top: 56px; padding: 20px 0 8px; border-top: 3px solid var(--ink) }
@@ -826,6 +922,9 @@ assert _SIZED in G4.CHECK_JS, 'Gate 4’s check changed its picture-size line'
 # a picture as wide as the window draws at the column's width, so this board counts only a picture drawn larger than its size
 CHECK_JS = G4.CHECK_JS.replace(_SIZED, "sized_off: imgs.filter((i) => i.clientWidth - +i.getAttribute('width') > 0.5).map((i) => `${i.getAttribute('src')} ${i.clientWidth} for ${i.getAttribute('width')}`),"
                                " narrowed: innerWidth >= 1440 ? imgs.filter((i) => +i.getAttribute('width') - i.clientWidth > 0.5).length : 0,").replace('The Gate 4 board', 'The elevation board').replace('gate4_build.py', 'elevation_board_build.py')
+_OVER = 'return { overflow: de.scrollWidth - de.clientWidth,'
+assert _OVER in CHECK_JS, 'Gate 4’s check changed its result line'
+CHECK_JS = CHECK_JS.replace(_OVER, 'return { height: de.scrollHeight, overflow: de.scrollWidth - de.clientWidth,')   # the page's height at each width
 
 
 def browser_check(args):
@@ -855,7 +954,7 @@ def browser_check(args):
             'axe_total': sum(len(x['axe']) for x in runs), 'overflow_total': sum(max(0, x['overflow']) for x in runs),
             'links': runs[0]['links'], 'broken': max(len(x['broken']) for x in runs), 'imgs': runs[0]['imgs'],
             'unloaded': max(len(x['unloaded']) for x in runs), 'upscaled': max(len(x.get('sized_off', [])) for x in runs),
-            'narrowed_at_1440': max(x.get('narrowed', 0) for x in runs), 'runs': runs, 'page_sha256': hashlib.sha256(src.encode()).hexdigest(), 'body_sha': body_sha(src)}
+            'narrowed_at_1440': max(x.get('narrowed', 0) for x in runs), 'heights': {str(x['width']): x.get('height') for x in runs if x['scheme'] == 'light'}, 'runs': runs, 'page_sha256': hashlib.sha256(src.encode()).hexdigest(), 'body_sha': body_sha(src)}
     (CHECK_DIR / 'check-results.json').write_text(json.dumps(summ, indent=1))
     print(json.dumps({k: v for k, v in summ.items() if k != 'runs'}))
     for x in runs:
