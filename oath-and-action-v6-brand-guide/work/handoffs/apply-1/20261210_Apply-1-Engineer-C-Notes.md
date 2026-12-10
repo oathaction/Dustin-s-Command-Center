@@ -17,6 +17,7 @@ Hand-over lines, each with its time from the clock.
 - **chapter 19: done, 02:57 UTC.** FE10-03, FE10-17 (as R11 rules it), B14 (the map's four rows, the counts, the matrix's five rows, the scripts) and the editor's three sentences (FE10-04). Files: `stage_c_ch19_build.py`, the new results file `work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json`, `work/build/guide/chapters/19-accessibility.json`, `manifest-accessibility.json`, `s-19-criteria.html`, `s-19-opener.html`, `s-19-matrix.html`, `s-19-devices.html`, `s-19-results.html`. `--check` passes. The opener reads 50 met and 5 not used today.
 - **`phase3_ch13_build.py`: done, 02:57 UTC.** FE2-15 and the editor's three sentences for chapter 13's plates (FE10-04). Files: the generator, `s-13-opener.html`, `manifest-evidence.json`.
 - **`stage_b_ch12_systems_build.py`: done, 02:57 UTC**, for the one alt the main session gave me (`s-12-owner-correct`, FE10-04). A dry run showed the generator current before the edit; the run moved `manifest-systems.json` alone.
+- **after 02:57 UTC, done at 03:14 UTC, everything but B37.** (1) The token tests ran on 6.0.0-gate3.3 at the main session's word and all six steps pass, so chapter 19's results plate prints them as tested (files: `work/build/tests/tokens/20261106_Token-Test-Results.json`, the results file, `stage_c_ch19_build.py`, `s-19-results.html`, `s-19-matrix.html`). (2) The editor's words from 02:46 UTC are typed: the Documents row's command, the device scripts' row, and "first screens" on a row of three phones (`phase4_ch20_build.py`, `phase4_ch21_build.py`, `s-20-6-correct.html` to `s-20-8-correct.html`, `s-21-home.html`, `s-21-reform.html`, `s-21-register.html`, `s-21-loop.html`). (3) The editor's entry 32, FE13-16 (d): Rule 11.16's start line reads "Start at the concentration of household wealth" (`apply_systems_ch11_ui.py`, `s-11-16-correct.html`, `s-11-16-failure.html`); the kit's marks tool prints the same bytes after it. From here I touch only B37's files: `stage_c_ch26_build.py`, `token_table_build.py` and what the two write.
 - FE13-17: one of its three parts is made, by the editor (the legend line); two are not made here and have register rows below.
 - `stage_a_identity_s08.py` and `stage_b_identity_ch12.py`: done, 02:27 UTC. The two alts of FE13-07, part 2. I ran the identity chain under the lock and put back the five files D4-222 names from copies taken before the run; a hash of 970 output files before and after shows `manifest-identity.json` alone changed, by the two alts.
 
@@ -90,6 +91,8 @@ I build form 1 for chapters 20 and 21 unless DD's Specs, AL's Rulings or the mai
 
 **Q-EC5, for the main session: the token tests have not run on tokens 6.0.0-gate3.3.** `work/build/tests/tokens/20261106_Token-Test-Results.json` records its last run as November 12, 2026 on 6.0.0-gate3.2. I did not run them (the results file has no writer in this chat). The results plate lists them under Not tested.
 
+*Answered at 02:57 UTC.* The main session made me the results file's writer for one run. I ran `python3 -I work/build/tests/tokens/run_token_tests.py` under the lock on December 10, 2026: all six steps pass on 6.0.0-gate3.3 (545 tokens; 233 semantic color cells; 44 of 44 planted faults caught; Style Dictionary 5.8.0 agrees with the build; the render check in Chromium lists no failure). I changed no token and no test. The results plate's Contrast line now carries the run with its date, and the "token tests" row left Not tested.
+
 **Q-EC3, for DD: FE13-19 as written made the plate worse, so I built its nearest sound form. Please look.** With `white-space:nowrap` alone, the table's two token columns took 273 and 337 px at 1440 px and the "How to draw it" column fell to 92 px: the plate grew from 1,871 px to 5,022 px with one or two words a line (`a1/EC/shots/marks-1440.png`, and the measures in `a1/EC/marks-variants-*.json`). What I built instead, all in `s_marks_table()`: the names stay whole; the words column keeps a floor of 16.5rem, the width it has today; the plate's manifest entry takes `breakout`, so from 80em it takes the room to its left as Rule 26.7's table does and all four columns show with no scroll at 1440 px (1,799 px tall, columns 103, 264, 273 and 337 px); between 40rem of plate width and that room, the frame scrolls sideways, as the finding says. Stacked (plate width of 40rem or less, which is 1024, 390 and 360 px today), a name moves to a line of its own and breaks only where it is wider than the plate, which happens to one name at 360 px. If you would sooner keep the plate in its column and let it scroll at 1440 px (241 px sideways), the change is one line: drop the `breakout` key.
 
 ## Routine calls
@@ -149,6 +152,10 @@ FE13-07, part 1, will run over too, by my dry run: the six readable plates gain 
 - The new rules moved to style blocks of their own, so each plate's block is shared again (chapters 11, 20, 21, 24): +240 bytes in 16 changed file(s) of 16 named (EC). The fragments gain 15 bytes each and the page gives back about 6,400.
 - FE10-04 with FE13-06 (s-12-owner-correct's description): -1,352 bytes in 1 changed file(s) of 1 named (EC)
 
+- FE10-03, the token tests' line in the results plate, with the editor's words for the Documents row's command: +83 bytes in 3 changed file(s) of 3 named (EC)
+- B33, "first screens" on a row of more than one frame (chapters 20 and 21): +7 bytes in 7 changed file(s) of 7 named (EC)
+- FE13-16 (d), Rule 11.16's start line takes 'the' (the editor's entry 32): +8 bytes in 2 changed file(s) of 2 named (EC)
+
 FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320. The ranking is 1,000 bytes of script (it orders rows and groups and restores both), the line and its style 400, and the status line's margin 150.
 
 ## Not made
@@ -158,7 +165,7 @@ FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320.
 | A1-EC-1 | FE13-17 (register CD14d-S3) | `s-23-11` at 75 percent; the overlay the kit draws (`work/build/app-kit/lib.mjs`, `overlay()`) | The graphics-safe line's stroke touches the foot of L8's O at the plate's scale | Draw the overlay's stroke inside its box | The stroke lives in a kit file, which Apply 1 does not change (DR-470) | Open, for Apply 2 |
 | A1-EC-2 | FE13-17 (register CD14d-S4) | `s-23-10`; the story frame the kit draws (A36, view `story`) and the hook that places it (`work/build/app-kit/tools/app_plates.py`) | A 1 px Newsprint seam under the story's Charcoal band at twice size. The frame's height at the plate's scale is a fraction of a pixel (1,281.188 px at 1440 px), and the band ends on that edge | Snap the frame's foot to a whole pixel in the hook, or give the frame the band's color behind its last row | The band and the frame live in kit files. On the plate's side I found no sound fix: the frame's top edge is a fraction too, so a width that gives a whole height does not help. At 1x on my build the foot's rows are Charcoal down to the border, so I did not see the seam; I took no capture at 2x | Open, for Apply 2 |
 | A1-EC-3 | FE13-17 (register CD14d-S2) | `s-23-22`, `s-23-24`; the legend lines the kit writes into plates A33 and A37 from chapter 23's page words | The page still prints two legend lines that differ only in a width | None here: the editor's one line is in `phase4_ch23_build.py` | The line reaches the page when the kit draws A33 and A37 again, in the close's run orders | Open until the close |
-| A1-EC-4 | FE10-03 | Chapter 19's results plate | The token tests last ran on November 12, 2026 on tokens 6.0.0-gate3.2, and the sprite and font comparisons are not among the December 9 files | Run `work/build/tests/tokens/run_token_tests.py` on 6.0.0-gate3.3 before the plate prints from the final build | The token tests' results file has no writer in this chat | Open, for the main session |
+| A1-EC-4 | FE10-03 | Chapter 19's results plate | The token tests last ran on November 12, 2026 on tokens 6.0.0-gate3.2, and the sprite and font comparisons are not among the December 9 files | Run `work/build/tests/tokens/run_token_tests.py` on 6.0.0-gate3.3 before the plate prints from the final build | The token tests' results file has no writer in this chat | Made at 02:58 UTC: the main session gave me the file for one run, and all six steps pass on 6.0.0-gate3.3. The sprite and font comparisons still did not run and stay under Not tested on the plate |
 
 ## Tested
 
@@ -188,6 +195,10 @@ FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320.
 - The per-figure bytes of my scratch build against version 21's, before and after the style block fix (above).
 - `stage_b_ch12_systems_build.py`, dry-run into scratch before the edit: every file it writes equal to the project's.
 
+- The token tests, run once under the lock on December 10, 2026: six steps, all pass, on tokens 6.0.0-gate3.3. After the run `git status` showed the results file alone changed under `work/build/tests/`.
+- After the last reruns of chapters 19, 20 and 21: chapter 19's `--check` current; `--page-words all` of chapters 20 and 21 print the same bytes as before my first edit (SHA-256 `2ab4d79f…0f28` and `c334a69f…c6c4`).
+- The editor's entry 32: a dry run of chapter 11 into scratch differed in `s-11-16-correct.html` and `s-11-16-failure.html` alone, by four bytes each; the kit's marks tool printed the same SHA-256 after the run.
+
 ## Not tested
 
 - Chapters 11 and 19 at 390, 1024 and 360 px after B14 and FE13-07; the six tracker plates with a screen reader; axe on any of my changed plates (the guide check is the main session's to run).
@@ -195,3 +206,4 @@ FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320.
 - FE13-19 at 1024 and 360 px on the built plate (measured there only as injected variants, before the final form was written).
 - The token table's ranking with a screen reader, and Copy after a ranked search (B37 changes Copy next).
 - 1024 and 360 px for chapter 26's changes.
+- No page build and no browser has seen the reruns after 02:57 UTC (the token tests' line, the Documents command, "first screens", Rule 11.16's start line). Each is a change of words inside a plate that was probed before it.

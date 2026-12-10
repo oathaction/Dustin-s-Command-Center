@@ -2606,10 +2606,11 @@ async function findAudit(page) {
       if (f.hasAttribute('role') || f.hasAttribute('aria-label')) why.push(`${which} carries a role or a name; the search element is the landmark`);
       for (const el of f.querySelectorAll('[id]')) { if (ids.has(el.id)) why.push(`the id ${el.id} stands in both copies`); ids.add(el.id); }
     }
-    const shown = all.filter((f) => f.getClientRects().length);
+    const seen = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+    const shown = all.filter(seen);
     const bar = document.querySelector('.find--bar'), menuBtn = document.getElementById('menubtn');
     const n = document.querySelector('.rule .rid-n');
-    return { copies: all.length, shown: shown.length, bar: !!bar && bar.getClientRects().length > 0, menuBtn: !!menuBtn && menuBtn.getClientRects().length > 0, why, rule: n ? n.textContent.trim() : null };
+    return { copies: all.length, shown: shown.length, bar: !!bar && getComputedStyle(bar).display !== 'none', menuBtn: !!menuBtn && menuBtn.getClientRects().length > 0, why, rule: n ? n.textContent.trim() : null };
   });
   if (!info.copies) return { problems, copies: 0 };   // a page built before the search
   info.why.forEach(add);
@@ -2622,11 +2623,13 @@ async function findAudit(page) {
   const read = () => page.evaluate((sel) => { const i = document.querySelector(sel), f = i.closest('search'), list = f.querySelector('.find-list');
     return { value: i.value, status: f.querySelector('.find-status').textContent, hrefs: [...list.querySelectorAll('a')].map((a) => a.getAttribute('href')), listHidden: list.hidden || !list.getClientRects().length,
       clearShown: !f.querySelector('.find-clear').hidden, focus: document.activeElement === i, menuOpen: !!(document.getElementById('menu') || {}).open }; }, sel);
-  const shownNow = await page.evaluate((sel) => document.querySelector(sel).getClientRects().length > 0, sel);
+  const shownNow = await page.evaluate((sel) => { const el = document.querySelector(sel); return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; }, sel);
   if (!shownNow) { add(`${inMenu ? 'the menu\'s' : 'the masthead\'s'} search does not show, so no reader can reach it`); return { problems, copies: info.copies }; }
   const out = { problems, copies: info.copies, copy: inMenu ? 'menu' : 'masthead' };
+  const type = async (words) => { try { await page.fill(sel, words, { timeout: 5000 }); return true; } catch (e) { add(`the field could not be typed into: ${String(e.message || e).split('\n')[0].slice(0, 80)}`); return false; } };
   if (info.rule) {
-    await page.fill(sel, info.rule); await page.waitForTimeout(380);
+    if (!(await type(info.rule))) return out;
+    await page.waitForTimeout(380);
     const r = await read(); out.byNumber = { asked: info.rule, status: r.status, links: r.hrefs.length };
     const m = /^(\d+) rules? match(?:es)? \u201c(.*)\u201d\.$/.exec(r.status);
     if (!r.hrefs.includes('#rule-' + info.rule.replace('.', '-'))) add(`typing the rule number ${info.rule} brings no link to that rule`);
@@ -2635,7 +2638,8 @@ async function findAudit(page) {
     if (!r.clearShown) add('Clear the search does not show while the field holds text');
     if (!r.focus) add('focus left the field while the results were written');
   }
-  await page.fill(sel, 'zzqxj'); await page.waitForTimeout(380);
+  if (!(await type('zzqxj'))) return out;
+  await page.waitForTimeout(380);
   const none = await read(); out.none = none.status;
   if (none.status !== 'No rule matches \u201czzqxj\u201d. Check the spelling or try one word.') add(`a word no rule holds brings the status line "${none.status.slice(0, 70)}"; it gives the advice in the same line`);
   if (none.hrefs.length || !none.listHidden) add('a word no rule holds still shows a list of results');
@@ -2644,7 +2648,8 @@ async function findAudit(page) {
   if (esc.value !== '' || esc.status !== '' || !esc.focus) add('Escape did not empty the field and its status line with focus kept in the field');
   if (inMenu && !esc.menuOpen) add('Escape in a field that holds text closed the menu; the first Escape empties the field and the dialog stays open');
   if (inMenu) { await page.keyboard.press('Escape'); await page.waitForTimeout(150); if ((await read()).menuOpen) add('a second Escape, with the field empty, did not close the menu'); }
-  await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0, 0); });
+  // the page goes back as the next check expects it: the menu closed, nothing focused, the top of the page
+  await page.evaluate(() => { const m = document.getElementById('menu'); if (m && m.open) m.close(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0, 0); });
   return out;
 }
 

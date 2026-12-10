@@ -727,7 +727,7 @@
       : 'No rule matches \u201c' + q + '\u201d. Check the spelling or try one word.';
   }
   $$('search.find').forEach(function (f) {
-    var input = $('input', f), clear = $('.find-clear', f), panel = $('.find-panel', f), box = f.closest('dialog'), timer = null, escAt = 0;
+    var input = $('input', f), clear = $('.find-clear', f), panel = $('.find-panel', f), box = f.closest('dialog'), timer = null, esc = false;
     function show(on) { if (panel) panel.hidden = !on; }
     function reset() { clearTimeout(timer); input.value = ''; clear.hidden = true; renderFind(f, ''); show(false); input.focus(); }
     input.addEventListener('input', function () {
@@ -739,11 +739,13 @@
       timer = setTimeout(function () { renderFind(f, q); }, 200);
     });
     // Escape empties a field that holds text; in the menu the dialog then stays open, and the next Escape closes it
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { e.preventDefault(); escAt = Date.now(); reset(); } });
-    // (the dialog's own cancel is held back in the same case alone, since browsers differ on what the key event stops;
-    // with focus anywhere else in the menu, Escape closes it at once)
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) { e.preventDefault(); esc = true; setTimeout(function () { esc = false; }, 0); reset(); }
+    });
+    // (the dialog's own cancel is held back for that same press alone, since browsers differ on what the key event
+    // stops; with the field empty, or with focus anywhere else in the menu, Escape closes it at once)
     if (box) box.addEventListener('cancel', function (e) {
-      if (Date.now() - escAt < 300 || (document.activeElement === input && input.value)) { e.preventDefault(); if (input.value) reset(); }
+      if (esc || (document.activeElement === input && input.value)) { e.preventDefault(); if (input.value) reset(); }
     });
     clear.addEventListener('click', reset);
     if (panel) {
