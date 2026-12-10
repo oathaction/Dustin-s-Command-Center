@@ -1011,6 +1011,12 @@
    "specimen": "s-02-sound",
    "label": "How we sound",
    "caption": "Our fifth edition named four qualities of the voice. Each one now has rules that teach it."
+  },
+  {
+   "after_rule": "02.23",
+   "specimen": "s-02-holds",
+   "label": "What a piece of ours holds",
+   "caption": "Each row names the rule to read and quotes a line of ours that holds the thing, with the place the line stands."
   }
  ],
  "sources": [

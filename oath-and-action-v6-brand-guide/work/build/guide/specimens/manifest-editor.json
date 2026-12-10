@@ -491,7 +491,7 @@
   "chapter": "02",
   "rule": null,
   "width_px": null,
-  "alt": "Our four locked lines and the order of the pillars, word for word. Tagline: A country that answers to its people. Mission: Help people understand and improve the rules that shape their lives. Reader promise: We explain how a decision is made and give you a practical way to take part. Editorial commitment: Clarity is our duty. Action is our promise. Pillars, in order: Explain, Track, Connect, Act.",
+  "alt": "A line before and after Rule 02.19, to show the voice at work. Before: Make your voice heard! After: Before they vote, let the officials who decide know what you think. Our four locked lines and the order of the pillars, word for word. Tagline: A country that answers to its people. Mission: Help people understand and improve the rules that shape their lives. Reader promise: We explain how a decision is made and give you a practical way to take part. Editorial commitment: Clarity is our duty. Action is our promise. Pillars, in order: Explain, Track, Connect, Act.",
   "illustrative": false,
   "notes": "Gate 2 fix pass, CD-S1: chapter 02's opener, the brand lines as live text. The locked lines from Master Brief section 3, set in Lora Italic at the quote style with the hung opening mark of Rule 06.7; the pillars in the intro style at 600 with arrows hidden from screen readers, as the cover sets them.",
   "readable": true
@@ -898,6 +898,16 @@
   "notes": "",
   "readable": true,
   "label": "How we sound"
+ },
+ "s-02-holds": {
+  "chapter": "02",
+  "rule": null,
+  "width_px": null,
+  "alt": "A table of six rows, each with a thing a piece holds, the rule to read and a line of ours with the place it stands.",
+  "illustrative": false,
+  "notes": "Apply 1, B12 (FE4-06): a new extra after How we sound. Three lines are invented and carry the Illustrative label beside them (the person and the number from Research brief 01, the step from Rule 01.22's process piece). The House vote is real: Congress.gov, S. 146, 119th Congress, actions, April 28, 2025, read by the research lead on December 10, 2026.",
+  "readable": true,
+  "label": "What a piece of ours holds"
  },
  "s-02-24-correct": {
   "chapter": "02",

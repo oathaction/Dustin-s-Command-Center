@@ -330,9 +330,29 @@ def build(book):
               ".sp{box-sizing:border-box;padding:16px}@media (min-width:48em){.sp-flow{padding:24px}}")
     op_dl = "".join(f'<div><dt>{e(a)}</dt><dd class="lk">{e(b)}</dd></div>' for a, b, _ in op_rows)
     op_dl += f'<div><dt>Pillars, in order</dt><dd class="pl">{op_pill}</dd></div>'
-    A("s-02-opener", f'<div class="ed op2"><p class="opt">Our four locked lines and the order of the pillars, word for word.</p><dl class="opl">{op_dl}</dl></div>',
-      css=(OPBASE, OPCSS), rule=None, readable=True,
-      alt=("Our four locked lines and the order of the pillars, word for word. Tagline: " + LOCKED["tagline"] + " Mission: " + LOCKED["mission"]
+    # Apply 1, B12 (FE4-13; the design director's Spec 7 b): Rule 02.19's pair stands first in the opener, so a reader
+    # hears the voice at work before reading the locked lines. Its words come from W19's approved before and after, with no
+    # edit marks, since the opener carries no key for them. The two boxes sit side by side from 48em and stack below it.
+    w19 = next(r for r in W if r["id"] == "W19")
+    op_before, op_after = plain(w19["before"]), plain(w19["after"])
+    if w19.get("illustrative") or (op_before, op_after) != ("Make your voice heard!", "Before they vote, let the officials who decide know what you think."):
+        raise SystemExit("W19's pair no longer holds the two lines the opener's pair was approved with (B12, FE4-13)")
+    OPPAIR_LINE = "A line before and after Rule 02.19, to show the voice at work."
+    op_pair = (f'<p class="opt">{e(OPPAIR_LINE)}</p><div class="opp">'
+               f'<figure class="ex before"><figcaption class="exh"><span class="chip">Before</span></figcaption><p class="q">{e(op_before)}</p></figure>'
+               f'<figure class="ex after"><figcaption class="exh"><span class="chip solid">After</span></figcaption><p class="q">{e(op_after)}</p></figure></div>')
+    OPPAIR_CSS = (".ed.op2 .opp{display:grid;gap:8px;margin:0 0 24px}"
+                  "@media (min-width:48em){.ed.op2 .opp{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px}}"
+                  ".ed.op2 .ex{margin:0;padding:12px 16px;border:1px solid var(--oa-color-border-hairline);background:var(--oa-color-surface-newsprint)}"
+                  ".ed.op2 .ex.after{background:var(--oa-color-surface-white);border-color:var(--oa-color-border-strong)}"
+                  ".ed.op2 .exh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}"
+                  + flow(".ed.op2 .q", "intro") + ".ed.op2 .q{margin:0}"
+                  f".ed.op2 .chip{{display:inline-block;{fx('label')};text-transform:uppercase;line-height:1.2;padding:5px 8px;border:1px solid var(--oa-color-border-strong);white-space:nowrap}}"
+                  ".ed.op2 .chip.solid{background:var(--oa-color-action-primary-fill);color:var(--oa-color-action-primary-label);border-color:var(--oa-color-action-primary-fill)}")
+    A("s-02-opener", f'<div class="ed op2">{op_pair}<p class="opt">Our four locked lines and the order of the pillars, word for word.</p><dl class="opl">{op_dl}</dl></div>',
+      css=(OPBASE, OPCSS, OPPAIR_CSS), rule=None, readable=True,
+      alt=(f"{OPPAIR_LINE} Before: {op_before} After: {op_after} "
+           "Our four locked lines and the order of the pillars, word for word. Tagline: " + LOCKED["tagline"] + " Mission: " + LOCKED["mission"]
            + " Reader promise: " + LOCKED["promise"] + " Editorial commitment: " + LOCKED["commitment"]
            + " Pillars, in order: Explain, Track, Connect, Act."),
       notes="Gate 2 fix pass, CD-S1: chapter 02's opener, the brand lines as live text. The locked lines from Master Brief section 3, "
@@ -528,6 +548,55 @@ def build(book):
                                                         css=(BASE, SCSS), rule=None, readable=True, label="How we sound",
                                                         alt="Our fifth edition's four qualities of voice and where each now lives. Plain and active: writing rules W01 to W04. Sourced: house rule H04 and chapter 13. Nonpartisan: Rules 01.1 to 01.20 with house rules H10 and H12. One next step: Rule 02.24 and Rules 01.22 and 01.23."),
                    "label": "How we sound", "caption": "Our fifth edition named four qualities of the voice. Each one now has rules that teach it."})
+
+    # Apply 1, B12 (FE4-06). Six things a piece of ours holds, each with the rule to read and a line of ours with the place
+    # it stands. The opening line and the caption claim no rule "asks for" a thing: Rule 13.8 labels an invented person and
+    # asks for none, and house rule H04 sources a number. Every rule number is one the guide has. The research lead read
+    # each quoted line in its place on December 10, 2026 (fact F10): line 5 stands on slide 4 of the carousel the kit
+    # draws for Rule 23.7, and line 6 on Rule 01.22's plate (Rule 02.24's own plate holds a longer line).
+    rl = lambda n: f'<a href="#rule-{n.replace(".", "-")}">Rule {n}</a>'
+    HOLDS = [
+        ("A question a reader would ask", f'{rl("16.10")} and {rl("20.7")}',
+         "Why is my electric bill going up?", False,
+         f'The headline of chapter 01’s Explain piece, from our systems atlas’s everyday answer on electric and utility bills.'),
+        ("The office that decides", f'{rl("02.2")} and {rl("02.25")}',
+         "A regulator or a board approves your rate.", False,
+         f'The rewrite in {rl("02.2")}.'),
+        ("One person or household the rule touches", f'{rl("13.8")}, for the label on an invented one',
+         "Maria T., a resident and home health aide", True,
+         "Research brief 01, page 5, in chapter 24."),
+        ("What it costs or changes, as a number", '<a href="#s-02-22-correct--h04">House rule H04</a>, for a real number’s source',
+         "She is free for none of the 40 hours a week the service is open.", True,
+         "Research brief 01, page 7, in chapter 24."),
+        ("What happened, in order, with dates", f'{rl("11.1")} and {rl("23.7")}',
+         "The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting.", False,
+         f'Slide 4 of our carousel on S. 146, under {rl("23.7")}. Source: Library of Congress, Congress.gov, S. 146, 119th '
+         'Congress, actions, January 16 to May 19, 2025, United States. Retrieved December 10, 2026. The House voted on '
+         'April 28, 2025.'),
+        ("One step, with its date", rl("02.24"),
+         "Send a written comment by 5 p.m. Wednesday, March 3, 2027.", True,
+         f'The process piece in {rl("01.22")}.'),
+    ]
+    HOLDS_LINE = "Six things a reader can use. Each row gives the rule to read and a line of ours that holds the thing."
+    HOLDS_CSS = (f".ed .hopt{{{fx('caption')};color:var(--oa-color-text-secondary);margin:0 0 12px;max-width:40rem}}"
+                 ".ed .holds>thead th:nth-child(1){width:28%}.ed .holds>thead th:nth-child(2){width:22%}"
+                 f".ed .holds th[scope=row]{{{fx('body-small', weight='700')}}}"
+                 f".ed .holds td:nth-child(3){{min-width:14rem;{fx('body')}}}@media (max-width:47.99em){{.ed .holds td:nth-child(3){{min-width:0}}}}"
+                 ".ed .holds a{color:inherit}"
+                 f".ed .holds .hsrc{{{fx('caption')};color:var(--oa-color-text-secondary);margin:4px 0 0}}")
+    holds_rows = "".join(
+        f'<tr><th scope="row">{e(a)}</th><td data-k="The rule">{b}</td><td data-k="A line of ours"><span class="lk">{e(q(c))}</span>'
+        f'{" " + ill() if il else ""}<p class="hsrc">{d}</p></td></tr>' for a, b, c, il, d in HOLDS)
+    extras.append({"after_rule": "02.23", "specimen": A("s-02-holds",
+        f'<div class="ed"><p class="hopt">{e(HOLDS_LINE)}</p><table class="holds stack"><thead><tr><th scope="col">What it holds</th>'
+        f'<th scope="col">The rule</th><th scope="col">A line of ours</th></tr></thead><tbody>{holds_rows}</tbody></table></div>',
+        css=(BASE, HOLDS_CSS), rule=None, readable=True, label="What a piece of ours holds",
+        alt="A table of six rows, each with a thing a piece holds, the rule to read and a line of ours with the place it stands.",
+        notes="Apply 1, B12 (FE4-06): a new extra after How we sound. Three lines are invented and carry the Illustrative label beside them "
+              "(the person and the number from Research brief 01, the step from Rule 01.22's process piece). The House vote is real: "
+              "Congress.gov, S. 146, 119th Congress, actions, April 28, 2025, read by the research lead on December 10, 2026."),
+        "label": "What a piece of ours holds",
+        "caption": "Each row names the rule to read and quotes a line of ours that holds the thing, with the place the line stands."})
 
     END = (f".ed.end .wycd{{{fx('h4')};margin:0 0 10px}}.ed.end .step{{margin:0 0 12px}}.ed.end .asks{{display:flex;flex-wrap:wrap;gap:10px}}"
            f".ed.end .story{{{fx('body')};margin:0 0 4px}}"
