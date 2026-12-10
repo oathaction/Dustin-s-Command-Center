@@ -117,6 +117,7 @@ def not_made():
         if not m:
             continue
         for line in m.group(0).splitlines():
+            line = re.sub(r"^\d+\.\s+(?=\S+ \|)", "| ", line)      # a numbered row, as one owner wrote them
             if not line.startswith("|") or set(line) <= set("|- "):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split("|")]

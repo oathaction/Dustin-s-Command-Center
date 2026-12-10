@@ -214,6 +214,66 @@
    "status": "Open"
   },
   {
+   "owner": "Dataviz",
+   "code": "A1-DV-1",
+   "source": "B17 (FE11-03), DR-466",
+   "where": "Chart S08, Rule 14.49: `labels.categories[0].label` and `[1].label` in `work/build/chart-kit/specs/s08.json`, drawn by `work/build/chart-kit/forms/unit-chart.js`",
+   "wrong": "The key and the two row headings still read \"Toward voters\" and \"Away from voters\". The form gives its label column the width of the longest heading. \"Coded away from voters by the atlas\" measures 266 px against today's 129 px, so the column grows from 166 to 302 px at every desk width. Every square moves at 390 of the 614 widths (480 to 869 px), the drawing at 720 px grows from 386 to 573 px, the year label 2013 drops out at 869 px, and the kit fails the spec: \"sweep: layout guard: texts overlap: \"0\" and \"12\" (at 69 of the widths from 256 to 869 px: 480 to 548)\"",
+   "fix": "In the form, wrap each heading inside the column today's words set, which gives the words about 130 px a line, or set \"Coded by the atlas\" once above the two headings. Then set the spec's two labels and its two lines under \"Notes in the chart\" to match",
+   "why": "The brief stops a word change that moves a mark, and the fix is in a kit file",
+   "status": "Open, for chat 17's chart pass"
+  },
+  {
+   "owner": "Dataviz",
+   "code": "A1-DV-2",
+   "source": "B17 (FE11-03)",
+   "where": "Chart S09, Rule 14.38: `work/build/chart-kit/specs/s09.json`",
+   "wrong": "The finding names S09 with S03 and S08. S09 draws the atlas's history, 24 events on four threads, from `v7-history-events.json`, which has no direction column. The chart prints \"toward voters\" and \"away from voters\" nowhere, so it has no key or heading to change, and the reading guide's first sentence would describe a code the chart does not show",
+   "fix": "None needed. S09's title, measure line and notes already say the atlas chose and named the events. The board says B17 reaches S03, S08 and Rule 13.11's plate",
+   "why": "The words name nothing on this chart; the main session and ED agreed",
+   "status": "Open, for Dustin's eye on the board"
+  },
+  {
+   "owner": "Dataviz",
+   "code": "A1-DV-3",
+   "source": "B17 (FE11-03)",
+   "where": "Chart S03, Rule 14.15: `reading_guide` in `work/build/chart-kit/specs/s03.json`",
+   "wrong": "The approved second sentence, \"The table lists every entry, so you can count them another way.\", is false on S03, whose table holds counts by instrument",
+   "fix": "Made in the nearest true form: \"The table under Rule 14.49’s chart lists every entry, so you can count them another way.\"",
+   "why": "Made with four more words; listed here because the words differ from the ones Dustin approved",
+   "status": "Made and signed by ED; open for Dustin's eye on the board"
+  },
+  {
+   "owner": "Dataviz",
+   "code": "A1-DV-4",
+   "source": "B17 (FE11-03)",
+   "where": "Chart S08: `table.columns[4]`, the Direction column of the table",
+   "wrong": "The table's cells still read \"Toward voters\" and \"Away from voters\" under the heading \"Direction\", so a reader of the table alone is not told whose codes they are. The approved words name one direction each and cannot head a column of five values",
+   "fix": "With row 1, in chat 17: a heading such as \"Direction, coded by the atlas\", in ED's words",
+   "why": "The finding's words do not fit this heading, and it belongs with the key",
+   "status": "Open, for chat 17's chart pass"
+  },
+  {
+   "owner": "Dataviz",
+   "code": "A1-DV-5",
+   "source": "B19 (FE5-14), Rules 14.6 and 14.31",
+   "where": "Chart S27 and Rule 14.31's text",
+   "wrong": "The new title names no state, and the drawing still sets Montana and Utah in ink. Rule 14.31 says \"Where two series tie for the title’s point, draw both in ink\", and Rule 14.6 gives the context gray to \"each series the title does not name\". The first note and the reading guide now name the two states",
+   "fix": "Chat 17 or the editor: let Rule 14.31's sentence say \"the story’s point\", or leave it and accept the note as the place that names them. No mark needs to change",
+   "why": "A rule's text is the editor's, Rule 14.31's entry has no writer in this chat, and the title is as Dustin approved it",
+   "status": "Open, for chat 17's chart pass"
+  },
+  {
+   "owner": "Dataviz",
+   "code": "A1-DV-6",
+   "source": "B17 (FE11-03)",
+   "where": "Chart S03's table at 390 px",
+   "wrong": "The two new headings wrap to six and five lines in their narrow columns, where the old ones took three and two. The table scrolled sideways before and still does (about 440 px of table in a 326 px frame)",
+   "fix": "Chat 17: weigh a shorter heading for the table alone, or a wider first column",
+   "why": "The words are as approved, and the table's layout is the kit's",
+   "status": "Open, for chat 17's chart pass"
+  },
+  {
    "owner": "Design",
    "code": "DD-A1-1",
    "source": "FE1-11, B15",
