@@ -3,13 +3,13 @@
  "type": "atlas-page",
  "title": "Atlas home | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T16:50:57.313Z",
+ "written": "2026-12-10T17:30:57.477Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch21_build.py",
    "id": "A11",
-   "sha256": "6c36e0547350d8d5aae3a40731647cbe2ef9ce9314c8eca3190e7d30ca548421"
+   "sha256": "54b871fb5470749d3d8292727c02ebee53e36763924577d93ad6aacbadbc7666"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -55,9 +55,9 @@
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
   "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
   "work/build/app-kit/renderers/atlas-page.mjs": "23c27928ef62e284c1b1a5078c9950d55450b653e3620ac830ce37841667c0e0",
-  "work/build/app-kit/renderers/site-parts.mjs": "f5cf7879f60e04a28498473f3a2c7f65000d44d06691d7a88e162191e28943e6",
+  "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "c973fa5743bdc42a00a0df57cfdb18c026f6465943f8686de4e2d531c054fa2a",
+  "work/build/app-kit/renderers/web-site.mjs": "15be70aac470555338f75974db236d7a924133abf4a83efb1a5b87307ebd5dc8",
   "work/build/app-kit/specs/a17-atlas-home-every-variable.json": "18bd32c780199a536c45ba36a867eace5c4ee215ccda68ceb9c811c4eca0a260",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
@@ -80,7 +80,7 @@
   "work/build/guide/code/c-18-disclosure.js": "ebcdba473bf43a6a3694fd43acbfdde429ff9e3f6d197f896e810b43a3dc7250",
   "work/build/guide/code/c-18-filter-bar.css": "0b7c07d6aca6242ef6669c44989f2874ff09b8e3c91e1f428fc5f38a38114acb",
   "work/build/guide/code/c-18-filter-bar.js": "ade77e0863269fefa8d66f1a3ede86cc583fd9ffb7b64f9cd65067809169d70e",
-  "work/build/guide/code/c-18-id-chip.css": "a52349e4879ab6ae86472f86a05545c51903fb5b6cff5e67e988fd1f2918d0d3",
+  "work/build/guide/code/c-18-id-chip.css": "059dfb23f0818395efead402a03cd41131a9c9d6c4e879bec2d0688dd483dfe9",
   "work/build/guide/code/c-18-loop-stepper.css": "30b60a8fb013a550a2a38f3e0bbf335557226826395e6ee1d88871167ef263a1",
   "work/build/guide/code/c-18-loop-stepper.js": "d08d8c8be1af2410fdf461f57c53b9f30efb6bdcb38b146c6700e6dd2d1e54b6",
   "work/build/guide/code/c-18-masthead.css": "b2e2e49e15cf1b7610f212d4b75c0ec59e88aeb8447b973397ecb50e6569ab6b",
@@ -93,7 +93,7 @@
   "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
   "work/build/guide/code/c-18-toggle.css": "be593c8d244766953191d432d1d4df28b957b69e4aee2f67993c831421a06e9c",
   "work/build/guide/code/c-18-toggle.html": "7c0e6280a941c626301d94cd9f31f7067e37fe7c0cbf05f6fd221d4d0b3c4395",
-  "work/build/guide/shell/guide-shell.css": "d5b2d53afb9dcf29ee44738f7b7cf1cf1dcd19464241b4c89583378b769c2a0e",
+  "work/build/guide/shell/guide-shell.css": "74d89a160da86d2a7e6596f28678fc71430e6af18ed8b0643893cee465292bdb",
   "work/build/scripts/phase-2/atlas_concepts_common.py": "6eadcd3bc942f562f36acd06963894427cff31354b852ca5caf7ec3a96b02da5",
   "work/build/scripts/phase-3/phase3_ch13_build.py": "12d4e67928b070a84042dcb91b047a90c03796c1a3f2f231d6d995109e578f6b",
   "work/build/scripts/phase-3/phase3_ch15_build.py": "7d5851507c9b9701759d8c879be9dc752179b0bb00f9407d3344cae571c5ad9f",
@@ -104,14 +104,14 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 85359,
+  "full": 85344,
   "placed": 61879,
   "rules_kept": 482,
   "rules_dropped": 106,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T16:51:52.365Z",
+  "ran": "2026-12-10T17:31:53.824Z",
   "pass": 48,
   "fail": 0,
   "first_fail": null,

@@ -41,7 +41,7 @@
   "appendix": 130581
  },
  "last_seen": {
-  "work/build/guide/chapters/18-components.json": 116903,
+  "work/build/guide/chapters/18-components.json": 117203,
   "work/build/guide/chapters/17-motion-and-states.json": 49192,
   "work/build/guide/specimens/s-17-lever-correct.html": 30232,
   "work/build/guide/specimens/manifest-identity.json": 59649,
@@ -101,7 +101,7 @@
   "work/build/guide/specimens/s-16-10-correct.html": 4330,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
   "work/build/guide/specimens/s-16-13-correct.html": 4358,
-  "work/build/guide/chapters/21-atlas.json": 56966,
+  "work/build/guide/chapters/21-atlas.json": 57127,
   "work/build/guide/specimens/s-21-1-correct.html": 1174,
   "work/build/guide/specimens/s-21-1-failure.html": 2999,
   "work/build/guide/specimens/s-21-10-correct.html": 1215,
@@ -137,23 +137,23 @@
   "work/build/guide/specimens/s-21-opener.html": 1816,
   "work/build/guide/specimens/s-21-reform.html": 3039,
   "work/build/guide/specimens/s-21-register.html": 3041,
-  "work/build/guide/specimens/manifest-atlas.json": 18991,
-  "work/build/app-kit/plates/a11.json": 242871,
+  "work/build/guide/specimens/manifest-atlas.json": 19088,
+  "work/build/app-kit/plates/a11.json": 243429,
   "work/build/app-kit/plates/a12.json": 145873,
   "work/build/app-kit/plates/a13.json": 441356,
   "work/build/app-kit/plates/a14.json": 191617,
   "work/build/app-kit/plates/a15.json": 148656,
-  "work/build/app-kit/plates/a16.json": 65106,
+  "work/build/app-kit/plates/a16.json": 65104,
   "work/build/app-kit/plates/a17.json": 66542,
   "work/build/app-kit/plates/a18.json": 55127,
   "work/build/app-kit/plates/a19.json": 19810,
-  "work/build/app-kit/plates/a20.json": 14023,
+  "work/build/app-kit/plates/a20.json": 14291,
   "work/build/app-kit/plates/atlas-page.css": 61879,
   "work/build/guide/code/c-18-loop-stepper.css": 5041,
   "work/build/guide/code/c-18-loop-stepper.html": 4776,
   "work/build/guide/code/c-18-loop-stepper.js": 4202,
   "work/build/guide/code/c-18-loop-stepper.keys.json": 3682,
-  "work/build/guide/code/c-18-id-chip.css": 2388,
+  "work/build/guide/code/c-18-id-chip.css": 2373,
   "work/build/guide/code/c-18-id-chip.html": 831,
   "work/build/guide/code/c-18-id-chip.keys.json": 1211,
   "work/build/guide/specimens/s-18-22-anatomy.html": 8598,
@@ -1160,6 +1160,49 @@
      "path": "work/build/guide/chapters/18-components.json",
      "before": 115959,
      "after": 116903
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:33:02Z",
+   "owner": "EA",
+   "label": "the editor's set 3: A2, A4, A17, A43 to A47 (chapter 21's words), A48 (Rule 18.24), A49 (the chip's code comment)",
+   "bytes": 1367,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/21-atlas.json",
+     "before": 56966,
+     "after": 57127
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-atlas.json",
+     "before": 18991,
+     "after": 19088
+    },
+    {
+     "path": "work/build/guide/chapters/18-components.json",
+     "before": 116903,
+     "after": 117203
+    },
+    {
+     "path": "work/build/guide/code/c-18-id-chip.css",
+     "before": 2388,
+     "after": 2373
+    },
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 242871,
+     "after": 243429
+    },
+    {
+     "path": "work/build/app-kit/plates/a16.json",
+     "before": 65106,
+     "after": 65104
+    },
+    {
+     "path": "work/build/app-kit/plates/a20.json",
+     "before": 14023,
+     "after": 14291
     }
    ]
   }

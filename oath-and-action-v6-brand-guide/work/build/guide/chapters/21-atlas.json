@@ -99,7 +99,7 @@
         },
         {
           "label": "Locator",
-          "value": "88 by 41 px at the breadcrumb row’s right end at every width, the parts as boxes and the page’s own filled in ink; a link to the atlas home, with its sentence in sight beside it, such as “This page sits in Wealth and Your household.” (Rule 12.7)"
+          "value": "Rule 12.7’s drawing, 88 by 41 px, the parts as boxes and the page’s own filled in ink, at every width: at the breadcrumb row’s right end from 48em, and on a row of its own under the breadcrumb on a phone; a link to the atlas home, with its sentence in sight beside it, such as “This page sits in Wealth and Your household.”"
         },
         {
           "label": "Page title",
@@ -236,7 +236,7 @@
       },
       "correct": {
         "specimen": "s-21-3-correct",
-        "caption": "A question about medical bills pressed beside questions left unpressed, and the parts it reaches at full strength, at 1440 and 390 px in the light and the dark theme."
+        "caption": "A question about medical bills pressed beside questions left unpressed, with its short answer open under its group, and the parts it reaches on the selected band, at 1440 and 390 px in the light and the dark theme."
       },
       "failure": {
         "specimen": "s-21-3-failure",
@@ -1178,7 +1178,7 @@
       "after_rule": "21.14",
       "specimen": "s-21-how-to-read",
       "label": "How to read our atlas",
-      "caption": "Our atlas’s How to read page at 390 px in the light theme, at true size: every mark its pages use, with its meaning. The table under it names the rule that sets each mark."
+      "caption": "Our atlas’s How to read page at 390 px in the light theme, at true size: the atlas’s own words and every mark its pages use, each with its meaning. The table under it names the rule that sets each mark."
     }
   ],
   "related_chapters": [

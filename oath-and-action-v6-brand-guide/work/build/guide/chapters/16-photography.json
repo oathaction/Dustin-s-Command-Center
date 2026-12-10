@@ -842,7 +842,7 @@
       },
       "correct": {
         "specimen": "s-16-11-correct",
-        "caption": "A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform that takes no caption file and draws no captions of its own. We burned its captions in from the checked WebVTT file beside it, inside the caption zone on a Charcoal band, and left closed captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
+        "caption": "A vertical frame of chart S04 with a short source line, at a quarter of 1080 by 1920, for a platform that takes no caption file and draws no captions of its own. We burned its captions in from the checked WebVTT file beside it, inside the caption zone on a Charcoal band, and left closed captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. The chart’s whole source line runs in the video’s description and its transcript. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
       },
       "failure": {
         "specimen": "s-16-11-failure",
@@ -871,11 +871,15 @@
         },
         {
           "label": "Lines",
-          "value": "Two at most, broken at a phrase, about 34 characters each in a 1080 by 1920 frame and about 42 in a 1920 by 1080 frame"
+          "value": "Two at most. In a 1920 by 1080 frame, 42 characters or fewer a line, the limit in Netflix’s Timed Text Style Guide; in a 1080 by 1920 frame, 26 or fewer, our own measure of what the frame’s 660 px hold at 47 px. Break a line where a speaker would pause. Keep a figure with its unit and with what it measures, and keep a subject with its verb"
+        },
+        {
+          "label": "Pace",
+          "value": "160 words a minute or fewer across the video, the low end of the 160 to 180 the BBC’s Subtitle Guidelines recommend, and about 0.3 seconds on screen for each word, so a four-word line stays up 1.2 seconds or longer. A numeral counts as the words a voice says, so “47.7 percent” counts as four"
         },
         {
           "label": "Type",
-          "value": "Inter 600 in Newsprint on a Charcoal band, 13.29 to 1; 37.5 px on a 43.125 px line in a 1080 by 1920 frame, the type scale’s 20 px phone step and its 1.15 line height drawn 1.875 times, so a 390 px phone plays it at 13.5 px; 40 px on a 46 px line in a 1920 by 1080 frame, the same step drawn twice; chapter 23 sets the size for any other frame",
+          "value": "Inter 600 in Newsprint on a Charcoal band, 13.29 to 1; 47 px on a 54 px line in a 1080 by 1920 frame, so a 390 px phone plays it at 17 px, the size of our body text on a phone; 40 px on a 46 px line in a 1920 by 1080 frame, the type scale’s 20 px phone step and its 1.15 line height drawn twice; chapter 23 sets the size for any other frame",
           "token": "oa.color.surface.charcoal"
         },
         {
@@ -1008,7 +1012,7 @@
         },
         {
           "label": "Poster",
-          "value": "A frame from the video, usually its title frame (chapter 23), with alt text that gives its words (Rule 19.4); on a dark surface, a 1 px Stone edge"
+          "value": "A frame from the video, usually its title frame (chapter 23), on Newsprint with a Charcoal band at its foot and a 1 px edge on every surface, with alt text that gives its words (Rule 19.4)"
         },
         {
           "label": "Player",
@@ -1111,6 +1115,8 @@
     "Source: Reporters Committee for Freedom of the Press, “Reporter’s Recording Guide”, retrieved November 21, 2026. Its state-by-state guide to recording sound, named in Rule 16.6; this guide gives no legal advice.",
     "Source: YouTube Help, LinkedIn Help, X Help, TikTok’s newsroom and Community Guidelines, and Meta’s newsroom, on caption files and labels for generated content, retrieved November 21, 2026. Where a page would not open to us, Rules 16.9 and 16.11 say so and give what a search of that page showed. Platforms change these pages; check them before a video posts.",
     "Source: Wikimedia Commons file pages for the two photographs, their license boxes retrieved November 21, 2026, and both photographs’ rows in our rights ledger. Both are public-domain works of federal agencies.",
-    "Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose. Chart S04’s line, for the video example in Rules 16.10 to 16.13."
+    "Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose. Chart S04’s line, for the video example in Rules 16.10 to 16.13.",
+    "Source: BBC, Subtitle Guidelines, version 1.2.5, March 2026, sections 4 and 4.1, retrieved December 10, 2026. Behind Rule 16.11’s pace.",
+    "Source: Netflix, English (USA) Timed Text Style Guide, as changed to December 19, 2025, retrieved December 10, 2026. Behind Rule 16.11’s line length for a wide frame."
   ]
 }

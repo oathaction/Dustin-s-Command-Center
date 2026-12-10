@@ -1932,12 +1932,13 @@
       "title": "Write a typed ID with its type in words.",
       "rule": [
         "A typed ID names a record in the atlas by its type and its code together, such as “Loop R1” or “Reform R-04”, so a reader never meets a bare code (chapter 02’s house rule H11). The chip sets both in the label style on a hairline edge, in the text’s ink, and color never codes its type.",
-        "A chip that opens its record is a link, underlined as Rule 18.5 sets, 1 px at rest and 2 px on hover, with a target at least 24 px tall; where the words around it do not name the record, the link’s description does. A chip that only names a record is plain text, with no role and no Tab stop."
+        "A chip that opens its record is a link, underlined as Rule 18.5 sets, 1 px at rest and 2 px on hover. Its target is 44 px tall where the chip stands alone, as in a table’s row head, a heading or a breadcrumb, and the chip’s own 24 px inside a sentence, where a taller target would cover the line above or below. Where the words around it do not name the record, the link’s description does. A chip that only names a record is plain text, with no role and no Tab stop."
       ],
       "tokens": [
         "--oa-color-border-hairline",
         "--oa-color-text-primary",
-        "oa.size.target.minimum"
+        "oa.size.target.minimum",
+        "oa.size.target.touch"
       ],
       "why": {
         "text": [
@@ -1947,7 +1948,7 @@
       },
       "correct": {
         "specimen": "s-18-24-anatomy",
-        "caption": "The parts of a typed ID chip: its type word, its code, the hairline edge, and as a link, its underline on hover and its 24 px target."
+        "caption": "The parts of a typed ID chip: its type word, its code, the hairline edge, and as a link, its underline on hover and its target, 44 px tall where the chip stands alone."
       },
       "failure": {
         "specimen": "s-18-24-failure",
@@ -1981,8 +1982,8 @@
         },
         {
           "label": "Target",
-          "value": "As a link, at least 24 px tall.",
-          "token": "oa.size.target.minimum"
+          "value": "As a link, 44 px tall where the chip stands alone, and at least 24 px inside a sentence.",
+          "token": "oa.size.target.touch"
         },
         {
           "label": "Forced colors",

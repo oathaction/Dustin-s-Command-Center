@@ -24,6 +24,75 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by EA, Enginee
 - **B38: complete, 17:26 UTC.** Two things closed it. (1) Spec 10.1, in `work/build/guide/shell/guide-shell.css` alone (11 lines after the opener rules, keyed on `#fig-s-24-opener`; `guide_build.py` not touched): the frame's and the stage's side padding go for chapter 24's opener, the stage's keyline keeps its top and bottom edges, and the frame does not clip there, so the reader's controls can hold to the window's foot. The two rules the kit copies stand byte for byte. (2) Rule 18.21's rows in `stage_c_ch18_build.py`: the editor's A51, A52, A54, A55, A56 and A58 are typed. A53 and A57 are left, since chapter 18's four-page reader keeps its own Full size and its buttons' two words (register row A2-EA-5); today's sentence on Full size stands. Files that moved in this turn: `work/build/guide/shell/guide-shell.css`, `work/build/scripts/phase-2/stage_c_ch18_build.py`, `work/build/guide/chapters/18-components.json`. With the earlier B38 turn the whole of B38 is those three and: `c-24-report-reader.html`, `.css`, `.js`; `c-18-report-reader.html`, `.css`, `.js`, `.keys.json`; `phase4_ch24_build.py`; `phase4_ch24_words.py`; `chapters/24-reports.json`; `specimens/s-24-opener.html`; `plates/a44.json`.
 - On a strict page build to scratch (`S/a2/EA/guide.html`, 15,558,285 bytes, 17:22 UTC): at 1440 px the reader's view is 867 px wide from x 287, the size choice is offered, and Full size shows one page at 816 px with no sideways scroll; after Next page the page's top stands at y 124, under the guide's masthead, and the button with focus is in the window. At 1024 px the view is 702 px and the size choice is absent. At 390 px the view is 350 px from x 20, the words are open and no toolbar is built. Of the page's 26 chapter openers, only chapter 24's moved, at all three widths.
 
+- 17:33 UTC, the last short turn: the editor's set 3 is typed. A2 as revised (Rule 21.1's Locator row), A4 and A17 as corrected, A43 (the How to read extra's two captions and its alt), A44 to A46 (six frame alts), A47 (Rule 21.3's caption), A48 (Rule 18.24's sentence on the target, its anatomy line, its Target row, and `oa.size.target.touch` in its tokens) and A49 (the comment in `c-18-id-chip.css`). A50 asks for no change, and A37 is withdrawn, so the read-aloud line stays as it was. Chapter 18's two generators ran, then chapter 21's run order: 0 kit faults, the atlas test 1,408 PASS and 0 FAIL, its self-test PASS. Against the last commit only the six atlas HTML exports moved, in their style text (my comment and the website's own style, which is EW's); no capture moved. Against f2c641cf the compare still reads 1 same, 25 moved. Files that moved in this turn: `phase4_ch21_build.py`, `stage_c_ch18_build.py`, `c-18-id-chip.css`, `chapters/21-atlas.json`, `specimens/manifest-atlas.json`, `chapters/18-components.json`, the ten atlas plates with `atlas-test.json`, the exports manifest and the six atlas HTML exports.
+- **EA: all done, 17:35 UTC.**
+
+## Contracts
+
+**W-EA1, for EW: the kit's pruning step, to take about 23,000 characters out of two crop frames. A patch for `work/build/app-kit/oa-app.mjs`; I did not edit the file.**
+
+What is wrong. A crop the kit cannot draw alone keeps the page clipped to the crop, and `PRUNE` takes out only what starts below it. The frames `1440-light-pair` of A11 and A17 crop the drawing to Wealth and Voice, and since B10 the questions, the pressed answer, the masthead and the title band all stand above the crop, where the frame never shows them.
+
+The change, in two parts.
+
+1. A second in-page function, after `PRUNE`:
+
+```js
+// Apply 2 (Engineer A's contract W-EA1): a crop the kit cannot draw alone keeps the page clipped to it, so what ends
+// above the crop's top is never seen. Each such block gives way to an empty box of its own height. Runs in the page;
+// returns the root's markup. The caller captures the crop again and keeps the result only if no pixel moved.
+function PRUNE_ABOVE(top) {
+  const root = document.querySelector('.ws');
+  const out = [];
+  const walk = (el) => {
+    for (const c of [...el.children]) {
+      if (c instanceof SVGElement || /^(STYLE|SCRIPT)$/.test(c.tagName)) continue;
+      const r = c.getBoundingClientRect();
+      if (!r.height) continue;
+      if (r.bottom + scrollY <= top && getComputedStyle(c).position === 'static' && !c.querySelector('[data-oa-part]')) out.push(c);
+      else if (r.top + scrollY < top) walk(c);
+    }
+  };
+  walk(root);
+  let emptied = 0;
+  for (const c of out) {
+    if (!c.firstChild) continue;
+    const h = c.getBoundingClientRect().height;
+    c.textContent = '';
+    c.style.boxSizing = 'border-box';
+    c.style.height = `${h}px`;
+    emptied += 1;
+  }
+  return { emptied, html: root.outerHTML };
+}
+```
+
+2. In the crop's fallback, the block that opens `if (!done) {` (line 950 as the file stood at 17:30 UTC), after its last line, `await p.evaluate(PRUNE, { limit: y0 + h, careful: true });`:
+
+```js
+              const above = await p.evaluate(PRUNE_ABOVE, y0);
+              const shot = above.emptied ? await p.screenshot({ clip: { x: 0, y: y0, width: wv.w, height: h } }) : null;
+              if (shot && Buffer.compare(shot, after) === 0) {
+                facts.subtree[key].above = { emptied: above.emptied, bytes_before: Buffer.byteLength(pruned.html), bytes_after: Buffer.byteLength(above.html) };
+                pruned.html = above.html;
+              } else if (above.emptied) {
+                await p.goto('file://' + mp, { waitUntil: 'load' });
+                await p.evaluate(() => document.fonts.ready);
+                await p.evaluate(PRUNE, { limit: y0 + h, careful: true });
+              }
+```
+
+`after` is the capture of the crop's rows that the step already holds, and `pruned` the first prune's result. If any pixel of the crop moves, the page goes back to what it was and the frame keeps today's markup. The step that follows (`symbolize`, then “captured again, it must match”) checks the frame a second time.
+
+The test that proves it, as I ran it at 17:33 UTC (`S/a2/EA/tools/prune_above_probe.cjs`, which holds the function word for word). It draws the page each plate's frame holds, with the head of the kit's own frame page, captures the crop, runs the function and captures the crop again:
+
+| Frame | Crop | Blocks emptied | Markup before | After | Same pixels |
+|---|---|---|---|---|---|
+| A11 `1440-light-pair` | 499 by 251 px at x 88, y 1686 | 14 | 16,460 characters | 5,204 | Yes |
+| A17 `1440-light-pair` | 499 by 900 px at x 88, y 1796 | 15 | 21,608 characters | 9,482 | Yes |
+
+Not tested: the patch inside `oa-app.mjs`, since I did not edit it. After you apply it, chapter 21's run order should print 0 faults with the atlas test passing, `facts.subtree['1440-light-pair'].above` should read 14 and 15 blocks, `plates/a11.json` and `plates/a17.json` should each shrink by about 11,000 to 12,000 bytes, and every atlas export should be byte for byte what it was, since the step changes frames alone. A crop of any other application that falls back to the clipped page takes the same step and the same pixel proof.
+
 ## Requests
 
 - **EW, `oa-app.mjs`, the frame pruning step: answered.** Asked at 16:10 UTC, when A12's frame `1440-light-screen` stopped the kit once the masthead's bar stood on one row. EW added the line by 16:47 UTC, and A12 builds.
@@ -44,6 +113,8 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by EA, Enginee
 - **Answered at 17:26 UTC: Spec 10.1 is made (see Status), so item (1) below and register row A2-EA-4 are closed.** The page build's own notes say the page weighs 15.56 MB, past its 15.5 MB line, and projects 16.02 MB with the chapters still to come; that is the main session's to weigh (DR-483).
 - **The main session, B38, to decide.** (1) **Spec 10.1 is not made, and it matters.** The 72 px inset at each side of the opener's reader is the shell's stage and card (`guide-shell.css`, `guide_build.py`), outside this turn's files. With it the view is 723 px wide at 1440 px, under the 816 px that Full size needs, so on the guide page the size choice is absent at every width until the inset goes. I measured both columns on a scratch page: at 867 px Full size is offered and shows one page with 26 px at each side; at 723 px the group is hidden. Register row A2-EA-4. (2) **Bytes: +16,161 in the files, against about 4,800 in the finding.** The page holds the code set live and as code to copy, so its own growth will be larger; I ran no page build. The script grew 8,538 bytes because it builds the parts the kit's markup lacks. The pointer-only form of the thumbnails would save about 700 bytes, so I kept the toolbar. Writing the select, the step and the two lines into the kit's reader markup in a later chat would take about 3,000 bytes back out of the script. (3) **`closing_checks.cjs`, EW's, item 7** presses the size radios on the guide page; they are now absent under 816 px of view and under 48em, so that step needs to follow B38. I did not run it. (4) The guide check walks `c-18-report-reader.keys.json`; its path now passes through the select (Tab from Next page, then ArrowUp), proved on a scratch page and not on the guide page.
 - **ED, A41: the facts for Rule 18.21's rows, as built.** Chapter 18's reader gains one part, the select. Its label is “Go to page”. It holds one option a page, the page's number and title, as in “3 Repairs that wait”. In the Tab order it follows Next page and comes before the size choice. A choice turns the page at once, the status line says the page, and focus stays on the select. After any turn the select names the page in view. It is 44 px tall, a native select drawn as the text field is, with a chevron at its right end. Rows this touches: the rule's first paragraph (the parts of the control), the code caption, and the rows for the pattern, the keyboard, the name, what a screen reader hears and the target. Nothing else in chapter 18's reader changed: Full size still scrolls as Rule 18.11 sets, the two buttons keep their words at every width, and it has no strip and so no toolbar. Chapter 24's reader differs in those three, and its words are A39 and A40.
+
+- **ED and the main session, from the last turn.** (1) A48's Target row asks for two tokens; the content contract holds one token a row (`specs()` and the build's `spec-tok`), so the row carries `oa.size.target.touch` and the rule's `tokens` list both sizes. (2) Rule 18.24's anatomy plate still prints its key line “As a link, at least 24 px tall”, which lives in `stage_c_ch18_anatomy_build.py`, a file with no writer in this chat; it stays true of a chip in a sentence. (3) A37 is withdrawn by the editor, and register row A2-EA-1 stands for Dustin by name.
 
 ## For the editor, Rule 18.21 (A41)
 
@@ -89,6 +160,9 @@ Rule 18.21's control is the four-page reader of chapter 18 (`c-18-report-reader`
 
 - B38: Spec 10.1 in the shell's style, and Rule 18.21's rows: +2,064 bytes in 2 changed file(s) of 11 named (EA). `guide-shell.css` +1,120, `18-components.json` +944. B38 in all: +18,225 bytes in the files.
 
+- the editor's set 3 (A2, A4, A17, A43 to A47, A48, A49): +1,367 bytes in 7 changed file(s) (EA). `21-atlas.json` +161, `manifest-atlas.json` +97, `18-components.json` +300, `c-18-id-chip.css` -15, A11's plate +558, A20's +268, A16's -2.
+- EA in all, by the ledger's rows: the atlas and its words +24,577; B38 +18,225.
+
 ## Moved exports
 
 Compared with f2c641cf by `apply_export_compare.py --only Atlas-` at 16:53 UTC: 1 same, 25 moved, 0 new, 0 gone, of 26 files. The tool gives no pixel boxes where a picture's height changed, so the regions below are from my own row comparer (`S/a2/EA/tools/band_diff.py`, results in `S/a2/EA/bands.txt`), which matches the rows that are the same in both pictures, in order, and prints each band that is not.
@@ -112,8 +186,8 @@ B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
-| A2-EA-1 | FE5-20, part 2; the editor's A37 | Chapter 21, the loop page's read-aloud line (`atlas-page.mjs`, `vchip`; `read_start` in `phase4_ch21_build.py`) | The line sets each chip before its name: “Start with Variable D2, “Presidential action without new legislation”, rising.” | Set the name first and the chip in parentheses, and give Rules 13.9 and 21.6 the exception | The creative director's verdict accepts the glosses and moves this part to Dustin by name if Rule 13.9's chip order changes. It does: Rule 13.9 and Rule 21.6 both set the name after the chip. No answer of Dustin's names it | Open, for Dustin by name |
-| A2-EA-2 | Seen while proving B10 | The frames `1440-light-pair` of A11 and A17 (`oa-app.mjs`, the crop's fallback) | Each carries about 8,500 bytes of the questions' markup that sits above the crop and is never seen | In the kit's command, take out what ends above a crop and hold its height | `oa-app.mjs` is EW's file | Open, for EW or the main session |
+| A2-EA-1 | FE5-20, part 2; the editor's A37 | Chapter 21, the loop page's read-aloud line (`atlas-page.mjs`, `vchip`; `read_start` in `phase4_ch21_build.py`) | The line sets each chip before its name: “Start with Variable D2, “Presidential action without new legislation”, rising.” | Set the name first and the chip in parentheses, and give Rules 13.9 and 21.6 the exception | The creative director's verdict accepts the glosses and moves this part to Dustin by name if Rule 13.9's chip order changes. It does: Rule 13.9 and Rule 21.6 both set the name after the chip. No answer of Dustin's names it. The editor withdrew its row A37 at 17:11 UTC | Open, for Dustin by name on the board |
+| A2-EA-2 | Seen while proving B10 | The frames `1440-light-pair` of A11 and A17 (`oa-app.mjs`, the crop's fallback) | Each carries about 8,500 bytes of the questions' markup that sits above the crop and is never seen | In the kit's command, take out what ends above a crop and hold its height | `oa-app.mjs` is EW's file | Open, for EW: the patch and its proof are contract W-EA1 |
 | A2-EA-3 | FE10-13, the chart's `summary` | `work/build/chart-kit/kit.css` | The chart's disclosure row is 30 px tall | As the finding gives it | The brief gives it to chat 17 | Open, for chat 17 |
 
 | A2-EA-4 | FE6-31, part one; FE8-21; the design director's Spec 10.1 | Chapter 24's opener: the stage and card around the reader (`guide-shell.css`, `guide_build.py`) | The reader stands 72 px in from each side of the column, so its view is 723 px at 1440 px and Full size, which needs 816 px, is never offered on the guide page | Take the stage's and the card's side padding and the card's side edges to 0 for this opener, as Spec 10.1 gives it | The shell is outside the files of this turn and of this chat | Made at 17:26 UTC in `guide-shell.css`, at the main session's word |
@@ -135,6 +209,8 @@ B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new
 - B38's run order: `phase4_ch24_build.py`, `oa-app.mjs build A44` alone (exit 0), `oa-app.mjs build A03`, the generator again; `stage_c_ch18_build.py` (24 keys files) and `stage_c_ch18_anatomy_build.py`; `node --check` on both scripts.
 
 - B38 on the built guide page (`S/a2/EA/tools/b38_page.cjs`, on a strict build to scratch; the build's only warnings are plates older than an input and three of chapter 20's, none mine): the figures under Status at 1440, 1024 and 390 px; Next page, Tab to Go to page, a choice of page 16, Right and Enter in the toolbar, Full size and Next page at full size, each with the status line it should give. By eye: one picture, Full size at 1440 px after Next page, with page 17 whole at true size and the two rows of controls at the window's foot. Every chapter opener's frame and stage box against `S/build0/guide.html` at the three widths: 26 openers, one moved.
+
+- The last turn: `stage_c_ch18_build.py` and `stage_c_ch18_anatomy_build.py`, then chapter 21's run order at 17:32 UTC (0 faults; 1,408 PASS, 0 FAIL; self-test PASS); `git status` on the exports (six atlas HTML files, no capture); the compare against f2c641cf (1 same, 25 moved). W-EA1's function on the two pair frames, as its table gives.
 
 ## Not tested
 

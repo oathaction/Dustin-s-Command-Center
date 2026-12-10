@@ -1762,9 +1762,6 @@
 .ws-cell-a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none}
 .ws-cell-a::after{content:"";position:absolute;inset:0}
 .ws-cell-a svg{flex:none;color:var(--oa-color-text-primary)}
-.ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.ws .ws-cell-a:focus-visible{outline:none}
-.ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
 .ws-cell .ws-cell-l{grid-column:1/-1;grid-row:2;color:var(--oa-color-text-primary);text-wrap:balance;margin:-10px 0 0 60px}
 /* the arrow to the next pillar: straight after the word, 12 px from it, centered on the word's line box and pointing
    down, wherever the next cell stands under this one; on the seam between two cells that stand side by side, where it
@@ -1817,12 +1814,13 @@
    label's line box */
 .ws-card>.ws-trk-w{margin-top:0 !important}
 .ws-card>.ws-trk-w:not([open]){margin-bottom:-10px}
-.ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
+.ws .ws-trk-w>.ws-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
 .ws .ws-trk-w ol{margin:0;padding-left:1.4em}
 .ws .ws-trk-w ol+p{margin-top:8px !important}
-/* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
-   system's ground; these three take the system's text color there */
-@media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
+/* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
+   system's ground; these three take the system's text color there. An svg also keeps a ground of its own, so the seam
+   arrow's Charcoal box takes the system's ground with them */
+@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
 .ws[data-oa-theme="dark"] .ws-cell,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}
@@ -2415,9 +2413,9 @@
   text-underline-offset: .2em;
 }
 
-/* The link's target is 44 px tall: 10 px above and below the 24 px chip take a press, and nothing
-   on the page moves. Keep the target off a chip inside a sentence, where lines stand closer than
-   44 px and it would cover the chip on the next line: there, set content to none */
+/* The link's target is 44 px tall. The 10 px above and below the 24 px chip take a press, and
+   nothing on the page moves. Inside a sentence, where lines stand closer than 44 px, the target
+   would cover the chip on the next line, so set content to none there. */
 .oa-chip--link::after {
   content: "";
   position: absolute;

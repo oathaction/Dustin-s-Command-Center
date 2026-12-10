@@ -1445,17 +1445,19 @@ rule(n=24, set='c-18-id-chip', name='Typed ID chip',
      rule=['A typed ID names a record in the atlas by its type and its code together, such as “Loop R1” or “Reform '
            'R-04”, so a reader never meets a bare code (chapter 02’s house rule H11). The chip sets both in the label '
            'style on a hairline edge, in the text’s ink, and color never codes its type.',
-           'A chip that opens its record is a link, underlined as Rule 18.5 sets, 1 px at rest and 2 px on hover, with a '
-           'target at least 24 px tall; where '
+           # Apply 2 (FE10-13; the accessibility lead's R18; the editor's A48): the linked chip's two targets
+           'A chip that opens its record is a link, underlined as Rule 18.5 sets, 1 px at rest and 2 px on hover. Its '
+           'target is 44 px tall where the chip stands alone, as in a table’s row head, a heading or a breadcrumb, and '
+           'the chip’s own 24 px inside a sentence, where a taller target would cover the line above or below. Where '
            'the words around it do not name the record, the link’s description does. A chip that only names a record is plain text, with no role and no '
            'Tab stop.'],
-     tokens=['--oa-color-border-hairline', '--oa-color-text-primary', 'oa.size.target.minimum'],
+     tokens=['--oa-color-border-hairline', '--oa-color-text-primary', 'oa.size.target.minimum', 'oa.size.target.touch'],
      why=['The type in words tells every reader what the code refers to, where a color would leave a screen reader, or a '
           'reader who cannot see the color, with a bare code. A chip that takes focus only when it goes somewhere keeps '
           'the Tab order to things that act.'],
      basis='WCAG 2.2 SC 1.3.1, 1.4.1 and 2.4.4; chapter 02, house rule H11',
      anatomy='The parts of a typed ID chip: its type word, its code, the hairline edge, and as a link, its underline on '
-             'hover and its 24 px target.',
+             'hover and its target, 44 px tall where the chip stands alone.',
      code_caption='Two chips that name a record and one that opens it, live.',
      specs=specs(
          (L_PAT, 'None fits a label; APG Link when the chip opens its record.'),
@@ -1464,7 +1466,9 @@ rule(n=24, set='c-18-id-chip', name='Typed ID chip',
          (L_NAME, 'Its words, such as “Loop R1”; a link adds the record’s name as its description, such as “Independent '
                   'citizen commissions draw election maps” for Reform R-04.'),
          (L_HEAR, 'As text, its words; as a link, its words and its role.'),
-         (L_TGT, 'As a link, at least 24 px tall.', 'oa.size.target.minimum'),
+         # a specification row carries one token in the content contract; the rule's tokens above list both sizes
+         (L_TGT, 'As a link, 44 px tall where the chip stands alone, and at least 24 px inside a sentence.',
+          'oa.size.target.touch'),
          (L_FC, 'The edge and the words in CanvasText, or LinkText when it links.'),
          (L_TH, 'The edge, a hairline in --oa-color-border-strong, and the words in the text’s ink.'),
          (L_BR, 'Plain links and text, which every browser MDN lists reads.'),

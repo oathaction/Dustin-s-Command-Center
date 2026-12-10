@@ -3,11 +3,11 @@
  "export_date": "20261124",
  "type": "video-frame",
  "guide": true,
- "spec_source": "work/handoffs/phase-4/20261124_Chat-12b-Design-Director-Notes.md, DD12b-R1 and DD12b-R1a; contracts W-C1 to W-C4 in 20261124_Chat-12b-Engineer-W-Notes.md; chat 14d (DR-381, DR-382): DQ-4's numbered keys (keys), S04 at scale 2.4 across EBU R 95's graphics-safe box as A38's 1920-s04 draws it, the upright frames inside video.vertical_shared's shared zone, L8 off the upright frames and from y 18 on the landscape ones; Apply 2 (December 10, 2026; B32, the design director’s Spec 9.1 and the main session’s ruling 5): the video’s question above the chart on the two storyboard frames, the chart 80 px lower, and the 0:08 frame with one row built",
+ "spec_source": "work/handoffs/phase-4/20261124_Chat-12b-Design-Director-Notes.md, DD12b-R1 and DD12b-R1a; contracts W-C1 to W-C4 in 20261124_Chat-12b-Engineer-W-Notes.md; chat 14d (DR-381, DR-382): DQ-4's numbered keys (keys), S04 at scale 2.4 across EBU R 95's graphics-safe box as A38's 1920-s04 draws it, the upright frames inside video.vertical_shared's shared zone, L8 off the upright frames and from y 18 on the landscape ones; Apply 2 (December 10, 2026; B32, the design director’s Spec 9.1 and the main session’s ruling 5): the video’s question above the chart on the two storyboard frames, the chart 80 px lower, and the 0:08 frame with one row built; second turn (the main session’s ruling 1): the two upright frames in A38’s upright chart layout, 468 by 832 at scale 2.3077, the chart 286 px wide over a short source line on three lines, captions at 47 px on 54 px",
  "chart": "s04",
  "charts": {
   "s04": [
-   408,
+   286,
    720
   ]
  },
@@ -22,30 +22,35 @@
   {
    "key": "1080-light",
    "platform": "video.vertical_shared",
-   "scale": 1.875,
-   "moment": "0:08",
+   "scale": 2.3077,
+   "layout": [
+    468,
+    832
+   ],
+   "moment": "0:11",
    "safe_basis": "platform",
    "export_name": "Video-Frame-S04-Vertical-1080x1920",
    "overlay_name": "Video-Frame-S04-Vertical-Safe-Areas-1080x1920",
    "chart": {
-    "px": 408,
+    "px": 286,
     "x": 120,
     "y": 288
    },
+   "source_short": true,
    "source": {
     "in_band": true
    },
    "band": {
     "full": true,
-    "from_ink": 16,
+    "from_ink": 38,
     "foot": 1248,
     "src_top": 24,
     "gap": 24,
-    "pad_foot": 16,
+    "pad_foot": 12,
     "x": 120,
     "w": 660,
-    "size": 37.5,
-    "lh": 43.125,
+    "size": 47,
+    "lh": 54,
     "align": "left"
    },
    "sign": false,
@@ -93,29 +98,34 @@
   {
    "key": "1080-light-misheard",
    "platform": "video.vertical_shared",
-   "scale": 1.875,
-   "moment": "0:08",
+   "scale": 2.3077,
+   "layout": [
+    468,
+    832
+   ],
+   "moment": "0:11",
    "safe_basis": "platform",
    "export_name": "Video-Frame-S04-Vertical-Misheard-Caption-1080x1920",
    "chart": {
-    "px": 408,
+    "px": 286,
     "x": 120,
     "y": 288
    },
+   "source_short": true,
    "source": {
     "in_band": true
    },
    "band": {
     "full": true,
-    "from_ink": 16,
+    "from_ink": 38,
     "foot": 1248,
     "src_top": 24,
     "gap": 24,
-    "pad_foot": 16,
+    "pad_foot": 12,
     "x": 120,
     "w": 660,
-    "size": 37.5,
-    "lh": 43.125,
+    "size": 47,
+    "lh": 54,
     "align": "left"
    },
    "sign": false,
@@ -254,7 +264,13 @@
       192,
       192
      ],
-     "hatch-in"
+     "hatch-in",
+     {
+      "key_at": [
+       1462,
+       802
+      ]
+     }
     ]
    ],
    "caption_zone": [
@@ -357,7 +373,13 @@
       192,
       192
      ],
-     "hatch-in"
+     "hatch-in",
+     {
+      "key_at": [
+       1462,
+       802
+      ]
+     }
     ]
    ],
    "caption_zone": [

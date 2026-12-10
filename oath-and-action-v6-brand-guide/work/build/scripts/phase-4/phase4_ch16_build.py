@@ -115,6 +115,10 @@ S04_SOURCE = json.loads((ROOT / 'work/build/chart-kit/specs/s04.json').read_text
 if not S04_SOURCE.startswith('Source: U.S. Census Bureau, Current Population Survey'):
     raise SystemExit('chart S04’s source line has changed; reread Rules 16.10 to 16.13')
 S04_FIGURES = 'The figures are chart S04’s, reported voting by age (Rule 14.19). ' + S04_SOURCE
+# Apply 2, B32 (the editor's M39 and M41, as corrected by the research lead's T3; the main session's ruling of December
+# 10, 2026): the upright frame's short source line, on three lines, the same words as chapter 23's upright chart frame.
+# The kit checks each phrase against S04's whole line
+S04_SHORT = 'Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.'
 
 W = {
     'title': 'Photography, illustration and video',
@@ -184,6 +188,11 @@ W = {
         'Source: Wikimedia Commons file pages for the two photographs, their license boxes retrieved November 21, 2026, '
         'and both photographs’ rows in our rights ledger. Both are public-domain works of federal agencies.',
         S04_SOURCE + ' Chart S04’s line, for the video example in Rules 16.10 to 16.13.',
+        # Apply 2, B32 (the editor's M24; the research lead's F5, records R19 and R20)
+        'Source: BBC, Subtitle Guidelines, version 1.2.5, March 2026, sections 4 and 4.1, retrieved December 10, 2026. '
+        'Behind Rule 16.11’s pace.',
+        'Source: Netflix, English (USA) Timed Text Style Guide, as changed to December 19, 2025, retrieved December 10, '
+        '2026. Behind Rule 16.11’s line length for a wide frame.',
     ],
 }
 
@@ -635,9 +644,12 @@ EXTRA_KINDS = {
 # The caption on screen at 0:08 (chat 12b, editor): the first two lines of the WebVTT file, word for word the start of
 # what the storyboard says at 0:08, so the cue stops before "from 2020", which the next cue carries. A21's vertical frame
 # and the storyboard's 0:08 frame show these lines, and the misheard frame changes only "3.7" (Rule 16.11's failure).
-CUE_0_08 = ('Citizens 18 to 24 reported voting', 'at 47.7 percent, down 3.7 points')
-# at 0:30, the first sentence said, broken between its subject and its verb
-CUE_0_30 = ('So the gap between the youngest and the oldest', 'grew from 23 points to 27.')
+# Apply 2, B32 (the editor's set 3, final at 17:11 UTC): the wide cut's own cue at 0:08, its two lines as the wide caption
+# file sets them; the upright frame of Rule 16.11 takes the upright cut's cue at 0:11.4, where the figure stands
+CUE_0_08 = ('Citizens 18 to 24', 'reported voting at 47.7 percent,')
+CUE_0_11 = ('down 3.7 points', 'from 2020.')
+# at 0:30, the wide cut's cue: the fourth row's sentence, said once all four rows are built
+CUE_0_30 = ('Those 45 to 64 fell 1.0 point,', 'too close to call.')
 # The video's one script at its chart moments (chat 12b, editor, E12b-1): Rule 16.10's storyboard prints these words
 # under its 0:08 and 0:30 frames, and Rule 16.12's script and transcript quote them, so the same video reads one way.
 # At 0:30 the voice names the survey, as Rule 16.12 asks ("say whose source it is")
@@ -645,8 +657,12 @@ SAID_0_08 = ('Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points
              'Those 65 and over stayed near 75 percent.')
 # Apply 1, FE4-15 (register row E12b-1, reopened): the second sentence at 0:30 is the caption file's own, so the video has
 # one script. The check below reads the kit's caption file and stops the build when any sentence here is not in it.
-SAID_0_30 = ('So the gap between the youngest and the oldest grew from 23 points to 27.',
-             'People report voting in the survey more often than ballots show.')
+SAID_0_30 = ('Those 45 to 64 fell 1.0 point, too close to call.',
+             'Too close to call means at our margin of error, and no clear change means inside it.')
+# what the voice says of the source, for Rule 16.12's third row
+SAID_SOURCE = 'The figures are the Bureau’s Table A-1, November 2020 and 2024.'
+# the host's words at 0:50, under the storyboard's fifth cell
+SAID_0_50 = ('The Bureau is taking comments on another survey, one that reports every year on jobs, housing and schooling.')
 if ' '.join(CUE_0_30) != SAID_0_30[0] or not SAID_0_08[0].startswith(' '.join(CUE_0_08)):
     raise SystemExit('the captions at 0:08 and 0:30 no longer match the words said; reread Rules 16.10 to 16.12')
 
@@ -669,7 +685,7 @@ def _caption_file_words():
 
 
 _CAPTIONS = _caption_file_words()
-for _said in SAID_0_08 + SAID_0_30:
+for _said in SAID_0_08 + SAID_0_30 + (SAID_SOURCE, SAID_0_50):
     if _said not in _CAPTIONS:
         raise SystemExit(f'the storyboard says “{_said}” and the caption file does not; one video takes one script '
                          '(Rules 16.10 to 16.12, FE4-15)')
@@ -688,6 +704,24 @@ S04_BUILT_1 = ('reported voting by age group on a scale from 40 to 80 percent, a
                '24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for '
                '2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over')
 _Q16 = 'Which age groups reported voting in 2024?'
+
+
+def _upright_file_cues(lines):
+    """Apply 2, B32 (FE7-07): Rule 16.11's sample quotes the caption file the kit ships. From the upright cut's WebVTT
+    export, the cue that holds `lines` and the cue before it, as the file sets them; the build stops if the file does not
+    hold the frame's cue."""
+    files = sorted((ROOT / 'work/build/exports/phase-4').glob('*_Video-S04-Captions-Vertical.vtt'))
+    if not files:
+        raise SystemExit('no upright caption file for the S04 video under work/build/exports/phase-4; run the application kit first')
+    blocks = [b.strip() for b in files[-1].read_text(encoding='utf-8').split('\n\n') if '-->' in b]
+    for i, b in enumerate(blocks):
+        if b.split('\n')[1:] == list(lines):
+            if not i:
+                raise SystemExit('the upright caption file opens on the frame’s cue; Rule 16.11’s sample shows the cue before it')
+            return 'WEBVTT\n\n' + blocks[i - 1] + '\n\n' + b
+    raise SystemExit(f'the upright caption file holds no cue “{" / ".join(lines)}”; one video takes one caption file (FE7-07)')
+
+
 R['16.10'] = {
     'title': 'Make each video answer one question, from its title frame to its step.',
     'rule': ['Each video answers one question a viewer could ask, such as “Which age groups reported voting in 2024?” It '
@@ -725,8 +759,10 @@ R['16.10'] = {
     'failure_caption': '<strong>Fails Rule 16.10.</strong> The question arrives at 0:21, after an animated logo and a '
                        'greeting, so a viewer who scrolls on never learns what the video answers.',
     'correct_alt': 'A storyboard of six video frames with their times and words: the title frame with the question at 0:00; '
-                   'Dustin on camera with his name plate at 0:03; at 0:08 and 0:30, chart S04 with its source line under '
-                   'it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; '
+                   'Dustin on camera with his name plate at 0:03; at 0:08, chart S04 with one row built, citizens 18 to 24, '
+                   'and the other three rows showing their 2020 dots alone; at 0:30, the chart with all four rows built; '
+                   'each with the video’s question above it, its source line under it and the captions on a Charcoal '
+                   'band, the 0:30 captions saying a fall of 1.0 point for those 45 to 64 is too close to call; '
                    'Dustin on camera again at 0:50, with a caption; the end frame at 1:00.',
     'failure_alt': 'The same storyboard with the logo animating to music at 0:00, a greeting at 0:08 and the question only '
                    'at 0:21.',
@@ -741,15 +777,13 @@ R['16.10'] = {
          'The Census Bureau asks a sample of citizens whether they voted after each federal election.'),
         ('0:08', 'chart', '', ' '.join(SAID_0_08)),
         ('0:30', 'gap', '', ' '.join(SAID_0_30)),
-        ('0:50', 'host', 'Placeholder: Dustin Cathcart on camera',
-         'The Bureau that ran this survey asks what you think of the questions on another, the American Community Survey. '
-         'Send yours by email or at Regulations.gov.'),
+        ('0:50', 'host', 'Placeholder: Dustin Cathcart on camera', SAID_0_50),
         ('1:00', 'end', 'End frame', ''),
     ],
     'name_plate': NAME_PLATE,
-    # Apply 2, B32 (FE7-11; the design director's Spec 9.4): the caption a host cell shows, by its time. The words stand
-    # until the editor's cue list lands
-    'frame_caps': {'0:50': 'The Bureau that ran this survey'},
+    # Apply 2, B32 (FE7-11; the design director's Spec 9.4): the caption a host cell shows, by its time: the wide cut's
+    # line at 0:50 (the editor's set 3)
+    'frame_caps': {'0:50': 'The Bureau is taking comments'},
     'fail_frames': [
         ('0:00', 'logo', 'The lockmark animates to music for eight seconds', ''),
         ('0:08', 'host', 'Placeholder: Dustin Cathcart on camera', 'Hey everyone, welcome back.'),
@@ -805,50 +839,52 @@ R['16.11'] = {
               ('TikTok and Instagram', 'The app’s own captions, corrected word for word; we found no caption file upload on either (each from a search of its help pages, November 21, 2026)'),
               ('Automatic captions', 'A first draft only'),
               ('Burned-in captions', 'Only where a platform offers neither, inside chapter 23’s caption zone, with closed captions off'),
-              ('Lines', 'Two at most, broken at a phrase, about 34 characters each in a 1080 by 1920 frame and about 42 in a 1920 by 1080 frame'),
-              ('Type', f'Inter 600 in Newsprint on a Charcoal band, {R_NC} to 1; 37.5 px on a 43.125 px line in a 1080 by 1920 frame, the type scale’s 20 px phone step and its 1.15 line height drawn 1.875 times, so a 390 px phone plays it at 13.5 px; 40 px on a 46 px line in a 1920 by 1080 frame, the same step drawn twice; chapter 23 sets the size for any other frame', 'oa.color.surface.charcoal'),
+              # Apply 2, B32 (FE7-07, FE10-08, FE10-09 with FE7-02; the editor's M21 to M23; the research lead's F5; the
+              # main session's rulings of December 10, 2026)
+              ('Lines', 'Two at most. In a 1920 by 1080 frame, 42 characters or fewer a line, the limit in Netflix’s Timed Text Style Guide; in a 1080 by 1920 frame, 26 or fewer, our own measure of what the frame’s 660 px hold at 47 px. Break a line where a speaker would pause. Keep a figure with its unit and with what it measures, and keep a subject with its verb'),
+              ('Pace', '160 words a minute or fewer across the video, the low end of the 160 to 180 the BBC’s Subtitle Guidelines recommend, and about 0.3 seconds on screen for each word, so a four-word line stays up 1.2 seconds or longer. A numeral counts as the words a voice says, so “47.7 percent” counts as four'),
+              ('Type', f'Inter 600 in Newsprint on a Charcoal band, {R_NC} to 1; 47 px on a 54 px line in a 1080 by 1920 frame, so a 390 px phone plays it at 17 px, the size of our body text on a phone; 40 px on a 46 px line in a 1920 by 1080 frame, the type scale’s 20 px phone step and its 1.15 line height drawn twice; chapter 23 sets the size for any other frame', 'oa.color.surface.charcoal'),
               ('Sounds and speakers', 'Sounds in square brackets when they carry meaning; speakers named when off screen'),
               ('Checked by', 'A person, against the final cut, before posting'),
               ('Live', 'A live stream needs live captions (WCAG 2.2 success criterion 1.2.4); we stream nothing live as of November 2026')],
     'builders': 'Make the caption file from the final script, play the final cut beside it, and correct every line before '
                 'it uploads.',
-    'correct_caption': 'A vertical frame of chart S04 with its source line, at a quarter of 1080 by 1920, for a platform '
+    'correct_caption': 'A vertical frame of chart S04 with a short source line, at a quarter of 1080 by 1920, for a platform '
                        'that takes no caption file and draws no captions of its own. We burned its captions in from the '
                        'checked WebVTT file beside it, inside the caption zone on a Charcoal band, and left closed '
                        'captions off. The frame keeps inside Rule 23.11’s shared safe area, the largest margin YouTube, '
-                       'TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. ' + S04_FIGURES,
+                       'TikTok or Instagram publishes on each side, and clear of TikTok’s buttons. The chart’s whole source '
+                       'line runs in the video’s description and its transcript. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.11.</strong> Nobody checked the automatic caption, so a fall of 3.7 points '
                        'reads as 37.',
     # DR-381 and DR-382 (board 2, B2 and B3): the frame inside the shared safe area, its keys numbered, and no L8
     'correct_alt': 'A vertical video frame at a quarter of 1080 by 1920, for a platform that takes no caption file and '
                    'draws no captions of its own: chart S04 near the top, and under the chart a Charcoal band that holds '
-                   'the chart’s source line and two caption lines burned into the '
-                   f'picture, {CUE_0_08[0]} {CUE_0_08[1]}. The safe areas show when the page loads, and a switch hides '
+                   'a short source line and two caption lines burned into the '
+                   f'picture, {CUE_0_11[0]} {CUE_0_11[1]} The safe areas show when the page loads, and a switch hides '
                    'them, each numbered as the legend under the frame names it: 1, a dashed outline for the safe area '
                    'every app leaves clear; 2, a hatched box for TikTok’s buttons at the right; 3, a hatched box for the '
-                   'caption zone. Beside the frame, the checked WebVTT file the captions come from, with these two lines, the next two '
+                   'caption zone. Beside the frame, the checked WebVTT file the captions come from, with the line before, these two lines '
                    'and their times.',
-    'failure_alt': f'The same frame, where the automatic captions read {CUE_0_08[0]} at 47.7 percent, down 37 points.',
-    'lines': CUE_0_08,
-    'bad_lines': (CUE_0_08[0], 'at 47.7 percent, down 37 points'),
+    'failure_alt': f'The same frame, where the automatic captions read down 37 points {CUE_0_11[1]}',
+    'lines': CUE_0_11,
+    'bad_lines': ('down 37 points', CUE_0_11[1]),
     'file_head': 'The caption file, WebVTT',
-    # two cues: the frame shows the first, and the second finishes the sentence the storyboard says at 0:08
-    'vtt': ('WEBVTT\n\n00:00:08.000 --> 00:00:11.500\n' + '\n'.join(CUE_0_08)
-            + '\n\n00:00:11.500 --> 00:00:15.000\nfrom 2020. Those 65 and over\nstayed near 75 percent.'),
+    # Apply 2, B32 (FE7-07): two cues as the kit's upright caption file sets them, the frame's cue and the one before it
+    'vtt': _upright_file_cues(CUE_0_11),
     # holds at every width measured: the frame keeps its 270 px wrapper at 1440 and 390 px (Engineer W, 268 px drawn)
     'scale_note': 'Shown at a quarter of 1080 by 1920',
     # A21's vertical frames (CD-S7, DD12b-R1), by view key: each alt carries every word the frame shows (D4-211)
     'frame_alts': {
         # DR-382 (board 2, B3): a vertical frame carries no L8
-        '1080-light': 'A still from the video at 0:08, a vertical frame 1080 by 1920 px. Near the top, chart S04 '
-                      f'shows {S04_DRAWN}. Under the chart, a Charcoal band holds the '
-                      f'chart’s source line and then the captions. The source line reads “{S04_SOURCE}” The captions '
-                      f'read “{CUE_0_08[0]} {CUE_0_08[1]}”.',
-        '1080-light-misheard': 'A still from the video at 0:08, a vertical frame 1080 by 1920 px. Near the top, chart '
+        '1080-light': 'A still from the video at 0:11, a vertical frame 1080 by 1920 px. Near the top, chart S04 '
+                      f'shows {S04_DRAWN}. Under the chart, a Charcoal band holds '
+                      f'a short source line and then the captions. The short source line reads “{S04_SHORT}” The captions '
+                      f'read “{CUE_0_11[0]} {CUE_0_11[1]}”',
+        '1080-light-misheard': 'A still from the video at 0:11, a vertical frame 1080 by 1920 px. Near the top, chart '
                                f'S04 shows {S04_DRAWN}. Under the chart, a Charcoal '
-                               'band holds the chart’s source line and then the automatic captions. The source line '
-                               f'reads “{S04_SOURCE}” The automatic captions read “{CUE_0_08[0]} at 47.7 percent, down '
-                               '37 points”.',
+                               'band holds a short source line and then the automatic captions. The short source line '
+                               f'reads “{S04_SHORT}” The automatic captions read “down 37 points {CUE_0_11[1]}”',
     },
     # DR-381 (board 2, B2): the words of A21's numbered keys (DQ-4), one line a key, the kit's legend under each frame.
     # A21's boxes are A38's (specs/a21-video-s04.json, its views' keys), so the lines are chapter 23's legend words for
@@ -908,8 +944,8 @@ R['16.12'] = {
     # states, and the caption says the gap
     'rows': [('Chart S04: a dot for 2020 and one for 2024 in each age group; citizens 18 to 24 at the left.',
               ' '.join(SAID_0_08)),
-             ('Chart S04, still on screen.', SAID_0_30[0]),
-             ('S04’s source line.', SAID_0_30[1])],
+             ('Chart S04, all four rows built.', SAID_0_30[0]),
+             ('S04’s source line.', SAID_SOURCE)],
     'bad_row': ('Chart S04: a dot for 2020 and one for 2024 in each age group.', 'As you can see, young people dropped off right here.'),
     'transcript_head': 'Transcript, from 0:08',
     'transcript': f'[0:08] Dustin Cathcart: {" ".join(SAID_0_08)} [On screen: a dot chart of reported voting by age '
@@ -930,7 +966,7 @@ R['16.13'] = {
     'basis': 'The direction our founder and editor set for this edition’s video; WCAG 2.2 success criteria 1.4.2 and '
              '2.2.2; Rules 17.1 and 17.3',
     'specs': [('Card', 'Poster, title, length, summary, Play, transcript link, platform link'),
-              ('Poster', 'A frame from the video, usually its title frame (chapter 23), with alt text that gives its words (Rule 19.4); on a dark surface, a 1 px Stone edge'),
+              ('Poster', 'A frame from the video, usually its title frame (chapter 23), on Newsprint with a Charcoal band at its foot and a 1 px edge on every surface, with alt text that gives its words (Rule 19.4)'),
               ('Player', 'Loads only on Play'),
               ('Playback', 'Never by itself, with sound or without (Rule 17.1)'),
               ('Captions', 'On at the start where the player allows'),
@@ -1627,8 +1663,8 @@ def s16_13_failure():
 S04_SPEC = json.loads((ROOT / 'work/build/chart-kit/specs/s04.json').read_text())
 # view key: (the rule whose plate places it, the moment, the stored caption lines it shows)
 A21_VIEWS = {
-    '1080-light': ('16.11', '0:08', 'lines'),
-    '1080-light-misheard': ('16.11', '0:08', 'bad_lines'),
+    '1080-light': ('16.11', '0:11', 'lines'),
+    '1080-light-misheard': ('16.11', '0:11', 'bad_lines'),
     '1920-light-chart': ('16.10', '0:08', None),
     '1920-light-gap': ('16.10', '0:30', None),
 }
@@ -1696,7 +1732,8 @@ def page_words(aid):
         lines = a21_caption(key, composed)
         frames[key] = {'time': t, 'caption': lines, 'alt': a21_alt(key, lines, composed)}
     # Apply 2, B32 (FE7-06): the video's question, which the kit sets above a wide chart
-    out = {'frames': frames, 'source': S04_SPEC['source_line'], 'name_plate': None, 'question': R['16.10']['question']}
+    out = {'frames': frames, 'source': S04_SPEC['source_line'], 'name_plate': None, 'question': R['16.10']['question'],
+           'source_short': S04_SHORT}
     for k in ('legend', 'switch', 'signature'):               # the kit's defaults stand until the editor writes these
         if R['16.11'].get(k):
             out[k] = R['16.11'][k]

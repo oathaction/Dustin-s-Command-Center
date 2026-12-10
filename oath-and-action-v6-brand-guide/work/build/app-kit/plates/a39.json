@@ -3,19 +3,19 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-10T17:11:54.122Z",
+ "written": "2026-12-10T17:32:18.671Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A39",
-   "sha256": "8c4dac40e94684a8b40ac802811a8152c3f62a8d915b6bda55e85c1c84896ac2"
+   "sha256": "8f2d70606f5d304785c5858b5c810a1482432c0c22ff3c611bba1694f1c29512"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A38",
-   "sha256": "92b6bcb642a6da906e6a6c6470ed2b0355de7a8f5632b3959e3b7ee8c03a7a81"
+   "sha256": "6125392007b11e46db950cd96ac13c05643b98754871f5851daebfaf8b1cda33"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
@@ -221,9 +221,9 @@
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/social-post.mjs": "b138034cd67c1202f5a59e436d4c338d96cd75e4f81cea6a0058ee145d929856",
   "work/build/app-kit/renderers/social.mjs": "e44456289e111d547dc89e956ec67ca3c915c3987d7908cf6889006a8d5ba3b7",
-  "work/build/app-kit/renderers/video-frame.mjs": "949d79432706a8ca06b0871c16518ff24fa96aacaaf4706902f281826e02b3e2",
+  "work/build/app-kit/renderers/video-frame.mjs": "c53a97dbb0e36bc84e0096c8c0926517fe562dfa48486c85d6f6596ae6b94875",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "112abb17bd306ab715b80114f232dfa3d43d490fe9a13d4ca603b7d1b586a464",
+  "work/build/app-kit/renderers/web-site.mjs": "15be70aac470555338f75974db236d7a924133abf4a83efb1a5b87307ebd5dc8",
   "work/build/app-kit/specs/a39-youtube-channel.json": "942ece6760f6f9c5d6262de93e3792c1b530f1cbc909b3d1a4620d33ecbce061",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

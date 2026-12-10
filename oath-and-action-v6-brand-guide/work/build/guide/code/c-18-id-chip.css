@@ -46,9 +46,9 @@
   text-underline-offset: .2em;
 }
 
-/* The link's target is 44 px tall: 10 px above and below the 24 px chip take a press, and nothing
-   on the page moves. Keep the target off a chip inside a sentence, where lines stand closer than
-   44 px and it would cover the chip on the next line: there, set content to none */
+/* The link's target is 44 px tall. The 10 px above and below the 24 px chip take a press, and
+   nothing on the page moves. Inside a sentence, where lines stand closer than 44 px, the target
+   would cover the chip on the next line, so set content to none there. */
 .oa-chip--link::after {
   content: "";
   position: absolute;

@@ -1326,7 +1326,7 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
     facts.cue_widths = {};
     wj.forEach((j, k) => {
       const ws = got[k], top = ws.indexOf(Math.max(...ws));
-      facts.cue_widths[j.cut] = { px: j.px, limit: j.width, lines: ws.length, widest: ws[top], widest_line: j.lines[top] };
+      facts.cue_widths[j.cut] = { px: j.px, limit: j.width, lines: ws.length, widest: ws[top], widest_line: j.lines[top], by_line: j.lines.map((t, i) => [t, ws[i]]) };
       ws.forEach((w, i) => { if (w > j.width + 0.5) faults.push(`the ${j.cut} cut’s cue ${j.at[i]} line “${j.lines[i]}” draws ${w} px wide at ${j.px} px, over the ${j.width} px a caption line holds`); });
     });
   }
@@ -1365,8 +1365,10 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, f
   const secs = (x) => String(x).split(':').reduce((a, n) => a * 60 + +n, 0);
   const pauses = (Array.isArray(T.pauses) ? T.pauses : []).map((x) => ({ ...x, t: secs(x.at) })).sort((a, b) => a.t - b.t);
   const paras = [];
+  // Apply 2, B32: where the wide cut has its own list the paragraphs follow it, since its cues start where the frames cut
+  // (the upright list breaks the same words into shorter cues, so its first cue on a frame can start after the cut)
   let speaker = null, named = null, prev = null;
-  for (const c of cues) {
+  for (const c of own ? lists.landscape : cues) {
     const who = c.speaker || speaker || 'Dustin Cathcart'; speaker = who;
     const t = cue_text(c).replace(new RegExp(`^${who}:\\s*`), '');
     const last = paras[paras.length - 1];

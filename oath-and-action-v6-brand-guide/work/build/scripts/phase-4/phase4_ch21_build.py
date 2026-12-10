@@ -312,30 +312,38 @@ PAGES = {
         },
         # AX-7 (DD12-C2): each crop's own name, part and state first, then its width and theme; the kit composes the rest
         'frame_alts': {
+            # Apply 2 (B10; the editor's A44 to A46): the frames as B10 draws them
             'A11 1440-light-screen': 'The atlas home’s first screen with no question pressed: the site’s masthead, the '
-                                     'atlas’s title bar and the whole drawing of the eight parts at full strength, with its '
-                                     'key. At 1440 px, in the light theme.',
+                                     'atlas’s title bar, its two opening sentences and the everyday questions under their '
+                                     'hubs. At 1440 px, in the light theme.',
             'A11 390-dark-screen': 'The atlas home’s first screen on a phone with no question pressed: the masthead, the '
-                                   'atlas’s title bar and the start of the stacked list of parts. At 390 px, in the dark '
-                                   'theme.',
+                                   'atlas’s title bar, its two opening sentences and the first everyday questions. At '
+                                   '390 px, in the dark theme.',
             'A11 1440-light-drawing': 'The drawing of the eight parts, the parts a question about medical bills reaches at '
                                       'full strength and the others muted. At 1440 px, in the light theme.',
             'A11 1440-light-pair': 'Two parts of the drawing, Wealth lit for a question about medical bills and Voice muted '
                                    'beside it, with the arrows and counts between them. At 1440 px, in the light theme.',
             'A11 1440-light-questions': 'The everyday questions under their hubs, one about medical bills pressed: a check '
-                                        'before its words, bold words and a 2 px edge. At 1440 px, in the light theme.',
+                                        'before its words, bold words and a 2 px edge. Under its group, its short answer: '
+                                        'a small map with the reached parts filled, those parts in words, the link See '
+                                        'these parts on the drawing, and the line Who can change this. At 1440 px, in the '
+                                        'light theme.',
             'A11 1440-light-hub': 'The hub that holds a question about medical bills, that question pressed: a check before '
                                   'its words, bold words and a 2 px edge. At 1440 px, in the light theme.',
             'A11 390-light-questions': 'The everyday questions on a phone, one about medical bills pressed: a check, bold '
-                                       'words and a 2 px edge. At 390 px, in the light theme.',
+                                       'words and a 2 px edge, with its short answer open under its group. At 390 px, in '
+                                       'the light theme.',
             'A11 390-dark-questions': 'The everyday questions on a phone, one about medical bills pressed: a check, bold '
-                                      'words and a 2 px edge. At 390 px, in the dark theme.',
+                                      'words and a 2 px edge, with its short answer open under its group. At 390 px, in '
+                                      'the dark theme.',
             'A17 1440-light-drawing': 'The drawing with Show every variable pressed, each of the eight parts open to its '
                                       'variables. At 1440 px, in the light theme.',
             'A17 1440-light-pair': 'Wealth and Voice open to their variables, with the arrows and counts between them. At '
                                    '1440 px, in the light theme.',
-            'A20 1440-light-answer': 'The short answer to a question about medical bills, its figure’s claim record open '
-                                     'beneath it. At 1440 px, in the light theme.',
+            'A20 1440-light-answer': 'The short answer to a question about medical bills: a small map with the reached '
+                                     'parts filled, those parts in words and a link to the drawing; the answer; the line '
+                                     'Who can change this; and its figure’s claim record open beneath. At 1440 px, in the '
+                                     'light theme.',
         },
     },
     'A12': {
@@ -653,7 +661,7 @@ PAGES = {
             },
         },
         'frame_alts': {
-            'A16 390-light-marks': 'The atlas’s eight words and every mark its pages use, in six groups, each beside its '
+            'A16 390-light-marks': 'The atlas’s nine words and every mark its pages use, in six groups, each beside its '
                                    'name and meaning. At 390 px, in the light theme.',
         },
     },
@@ -703,9 +711,10 @@ R['21.1'] = {
               ('Breadcrumb', 'A navigation named Breadcrumb, 8 px under the band; the current page last, in bold with no '
                              'underline; on a record’s page, the record’s chip'),
               # Apply 2 (DR-478, FE10-18; the editor's A2)
-              ('Locator', '88 by 41 px at the breadcrumb row’s right end at every width, the parts as boxes and the '
-                          'page’s own filled in ink; a link to the atlas home, with its sentence in sight beside it, such '
-                          'as “This page sits in Wealth and Your household.” (Rule 12.7)'),
+              ('Locator', 'Rule 12.7’s drawing, 88 by 41 px, the parts as boxes and the page’s own filled in ink, at '
+                          'every width: at the breadcrumb row’s right end from 48em, and on a row of its own under the '
+                          'breadcrumb on a phone; a link to the atlas home, with its sentence in sight beside it, such as '
+                          '“This page sits in Wealth and Your household.”'),
               ('Page title', 'The view, then Who Do They Answer To?, then Oath & Action, joined by vertical bars'),
               ('Landmarks', 'One banner, the site’s; navigations for the site’s parts, the atlas’s views and the '
                             'breadcrumb; one main; one footer')],
@@ -718,7 +727,8 @@ R['21.1'] = {
                    'underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views '
                    'with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes '
                    'with one filled. On the phone, the masthead, then the Charcoal title bar open to five rows with Loops '
-                   'marked, then the breadcrumb and the same small map.',
+                   'marked, then the breadcrumb and, on a row of its own under it, the same small map beside a sentence '
+                   'that says where the page sits.',
     'failure_caption': '<strong>Fails Rule 21.1.</strong> The atlas brings a masthead of its own, so a reader sees two sets '
                        'of links and cannot tell whose site they are on, and the tab’s title names no page.',
     'failure_alt': 'The top of an atlas page with two mastheads: the site’s, with no part marked, and under it a second '
@@ -805,8 +815,9 @@ R['21.3'] = {
               ('Hubs', 'Named in words, with no chip (Rule 10.8)')],
     'builders': ['Light a part only where the question’s own record names a variable in it, and write the same parts in '
                  'the status line.'],
-    'correct_caption': 'A question about medical bills pressed beside questions left unpressed, and the parts it reaches '
-                       'at full strength, at 1440 and 390 px in the light and the dark theme.',
+    'correct_caption': 'A question about medical bills pressed beside questions left unpressed, with its short answer '
+                       'open under its group, and the parts it reaches on the selected band, at 1440 and 390 px in the '
+                       'light and the dark theme.',
     'correct_alt': 'Crops of the atlas home. The questions under their hubs, one marked by a check, bold words and a '
                    'heavier edge, with its short answer open under its group: a small map with the reached parts filled, '
                    'the parts named in words, a link to the drawing and the line Who can change this. Then the drawing, '
@@ -1234,15 +1245,17 @@ R['21.16'] = {
 
 EXTRA_HOW = {
     'label': 'How to read our atlas',
-    'caption': 'Our atlas’s How to read page at 1440 px in the light theme: every mark its pages use, with its meaning. '
-               'The table under it names the rule that sets each mark.',
+    # Apply 2 (B12; the editor's A43): the page opens on the atlas's own words
+    'caption': 'Our atlas’s How to read page at 1440 px in the light theme: the atlas’s own words and every mark its pages '
+               'use, each with its meaning. The table under it names the rule that sets each mark.',
     # CD-S3: the legend at 390 px, true size (the design director's Words 9)
-    'marks_caption': 'Our atlas’s How to read page at 390 px in the light theme, at true size: every mark its pages use, '
-                     'with its meaning. The table under it names the rule that sets each mark.',
-    'alt': 'A page of the atlas’s marks in five groups, each mark drawn small beside its name and meaning: the sign tags, '
-           'the type words and authority’s open diamond; the five grade lines and the record square; the delay ticks; '
-           'the hollow line, the red target, the Also aim here tag and the weakest step; the typed chip and the pressed '
-           'question. Under it, a table names the rule for each mark.',
+    'marks_caption': 'Our atlas’s How to read page at 390 px in the light theme, at true size: the atlas’s own words and '
+                     'every mark its pages use, each with its meaning. The table under it names the rule that sets each '
+                     'mark.',
+    'alt': 'A page of the atlas’s words and marks in six groups, each beside its name and meaning: the atlas’s nine '
+           'words; the sign tags, the type words and authority’s open diamond; the five grade lines and the record '
+           'square; the delay ticks; the hollow line, the red target, the Also aim here tag and the weakest step; the '
+           'typed chip and the pressed question. Under it, a table names the rule for each mark.',
 }
 
 # the line above each row of frames: the width, the theme and the state each frame shows, composed from a view's key

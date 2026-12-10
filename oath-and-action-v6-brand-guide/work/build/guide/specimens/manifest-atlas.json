@@ -3,7 +3,7 @@
   "chapter": "21",
   "rule": "21.1",
   "width_px": null,
-  "alt": "Two crops of a loop page’s top. On the desktop, the site’s masthead with Who Do They Answer To? underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes with one filled. On the phone, the masthead, then the Charcoal title bar open to five rows with Loops marked, then the breadcrumb and the same small map.",
+  "alt": "Two crops of a loop page’s top. On the desktop, the site’s masthead with Who Do They Answer To? underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes with one filled. On the phone, the masthead, then the Charcoal title bar open to five rows with Loops marked, then the breadcrumb and, on a row of its own under it, the same small map beside a sentence that says where the page sits.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A14): the top of the loop page, and at 390 px with the views open.",
   "readable": true
@@ -109,7 +109,7 @@
   "notes": "Drawn by the application kit (A14, dark), with the ratios the kit measured on that frame’s pixels.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a14.json": "2ec468f105abe3d6c5bf4f1251e8bba8c7c1901574d6f6f0a3ceaf4d23c4f7af"
+   "work/build/app-kit/plates/a14.json": "50351d9cc9ff79298e0f2a31a9a260d6c2bbdd4d7ebf96bebe6dd3055feef8d0"
   }
  },
  "s-21-15-failure": {
@@ -133,7 +133,7 @@
   "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,408 lines, self-test PASS), counted by check and view for the four views.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/atlas-test.json": "8125d7c053e4b6da819a6fb6e1422da72f432b09e1f2ffbd6ad8a3b203525639"
+   "work/build/app-kit/plates/atlas-test.json": "4d7ad2485b4c8f2cfae4dd00346f564e6980fbe9850bb747f2b62bb3863697a1"
   }
  },
  "s-21-16-failure": {
@@ -291,7 +291,7 @@
   "chapter": "21",
   "rule": null,
   "width_px": null,
-  "alt": "A page of the atlas’s marks in five groups, each mark drawn small beside its name and meaning: the sign tags, the type words and authority’s open diamond; the five grade lines and the record square; the delay ticks; the hollow line, the red target, the Also aim here tag and the weakest step; the typed chip and the pressed question. Under it, a table names the rule for each mark.",
+  "alt": "A page of the atlas’s words and marks in six groups, each beside its name and meaning: the atlas’s nine words; the sign tags, the type words and authority’s open diamond; the five grade lines and the record square; the delay ticks; the hollow line, the red target, the Also aim here tag and the weakest step; the typed chip and the pressed question. Under it, a table names the rule for each mark.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A16, How to read), with the rule that sets each mark listed under it (DD-11C-2: the public page prints meanings alone).",
   "readable": true
