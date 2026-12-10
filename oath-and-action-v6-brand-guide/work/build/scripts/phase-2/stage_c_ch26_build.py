@@ -8,6 +8,8 @@ Usage (from the project folder):
 Reads   work/build/tokens/tokens.json (every value, alias, count and version the chapter prints; each contrast is computed
         here from the hex values with WCAG 2.2's formula, so no figure is typed by hand)
         work/build/assets/utility/svg-24/20261110_Utility-Warning-24px.svg (the warning glyph a code set carries inline)
+        work/build/assets/fonts/20261111_Font-Manifest.json (the six font files Rule 26.5's rules name; B37)
+        work/build/tokens/tokens.css, read and never written (every name the opener's style calls must be in it; B37)
 Writes  work/build/guide/chapters/26-tokens.json
         work/build/guide/specimens/s-26-*.html (all but s-26-token-table, which token_table_build.py writes)
         work/build/guide/specimens/manifest-tokens.json (with the token table's entry)
@@ -16,6 +18,12 @@ Writes  work/build/guide/chapters/26-tokens.json
 Stage C, round 1, November 11, 2026, by the guide engineer, under 20261111_Stage-C-Round-1-Brief.md (rules 26.1 to 26.8
 fixed ahead), DR-214 (tokens.css and tokens.json) and the token architecture, sections 1 to 8. The editor reads the words
 afterwards and changes them through this script's data.
+
+Apply 1, December 10, 2026, B37 (FE6-24, FE6-26, FE6-27), to the design director's Spec 5, the accessibility lead's
+ruling R11 and the editor's words. The opener's five boxes are five native selects that read the rows of Rule 26.7's
+token table, so the plate holds no token data: each step offers what the steps before it in the name allow, and the
+answer gives one line for each token the choice holds on the chosen surface, each with its own Copy. Rule 26.5 gives the
+font rules to copy in place of a link to another company's font service. Rule 26.7's words say what Copy now hands over.
 """
 import argparse
 import html
@@ -34,9 +42,9 @@ MANIFEST = SPEC / "manifest-tokens.json"
 CODE = ROOT / "work/build/guide/code"
 WARNING_SVG = ROOT / "work/build/assets/utility/svg-24/20261110_Utility-Warning-24px.svg"
 # Gate 2 fix pass (CD-M1): Rule 06.1's set is the one set a product loads: Inter 400, 600 and 700; Inter Tight 800; Lora
-# Italic 400 and 500. Google serves the same variable files for it (fonts_fetch.py), and the guide carries them itself.
-FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@800"
-         "&family=Lora:ital,wght@1,400;1,500&display=swap")
+# Italic 400 and 500. Apply 1 (B37, FE6-27): a product serves the files the font manifest lists from its own site, with one
+# @font-face rule for each, as the guide's own page declares them (guide_build.py, class Fonts).
+FONT_MANIFEST = ROOT / "work/build/assets/fonts/20261111_Font-Manifest.json"
 e = html.escape
 
 
@@ -134,6 +142,80 @@ N_GROUPS = len({_tt.group_of(p) for p in FLAT})
 N_COLOR_GROUPS = len({_tt.group_of(p) for p in FLAT if p.split(".")[1] == "color"})
 N_CHART_GROUPS = len({_tt.group_of(p) for p in FLAT if p.split(".")[1] == "chart"})
 WORDS = dict(enumerate(("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")))   # H06
+
+# ---------------------------------------------------------------------------------------------------------------
+# Apply 1 (B37, FE6-26): the opener's five choices. The plate's script reads the token table's rows; this model reads
+# tokens.json the same way, so the generator can prove the opening answer and the words the script derives.
+#   A role token reads oa.color.<role>.<rest>.on<Surface>. Step 2 is its role, one of Rule 26.3's eight, in the rule's
+#   order. For the role "state" the next part of the name is step 4, the state; for every other role it is step 3, the
+#   emphasis, and a role whose names hold one such part has none to choose. A part after that (text, mark, fill, label)
+#   is a part of the thing drawn, so one choice can hold two to four tokens, as Rule 26.4's warning does.
+#   Step 5 offers each component that has a token pointing to a token the first four steps reach, and it wins.
+#   No step's list depends on the surface. Where the chosen surface has no token for the choice, the answer says so.
+# ---------------------------------------------------------------------------------------------------------------
+O_ROLES = ("text", "graphic", "border", "focus", "data", "action", "state", "field")
+O_OPEN = ("Charcoal", "text", "secondary", "", "")              # today's example: a caption on a Charcoal panel
+O_HEAD_STILL = "Five steps to a token, for a caption on a Charcoal panel"
+O_HEAD_LIVE = "Five steps to a token. Change a step to see the token it leads to."
+O_NO_TOKEN = "No token holds this choice. Change a step, or ask the editor for a token (Rule 26.2)."
+O_LEAD, O_INSIDE, O_NONE = "The token: ", " inside ", "None"
+O_STEPS = ("Surface", "Role", "Emphasis", "State", "Component")
+
+
+def o_words(k):
+    """A part of a token's name as an option's words: emphasisRed -> Emphasis red; nothing to choose -> None."""
+    return (k[0].upper() + re.sub(r"([A-Z])", r" \1", k[1:]).lower()) if k else O_NONE
+
+
+def o_color(path):
+    """The name of the color a token draws: its palette or derived color's own name, read from the name's last part and
+    proved against the first words of that color's description; a tint has no name of its own and prints its hex."""
+    prim = chain(path)[-1]
+    seg = prim.split(".")
+    if seg[2] not in ("palette", "derived"):
+        return FLAT[prim]["$value"]["hex"].upper()
+    name = seg[-1][0].upper() + re.sub(r"([A-Z])", r" \1", seg[-1][1:])
+    assert re.match(re.escape(name) + r"[,:]", FLAT[prim]["$description"]), (prim, name)
+    return name
+
+
+def o_model():
+    """(role tokens, component tokens), each a dict of the token's path, its surface and its key (role, emphasis, state);
+    a component token also holds its component's name."""
+    role, comp = [], []
+    for path in FLAT:
+        seg = path.split(".")
+        if not re.match(r"on[A-Z]", seg[-1]):
+            continue
+        if seg[1] == "color" and seg[2] in O_ROLES:
+            role.append({"path": path, "on": seg[-1][2:], "k": [seg[2], "" if seg[2] == "state" else seg[3], seg[3] if seg[2] == "state" else ""]})
+        elif seg[1] == "component":
+            comp.append({"path": path, "on": seg[-1][2:], "c": seg[2], "to": FLAT[path]["$value"].strip("{}")})
+    for r in O_ROLES:
+        mine = [t for t in role if t["k"][0] == r]
+        assert mine, f"Rule 26.3 lists the role {r}, and no token in tokens.json has it"
+        if len({t["k"][1] for t in mine}) < 2:
+            for t in mine:
+                t["k"][1] = ""
+    keys = {t["path"]: t["k"] for t in role}
+    for t in comp:
+        t["k"] = keys.get(t["to"])
+    return role, [t for t in comp if t["k"]]
+
+
+def o_answer(choice):
+    """The tokens a choice (surface, role, emphasis, state, component) holds, in the table's order."""
+    role, comp = o_model()
+    on, key, c = choice[0], list(choice[1:4]), choice[4]
+    return [t["path"] for t in (comp if c else role) if t["k"] == key and t["on"] == on and (not c or t["c"] == c)]
+
+
+assert o_answer(O_OPEN) == ["oa.color.text.secondary.onCharcoal"], o_answer(O_OPEN)
+O_TOKEN = o_answer(O_OPEN)[0]
+O_SHORT, O_SURFACE = _tt.short_name(css(O_TOKEN))
+assert O_SURFACE == O_OPEN[0].lower() and o_color(O_TOKEN) == "Dim Newsprint"
+for _t in o_model()[0] + o_model()[1]:
+    o_color(_t["path"])                                         # every color the chooser can name has a name or a hex
 assert _tt.group_of("oa.font.family.reading") == "Type: faces and weights" and _tt.group_of("oa.zIndex.skip") == "Stacking order"
 # Deprecated names (DTCG $deprecated, Rule 26.8): each old short name with its new one and the release it leaves with
 DEPRECATED = {}
@@ -161,6 +243,19 @@ def date_words(iso):
 # The head script of Rules 18.4 and 26.6: a stored choice applies before the first paint
 HEAD_SCRIPT = ("try { var t = localStorage.getItem('oa-theme'); if (t === 'light' || t === 'dark') "
                "document.documentElement.setAttribute('data-oa-theme', t); } catch (e) {}")
+
+
+def font_rules():
+    """B37 (FE6-27): the @font-face rules a product copies, one for each WOFF2 file the font manifest lists, the files this
+    guide's own page carries, with the weights, the display and the range the guide's own rules declare for each."""
+    out = []
+    for f in json.loads(FONT_MANIFEST.read_text())["files"]:
+        ws = sorted(f["weights"])
+        family = f'"{f["family"]}"' if " " in f["family"] else f["family"]
+        assert f["file"].endswith(".woff2") and f["display"] == "swap", f["file"]
+        out.append(f'@font-face {{ font-family: {family}; font-style: {f["style"]}; font-weight: {ws[0]}{" " + str(ws[-1]) if ws[-1] != ws[0] else ""}; '
+                   f'font-display: {f["display"]}; src: url("fonts/{Path(f["file"]).name}") format("woff2"); unicode-range: {f["unicode_range"]} }}')
+    return out
 
 
 def words_list(xs):
@@ -216,6 +311,107 @@ def bars(fill, subject=None, subject_fill=None, attrs=""):
     return '<div class="sx-ch" aria-hidden="true">' + "".join(rows) + "</div>"
 
 
+# The opener's script (B37, FE6-26). Whole-line comments and indentation stay here and do not reach the page. It finds its
+# own plate first, then Rule 26.7's table inside the same chapter, and reads each row's name (.tt-n), CSS name (.tt-c), the
+# token it points to (.tt-via code), its value (.tt-v) and its contrast (.tt-r) with textContent alone (R11, item 9).
+O_SCRIPT = r"""
+(function () {
+var S = document.currentScript && document.currentScript.closest('[data-specimen]');
+if (!S) return;
+var THEME = __THEME__, ROLES = __ROLES__;
+var el = function (tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+var M = S.querySelector('.c26o-m'), MT = M.lastChild, A = S.querySelector('.c26o-a'), rows = [A.firstChild], timer;
+// Copy's own line, under the answer: its look for a result or a refusal, then its words (Rule 18.13)
+var say = function (on, err) {
+  MT.textContent = ''; M.className = 'c26o-m' + (on ? ' is-on' : '') + (err ? ' is-error' : '');
+  M.querySelector('.c26o-ok').toggleAttribute('hidden', !on || err); M.querySelector('.c26o-er').toggleAttribute('hidden', !err);
+  if (err) { M.setAttribute('data-red', 'working'); M.setAttribute('data-red-job', 'error'); } else { M.removeAttribute('data-red'); M.removeAttribute('data-red-job'); }
+  return MT;
+};
+// Copy reads its own line: the short name, and the surface class that sets its ground
+A.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('.c26o-copy');
+  if (!b) return;
+  var cs = b.parentNode.querySelectorAll('code'), name = cs[0].textContent, on = cs[1].textContent.slice(12);
+  var done = function () { say(1).textContent = 'Copied ' + name + '. Set .oa-surface-' + on + ' on the block' + (THEME[on] ? ', or let the ' + THEME[on] + ' theme set the ground.' : '.'); };
+  var fail = function () {
+    var c = el('code', '', name), r = document.createRange(), g = window.getSelection();
+    say(1, 1).append(el('b', '', 'Error:'), ' The browser blocked copying. ', c, ' is selected: press Control and C, or Command and C.');
+    c.tabIndex = -1; c.focus(); r.selectNodeContents(c); g.removeAllRanges(); g.addRange(r);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(done, fail); else fail();
+});
+var start = function () {
+  var T = S.closest('.chapter'), sel = [].slice.call(S.querySelectorAll('select')), by = {}, role = [], comp = [];
+  T = T && T.querySelector('[data-specimen=' + __TABLE__ + ']');
+  if (!T) return;
+  var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
+  var cap = function (k) { return k ? k.charAt(0).toUpperCase() + k.slice(1).replace(/([A-Z])/g, ' $1').toLowerCase() : __NONE__; };
+  T.querySelectorAll('tbody tr').forEach(function (tr) {
+    var q = function (c) { c = tr.querySelector(c); return c ? c.textContent : ''; };
+    var t = { p: q('.tt-n').split('.'), css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r').replace(/ on .*/, '') }, p = t.p, n = p.length - 1;
+    by[p.join('.')] = t;
+    if (!/^on[A-Z]/.test(p[n])) return;
+    t.on = p[n].slice(2);
+    // the key: role, emphasis, state. A state token's next part is its state; any other role's is its emphasis
+    if (p[1] === 'color' && ROLES.indexOf(p[2]) >= 0) { t.k = p[2] === 'state' ? [p[2], '', p[3]] : [p[2], p[3], '']; role.push(t); }
+    if (p[1] === 'component') { t.c = p[2]; comp.push(t); }
+  });
+  // a role whose names hold one such part has no emphasis to choose
+  ROLES.forEach(function (r) {
+    var mine = role.filter(function (t) { return t.k[0] === r; });
+    if (uniq(mine.map(function (t) { return t.k[1]; })).length < 2) mine.forEach(function (t) { t.k[1] = ''; });
+  });
+  // a component token takes the key of the token it points to
+  comp.forEach(function (t) { t.k = (by[t.to] || {}).k; });
+  var eq = function (t, n) { for (var i = 0; i < n; i++) if (t.k[i] !== sel[i + 1].value) return false; return true; };
+  // a select keeps its choice where the new list still offers it, and takes the first option where it does not
+  var opt = function (s, vals) {
+    var v = s.value; s.textContent = '';
+    vals.forEach(function (x) { s.appendChild(el('option', '', cap(x))).value = x; });
+    s.value = vals.indexOf(v) < 0 ? vals[0] : v;
+  };
+  // the selects after the one that changed take new lists; the answer is the tokens the five hold on the chosen surface
+  var pick = function (from) {
+    var j, cs;
+    if (from < 0) { opt(sel[0], uniq(role.map(function (t) { return t.on; }))); opt(sel[1], ROLES); }
+    for (j = 2; j < 4; j++) if (j > from) opt(sel[j], uniq(role.filter(function (t) { return eq(t, j - 1); }).map(function (t) { return t.k[j - 1]; })));
+    cs = comp.filter(function (t) { return t.k && eq(t, 3); });
+    if (from < 4) opt(sel[4], [''].concat(uniq(cs.map(function (t) { return t.c; }))));
+    return (sel[4].value ? cs.filter(function (t) { return t.c === sel[4].value; }) : role.filter(function (t) { return eq(t, 3); })).filter(function (t) { return t.on === sel[0].value; });
+  };
+  // one line for each token, in the opening line's form: the short name, its surface class, the color and the contrast
+  var show = function (ts) {
+    rows.forEach(function (row, i) {
+      var t = ts[i], w = row.firstChild, b = row.lastChild, c, sw, hue;
+      w.textContent = t || i ? '' : __NO__; b.hidden = !t;
+      if (!t) return;
+      for (hue = t; by[hue.to]; hue = by[hue.to]);
+      c = el('span', 'c26o-c'); sw = el('span', 'c26o-sw'); sw.style.background = 'var(' + t.css + ')'; sw.setAttribute('aria-hidden', 'true');
+      hue = hue.p; n = hue[hue.length - 1];
+      c.append(sw, /^(palette|derived)$/.test(hue[2]) ? n.charAt(0).toUpperCase() + n.slice(1).replace(/([A-Z])/g, ' $1') : t.hex);
+      n = t.css.replace(/-on-\w+$/, '');
+      w.append(__LEAD__, el('code', '', n), __INSIDE__, el('code', '', '.oa-surface-' + t.on.toLowerCase()), ', ', c, t.r ? ', ' + t.r : '');
+      b.lastChild.textContent = ' ' + n;
+    });
+  };
+  var n;
+  pick(-1);
+  S.querySelector('.c26o-t').textContent = __HEAD__;
+  S.addEventListener('change', function (ev) {
+    var ts = pick(sel.indexOf(ev.target)), d = S.previousElementSibling, row;
+    // a new line stands empty for the pause, so a screen reader knows it before its words arrive (R11, item 5)
+    while (rows.length < ts.length) { row = rows[0].cloneNode(true); row.firstChild.textContent = ''; row.lastChild.hidden = true; rows.push(A.appendChild(row)); }
+    say();
+    if (d && d.id === S.getAttribute('aria-describedby')) d.textContent = __HEAD__;
+    clearTimeout(timer); timer = setTimeout(function () { show(ts); }, 500);
+  });
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+"""
+
+
 def specimens():
     S, M = {}, {}
 
@@ -231,26 +427,72 @@ def specimens():
         M[sid] = m
 
     ink_n = "var(--oa-color-text-primary-on-newsprint)"
-    # The chapter's opener (call 8, D2-1134, D2-1550, CD-S18): the five steps of Rule 26.3 for one caption, as a picture that
-    # flows with the column at true size. Short names only, so it follows the page; under 6 KB.
-    o_steps = [("Surface", "Charcoal"), ("Role", "Text"), ("Emphasis", "Secondary"), ("State", "None"), ("Component", "None")]
-    S["s-26-opener"] = ("<style>.c26o{color:var(--oa-color-text-primary);font:var(--oa-type-body)}.c26o p{margin:0}"
-                        ".c26o .c26o-t{font:var(--oa-type-caption);color:var(--oa-color-text-secondary);margin:0 0 8px}"
-                        ".c26o-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:8px}"
-                        ".c26o-s li{border:1px solid var(--oa-color-border-strong);padding:8px 12px;display:grid;gap:2px;align-content:start}"
-                        ".c26o-n{font:var(--oa-type-data-label);color:var(--oa-color-text-secondary)}.c26o-k{font:var(--oa-type-ui);font-weight:var(--oa-font-weight-bold)}"
-                        ".c26o-v{font:var(--oa-type-caption)}"
-                        ".c26o .c26o-r{margin:12px 0 0;padding:8px 12px;border-left:var(--oa-border-width-bar) solid var(--oa-color-graphic-essential);font:var(--oa-type-ui)}"
-                        ".c26o-r code{white-space:nowrap}</style>\n"
-                        '<div class="c26o"><p class="c26o-t">Five steps to a token, for a caption on a Charcoal panel</p><ol class="c26o-s">'
-                        + "".join(f'<li><span class="c26o-n">{i}</span><span class="c26o-k">{k}</span><span class="c26o-v">{v}</span></li>' for i, (k, v) in enumerate(o_steps, 1))
-                        + f'</ol><p class="c26o-r">The token: <code>--oa-color-text-secondary</code>, Dim Newsprint on Charcoal, {F["dim_c"]} to 1</p></div>\n')
-    M["s-26-opener"] = {"chapter": "26", "rule": None, "width_px": None,
+    # The chapter's opener (call 8, D2-1134, D2-1550, CD-S18): the five steps of Rule 26.3 for one caption, flowing with the
+    # column at true size. Short names only, so it follows the page; under 6 KB.
+    # Apply 1 (B37, FE6-26; Spec 5, R11): the five boxes are five labeled native selects and the plate is an interactive
+    # stage. As written here, before the script has read the table, each select holds today's choice as its one option
+    # and the answer is today's, so everything shown is true; Copy works from the first paint, since it reads its own line.
+    o_css = (".c26o{color:var(--oa-color-text-primary);font:var(--oa-type-body)}.c26o p{margin:0}"
+             ".c26o .c26o-t{font:var(--oa-type-caption);color:var(--oa-color-text-secondary);margin:0 0 8px}"
+             ".c26o-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:var(--oa-space-200) var(--oa-space-100)}"
+             ".c26o-s li{display:grid;gap:var(--oa-space-100);align-content:start;min-width:0}"
+             ".c26o-k{font:var(--oa-type-ui);font-weight:var(--oa-font-weight-bold)}"
+             ".c26o-n{font:var(--oa-type-data-label);color:var(--oa-color-text-secondary);margin-right:var(--oa-space-050);font-variant-numeric:tabular-nums}"
+             ".c26o-f{position:relative;display:block}"
+             ".c26o-sel{appearance:none;display:block;width:100%;min-width:0;max-width:100%;min-height:var(--oa-size-target-touch);margin:0;"
+             "padding:0 calc(var(--oa-space-100) + var(--oa-size-icon-small) + var(--oa-space-100)) 0 var(--oa-space-150);"
+             "border:var(--oa-border-width-hairline) solid var(--oa-color-border-strong);border-radius:var(--oa-radius-none);"
+             "background:var(--oa-color-field-ground);color:var(--oa-color-text-primary);font:var(--oa-type-body);text-overflow:ellipsis;cursor:pointer}"
+             ".c26o-ch{position:absolute;right:var(--oa-space-100);top:50%;width:var(--oa-size-icon-small);height:var(--oa-size-icon-small);"
+             "margin-top:calc(var(--oa-size-icon-small) / -2);pointer-events:none}"
+             ".c26o-sel:focus-visible,.c26o-copy:focus-visible{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);outline-offset:var(--oa-border-focus-offset)}"
+             ".c26o-a{margin:var(--oa-space-150) 0 0;padding:var(--oa-space-100) var(--oa-space-150);border-left:var(--oa-border-width-bar) solid var(--oa-color-graphic-essential);font:var(--oa-type-ui)}"
+             ".c26o-r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--oa-space-100) var(--oa-space-300)}"
+             # a line still empty takes no room: the script adds a line half a second before it writes its words (R11, item 5)
+             ".c26o-r+.c26o-r:not(:has(.c26o-w:empty)){margin-top:var(--oa-space-100)}"
+             ".c26o-w{flex:1 1 16rem;min-width:0}.c26o-a code,.c26o-m code,.c26o-c{white-space:nowrap}"
+             ".c26o-sw{display:inline-block;width:1.25rem;height:1.25rem;margin-right:var(--oa-space-100);vertical-align:-.3em;"
+             "box-shadow:inset 0 0 0 var(--oa-border-width-hairline) var(--oa-color-border-strong);forced-color-adjust:none}"
+             ".c26o-copy{flex:none;box-sizing:border-box;min-height:var(--oa-size-target-touch);padding:0 calc(var(--oa-space-200) - 1px);"
+             "border:var(--oa-border-width-hairline) solid var(--oa-color-border-strong);background:transparent;color:var(--oa-color-text-primary);font:var(--oa-type-ui);cursor:pointer}"
+             ".c26o-copy:hover{border-width:var(--oa-border-width-rule);padding:0 calc(var(--oa-space-200) - 2px);text-decoration:underline}"
+             ".c26o .c26o-m{font:var(--oa-type-caption);color:var(--oa-color-text-secondary)}.c26o .c26o-m.is-on{margin-top:var(--oa-space-100)}"
+             ".c26o-mk{width:var(--oa-size-icon-small);height:var(--oa-size-icon-small);margin-right:.4em;vertical-align:-.2em}.c26o-ok{color:var(--oa-color-state-success-mark)}"
+             ".c26o .c26o-m.is-error{color:var(--oa-color-state-error-text);background:var(--oa-color-state-error-band);"
+             "border-left:var(--oa-border-width-bar) solid var(--oa-color-state-error-bar);padding:var(--oa-space-100) var(--oa-space-150)}"
+             "@media (forced-colors:active){.c26o-sel,.c26o-copy{border-color:ButtonText}}")
+    known = set(re.findall(r"(--oa-[a-z0-9-]+)\s*:", _tt.TOKENS_CSS.read_text()))
+    assert not set(re.findall(r"var\((--oa-[a-z0-9-]+)\)", o_css)) - known, sorted(set(re.findall(r"var\((--oa-[a-z0-9-]+)\)", o_css)) - known)
+    chev = ('<svg class="c26o-ch" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-icon="U-chevron" data-icon-family="utility">'
+            '<use href="#oa-sym-u-chevron-16px"/></svg>')
+    mark = lambda cls, name: (f'<svg class="c26o-mk {cls}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" data-icon="U-{name}" '
+                              f'data-icon-family="utility" hidden><use href="#oa-sym-u-{name}-16px"/></svg>')
+    o_fields = "".join(
+        f'<li><label class="c26o-k" for="c26o-{i}"><span class="c26o-n">{i}</span> {k}</label><span class="c26o-f">'
+        f'<select class="c26o-sel" id="c26o-{i}"><option value="{e(v)}">{e(o_words(v))}</option></select>{chev}</span></li>'
+        for i, (k, v) in enumerate(zip(O_STEPS, O_OPEN), 1))
+    o_script = "\n".join(line.strip() for line in O_SCRIPT.splitlines() if line.strip() and not line.strip().startswith("//"))
+    for key, val in (("__ROLES__", list(O_ROLES)), ("__HEAD__", O_HEAD_LIVE), ("__NO__", O_NO_TOKEN), ("__LEAD__", O_LEAD), ("__INSIDE__", O_INSIDE),
+                     ("__NONE__", O_NONE), ("__THEME__", _tt.THEME), ("__TABLE__", _tt.SID)):
+        assert key in o_script, key
+        o_script = o_script.replace(key, json.dumps(val).replace('"', "'"))
+    assert "__" not in o_script and "`" not in o_script
+    S["s-26-opener"] = (
+        f"<style>{o_css}</style>\n"
+        f'<div class="c26o"><p class="c26o-t">{O_HEAD_STILL}</p><ol class="c26o-s">{o_fields}</ol>'
+        f'<div class="c26o-a"><div class="c26o-r"><p class="c26o-w" role="status">{O_LEAD}<code>{O_SHORT}</code>{O_INSIDE}<code>.oa-surface-{O_SURFACE}</code>, '
+        f'<span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>{o_color(O_TOKEN)}</span>, {F["dim_c"]} to 1</p>'
+        f'<button type="button" class="c26o-copy">Copy<span class="vh"> {O_SHORT}</span></button></div></div>'
+        f'<p class="c26o-m" role="status">{mark("c26o-ok", "success")}{mark("c26o-er", "error")}<span class="c26o-mt"></span></p></div>\n'
+        f"<script>\n{o_script}\n</script>\n")
+    M["s-26-opener"] = {"chapter": "26", "rule": None, "width_px": None, "interactive": True,
                         "alt": "The five steps that choose a token, for a caption on a Charcoal panel, in order: surface, Charcoal; role, text; emphasis, secondary; "
-                               f"state, none; component, none. They lead to --oa-color-text-secondary, which is Dim Newsprint on Charcoal at {F['dim_c']} to 1.",
+                               f"state, none; component, none. They lead to {O_SHORT} inside .oa-surface-{O_SURFACE}, which is {o_color(O_TOKEN)} at {F['dim_c']} to 1.",
                         "illustrative": False,
                         "notes": "Chapter 26's opener (call 8 of the round 2 fix brief, D2-1134, D2-1550, CD-S18): Rule 26.3's five steps on its own worked example, "
-                                 "flowing with the column; short names only, so it follows the page's theme. The ratio is computed from tokens.json."}
+                                 "flowing with the column; short names only, so it follows the page's theme. The ratio is computed from tokens.json. "
+                                 "Apply 1 (B37): the five steps are five native selects, and the plate's script reads Rule 26.7's token table for what each offers "
+                                 "and for the answer, so the plate holds no token data."}
 
     # 26.1, the three tiers of one value
     tiers = [("Component", "oa.component.button.disabled.label.onNewsprint", "The label of an unavailable button, on Newsprint."),
@@ -414,9 +656,15 @@ def specimens():
 
     # 26.5, a page started from tokens.css. Round 2: the head script first, for a product with the theme switch (PP-S6), and
     # the frame drawn and named as the browser window's edge, so the 0 margin reads as intended (CD-S14)
-    head = ("<!-- For a product with the theme switch (Rule 18.4): -->\n<script>\n  " + HEAD_SCRIPT + "\n</script>\n"
-            f'<meta name="color-scheme" content="light dark">\n<link rel="stylesheet" href="{FONTS}">\n'
-            '<link rel="stylesheet" href="tokens.css">\n<style>\n  body { margin: 0; font: var(--oa-type-body) }\n</style>')
+    # Apply 1 (B37, FE6-27): the head declares the fonts from the asset package's own files, one rule for each file, in place
+    # of a link to another company's font service. The failure plate names the six rules and does not print them again.
+    head_top = ("<!-- For a product with the theme switch (Rule 18.4): -->\n<script>\n  " + HEAD_SCRIPT + "\n</script>\n"
+                '<meta name="color-scheme" content="light dark">\n')
+    fonts_note = f"<!-- The asset package's {WORDS[len(font_rules())]} font files, in a fonts folder on your own site: -->\n"
+    head_link = '<link rel="stylesheet" href="tokens.css">'
+    head = (head_top + fonts_note + "<style>\n  " + "\n  ".join(font_rules()) + "\n</style>\n" + head_link
+            + "\n<style>\n  body { margin: 0; font: var(--oa-type-body) }\n</style>")
+    head_fail = head_top + fonts_note + f"<style>\n  /* the {WORDS[len(font_rules())]} @font-face rules of the correct plate */\n</style>\n" + head_link
     page_css = (".sx-pg{margin:12px 0 0;border:2px solid var(--oa-color-border-strong-on-newsprint);background:var(--oa-color-surface-newsprint)}"
                 ".sx-bar2{margin:0;padding:6px 12px;background:var(--oa-color-surface-white);border-bottom:2px solid var(--oa-color-border-strong-on-newsprint);"
                 "font:var(--oa-type-caption);color:var(--oa-color-text-secondary-on-white)}")
@@ -424,11 +672,11 @@ def specimens():
     add("s-26-5-correct", "26.5", spec(page_css + ".sx-in{margin:0;padding:0}.sx-in p{margin:0;font:var(--oa-type-body)}",
         f'<p class="sx-k">In the head</p>{code(head)}<div class="sx-pg"><p class="sx-bar2">Browser window. The frame is its edge, and the text starts there.</p>'
         f'<div class="sx-in"><p>{para}</p></div></div>'),
-        "The lines a page's head needs: for a product with the theme switch, the head script first; then the color scheme meta tag, the brand's fonts from "
-        "Google Fonts, tokens.css, and the body rule margin 0 with the body type. Under them, a browser window drawn as a frame, and the page inside it: a "
+        "The lines a page's head needs: for a product with the theme switch, the head script first; then the color scheme meta tag, the font rules that "
+        "read the asset package's WOFF2 files, tokens.css, and the body rule margin 0 with the body type. Under them, a browser window drawn as a frame, and the page inside it: a "
         "sentence in Inter at 17 px that starts at the window's edge, with no margin.")
     add("s-26-5-failure", "26.5", spec(page_css + ".sx-in{margin:0;padding:8px}.sx-in p{margin:0;font:400 16px/normal Georgia,\"Times New Roman\",serif}",
-        f'{BAND}<p class="sx-k">In the head</p>{code(head.split(chr(10) + "<style>")[0])}<div class="sx-pg"><p class="sx-bar2">Browser window. The frame is its edge.</p>'
+        f'{BAND}<p class="sx-k">In the head</p>{code(head_fail)}<div class="sx-pg"><p class="sx-bar2">Browser window. The frame is its edge.</p>'
         f'<div class="sx-in"><p>{para}</p></div></div>'),
         "The same head with the body rule left out, and the page it draws in a browser window drawn as a frame: the sentence in the browser's own serif at "
         "16 px, 8 px in from the window's edge, so no component sits where its code says.",
@@ -707,7 +955,7 @@ def chapter():
          "correct": {"specimen": "s-26-3-correct", "caption": f"A caption on a Charcoal panel: surface Charcoal, role text, emphasis secondary, no state, no component token. The token is Dim Newsprint, {F['dim_c']} to 1."},
          "failure": {"specimen": "s-26-3-failure", "caption": f"<strong>Fails Rule 26.3.</strong> The first step was skipped, and a caption on Prussian took Newsprint's secondary text token: {F['ds_pr']} to 1."},
          "specs": [{"label": "1 Surface", "value": "Newsprint, White, Charcoal or Prussian; in CSS, <code>.oa-surface-newsprint</code> and the rest, or the theme (Rule 26.6)"},
-                   {"label": "2 Role", "value": "The token's job: text, graphic, border, focus, data, action, state, field"},
+                   {"label": "2 Role", "value": "The token's job: " + ", ".join(O_ROLES)},   # the opener's script offers these, in this order (B37)
                    {"label": "3 Emphasis", "value": "Primary or secondary text; essential or subtle graphic; strong or hairline border; emphasis or context in data"},
                    {"label": "4 State", "value": "Muted, disabled, loading, selected, warning, error, empty, success; hover and focus have their own tokens (Rules 17.9 and 18.1)"},
                    {"label": "5 Component", "value": "A token under <code>oa.component</code> for the part you draw; it wins over the token the first four steps reach"},
@@ -753,7 +1001,7 @@ def chapter():
          "related": ["05", "11", "12", "18"],
          "builders": ["Each code set's CSS opens with the five steps it took and the ratios they give, so you can follow the same path for a part of your own."]},
         {"id": "26.5", "title": "Start every page from tokens.css: link it, then set the body's margin and type.",
-         "rule": ["Link the brand's fonts and tokens.css before your own styles, then give the body one rule: <code>body { margin: 0; font: var(--oa-type-body) }</code>. "
+         "rule": ["Declare the brand's fonts from the asset package's own files and link tokens.css before your own styles, then give the body one rule: <code>body { margin: 0; font: var(--oa-type-body) }</code>. "
                   "It sets Inter at 17 px with a line height of 1.6 wherever text asks for no other style, and removes the browser's 8 px margin, so a component sits where "
                   "its code puts it. Leave the body with no surface class, so the theme sets its ground (Rule 26.6).",
                   "A product that follows the reader's light or dark setting also declares <code>&lt;meta name=\"color-scheme\" content=\"light dark\"&gt;</code> in its "
@@ -771,12 +1019,12 @@ def chapter():
          "failure": {"specimen": "s-26-5-failure", "caption": "<strong>Fails Rule 26.5.</strong> With the body rule left out, the text falls back to the browser's serif at 16 px inside an 8 px margin."},
          "specs": [{"label": "Order in the head", "value": "For a product with the theme switch, the head script first (Rule 26.6); then the color scheme meta tag, the fonts, tokens.css and your own styles"},
                    {"label": "Body rule", "value": "<code>body { margin: 0; font: var(--oa-type-body) }</code>", "token": "oa.type.body"},
-                   {"label": "Fonts", "value": "Inter 400, 600 and 700, Inter Tight 800 and Lora Italic 400 and 500, from Google Fonts under the SIL Open Font License 1.1 (Rule 06.10). This guide carries the same files inside the page."},
+                   {"label": "Fonts", "value": "Inter 400, 600 and 700, Inter Tight 800 and Lora Italic 400 and 500, served from your own site as the asset package's WOFF2 files, under the SIL Open Font License 1.1 (Rule 06.10). The package's files carry the arrows our pillar line needs."},
                    {"label": "Themed product", "value": "<code>&lt;meta name=\"color-scheme\" content=\"light dark\"&gt;</code>; a page that stays light writes <code>only light</code>"},
                    {"label": "24 px symbols", "value": "<code>.oa-at-2x { display: none }</code> and <code>@media (min-resolution: 2dppx) { .oa-at-1x { display: none } .oa-at-2x { display: inline } }</code>, in your own stylesheet"}],
          "related": ["06", "07", "18"],
-         "builders": [f"A product loads the three faces with this link (Rule 06.10): <code>{e(FONTS)}</code>. This guide carries the same files inside the page, "
-                      "unchanged, so it loads no type from elsewhere; its colophon holds their licenses."]},
+         "builders": ["A product serves the three faces from its own site with the font rules in this rule's plate (Rule 06.10), so its head asks no other "
+                      "site for type. This guide carries the same files inside the page, so it loads no type from elsewhere; its colophon holds their licenses."]},
         {"id": "26.6", "title": "Let a product follow the reader's light or dark setting through one attribute.",
          "rule": ["tokens.css carries a light theme on Newsprint and a dark theme on Charcoal. With no attribute on the page's root, a page follows the device. "
                   "<code>data-oa-theme=\"light\"</code> or <code>\"dark\"</code> on the root wins over the device, and <code>\"device\"</code> hands the choice back. On any "
@@ -807,7 +1055,8 @@ def chapter():
                   f"Rule 26.1’s {len(CATEGORIES)} categories, with color split into {WORDS[N_COLOR_GROUPS]} groups and chart into {WORDS[N_CHART_GROUPS]}, "
                   "font listed as “Type: faces and weights” and z-index as “Stacking order”. A row gives "
                   "the token's name in the JSON and in CSS, its value, its job, its tier and, for a color, the contrast it measures on each surface it serves. "
-                  "Search by any of those words, and every group that holds a match opens. Copy puts the CSS name on your clipboard."],
+                  "Search by any of those words, and every group that holds a match opens. Copy puts on your clipboard the name to write in your CSS: the short "
+                  "name where a token names a surface, and the CSS name for every other token."],
          "tokens": [],
          "why": {"text": ["A name copied from the source cannot drift, and a value typed by hand stays as it was when the next release changes the token."],
                  "basis": "Design judgment"},
@@ -815,7 +1064,7 @@ def chapter():
          "failure": {"specimen": "s-26-7-failure", "caption": f"<strong>Fails Rule 26.7.</strong> A gray typed from an old file, {OLD_STONE}, where Deep Stone's name belongs. It matches today and falls behind with the next release."},
          "specs": [{"label": "Rows", "value": f"{N_TOKENS}, in {N_GROUPS} groups by category, each closed until opened; the list above them opens one"},
                    {"label": "Search", "value": "Any word of a name, a value, a job or a tier; every group with a match opens, and the line beside the field says how many rows show"},
-                   {"label": "Copy", "value": "The CSS name, with a line that says what was copied, or what to do when the browser refuses"}],
+                   {"label": "Copy", "value": "The short name, where a token names a surface, and the CSS name for every other token, with a line that says what was copied, or what to do when the browser refuses"}],
          "related": ["05", "06"],
          "builders": ["The Use column prints each token's description from tokens.json word for word, and a deprecated token says which name replaced it."]},
         {"id": "26.8", "title": "Read the version before you update, and download both token files here.",
