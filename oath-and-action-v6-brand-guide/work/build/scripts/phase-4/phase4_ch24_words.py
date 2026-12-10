@@ -988,6 +988,19 @@ READER = {
     'full_screen_heading': 'Research brief 01, page by page',
     'full_screen_close': 'Close',
     'pdf_title': SERIES['pdf_title'],
+    # Apply 2 (B38: FE6-30, FE6-31, FE6-32; the accessibility lead's R19 to R23; the editor's A39 and A40). The reader's
+    # script reads these from the opener's own element, since the kit's markup for the reader does not change here.
+    # The sentence on full size, which the Full size choice points to; the line above the view under 48em
+    'above_full': 'At full size the reader shows one page at a time.',
+    'above_narrow': 'The brief runs to {N} pages of US Letter, 8.5 by 11 in. Wide screens show facing pages, as the '
+                    'printed booklet opens, and narrow screens show one page at a time, with its words as text under it.',
+    # the select's label (its options and the thumbnails take show_button_words), the thumbnails' toolbar, and the
+    # button that goes to the page of the brief's one dated step
+    'goto': 'Go to page',
+    'toolbar': 'All pages',
+    'step': 'Go to the step you can take, page {n}',
+    # under 48em the two buttons show "Previous" and "Next": the script takes the last word of each name, 'previous'
+    # and 'next' above, out of sight there, so the names stay "Previous page" and "Next page"
 }
 
 # ================================================================================================ the kit sample A03
@@ -1038,8 +1051,9 @@ W = {
     # Rule 24.3's code plate, in chapter 18's form (Rule 18.21's "Report reader").
     'reader_code': {
         'name': 'Report reader, spreads',
-        'caption': ('A twenty-page brief, live, two pages at a time on a wide screen. Press Next page until the last '
-                    'page: the button keeps its place and says why it waits.'),
+        # Apply 2 (B38; the editor's A42)
+        'caption': ('A twenty-page brief, live, two pages at a time on a wide screen. Choose a page under Go to page, '
+                    'or press Next page until the last page: the button keeps its place and says why it waits.'),
     },
     'related_chapters': [
         ('01', 'The content label that opens the cover’s kicker (Rule 01.21), and one standard of evidence.'),
@@ -1643,6 +1657,9 @@ def reader_lists():
                       for p in pages)
     return {
         'above': READER['above'].format(N=total),
+        # Apply 2 (B38): the phone's line, and the page that holds the brief's dated step, the council meeting
+        'above_narrow': READER['above_narrow'].format(N=total),
+        'step_page': ORDER.index('meeting') + 1,
         'contents_row_alt': READER['contents_row_alt'].format(N=total, pages=items),
         'status': {p['number']: p['read_aloud'] for p in pages},
     }

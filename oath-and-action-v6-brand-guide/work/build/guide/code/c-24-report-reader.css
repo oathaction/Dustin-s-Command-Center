@@ -56,17 +56,64 @@
 }
 /* Full size: each page at 816 px, the trim of a Letter page at 96 px to the inch; the view scrolls
    sideways only */
+/* Full size shows one whole page at its true 816 px, centered in the view. The script offers the
+   choice only where the view is that wide, so nothing scrolls sideways */
 .oa-spreads-view[data-oa-size="full"] .oa-spreads-sheet {
   flex-wrap: nowrap;
-  width: max-content;
+  justify-content: center;
 }
 .oa-spreads-view[data-oa-size="full"] .oa-spreads-page {
   flex: 0 0 816px;
   width: 816px;
 }
-.oa-spreads-view[data-oa-size="full"][data-oa-alone="right"] .oa-spreads-sheet,
-.oa-spreads-view[data-oa-size="full"][data-oa-alone="left"] .oa-spreads-sheet {
-  padding: 0 408px;
+/* The line above the view: its words for a wide and a narrow window, and the sentence on full size */
+.oa-spreads-narrow,
+.oa-spreads-above-full[hidden] {
+  display: none;
+}
+@media (max-width: 47.99em) {
+  .oa-spreads-wide {
+    display: none;
+  }
+  .oa-spreads-narrow {
+    display: inline;
+  }
+}
+/* While a full-size page is on screen in a window 600 px tall or more, the controls stay at the
+   window's foot on the page's ground, under a hairline */
+@media (min-height: 37.5em) {
+  .oa-spreads[data-oa-full] .oa-spreads-controls {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-top: 0;
+    padding: var(--oa-space-150) 0;
+    border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline);
+    background: var(--oa-color-surface);
+  }
+}
+/* The strip of thumbnails as a toolbar: a button over each thumbnail and its number. A button draws
+   nothing at rest; the strip's own bar marks the pages in view */
+.oa-spreads-strip {
+  position: relative;
+}
+.oa-spreads-thumb {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--oa-radius-none);
+  background: transparent;
+  cursor: pointer;
+}
+.oa-spreads-thumb:hover {
+  box-shadow: inset 0 0 0 var(--oa-border-width-rule) var(--oa-color-border-strong);
+}
+.oa-spreads-thumb:focus-visible {
+  outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);
+  outline-offset: calc(-1 * var(--oa-border-width-focus-ring));
 }
 /* A page drawn as a box of its own (the pages here); a report's own pages are pictures */
 .oa-spreads-paper {
@@ -116,6 +163,116 @@
     display: grid;
     flex: 1 1 100%;
     grid-template-columns: 1fr 1fr;
+  }
+}
+/* Go to page: the label, then a native select in the text field's drawing, with a chevron drawn
+   over its right end that takes no press */
+.oa-spreads-goto-w {
+  display: flex;
+  align-items: center;
+  gap: var(--oa-space-100);
+  margin-inline-end: var(--oa-space-100);
+}
+.oa-spreads-goto-l {
+  font: var(--oa-type-ui);
+  font-weight: var(--oa-font-weight-semibold);
+}
+.oa-spreads-goto-f {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.oa-spreads-goto-f::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--oa-space-100) + 8px);
+  width: 8px;
+  height: 8px;
+  margin-top: -7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.oa-spreads-goto {
+  appearance: none;
+  box-sizing: border-box;
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  min-height: var(--oa-size-target-touch);
+  margin: 0;
+  padding: 0 40px 0 var(--oa-space-150);
+  border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong);
+  border-radius: var(--oa-radius-none);
+  background: var(--oa-color-field-ground);
+  color: var(--oa-color-text-primary);
+  font: var(--oa-type-body);
+  cursor: pointer;
+}
+.oa-spreads-goto:hover {
+  border-width: var(--oa-border-width-rule);
+  padding: 0 39px 0 calc(var(--oa-space-150) - 1px);
+}
+.oa-spreads-goto:focus-visible,
+.oa-spreads-step:focus-visible {
+  outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);
+  outline-offset: var(--oa-border-focus-offset);
+}
+/* The step a reader can take: a button drawn as a text link, on a row of its own */
+.oa-spreads-step-w {
+  margin: 0;
+}
+.oa-spreads-step {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--oa-size-target-touch);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--oa-color-text-primary);
+  font: var(--oa-type-ui);
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: var(--oa-border-width-underline);
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.oa-spreads-step:hover {
+  text-decoration-thickness: var(--oa-border-width-underline-hover);
+}
+@media (min-width: 48em) {
+  /* the status line takes the rest of the first row, so Go to page starts the second */
+  .oa-spreads-status {
+    flex-basis: calc(100% - 23rem);
+  }
+}
+@media (max-width: 47.99em) {
+  /* on a phone the two buttons hold one line each: the last word of each name leaves the eye and
+     stays in the name; Go to page takes a row, its select the rest of it */
+  .oa-spreads-pg {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .oa-spreads-prev,
+  .oa-spreads-next {
+    white-space: nowrap;
+  }
+  .oa-spreads-goto-w {
+    flex: 1 1 100%;
+    margin-inline-end: 0;
+  }
+  .oa-spreads-goto-f {
+    flex: 1 1 auto;
+  }
+  .oa-spreads-goto {
+    width: 100%;
   }
 }
 .oa-spreads-status {
@@ -361,6 +518,8 @@
     break-inside: avoid;
   }
   .oa-spreads-controls,
+  .oa-spreads-step-w,
+  .oa-spreads-thumbs,
   .oa-spreads-why,
   .oa-spreads-trues {
     display: none;

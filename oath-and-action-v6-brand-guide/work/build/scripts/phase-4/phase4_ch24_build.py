@@ -568,8 +568,19 @@ def marked(frame, labels):
 
 
 # ------------------------------------------------------------------------------------------------ the plates
+def reader_words():
+    """Apply 2 (B38): the reader's new words as data-oa- attributes for the element around the kit's reader view. The
+    kit writes the reader's markup and its first words (report-page.mjs, which this chat does not change); the reader's
+    script (c-24-report-reader.js) reads these from the element that carries data-oa-spreads-words and builds the select,
+    the step's button, the thumbnails' toolbar and the two extra lines above the view from them."""
+    R = dict(WD.READER, **WD.reader_lists())
+    keys = [('goto', 'goto'), ('goto-option', 'show_button_words'), ('toolbar', 'toolbar'), ('step', 'step'),
+            ('step-page', 'step_page'), ('above-full', 'above_full'), ('above-narrow', 'above_narrow')]
+    return ' data-oa-spreads-words' + ''.join(f' data-oa-{a}="{_esc(str(R[k]))}"' for a, k in keys)
+
+
 def s_opener():
-    body = app('A44', ['pacing']) + '<div class="mt24">' + app('A44', [], mode='reader') + '</div>'
+    body = app('A44', ['pacing']) + f'<div class="mt24"{reader_words()}>' + app('A44', [], mode='reader') + '</div>'
     return spec('s-24-opener', css() + f'<div class="w">{body}</div>', None, w('W.opener_alt'),
                 notes='Drawn by the application kit: the pacing strip above the report reader (DD15a-3, R15-C3).')
 
