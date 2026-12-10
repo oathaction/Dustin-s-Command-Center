@@ -41,7 +41,9 @@
    from 64em to 85.125em (1024 to 1362 px). Outside those widths the two bars' sum stands, and with the script the
    measured height wins. Board 3, reply 10 (A5): the 16 px wordmark now holds through 23.25em (372 px), so the menu
    button no longer drops under the 24 px wordmark from 360 to 372 px, and the floor that covered it went with it. */
-@media (min-width: 64em) and (max-width: 85.125em) { :root { --head-floor: 6.25rem } }
+/* Apply 1 (B33): the search stands in the first row from 64em, so the part links take the second row at every width
+   from there, and the floor has no upper limit. */
+@media (min-width: 64em) { :root { --head-floor: 6.25rem } }
 
 /* D2-1133 (stage C): the guide stays on Newsprint whatever the device asks. The root carries data-oa-theme="light",
    which wins over tokens.css's dark theme (DR-204), and "only light" also keeps a browser's own dark mode from
@@ -148,12 +150,13 @@ nav.rail { display: none }   /* the shell's own rail only: a plate's drawing may
 nav.rail.is-covered { visibility: hidden }
 /* CA-S8 (round 2): while the rail can scroll further down, its foot fades and says "More below"; the cue sits in the
    flow, so showing it never changes how far the rail scrolls, and it lets every press through to the links under it */
-/* Apply 1 (FE10-14): the cue sits on the rail's foot, so no entry draws under it. The rail's own foot padding goes (the
-   rule below now outranks the one that set it), and the cue's top padding falls from 40 px to 24 px, so its fade covers
-   less of the row above it. */
-nav.rail { padding-bottom: 0 }
-.rail-more { position: sticky; bottom: 0; margin: var(--oa-space-200) 0 0; padding: var(--oa-space-300) var(--oa-space-150) var(--oa-space-200);
-  background: linear-gradient(to bottom, transparent, var(--oa-color-surface-newsprint) 60%); font: var(--oa-type-caption); color: var(--ink-2);
+/* Apply 1 (FE10-14; the design director's spec 10): the cue sits on the rail's foot, so no entry draws under it. The
+   rail's own foot padding goes (the rule below now outranks the one that set it). The cue's top padding falls from 40 px
+   to 24 px, its fade takes those 24 px and its words stand on solid Newsprint, on the left edge of the chapter numbers. */
+nav.rail { padding-bottom: 0; scroll-padding-bottom: var(--oa-space-800) }   /* ruling R13: a link that takes focus stands clear of the cue */
+.rail-more { position: sticky; bottom: 0; margin: var(--oa-space-200) 0 0;
+  padding: var(--oa-space-300) var(--oa-space-150) var(--oa-space-200) calc(var(--oa-space-150) + var(--oa-border-width-bar));
+  background: linear-gradient(to bottom, transparent, var(--oa-color-surface-newsprint) var(--oa-space-300)); font: var(--oa-type-caption); color: var(--ink-2);
   pointer-events: none; opacity: 0; transition: opacity var(--oa-motion-duration-fast) var(--oa-motion-easing-standard) }
 .rail.can-scroll .rail-more { opacity: 1 }
 .rail ul { list-style: none; margin: 0; padding: 0 }
@@ -193,6 +196,17 @@ main:focus { outline: none }
 .cover-purpose { margin: var(--oa-space-300) 0 0; font: var(--oa-type-intro); max-width: var(--oa-layout-measure-intro-max) }
 .cover-start { margin: auto 0 0; padding-top: var(--oa-space-800); display: flex; flex-wrap: wrap; gap: 0 var(--oa-space-400) }
 .cover-start a { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); font: var(--oa-type-ui) }
+/* Apply 1 (B15, FE1-11; the design director's spec 4): ampersand B, cropped, as Rule 04.8 allows a cover. From 90em it
+   stands at the cover's right edge, 26rem tall (the cover wordmark's width), on the 2 px rule that opens Contents,
+   which is the frame: three quarters of its height above the rule and the lowest quarter, 6.5rem, cut by it. The
+   wrapper makes the cut, so the cover clips nothing else. The cut is at the foot alone, so the beak is whole. Under
+   90em the paragraph and B have no room for one line between them, and B does not draw. */
+.cover { position: relative }
+.cover-amp { display: none }
+@media (min-width: 90em) {
+  .cover-amp { display: block; position: absolute; right: 0; bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover-amp svg { display: block; width: auto; height: 26rem }
+}
 
 /* ---------------------------------------------------------------- Section openers */
 .contents, .start, .part, .chapter, .appendix { margin-top: var(--oa-space-1300) }
@@ -861,6 +875,55 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 .menu a .n { color: var(--ink-2); min-width: 1.6em }
 .menu a.menu-partlink { margin-top: var(--oa-space-300); font: var(--oa-type-label); letter-spacing: var(--oa-type-label-letter-spacing); text-transform: uppercase }
 
+/* ---------------------------------------------------------------- Find a rule (Apply 1, B33, FE6-04)
+   The guide's own search, Rule 18.15's search with the measures of chapter 18's code set, in the shell's classes (the
+   design director's spec 3, the accessibility lead's ruling R4). Two copies: the masthead's from 64em, with its status
+   line, results and hint in a White panel under the field, and the menu's under 64em, in the menu's own flow. The
+   label stays in view at all times; the ring goes around the whole box; a result is a row with its rule's number in
+   a column of its own. The status line is in the page from the start and takes no room while it is empty. */
+.find { display: none }
+.find-label { font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }
+.find-box { display: flex; align-items: center; min-height: var(--oa-size-target-touch); border: var(--oa-border-width-hairline) solid var(--rule-strong);
+  background: var(--oa-color-field-ground-on-newsprint); color: var(--ink) }
+.find-box:has(input:focus-visible) { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
+.find-ic { flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium); margin: 0 var(--oa-space-100) 0 var(--oa-space-150) }
+.find-box input { flex: 1 1 auto; align-self: stretch; min-width: 0; margin: 0; padding: 0 var(--oa-space-050); border: 0; border-radius: 0; background: transparent;
+  color: inherit; font: var(--oa-type-body); -webkit-appearance: none; appearance: none; outline: none }
+.find-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none }
+.find-clear { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--oa-size-target-touch); height: var(--oa-size-target-touch);
+  margin: -1px -1px -1px 0; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer }
+.find-clear:focus-visible { outline-offset: calc(-1 * (var(--oa-border-width-focus-ring) + var(--oa-border-focus-offset))) }
+.find-x { width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium) }
+.find-status { margin: 0; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }
+.find-hint { margin: 0; font: var(--oa-type-caption); color: var(--oa-color-text-secondary) }
+.find-list, .find-list ul { list-style: none; margin: 0; padding: 0 }
+.find-ch { display: block; margin: var(--oa-space-200) 0 var(--oa-space-050); font: var(--oa-type-label); letter-spacing: var(--oa-type-label-letter-spacing);
+  text-transform: uppercase; color: var(--oa-color-text-secondary) }
+.find-list a .n { flex: none; min-width: 3rem; color: var(--oa-color-text-secondary); font-variant-numeric: tabular-nums }
+.find-list a .t { min-width: 0; overflow-wrap: anywhere }
+.find-list a:hover .t { text-decoration: underline }
+.find-tok { display: block; font-family: var(--mono); font-size: .8125rem; color: var(--oa-color-text-secondary) }
+.find--menu { display: block; padding: var(--oa-space-200) 0 var(--oa-space-300) }
+.find--menu .find-label { display: block; margin: 0 0 var(--oa-space-100) }
+.find--menu .find-hint { margin: var(--oa-space-100) 0 0 }
+.find--menu .find-status:not(:empty) { margin: var(--oa-space-200) 0 0 }
+.find--menu .find-list a { align-items: baseline; padding-block: var(--oa-space-100) }
+@media (min-width: 64em) {
+  .find--bar { display: flex; align-items: center; gap: var(--oa-space-150); position: relative; margin-left: auto }
+  /* until the script has built the list the search keeps its room and cannot be reached, so the part links never change rows */
+  .find--bar[hidden] { display: flex !important; visibility: hidden }
+  .find--bar .find-label { white-space: nowrap }
+  .find--bar .find-box { width: 17rem }
+}
+.find-panel { position: absolute; top: calc(100% + var(--oa-space-100)); right: 0; z-index: 1; width: min(30rem, calc(100vw - 2 * var(--m)));
+  max-height: calc(100vh - var(--head-h) - var(--oa-space-300)); overflow-y: auto; overscroll-behavior: contain; padding: var(--oa-space-200);
+  border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong) }
+.find-panel .find-list a { display: flex; gap: var(--oa-space-100); align-items: baseline; min-height: var(--oa-size-target-touch);
+  padding: calc(var(--oa-space-100) + 2px) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline);
+  font: var(--oa-type-body-small); line-height: 1.4; text-decoration: none }
+.find-panel .find-hint { margin: var(--oa-space-200) 0 0; padding-top: var(--oa-space-150); border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline) }
+.find-panel .find-status:empty + .find-list[hidden] + .find-hint { margin-top: 0; padding-top: 0; border-top: 0 }
+
 /* ---------------------------------------------------------------- Mark tokens (D2-402)
    The plates set each mark's width from its token themselves (chapter 11's MARK_CSS), so the shell's bridge rules
    went in round 2 (November 10, 2026). guide_check.js still measures every mark against its token (markTokens). */
@@ -868,8 +931,11 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 /* ---------------------------------------------------------------- Forced colors, print */
 @media (forced-colors: active) {
   .rail a, .menu a { border-left-color: Canvas }
-  .rail-more { background: Canvas; color: CanvasText; border-top: 1px solid CanvasText }   /* FE10-14: an edge where the fade cannot draw */
+  .rail-more { background: Canvas; color: CanvasText; border-top: 1px solid CanvasText; padding-top: var(--oa-space-100) }   /* FE10-14: a line where the fade cannot draw */
   .rail a[aria-current], .menu a[aria-current] { border-left-color: Highlight; text-decoration: underline }
+  /* Apply 1 (B33, ruling R4): the field's and the panel's edges in the text color, Clear's cross in the button's with its own edge */
+  .find-box, .find-panel { border-color: CanvasText }
+  .find-clear { border: 1px solid ButtonText; color: ButtonText }
   .hinge-line { border-top-color: CanvasText }
   .lic-summary, .lic-stack, .lic-rule, .colophon-sign { border-color: CanvasText }
   /* the pillar row's icons take the system's text color, as the masthead's menu glyph does (UX-1) */
@@ -896,7 +962,7 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 @media print {
   /* AX-M1: print hides the masthead, so its measured height is not read there; the two bars' sum stands, as before */
   :root { --head-h: calc(var(--bar-h) + var(--where-h)) }
-  .masthead, nav.rail, .menu, .skip, .chapnav, .return, .btn, .btn-row, .status, .fit-switch, .plate-hint, .route-index, .skip-spec, .plate-skip { display: none !important }
+  .masthead, nav.rail, .menu, .skip, .chapnav, .return, .btn, .btn-row, .status, .fit-switch, .plate-hint, .route-index, .skip-spec, .plate-skip, .cover-amp { display: none !important }
   .frame { display: block; padding: 0 }
   body, .plate-scroll { background: none }
   .appendix, .plate.is-breakout > .plate-scroll { margin-left: 0 }

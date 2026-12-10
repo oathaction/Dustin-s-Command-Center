@@ -756,11 +756,8 @@ def specimens(ctx, icons, rows, reads24, v7, sheets, like, figs):
            f'.w{{{t("bodySmall")}}}.id{{{cap_css};color:var(--t2);font-variant-numeric:tabular-nums}}'
            f'.nt{{margin:16px 0 0;{t("bodySmall")};color:var(--t1)}}')
     ctx.spec('s-10-list-41', f'<style>{css}</style>{html}', CH, None,
-             'The 37 topic and atlas drawings that may be set at 24 px, each at 24 px in one color with its word and ID, '
-             'drawn from its pixel fit on a screen under 2x and from its master on 2x screens and denser: '
-             + '; '.join(f'{word(rows[i])}, {i}' for i in topics41)
-             + f'. The other four on the list are the pillar icons, {pil}, which take chapter 09’s own pixel fits at '
-               '24 px, with the same switch.',
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             f'The {len(topics41)} topic and atlas drawings that may be set at 24 px, as a list that gives each drawing’s word and ID.',
              readable=True, notes='The list of 41 from the construction file, section 10 (DR-136, D2-587). Each of the 37 '
                                   'takes the switch: oa-sym-<id>-24px on 1x screens, oa-sym-<id> from 2x (DR-209, D2-1265).')
 
@@ -841,8 +838,9 @@ def specimens(ctx, icons, rows, reads24, v7, sheets, like, figs):
            '.l li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}'
            f'.sym{{display:block}}.w{{margin:0 0 6px;{t("ui")};font-weight:700}}.m{{margin:6px 0 0;{cap_css};color:var(--t2)}}')
     ctx.spec('s-10-6-correct', f'<style>{css}</style><ul class="l">{"".join(li)}</ul>', CH, '10.6',
-             f'{C.num(len(pairs6)).capitalize()} symbols at 64 px, each with its word and, for an atlas element, its typed chip. '
-             + ' '.join(f'{word(rows[i], a)}{", " + rows[i]["v7_chip"] if has_chip(i, a) else ""}: {w}.' for i, a, w in pairs6),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             f'{C.num(len(pairs6)).capitalize()} symbols in a list, each with its word, its typed chip where it is an atlas element, and a line '
+             'on when to use it.',
              readable=True, notes='Every word from the editor\'s label table (DR-185).')
     four = ['CL-075', 'CL-053', 'CL-054', 'CL-063']      # four homes since Housing joined (DR-207)
     css = (k.vars() + band_css + pad(360) + '.r{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between}.sym{display:block}')
@@ -912,11 +910,9 @@ def specimens(ctx, icons, rows, reads24, v7, sheets, like, figs):
             '.vl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hair)}'
             f'.sym{{display:block}}.w{{margin:0 0 6px;{t("bodySmall")};font-weight:600}}')
     ctx.spec('s-10-8-correct', f'<style>{css8}</style>{html}', CH, '10.8',
-             f'An atlas list for {dom["title"]}, Domain {dom["id"]}, shown as its name in words and a typed chip, with no '
-             'drawing. Under it, the domain’s variables, each with its drawing at 48 px, its name and its chip: '
-             + '; '.join(f'{word(rows[var_icon[v]], True)}, {rows[var_icon[v]]["v7_chip"]}' for v in dvars)
-             + f'. Then the {C.num(len(reforms))} reforms that act on them, drawn the same way: '
-             + '; '.join(f'{rows[r]["label"]}, {rows[r]["v7_chip"]}' for r in reforms) + '.',
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             f'One domain of the atlas as its name and chip, then two lists, its {C.num(len(dvars))} variables and {C.num(len(reforms))} reforms, each item '
+             'with its drawing, name and chip.',
              readable=True, notes='Domain membership and reform targets read from the atlas model (work/extract/atlas-v7-data.json): '
                                   'every reform whose targets include one of the six variables, in the model\'s order (D2-958).')
     borrowed = [('D02', 'CL-001'), ('D03', 'CL-015'), ('D04', 'CL-025')]
@@ -985,17 +981,9 @@ def specimens(ctx, icons, rows, reads24, v7, sheets, like, figs):
            f'.l li.g24{{grid-template-columns:minmax(0,1fr)}}.gk{{margin:0;{t("label")};color:var(--t2)}}'
            '.h24{display:flex;align-items:flex-end;justify-content:center;height:32px}.h24 .sym{margin-bottom:6px}')
     ctx.spec('s-10-9-correct', f'<style>{css}</style><ul class="l">{"".join(groups)}</ul>', CH, '10.9',
-             'Six groups of drawings for close subjects, each at 64 px with its word and ID, then what tells them apart '
-             'and their outline likeness at 24 px. ' + ' '.join(
-                 f'{names_list([word(rows[i]) for i in grp])}: {look}' for grp, look in LOOKALIKES)
-             + ' Then a group headed At 24 px, never two in one view, with five drawings at 24 px in one color: '
-             + ', '.join(word(rows[i]) for i in LOOKALIKE_24[0]) + '. ' + look24(rows)
-             + f' Their outline likeness at 24 px runs from {fmt_like(min(v24))} to {fmt_like(max(v24))} as masters, and '
-               f'from {fmt_like(min(f24))} to {fmt_like(max(f24))} as the pixel fits a screen under 2x draws.'
-             + ' Last, a group headed At 48 px and under, never two in one view, with three reform drawings at 48 px in '
-               'one color: ' + ', '.join(word(rows[i]) for i in g48) + '. ' + look24(rows, LOOKALIKE_48)
-             + f' Their masters’ outline likeness at 24 px runs from {fmt_like(min(v48.values()))} to '
-               f'{fmt_like(max(v48.values()))}.',
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             f'{C.num(len(groups)).capitalize()} groups of drawings for close subjects in a list, each with the drawings’ words and IDs and what tells '
+             'them apart.',
              readable=True,
              notes=f'Likeness from the engineer\'s icon_likeness_check.js functions on the {like["masters"]} drawings in '
                    f'use (flag {like["thresholds"]["flag"]["likeness"]}, watch {like["thresholds"]["watch"]["likeness"]}); '

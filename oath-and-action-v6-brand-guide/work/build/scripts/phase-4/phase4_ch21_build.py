@@ -119,7 +119,9 @@ assert FACT['variables'] == META['counts']['variables'] and FACT['connections'] 
 
 W = {
     'title': 'The atlas',
-    'instruction': 'Apply the system to the atlas, with typed IDs and evidence a step from every claim.',
+    # Apply 1 (FE4-17, the editor's words): the contents page prints this line, so it says what a typed ID is
+    'instruction': 'Apply the system to the atlas, where every ID carries the kind of record it names and the evidence '
+                   'sits a step from every claim.',
     'intro': [
         'Our systems atlas, Who Do They Answer To?, lives inside our website, under the site’s masthead, with a title '
         'bar of its own. Its home page draws the whole system and starts from a question a reader brings. Each proposed '
@@ -700,8 +702,11 @@ R['21.2'] = {
                             'connections reach, such as “5 to Voice”, so each count prints once')],
     'builders': ['Count every number on the drawing from the model at build time, and stop the build when a count and the '
                  'model disagree.'],
+    # Apply 1 (FE13-18, the editor's words): three of these frames say "The question you pressed reaches here" and none
+    # holds the question, so the caption names it. It is pathway PW06, which the kit's A17 presses, in the model's words
     'correct_caption': 'The atlas home’s drawing with Show every variable pressed, each of the eight parts open to its '
-                       'variables, at 1440 px in the light theme.',
+                       'variables, at 1440 px in the light theme. The question pressed is “'
+                       + next(p for p in M['pathways'] if p['id'] == 'PW06')['question'] + '”, which sits outside these frames.',
     'correct_alt': 'The atlas’s eight parts as boxes, each open to list its variables as pills, with arrows between the '
                    'parts, a count on each arrow and the main circuit drawn darker.',
     'failure_caption': '<strong>Fails Rule 21.2.</strong> The arrows widen with their counts and nothing on the drawing '
@@ -1202,6 +1207,11 @@ VIEW_WORDS = {
     'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen',
     # DR-332 (chat 13b): under 48em, the line that opens a wide frame's page export (the editor's words)
     'wide_line': 'Open the {w} px page in the {theme} theme at true size',
+    # Apply 1 (B33, FE6-13; the editor's words, as chapter 20's): the fold on a plate of whole pages. Its control, the line a
+    # reader meets once it is open, and the words each row's line carries while it is closed
+    'fold': 'Show each page at full length',
+    'fold_open': 'Each page below now runs to its foot. Close this row to see the first screens again.',
+    'fold_row': 'first screen, ',
 }
 
 WCAG = {
@@ -1493,9 +1503,17 @@ def prune(html):
     return out.replace('<style></style>', '')
 
 
-def spec(sid, html, rule, alt, kit_inputs=(), **kw_):
+def spec(sid, html, rule, alt, kit_inputs=(), skip_to=None, **kw_):
     kw_.setdefault('readable', True)
     ctx.spec(sid, prune(html), CH, rule, alt, **kw_)
+    if 'plate-fold' in html:
+        # Apply 1 (B33): the fold's classes are the shell's (Engineer S's contract C2), so they keep their names where every
+        # other class of a plate takes the chapter's sx- prefix
+        ctx.specs[sid]['html'] = ctx.specs[sid]['html'].replace('sx-plate-fold', 'plate-fold')
+    if skip_to:
+        # Apply 1 (FE6-13, contract C1): a plate taller than 3,000 px at a 1440 px window names its failure plate, and the
+        # guide build writes "Skip to the failure case" in its head
+        ctx.specs[sid]['meta']['skip_to'] = skip_to
     if kit_inputs:
         # PR-S5 (chat 12, engineer W's build half): every kit file the plate prints from, with its SHA-256, so the guide
         # build warns when the kit draws again after this generator ran
@@ -1619,10 +1637,56 @@ def scale_words(aid, keys):
     return ', ' + VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
 
 
-def rows(aid, layout):
-    """Under 48em a wide page view's row gives way to its lines (DR-332)."""
-    return ''.join(f'<div class="{row_class(aid, r, layout)}"><p class="lab">{" · ".join(view_words(v, aid) for v in r)}'
-                   f'{scale_words(aid, r)}</p>{app(aid, " ".join(r))}{wide_lines(aid, r)}</div>' for r in layout)
+# Apply 1 (B33 with FE6-13, as chapter 20 builds it: the design director's Spec 6, the accessibility lead's R12, Engineer S's
+# contract C2): a plate of whole pages shows each page's first screen until a reader opens its fold. Every frame stays
+# where it is, placed once. While the fold is closed the plate's own style cuts each frame to its page's first window, at
+# the frame's own scale, and leaves the cut open, with no line along it; opened, the cut lifts at once. The rule keys on
+# the closed fold before the rows (a sibling, so it needs no :has()), overflow: clip follows overflow: hidden, so a cut
+# frame cannot be scrolled, and min-height: 0 lets a frame be shorter than its page. A row of parts takes no cut.
+WINDOW = {1440: 900, 390: 844}     # an atlas page's first window, as the kit's own first-screen views measure it
+
+
+def fold():
+    """Rule 18.8's disclosure on native details and summary, in the shell's classes, with one line inside it."""
+    return ('<details class="plate-fold"><summary class="plate-fold-summary"><span class="plate-fold-label">'
+            f'{VIEW_WORDS["fold"]}</span><svg class="plate-fold-chevron" viewBox="0 0 24 24" aria-hidden="true" '
+            'focusable="false" data-icon="U-chevron" data-icon-family="utility"><use href="#oa-sym-u-chevron-24px"/></svg>'
+            f'</summary><div class="plate-fold-body"><p>{VIEW_WORDS["fold_open"]}</p></div></details>')
+
+
+def crop_class(r):
+    """The class of a row whose frames the closed fold cuts: c and its first view's width; '' for a row of parts."""
+    w = int(r[0].split('-')[0]) if r[0].split('-')[0].isdigit() else 0
+    return f'c{w}' if w in WINDOW and all(len(k.split('-')) == 2 for k in r) else ''
+
+
+def fold_css(layout):
+    shut = '.plate-fold:not([open])~'
+    out = [f'{shut}.rw2 [data-oa-app]>*{{min-height:0;overflow:hidden;overflow:clip;border-bottom:0}}']
+    done = set()
+    for r in layout:
+        c = crop_class(r)
+        if not c or c in done:
+            continue
+        done.add(c)
+        ws = [int(k.split('-')[0]) for k in r]
+        out.append(f'{shut}.{c} [data-oa-app]>*{{aspect-ratio:{ws[0]}/{WINDOW[ws[0]]}}}')
+        out += [f'{shut}.{c} [data-oa-app]>:nth-child({i}){{aspect-ratio:{w}/{WINDOW[w]}}}'
+                for i, w in enumerate(ws, 1) if w != ws[0]]
+    return ''.join(out) + '.plate-fold[open]~.rw2 .fs{display:none}'
+
+
+def rows(aid, layout, folded=False):
+    """Under 48em a wide page view's row gives way to its lines (DR-332). folded=True (Apply 1): each row of whole
+    pages carries its crop class and the words its line holds while the fold is closed; the plate writes fold() first."""
+    def line(r):
+        views, scale = ' · '.join(view_words(v, aid) for v in r), scale_words(aid, r)
+        if not (folded and crop_class(r)):
+            return views + scale
+        words = f'<span class="fs">{VIEW_WORDS["fold_row"]}</span>'
+        return f'{views}, {words}{scale[2:]}' if scale else f'{views}<span class="fs">, {VIEW_WORDS["fold_row"].rstrip(", ")}</span>'
+    return ''.join(f'<div class="{row_class(aid, r, layout)}{" " + crop_class(r) if folded and crop_class(r) else ""}">'
+                   f'<p class="lab">{line(r)}</p>{app(aid, " ".join(r))}{wide_lines(aid, r)}</div>' for r in layout)
 
 
 def chip(kind, rid, link=False):
@@ -1652,9 +1716,10 @@ def screens_opener():
 
 
 def s_opener():
-    html = css(ROWS_CSS) + f'<div class="w">{rows("A11", PAGE_ROWS)}</div>'
+    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{fold()}{rows("A11", PAGE_ROWS, folded=True)}</div>'
     spec('s-21-home', html, None, W['opener_alt'],
-         notes='Drawn by the application kit (A11, the atlas home), full length at four views.')
+         notes='Drawn by the application kit (A11, the atlas home): four views, each cut to its first screen until a reader '
+               'opens the fold.')
     if screens_opener():
         html = css(ROWS_CSS) + f'<div class="w">{rows("A11", [["1440-light-screen"], ["390-dark-screen"]])}</div>'
         spec('s-21-opener', html, None, W['opener_screens_alt'],
@@ -1665,8 +1730,10 @@ def s_opener():
 
 def s_view(sid, aid, rid, what):
     r = R[rid]
-    html = css(ROWS_CSS) + f'<div class="w">{rows(aid, PAGE_ROWS)}</div>'
-    return spec(sid, html, rid, r['correct_alt'], notes=f'Drawn by the application kit ({aid}, {what}), full length at four views.')
+    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{fold()}{rows(aid, PAGE_ROWS, folded=True)}</div>'
+    return spec(sid, html, rid, r['correct_alt'], skip_to=f's-21-{rid.split(".")[1]}-failure',
+                notes=f'Drawn by the application kit ({aid}, {what}): four views, each cut to its first screen until a reader '
+                      'opens the fold.')
 
 
 def s21_reform():
@@ -1681,9 +1748,14 @@ def s21_loop():
     return s_view('s-21-loop', 'A14', '21.12', 'Loop R18’s page')
 
 
-def s_parts(sid, rid, layout, notes):
-    html = css(ROWS_CSS) + '<div class="w">' + ''.join(rows(aid, lay) for aid, lay in layout) + '</div>'
-    return spec(sid, html, rid, R[rid]['correct_alt'], notes=notes)
+def s_parts(sid, rid, layout, notes, folded=False, skip=False):
+    """folded=True (Apply 1): a plate of whole pages takes the fold, as s_view()'s do. skip=True: the plate stands taller
+    than 3,000 px at a 1440 px window, so it names its failure plate for "Skip to the failure case"."""
+    fcss = fold_css([r for _, lay in layout for r in lay]) if folded else ''
+    html = (css(ROWS_CSS + fcss) + '<div class="w">' + (fold() if folded else '')
+            + ''.join(rows(aid, lay, folded=folded) for aid, lay in layout) + '</div>')
+    return spec(sid, html, rid, R[rid]['correct_alt'], notes=notes,
+                skip_to=f's-21-{rid.split(".")[1]}-failure' if (folded or skip) else None)
 
 
 def s21_1_correct():
@@ -1731,7 +1803,8 @@ def s21_9_correct():
 
 def s21_10_correct():
     return s_parts('s-21-10-correct', '21.10', [('A13', [['390-light-rejected']]), ('A18', [['390-light-rejected']])],
-                   'Drawn by the application kit (A13 and A18): the rejected option, and connections reviewed and not drawn.')
+                   'Drawn by the application kit (A13 and A18): the rejected option, and connections reviewed and not drawn.',
+                   skip=True)     # Apply 1 (FE6-13): 3,093 px tall at a 1440 px window, two parts at true size, so no fold
 
 
 def s21_11_correct():
@@ -1746,7 +1819,8 @@ def s21_13_correct():
 
 def s21_14_correct():
     return s_parts('s-21-14-correct', '21.14', [('A15', [['1440-light'], ['390-light']])],
-                   'Drawn by the application kit (A15, the loop index).')
+                   'Drawn by the application kit (A15, the loop index): two views, each cut to its first screen until a '
+                   'reader opens the fold.', folded=True)
 
 
 HOW_RULES = [('Sign tag, raises and lowers', '15.3'), ('Type words', '15.4'), ('Open diamond, decides', '15.5'),

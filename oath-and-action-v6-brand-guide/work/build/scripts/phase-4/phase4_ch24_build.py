@@ -542,6 +542,31 @@ def t_lengths():
                                   for k, v in pages.items()) + '</tbody></table>')
 
 
+# Apply 1 (FE8-18; the design director's Spec 8, the editor's six labels in R['24.1']['labels']): Rule 24.1's drawing is
+# the kit's own view, which this chat does not change, so its measures stand over it as six numbered markers and under it
+# as a key, the device chapter 18's anatomy plates use. Each marker's place is a share of the kit's 1656 by 1080 px
+# drawing, so it holds at every width: 1 on the bleed at the left edge, 2 in the outside margin, 3 in the head margin,
+# 4 on the rail, 5 on the columns beside it and 6 on the fold. The recto mirrors the verso and takes none.
+MARKS_24_1 = [(.4, 50), (3.1, 25), (25.8, 3.3), (10.3, 50), (31, 50), (50, 50)]     # left and top, in percent
+MK = ('.pw{position:relative}.pn,.pk{list-style:none;margin:0;padding:0}'
+      '.pn li,.pm{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;'
+      'background:var(--oa-color-text-primary);color:var(--oa-color-surface);font:700 .8125rem/1 var(--oa-font-family-reading)}'
+      '.pn li{position:absolute;z-index:1;margin:-10px 0 0 -10px;box-shadow:0 0 0 2px var(--oa-color-surface)}'
+      '.pk{margin-top:16px;display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}'
+      f'.pk li{{position:relative;min-height:22px;padding-left:30px;{ctx.ty("caption")}}}.pm{{position:absolute;top:1px;left:0}}'
+      # the comma a screen reader pauses on between a row's number and its words, hidden from sight and out of the line
+      '.pc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}')
+
+
+def marked(frame, labels):
+    """The kit's frame under its numbered markers, then the key: each row its number, then the editor's label."""
+    if len(labels) != len(MARKS_24_1):
+        raise SystemExit(f'Rule 24.1’s drawing has {len(MARKS_24_1)} markers and the words module {len(labels)} labels')
+    dots = ''.join(f'<li style="left:{x:g}%;top:{y:g}%">{i}</li>' for i, (x, y) in enumerate(MARKS_24_1, 1))
+    rows = ''.join(f'<li><span class="pm">{i}</span><span class="pc">, </span>{_esc(t)}</li>' for i, t in enumerate(labels, 1))
+    return f'<div class="pw">{frame}<ol class="pn" aria-hidden="true">{dots}</ol></div><ol class="pk" role="list">{rows}</ol>'
+
+
 # ------------------------------------------------------------------------------------------------ the plates
 def s_opener():
     body = app('A44', ['pacing']) + '<div class="mt24">' + app('A44', [], mode='reader') + '</div>'
@@ -553,12 +578,13 @@ def correct(rid):
     r = RULES[rid]
     parts = []
     if r['views']:
-        parts.append(app('A44', r['views'], r.get('switch')))
+        frame = app('A44', r['views'], r.get('switch'))
+        parts.append(marked(frame, w('R.24.1.labels')) if rid == '24.1' else frame)
     if r.get('drawing') == 'spreads':
         parts.append('<div class="nc">' + d_spreads() + '</div>')   # CR-M5: on its own Newsprint card
     if r.get('table') == 'lengths':
         parts.append('<div class="nc mt24">' + t_lengths() + '</div>')   # on Newsprint, so its rules keep their edges
-    html = (css(SC + NC + (VS if r.get('drawing') == 'spreads' else '') + (TB if r.get('table') else ''))
+    html = (css(SC + NC + (MK if rid == '24.1' else '') + (VS if r.get('drawing') == 'spreads' else '') + (TB if r.get('table') else ''))
             + '<div class="w">' + ''.join(parts) + '</div>')
     return spec(f's-24-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
                 notes=f'Drawn by the application kit (A44: {", ".join(r["views"]) or "none"})'

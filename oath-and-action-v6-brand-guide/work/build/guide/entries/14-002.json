@@ -37,11 +37,11 @@
   },
   {
    "label": "Measure line",
-   "value": "The measure, its unit, the place and the period, and no more. The window’s reason opens the notes (Rule 14.10)"
+   "value": "The measure, its unit, the place and the period, and what another rule sets there, such as an interval’s level. The window’s reason goes to the notes (Rule 14.10)"
   },
   {
    "label": "Large amounts",
-   "value": "In a title, a note and a card, an amount in the largest unit that leaves a digit before the point. The table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s figures and round it last, never from two rounded amounts"
+   "value": "In a title, a note and a card, an amount in the largest unit that leaves 1 or more before the point. The table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s figures and round it last, never from two rounded amounts"
   },
   {
    "label": "Evidence label",

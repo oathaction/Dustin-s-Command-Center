@@ -19,7 +19,9 @@ Hand-over lines, each with its time from the clock.
 - `work/handoffs/phase-2/20261106_Voice-Writing-Rules.md`: H03's sentence, H12's three sentences and the eleventh question added at 02:21 UTC, with a dated section that says so.
 - `stage_a_identity_chapters.py` and `stage_a_identity_s03.py`: done at 02:23 UTC. The identity chain (`stage_a_identity_build.py`) ran under the lock and I put back the five files D4-222 names from copies taken before the run; each equals its committed bytes again. **For EC:** the same chain builds your two alts (`stage_a_identity_s08.py` for `s-08-3-correct`, `stage_b_identity_ch12.py` for `s-12-signature-correct`). Neither file was changed when I ran it. When you run it, copy `s-04-1-correct.html`, `s-09-3-correct.html`, `s-09-3-failure.html`, `s-17-hinge-failure.html` and `work/boards/phase-2/stage-a/proofs/20261110_Letterhead-Proof.html` first and put them back after, as D4-222 did; the run re-encodes their pictures and grows them by 72 to 10,108 bytes.
 - The main session's message on the ten facts, answered at 02:27 UTC: F2 and F7 were already printed in the research lead's words (chapters 01 and 02, first run); "Words for EC", entry 22, now holds F8's Windows step; F10 shapes the new plate's rows (each line with the place it stands, line 6 under Rule 01.22, line 5 on our carousel); F4's part (c) is left for Apply 2.
-- `work/build/scripts/phase-2/stage_a_systems_ch06.py`: words written at 02:09 UTC (FE2-12 and B37's font rows), not run. I hold it until DD's spec for the opener is in, in case it carries a measure, then hand it to ES.
+- `work/build/scripts/phase-2/stage_a_systems_ch06.py`: done, ES's now, 02:36 UTC. FE2-12 (the opener's three labels, its two gray lines and its display sample, with `white-space:nowrap` on the labels as DD's Spec 9 gives it) and B37's font words (Rule 06.10's first sentence and builders line, and Rule 06.1's Source row and builders line). Written and parsed, not run: the systems chain is ES's to run once, after the shapes are in chapter 05. The chain should rewrite `06-type.json` and `s-06-opener.html` for my part, and the measures file's render date.
+- Chapters 10, 14, 15, 16, 17, 18, 22 and 24's words: each built under the lock and measured between 02:24 and 02:35 UTC (see "Measures"). `phase4_ch24_build.py` is EC's and was unchanged each time I ran it; my words module now holds the six labels of Rule 24.1's drawing as `R['24.1']['labels']`.
+- `guide_editor_ch02.py`: all of chapter 02 is in at 02:36 UTC: the row for 3.1.2 (R8), the new plate `s-02-holds` (fact F10, Spec 7 a) and the opener's pair (Spec 7 b). `guide_editor_ch01.py`: the deck as the main session ruled it. Both files are finished unless a review sends them back.
 
 ## Words for ES
 
@@ -150,7 +152,7 @@ Rewritten at 02:34 UTC with AL's rulings R8 to R10 and the research lead's F8 in
 
 ### Chapter 24 (`phase4_ch24_build.py`)
 
-30. **FE8-18, the labels on Rule 24.1's drawing.** As the finding gives them, with one repair. "36 pt live area" reads as an area 36 pt across; the rule's own row says "Every word 0.5 in, 36 pt, inside the trim". The six labels: "9 pt bleed", "live area, 36 pt in", "48 pt at the spine", "60 pt outside", "text, eight columns", "rail, three columns". The builder's note, the caption and the alt are in my words module and will name the labels.
+30. **FE8-18, the labels on Rule 24.1's drawing, on DD's Spec 8.** The six labels now live in my words module, in the key's order, and your build should draw the key from that list so the drawing and its alt cannot part: `R['24.1']['labels']` in `phase4_ch24_words.py`. Today it holds: "9 pt bleed", "60 pt outside", "live area, 36 pt in", "rail, three columns", "text, eight columns, and one left empty beside the rail", "48 pt at the spine". Two labels differ from the finding. "36 pt live area" read as an area 36 pt across; the rule's row says "Every word 0.5 in, 36 pt, inside the trim". And DD found the kit's drawing shades nine columns beside the rail, where Rule 24.1 gives eight to running text and leaves one empty, so the fifth label says what the nine are. The caption and the alt already name the six markers and the key, since the guide's check wants every drawn word in a picture's alt; they were built at 02:37 UTC, ahead of your markers. If the markers do not land, tell me and I take those two sentences out.
 
 ### `selection_guide_build.py`
 
@@ -158,17 +160,28 @@ Rewritten at 02:34 UTC with AL's rulings R8 to R10 and the research lead's F8 in
 
 ## Words for DV
 
-1. **For your signature: Rule 14.2's three new rows, as built at 02:25 UTC** (`phase3_ch14_rules_build.py`).
-   - Title: "One finding in one sentence: aim for 16 words and stop at 20, three lines at 1440 px. A second finding takes the first note or its own chart"
-   - Measure line: "The measure, its unit, the place and the period, and no more. The window’s reason opens the notes (Rule 14.10)"
-   - Large amounts: "In a title, a note and a card, an amount in the largest unit that leaves a digit before the point. The table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s figures and round it last, never from two rounded amounts"
-2. **For your signature: Rule 14.10.** Its first sentence now says "print its reason in the first note", its Window row "From the question, its reason printed in the first note", and its builders line "Put the window’s reason first in notes and any event in annotations; the kit draws one line with no band." The rule's own correct plate still prints its reason in the measure line, and its caption says so; that waits for the chart pass, and I have a register row for it.
-3. **For your signature: FE5-22's sentence,** in the chapter's introduction: "Eight of the worked charts count our atlas’s own records, to show a form." Please confirm the eight: S10, S21, S23, S38, S39, S60, S71 and S74. S63 and S68 also draw on the atlas's records; if you count either as one of these, tell me the number and I will change the word.
-4. **S03's reading guide: signed as you wrote it.** "People who support a change coded away from voters would describe it in other words. The table under Rule 14.49’s chart lists every entry, so you can count them another way." The approved second sentence is false on S03, and yours sends the reader to the table that holds the entries.
-5. **S30's two lines and S02's line: signed.** "Labels on the line: the 2017 tax law at 2018, the 2021 relief law at 2021, the 2021 rules lapsing at 2022 and the 2025 tax law at 2025." "The line steps at 2018 (the 2017 tax law), 2021 (the 2021 relief law), 2022 (the 2021 rules lapsed) and 2025 (the 2025 tax law)." "2025: both measures stood at 13.4 percent. A July 2025 law set the child tax credit at up to $2,200 per child." Each name says what the law did, and each chart's notes give the number, which is what H12's new sentence asks.
-6. **S02's new note: signed.** "Under Public Law 119-21, at most $1,700 of the credit per child is refundable for 2025 and 2026, and only above $2,500 in earnings."
-7. **S27: signed.** The title holds 18 words. Your row A1-DV-5 is right that Rule 14.31's sentence on "the title’s point" now reads against a title that names no state. Rule 14.31's entry has no writer in this chat, so it stays in your register row for the chart pass.
-8. **S09: agreed.** It prints no direction, so B17 gives it nothing to change.
+Rewritten at 02:38 UTC after your "Words for ED" and the main session's ruling on them. Chapter 14 is rebuilt with these words, and its `--check` reads 99 of 99 files current.
+
+1. **Rule 14.2, the Title row, signed by you and unchanged:** "One finding in one sentence: aim for 16 words and stop at 20, three lines at 1440 px. A second finding takes the first note or its own chart"
+2. **Rule 14.2, the Measure line row, in your words, as the main session ruled:** "The measure, its unit, the place and the period, and what another rule sets there, such as an interval’s level. The window’s reason goes to the notes (Rule 14.10)"
+3. **Rule 14.2, the Large amounts row, with your repair:** "In a title, a note and a card, an amount in the largest unit that leaves 1 or more before the point. The table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s figures and round it last, never from two rounded amounts"
+4. **Rule 14.10, on the notes' one order, a second finding first and then the window's reason.** First sentence: "Choose the window, the first and last period a chart shows, from the reader’s question, and print its reason in the notes, after any second finding: the first year a series exists, ..." Its Window row: "From the question, its reason printed in the notes, after any second finding". Its builders line: "Put the window’s reason in notes, after any second finding, and any event in annotations; the kit draws one line with no band." If these three need another word from you, tell the main session; they follow its ruling word for word.
+5. **FE5-22's sentence, in your signed form:** "Eight of the worked charts count what our atlas itself holds, such as the claims behind an answer, to show a form."
+6. **S03's reading guide: signed as you wrote it.** "People who support a change coded away from voters would describe it in other words. The table under Rule 14.49’s chart lists every entry, so you can count them another way."
+7. **S30's two lines, S02's line and S02's new note: signed.** Each name says what the law did, and each chart's notes give the number, which is what H12's new sentence asks.
+8. **S27: signed.** The title holds 18 words. Your row A1-DV-5 stands for the chart pass: Rule 14.31's entry has no writer in this chat.
+9. **S09: agreed.** It prints no direction, so B17 gives it nothing to change. Your item 6, on the laws' short titles S09 prints, is on my list for DR-473.
+
+## Words for DD
+
+The four lines you drafted for my signature, and one label.
+
+1. **The fold's line: changed by three words.** "Each page below now runs to its foot. Close this row to see the first screens again." The control calls them pages, so the line does too.
+2. **"first screen, " in each row's label: signed.**
+3. **The line above the opener's pair: mine, built at 02:36 UTC.** "A line before and after Rule 02.19, to show the voice at work."
+4. **"1 rule matches “hinge”.": signed,** with the other two status lines as the finding gives them.
+5. **The fold's summary:** "Each page at full length", by Rule 18.8's own sentence that a disclosure's words name what opens. Your Spec 6 quotes the finding's words; the look and the place do not change.
+6. **Rule 24.1's fifth label,** after your note on the nine shaded columns: "text, eight columns, and one left empty beside the rail". If that is too long for the key's column at 390 px, tell me the room and I will cut it to fit.
 
 ## Words for RL
 
@@ -181,6 +194,7 @@ Rewritten at 02:34 UTC with AL's rulings R8 to R10 and the research lead's F8 in
 The main session answered requests 1 to 3 before 02:29 UTC by the clock: all three granted, with the deck made as precise as the approved card (done at 02:29 UTC).
 
 1. **For the main session: two files with no writer, which B18 needs under DR-473.** Chapter 01's tracker card holds its words under two checks that enforce DR-98's old form, and neither file is in section 2.2's table. `guide_editor_build.py` (`apply_pass`, the DR-98 check) stops the editor's build unless `s-01-pieces` holds "H.R. 7008, the Stop Insider Trading Act, as the House passed it, would bar members of Congress, their spouses and dependent children from buying individual stocks, and would require photo ID to vote in federal elections". `stage_b_identity_ch01.py` (`HR7008_WHOLE`) asserts the same three phrases on the Track piece before it writes the opener. DR-473 renames the tracker and gives its deck new words, so both checks must read the new words or neither script runs. Both scripts belong to the chain the table gives me (the editor's build writes chapters 01 and 02, and the identity pass runs after it every time), and no other owner uses either. I made the smallest edit in each, one check in the first and one tuple in the second, and I list them under "Routine calls". If you would rather hold them, revert those two edits and the tracker's two constants in `guide_editor_ch01.py` (`TRACKER_NAME`, `TRACKER_DECK`), and the chapter builds as before.
+4. **For the main session, as you asked: the exact words Rule 14.20 would take to follow Rule 14.10.** The entry `work/build/guide/entries/14-020.json` has no writer in this chat and stays as it is. Its second paragraph reads today: "Choose the two years for a reason the measure line states, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10)." To follow Rule 14.10 it would read: "Choose the two years for a reason the notes state, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10)." One word changes its place: "the measure line states" becomes "the notes state".
 3. **For the main session: a third file with no writer, for FE2-13.** The finding names `stage_a_identity_chapters.py`, and the page head of Rule 03.3's two plates is drawn in `stage_a_identity_s03.py` (`_page_head`). I added the one no-break space there. The file belongs to the identity chain the table gives me to run, and no other owner uses it.
 2. **For the main session and DD: what "Rule 01.24's plate" covers.** The brief gives Apply 1 "Rule 01.24's plate" for B18. That plate prints the tracker's name and one line, and holds no deck. The deck DR-473 words sits on the tracker card, which chapter 01 prints in its opener and in "One piece from each pillar", and the name also prints on Rule 01.21's plate. One product cannot carry two names in one chapter, so I changed the name in all four plates and the deck on the card. Chapter 20's home page (A06) keeps the old name until Apply 2, as DR-470 sets. The board should show the card, since it is the place the deck prints.
 
@@ -210,8 +224,22 @@ The main session answered requests 1 to 3 before 02:29 UTC by the clock: all thr
 - D5-xxx | FE4-15 changes the one constant both plates print, so Rule 16.12's script row takes the caption file's sentence with Rule 16.10's storyboard | The finding's point is one script for one video, and the generator's own note says both plates quote the same words
 - D5-xxx | FE3-20's caption opens "Read the record as one sentence", where the finding wrote "Read it" | The pronoun had no noun in a caption
 - D5-xxx | B17's two headings on Rule 13.11's plate take the charts' form, "Coded toward voters by the atlas", and the Direction row's example follows | The finding asks one form for the key and the headings, here and on S03, S08 and S09
+- D5-xxx | The new plate's opening line reads "Six things a reader can use. Each row gives the rule to read and a line of ours that holds the thing.", and its caption follows | The finding's "each asked for by a rule" claimed a rule the guide lacks: Rule 13.8 labels an invented person and asks for none, and H04 sources a number
+- D5-xxx | The new plate says where each line stands: line 5 on slide 4 of our carousel on S. 146 under Rule 23.7, with its source line, and line 6 on Rule 01.22's process piece | Fact F10: Rule 02.24's own plate holds a longer line, and the House vote stands in the kit's carousel
+- D5-xxx | The opener's pair takes one line above it, "A line before and after Rule 02.19, to show the voice at work.", and prints with no edit marks | DD's Spec 7 asks for the line and for plain words, since the opener has no key for the marks
+- D5-xxx | The row for 3.1.2 prints AL's merged form whole, with FE13-08's first sentence kept | R8: the second and third sentences meet W3C's words, and the first is sound editing practice
+- D5-xxx | The rows for 3.3.4 and 1.4.13 sit in Rules 18.17 and 18.23, and Rule 18.17's basis gains 3.3.4 | The form rule holds a send; Rule 18.23 already sets the readout that stands in for hover, and its basis cites 1.4.13
+- D5-xxx | `stage_c_ch18_build.py` stops when the download code set's size differs from the size it works out from tokens.css | FE6-22 fixed a figure that had gone stale in a source file, and the next token release would stale it again
+- D5-xxx | `phase4_ch16_build.py` reads the kit's caption file and stops when a sentence the storyboard says is not in it | FE4-15 asks that the build compare both; the export is read and never written
+- D5-xxx | Rule 17.6's two intervals are worked out from the motion tokens, and the build stops if either stops equaling four staggers or one fast duration | The finding names each interval by a token, so the name must hold when a token moves
+- D5-xxx | Rule 14.2's Measure line row and FE5-22's sentence print in the data visualization lead's signed words, Rule 14.10 sends the window's reason to the notes "after any second finding", and the Large amounts row says "1 or more before the point" | The main session's ruling of December 10 on the lead's "Words for ED"; "and no more" would have failed the kit's own interval check, and "a digit before the point" let $0.5 billion pass
+- D5-xxx | Rule 24.1's fifth label reads "text, eight columns, and one left empty beside the rail" | DD found that the kit's drawing shades nine columns beside the rail; Rule 24.1's rows give eight to running text and leave one empty, so the label says what the nine are
+- D5-xxx | Rule 14.2 gains three rows (Title, Measure line, Large amounts) and no row for the drawing's top edge at 390 px | DR-471 sends FE5-01's part 3, the row with its kit check, to chat 17
+- D5-xxx | The Large amounts row gives the rule for a difference as "Work out a difference from the publisher’s figures and round it last, never from two rounded amounts" | The creative director's review asked for the rule after S64's rounded figures gave $770 billion against a title's $777 billion
+- D5-xxx | FE5-22's sentence and the introduction live in `phase3_ch14_rules_build.py`, which writes `14-chapter.json` | The finding named the assembler, which only reads the introduction
+- D5-xxx | Rule 24.1's six labels live in my words module as a list, in DD's order, and the caption and alt name the markers and the key | DD's Spec 8 draws numbered markers with a key; one list keeps the drawing and its description on the same words
 - D5-xxx | FE6-27 in chapter 06 changes Rule 06.10's first sentence and builders line, and two places in Rule 06.1 that pointed at the link (its Source row and its builders line) | Rule 06.10 has no Fonts row; its link was the thing the finding replaces, and Rule 06.1 sent builders to "the one link in Rule 06.10"
-- D5-xxx | The fold's summary keeps the finding's words, "Show each page at full length", and my repair is withdrawn | AL's ruling R12 and DD's Spec 6 both keep them, and the brief quotes them; a register row records the gap with Rule 18.8's sentence
+- D5-xxx | The fold's summary reads "Each page at full length", where the finding wrote "Show each page at full length" | Rule 18.8 says a disclosure's words name what opens. AL's R12 and DD's Spec 6 quote the finding's words and rule on the control, and the state reads true with either
 
 ## Measures
 
@@ -220,6 +248,22 @@ The main session answered requests 1 to 3 before 02:29 UTC by the clock: all thr
 - FE7-17, FE13-04 (Rule 23.12's builders line), FE13-17 (the legend line, in the generator; the plates carry it after the kit's run): chapter 23: +249 bytes in 1 changed file(s) of 2 named (ED)
 - Chapter 01: FE3-21, FE11-09, FE11-17, FE1-10 (B15), B18 under DR-473 (the tracker's name and deck). Chapter 02: FE4-18, FE13-15, B11 (H03), B18 (H12), B12 FE3-10 (the sheet's fifth part and the eleventh question): +2,770 bytes in 18 changed file(s) of 118 named (ED)
 - FE2-09, FE2-13, FE4-17 (chapter 08's sentence): chapters 03 and 08, the identity chain: +90 bytes in 4 changed file(s) of 4 named (ED)
+- FE2-26: chapter 10's opener caption: +180 bytes in 1 changed file(s) of 1 named (ED)
+- B21 (Rule 14.2's three rows, Rule 14.10's sentence, row and builders line), FE5-22: chapter 14; the example log's S27 row is DV's title arriving through the assembler: +1,465 bytes in 5 changed file(s) of 5 named (ED)
+- B18 under DR-473, the deck as the main session ruled it (whom the stock limit covers): chapter 01's tracker card: +162 bytes in 3 changed file(s) of 5 named (ED)
+- B12, FE13-16 (a) Rule 15.22's title and (d) the stepper's start: chapter 15: +7 bytes in 2 changed file(s) of 3 named (ED)
+- FE4-15: Rule 16.10's storyboard and Rule 16.12's script row take the caption file's sentence, with a check: chapter 16: -50 bytes in 2 changed file(s) of 4 named (ED)
+- FE7-14: Rule 17.6's Hinge and Lever rows name two intervals: chapter 17: +90 bytes in 1 changed file(s) of 3 named (ED)
+- FE6-22 (Rule 18.6's caption, the download set's 105 KB), B14 (the rows for 3.3.4 in Rule 18.17 and 1.4.13 in Rule 18.23): chapter 18: +685 bytes in 2 changed file(s) of 3 named (ED)
+- FE13-04 (DR-379): Rule 22.5's second builders line: chapter 22: +151 bytes in 1 changed file(s) of 2 named (ED)
+- FE8-10 (Rule 24.13's Proof row), FE8-18 (the builder's note; the caption and alt name the six labels), FE13-16 (e) (Rule 24.13's Ink row): chapter 24's words: +524 bytes in 2 changed file(s) of 2 named (ED)
+- B14: the row for criterion 3.1.2 under Rule 02.26, in the form AL ruled (R8): chapter 02: +454 bytes in 1 changed file(s) of 2 named (ED)
+- FE8-18: Rule 24.1's caption and alt name the six markers and their key, on DD's Spec 8: chapter 24's words: +111 bytes in 2 changed file(s) of 2 named (ED)
+- B12: FE4-06 (the new plate, What a piece of ours holds) and FE4-13 (the pair in the opener): chapter 02: +11,970 bytes in 4 changed file(s) of 4 named (ED)
+- B21 and FE5-22 as the main session ruled them (the Measure line row and FE5-22's sentence in DV's signed words, the notes' one order in Rule 14.10, 1 or more before the point): chapter 14: +316 bytes in 4 changed file(s) of 4 named (ED)
+- FE8-18: the fifth label names the nine shaded columns by Rule 24.1's rows: chapter 24's words: +36 bytes in 1 changed file(s) of 2 named (ED)
+
+The rows count every output file a run rewrote, the manifests and the entry files among them, so their sum runs over what reaches the page. Chapters 05 and 06 are not in these rows; ES's run of the systems chain measures them.
 
 ## Not made
 

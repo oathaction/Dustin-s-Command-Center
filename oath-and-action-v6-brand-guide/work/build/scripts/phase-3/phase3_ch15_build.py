@@ -1596,11 +1596,9 @@ def rule_15_6(book):
                     f'<p class="nt"><b>{words_n(n).capitalize()} minus sign{"s" if n != 1 else ""}</b>: {kind}.</p></div>')
     body = f'<div class="fx pr">{"".join(cols)}</div>' + src("loops R10 and B5 and their connections")
     book.add("s-15-6-correct", body, rule="15.6", readable=True, wide=True,
-             alt=("Two loops from our systems atlas, each with its steps numbered in order, its number and kind inside it, a "
-                  "sentence that reads it aloud and its count of minus signs. Loop R10 draws four variables on a square, its "
-                  "steps marked plus, minus, minus and plus; Loop B5 draws two. "
-                  + " ".join(f"Loop {lid}, “{LOOP[lid]['title']}”: {read_aloud([c for c, _ in LOOP[lid]['chain']], LOOP[lid]['links'])} "
-                             f"{words_n(n).capitalize()} minus sign{'s' if n != 1 else ''}, {kind}." for lid, kind, n, _ in picks)),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             alt=("Two loops as drawings with their steps numbered, each with a sentence that reads it aloud, its connections with "
+                 "their grades and its count of minus signs."),
              notes="Kinds checked against the count of minus signs on every numbered loop; read-aloud lines carry the signs "
                    "around. Loop R10 replaces Loop R18, so the chapter's first plates draw executive power once, in the opener.")
     book.log("15.6 correct", "Loop R10, safe seats", "D02")
@@ -1952,11 +1950,9 @@ def rule_15_10(book):
             + beside(hed("Connection", "LT01", link("LT01")["name"]) + fig(svg_wrap(b, h)) + f'<p class="nt">{gl("LT01")}</p>',
                      panel + src("connection LT01, rejected connection LTR1 and connection L47")))
     book.add("s-15-10-correct", body, rule="15.10", readable=True, wide=True,
-             alt=(f"Connection LT01 from our systems atlas, “{link('LT01')['name']}”, drawn from How platforms rank feeds and seek "
-                  f"attention, in the technology layer, down to {lc(short('B6'))}, in the core layer, with the words "
-                  f"information, raises. Beside it, under the heading Reviewed and not drawn, the claim from feed ranking to "
-                  f"hostility toward the other party, with the atlas’s reason: feed ranking changes what people see; then, quoted, "
-                  f"{quote} {tail_txt}"),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             alt=("A connection drawn from the technology layer to the core layer, then a card for a connection the atlas reviewed and "
+                 "did not draw, with its reasons."),
              notes="The rejected connection in words only, from the atlas's rejectedLinks record; no line drawn for it.")
     book.log("15.10 correct", "Connection LT01 and rejected LTR1, feeds and hostility", "D10")
     fb, fh, _ = card("TC1", "B4", None, layers=("Technology layer", "Core layer"), sign="+", authority=False,
@@ -2409,10 +2405,8 @@ def rule_15_14(book):
                      ra_p(read_aloud(codes, lp["links"])) + panel
                      + src("loop R8, its evidence note and qualification, and connection T12")))
     book.add("s-15-14-correct", body, rule="15.14", readable=True, wide=True,
-             alt=(f"Loop R8 from our systems atlas, “{lp['title']}”, under a label reading Well supported. Two pills, {short('A5')} "
-                  f"and {lc(short('A6'))}, with step 1 over the top, plus, raises, and step 2 under the bottom, plus, "
-                  f"raises, both solid with three delay ticks. The loop reads: {read_aloud(codes, lp['links'])} Beside it, the "
-                  f"atlas’s revision as of {SNAP}. {rev_txt} {why_txt}"),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             alt=("A loop of two variables as a drawing, with a sentence that reads it aloud and the atlas’s revision of its evidence."),
              notes="The revision and its reason quoted from the loop's evidence and qualification fields, with the snapshot date.")
     book.log("15.14 correct", "Loop R8, housing scarcity", "D09")
     stations = [short("A5"), short("A6"), short("A1")]
@@ -3011,15 +3005,9 @@ def rule_15_18(book):
     body = (lab_ + beside(hed("Loop", "B2", b2["title"]) + fig(svg_wrap(b, h)), words)
             + f'<div class="kb">{others_html}</div>' + src("loop B2, loop B3 and loop R9"))
     book.add("s-15-18-correct", body, rule="15.18", readable=True, wide=True,
-             alt=(f"Loop B2 from our systems atlas, “{b2['title']}”, under a label reading Well supported, the atlas’s grade "
-                  "for the mechanism; no numbered chain, which the atlas calls the weakest point. Two thin pills, Household "
-                  "hardship and Automatic support (UI, credits), joined by hollow lines: plus, raises, over the top, and minus, "
-                  f"lowers, under the bottom, with no step numbers. The loop reads: {ra} Beside it, the atlas’s words: "
-                  f"{es[0]} {miss} Household "
-                  f"hardship is {rev}, which is Variable A4 in the atlas’s model. In the pill, UI is unemployment insurance, "
-                  f"the atlas’s example of {ui[0]} that {ui[1]}. Then the atlas’s other conceptual loops: Loop B3, "
-                  f"{b3['title']}, well supported where entry is possible, with no numbered chain; Loop R9, {r9['title']}, "
-                  f"hypothesis: {others['R9'][1]}"),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             alt=("A loop of two variables as a drawing, with a sentence that reads it aloud, the atlas’s note on its missing chain and "
+                 "the atlas’s other conceptual loops."),
              notes="Stations, signs, grade and the missing chain read from the loop's record; hollow lines and thin pills as "
                    "Rules 13.4 and 15.7 set.")
     book.log("15.18 correct", "Loop B2, automatic benefits", "D08")
@@ -4044,12 +4032,9 @@ def rule_15_22(book):
             + src("route FS, its instrument and who acts").replace("United States.</p>", "United States. Each stage’s "
                                                                     "source as named beside it, with the date we retrieved it.</p>"))
     book.add("s-15-22-correct", body, rule="15.22", readable=True, wide=True,
-             alt=(f"Route FS, Federal statute, from our systems atlas as of {SNAP}: {fs['instrument']}. Who acts: {fs['who']}. "
-                  f"Drawn as a workflow of {len(stages)} numbered stages in four groups, In Congress, At the President, Once it "
-                  "is law and Undoing it, each with its source and the date we retrieved it. Each stage is a bold number set on "
-                  "its line. The stages every enacted bill passes sit on a line in the text’s ink; the other paths and what "
-                  "follows the law sit on gray lines, and a small square ends a path that stops. "
-                  + " ".join(s.say() for s in stages) + " A line runs from the last stage back to stage 1."),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             alt=(f"A federal statute’s route as a numbered list of {len(stages)} stages in four groups, each stage with its source, after a "
+                 "key to the marks."),
              notes="Each stage's words rest on a row of the workflow sources file, held by phrase and read date; the route's "
                    "record from the atlas.")
     book.log("15.22 correct", "Route FS, a federal statute's workflow", "D04")
@@ -4474,14 +4459,9 @@ def rule_15_24(book):
                          f"{'entry' if n == 1 else 'entries'}, {words_n(d_) if d_ else 'none'} checked."   # DF-8
                          for c, (_, n, d_) in zip(ROUTE_CODES, cards))
     book.add("s-15-24-correct", body, rule="15.24", readable=True, wide=True, interactive=True,
-             alt=(f"The atlas’s eleven routes to change as a reference set, one card each in the atlas’s order, as of {SNAP}. "
-                  "First the atlas’s four feasibility words and five dependency questions. Each card gives the route’s name, "
-                  "instrument, who acts, its stages, its official sources with the date we retrieved them, what it depends on, "
-                  "and how many reform entries name it, listed in a disclosure with each one’s check date or not checked. "
-                  + alt_cards + f" After the cards, one reform read through its workflow: Reform R-28, {r28['title']}, the "
-                  "one reform an earlier drawing put on a route, as row 41 of Rule 15.25 records, on Route FS by "
-                  "reconciliation, its entry’s words “Reconciliation”, low feasibility, not checked, which takes stage 5 of "
-                  "Rule 15.22’s workflow."),
+             # Apply 1, FE10-04 with FE13-06: one sentence in the accessibility lead's form (ruling R7); the plate's words are live text
+             alt=("Eleven routes to change as a list of cards, each with its stages and its reform entries behind a disclosure, after two "
+                 "short lists of the atlas’s terms."),
              notes="Every atlas value read by script; each route's stages and sources held to rows of the workflow sources "
                    "file; each entry's date from its own record.")
     book.log("15.24 correct", "The atlas's eleven routes to change", "all")

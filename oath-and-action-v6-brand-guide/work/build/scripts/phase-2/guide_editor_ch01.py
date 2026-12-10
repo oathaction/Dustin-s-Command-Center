@@ -73,6 +73,10 @@ HR7008_AS_OF = "November 5, 2026"
 # The main session's ruling of December 10 on the deck: it stays as precise as the approved card about whom the stock
 # limit covers, so the sponsors' title leads into DR-98's own clause (HR7008_BOTH), which fact F4 confirms from section 2
 # of the bill: a member of Congress, a spouse or a dependent child.
+# Apply 1, FE10-04 with FE13-06: a readable plate's hidden description is one sentence in the accessibility lead's form
+# (ruling R7): what the plate holds and the form it takes, with its count, since a screen reader reads the plate's own
+# words after it. Six plates of this chapter take one below.
+NUM_WORDS = {13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen"}
 TRACKER_NAME = "H.R. 7008 Tracker"
 TRACKER_DECK = f"The bill, which its sponsors titled the Stop Insider Trading Act, {HR7008_BOTH}."
 NBSP = "\u00a0"
@@ -673,9 +677,9 @@ def build(book):
                  + (f' <a href="{h}">{e(lk)}</a>' if h else "") + "</dd></div>" for t, d, h, lk in words_key)
     A("s-01-words", f'<div class="ed"><dl class="wk">{wk}</dl></div>', css=(BASE, WCSS), rule=None, readable=True,
       label="Words this guide uses",
-      alt="A list of the words this guide uses, each with its meaning and the rule or chapter that sets it: "
-          + " ".join(f"{t}: {d}" for t, d, _, _ in words_key),
-      notes="CP-M2, RP-S7: the guide's vocabulary before chapter 01 uses it. Token is defined here for the first time. "
+      alt=(f"{NUM_WORDS[len(words_key)]} words this guide uses, as a list of terms with their meanings, most with a link to the rule or "
+             "chapter that sets them."),
+       notes="CP-M2, RP-S7: the guide's vocabulary before chapter 01 uses it. Token is defined here for the first time. "
             "The atlas glossary's own wording for a feedback loop: a chain of causes that returns to its starting variable.")
 
     rows = [("Mission", LOCKED["mission"], ("understand", "improve"), "understand", "improve"),
@@ -699,10 +703,9 @@ def build(book):
       css=(BASE, f".ed.hl .cm1{{font-weight:700}}"
                  f".ed.hl th[scope=row]{{min-width:18rem;{fx('body-small', weight='700')}}}.ed.hl .ll{{display:block;{fx('body')};margin-top:4px}}"
                  f".ed.hl .hlead{{{fx('body')};max-width:64ch;margin:0 0 20px}}"),
-      alt=HINGE_LEAD + " Then a table of the locked lines, each shown whole with its commitment in bold and its action in regular weight. Mission: understand, then improve. "
-          "Reader promise: we explain the decision, then you get a way to take part. Editorial commitment: clarity, our duty, then "
-          "action, our promise. Pillars: Explain and Track, then Connect and Act. The tagline names the result.",
-      notes="From the brand strategy, section 1, approved at Gate 1 (S1). The hinge drawing is chapter 04's. The lead paragraph was the "
+      alt=("A paragraph on the hinge, then a table of five rows that shows where each locked line and the pillar order turn "
+             "from commitment to action."),
+         notes="From the brand strategy, section 1, approved at Gate 1 (S1). The hinge drawing is chapter 04's. The lead paragraph was the "
             "opening's second paragraph until the apply pass; it moved here so the opening keeps the content contract's two paragraphs "
             "once A13's paragraph on what nonpartisan means joined it (DR-125).")
 
@@ -1104,9 +1107,7 @@ def build(book):
         "why": {"text": ["Most of the rules that reach a household are written below the federal level. A reader who only ever sees Congress learns that the decisions nearest to them are not worth following."],
                 "basis": "Design judgment"},
         "correct": {"specimen": A("s-01-10-correct", lv_ok, css=(BASE, LCSS), rule="01.10", readable=True,
-                                  alt="This chapter's examples sorted by level, each with its region. Federal: the Stop Insider Trading Act in Congress, the Senate's cloture rule and Rosa Parks lying in honor at the Capitol, national; a public meeting on a federal dam project in California, West" + ("; court cases after the 2020 presidential election, six states in all four regions. " if UNEVEN else ". ") +
-                                      "State: map redraws in Texas and California, South and West; minimum wage floors, Ohio's rising each year by formula and Pennsylvania's at the federal $7.25, Midwest and Northeast; posting committee votes, illustrative. "
-                                      "County or city: backyard cottages in Alder County, illustrative; property tax rates, every region. School district: a bell schedule vote, illustrative. " + SRC_MINWAGE),
+                                  alt="This chapter’s examples in four lists by level of government, each example with its region."),
                     "caption": "This chapter’s examples reach all four levels, and its real cases come from all four regions: Texas in the South, California in the West, Ohio in the Midwest and Pennsylvania in the Northeast."},
         "failure": {"specimen": A("s-01-10-failure", lv_bad, css=(BASE, LCSS), rule="01.10", readable=True,
                                   alt="A draft chapter with four federal examples and none at the state, county or city, or school district level."),
@@ -1162,9 +1163,8 @@ def build(book):
                           "specimen": A("s-01-uneven", f'<div class="ed"><div class="unv"><p class="lab">{e(UNEVEN["grade"])}</p>{ulines}'
                                                        f'<p class="src">{e(UNEVEN["source"])}</p></div></div>',
                                         css=(BASE, UCSS), rule=None, readable=True, label="A finding that falls on one side",
-                                        alt=f"A finding graded {UNEVEN['grade'].lower()}, reported as the record shows it. "
-                                            + " ".join(UNEVEN["lines"]) + " " + UNEVEN["source"] + (" " + UNEVEN["alt_note"] if UNEVEN.get("alt_note") else ""),
-                                        notes="DR-125 and atlas issue I155: the research lead's sentences and source line, printed as written "
+                                        alt=f"A {UNEVEN['grade'].lower()} finding in one paragraph, with its grade above it and its source line under it.",
+                                           notes="DR-125 and atlas issue I155: the research lead's sentences and source line, printed as written "
                                               "(work/handoffs/phase-2/20261107_Apply-Pass-Research.md, section 1)."),
                           "caption": ("The lines name who acted and what the record shows, in words sized to the grade, and they add no "
                                       "counter-case to even the count, as Rule 01.11 asks.")}]
@@ -1494,7 +1494,7 @@ def build(book):
         "why": {"text": ["Every product carries one name, Oath & Action, so a reader who trusts the newsletter can trust the tracker it links to. A plain name tells them what they will get before they open it."],
                 "basis": "Design judgment"},
         "correct": {"specimen": A("s-01-24-correct", pnl(pn_ok), css=(BASE, PN), rule="01.24", readable=True,
-                                  alt=f"Five product names, each with what it is: Oath & Action, the weekly briefing, the newsletter. Who Do They Answer To? The Oath & Action Systems Atlas, the one product named as a question. {TRACKER_NAME}, named for the bill it follows. Reform 101 / Cloture, an explainer. Oath & Action Report 3: How state committees record their votes, March 2027, numbered and dated, labeled Illustrative."),
+                                  alt="Five product names in a list, each with a line that says what the product is."),
                     "caption": "Each name says what the product does, and the only ampersand belongs to Oath & Action."},
         "failure": {"specimen": A("s-01-24-failure", pnl(pn_bad, fail=True), css=(BASE, PN), rule="01.24", readable=True,
                                   alt=f"{FC}Three names that break the rule. Rent & Reform Tracker, labeled Illustrative, with an ampersand. The Senator Scorecard, labeled Illustrative, which grades officials. Dispatch from the Front, our fifth edition's series name, a war metaphor."),
@@ -1511,7 +1511,7 @@ def build(book):
         '<p>The line Oath &amp; Action started with. Our brand guide’s fourth edition lists it as the historical tagline, “Retired from current applications.” '
         'It has no role as a brand line today, because it competes with the tagline for the same place and casts a newcomer as a spectator.</p></div></div>',
         css=(BASE, FL), rule=None, label="Our founding line", readable=True,
-        alt="A record card. Our founding line, kept as a record: From spectators to stewards. Our fourth edition lists it as the historical tagline, retired from current applications. It has no role as a brand line today."),
+        alt="A record card with our founding line and a short paragraph on where it came from and why it has no role today."),
         "label": "Our founding line", "caption": "Chapter 02’s table of brand lines lists it with no role."}]
 
     extras = [{"specimen": "s-01-words", "label": "Words this guide uses",

@@ -664,6 +664,93 @@
     if (say) line.textContent = say.textContent.replace(/\s+/g, ' ').trim();
   });
 
+  // Apply 1 (B33, FE6-04; the accessibility lead's ruling R4, the design director's spec 3): "Find a rule", the guide's
+  // own search. The page carries no list: this builds one at load from each rule's number and title and the token
+  // names its chips and specifications print, read with textContent alone, so no chapter is laid out to build it. A
+  // rule matches when every typed word is in its number, its title or one of its token names. Results and the status
+  // line are written together, 200 ms after the last key, in one write each, and focus stays in the field. Escape or
+  // Clear empties the field. The masthead's panel shows while its field holds text and focus is inside the search, and
+  // closes on Escape, on Clear, when focus leaves and on a press outside. The shell takes no shortcut key.
+  var findIndex = [];
+  function fold(t) { return t.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim(); }
+  function buildFind() {
+    $$('section.chapter').forEach(function (ch) {
+      var name = $('.ch-title .t', ch);
+      $$('.rule[id]', ch).forEach(function (r) {
+        var n = $('.rid-n', r), t = $('.rt', r);
+        if (!n || !t) return;
+        var toks = $$('.tok-name, .spec-tok code', r).map(function (c) { return c.textContent.trim(); });
+        var num = n.textContent.trim(), title = t.textContent.replace(/\s+/g, ' ').trim();
+        findIndex.push({ id: r.id, num: num, title: title, label: ch.getAttribute('data-label') || '', chapter: name ? name.textContent.trim() : '',
+          hay: fold('Rule ' + num + ' ' + title), toks: toks.map(fold) , names: toks });
+      });
+    });
+  }
+  function findRules(q) {
+    var words = fold(q).split(' ').filter(Boolean), out = [];
+    findIndex.forEach(function (x) {
+      var by = '';
+      var ok = words.every(function (w) {
+        if (x.hay.indexOf(w) >= 0) return true;
+        for (var i = 0; i < x.toks.length; i++) if (x.toks[i].indexOf(w) >= 0) { by = by || x.names[i]; return true; }
+        return false;
+      });
+      if (ok) out.push({ x: x, by: by });
+    });
+    return out;
+  }
+  function span(cls, text) { var el = document.createElement('span'); if (cls) el.className = cls; if (text) el.textContent = text; return el; }
+  function renderFind(f, q) {
+    var list = $('.find-list', f), status = $('.find-status', f), hits = q ? findRules(q) : [], group = null, ul = null;
+    list.textContent = '';
+    hits.forEach(function (h) {
+      var x = h.x;
+      if (x.label !== group) {
+        group = x.label;
+        var li = document.createElement('li');
+        li.appendChild(span('find-ch', x.label));
+        ul = document.createElement('ul');
+        li.appendChild(ul);
+        list.appendChild(li);
+      }
+      // each link's own words give its rule's number, its title and its chapter, so it stands alone in a list of links
+      var row = document.createElement('li'), a = document.createElement('a'), n = span('n'), t = span('t', x.title);
+      a.href = '#' + x.id;
+      n.appendChild(span('vh', 'Rule '));
+      n.appendChild(document.createTextNode(x.num));
+      t.appendChild(span('vh', ', ' + x.chapter));
+      if (h.by) t.appendChild(span('find-tok', h.by));
+      a.appendChild(n); a.appendChild(t); row.appendChild(a); ul.appendChild(row);
+    });
+    list.hidden = !hits.length;
+    status.textContent = !q ? '' : hits.length ? hits.length + (hits.length === 1 ? ' rule matches ' : ' rules match ') + '\u201c' + q + '\u201d.'
+      : 'No rule matches \u201c' + q + '\u201d. Check the spelling or try one word.';
+  }
+  $$('search.find').forEach(function (f) {
+    var input = $('input', f), clear = $('.find-clear', f), panel = $('.find-panel', f), box = f.closest('dialog'), timer = null, escAt = 0;
+    function show(on) { if (panel) panel.hidden = !on; }
+    function reset() { clearTimeout(timer); input.value = ''; clear.hidden = true; renderFind(f, ''); show(false); input.focus(); }
+    input.addEventListener('input', function () {
+      var q = input.value.replace(/\s+/g, ' ').trim();
+      clear.hidden = !input.value;
+      clearTimeout(timer);
+      if (!q) { renderFind(f, ''); show(false); return; }
+      show(true);   // the panel, and the status region in it, stand before their words arrive
+      timer = setTimeout(function () { renderFind(f, q); }, 200);
+    });
+    // Escape empties a field that holds text; in the menu the dialog then stays open, and the next Escape closes it
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { e.preventDefault(); escAt = Date.now(); reset(); } });
+    if (box) box.addEventListener('cancel', function (e) { if (input.value || Date.now() - escAt < 300) { e.preventDefault(); if (input.value) reset(); } });
+    clear.addEventListener('click', reset);
+    if (panel) {
+      input.addEventListener('focus', function () { if (input.value.trim()) show(true); });
+      f.addEventListener('focusout', function (e) { if (e.relatedTarget && !f.contains(e.relatedTarget)) show(false); });
+      document.addEventListener('pointerdown', function (e) { if (!f.contains(e.target)) show(false); });
+      // a chosen result closes the list and the page goes to the rule; the field keeps its words
+      f.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.find-list a')) show(false); });
+    }
+  });
+
   // FE6-05 (ruling R5): one chapter leaves the loading rule for good, and its plates are measured. Everything under a
   // released chapter moves by a fraction of a pixel as its true height replaces the stand-in, so every released stage
   // is set on whole pixels again (D2-1332). The browser's scroll anchoring holds the reader's place; the build only
@@ -714,6 +801,9 @@
   }
   start();
   snapStages();
+  // B33: the search shows once its list is built, so no reader meets a field that answers nothing
+  buildFind();
+  $$('search.find').forEach(function (f) { f.hidden = false; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { current = null; start(); snapStages(); });
   if (waiting.length) idle(releaseNext);
 })();

@@ -82,6 +82,7 @@ WORDMARK_24 = ASSETS / "identity/wordmark/20261028_Wordmark-24px-Master.svg"
 WORDMARK_16 = ASSETS / "identity/wordmark/20261028_Wordmark-16px-Master.svg"
 WORDMARK_DISPLAY = ASSETS / "identity/wordmark/20261028_Wordmark-Display-Master.svg"
 AMP_B_24 = ASSETS / "identity/ampersand/20261028_Amp-B-24px-Master.svg"
+AMP_B_DISPLAY = ASSETS / "identity/ampersand/20261028_Amp-B-Display-Master.svg"   # Apply 1 (B15, FE1-11): the cover's crop
 # Gate 2 (D2-1702): the preview is the page Dustin sees from now on, republished as version 8 (DR-225). Version 7's page,
 # work/boards/phase-2/stage-a/20261106_Stage-A-Chapters.html, stays as that version's record and is never rebuilt.
 DEFAULT_OUT = ROOT / "work/boards/phase-2/gate-2/20261111_Gate-2-Preview.html"
@@ -3815,6 +3816,40 @@ def check_skip_to():
             R.warn(where, f"{sid}: skip_to names {target}, a {PLATE_KINDS[target]} plate; \"{SKIP_FAILURE_WORDS}\" lands on a failure case")
 
 
+# Apply 1 (B33, FE6-04, December 10, 2026): the guide's own search, "Find a rule", Rule 18.15's search in the shell's classes:
+# a search landmark, a visible label, a field of type search, Clear the search, one status line and a list of links to
+# rules. The page carries it twice, in the masthead's first row from 64em ("d") and at the top of the phone menu ("m"),
+# and only one draws at a time. It holds no data: the shell's script builds its list at load from the rule headings and
+# the token names already on the page, and takes hidden off once the list is built, so no reader meets a dead field.
+# The words are the editor's (Apply 1 notes, "Words for ES", item 4); the list's name is the accessibility lead's (R4).
+FIND_LABEL = "Find a rule"
+FIND_HINT = "Type a word, a rule number or a token name."
+FIND_CLEAR = "Clear the search"
+FIND_LIST = "Rules that match"
+
+
+def find_block(key, sprites):
+    """One copy of the search. key "d": the masthead's, whose status line, results and hint sit in a panel under the
+    field; key "m": the menu's, where they follow the field in the menu's own flow."""
+    def icon(name, cls):
+        sid = f"oa-sym-u-{name}-24px"
+        if sid not in sprites.symbols:     # a fixture build whose sprite holds no such drawing draws none
+            return ""
+        return (f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-icon="U-{name}" '
+                f'data-icon-family="utility"><use href="#{sid}"/></svg>')
+    fid = f"find-{key}"
+    label = f'<label class="find-label" for="{fid}">{FIND_LABEL}</label>'
+    box = (f'<div class="find-box">{icon("search", "find-ic")}'
+           f'<input type="search" id="{fid}" autocomplete="off" spellcheck="false" aria-describedby="{fid}-hint">'
+           f'<button type="button" class="find-clear" aria-label="{FIND_CLEAR}" hidden>{icon("close", "find-x")}</button></div>')
+    status = f'<p class="find-status" id="{fid}-status" role="status"></p>'
+    results = f'<ul class="find-list" id="{fid}-list" aria-label="{FIND_LIST}" hidden></ul>'
+    hint = f'<p class="find-hint" id="{fid}-hint">{FIND_HINT}</p>'
+    if key == "d":
+        return f'<search class="find find--bar" hidden>{label}{box}<div class="find-panel oa-surface-white" hidden>{status}{results}{hint}</div></search>'
+    return f'<search class="find find--menu" hidden>{label}{box}{hint}{status}{results}</search>'
+
+
 # Apply 1 (FE6-05, under the accessibility lead's ruling R5, December 10, 2026): the loading aid's switch, in the head, so
 # it is set before the first chapter parses. It puts oa-loading on the root only where the browser has both
 # content-visibility and scroll anchoring (a browser with no anchoring would move the page under a reader as chapters
@@ -3986,6 +4021,11 @@ def build(args):
     wm16 = svg_inline(WORDMARK_16, label="Oath & Action", cls="wm wm-16")
     # the cover's h1 names the guide in full, so the display wordmark above it is hidden from assistive technology
     wm_display = svg_inline(WORDMARK_DISPLAY, cls="cover-wm")
+    # Apply 1 (B15, FE1-11; the design director's spec 4): ampersand B's display master, unchanged, in the cover's ink,
+    # last in the cover. From 90em the shell's style stands it at the cover's right edge, 26rem tall, on the rule that
+    # opens Contents, with its lowest quarter under that rule (32 percent of its ink, inside Rule 04.8's 25 to 40) and its
+    # beak whole. Under 90em it does not draw. It is decoration, so it is hidden from assistive technology.
+    cover_amp = f'<div class="cover-amp" aria-hidden="true">{svg_inline(AMP_B_DISPLAY)}</div>' if AMP_B_DISPLAY.exists() else ""
     # CD-A5 (Gate 2 fix pass): the build time in UTC, as chapter 19's results give theirs
     built = datetime.datetime.now(datetime.timezone.utc).strftime("%B %-d, %Y at %H:%M UTC")
     n_real = len(chapters)
@@ -4076,6 +4116,7 @@ def build(args):
   <div class="mh-bar">
     <a class="home" href="#top" data-red="signature">{wm24}{wm16}</a>
     <span class="edition"><span class="edition-k">Brand Guide</span> Edition 06</span>
+    {find_block("d", sprites)}
     <nav class="partnav" aria-label="Parts"><ul>
       <li><a href="#contents" data-part-link="contents">Contents</a></li>
       {"".join(f'<li><a href="#part-{s}" data-part-link="{s}">{e(n)}</a></li>' for s, n, _ in PARTS if any(CHAPTER[x][3] == s for x in order))}
@@ -4090,6 +4131,7 @@ def build(args):
     <div class="menu-head"><h2 id="menu-h" class="menu-title">Contents</h2><button type="button" class="menu-close" id="menuclose">Close the menu</button></div>
     <p class="menu-where">You are in <strong id="menu-where-text">Cover</strong>.</p>
     <div class="menu-scroll">
+      {find_block("m", sprites)}
       <nav aria-label="Guide contents">{nav_list("menu", present, has_proofs, menu=True, appendix_title=appendix_title, start_title=start_title, proof_groups=proof_group_ids(chap_dir))}</nav>
     </div>
   </div>
@@ -4106,6 +4148,7 @@ def build(args):
       <p class="pillars">{pillars}</p>
       <p class="cover-purpose">{e(cover_purpose)}</p>
       <p class="cover-start"><a href="#contents">Open the contents</a>{f' <a href="#start">{start_title}</a>' if start else ''}</p>
+      {cover_amp}
     </section>
     {contents_section(present, has_proofs, ctx)}
     {start_section(start, ctx) if start else ''}

@@ -24,7 +24,8 @@
   "alt": "A block headed by the chip Reform R-35 and its title, which opens with Rejected option, holding its effects, its two grades and a quoted line on what its remedy’s grade measures; then a block headed Reviewed and not drawn with its connections, their variables and the atlas’s reasons, and no lines.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A13 and A18): the rejected option, and connections reviewed and not drawn.",
-  "readable": true
+  "readable": true,
+  "skip_to": "s-21-10-failure"
  },
  "s-21-10-failure": {
   "chapter": "21",
@@ -86,8 +87,9 @@
   "width_px": null,
   "alt": "A table of loops in two groups, reinforcing then balancing, each row with its chip, title, steps, minus signs, how it closes and its grade, and a line under it on the titles.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A15, the loop index).",
-  "readable": true
+  "notes": "Drawn by the application kit (A15, the loop index): two views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-21-14-failure"
  },
  "s-21-14-failure": {
   "chapter": "21",
@@ -282,7 +284,7 @@
   "width_px": null,
   "alt": "Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the atlas’s eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list on the phone. A question about medical bills is pressed, and the parts it reaches stay in full ink while the others are muted.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A11, the atlas home), full length at four views.",
+  "notes": "Drawn by the application kit (A11, the atlas home): four views, each cut to its first screen until a reader opens the fold.",
   "readable": true
  },
  "s-21-how-to-read": {
@@ -300,8 +302,9 @@
   "width_px": null,
   "alt": "Loop R18’s page four times: its head with the grade of each step and a Charcoal panel of facts that names the weakest step; the loop read aloud beside its two-step drawing, the weakest step marked and Reform R-11’s targets in red; the stepper; the reform chooser with the chosen reform’s effects, the atlas’s confidence in them, a closed disclosure of its assumptions and its routes; the loop in the atlas’s words; and the evidence for each step.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A14, Loop R18’s page), full length at four views.",
-  "readable": true
+  "notes": "Drawn by the application kit (A14, Loop R18’s page): four views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-21-12-failure"
  },
  "s-21-opener": {
   "chapter": "21",
@@ -318,8 +321,9 @@
   "width_px": null,
   "alt": "Reform R-23’s page four times: its head with a Charcoal status panel; a drawing of its two targets outlined in red, with the other reforms that aim at one of them listed in ink; its two grades, the contested remedy’s two readings side by side under the labels One reading and The other reading; its effects, one row a family; its routes, each with its check date or Not checked; and a closed disclosure of sources.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A12, Reform R-23’s page), full length at four views.",
-  "readable": true
+  "notes": "Drawn by the application kit (A12, Reform R-23’s page): four views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-21-4-failure"
  },
  "s-21-register": {
   "chapter": "21",
@@ -327,7 +331,8 @@
   "width_px": null,
   "alt": "The Register four times: an index table with a row for each sheet and one for the whole atlas, its counts and five grade columns under a Charcoal head row; then the sheet for Domain D04 on a Charcoal band, its variables, its connections with their signs, types, delays, grade lines and citations, the reform the atlas rejects, and its issue records with one filter on.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A13, the Register with the sheet for Domain D04 open), full length at four views.",
-  "readable": true
+  "notes": "Drawn by the application kit (A13, the Register with the sheet for Domain D04 open): four views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-21-8-failure"
  }
 }

@@ -48,6 +48,9 @@ H12_ADDED = ("A bill’s or a law’s short title is the name its sponsors chose
              "the measure does. Print the short title once, as the measure’s own title, when a reader would search for it.")
 CHECK_11 = "Would a reader who has never been to a public meeting find every term explained beside it?"
 NUM_QUESTIONS = {10: "Ten", 11: "Eleven", 12: "Twelve"}
+# Apply 1, FE10-04 with FE13-06: five readable plates of this chapter take a one-sentence hidden description in the
+# accessibility lead's form (ruling R7), since a screen reader reads each plate's own words after it: s-02-opener,
+# s-02-lines, s-02-about, s-02-25-correct and s-02-checklist. The new plate s-02-holds is written that way from the start.
 
 # Apply 1, FE13-15: the tagline's last two words hold one line wherever a narrow cell or a sign-off could strand
 # "people." The words sit in a span that does not wrap, in place of the finding's no-break space, so a line copied from
@@ -299,9 +302,8 @@ def build(book):
     A("s-02-lines", f'<div class="ed"><table class="lines stack"><thead><tr><th scope="col">Line</th><th scope="col">Exact wording</th><th scope="col">Role</th>'
       f'<th scope="col">Where it appears</th></tr></thead><tbody>{trs}</tbody></table>{rec}</div>', css=(BASE, LCSS),
       rule=None, readable=True, label="The brand lines",
-      alt="A table of the brand lines with each line's exact wording, role and place. The four locked lines, the pillars, the voice line, the supporting line Democracy has a structure, and the founding line From spectators to stewards, with no brand-line role. "
-          "Below it, a record of our fifth edition's six supporting lines, retired with no role: " + "; ".join(retired)
-          + "; " + "; ".join(RETIRED_OPENINGS) + ". Our copy of that edition keeps only the openings of the last two.",
+      alt=("A table of eight brand lines, each with its exact wording, its role and where it appears, then a list of six retired "
+          "lines kept as a record."),
       notes="Locked lines from Master Brief section 3. Voice line B (G1-01). Supporting and founding line roles (G1-01, S5). The six retired lines are DR-77's four "
             "and DR-122's two, shown only as a labeled record. DR-122's two survive in the V5 text census only as their first 50 characters, so the "
             "record quotes each to the end of its last whole sentence, with an ellipsis, and says it is kept in part. CP-S9: colophon explained at "
@@ -351,10 +353,7 @@ def build(book):
                   ".ed.op2 .chip.solid{background:var(--oa-color-action-primary-fill);color:var(--oa-color-action-primary-label);border-color:var(--oa-color-action-primary-fill)}")
     A("s-02-opener", f'<div class="ed op2">{op_pair}<p class="opt">Our four locked lines and the order of the pillars, word for word.</p><dl class="opl">{op_dl}</dl></div>',
       css=(OPBASE, OPCSS, OPPAIR_CSS), rule=None, readable=True,
-      alt=(f"{OPPAIR_LINE} Before: {op_before} After: {op_after} "
-           "Our four locked lines and the order of the pillars, word for word. Tagline: " + LOCKED["tagline"] + " Mission: " + LOCKED["mission"]
-           + " Reader promise: " + LOCKED["promise"] + " Editorial commitment: " + LOCKED["commitment"]
-           + " Pillars, in order: Explain, Track, Connect, Act."),
+      alt="A line before and after Rule 02.19, then our four locked lines and the order of the pillars as a list of five terms.",
       notes="Gate 2 fix pass, CD-S1: chapter 02's opener, the brand lines as live text. The locked lines from Master Brief section 3, "
             "set in Lora Italic at the quote style with the hung opening mark of Rule 06.7; the pillars in the intro style at 600 with "
             "arrows hidden from screen readers, as the cover sets them.")
@@ -367,7 +366,8 @@ def build(book):
 <p class="nar">{e(C["narrative"][2])}</p><p class="nar">{e(C["scope"])}</p>{LEGEND}
 <p class="fine">{e(C["sources_note"])} Each before is quoted exactly, with its source named, except the {num_words[n_ill]} marked Illustrative, which show the fault in words we wrote for the purpose.</p></div>''',
       css=(BASE, PAIR, ACSS, LEG_CSS), rule=None, readable=True, label=C["title"],
-      alt=f"{C['deck']} {C['narrative'][2]} {C['scope']} A key: a dotted underline marks what a rule removes, a solid underline marks the repair, and the Illustrative label marks a line invented for the example. {C['sources_note']}",
+      alt=("An introduction to the writing rules in three paragraphs, then a key to the two underlines and the Illustrative label, "
+          "and a note on sources."),
       notes="C-S11: the writing section's title, deck, third narrative paragraph, scope and sources note, verbatim from the approved content file. "
             "The rule index is now the shell's, built from the chapter's groups, so the index intro sentence and the group openers are retired. "
             "The legend moves here from the group openers (AX-S14).")
@@ -499,7 +499,7 @@ def build(book):
              f".ed .ckh{{{fx('h4')};margin:0 0 6px}}")
     extras.append({"after_rule": "02.22", "specimen": A("s-02-checklist", f'<div class="ed"><p class="ckh">Read it aloud, then ask</p><ol class="check">{check}</ol></div>',
                                                          css=(BASE, CKCSS), rule=None, readable=True, label="Before you publish",
-                                                         alt=NUM_QUESTIONS[len(C["checklist"])] + " questions to ask before you publish, each worded so that yes means pass: " + " ".join(f"{i + 1}. {x}" for i, x in enumerate(C["checklist"]))),
+                                                         alt=NUM_QUESTIONS[len(C["checklist"])] + " questions to ask of a draft before it is published, as a numbered list."),
                    "label": "Before you publish", "caption": "Each question is worded so that a yes means the draft passes."})
 
     # --- Rules 02.23 to 02.27: the brand's lines and words, carried from the fifth edition -------------------------
@@ -644,9 +644,7 @@ def build(book):
         "why": {"text": ["A mood asks the reader to agree with us, and the mechanism behind it gives them something to check and an office to call."],
                 "basis": "Editorial judgment"},
         "correct": {"specimen": A("s-02-25-correct", mech, css=(BASE, MCSS), rule="02.25", readable=True,
-                                  alt=f"A table of four rows, what a draft says and what we publish. A sweeping claim, Our democracy is broken, becomes how the system works: {MECH_L50} {SRC_L50} "
-                                      "A feeling, People are frustrated with Congress, becomes the office that decides: the committee chair decides which bills get a hearing. A slogan, Make your voice heard, becomes an illustrative next step: the hearing is Tuesday at 10 a.m. in Room 4. "
-                                      f"A side, One party blocked the bill, becomes the structure: {struct}",
+                                  alt="A table of four rows, each setting what a draft says beside what we publish, three of them with a source line.",
                                   notes="Fifth-edition table, kept at Gate 0. Row one (DR-99) is the research lead's first choice, atlas connection L50, graded well supported, kept to the connection so the loop's safe-seat qualification stays out; it touches no ranked-choice voting, primaries or Massachusetts Question 3. "
                                         "Row four names H.R. 7008 whole at its first mention in the chapter (DR-98, BE-M1), documented in the bill texts, with the Congressional Record as the vote's source. "
                                         "DR-126: the count by party sits in the same sentence as both provisions, in Dustin's words from \"it needed\" to \"voted no\"; "

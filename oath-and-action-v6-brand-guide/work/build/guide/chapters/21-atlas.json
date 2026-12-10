@@ -7,7 +7,7 @@
     "specimen": "s-21-opener",
     "caption": "The atlas home’s first screen as it loads, before a reader presses a question, on a desktop in the light theme and on a phone in the dark theme. On the desktop the whole circuit and its key fit the first screen, as Rule 21.2 asks; on the phone the stacked list of parts begins."
   },
-  "instruction": "Apply the system to the atlas, with typed IDs and evidence a step from every claim.",
+  "instruction": "Apply the system to the atlas, where every ID carries the kind of record it names and the evidence sits a step from every claim.",
   "intro": [
     "Our systems atlas, Who Do They Answer To?, lives inside our website, under the site’s masthead, with a title bar of its own. Its home page draws the whole system and starts from a question a reader brings. Each proposed change the atlas weighs, a reform, has a page, and so does each loop, a chain of causes that returns to where it started. The Register files every one of the atlas’s 118 connections once, with its evidence. A connection is an arrow from one variable, a quantity or condition that can rise or fall, to another. An index lists the loops, and a page called How to read explains every mark. The plates follow four views chosen in turn across subjects, as chapter 01 rotates examples (Rules 01.9 to 01.12): a question about medical bills, Reform R-23 on the minimum wage, the Register’s sheet on Congress and the agencies, and Loop R18 on presidential power over watchdogs, each with a finding from the record that one side of a debate may want to skip.",
     "Chapter 15 sets how each mechanism is drawn, and these pages use its rules as they stand. This chapter covers what a page adds around the drawing. A page names every ID in a typed chip, the label that gives the kind of record with its code, and links every claim to the record that grades its evidence, on Rule 13.3’s scale from documented to hypothesis. Before a page ships, the atlas test checks each value it prints against the atlas’s own data."
@@ -156,7 +156,7 @@
       },
       "correct": {
         "specimen": "s-21-2-correct",
-        "caption": "The atlas home’s drawing with Show every variable pressed, each of the eight parts open to its variables, at 1440 px in the light theme."
+        "caption": "The atlas home’s drawing with Show every variable pressed, each of the eight parts open to its variables, at 1440 px in the light theme. The question pressed is “Why can the same care produce different bills?”, which sits outside these frames."
       },
       "failure": {
         "specimen": "s-21-2-failure",

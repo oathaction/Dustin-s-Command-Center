@@ -62,11 +62,11 @@
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
-  "work/build/guide/specimens/manifest-systems.json": 106865,
+  "work/build/guide/specimens/manifest-systems.json": 100732,
   "work/build/guide/specimens/s-26-token-table.html": 382677,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
-  "work/build/guide/specimens/manifest-editor.json": 77312,
+  "work/build/guide/specimens/manifest-editor.json": 68073,
   "work/build/guide/specimens/manifest-identity-ch01.json": 1249,
   "work/build/guide/specimens/s-01-1-correct.html": 8182,
   "work/build/guide/specimens/s-01-1-failure.html": 8282,
@@ -188,15 +188,15 @@
   "work/build/guide/specimens/s-03-3-correct.html": 4692,
   "work/build/guide/specimens/s-03-3-failure.html": 4516,
   "work/build/guide/chapters/10-symbols.json": 37705,
-  "work/build/guide/chapters/14-data-visualization.json": 311573,
-  "work/build/guide/entries/14-002.json": 4139,
-  "work/build/guide/entries/14-010.json": 3027,
-  "work/build/guide/entries/14-chapter.json": 16807,
+  "work/build/guide/chapters/14-data-visualization.json": 311731,
+  "work/build/guide/entries/14-002.json": 4195,
+  "work/build/guide/entries/14-010.json": 3090,
+  "work/build/guide/entries/14-chapter.json": 16846,
   "work/build/guide/entries/14-example-log.json": 27734,
   "work/build/guide/specimens/manifest-identity.json": 59459,
   "work/build/guide/chapters/15-systems-graphics.json": 97437,
   "work/build/guide/specimens/s-15-19-correct.html": 7782,
-  "work/build/guide/specimens/manifest-systems-graphics.json": 52899,
+  "work/build/guide/specimens/manifest-systems-graphics.json": 42441,
   "work/build/guide/chapters/16-photography.json": 55956,
   "work/build/guide/specimens/s-16-10-correct.html": 4489,
   "work/build/guide/specimens/s-16-12-correct.html": 3264,
@@ -213,13 +213,21 @@
   "work/build/guide/chapters/22-newsletter-and-email.json": 42267,
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
   "work/build/guide/chapters/24-reports.json": 40303,
-  "work/build/guide/specimens/manifest-reports.json": 13072,
+  "work/build/guide/specimens/manifest-reports.json": 13108,
   "work/build/guide/specimens/s-20-6-correct.html": 3555,
   "work/build/guide/specimens/s-20-7-correct.html": 3618,
   "work/build/guide/specimens/s-20-8-correct.html": 3633,
   "work/build/guide/specimens/manifest-web.json": 16486,
   "work/build/guide/chapters/20-web.json": 45786,
-  "work/build/guide/specimens/s-02-holds.html": 9209
+  "work/build/guide/specimens/s-02-holds.html": 9209,
+  "work/build/guide/chapters/21-atlas.json": 55948,
+  "work/build/guide/specimens/s-21-home.html": 3014,
+  "work/build/guide/specimens/s-21-reform.html": 3028,
+  "work/build/guide/specimens/s-21-register.html": 3030,
+  "work/build/guide/specimens/s-21-loop.html": 3022,
+  "work/build/guide/specimens/s-21-14-correct.html": 2633,
+  "work/build/guide/specimens/manifest-atlas.json": 18667,
+  "work/build/guide/specimens/s-24-1-correct.html": 2310
  },
  "rows": [
   {
@@ -927,6 +935,134 @@
      "path": "work/build/guide/specimens/s-02-holds.html",
      "before": 0,
      "after": 9209
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:37:55Z",
+   "owner": "ED",
+   "label": "B21 and FE5-22 as the main session ruled them (the Measure line row and FE5-22's sentence in DV's signed words, the notes' one order in Rule 14.10, 1 or more before the point): chapter 14",
+   "bytes": 316,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/14-data-visualization.json",
+     "before": 311573,
+     "after": 311731
+    },
+    {
+     "path": "work/build/guide/entries/14-002.json",
+     "before": 4139,
+     "after": 4195
+    },
+    {
+     "path": "work/build/guide/entries/14-010.json",
+     "before": 3027,
+     "after": 3090
+    },
+    {
+     "path": "work/build/guide/entries/14-chapter.json",
+     "before": 16807,
+     "after": 16846
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:37:55Z",
+   "owner": "ED",
+   "label": "FE8-18: the fifth label names the nine shaded columns by Rule 24.1's rows: chapter 24's words",
+   "bytes": 36,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-reports.json",
+     "before": 13072,
+     "after": 13108
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:38:04Z",
+   "owner": "EC",
+   "label": "FE4-17 (chapter 21's sentence) and FE13-18 (Rule 21.2's caption)",
+   "bytes": 156,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/21-atlas.json",
+     "before": 55792,
+     "after": 55948
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:38:04Z",
+   "owner": "EC",
+   "label": "FE6-13 and B33 (chapter 21: five folds, five skip keys)",
+   "bytes": 4864,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-21-home.html",
+     "before": 2113,
+     "after": 3014
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-reform.html",
+     "before": 2127,
+     "after": 3028
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-register.html",
+     "before": 2129,
+     "after": 3030
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-loop.html",
+     "before": 2121,
+     "after": 3022
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-14-correct.html",
+     "before": 1782,
+     "after": 2633
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-atlas.json",
+     "before": 18258,
+     "after": 18667
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:39:33Z",
+   "owner": "EC",
+   "label": "FE8-18 (Rule 24.1's six markers and key)",
+   "bytes": 1771,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-24-1-correct.html",
+     "before": 539,
+     "after": 2310
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:42:11Z",
+   "owner": "ED",
+   "label": "FE10-04 with FE13-06: 21 one-sentence descriptions in chapters 01, 02, 10 and 15 (the manifests carry them)",
+   "bytes": -25830,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-editor.json",
+     "before": 77312,
+     "after": 68073
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems-graphics.json",
+     "before": 52899,
+     "after": 42441
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 106865,
+     "after": 100732
     }
    ]
   }
