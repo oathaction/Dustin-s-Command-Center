@@ -12,10 +12,11 @@ How to read a ruling: each one gives the element, its role and name, its keyboar
 - R8 to R11 written (ED and EC: B14's rows, the matrix, the scripts; EC: chapter 26). All twelve rulings are in, 02:21 UTC.
 - **R5 corrected, ES please reread it: `content-visibility: auto` takes skipped chapters out of Chromium's accessibility tree at load (measured). The rule ships only as a loading aid, or not at all, 02:24 UTC.**
 - R3's forced-colors guards measured in Chromium and confirmed; the table is under R3. ES and DD: nothing in R3 changed, 02:27 UTC.
+- R13 added for ES: the menu's dialog, the rail's foot label and larger text (FE6-07, FE10-14, FE13-09 parts 2 and 3). Fourteen rulings in all, counting the two halves of R11, 02:28 UTC.
 
 ## Rulings
 
-Rulings follow in the order the brief asks for them, R1 to R11, with R12 written early at the main session's word. Each says who builds on it.
+Rulings follow in the order the brief asks for them, R1 to R11, with R12 written early at the main session's word and R13, the shell's three smaller repairs, after R5. Each says who builds on it.
 
 ### R12. B33's fold as "crop in place" (Engineer C's question Q-EC1). For EC, with ES's contract C2 and DD's spec.
 
@@ -210,6 +211,32 @@ If the idle pass cannot be proved on the built page in this chat, leave the rule
 
 **What I could not settle here.** I read Chromium's tree through the DevTools protocol in a headless browser. I did not run NVDA, JAWS, VoiceOver or TalkBack, so what each hears at load is inferred from the tree it is given. Firefox (125 and later) and Safari (18 and later) also carry the property, and I have neither here. I could not press the browser's own find box from a script; `window.find()` is the nearest script form. The scroll bar's length and its find marks are estimates until every chapter has been drawn.
 
+### R13. The menu's dialog, the rail's foot label, and the rail and rule head at larger text (FE6-07, FE10-14, FE13-09 parts 2 and 3). For ES.
+
+All three as the findings give them. I read ES's lines for them in `guide_build.py` and `guide-shell.css` as they stood at 02:28 UTC, and they read sound. The conditions I hold them to, and check in the browser when resumed:
+
+**The menu's dialog (FE6-07).**
+
+1. Menu keeps `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls="menu"`, and the dialog keeps its name from its title. A screen reader hears "Menu, button, collapsed", and after the press the dialog's name.
+2. `aria-expanded` turns true on the press and false on the dialog's own `close` event, which also covers Escape. ES's short script does this.
+3. Closing returns focus to Menu unless a link took the reader away. ES's short script does this.
+4. Before the long script runs, `showModal()` puts focus on the first control in the dialog. That must be Close the menu, never the search field of R4: focus in a field opens a phone's keyboard over the menu. R4 keeps the search `hidden` until its list is built; once it shows, the shell still sends focus to the current place or to Close the menu.
+5. Each script guards with `if (!m.open)` before `showModal()`, since calling it on an open dialog throws.
+6. A link pressed before its target has parsed lands late. Follow the browser's own rule for a late fragment: drop the late landing if the reader has scrolled, typed or moved focus since the press. A page that jumps under a reader ten seconds after they moved on is a fault.
+7. Forced colors: the dialog's 1 px CanvasText edge, as Rule 18.6's row has it.
+
+**The rail's foot label (FE10-14).**
+
+1. The label stays `aria-hidden="true"` with `pointer-events: none`; it is a sighted reader's cue that the rail scrolls, and a listener has the list itself.
+2. No focused link may sit under it (2.4.11). The rail is the scroller and the label sticks to its foot, so give `nav.rail` a `scroll-padding-bottom` of the label's height, or show me by Tab that every link's row is clear of the label when it takes focus.
+3. In forced colors the fade cannot draw, so the label takes `background: Canvas` and `border-top: 1px solid CanvasText`. ES's line 863 has both.
+
+**Larger text (FE13-09 parts 2 and 3).**
+
+1. The rail's words wrap inside the rail (`overflow-wrap: anywhere` on `.rail a`), and no word is cut at 200 percent text.
+2. A rule's number and its headline are two words to a screen reader and in a copied line as well as to the eye. The markup already holds a real space between `span.rid` and `span.rt`; keep it, and let the layout's gap be in addition to it.
+3. The token chip's swatch stays `aria-hidden="true"` inside `span.tok-v`, and the value beside it is text.
+
 ### R6. Chapter 11's trackers read item by item (FE13-07, all four parts). For EC, with ED's alts.
 
 The plates' inner markup is already a list of cards, each with its name, its drawn marks and its sentences. Two things keep a listener out: the stage is one `role="img"` box, which hides everything inside it, and the six steps of each tracker exist only as a drawing. The ruling uses the build's own readable form (`readable=True` in `spec(...)`, as `s-11-2-correct` and the four tables of DR-294 use it) and adds each tracker's steps as words.
@@ -386,6 +413,8 @@ All three are written from the makers' menus and have not been run on a device, 
 - D5-xxx | The fold is Rule 18.8's native details with one line in its body, and the frames' alts and the caption take no word about the crop | It works before the script runs, its state is true in both positions, and an alt cannot change with a state
 - D5-xxx | The opener's answer line is a status written 500 ms after the last change | A closed select on Windows changes on every arrow key
 - D5-xxx | A surface token's Copy is named "Copy", the short name, then the surface | Rule 18.13 has every Copy name the value it hands over
+- D5-xxx | `content-visibility: auto` ships only as a loading aid that releases every chapter after the start, or it stays out | Measured: the rule takes skipped chapters out of Chromium's accessibility tree, and the release gave the whole tree back
+- D5-xxx | A menu link pressed before its target has parsed lands late only if the reader has not scrolled, typed or moved focus since | The browser's own rule for a late fragment
 
 ## Measures
 

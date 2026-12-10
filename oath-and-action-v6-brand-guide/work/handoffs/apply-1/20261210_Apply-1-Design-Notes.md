@@ -10,6 +10,7 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - Specs 1 and 2: ready, 02:08 UTC; amended 02:16 UTC after the accessibility lead's R1 and R3 and my own trial in the browser (the notes under each say what changed).
 - Spec 6: ready, 02:16 UTC.
 - Specs 3 and 4: ready, 02:22 UTC.
+- Specs 5, 7, 8, 9 and 10: ready, 02:27 UTC. All ten are in.
 
 ## Specs
 
@@ -172,7 +173,7 @@ For ES (the cover template and `guide-shell.css`). Rule 04.8 as it stands today 
 
 **The crop.** Three quarters of B's height stay inside the frame and one quarter, 6.5rem, runs under it. That quarter is `--oa-space-1300`.
 - Share of ink outside the frame: 32 percent, counted on a raster of the master's own path (`a1/DD/ampfrac.py` in scratch). Rule 04.8 allows 25 to 40.
-- What stays inside is one piece. The beak's stem joins the diagonal stroke at y 67.29 of the master's 100-unit cap height, and the cut sits at y 75.7, so 8.4 units (35 px) of the join stay inside. A cut above y 67.29 would leave the beak alone at the edge, which Rule 04.8 forbids; a cut above y 69.1 would also pass 40 percent. The board's sketch cut at about y 71.5 (37.1 percent); I take the lower line for a thicker join.
+- What stays inside is one piece. The beak's stem joins the diagonal stroke at y 67.29 of the master's 100-unit cap height, and the cut sits at y 75.7, so 8.4 units (34 px) of the join stay inside. A cut above y 67.29 would leave the beak alone at the edge, which Rule 04.8 forbids; a cut above y 69.1 would also pass 40 percent. The board's sketch cut at about y 71.5 (37.1 percent); I take the lower line for a thicker join.
 - The cut is at the foot only. Nothing is cut at the right, so the beak is whole.
 
 **The frame's edge.** The crop needs a drawn edge. The cover's own foot is an unmarked line with 104 px of Newsprint under it, and a letter cut flat there would read as a fault. The next drawn line is the 2 px rule that opens Contents, exactly `--oa-space-1300` under the cover's foot. B stands on that rule: the rule is the frame, and the quarter of B that the crop hides is the quarter that would fall below it. This is the one place where I leave the board's sketch, which cut B at the cover's own foot inside a picture that ended there.
@@ -190,7 +191,7 @@ For ES (the cover template and `guide-shell.css`). Rule 04.8 as it stands today 
 
 The wrapper is the frame: its foot lies on the top edge of the Contents rule, and `overflow: hidden` on the wrapper alone makes the cut, so the cover itself clips nothing (a focus ring on "Open the contents" stays whole). `19.5rem` is three quarters of 26rem. The cover gains no height.
 
-**Clear of the text.** At 1440 px the paragraph ends 46 px left of B's box (Rule 04.8 asks for one line of the text, 33 px for the cover's paragraph), and B's first ink is another 60 px in, since its top is the round of the upper bowl. B's top stands 52 px above the paragraph's last baseline area, beside its last line and the two links. The visible ink ends 37 px inside the column's right edge, since the master's box runs out to the tail, which is under the cut.
+**Clear of the text.** At 1440 px the paragraph ends 46 px left of B's box (Rule 04.8 asks for one line of the text, 33 px for the cover's paragraph), and B's first ink is another 60 px in, since its top is the round of the upper bowl. B's top stands level with the paragraph's last line, and its body runs down beside the two links. The visible ink ends 37 px inside the column's right edge, since the master's box runs out to the tail, which is under the cut.
 
 **What shows where.**
 - From 90em (1440 px): as above. On a 1440 by 900 px first screen B starts about 10 px under the fold, so the cover still opens as type on Newsprint, and B arrives with the first scroll, standing on the Contents rule. On a window 1,000 px tall or more its top shows on the first screen. The report's table gave 78 px showing at 1440 by 900 for the sketch's cut at the cover's foot; with the rule as the frame that figure is 0.
@@ -202,6 +203,37 @@ The wrapper is the frame: its foot lies on the top edge of the Contents rule, an
 **Print.** Add `.cover-amp` to the print block's hidden list: on paper Contents starts a new page and the rule is no longer under the cover.
 
 **Red.** B is Charcoal. The cover's one red stays the ampersand in the wordmark.
+
+### Spec 5. Chapter 26's opener as five labeled choices, with its answer line (B37, FE6-26). Ready, 02:27 UTC
+
+For EC (`stage_c_ch26_build.py`, the `s-26-opener` fragment). AL's R11 governs the elements, the status regions, the timing and the state before the script runs. This spec gives the look. The guide holds no native select today, so this is the first; its measures are the field of Rules 18.15 and 26.7 (`.tt-q` in the token table) and the quiet button `.tt-copy`, written again under the opener's own `c26o-` names, since the table's style is scoped to the table's plate.
+
+**The frame stays.** The line above the steps (`.c26o-t`, caption style, secondary ink, 8 px under it), the five steps in one row, the answer under them with its 4 px bar. The five bordered boxes become five labeled fields: a field inside a box would draw two edges around one value.
+
+**The row of steps.** `ol.c26o-s { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--oa-space-200) var(--oa-space-100) }`. Five across at 1440 px (about 138 px each), two across at 390 and 360 px with the fifth alone on the left, one across at 320 px. The minimum goes from 7.5rem to 8.5rem so "Secondary" and "Newsprint" fit beside the chevron at the body size.
+
+**Each step.** `li { display: grid; gap: var(--oa-space-100); align-content: start; min-width: 0 }`, with no edge and no padding of its own.
+- The label, one line: the number, then the word. `<label class="c26o-k" for="c26o-1"><span class="c26o-n">1</span> Surface</label>`. `.c26o-k { font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }`; `.c26o-n { font: var(--oa-type-data-label); color: var(--oa-color-text-secondary); margin-right: var(--oa-space-050); font-variant-numeric: tabular-nums }`. Both styles are today's.
+- The field: a wrapper that holds the select and the guide's own chevron, so the arrow is our drawing in the text's ink on every system and in a contrast theme.
+  `<span class="c26o-f"><select class="c26o-sel" id="c26o-1">…</select><svg class="c26o-ch" viewBox="0 0 16 16" aria-hidden="true" focusable="false" data-icon="U-chevron" data-icon-family="utility"><use href="#oa-sym-u-chevron-16px"/></svg></span>`
+  - `.c26o-f { position: relative; display: block }`
+  - `.c26o-sel { appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; min-height: var(--oa-size-target-touch); margin: 0; padding: 0 calc(var(--oa-space-100) + var(--oa-size-icon-small) + var(--oa-space-100)) 0 var(--oa-space-150); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); border-radius: var(--oa-radius-none); background: var(--oa-color-field-ground); color: var(--oa-color-text-primary); font: var(--oa-type-body); cursor: pointer }`. 44 px tall, White on the Newsprint stage, the 17 px body size (an iPhone zooms the page on a field set under 16 px).
+  - `.c26o-ch { position: absolute; right: var(--oa-space-100); top: 50%; width: var(--oa-size-icon-small); height: var(--oa-size-icon-small); margin-top: calc(var(--oa-size-icon-small) / -2); pointer-events: none }`. The 16 px chevron, 8 px in from the field's edge. The 16 px master carries its own 1.5 px line.
+  - Focus: `.c26o-sel:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }`.
+  - Forced colors: `.c26o-sel { border-color: ButtonText }`; the chevron follows the text color by itself.
+- The value's old caption style (`.c26o-v`) goes with the boxes.
+
+**The answer.** The block keeps today's look: `margin: var(--oa-space-150) 0 0; padding: var(--oa-space-100) var(--oa-space-150); border-left: var(--oa-border-width-bar) solid var(--oa-color-graphic-essential); font: var(--oa-type-ui)`.
+- Inside it, a row: the answer's words first, the Copy button after them. `.c26o-r { display: flex; flex-wrap: wrap; align-items: center; gap: var(--oa-space-100) var(--oa-space-300) }`; the words `flex: 1 1 16rem; min-width: 0`; the button `flex: none`. At 1440 px the button stands at the row's right end; where the words need the room it drops under them, left.
+- The words, as ED's line gives them: "The token: `--oa-color-text-secondary` inside `.oa-surface-charcoal`, (swatch) Dim Newsprint, 7.26 to 1". Each `code` keeps `white-space: nowrap`, so a name never breaks; the line breaks between its parts.
+- The swatch, before the color's name: the table's `.tt-sw` measures. `display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: var(--oa-space-100); vertical-align: -.3em; box-shadow: inset 0 0 0 var(--oa-border-width-hairline) var(--oa-color-border-strong); forced-color-adjust: none`, `aria-hidden`.
+- Copy: the table's `.tt-copy` measures. `box-sizing: border-box; min-height: var(--oa-size-target-touch); padding: 0 calc(var(--oa-space-200) - 1px); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); background: transparent; color: var(--oa-color-text-primary); font: var(--oa-type-ui); cursor: pointer`; on hover the edge thickens to `--oa-border-width-rule` with a pixel less padding and the word underlines. The visible word is "Copy".
+- Copy's own status line, straight under the block: `margin: var(--oa-space-100) 0 0; font: var(--oa-type-caption); color: var(--oa-color-text-secondary)`, and `:empty { display: none }`. On success it takes the table's look for a result: the 16 px success mark in `--oa-color-state-success-mark` before the words. A refusal takes the table's error look (the Error Band, the 4 px bar, "Error:" first).
+- No token: the block and its bar stay, the words read "No token holds this choice. Change a step, or ask the editor for a token (Rule 26.2).", the swatch does not draw and Copy takes `hidden`.
+
+**As it opens.** Today's example in every field and today's answer, so the plate reads as it does now, with fields where the boxes were. The plate grows about 13 px (each step is 73 px tall where a box is 79, and the answer's row is 60 px with the button where it is 37).
+
+**390 px.** Steps two across in the 318 px of the stage; the answer's words wrap over three lines; Copy stands under them at the left; its status line under that.
 
 ### Spec 6. "Skip to the failure case", and the fold as a crop in place (FE6-13, B33). Ready, 02:16 UTC
 
@@ -229,7 +261,7 @@ For EC (the fragments of chapters 20 and 21) and ES (the shell's `.plate-skip` a
 **The line that says what opened.** `.plate-fold-body { padding: 0 0 var(--oa-space-200) }` holds one paragraph: `font: var(--oa-type-body-small); margin: 0; max-width: var(--oa-layout-measure-body-max); color: var(--oa-color-text-primary)`. My words for it, for ED to sign or change: "Each frame below now runs to the foot of its page. Close this row to see the first screens again." It is the first thing a screen reader meets after the summary, and it sits above the frames it describes.
 
 **The crop, while the fold is closed (EC, in the fragment's own style).** The rule keys on the fold's state, such as `.sx-w:has(> .plate-fold:not([open])) .oa-app-frame`.
-- Each frame is cut to its page's first window at the row's own scale: `aspect-ratio: 1440 / 900` for a 1440 px page, `1024 / 768` for a 1024 px page and `390 / 844` for a 390 px page, with `overflow: hidden`. Give the 360 px page `360 / 844`, so the three phone frames of one row end on one line (236 and 218 px wide, both 511 px tall at 1440 px).
+- Each frame is cut to its page's first window at the row's own scale: `aspect-ratio: 1440 / 900` for a 1440 px page, `1024 / 768` for a 1024 px page and `390 / 844` for a 390 px page, with `overflow: hidden` then `overflow: clip` (R12, item 4). Give the 360 px page `360 / 844`, so the three phone frames of one row end on one line (236 and 218 px wide, both 511 px tall at 1440 px).
 - The frame keeps its width, its place in the row and its scale. Nothing is scaled, moved or placed twice. At 1440 px Rule 20.6's rows then stand 452, 542, 511 and 452 px tall where they stand 1,607, 2,654, 3,487 and 1,607 px today, and the plate falls from 9,857 px to about 2,500 px.
 - **The cut edge.** The kit draws each frame with a 1 px edge in `--oa-color-border-strong` on all four sides. While cropped, the frame draws no line along the cut: `border-bottom: 0`. The edge then runs down both sides and stops, and the page's own content runs to the cut, so the frame reads as open at its foot. A closed box would read as a short page. No fade, no torn edge and no dashed line (D1-21): the open foot and the control's words carry it.
 - **Words on each row, so the cut is never the only sign.** Each row's label gains two words while the fold is closed, in a span the same rule hides once the fold opens: "1440 px, light, <span class="sx-fs">first screen, </span>shown at 50 percent on a 1440 px screen". ED signs the words. If the span costs more than it is worth in chapter 21, leave it out there and say so.
@@ -239,6 +271,82 @@ For EC (the fragments of chapters 20 and 21) and ES (the shell's `.plate-skip` a
 **Chapter 21.** The same control, the same place (first in the plate's content) and the same crop on any frame that runs past its first window. A plate whose frames already show "the top of the page" takes no fold.
 
 **What I check when the main session resumes me:** the cut edge on a dark page and on a light page at 1440 and 390 px, the control's row against the first label under it, and the head's row one with the link in it.
+
+### Spec 7. The table plate "What a piece of ours holds", and the pair in chapter 02's opener (B12: FE4-06, FE4-13). Ready, 02:27 UTC
+
+For ED (`guide_editor_ch02.py`). Both reuse what chapter 02 already draws, from `guide_editor_common.py`: `BASE`'s table (`.ed table`, `table.stack`), `.lk`, `.chip`, `.hsrc` and `PAIR`'s two boxes.
+
+**(a) The new plate, after `s-02-sound`.** A flowing, readable table plate in the form of the brand lines table (`s-02-lines`): `css=(BASE, HOLDS_CSS)`, `readable=True`, no `width`, `label="What a piece of ours holds"`.
+- Above the table, the opening line: one paragraph in the opener's `.opt` style (`caption`, secondary ink, `margin: 0 0 12px; max-width: 40rem`).
+- The table: `<table class="holds stack">`, three columns with these heads: "What it holds", "The rule", "A line of ours". The heads take `BASE`'s look (label style, secondary ink, a 2 px rule under them); rows take its 10 by 12 px cells and hairlines.
+- Widths: `.ed .holds>thead th:nth-child(1){width:28%}.ed .holds>thead th:nth-child(2){width:22%}`; the third takes the rest.
+- Column 1, each row's head (`th scope="row"`): the thing, in the body-small style at weight 700, as the house rules table sets a rule's name. No numbers; the first line says "six".
+- Column 2 (`td data-k="The rule"`): the rule or rules as links, such as "Rules 16.10 and 20.7", each number a link to its rule, underlined as links in a table are. A house rule links to its row (`#h04`).
+- Column 3 (`td data-k="A line of ours"`): the line in quotation marks, in the quotation face at the body size, as the brand lines table sets exact wording: `<span class="lk">“Why is my electric bill going up?”</span>` with `.ed .holds td:nth-child(3){min-width:14rem;` body style `}` and `min-width:0` under 48em. After an invented line, the shell's Illustrative label (`ill()`), on the same line where it fits. Under a line from the record, its source in `.hsrc` (caption, secondary ink), `margin: 4px 0 0`.
+- Under 48em the `stack` class already turns each row into a block: the thing in bold, then "The rule:" and "A line of ours:" before their cells. Nothing new to write.
+- 1440 px: the table runs the plate's width (723 px inside the stage), so the three columns are about 202, 159 and 362 px. The longest line of ours (the House vote) wraps to three lines there.
+- No red anywhere in the plate.
+
+**(b) The pair in the opener `s-02-opener`.** It stands first in the opener, above the line "Our four locked lines and the order of the pillars, word for word."
+- One line above it in the `.opt` style, for ED's words (what the pair is and its rule).
+- The pair: `<div class="opp">` holding `PAIR`'s two figures side by side, with no hinge divider between them (the divider is for a pair that stacks).
+  - `.ed.op2 .opp{display:grid;gap:8px;margin:0 0 24px}` and from 48em `grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px`. The After box is the wider one, since its line is the longer.
+  - Each box is `PAIR`'s `.ex`, tightened for an opener: `margin:0;padding:12px 16px;border:1px solid var(--oa-color-border-hairline);background:var(--oa-color-surface-newsprint)`; the After box `background:var(--oa-color-surface-white);border-color:var(--oa-color-border-strong)`.
+  - The chip row: `.exh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}` with `BASE`'s `.chip` ("Before") and `.chip.solid` ("After"), and the Illustrative label beside the chip if Rule 02.19's pair carries it.
+  - The words: `PAIR`'s `.q`, the intro style, `margin:0`. Plain words: no dotted or solid underline here, since the opener carries no legend for them.
+- The opener keeps its light style block (`OPBASE`, `OPCSS`); add only the six rules above to it, with `.chip` and `.chip.solid` copied from `BASE`.
+- Height: the pair and its line add about 150 px at 1440 px (the Before box holds one line and the After box two), so the opener stands near 830 px where it stands 680 px. Its first locked line then starts about 150 px lower on the chapter's first screen.
+- 390 px: the two boxes stack, Before over After, 8 px apart, each the stage's width.
+
+### Spec 8. The labels on Rule 24.1's drawing (FE8-18). Ready, 02:27 UTC
+
+For EC (`phase4_ch24_build.py`). The drawing is the kit's own view (`data-oa-app="A44"`, view `system`), which this chat does not change, so the labels stand over it and under it from the chapter's fragment. They use the guide's own device for naming the parts of a drawing: the numbered markers and the key of chapter 18's anatomy plates (`.ax-n` and `.ax-k` in `stage_c_ch18_anatomy_build.py`).
+
+**Markup, in the fragment.** Wrap the kit's placeholder and add the markers and the key:
+
+```html
+<div class="sx-pw"><div data-oa-app="A44" data-oa-app-views="system"></div>
+<ol class="sx-pn" aria-hidden="true"><li style="left:.4%;top:50%">1</li><li style="left:3.1%;top:25%">2</li><li style="left:25.8%;top:3.3%">3</li><li style="left:10.3%;top:50%">4</li><li style="left:31%;top:50%">5</li><li style="left:50%;top:50%">6</li></ol></div>
+<ol class="sx-pk"><li>9 pt bleed</li><li>60 pt outside</li><li>36 pt live area</li><li>rail, three columns</li><li>text, eight columns</li><li>48 pt at the spine</li></ol>
+```
+
+The words are ED's (the finding's six); the order is mine, from the sheet's outer edge in to the fold, so the numbers run left to right across the verso.
+
+**Where each marker sits,** as a share of the kit's 1656 by 1080 px drawing, so it holds at every width:
+1. The bleed: on the left edge, halfway down (x 6 of 1656). The 9 pt band is 5 px wide at 1440 px, so the marker stands on it.
+2. The outside margin: between the trim and the first column (x 52), a quarter of the way down, clear of marker 1.
+3. The head margin: between the trim and the top of the columns (y 36), above the verso's middle. If ED's "36 pt live area" names another measure, tell me and I move it.
+4. The rail: the middle of its three columns (x 170), halfway down.
+5. The text: the middle of the other columns (x 514), halfway down.
+6. The spine: on the fold (x 828), halfway down.
+The recto mirrors the verso and takes no markers.
+
+**The markers' look, the anatomy's:** `.sx-pw { position: relative }`; `.sx-pn { list-style: none; margin: 0; padding: 0 }`; `.sx-pn li { position: absolute; z-index: 1; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--oa-color-text-primary); color: var(--oa-color-surface); box-shadow: 0 0 0 2px var(--oa-color-surface); font: 700 .8125rem/1 var(--oa-font-family-reading) }`. A Charcoal disc with a Newsprint numeral and a 2 px Newsprint ring, so it reads over the gray columns and the lines.
+
+**The key, in the caption style, under the drawing:** `.sx-pk { list-style: none; counter-reset: pk; margin: 16px 0 0; padding: 0; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)) }`; `.sx-pk li { counter-increment: pk; position: relative; min-height: 22px; padding-left: 30px; font: var(--oa-type-caption) }`; each row's number as a marker of the same look at its left (`top: 1px; left: 0`, no ring), written as text in a span as the anatomy plates write it, so a screen reader hears "1, 9 pt bleed". Three columns of two at 1440 px, one column at 390 px.
+
+**390 px.** The drawing is 318 px wide and 207 px tall there. The markers keep their 20 px and stand 32 px apart or more along the middle; marker 3 rises 3 px above the frame's top edge.
+
+**The plate's alt and caption** stay as they are unless ED changes them; the key is live text.
+
+### Spec 9. Chapter 06's opener (FE2-12). Ready, 02:27 UTC
+
+For ED (`stage_a_systems_ch06.py`; the words are already in the generator as I write).
+- The three labels hold one line each: add `white-space: nowrap` to `.k`. At 1440 px each column is about 220 px and the longest label, "INTER TIGHT 800 · DISPLAY", is about 196 px in today's build.
+- The display sample, "Who sets your rate?", keeps the `h3` style and `text-wrap: balance`. In a 220 px column it sets as two lines of near equal length, "Who sets" over "your rate?". Leave its measure alone: no `max-width` and no forced break.
+- The gray lines keep the caption style and the secondary ink. With the weights in them the middle one runs three lines at 1440 px; the subgrid already holds the three gray lines on one top edge.
+- Nothing else moves: the 2 px rule over each column, the 12 px under each label, the 32 px between columns, one column under 40rem of plate.
+- What I look at when resumed: that no label reaches the next column between 40rem and 44rem of plate width, and the three samples' first baselines.
+
+### Spec 10. The rail's foot label (FE10-14). Ready, 02:27 UTC
+
+For ES (`guide-shell.css`, lines 130 to 146 and the forced-colors block).
+- **Seat.** The label's own box is the rail's foot, flush on the rail's bottom edge, and nothing draws under it. Today the rail keeps 48 px of bottom padding (`nav.rail` at line 131 outranks `.rail { padding-bottom: 0 }` at line 138), and a sticky box stops at that padding, which is why two entries show under the label. Make the zero win: write line 138 as `nav.rail { padding-bottom: 0 }`. The label's box then ends at the rail's foot, at y 901 on a 1440 by 900 px window.
+- **The box.** `.rail-more { padding: var(--oa-space-300) var(--oa-space-150) var(--oa-space-200) calc(var(--oa-space-150) + var(--oa-border-width-bar)) }`: the top padding falls from 40 to 24 px as the finding gives it, and the words move 4 px right, onto the left edge of the chapter numbers above them (x 80 at 1440 px). The box is 61 px tall where it is 77.
+- **The fade.** `background: linear-gradient(to bottom, transparent, var(--oa-color-surface-newsprint) var(--oa-space-300))`: the fade takes the top 24 px and the words stand on solid Newsprint. Today the fade ends at 60 percent of the box, so the tops of the words sit on a ground that is not yet solid.
+- Type, ink, the sticky seat, the opacity change and `pointer-events: none` stay as they are.
+- **Forced colors.** `.rail-more { background: Canvas; color: CanvasText; border-top: 1px solid CanvasText; padding-top: var(--oa-space-100) }`: a bar with a line over it, 8 px above the words, in place of a tall empty box.
+- **Text enlarged alone.** `.rail a .t { overflow-wrap: anywhere }`, as the finding gives it.
 
 ## Requests
 

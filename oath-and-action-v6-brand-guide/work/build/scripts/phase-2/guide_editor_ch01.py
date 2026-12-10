@@ -70,9 +70,11 @@ HR7008_AS_OF = "November 5, 2026"
 # prints the short title once, as the sponsors' own, with both provisions (DR-98's other parts stand). The research lead
 # read the bill's text again on December 10 (fact F4). guide_editor_common's HR7008_TRACKER is no longer used here; its
 # HR7008_FIRST still sets Rule 02.25's sentence, which stays as approved.
+# The main session's ruling of December 10 on the deck: it stays as precise as the approved card about whom the stock
+# limit covers, so the sponsors' title leads into DR-98's own clause (HR7008_BOTH), which fact F4 confirms from section 2
+# of the bill: a member of Congress, a spouse or a dependent child.
 TRACKER_NAME = "H.R. 7008 Tracker"
-TRACKER_DECK = ("The bill, which its sponsors titled the Stop Insider Trading Act, would limit stock purchases by members of "
-                "Congress and require photo ID to vote in federal elections.")
+TRACKER_DECK = f"The bill, which its sponsors titled the Stop Insider Trading Act, {HR7008_BOTH}."
 NBSP = "\u00a0"
 STATE_WORDS = {"done": "done", "now": "the bill is here now", "take": "the bill is here now, and you can take part",
                "notyet": "not yet", "skipped": "never happened", "stopped": "stopped here"}

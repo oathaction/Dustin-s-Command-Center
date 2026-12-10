@@ -67,7 +67,7 @@
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 40345,
   "work/build/guide/specimens/manifest-editor.json": 76486,
-  "work/build/guide/specimens/manifest-identity-ch01.json": 1195,
+  "work/build/guide/specimens/manifest-identity-ch01.json": 1249,
   "work/build/guide/specimens/s-01-1-correct.html": 8182,
   "work/build/guide/specimens/s-01-1-failure.html": 8282,
   "work/build/guide/specimens/s-01-10-correct.html": 7663,
@@ -118,8 +118,8 @@
   "work/build/guide/specimens/s-01-9-failure.html": 8869,
   "work/build/guide/specimens/s-01-founding-line.html": 5995,
   "work/build/guide/specimens/s-01-hinge-lines.html": 7754,
-  "work/build/guide/specimens/s-01-opener.html": 7471,
-  "work/build/guide/specimens/s-01-pieces.html": 22843,
+  "work/build/guide/specimens/s-01-opener.html": 7525,
+  "work/build/guide/specimens/s-01-pieces.html": 22897,
   "work/build/guide/specimens/s-01-pillars.html": 14414,
   "work/build/guide/specimens/s-01-uneven.html": 7228,
   "work/build/guide/specimens/s-01-words.html": 8794,
@@ -644,6 +644,29 @@
      "path": "work/build/guide/specimens/s-19-criteria.html",
      "before": 48004,
      "after": 48032
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:28:39Z",
+   "owner": "ED",
+   "label": "B18 under DR-473, the deck as the main session ruled it (whom the stock limit covers): chapter 01's tracker card",
+   "bytes": 162,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-01-pieces.html",
+     "before": 22843,
+     "after": 22897
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-opener.html",
+     "before": 7471,
+     "after": 7525
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity-ch01.json",
+     "before": 1195,
+     "after": 1249
     }
    ]
   }

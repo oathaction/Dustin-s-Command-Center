@@ -142,7 +142,7 @@ DROP_P = ("dek", "by")                   # the full plate's parts the opener lea
 KEEP_DEK = "Track"
 # Apply 1, B18 under DR-473 (December 10, 2026): the card's name is the bill's number, and its deck prints the short
 # title once, as the sponsors' own, with both provisions
-HR7008_WHOLE = ("H.R. 7008", "its sponsors titled the Stop Insider Trading Act", "stock purchases by members of Congress",
+HR7008_WHOLE = ("H.R. 7008", "its sponsors titled the Stop Insider Trading Act", "buying individual stocks",
                 "photo ID to vote in federal elections")
 DROP_DIV = ("blk", "trk")
 KEEP_CLASSES = {"ed", "sp", "sp-flow", "grid4", "pl", "pc", "kick", "lb", "dot", "sx", "hl", "dek", "lab", "asof", "hg", "hamp",
