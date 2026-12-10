@@ -5,11 +5,11 @@
   "part": "applications",
   "opener": {
     "specimen": "s-21-opener",
-    "caption": "The atlas home’s first screen as it loads, before a reader presses a question, on a desktop in the light theme and on a phone in the dark theme. On the desktop the whole circuit and its key fit the first screen, as Rule 21.2 asks; on the phone the stacked list of parts begins."
+    "caption": "The atlas home’s first screen as it loads, before a reader presses a question, on a desktop in the light theme and on a phone in the dark theme. On the desktop all sixteen questions fit the first screen, as Rule 21.3 asks; on the phone the first of them do."
   },
   "instruction": "Apply the system to the atlas, where every ID carries the kind of record it names and the evidence sits a step from every claim.",
   "intro": [
-    "Our systems atlas, Who Do They Answer To?, lives inside our website, under the site’s masthead, with a title bar of its own. Its home page draws the whole system and starts from a question a reader brings. Each proposed change the atlas weighs, a reform, has a page, and so does each loop, a chain of causes that returns to where it started. The Register files every one of the atlas’s 118 connections once, with its evidence. A connection is an arrow from one variable, a quantity or condition that can rise or fall, to another. An index lists the loops, and a page called How to read explains every mark. The plates follow four views chosen in turn across subjects, as chapter 01 rotates examples (Rules 01.9 to 01.12): a question about medical bills, Reform R-23 on the minimum wage, the Register’s sheet on Congress and the agencies, and Loop R18 on presidential power over watchdogs, each with a finding from the record that one side of a debate may want to skip.",
+    "Our systems atlas, Who Do They Answer To?, lives inside our website, under the site’s masthead, with a title bar of its own. Its home page starts from a question a reader brings and draws the whole system under the questions. Each proposed change the atlas weighs, a reform, has a page, and so does each loop, a chain of causes that returns to where it started. The Register files every one of the atlas’s 118 connections once, with its evidence. A connection is an arrow from one variable, a quantity or condition that can rise or fall, to another. An index lists the loops, and a page called How to read explains every mark. The plates follow four views chosen in turn across subjects, as chapter 01 rotates examples (Rules 01.9 to 01.12): a question about medical bills, Reform R-23 on the minimum wage, the Register’s sheet on Congress and the agencies, and Loop R18 on presidential power over watchdogs, each with a finding from the record that one side of a debate may want to skip.",
     "Chapter 15 sets how each mechanism is drawn, and these pages use its rules as they stand. This chapter covers what a page adds around the drawing. A page names every ID in a typed chip, the label that gives the kind of record with its code, and links every claim to the record that grades its evidence, on Rule 13.3’s scale from documented to hypothesis. Before a page ships, the atlas test checks each value it prints against the atlas’s own data."
   ],
   "groups": [
@@ -136,10 +136,10 @@
     },
     {
       "id": "21.2",
-      "title": "Open the atlas home on the whole system, with a count on every arrow.",
+      "title": "Draw the whole system on the atlas home, with a count on every arrow.",
       "rule": [
-        "Start the atlas’s home page with the whole system on the first screen. Each of its eight parts takes a box with its name, its question and the count of connections inside it. Where two parts connect, an arrow runs each way that connections run, with the count it carries.",
-        "Draw the main circuit, from Wealth through Voice, Elections, Checks and Policy and back to Wealth, in the essential ink with its counts in bold, and the other arrows in the subtle ink, every arrow at one width. A switch, Show every variable, opens each box in place to list its variables and closes them again, so the page draws the system once."
+        "Draw the whole system on the atlas’s home page, in a section of its own under the questions (Rule 21.3). Each of its eight parts takes a box with its name, its question and the count of connections inside it. Where two parts connect, an arrow runs each way that connections run, with the count it carries.",
+        "Draw the main circuit, from Wealth through Voice, Elections, Checks and Policy and back to Wealth, in the essential ink with its counts in bold, and the other arrows in the subtle ink, every arrow at one width. A switch at the head of the drawing, Show every variable, opens each box in place to list its variables and closes them again, so the page draws the system once."
       ],
       "tokens": [
         "oa.color.graphic.essential.onNewsprint",
@@ -150,7 +150,7 @@
       ],
       "why": {
         "text": [
-          "A newcomer sees how the parts fit together before reading any one of them, and every number on the drawing is a count a reader can check in the Register. One drawing that opens in place keeps the first screen short."
+          "A newcomer sees how the parts fit together before reading any one of them, and every number on the drawing is a count a reader can check in the Register. One drawing that opens in place keeps the page short."
         ],
         "basis": "The plain names and questions our founder and editor gave the atlas’s parts, with the model’s titles beneath; Rules 15.1, 15.2 and 15.9; the model’s parts and connections, counted by one written method; design judgment, from our earlier drawings of the atlas (Rule 15.25)"
       },
@@ -163,6 +163,10 @@
         "caption": "<strong>Fails Rule 21.2.</strong> The arrows widen with their counts and nothing on the drawing says what a width measures, so the eye reads weight where the page prints a number."
       },
       "specs": [
+        {
+          "label": "Place",
+          "value": "A section of its own after the questions, in the markup and on the page at every width, headed “See the whole system”, with the atlas’s counts as its lede and the switch in its band"
+        },
         {
           "label": "Parts",
           "value": "Eight boxes in the order effects travel: Outside forces, Wealth, Voice, Elections, Checks, Policy, Your household and Technology, each with its plain name, its question and, on a line labeled “In our atlas”, the atlas’s own title for the part"
@@ -214,8 +218,8 @@
       "id": "21.3",
       "title": "Light the parts an everyday question reaches, and name them in words.",
       "rule": [
-        "Offer the atlas’s everyday questions under the topics the atlas calls hubs, each question as a button. When a reader presses one, it takes the pressed look of Rule 17.10: a check before its words, bold words and a 2 px edge.",
-        "The parts that hold the question’s variables stay at full strength with the words “The question you pressed reaches here”, and the others turn muted (Rule 17.8). A status line names the reached parts in words, and the question’s own short answer opens below, headed by the question, with each figure in it linked to its evidence. The page loads with no question pressed and every part at full strength."
+        "Offer the atlas’s everyday questions first on its home page, before the drawing, under the topics the atlas calls hubs, each question as a button. When a reader presses one, it takes the pressed look of Rule 17.10: a check before its words, bold words and a 2 px edge.",
+        "The question’s own short answer opens under its group of questions, headed by the question. It opens with a small locator whose reached parts are filled, a sentence that names those parts and the link “See these parts on the drawing”, and it closes on who can change this. Each figure in it links to its evidence. On the drawing, the parts that hold the question’s variables take the selected band of Rule 17.10 with the words “The question you pressed reaches here”, and the others turn muted (Rule 17.8). The page loads with no question pressed and every part at full strength."
       ],
       "tokens": [
         "oa.color.border.strong.onNewsprint",
@@ -249,7 +253,7 @@
         },
         {
           "label": "Lit parts",
-          "value": "Each part that holds a variable the question’s own record names, at full strength with the words “The question you pressed reaches here”"
+          "value": "Each part that holds a variable the question’s own record names, on the selected band, the band’s ground and a 4 px bar in the strong border color at its left edge (Rule 17.10), with the words “The question you pressed reaches here”"
         },
         {
           "label": "The rest",
@@ -257,11 +261,11 @@
         },
         {
           "label": "Status line",
-          "value": "Names the reached parts in words after each press, and stays silent on load"
+          "value": "For a screen reader, names the reached parts after each press and says the short answer follows the group; silent on load"
         },
         {
           "label": "Answer",
-          "value": "The pressed question’s own short answer, headed by the question and tied to it by aria-controls; where its record stores none, words that say so; hidden while no question is pressed"
+          "value": "Under the pressed question’s own group, tied to the question by aria-controls: a head with the locator, the reached parts in words and the link “See these parts on the drawing”; the question as its heading; the short answer; “Who can change this” with the bodies the atlas lists and, where a guide exists, “What you can do” with its link; where the record stores no answer, words that say so; hidden while no question is pressed"
         },
         {
           "label": "Hubs",

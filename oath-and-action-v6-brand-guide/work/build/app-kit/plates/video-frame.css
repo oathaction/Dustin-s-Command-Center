@@ -30,3 +30,6 @@
 .vf38-np{position:absolute;margin:0;box-sizing:border-box;background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-strong);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family);font-weight:400;line-height:1.25;white-space:nowrap}
 .vf38-np b{font-weight:600}
 .vf38.host .vf21-sign{background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 8px var(--oa-color-surface-newsprint)}
+.vf38-pl{margin:0;font-family:var(--oa-type-body-font-family);font-weight:400;color:var(--oa-color-text-primary-on-newsprint)}
+.vf38-pl .nb{white-space:nowrap}
+.vf38-wm{position:absolute;display:block;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}

@@ -109,7 +109,7 @@
   "notes": "Drawn by the application kit (A14, dark), with the ratios the kit measured on that frame’s pixels.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a14.json": "93a39585f4cff300171e12521b986fa8c4e39c691814dc36a645e8cf6439afe0"
+   "work/build/app-kit/plates/a14.json": "ad29e599bed5e5997a87acc666790a9668c3b9f8e0fb7f1489c742216e92531f"
   }
  },
  "s-21-15-failure": {
@@ -170,7 +170,7 @@
   "chapter": "21",
   "rule": "21.3",
   "width_px": null,
-  "alt": "Crops of the atlas home. The drawing, with the parts the question reaches in full ink, each labeled “The question you pressed reaches here”, and the other parts muted; and the questions under their hubs, one marked by a check, bold words and a heavier edge, on the desktop and on a light and a dark phone.",
+  "alt": "Crops of the atlas home. The questions under their hubs, one marked by a check, bold words and a heavier edge, with its short answer open under its group: a small map with the reached parts filled, the parts named in words, a link to the drawing and the line Who can change this. Then the drawing, with the parts the question reaches on a band with a bar at its left, each labeled “The question you pressed reaches here”, and the other parts muted. On the desktop and on a light and a dark phone.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A11): the pressed question and the lit parts.",
   "readable": true
@@ -282,7 +282,7 @@
   "chapter": "21",
   "rule": null,
   "width_px": null,
-  "alt": "Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the atlas’s eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list on the phone. A question about medical bills is pressed, and the parts it reaches stay in full ink while the others are muted.",
+  "alt": "Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the everyday questions stand under five heads, with a question about medical bills pressed and its short answer open. Under them the atlas’s eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list on the phone, and the parts the question reaches stand on a band while the others are muted.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A11, the atlas home): four views, each cut to its first screen until a reader opens the fold.",
   "readable": true
@@ -310,7 +310,7 @@
   "chapter": "21",
   "rule": null,
   "width_px": null,
-  "alt": "The atlas home’s first screen twice, as it loads with no question pressed: on a desktop at 1440 px in the light theme and on a phone at 390 px in the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the desktop shows the whole drawing of the eight parts at full strength with a count on each arrow, and the phone the start of the stacked list.",
+  "alt": "The atlas home’s first screen twice, as it loads with no question pressed: on a desktop at 1440 px in the light theme and on a phone at 390 px in the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the desktop shows the atlas’s two opening sentences and all sixteen everyday questions under five heads, and the phone the sentences and the first questions.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A11): its first screen at 1440 px light and 390 px dark, one window tall each (CD-S4).",
   "readable": true

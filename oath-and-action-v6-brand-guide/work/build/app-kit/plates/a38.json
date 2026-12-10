@@ -3,14 +3,14 @@
  "type": "video-frame",
  "title": null,
  "css": "video-frame.css",
- "written": "2026-12-10T16:22:55.352Z",
+ "written": "2026-12-10T16:49:11.517Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A38",
-   "sha256": "94b147d58a9b725b447bafcc693a420636993b6222ee6d7d5121d7730e9fd6e2"
+   "sha256": "92b6bcb642a6da906e6a6c6470ed2b0355de7a8f5632b3959e3b7ee8c03a7a81"
   }
  ],
  "symbols": {
@@ -287,10 +287,10 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "b6261f9b596c29221dea84903d36852d9af44fed6371a7f9745eb3ca71b1b04c",
-  "work/build/app-kit/oa-app.mjs": "f6c3a9ffdf17643ea8352eeca9e3fcac26659fa08ec906e724966e7770689be1",
-  "work/build/app-kit/renderers/kit-frame.mjs": "f41554877ad61fc8905725132e7c78d69a5cd16d575ec4c8a8bf2548417f0ff7",
-  "work/build/app-kit/renderers/video-frame.mjs": "fbe8ffe1db8f9d651345bb05b546256f97656ad51212d5cd5c2e9295c010160c",
+  "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
+  "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
+  "work/build/app-kit/renderers/kit-frame.mjs": "1db23a3579fd9802e5ddb75f6572c0b2a508e10c9d07fb6177993692e61163fc",
+  "work/build/app-kit/renderers/video-frame.mjs": "da94bf8084f3de0877f3b5002f6df7cee25aaf3da362f765c31a83c3ae63c778",
   "work/build/app-kit/specs/a38-video-frames.json": "d4ab8b7709512d81c01a5b85e830b8315475b685e735486f1be0980b0a4c94d7",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
