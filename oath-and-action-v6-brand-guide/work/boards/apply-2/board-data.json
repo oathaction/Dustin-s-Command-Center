@@ -142,11 +142,11 @@
  "bytes": [
   {
    "title": "The page",
-   "body": "15,587,788 bytes after the closing run, 412,212 under 16 MB. Apply 2 added 168,001; with Apply 1’s 19,634 the pass stands at a net 187,635, past the 150,000 line. Under DR-483 and DR-484 nothing was cut or held for size."
+   "body": "15,595,414 bytes at the closing commit, 404,586 under 16 MB. Apply 2 added 175,627; with Apply 1’s 19,634 the pass stands at a net 195,261, past the 150,000 line. Under DR-483 and DR-484 nothing was cut or held for size."
   },
   {
    "title": "Where Apply 2’s bytes went",
-   "body": "Chapter 20, the website with the About page: +77,696. Chapter 23, social and video: +35,098. Chapter 24, the report reader: +28,300. Chapter 21, the atlas: +18,927. Chapter 18: +8,399. Every other chapter together: under 1,000."
+   "body": "Chapter 20, the website with the About page: +79,674. Chapter 23, social and video: +35,366. Chapter 24, the report reader: +31,734. Chapter 21, the atlas: +20,821. Chapter 18: +8,451. Chapter 16 lost 2,893. Every other chapter and the shell together: about +2,500."
   },
   {
    "title": "Why the estimates missed",
@@ -188,11 +188,11 @@
  "tested": [
   {
    "title": "The strict build",
-   "body": "__BUILD__"
+   "body": "Exit 0 with 0 warnings at the closing commit, 579c5690: 466 rules, 890 specimens, 15,595,414 bytes."
   },
   {
    "title": "A clean copy of the closing commit",
-   "body": "__CLEAN__"
+   "body": "A fresh checkout of the closing commit builds the same page as the working folder, byte for byte but for the minute in the build time."
   },
   {
    "title": "The quick check",
@@ -212,7 +212,7 @@
   },
   {
    "title": "The text diff of the built page",
-   "body": "128 changed units, each mapped by the clerk to the finding, decision or answer that made it."
+   "body": "129 changed units, each mapped by the clerk to the finding, decision or answer that made it."
   },
   {
    "title": "The accessibility lead’s check",
