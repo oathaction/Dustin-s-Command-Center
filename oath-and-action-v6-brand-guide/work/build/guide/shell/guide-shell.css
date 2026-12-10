@@ -635,8 +635,11 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
    runs wider than it, so at full size the reader's controls can hold to the window's foot (the accessibility lead's R21) */
 #fig-s-24-opener > .plate-scroll { padding-inline: var(--m); overflow: visible }
 @media (min-width: 48em) { #fig-s-24-opener > .plate-scroll { padding-inline: 0 } }
+/* the two edges are shadows one hairline narrower than the stage at each side and moved two hairlines up and down, so
+   where the column starts on a fraction of a pixel no shadow shows down the stage's sides (the design director's F2) */
 #fig-s-24-opener .plate-stage { padding-inline: 0;
-  box-shadow: 0 calc(-1 * var(--oa-border-width-hairline)) 0 var(--keyline), 0 var(--oa-border-width-hairline) 0 var(--keyline) }
+  box-shadow: 0 calc(-2 * var(--oa-border-width-hairline)) 0 calc(-1 * var(--oa-border-width-hairline)) var(--keyline),
+    0 calc(2 * var(--oa-border-width-hairline)) 0 calc(-1 * var(--oa-border-width-hairline)) var(--keyline) }
 #fig-s-24-opener .sx-inset { padding-inline: 0 }
 /* The True size / Fit to window switch (D2-251). Apply 1 (FE10-15, FE13-09 part 1; the design director's spec 1, the
    accessibility lead's ruling R1): it is Rule 18.3's choice, drawn with the measures of chapter 18's own code set. A
