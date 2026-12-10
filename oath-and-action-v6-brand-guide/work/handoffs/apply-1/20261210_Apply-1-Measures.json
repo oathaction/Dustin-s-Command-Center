@@ -193,7 +193,17 @@
   "work/build/guide/entries/14-010.json": 3027,
   "work/build/guide/entries/14-chapter.json": 16807,
   "work/build/guide/entries/14-example-log.json": 27734,
-  "work/build/guide/specimens/manifest-identity.json": 59459
+  "work/build/guide/specimens/manifest-identity.json": 59459,
+  "work/build/guide/chapters/15-systems-graphics.json": 97437,
+  "work/build/guide/specimens/s-15-19-correct.html": 7782,
+  "work/build/guide/specimens/manifest-systems-graphics.json": 52899,
+  "work/build/guide/chapters/16-photography.json": 55956,
+  "work/build/guide/specimens/s-16-10-correct.html": 4489,
+  "work/build/guide/specimens/s-16-12-correct.html": 3264,
+  "work/build/guide/specimens/manifest-photography.json": 13721,
+  "work/build/guide/chapters/17-motion-and-states.json": 48568,
+  "work/build/guide/specimens/manifest-motion.json": 17091,
+  "work/handoffs/phase-2/20261111_Stage-C-Round-1-Ch17-Figures.json": 9249
  },
  "rows": [
   {
@@ -667,6 +677,55 @@
      "path": "work/build/guide/specimens/manifest-identity-ch01.json",
      "before": 1195,
      "after": 1249
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:29:31Z",
+   "owner": "ED",
+   "label": "B12, FE13-16 (a) Rule 15.22's title and (d) the stepper's start: chapter 15",
+   "bytes": 7,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/15-systems-graphics.json",
+     "before": 97438,
+     "after": 97437
+    },
+    {
+     "path": "work/build/guide/specimens/s-15-19-correct.html",
+     "before": 7774,
+     "after": 7782
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:29:43Z",
+   "owner": "ED",
+   "label": "FE4-15: Rule 16.10's storyboard and Rule 16.12's script row take the caption file's sentence, with a check: chapter 16",
+   "bytes": -50,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-16-10-correct.html",
+     "before": 4514,
+     "after": 4489
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-12-correct.html",
+     "before": 3289,
+     "after": 3264
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:30:14Z",
+   "owner": "ED",
+   "label": "FE7-14: Rule 17.6's Hinge and Lever rows name two intervals: chapter 17",
+   "bytes": 90,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/17-motion-and-states.json",
+     "before": 48478,
+     "after": 48568
     }
    ]
   }

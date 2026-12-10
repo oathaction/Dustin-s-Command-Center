@@ -643,10 +643,36 @@ CUE_0_30 = ('So the gap between the youngest and the oldest', 'grew from 23 poin
 # At 0:30 the voice names the survey, as Rule 16.12 asks ("say whose source it is")
 SAID_0_08 = ('Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points from 2020.',
              'Those 65 and over stayed near 75 percent.')
+# Apply 1, FE4-15 (register row E12b-1, reopened): the second sentence at 0:30 is the caption file's own, so the video has
+# one script. The check below reads the kit's caption file and stops the build when any sentence here is not in it.
 SAID_0_30 = ('So the gap between the youngest and the oldest grew from 23 points to 27.',
-             'These are answers to the Census Bureau’s survey, which run higher than counted ballots.')
+             'People report voting in the survey more often than ballots show.')
 if ' '.join(CUE_0_30) != SAID_0_30[0] or not SAID_0_08[0].startswith(' '.join(CUE_0_08)):
     raise SystemExit('the captions at 0:08 and 0:30 no longer match the words said; reread Rules 16.10 to 16.12')
+
+
+def _caption_file_words():
+    """Every word of the S04 video's caption file, cue after cue, as one line: the kit's landscape WebVTT export, with its
+    header, its note, its times and the speaker's name set aside. Read, never written."""
+    files = sorted((ROOT / 'work/build/exports/phase-4').glob('*_Video-S04-Captions-Landscape.vtt'))
+    if not files:
+        raise SystemExit('no caption file for the S04 video under work/build/exports/phase-4; run the application kit, '
+                         'then this build, so the storyboard can be read against it (FE4-15)')
+    out = []
+    for ln in files[-1].read_text(encoding='utf-8').split('\n'):
+        ln = ln.strip()
+        if not ln or ln == 'WEBVTT' or ln.startswith('NOTE') or '-->' in ln:
+            continue
+        ln = re.sub(r'<v [^>]*>', '', ln).replace('</v>', '')
+        out.append(re.sub(r'^Dustin Cathcart: ', '', ln))
+    return ' '.join(' '.join(out).split())
+
+
+_CAPTIONS = _caption_file_words()
+for _said in SAID_0_08 + SAID_0_30:
+    if _said not in _CAPTIONS:
+        raise SystemExit(f'the storyboard says “{_said}” and the caption file does not; one video takes one script '
+                         '(Rules 16.10 to 16.12, FE4-15)')
 # What A21's frames show of chart S04 (the kit draws it; DD12b-R1: no title, measure line or notes on the frame), for
 # their alts: the legend's dots as S04's chart note names them, the scale's ends, then each row's 2020 and 2024 rates
 # (census-cps-reported-voting.csv through S04's where filter) and its row words, as the drawing prints them

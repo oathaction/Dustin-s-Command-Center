@@ -6,17 +6,15 @@ This file holds the specs for ten drawings, in the order the engineers need them
 
 ## Status
 
-- Specs: being written. Each spec is usable as soon as its heading says Ready. Spec 6 was written out of order at the main session's word, for Engineer C.
-- Specs 1 and 2: ready, 02:08 UTC; amended 02:16 UTC after the accessibility lead's R1 and R3 and my own trial in the browser (the notes under each say what changed).
-- Spec 6: ready, 02:16 UTC.
-- Specs 3 and 4: ready, 02:22 UTC.
-- Specs 5, 7, 8, 9 and 10: ready, 02:27 UTC. All ten are in.
+- All ten specs are in the file by the 02:29 UTC reading. Order of writing: 1 and 2 (by 02:08), 6 (after 02:16, out of order at the main session's word, for Engineer C), 3 and 4 (after 02:21), then 5, 7, 8, 9 and 10 (by 02:29).
+- Specs 1 and 2 were amended after the 02:16 reading, once the accessibility lead's R1 and R3 were in and I had tried both in the browser. The notes under each say what changed.
+- I write no chapter, generator or shell file in this turn. This notes file is my only output.
 
 ## Specs
 
 Shell names used below: `--ink`, `--ink-2`, `--rule-strong`, `--rule-hair`, `--mat`, `--m` (page margin) and `--g` (gutter) are the shell's own short names, set at the top of `guide-shell.css`. Every other name is a token in `tokens.css`. Sizes in px are the tokens' values at the default text size.
 
-### Spec 1. The size switch as a radio pair (FE10-15, FE13-09). Ready, 02:08 UTC
+### Spec 1. The size switch as a radio pair (FE10-15, FE13-09). Ready by the 02:08 UTC reading
 
 For ES. It replaces the two `.fit-btn` buttons in `plate()` of `guide_build.py` and their styles.
 
@@ -45,7 +43,7 @@ For ES. It replaces the two `.fit-btn` buttons in `plate()` of `guide_build.py` 
 - `.fit-in`: the native radio, kept for the keyboard, laid over the face and invisible: `position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit`.
 - `.fit-face`, not chosen: `display: inline-flex; align-items: center; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch); padding: var(--oa-space-100) calc(var(--oa-space-200) + 1px); border: var(--oa-border-width-hairline) solid var(--rule-strong); font: var(--oa-type-ui); color: var(--ink); background: transparent`. That is 44 px tall with a 1 px edge, 17 px of side padding and 15 px words.
 - Chosen, `.fit-in:checked + .fit-face`: `border-width: var(--oa-border-width-rule); padding: calc(var(--oa-space-100) - 1px) var(--oa-space-200); font-weight: var(--oa-font-weight-bold)`. No fill and no underline: today's Charcoal fill and its underline both go, since the check, the bold word and the 2 px edge are the one look for a current choice (Rule 17.10).
-- The check: `.fit-in:checked + .fit-face::before`, a box 1.5rem square (24 px, the 24 px master's size; rem so it grows with the reader's text, as R3 asks), `flex: none; content: ""`, painted `background: currentColor` through the mask `--check-24` of Spec 2. The face not chosen draws no box for it, as the row form of Rule 18.3 draws it. Amended 02:16 UTC: my first draft held the check's place in both faces, and the trial showed an empty 32 px at the left of the face not chosen, so its words sat off center. The pair stands left in a row of its own, so a face that widens pushes nothing.
+- The check: `.fit-in:checked + .fit-face::before`, a box 1.5rem square (24 px, the 24 px master's size; rem so it grows with the reader's text, as R3 asks), `flex: none; content: ""`, painted `background: currentColor` through the mask `--check-24` of Spec 2. The face not chosen draws no box for it, as the row form of Rule 18.3 draws it. Amended after the 02:16 UTC reading: my first draft held the check's place in both faces, and the trial showed an empty 32 px at the left of the face not chosen, so its words sat off center. The pair stands left in a row of its own, so a face that widens pushes nothing.
 - Hover, `.fit-opt:hover .fit-face`: `text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em`.
 - Focus, `.fit-in:focus-visible + .fit-face`: `outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset)`, around the whole face.
 
@@ -65,7 +63,7 @@ For ES. It replaces the two `.fit-btn` buttons in `plate()` of `guide_build.py` 
 
 **Removed.** `.fit-btn` and its three rules (lines 542 to 548), and the `.fit-switch` border.
 
-### Spec 2. The check mark and Rule 05.7's three shapes (FE13-03). Ready, 02:08 UTC
+### Spec 2. The check mark and Rule 05.7's three shapes (FE13-03). Ready by the 02:08 UTC reading
 
 For ES (the shell, then chapter 05's generator after ED hands it over).
 
@@ -98,7 +96,7 @@ Size and seat: the box is 1rem, which is 16 px at the default text size, the mas
 
 **Seen in the trial** (the rule injected into version 21's build, 1440 px, two device pixels per CSS pixel): the check sits level with the capitals of "CORRECT APPLICATION" and reads at the label's weight.
 
-**Rule 05.7's three shapes (14 marks on `s-05-7-correct`: the up triangle, the down triangle and the square, in the boxed `.ar` span).** Amended 02:16 UTC: draw them as inline SVG in the fragment, the route R3 says needs no guard. An SVG shape filled with `currentColor` prints without background graphics and follows a contrast theme with no extra rule.
+**Rule 05.7's three shapes (14 marks on `s-05-7-correct`: the up triangle, the down triangle and the square, in the boxed `.ar` span).** Amended after the 02:16 UTC reading: draw them as inline SVG in the fragment, the route R3 says needs no guard. An SVG shape filled with `currentColor` prints without background graphics and follows a contrast theme with no extra rule.
 
 - Keep the `.ar` box as it is (1 px edge in `currentColor`, 4 px side padding). Add to its rule: `display: inline-flex; align-items: center; gap: 2px; min-height: 18px`, so the box keeps today's height (13 px type at a line height of 1.4 is 18.2 px).
 - In place of each character write one shape, 8 px square, `aria-hidden` inherited from the span:
@@ -113,7 +111,7 @@ Size and seat: the box is 1rem, which is 16 px at the default text size, the mas
 
 The alt text of the plate does not change: it already names the arrows in words.
 
-### Spec 3. "Find a rule": the field, its results and its status lines (B33, FE6-04). Ready, 02:22 UTC
+### Spec 3. "Find a rule": the field, its results and its status lines (B33, FE6-04). Ready, written after the 02:21 UTC reading
 
 For ES. AL's R4 governs the element, the ids, the keyboard, the status region and the two copies. This spec gives the look. Everything below is Rule 18.15's search, with the measures of `c-18-search.css`, in the shell's own classes (a build without chapter 18 holds no `.oa-search` style). I drew it over version 21's build at 1440, 1024 and 390 px before writing this.
 
@@ -161,7 +159,7 @@ For ES. AL's R4 governs the element, the ids, the keyboard, the status region an
 
 **Bytes.** By my count the style above is about 1,500 bytes before the script.
 
-### Spec 4. The cover's cropped ampersand B, beak inside (B15, FE1-11). Ready, 02:22 UTC
+### Spec 4. The cover's cropped ampersand B, beak inside (B15, FE1-11). Ready, written after the 02:21 UTC reading
 
 For ES (the cover template and `guide-shell.css`). Rule 04.8 as it stands today governs. I drew this over version 21's build at 1440 and 1728 px, with the cover's new sentence in place.
 
@@ -204,7 +202,7 @@ The wrapper is the frame: its foot lies on the top edge of the Contents rule, an
 
 **Red.** B is Charcoal. The cover's one red stays the ampersand in the wordmark.
 
-### Spec 5. Chapter 26's opener as five labeled choices, with its answer line (B37, FE6-26). Ready, 02:27 UTC
+### Spec 5. Chapter 26's opener as five labeled choices, with its answer line (B37, FE6-26). Ready by the 02:29 UTC reading
 
 For EC (`stage_c_ch26_build.py`, the `s-26-opener` fragment). AL's R11 governs the elements, the status regions, the timing and the state before the script runs. This spec gives the look. The guide holds no native select today, so this is the first; its measures are the field of Rules 18.15 and 26.7 (`.tt-q` in the token table) and the quiet button `.tt-copy`, written again under the opener's own `c26o-` names, since the table's style is scoped to the table's plate.
 
@@ -235,7 +233,7 @@ For EC (`stage_c_ch26_build.py`, the `s-26-opener` fragment). AL's R11 governs t
 
 **390 px.** Steps two across in the 318 px of the stage; the answer's words wrap over three lines; Copy stands under them at the left; its status line under that.
 
-### Spec 6. "Skip to the failure case", and the fold as a crop in place (FE6-13, B33). Ready, 02:16 UTC
+### Spec 6. "Skip to the failure case", and the fold as a crop in place (FE6-13, B33). Ready, written after the 02:16 UTC reading
 
 For EC (the fragments of chapters 20 and 21) and ES (the shell's `.plate-skip` and `.plate-fold*` rules). Written for form 1 of Q-EC1, which the main session chose: every full-length frame stays where it is, once, and is cropped to its page's first window until the reader opens the fold. Class names are ES's contracts C1 and C2.
 
@@ -272,7 +270,7 @@ For EC (the fragments of chapters 20 and 21) and ES (the shell's `.plate-skip` a
 
 **What I check when the main session resumes me:** the cut edge on a dark page and on a light page at 1440 and 390 px, the control's row against the first label under it, and the head's row one with the link in it.
 
-### Spec 7. The table plate "What a piece of ours holds", and the pair in chapter 02's opener (B12: FE4-06, FE4-13). Ready, 02:27 UTC
+### Spec 7. The table plate "What a piece of ours holds", and the pair in chapter 02's opener (B12: FE4-06, FE4-13). Ready by the 02:29 UTC reading
 
 For ED (`guide_editor_ch02.py`). Both reuse what chapter 02 already draws, from `guide_editor_common.py`: `BASE`'s table (`.ed table`, `table.stack`), `.lk`, `.chip`, `.hsrc` and `PAIR`'s two boxes.
 
@@ -298,7 +296,7 @@ For ED (`guide_editor_ch02.py`). Both reuse what chapter 02 already draws, from 
 - Height: the pair and its line add about 150 px at 1440 px (the Before box holds one line and the After box two), so the opener stands near 830 px where it stands 680 px. Its first locked line then starts about 150 px lower on the chapter's first screen.
 - 390 px: the two boxes stack, Before over After, 8 px apart, each the stage's width.
 
-### Spec 8. The labels on Rule 24.1's drawing (FE8-18). Ready, 02:27 UTC
+### Spec 8. The labels on Rule 24.1's drawing (FE8-18). Ready by the 02:29 UTC reading
 
 For EC (`phase4_ch24_build.py`). The drawing is the kit's own view (`data-oa-app="A44"`, view `system`), which this chat does not change, so the labels stand over it and under it from the chapter's fragment. They use the guide's own device for naming the parts of a drawing: the numbered markers and the key of chapter 18's anatomy plates (`.ax-n` and `.ax-k` in `stage_c_ch18_anatomy_build.py`).
 
@@ -329,7 +327,7 @@ The recto mirrors the verso and takes no markers.
 
 **The plate's alt and caption** stay as they are unless ED changes them; the key is live text.
 
-### Spec 9. Chapter 06's opener (FE2-12). Ready, 02:27 UTC
+### Spec 9. Chapter 06's opener (FE2-12). Ready by the 02:29 UTC reading
 
 For ED (`stage_a_systems_ch06.py`; the words are already in the generator as I write).
 - The three labels hold one line each: add `white-space: nowrap` to `.k`. At 1440 px each column is about 220 px and the longest label, "INTER TIGHT 800 · DISPLAY", is about 196 px in today's build.
@@ -338,7 +336,7 @@ For ED (`stage_a_systems_ch06.py`; the words are already in the generator as I w
 - Nothing else moves: the 2 px rule over each column, the 12 px under each label, the 32 px between columns, one column under 40rem of plate.
 - What I look at when resumed: that no label reaches the next column between 40rem and 44rem of plate width, and the three samples' first baselines.
 
-### Spec 10. The rail's foot label (FE10-14). Ready, 02:27 UTC
+### Spec 10. The rail's foot label (FE10-14). Ready by the 02:29 UTC reading
 
 For ES (`guide-shell.css`, lines 130 to 146 and the forced-colors block).
 - **Seat.** The label's own box is the rail's foot, flush on the rail's bottom edge, and nothing draws under it. Today the rail keeps 48 px of bottom padding (`nav.rail` at line 131 outranks `.rail { padding-bottom: 0 }` at line 138), and a sticky box stops at that padding, which is why two entries show under the label. Make the zero win: write line 138 as `nav.rail { padding-bottom: 0 }`. The label's box then ends at the rail's foot, at y 901 on a 1440 by 900 px window.
@@ -350,10 +348,59 @@ For ES (`guide-shell.css`, lines 130 to 146 and the forced-colors block).
 
 ## Requests
 
+- **For the main session, B15 (the cover).** Spec 4 leaves the board's sketch in three measures, and the board's B15 card should say so beside the built picture. (1) B is cut by the rule that opens Contents, 104 px under the cover's foot, since the cover's own foot is an unmarked line. (2) 32 percent of its ink is outside the frame, where the sketch had 37.1; both are inside Rule 04.8's 25 to 40. (3) On a 1440 by 900 px first screen none of B shows, where the report's table gave 78 px; B arrives with the first scroll. Show Dustin the cover's foot with the Contents rule in the picture, as well as the first screen.
+- **For the main session, B15.** B draws from 90em (1440 px) up and at no narrower width, since the paragraph and B need 1,081 px of column. A reader at 1280 or 1366 px sees today's cover with the new sentence. See the row under "Not made".
+- **For the main session and ES, B33.** With the search in the first row, the part links take the second row at every width from 64em, so the masthead stands 101 px on windows wider than about 1530 px, where it stands 64 px today. At 1440 px nothing changes. ES, please confirm the width where today's bar turns to one row, and widen `--head-floor`.
+- **For AL.** (1) In the masthead the label "Find a rule" stands left of its field; Rule 18.15's words say above. It stays visible at all times, which is the rule's stated reason, and the menu's copy sets it above. Please rule. (2) R3, item 6, expects Rule 05.7's shapes in CanvasText under forced colors. The plate's stage sets `forced-color-adjust: none` today (AX-S6), so the plate keeps its own colors there and the shapes keep their label colors.
+- **For ED, words I drafted in passing, yours to sign or replace.** The fold's line: "Each frame below now runs to the foot of its page. Close this row to see the first screens again." (R12 offers another). The two words in each row's label while the fold is closed: "first screen,". One line above the opener's pair in chapter 02. The search's status line for one match: "1 rule matches “hinge”."
+- **For EC, Spec 8.** Tell me if "36 pt live area" names a measure other than the head margin, and I move marker 3.
+- **For my next turn.** I need the built page to look at each of the ten at 1440 and 390 px. For Spec 1, a plate whose switch shows: none showed at 1440 or 390 px in version 21's build when I looked, so tell me a width where one does, or I will unhide one by script and say so.
+
 ## Routine calls
+
+- D5-xxx | The size switch takes a row of its own in the plate's head, with its legend printed | Rule 18.3's failure plate faults a choice that nothing names, and a row of its own leaves row one the same on a plate with a switch and a plate without
+- D5-xxx | The switch's legend and the search's hint take the caption style in the secondary ink | They sit with the size line and the scroll hint, so the plate's label stays the strongest line of the head
+- D5-xxx | The face not chosen draws no check box, as Rule 18.3's row form draws it | Holding the check's place left 32 px empty at the left of the face and its words off center, seen in the trial
+- D5-xxx | The check mark is the utility icon Selected check, drawn as CSS masks from its 16 px and 24 px masters | It is a drawing the guide already owns, and 437 labels and 127 switches gain no markup
+- D5-xxx | Rule 05.7's shapes are inline SVG, an 8 by 7 px triangle and a 7 px square | R3 says the SVG route needs no guard for print or a contrast theme; the square is a pixel smaller so it weighs the same as the triangle
+- D5-xxx | In the masthead the search's label stands left of its field and its hint moves into the results panel | The first row is 44 px tall; a label above and a hint under would add two lines to a sticky bar on every screen
+- D5-xxx | The results panel is White with a 1 px edge and no shadow | The field's ground is White on Newsprint, so the panel and the field read as one object, and the guide draws no shadows
+- D5-xxx | Results group under a chapter's label in plain text, each rule a row 44 px tall | The finding asks for rules under their chapter; R4 allows no headings in the banner
+- D5-xxx | The cover's B stands on the rule that opens Contents, with a quarter of its height under it | A crop needs a drawn edge, and that rule is the first one under the cover; a quarter of 26rem is `--oa-space-1300`, the space between the two sections
+- D5-xxx | B's cut sits at y 75.7 of the master, 32 percent of its ink outside | It leaves 34 px of the beak's join inside where the sketch's cut left about 17 px, and stays inside Rule 04.8's range
+- D5-xxx | B draws from 90em only, and not in print | Under 90em the column cannot hold the paragraph, one line of clear space and B; on paper Contents starts a new page and the rule is gone
+- D5-xxx | A cropped frame draws no line along its cut, and each row's label says "first screen," while the fold is closed | An open foot reads as a page that goes on; the words keep the cut from being the only sign; a fade or a torn edge would be a new device
+- D5-xxx | Chapter 26's five boxes become five labeled fields with the guide's own 16 px chevron | R11 asks for a visible label over a 44 px select; a field inside a box would draw two edges around one value
+- D5-xxx | Rule 24.1's labels are six numbered markers over the kit's drawing and a key under it | The drawing is a kit view this chat does not change, and the numbered marker with a key is the guide's own device for naming parts (chapter 18's anatomy plates); words set on the drawing would collide at 390 px
+- D5-xxx | The pair in chapter 02's opener sets its two boxes side by side with no hinge divider and no underlines | The opener has to stay near one screen, and it carries no legend for the dotted and solid underlines
+- D5-xxx | The rail drops its 48 px of bottom padding so the label's box is its foot, and the label's words move 4 px right | A sticky box stops at its parent's padding, which is what let two entries show under the label; the words then stand on the chapter numbers' edge
 
 ## Not made
 
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| DD-A1-1 | FE1-11, B15 | The cover, 1024 to 1439 px wide | No cropped B draws there. The column cannot hold the paragraph, one line of clear space and a 26rem B | A smaller B, about 19rem tall, set under the paragraph and standing on the Contents rule | Nobody has drawn it, and the board showed B at 1440 px alone. It needs a look before it is specified | Open |
+| DD-A1-2 | FE1-11, B15 | The cover's first screen, 1440 by 900 px | None of B shows before the first scroll (the sketch showed 78 px) | None inside Rule 04.8: a B tall enough to show would pass the column's width | The crop's edge is the Contents rule (Spec 4) | Open, for Dustin to see on the board |
+
 ## Tested
 
+All in headless Chromium in this container, by adding style and markup to version 21's build in the browser (`a1/DD/proto1.js`, `proto2.js`, `probe20.js` in scratch). No project file was changed, and nothing below is a test of built work.
+
+- Spec 1: the fieldset with a floated legend in a plate's head at 1440 px, two device pixels per CSS pixel. The legend sat on the pair's line; the head measured 86 px, the legend 141 px, the chosen face 135 px. This run held the check's place in both faces; the amended form was not run again.
+- Spec 2: the 16 px mask in the label "Correct application" at 1440 px, seen at two device pixels per CSS pixel. The three shapes as CSS boxes on `s-05-7-correct`: the plate kept its height; I did not enlarge the marks.
+- Spec 3: the masthead's copy with an open panel of seven invented results at 1440, 1024 and 1728 px, and the menu's copy, empty, at 390 px. In that run the part links were set at the left by a rule of mine that the spec does not carry.
+- Spec 4: the cover's foot at 1440 and 1728 px with the new sentence and B on the Contents rule. The ink share and the one-piece test by `a1/DD/ampfrac.py`, on a raster of the master's own path at 20 px a unit: 33.1 percent outside at y 75 and 32.0 at y 76; two pieces inside for any cut above y 67.29.
+- Spec 6: today's plate `s-20-6-correct` measured at 1440 px (the four rows' heights and the frames' widths the spec quotes).
+- The pictures of today's page that the specs rest on: the cover, the rail, `s-18-03-anatomy`, `s-26-opener`, `s-02-opener`, `s-06-opener`, `s-24-1-correct` and `s-05-7-correct`, all at 1440 px.
+
 ## Not tested
+
+- Any spec as built. The main session resumes me for that.
+- Specs 5, 7, 8, 9 and 10: written from the generators' code, the shell's style and today's pictures. None was tried in the browser.
+- Spec 6's crop, its open foot and its control: not tried.
+- Spec 3: the menu's copy with results at 390 px (my script stopped before that picture); a result of two lines in the menu; no match.
+- Spec 4: the figures for B against the fold and against the paragraph (about 10 px under the fold at 1440 by 900; 46 px clear of the paragraph) are read from the pictures and my arithmetic, since the run's printed measures were lost. I measure them on the built page.
+- Spec 1 at 390, 360 and 320 px, and the legend's float in Firefox and Safari. A floated legend is an ordinary box by the HTML standard's rule for a rendered legend, and I saw it only in Chromium.
+- A CSS mask in Firefox and Safari; forced colors; print; text at 200 percent; any dark theme (the guide draws on Newsprint alone).
+- Whether a size switch shows on any plate at 1440 or 390 px: none did in version 21's build when I asked the page.
+- The label widths in Spec 9: read from today's picture, not measured.

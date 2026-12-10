@@ -3228,7 +3228,8 @@ def rule_15_19(book):
     why = code_part("c-18-loop-stepper.html", r'<p class="oa-stepper-why".*?</p>')
     need('id="oa-stepper-why"' in why and ctl.count('aria-describedby="oa-stepper-why"') == 2,
          "Rule 18.22's reason line and the two buttons that name it changed")
-    ready = (f"Ready. Start at {lc(short(codes[0]))}, and suppose it rises. Press Play, or Next step to follow one "
+    # Apply 1, B12 (FE13-16 d): "the" before the variable, as Rule 18.22's code set words the same start
+    ready = (f"Ready. Start at the {lc(short(codes[0]))}, and suppose it rises. Press Play, or Next step to follow one "
              "connection at a time.")
     body, h = three_loop(codes, lp["links"], weakest=1, inside=(lid, "reinforcing"), steps_g=True)
     # &#32; keeps the space between the line and its more words, which the plate minifier would close up
@@ -4069,7 +4070,8 @@ def rule_15_22(book):
                    "source.")
     return {
         "id": "15.22",
-        "title": "Draw a route to change as its whole workflow, through to reversal.",
+        # Apply 1, B12 (FE13-16 a): the title alone; the chapter's other uses of the word stand, and the register lists them
+        "title": "Draw a route to change as its whole process, through to reversal.",
         "rule": [
             "Draw a route to change as the whole path a change takes, from its first stage to the one that can undo it. "
             "Number every stage in reading order, and set each number on its line with no shape around it, since a circle, "

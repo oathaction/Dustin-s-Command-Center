@@ -12,7 +12,8 @@ How to read a ruling: each one gives the element, its role and name, its keyboar
 - R8 to R11 written (ED and EC: B14's rows, the matrix, the scripts; EC: chapter 26). All twelve rulings are in, 02:21 UTC.
 - **R5 corrected, ES please reread it: `content-visibility: auto` takes skipped chapters out of Chromium's accessibility tree at load (measured). The rule ships only as a loading aid, or not at all, 02:24 UTC.**
 - R3's forced-colors guards measured in Chromium and confirmed; the table is under R3. ES and DD: nothing in R3 changed, 02:27 UTC.
-- R13 added for ES: the menu's dialog, the rail's foot label and larger text (FE6-07, FE10-14, FE13-09 parts 2 and 3). Fourteen rulings in all, counting the two halves of R11, 02:28 UTC.
+- R13 added for ES: the menu's dialog, the rail's foot label and larger text (FE6-07, FE10-14, FE13-09 parts 2 and 3). Thirteen rulings in all, 02:28 UTC.
+- **R10 settled after RL's F8, ED and EC please take its words: the Windows script names no Windows 10 theme and gains a step 7; the Chrome and iPhone steps have their final words, 02:29 UTC.**
 
 ## Rulings
 
@@ -348,15 +349,37 @@ The test for each row: the method must be able to prove every criterion the row 
 
 "To run it" stays empty on a new row unless the command was run in this chat. EC runs veraPDF 1.30.4 for FE10-03, so the Documents row may carry that command as EC ran it. Rule 19.7 then reads 20 checks.
 
-### R10. The three device scripts (FE10-12). For ED and EC, with RL's F8.
+### R10. The three device scripts (FE10-12). For ED and EC, with RL's F8. Settled after F8; one form for both of you.
 
-All three are written from the makers' menus and have not been run on a device, by me or by anyone in this chat. Each prints only after RL's F8 confirms its menu names from the maker's own page.
+None of the three has been run on a device, by me or by anyone in this chat. RL's F8 is in, and every menu name below is one RL read on the maker's own page or in Chromium's source on December 10, 2026. The words below are the one form; ED may repair their grammar and may not add a fact.
 
-1. **Windows, the light theme. The sentence moves.** The finding adds it to step 5, and ED's notes follow. Step 5 turns the theme on and step 6 is the first look, so "look again" in step 5 would come before any look. It belongs in step 6, after "Write down any that vanish" and before the theme is set back: "... Write down any that vanish. Then choose Desert, a light theme, press Apply and look again, since a mark drawn in a pale color can vanish on a light ground. Set the theme back to None when you finish." Desert is a Windows 11 name. Step 5 also serves Windows 10, where the light theme has another name; RL's F8 gives it, and the sentence names both or says "a light theme" for Windows 10.
-2. **Any computer, with larger text.** Sound as written, with one fact to hold beside it: Chrome's "Very large" sets text to 24 px, one and a half times the usual 16. It is a check of larger text, and it is not the 200 percent check of WCAG 1.4.4, which the matrix runs by script. Nothing in the script or in Rule 19.9 may call it the 200 percent check. RL confirms the menu's words and the sizes.
-3. **iPhone, Voice Control.** Sound, with ED's closing sentence, "Turn Voice Control off when you finish.", which I require: a phone left listening is a fault of ours. It checks WCAG 2.5.3, Label in Name. Place it as step 7, after VoiceOver is off.
-4. **The mark.** The chapter's one line in its sources, "We wrote the steps from these makers’ menus as we know them and did not check them on a device", covers all five scripts once the line's list of makers' pages gains the two new ones. That is the chapter's own form and I accept it. The results plate's Not tested list must still say that no device script has been run, and that sentence now covers five.
-5. **One sentence of ED's to change.** ED's new opening for Rule 19.9 keeps "Five short scripts check what no automated test can". That is true of a screen reader and of voice control. It is false of larger text, which a script can set and measure, and FE10's own review did so. Rule 19.9 needs an opening that claims no more than "five short scripts for real devices".
+**1. Windows. The script names no Windows 10 theme, and the new words sit in a step of their own.**
+
+The ruling on Windows 10: step 5 keeps its Windows 10 path exactly as it stands, since it was approved and Microsoft's page still gives that path. The new words name no theme for Windows 10. Microsoft's support page names none; Microsoft Learn names "High Contrast White" and no Microsoft sentence says which theme is light, on either system. A bare name would tell a staff member what to press and not why, and "Desert, a light theme" rests on no record. So the script asks for every other theme in the list. That needs no claim about any one theme, it works on both systems, and whichever theme has the light ground gets looked at.
+
+The finding put its sentence in step 5, and step 6 is the first look, so "look again" would have come before any look. The form:
+
+- Step 5, unchanged: "Now turn on a contrast theme: on Windows 11, open Settings, then Accessibility, then Contrast themes, choose Night sky and press Apply. On Windows 10, open Settings, then Ease of Access, then High contrast."
+- Step 6, its last clause leaves: "Reload the page and look: every button keeps an edge, the focus ring shows on each Tab stop, a pressed chip keeps its check, an error keeps its bar, and the warning and success marks stay visible. Write down any that vanish."
+- Step 7, new: "Then choose each of the other themes in the list in turn, as you chose the first, and look again, since a mark drawn in a pale color can vanish on a light ground. On Windows 11 the others are Aquatic, Desert and Dusk. Set the theme back to None when you finish."
+
+Step 7 is RL's sentence with two changes: "in the list" and "as you chose the first" make it true on Windows 10 with no theme named there, and the three names stand in a sentence of their own that says they are Windows 11's. "Press Apply" is left to step 5, where Microsoft's Windows 11 page confirms it.
+
+**2. Any computer, with larger text.** As the finding gives it, with the menu's own words in step 3, which RL read in Chromium's source:
+
+- "1. In Chrome, open Settings, then Appearance, and set Font size to Very large."
+- "2. Reload the page and look: every word stays whole, each number stays inside its circle, and no label is cut at an edge."
+- "3. Set Font size back to Medium (Recommended)."
+
+RL confirmed the sizes: Very large is 24 px and Medium is 16 px, and the setting is the default size a page's text starts from. So this script checks larger text at one and a half times. It is no 200 percent check, which WCAG 1.4.4 asks for and the matrix runs by script, and nothing in the script or in Rule 19.9 may call it one.
+
+**3. iPhone, Voice Control.** Step 7, after VoiceOver is off: "Open Settings, then Accessibility, and turn on Voice Control. The first time, the phone sets it up and downloads a file, so be on Wi-Fi. Say “Show names”, then say “Tap” and the words on a control. Each control answers to the words it shows. Turn Voice Control off when you finish." The second sentence is from Apple's page, by RL's row; a staff member who meets a download with no warning will think the script is wrong. The last sentence is ED's and I require it: a phone left listening is a fault of ours. The step checks WCAG 2.5.3, Label in Name. "Each control answers to the words it shows" is our pass condition and no words of Apple's.
+
+**4. The mark.** The chapter's one line in its sources, "We wrote the steps from these makers’ menus as we know them and did not check them on a device", covers all five scripts once its list of makers' pages gains the ones RL read for F8: Google's Chrome help page, Apple's two Voice Control pages, and Microsoft Learn's "Contrast themes" for the four theme names. That is the chapter's own form and I accept it. The results plate's Not tested list must still say that no device script has been run, and that sentence now covers five.
+
+**5. One sentence of ED's to change.** ED's new opening for Rule 19.9 keeps "Five short scripts check what no automated test can". That is true of a screen reader and of voice control. It is false of larger text, which a script can set and measure, and FE10's own review did so. Rule 19.9 needs an opening that claims no more than "five short scripts for real devices". Its Devices row then reads as ED drafted it, with "a contrast theme" made "the contrast themes".
+
+**6. What stays open.** Which Windows theme has the light ground is RL's register row RL-A1-5, for a person at a Windows machine. The script no longer depends on the answer.
 
 ### R11. Chapter 26: the opener's five selects, Copy and its status line (B37), and FE10-17. For EC, with DD's spec and ED's words.
 
@@ -388,8 +411,8 @@ All three are written from the makers' menus and have not been run on a device, 
 - **R-AL0, for the main session and ES: FE6-05 cannot land as approved.** B33 carries the one style rule `section.chapter{content-visibility:auto;...}`. In this container's Chromium that rule takes every chapter away from the window out of the accessibility tree at load: 3 headings of 13 on my test page (R5). I ruled that it ships only as a loading aid that releases each chapter after the start, which gave the whole tree back in my test, or it stays out with a register row. That changes how an approved change is made, so please confirm the ruling or take it to Dustin. The search itself (FE6-04) is not touched by this.
 - **R-AL1, for the main session, ED and EC: the Site map and Rule 20.3.** B14's row for 2.4.5 promises a Site map page linked from the footer. Rule 20.3's Navigation name row already calls the footer's navigation "Site map", and the kit's pages carry that name. When B03 adds the link, a listener will hear "Site map, navigation" and then "Site map, link" inside it. Please carry to Apply 2, with B03: rename the footer's navigation, for example "Footer", in Rule 20.3 and in the kit's pages. Nothing changes in this chat; the row is in "Not made".
 - **R-AL2, for the main session: criterion 3.3.7 after the review step.** Rule 19.1 prints 3.3.7 as not used today, with the words "No form has more than one step today". The new row for 3.3.4 sets a review step, which is a second step, and I asked ED to add "which keeps every entry" so the row also says what 3.3.7 asks. No product has built the step, so the count stays at 5 in this chat. A later pass can move 3.3.7 to met by Rule 18.17. Row in "Not made".
-- **R-AL3, for ED: two places where my rulings change your drafts.** (a) Your item 22 puts the Desert sentence at the end of the Windows script's step 5; R10 moves it into step 6, after the first look. (b) Your new opening for Rule 19.9, "Five short scripts check what no automated test can", is false of the larger-text script; R10 item 5. Also: R6 makes the six tracker plates readable, so your item 15's reordered alts are not needed for them and each takes one sentence in R7's form; the list's name in your item 16 is not needed, since each tracker's own list is named "Steps of" and its record. Your "Rules that match" names the search's results list in R4.
-- **R-AL4, for RL: two names F8 should bring back.** The name of the light contrast theme on Windows 10, and the pixel size Chrome's "Very large" sets (I hold it as 24 px, from memory, so it prints only if you confirm it).
+- **R-AL3, for ED: two places where my rulings change your drafts.** (a) Your item 22 puts the Desert sentence at the end of the Windows script's step 5; R10 gives the Windows steps 5, 6 and 7 word for word, with RL's change, and gives the Chrome and iPhone steps their final words too. (b) Your new opening for Rule 19.9, "Five short scripts check what no automated test can", is false of the larger-text script; R10 item 5. Also: R6 makes the six tracker plates readable, so your item 15's reordered alts are not needed for them and each takes one sentence in R7's form; the list's name in your item 16 is not needed, since each tracker's own list is named "Steps of" and its record. Your "Rules that match" names the search's results list in R4.
+- **R-AL4, for RL: two names F8 should bring back. Answered at 02:28 UTC.** Chrome's "Very large" is 24 px, confirmed from Chromium's source. No Microsoft sentence names a light theme on Windows 10. R10 is settled on both.
 - **R-AL5, for EC and DD: the token table's Copy result shown in the pressed row** (R11, the table's Copy, item 3). It is a few lines of script and no markup, and it is the part of B37 a sighted builder depends on. If it cannot land in this chat, say so and I will write the register row.
 
 ## Routine calls
@@ -409,7 +432,8 @@ All three are written from the makers' menus and have not been run on a device, 
 - D5-xxx | The row for 1.4.13 covers a panel as well as words and adds "or closes them" and "never on a timer" | W3C's "additional content" and the whole of its Persistent condition
 - D5-xxx | A status with a count of zero leaves the opener, Rule 19.1's words and the criteria filter | A filter choice that can only answer nothing costs a keyboard reader a stop
 - D5-xxx | The matrix's Slides row lists 1.3.1 and 2.4.6 for a slide's title and keeps 2.4.2 for the file's title | A slide's title is a heading; 2.4.2 is the document's title
-- D5-xxx | The Desert sentence sits in the Windows script's step 6 | "Look again" has to follow the first look
+- D5-xxx | The Windows script gains a step 7 that asks for each of the other themes in the list, names Windows 11's three, and names no Windows 10 theme | "Look again" has to follow the first look; no Microsoft sentence says which theme is light, and every theme in turn needs no such claim
+- D5-xxx | The iPhone step says the first use sets Voice Control up and downloads a file | Apple's page, by RL's F8; a download with no warning reads as a broken script
 - D5-xxx | The fold is Rule 18.8's native details with one line in its body, and the frames' alts and the caption take no word about the crop | It works before the script runs, its state is true in both positions, and an alt cannot change with a state
 - D5-xxx | The opener's answer line is a status written 500 ms after the last change | A closed select on Windows changes on every arrow key
 - D5-xxx | A surface token's Copy is named "Copy", the short name, then the surface | Rule 18.13 has every Copy name the value it hands over
@@ -427,7 +451,7 @@ All three are written from the makers' menus and have not been run on a device, 
 | AL1-1 | AL, R8, with CD's RS11 | Rule 20.3 and the kit's web pages: the footer | B14's row for 2.4.5 names a Site map page linked from the footer. The drawn footer has no such link, and its navigation is itself named "Site map" | With B03: add the Site map link to the footer's list in the kit and in Rule 20.3, and rename the footer's navigation, for example "Footer" | A kit export and an approved row outside this chat's list (DR-470) | Open, for Apply 2 |
 | AL1-2 | AL, R8 | Rule 19.1's map, criterion 3.3.7 | The map says no form has more than one step, and the new row for 3.3.4 sets a review step | Once a product builds the step, move 3.3.7 to met by Rule 18.17, whose row keeps every entry on Go back to edit | The brief fixes the counts at 50 and 5, and no product has built the step | Open |
 | AL1-3 | AL, R5 | The guide's shell in Firefox and Safari | Nobody has checked what `content-visibility: auto` does to find, to Tab and to a screen reader's lists in Firefox 125 or later and Safari 18 or later | Run R5's proofs 1 to 5 in each on a real machine before launch | Neither browser is in this container | Open |
-| AL1-4 | AL, R10 | Rule 19.9's five scripts | None of the five has been run on a device; the three new parts are written from memory of the makers' menus until RL's F8 confirms them | Run each once on its device and record it as Rule 19.8 sets | No device here | Open |
+| AL1-4 | AL, R10 | Rule 19.9's five scripts | None of the five has been run on a device; RL read the makers' pages for the three new parts and ran none | Run each once on its device and record it as Rule 19.8 sets | No device here | Open |
 
 ## Tested
 
@@ -454,8 +478,7 @@ Each line is something I ran or read in this turn, in this container.
 - `content-visibility` on the guide itself. My test page has six chapters and about 3,000 nodes; the guide has 26 chapters and about 175,000 elements, with the shell's scripts running. The loading aid's time and its effect on the guide's load are ES's to measure.
 - A real contrast theme on Windows. R3's forced-colors lines were measured with Chromium's emulation of forced colors, which uses black and white. Desert, Night sky and the other themes use other colors; the rule they follow is the same. I will look at the built marks, light and dark, when resumed.
 - Print with "Background graphics" off, which R3's print guard is for.
-- The three device scripts. Written from memory of the makers' menus; RL's F8 reads the makers' pages. No device was touched.
-- Chrome's "Very large" as 24 px: from memory, not read today.
+- The three device scripts. RL read the makers' pages and Chromium's source for F8, and I read RL's rows; I read none of those pages myself, and no device was touched.
 - The Escape order inside the menu's dialog (R4): that `preventDefault()` on the field's `keydown` keeps a modal dialog open is the HTML specification's close-request rule as I know it; not run.
 - Whether Firefox restores a checked radio on reload in the way R1 guards against: known behavior, not run.
 - The byte counts in R6: arithmetic, not a measure.

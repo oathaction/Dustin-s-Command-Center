@@ -1750,6 +1750,13 @@ def build_chapter():
     })
 
     hinge_cap = ('Coming later: the hinge, live. Until it is drawn, Rule 04.5 shows the hinge diagram at rest.')
+    # Apply 1, FE7-14: the two intervals Rule 17.6's rows left unnamed, each worked out from the tokens and named by the
+    # token it equals (Rules 17.2 and 17.5). The build stops if a token moves and the name no longer holds.
+    hinge_gap = HINGE - STD - SLOW                 # the wait between the words' slide and the ampersand's landing
+    lever_wait = (LEVER - STD) - (STD + STAG)      # from the nodes' start to the lever's
+    if hinge_gap != 4 * STAG or lever_wait != FAST:
+        raise SystemExit(f'Rule 17.6: the hinge gap is {hinge_gap} ms and the lever wait {lever_wait} ms, no longer four '
+                         'staggers and one fast duration; reword the two rows')
     lever_fail_cap = ('Coming later: a failure case for the hinge and the lever, a last frame that misses its master.')
     rules.append({
         'id': '17.6',
@@ -1776,11 +1783,13 @@ def build_chapter():
         'specs': [
             # the identity designer's draft words (20261111_Stage-C-Round-1-Identity-Notes.md), times from the tokens
             {'label': 'Hinge', 'value': f'{ms_words(HINGE)} in all, on request: OATH and ACTION slide toward each other '
-                                        f'over the slow {ms_words(SLOW)}, and the ampersand lands from {ms_words(HINGE - STD)} '
+                                        f'over the slow {ms_words(SLOW)}, the gap holds {ms_words(hinge_gap)}, four staggers, '
+                                        f'and the ampersand lands from {ms_words(HINGE - STD)} '
                                         f'and comes to rest at {ms_words(HINGE)}', 'token': 'oa.motion.duration.hinge'},
             {'label': 'Lever', 'value': f'{ms_words(LEVER)} in all, on request: the links draw over {ms_words(STD)}, the '
-                                        f'nodes land together from {ms_words(STD + STAG)}, and the lever lands from '
-                                        f'{ms_words(LEVER - STD)} and comes to rest at {ms_words(LEVER)}',
+                                        f'nodes land together from {ms_words(STD + STAG)}, and the lever lands '
+                                        f'{ms_words(lever_wait)}, one fast duration, after the nodes start, from '
+                                        f'{ms_words(LEVER - STD)}, and comes to rest at {ms_words(LEVER)}',
              'token': 'oa.motion.duration.lever'},
             {'label': 'Built from', 'value': 'Slide, draw and land, with the enter easing for each arrival'},
             {'label': 'At rest', 'value': 'The master; Reset unavailable, with “The mark is at rest on its master. Reset '

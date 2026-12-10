@@ -395,12 +395,12 @@
       "specs": [
         {
           "label": "Hinge",
-          "value": "680 ms in all, on request: OATH and ACTION slide toward each other over the slow 320 ms, and the ampersand lands from 480 ms and comes to rest at 680 ms",
+          "value": "680 ms in all, on request: OATH and ACTION slide toward each other over the slow 320 ms, the gap holds 160 ms, four staggers, and the ampersand lands from 480 ms and comes to rest at 680 ms",
           "token": "oa.motion.duration.hinge"
         },
         {
           "label": "Lever",
-          "value": "560 ms in all, on request: the links draw over 200 ms, the nodes land together from 240 ms, and the lever lands from 360 ms and comes to rest at 560 ms",
+          "value": "560 ms in all, on request: the links draw over 200 ms, the nodes land together from 240 ms, and the lever lands 120 ms, one fast duration, after the nodes start, from 360 ms, and comes to rest at 560 ms",
           "token": "oa.motion.duration.lever"
         },
         {
