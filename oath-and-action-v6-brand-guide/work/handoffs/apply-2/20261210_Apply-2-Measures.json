@@ -101,7 +101,7 @@
   "work/build/guide/specimens/s-16-10-correct.html": 4278,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
   "work/build/guide/specimens/s-16-13-correct.html": 4358,
-  "work/build/guide/chapters/21-atlas.json": 57144,
+  "work/build/guide/chapters/21-atlas.json": 57095,
   "work/build/guide/specimens/s-21-1-correct.html": 1174,
   "work/build/guide/specimens/s-21-1-failure.html": 2999,
   "work/build/guide/specimens/s-21-10-correct.html": 1215,
@@ -1910,6 +1910,19 @@
      "path": "work/build/app-kit/plates/atlas-page.css",
      "before": 61878,
      "after": 61924
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T20:09:30Z",
+   "owner": "EA",
+   "label": "Rule 21.1's Title bar row loses the clause F9 left stale",
+   "bytes": -49,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/21-atlas.json",
+     "before": 57144,
+     "after": 57095
     }
    ]
   }

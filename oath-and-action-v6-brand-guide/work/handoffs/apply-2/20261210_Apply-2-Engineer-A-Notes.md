@@ -44,6 +44,9 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by EA, Enginee
   - **For the main session:** my first build of this turn drew a hairline on How to read's band at 1440 px that should not be there (my rule outweighed the one that removes it), and a snapshot took that capture. The second build put `Atlas-How-To-Read-Page-1440-Light.png` back to its bytes from before this turn, so it now shows as changed against that snapshot; that change is the repair.
   - **For ED:** Rule 21.1's “Title bar” row ends “on the atlas home, the head band below joins it”. The home's band now stands on the page's ground, so it no longer joins the Charcoal bar. I changed no word.
 
+- 20:09 UTC: Rule 21.1's “Title bar” row loses its last clause, “; on the atlas home, the head band below joins it”, at the main session's word, so the row ends “in a navigation named Atlas views”; the editor signs it in its last read. I searched chapter 21's words, alts and captions for “joins it”, “head band”, “title band” and “Charcoal band”: no twin. The one other hit, in Rule 21.1's reason, speaks of the Charcoal band that opens the atlas's section on the website's home page, which stands. Chapter 21's generator ran under the lock. A strict page build to scratch exits 0 with no plate older than an input, so no kit build was needed. Files that moved: `phase4_ch21_build.py` and `chapters/21-atlas.json`; no export and no plate moved.
+- **EA: all done, 20:09 UTC.**
+
 ## Contracts
 
 **W-EA1, for EW: the kit's pruning step, to take about 23,000 characters out of two crop frames. A patch for `work/build/app-kit/oa-app.mjs`; I did not edit the file.**
@@ -186,6 +189,8 @@ Rule 18.21's control is the four-page reader of chapter 18 (`c-18-report-reader`
 - B38, the accessibility lead's S2, S3, S4 and S8: +614 bytes in 3 changed file(s) of 10 named (EA).
 
 - the design director's L14 (F9) and L15 (F10); the editor's RB2 and RB3: -1,063 bytes in 5 changed file(s) of 48 named (EA). A12's plate -928, A11's -208, `atlas-page.css` +46, `21-atlas.json` +17, `manifest-atlas.json` +10.
+
+- Rule 21.1's Title bar row loses the clause F9 left stale: -49 bytes in 1 changed file(s) of 37 named (EA).
 
 ## Moved exports
 

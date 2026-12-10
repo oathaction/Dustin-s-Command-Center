@@ -703,7 +703,7 @@ R['21.1'] = {
                         'footer'),
               ('Title bar', 'A Charcoal band 56 px tall from edge to edge, in both themes: the atlas’s name in the label '
                             'style, then its subtitle and snapshot date in the caption style; the five views at the right, '
-                            'in a navigation named Atlas views; on the atlas home, the head band below joins it'),
+                            'in a navigation named Atlas views'),
               ('Views', 'From 64em, in the masthead parts’ style and gap, ending at the parts’ right edge; the current '
                         'view in bold with a 2 px underline (Rule 17.10)'),
               ('Under 64em', 'The name and the snapshot at the left, and a Views button that opens the five views as rows '
