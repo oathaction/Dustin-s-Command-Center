@@ -730,12 +730,14 @@ VH_CSS = '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:i
 # Each stage is a group named by its plate and described once by one sentence, which says what the plate holds and the form
 # it takes and repeats none of its words. The editor's sentences.
 READ_ITEM_BY_ITEM = {
-    's-11-1-correct': '',
-    's-11-8-correct': '',
-    's-11-9-correct': '',
-    's-11-10-correct': '',
-    's-11-11-correct': '',
-    's-11-12-correct': '',
+    's-11-1-correct': 'Three bills, a state one, a federal one and one from Nebraska’s single chamber, each as a card with '
+                      'its six steps in a list and its own key.',
+    's-11-8-correct': 'Three records requests, each as a card with its six steps in a list, and the key under them.',
+    's-11-9-correct': 'Three agency rules, each as a card with its six steps in a list, and the key under them.',
+    's-11-10-correct': 'Three ballot measures, each as a card with its six steps in a list, and the key under them.',
+    's-11-11-correct': 'Three court cases, each as a card with its six steps in a list, and the key under them.',
+    's-11-12-correct': 'Two records requests, each as a card with its six steps in a list, the first with a warning line '
+                       'under it, and the key under them.',
 }
 READ_NOTE = ('Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, '
              'written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.')
@@ -903,15 +905,15 @@ def s_11_2(ctx):
            f'.sk-m{{display:flex;align-items:center;gap:16px;min-height:40px}}'
            f'.sk-n{{margin:8px 0 2px;{T("ui")};font-weight:700}}.sk-t{{margin:0;{T("caption")};color:var(--txt2)}}'
            f'.sk-h{{margin:0 0 12px;{T("caption")};color:var(--txt2)}}')
+    # Apply 1 (FE10-04 with FE13-06, the accessibility lead's R7): the plate is live text, so its description is one
+    # sentence, the editor's. The old alt also gave each mark's shape, which only the eye gets from the drawing, so each
+    # shape now follows its state's name, hidden from sight, in the words the keys of Rules 11.1 and 11.8 to 11.12 use
     cards = ''.join(f'<li class="sk-c"><div class="sk-m" aria-hidden="true">{sample(s, 26)}</div>'
-                    f'<p class="sk-n">{STATE_WORD[s]}</p><p class="sk-t">{STATE_MEANS[s]}</p></li>' for s in STATE_ORDER)
-    html = (f'<style>{css}</style><p class="sk-h">Each mark is drawn on step 4, at true size in a 26 px circle.</p>'
+                    f'<p class="sk-n">{STATE_WORD[s]}<span class="vh">, {MARK_SHAPE[s]}</span></p>'
+                    f'<p class="sk-t">{STATE_MEANS[s]}</p></li>' for s in STATE_ORDER)
+    html = (f'<style>{css}{VH_CSS}</style><p class="sk-h">Each mark is drawn on step 4, at true size in a 26 px circle.</p>'
             f'<ul class="sk-l">{cards}</ul>')
-    alt = ('The six states of a step, each drawn on step 4 at true size in a 26 px circle, with its name and meaning. '
-           + ' '.join(f'{STATE_WORD[s]}: {STATE_MEANS[s]}' for s in STATE_ORDER)
-           + ' Done is a filled circle; Now is a heavy ring; You can take part now is the heavy ring with a small red '
-             'disc at its upper right; Not yet is a fine ring; Never happened is the fine ring under a slash; Stopped is '
-             'a filled square.')
+    alt = 'The six states of a step in a list, each with its mark, its name and its meaning.'
     spec(ctx, 's-11-2-correct', html, '11.2', alt, readable=True,
          notes='A readable list (D2-255); the marks are hidden from assistive technology and every state is in words.')
 

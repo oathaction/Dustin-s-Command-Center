@@ -847,7 +847,15 @@ def s_05_7(ctx):
     N = 'onNewsprint'
     steps = []
     words = ['Falls a lot', 'Falls a little', 'Little change', 'Rises a little', 'Rises a lot']
-    arrows = ['▼▼', '▼', '■', '▲', '▲▲']
+    # Apply 1 (FE13-03; the design director's spec 2, the accessibility lead's ruling R3): the up triangle, the down
+    # triangle and the square are drawings the guide owns, each an inline SVG 8 px square filled with the cell's label
+    # color, in place of three characters the embedded fonts do not hold. A triangle is 8 by 7 px, the equal-sided one;
+    # the square is 7 by 7 px, a pixel under the triangle's base, so the two carry equal weight side by side. The boxed
+    # span stays hidden from a screen reader, as before; the word beside each shape carries its meaning.
+    up = '<svg class="sh" viewBox="0 0 8 8"><path d="M4 .5 8 7.5H0z"/></svg>'
+    dn = '<svg class="sh" viewBox="0 0 8 8"><path d="M0 .5H8L4 7.5z"/></svg>'
+    sq = '<svg class="sh" viewBox="0 0 8 8"><path d="M.5 .5h7v7h-7z"/></svg>'
+    arrows = [dn + dn, dn, sq, up, up + up]
     Ls = []
     for i in range(1, 6):
         fill = f'oa.chart.color.diverging.fill.step{i}.{N}'
@@ -890,7 +898,8 @@ def s_05_7(ctx):
     css = (f'.k{{margin:24px 0 8px;{ctx.ty("label")};color:{v("oa.color.text.secondary." + N)}}}.k:first-child{{margin-top:0}}'
            f'.sc{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}'
            f'.sc li{{display:flex;flex-direction:column;gap:2px;min-height:96px;padding:10px 8px}}'
-           f'.ar{{display:inline-block;align-self:flex-start;padding:0 4px;border:1px solid currentColor;{ctx.ty("dataLabel")};line-height:1.4}}'
+           f'.ar{{display:inline-flex;align-items:center;gap:2px;min-height:18px;align-self:flex-start;padding:0 4px;border:1px solid currentColor;{ctx.ty("dataLabel")};line-height:1.4}}'
+           f'.sh{{display:block;flex:none;width:8px;height:8px;fill:currentColor}}'
            f'.wd{{{ctx.ty("caption")};line-height:1.25;margin-top:4px}}.rt{{margin-top:auto;{ctx.ty("dataLabel")}}}'
            f'.g{{filter:grayscale(1)}}.g li{{min-height:72px}}'
            f'.rl{{list-style:none;margin:0;padding:0;display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));{ctx.ty("bodySmall")}}}'

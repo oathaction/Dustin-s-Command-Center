@@ -3795,13 +3795,15 @@ def weigh(page, sprite_bytes):
 # once 15 MB of page has parsed. So the menu's dialog stands straight after the masthead (a closed dialog draws nothing,
 # and the reading order holds), and this short script, written right after it, opens it with showModal(), closes it from
 # its button, from a press on the backdrop and from a link inside, and returns focus to Menu unless a link took the
-# reader away. A link pressed before its target has parsed is kept in oaLate, and guide-shell.js lands on it once the
-# page is whole. guide-shell.js keeps the rest: focus on the current place as the menu opens, and each landing's focus.
+# reader away. A link pressed before its target has parsed is kept in oaLate with the page's scroll place (oaY), and
+# guide-shell.js lands on it once the page is whole, unless the reader has scrolled or moved focus since (the
+# accessibility lead's ruling R13, item 6: the browser's own rule for a late fragment). guide-shell.js keeps the rest:
+# focus on the current place as the menu opens, and each landing's focus.
 MENU_JS = ('(function(){var d=document,m=d.getElementById("menu"),b=d.getElementById("menubtn");'
            'b.addEventListener("click",function(){if(!m.open)m.showModal();b.setAttribute("aria-expanded","true")});'
            'd.getElementById("menuclose").addEventListener("click",function(){m.close()});'
            'm.addEventListener("click",function(e){var a=e.target.closest("a[href]"),h=a&&a.getAttribute("href");'
-           'if(a){m.oaNav=1;m.oaLate=d.getElementById(h.slice(1))?"":h}if(a||e.target===m)m.close()});'
+           'if(a){m.oaNav=1;m.oaLate=d.getElementById(h.slice(1))?"":h;m.oaY=scrollY}if(a||e.target===m)m.close()});'
            'm.addEventListener("close",function(){b.setAttribute("aria-expanded","false");if(!m.oaNav)b.focus();m.oaNav=0})})();')
 
 
@@ -5174,6 +5176,82 @@ def _self_test():
           "tests": [("each plate keeps its own block", lambda pg: '@scope ([data-specimen="s-c1-a"])' in pg and '@scope ([data-specimen="s-c1-b"])' in pg),
                     ("the reference stays", lambda pg: "&quot;quoted&quot;" in pg)]}),
     ]
+    # Apply 1 (December 10, 2026): the shell pass (FE6-07, FE10-15, FE10-21, FE13-03, FE13-09), the front pages (B15), the
+    # guide's own search (B33), the loading aid's switch (FE6-05 under ruling R5) and the skip links (FE6-13, FE10-21)
+    ed_now = json.loads(EDITION_JSON.read_text()) if EDITION_JSON.exists() else {}
+    links = lambda n: "<p>" + " ".join(f'<a href="#top">Link {k}</a>' for k in range(n)) + "</p>"
+    sk_specs = {"s-sk-long.html": links(21),
+                "s-sk-fail.html": "<p>A fault, a fixture.</p>",
+                "s-sk-fold.html": ("<details><summary>More</summary>" + links(30) + "</details>" + links(2)
+                                   + '<label><input type="radio" name="one" checked>A</label><label><input type="radio" name="one">B</label>'
+                                     '<label><input type="radio" name="one">C</label>'),
+                "s-sk-off.html": links(25),
+                "s-sk-ask.html": links(2),
+                "s-sk-self.html": "<p>A plate that names itself, a fixture.</p>"}
+    sk_man = {k[:-5]: {"chapter": "08", "rule": "08.1", "alt": f"A skip link fixture, {k[:-5]}, at true size.", "notes": "fixture", "interactive": True}
+              for k in sk_specs}
+    sk_man["s-sk-long"]["skip_to"] = "s-sk-fail"
+    sk_man["s-sk-off"]["skip_link"] = False
+    sk_man["s-sk-ask"]["skip_link"] = True
+    sk_man["s-sk-ask"]["skip_to"] = "s-sk-none"
+    sk_man["s-sk-self"]["skip_to"] = "s-sk-self"
+    sk_man["s-sk-fold"]["skip_to"] = "s-sk-long"
+    sk08 = chapter("08", "lockmark", "The lockmark", [
+        rule("08.1", {"correct": {"specimen": "s-sk-long", "caption": "A fixture."}, "failure": {"specimen": "s-sk-fail", "caption": "A fixture."}}),
+        rule("08.2", {"correct": {"specimen": "s-sk-fold", "caption": "A fixture."}, "failure": {"specimen": "s-sk-off", "caption": "A fixture."}}),
+        rule("08.3", {"correct": {"specimen": "s-sk-ask", "caption": "A fixture."}, "failure": {"specimen": "s-sk-self", "caption": "A fixture."},
+                      "tokens": ["oa.color.text.primary.onNewsprint", "oa.space.300"]})])
+    head_of = lambda pg, sid: (re.search(r'<div class="plate-head">(.*?)</div><div class="plate-scroll"', figure_of(pg, sid), re.S) or re.search("()", "")).group(1)
+    scenarios += [
+        ("Apply 1: the menu's dialog after the masthead with its short script, the search twice with no data, the aid's switch, the front pages (FE6-07, B33, FE6-05, B15)",
+         {"08-lockmark.json": lab08}, {"specimens": lab_specs, "manifest": lab_manifest},
+         {"absent": ["commitment_row", "<use> reference"],
+          "order": ["<script>" + AID_JS[:40], "</head>", "</header>\n<dialog class=\"menu\" id=\"menu\"", "<script>" + MENU_JS[:40], '<div class="frame">'],
+          "tests": [("the long script is still the page's last", lambda pg: pg.rstrip().endswith("</script>\n</body>\n</html>") and pg.count("<dialog") == 1),
+                    ("the short script opens with showModal, closes and returns focus", lambda pg: all(x in MENU_JS for x in ("showModal()", "m.close()", "b.focus()", "aria-expanded"))),
+                    ("the search stands in the masthead and in the menu, each with its own ids, both hidden until the script builds the list", lambda pg:
+                     pg.count('<search class="find') == 2 and '<search class="find find--bar" hidden><label class="find-label" for="find-d">Find a rule</label>' in pg
+                     and '<search class="find find--menu" hidden><label class="find-label" for="find-m">Find a rule</label>' in pg),
+                    ("each copy: a field of type search described by its hint, an empty status region, a named and empty list, Clear the search", lambda pg: all(
+                        f'<input type="search" id="find-{k}" autocomplete="off" spellcheck="false" aria-describedby="find-{k}-hint">' in pg
+                        and f'<p class="find-status" id="find-{k}-status" role="status"></p>' in pg
+                        and f'<ul class="find-list" id="find-{k}-list" aria-label="Rules that match" hidden></ul>' in pg
+                        and f'<p class="find-hint" id="find-{k}-hint">Type a word, a rule number or a token name.</p>' in pg for k in "dm")
+                     and pg.count('aria-label="Clear the search" hidden>') == 2),
+                    ("the search holds no placeholder, no heading and no list of rules", lambda pg: all(
+                        "placeholder" not in m and "<h" not in m and "<li" not in m for m in re.findall(r"<search.*?</search>", pg, re.S))),
+                    ("the masthead's copy stands between the edition and the part links, the menu's first in the menu's scroller", lambda pg:
+                     -1 < pg.find('class="edition"') < pg.find('find--bar') < pg.find('class="partnav"') and '<div class="menu-scroll">\n      <search class="find find--menu"' in pg),
+                    ("the aid's switch is set from the head, never in the markup, and stays off for a test tool unless it asks", lambda pg:
+                     '<html lang="en" data-oa-theme="light">' in pg and "navigator.webdriver||w.oaAid" in pg.split("</head>")[0]
+                     and 'CSS.supports("overflow-anchor","auto")' in pg.split("</head>")[0]),
+                    ("the cover carries the editor's sentence and the cropped ampersand, hidden from a screen reader", lambda pg:
+                     f'<p class="cover-purpose">{html.escape(ed_now.get("cover_purpose", "?"), quote=False)}</p>' in pg.replace("&#x27;", "'")
+                     and '<div class="cover-amp" aria-hidden="true"><svg aria-hidden="true" focusable="false"' in pg),
+                    ("the colophon's Editorial commitment row stands straight above Approval, the line word for word", lambda pg:
+                     '<div><dt>Editorial commitment</dt><dd>“Clarity is our duty. Action is our promise.” Our staff answer to this standard.</dd></div>\n      <div><dt>Approval</dt>' in pg)]}),
+        ("Apply 1: Skip this specimen by the count of Tab stops, Skip to the failure case by the manifest, and a token chip's swatch and value as one unit (FE10-21, FE6-13, FE13-09)",
+         {"08-lockmark.json": sk08}, {"specimens": sk_specs, "manifest": sk_man},
+         {"warn": ["s-sk-self: skip_to names the plate itself", "s-sk-ask: skip_to names s-sk-none, a specimen the page does not place",
+                   "s-sk-fold: skip_to names s-sk-long, a correct plate"],
+          "absent": ["s-sk-long: skip_to", "takes \"Skip this specimen\""],
+          "tests": [("a stage with 21 Tab stops takes the link, last in its head, landing on its caption", lambda pg:
+                     head_of(pg, "s-sk-long").endswith('<a class="skip-spec" href="#cap-s-sk-long">Skip this specimen</a>')
+                     and '<figcaption class="plate-cap" id="cap-s-sk-long" tabindex="-1">' in figure_of(pg, "s-sk-long")),
+                    ("its link to the failure case stands straight after its label", lambda pg:
+                     '</p><a class="plate-skip" href="#fig-s-sk-fail">Skip to the failure case</a>' in head_of(pg, "s-sk-long")),
+                    ("30 links in a closed disclosure, three radios of one name and two links are four Tab stops: no link", lambda pg:
+                     "skip-spec" not in figure_of(pg, "s-sk-fold") and tab_stops(sk_specs["s-sk-fold.html"]) == (4, 30)),
+                    ("\"skip_link\": false keeps the link off a stage of 25 Tab stops", lambda pg: "skip-spec" not in figure_of(pg, "s-sk-off")),
+                    ("\"skip_link\": true asks for it on a stage of two", lambda pg: 'href="#cap-s-sk-ask">Skip this specimen</a>' in figure_of(pg, "s-sk-ask")),
+                    ("a caption no link lands on carries no id and no tabindex", lambda pg: '<figcaption class="plate-cap">' in figure_of(pg, "s-sk-off")),
+                    ("the counter leaves out what a keyboard cannot reach", lambda pg: tab_stops(
+                        '<a href="#x">a</a><a>no href</a><button disabled>b</button><input type="hidden"><input type="text"><div tabindex="0"></div><div tabindex="-1"></div>'
+                        '<div hidden><a href="#y">h</a></div><div inert><button>i</button></div><select><option>o</option></select><summary>s</summary>') == (5, 0)),
+                    ("a swatch and its value are one unit, the swatch inside the value's own span", lambda pg:
+                     re.search(r'<span class="tok-v"><span class="tok-sw" style="background:var\(--oa-color-text-primary-on-newsprint\)" aria-hidden="true"></span>#[0-9A-F]{6}</span></li>', pg) is not None),
+                    ("a value with no swatch keeps its own span", lambda pg: '</code><span class="tok-val">1.5rem</span></li>' in pg)]}),
+    ]
     results, ok_all = [], True
     with tempfile.TemporaryDirectory(prefix="oa-guide-build-") as tmp:
         roots = {k: Path(tmp) / f"families-{k}" for k in ("full", "faulty", "fits")}
@@ -5309,6 +5387,58 @@ def _self_test():
                 ("three license disclosures, each with its copyright line", lambda pg: pg.count('<details class="lic"') == 3
                  and all(html.escape(f["copyright"]) in pg for f in man["families"].values())),
             ])
+    # Apply 1 (FE6-25): a chapter that prints a token version other than tokens.json's stops the build
+    print("Apply 1: the token version stop (FE6-25)")
+    cur, honest, history = token_versions()
+    if cur:
+        core = cur.split("-", 1)[0]
+        other = core + "-gate0.1"
+        with tempfile.TemporaryDirectory(prefix="oa-guide-build-tv-") as tmp:
+            tj = Path(tmp) / "tokens.json"
+            tj.write_text(json.dumps({"$extensions": {"org.oathandaction": {"version": "7.1.0", "changeNotes": [{"version": "7.1.0"}, {"version": "7.1.0-rc2"}, {"version": "7.0.0"}]}},
+                                      "a": {"$value": 1, "$extensions": {"org.oathandaction": {"deprecated": {"since": "7.0.0-rc1", "removedIn": "7.2.0"}}}}}))
+            rel = token_versions(tj)
+
+            def stop_of(text):
+                """The stop a build raises over a chapter 26 whose first rule's text is this, or None."""
+                global R
+                R = Report()
+                base = Path(tmp) / f"b{abs(hash(text))}"
+                (base / "chapters").mkdir(parents=True)
+                (base / "specimens").mkdir()
+                (base / "chapters" / "26-tokens.json").write_text(json.dumps(chapter("26", "tokens", "Tokens", [rule("26.1", {"rule": text})])))
+                out = base / "page.html"
+                try:
+                    build(argparse.Namespace(chapters=str(base / "chapters"), specimens=str(base / "specimens"), out=str(out), code=str(base / "code"),
+                                             demo=False, strict=False, quiet=True, app_plates=str(base / "plates")))
+                except TokenVersionStop as ex:
+                    return str(ex), out.exists()
+                return None, out.exists()
+            stale = stop_of(f"The files in this draft carry <code>{other}</code>.")
+            fresh = stop_of(f"The files in this draft carry <code>{cur}</code>. Before {core}, every change raises the number after the hyphen.")
+            checks = [
+                ("tokens.json's version is read, with the versions its deprecations name", bool(cur) and rel == ("7.1.0", {"7.0.0-rc1", "7.2.0"}, {"7.1.0", "7.1.0-rc2", "7.0.0"})),
+                ("a chapter that prints another draft's number stops the build, and no page is written",
+                 stale[0] is not None and f"tokens.json carries version {cur}" in stale[0] and f"prints {other}" in stale[0] and "rule 26.1" in stale[0] and not stale[1]),
+                ("a chapter that prints today's version builds", fresh == (None, True)),
+                ("the same number written with U+2011 is caught", stale_token_versions([("x", "version 6.0.0\u2011gate3.2.")], "6.0.0-gate3.3", set(), set()) == [("x", "6.0.0-gate3.2")]),
+                ("the release a deprecated token names is honest and passes", stale_token_versions([("x", "Since 6.0.0-gate2.8, the old name is deprecated.")], "6.0.0-gate3.3", {"6.0.0-gate2.8"}, {"6.0.0-gate2.8"}) == []),
+                ("an older version tokens.json's notes name, printed as if current, is caught", stale_token_versions([("x", "The change note for 7.1.0-rc2.")], *rel) == [("x", "7.1.0-rc2")]),
+                ("once the release ships, a draft's number left in a caption is caught", stale_token_versions([("x", "Every token in tokens.json, version 6.0.0-gate3.3.")], "6.0.0", set(), set()) == [("x", "6.0.0-gate3.3")]),
+                ("a data-token-version attribute is held to the version whatever its form", stale_token_versions([("x", '<div data-token-version="6.0.0">')], "6.0.1", set(), set()) == [("x", "6.0.0")]
+                 and stale_token_versions([("x", '<div data-token-version="6.0.1">')], "6.0.1", set(), set()) == []),
+                ("a plain release number in running words is not read, nor is another tool's version", stale_token_versions(
+                    [("x", "Before 6.0.0, and a made-up 6.1.0. axe-core 4.10.2-beta, Semantic Versioning 2.0.0.")], "6.0.0-gate3.3", set(), {"6.0.0-gate3.2"}) == []),
+                ("each place is named once", stale_token_versions([("x", "6.0.0-gate3.2 and again 6.0.0-gate3.2"), ("y", "6.0.0-gate3.2")], "6.0.0-gate3.3", set(), set())
+                 == [("x", "6.0.0-gate3.2"), ("y", "6.0.0-gate3.2")]),
+            ]
+        ok = all(c for _, c in checks)
+        ok_all &= ok
+        results.append({"scenario": "Apply 1: the token version stop (FE6-25)", "pass": ok, "checks": [{"check": c, "pass": p_} for c, p_ in checks]})
+        print(f"{'pass' if ok else 'FAIL'}  Apply 1: a chapter that prints another token version stops the build")
+        for c, p_ in checks:
+            if not p_:
+                print(f"        missed: {c}")
     # DR-271 (November 13, 2026; it replaces board 1's hard stop, DR-238): chapter 14 over its 2,803,941 bytes is reported and
     # its page written, with --strict and without; a page over 16 MB, the one fixed limit, writes no page and exits 3 in every mode.
     # Call 14 (the fix pass after rounds 4 and 5): the brace guard, the page-select guard and the kit share file, case by case

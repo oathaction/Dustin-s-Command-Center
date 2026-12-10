@@ -719,8 +719,8 @@
       n.appendChild(span('vh', 'Rule '));
       n.appendChild(document.createTextNode(x.num));
       t.appendChild(span('vh', ', ' + x.chapter));
-      if (h.by) t.appendChild(span('find-tok', h.by));
-      a.appendChild(n); a.appendChild(t); row.appendChild(a); ul.appendChild(row);
+      if (h.by) { t.appendChild(document.createTextNode(' ')); t.appendChild(span('find-tok', h.by)); }
+      a.appendChild(n); a.appendChild(document.createTextNode(' ')); a.appendChild(t); row.appendChild(a); ul.appendChild(row);
     });
     list.hidden = !hits.length;
     status.textContent = !q ? '' : hits.length ? hits.length + (hits.length === 1 ? ' rule matches ' : ' rules match ') + '\u201c' + q + '\u201d.'
@@ -791,9 +791,12 @@
   function start() {
     measure();
     railCover();
-    // FE6-07: a menu link pressed before its target had parsed lands now that the page is whole
+    // FE6-07: a menu link pressed before its target had parsed lands now that the page is whole, unless the reader has
+    // scrolled or moved focus since the press (ruling R13, item 6): a page never jumps under a reader who has moved on
     if (menu && menu.oaLate) {
-      var late = menu.oaLate === location.hash && document.getElementById(menu.oaLate.slice(1));
+      var a = document.activeElement;
+      var late = menu.oaLate === location.hash && window.scrollY === menu.oaY && (!a || a === menuBtn || a === document.body)
+        && document.getElementById(menu.oaLate.slice(1));
       menu.oaLate = '';
       if (late) late.scrollIntoView();
     }

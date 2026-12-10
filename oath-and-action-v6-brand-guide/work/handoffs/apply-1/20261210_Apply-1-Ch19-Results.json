@@ -121,8 +121,8 @@
    "why": "The video is not yet made."
   },
   {
-   "check": "The four device scripts",
-   "why": "iPhone with VoiceOver, Android with TalkBack, Windows with NVDA and a contrast theme, and Mac with VoiceOver: the machine these checks ran on has none of them, and Rule 19.9’s script runs each before launch."
+   "check": "The five device scripts",
+   "why": "No one has run any of Rule 19.9’s five scripts. The machine these checks ran on is no iPhone, Android phone, Windows PC or Mac, and each script runs before launch."
   },
   {
    "check": "Safari and Firefox",

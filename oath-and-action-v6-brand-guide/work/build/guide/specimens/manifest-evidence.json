@@ -97,7 +97,7 @@
   "chapter": "13",
   "rule": "13.6",
   "width_px": null,
-  "alt": "A jobs chart’s head and foot: the grade line Documented: a Bureau of Labor Statistics survey of employers, as copied by FRED, the title The three-month average of monthly job change stood at 51,000 in September 2026, a preliminary figure, its measure line, a note that says what seasonally adjusted means, and the source line, Source: U.S. Bureau of Labor Statistics, Current Employment Statistics, all nonfarm employees, monthly change, seasonally adjusted, from the Employment Situation for September 2026, released October 2, 2026, January 2022 to September 2026, United States, via FRED, Federal Reserve Bank of St. Louis. Retrieved November 6, 2026. August and September 2026 are preliminary, and later releases revise them. A table then takes the line apart: publisher, title or table, observation period, geography, the copy we read, date retrieved and qualification. Under it, a source line for a value from our systems atlas follows the same order.",
+  "alt": "The words above and below a jobs chart, from its grade line to its source line, then a table of seven rows that takes the source line apart.",
   "illustrative": false,
   "notes": "The source line is the payroll sidecar's september_release line for fred-payrolls-monthly-change, S14's line less its margin sentence, read by script, never retyped. The title is level and counts no drops (D3-87, statistics M4); the three-month average, 50.7 thousand, is read from the same file.",
   "readable": true
@@ -150,7 +150,7 @@
   "chapter": "13",
   "rule": "13.9",
   "width_px": null,
-  "alt": "Three sentences, each atlas ID in its typed chip with the record’s name after it. Variable B4, hostility toward the other political party, can raise Variable B6, exposure to hostile political content, through Connection L46. Loop B4, electoral consequences can improve public performance, runs through Variable C3, risk of losing office. Loop R1, wealth and political influence reinforce each other, and Reform R-01, all-party primaries with ranked general elections, are separate records.",
+  "alt": "Three sentences in which each atlas ID sits in its typed chip with the record’s name after it.",
   "illustrative": false,
   "notes": "Chips as Rule 18.24 builds them (c-18-id-chip); every ID and name read from the atlas; B2 to B5 are the IDs variables and loops share.",
   "readable": true
@@ -201,7 +201,7 @@
   "chapter": "13",
   "rule": "13.12",
   "width_px": null,
-  "alt": "A quotation set beside Variable D6, state and local testing of reforms, in our systems atlas. In Lora Italic: “It is one of the happy incidents of the federal system that a single courageous State may, if its citizens choose, serve as a laboratory; and try novel social and economic experiments without risk to the rest of the country.” Under it: Louis D. Brandeis, associate justice of the Supreme Court, dissenting in New State Ice Co. v. Liebmann, an Oklahoma case the Court decided on March 21, 1932. The source line names the case in the United States Reports, page 311, via the Library of Congress, retrieved November 11, 2026.",
+  "alt": "A quotation set beside a variable of our systems atlas, with who said it, where and when, and its source line.",
   "illustrative": false,
   "notes": "The words copied from the United States Reports scan at https://tile.loc.gov/storage-services/service/ll/usrep/usrep285/usrep285262/usrep285262.pdf, page 311, read November 11, 2026, with the decision date (March 21, 1932) and the dissent's running head. The Reports print “State”, as the quote does (statistics S10). The opinion holds neither “laboratories” nor “democracy”, which the failure plate's paraphrase uses (checked by script in the scan's text).",
   "readable": true

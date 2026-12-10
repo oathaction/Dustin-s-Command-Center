@@ -45,13 +45,13 @@
   "work/build/guide/specimens/manifest-tokens.json": 11166,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
   "work/build/guide/specimens/s-11-marks-drawn.html": 6089,
-  "work/build/guide/specimens/s-19-criteria.html": 48032,
+  "work/build/guide/specimens/s-19-criteria.html": 47887,
   "work/build/guide/specimens/s-14-selection-guide.html": 141825,
   "work/build/guide/specimens/s-14-selection-guide.meta.json": 960,
   "work/build/guide/front/where-to-start.json": 6137,
   "work/build/guide/front/edition.json": 2799,
   "work/build/guide/chapters/13-evidence.json": 46075,
-  "work/build/guide/specimens/manifest-evidence.json": 21110,
+  "work/build/guide/specimens/manifest-evidence.json": 19369,
   "work/build/guide/specimens/s-13-11-correct.html": 10247,
   "work/build/guide/specimens/s-13-8-correct.html": 1833,
   "work/build/guide/specimens/s-13-8-failure.html": 2402,
@@ -62,7 +62,7 @@
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
-  "work/build/guide/specimens/manifest-systems.json": 100732,
+  "work/build/guide/specimens/manifest-systems.json": 93614,
   "work/build/guide/specimens/s-26-token-table.html": 382677,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
@@ -207,9 +207,9 @@
   "work/build/guide/chapters/18-components.json": 115859,
   "work/build/guide/code/c-18-download.html": 1446,
   "work/build/guide/specimens/manifest-components.json": 12944,
-  "work/build/guide/specimens/s-19-results.html": 6689,
-  "work/build/guide/specimens/manifest-accessibility.json": 20902,
-  "work/build/guide/chapters/19-accessibility.json": 22775,
+  "work/build/guide/specimens/s-19-results.html": 6645,
+  "work/build/guide/specimens/manifest-accessibility.json": 9251,
+  "work/build/guide/chapters/19-accessibility.json": 22961,
   "work/build/guide/chapters/22-newsletter-and-email.json": 42267,
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
   "work/build/guide/chapters/24-reports.json": 40303,
@@ -227,7 +227,19 @@
   "work/build/guide/specimens/s-21-loop.html": 3022,
   "work/build/guide/specimens/s-21-14-correct.html": 2633,
   "work/build/guide/specimens/manifest-atlas.json": 18667,
-  "work/build/guide/specimens/s-24-1-correct.html": 2310
+  "work/build/guide/specimens/s-24-1-correct.html": 2310,
+  "work/build/guide/specimens/s-13-opener.html": 5572,
+  "work/build/guide/chapters/11-icons.json": 77076,
+  "work/build/guide/specimens/s-11-1-correct.html": 13964,
+  "work/build/guide/specimens/s-11-8-correct.html": 11938,
+  "work/build/guide/specimens/s-11-9-correct.html": 14971,
+  "work/build/guide/specimens/s-11-10-correct.html": 12098,
+  "work/build/guide/specimens/s-11-11-correct.html": 11167,
+  "work/build/guide/specimens/s-11-12-correct.html": 9459,
+  "work/build/guide/specimens/s-11-2-correct.html": 6302,
+  "work/build/guide/specimens/s-19-opener.html": 1311,
+  "work/build/guide/specimens/s-19-matrix.html": 10839,
+  "work/build/guide/specimens/s-19-devices.html": 6531
  },
  "rows": [
   {
@@ -1065,6 +1077,136 @@
      "after": 100732
     }
    ]
+  },
+  {
+   "time": "2026-12-10T02:45:27Z",
+   "owner": "EC",
+   "label": "FE2-15 (chapter 13's opener hangs its opening mark)",
+   "bytes": 26,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-13-opener.html",
+     "before": 5546,
+     "after": 5572
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:48:10Z",
+   "owner": "EC",
+   "label": "FE13-16 (b), Rule 11.11's phrase",
+   "bytes": 11,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/11-icons.json",
+     "before": 77065,
+     "after": 77076
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:48:10Z",
+   "owner": "EC",
+   "label": "FE13-07 part 1 (six readable tracker plates) with FE10-04's sentences for chapter 11",
+   "bytes": 7511,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-11-1-correct.html",
+     "before": 11319,
+     "after": 13964
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-8-correct.html",
+     "before": 9493,
+     "after": 11938
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-9-correct.html",
+     "before": 12338,
+     "after": 14971
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-10-correct.html",
+     "before": 9638,
+     "after": 12098
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-11-correct.html",
+     "before": 8743,
+     "after": 11167
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-12-correct.html",
+     "before": 7848,
+     "after": 9459
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-2-correct.html",
+     "before": 5891,
+     "after": 6302
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 100732,
+     "after": 93614
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:48:37Z",
+   "owner": "EC",
+   "label": "FE10-04 with FE13-06 (chapter 13: three one-sentence descriptions)",
+   "bytes": -1741,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-evidence.json",
+     "before": 21110,
+     "after": 19369
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:50:55Z",
+   "owner": "EC",
+   "label": "B14 in chapter 19 (the map, the counts, five matrix rows, the scripts) with FE10-04's three sentences",
+   "bytes": -8873,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/19-accessibility.json",
+     "before": 22775,
+     "after": 22961
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-accessibility.json",
+     "before": 20902,
+     "after": 9251
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-criteria.html",
+     "before": 48032,
+     "after": 47887
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-opener.html",
+     "before": 1627,
+     "after": 1311
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-matrix.html",
+     "before": 8512,
+     "after": 10839
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-devices.html",
+     "before": 5761,
+     "after": 6531
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-results.html",
+     "before": 6689,
+     "after": 6645
+    }
+   ]
   }
  ],
  "pages": [
@@ -1081,6 +1223,51 @@
    "under_16_mb": 599847,
    "chapters_moved": {},
    "parts_moved": {}
+  },
+  {
+   "time": "2026-12-10T02:50:38Z",
+   "label": "weigh-in 1: the editor done; engineers S and C in progress",
+   "commit": "b962ba8b",
+   "exit": 1,
+   "warnings": 124,
+   "rules": 466,
+   "specimens_placed": 889,
+   "page_bytes": 15464227,
+   "net_bytes": 64074,
+   "under_16_mb": 535773,
+   "chapters_moved": {
+    "01": -4481,
+    "02": 29643,
+    "03": 266,
+    "04": 164,
+    "05": 24,
+    "06": 15,
+    "07": 102,
+    "08": 41,
+    "09": 60,
+    "10": -7079,
+    "11": 10372,
+    "12": 427,
+    "13": -1253,
+    "14": 2723,
+    "15": -10582,
+    "16": -135,
+    "17": 12,
+    "18": 647,
+    "19": 2188,
+    "20": 3915,
+    "21": 4889,
+    "22": 75,
+    "23": 122,
+    "24": 2831,
+    "25": -53,
+    "26": 2005
+   },
+   "parts_moved": {
+    "appendix": 99,
+    "front matter and part openers": 4596,
+    "head and shell": 19871
+   }
   }
  ]
 }

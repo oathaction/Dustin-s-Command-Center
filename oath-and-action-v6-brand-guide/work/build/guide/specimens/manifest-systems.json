@@ -727,9 +727,10 @@
   "chapter": "11",
   "rule": "11.1",
   "width_px": 360,
-  "alt": "Three Illustrative bills at 360 px on Newsprint, one above the other, each drawn as six numbered steps with its own key. A state bill, H.99003, Library hours, has steps 1 to 5 done and stands now at step 6: “Step 6 of 6: Governor. Both chambers passed it, and it waits for the governor to sign or veto it.” Its key reads 1 Filed, 2 Hearing, 3 Committee vote, 4 First chamber, 5 Second chamber, 6 Governor. A federal bill, H.R. 99012, Passport wait times, has steps 1 to 5 done and stands now at the same place: “Step 6 of 6: President. Both chambers passed it, and it waits for the President to sign or veto it.” Its key ends 6 President. A Nebraska bill, LB 99008, Rural clinic grants, has steps 1 to 4 done; step 5 never happened, and the bill stands now at step 6: “Step 6 of 6: Governor. Nebraska has one chamber. The Legislature passed the bill on Final Reading on April 14, and it waits for the governor to sign or veto it.” Its key adds the mark for a step that never happened.",
+  "alt": "Three bills, a state one, a federal one and one from Nebraska’s single chamber, each as a card with its six steps in a list and its own key.",
   "illustrative": true,
-  "notes": "",
+  "notes": "Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.",
+  "readable": true,
   "fit_switch": false
  },
  "s-11-1-failure": {
@@ -745,9 +746,10 @@
   "chapter": "11",
   "rule": "11.10",
   "width_px": 360,
-  "alt": "Illustrative. Where three ballot measures stand. The plate is 360 px wide on Newsprint and draws each state ballot measure as six numbered steps with the bill tracker’s marks. Measure 99010, State park entry fees: Step 6 of 6: Vote. The polls closed on November 3, and the count is unofficial until the state certifies it, which it has set for November 25. Step 4 never happened: a direct initiative goes to the ballot with no vote in the Legislature. Steps: 1 Filed done; 2 Title and summary done; 3 Signatures done; 4 Legislature never happened; 5 On the ballot done; 6 Vote now. Measure 99011, Library district funding: Approved by voters on November 3, certified on November 24. It takes effect December 3. The Legislature did not pass it by May 5, so a second round of signatures sent it to the voters. Steps: 1 Filed done; 2 Title and summary done; 3 Signatures done; 4 Legislature done; 5 On the ballot done; 6 Vote done. Measure 99013, Lake shoreline setbacks: Too few valid signatures to qualify. On July 14, a random sample of the signatures projected fewer than 95 percent of the valid signatures the law requires, so election officials did not go on to check every signature. Steps: 1 Filed done; 2 Title and summary done; 3 Signatures stopped; 4 Legislature not yet; 5 On the ballot not yet; 6 Vote not yet. The six steps: 1 Filed, 2 Title and summary, 3 Signatures, 4 Legislature, 5 On the ballot, 6 Vote. What the marks mean: Done, a filled circle; Now, a heavy ring; Not yet, a fine ring; Never happened, the fine ring under a slash; Stopped, a filled square.",
+  "alt": "Three ballot measures, each as a card with its six steps in a list, and the key under them.",
   "illustrative": true,
-  "notes": "",
+  "notes": "Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.",
+  "readable": true,
   "fit_switch": false
  },
  "s-11-10-failure": {
@@ -763,9 +765,10 @@
   "chapter": "11",
   "rule": "11.11",
   "width_px": 360,
-  "alt": "Illustrative. Where three court cases stand. The plate is 360 px wide on Newsprint and draws each federal civil case as six numbered steps with the bill tracker’s marks. Case 99014, Bakery name trademark: Step 4 of 6: Appeals court ruling. A panel of three judges heard argument on May 6 and has not ruled. Steps: 1 Filed done; 2 Trial court ruling done; 3 Appeal done; 4 Appeals court ruling now; 5 Supreme Court petition not yet; 6 Supreme Court ruling not yet. Case 99015, Ferry route contract: Reversed and sent back by the Supreme Court on June 2. The appeals court takes the case up again. Steps: 1 Filed done; 2 Trial court ruling done; 3 Appeal done; 4 Appeals court ruling done; 5 Supreme Court petition done; 6 Supreme Court ruling done. Case 99016, Highway noise walls: Petition denied by the Supreme Court on January 11. The appeals court’s ruling stands. Steps: 1 Filed done; 2 Trial court ruling done; 3 Appeal done; 4 Appeals court ruling done; 5 Supreme Court petition stopped; 6 Supreme Court ruling not yet. The six steps: 1 Filed, 2 Trial court ruling, 3 Appeal, 4 Appeals court ruling, 5 Supreme Court petition, 6 Supreme Court ruling. What the marks mean: Done, a filled circle; Now, a heavy ring; Not yet, a fine ring; Stopped, a filled square.",
+  "alt": "Three court cases, each as a card with its six steps in a list, and the key under them.",
   "illustrative": true,
-  "notes": "",
+  "notes": "Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.",
+  "readable": true,
   "fit_switch": false
  },
  "s-11-11-failure": {
@@ -781,9 +784,10 @@
   "chapter": "11",
   "rule": "11.12",
   "width_px": 360,
-  "alt": "Illustrative. Two records requests, one paused and one past the agency. The plate is 360 px wide on Newsprint and draws each request as six numbered steps with the bill tracker’s marks. Request 99007, Weather station repair records: Step 3 of 6: Searching. The agency is looking for the records. Waiting on you: on April 2 the agency asked which years you need. Its 20 working days stop until you answer. Steps: 1 Requested done; 2 Acknowledged done; 3 Searching now; 4 Reviewing not yet; 5 Answered not yet; 6 Appeal not yet. Beside the warning mark and a 4 px bar in ink: Warning: Checked April 20. The agency may have acted since. Request 99009, Prison inspection reports: Upheld on appeal on July 8. The appeal office kept the agency’s answer. The requester took the request to federal court on August 3. Steps: 1 Requested done; 2 Acknowledged done; 3 Searching done; 4 Reviewing done; 5 Answered done; 6 Appeal done. The six steps: 1 Requested, 2 Acknowledged, 3 Searching, 4 Reviewing, 5 Answered, 6 Appeal. What the marks mean: Done, a filled circle; Now, a heavy ring; Not yet, a fine ring.",
+  "alt": "Two records requests, each as a card with its six steps in a list, the first with a warning line under it, and the key under them.",
   "illustrative": true,
-  "notes": "",
+  "notes": "Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.",
+  "readable": true,
   "fit_switch": false
  },
  "s-11-12-failure": {
@@ -918,7 +922,7 @@
   "chapter": "11",
   "rule": "11.2",
   "width_px": null,
-  "alt": "The six states of a step, each drawn on step 4 at true size in a 26 px circle, with its name and meaning. Done: The step happened. Now: The bill is at this step, and the words beside the tracker name it. You can take part now: The bill is at this step, and the public can act before a date. The red disc, its place on the ring and the words carry it together. Not yet: The bill has not reached this step. Never happened: The bill moved past this step without it, as when a committee votes without holding a hearing. It keeps its number, so the count still runs to six. Stopped: The bill ended here, as when a committee votes it down or a veto stands. The line ends at this step. Done is a filled circle; Now is a heavy ring; You can take part now is the heavy ring with a small red disc at its upper right; Not yet is a fine ring; Never happened is the fine ring under a slash; Stopped is a filled square.",
+  "alt": "The six states of a step in a list, each with its mark, its name and its meaning.",
   "illustrative": false,
   "notes": "A readable list (D2-255); the marks are hidden from assistive technology and every state is in words.",
   "readable": true
@@ -1036,9 +1040,10 @@
   "chapter": "11",
   "rule": "11.8",
   "width_px": 360,
-  "alt": "Three Illustrative records requests at 360 px on Newsprint, each drawn as six numbered steps with the bill tracker’s marks, and a key of the six steps, Requested, Acknowledged, Searching, Reviewing, Answered and Appeal, and of the marks. Request 99001, Bridge inspection reports: Step 4 of 6: Reviewing. The agency is deciding what it can release. Steps: 1 Requested done; 2 Acknowledged done; 3 Searching done; 4 Reviewing now; 5 Answered not yet; 6 Appeal not yet. Request 99003, Food safety inspection records: Partly granted on March 3. The agency released 212 of 340 pages and withheld the rest under two exemptions. No appeal was filed by the June 1 deadline. Steps: 1 Requested done; 2 Acknowledged done; 3 Searching done; 4 Reviewing done; 5 Answered done; 6 Appeal never happened. Request 99005, Park ranger staffing records: Withdrawn by the requester on April 9. The requester stopped the request while the agency searched. Steps: 1 Requested done; 2 Acknowledged done; 3 Searching stopped; 4 Reviewing not yet; 5 Answered not yet; 6 Appeal not yet.",
+  "alt": "Three records requests, each as a card with its six steps in a list, and the key under them.",
   "illustrative": true,
-  "notes": "",
+  "notes": "Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.",
+  "readable": true,
   "fit_switch": false
  },
  "s-11-8-failure": {
@@ -1054,9 +1059,10 @@
   "chapter": "11",
   "rule": "11.9",
   "width_px": 360,
-  "alt": "Three Illustrative federal agency rules at 360 px on Newsprint, each drawn as six numbered steps with the bill tracker’s marks, and a key of the six steps, Early notice, Proposed, Comments open, Comments closed, Final rule and In effect, and of the marks. Rule 99002, Rail crossing signals: Step 3 of 6: Comments open. The agency proposed the rule on April 11 with no early notice, and comments are open until May 12. Steps: 1 Early notice never happened; 2 Proposed done; 3 Comments open you can take part now; 4 Comments closed not yet; 5 Final rule not yet; 6 In effect not yet. You can take part now: Send the agency a written comment by May 12. Rule 99004, Grain dust limits: In effect since August 1. Issued without advance comment. The agency takes comments until September 30 and may change the rule after it reads them. Steps: 1 Early notice never happened; 2 Proposed never happened; 3 Comments open never happened; 4 Comments closed never happened; 5 Final rule done; 6 In effect done. Rule 99006, Ferry life vest checks: Withdrawn by the agency on February 20. The agency published a notice withdrawing its proposed rule after comments closed. Steps: 1 Early notice done; 2 Proposed done; 3 Comments open done; 4 Comments closed stopped; 5 Final rule not yet; 6 In effect not yet.",
+  "alt": "Three agency rules, each as a card with its six steps in a list, and the key under them.",
   "illustrative": true,
-  "notes": "",
+  "notes": "Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.",
+  "readable": true,
   "fit_switch": false
  },
  "s-11-9-failure": {
@@ -1090,7 +1096,7 @@
   "chapter": "11",
   "rule": null,
   "width_px": null,
-  "alt": "The 18 utility icons, each drawn at 24 px and then at 16 px from its own 16 px drawing, with its name and the word that goes beside it. Close: Close, or Close the menu where two things could close. Menu: Menu. Arrow: Next page; mirrored, Previous page; turned up or down, the order a column is sorted in. Chevron: The row’s own words; down while closed, up while open. Download: Download, then the file, its type and its size. Another site: After a link’s last word, with the hidden words “(another site)”. Search: The field’s label, such as Search the symbols. Filter: Filters, and how many are on. Copy: Copy, and what it copies. Play: Play, or Play again once the run has ended. Pause: Pause, on the same button while it plays. Reset: Reset or Start over, with its object, such as Reset the loop. Error: Error, then the fix, such as Enter a ZIP code with five digits. Success: What happened, such as You’re signed up. Selected check: A chip’s own word, while the chip is on. View full size: View the map full size. Sort: Beside a column heading’s word. Warning: Warning, then the notice, such as Warning: Checked April 20.",
+  "alt": "The 18 utility icons in a list, each drawn at two sizes with its name and the word that goes beside it.",
   "illustrative": false,
   "notes": "A readable list (D2-255) of the 18 finals in the audit’s order, drawn from the sprite: oa-sym-u-<name>-24px and -16px (DR-161 to DR-178).",
   "readable": true

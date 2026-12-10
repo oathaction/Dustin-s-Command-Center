@@ -35,7 +35,7 @@
       "title": "Build every page and product to WCAG 2.2 at level AA.",
       "rule": [
         "WCAG 2.2 sets 55 success criteria at levels A and AA: 31 at A and 24 at AA, six of them new in 2.2. Build every page and product we publish to meet all of them. The list below gives each criterion in W3C’s own words and the rule in this guide that meets it.",
-        "Today a rule meets 46 criteria and two more in part. Two are gaps, each named with the chapter that owes it, and five govern things no product does yet, such as live video or accounts. A gap is open work, and a page that meets the criterion on its own still meets it."
+        "Today a rule states what 50 of the criteria ask, and five govern things no product does yet, such as live video or accounts. Whether a page passes is for the checks to find, and Rule 19.8 reports what they found."
       ],
       "tokens": [],
       "why": {
@@ -46,7 +46,7 @@
       },
       "correct": {
         "specimen": "s-19-criteria",
-        "caption": "All 55 criteria in W3C’s words, live. Search by number, name or word, or show only the gaps; the line above the list says how many show."
+        "caption": "All 55 criteria in W3C’s words, live. Search by number, name or word, or show only those met or those not used today; the line above the list says how many show."
       },
       "failure": {
         "specimen": "s-19-1-failure",
@@ -67,11 +67,7 @@
         },
         {
           "label": "Met today",
-          "value": "46 by a rule, 2 in part"
-        },
-        {
-          "label": "Gaps",
-          "value": "2, owed by chapters 02 and 18"
+          "value": "50 by a rule"
         },
         {
           "label": "Not used today",
@@ -327,7 +323,7 @@
       "id": "19.7",
       "title": "Check every page against the verification matrix.",
       "rule": [
-        "The matrix holds 15 checks. Each shows one thing, such as a keyboard path or a color pair, and each has its own method, because no single tool sees them all. A page is ready when every check that applies to it has run and passed, and its results are written down as Rule 19.8 sets."
+        "The matrix holds 20 checks. Each shows one thing, such as a keyboard path or a color pair, and each has its own method, because no single tool sees them all. A page is ready when every check that applies to it has run and passed, and its results are written down as Rule 19.8 sets."
       ],
       "tokens": [],
       "why": {
@@ -420,7 +416,7 @@
       "id": "19.9",
       "title": "Before launch, run the device script on real devices.",
       "rule": [
-        "Four short scripts check what no automated test can: a real screen reader on each of four common platforms, and a Windows contrast theme. Each step says what to press, and the ten things to listen for say what a pass sounds like, so anyone can run them with no training."
+        "Five short scripts check a page on real devices: a screen reader on each of four common platforms, the Windows contrast themes, larger text in a browser and voice control on a phone. Each step says what to press, and the ten things to listen for say what a pass sounds like, so anyone can run them with no training."
       ],
       "tokens": [],
       "why": {
@@ -431,7 +427,7 @@
       },
       "correct": {
         "specimen": "s-19-devices",
-        "caption": "The four scripts and the ten things to listen for."
+        "caption": "The five scripts and the ten things to listen for."
       },
       "failure": {
         "specimen": "s-19-9-failure",
@@ -440,7 +436,7 @@
       "specs": [
         {
           "label": "Devices",
-          "value": "iPhone with VoiceOver; Android with TalkBack; Windows with NVDA and a contrast theme; Mac with VoiceOver"
+          "value": "iPhone with VoiceOver and Voice Control; Android with TalkBack; Windows with NVDA and its contrast themes; Mac with VoiceOver; any computer with larger text"
         },
         {
           "label": "When",
@@ -491,6 +487,6 @@
     "Source: W3C Web Accessibility Initiative, “Understanding Success Criterion 4.1.1: Parsing (Obsolete and removed)”, w3.org/WAI/WCAG22/Understanding/parsing.html, no page date, retrieved November 11, 2026. Behind the line on 4.1.1 under Rule 19.1’s list.",
     "Source: W3C Web Accessibility Initiative, “How to Meet WCAG 2.2 (Quick Reference)”, w3.org/WAI/WCAG22/quickref, no page date, retrieved November 10, 2026.",
     "Source: Deque Systems, axe-core’s command line, the package @axe-core/cli 4.14.0 on npmjs.com, published October 15, 2026, retrieved November 11, 2026. Its <code>--tags</code>, <code>--rules</code> and <code>--exit</code> options are behind the commands in Rule 19.7’s matrix.",
-    "Further reading for Rule 19.9, each maker’s own guide, each retrieved November 11, 2026: Apple, “Turn on and practice VoiceOver on iPhone”, support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios; Apple, “VoiceOver User Guide for Mac”, support.apple.com/guide/voiceover/welcome/mac; Google, “Get started on Android with TalkBack”, support.google.com/accessibility/android/answer/6283677; NV Access, “NVDA 2026.3.1 User Guide”, download.nvaccess.org/documentation/userGuide.html; Microsoft, “Change color contrast in Windows”, support.microsoft.com/en-us/accessibility/windows/change-color-contrast-in-windows. We wrote the steps from these makers’ menus as we know them and did not check them on a device; makers rename menus between versions."
+    "Further reading for Rule 19.9, each maker’s own guide, each retrieved November 11, 2026: Apple, “Turn on and practice VoiceOver on iPhone”, support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios; Apple, “VoiceOver User Guide for Mac”, support.apple.com/guide/voiceover/welcome/mac; Google, “Get started on Android with TalkBack”, support.google.com/accessibility/android/answer/6283677; NV Access, “NVDA 2026.3.1 User Guide”, download.nvaccess.org/documentation/userGuide.html; Microsoft, “Change color contrast in Windows”, support.microsoft.com/en-us/accessibility/windows/change-color-contrast-in-windows; and, retrieved December 10, 2026: Google, “Change text, image & video sizes (zoom)”, support.google.com/chrome/answer/96810; Apple, “Use Voice Control on your iPhone, iPad, or iPod touch”, support.apple.com/en-us/111778. We wrote the steps from these makers’ menus as we know them and did not check them on a device; makers rename menus between versions."
   ]
 }

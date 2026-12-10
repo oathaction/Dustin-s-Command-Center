@@ -49,6 +49,26 @@
 //   partOrder          every chapter sits under its own part's opener, and that opener links to it (D2-324)
 //   ruleRefs           every rule a citation names ("Rule 05.2", "Rules 05.3 and 05.5", "Rules 08.4 to 08.8") exists
 //                      when its chapter's rules are in the page, so an old chapter 08 number cannot hide (D2-325)
+// Added in Apply 1 (December 10, 2026), read at every width (apply1Audit, findAudit):
+//   checkMark          no check mark character in the page's text, since the embedded fonts hold none (FE13-03); the check
+//                      of every correct label and every "Use instead" label is an empty span the shell draws as a mask
+//   sizeSwitch         every True size / Fit to window switch is Rule 18.3's radio group: a fieldset whose legend names it
+//                      and two radios whose name no other plate shares; a plate's head holds no pressed button (FE10-15)
+//   skipSpecimen       a stage that holds more than 20 Tab stops as built carries "Skip this specimen", last in its plate's
+//                      head, and the link lands on that plate's caption, which can take focus (FE10-21)
+//   skipFailure        every "Skip to the failure case" link lands on a failure plate the page holds (FE6-13)
+//   menuEarly          the menu's dialog stands straight after the masthead, with its short script after it, so Menu
+//                      answers before the long script runs (FE6-07)
+//   findRule           the guide's own search (B33): two copies with their own ids, one showing at a time, none still
+//                      hidden once the script has run; a visible label, a field of type search described by its hint, a
+//                      status region that is in the page and empty, a named list with no heading in it. Typed into: a
+//                      rule's number brings a link to that rule and a count that matches the links; a word no rule holds
+//                      brings the advice and no list; Escape empties the field and, in the menu, leaves the dialog open
+//   loadingAid         at rest the root carries no oa-loading, no chapter carries oa-live and no chapter is skipped
+//                      (content-visibility), so the page stands as a page with no aid (FE6-05 under ruling R5). Every
+//                      context this script opens sets window.oaAid, so each check reads the page a reader gets, and each
+//                      load waits for the aid's pass to end before it measures
+//   colophonRow        the colophon holds the Editorial commitment row with the line word for word (FE13-01)
 // Added in the apply pass's fix pass (November 7, 2026):
 //   fitFloor           every plate whose True size / Fit to window switch shows is set to Fit to window, and its
 //                      smallest rendered text (HTML text times the fit scale, SVG text at its drawn size) must stay at
@@ -177,6 +197,18 @@ const { chromium } = require('playwright');
 // Chat 16 (D4-1364): every page load waits up to 180 s. The 15.4 MB page once took past Playwright's 30 s default to load
 // in the key paths' fresh pages (17:00 UTC), and the check stopped; the wait changes no test
 const NAV_TIMEOUT = 180000;
+// Apply 1 (FE6-05 under ruling R5): the page turns its loading aid off for a browser a test tool drives, unless the tool
+// sets window.oaAid first. This script sets it in every context, so it checks the page as a reader's browser gets it,
+// and atRest waits, after each load, until the aid's pass has released every chapter. A page built before the aid, or a
+// browser where the aid stays off, is at rest at once.
+function withAid(browser) {
+  const make = browser.newContext.bind(browser);
+  browser.newContext = async (o) => { const ctx = await make(o); await ctx.addInitScript(() => { window.oaAid = 1; }); return ctx; };
+  return browser;
+}
+async function atRest(page) {
+  await page.waitForFunction(() => !document.documentElement.classList.contains('oa-loading'), null, { timeout: NAV_TIMEOUT });
+}
 
 const ROOT = path.resolve(__dirname, '../../../..');
 const AXE_CANDIDATES = [process.env.AXE_PATH, path.join(ROOT, 'work/build/node_modules/axe-core/axe.min.js'),
@@ -1750,7 +1782,7 @@ async function codeMatch(page) {
 // codeMatch on a page of its own, loaded fresh (D2-1470)
 async function codeMatchFresh(ctx, file) {
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the fonts' requests may linger; the page itself has loaded
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
@@ -1890,12 +1922,20 @@ async function focusAudit(page, stops) {
     if (i === 0) await page.evaluate(() => { const s = document.getElementById('oa-focus-start'); if (s) s.remove(); });
     const r = await page.evaluate(() => {
       const el = document.activeElement; if (!el || el === document.body) return null;
-      const cs = getComputedStyle(el);
+      // Apply 1: a native radio laid invisible over its face draws its ring on the face (Rule 18.3), and a search field
+      // draws its ring around its whole box (Rule 18.15); the ring is read where the control draws it
+      let ringEl = el;
+      if (el.matches('input')) {
+        const face = el.nextElementSibling, box = el.closest('.find-box');
+        if (getComputedStyle(el).opacity === '0' && face && getComputedStyle(face).outlineStyle !== 'none') ringEl = face;
+        else if (box && getComputedStyle(el).outlineStyle === 'none' && getComputedStyle(box).outlineStyle !== 'none') ringEl = box;
+      }
+      const cs = getComputedStyle(ringEl);
       const { parse, ratio, bgBehind } = window.__sb;
       const oc = parse(cs.outlineColor);
       // the ring reads against the ground beside it: outside the box, or the box's own fill where the box is opaque
       const own = parse(cs.backgroundColor);
-      const grounds = [parseFloat(cs.outlineOffset) < 0 ? bgBehind(el) : bgBehind(el.parentElement || el)].concat(own && own.a > 0.5 ? [own] : []);
+      const grounds = [parseFloat(cs.outlineOffset) < 0 ? bgBehind(ringEl) : bgBehind(ringEl.parentElement || ringEl)].concat(own && own.a > 0.5 ? [own] : []);
       const contrast = oc ? Math.round(Math.max(...grounds.map((g) => ratio(oc, g))) * 100) / 100 : 0;
       const ring = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 && contrast >= 3;
       const r = el.getBoundingClientRect(); const head = document.querySelector('.masthead');
@@ -2007,7 +2047,7 @@ const KEY_STEP_READ = ({ stageSel, step }) => {
 async function keyPaths(browser, file, widths, opts = {}) {
   const probe = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const pg = await probe.newPage();
-  await pg.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+  await pg.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(pg);
   const sets = await pg.evaluate(() => [...document.querySelectorAll('.plate--code[data-code-set]')].map((f) => ({ set: f.getAttribute('data-code-set'), themes: [...f.querySelectorAll('.code-stage[data-code-theme]')].map((s) => s.getAttribute('data-code-theme')) })));
   // R4-5: a specimen stage that names a keys file is walked once, as it draws (no theme)
   const specs = await pg.evaluate(() => [...document.querySelectorAll('.plate-stage[data-oa-keys]')].map((st) => ({ set: st.getAttribute('data-oa-keys'), themes: [null], spec: true })));
@@ -2032,7 +2072,7 @@ async function keyPaths(browser, file, widths, opts = {}) {
             try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: no, write: no, readText: no }, configurable: true }); } catch (e) { /* the page keeps its own */ }
           });
         }
-        await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+        await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
         await page.evaluate(() => document.fonts.ready);
         if (opts.mutate) await page.evaluate(opts.mutate);
         for (const theme of themes.filter((t) => !p.themes || p.themes.includes(t))) {
@@ -2075,7 +2115,7 @@ async function motionAudit(browser, file, opts = {}) {
   const open = async (reduced) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: reduced ? 'reduce' : 'no-preference' });
     const page = await ctx.newPage();
-    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
     await page.evaluate(() => document.fonts.ready);
     if (opts.mutate) await page.evaluate(opts.mutate);
     return { ctx, page };
@@ -2179,7 +2219,7 @@ async function redPrussian(browser, file, opts = {}) {
   const out = { stages: 0, captured: 0, forms: 0, sends: 0, exempt: 0, hits: [] };
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
   await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   if (opts.mutate) await page.evaluate(opts.mutate);
@@ -2439,6 +2479,175 @@ async function paletteSpec(page, version) {
   return r;
 }
 
+// ------------------------------------------------------------------------------------------------ Apply 1
+// The shell pass, read from the page as it stands (the header lists each test).
+async function apply1Audit(page) {
+  return page.evaluate(() => {
+    const problems = [], add = (key, why) => problems.push({ key, why });
+    const out = { problems, correctLabels: 0, switches: 0, skipLinks: 0, longStages: [] };
+    // checkMark
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let marks = 0, first = null;
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.textContent.includes('\u2713')) continue;
+      const el = n.parentElement; if (el && el.closest('script, style')) continue;
+      marks++; if (!first) first = (el.closest('figure, section') || el).id || el.tagName;
+    }
+    if (marks) add('checkMark', `${marks} check mark character(s) in the page's text, first in ${first}; the embedded fonts hold none, so each reader's device would draw its own (FE13-03)`);
+    for (const g of document.querySelectorAll('.plate--correct > .plate-head .plate-glyph, .plate-use > span[aria-hidden]')) {
+      out.correctLabels++;
+      const cs = getComputedStyle(g), mask = cs.maskImage || cs.webkitMaskImage || 'none', r = g.getBoundingClientRect();
+      const where = (g.closest('figure') || {}).id || 'a label';
+      if (g.textContent !== '') { add('checkMark', `${where}: the check's span holds "${g.textContent.slice(0, 8)}"; it stays empty and the shell draws the check (FE13-03)`); continue; }
+      if (g.getAttribute('aria-hidden') !== 'true') add('checkMark', `${where}: the check's span is not hidden from a screen reader`);
+      if (!/^url\(/.test(mask)) add('checkMark', `${where}: the check's span carries no mask, so it draws nothing or a filled box`);
+      else if (r.width && (r.width < 12 || r.height < 12 || Math.abs(r.width - r.height) > 0.5)) add('checkMark', `${where}: the check's box is ${Math.round(r.width)} by ${Math.round(r.height)} px; it is a square of 12 px or more`);
+    }
+    // sizeSwitch
+    const names = {};
+    for (const sw of document.querySelectorAll('.fit-switch')) {
+      out.switches++;
+      const where = (sw.closest('figure') || {}).id || 'a plate', why = [];
+      const leg = sw.firstElementChild, radios = [...sw.querySelectorAll('input[type="radio"]')];
+      if (sw.tagName !== 'FIELDSET') why.push('it is not a fieldset');
+      if (!leg || leg.tagName !== 'LEGEND' || leg.textContent.trim() !== 'Size of this specimen') why.push('its first child is not the legend "Size of this specimen"');
+      if (radios.length !== 2 || radios[0].value !== 'true' || radios[1].value !== 'fit') why.push('it does not hold the two radios, True size then Fit to window');
+      else {
+        if (radios[0].name !== radios[1].name || !radios[0].name) why.push('its two radios do not share a name');
+        if (!radios.every((r) => r.closest('label') && r.closest('label').textContent.trim())) why.push('a radio has no label');
+        if (radios.filter((r) => r.checked).length !== 1) why.push('it does not hold exactly one checked radio');
+        names[radios[0].name] = (names[radios[0].name] || 0) + 1;
+      }
+      if (sw.hasAttribute('role') || sw.hasAttribute('aria-label')) why.push('it carries a role or an aria-label; the legend names it');
+      if (why.length) add('sizeSwitch', `${where}: the size switch is not Rule 18.3's radio group: ${why.join('; ')} (FE10-15)`);
+    }
+    const shared = Object.keys(names).filter((k) => names[k] > 1);
+    if (shared.length) add('sizeSwitch', `${shared.length} radio name(s) shared by more than one plate's switch, first ${shared[0]}; the arrow keys would jump between plates`);
+    const pressed = document.querySelector('.plate-head [aria-pressed]');
+    if (pressed) add('sizeSwitch', `${(pressed.closest('figure') || {}).id || 'a plate'}: a pressed button in the plate's head; the size switch is a radio group (FE10-15)`);
+    // skipSpecimen: the Tab stops a stage holds as built
+    const FOCUS = 'a[href], button, select, textarea, input:not([type="hidden"]), summary, [tabindex], [contenteditable]:not([contenteditable="false"]), audio[controls], video[controls]';
+    const stops = (stage) => {
+      const seen = new Set(); let n = 0;
+      for (const el of stage.querySelectorAll(FOCUS)) {
+        if (el.disabled || el.closest('[inert], [hidden]')) continue;
+        const ti = el.getAttribute('tabindex'); if (ti !== null && parseInt(ti, 10) < 0) continue;
+        if (ti === null && !el.matches('a[href], button, select, textarea, input, summary, [contenteditable], audio, video')) continue;
+        const shut = el.closest('details:not([open])');
+        if (shut && !(el.tagName === 'SUMMARY' && el.parentElement === shut && !shut.parentElement.closest('details:not([open])'))) continue;
+        if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
+        if (el.type === 'radio' && el.name) { if (seen.has(el.name)) continue; seen.add(el.name); }
+        n++;
+      }
+      return n;
+    };
+    for (const fig of document.querySelectorAll('figure.plate:not(.plate--code)')) {
+      const stage = fig.querySelector('.plate-stage'); if (!stage) continue;
+      const n = stops(stage), link = fig.querySelector(':scope > .plate-head > a.skip-spec');
+      if (n > 20) out.longStages.push([fig.id, n, !!link]);
+      if (n > 20 && !link) add('skipSpecimen', `${fig.id}: its stage holds ${n} Tab stops and its head carries no "Skip this specimen" (FE10-21)`);
+      if (!link) continue;
+      out.skipLinks++;
+      const cap = document.getElementById((link.getAttribute('href') || '').slice(1)), why = [];
+      if (link.textContent.trim() !== 'Skip this specimen') why.push(`its words are "${link.textContent.trim().slice(0, 30)}"`);
+      if (link.parentElement.lastElementChild !== link) why.push('it is not last in the plate\'s head');
+      if (!cap || cap.tagName !== 'FIGCAPTION' || cap.parentElement !== fig) why.push('it does not land on this plate\'s caption');
+      else if (cap.getAttribute('tabindex') !== '-1') why.push('the caption it lands on cannot take focus (tabindex="-1")');
+      if (why.length) add('skipSpecimen', `${fig.id}: "Skip this specimen": ${why.join('; ')} (FE10-21)`);
+    }
+    // skipFailure
+    for (const a of document.querySelectorAll('.plate-head > a.plate-skip')) {
+      const t = document.getElementById((a.getAttribute('href') || '').slice(1)), fig = a.closest('figure');
+      if (!t || !t.matches('figure.plate--failure, figure.plate--avoid') || t === fig) add('skipFailure', `${fig ? fig.id : 'a plate'}: "Skip to the failure case" goes to ${a.getAttribute('href')}, which is no failure plate on the page (FE6-13)`);
+    }
+    // menuEarly
+    const head = document.querySelector('header.masthead'), menu = document.getElementById('menu');
+    if (head && menu) {
+      const after = menu.nextElementSibling;
+      if (head.nextElementSibling !== menu) add('menuEarly', 'the menu\'s dialog does not stand straight after the masthead, so Menu waits for the whole page to parse (FE6-07)');
+      else if (!after || after.tagName !== 'SCRIPT' || !/showModal/.test(after.textContent)) add('menuEarly', 'no short script follows the menu\'s dialog to open it before the long script runs (FE6-07)');
+    }
+    // loadingAid
+    const root = document.documentElement, chapters = [...document.querySelectorAll('section.chapter')];
+    const skipped = chapters.filter((c) => getComputedStyle(c).contentVisibility !== 'visible');
+    if (root.classList.contains('oa-loading') || document.querySelector('.oa-live') || skipped.length) add('loadingAid', `at rest the page still carries the loading aid: oa-loading ${root.classList.contains('oa-loading') ? 'on the root' : 'off'}, ${document.querySelectorAll('.oa-live').length} chapter(s) marked oa-live, ${skipped.length} of ${chapters.length} chapters the browser may skip (FE6-05, ruling R5)`);
+    out.aid = { offered: typeof window.oaAid !== 'undefined', chapters: chapters.length };
+    // colophonRow
+    const rows = [...document.querySelectorAll('#colophon .colophon-list > div')].map((d) => [(d.querySelector('dt') || {}).textContent || '', (d.querySelector('dd') || {}).textContent || '']);
+    if (rows.length) {
+      const i = rows.findIndex((r) => r[0].trim() === 'Editorial commitment'), j = rows.findIndex((r) => r[0].trim() === 'Approval');
+      if (i < 0) add('colophonRow', 'the colophon holds no Editorial commitment row (FE13-01)');
+      else if (!rows[i][1].includes('Clarity is our duty. Action is our promise.')) add('colophonRow', 'the colophon\'s Editorial commitment row does not hold the line word for word (FE13-01)');
+      else if (j >= 0 && i !== j - 1) add('colophonRow', 'the Editorial commitment row does not stand straight above Approval (FE13-01)');
+    }
+    return out;
+  });
+}
+
+// The guide's own search, "Find a rule" (B33): its parts, then typed into, in the copy that shows at this width.
+async function findAudit(page) {
+  const problems = [], add = (why) => problems.push({ key: 'findRule', why });
+  const info = await page.evaluate(() => {
+    const all = [...document.querySelectorAll('search.find')], why = [], ids = new Set();
+    for (const f of all) {
+      const which = f.classList.contains('find--bar') ? 'the masthead\'s search' : 'the menu\'s search';
+      const input = f.querySelector('input'), label = input && input.labels && input.labels[0], status = f.querySelector('.find-status'), list = f.querySelector('.find-list'), clear = f.querySelector('.find-clear');
+      if (f.hidden) why.push(`${which} still carries hidden after the script has run`);
+      if (!input || input.type !== 'search') { why.push(`${which} holds no field of type search`); continue; }
+      if (!label || label.textContent.trim() !== 'Find a rule') why.push(`${which} has no visible label "Find a rule"`);
+      if (input.hasAttribute('placeholder')) why.push(`${which} carries a placeholder; the label names the field`);
+      const hint = document.getElementById(input.getAttribute('aria-describedby') || '');
+      if (!hint || !f.contains(hint) || !hint.textContent.trim()) why.push(`${which}: the field is not described by a hint inside the search`);
+      if (!status || status.getAttribute('role') !== 'status') why.push(`${which} has no status region`);
+      else if (status.textContent !== '') why.push(`${which}: the status region holds words before anything is typed`);
+      if (!list || !list.getAttribute('aria-label')) why.push(`${which}: the list of results has no name`);
+      if (!clear || clear.getAttribute('aria-label') !== 'Clear the search') why.push(`${which} has no "Clear the search" control`);
+      if (f.querySelector('h1, h2, h3, h4, h5, h6')) why.push(`${which} holds a heading`);
+      if (f.hasAttribute('role') || f.hasAttribute('aria-label')) why.push(`${which} carries a role or a name; the search element is the landmark`);
+      for (const el of f.querySelectorAll('[id]')) { if (ids.has(el.id)) why.push(`the id ${el.id} stands in both copies`); ids.add(el.id); }
+    }
+    const shown = all.filter((f) => f.getClientRects().length);
+    const bar = document.querySelector('.find--bar'), menuBtn = document.getElementById('menubtn');
+    const n = document.querySelector('.rule .rid-n');
+    return { copies: all.length, shown: shown.length, bar: !!bar && bar.getClientRects().length > 0, menuBtn: !!menuBtn && menuBtn.getClientRects().length > 0, why, rule: n ? n.textContent.trim() : null };
+  });
+  if (!info.copies) return { problems, copies: 0 };   // a page built before the search
+  info.why.forEach(add);
+  if (info.copies !== 2) add(`the page holds ${info.copies} copies of the search; it holds two, the masthead's and the menu's`);
+  if (info.shown > 1) add(`${info.shown} search landmarks show at once; one shows at a time`);
+  const inMenu = !info.bar;
+  if (inMenu && !info.menuBtn) { add('no copy of the search can be reached at this width: the masthead\'s does not show and neither does Menu'); return { problems, copies: info.copies }; }
+  if (inMenu) { await page.click('#menubtn'); await page.waitForTimeout(150); }
+  const sel = inMenu ? '.find--menu input' : '.find--bar input';
+  const read = () => page.evaluate((sel) => { const i = document.querySelector(sel), f = i.closest('search'), list = f.querySelector('.find-list');
+    return { value: i.value, status: f.querySelector('.find-status').textContent, hrefs: [...list.querySelectorAll('a')].map((a) => a.getAttribute('href')), listHidden: list.hidden || !list.getClientRects().length,
+      clearShown: !f.querySelector('.find-clear').hidden, focus: document.activeElement === i, menuOpen: !!(document.getElementById('menu') || {}).open }; }, sel);
+  const shownNow = await page.evaluate((sel) => document.querySelector(sel).getClientRects().length > 0, sel);
+  if (!shownNow) { add(`${inMenu ? 'the menu\'s' : 'the masthead\'s'} search does not show, so no reader can reach it`); return { problems, copies: info.copies }; }
+  const out = { problems, copies: info.copies, copy: inMenu ? 'menu' : 'masthead' };
+  if (info.rule) {
+    await page.fill(sel, info.rule); await page.waitForTimeout(380);
+    const r = await read(); out.byNumber = { asked: info.rule, status: r.status, links: r.hrefs.length };
+    const m = /^(\d+) rules? match(?:es)? \u201c(.*)\u201d\.$/.exec(r.status);
+    if (!r.hrefs.includes('#rule-' + info.rule.replace('.', '-'))) add(`typing the rule number ${info.rule} brings no link to that rule`);
+    if (!m || +m[1] !== r.hrefs.length || m[2] !== info.rule) add(`after typing ${info.rule} the status line reads "${r.status.slice(0, 60)}" beside ${r.hrefs.length} link(s); it gives the count and the typed words`);
+    if (r.listHidden) add('the list of results does not show while rules match');
+    if (!r.clearShown) add('Clear the search does not show while the field holds text');
+    if (!r.focus) add('focus left the field while the results were written');
+  }
+  await page.fill(sel, 'zzqxj'); await page.waitForTimeout(380);
+  const none = await read(); out.none = none.status;
+  if (none.status !== 'No rule matches \u201czzqxj\u201d. Check the spelling or try one word.') add(`a word no rule holds brings the status line "${none.status.slice(0, 70)}"; it gives the advice in the same line`);
+  if (none.hrefs.length || !none.listHidden) add('a word no rule holds still shows a list of results');
+  await page.press(sel, 'Escape'); await page.waitForTimeout(120);
+  const esc = await read();
+  if (esc.value !== '' || esc.status !== '' || !esc.focus) add('Escape did not empty the field and its status line with focus kept in the field');
+  if (inMenu && !esc.menuOpen) add('Escape in a field that holds text closed the menu; the first Escape empties the field and the dialog stays open');
+  if (inMenu) { await page.keyboard.press('Escape'); await page.waitForTimeout(150); if ((await read()).menuOpen) add('a second Escape, with the field empty, did not close the menu'); }
+  await page.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0, 0); });
+  return out;
+}
+
 async function checkPage(browser, file, widths, opts = {}) {
   const report = { file: path.relative(ROOT, file), checked: new Date().toISOString(), axe: AXE ? path.relative(ROOT, AXE) : null, runs: [], failures: [] };
   // Gate 2 (D2-1697): a page that carries its fonts may ask no outside host for anything
@@ -2459,7 +2668,7 @@ async function checkPage(browser, file, widths, opts = {}) {
     page.on('pageerror', (e) => errors.push(String(e.message || e).slice(0, 200)));
     // Round 1: the page's own load event first. At 9 MB the parser outlasts the network's 500 ms of quiet, so networkidle
     // alone hands the checks a page whose last chapters are not yet in the DOM; then the fonts and other requests settle.
-    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the fonts' requests may linger; the page itself has loaded
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
@@ -2552,6 +2761,11 @@ async function checkPage(browser, file, widths, opts = {}) {
     }
     a.frames = await frameAudit(page);
     a.fit = await fitAudit(page);
+    // Apply 1: the shell pass and the guide's own search
+    a.apply1 = await apply1Audit(page);
+    for (const pr of a.apply1.problems) failsSwitch.push({ key: pr.key, msg: `${width}: ${pr.why}` });
+    a.find = await findAudit(page);
+    for (const pr of a.find.problems) failsSwitch.push({ key: pr.key, msg: `${width}: Find a rule: ${pr.why} (B33)` });
     const fails = failuresFrom(a, width);
     fails.push(...failsSwitch);
     const sb = { audit: await sbAudit(page) };
@@ -2625,7 +2839,7 @@ async function checkPage(browser, file, widths, opts = {}) {
   for (const [width, dpr] of (opts.hiDpi || [])) {
     const ctx = await browser.newContext({ viewport: { width, height: { 1440: 900, 390: 844 }[width] || 900 }, deviceScaleFactor: dpr });
     const page = await ctx.newPage();
-    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+    await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});   // the fonts' requests may linger; the page itself has loaded
     await page.evaluate(() => document.fonts.ready);
     if (opts.mutate) await page.evaluate(opts.mutate);
@@ -2689,7 +2903,7 @@ async function fontsLocal(browser, file, width, opts = {}) {
   const blocked = [];
   await ctx.route(/^https?:/, (route) => { blocked.push(route.request().url().slice(0, 120)); route.abort(); });
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
   await page.evaluate(() => document.fonts.ready);
   if (opts.mutate) { await page.evaluate(opts.mutate); await page.waitForTimeout(600); await page.evaluate(() => document.fonts.ready); }
   const r = await page.evaluate(async (faces) => {
@@ -2731,7 +2945,7 @@ async function fontsLocal(browser, file, width, opts = {}) {
 async function startAudit(browser, file, width, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: { 1440: 900, 1024: 768, 390: 844, 360: 780 }[width] || 900 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT });
+  await page.goto('file://' + file, { waitUntil: 'load', timeout: NAV_TIMEOUT }); await atRest(page);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   if (opts.mutate) await page.evaluate(opts.mutate);
@@ -2854,6 +3068,24 @@ function masterPlayer({ frame0 = 'end', resetAtRest = true, runs = true, endFram
 // ------------------------------------------------------------------------------------------------ self-test
 // Each plant puts one fault into a fresh copy of the demo build and names the test that must catch it.
 const PLANTS = [
+  // Apply 1 (December 10, 2026): the shell pass, the search and the loading aid
+  { key: 'checkMark', fault: 'a check mark character in a caption, which the embedded fonts do not hold (FE13-03)', js: () => { document.querySelector('.plate-cap').append(' \u2713'); } },
+  { key: 'checkMark', fault: 'a correct label whose check is a character again (FE13-03)', js: () => { document.querySelector('.plate--correct .plate-glyph').textContent = '\u2713'; } },
+  { key: 'checkMark', fault: 'a correct label whose check has lost its mask, so it draws a filled box (FE13-03)', js: () => { document.querySelector('.plate--correct .plate-glyph').style.cssText = '-webkit-mask:none;mask:none'; } },
+  { key: 'sizeSwitch', fault: 'a size switch with no legend to name it (FE10-15)', js: () => { document.querySelector('.fit-switch legend').remove(); } },
+  { key: 'sizeSwitch', fault: 'a size switch drawn as two pressed buttons again (FE10-15)', js: () => { const sw = document.querySelector('.fit-switch'); sw.outerHTML = '<div class="fit-switch" role="group" aria-label="Size of this specimen" hidden><button type="button" aria-pressed="true">True size</button><button type="button" aria-pressed="false">Fit to window</button></div>'; } },
+  { key: 'sizeSwitch', fault: 'two plates whose radios share one name, so the arrow keys jump between plates (FE10-15)', js: () => { const sw = document.querySelector('.fit-switch'); sw.closest('figure').insertAdjacentHTML('afterend', '<figure class="plate plate--extra" id="fig-s-plant-twin"><div class="plate-head">' + sw.outerHTML + '</div></figure>'); } },
+  { key: 'skipSpecimen', fault: 'a stage with 25 links and no "Skip this specimen" (FE10-21)', js: () => { document.querySelector('figure.plate:not(.plate--code) .plate-stage[role="group"], figure.plate:not(.plate--code) .plate-stage').insertAdjacentHTML('beforeend', '<p>' + '<a href="#top">A link</a> '.repeat(25) + '</p>'); } },
+  { key: 'skipSpecimen', expect: false, fault: 'a stage whose 25 links sit inside a closed disclosure, no Tab stops as built (allowed: must not be flagged)', js: () => { document.querySelector('figure.plate:not(.plate--code) .plate-stage').insertAdjacentHTML('beforeend', '<details><summary>More links</summary><p>' + '<a href="#top">A link</a> '.repeat(25) + '</p></details>'); } },
+  { key: 'skipSpecimen', fault: 'a "Skip this specimen" link whose caption cannot take focus (FE10-21)', js: () => { const fig = document.querySelector('figure.plate:not(.plate--code)'); const cap = fig.querySelector('.plate-cap'); cap.id = 'cap-plant'; fig.querySelector('.plate-head').insertAdjacentHTML('beforeend', '<a class="skip-spec" href="#cap-plant">Skip this specimen</a>'); } },
+  { key: 'skipFailure', fault: 'a "Skip to the failure case" link that lands on a correct plate (FE6-13)', js: () => { const figs = document.querySelectorAll('figure.plate--correct'); figs[0].querySelector('.plate-head').insertAdjacentHTML('beforeend', `<a class="plate-skip" href="#${figs[1].id}">Skip to the failure case</a>`); } },
+  { key: 'menuEarly', fault: 'the menu\'s dialog back at the end of the page, where it waits for 15 MB to parse (FE6-07)', js: () => { document.body.append(document.getElementById('menu')); } },
+  { key: 'findRule', fault: 'the search with its status region gone (B33)', js: () => { document.querySelectorAll('.find-status').forEach((x) => x.removeAttribute('role')); } },
+  { key: 'findRule', fault: 'the search with a placeholder standing in for its label (B33)', js: () => { document.querySelectorAll('search.find').forEach((f) => { f.querySelector('label').remove(); f.querySelector('input').placeholder = 'Find a rule'; }); } },
+  { key: 'findRule', fault: 'the search still hidden after the script has run, a field no reader can reach (B33)', js: () => { document.querySelectorAll('search.find').forEach((f) => { f.hidden = true; }); } },
+  { key: 'findRule', widths: [390], fault: 'on a phone, Escape in a field that holds text closes the menu with it (B33)', js: () => { document.getElementById('find-m').addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('menu').close(); }, true); } },
+  { key: 'loadingAid', fault: 'the loading aid left on the root, so far chapters leave the accessibility tree (FE6-05, ruling R5)', js: () => { document.documentElement.classList.add('oa-loading'); } },
+  { key: 'colophonRow', fault: 'the colophon with no Editorial commitment row (FE13-01)', js: () => { [...document.querySelectorAll('#colophon .colophon-list > div')].find((d) => d.querySelector('dt').textContent.trim() === 'Editorial commitment').remove(); } },
   { key: 'h1', fault: 'a second h1', js: () => { const h = document.createElement('h1'); h.textContent = 'A second title'; document.querySelector('.chapter .ch-head').append(h); } },
   { key: 'headingOrder', fault: 'an h4 straight after a chapter h2', js: () => { const h = document.createElement('h4'); h.textContent = 'Skipped level'; document.querySelector('.chapter .ch-title').after(h); } },
   { key: 'specimenHeadings', fault: 'an h3 inside a specimen', js: () => { const h = document.createElement('h3'); h.textContent = 'Mockup headline'; document.querySelector('[data-specimen]:not([data-pending])').prepend(h); } },
@@ -3556,7 +3788,7 @@ async function selfTest() {
     '--chapters', path.join(outDir, 'no-chapters'), '--specimens', path.join(outDir, 'no-specimens')];
   if (process.env.OA_BUILD_LOCK) execFileSync('flock', [process.env.OA_BUILD_LOCK, 'python3', ...demo]);
   else execFileSync('python3', demo);
-  const browser = await chromium.launch();
+  const browser = withAid(await chromium.launch());
   const result = { checked: new Date().toISOString(), page: 'demo build (guide_build.py --demo), in a temporary folder', axe: AXE ? 'found' : 'not found', clean: null, plants: [] };
   // the clean demo: no structural, text, red or writing failure, and the exempt failure plate's 12 px gray text is skipped
   const clean = await checkPage(browser, page, [1440, 390], { skipFocus: false, hiDpi: [[1440, 2], [390, 3]] });
@@ -3601,7 +3833,7 @@ async function selfTest() {
   const file = arg ? path.resolve(arg) : '';
   if (!file || !fs.existsSync(file)) { console.error('usage: node guide_check.js <page.html> [--quick] [--no-captures] | --self-test'); process.exit(2); }
   const widths = process.argv.includes('--quick') ? [1440, 390] : [1440, 1024, 390, 360];
-  const browser = await chromium.launch();
+  const browser = withAid(await chromium.launch());
   const report = await checkPage(browser, file, widths, { captures: !process.argv.includes('--no-captures'), hiDpi: [[1440, 2], [390, 3]] });
   await browser.close();
   const outPath = path.join(path.dirname(file), `${path.basename(file, '.html')}-Guide-Check-Results.json`);

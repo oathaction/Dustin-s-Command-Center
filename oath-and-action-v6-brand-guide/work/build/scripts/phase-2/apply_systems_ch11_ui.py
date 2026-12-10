@@ -239,8 +239,9 @@ def s_icons(ctx, m):
                   f'<span class="wd">{w}</span></span></li>' for k, nm, w in ICONS)
     html = (f'<style>{css}</style><p class="hd">Each icon at 24 px, then its own 16 px drawing, with the word that goes '
             f'beside it.</p><ul class="ic">{lis}</ul>')
-    alt = ('The 18 utility icons, each drawn at 24 px and then at 16 px from its own 16 px drawing, with its name and the '
-           'word that goes beside it. ' + ' '.join(f'{nm}: {w}.' for _, nm, w in ICONS))
+    # Apply 1 (FE10-04 with FE13-06, the accessibility lead's R7): the list is live text, so its description is one
+    # sentence, the editor's, and repeats none of its rows
+    alt = f'The {len(ICONS)} utility icons in a list, each drawn at two sizes with its name and the word that goes beside it.'
     return m.spec(ctx, 's-11-icons', html, None, alt, readable=True,
                   notes='A readable list (D2-255) of the 18 finals in the audit’s order, drawn from the sprite: '
                         'oa-sym-u-<name>-24px and -16px (DR-161 to DR-178).')

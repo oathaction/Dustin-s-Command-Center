@@ -384,6 +384,10 @@ CSS = {
            f"border-radius:10px;background:var(--oa-chart-color-chip-fill);color:var(--oa-chart-color-chip-label);{LBL};"
            f"letter-spacing:0;vertical-align:.15em;margin:0 1px 0 3px}}"),
     "nw2": ".nw2{white-space:nowrap}",
+    # Apply 1 (FE2-15): the opener's quoted claim hangs its opening mark in the margin, as Rule 06.7 hangs Lora's, so the
+    # first line's first letter stands on the edge the other lines start from. The mark measures 0.59 em in Inter Tight
+    # 800 at this style's tracking of -0.01 em (0.5897 em in Chromium, at 28 px and at 22 px, December 10, 2026)
+    "hq": ".hq{text-indent:-.59em}",
     "kl": ".kl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font:var(--oa-type-body-small)}",
     "thick": ".ln .thick{fill:none;stroke:var(--oa-color-graphic-essential);stroke-width:12}",
 }
@@ -470,7 +474,7 @@ def opener(book):
             f'<div class="evr"><span class="ev">{e(GRADE["plausible"][0])}</span>{mk(2)}<span class="gr">some evidence, the '
             f'atlas’s grade for this connection</span></div>'
             f'<p class="hed">{chip("Connection", "L02")}{mk(5)}<span class="sub">in {chip("Loop", "R1")}</span></p>'
-            f'<p class="ct">“{e(first)} <span class="nw2">{e(last)}”{mk(1)}</span></p>'
+            f'<p class="ct hq">“{e(first)} <span class="nw2">{e(last)}”{mk(1)}</span></p>'
             f'<p class="ms">From {chip("Variable", "B1", ",")} {e(lc(node_title("B1")))}, to {chip("Variable", "E1", ",")} '
             f'{e(lc(node_title("E1")))}</p>'
             f'<div class="rw blk">{line_svg("plausible", 168, delay="M", sign="+")}{mk(3)}</div>'
@@ -1153,10 +1157,10 @@ def rule_13_6(book):
               f'<th scope="col">Part</th><th scope="col">Words in this line</th></tr></thead><tbody>{trs}</tbody></table>'
             + f'<div class="blk"><p class="k">A value from our systems atlas, in the same order</p><p class="src">{e(atlas_line)}</p></div>')
     book.add("s-13-6-correct", body, rule="13.6", readable=True,
-             alt=(f"A jobs chart's head and foot: the grade line {GL_BLS}, the title {title_words}, its measure line, a note that says "
-                  f"what seasonally adjusted means, and the source line, {line} A table then takes the line apart: publisher, "
-                  "title or table, observation period, geography, the copy we read, date retrieved and qualification. Under it, "
-                  "a source line for a value from our systems atlas follows the same order."),
+             # Apply 1 (FE10-04 with FE13-06, the accessibility lead's R7): the plate is live text, so its description is one
+             # sentence, the editor's, and repeats none of its words
+             alt=("The words above and below a jobs chart, from its grade line to its source line, then a table of seven rows "
+                  "that takes the source line apart."),
              notes="The source line is the payroll sidecar's september_release line for fred-payrolls-monthly-change, S14's "
                    "line less its margin sentence, read by script, never retyped. The title is level and counts no drops (D3-87, statistics M4); the three-month "
                    "average, 50.7 thousand, is read from the same file.")
@@ -1433,10 +1437,9 @@ def rule_13_9(book):
           f'{e(lc(REFORM["R-01"]["title"]))}, are separate records.</p>')
     body = s1 + s2 + s3 + f'<p class="src">Source: {e(ATLAS)}, the records named, snapshot of {SNAP}.</p>'
     book.add("s-13-9-correct", body, rule="13.9", readable=True,
-             alt=(f"Three sentences, each atlas ID in its typed chip with the record's name after it. Variable B4, "
-                  f"{lc(node_title('B4'))}, can raise Variable B6, {lc(node_title('B6'))}, through Connection L46. Loop B4, "
-                  f"{lc(LOOP['B4']['title'])}, runs through Variable C3, {lc(node_title('C3'))}. Loop R1, "
-                  f"{lc(LOOP['R1']['title'])}, and Reform R-01, {lc(REFORM['R-01']['title'])}, are separate records."),
+             # Apply 1 (FE10-04 with FE13-06, the accessibility lead's R7): the plate is live text, so its description is one
+             # sentence, the editor's, and repeats none of its words
+             alt="Three sentences in which each atlas ID sits in its typed chip with the record’s name after it.",
              notes="Chips as Rule 18.24 builds them (c-18-id-chip); every ID and name read from the atlas; B2 to B5 are the "
                    "IDs variables and loops share.")
     book.log("13.9 correct", "IDs the atlas shares across kinds", "all", level="atlas-wide")
@@ -1700,9 +1703,10 @@ def rule_13_12(book):
     body = (f'<p class="sub">Set beside {chip("Variable", "D6")}, {e(lc(node_title("D6")))}, in our systems atlas</p>'
             f'<p class="q">“{e(BRANDEIS)}”</p><p class="by">{e(attribution)}</p><p class="src">{e(src)}</p>')
     book.add("s-13-12-correct", body, rule="13.12", readable=True,
-             alt=(f"A quotation set beside Variable D6, state and local testing of reforms, in our systems atlas. In Lora Italic: "
-                  f"“{BRANDEIS}” Under it: {attribution}. The source line names the case in the United States Reports, page 311, "
-                  "via the Library of Congress, retrieved November 11, 2026."),
+             # Apply 1 (FE10-04 with FE13-06, the accessibility lead's R7): the plate is live text, so its description is one
+             # sentence, the editor's, and repeats none of its words
+             alt=("A quotation set beside a variable of our systems atlas, with who said it, where and when, and its source "
+                  "line."),
              notes=f"The words copied from the United States Reports scan at {LOC_URL}, page 311, read November 11, 2026, with "
                    "the decision date (March 21, 1932) and the dissent's running head. The Reports print “State”, as the quote "
                    "does (statistics S10). The opinion holds neither “laboratories” nor “democracy”, which the failure plate's "

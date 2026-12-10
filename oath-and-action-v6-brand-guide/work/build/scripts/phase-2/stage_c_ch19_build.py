@@ -231,7 +231,7 @@ MAP = {
     '1.4.10': ('met', ['07.6', '19.6', '18.11', '22.8'], ''),  # chat 13b: Rule 22.8
     '1.4.11': ('met', ['05.5', '17.8', '17.9', '11.2', '22.9'], ''),  # chat 13b: Rule 22.9
     '1.4.12': ('met', ['19.6'], ''),
-    '1.4.13': ('part', ['18.23', '18.6', '11.13'], 'A drawing’s readout stays in its own line and covers nothing, and menus open on a press; no rule yet sets the three conditions for words that show on hover or focus, such as a tooltip, which chapter 18 owes if a product adds one.'),
+    '1.4.13': ('met', ['18.23', '18.6', '11.13'], 'A drawing’s readout stays in its own line and covers nothing, and menus open on a press. Words or a panel that show on hover or focus can be closed with Escape, take the pointer, and stay until the reader moves away or closes them.'),  # Apply 1 (B14): Rule 18.23's row "Words or a panel that show on hover or focus"
     '2.1.1': ('met', ['18.1', '18.9', '18.23', '19.5'], 'Every rule of chapter 18 gives its keyboard path.'),
     '2.1.2': ('met', ['18.6', '18.23'], ''),
     '2.1.4': ('met', ['19.5'], ''),
@@ -242,7 +242,7 @@ MAP = {
     '2.4.2': ('met', ['20.4', '22.8', '23.23'], ''),  # chat 11: Rule 20.4; chat 13b: Rule 22.8, the email’s title (WCAG2ICT); chat 14: Rule 23.23, the PDF's title
     '2.4.3': ('met', ['20.1', '21.1', '20.2', '18.6', '18.16', '18.17', '18.21', '18.22', '18.23', '21.13'], 'Focus follows the page from the skip link to the footer, and each component says where focus goes.'),  # chat 12
     '2.4.4': ('met', ['18.5', '18.14', '11.15', '22.10'], ''),  # chat 13b: Rule 22.10
-    '2.4.5': ('part', ['21.1', '21.14', '21.8', '21.6', '18.15', '18.7', '20.1', '20.3'], 'Every atlas page has two ways in: the atlas’s views with the breadcrumb, and the indexes and chips that link each record. Chapter 20 owes a second way to an article, such as a search or its part’s list of pieces.'),  # chat 12
+    '2.4.5': ('met', ['20.3', '21.1', '21.14', '21.8', '21.6', '18.15', '18.7', '20.1'], 'On the website, each part’s page lists every piece in it, and a Site map page lists every page. Every atlas page has two ways in: the atlas’s views with the breadcrumb, and the indexes and chips that link each record.'),  # chat 12; Apply 1 (B14): Rule 20.3's row "Two ways to every page"
     '2.4.6': ('met', ['18.17', '20.7', '21.12', '21.10', '18.3', '11.13', '22.4', '22.5'], 'Each label names its control and each heading its topic: an article’s headline answers its question, and a record’s page heads with its chip and its stored title.'),  # chat 12; chat 13b: Rules 22.4 and 22.5
     '2.4.7': ('met', ['17.9', '05.4'], 'Every rule of chapter 18 draws the ring in its states.'),
     '2.4.11': ('met', ['18.6', '18.11'], ''),
@@ -253,7 +253,7 @@ MAP = {
     '2.5.7': ('met', ['19.5'], ''),
     '2.5.8': ('met', ['11.7', '18.1', '22.10'], 'Every rule of chapter 18 gives its target size.'),  # chat 13b: Rule 22.10
     '3.1.1': ('met', ['20.4', '22.8', '23.23'], ''),  # chat 11: Rule 20.4; chat 13b: Rule 22.8; chat 14: Rule 23.23, the PDF's language
-    '3.1.2': ('gap', [], 'Chapter 02 owes the writer’s rule for a passage in another language. Rule 20.4 already gives its markup.'),  # chat 11
+    '3.1.2': ('met', ['02.26', '20.4'], 'A writer names the language of each passage or phrase in another language, and Rule 20.4 gives its markup.'),  # chat 11; Apply 1 (B14): Rule 02.26's row "Another language"
     '3.2.1': ('met', ['18.3', '18.9', '20.2', '21.3', '21.13'], 'Every control acts on a press and never on focus, the website’s menu and the atlas’s questions and stepper included.'),  # chat 12
     '3.2.2': ('met', ['18.3', '18.4', '18.16'], ''),
     '3.2.3': ('met', ['18.6', '18.4'], ''),
@@ -262,7 +262,7 @@ MAP = {
     '3.3.1': ('met', ['18.17', '11.17'], ''),
     '3.3.2': ('met', ['18.17', '18.15'], ''),
     '3.3.3': ('met', ['18.17', '11.17'], ''),
-    '3.3.4': ('gap', [], 'Chapter 18 owes a rule that lets a reader check, confirm or undo a send that reaches a legislature, such as testimony, and a delete of saved items.'),
+    '3.3.4': ('met', ['18.17'], 'A send a reader cannot take back shows one review step first, a delete offers Undo, and every field checks what was typed.'),  # Apply 1 (B14): Rule 18.17's row "A send a reader cannot take back"
     '3.3.7': ('none', [], 'No form has more than one step today; chapter 18 when one does.'),
     '3.3.8': ('none', [], 'No product has accounts today; the chapter that adds them owes it.'),
     '4.1.2': ('met', ['18.1', '18.2', '18.9', '17.11'], 'Every rule of chapter 18 gives its accessible name and states.'),
@@ -270,7 +270,19 @@ MAP = {
 }
 STATUS_WORD = {'met': 'Met', 'part': 'Met in part', 'gap': 'Gap', 'none': 'Not used today'}
 # The chapters that owe each gap, and what no product does today, for Rule 19.1's specifications
-GAP_OWNERS = {'3.1.2': ['02'], '3.3.4': ['18']}  # chat 11: 1.2.1 to 1.2.5 met by chapter 16, 2.4.2, 3.1.1 and 3.2.6 by chapter 20
+GAP_OWNERS = {}  # chat 11: 1.2.1 to 1.2.5 met by chapter 16, 2.4.2, 3.1.1 and 3.2.6 by chapter 20; Apply 1 (B14): 3.1.2 by chapter 02 and 3.3.4 by chapter 18
+# Apply 1 (B14, the accessibility lead's R8): each row the four criteria now rest on, by rule and label. The build stops if a
+# chapter file no longer holds one, since a criterion reads Met only where a rule states what it asks (D2-1553)
+B14_ROWS = {'1.4.13': ('18.23', 'Words or a panel that show on hover or focus'), '2.4.5': ('20.3', 'Two ways to every page'),
+            '3.1.2': ('02.26', 'Another language'), '3.3.4': ('18.17', 'A send a reader cannot take back')}
+
+
+def check_b14_rows():
+    for crit, (rid, label) in B14_ROWS.items():
+        f = next(iter((GUIDE / 'chapters').glob(rid.split('.')[0] + '-*.json')), None)
+        rule = next((r for r in json.loads(f.read_text()).get('rules', []) if str(r['id']) == rid), None) if f else None
+        if not rule or not any(x.get('label') == label for x in rule.get('specs', [])):
+            raise SystemExit(f'{crit} reads Met through Rule {rid}’s row “{label}”, and the chapter file does not hold that row')
 NONE_WHAT = {'1.2.4': 'live captions', '1.4.2': 'sound that plays itself', '2.2.1': 'time limits',
              '3.3.7': 'forms of more than one step', '3.3.8': 'sign-in'}
 
@@ -360,6 +372,14 @@ def picture(sid, rule, body, alt, notes, fail=False, illus=True, css='', exempt=
     return spec(sid, h, rule, alt, width=width, illustrative=illus, notes=notes, exempt=exempt, scale=scale)
 
 
+def closed(counts):
+    """Apply 1 (B14, R8): True once no criterion is met in part or left as a gap. One of the two at zero and the other not
+    has no words yet, so the build stops and asks for them."""
+    if bool(counts['part']) != bool(counts['gap']):
+        raise SystemExit('one of “met in part” and “gaps” is zero and the other is not; the chapter has no words for that')
+    return not counts['part']
+
+
 def s_criteria(crit, held, own):
     rows = []
     counts = {'met': 0, 'part': 0, 'gap': 0, 'none': 0}
@@ -377,9 +397,11 @@ def s_criteria(crit, held, own):
                     f'<span class="c19-ct">{e(c["name"])}</span> <span class="c19-lv">Level {c["level"]}</span>{new}</p>'
                     f'<blockquote class="c19-q">{quote_html(c["parts"])}</blockquote><p class="c19-m">{what}</p></li>')
     total = len(crit)
+    # Apply 1 (B14, R8): a choice that could only answer "0 of 55" leaves the filter
+    shown = [(v, w) for v, w in (('all', 'All'), ('met', 'Met'), ('part', 'Met in part'), ('gap', 'Gaps'), ('none', 'Not used today'))
+             if v == 'all' or counts[v]]
     chips = ''.join(f'<label class="c19-f"><input type="radio" name="show" value="{v}"{" checked" if v == "all" else ""}>'
-                    f'<span class="c19-fw">{w}</span></label>'
-                    for v, w in (('all', 'All'), ('met', 'Met'), ('part', 'Met in part'), ('gap', 'Gaps'), ('none', 'Not used today')))
+                    f'<span class="c19-fw">{w}</span></label>' for v, w in shown)
     css = ('.c19-s{display:grid;gap:8px;margin-bottom:12px}.c19-sl{font:var(--oa-type-ui)}'
            '.c19-sb{display:flex;align-items:stretch;border:1px solid var(--edge);background:var(--oa-color-field-ground);min-height:44px;box-sizing:border-box}'
            # Apply 1 (FE10-17, with the accessibility lead's R11): the field itself stands 44 px tall and its box stays 44 px,
@@ -430,13 +452,18 @@ def s_criteria(crit, held, own):
             'Understanding page says many of the problems it covered now fail 1.3.1 or 4.1.2, so no rule here is tied to '
             'it.</p></div>' + script)
     check_printed(body)
+    if closed(counts):     # the editor's words for the day no criterion is met in part or left as a gap
+        how = (f'{counts["met"]} are met by a rule, and {counts["none"]} govern things no product does today. A search field '
+               'and a choice of All, Met or Not used today narrow the list, and a status line says how many show.')
+    else:
+        how = (f'{counts["met"]} are met by a rule, {counts["part"]} in part, {counts["gap"]} are gaps with '
+               f'the chapter that owes each, and {counts["none"]} govern things no product does today. A search field and a '
+               'choice of All, Met, Met in part, Gaps or Not used today narrow the list, and a status line says how many '
+               'show.')
     sid = spec('s-19-criteria', body, '19.1',
                f'A searchable list of the {total} WCAG 2.2 success criteria at levels A and AA, in W3C’s words. Each entry '
                'gives the number, the name, the level, a tag for the six new in 2.2, the criterion’s words, and how this '
-               f'guide meets it: {counts["met"]} are met by a rule, {counts["part"]} in part, {counts["gap"]} are gaps with '
-               f'the chapter that owes each, and {counts["none"]} govern things no product does today. A search field and a '
-               'choice of All, Met, Met in part, Gaps or Not used today narrow the list, and a status line says how many '
-               'show. A last line says 4.1.1 Parsing was removed in WCAG 2.2.',
+               f'guide meets it: {how} A last line says 4.1.1 Parsing was removed in WCAG 2.2.',
                interactive=True, notes='Live: search and a radio choice filter the list; the count goes to a polite status line (Rule 18.15).')
     return sid, counts
 
@@ -454,12 +481,17 @@ def s_opener(counts, n):
            '.c19-ox{font:var(--oa-type-caption);color:var(--sec)}')
     body = (f'<style>{BASE}{css}</style><div class="c19"><p class="c19-ot">WCAG 2.2’s {n} criteria at levels A and AA, as this '
             'guide meets them today</p><ul class="c19-og">'
+            # Apply 1 (B14, R8): a status with no criterion draws no tile, so nothing prints "0 gaps"
             + ''.join(f'<li class="c19-oc"><span class="c19-on">{counts[k]}</span><span class="c19-ow c19-ow--{k}">{e(word)}</span>'
-                      f'<span class="c19-ox">{e(why)}</span></li>' for k, word, why in tiles) + '</ul></div>')
-    return spec('s-19-opener', body, None,
-                f'Where this guide stands on WCAG 2.2’s {n} criteria at levels A and AA: {counts["met"]} met, where a rule '
-                f'states what the criterion asks; {counts["part"]} met in part; {counts["gap"]} gaps, each with the chapter '
-                f'that owes it; and {counts["none"]} not used today, since no product does what they cover yet.',
+                      f'<span class="c19-ox">{e(why)}</span></li>' for k, word, why in tiles if counts[k]) + '</ul></div>')
+    if closed(counts):     # the editor's words
+        alt = (f'Where this guide stands on WCAG 2.2’s {n} criteria at levels A and AA: {counts["met"]} met, where a rule '
+               f'states what the criterion asks, and {counts["none"]} not used today, since no product does what they cover yet.')
+    else:
+        alt = (f'Where this guide stands on WCAG 2.2’s {n} criteria at levels A and AA: {counts["met"]} met, where a rule '
+               f'states what the criterion asks; {counts["part"]} met in part; {counts["gap"]} gaps, each with the chapter '
+               f'that owes it; and {counts["none"]} not used today, since no product does what they cover yet.')
+    return spec('s-19-opener', body, None, alt,
                 notes='Chapter 19’s opener (CD-S18, D2-1550): the counts from Rule 19.1’s map, as a picture that flows with '
                       'the column at true size.')
 
@@ -508,6 +540,24 @@ MATRIX = [
     ('Diagram and chart equivalents', 'A reader who cannot see a drawing gets its connections', 'Each drawing checked for its words or table and its reading guide', '1.1.1, 1.3.1', ''),
     ('Grayscale', 'Nothing rests on color alone', 'Grayscale screenshots of every page, with each state shown', '1.4.1',
      'Paste <code>document.documentElement.style.filter = \'grayscale(1)\'</code> into the console.'),
+    # Apply 1 (B14, FE10-02; the editor's words, with the accessibility lead's R9): five checks for what is not a web
+    # page. A row carries a command only where it was run in this chat, which is veraPDF's (1.30.4, December 10, 2026).
+    # The Email row prints without 1.4.3, since the closing check measures the email's contrast in the light scheme alone
+    ('Documents', 'A PDF carries its tags, title, language, heading order, table headers and alt text',
+     'veraPDF with the PDF/UA-1 profile on every reading PDF, then a person reads the order of the tags and each picture’s alt',
+     '1.1.1, 1.3.1, 1.3.2, 2.4.2, 3.1.1',
+     '<code>verapdf -f ua1 --format xml your-file.pdf</code>, which lists each failed rule and stops with an error when one fails.'),
+    ('Email', 'An issue keeps its words with pictures off, in the dark scheme and at 200 percent',
+     'A script counts the words lost with pictures off and measures the text’s contrast in the light scheme, and a person reads the three captures',
+     '1.1.1, 1.4.4, 1.4.5', ''),
+    ('Captions and transcript', 'The captions hold every spoken word and figure and the speaker’s name, at a pace a reader can follow, and the transcript says what the screen shows',
+     'A person plays the final cut beside the caption file and the transcript, then listens once with the picture hidden, and a script reports words a minute and the shortest cue',
+     '1.2.1, 1.2.2, 1.2.3, 1.2.5', ''),
+    ('Slides', 'The deck has its title, and each slide has its title, its reading order and its alt text',
+     'A script reads the file’s titles and descriptions, and a person runs PowerPoint’s Check Accessibility',
+     '1.1.1, 1.3.1, 1.3.2, 2.4.2, 2.4.6', ''),
+    ('Social posts', 'Each picture’s alt sits in the platform’s field, and its words stand in the post',
+     'A person reads the post with the picture hidden', '1.1.1, 1.4.5', ''),
 ]
 
 
@@ -530,9 +580,10 @@ def s_matrix():
            '.c19-dl div{display:grid;grid-template-columns:minmax(6rem,9rem) 1fr;gap:8px}.c19-dl dt{color:var(--sec)}.c19-dl dd{margin:0;min-width:0}'
            '.c19-dl code{font-family:ui-monospace,monospace;font-size:0.875em;overflow-wrap:anywhere}'
            '@media (max-width:30em){.c19-dl div{grid-template-columns:1fr;gap:0}}')
+    # Apply 1 (FE10-04 with FE13-06, R7): the list is live text, so its description is one sentence, the editor's
     return spec('s-19-matrix', f'<style>{BASE}{css}</style><div class="c19"><ol class="c19-ml">{rows}</ol></div>', '19.7',
-                f'The verification matrix: {len(MATRIX)} checks, each with what it shows, its method, the WCAG 2.2 '
-                'criteria it serves and, where a tool runs it, how. ' + ' '.join(f'{c}: {m}.' for c, _, m, _, _ in MATRIX), readable=True,
+                f'The verification matrix as a numbered list of {len(MATRIX)} checks, each with what it shows, its method and '
+                'the criteria it serves.', readable=True,
                 notes='Readable: the checks and methods of the verification matrix, with what each shows.')
 
 
@@ -560,9 +611,8 @@ def s_results(res):
         n = ''.join(f'<li><b>{e(x["check"])}.</b> {e(x["why"])}</li>' for x in res['not_tested'])
         body = (f'<p class="c19-meta">{e(res["build"])}</p><p class="c19-h">Tested on {e(res["date"])}</p><ul class="c19-rl">{t}</ul>'
                 f'<p class="c19-h">Not tested</p><ul class="c19-rl">{n}</ul>')
-        alt = (f'The guide’s own results, {res["date"]}. {res["build"]} Tested: '
-               + ' '.join(f'{x["check"]}: {x["result"]}' for x in res['tested']) + ' Not tested: '
-               + ' '.join(f'{x["check"]}: {x["why"]}' for x in res['not_tested']))
+        # Apply 1 (FE10-04 with FE13-06, R7): the two lists are live text, so the description is one sentence, the editor's
+        alt = 'The guide’s own results, in two lists, Tested and Not tested.'
     return spec('s-19-results', f'<style>{BASE}{css}</style><div class="c19">{body}</div>', '19.8', alt, readable=True,
                 notes=f'Readable: printed from {RESULTS.name}, which names the runs behind each line.')
 
@@ -588,7 +638,10 @@ DEVICES = [
         'Swipe right with one finger to move to the next item, and left to go back. Each item is read aloud.',
         'Double-tap anywhere to press the item VoiceOver is on. To type, double-tap a field, type, then swipe right to move on.',
         'Go through the ten things to listen for below, and write Pass or Fail beside each with what you heard.',
-        'Press that button three times to turn VoiceOver off.']),
+        'Press that button three times to turn VoiceOver off.',
+        # Apply 1 (B14): voice control, which checks that each control answers to the words it shows (WCAG 2.5.3)
+        'Open Settings, then Accessibility, and turn on Voice Control. Say “Show names”, then say “Tap” and the words on a '
+        'control. Each control answers to the words it shows. Turn Voice Control off when you finish.']),
     ('Android phone with TalkBack', [
         'Open Settings, then Accessibility, then TalkBack, and turn on the TalkBack shortcut. Makers name these menus '
         'differently; the shortcut is usually holding both volume keys for three seconds.',
@@ -608,9 +661,12 @@ DEVICES = [
         'Insert and Q, then Enter, to quit NVDA.',
         'Now turn on a contrast theme: on Windows 11, open Settings, then Accessibility, then Contrast themes, choose Night '
         'sky and press Apply. On Windows 10, open Settings, then Ease of Access, then High contrast.',
+        # Apply 1 (B14): the other three themes after the first look, since no page of Microsoft's says which is light (F8)
         'Reload the page and look: every button keeps an edge, the focus ring shows on each Tab stop, a pressed chip keeps '
-        'its check, an error keeps its bar, and the warning and success marks stay visible. Write down any that vanish, '
-        'then set the theme back to None.']),
+        'its check, an error keeps its bar, and the warning and success marks stay visible. Write down any that vanish. '
+        'Then choose each of the other themes in turn, which Windows 11 names Aquatic, Desert and Dusk, press Apply and '
+        'look again, since a mark drawn in a pale color can vanish on a light ground. Set the theme back to None when you '
+        'finish.']),
     ('Mac with VoiceOver', [
         'In Safari, open Settings, then Advanced, and turn on “Press Tab to highlight each item on a webpage”.',
         'Press Command and F5 to turn VoiceOver on. It says “VoiceOver on Safari”.',
@@ -620,6 +676,13 @@ DEVICES = [
         'Right Arrows switch lists, the Up and Down Arrows choose, and Return goes there.',
         'Go through the ten things to listen for below, and write Pass or Fail beside each with what you heard.',
         'Press Command and F5 to turn VoiceOver off.']),
+    # Apply 1 (B14): a fifth script. Chrome's Very large sets text to 24 px where Medium sets 16 (F8), so this is a check of
+    # larger text and never the 200 percent check of WCAG 1.4.4, which the matrix runs by script
+    ('Any computer, with larger text', [
+        'In Chrome, open Settings, then Appearance, and set Font size to Very large.',
+        'Reload the page and look: every word stays whole, each number stays inside its circle, and no label is cut at an '
+        'edge.',
+        'Set Font size back to Medium.']),
 ]
 
 
@@ -636,11 +699,10 @@ def s_devices():
             f'<div class="c19-lk"><p>Ten things to listen for: a pass sounds like this</p><ol>{look}</ol>'
             '<p class="c19-rec">Write down the device, its system version, the browser and its version, the screen reader’s '
             'version, the date, and each step’s result with what you heard. Write a fail down with the words you heard, so the builder can find what broke.</p></div></div>')
-    alt = ('The device script, in four parts. ' + ' '.join(f'{n}: ' + ' '.join(f'{i + 1}. {s}' for i, s in enumerate(st))
-                                                         for n, st in DEVICES)
-           + ' Ten things to listen for: ' + ' '.join(f'{i + 1}. {x}' for i, x in enumerate(LOOK)))
+    # Apply 1 (FE10-04 with FE13-06, R7): the lists are live text, so the description is one sentence, the editor's
+    alt = f'The device script as {w(len(DEVICES))} numbered lists, and the {w(len(LOOK))} things to listen for.'
     return spec('s-19-devices', body, '19.9', alt, readable=True,
-                notes='Readable: the device script of DR-213, four devices, each step numbered, with what a pass sounds like.')
+                notes=f'Readable: the device script of DR-213, {w(len(DEVICES))} scripts, each step numbered, with what a pass sounds like.')
 
 
 # ------------------------------------------------------------------------------------------------- small pictures
@@ -818,6 +880,7 @@ def build():
     if {k for k, v in MAP.items() if v[0] == 'gap'} != set(GAP_OWNERS) or {k for k, v in MAP.items() if v[0] == 'none'} != set(NONE_WHAT):
         raise SystemExit('every gap needs its owing chapters and every criterion not used today its words')
     owers = sorted({c for v in GAP_OWNERS.values() for c in v})
+    check_b14_rows()
     cid, counts = s_criteria(crit, held, own)
     opener = s_opener(counts, len(crit))
     s_matrix()
@@ -827,30 +890,42 @@ def build():
     pictures()
     n = len(crit)
     newn = sum(c['new'] for c in crit)
+    # Apply 1 (B14, R8; the editor's words): Rule 19.1's second paragraph, its caption's filter words and its two count rows,
+    # as they read once no criterion is met in part or left as a gap, and as they read while some are
+    if closed(counts):
+        today = (f'Today a rule states what {w(counts["met"])} of the criteria ask, and {w(counts["none"])} govern things no '
+                 'product does yet, such as live video or accounts. Whether a page passes is for the checks to find, and '
+                 'Rule 19.8 reports what they found.')
+        only = 'or show only those met or those not used today'
+        count_rows = [{'label': 'Met today', 'value': f'{counts["met"]} by a rule'}]
+    else:
+        today = (f'Today a rule meets {w(counts["met"])} criteria and {w(counts["part"])} more in part. {w(counts["gap"], True)} are '
+                 f'gaps, each named with the chapter that owes it, and {w(counts["none"])} govern things no product does yet, such as '
+                 'live video or accounts. A gap is open work, and a page that meets the criterion on its own still meets '
+                 'it.')
+        only = 'or show only the gaps'
+        count_rows = [{'label': 'Met today', 'value': f'{counts["met"]} by a rule, {counts["part"]} in part'},
+                      {'label': 'Gaps', 'value': f'{counts["gap"]}, owed by chapters {and_list(owers)}'}]
     rules = [
         dict(id='19.1', title='Build every page and product to WCAG 2.2 at level AA.',
              rule=[f'WCAG 2.2 sets {n} success criteria at levels A and AA: '
                    f'{sum(c["level"] == "A" for c in crit)} at A and {sum(c["level"] == "AA" for c in crit)} at AA, {w(newn)} of them '
                    'new in 2.2. Build every page and product we publish to meet all of them. The list below gives each criterion in '
                    'W3C’s own words and the rule in this guide that meets it.',
-                   f'Today a rule meets {w(counts["met"])} criteria and {w(counts["part"])} more in part. {w(counts["gap"], True)} are '
-                   f'gaps, each named with the chapter that owes it, and {w(counts["none"])} govern things no product does yet, such as '
-                   'live video or accounts. A gap is open work, and a page that meets the criterion on its own still meets '
-                   'it.'],
+                   today],
              tokens=[], why={'text': ['One standard, read in its own words, lets a builder check a page without guessing what '
                                       '“accessible” means, and ties each criterion to a rule they can follow. W3C’s notes '
                                       'and examples sit on its Understanding pages, which the sources link.'],
                              'basis': 'WCAG 2.2, W3C Recommendation, December 12, 2024, section 5 on conformance'},
              correct={'specimen': cid, 'caption': f'All {n} criteria in W3C’s words, live. Search by number, name or word, '
-                                                   'or show only the gaps; the line above the list says how many show.'},
+                                                   f'{only}; the line above the list says how many show.'},
              failure={'specimen': 's-19-1-failure', 'caption': '<strong>Fails Rule 19.1.</strong> A badge says “Fully accessible” '
                                                                'and names no standard, level, date or check.'},
              specs=[{'label': 'Standard', 'value': 'WCAG 2.2, levels A and AA; level AAA where a rule asks for it'},
                     {'label': 'Criteria', 'value': f'{n}: {sum(c["level"] == "A" for c in crit)} at A, '
                                                    f'{sum(c["level"] == "AA" for c in crit)} at AA, {newn} new in 2.2'},
                     {'label': 'Removed', 'value': '4.1.1 Parsing, which WCAG 2.2 keeps as a number with no level'},
-                    {'label': 'Met today', 'value': f'{counts["met"]} by a rule, {counts["part"]} in part'},
-                    {'label': 'Gaps', 'value': f'{counts["gap"]}, owed by chapters {and_list(owers)}'},
+                    *count_rows,
                     {'label': 'Not used today', 'value': f'{counts["none"]}: ' + and_list([NONE_WHAT[k] for k in sorted(NONE_WHAT, key=sort_key)])}],
              related=['18', '20'], builders=['Use W3C’s quick reference, w3.org/WAI/WCAG22/quickref, to filter the criteria '
                                              'by level and topic, and open a criterion’s Understanding page for its examples.']),
@@ -992,18 +1067,21 @@ def build():
              builders=['Keep the results in a dated file that names the build, the tool and its version, and print the page’s '
                        'results from that file, so the page and the file never disagree.']),
         dict(id='19.9', title='Before launch, run the device script on real devices.',
-             rule=['Four short scripts check what no automated test can: a real screen reader on each of four common platforms, '
-                   'and a Windows contrast theme. Each step says what to press, and the ten things to listen for say what a '
+             # Apply 1 (B14, R10): five scripts, and an opening that claims no more than real devices
+             rule=['Five short scripts check a page on real devices: a screen reader on each of four common platforms, the '
+                   'Windows contrast themes, larger text in a browser and voice control on a phone. Each step says what to '
+                   'press, and the ten things to listen for say what a '
                    'pass sounds like, so anyone can run them with no training.'],
              tokens=[], why={'text': ['Screen readers and contrast themes differ from one platform to the next, and only the '
                                       'real thing shows what a reader hears and sees. Short numbered steps let anyone on the '
                                       'team run them and write down the same things.'],
                              'basis': 'Design judgment; WCAG 2.2 SC 4.1.2 and 4.1.3 are heard only on a real screen reader'},
-             correct={'specimen': 's-19-devices', 'caption': 'The four scripts and the ten things to listen for.'},
+             correct={'specimen': 's-19-devices', 'caption': 'The five scripts and the ten things to listen for.'},
              failure={'specimen': 's-19-9-failure', 'caption': '<strong>Fails Rule 19.9.</strong> “Checked with a screen '
                                                                'reader” names no device, steps or date.'},
-             specs=[{'label': 'Devices', 'value': 'iPhone with VoiceOver; Android with TalkBack; Windows with NVDA and a '
-                                                  'contrast theme; Mac with VoiceOver'},
+             specs=[{'label': 'Devices', 'value': 'iPhone with VoiceOver and Voice Control; Android with TalkBack; Windows '
+                                                  'with NVDA and its contrast themes; Mac with VoiceOver; any computer with '
+                                                  'larger text'},
                     {'label': 'When', 'value': 'Before launch, and after any change to a component in chapter 18'},
                     {'label': 'Record', 'value': 'Device, system, browser and screen reader versions, date, and each step’s '
                                                  'result with what was heard'}],
@@ -1058,7 +1136,9 @@ def build():
             'Apple, “VoiceOver User Guide for Mac”, support.apple.com/guide/voiceover/welcome/mac; Google, “Get started on '
             'Android with TalkBack”, support.google.com/accessibility/android/answer/6283677; NV Access, “NVDA 2026.3.1 User '
             'Guide”, download.nvaccess.org/documentation/userGuide.html; Microsoft, “Change color contrast in Windows”, '
-            'support.microsoft.com/en-us/accessibility/windows/change-color-contrast-in-windows. We wrote the steps from '
+            'support.microsoft.com/en-us/accessibility/windows/change-color-contrast-in-windows; and, retrieved December '
+            '10, 2026: Google, “Change text, image & video sizes (zoom)”, support.google.com/chrome/answer/96810; Apple, '
+            '“Use Voice Control on your iPhone, iPad, or iPod touch”, support.apple.com/en-us/111778. We wrote the steps from '
             'these makers’ menus as we know them and did not check them on a device; makers rename menus between versions.'],
     }
     walk(ch, '19')

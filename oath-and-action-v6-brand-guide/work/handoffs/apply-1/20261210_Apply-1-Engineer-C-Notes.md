@@ -9,6 +9,12 @@ Scratch: `/tmp/claude-0/s/452455676017/scratchpad/a1/EC/`.
 Hand-over lines, each with its time from the clock.
 
 - **chapter 26 without B37: done, 02:23 UTC.** FE6-25, FE6-28, FE6-29 and FE4-17's sentence. Four files to commit alone: `work/build/scripts/phase-2/stage_c_ch26_build.py`, `work/build/scripts/phase-2/token_table_build.py`, `work/build/guide/chapters/26-tokens.json` and `work/build/guide/specimens/s-26-token-table.html` (FE6-25's three outputs went in with the first commit). Both generators' `--check` pass. Proved on my scratch build at 1440 and 390 px: no "6.0.0-gate3.2" left on the page and six "6.0.0-gate3.3"; the five examples find 5, 33, 12, 18 and 18 rows; whole-word rows and groups stand first for ten searches and an empty search restores the order; Rule 26.4 prints five rows; the opener sentence prints in the contents, the part opener and the chapter. B37 has not been started in either file.
+- **`selection_guide_build.py`: done, 02:42 UTC.** FE13-02. Files: the generator and `work/build/guide/specimens/s-14-selection-guide.html` (the main session's second commit may already hold both).
+- **chapter 20: done, 02:42 UTC.** FE6-13's link, B33's fold and B14's row for 2.4.5. Files: `work/build/scripts/phase-4/phase4_ch20_build.py`, `work/build/guide/chapters/20-web.json`, `work/build/guide/specimens/manifest-web.json`, `s-20-6-correct.html`, `s-20-7-correct.html`, `s-20-8-correct.html`. `--page-words all` prints the same bytes before and after (SHA-256 `2ab4d79f…0f28`), so no kit plate's words moved. The generator ran alone, with no kit build.
+- **chapter 21: done, 02:42 UTC.** FE4-17's sentence, FE13-18's caption, FE6-13's link on five plates and B33's fold on five. Files: `work/build/scripts/phase-4/phase4_ch21_build.py`, `work/build/guide/chapters/21-atlas.json`, `work/build/guide/specimens/manifest-atlas.json`, `s-21-home.html`, `s-21-reform.html`, `s-21-register.html`, `s-21-loop.html`, `s-21-14-correct.html`. `--page-words all` prints the same bytes before and after (SHA-256 `c334a69f…c6c4`). The generator ran alone.
+- **chapter 24's labels: done, 02:42 UTC.** FE8-18. Files: `work/build/scripts/phase-4/phase4_ch24_build.py` and `work/build/guide/specimens/s-24-1-correct.html`. The labels are the editor's (`R['24.1']['labels']` in its words module); the caption and alt were already built by the editor. The generator ran alone.
+- Chapter 11 waits on the editor's six sentences (Q-EC2, item 2); its code is written and dry-run. Chapter 19's FE10-03 and FE10-17 are built; its B14 parts wait on the editor's words as settled after R8 to R10 and F8 (Q-EC4).
+- `stage_a_identity_s08.py` and `stage_b_identity_ch12.py`: done, 02:27 UTC. The two alts of FE13-07, part 2. I ran the identity chain under the lock and put back the five files D4-222 names from copies taken before the run; a hash of 970 output files before and after shows `manifest-identity.json` alone changed, by the two alts.
 
 ## Progress log
 
@@ -61,6 +67,17 @@ I build form 1 for chapters 20 and 21 unless DD's Specs, AL's Rulings or the mai
 2. FE13-07 after AL's R6. Six plates become readable (`s-11-1-correct`, `s-11-8-correct`, `s-11-9-correct`, `s-11-10-correct`, `s-11-11-correct`, `s-11-12-correct`), so each takes one sentence in R7's form in place of its long alt. Your items 14 and 15 (the alts through `alt_key()` and the marks first) are then met by the live text and the hidden lists, and R6 says not to put the title and key in the alt as well. Please give the six sentences.
 3. `s-12-signature-correct`'s alt, whole, with each step's state in chapter 11's state words (R6, part 2). Your item 13 gives `s-08-3-correct`'s; I have typed nothing for chapter 12's yet.
 
+**Q-EC4, for ED: chapter 19 after the rulings.** Your items 20 to 22 were written before R8, R9, R10 and F8. I type nothing of B14 in chapter 19 until you settle these, and the map turns to Met only once your rows stand in chapters 02 and 18.
+
+1. The matrix's five rows after R9 (Documents and Email gain words in the method, Captions gains "and the transcript says what the screen shows" and a longer method, Slides changes its Shows cell and its criteria). I ran veraPDF as `/opt/verapdf/verapdf -f ua1 --format xml FILE.pdf`, so the Documents row may carry that command if you want it.
+2. The scripts after R10 and F8: the Windows sentence moves to step 6 and RL's verdict changes its words; Rule 19.9's opening must not say "what no automated test can" of the larger-text script.
+3. Which chapter 18 rule holds the row for 1.4.13, so the map can cite it.
+4. Words for the places that change when two counts fall to zero (R8): Rule 19.1's second paragraph (today "Today a rule meets forty-six criteria and two more in part. Two are gaps, each named with the chapter that owes it, and five govern things no product does yet, such as live video or accounts. A gap is open work, and a page that meets the criterion on its own still meets it."); its caption's "or show only the gaps"; the "Met today" row (today "46 by a rule, 2 in part"); the opener's alt; and the criteria list's hidden description. My drafts, for you to change: "Today a rule meets fifty criteria. Five govern things no product does yet, such as live video or accounts."; "All 55 criteria in W3C’s words, live. Search by number, name or word, or show only the five not used today; the line above the list says how many show."; "50 by a rule"; "Where this guide stands on WCAG 2.2’s 55 criteria at levels A and AA: 50 met, where a rule states what the criterion asks, and 5 not used today, since no product does what they cover yet."
+5. The results plate. I wrote its lines in the Gate 2 file's sentence forms with December 9's figures, and they need your read: `work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json`. What differs from the finding's three sentences: (a) the Reading PDFs line says "run on December 10, 2026", since the plate's head says "Tested on December 9, 2026" and my run was a day later; (b) three lines I added from the closing checks (Email, Report reader, and the nine working pages inside Automated rules, Keyboard and focus and Text at 200 percent); (c) the token tests' sentence left the Contrast line and the sprite comparison left the Drawings line, since neither ran on December 9, and one Not tested row says so; (d) the two Not tested rows that named chapters as missing now say what no run did ("No run here looked at each page of the report in its reader." and "No script in these runs checked each drawing for its table or words and its reading guide."); (e) the finding's one Not tested sentence stands as three rows. The counts: 632 headings; 43 keyboard paths, 152 walks, 834 steps; 21 steps on Where to start; 605 stops on the nine pages; 772 to 775 glyph parts; 174,749 elements; 946 stages; 29 code sets, 33 to 43 of 58 stages pixel for pixel, 2,256 elements; 81 drawings that switch; 7 links in the email.
+6. On a row of three phones the fold's label reads "390 px, light · 360 px, light · 390 px, dark, first screen, shown at 60 percent on a 1440 px screen". Say if you want "first screens" there.
+
+**Q-EC5, for the main session: the token tests have not run on tokens 6.0.0-gate3.3.** `work/build/tests/tokens/20261106_Token-Test-Results.json` records its last run as November 12, 2026 on 6.0.0-gate3.2. I did not run them (the results file has no writer in this chat). The results plate lists them under Not tested.
+
 **Q-EC3, for DD: FE13-19 as written made the plate worse, so I built its nearest sound form. Please look.** With `white-space:nowrap` alone, the table's two token columns took 273 and 337 px at 1440 px and the "How to draw it" column fell to 92 px: the plate grew from 1,871 px to 5,022 px with one or two words a line (`a1/EC/shots/marks-1440.png`, and the measures in `a1/EC/marks-variants-*.json`). What I built instead, all in `s_marks_table()`: the names stay whole; the words column keeps a floor of 16.5rem, the width it has today; the plate's manifest entry takes `breakout`, so from 80em it takes the room to its left as Rule 26.7's table does and all four columns show with no scroll at 1440 px (1,799 px tall, columns 103, 264, 273 and 337 px); between 40rem of plate width and that room, the frame scrolls sideways, as the finding says. Stacked (plate width of 40rem or less, which is 1024, 390 and 360 px today), a name moves to a line of its own and breaks only where it is wider than the plate, which happens to one name at 360 px. If you would sooner keep the plate in its column and let it scroll at 1440 px (241 px sideways), the change is one line: drop the `breakout` key.
 
 ## Routine calls
@@ -72,6 +89,14 @@ I build form 1 for chapters 20 and 21 unless DD's Specs, AL's Rulings or the mai
 - D5-xxx | Rule 26.4's new row carries the token chip `oa.component.button.ask.fill.onNewsprint` | Each of the table's four rows carries its first token, and the chapter's token list should name a token the chapter now teaches
 - D5-xxx | FE6-29's ranking orders groups as well as rows: a group that holds a whole-word match stands above one that does not, and an empty search restores the order | "red" shows 269 rows in 16 groups, so ordering rows inside each group alone would leave the whole-word rows scattered down the plate
 - D5-xxx | The example line is tied to the field with `aria-describedby`, before the status line | A hint a listener never hears helps no one; chapter 18's form hints are tied the same way
+- D5-xxx | The fold's crop keys on the closed `details` as an earlier sibling of the rows (`.plate-fold:not([open])~.rw2 [data-oa-app]>*`), with `min-height:0` beside the aspect ratio | R12's item 3 asks for the sibling form; a box with `overflow: clip` is no scroll container, so without `min-height:0` its automatic minimum height would keep the frame at its page's full length
+- D5-xxx | The fold's three class names keep their shell names in chapters 20 and 21 by a replace after the chapter's `sx-` prefixing | The prefixing lives in `stage_a_systems_build.py`, which has no writer in this chat, and contract C2 fixes the names
+- D5-xxx | `s-21-home` takes the fold and no skip link; `s-21-10-correct` takes the skip link and no fold; `s-21-how-to-read` takes neither | The whole home stands before the rules with no failure case to skip to; Rule 21.10's plate holds two parts at true size, 3,093 px in all; How to read is an extra with one part and no failure case (Spec 6: a plate of parts takes no fold)
+- D5-xxx | Rule 21.2's caption reads the pressed question from the atlas model (pathway PW06) | The kit's A17 presses PW06, and a question typed by hand could part from the model
+- D5-xxx | Rule 24.1's key writes each number as text, with a comma hidden from sight after it | The labels start with figures, so "1" then "9 pt bleed" would be heard as "19 pt bleed"
+- D5-xxx | The new results file is `work/handoffs/apply-1/20261210_Apply-1-Ch19-Results.json`, and Gate 2's file stays as the record | The generator's own rule: each round's results file stays, and the plate prints from the newest
+- D5-xxx | One Not tested row of the results plate names the token release as "the token release before this build’s 6.0.0-gate3.3" | The build's new check (FE6-25) stops on any other token version in a chapter, which is the check doing its job
+- D5-xxx | FE10-17 revised to R11: the field and the clear control take a margin of -1 px at top and foot, so the field is 44 px tall and its box stays 44 px, at rest and while a reader types | R11 asks for one height along the row; the clear control had pushed the box from 44 to 46 px on the first keystroke
 - D5-xxx | From 48em the token table's status line gains a bottom margin of one caption line | With the examples under the field, the status line would otherwise drop to the examples' line and read as part of it
 
 ## Measures
@@ -84,6 +109,20 @@ I build form 1 for chapters 20 and 21 unless DD's Specs, AL's Rulings or the mai
 - FE6-28, FE4-17 (chapter 26's words): +634 bytes in 1 changed file(s) of 1 named (EC)
 - FE6-29: +1,738 bytes in 1 changed file(s) of 1 named (EC)
 - FE6-29, the script's comment shortened: -115 bytes in 1 changed file(s) of 1 named (EC)
+
+- FE13-07 part 2 (two alts, chapters 08 and 12): -26 bytes in 1 changed file(s) of 1 named (EC)
+- FE10-17, revised to R11 (the box stays 44 px): +28 bytes in 1 changed file(s) of 1 named (EC)
+- FE10-03 (the results plate from the December 9 files): +2,098 bytes in 2 changed file(s) of 3 named (EC)
+- FE10-03, one line reworded for the build's version check: -32 bytes in 2 changed file(s) of 2 named (EC)
+- FE6-13 and B33 (chapter 20: the skip key, the fold and the crop): +3,588 bytes in 4 changed file(s) of 4 named (EC)
+- B14, the row for 2.4.5 (chapter 20): +200 bytes in 1 changed file(s) of 1 named (EC)
+- FE4-17 (chapter 21's sentence) and FE13-18 (Rule 21.2's caption): +156 bytes in 1 changed file(s) of 1 named (EC)
+- FE6-13 and B33 (chapter 21: five folds, five skip keys): +4,864 bytes in 6 changed file(s) of 6 named (EC)
+- FE8-18 (Rule 24.1's six markers and key): +1,771 bytes in 1 changed file(s) of 1 named (EC)
+
+The fold runs over its estimate: about 1,100 bytes a plate in chapter 20 and 900 in chapter 21, where the finding said about 300 and contract C2 about 330. The control's markup is 500 bytes, the crop's rules 450 and the row words 40 a row. Eight plates, 8,452 bytes in all with the skip keys.
+
+FE13-07, part 1, will run over too, by my dry run: the six readable plates gain about 14,200 bytes (the hidden lists 6,000, the key's shapes 1,500, and 6,700 for the measuring frame each mark keeps on a readable plate, which the guide check's mark size test needs) and their six long alts give back about 5,300, so about 8,900 net where the finding said up to 6,000.
 
 FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320. The ranking is 1,000 bytes of script (it orders rows and groups and restores both), the line and its style 400, and the status line's margin 150.
 
@@ -109,8 +148,15 @@ FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320.
   - FE6-29: the line under the field, the status line level with the field at 1440 px and under the line at 390 px; ten searches ranked; restore after an empty search.
   - FE6-28, FE4-17, FE6-25: as the hand-over line says.
 
+- My scratch build of 02:38 UTC, 124 warnings, every one "the kit's plate is older than an input": the shell's style (15 plates), chapter 11's generator (13), chapters 13 and 15's generators (10 each), chapter 24's chapter file (A44), and the words of chapter 23's generator (A31, A32, A33, A37), which is the editor's legend line and waits for the close's run orders.
+- The fold, in Chromium at 1440 and 390 px (`a1/EC/fold-1440.json`, `fold-390.json`): eight plates. Closed, each frame takes its window's ratio (1440/900, 1024/768, 390/844, 360/844), `overflow: clip` and no foot line; at 1440 px chapter 20's rows stand 452, 542, 511 and 452 px tall, as Spec 6 gives them, and the three plates stand 2,553 px where they stood 9,857, 9,801 and 17,980. A press on the summary opens it: the frames run full length with their foot lines, the row words "first screen" go, the control does not move and keeps focus, and the body's line shows. A second press closes it to the same height. Each frame keeps `role="img"` and its alt in both states. The summary is 44 px tall and its chevron 24 px.
+- The skip links: eight, each landing on a failure plate the page holds (`s-20-6`, `-7`, `-8`, `s-21-4`, `-8`, `-10`, `-12`, `-14`).
+- Rule 21.2's caption prints the question. Rule 24.1's six markers sit at 7, 51, 427 (top), 171, 513 and 828 px of the drawing's 1,656, at both widths, and the key sets in three columns at 1440 px and one at 390 px.
+- Chapters 20, 21 and 24 before my edits: a dry run of each generator into scratch (`a1/EC/tools/gen_dry.py`) wrote files byte for byte equal to the project's. After each edit the dry run differed only in the files the hand-over lines name.
+
 ## Not tested
 
+- The fold by keyboard and in a screen reader's tree, in forced colors, at 200 percent text, at 1024 and 360 px, and in print. AL checks these when resumed (R12).
 - FE13-19 at 1024 and 360 px on the built plate (measured there only as injected variants, before the final form was written).
 - The token table's ranking with a screen reader, and Copy after a ranked search (B37 changes Copy next).
 - 1024 and 360 px for chapter 26's changes.
