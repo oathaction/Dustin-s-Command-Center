@@ -2832,7 +2832,10 @@ async function checkPage(browser, file, widths, opts = {}) {
         const loc = page.locator(`main > section[id="${id}"]`);
         const box = await loc.boundingBox();
         if (!box || box.height > 30000) continue;
-        await loc.screenshot({ path: path.join(capDir, `${stem}-${width}-${id}.jpg`), type: 'jpeg', quality: width === 1440 ? 82 : 78 });
+        // Apply 1: a section taller than the window makes the browser lay the whole page out again to shoot it, which takes
+        // 31 to 44 s a section on a 15 MB page (measured on version 21's page and on this one), past the default 30 s; the
+        // capture takes the page load's own limit, so it ends or fails as a load does and never stops the run half way
+        await loc.screenshot({ path: path.join(capDir, `${stem}-${width}-${id}.jpg`), type: 'jpeg', quality: width === 1440 ? 82 : 78, timeout: NAV_TIMEOUT });
       }
     }
     // CA-M2: last, since it types into live specimens

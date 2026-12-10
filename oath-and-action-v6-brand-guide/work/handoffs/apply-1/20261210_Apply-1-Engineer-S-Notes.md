@@ -50,6 +50,20 @@ The crop is yours, in the fragment's own style, keyed on the fold's state, such 
 - What the build writes, for your information only (ruling R2's names): `<a class="skip-spec" href="#cap-<id>">Skip this specimen</a>` as the last thing in the plate's head, shown in place on focus, and `id="cap-<id>" tabindex="-1"` on the plate's caption, where the link lands and focus moves. So a plate that takes the link needs a caption; the build warns when one has none.
 - If your chapter 26 opener (B37's five selects) or chapter 19's new plates pass 20 Tab stops, they take the link with no work of yours.
 
+### C4. For any script that opens the built page in a browser, in this chat and in Apply 2 and Apply 3
+
+The page carries a loading aid (the section "FE6-05" below). The main session ruled on December 10 that its gate for test tools stays, so:
+
+- **A script written before today needs no change.** A browser that a test tool drives (`navigator.webdriver`) gets the page with no aid, the page that script always read.
+- **A script that wants the page as a reader's browser gets it adds two lines,** as `guide_check.js` has them:
+
+```js
+await context.addInitScript(() => { window.oaAid = 1; });   // before the page loads
+await page.waitForFunction(() => !document.documentElement.classList.contains('oa-loading'));   // after each load
+```
+
+It measures or shoots only after the second line returns. At rest the page is the same either way: the accessibility tree's counts, the page's height and every plate's state match (the proofs below). The same lines stand as a comment at the head of `AID_JS` in `guide_build.py`.
+
 ### What these three cost in bytes (measured on my scratch build of 03:07 UTC)
 
 C1: 8 links on the page as Engineer C had set them, 619 bytes, 77 a plate. C3: 4 links, 440 bytes with their captions' ids, 110 a plate. C2 is Engineer C's to measure; the shell's share is the fold's style, 463 bytes.
@@ -66,7 +80,7 @@ C1: 8 links on the page as Engineer C had set them, 619 bytes, 77 a plate. C3: 4
 - **FE13-03.** The check of the 437 correct labels and the 8 "Use instead" labels is an empty span the shell paints through a mask of the utility icon Selected check (16 px master); the chosen face of the size switch paints the 24 px master. Rule 05.7's shapes are 14 inline SVGs in chapter 05's generator, drawn through the systems chain.
 - **B15 in the template.** The colophon's Editorial commitment row above Approval and the cover's paragraph, both from `edition.json`; ampersand B's display master, cropped by the rule that opens Contents, from 90em; `START_ROUTES` holds four routes, and `guide_check.js` counts four.
 - **B33.** "Find a rule" in the masthead from 64em and at the top of the phone menu. The page carries no list of rules: the script builds one at load from 466 rule headings and the token names their chips and specification rows print, with `textContent` alone. The style for the fold's row is in the shell.
-- **FE6-05, as ruling R5 allows it.** A loading aid, never a standing rule. The next section says what it is and what its proofs showed.
+- **FE6-05, as ruling R5 allows it.** The rule ships as a loading aid that the shell's script lifts. The next section says what it is and what its proofs showed.
 - **The text diff tool.** `work/build/scripts/apply/apply_text_diff.py OLD.html NEW.html --json OUT`, with `--self-test`.
 
 ## FE6-05: the loading aid, and its five proofs
@@ -100,7 +114,7 @@ Sixty seconds after the load event the head script takes the class off whatever 
 | DOMContentLoaded | 18,376 to 24,399 | 11,497 to 11,796 | 3,432 to 3,608 |
 | The last chapter is released | no pass | no pass | 14,688 to 15,604 |
 
-FE6-05's own figures were 22,967 ms falling to 12,393 ms for DOMContentLoaded, and my trial of its rule alone gave 20,652 and 11,796. The aid reaches a working rail and search about 13 to 18 seconds sooner than the page with no rule, since it also holds the shell's measuring back to idle time. The ranges are from two or three runs each; other owners' browsers ran beside mine, so read them as a size and never to the millisecond.
+FE6-05's own figures were 22,967 ms falling to 12,393 ms for DOMContentLoaded, and my trial of its rule alone gave 20,652 and 11,796. The aid reaches a working rail and search about 13 to 18 seconds sooner than the page with no rule, since it also holds the shell's measuring back to idle time. The ranges are from two or three runs each, and other owners' browsers ran beside mine, so read each figure as a rough size.
 
 **Other things the same two runs showed.** Hash jumps: 882 same-page link targets walked one by one in each run, the walk with the aid on begun while chapters still waited; 0 land more than 1 px apart, take another focus or mark another place. The rail's marker during a scroll from the top to the foot: 1,182 stops in each run, 0 wrong, 13 of them while chapters waited. During the pass: `window.find()` found words in the last chapter and showed them, and that chapter was released at once; Tab from the last control of a waiting chapter landed in view. At rest the two pages match in 4,151 boxes but for the pixel snap: see the next paragraph.
 
@@ -110,9 +124,9 @@ FE6-05's own figures were 22,967 ms falling to 12,393 ms for DOMContentLoaded, a
 
 ## Requests
 
-- **For the main session: the aid's gate for test tools.** Addition 4 above. Keep it, or strike `!navigator.webdriver||` from `AID_JS` and give every script that opens the page the two lines under "Status".
-- **For the main session: the search's bytes.** The search costs 9,071 bytes on the page (style 3,191, two copies of its markup 1,825, script 4,055) against the finding's 3,000 to 5,000 for script and style. The finding counted one field and a list. What is built is Rule 18.15's whole pattern twice: a label, a hint, Clear the search, a status region, the masthead's panel, Escape's two rules, rows grouped by chapter, and the token name that matched. Three cuts are open if you want them, none taken: build the menu's copy from the masthead's at load (about 550 bytes), drop the matched token name under a result (about 250), drop the chapter labels in the list (about 300).
-- **For the main session and the accessibility lead: code plates take no "Skip this specimen".** R2 says "any stage with more than 20 Tab stops". A code plate is two live stages and its panels; `c-18-masthead` holds 24 Tab stops in all and no stage of it holds more than 20. Say if a code plate should count as one.
+- **For the main session: the aid's gate for test tools.** Answered at 03:25 UTC: the gate stays. The two lines a script needs are in contract C4 and at the head of `AID_JS`.
+- **For the main session: the search's bytes.** Answered at 03:25 UTC: keep all of it, no cut. The figure and what it holds are under "Measures".
+- **For the main session and the accessibility lead: "Skip this specimen" on a code plate.** Answered at 03:25 UTC: a code plate counts as one specimen. Built: the build counts its two live stages' controls, one Copy button a panel and one more a panel for the panel itself, which takes a Tab stop when its code scrolls. `c-18-masthead` (30) and `c-18-location` (22) take the link, which lands on the caption under the whole plate. The accessibility lead checks it in its second turn.
 - **For the design director.** (1) The four routes stand two by two from 90em, since four columns would set a step on a 210 px line, and the line of routes as links now shows at every width, since the second pair sits under the first. Spec 3 to 10 give no measure for this; please look. (2) No plate's size switch shows at 1440, 1024, 390 or 360 px on today's page (0 of 124 at each). My probe showed one by script to walk it; the pictures are `S/a1/ES/probe/*-09-fit-true.png` and `*-10-fit-fit.png`. (3) Your question on the masthead: with the search in row one the part links take row two at every width from 64em, so `--head-floor` now applies from 64em with no upper limit, and the masthead measures 101 px at 1440 and 1024 px.
 - **For the accessibility lead.** (1) The status region stays in the page with no `:empty { display: none }`; an empty paragraph with no margin takes no room, so R4 and spec 3 both hold. (2) In the menu, the dialog's `cancel` is held back only while focus is in the field and the field holds text; with focus on a chapter link, Escape closes the menu at once. (3) The label "Find a rule" stands left of its field in the masthead, as spec 3 draws it; the design director asked you to rule. (4) The check inside "Use instead" sits in a stage, which keeps its own colors under forced colors, so it takes no system color there; the correct label's check, in the plate's head, takes CanvasText.
 - **For every owner whose script opens the built page:** the two lines under "Status".
@@ -130,6 +144,7 @@ FE6-05's own figures were 22,967 ms falling to 12,393 ms for DOMContentLoaded, a
 - D5-xxx | Four routes stand two by two from 90em and the routes' line of links shows at every width | Four columns on main leave a step about 210 px of line; with two rows the second pair is under the first screen
 - D5-xxx | The shell's demo front page gains a writer route, and the build's self-test counts 15 step links | So the build and the guide check hold one count of routes, four, on every page
 - D5-xxx | "Skip this specimen" counts Tab stops as built: a control inside a closed disclosure does not count, and the radios of one name count once | Ruling R2, item 5
+- D5-xxx | A code plate's count is its two live stages' controls, one Copy button a panel, and one more a panel for the panel itself | The main session's ruling of 03:25 UTC (a code plate is one specimen); a code panel takes a Tab stop whenever its code scrolls, and the build cannot know which do, so it counts each
 - D5-xxx | "Skip to the failure case" is a manifest key and the build writes the link; the build warns when the key names the plate itself, a specimen the page does not place or a plate that is no failure case | The link sits in the plate's head, which the shell owns, and its words stay in one place
 - D5-xxx | The search matches a rule when every typed word is in its number, its title or one of its token names; it shows every match with no cap; a result that matched by a token prints that token's name | Ruling R4 ("every match is a link"); spec 3's optional line; the list is 466 rules at most
 - D5-xxx | The search's magnifier and cross are drawn from the sprite; a fixture build whose sprite holds neither draws none | The page already holds both drawings; the self-test's full fixture set gains Search
@@ -140,7 +155,7 @@ FE6-05's own figures were 22,967 ms falling to 12,393 ms for DOMContentLoaded, a
 - D5-xxx | `BuildStop` is the base of `FrontStop` and the new `TokenVersionStop`; `main()` exits 2 on either | One place to stop a build without a page
 - D5-xxx | The colophon row prints only when `edition.json` gives a label and a text, and the build warns if the text does not hold the locked line word for word | The words are the editor's; the line is locked
 - D5-xxx | `s-05-6-correct` takes the editor's one sentence as its description, in chapter 05's generator | "Words for ES", item 8; ruling R7
-- D5-xxx | The text diff tool cuts a page into units by id, gives a word to the innermost unit, treats every kind of white space as one space, lists a change met in many units once with its units, and reads JSON data islands as words and other inline scripts as one hash | So a shell change that touches 437 plates is one line, and a change of code never reads as a change of words
+- D5-xxx | The text diff tool cuts a page into units by id, gives a word to the innermost unit, treats every kind of white space as one space, lists a change met in many units once with its units, and reads JSON data islands as words and other inline scripts as one hash | So a shell change that touches 437 plates is one line, and a change of code shows as code
 
 ## Measures
 
@@ -172,6 +187,8 @@ Each first line is what `apply_measure.py row` printed.
 | The trim: the script without whole-line comments and indentation | 0 | 0 | -14,348 | 0 | -14,348 | not in a finding |
 | **Together** | **+6,659** | **+7,249** | **-8,197** | **+1,130** | **+6,841** | about 10,000 |
 
+**The search, 9,071 bytes, kept whole on the main session's word.** It holds Rule 18.15's pattern in both places: style 3,191 (the box, the panel, the rows, the menu's flow), markup 1,825 (two copies, each a label, a field, Clear the search, a status region, a named list and a hint) and script 4,055 (the list built at load, the match, the rows grouped by chapter with the token name that matched, the status line, Escape's two rules, the panel's four ways to close). The finding's 3,000 to 5,000 counted one field and a list.
+
 Before the trim the same parts stood 26,523 bytes over version 21. What I trimmed: the script's whole-line comments and indentation (14,348 bytes that version 21's page carried, and 5,171 of my own); in the style, one ring rule for four selectors, the fold's row sharing the license rows' rules, the two check masks in one `@supports` block, the search's repeated inks and label style (1,629 bytes). The fourth route runs over its estimate because each of its seven steps prints its words and the place it opens, as the other three routes do.
 
 ## Not made
@@ -182,7 +199,7 @@ Before the trim the same parts stood 26,523 bytes over version 21. What I trimme
 | A1-ES-02 | FE6-05, ruling R5 | The loading aid in Firefox and Safari | I have neither browser here. Safari gets no aid by the scroll anchoring test. Firefox 125 and later would take it, and I could not read its accessibility tree, its find or its anchoring | Read the aid in Firefox before the guide ships; strike Firefox with one more condition in `AID_JS` if it misbehaves | No Firefox or Safari in this container | Open, Phase 5 |
 | A1-ES-03 | D2-1332, found while proving FE6-05 | The shell's script, `snapStages`, with no aid | At rest, 144 of 302 stages that carry a pixel snap sit a fraction of a pixel off the grid: something moves the page after the script's last snap | Snap once more when the page is at rest, as the aid's pass does | Not named in this chat; a reader's browser takes the aid's path, where 0 of 303 sit off | Open, flagged |
 | A1-ES-04 | FE6-25 | `guide_build.py`, the token version stop | It cannot tell a stale plain release number ("carry 6.0.0" after 6.0.1 ships) from an honest one in running words | Chapter 26's generator marks each place it prints the version with `data-token-version`, which the stop already holds to the file's version | The generator is Engineer C's, and the case arises only after tokens 6.0.0 ships | Open, Phase 5 |
-| A1-ES-05 | FE10-21, ruling R2 | Code plates, `code_plate` in `guide_build.py` | `c-18-masthead` holds 24 Tab stops across two live stages and its panels, and takes no "Skip this specimen" | Count a code plate as one and give it the link, if the accessibility lead rules so | R2 counts a stage; no stage of a code plate holds more than 20 | Open, for the accessibility lead |
+| A1-ES-05 | FE10-21, ruling R2 | Code plates, `code_plate` in `guide_build.py` | `c-18-masthead` holds 24 Tab stops across two live stages, and took no "Skip this specimen" while the build counted stage by stage | Count a code plate as one | Made at 03:26 UTC on the main session's ruling: `c-18-masthead` and `c-18-location` take the link | Closed; the accessibility lead checks it |
 | A1-ES-06 | B33, FE6-04 | The search's list | A token named only in chapter 26's table, with no chip or specification row in any rule, matches no rule | Send such a name to Rule 26.7, where the table stands | The finding builds the list from headings and token chips; the table's markup is Engineer C's and moves in B37 | Open, flagged |
 | A1-ES-07 | The brief's proofs | The strict build | It exits 1 with 124 warnings, every one "the kit's plate ... is older than its inputs": the shell's style and four generators are inputs the kit's plates record (D5-35) | The close's run orders for chapters 20 to 24 | The kit's builds are Engineer C's close; DR-470 keeps every renderer and export out of my hands | Open until the close |
 | A1-ES-08 | FE10-15 | The size switch on today's page | No switch shows at 1440, 1024, 390 or 360 px (0 of 124), so no reader meets the radio pair at those widths today | None; the shell offers it only where a stage is wider than its frame and fitting keeps text at 13 px | Not a fault of this pass; said so the design director and the board know what they can show | Noted |
