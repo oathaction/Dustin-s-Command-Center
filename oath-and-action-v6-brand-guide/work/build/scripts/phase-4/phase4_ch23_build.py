@@ -1082,8 +1082,10 @@ PAGES['A41']['legend_lines'] = {
 _NAME_IG = FRAME['instagram_name'][0].lower() + FRAME['instagram_name'][1:]
 PAGES['A32']['legend_lines'] = {
     'profile-1440': [f'The profile’s name, {PROFILE["name"]}: {_NAME_IG}.', PAGES['A32']['tags']['profile'] + '.']}
-# Apply 1, FE13-17: one line names both widths. The kit carries it into the A33 and A37 plates at its next run.
-_LI_POSTS = [f'The page’s name at 552 px and 390 px, {PROFILE["name"]}: typed by LinkedIn.']
+# Apply 1, FE13-17: one line for both widths is not made here. The kit's check L3d asks one legend line for each note a
+# frame draws, and it would not draw A33 and A37 with one (the close, 05:42 UTC on December 10, 2026). The two lines stand
+# as they stood, and the one line waits for Apply 2 with the kit's check (register row A1-EC-3).
+_LI_POSTS = [f'The page’s name at {w} px, {PROFILE["name"]}: typed by LinkedIn.' for w in (552, 390)]
 PAGES['A33']['legend_lines'] = {'linkedin-feed': list(_LI_POSTS)}
 PAGES['A37']['legend_lines'] = {'linkedin-card': _LI_POSTS + [PAGES['A37']['tags']['linkedin-card'] + '.']}
 
