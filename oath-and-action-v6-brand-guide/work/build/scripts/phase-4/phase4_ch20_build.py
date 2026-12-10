@@ -581,7 +581,11 @@ R['20.3'] = {
                                'the left'),
               ('Web address', 'At the row’s right end from 48em, and on its own line under the row on phones, in the '
                               'caption style, with the Illustrative label until our address is settled'),
-              ('Navigation name', '“Site map”, which differs from the masthead’s')],
+              ('Navigation name', '“Site map”, which differs from the masthead’s'),
+              # Apply 1 (B14, FE10-01; the editor's words, ruled sound by the accessibility lead, R8): the row that
+              # closes WCAG 2.4.5. The kit's footer gains the Site map link in Apply 2 (B03)
+              ('Two ways to every page', 'Each part’s page lists every piece in it, and a Site map page, linked from the '
+                                         'footer, lists every page')],
     'builders': ['Draw the footer from one source for every page, and never move or rename the help link for one page.'],
     'correct_caption': 'The footer at 1440, 1024, 390 and 360 px in the light theme, and at 1440 px in the dark theme, '
                        'where a hairline edges its Charcoal strip.',
@@ -910,12 +914,17 @@ VIEW_WORDS = {'1440-light': '1440 px, light', '1024-light': '1024 px, light', '3
               # since a phone shows the same frames smaller (editor, chat 12b)
               'scale': 'shown at {pct} percent on a 1440 px screen', 'true': 'true size on a 1440 px screen',
               # DR-332 (chat 13b): under 48em, the line that opens a wide frame's page export (the editor's words)
-              'wide_line': 'Open the {w} px page in the {theme} theme at true size'}
+              'wide_line': 'Open the {w} px page in the {theme} theme at true size',
+              # Apply 1 (B33, FE6-13; the editor's words): the fold on a plate of whole pages. Its control, the line a
+              # reader meets once it is open, and the words each row's line carries while it is closed
+              'fold': 'Show each page at full length',
+              'fold_open': 'Each page below now runs to its foot. Close this row to see the first screens again.',
+              'fold_row': 'first screen, '}
 
 WCAG = {
     '20.1': ['1.3.1', '2.4.1', '2.4.3', '3.2.3', '3.2.4', '4.1.2'],
     '20.2': ['2.1.1', '2.1.2', '2.4.3', '2.4.7', '2.4.11', '2.5.3', '2.5.8', '4.1.2'],
-    '20.3': ['3.2.6', '3.2.3', '3.2.4', '2.5.8'],
+    '20.3': ['3.2.6', '3.2.3', '3.2.4', '2.5.8', '2.4.5'],     # Apply 1 (B14): 2.4.5 with the row "Two ways to every page"
     '20.4': ['2.4.2', '3.1.1', '3.1.2 (the markup)'],
     '20.5': ['1.4.3', '1.4.11', '3.2.2', '3.2.3', '4.1.2'],
     '20.6': ['1.3.1', '1.4.1', '1.4.10', '2.4.6'],
@@ -1064,9 +1073,17 @@ INK_CHAR = ('color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color
             '--line:var(--oa-color-text-primary-on-charcoal)')
 
 
-def spec(sid, html, rule, alt, kit_inputs=(), **kw):
+def spec(sid, html, rule, alt, kit_inputs=(), skip_to=None, **kw):
     kw.setdefault('readable', True)
     ctx.spec(sid, prune(html), CH, rule, alt, **kw)
+    if 'plate-fold' in html:
+        # Apply 1 (B33): the fold's classes are the shell's (Engineer S's contract C2), so they keep their names where every
+        # other class of a plate takes the chapter's sx- prefix
+        ctx.specs[sid]['html'] = ctx.specs[sid]['html'].replace('sx-plate-fold', 'plate-fold')
+    if skip_to:
+        # Apply 1 (FE6-13, contract C1): a plate taller than 3,000 px at a 1440 px window names its failure plate, and the
+        # guide build writes "Skip to the failure case" in its head
+        ctx.specs[sid]['meta']['skip_to'] = skip_to
     if kit_inputs:
         # PR-S5 (chat 12b, chapter 20's half, as s21_16_correct() passes them): every kit file the plate prints from, with
         # its SHA-256, so the guide build warns when the kit draws again after this generator ran
@@ -1167,11 +1184,58 @@ def scale_words(aid, keys):
     return ', ' + VIEW_WORDS['scale'].format(pct=int(5 * round(sc * 100 / 5)))
 
 
-def rows(aid, layout):
+# Apply 1 (B33 with FE6-13, as the main session chose on Q-EC1; the design director's Spec 6, the accessibility lead's R12,
+# Engineer S's contract C2): a plate of whole pages shows each page's first screen until a reader opens its fold. Every
+# frame stays where it is, placed once. While the fold is closed the plate's own style cuts each frame to its page's first
+# window, at the frame's own scale, and leaves the cut open, with no line along it; opened, the cut lifts at once. The
+# rule keys on the closed fold before the rows (a sibling, so it needs no :has()), and overflow: clip follows overflow:
+# hidden, so a cut frame cannot be scrolled; min-height: 0 lets a frame be shorter than its page.
+WINDOW = {1440: 900, 1024: 768, 390: 844, 360: 844}     # a page's first window; the 360 px page takes the 390's, so a row of phones ends on one line
+
+
+def fold():
+    """Rule 18.8's disclosure on native details and summary, in the shell's classes, with one line inside it."""
+    return ('<details class="plate-fold"><summary class="plate-fold-summary"><span class="plate-fold-label">'
+            f'{VIEW_WORDS["fold"]}</span><svg class="plate-fold-chevron" viewBox="0 0 24 24" aria-hidden="true" '
+            'focusable="false" data-icon="U-chevron" data-icon-family="utility"><use href="#oa-sym-u-chevron-24px"/></svg>'
+            f'</summary><div class="plate-fold-body"><p>{VIEW_WORDS["fold_open"]}</p></div></details>')
+
+
+def crop_class(r):
+    """The class of a row whose frames the closed fold cuts: c and its first view's width; '' for a row of parts."""
+    w = int(r[0].split('-')[0]) if r[0].split('-')[0].isdigit() else 0
+    return f'c{w}' if w in WINDOW and all(len(k.split('-')) == 2 for k in r) else ''
+
+
+def fold_css(layout):
+    shut = '.plate-fold:not([open])~'
+    out = [f'{shut}.rw2 [data-oa-app]>*{{min-height:0;overflow:hidden;overflow:clip;border-bottom:0}}']
+    done = set()
+    for r in layout:
+        c = crop_class(r)
+        if not c or c in done:
+            continue
+        done.add(c)
+        ws = [int(k.split('-')[0]) for k in r]
+        out.append(f'{shut}.{c} [data-oa-app]>*{{aspect-ratio:{ws[0]}/{WINDOW[ws[0]]}}}')
+        out += [f'{shut}.{c} [data-oa-app]>:nth-child({i}){{aspect-ratio:{w}/{WINDOW[w]}}}'
+                for i, w in enumerate(ws, 1) if w != ws[0]]
+    return ''.join(out) + '.plate-fold[open]~.rw2 .fs{display:none}'
+
+
+def rows(aid, layout, folded=False):
     """One placeholder a row, each under a line naming its views and, from the editor's words, its scale (CR-22); under
-    48em a wide page view's row gives way to its lines (DR-332)."""
-    return ''.join(f'<div class="{row_class(aid, r, layout)}"><p class="lab sec">{" · ".join(VIEW_WORDS[v] for v in r)}'
-                   f'{scale_words(aid, r)}</p>{app(aid, " ".join(r))}{wide_lines(aid, r)}</div>' for r in layout)
+    48em a wide page view's row gives way to its lines (DR-332). folded=True (Apply 1): the fold first, then the rows,
+    each with its crop class and the words its line carries while the fold is closed."""
+    def line(r):
+        views, scale = ' · '.join(VIEW_WORDS[v] for v in r), scale_words(aid, r)
+        if not (folded and crop_class(r)):
+            return views + scale
+        words = f'<span class="fs">{VIEW_WORDS["fold_row"]}</span>'
+        return f'{views}, {words}{scale[2:]}' if scale else f'{views}<span class="fs">, {VIEW_WORDS["fold_row"].rstrip(", ")}</span>'
+    return (fold() if folded else '') + ''.join(
+        f'<div class="{row_class(aid, r, layout)}{" " + crop_class(r) if folded and crop_class(r) else ""}">'
+        f'<p class="lab sec">{line(r)}</p>{app(aid, " ".join(r))}{wide_lines(aid, r)}</div>' for r in layout)
 
 
 # ------------------------------------------------------------------------------------------------ the plates
@@ -1390,8 +1454,9 @@ def s20_5_failure():
 # 20.6 to 20.8, the three pages
 def s20_6_correct():
     r = R['20.6']
-    html = css(ROWS_CSS) + f'<div class="w">{rows("A06", PAGE_ROWS)}</div>'
-    return spec('s-20-6-correct', html, '20.6', r['correct_alt'], notes='Drawn by the application kit (A06): six views.')
+    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{rows("A06", PAGE_ROWS, folded=True)}</div>'
+    return spec('s-20-6-correct', html, '20.6', r['correct_alt'], skip_to='s-20-6-failure',
+                notes='Drawn by the application kit (A06): six views, each cut to its first screen until a reader opens the fold.')
 
 
 FAIL_HERO = ('.scr{max-width:720px;border:1px solid var(--oa-color-border-hairline-on-newsprint);'
@@ -1416,8 +1481,9 @@ def s20_6_failure():
 
 def s20_7_correct():
     r = R['20.7']
-    html = css(ROWS_CSS) + f'<div class="w">{rows("A07", PAGE_ROWS)}</div>'
-    return spec('s-20-7-correct', html, '20.7', r['correct_alt'], notes='Drawn by the application kit (A07): six views.')
+    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{rows("A07", PAGE_ROWS, folded=True)}</div>'
+    return spec('s-20-7-correct', html, '20.7', r['correct_alt'], skip_to='s-20-7-failure',
+                notes='Drawn by the application kit (A07): six views, each cut to its first screen until a reader opens the fold.')
 
 
 FAIL_END = (f'.end{{max-width:34rem}}.end p{{{ty("body")}}}.end p+p{{margin-top:16px}}'
@@ -1436,8 +1502,9 @@ def s20_7_failure():
 
 def s20_8_correct():
     r = R['20.8']
-    html = css(ROWS_CSS) + f'<div class="w">{rows("A08", PAGE_ROWS)}</div>'
-    return spec('s-20-8-correct', html, '20.8', r['correct_alt'], notes='Drawn by the application kit (A08): six views.')
+    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{rows("A08", PAGE_ROWS, folded=True)}</div>'
+    return spec('s-20-8-correct', html, '20.8', r['correct_alt'], skip_to='s-20-8-failure',
+                notes='Drawn by the application kit (A08): six views, each cut to its first screen until a reader opens the fold.')
 
 
 FAIL_ASK = ('.pn{max-width:40rem;padding:32px}'

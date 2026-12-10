@@ -943,6 +943,12 @@
     "specimen": "s-02-26-failure",
     "caption": "<strong>Fails Rule 02.26.</strong> Five words from the list fill one sentence, and it leaves the reader without a rule, an office or a step."
    },
+   "specs": [
+    {
+     "label": "Another language",
+     "value": "Quote a passage in the language it was said in, and give our English beside it. Name the language of each passage or phrase for the builder, so the page marks it (Rule 20.4) and a screen reader reads it in that language’s voice. A proper name, a legal or technical term such as “habeas corpus”, and a word English has taken in, such as “per diem”, need no mark."
+    }
+   ],
    "related": [
     "08",
     "13"

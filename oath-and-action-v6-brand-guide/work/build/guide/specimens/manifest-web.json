@@ -135,8 +135,9 @@
   "width_px": null,
   "alt": "The home page at six sizes. Under the masthead, the pillar row on Charcoal, Explain, Track, Connect and Act, with a card under each: an explainer on special districts, a tracker for H.R. 7008, a guide to who sets an electric bill, and a step to comment on the FDA’s proposed rule on NAC, its step marked in red. Below, the atlas’s title bar on Charcoal, its questions beside a chart, then the footer.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A06): six views.",
-  "readable": true
+  "notes": "Drawn by the application kit (A06): six views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-20-6-failure"
  },
  "s-20-6-failure": {
   "chapter": "20",
@@ -153,8 +154,9 @@
   "width_px": null,
   "alt": "The article What a special district does at six sizes: the compact pillar row with Explain underlined, the kicker, the headline, the intro beside a Charcoal panel reading 39,555, the byline, a section with a Charcoal fact box and chart S86, and a closing section whose step, on a Charcoal box, points to the Census Bureau’s report on each state and ends on ampersand B.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A07): six views.",
-  "readable": true
+  "notes": "Drawn by the application kit (A07): six views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-20-7-failure"
  },
  "s-20-7-failure": {
   "chapter": "20",
@@ -171,8 +173,9 @@
   "width_px": null,
   "alt": "The Act page at six sizes: the compact pillar row with Act underlined, the kicker Act, How to take part, the headline How to comment on the FDA’s proposed rule on NAC, and a Charcoal panel of six steps with step 3, Comments open, marked in red and a red link under it; then a Charcoal strip naming the proposed rule with the FDA’s summary under it, chart S66, the hinge divider, the steps to comment, a Charcoal panel with the deadline and the red link again, and the rule’s facts.",
   "illustrative": false,
-  "notes": "Drawn by the application kit (A08): six views.",
-  "readable": true
+  "notes": "Drawn by the application kit (A08): six views, each cut to its first screen until a reader opens the fold.",
+  "readable": true,
+  "skip_to": "s-20-8-failure"
  },
  "s-20-8-failure": {
   "chapter": "20",

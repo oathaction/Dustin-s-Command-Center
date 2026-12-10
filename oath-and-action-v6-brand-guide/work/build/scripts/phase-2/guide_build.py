@@ -3815,6 +3815,19 @@ def check_skip_to():
             R.warn(where, f"{sid}: skip_to names {target}, a {PLATE_KINDS[target]} plate; \"{SKIP_FAILURE_WORDS}\" lands on a failure case")
 
 
+# Apply 1 (FE6-05, under the accessibility lead's ruling R5, December 10, 2026): the loading aid's switch, in the head, so
+# it is set before the first chapter parses. It puts oa-loading on the root only where the browser has both
+# content-visibility and scroll anchoring (a browser with no anchoring would move the page under a reader as chapters
+# are released), and never with no script, so a page whose script cannot run keeps every chapter in the accessibility
+# tree. A browser driven by a test tool (navigator.webdriver) gets the page with no aid unless the tool sets
+# window.oaAid first: the sixty-odd check and capture scripts written before the aid measure a page at load, and a
+# chapter still waiting would hand them stand-in figures. guide_check.js sets oaAid, so it checks what a reader gets.
+# Sixty seconds after the load event the class goes whatever happened, so no fault in a script can leave it on.
+AID_JS = ('(function(w,c){if(w.CSS&&CSS.supports("content-visibility","auto")&&CSS.supports("overflow-anchor","auto")'
+          '&&(!navigator.webdriver||w.oaAid)){c.add("oa-loading");w.addEventListener("load",function(){'
+          'setTimeout(function(){c.remove("oa-loading")},6e4)})}})(window,document.documentElement.classList);')
+
+
 def build(args):
     PICTURES["hidden"].clear()
     PICTURES["open"].clear()
@@ -4047,6 +4060,7 @@ def build(args):
 {f'<meta name="claude:search" content="{e(search_words)}">' + chr(10) if search_words else ""}<meta name="description" content="Oath &amp; Action Brand Guide, Edition 06: the rules for everything Oath &amp; Action publishes. {e(desc_words)}">
 <meta name="generator" content="work/build/scripts/phase-2/guide_build.py">
 <meta name="guide-build" content="{e(json.dumps({"chapters": sorted(chapters), "placeholders": sorted(set(STAGE_A) - set(chapters)), "tokens": "tokens.css" if tokens.final else "draft", "demo": bool(args.demo), "fonts": "embedded" if fonts.ok else "google", "start": bool(start)}))}">
+<script>{AID_JS}</script>
 {fonts.head()}
 <style id="oa-tokens">
 {tok_css}

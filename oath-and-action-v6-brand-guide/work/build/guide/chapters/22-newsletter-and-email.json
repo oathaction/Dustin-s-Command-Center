@@ -383,7 +383,8 @@
         "12.1"
       ],
       "builders": [
-        "Count the buttons at the end of a post, and check that the step’s date has not passed before the post goes out."
+        "Count the buttons at the end of a post, and check that the step’s date has not passed before the post goes out.",
+        "Find a dated step in the Federal Register’s list of documents open for comment, and check its closing date on the day the piece goes out."
       ]
     },
     {

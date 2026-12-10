@@ -1100,12 +1100,22 @@ R['24.1'] = {
               ('Rail', 'The three columns at the outside edge, 117 pt, with one empty column beside it'),
               ('Creep', 'About 0.8 pt at the center sheet, as nested sheets push the inner pages outward; the printer '
                         'shingles, shifting each inner page toward the fold by as much')],
-    'builders': ['Draw a new template on the twelve columns first, and set nothing but the ground in the 48 pt beside '
-                 'the fold.'],
+    # Apply 1, FE8-18: page 5's opening quotation mark hangs into the 48 pt beside the fold, so the note allows it
+    'builders': ['Draw a new template on the twelve columns first, and set nothing but the ground and a hanging quotation '
+                 'mark in the 48 pt beside the fold.'],
+    # Apply 1, FE8-18, on the design director's Spec 8: six numbered markers over the drawing and a key under it, in the
+    # caption style. The six labels live here, in the key's order, from the sheet's outer edge in to the fold. The
+    # chapter's build draws the key from this list, and the alt below names it from this list, so the picture and its
+    # description cannot part.
+    'labels': ['9 pt bleed', '60 pt outside', 'live area, 36 pt in', 'rail, three columns', 'text, eight columns',
+               '48 pt at the spine'],
     'correct_caption': ('A verso and a recto with the grid drawn over them: the trim, the bleed, the live area, the '
-                        'mirrored margins and the twelve columns.'),
+                        'mirrored margins and the twelve columns. Six numbered markers and the key under the drawing '
+                        'give the measures.'),
     'correct_alt': ('Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at '
-                    'each outside edge and 48 pt at the fold, and twelve columns across each page.'),
+                    'each outside edge and 48 pt at the fold, and twelve columns across each page. Six numbered markers '
+                    'on the left page name the measures in a key under the drawing: 1, 9 pt bleed; 2, 60 pt outside; 3, '
+                    'live area, 36 pt in; 4, rail, three columns; 5, text, eight columns; 6, 48 pt at the spine.'),
     'failure_caption': ('<strong>Fails Rule 24.1.</strong> Equal margins of 54 pt put two wide margins side by side at '
                         'the fold, so the spread splits in two and the gutter outweighs the text.'),
     'failure_alt': ('Two facing pages with equal margins, the gap between them at the fold twice as wide as the margin '
@@ -1535,12 +1545,18 @@ R['24.13'] = {
     'specs': [('Sheets', 'Five 11 by 17 in sheets for 20 pages, folded once and nested'),
               ('Stock', 'Uncoated text, 80 lb; uncoated cover, 65 lb, scored, creased along the fold, before '
                         'folding'),
+              # Apply 1, B12 (FE13-16 e): "the printing plates, one for each ink", at the word's first use
               ('Ink', 'Four-color process, total ink 280 percent at most; Charcoal type from the black ink alone, '
-                      'overprinting, printed over the inks below so no gap shows if the plates shift'),
+                      'overprinting, printed over the inks below so no gap shows if the printing plates, one for each '
+                      'ink, shift'),
               ('Press file', 'PDF/X-4, CMYK, GRACoL 2013 uncoated output intent, fonts embedded and never Type 3, an '
                              'older font form that draws each letter as a picture and that printers reject'),
               ('Reading file', 'Tagged, Letter pages at trim, RGB, aiming at PDF/UA-1'),
-              ('Proof', 'One press proof on the chosen stocks before the run')],
+              # Apply 1, FE8-10
+              ('Proof', 'One press proof on the chosen stocks before the run. On it, read four things: the grounds of '
+                        'pages 2 and 3 side by side, which come from two sheets, for one hue; page 6’s figure against its '
+                        'dark bar, which print from different blacks; page 3 held to the light, for page 4’s ground '
+                        'showing through; and the cover’s fold, for cracks in the ink')],
     'builders': ['Preflight both files, checking each against the list in Rule 25.9, before either goes to the '
                  'printer or online.'],
     'correct_caption': 'Page 18’s first two records, their sources and the dates we read them, at true size.',

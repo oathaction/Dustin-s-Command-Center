@@ -130,6 +130,12 @@ CL_INVENTORY = ROOT / 'work/build/assets/civic-line-v6/20261110_Civic-Line-V6-In
 CL_COUNT = json.loads(CL_INVENTORY.read_text())['count']          # Rule 18.15's example reads the set in use
 FIG['Civic Line drawings in use'] = {'value': str(CL_COUNT), 'method': 'count in 20261110_Civic-Line-V6-Inventory.json'}
 FIG['tokens.css size'] = {'value': TOKENS_KB, 'method': 'bytes of work/build/tokens/tokens.css over 1,000, rounded (D2-1209)'}
+# Apply 1, FE6-22: Rule 18.14's code set names the same size as the rule's text and the guide's own download. The set is
+# a source file, so this check stops the build when tokens.css grows past the size the set prints.
+_DL_WORDS = f'Download tokens.css, CSS, {TOKENS_KB.replace(" ", "&nbsp;")}'
+if _DL_WORDS not in (CODE / 'c-18-download.html').read_text(encoding='utf-8'):
+    raise SystemExit(f'c-18-download.html does not print “{_DL_WORDS}”, the size Rule 18.14 gives; set the code set’s '
+                     'label to the real file’s size')
 
 
 # ------------------------------------------------------------------------------------------------- browser support
@@ -571,7 +577,10 @@ rule(n=6, set='c-18-masthead', name='Masthead and phone menu',
            'example',
      anatomy='The parts of a masthead: the product’s name as the home link, the navigation and its label, the current '
              'part’s 2 px underline, the Menu button with its bars and word, and the open menu with its title, Close the '
-             'menu and its rows.',
+             'menu and its rows. '
+             # Apply 1, FE6-22
+             'The specimen is a short masthead with four sample parts; our website’s own masthead, with its seven parts '
+             'and its breakpoints, is Rule 20.1.',
      code_caption='A masthead and its phone menu, live. Open Menu, press Tab to stay inside, and press Escape to return '
                   'to Menu.',
      code_alt='A masthead and its phone menu, drawn live from the HTML, CSS and script below. In this guide the live copy '
@@ -1096,7 +1105,7 @@ rule(n=17, set='c-18-form', name='Form',
      why=['A label that stays in view helps a reader check what they typed, and autocomplete saves typing for a reader '
           'with limited movement. Moving focus to the first field to fix puts the reader where the work is, and the '
           'field’s description reads the message there, so nothing needs an alert that interrupts.'],
-     basis='WCAG 2.2 SC 1.3.5, 3.3.1, 3.3.2, 3.3.3 and 4.1.3; Rule 11.17',
+     basis='WCAG 2.2 SC 1.3.5, 3.3.1, 3.3.2, 3.3.3, 3.3.4 and 4.1.3; Rule 11.17',
      anatomy='The parts of a form field: the label, the hint, the field and its edge on the field ground, and in error, '
              'the 4 px red bar, the mark, “Error:” and the fix on the band; then the send button and the success line.',
      code_caption='A two-field sign-up form, live. Send it with a field wrong to see focus move to it, then send it right.',
@@ -1110,6 +1119,10 @@ rule(n=17, set='c-18-form', name='Form',
          (L_NAME, 'Each field its label, with its hint and, after a failed send, its message as its description.'),
          (L_HEAR, 'On landing in the field to fix: its label, its invalid state and the message. After a good send: the '
                   'status line.'),
+         # Apply 1, B14: W3C's "Confirmed" and "Reversible"; "which keeps every entry" also serves 3.3.7
+         ('A send a reader cannot take back', 'Show what will go on one review step with two buttons, Send and Go back to '
+                                              'edit, which keeps every entry. After a delete, offer Undo until the reader '
+                                              'leaves the page.'),
          (L_TGT, 'Fields and the send button at least 44 px tall.', 'oa.size.target.touch'),
          (L_FC, 'The red bar is a border and holds in CanvasText. The band drops out, and the mark and “Error:” carry '
                 'the error.'),
@@ -1392,6 +1405,10 @@ rule(n=23, set='c-18-diagram-controls', name='Diagram controls',
                  'Space selects. Escape closes the panel and returns focus to the item.'),
          (L_NAME, 'Each item a full sentence: its typed ID (Rule 18.24), its name and what a higher value means.'),
          (L_HEAR, 'The item’s sentence, its role and “pressed” or “not pressed”; the panel’s title when it opens.'),
+         # Apply 1, B14: W3C's Dismissible, Hoverable and Persistent, for a product that adds such a part
+         ('Words or a panel that show on hover or focus', 'The reader can close them with Escape and can move the pointer onto '
+                                                          'them, and they stay until the reader moves away or closes them. '
+                                                          'Never close them on a timer.'),
          (L_TGT, 'Each item at least 44 px tall on a phone.', 'oa.size.target.touch'),
          (L_FC, 'Marks keep their shapes in CanvasText, and the selected item keeps its bold label.'),
          (L_TH, 'Muted marks in --oa-color-state-muted-mark on either surface.'),

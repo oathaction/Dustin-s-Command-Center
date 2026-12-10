@@ -63,7 +63,7 @@
       },
       "correct": {
         "specimen": "s-24-1-correct",
-        "caption": "A verso and a recto with the grid drawn over them: the trim, the bleed, the live area, the mirrored margins and the twelve columns."
+        "caption": "A verso and a recto with the grid drawn over them: the trim, the bleed, the live area, the mirrored margins and the twelve columns. Six numbered markers and the key under the drawing give the measures."
       },
       "failure": {
         "specimen": "s-24-1-failure",
@@ -112,7 +112,7 @@
         "07.1"
       ],
       "builders": [
-        "Draw a new template on the twelve columns first, and set nothing but the ground in the 48 pt beside the fold."
+        "Draw a new template on the twelve columns first, and set nothing but the ground and a hanging quotation mark in the 48 pt beside the fold."
       ]
     },
     {
@@ -822,7 +822,7 @@
         },
         {
           "label": "Ink",
-          "value": "Four-color process, total ink 280 percent at most; Charcoal type from the black ink alone, overprinting, printed over the inks below so no gap shows if the plates shift"
+          "value": "Four-color process, total ink 280 percent at most; Charcoal type from the black ink alone, overprinting, printed over the inks below so no gap shows if the printing plates, one for each ink, shift"
         },
         {
           "label": "Press file",
@@ -834,7 +834,7 @@
         },
         {
           "label": "Proof",
-          "value": "One press proof on the chosen stocks before the run"
+          "value": "One press proof on the chosen stocks before the run. On it, read four things: the grounds of pages 2 and 3 side by side, which come from two sheets, for one hue; page 6’s figure against its dark bar, which print from different blacks; page 3 held to the light, for page 4’s ground showing through; and the cover’s fold, for cracks in the ink"
         }
       ],
       "related": [

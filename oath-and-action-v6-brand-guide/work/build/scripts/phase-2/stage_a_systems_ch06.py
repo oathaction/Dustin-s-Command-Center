@@ -145,7 +145,8 @@ def s_06_opener(ctx):
            f'.fc li{{display:grid;grid-template-rows:subgrid;grid-row:span 3}}}}'
            f'.fc li{{padding-top:12px;border-top:{v("oa.border.width.rule")} solid {v("oa.color.border.strong.onNewsprint")}}}'
            f':where(.fc p){{margin:0}}'
-           f'.k{{{ctx.ty("label")};color:{sec};padding-bottom:12px}}'
+           # Apply 1, FE2-12 (the design director's Spec 9): each label holds one line
+           f'.k{{{ctx.ty("label")};color:{sec};padding-bottom:12px;white-space:nowrap}}'
            f'.d{{{ctx.ty("h3")};text-wrap:balance}}.b{{{ctx.ty("body")}}}'
            f'.q{{{ctx.ty("quote")};text-indent:-{hang(ctx):.3f}em;text-wrap:balance}}'
            f'.t{{{ctx.ty("caption")};color:{sec};padding-top:12px}}')

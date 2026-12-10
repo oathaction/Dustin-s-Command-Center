@@ -276,8 +276,12 @@
           "value": "“Site map”, which differs from the masthead’s"
         },
         {
+          "label": "Two ways to every page",
+          "value": "Each part’s page lists every piece in it, and a Site map page, linked from the footer, lists every page"
+        },
+        {
           "label": "WCAG 2.2",
-          "value": "3.2.6, 3.2.3, 3.2.4, 2.5.8"
+          "value": "3.2.6, 3.2.3, 3.2.4, 2.5.8, 2.4.5"
         }
       ],
       "related": [

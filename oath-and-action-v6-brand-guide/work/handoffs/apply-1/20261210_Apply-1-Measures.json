@@ -65,7 +65,7 @@
   "work/build/guide/specimens/manifest-systems.json": 106865,
   "work/build/guide/specimens/s-26-token-table.html": 382677,
   "work/build/guide/chapters/01-purpose.json": 56035,
-  "work/build/guide/chapters/02-voice.json": 40345,
+  "work/build/guide/chapters/02-voice.json": 40799,
   "work/build/guide/specimens/manifest-editor.json": 76486,
   "work/build/guide/specimens/manifest-identity-ch01.json": 1249,
   "work/build/guide/specimens/s-01-1-correct.html": 8182,
@@ -203,7 +203,22 @@
   "work/build/guide/specimens/manifest-photography.json": 13721,
   "work/build/guide/chapters/17-motion-and-states.json": 48568,
   "work/build/guide/specimens/manifest-motion.json": 17091,
-  "work/handoffs/phase-2/20261111_Stage-C-Round-1-Ch17-Figures.json": 9249
+  "work/handoffs/phase-2/20261111_Stage-C-Round-1-Ch17-Figures.json": 9249,
+  "work/build/guide/chapters/18-components.json": 115859,
+  "work/build/guide/code/c-18-download.html": 1446,
+  "work/build/guide/specimens/manifest-components.json": 12944,
+  "work/build/guide/specimens/s-19-results.html": 6689,
+  "work/build/guide/specimens/manifest-accessibility.json": 20902,
+  "work/build/guide/chapters/19-accessibility.json": 22775,
+  "work/build/guide/chapters/22-newsletter-and-email.json": 42267,
+  "work/build/guide/specimens/manifest-newsletter.json": 18244,
+  "work/build/guide/chapters/24-reports.json": 40303,
+  "work/build/guide/specimens/manifest-reports.json": 13072,
+  "work/build/guide/specimens/s-20-6-correct.html": 3555,
+  "work/build/guide/specimens/s-20-7-correct.html": 3618,
+  "work/build/guide/specimens/s-20-8-correct.html": 3633,
+  "work/build/guide/specimens/manifest-web.json": 16486,
+  "work/build/guide/chapters/20-web.json": 45786
  },
  "rows": [
   {
@@ -726,6 +741,163 @@
      "path": "work/build/guide/chapters/17-motion-and-states.json",
      "before": 48478,
      "after": 48568
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:31:47Z",
+   "owner": "ED",
+   "label": "FE6-22 (Rule 18.6's caption, the download set's 105 KB), B14 (the rows for 3.3.4 in Rule 18.17 and 1.4.13 in Rule 18.23): chapter 18",
+   "bytes": 685,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/18-components.json",
+     "before": 115175,
+     "after": 115859
+    },
+    {
+     "path": "work/build/guide/code/c-18-download.html",
+     "before": 1445,
+     "after": 1446
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:31:52Z",
+   "owner": "EC",
+   "label": "FE10-03 (the results plate from the December 9 files)",
+   "bytes": 2098,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-results.html",
+     "before": 5604,
+     "after": 6705
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-accessibility.json",
+     "before": 19921,
+     "after": 20918
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:32:02Z",
+   "owner": "ED",
+   "label": "FE13-04 (DR-379): Rule 22.5's second builders line: chapter 22",
+   "bytes": 151,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/22-newsletter-and-email.json",
+     "before": 42116,
+     "after": 42267
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:33:13Z",
+   "owner": "ED",
+   "label": "FE8-10 (Rule 24.13's Proof row), FE8-18 (the builder's note; the caption and alt name the six labels), FE13-16 (e) (Rule 24.13's Ink row): chapter 24's words",
+   "bytes": 524,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/24-reports.json",
+     "before": 39880,
+     "after": 40264
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-reports.json",
+     "before": 12860,
+     "after": 13000
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:34:22Z",
+   "owner": "ED",
+   "label": "B14: the row for criterion 3.1.2 under Rule 02.26, in the form AL ruled (R8): chapter 02",
+   "bytes": 454,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/02-voice.json",
+     "before": 40345,
+     "after": 40799
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:34:57Z",
+   "owner": "ED",
+   "label": "FE8-18: Rule 24.1's caption and alt name the six markers and their key, on DD's Spec 8: chapter 24's words",
+   "bytes": 111,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/24-reports.json",
+     "before": 40264,
+     "after": 40303
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-reports.json",
+     "before": 13000,
+     "after": 13072
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:35:04Z",
+   "owner": "EC",
+   "label": "FE6-13 and B33 (chapter 20: the skip key, the fold and the crop)",
+   "bytes": 3588,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-20-6-correct.html",
+     "before": 2450,
+     "after": 3555
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-7-correct.html",
+     "before": 2513,
+     "after": 3618
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-8-correct.html",
+     "before": 2528,
+     "after": 3633
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-web.json",
+     "before": 16213,
+     "after": 16486
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:35:04Z",
+   "owner": "EC",
+   "label": "B14, the row for 2.4.5 (chapter 20)",
+   "bytes": 200,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 45586,
+     "after": 45786
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:35:35Z",
+   "owner": "EC",
+   "label": "FE10-03, one line reworded for the build's version check",
+   "bytes": -32,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-results.html",
+     "before": 6705,
+     "after": 6689
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-accessibility.json",
+     "before": 20918,
+     "after": 20902
     }
    ]
   }

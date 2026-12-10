@@ -640,6 +640,14 @@ def build(book):
         "failure": {"specimen": A("s-02-26-failure", bad_v, css=(BASE, VCSS), rule="02.26", illustrative=True,
                                   alt="Failure case: do not publish. An illustrative sentence: Stakeholders must leverage this unprecedented moment to empower communities and fix a broken system."),
                     "caption": "Five words from the list fill one sentence, and it leaves the reader without a rule, an office or a step."},
+        # Apply 1, B14 (FE10-01 and FE13-08 as one row, in the form the accessibility lead ruled against W3C's own words for
+        # WCAG 2.2 criterion 3.1.2, Language of Parts): the first sentence is the editing practice, the second what the
+        # criterion needs from a writer, the third three of W3C's exemptions. Chapter 19's map then reads met for 3.1.2.
+        "specs": [{"label": "Another language",
+                   "value": "Quote a passage in the language it was said in, and give our English beside it. Name the language of "
+                            "each passage or phrase for the builder, so the page marks it (Rule 20.4) and a screen reader reads it "
+                            "in that language’s voice. A proper name, a legal or technical term such as “habeas corpus”, and a "
+                            "word English has taken in, such as “per diem”, need no mark."}],
         "related": ["08", "13"],
         "builders": "Search a draft for every word on the list to leave out, and check each series name against the list before a kicker ships.",
     })

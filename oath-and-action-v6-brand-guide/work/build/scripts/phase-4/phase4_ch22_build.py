@@ -795,7 +795,10 @@ R['22.5'] = {
               ('Button', 'One, in the Charcoal accent, its words the action and the place'),
               ('Last line', '“A country that answers to its people.”')],
     'builders': ['Count the buttons at the end of a post, and check that the step’s date has not passed before the post '
-                 'goes out.'],
+                 'goes out.',
+                 # Apply 1, FE13-04 (DR-379; fact F9 confirmed December 10, 2026): the same line stands in Rule 23.12
+                 'Find a dated step in the Federal Register’s list of documents open for comment, and check its closing '
+                 'date on the day the piece goes out.'],
     'correct_caption': 'A post’s end on a phone: the section head, the divider, the step with its date, one button and '
                        'the tagline.',
     'correct_alt': 'The end of a Substack post at 390 px: a section head and two paragraphs, a thin divider, a bold step '

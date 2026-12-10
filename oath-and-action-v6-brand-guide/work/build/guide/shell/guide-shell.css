@@ -69,6 +69,14 @@ code, pre, kbd { font-family: var(--mono); font-size: .875rem; overflow-wrap: an
 .nw { white-space: nowrap }
 [hidden] { display: none !important }
 .chapter, .part { position: relative }
+/* Apply 1 (FE6-05, under the accessibility lead's ruling R5): a loading aid, never a standing rule. While the root
+   carries oa-loading (a short script in the head sets it, only where the browser can hold a reader's place by itself),
+   the browser may skip the layout of a chapter far from the window, which about halves the time this page takes to
+   parse. A skipped chapter is left out of the accessibility tree, so the shell's script releases every chapter in idle
+   time (oa-live), nearest the window first, and then takes oa-loading off; the page then stands as it does with no
+   rule. The clip margin keeps a plate that reaches outside its chapter's box (a mat that bleeds on a phone, a frame
+   over the rail) whole while its chapter still waits. */
+html.oa-loading section.chapter:not(.oa-live) { content-visibility: auto; contain-intrinsic-size: auto 60000px; overflow-clip-margin: 100vw }
 .alias { position: absolute; top: calc(-1 * var(--head-h)); left: 0; width: 0; height: 0 }
 
 /* Shell type styles. Element styles stay under shell classes, so a specimen inherits only font and color. */

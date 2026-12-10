@@ -41,6 +41,25 @@
   }
   function sectionFor(el) { return el && el.closest ? el.closest('[data-track]') : null; }
 
+  // Apply 1 (FE6-05, under the accessibility lead's ruling R5): the loading aid. While the root carries oa-loading, the
+  // stylesheet lets the browser skip the layout of a chapter far from the window (content-visibility: auto), which
+  // about halves the time the page takes to parse. A skipped chapter is also left out of the accessibility tree, so
+  // the rule never stays: once this script has started, it releases the chapters one at a time in idle time, nearest
+  // the window first, each for good (oa-live), and when the last is out it takes both classes off, so the page stands
+  // exactly as a page with no rule stands. A chapter the reader reaches before its turn (a jump, Tab, the browser's
+  // find, a scroll) is released the moment the browser draws it. The shell measures a chapter's plates when it is
+  // released, never before: a skipped chapter is laid out inside its stand-in height, and its figures there are not
+  // its real ones. "waiting" holds the chapters not yet released; with no aid it is empty and everything is measured
+  // at the start, as before.
+  var rootEl = document.documentElement;
+  var waiting = rootEl.classList.contains('oa-loading') ? $$('section.chapter') : [];
+  function held(el) { return !!el.closest('section.chapter:not(.oa-live)'); }
+  // the elements a measuring pass reads: inside one released chapter, or everything outside the chapters still waiting
+  function scoped(sel, root) {
+    if (root) return $$(sel, root);
+    return waiting.length ? $$(sel).filter(function (el) { return !held(el); }) : $$(sel);
+  }
+
   // AX-M1 (fix pass after rounds 4 and 5, DR-278 (a)): the masthead's real height, less its 1 px rule, goes on the root
   // as --head-real, which the stylesheet's --head-h takes in place of its two bars' sum. Where the part links wrap to a
   // second line (1024 to 1362 px), where the menu button drops under the wordmark (360 to 372 px) and with large text,
@@ -278,8 +297,8 @@
     })(box);
     return max - edge;
   }
-  function hugFlowing() {
-    $$('.plate-stage:not([data-width]):not([data-pending])').forEach(function (st) {
+  function hugFlowing(root) {
+    scoped('.plate-stage:not([data-width]):not([data-pending])', root).forEach(function (st) {
       st.style.minWidth = '';
       var over = st.scrollWidth - st.clientWidth;
       if (over > 1) st.style.minWidth = Math.ceil(st.offsetWidth + over + parseFloat(getComputedStyle(st).paddingRight)) + 'px';
@@ -294,8 +313,8 @@
   // centered at true size with no hint and no tab stop. A frame that fits today keeps its sides, and one that still
   // overflows at 32 px keeps them too and scrolls as before. The stage's need is its layout width at true size, which a
   // Fit to window scale does not change. Where .is-snug narrows nothing (phones, the appendix), the frame keeps its sides.
-  function snug() {
-    var boxes = $$('.plate-scroll');
+  function snug(root) {
+    var boxes = scoped('.plate-scroll', root);
     var sides = function (b) { var cs = getComputedStyle(b); return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight); };
     var tries = [];
     boxes.forEach(function (b) {
@@ -311,7 +330,7 @@
   // the narrow sides, takes the room to its left, over the rail, out to the page's own margin, where that holds the
   // stage whole. Its frame and stage move, centered in the wider frame; its head and caption stay on the text column.
   // The appendix spans the page already, and a stage too wide for the page keeps its frame and scrolls as before.
-  function breakout() {
+  function breakout(root) {
     var pageBox = $('.frame');
     var on = !!pageBox && window.matchMedia('(min-width: 80em)').matches;
     var edge = 0, side = 0;
@@ -320,7 +339,7 @@
       var rs = getComputedStyle(document.documentElement), tok = rs.getPropertyValue('--oa-space-400').trim();
       side = /rem$/.test(tok) ? parseFloat(tok) * parseFloat(rs.fontSize) : (parseFloat(tok) || 32);
     }
-    $$('.chapter .plate > .plate-scroll[data-width]').forEach(function (b) {
+    scoped('.chapter .plate > .plate-scroll[data-width]', root).forEach(function (b) {
       var fig = b.parentElement, st = $('.plate-stage', b);
       fig.classList.toggle('is-breakout', false); fig.style.setProperty('--bo', '0px');
       if (!on || !st) return;
@@ -335,7 +354,7 @@
     // room, takes all of it from 80em, out to the page's own margin
     // the creative director's R1 (DR-191's second pass): its label row and rule go out with it, so the stage never hangs
     // past its own head
-    $$('.chapter .plate > .plate-scroll[data-breakout]').forEach(function (b) {
+    scoped('.chapter .plate > .plate-scroll[data-breakout]', root).forEach(function (b) {
       var fig = b.parentElement;
       fig.classList.toggle('is-breakout', false); fig.classList.toggle('is-breakout-head', false); fig.style.setProperty('--bo', '0px');
       if (!on) return;
@@ -344,18 +363,18 @@
     });
   }
   // Every frame returns to its usual sides first, so the flowing stages and the tests above all measure from there.
-  function sizeFrames() {
-    $$('.plate-scroll.is-snug').forEach(function (b) { b.classList.remove('is-snug'); });
-    hugFlowing();
-    breakout();
-    snug();
+  function sizeFrames(root) {
+    scoped('.plate-scroll.is-snug', root).forEach(function (b) { b.classList.remove('is-snug'); });
+    hugFlowing(root);
+    breakout(root);
+    snug(root);
   }
 
   // A frame or code block that overflows becomes a focusable group named for what it holds, so a keyboard can scroll
   // it; one that fits stays out of the Tab order (AX-S3). Groups stay out of the landmark list. A plate that scrolls
   // shows its hint in the plate head, before the specimen (AX-S12).
-  function frames() {
-    $$('[data-plate-scroll]').forEach(function (box) {
+  function frames(root) {
+    scoped('[data-plate-scroll]', root).forEach(function (box) {
       var wide = box.scrollWidth > box.clientWidth + 1;
       var tall = box.matches('pre') && box.scrollHeight > box.clientHeight + 1;
       var fig = box.closest('.plate');
@@ -434,8 +453,8 @@
     stage.style.transform = keep;
     return min;
   }
-  function offerFit() {
-    $$('.plate--fit').forEach(function (fig) {
+  function offerFit(root) {
+    scoped('.plate--fit', root).forEach(function (fig) {
       var sw = $('.fit-switch', fig), box = $('.plate-scroll', fig), stage = $('.plate-stage', fig);
       if (!sw || !box || !stage) return;
       var cs = getComputedStyle(box);
@@ -460,7 +479,7 @@
   // often as a fixed one, so it snaps too; so do the front page's 24 px pillar icons and the colophon's 24 px lockmark,
   // each on its own, so every pixel-grid master sits on whole device pixels at 1x (Rule 08.2, DR-179).
   function snapStages() {
-    var st = $$('.plate-stage[data-width], .plate--opener .plate-stage, .prow-ic, .sign-mark');
+    var st = scoped('.plate-stage[data-width], .plate--opener .plate-stage, .prow-ic, .sign-mark');
     st.forEach(function (s) { s.style.translate = ''; });
     var d = window.devicePixelRatio || 1;
     var off = st.map(function (s) {
@@ -477,7 +496,7 @@
   var rt = null;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
-    rt = setTimeout(function () { sizeFrames(); $$('.plate--fit[data-fit="fit"]').forEach(applyFit); offerFit(); frames(); railCover(); snapStages(); }, 120);
+    rt = setTimeout(function () { sizeFrames(); scoped('.plate--fit[data-fit="fit"]').forEach(applyFit); offerFit(); frames(); railCover(); snapStages(); }, 120);
   });
 
   // The token downloads (round 2, November 10, 2026; DR-192 and D2-964 in round 3; tokens.json in stage C round 1,
@@ -622,6 +641,7 @@
   // measured, and after print the ones opened here close again, so the page comes back as the reader left it.
   var PRINT_TALL = 860, printOpened = [];
   window.addEventListener('beforeprint', function () {
+    releaseAll();   // FE6-05: a page printed while chapters still wait prints them all, measured
     var shut = $$('details:not([open])');
     shut.forEach(function (d) { d.open = true; });
     printOpened = printOpened.concat(shut);
@@ -644,10 +664,45 @@
     if (say) line.textContent = say.textContent.replace(/\s+/g, ' ').trim();
   });
 
+  // FE6-05 (ruling R5): one chapter leaves the loading rule for good, and its plates are measured. Everything under a
+  // released chapter moves by a fraction of a pixel as its true height replaces the stand-in, so every released stage
+  // is set on whole pixels again (D2-1332). The browser's scroll anchoring holds the reader's place; the build only
+  // turns the aid on where the browser has it.
+  function measure(root) { sizeFrames(root); offerFit(root); frames(root); }
+  function release(ch) {
+    var i = waiting.indexOf(ch);
+    if (i < 0) return;
+    waiting.splice(i, 1);
+    ch.classList.add('oa-live');
+    measure(ch);
+    if (!waiting.length) {
+      rootEl.classList.remove('oa-loading');
+      $$('section.chapter.oa-live').forEach(function (c) { c.classList.remove('oa-live'); });
+    }
+    snapStages();
+    railCover();
+  }
+  function releaseNext() {
+    if (!waiting.length) return;
+    var mid = window.innerHeight / 2, best = null, far = Infinity;
+    waiting.forEach(function (ch) {
+      var r = ch.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0;
+      if (d < far) { far = d; best = ch; }
+    });
+    release(best);
+    if (waiting.length) idle(releaseNext);
+  }
+  function releaseAll() { while (waiting.length) release(waiting[0]); }
+  function idle(f) { if (window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 300 }); else setTimeout(f, 50); }
+  if (waiting.length) {
+    // a chapter the browser starts to draw before its turn is released at once
+    document.addEventListener('contentvisibilityautostatechange', function (e) {
+      if (!e.skipped && e.target.matches && e.target.matches('section.chapter')) release(e.target);
+    }, true);
+  }
+
   function start() {
-    sizeFrames();
-    offerFit();
-    frames();
+    measure();
     railCover();
     // FE6-07: a menu link pressed before its target had parsed lands now that the page is whole
     if (menu && menu.oaLate) {
@@ -660,4 +715,5 @@
   start();
   snapStages();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { current = null; start(); snapStages(); });
+  if (waiting.length) idle(releaseNext);
 })();
