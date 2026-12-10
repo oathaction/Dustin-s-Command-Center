@@ -902,7 +902,7 @@
  },
  "tested": [
   "The opening: a strict build of the sources Apply 1 started from matched version 21’s page byte for byte on all but three of its 22,902 lines, which hold the build date twice and the build time.",
-  "The closing strict build, on commit 3d8c5558: exit 0, 0 warnings, 466 rules, 889 specimens, 15,419,889 bytes. A clean copy of that commit, checked out apart from the working folder, builds the same page byte for byte.",
+  "The closing strict build, on commit 87b4a655: exit 0, 0 warnings, 466 rules, 889 specimens, 15,419,787 bytes. A clean copy of that commit, checked out apart from the working folder, builds the same page byte for byte.",
   "The guide check at all four widths (1440, 1024, 390 and 360 px), with the loading aid on, on the build before the fix turn: 62 minutes, every test passed but one. The one failure was the test’s own fault: it read the link “Skip this specimen” in its hidden form. Engineer S mended the test and proved the change with three planted faults.",
   "The guide check’s own self-test after that change: the clean page passes, 205 of 205 planted faults are caught, and 80 of 80 allowed cases stay quiet. The build’s self-test: 45 of 45 scenarios.",
   "Every export against the commit Apply 1 started on: 193 files compared by SHA-256 and size before and after each of the kit’s eight builds, all the same; a comparison by git against that commit lists none changed. 28 of the kit’s 57 plates moved, each in its write time and its record of inputs alone, each the same size to the byte.",
@@ -912,6 +912,7 @@
   "The six charts: the chart kit’s own checks pass with 0 faults and 0 warnings at 1440 and 390 px, on Newsprint and Charcoal, at the guide’s six column widths and at every whole width from 256 px up.",
   "The token tests on tokens 6.0.0-gate3.3: all six steps pass (545 tokens, 44 of 44 planted faults caught). Their last recorded run was November 12, on the version before.",
   "Ten facts, each read by the research lead in the record on December 10, with the record’s address beside it in its notes. Four came back with changed words, and the page prints those.",
+  "The text diff of the closing page against version 21’s build: 1,607 units compared, 609 with words that moved. Fifty-nine patterns cover the changes met in more than one unit, such as the check mark that left 437 “Correct” labels. The clerk mapped the other 631 changes, in 111 units, each to the finding, decision or routine call that names it, and no changed unit lacks a named change. The diff ran twice, before and after the last fix, and only the build time differed. It cannot see words a script makes while the page runs or words a style sheet prints.",
   "This board: axe finds 0 violations at 1440, 390 and 360 px in both themes; no width scrolls sideways; every in-page link resolves and every picture loads at its stated size. The creative director scored the first build and confirmed its five Musts from the retaken pictures.",
   "The bytes: 91 rows, one or more for each change, from the files its generator wrote, and 7 weigh-ins of the whole page by strict build."
  ],
@@ -922,12 +923,11 @@
   "The guide check at all four widths on the final page. The four-width run read the build before the fix turn; the closing run reads 1440 and 390 px. Apply 3 runs all four widths before version 22.",
   "The three new parts of chapter 19’s device scripts (a light contrast theme on Windows, larger text in Chrome, Voice Control on an iPhone). Each is written from its maker’s own support page and none was run on a device; the chapter says so.",
   "Forced colors at 390 px: the accessibility lead’s script timed out.",
-  "Records the research lead could not open on December 10: the institute’s own pages, the bureau’s page for the working paper, and four more its notes list. Nothing that rests on them alone prints.",
+  "What the research lead lists as not read on December 10: the institute’s own pages, the bureau’s page for the working paper, the Federal Register’s web page, the Census Bureau’s own tables for chart S02, and three more points in its notes. A sentence that rested on one of them alone was changed or left out.",
   "The six charts in forced colors, at 200 percent text, with a screen reader, in print, or by eye on Charcoal.",
   "The built fixes by the creative director’s own eye in a browser. It read pictures, 95 of 149 on its first look, and opened no browser; the design director measured the cover and the masthead on the built page.",
   "Chapters 05 to 07 beyond the plates this pass names, and every kit export, which this pass does not change.",
   "This board at 1024 px, in Firefox or Safari, with a screen reader, or inside the host’s own wrapper.",
-  "The closing quick check, still running when this page was built.",
-  "The text diff’s map of each changed word to its finding, still being written when this page was built."
+  "The closing quick check, still running when this page was built."
  ]
 }
