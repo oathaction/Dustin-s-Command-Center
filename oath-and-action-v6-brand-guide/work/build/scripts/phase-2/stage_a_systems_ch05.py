@@ -816,9 +816,10 @@ def s_05_6(ctx):
            f'th,td{{padding:2px 0;border:0}}td:first-child{{position:absolute;left:0;top:14px}}}}')
     html = (f'<style>{css}</style><div class="wr"><table role="table"><thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Swatch</span></th><th scope="col">Name and token</th>'
             f'<th scope="col">Recipe</th><th scope="col">One job</th><th scope="col">Measured</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    # Apply 1 (FE10-04 with FE13-06; the accessibility lead's ruling R7, the editor's words): a readable plate's hidden
+    # description is one sentence that says what the plate holds and its form; its rows are read in place as live text
     ctx.spec('s-05-6-correct', html, '05', '05.6',
-             'A table of six tints, each with its swatch, name, token, recipe, hex value, one job and measured ratio. '
-             + ' '.join(b + '.' for b in alt_bits), readable=True,
+             'A table of six tints, each with its swatch, name and token, recipe, one job and measured contrast.', readable=True,
              notes='A readable table (D2-255). Recipes read from each token\'s derivation in tokens.json; ratios computed '
                    'here.')
 

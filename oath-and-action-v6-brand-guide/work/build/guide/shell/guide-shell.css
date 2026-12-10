@@ -63,7 +63,10 @@ body {
 main, main *, .colophon * { scroll-margin-top: calc(var(--head-h) + var(--oa-space-300)) }   /* AX-3: main itself too, for the skip link */
 a { color: inherit; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
 a:hover { text-decoration-thickness: var(--oa-border-width-underline-hover) }
-:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
+/* Apply 1: the same ring where a control draws it on its face (the size switch's radio), around its box (the search's
+   field) or on a caption a skip link lands on */
+:focus-visible, .fit-switch input:focus-visible + span, .find-box:has(input:focus-visible), .plate-cap[tabindex]:focus-visible {
+  outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
 [tabindex="-1"]:focus { outline: none }
 code, pre, kbd { font-family: var(--mono); font-size: .875rem; overflow-wrap: anywhere }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
@@ -82,7 +85,7 @@ html.oa-loading section.chapter:not(.oa-live) { content-visibility: auto; contai
 .alias { position: absolute; top: calc(-1 * var(--head-h)); left: 0; width: 0; height: 0 }
 
 /* Shell type styles. Element styles stay under shell classes, so a specimen inherits only font and color. */
-.label, .plate-label, .local-toc-title, .colophon-k, .rid-w, .rg-w, .basis-k, .lbl, .cover-folio, .chapnav-k, .demo-tag, .ri-after-k {
+.label, .plate-label, .local-toc-title, .colophon-k, .rid-w, .rg-w, .basis-k, .lbl, .cover-folio, .chapnav-k, .demo-tag, .ri-after-k, .find-ch {
   font: var(--oa-type-label); letter-spacing: var(--oa-type-label-letter-spacing); text-transform: var(--oa-type-label-text-transform);
 }
 /* C-S4: tabular figures only where a column of numbers lines up, never on runs of text with hyphens */
@@ -508,9 +511,12 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
    text), painted in the label's ink through the mask. The span stays empty and hidden from a screen reader. A browser
    with no mask draws nothing, never a filled box. Print keeps the fill. */
 @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
-  .plate-glyph:empty, .plate-use > span:empty { flex: none; align-self: center; width: 1rem; height: 1rem; background: currentColor;
+  .plate-glyph:empty, .plate-use > span:empty, .fit-switch input:checked + span::before { flex: none; width: 1rem; height: 1rem; background: currentColor;
     -webkit-mask: var(--check-16) center / 100% no-repeat; mask: var(--check-16) center / 100% no-repeat;
     -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .plate-glyph:empty, .plate-use > span:empty { align-self: center }
+  /* the chosen face of the size switch draws the 24 px master */
+  .fit-switch input:checked + span::before { content: ""; width: 1.5rem; height: 1.5rem; -webkit-mask-image: var(--check-24); mask-image: var(--check-24) }
 }
 .plate-size { margin: 0 0 0 auto; font: var(--oa-type-caption); color: var(--ink-2) }
 /* AX-S12: the line that says a frame scrolls sits in the plate head, before the specimen */
@@ -610,18 +616,12 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
   padding: var(--oa-space-100) calc(var(--oa-space-200) + 1px); border: var(--oa-border-width-hairline) solid var(--rule-strong);
   font: var(--oa-type-ui); color: var(--ink); background: transparent }
 .fit-switch input:checked + span { border-width: var(--oa-border-width-rule); padding: calc(var(--oa-space-100) - 1px) var(--oa-space-200); font-weight: var(--oa-font-weight-bold) }
-@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
-  .fit-switch input:checked + span::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background: currentColor;
-    -webkit-mask: var(--check-24) center / 100% no-repeat; mask: var(--check-24) center / 100% no-repeat }
-}
-.fit-switch label:hover span { text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
-.fit-switch input:focus-visible + span { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
+.fit-switch label:hover span { text-decoration: underline }
 /* Apply 1 (FE10-21, the accessibility lead's ruling R2): "Skip this specimen", last in the head of a plate whose stage
    holds more than 20 Tab stops. Hidden as the page's two skip links are, and shown in place on focus, underlined, with
    the shell's ring, so the sticky masthead never covers it. It lands on the plate's caption, which keeps its ring. */
 .skip-spec { flex-basis: 100%; font: var(--oa-type-ui); overflow-wrap: anywhere }
 .skip-spec:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.plate-cap[tabindex]:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
 /* Apply 1 (FE6-13; the design director's spec 6): "Skip to the failure case", on row one of the head of a plate taller
    than 3,000 px, straight after its label. A link as Rule 18.5 draws one, underlined, its target 24 px tall at least.
    No box, no arrow, no icon. On a phone it wraps to a line of its own under the label. */
@@ -632,17 +632,10 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
    that says what opened; the plate's own style lengthens its frames by the fold's state. A stage keeps its colors when
    the system forces its own, so the row needs no forced-colors rule. Print opens every details (guide-shell.js). */
 .plate-fold { margin: 0 0 var(--oa-space-300); border-bottom: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline) }
-.plate-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch);
-  padding: var(--oa-space-100) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-ui);
-  color: var(--oa-color-text-primary); cursor: pointer; list-style: none; overflow-wrap: anywhere }
-.plate-fold-summary::-webkit-details-marker { display: none }
-.plate-fold-label { min-width: 0 }
-.plate-fold-summary:hover .plate-fold-label { text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
-.plate-fold-chevron { display: block; flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium);
-  transition: transform var(--oa-motion-duration-standard) var(--oa-motion-easing-standard) }
-.plate-fold[open] .plate-fold-chevron { transform: rotate(180deg) }
+/* its row, its label and its chevron take the rules of the colophon's license rows (.lic-summary and the rest), which
+   are Rule 18.8's own measures in the surface's short names; a stage's text color is its surface's primary ink */
 .plate-fold-body { padding: 0 0 var(--oa-space-200) }
-.plate-fold-body p { margin: 0; max-width: var(--oa-layout-measure-body-max); font: var(--oa-type-body-small); color: var(--oa-color-text-primary) }
+.plate-fold-body p { margin: 0; max-width: var(--oa-layout-measure-body-max); font: var(--oa-type-body-small) }
 
 /* Rule foot (C-S5): the specifications run across the whole text column; Related chapters and For builders share
    one row under them. One hairline opens the foot and one closes each specification row. */
@@ -833,15 +826,15 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
    builds one: a row at least 44 px tall that names what opens, its words before a chevron that points down while
    closed and turns up while open, in the standard motion token, which tokens.css sets to 0 ms under reduced motion */
 .lic-stack { margin-top: var(--oa-space-300); max-width: var(--oa-layout-measure-body-max) }   /* CD-A3: the row's own rule closes it */
-.lic-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch);
+.lic-summary, .plate-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch);
   padding: var(--oa-space-100) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-ui);
   cursor: pointer; list-style: none; overflow-wrap: anywhere }
-.lic-summary::-webkit-details-marker { display: none }
-.lic-label { min-width: 0 }
-.lic-summary:hover .lic-label { text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
-.lic-chevron { display: block; flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium);
+.lic-summary::-webkit-details-marker, .plate-fold-summary::-webkit-details-marker { display: none }
+.lic-label, .plate-fold-label { min-width: 0 }
+.lic-summary:hover .lic-label, .plate-fold-summary:hover .plate-fold-label { text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
+.lic-chevron, .plate-fold-chevron { display: block; flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium);
   transition: transform var(--oa-motion-duration-standard) var(--oa-motion-easing-standard) }
-.lic[open] > .lic-summary .lic-chevron { transform: rotate(180deg) }
+.lic[open] > .lic-summary .lic-chevron, .plate-fold[open] .plate-fold-chevron { transform: rotate(180deg) }
 .lic-body { padding: var(--oa-space-100) 0 var(--oa-space-300) }
 /* CD-A3: every paragraph fills its measure; "pretty" balancing read as the file's hard line ends */
 .lic-body p { margin: 0 0 var(--oa-space-150); font: var(--oa-type-body-small); overflow-wrap: anywhere; text-wrap: wrap }
@@ -882,27 +875,25 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
    label stays in view at all times; the ring goes around the whole box; a result is a row with its rule's number in
    a column of its own. The status line is in the page from the start and takes no room while it is empty. */
 .find { display: none }
-.find-label { font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }
+.find-label, .find-status { margin: 0; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }
 .find-box { display: flex; align-items: center; min-height: var(--oa-size-target-touch); border: var(--oa-border-width-hairline) solid var(--rule-strong);
   background: var(--oa-color-field-ground-on-newsprint); color: var(--ink) }
-.find-box:has(input:focus-visible) { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
-.find-ic { flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium); margin: 0 var(--oa-space-100) 0 var(--oa-space-150) }
-.find-box input { flex: 1 1 auto; align-self: stretch; min-width: 0; margin: 0; padding: 0 var(--oa-space-050); border: 0; border-radius: 0; background: transparent;
-  color: inherit; font: var(--oa-type-body); -webkit-appearance: none; appearance: none; outline: none }
-.find-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none }
-.find-clear { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--oa-size-target-touch); height: var(--oa-size-target-touch);
-  margin: -1px -1px -1px 0; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer }
+.find-box svg { flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium) }
+.find-ic { margin: 0 var(--oa-space-100) 0 var(--oa-space-150) }
+.find-box input { flex: 1 1 auto; align-self: stretch; min-width: 0; margin: 0; padding: 0 var(--oa-space-050); border: 0; background: none;
+  color: inherit; font: var(--oa-type-body); appearance: none; outline: 0 }
+.find-box input::-webkit-search-cancel-button { appearance: none }
+.find-clear { flex: none; display: grid; place-items: center; width: var(--oa-size-target-touch); height: var(--oa-size-target-touch);
+  margin: -1px -1px -1px 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer }
 .find-clear:focus-visible { outline-offset: calc(-1 * (var(--oa-border-width-focus-ring) + var(--oa-border-focus-offset))) }
-.find-x { width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium) }
-.find-status { margin: 0; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold) }
-.find-hint { margin: 0; font: var(--oa-type-caption); color: var(--oa-color-text-secondary) }
+.find-hint { margin: 0; font: var(--oa-type-caption) }
 .find-list, .find-list ul { list-style: none; margin: 0; padding: 0 }
-.find-ch { display: block; margin: var(--oa-space-200) 0 var(--oa-space-050); font: var(--oa-type-label); letter-spacing: var(--oa-type-label-letter-spacing);
-  text-transform: uppercase; color: var(--oa-color-text-secondary) }
-.find-list a .n { flex: none; min-width: 3rem; color: var(--oa-color-text-secondary); font-variant-numeric: tabular-nums }
+.find-ch { display: block; margin: var(--oa-space-200) 0 var(--oa-space-050) }
+.find-hint, .find-ch, .find-tok, .find-list a .n { color: var(--oa-color-text-secondary) }
+.find-list a .n { flex: none; min-width: 3rem; font-variant-numeric: tabular-nums }
 .find-list a .t { min-width: 0; overflow-wrap: anywhere }
 .find-list a:hover .t { text-decoration: underline }
-.find-tok { display: block; font-family: var(--mono); font-size: .8125rem; color: var(--oa-color-text-secondary) }
+.find-tok { display: block; font-family: var(--mono); font-size: .8125rem }
 .find--menu { display: block; padding: var(--oa-space-200) 0 var(--oa-space-300) }
 .find--menu .find-label { display: block; margin: 0 0 var(--oa-space-100) }
 .find--menu .find-hint { margin: var(--oa-space-100) 0 0 }
@@ -922,7 +913,6 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
   padding: calc(var(--oa-space-100) + 2px) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline);
   font: var(--oa-type-body-small); line-height: 1.4; text-decoration: none }
 .find-panel .find-hint { margin: var(--oa-space-200) 0 0; padding-top: var(--oa-space-150); border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline) }
-.find-panel .find-status:empty + .find-list[hidden] + .find-hint { margin-top: 0; padding-top: 0; border-top: 0 }
 
 /* ---------------------------------------------------------------- Mark tokens (D2-402)
    The plates set each mark's width from its token themselves (chapter 11's MARK_CSS), so the shell's bridge rules

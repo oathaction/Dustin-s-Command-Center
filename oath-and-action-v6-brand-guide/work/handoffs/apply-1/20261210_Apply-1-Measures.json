@@ -62,7 +62,7 @@
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
-  "work/build/guide/specimens/manifest-systems.json": 93614,
+  "work/build/guide/specimens/manifest-systems.json": 92262,
   "work/build/guide/specimens/s-26-token-table.html": 382677,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
@@ -214,29 +214,29 @@
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
   "work/build/guide/chapters/24-reports.json": 40303,
   "work/build/guide/specimens/manifest-reports.json": 13108,
-  "work/build/guide/specimens/s-20-6-correct.html": 3555,
-  "work/build/guide/specimens/s-20-7-correct.html": 3618,
-  "work/build/guide/specimens/s-20-8-correct.html": 3633,
+  "work/build/guide/specimens/s-20-6-correct.html": 3570,
+  "work/build/guide/specimens/s-20-7-correct.html": 3633,
+  "work/build/guide/specimens/s-20-8-correct.html": 3648,
   "work/build/guide/specimens/manifest-web.json": 16486,
   "work/build/guide/chapters/20-web.json": 45786,
   "work/build/guide/specimens/s-02-holds.html": 9209,
   "work/build/guide/chapters/21-atlas.json": 55948,
-  "work/build/guide/specimens/s-21-home.html": 3014,
-  "work/build/guide/specimens/s-21-reform.html": 3028,
-  "work/build/guide/specimens/s-21-register.html": 3030,
-  "work/build/guide/specimens/s-21-loop.html": 3022,
-  "work/build/guide/specimens/s-21-14-correct.html": 2633,
+  "work/build/guide/specimens/s-21-home.html": 3029,
+  "work/build/guide/specimens/s-21-reform.html": 3043,
+  "work/build/guide/specimens/s-21-register.html": 3045,
+  "work/build/guide/specimens/s-21-loop.html": 3037,
+  "work/build/guide/specimens/s-21-14-correct.html": 2648,
   "work/build/guide/specimens/manifest-atlas.json": 18667,
-  "work/build/guide/specimens/s-24-1-correct.html": 2310,
+  "work/build/guide/specimens/s-24-1-correct.html": 2325,
   "work/build/guide/specimens/s-13-opener.html": 5572,
   "work/build/guide/chapters/11-icons.json": 77076,
-  "work/build/guide/specimens/s-11-1-correct.html": 13964,
-  "work/build/guide/specimens/s-11-8-correct.html": 11938,
-  "work/build/guide/specimens/s-11-9-correct.html": 14971,
-  "work/build/guide/specimens/s-11-10-correct.html": 12098,
-  "work/build/guide/specimens/s-11-11-correct.html": 11167,
-  "work/build/guide/specimens/s-11-12-correct.html": 9459,
-  "work/build/guide/specimens/s-11-2-correct.html": 6302,
+  "work/build/guide/specimens/s-11-1-correct.html": 13979,
+  "work/build/guide/specimens/s-11-8-correct.html": 11953,
+  "work/build/guide/specimens/s-11-9-correct.html": 14986,
+  "work/build/guide/specimens/s-11-10-correct.html": 12113,
+  "work/build/guide/specimens/s-11-11-correct.html": 11182,
+  "work/build/guide/specimens/s-11-12-correct.html": 9474,
+  "work/build/guide/specimens/s-11-2-correct.html": 6317,
   "work/build/guide/specimens/s-19-opener.html": 1311,
   "work/build/guide/specimens/s-19-matrix.html": 10839,
   "work/build/guide/specimens/s-19-devices.html": 6531
@@ -1228,6 +1228,107 @@
      "path": "work/build/guide/specimens/s-02-26-failure.html",
      "before": 6765,
      "after": 7015
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:55:53Z",
+   "owner": "EC",
+   "label": "The new rules moved to style blocks of their own, so each plate's block is shared again (chapters 11, 20, 21, 24)",
+   "bytes": 240,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-11-1-correct.html",
+     "before": 13964,
+     "after": 13979
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-2-correct.html",
+     "before": 6302,
+     "after": 6317
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-8-correct.html",
+     "before": 11938,
+     "after": 11953
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-9-correct.html",
+     "before": 14971,
+     "after": 14986
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-10-correct.html",
+     "before": 12098,
+     "after": 12113
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-11-correct.html",
+     "before": 11167,
+     "after": 11182
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-12-correct.html",
+     "before": 9459,
+     "after": 9474
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-6-correct.html",
+     "before": 3555,
+     "after": 3570
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-7-correct.html",
+     "before": 3618,
+     "after": 3633
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-8-correct.html",
+     "before": 3633,
+     "after": 3648
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-home.html",
+     "before": 3014,
+     "after": 3029
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-reform.html",
+     "before": 3028,
+     "after": 3043
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-register.html",
+     "before": 3030,
+     "after": 3045
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-loop.html",
+     "before": 3022,
+     "after": 3037
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-14-correct.html",
+     "before": 2633,
+     "after": 2648
+    },
+    {
+     "path": "work/build/guide/specimens/s-24-1-correct.html",
+     "before": 2310,
+     "after": 2325
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:56:27Z",
+   "owner": "EC",
+   "label": "FE10-04 with FE13-06 (s-12-owner-correct's description)",
+   "bytes": -1352,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 93614,
+     "after": 92262
     }
    ]
   }

@@ -3807,6 +3807,23 @@ MENU_JS = ('(function(){var d=document,m=d.getElementById("menu"),b=d.getElement
            'm.addEventListener("close",function(){b.setAttribute("aria-expanded","false");if(!m.oaNav)b.focus();m.oaNav=0})})();')
 
 
+def js_min(src):
+    """Apply 1 (the main session's weigh-in, December 10, 2026): the shell's script as the page carries it. Its whole-line
+    comments, its indentation and its empty lines stay in guide-shell.js and do not reach the page; nothing else is
+    touched, and every line break between statements is kept, so no statement joins another. That is sound only where
+    no string or literal runs past a line's end, so a script that holds a template literal or a line ending in a
+    backslash is carried as it is, with a warning. --no-weight-pass carries the file whole, to compare."""
+    if "`" in src or "\\\n" in src:
+        R.warn("shell", "guide-shell.js holds a template literal or a line ending in a backslash, so the page carries it whole, comments included")
+        return src
+    out = []
+    for line in src.splitlines():
+        t = line.strip()
+        if t and not t.startswith("//"):
+            out.append(t)
+    return "\n".join(out)
+
+
 def check_skip_to():
     """FE6-13 (contract C1): each skip_to names a failure plate the page places, other than the plate itself."""
     for where, sid, target in SKIP_TO:
@@ -4002,6 +4019,8 @@ def build(args):
 
     css = (SHELL / "guide-shell.css").read_text()
     js = (SHELL / "guide-shell.js").read_text()
+    if not getattr(args, "no_weight_pass", False):
+        js = js_min(js)   # Apply 1: the script's comments stay in its file
     used_vars = set(re.findall(r"var\((--oa-[a-z0-9-]+)", css))
     tok_css = tokens.stylesheet()
     defined = set(re.findall(r"(--oa-[a-z0-9-]+)\s*:", tok_css))

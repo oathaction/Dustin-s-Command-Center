@@ -429,13 +429,11 @@ def specimens(ctx, rows, v7, figs):
            '2026. Federal agencies only; states set their own records laws.')
     html = (f'<p class="q">Who owns the next step?</p><p class="qs">A federal records request, from your letter to an '
             f'appeal</p><ol class="st">{"".join(li)}</ol><p class="src">{esc(src)}</p>')
+    # Apply 1 (FE10-04 with FE13-06, the accessibility lead's R7; the main session gave this one alt to Engineer C): the
+    # plate is live text, so its description is one sentence, the editor's, and repeats none of its steps
     spec('s-12-owner-correct', f'<style>{ocss}</style>{html}', '12.9',
-         'A frame titled Who owns the next step?, for a federal records request, in four numbered steps. Each step names '
-         'who acts, what they do, and who owns the next step, with the deadline the law sets. ' + ' '.join(
-             f'Step {n}: {who}. {what} Next step: {nxt}.' + (f' {clock}' if clock else '')
-             for n, (who, what, nxt, clock) in enumerate(steps[:-1], 1))
-         + f' Step 4: {steps[-1][0]}. {steps[-1][1]} Next step: You, again. Ask the National Archives’ records ombudsman '
-           'to mediate, or sue in federal court. ' + src,
+         'A federal records request as a numbered list of four steps, each with who acts, what they do, who owns the next '
+         'step and its deadline.',
          readable=True, notes='V4.2\'s frame ("Give every handoff an owner."), with the deadlines and routes from the '
                               'research notes, section 7A (5 U.S.C. 552(a)(6)(A), (a)(6)(A)(ii), (h)(3), (a)(4)(B)).')
     boxes = ['Request submitted', 'Request processed', 'Records reviewed', 'Response issued', 'Appeal considered']
