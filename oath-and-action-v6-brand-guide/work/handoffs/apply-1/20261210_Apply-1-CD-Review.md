@@ -146,3 +146,45 @@ If ruling (b) is taken, item 2 becomes two rule sentences and the reply reads: "
 7. Ten 5s, each seen on a picture. Eleven Shoulds, each with an owner and a measure.
 8. The board says what it asks. Six of the main session's lines and one of the editor's want plainer words.
 9. I saw 95 of 144 pictures and no browser.
+
+## After the fix turn
+
+A second look, December 10, 2026, clock readings 05:57 and 06:00 UTC, at the board's build of 05:45 UTC (237,848 bytes, 149 pictures) and its retaken pictures. I opened no browser.
+
+**All five Musts are met in the built work. One row on the board still describes the first build, and it should change before Dustin reads it.**
+
+| Must | Result | What I saw |
+|---|---|---|
+| M1, the search field | Met | By pixel on the masthead pictures at 1024, 1440 and 1728 px: the field's box runs from row 16 to row 103 of the 2x picture, so it starts 8 px under the window's top and stands 44 px tall. The bar's rule sits at rows 200 and 201, so the bar is 101 px. The field and the wordmark share one center line, at 29.75 px. On `Find-Focus-After-1440`, enlarged three times: the ring stands on rows 8 to 11 and 108 to 111 and on columns 192 to 195 and 748 to 751, all four sides. L3 rode with it: the ring hugs "Skip this specimen" |
+| M2, the cover | Met | B's first ink row is y 821 on the 1440 by 900 px first screen, so 79 px show, and y 870 at 1728 by 1117 px, so 247 px show. At the foot B stands 312 px over the rule, 15 px above the paragraph's first line and about 144 px right of its end. Its ink ends at x 1375 and the rule at 1375.5 (S1). At 1280 px a smaller B shows 186 px, its ink ends on the rule's end, and its top stands 79 px under the paragraph (S2). It reads as the same device |
+| M3, "Emphasis…" | Met | Engineer C's `8-red-on-newsprint-1440.png`, at its own size, and the 390 px one: the closed field reads "Red" whole. The board's text holds no "Emphasis red" |
+| M4, the rulings on the board | Met | The front card gives the ruling and the built figures. The search card says both points are accepted. Panel 1's item 3 sets Rule 18.15's two sentences, today and proposed, and the reply line names Rules 14.20 and 18.15. No "rules on this point" remains |
+| M5, the check and Panel 6 | Met for the check | The board's own line reports axe at 0 at 1,440, 390 and 360 px in both themes at 05:45 UTC, no sideways scroll and 149 pictures loaded. I did not run it. Panel 6's two lists still read "empty until then" |
+
+One measure differs from the message I was sent. By pixel, the space between the paragraph and the links also closed at 1440 px, from 86 to 38 px, and the links stand 124 px over the rule where 164 stood. The board says only that the rule stands 88 px higher, which is true.
+
+**The three scores, again**
+
+| Score | Was | Now | Why, and what a 5 needs |
+|---|---|---|---|
+| The cover, brand fidelity | 3 | 4 | With the wordmark covered, the 1440 by 900 px first screen now ends on the black round of B, and B stands whole on the rule from 1024 px wide. A 5 needs a B that reads as an ampersand on that first screen; 79 px is the top of its bowl |
+| The search, craft | 3 | 4 | The field has 8 px over it, the ring is whole, and the no-match line sets on two even lines. A 5 needs the results panel and the phone menu's copy read again at full size, and I opened neither this turn |
+| The board, accessibility | 3 | 4 | Its check ran, each caption now says what to look for, and the four retaken alts I read say what their pictures show. A 5 needs a screen reader run |
+
+**Still in the way of showing Dustin: two things, both words on the board.**
+
+1. **The stale row (DD, with the main session's data).** Under "Made in a nearest form", B15's Built cell still reads "It draws from 1440 px wide, and on a 1440 by 900 px first screen none of it shows", and its last cell gives my ruling as work to come. The front card above it says 79 px show. Write the cell from the build of record: 79 px at 1440 by 900 px, 247 px at 1728 by 1117 px, and the smaller B from 1024 px. Rows DD-A1-1 and DD-A1-2 under "Found and not made" sit in "Open, with no chat named yet" with the status "Engineer S builds it in this chat". Both are built, so they belong in "Made or closed since it was flagged".
+2. **Panel 6's two lists,** which arrive at the close. The board goes to Dustin once they are in.
+
+**One Should, not in the way (EC).** As the opener opens at 1440 and 390 px, the color's name now breaks after "Dim", with its swatch at the line's end, since "on Charcoal" made the line longer. Hold the swatch and the name on one line and let the ratio wrap. It shows on the board's first pair.
+
+**Tested this turn.** Three pictures at their own size or larger (`Find-Focus-After-1440`, the 1440 px first screen as built, Engineer C's red picture at 1440 px). Pixel counts on the three mastheads, the first screens at 1440 and 1728 px, and the foot at 1440 and 1280 px. On sheets I composed: the two foot pictures, the opener as it opens, changed and after Copy, Engineer C's red and no-token pictures, the no-match panel and the skip link. The board's markup by script: panel 1's four items, the reply, every line that names the creative director, Panel 6, four alts and four rows.
+
+**Not tested this turn.** A browser. The board's check, which I report and did not run. The 1728 px first screen by eye. The smaller B at 1024 and 1366 px. The results panel, the phone menu and the fold's summary after their fixes. Engineer C's other 27 pictures. Shoulds S5, S8 and S10 as built.
+
+**In short**
+1. M1 to M4 are met, each on a picture or a pixel count. M5's check ran; Panel 6 fills at the close.
+2. The cover's brand fidelity, the search's craft and the board's accessibility each rise from 3 to 4. No score stands under 4.
+3. Fix B15's row under "Made in a nearest form" and the two cover rows under "Found and not made" before the board goes.
+4. One Should for Engineer C: keep the swatch and "Dim Newsprint" on one line.
+5. With the row fixed and Panel 6 in, I sign the board for Dustin.
