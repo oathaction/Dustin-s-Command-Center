@@ -869,8 +869,8 @@ PAGES = {
             (59.5, 61.5, 'Go to Regulations.gov.', None, 'end'),
             (61.5, 65.0, 'A country that answers', 'to its people.', 'end'),
         ]),
-        # each frame shows the cue its own cut holds at its moment; the chart frames' alts are the kit's, built from the
-        # words it draws. Apply 2: the captions follow the two lists, and the end frames' alts are the editor's M31
+        # each frame shows the cue its own cut holds at its moment; the chart frames' alts are set under this table (they
+        # were the kit's, built from the words it draws, until the frames took a build state). Apply 2: the captions follow the two lists, and the end frames' alts are the editor's M31
         'frames': {
             '1920-title': {'time': '0:00', 'caption': ['Dustin Cathcart: Which age groups', 'reported voting in 2024?'],
                            'alt': ('The video’s title frame at 0:00, 1,920 by 1,080 px, on Newsprint: the L8 monogram at its top '
@@ -1132,6 +1132,46 @@ PAGES = {
 }
 
 # R-5 with AL13b-2 (turn 5): X's four-picture post draws the name, the handle and the post's words over its grid
+# Apply 2, B32 (the main session's answer to Engineer M's row EM2-2, December 10, 2026): a frame draws the chart as it
+# stands at the frame's own time, so A38's two chart frames at 0:08 show one row built, as the storyboard's 0:08 cell
+# does. Their alts take the editor's form for that state (M44, signed for the storyboard's frame in chapter 16), with
+# each figure read from S04's rows. The joining is Engineer M's, for the editor to read (Engineer M's notes, Requests).
+if 'from 40 to 80 percent' not in _S04_SCALE:
+    stop('s04.json', 'the scale is no longer 40 to 80 percent, which the chart frames’ alts name')
+_R20 = {a: _f1(_S04_RATES_2020[a]) for a in S04['spec']['where']['age_group']}
+_S04_BUILT_1 = ('reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to '
+                f'24, an open dot at {_R20["18_to_24"]} for 2020 and a solid dot at {_Y24} for 2024, down {_D24} points; '
+                f'and the open dot for 2020 alone at {_R20["25_to_44"]} for 25 to 44, {_R20["45_to_64"]} for 45 to 64 and '
+                f'{_R20["65_and_over"]} for 65 and over')
+_A38F = PAGES['A38']['frames']
+_A38F['1920-s04']['alt'] = (
+    'A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the '
+    f'video’s question reads “{_QUESTION}” Chart S04 shows {_S04_BUILT_1}. Under the chart, its source line reads '
+    f'“{S04["source"]}” On a Charcoal band at its foot, the player’s closed captions, drawn to show where they land: '
+    f'“{" ".join(_A38F["1920-s04"]["caption"])}”.')
+_A38F['1080-s04-short']['alt'] = (
+    'A still from the video at 0:08, an upright frame 1,080 by 1,920 px. '
+    f'Chart S04 shows {_S04_BUILT_1}. Under the chart, a Charcoal band holds a short source line and then the app’s '
+    'closed captions, drawn to show where they land. The short source line reads '
+    f'“{PAGES["A38"]["source_short"]}” The captions read “{" ".join(_A38F["1080-s04-short"]["caption"])}”.')
+
+
+def a38_chart_state(time='0:08', cut='cues_landscape'):
+    """How many rows of S04 the video has built at a time, read as the application kit reads it: a row is built from the
+    second the first cue that names it starts, in the build order A38's content file holds."""
+    order = json.loads((ROOT / 'work/build/app-kit/specs/a38-video-frames.json').read_text())['build_order']
+    cats = S04['spec']['labels']['categories']
+    m, sec = time.split(':')
+    t = int(m) * 60 + int(sec)
+    land = []
+    for k in order:
+        hit = [c['start'] for c in PAGES['A38'][cut] if cats[k] in (c.get('text') or ' '.join(c.get('lines', [])))]
+        if not hit:
+            stop('phase4_ch23_build.py', f'no cue of A38’s {cut} names the row {k}, so the chart’s build has no time for it')
+        land.append(hit[0])
+    return order, sum(1 for x in land if int(x) <= t)
+
+
 _XW, _, _XL = PAGES['A35']['x_post'].rpartition('\n')
 PAGES['A35']['view_alts']['x-grid'] = (
     f'X’s four-picture post at X’s column, as we drew it: the name, {PROFILE["name"]}, typed by X; the handle {HANDLE}, '
@@ -2610,6 +2650,29 @@ def kit_drawing(cid, px):
     return _DRAWN[(cid, px)]
 
 
+BUILT_JS = r"""
+const [ROOT, id, px, order, n] = process.argv.slice(1);
+const V = await import(ROOT + '/work/build/app-kit/renderers/video-frame.mjs');
+const d = await V.chart_parts(id, +px);
+process.stdout.write(JSON.stringify({ whole: d.svg, svg: V.chart_build(d.svg, d.spec, JSON.parse(order), +n) }));
+"""
+
+
+def kit_drawing_built(cid, px, order, n):
+    """Apply 2, B32: the chart kit's drawing with the first n rows of a video's build order built, cut by the application
+    kit's own chart_build(), so a failure plate shows the chart in the state its frame shows. The kit is called, never
+    edited; the whole drawing must be the one kit_drawing() returns."""
+    import subprocess
+    out = subprocess.run(['node', '--input-type=module', '-e', BUILT_JS, str(ROOT), cid, str(px), json.dumps(order), str(n)],
+                         capture_output=True, text=True, cwd=str(ROOT))
+    if out.returncode:
+        raise SystemExit(f'the application kit did not build {cid} to {n} rows at {px} px: {out.stderr.strip()[-400:]}')
+    d = json.loads(out.stdout)
+    if d['whole'] != kit_drawing(cid, px)['svg']:
+        raise SystemExit(f'the application kit’s drawing of {cid} at {px} px is not the chart kit’s, so its build state cannot stand in a plate')
+    return d['svg']
+
+
 def kit_inputs_of(cid):
     """The files a failure plate's chart reads: the spec and its data file with its sidecar"""
     ds = kit_drawing_spec(cid).get('dataset')
@@ -3034,6 +3097,10 @@ def s23_13_failure():
     # 720 layout px from x 40, y 22.5, L8 at the top right, the Charcoal band from y 353.3 with the cue's caption, and no
     # source line under the chart: the one fault (Rule 23.13)
     d = kit_drawing('s04', 720)
+    # Apply 2, B32 (the main session's answer to EM2-2): the chart as the frame at 0:08 draws it, with the rows the voice
+    # has built by then, so the missing source line stays the plate's one fault
+    order, built = a38_chart_state('0:08')
+    chart_svg = kit_drawing_built('s04', 720, order, built)
     cap, cap2 = r['fail_caption'], r['fail_caption_2']
     l8 = master(L8, 40, 14.416, 'width:100%;height:auto;color:var(--oa-color-text-primary-on-newsprint);'
                 '--amp:var(--oa-color-identity-signature-on-newsprint)')
@@ -3043,12 +3110,14 @@ def s23_13_failure():
             'font-family:var(--oa-type-title-font-family);font-weight:var(--oa-type-title-font-weight);'
             f'letter-spacing:var(--oa-type-title-letter-spacing)">{_QUESTION}</p>'
             f'<div class="ks" style="position:absolute;left:5cqi;top:6.979cqi;width:90cqi;background:none">'
-            f'{bare_svg(d["svg"])}</div><span class="ab" style="{_st(right=1.25, top=0.9375, width=5)};line-height:0">{l8}</span>'
+            f'{bare_svg(chart_svg)}</div><span class="ab" style="{_st(right=1.25, top=0.9375, width=5)};line-height:0">{l8}</span>'
             f'<div class="bd2" style="{_st(top=44.167, height=12.083)}"><p class="ab cp" style="{_st(left=5, width=90, bottom=6.458, font_size=2.083)};'
             f'text-align:center;line-height:2.396cqi">{cap}<br>{cap2}</p></div></div>')
-    words = [_QUESTION] + svg_words(d['svg']) + [cap, cap2]
+    words = [_QUESTION] + svg_words(chart_svg) + [cap, cap2]
     return spec('s-23-13-failure', css(FV + KS) + f'<style>{d["css"]}</style><div class="w">{body}</div>', '23.13',
-                kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'], readable=False, kit_inputs=kit_inputs_of('s04'),
+                kit_fail_alt(r['failure_alt'], words), exempt=['scale', 'size'], readable=False,
+                kit_inputs=kit_inputs_of('s04') + [ROOT / 'work/build/app-kit/renderers/video-frame.mjs',
+                                                   ROOT / 'work/build/app-kit/specs/a38-video-frames.json'],
                 notes=_CQI + 'the kit’s wide chart frame with S04 drawn by the chart kit (CD-M8), L8 and the caption band, '
                       'and no source line under the chart. The kit is called, never edited.')
 

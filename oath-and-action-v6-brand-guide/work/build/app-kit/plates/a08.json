@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "How to comment on the FDA’s proposed rule on NAC | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-10T17:41:10.229Z",
+ "written": "2026-12-10T17:50:22.143Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -447,7 +447,7 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "432a676b2704070a3cf0a9d75504b409781e7ead17e8bed85f0ec48c89511905",
+  "work/build/app-kit/oa-app.mjs": "ced0d918fa7a3cf9c13dafa2563abddb163eb9c022cce68e177c1e452969827c",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "e6995ac2b46fa377ff9e9c5b50f877cfe4ccd8f32c523bd5c2944a1edc3df4bc",

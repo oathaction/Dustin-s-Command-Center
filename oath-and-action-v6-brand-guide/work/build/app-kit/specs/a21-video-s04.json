@@ -36,6 +36,7 @@
     "x": 120,
     "y": 288
    },
+   "build": 1,
    "source_short": true,
    "source": {
     "in_band": true
@@ -111,6 +112,7 @@
     "x": 120,
     "y": 288
    },
+   "build": 1,
    "source_short": true,
    "source": {
     "in_band": true

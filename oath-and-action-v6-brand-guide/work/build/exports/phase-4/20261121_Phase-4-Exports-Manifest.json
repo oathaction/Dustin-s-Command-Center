@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T17:41:12.046Z",
+ "written": "2026-12-10T17:50:23.729Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -166,7 +166,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,673 px"
+   "size": "1,440 by 3,700 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1440-Dark.png",
@@ -174,7 +174,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,673 px"
+   "size": "1,440 by 3,700 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1024-Light.png",
@@ -182,7 +182,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,745 px"
+   "size": "1,024 by 3,773 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Light.png",
@@ -190,7 +190,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,038 px"
+   "size": "390 by 5,093 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Dark.png",
@@ -198,7 +198,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,038 px"
+   "size": "390 by 5,093 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-360-Light.png",
@@ -206,7 +206,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 5,163 px"
+   "size": "360 by 5,217 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",

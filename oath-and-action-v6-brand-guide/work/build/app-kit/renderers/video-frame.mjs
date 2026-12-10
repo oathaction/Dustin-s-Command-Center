@@ -31,7 +31,10 @@
 // edge); the content file may name overlays [{from (a view's key), part (name-plate, band or sign), name}], each that part
 // alone on a clear ground at the frame's size, and new_export_date, the date a file first made in this pass takes.
 // B32: build_order (the chart's row keys in the voice's order); a view's build (A21: how many rows its chart has built) or
-// builds [{n, name}] (A38: a clean frame for each build state); a wide chart view's question {x, top, px, style} (the
+// builds [{n, name}] (A38: a clean frame for each build state). A dd4 chart view draws the chart as it stands at its own
+// time (the words' frames.<view>.time): a row is built from the second the first cue that names it starts, in the view's
+// own cut's list. Its clean_name is then the whole chart, the last state, and the build state it shows is its clean twin.
+// A build's name may carry its row's time as At-M-SS, which the kit holds to the cue list. A wide chart view's question {x, top, px, style} (the
 // video's question above the chart, in exported px); captions.<cut>.size and .lh (a cut's caption type); the words'
 // cues_landscape (the wide cut's own cue list; without it both cuts share cues); captions.<cut>.width (the px a caption
 // line may run, read against each line as drawn).
@@ -935,6 +938,15 @@ const cue_spoken = (c, who) => spoken_words(cue_text(c).replace(who ? new RegExp
 // broken at n characters; and its words as one run, for the timing and the transcript (the editor's request, chat 14)
 export const cue_lines = (c, n) => (Array.isArray(c.lines) && c.lines.length ? c.lines : /\n/.test(c.text || '') ? String(c.text).split(/\n/).map((x) => x.trim()).filter(Boolean) : wrap_chars(c.text, n));
 export const cue_text = (c) => (Array.isArray(c.lines) && c.lines.length ? c.lines.join(' ') : String(c.text || '').replace(/\s*\n\s*/g, ' ')).trim();
+// Apply 2, B32 (the main session's answer of December 10, 2026): when each row of a chart's build lands in one cut's cue
+// list, in the build's order: the start of the first cue that names the row. A frame draws the chart as it stands at its
+// own time, so a row counts as built from the second its cue starts.
+const secs_of = (x) => String(x).split(':').reduce((a, n) => a * 60 + +n, 0);
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+export function build_times(cs, order, list) {
+  const cats = (cs.labels || {}).categories || {};
+  return order.map((k) => { const c = cats[k] ? list.find((x) => norm(cue_text(x)).includes(norm(cats[k]))) : null; return c ? c.start : null; });
+}
 const ts = (s, sep) => { const ms = Math.round(s * 1000); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, x = Math.floor(ms / 1000) % 60, r = ms % 1000;
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}${sep}${String(r).padStart(3, '0')}`; };
 // AL-57's timing: each cue on screen 1 to 7 seconds at 20 characters a second or fewer; here 15, with a floor of 1.5 s
@@ -1095,14 +1107,32 @@ async function render_dd4(spec) {
       kit_css = dr.css;
       // Apply 2, B32 (FE7-01): each build state the view asks a clean frame for, the kit's drawing with fewer rows built;
       // (FE7-06) the video's question above a wide chart
-      if (v.builds) builds = { full: dr.svg, states: v.builds.map((b) => ({ ...b, svg: chart_build(dr.svg, dr.spec, spec.build_order || [], b.n) })) };
+      // The main session's answer to EM2-2: the frame draws the chart as it stands at its own time
+      let shown = dr.svg, land = null, state = null;
+      if (spec.build_order) {
+        land = build_times(dr.spec, spec.build_order, cue_lists[ori]);
+        const lost = spec.build_order.filter((x, i) => land[i] == null);
+        if (lost.length) throw new Error(`A38 ${v.key}: no cue of the ${ori} cut names the row(s) ${lost.join(', ')}, so the chart's build has no time for them`);
+        if (land.some((t, i) => i && t < land[i - 1])) throw new Error(`A38 ${v.key}: the ${ori} cut's cues name the chart's rows in another order than build_order [${spec.build_order}]`);
+        state = v.build != null ? v.build : land.filter((t) => Math.floor(t) <= secs_of(fw.time || v.moment || '0:00')).length;
+        shown = chart_build(dr.svg, dr.spec, spec.build_order, state);
+      }
+      if (v.builds) {
+        const open = (cue_lists[ori].find((c) => c.frame === 'chart') || { start: 0 }).start;
+        builds = { full: shown, whole: dr.svg, state, rows: (spec.build_order || []).length, open: mmss(open), whole_at: land && land.length ? mmss(land[land.length - 1]) : null,
+          states: v.builds.map((b) => ({ ...b, at: b.n && land ? mmss(land[b.n - 1]) : mmss(open), svg: chart_build(dr.svg, dr.spec, spec.build_order || [], b.n) })) };
+        for (const b of builds.states) {
+          const m = String(b.name).match(/-At-(\d+)-(\d\d)-/);
+          if (m && `${+m[1]}:${m[2]}` !== b.at) chart_faults.push(`${v.key}: the build state ${b.name} names ${+m[1]}:${m[2]}, and its row lands at ${b.at} in the ${ori} cut's cue list`);
+        }
+      }
       if (v.question) parts.push(chart_question(v.question, question, q));
       let src = (dr.src || '').replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>');
       if (v.source_short) src = `<p class="oac-source" data-role="source"><span class="oac-src-k">Source:</span> ${esc(short.replace(/^Source:\s*/, '')).replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>')}</p>`;
       src_html = src;
       if (s.in_band) {
         parts.push(`<div class="vf21-stack" data-vf21-part="stack" style="left:${q(c.x)}px;top:${q(c.y)}px">`
-          + `<div data-vf21-part="chart" style="width:${dr.w}px;height:${dr.h}px">${dr.svg}</div></div>`);
+          + `<div data-vf21-part="chart" style="width:${dr.w}px;height:${dr.h}px">${shown}</div></div>`);
         const top = r2(q(c.y) + dr.h + q(b.from_ink ?? 16));
         const foot = q(b.foot);
         parts.push(`<div class="vf21-band oa-surface-charcoal" data-vf21-part="band" style="left:0;top:${top}px;width:${w}px;height:${r2(foot - top)}px">`
@@ -1110,11 +1140,12 @@ async function render_dd4(spec) {
           + capp(`position:absolute;left:${q(b.x)}px;width:${q(b.w)}px;bottom:${q(b.pad_foot ?? 16)}px;text-align:left`) + `</div>`);
       } else {
         parts.push(`<div class="vf21-stack" data-vf21-part="stack" style="left:${q(c.x)}px;top:${q(c.y)}px;width:${q(s.w)}px">`
-          + `<div data-vf21-part="chart" style="width:${dr.w}px;height:${dr.h}px">${dr.svg}</div>`
+          + `<div data-vf21-part="chart" style="width:${dr.w}px;height:${dr.h}px">${shown}</div>`
           + `<div data-vf21-part="source" style="margin-top:${q(s.gap ?? 24)}px;width:${q(s.w)}px">${src}</div></div>`);
         parts.push(full_band(b.top));
       }
-      chart = { w: dr.w, h: dr.h, in_band: !!s.in_band, from_ink: s.in_band ? q(b.from_ink ?? 16) : null, gap: q(s.gap ?? 24) };
+      chart = { w: dr.w, h: dr.h, in_band: !!s.in_band, from_ink: s.in_band ? q(b.from_ink ?? 16) : null, gap: q(s.gap ?? 24),
+        state, rows: (spec.build_order || []).length };
       alt_lead = `A still from the video at ${fw.time || v.moment}, ${ori === 'landscape' ? 'a landscape' : 'an upright'} frame ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px${l8}.`;
     }
     const sw = 96, sh = r2(sw * L8_RATIO);
@@ -1151,7 +1182,7 @@ async function render_dd4(spec) {
       min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null, overlay_note: v.overlay_note || null,
       // Apply 2 (FE7-12, FE7-16): the clean frame's name, the overlays cut from this view, the plate's hang
       clean_name: v.clean_name || null, cuts: (spec.overlays || []).filter((x) => x.from === v.key), np_hang: (v.name_plate || {}).hang || 0,
-      builds, cap_px: csz });
+      builds, build_state: chart && chart.state != null && chart.state < chart.rows ? [chart.state, chart.rows] : null, cap_px: csz });
   }
   return {
     id: spec.id, type, dd4: true, css: VF21_CSS + VF38_CSS, kit_css, views, symbols, chart_faults: [...chart_faults, ...short_faults], source: src_line, chart_source: src_line,
@@ -1244,7 +1275,7 @@ function dd4_alt(v, words, r) {
   else if (v.kind === 'host') body = ` Its words: “${by('placeholder')}”. A name plate on Newsprint reads “${by('name-plate')}”.`;
   else {
     const chart = words.filter((x) => x.svg).map((x) => x.text).join(', ');
-    body = `${by('chart-question') ? ` Above the chart, the video’s question: “${by('chart-question')}”` : ''} Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read ${chart}. Under it, the source line: “${by('source')}”`;
+    body = `${by('chart-question') ? ` Above the chart, the video’s question: “${by('chart-question')}”` : ''} Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024${v.build_state ? `, with ${v.build_state[0]} of its ${v.build_state[1]} rows built so far` : ''}; its labels read ${chart}. Under it, the source line: “${by('source')}”`;
   }
   // the editor's item 9 (chat 14d): the caption is quoted as it shows, and the sentence closes after the quotation, so the
   // alt adds no period the caption never shows ("…: “Citizens 18 to 24 reported voting”.")
@@ -1474,23 +1505,30 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
   const size = `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`;
   const rows = [v.platform, ...(v.also || [])];
   // the view's own page with one more style, loaded fresh and captured once
-  const shoot = async (name, css, file, clear) => {
+  const shoot = async (name, css, file, clear, html = v.html) => {
     const pf = path.join(dir, `edit-${v.key}-${name}.html`);
-    fs.writeFileSync(pf, head(css) + `<body>${sprite}<div class="oa-app-art">${v.html}</div></body>\n</html>\n`);
+    fs.writeFileSync(pf, head(css) + `<body>${sprite}<div class="oa-app-art">${html}</div></body>\n</html>\n`);
     const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: v.scale });
     await p.goto('file://' + pf, { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(o.exports, file), clip: { x: 0, y: 0, width: W, height: H }, omitBackground: !!clear });
     await p.close();
   };
+  // The main session's answer to EM2-2: a chart view that shows a build state short of the whole chart. Its clean_name is
+  // the whole chart, the last state; the state it shows is its clean twin, read against the captioned frame below
+  const B = v.builds, part = B && B.state != null && B.full !== B.whole;
+  const twin = part ? B.states.find((b) => b.n === B.state) : null;
+  if (part && !twin) faults.push(`the frame draws the chart with ${B.state} of its ${B.rows} rows built, and no build state of that count is asked for, so nothing proves its clean frame`);
   if (v.clean_name) {
     if (!parts.captions) faults.push('a clean frame is asked for, and the frame draws no caption');
     else {
       const file = stem_new(v.clean_name) + '.png';
-      await shoot('clean', '[data-vf21-part="captions"]{visibility:hidden!important}', file, false);
+      await shoot('clean', '[data-vf21-part="captions"]{visibility:hidden!important}', file, false, part ? v.html.replace(B.full, () => B.whole) : v.html);
       for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png,
-        note: 'The frame for the edit, with no caption drawn. The captioned frame shows where the player’s captions land.' });
-      jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: shot, box: parts.captions, file });
+        ...(part ? { build: B.rows, at: B.whole_at, note: `The whole chart, all ${B.rows} rows built, as it stands from ${B.whole_at}, with no caption drawn. It is the last of the chart’s build states.` }
+          : { note: 'The frame for the edit, with no caption drawn. The captioned frame shows where the player’s captions land.' }) });
+      if (part && twin) jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: path.join(o.exports, stem_new(twin.name) + '.png'), box: parts.chart, file, build: B.rows });
+      else if (!part) jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: shot, box: parts.captions, file });
       rec.clean_png = file;
     }
   }
@@ -1511,13 +1549,15 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
     if (!rec.clean_png || !v.html.includes(v.builds.full)) faults.push(!rec.clean_png ? 'build states are asked for, and the view names no clean frame to read them against' : 'the frame does not hold the chart kit’s drawing as drawn, so its build states cannot be set in it');
     else for (const b of v.builds.states) {
       const file = stem_new(b.name) + '.png';
-      const html0 = v.html;
-      v.html = html0.replace(v.builds.full, b.svg);
-      try { await shoot(`build-${b.n}`, '[data-vf21-part="captions"]{visibility:hidden!important}', file, false); } finally { v.html = html0; }
-      for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png, build: b.n, build_of: rec.clean_png,
-        note: `The chart with ${b.n} of its ${(spec.build_order || []).length} rows built, in the voice’s order, with no caption drawn. The last state is ${rec.clean_png}.` });
-      jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: path.join(o.exports, rec.clean_png), box: parts.chart, file, build: b.n });
-      (rec.build_pngs = rec.build_pngs || []).push({ n: b.n, png: file });
+      await shoot(`build-${b.n}`, '[data-vf21-part="captions"]{visibility:hidden!important}', file, false, v.html.replace(v.builds.full, () => b.svg));
+      const shows = part && b === twin;
+      for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png, build: b.n, build_of: rec.clean_png, at: b.at,
+        note: (b.n ? `The chart at ${b.at} with ${b.n} of its ${v.builds.rows} rows built, in the voice’s order, with no caption drawn.` : `The chart as it opens at ${b.at}, before a row is built, with no caption drawn.`)
+          + ` The last state is ${rec.clean_png}.` + (shows ? ` The captioned frame ${rec.png} shows this state.` : '') });
+      // the state the captioned frame shows is read against that frame, as any clean frame is; every other against the whole chart
+      jobs.push(shows ? { kind: 'clean', png: path.join(o.exports, file), frame: shot, box: parts.captions, file }
+        : { kind: 'clean', png: path.join(o.exports, file), frame: path.join(o.exports, rec.clean_png), box: parts.chart, file, build: b.n });
+      (rec.build_pngs = rec.build_pngs || []).push({ n: b.n, at: b.at, png: file, ...(shows ? { shown_by: rec.png } : {}) });
     }
   }
   if (!jobs.length) return faults;
@@ -1531,9 +1571,10 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
     const j = jobs[i];
     if (g.fault) { faults.push(`${j.file}: ${g.fault}`); return; }
     if (j.build != null) {
-      // a build state against the view's clean frame: the same outside the chart's box, and not yet the whole chart inside it
-      if (g.outside) faults.push(`${j.file}: ${g.outside} pixel(s) differ from the clean frame outside the chart's box`);
-      if (!g.inside) faults.push(`${j.file}: no pixel differs from the clean frame inside the chart's box, so no row is left to build`);
+      // a build state against the whole chart's clean frame (or the whole chart against the state its frame shows): the same
+      // outside the chart's box, and another state inside it
+      if (g.outside) faults.push(`${j.file}: ${g.outside} pixel(s) differ from ${path.basename(j.frame)} outside the chart's box`);
+      if (!g.inside) faults.push(`${j.file}: no pixel differs from ${path.basename(j.frame)} inside the chart's box, so the two show one state`);
     } else if (j.kind === 'clean') {
       if (g.outside) faults.push(`${j.file}: ${g.outside} pixel(s) differ from the captioned frame outside the caption's box`);
       if (!g.inside) faults.push(`${j.file}: no pixel differs from the captioned frame inside the caption's box, so the caption is still drawn`);

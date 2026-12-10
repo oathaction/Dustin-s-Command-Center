@@ -1,5 +1,5 @@
 {
- "ran": "2026-12-10T17:44:48.404Z",
+ "ran": "2026-12-10T17:54:55.357Z",
  "by": "work/build/app-kit/tools/atlas_test.py",
  "ids": [
   "A11",
@@ -266,8 +266,7 @@
   "PASS T9 A11 frame 1440-light-pair: evidence a step away, 0 read",
   "PASS T10 A11 frame 1440-light-pair: grades in words, 0 read",
   "PASS T11 A11 frame 1440-light-pair: stepper, 0 read",
-  "FAIL T12 A11 frame 1440-light-pair: answer PW06: no head that says which parts its question reaches (FE6-03)",
-  "FAIL T12 A11 frame 1440-light-pair: answer PW06: who can change this reads []…, its record's decision makers that can change the rule ['Hospitals and health systems', 'Health insurers and employer plan sponsors', 'Pharmacy benefit managers']… (FE3-11, DR-37)",
+  "PASS T12 A11 frame 1440-light-pair: pressed and lit, 0 read",
   "PASS T13 A11 frame 1440-light-pair: colors, 151 read",
   "PASS T14 A11 frame 1440-light-pair: type, 151 read",
   "PASS T15 A11 frame 1440-light-pair: site frame, 1 read",
@@ -1243,8 +1242,7 @@
   "PASS T9 A17 frame 1440-light-pair: evidence a step away, 0 read",
   "PASS T10 A17 frame 1440-light-pair: grades in words, 0 read",
   "PASS T11 A17 frame 1440-light-pair: stepper, 0 read",
-  "FAIL T12 A17 frame 1440-light-pair: answer PW06: no head that says which parts its question reaches (FE6-03)",
-  "FAIL T12 A17 frame 1440-light-pair: answer PW06: who can change this reads []…, its record's decision makers that can change the rule ['Hospitals and health systems', 'Health insurers and employer plan sponsors', 'Pharmacy benefit managers']… (FE3-11, DR-37)",
+  "PASS T12 A17 frame 1440-light-pair: pressed and lit, 0 read",
   "PASS T13 A17 frame 1440-light-pair: colors, 267 read",
   "PASS T14 A17 frame 1440-light-pair: type, 267 read",
   "PASS T15 A17 frame 1440-light-pair: site frame, 1 read",

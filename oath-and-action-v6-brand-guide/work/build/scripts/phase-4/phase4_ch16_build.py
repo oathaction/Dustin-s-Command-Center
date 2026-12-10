@@ -877,12 +877,14 @@ R['16.11'] = {
     # A21's vertical frames (CD-S7, DD12b-R1), by view key: each alt carries every word the frame shows (D4-211)
     'frame_alts': {
         # DR-382 (board 2, B3): a vertical frame carries no L8
+        # Apply 2, B32 (the main session's answer to EM2-2): a frame draws the chart as it stands at its own time, so the
+        # two upright frames at 0:11 show one row built, in the words the editor signed for that state (M44)
         '1080-light': 'A still from the video at 0:11, a vertical frame 1080 by 1920 px. Near the top, chart S04 '
-                      f'shows {S04_DRAWN}. Under the chart, a Charcoal band holds '
+                      f'shows {S04_BUILT_1}. Under the chart, a Charcoal band holds '
                       f'a short source line and then the captions. The short source line reads “{S04_SHORT}” The captions '
                       f'read “{CUE_0_11[0]} {CUE_0_11[1]}”',
         '1080-light-misheard': 'A still from the video at 0:11, a vertical frame 1080 by 1920 px. Near the top, chart '
-                               f'S04 shows {S04_DRAWN}. Under the chart, a Charcoal '
+                               f'S04 shows {S04_BUILT_1}. Under the chart, a Charcoal '
                                'band holds a short source line and then the automatic captions. The short source line '
                                f'reads “{S04_SHORT}” The automatic captions read “down 37 points {CUE_0_11[1]}”',
     },
