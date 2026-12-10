@@ -30,6 +30,10 @@ No video exists and none is made. B32 lands as rules, frames, cue files and a tr
 - 17:58 UTC: built. `oa-app.mjs build A21` between two runs of chapter 16's generator (17:57), then `oa-app.mjs build A38 A39 A40 A41 A43` (17:58) and chapter 23's generator (17:59): 0 faults. The four frames named 0:08 and 0:11 draw one row built.
 - **`phase4_ch23_build.py`: done, ES's now, 18:01 UTC**
 - 18:01 UTC: proofs read: 42 of 42 views, 304 of 304 exports, export compare 0 same, 28 moved, 19 new, 0 gone, of 47. **For the data visualization lead: the state frames are captured for sign-off** at `/tmp/claude-0/s/869966954917/scratchpad/a2/EM/states/20261210_A38-Chart-Build-States-Wide.png` and `/tmp/claude-0/s/869966954917/scratchpad/a2/EM/states/20261210_A38-Chart-Build-States-Upright.png`, drawn from the exports as they stand.
+- 18:08 UTC: fourth turn, for the editor's last rows. `phase4_ch23_build.py` is mine for it.
+- 18:11 UTC: typed and built: M49 in `phase4_ch16_build.py`; M52, M54 and S67 in `phase4_ch23_build.py`. M50, M51 and M53 sign my words as they stand, so nothing of them changed. Chapter 16's generator, `oa-app.mjs build A21`, the generator again; `oa-app.mjs build A38 A39 A40 A41 A43`, then chapter 23's generator. 0 faults; 42 of 42 views, 304 of 304 exports; export compare 0 same, 28 moved, 19 new, 0 gone, of 47. No exported picture moved in this turn.
+- **`phase4_ch23_build.py`: done, 18:12 UTC; I hold it no longer**
+- **EM: all done, 18:12 UTC**
 
 ## What is built
 
@@ -114,6 +118,14 @@ All in `video-frame.mjs`; its header lists the keys. A real build of A21 and A38
 - **The words.** In `phase4_ch23_build.py`, A38's two chart frames take alts in the editor's form for one row built (M44's clause, each figure read from S04's rows), where the kit wrote their alts before. In `phase4_ch16_build.py`, the two upright frames' alts take the same clause (`S04_BUILT_1`). Rule 23.13's failure plate draws the chart in the state its frame shows, cut by the kit's own `chart_build()` through a small node call, so the missing source line stays its one fault.
 - **Seen** in a guide built to scratch at 18:00 UTC (`guide-t3.html`; `t3shots/sheet.png`): Rule 23.13's plate and its failure plate, and Rule 16.11's failure plate, each with one row built. The state sheets above: all five states of each cut and the captioned frame.
 
+### Fourth turn: the editor's last rows, built 18:11 UTC
+
+- **M49,** `phase4_ch16_build.py`: Rule 16.10's caption now reads "he leads to the step from 0:50, and the end frame gives the step from 0:56".
+- **M54,** `phase4_ch23_build.py`: Rule 23.13's caption gains "Each is a still at 0:08, when the voice has built one row.", before the sentence on the script; its alt gains the clause on the 18 to 24 row.
+- **S67,** `phase4_ch23_build.py`: Rule 23.19's rows Place and Sign-off, for the design director's ruling L4.
+- **M52:** an alt for each of the ten state frames. The words are in `phase4_ch23_build.py` (`PAGES['A38']['build_alts']`, by cut and by rows built), each figure read from S04's rows; the whole chart takes the chart spec's own alt. The kit writes each into the frame's entry in the exports manifest (`alt`), with the state's time set in from the cue list. No page prints them.
+- **Moved,** by a hash of every output before and after: the exports manifest (+28,814 bytes, since a file is entered once for each platform row and each entry carries the alt), chapter 16's and chapter 23's chapter files, `manifest-social.json`, and six plates written again at the same sizes. No export other than the manifest moved.
+
 ### What waits
 
 Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UTC (the third turn) and every plate from A22 to A49 lists it as an input, so the page build warns that A22 to A37 and A44 to A49 are older than it until their kit builds run again. My builds drew A21 and A38 to A43 after that change.
@@ -125,6 +137,13 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UT
 - **A content file's new keys** are listed in the header of `renderers/video-frame.mjs`.
 
 ## Requests
+
+**Fourth turn, open:**
+
+- **For the editor: two joins in the state frames' alts (M52).** A state frame draws no caption, so each alt ends on the source line: wide, "Under the chart, its source line reads “…”"; upright, "Under the chart, a Charcoal band holds a short source line. The short source line reads “…”". The whole chart's alt sets the chart spec's own alt ("Dumbbell chart of the share of citizens who reported voting, ...") between the frame's lead and its source line, with no "Chart S04 shows" before it.
+- **For the editor: M52's clause for 65 and over says "no clear change"; the frame prints "No clear change (+0.2)".** I typed your words. The kit checks a captioned frame's alt against every word it draws, and it runs no such check on a state frame's alt.
+
+**Third turn, and how each ended:** the four joined alts and the manifest's notes are signed (M51, M53); the state frames' facts became M52; Rule 23.13's plate became M54. The notes for Engineer S and the main session stand.
 
 **Third turn, open:**
 
@@ -200,6 +219,8 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UT
 - D5-xxx | A21's two upright frames take `build: 1` in their content file | A21 holds no cue list to read a time from; the kit reads A38's state from its lists
 - D5-xxx | Rule 23.13's failure plate takes its chart's state from the kit's `chart_build()` through a node call in the generator | One cutter for every state, so the plate cannot drift from the frame it copies
 - D5-xxx | Six state files under their old names were removed from the exports folder by hand, each proved byte for byte equal to its renamed file first | The kit does not remove a file it no longer writes, and a file out of the manifest would stand in the folder unlisted
+- D5-xxx | A state frame's alt stands in its entry in the exports manifest, written by the kit from chapter 23's words | The frames are on no page, and the manifest is where a file's note already stands
+- D5-xxx | The whole chart's state takes the chart spec's `alt` | The editor's M52: "the chart's own alt, as the kit writes it for the whole chart"
 - D5-xxx | For the first turn's last proof I built A21 and A38 alone | Engineer S's renderers are mid-change, and the order `A38 A39 A40 A41 A43` would have written its cards half done; that order ran whole at 16:22 UTC and runs again when A38's words land
 
 ## Measures
@@ -219,8 +240,11 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UT
 - B06, B07, B32: A38's plate (the end frames' place line and wordmark, the plate's third line, the question over the wide chart, 47 px upright captions, both cuts' cue words): +5,516 bytes in 1 changed file(s) of 1 named (EM)
 - B32 (the main session's ruling 1; FE7-07): A21's plate, the upright frames in A38's layout with the short source line and 47 px captions, the new cue words on all four frames: -2,248 bytes in 1 changed file(s) of 2 named (EM)
 - B32 (FE7-01; the main session's answer to EM2-2): the frames named 0:08 and 0:11 draw the chart with one row built: A38's and A21's plates, Rule 23.13's failure plate, the files table's three renamed states of each cut: -8,424 bytes in 5 changed file(s) of 7 named (EM)
+- B32, B05: the editor's last rows: Rule 16.10's caption (M49), Rule 23.13's caption and alt on the build (M54), Rule 23.19's rows Place and Sign-off (S67); the state frames' alts stand in the exports manifest (M52), off the page: +353 bytes in 3 changed file(s) of 5 named (EM)
 
-My fifteen rows sum to +1,950 bytes. The third turn took 8,424 bytes off the page, since a chart with one row built holds fewer parts.
+My sixteen rows sum to +2,303 bytes.
+
+After the third turn my fifteen rows summed to +1,950 bytes. The third turn took 8,424 bytes off the page, since a chart with one row built holds fewer parts.
 
 After the second turn my fourteen rows summed to +10,374 bytes. One change ran far over its estimate: the files table, 3,567 bytes for nineteen rows against FE7-12's "about 300 bytes" (the caption table beside it fell 2,232 bytes, since it now prints the wide list's 18 cues). The storyboard was estimated at 15,000 bytes. It and the poster came to 300, with the storyboard's own plate 159 bytes lighter.
 
@@ -276,6 +300,12 @@ The ten state frames and whole charts are the second turn's files byte for byte.
 
 ## Tested
 
+**Fourth turn:**
+
+- **The kit, real builds under the lock,** 18:10 UTC: chapter 16's generator, `oa-app.mjs build A21`, the generator again; `oa-app.mjs build A38 A39 A40 A41 A43`; chapter 23's generator. Exit 0 and 0 faults each. Then `tools/export_checks.py`, 42 of 42 views; `check-dimensions.py`, 304 of 304 entries; the export compare, the same counts as the third turn's.
+- **The ten alts in the manifest,** read back: each state's entry holds its alt with its own time (0:08, 0:08, 0:13, 0:21, 0:27) for both cuts. Both generators' `--check` build with nothing waiting.
+- **A hash of every output before and after:** ten files differ, as "Fourth turn" lists.
+
 **Third turn:**
 
 - **The kit, real builds under the lock.** 17:57 UTC: chapter 16's generator, `oa-app.mjs build A21`, the generator again. 17:58 UTC: `oa-app.mjs build A38 A39 A40 A41 A43`, then chapter 23's generator. Exit 0 and 0 faults each. A scratch build of both ran first (`z1/`), 0 faults.
@@ -311,6 +341,8 @@ The ten state frames and whole charts are the second turn's files byte for byte.
 
 ## Not tested
 
+- **Fourth turn: the changed words on a built page.** I read M49, M54 and S67 in the generators and did not build a guide to read them on the page.
+- **Fourth turn: the state alts against their frames word by word.** No check reads them; I compared each clause with the state sheet by eye for the wide cut.
 - **Third turn: the upright state sheet by eye.** I made it from the exports and read the wide one; the upright files are the second turn's bytes, which I read then.
 - **Third turn: A39, A40, A41 and A43's plates.** The build order wrote them again at the same sizes; I did not read them.
 - **Third turn: the data visualization lead's sign-off of the states** is the closing run's.

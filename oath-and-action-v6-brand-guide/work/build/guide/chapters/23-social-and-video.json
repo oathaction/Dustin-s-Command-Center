@@ -899,7 +899,7 @@
       },
       "correct": {
         "specimen": "s-23-13-correct",
-        "caption": "Chart S04, reported voting by age, across the whole safe area of the wide frame over its whole source line, and at the top of the upright one over a short source line, with the captions in their zone. The video is not yet made, so its script is Illustrative."
+        "caption": "Chart S04, reported voting by age, across the whole safe area of the wide frame over its whole source line, and at the top of the upright one over a short source line, with the captions in their zone. Each is a still at 0:08, when the voice has built one row. The video is not yet made, so its script is Illustrative."
       },
       "failure": {
         "specimen": "s-23-13-failure",
@@ -1315,7 +1315,7 @@
         },
         {
           "label": "Place",
-          "value": "“2 of 5”, in the label style, 48 px over the wordmark"
+          "value": "“2 of 5”, in the label style, 48 px over the wordmark; on the chart’s photo, at the safe area’s foot"
         },
         {
           "label": "Band",
@@ -1323,7 +1323,7 @@
         },
         {
           "label": "Sign-off",
-          "value": "The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons, with our wordmark on its row at x 120"
+          "value": "The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons, with our wordmark on its row at x 120. The chart’s photo keeps the lockmark alone, since its record line leaves the wordmark’s row no room"
         }
       ],
       "related": [

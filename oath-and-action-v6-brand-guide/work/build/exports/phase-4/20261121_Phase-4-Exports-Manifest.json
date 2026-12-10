@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T18:06:47.288Z",
+ "written": "2026-12-10T18:11:24.908Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -1757,6 +1757,7 @@
    "clean_of": "20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -1771,6 +1772,7 @@
    "clean_of": "20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -1785,6 +1787,7 @@
    "clean_of": "20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -1800,6 +1803,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1815,6 +1819,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1830,6 +1835,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1845,6 +1851,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png. The captioned frame 20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png shows this state."
   },
   {
@@ -1860,6 +1867,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png. The captioned frame 20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png shows this state."
   },
   {
@@ -1875,6 +1883,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png. The captioned frame 20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png shows this state."
   },
   {
@@ -1890,6 +1899,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1905,6 +1915,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1920,6 +1931,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1935,6 +1947,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1950,6 +1963,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -1965,6 +1979,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “Which age groups reported voting in 2024?” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, its source line reads “Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png."
   },
   {
@@ -2081,6 +2096,7 @@
    "clean_of": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, an upright frame 1,080 by 1,920 px. Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -2095,6 +2111,7 @@
    "clean_of": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, an upright frame 1,080 by 1,920 px. Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -2109,6 +2126,7 @@
    "clean_of": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, an upright frame 1,080 by 1,920 px. Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -2123,6 +2141,7 @@
    "clean_of": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, an upright frame 1,080 by 1,920 px. Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -2137,6 +2156,7 @@
    "clean_of": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
    "build": 4,
    "at": "0:27",
+   "alt": "A still from the video at 0:27, an upright frame 1,080 by 1,920 px. Dumbbell chart of the share of citizens who reported voting, by age group, in 2020 and 2024. Reported voting fell 3.7 points among citizens 18 to 24, to 47.7 percent, and stayed near 75 percent among those 65 and over, so the gap between the youngest and oldest grew from 23 points to 27. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states."
   },
   {
@@ -2152,6 +2172,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2167,6 +2188,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2182,6 +2204,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2197,6 +2220,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2212,6 +2236,7 @@
    "build": 0,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, before the voice has built a row: the open dot for 2020 alone at 51.4 for 18 to 24, 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart as it opens at 0:08, before a row is built, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2227,6 +2252,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png. The captioned frame 20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png shows this state."
   },
   {
@@ -2242,6 +2268,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png. The captioned frame 20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png shows this state."
   },
   {
@@ -2257,6 +2284,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png. The captioned frame 20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png shows this state."
   },
   {
@@ -2272,6 +2300,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png. The captioned frame 20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png shows this state."
   },
   {
@@ -2287,6 +2316,7 @@
    "build": 1,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:08",
+   "alt": "A still from the video at 0:08, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:08 with 1 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png. The captioned frame 20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png shows this state."
   },
   {
@@ -2302,6 +2332,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2317,6 +2348,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2332,6 +2364,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2347,6 +2380,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2362,6 +2396,7 @@
    "build": 2,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:13",
+   "alt": "A still from the video at 0:13, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 62.6 for 25 to 44 and 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2377,6 +2412,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2392,6 +2428,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2407,6 +2444,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2422,6 +2460,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {
@@ -2437,6 +2476,7 @@
    "build": 3,
    "build_of": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
    "at": "0:21",
+   "alt": "A still from the video at 0:21, an upright frame 1,080 by 1,920 px. Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; 25 to 44, 62.6 for 2020 and 60.2 for 2024, down 2.4 points; 65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change; and the open dot for 2020 alone at 71.0 for 45 to 64. Under the chart, a Charcoal band holds a short source line. The short source line reads “Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024.”",
    "note": "The chart at 0:21 with 3 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is 20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png."
   },
   {

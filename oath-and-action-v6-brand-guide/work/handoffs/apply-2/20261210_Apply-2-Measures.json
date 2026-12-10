@@ -96,7 +96,7 @@
   "work/build/app-kit/plates/web-site.css": 65509,
   "work/build/app-kit/plates/a38.json": 81092,
   "work/build/app-kit/plates/a21.json": 65496,
-  "work/build/guide/chapters/16-photography.json": 58171,
+  "work/build/guide/chapters/16-photography.json": 58219,
   "work/build/guide/specimens/manifest-photography.json": 14075,
   "work/build/guide/specimens/s-16-10-correct.html": 4278,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
@@ -164,8 +164,8 @@
   "work/build/guide/specimens/manifest-tokens.json": 10996,
   "work/build/guide/specimens/s-18-06-anatomy.html": 11526,
   "work/build/guide/specimens/s-18-14-anatomy.html": 4514,
-  "work/build/guide/chapters/23-social-and-video.json": 83460,
-  "work/build/guide/specimens/manifest-social.json": 36745,
+  "work/build/guide/chapters/23-social-and-video.json": 83675,
+  "work/build/guide/specimens/manifest-social.json": 36835,
   "work/build/app-kit/plates/a30.json": 21947,
   "work/build/app-kit/plates/a31.json": 25657,
   "work/build/app-kit/plates/a32.json": 78160,
@@ -1572,6 +1572,29 @@
      "path": "work/build/app-kit/plates/a43.json",
      "before": 52143,
      "after": 52141
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T18:12:07Z",
+   "owner": "EM",
+   "label": "B32, B05: the editor's last rows: Rule 16.10's caption (M49), Rule 23.13's caption and alt on the build (M54), Rule 23.19's rows Place and Sign-off (S67); the state frames' alts stand in the exports manifest (M52), off the page",
+   "bytes": 353,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/16-photography.json",
+     "before": 58171,
+     "after": 58219
+    },
+    {
+     "path": "work/build/guide/chapters/23-social-and-video.json",
+     "before": 83460,
+     "after": 83675
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-social.json",
+     "before": 36745,
+     "after": 36835
     }
    ]
   }
