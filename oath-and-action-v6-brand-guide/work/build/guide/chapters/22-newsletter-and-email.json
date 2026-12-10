@@ -462,7 +462,7 @@
       ],
       "builders": [
         "Before you export, check the drawing’s height with its source line against its width.",
-        "For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A chart still for a post”, says how the still is drawn today."
+        "For another chart, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A chart still for a post”, which names the content file’s keys, the command and both checks."
       ]
     },
     {
