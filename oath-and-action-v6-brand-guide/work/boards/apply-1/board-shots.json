@@ -1,12 +1,12 @@
 {
  "builds": {
   "after": {
-   "bytes": 15419889,
-   "label": "the strict build of 05:33 UTC",
+   "bytes": 15419787,
+   "label": "the strict build of 06:16 UTC",
    "missing": 0,
-   "path": "/tmp/claude-0/s/452455676017/scratchpad/a1/build2/guide.html",
-   "ran": "2026-12-10T05:37:03.029Z",
-   "sha256": "41feaf64bf0cbd5c54ed1b0f830d8aaa55a99d9c3644155c1af3ab4bbd1cdf78",
+   "path": "/tmp/claude-0/s/452455676017/scratchpad/a1/final/guide.html",
+   "ran": "2026-12-10T06:17:22.568Z",
+   "sha256": "fb909e4aa5dc8eb0ef760955484c24dd7c842183eb0a40ced545298c7efecfe8",
    "taken": 69
   },
   "before": {

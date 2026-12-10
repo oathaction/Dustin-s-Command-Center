@@ -1,8 +1,10 @@
 # Apply 1: the text diff, version 21’s build against the final build
 
-Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by the clerk at the close of Apply 1, 06:13 UTC, for the main session and for Dustin. It answers one question: did any word a reader sees or hears move that no finding, decision or routine call names?
+Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by the clerk at the close of Apply 1, 06:18 UTC, for the main session and for Dustin. It answers one question: did any word a reader sees or hears move that no finding, decision or routine call names?
 
-**The two builds.** Old: `/tmp/claude-0/s/452455676017/scratchpad/build0/guide.html`, version 21’s build from commit 4131623a, 15,400,153 bytes. New: `/tmp/claude-0/s/452455676017/scratchpad/a1/final/guide.html`, the main session’s strict build of commit 3d8c5558 at 05:55 UTC, 15,419,889 bytes.
+**The two builds.** Old: `/tmp/claude-0/s/452455676017/scratchpad/build0/guide.html`, version 21’s build from commit 4131623a, 15,400,153 bytes. New: `/tmp/claude-0/s/452455676017/scratchpad/a1/final/guide.html`, the main session’s strict build of commit 87b4a655 at 06:16 UTC, 15,419,787 bytes, a net 19,634 over the base.
+
+**Run twice.** I first ran the diff at 06:13 UTC on the build of commit 3d8c5558 (05:55 UTC, 15,419,889 bytes). One change followed that commit: in chapter 26’s opener the swatch with the color’s name became one unit and the ratio with its ground another, a line break and no word (the creative director’s second look; D5-258). I ran the tool again on the new build and compared the two results unit by unit: the same counts, the same 609 units, the same 59 patterns with the same units, the same ids added and moved, the same 7 changed scripts. One run differs, in the colophon, where the build’s own time reads “06:16” and read “05:55”. No other unit’s words differ between the two runs. Everything below is from the second run.
 
 **The command.** `python3 -I work/build/scripts/apply/apply_text_diff.py <old> <new> --json /tmp/claude-0/s/452455676017/scratchpad/a1/clerk/textdiff.json`. The tool is Engineer S’s (D5-139). It cuts each page into units by id (the shell’s parts, each chapter, rule and figure) and reads four kinds of words in each: text, alt, label and title, with the strings of JSON data and one hash for a unit’s other inline scripts.
 
@@ -250,7 +252,7 @@ Each of the 59 changes the tool met in more than one unit, with the finding or d
 | `tokens-specs` | (nothing) | “--oa-component-button-ask-fill-on-newsprint #E63946 Rule 26.4” | FE6-28 (package A): Rule 26.4’s new row carries a token chip, so the chapter’s token list and its lines for builders gain that token (D5-152) |
 | `tokens-builders` (4 changes) | “33” | “36 / --oa-color-palette-pillar-red: #E63946; / --oa-color-action-ask-fill-on-newsprint: var(--oa-color-palette-pillar-red); / --oa-component-button-ask-fill-on…” | FE6-28 (package A): Rule 26.4’s new row carries a token chip, so the chapter’s token list and its lines for builders gain that token (D5-152) |
 | `colophon` | (nothing) | “Editorial commitment “Clarity is our duty. Action is our promise.” Our staff answer to this standard.” | FE13-01, B15 (DR-466): the colophon’s Editorial commitment row (D5-69) |
-| `colophon` | “01:46” | “05:55” | The build’s own time of day, which each build prints in the colophon; D5-34 names that line as one that differs between any two builds |
+| `colophon` | “01:46” | “06:16” | The build’s own time of day, which each build prints in the colophon; D5-34 names that line as one that differs between any two builds |
 | `colophon` | “888” | “889” | The build’s own count of specimens, one more for the new plate of FE4-06 (B12): 888 at the opening (D5-34), 889 at the close |
 
 ## What this diff cannot see
@@ -269,7 +271,7 @@ The kit’s frames inside chapters 20 to 24 show no word moved: every change in 
 
 So that this "none" can be weighed, here are the changes I mapped through the change that causes them, since no finding names them by themselves, and one place where the page’s words differ from the words its owner wrote:
 
-1. `colophon`: the build’s time, “01:46” to “05:55”. Every build prints its own time; D5-34 names the line.
+1. `colophon`: the build’s time, “01:46” to “06:16”. Every build prints its own time; D5-34 names the line.
 2. `colophon`: the count of specimens, “888” to “889”. The build counts them, and the one more is FE4-06’s new plate.
 3. `evidence-specs`: “13.6” to “13.6, Rule 13.8”. The chapter’s own list of the rules that use a token, which the build writes; B11’s new row in Rule 13.8 names the label style.
 4. `tokens-specs` and `tokens-builders`: one token in the chapter’s list, three lines of CSS and “33” to “36”. The build writes both from the chapter’s token chips, and FE6-28’s new row carries one (D5-152 names the token list).
@@ -277,7 +279,7 @@ So that this "none" can be weighed, here are the changes I mapped through the ch
 
 ## Tested
 
-- The tool ran once on the two builds named above and ended with the counts in the first table. Its JSON is in the clerk’s scratch.
+- The tool ran twice, on the first closing build and on the build named above, and ended both times with the counts in the first table. A script compared the two results unit by unit, as "Run twice" says. Both JSON files are in the clerk’s scratch (`textdiff_run1.json`, `textdiff_run2.json`).
 - A script (`a1/clerk/job4_map.py` in scratch) gave every change outside the patterns to a named change by rule: the unit’s id, the kind of word, and for most rules words that must stand in the change. It ended with 0 changes left over. I then read its result unit by unit.
 - The hidden descriptions: 43 set apart and the rest of each plate compared again. 48 descriptions differ between the builds; 37 are in the editor’s table of sentences, and 36 of those equal the table word for word.
 - The three alts that were replaced whole (`fig-s-01-22-correct`, `fig-s-08-3-correct`, `fig-s-12-signature-correct`) compared word by word: the first differs in FE3-21’s four words, the other two in the step states of FE13-07 part 2.

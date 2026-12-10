@@ -1811,7 +1811,7 @@ FE13 gave each standing row one outcome, with its proof or reason and a decision
 
 ## Apply 1: the first apply chat and its board (December 10, 2026)
 
-Apply 1 made its share of Dustin’s fresh-eyes answers (DR-465 to DR-473) in the guide’s chapters and shell on December 10. This section holds every row its owners wrote under “Not made” in their notes in `work/handoffs/apply-1/`, each owner’s rows together and each code as its owner wrote it, with one row from the creative director’s review.
+Apply 1 made its share of Dustin’s fresh-eyes answers (DR-465 to DR-473) in the guide’s chapters and shell on December 10. This section holds every row its owners wrote under “Not made” in their notes in `work/handoffs/apply-1/`, each owner’s rows together and each code as its owner wrote it, with two rows from the creative director’s review.
 
 Dustin’s four answers on the Apply 1 board are still to come: chapter 26’s token tools as built (B37), Rule 14.20’s words, Rule 18.15’s clause, and the short titles outside the places he named (DR-473). The rows marked for him stay open until he answers.
 
@@ -1887,3 +1887,4 @@ Dustin’s four answers on the Apply 1 board are still to come: chapter 26’s t
 | A1-DV-6 | B17 (FE11-03) | Chart S03's table at 390 px | The two new headings wrap to six and five lines in their narrow columns, where the old ones took three and two. The table scrolled sideways before and still does (about 440 px of table in a 326 px frame) | Chat 17: weigh a shorter heading for the table alone, or a wider first column | The words are as approved, and the table's layout is the kit's | Open, for chat 17's chart pass |
 | **The creative director** | | | | | | |
 | CD-A1-S11 | The creative director’s review of Apply 1 (`work/handoffs/apply-1/20261210_Apply-1-CD-Review.md`), section 4, Should S11; owner ED, for chat 17’s list | Chart S30: its labels and its measure line | Chart S30’s labels say "2017 tax law" and its measure line says "Public Law 115-97" | When the window’s reason moves to the notes, join them once: "the 2017 tax law, Public Law 115-97" | The review gives it to chat 17’s list | Open, for chat 17 |
+| CD-A1-S12 | The creative director’s second look, "After the fix turn" in the same review, clock readings 05:57 and 06:00 UTC: its one Should, for Engineer C. The review gives it no number; S12 is the clerk’s, the next after S11 | Chapter 26’s opener (`s-26-opener`), its answer line as the plate opens, at 1440 and 390 px | The color’s name now breaks after "Dim", with its swatch at the line’s end, since "on Charcoal" made the line longer | Hold the swatch and the name on one line and let the ratio wrap | Raised after Engineer C’s last note of 05:54 UTC; the review calls it "not in the way" | Open |
