@@ -94,6 +94,7 @@ D = {
   {"title": "The text diff of the built page", "body": "129 changed units, each mapped by the clerk to the finding, decision or answer that made it."},
   {"title": "The accessibility lead’s check", "body": "axe and a keyboard walk on the ten web and atlas pages and the About page at 1440 and 390 px in both themes, the transcript, and the reader at three widths. axe finds nothing on any of them."},
   {"title": "The facts", "body": "The research lead read 39 primary records and then read the built pages against them: the About page’s eighteen quoted lines, the Act page, the carousel, the trimmed script and the chart’s build frames."},
+  {"title": "The creative director’s scores", "body": "After the fixes every score stands at 4 or more of 5 but one. B07’s accessibility stands at 3 until you answer ask 3, since the mend changes the 65 seconds you chose."},
   {"title": "This board", "body": "__BOARD__"},
  ],
  "not_tested": [
@@ -102,7 +103,7 @@ D = {
   {"title": "Other browsers and assistive tools", "body": "Chromium alone. No Safari, no Firefox, no screen reader, no real phone, no mail app."},
   {"title": "The four-width guide check", "body": "The quick check reads 1440 and 390 px. The full check at four widths is Apply 3’s, on version 22."},
   {"title": "The guide page in the dark theme", "body": "The guide’s own page is light only. The 20-page reader in dark was probed by script; the code set’s dark stage is the one built dark state seen."},
-  {"title": "Pictures by eye", "body": "The creative director opened 125 of the board’s 220 pictures and no browser. The engineers proved most pictures by the kit’s checks and by pixel compares, and opened some by eye."},
+  {"title": "Pictures by eye", "body": "The creative director opened 125 of the board’s 220 pictures, then 16 of the re-shot ones after the fixes, and no browser. The engineers proved most pictures by the kit’s checks and by pixel compares, and opened some by eye."},
   {"title": "The recipes in the kit’s README", "body": "No producer has followed the two new recipes cold."},
   {"title": "A build with the About page’s plate switched off", "body": "The switch was run in memory only."},
  ],

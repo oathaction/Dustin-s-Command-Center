@@ -168,3 +168,44 @@ The accessibility lead's eight Shoulds stand as written. I add nothing to them.
 - **The chart card.** It is the one card with no name until chat 17.
 
 Finished 20:24 UTC, by `date -u`.
+
+## Confirmation, December 10, 2026, 21:56 UTC
+
+A short second look at the main session's request, after the fixes. Basis: the built pictures re-shot at 21:54 UTC by their file times, and the board's words as text (`/tmp/claude-0/s/869966954917/scratchpad/c3/board/20261210_Apply-2-Board-Text.md`). No browser. I opened 16 built pictures: the LinkedIn card, the story, carousel slides 1, 3 and 6 (the three by measure, slides 3 and 6 not read again by eye), the atlas home's first screen, pressed screen and short answer at 1440 px, the Act page's first screen and "How to send" at 1440 px as crops, and the reader's fit width, full size after a turn, and the three 390 px pictures with the 360 px selects.
+
+### The Musts
+
+| Must | Result | What I saw |
+|---|---|---|
+| M1, the LinkedIn figure | **Met** | `B23-LinkedIn-Card-1080-Built`: "1" to the point is 12 px by my count of the picture's columns, where it was 40. "3" to "8" is 11 px and the word space 36 px. The figure reads as one number |
+| M2, the atlas home's columns | **Met** | `B10-Atlas-Home-Pressed-1440-Built` and `B10-Atlas-Home-First-Screen-1440-Built`: the five first boxes share one top edge |
+| M3, the Tested and Not tested lists | **Met in its lists, with two placeholders still standing** | Both lists are written and honest. The text holds `__QUICK__` under "The quick check" and `__BOARD__` under "This board", and the board's HTML holds both. "This board: not tested" says its browser check has not run on this build |
+| M4, ask 3's words | **Met** | The ask says course (a) meets Level AA and course (b) meets Level A alone, and the studio now recommends (a) at 69 seconds. The board says I pick (a). I do, and this line is the record of it |
+
+### The four scores I set at 3
+
+| Item | Was | Now | Why |
+|---|---|---|---|
+| B10, craft | 3 | **4** | The columns start level, the boxes stand flush with their labels and the band, and the short answer runs about 65 characters a line (`B10-Atlas-Answer-1440-Built`) |
+| B23, craft | 3 | **4** | The figure is whole, and the story's two figures now stand 115 px tall over a headline whose digits stand 78 (`B23-Story-1080-Built`, measured) |
+| B07, accessibility | 3 | **3 as built; 4 on Dustin's yes to course (a)** | Nothing in the frames or the script has changed, and nothing should before he answers. The board now asks him for the course that meets WCAG 1.2.5 |
+| The board, evidence honesty | 3 | **4 once the two placeholders hold their words; 3 while they stand** | M4 and S8's two sentences are mended, and the record row on "never happened" now says the state's label still prints |
+
+Also mended, seen on the pictures: S1 (the carousel's band tops stand at y 983 on slides 1, 3 and 6), S3 (a paragraph space after step 6), S4 (the paragraph under "In short" opens on a new fact), S5, S6, and the reader's heading at 390 px, which now breaks "Research brief 01," over "page by page". One thing stands from S7: the page's words still read "01The question" (`B38-Reader-Controls-And-Words-390-Built`). It is a Should, and it needs a register row if the words are the report renderer's.
+
+### B38, with the thumbnails' new numbers and bar
+
+**B38 stands as a card to put to Dustin by name.** `B38-Reader-Fit-Width-1440-Built`: each thumbnail's page number is large enough to read, and a 3 px bar marks the page in view. Both help, and neither changes what he is asked. I did not see the home page's trackers on the guide's own page; no board picture I opened shows that plate.
+
+### May the board go to Dustin?
+
+**Yes, on two conditions, and with one score under 4 on record.**
+
+- The second quick check passes, and its line and the "This board" line replace `__QUICK__` and `__BOARD__`, with the first check's 11 failures and its two real faults named as the main session describes. A board with a placeholder in its Tested list does not go.
+- The board's own browser check runs on this build and its line says so.
+- Every score is then 4 or more but B07's accessibility, which stands at 3 as built. It cannot pass before Dustin answers ask 3, since the mend changes the 65 seconds he chose. The rubric allows an item to come to the gate with the reason it could not pass, and the board gives that reason in ask 3.
+
+### Tested and Not tested, this look
+
+- **Tested:** the 16 pictures named above; the gaps in the LinkedIn figure, the band tops of three slides and the story's type rows, by script on the pixels; ask 3, B08's and B12's sentences, the "never happened" row and the Tested and Not tested section, read in the text file; a count of the two placeholders in the board's HTML.
+- **Not tested:** the other 100 re-shot pictures; the board as a drawn page; the quick check, which I did not run and whose result I have not seen; the trackers on the guide's page; carousel slides 2, 4 and 5; anything in motion; any real reader (DR-202).
