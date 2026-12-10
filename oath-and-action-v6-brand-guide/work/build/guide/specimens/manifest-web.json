@@ -195,9 +195,9 @@
   "notes": "Each screen’s shares and panels are read from the kit’s plates, measured on its captures (C5). Panels that touch side by side at one height (the pillar row’s four cells) draw and count as one band, and a section’s panel already in view in a first screen is drawn there from the 1440 px export (CE2).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a06.json": "59b972f474fd999afe4ed4b6dc2223a28182d1f23b99d3d3b1b1242c7e737168",
-   "work/build/app-kit/plates/a07.json": "f28c5eed5f2a0cf139273cc5e2183e0d4aba2c999f537bd94b86979ce521d85e",
-   "work/build/app-kit/plates/a08.json": "96301d58edf328188f4bf0183fde751bf7dac3445d3da441d6b4d875fb1a0645",
+   "work/build/app-kit/plates/a06.json": "7d91c07cf34c75b5b36f1bba4d9052546504b557aa26a5e2322f86f5381a0c6e",
+   "work/build/app-kit/plates/a07.json": "e4242b322b8af73e0394d29c2cc2f9fd5fc76c58cdf84b5ce8a92b8dcb8bfe5a",
+   "work/build/app-kit/plates/a08.json": "543794b3aff043d05379edf85153c26d15f93725310a6a7e778c916293b20791",
    "work/build/exports/phase-4/20261121_Web-Home-Page-1440-Light.png": "098160c6f9d5bd87015490655ccb9d2116015f57c3bbf8b47bd31e88096b9317",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": "f68f67839c75c49bb1498115ca4d3f446612b63a3c66441829a527a7a1a3b1db",
    "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "bdeea7be783470d029b4bd1ec87ab401c8c91ca1f170cccb2640d97223e9de03"
