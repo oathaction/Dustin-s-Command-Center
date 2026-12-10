@@ -200,6 +200,18 @@ named with "Build" and the number of rows built; and three overlays on a clear g
 plate, the Charcoal caption band and L8. Cut with the clean frames and the overlays. The captioned frames show where the
 player’s captions land, and they stay out of the edit.
 
+**A chart frame and its time.** A chart frame draws the chart as it stands at the frame's own time, which is `time` under
+the view's name in the words' `frames`. A row counts as built from the second the first cue that names it starts, in
+that cut's own cue list. So a frame timed at 0:08 shows the rows the voice has read by 0:08, and the build state with
+that many rows is its clean twin. The view's own `clean_name` is the whole chart, the last state. A build state's name
+may carry its row's time as `At-M-SS` (`At-0-08` for 0:08); the kit checks that time against the cue list and faults
+where they differ.
+
+**Phrases a caption keeps whole.** In the content file, `keep_whole` lists the phrases a caption line never breaks: a
+name, a figure with its unit, a date. The kit faults where a line break or a cue's end falls inside one. A phrase
+longer than a line has to break once; `keep_whole_breaks` records each such break that a ruling lets stand, as
+`{"phrase", "cut", "at"}`: the phrase, the cut (`landscape` or `vertical`) and the start of its cue.
+
 1. **Copy the starter**, `specs/a38-video-frames.json`, into your own folder as `a91-<words>.json` (any free id). Set
    `id`, `guide` to `false`, `export_date`, `chart` and `charts` (`{"s04": [720, 408, 286]}`: the chart's id and the widths
    the views draw it at). Delete `new_export_date`: it dates the files the guide's own video gained after its first

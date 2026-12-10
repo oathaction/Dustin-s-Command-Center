@@ -3,7 +3,7 @@
  "type": "print-piece",
  "title": null,
  "css": "print-piece.css",
- "written": "2026-12-09T16:06:30.993Z",
+ "written": "2026-12-10T19:36:20.383Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the two faces",
  "words": [
@@ -74,14 +74,14 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
-  "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
-  "work/build/app-kit/renderers/kit-frame.mjs": "f84b71effbb189ae5d895037b883a6c1d4cce6b3b4bc8acc9d65b3ba95976083",
+  "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
+  "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
+  "work/build/app-kit/renderers/kit-frame.mjs": "868c24d5080cc8d55a6481667177dadcf5187d5289d97ecdbe356cef4dcf275c",
   "work/build/app-kit/renderers/own-chart.mjs": "0f56ce8004021d41b4878139a58be0fd73af8ef2b3a8828434f9e2cd0be14c6f",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
   "work/build/app-kit/renderers/print-piece.mjs": "0171367815cbc6630e1f214ec607da326a6f5316b37d879171b3f9af845b5e27",
   "work/build/app-kit/renderers/report-page.mjs": "9acbc300af1a6ef60351501e9cdfb698a19ff1cab610a040b128f7282433a346",
-  "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",
+  "work/build/app-kit/renderers/video-frame.mjs": "aac8f9b298d1c526155531b371a838f7c2eff729bb80f924c8603fbefe568d74",
   "work/build/app-kit/specs/a49-table-tent.json": "ce308bc7f72a21c8dbc81721d82a6f0e7979b72c8716e42ce4b32705279f6b63",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

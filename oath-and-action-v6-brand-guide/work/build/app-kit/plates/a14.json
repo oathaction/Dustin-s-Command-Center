@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loop R18, “Weakening watchdogs lowers the cost of further unilateral action” | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T19:17:51.606Z",
+ "written": "2026-12-10T19:38:46.489Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -668,7 +668,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T19:19:17.317Z",
+  "ran": "2026-12-10T19:39:54.544Z",
   "pass": 272,
   "fail": 0,
   "first_fail": null,

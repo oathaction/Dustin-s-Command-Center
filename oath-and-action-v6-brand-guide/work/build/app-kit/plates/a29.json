@@ -3,7 +3,7 @@
  "type": "email",
  "title": null,
  "css": "email.css",
- "written": "2026-12-10T18:05:31.436Z",
+ "written": "2026-12-10T19:29:54.911Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -340,10 +340,10 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "ced0d918fa7a3cf9c13dafa2563abddb163eb9c022cce68e177c1e452969827c",
+  "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
   "work/build/app-kit/renderers/email.mjs": "af8f7be297f5dbf4c538efe2f9f6a5de3b8f2e090f739c8ddf0de93c9d9b1305",
   "work/build/app-kit/renderers/kit-frame.mjs": "868c24d5080cc8d55a6481667177dadcf5187d5289d97ecdbe356cef4dcf275c",
-  "work/build/app-kit/renderers/video-frame.mjs": "074ef32a3d2a7ab882d5e9149765246e014c556ef57d0d469e141b8cd41a57d0",
+  "work/build/app-kit/renderers/video-frame.mjs": "aac8f9b298d1c526155531b371a838f7c2eff729bb80f924c8603fbefe568d74",
   "work/build/app-kit/specs/a29-email-working.json": "2d82201f27204e8a271edc75d2507bfefd9a8ddb7c8b85cea38cb1557c3fca29",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
