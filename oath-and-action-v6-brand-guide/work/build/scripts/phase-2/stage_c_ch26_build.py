@@ -148,8 +148,9 @@ WORDS = dict(enumerate(("zero", "one", "two", "three", "four", "five", "six", "s
 # tokens.json the same way, so the generator can prove the opening answer and the words the script derives.
 #   A role token reads oa.color.<role>.<rest>.on<Surface>. Step 2 is its role, one of Rule 26.3's eight, in the rule's
 #   order. For the role "state" the next part of the name is step 4, the state; for every other role it is step 3, the
-#   emphasis, and a role whose names hold one such part has none to choose. A part after that (text, mark, fill, label)
-#   is a part of the thing drawn, so one choice can hold two to four tokens, as Rule 26.4's warning does.
+#   emphasis, and a role whose names hold one such part has none to choose (its one option reads None). A part after
+#   that (text, mark, fill, label) is a part of the thing drawn, so one choice can hold two to four tokens, as Rule
+#   26.4's warning does.
 #   Step 5 offers each component that has a token pointing to a token the first four steps reach, and it wins.
 #   No step's list depends on the surface. Where the chosen surface has no token for the choice, the answer says so.
 # ---------------------------------------------------------------------------------------------------------------
@@ -344,7 +345,7 @@ var start = () => {
   var T = S.closest('.chapter'), sel = [...S.querySelectorAll('select')], by = {}, role = [], comp = [];
   T = T && T.querySelector('[data-specimen=' + __TABLE__ + ']');
   if (!T) return;
-  var uniq = a => a.filter((x, i) => a.indexOf(x) === i);
+  var uniq = a => [...new Set(a)];
   // a part of a name as words: dimNewsprint is Dim Newsprint, and an option's later words go in lower case
   var words = (k, low) => { var z = k.slice(1).replace(/([A-Z])/g, ' $1'); return k.charAt(0).toUpperCase() + (low ? z.toLowerCase() : z); };
   T.querySelectorAll('tbody tr').forEach(tr => {
@@ -357,15 +358,14 @@ var start = () => {
     if (p[1] === 'color' && ROLES.includes(p[2])) { t.k = p[2] === 'state' ? [p[2], '', p[3]] : [p[2], p[3], '']; role.push(t); }
     if (p[1] === 'component') { t.c = p[2]; comp.push(t); }
   });
-  // a role whose names hold one such part has no emphasis to choose
-  ROLES.forEach(r => { var mine = role.filter(t => t.k[0] === r); if (uniq(mine.map(t => t.k[1])).length < 2) mine.forEach(t => { t.k[1] = ''; }); });
   // a component token takes the key of the token it points to
   comp.forEach(t => { t.k = (by[t.to] || {}).k; });
   var eq = (t, n) => t.k && sel.slice(1, n + 1).every((s, i) => s.value === t.k[i]);
-  // a select keeps its choice where the new list still offers it, and takes the first option where it does not
+  // a select keeps its choice where the new list still offers it, and takes the first option where it does not; a list
+  // of one, with nothing to choose, reads None
   var opt = (s, vals) => {
     var v = s.value; s.textContent = '';
-    vals.forEach(x => { s.appendChild(el('option', x ? words(x, 1) : __NONE__)).value = x; });
+    vals.forEach(x => { s.appendChild(el('option', x && vals[1] ? words(x, 1) : __NONE__)).value = x; });
     s.value = vals.includes(v) ? v : vals[0];
   };
   // the selects after the one that changed take new lists; the answer is the tokens the five hold on the chosen surface
@@ -390,13 +390,13 @@ var start = () => {
     b.lastChild.textContent = ' ' + n;
   });
   pick(-1);
-  S.querySelector('.c26o-t').textContent = __HEAD__;
   S.addEventListener('change', ev => {
     var ts = pick(sel.indexOf(ev.target)), d = S.previousElementSibling, row;
     // a new line stands empty for the pause, so a screen reader knows it before its words arrive (R11, item 5)
     while (rows.length < ts.length) { row = rows[0].cloneNode(true); row.firstChild.textContent = ''; row.lastChild.hidden = true; rows.push(A.appendChild(row)); }
     say('');
-    // the plate's hidden description gave the opening example, which no longer stands
+    // the head line and the plate's hidden description gave the opening example, which no longer stands
+    S.querySelector('.c26o-t').textContent = __HEAD__;
     if (d && d.id === S.getAttribute('aria-describedby')) d.textContent = __HEAD__;
     clearTimeout(timer); timer = setTimeout(() => show(ts), 500);
   });
