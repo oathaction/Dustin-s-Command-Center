@@ -3762,8 +3762,9 @@
 @container ws (min-width: 64em){.ws.wa .wa-hubs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ws.wa .wa-qs{display:flex;flex-direction:column;gap:8px}
 /* Apply 2 (the creative director's M2): where the five groups share a row every label keeps two lines of height, so the
-   five first boxes share one top edge. S5: the boxes stand on the labels' edge, so a box's focus ring draws inside it */
-@container ws (min-width: 64em){.ws.wa .wa-hub>.lab{min-height:2lh}}
+   five first boxes share one top edge; the height is rounded up to a whole pixel, so what follows the row starts on
+   one. S5: the boxes stand on the labels' edge, so a box's focus ring draws inside it */
+@container ws (min-width: 64em){.ws.wa .wa-hub>.lab{min-height:round(up,2lh,1px)}}
 .ws.wa button.wa-q:focus-visible{outline-offset:calc(-1 * var(--oa-border-width-focus-ring))}
 .ws.wa .wa-q{width:100%;justify-content:flex-start;text-align:left;min-height:var(--oa-size-target-touch);padding:8px 12px;font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric)}
 /* the pressed look is chapter 18's own (the check, bold words, a 2 px edge); How to read's sample draws the same look */

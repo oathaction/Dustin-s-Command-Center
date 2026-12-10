@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "How to read | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T20:29:39.122Z",
+ "written": "2026-12-10T20:35:02.097Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -157,7 +157,7 @@
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
   "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
-  "work/build/app-kit/renderers/atlas-page.mjs": "7fd3d9740089ad8f37b3abc204a3a670702dafafe43fcb81b13765ee9042c438",
+  "work/build/app-kit/renderers/atlas-page.mjs": "1b17201b90da0a466d8342bf2c7371b83d947f2c2d3b0e1f1ed91be5cc752330",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "da05b49f2ea292bf941ba2e49e173ebc9d0685637c763a2d36104a3e8febc6d1",
@@ -207,14 +207,14 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 86779,
-  "placed": 62112,
+  "full": 86878,
+  "placed": 62126,
   "rules_kept": 484,
   "rules_dropped": 107,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T20:30:34.355Z",
+  "ran": "2026-12-10T20:35:59.949Z",
   "pass": 96,
   "fail": 0,
   "first_fail": null,

@@ -3664,7 +3664,9 @@
 .ws.wa .wa-mk{display:flex;align-items:center;justify-content:center;width:120px;min-height:48px;overflow:hidden}
 .ws.wa .wa-mkc{display:flex;flex-direction:column;align-items:center;gap:2px}.ws.wa .wa-mkw{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric)}
 .ws.wa .ln .dm,.wa-sym.ln .dm{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-essential);stroke-width:2px}
-.ws.wa .wa-qs{min-height:0;padding:4px 8px}
+/* Apply 2 (the creative director's S5): a rule stood here for How to read's sample of a pressed question, `.wa-qs`
+   with 4 px and 8 px of padding. The sample never took it, since the question's own rule comes later, and the
+   questions' groups on the home, which share the class name, did: it set every question box 8 px inside its label */
 /* the home (specs 12) */
 /* Apply 2 (the design director's L14 and F9): the home's title band stands on the page's ground; the hairline is the
    on-Charcoal one, so it draws on a band that is a Charcoal panel alone (How to read's). The :where keeps the rule at
@@ -3759,6 +3761,11 @@
 .ws.wa .wa-hubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;grid-auto-flow:row dense}
 @container ws (min-width: 64em){.ws.wa .wa-hubs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ws.wa .wa-qs{display:flex;flex-direction:column;gap:8px}
+/* Apply 2 (the creative director's M2): where the five groups share a row every label keeps two lines of height, so the
+   five first boxes share one top edge; the height is rounded up to a whole pixel, so what follows the row starts on
+   one. S5: the boxes stand on the labels' edge, so a box's focus ring draws inside it */
+@container ws (min-width: 64em){.ws.wa .wa-hub>.lab{min-height:round(up,2lh,1px)}}
+.ws.wa button.wa-q:focus-visible{outline-offset:calc(-1 * var(--oa-border-width-focus-ring))}
 .ws.wa .wa-q{width:100%;justify-content:flex-start;text-align:left;min-height:var(--oa-size-target-touch);padding:8px 12px;font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric)}
 /* the pressed look is chapter 18's own (the check, bold words, a 2 px edge); How to read's sample draws the same look */
 .ws.wa .wa-qon{border-width:var(--oa-border-width-rule);font-weight:var(--oa-font-weight-bold)}
@@ -3770,6 +3777,9 @@
 .ws.wa .wa-answer{grid-column:1/-1;margin-block:8px;padding-top:16px;border-top:2px solid var(--oa-color-border-strong)}
 .ws.wa .wa-answer[hidden]{display:none}
 @container ws (min-width: 64em){.ws.wa .wa-answer>*{max-width:866.7px}}
+/* Apply 2 (the creative director's S6): the answer's paragraphs keep the site's reading measure, 75 characters at most;
+   the head's row, the heading and the claim's record may run wider */
+.ws.wa .wa-answer>.ws-p{max-width:var(--oa-layout-measure-body-max)}
 .ws.wa .wa-reach{display:flex;align-items:center;gap:12px}
 .ws.wa .wa-reach p{margin:0}
 .ws.wa .wa-reach a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);white-space:nowrap}

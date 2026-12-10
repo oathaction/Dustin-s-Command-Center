@@ -587,11 +587,14 @@ async function fit_a40(args) {
 // Apply 2 (B23, FE9-08; Spec 3.8): each fitted figure laid out once at FIG_MAX on one line, in a page like the export's,
 // and its size written into every view that draws it: the largest whole px from FIG_MIN to FIG_MAX at which it holds one
 // line of the card's 952 px live box. A figure that would need less than FIG_MIN stops the card
-const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)\d+(px">)((?:[^<]|<span class="sp-fig-1">1<\/span>)*)(<\/p>)/g;
+const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)(\d+)(px">)((?:[^<]|<span class="sp-fig-1">1<\/span>)*)(<\/p>)/g;
 const fig_said = (f) => f.replace(/<[^>]+>/g, '');
 async function fit_figures(args) {
   const { browser, fonts, tokens, dir, r } = args;
-  const figs = [...new Set(r.views.flatMap((v) => [...v.html.matchAll(FIT_RE)].map((m) => m[3])))];
+  // each figure with its ceiling, the size its card wrote (FIG_MAX, or the content file's figure_max)
+  const cap = {};
+  for (const v of r.views) for (const m of v.html.matchAll(FIT_RE)) cap[m[4]] = Math.min(cap[m[4]] || FIG_MAX, +m[2]);
+  const figs = Object.keys(cap);
   if (!figs.length) return;
   const pf = path.join(dir, 'fit-figures.html');
   fs.writeFileSync(pf, `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}</style><style>${tokens}</style><style>html,body{margin:0}${r.css}</style></head>`
@@ -603,11 +606,11 @@ async function fit_figures(args) {
   await p.close();
   const live = 1080 - 2 * M, size = {};
   figs.forEach((f, i) => {
-    size[f] = Math.min(FIG_MAX, Math.floor(FIG_MAX * live / widths[i]));
+    size[f] = Math.min(cap[f], Math.floor(FIG_MAX * live / widths[i]));
     if (size[f] < FIG_MIN) args.r.faults = [...(args.r.faults || []), `the figure “${fig_said(f)}” holds one line of the ${live} px live box only at ${size[f]} px, under the ${FIG_MIN} px floor (Rule 23.2's Figure row)`];
-    console.log(`  ${args.spec.id} figure “${fig_said(f)}”: ${r2(widths[i])} px wide at ${FIG_MAX} px, set at ${size[f]} px`);
+    console.log(`  ${args.spec.id} figure “${fig_said(f)}”: ${r2(widths[i])} px wide at ${FIG_MAX} px, set at ${size[f]} px${cap[f] < FIG_MAX ? ` (its card's ceiling ${cap[f]} px)` : ''}`);
   });
-  for (const v of r.views) v.html = v.html.replace(FIT_RE, (m, a, b, f, c) => `${a}${size[f]}${b}${f}${c}`);
+  for (const v of r.views) v.html = v.html.replace(FIT_RE, (m, a, n, b, f, c) => `${a}${size[f]}${b}${f}${c}`);
 }
 // Apply 2 (FE4-12): the four squares' heads, each laid out once on one line at SQ_HEAD, take one size: the largest whole
 // px at which the longest holds the square's 952 px width; under SQ_HEAD_MIN the squares stop
@@ -1082,7 +1085,9 @@ function s76_card() {
   faults.push(...phrases_faults(source, `${s76.source_line} ${(s76.notes || [])[0] || ''}`, 'A33 linkedin source line'));
   const alt = pick(W.alt, 'A33 linkedin full alt', signed(`A Newsprint card headed ${kick[0]}${kick[1]}. Headline: ${said_hl(head)} The figure ${fig}: ${counts}. ${context}. A dark band at the foot gives the source, “${source}”.`));
   const r = post_render({ id: 'a33-linkedin', platform: 'linkedin.image_portrait', kicker: kick, headline: head, b_where: 'braces', hinge_job: 'the one point the headline names',
-    figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '', name: 'band', figure_fit: true });
+    // the creative director's M1: with the 1 before the point mended, the figure's one-line fit would be 180 px, and the
+    // card's Newsprint then reads 59.9 percent, under Rule 05.1's 60; it holds the 172 px the main session ruled
+    figure: fig, counts, context, source, alt, alt_short: W.alt_short, export_name: '', name: 'band', figure_fit: true, figure_max: 172 });
   const html = `<div class="so-a33">${r.html.replace(/sp-b-keyline/g, 'a33-linkedin-b').replace(' data-oa-master="20261028_Amp-B-Display-Master"', ' data-oa-master-keyline="20261028_Amp-B-Display-Master"')}</div>`;
   const post = pick(W.post, 'A33 linkedin post (AL-70)', `Individuals gave the campaigns of all ${n.toLocaleString('en-US')} House candidates ${fig} in the 2023 to 2024 cycle, ${pct} percent of all the campaigns took in. Source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.`);
   return { W, r, html, alt, post, faults, alt_short: W.alt_short || `${said_hl(head)} ${fig}, ${counts}.` };

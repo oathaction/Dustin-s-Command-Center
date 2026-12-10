@@ -52,6 +52,9 @@ My files (brief, section 2.2): `work/build/app-kit/renderers/web-site.mjs`, `sit
 
 - **RB1, the editor's Must, 19:56 to 20:05 UTC: done.** The editor's W76, W77 and W78 are typed in `R['20.8']` of `phase4_ch20_build.py`: the caption, the alt's ending and the rule's sentence now give the ask under the heading "How to send a comment", before the six steps (the design director's L1). I had typed W71 to W74 of set 5 and missed these three. Chapter 20's order with A50 ran under the lock at 19:57 UTC with 0 faults. **No export of mine moved and no web plate moved:** the words live in `20-web.json` (+45 bytes) and `manifest-web.json` (+59), which are the only two files of mine that changed besides the generator. The plate's alt is the chapter's, so no export's alt carries these words. Engineer A's chapter 21 order ran at the same time; the atlas files that moved in those minutes are its. Its notes ask me for no change to the footer, and the design director's F10 is in `atlas-page.mjs`, so the footer stands as it was.
 
+- **The creative director's three Shoulds, 20:26 to 20:40 UTC: done.** S3: on the Act page the mail's paragraph stands 24 px under step 6 (`web-site.mjs`, one class on that paragraph; the rule was there and the paragraph had lost it when I built the address block). S4: the editor's W84 is the Act page's intro (`phase4_ch20_build.py`, `PAGES['A08']['intro']`). S10: the editor's W85, the link on the phrase that names the thing in four of the About page's five lines.
+- **S10 is B03's, made last. The files it touched by my hand:** `work/build/app-kit/renderers/web-site.mjs` (in `about_main()`, the list's seven lines that set the link on its phrase) and `work/build/scripts/phase-4/phase4_ch20_build.py` (the `read` part's `list` in `PAGES['A50']`, and the five-line stop just above `R = {}` that holds each phrase to its line). The same two files hold S3 (`web-site.mjs`, `act_main()`, the mail paragraph's class with its comment line) and S4 (the generator, `PAGES['A08']['intro']` with its comment), so the main session parts them by those hunks. What S10 moved: the About page's seven exports. `a50.json` moved in its frames' markup and kept its size to the byte.
+
 ## What is built (running list; proof lines follow under Tested)
 
 Written at 16:32 UTC, while the browser gate holds my next build. "Run" below means chapter 20's run order under the lock.
@@ -287,6 +290,10 @@ Numbered in the order I wrote them. Lines 2, 3, 4, 5, 7, 9, 10 and 11 are settle
 
 **RB1** (ledger row of 20:04 UTC): RB1 (L1): Rule 20.8's caption, alt and sentence in the page's order (W76, W77, W78): chapter 20's files: +104 bytes in 2 changed file(s) of 27 named (EW). `20-web.json` +45, `manifest-web.json` +59.
 
+**The creative director's Shoulds** (ledger rows of 20:35 UTC):
+- CD S3, S4 (W84), S10 (W85): the Act page's space after step 6 and its intro; the About page's link phrases: chapter 20's files: +0 bytes in 0 changed file(s) of 27 named (EW).
+- CD S3, S4, S10: the kit's plates for A04 to A10 and A50, and the site's style: -615 bytes in 1 changed file(s) of 9 named (EW). `a08.json` -615 (the shorter intro in its six frames).
+
 ## Moved exports
 
 Compared with the commit this chat started on (f2c641cf, `S/start/`) after the run of 17:09 UTC, and again at 18:03 UTC after turn 2's runs: `apply_export_compare.py ... --only Web-` prints **9 same, 21 moved, 1 new, 0 gone, of 31 files** both times (`S/a2/EW/compare.json`). Turn 2 moved the article's and the Act page's files again; the paragraph under the table says where.
@@ -343,6 +350,21 @@ Against the files as they stood before B03 (my hash record `S/a2/EW/b03/state-be
 **Where each picture moved: the footer alone.** `S/a2/EW/b03/footer_proof.py` lines each of the 38 moved pictures up with its picture from before B03, row by row, and reads the footer's top from the kit's facts for the new page. Every row above the footer's top is the same in both, at the same y, in all 38 (its print: `S/a2/EW/b03/footer-proof.txt`, "7 same; 38 moved in the footer alone; 0 with rows changed above the footer; of 45"). Each wide picture (1440 and 1024 px) is 88 px taller and each phone picture (390 and 360 px) 176 px taller, the figures Spec 5.8 gives: the Oath & Action list's four new rows, and on a phone the Help group's Site map beside them. The changed rows start 135 or 136 px under the footer's top on the wide pictures and 369 or 370 px under it on the phones, where the lists' second row begins. The three web and six atlas working pages changed in the footer's markup: the navigation's name and the five new links.
 
 Against this chat's start (f2c641cf), `apply_export_compare.py` at 18:34 UTC: `--only Web-` 9 same, 21 moved, 8 new, 0 gone, of 38 files (the About page's seven and the calendar file are the new ones); `--only Atlas-` 0 same, 26 moved, 0 new, 0 gone, of 26.
+
+### The creative director's Shoulds: what moved, against the files before the turn
+
+My hash record before and after (`S/a2/EW/cd/`), with the old pictures kept and lined up row by row. Of my files, 14 exports moved and no other: the Act page's seven and the About page's seven. Against this chat's start `apply_export_compare.py --only Web-` still reads 9 same, 21 moved, 8 new, 0 gone, of 38.
+
+| Export | What moved it | Where |
+|---|---|---|
+| The Act page at 390 and 360 px (three pictures) | S3 | 24 px of the page's ground after step 6 (y 8,900 at 390 px, y 9,318 at 360 px), and everything under it 24 px lower. Nothing else: the intro is hidden under 64em |
+| The Act page at 1024 px | S3, S4 | The intro's lines beside the status panel, y 700 to 940, and the same 24 px after step 6 at y 6,104. The page is 24 px taller (7,875 to 7,899) |
+| The Act page at 1440 px, light and dark | S3, S4 | The intro's lines, y 759 to 1,022: it now runs five lines. Everything under it stands 37 or 38 px higher, with single rows of pixels given or taken between blocks where the shift is no whole pixel (56 such bands, the same words); then the 24 px after step 6. The page is 14 px shorter (7,896 to 7,882) |
+| `20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html` | S3, S4 | The intro's words and the paragraph's class |
+| The About page's six pictures | S10 | Inside the list under "How to read what we publish" alone (y 1,372 to 1,693 at 1440 px; y 1,311 to 1,724 at 390 px): the underline now runs under four phrases and no longer under whole lines. Every picture keeps its height |
+| `20261210_Web-About-Page.html` | S10 | The four links' start and end; the same size |
+
+The home page's and the article's files, the menu, the share preview, the favicon set and the calendar file did not move. Atlas and social exports moved in the same minutes; they are other owners' runs.
 
 The atlas pages (A11 to A20) draw the same masthead and footer and are Engineer A's to build and prove; by DR-480 each of their wide pictures loses the bar's 60 px and gains the Theme group.
 

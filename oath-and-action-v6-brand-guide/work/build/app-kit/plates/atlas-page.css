@@ -870,7 +870,7 @@
 .ws.wa .wa-hubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;grid-auto-flow:row dense}
 @container ws (min-width: 64em){.ws.wa .wa-hubs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ws.wa .wa-qs{display:flex;flex-direction:column;gap:8px}
-@container ws (min-width: 64em){.ws.wa .wa-hub>.lab{min-height:2lh}}
+@container ws (min-width: 64em){.ws.wa .wa-hub>.lab{min-height:round(up,2lh,1px)}}
 .ws.wa button.wa-q:focus-visible{outline-offset:calc(-1 * var(--oa-border-width-focus-ring))}
 .ws.wa .wa-q{width:100%;justify-content:flex-start;text-align:left;min-height:var(--oa-size-target-touch);padding:8px 12px;font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric)}
 .ws.wa .wa-qon{border-width:var(--oa-border-width-rule);font-weight:var(--oa-font-weight-bold)}

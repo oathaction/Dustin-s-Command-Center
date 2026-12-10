@@ -195,12 +195,12 @@
   "notes": "Each screen’s shares and panels are read from the kit’s plates, measured on its captures (C5). Panels that touch side by side at one height (the pillar row’s four cells) draw and count as one band, and a section’s panel already in view in a first screen is drawn there from the 1440 px export (CE2).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a06.json": "6f707473659b3e4ae5fe4a87700b5875f87601e0e54e8b91ee13a33facc9dac9",
-   "work/build/app-kit/plates/a07.json": "2ea64d68eff73b09ddf3879f89d13ac4ab38d9ee55adfaca0724f7c35043708b",
-   "work/build/app-kit/plates/a08.json": "b9f5b36738b235c86edea5173e40307c3faa494ac0082ff69bce8b07c7751806",
+   "work/build/app-kit/plates/a06.json": "2e4eb55352c8facc204cb7aff833224328924a807340e8fac51ce04c8f07a90a",
+   "work/build/app-kit/plates/a07.json": "f8df2d7de93afe2f09dc18d900de5ed12dc165d6571ab85331cb133e29ec3968",
+   "work/build/app-kit/plates/a08.json": "f9add8e1d328cd043062629af76b7999c9d4a93b27e14be419d2d10b318ca81c",
    "work/build/exports/phase-4/20261121_Web-Home-Page-1440-Light.png": "08d5f576ea8c5f133e735c5971ae3190f8cd7b132bbdc6452f6e7725e338304d",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": "c3d84b35cae18a472b65b7208ee01fac1ad061e1450446eb4e22d1700ce3c5cc",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "ebc958e460b059761c853b66395e4a87e3bafc744b1966d42701f79dd485b8c0"
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "f4ce8b1eb0ee96bd06bb1d56cb8f614e1e8011c396a6db1ddf1ebdff99de0ff9"
   }
  },
  "s-20-9-failure": {
@@ -230,7 +230,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "966555adf5dfb09df943283a5ed0d997b55ed1274550840d9fd4d4453679bcc1",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "1251277297715f3f4fb08208c4aad9a84f86500096ef3ff090c3a681d2953568",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-360-Light.png": "8e9a6e42e04b0566e6819b85199e7a1bb982bad0fac13c0ed5f507a5930ad5be",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Dark.png": "45cf78e09fc2736de8952af346a9d0a0d8144b84c0a26817dedcb9343f5d2d74",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Light.png": "03ec01f78113ef040e55769e7822676dbcae49cb64a27545c194c8651359889f",
@@ -246,9 +246,9 @@
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-360-Light.png": "e10ef6c98069d298b9f33eed568c7905fab1ee37b923acb92d34f42394b4c9aa",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-390-Dark.png": "c13db67589623c1982d49c50401f8eec13770ac98f7d8ee3ce1ab2e5d82fb17f",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-390-Light.png": "0c2788b7b9218f0ae50b8f14ca481320d8082427b6224a1a3de44b1bf2582aa6",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": "94ef34ff4a22d5dd569b1373d279a2b33ca93a6bd045ea9bc3cf223626f4c72a",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": "d80bb13934162d5fded2d82403f3f7edb91546888b5c42625f532fee6a793b06",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "ebc958e460b059761c853b66395e4a87e3bafc744b1966d42701f79dd485b8c0",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": "1a93c4224fd038c418f09babb4a18ea170ee5aecf1e59f0af99844e53b6824c9",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": "07579db03beef9f3d68b74151306d3f15d83ba32e61b485bee98644630624d90",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "f4ce8b1eb0ee96bd06bb1d56cb8f614e1e8011c396a6db1ddf1ebdff99de0ff9",
    "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png": "3b0cbc54aa93e4abb171a12a3e556d0e177abec5f31ff536d90f6a9badbe4374",
    "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png": "aaccaf3421cb8605e3c31cf4e79807cf398d5f0c87e5308e39670b116ddba58a",
    "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png": "97b8db2c337199fdca055f369e3cf54e58694d1e1d6f7f61adc7ef33fe240229",
@@ -258,12 +258,12 @@
    "work/build/exports/phase-4/20261121_Web-Favicon-16-32-48.ico": "1610106b2fb69d0646d98c3795a15bd70b59f77011801d6f0aba7e4ae0ef4169",
    "work/build/exports/phase-4/20261121_Web-Manifest-Icon-192.png": "3558f95799f3ffa6151c5fe414b71bb67feade0c2c2e77dead4d3628c15e140a",
    "work/build/exports/phase-4/20261121_Web-Manifest-Icon-512-Maskable.png": "3702de1906048ea9ea15ea024c835337911ce44aad538b61e875ddddafa8824d",
-   "work/build/exports/phase-4/20261210_Web-About-Page-1024-Light.png": "a8e993637cc30848820420872c1e0fbdfd70bb397bf0d64deb40893604f612f5",
-   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Dark.png": "989f3dddb83bc9261411c6bfcca39f290da2104f23265a854549b6c3824a1ae2",
-   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Light.png": "f730a00799479993383e2158574bc486cc29eb5d6eb471afbd2ef7ea073477ff",
-   "work/build/exports/phase-4/20261210_Web-About-Page-360-Light.png": "30a04fb4191b992d20269a99706e056ed088991514b8ed2804951b3016a7817b",
-   "work/build/exports/phase-4/20261210_Web-About-Page-390-Dark.png": "13b5ce86710f0f6207d6f42c19920b5f6cf7dffc508b1740c30f397cf2f61e62",
-   "work/build/exports/phase-4/20261210_Web-About-Page-390-Light.png": "c559fb5d82264389c4f5366b7f1b050ee405c6dd8d034024a6b1f52f23e46235"
+   "work/build/exports/phase-4/20261210_Web-About-Page-1024-Light.png": "fa54f54766253f67f984f333e20c27510b71b9b261ac1ac5cbb8c288d72a28da",
+   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Dark.png": "976ee4707bb5a65dba7b22b3214d24c6c8f3ba418fd61fad7eae983312a1b194",
+   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Light.png": "51d15fa707af1f5d19088a0e0831efa1d070d5960db8318b5dd609990908649e",
+   "work/build/exports/phase-4/20261210_Web-About-Page-360-Light.png": "817259fb479995abfd64c24939914c1efcd987775da970ad18dbd93d67f16b23",
+   "work/build/exports/phase-4/20261210_Web-About-Page-390-Dark.png": "382edd51e1ab5a2852c2e3a22c9ac6642bee6dc924f5a87ca1907fcdc7ea9904",
+   "work/build/exports/phase-4/20261210_Web-About-Page-390-Light.png": "5522ee460d059e55b62f52a3c65f54651b3c896d0d247b6d49200de4731c215e"
   }
  },
  "s-20-opener": {

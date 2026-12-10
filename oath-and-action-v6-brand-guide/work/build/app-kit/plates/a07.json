@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "What a special district does | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-10T20:27:20.883Z",
+ "written": "2026-12-10T20:31:31.632Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -452,7 +452,7 @@
   "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "70397454253010a3c9ee307eb87caef964160bc33f1e6fd37927be80e2acfbaa",
+  "work/build/app-kit/renderers/web-site.mjs": "da05b49f2ea292bf941ba2e49e173ebc9d0685637c763a2d36104a3e8febc6d1",
   "work/build/app-kit/specs/a07-web-article.json": "b9f13e4672b389986f557037e67e9db3d1e8056ff9e95253ff4e0a51bf4cef03",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
