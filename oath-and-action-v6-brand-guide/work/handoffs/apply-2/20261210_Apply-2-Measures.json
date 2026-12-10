@@ -191,10 +191,10 @@
   "work/build/app-kit/plates/social-post.css": 0,
   "work/build/app-kit/plates/document.css": 4591,
   "work/build/app-kit/plates/substack.css": 7092,
-  "work/build/guide/code/c-24-report-reader.css": 15666,
+  "work/build/guide/code/c-24-report-reader.css": 16883,
   "work/build/guide/code/c-24-report-reader.html": 4280,
-  "work/build/guide/code/c-24-report-reader.js": 14972,
-  "work/build/guide/code/c-18-report-reader.css": 9789,
+  "work/build/guide/code/c-24-report-reader.js": 15450,
+  "work/build/guide/code/c-18-report-reader.css": 9815,
   "work/build/guide/code/c-18-report-reader.html": 5747,
   "work/build/guide/code/c-18-report-reader.js": 2862,
   "work/build/guide/code/c-18-report-reader.keys.json": 2949,
@@ -2059,6 +2059,29 @@
    "label": "the story's figures at 155 px (the quick check's type scale, after the creative director's S2)",
    "bytes": 0,
    "files": []
+  },
+  {
+   "time": "2026-12-10T21:29:08Z",
+   "owner": "EA",
+   "label": "B38, the quick check's four kinds in the reader: controlNames, stateCues, textSpacing, codeMatch",
+   "bytes": 1721,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-24-report-reader.css",
+     "before": 15666,
+     "after": 16883
+    },
+    {
+     "path": "work/build/guide/code/c-24-report-reader.js",
+     "before": 14972,
+     "after": 15450
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.css",
+     "before": 9789,
+     "after": 9815
+    }
+   ]
   }
  ],
  "pages": [
