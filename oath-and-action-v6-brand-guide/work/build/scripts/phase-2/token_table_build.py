@@ -8,16 +8,22 @@ Usage (from the project folder):
                                                                           shows the specimen in the guide's shell, for tests
 
 Reads   work/build/tokens/tokens.json (names, values, descriptions, tiers and the contrast the token build measured)
+        work/build/tokens/tokens.css, read and never written, to prove each short name Copy hands over (B37)
 Writes  work/build/guide/specimens/s-26-token-table.html, a specimen fragment for guide_build.py. Chapter 26 places it in
         round 1 with this manifest entry (the build warns on a manifest entry no chapter places, so it waits for the chapter):
           "s-26-token-table": {"chapter": "26", "rule": "26.N", "interactive": true, "fit_switch": false,
                                "alt": "Every token in tokens.json, one row each: its name, CSS name, value, use, tier and contrast."}
 
-Each row: the token's name and CSS name, with a Copy button that copies the CSS name; its value (a swatch and hex for a
+Each row: the token's name and CSS name, with a Copy button that copies the name to write in CSS; its value (a swatch and hex for a
 color, the size, duration, easing or type it sets, and the token it points to); its description; its tier; and, for a
 color, the contrast it measures on each surface it serves at the threshold its kind needs. The rows group by category.
 A search field above filters by any of these words, and a polite status line says how many rows show. The table reads
 every color through var(--oa-...), so a swatch draws what tokens.css holds, and it carries no literal color.
+
+Apply 1, December 10, 2026 (B37, FE6-24): for a token that names a surface, Copy hands over the short name, the CSS name
+without its surface, as Rule 26.3 teaches, and the status line says which surface class or theme sets its ground. The row
+still prints the surface's own name. The same sentence is written into the pressed row, so a reader far down the table
+sees it. A line above the table says how to write a color's short name. The words are the editor's.
 
 Apply 1, December 10, 2026 (FE6-29): one line of examples under the field, in the editor's words, and a search ranks a row
 whose name or use holds a typed word whole above a row that holds it inside another word.
@@ -45,6 +51,10 @@ KIND = {"text": ("text", 4.5), "largeText": ("large text", 3), "graphic": ("grap
         "decorative": ("decoration", None), "dataFill": ("data fill, values printed", None), "logotype": ("identity mark", None),
         "background": ("ground", None), "surface": ("surface", None)}
 TIER = {"primitive": "Primitive", "semantic": "Semantic", "component": "Component"}
+# B37: a CSS name that ends in a surface, and the theme that sets each of the two grounds a theme can set (Rule 26.3)
+ON_SURFACE = re.compile("-on-(" + "|".join(v.lower() for v in SURF.values()) + ")$")
+THEME = {"newsprint": "light", "charcoal": "dark"}
+SHORT_EXAMPLE = "oa.color.text.secondary.onCharcoal"
 e = html.escape
 
 
@@ -64,6 +74,43 @@ def slug(text):
 
 def css_name(path):
     return "--" + "-".join(re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", seg).lower() for seg in path.split("."))
+
+
+def short_name(cn):
+    """(short name, surface) for a CSS name that ends in a surface, and (the name, None) for every other."""
+    m = ON_SURFACE.search(cn)
+    return (cn[:m.start()], m.group(1)) if m else (cn, None)
+
+
+def prove_short_names(toks, css_path):
+    """B37: Copy hands a builder the short name of a token that names a surface, and the status line says "Set
+    .oa-surface-charcoal on the block, or let the dark theme set the ground." Both are true only while tokens.css sets
+    that short name to the token inside the surface's class, and while the light and dark themes set what Newsprint's
+    and Charcoal's classes set. The build stops on the first token for which tokens.css no longer says so."""
+    if not css_path.exists():
+        raise SystemExit(f"token_table_build: {css_path} is missing, so no short name can be proved")
+    sets = {}
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css_path.read_text(), flags=re.S)):
+        decl = dict(re.findall(r"(--oa-[a-z0-9-]+)\s*:\s*([^;]+?)\s*;", body))
+        for one in sel.split(","):
+            sets.setdefault(" ".join(one.split()), {}).update(decl)
+    n = 0
+    for p in toks:
+        cn = css_name(p)
+        short, surface = short_name(cn)
+        if surface:
+            n += 1
+            if sets.get(f".oa-surface-{surface}", {}).get(short) != f"var({cn})":
+                raise SystemExit(f"token_table_build: tokens.css does not set {short} to {cn} inside .oa-surface-{surface}, so Copy "
+                                 "would hand over a name that does not reach the token")
+    for surface, theme in THEME.items():
+        want = sets.get(f".oa-surface-{surface}")
+        other = "dark" if theme == "light" else "light"
+        for sel in (f'[data-oa-theme="{theme}"]', f':root:not([data-oa-theme="{other}"])'):
+            if not want or sets.get(sel) != want:
+                raise SystemExit(f"token_table_build: in tokens.css, {sel} no longer sets what .oa-surface-{surface} sets, so "
+                                 f"\"let the {theme} theme set the ground\" would be false")
+    return n
 
 
 def flatten(tree):
@@ -245,6 +292,8 @@ STYLE = """
   border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); background: transparent; color: var(--oa-color-text-primary); font: var(--oa-type-ui); cursor: pointer }
 /* Gate 2 fix pass (DT-S1): hover thickens the 1 px edge to 2 px, as chapter 18's Copy button does, and never an inset shadow (Rule 17.9) */
 .tt-copy:hover { border-width: var(--oa-border-width-rule); padding: 0 calc(var(--oa-space-200) - 2px); text-decoration: underline }
+/* Apply 1 (B37): what Copy did, in the pressed row, under its button */
+.tt-said { display: block; margin-top: var(--oa-space-100); font: var(--oa-type-caption); color: var(--oa-color-text-secondary) }
 .tt-sw { display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: var(--oa-space-100); vertical-align: -.3em;
   box-shadow: inset 0 0 0 var(--oa-border-width-hairline) var(--oa-color-border-strong) }
 .tt-v { font-variant-numeric: tabular-nums }
@@ -273,7 +322,9 @@ STYLE = """
 SCRIPT = """
 // Chapter 26's token table (round 2, call 13): each category is a group, closed until a reader opens it or searches.
 // The search filters the rows, opens every group that holds a match and hides the rest, and says how many show; clearing
-// it puts each group back as the reader left it. The index opens the group it names. Each Copy copies its CSS name.
+// it puts each group back as the reader left it. The index opens the group it names. Each Copy copies the name to
+// write in CSS: the short name where the row's token names a surface, with the class or theme that sets its ground in
+// the line, and the CSS name for every other token (B37). The line is also written into the pressed row.
 // The script reads its own plate only, as every other plate script does (fix pass, call 13, DR-278 (d)): a class tt
 // anywhere else on the page is never taken for the table.
 (function () {
@@ -284,7 +335,7 @@ S.querySelectorAll('.tt').forEach(function (box) {
   var groups = Array.prototype.slice.call(box.querySelectorAll('.tt-grp'));
   var rows = Array.prototype.slice.call(box.querySelectorAll('tbody tr'));
   var text = rows.map(function (r) { return r.textContent.replace(/\\s+/g, ' ').toLowerCase(); });
-  var total = rows.length, timer = null, searching = false, setting = false;
+  var total = rows.length, timer = null, searching = false, setting = false, said = null, THEME = __THEME__;
   groups.forEach(function (g) { g.addEventListener('toggle', function () { if (!searching && !setting) g.setAttribute('data-user-open', g.open ? '1' : ''); }); });
   var openTo = function (g, on) { setting = true; g.open = on; setting = false; };
   // whole-word matches in a name or a use stand first, rows and groups (FE6-29); an empty search restores the order
@@ -334,13 +385,21 @@ S.querySelectorAll('.tt').forEach(function (box) {
     }
     var b = ev.target.closest && ev.target.closest('.tt-copy');
     if (!b) return;
-    var name = b.getAttribute('data-copy');
+    var name = b.getAttribute('data-copy'), row = b.parentNode, full = row.querySelector('.tt-c').textContent;
+    var on = name !== full && /-on-(\\w+)$/.exec(full);
+    var where = !on ? '' : ' Set .oa-surface-' + on[1] + ' on the block' + (THEME[on[1]] ? ', or let the ' + THEME[on[1]] + ' theme set the ground.' : '.');
+    // the sentence also stands in the pressed row until the next press, where a reader far down the table sees it
+    var note = function () { if (said) said.remove(); said = row.appendChild(document.createElement('span')); said.className = 'tt-said'; return said; };
+    var done = function () { var t = 'Copied ' + name + '.' + where; say(t, 'ok'); note().textContent = t; };
+    // refused: the row's line prints the name to copy, selected, so the words and the selection agree
     var fail = function () {
-      var c = b.parentNode.querySelector('.tt-c'), r = document.createRange();
-      r.selectNodeContents(c); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      say('The browser blocked copying. ' + name + ' is selected: press Control and C, or Command and C.', 'err');
+      var a = 'The browser blocked copying. ', z = ' is selected: press Control and C, or Command and C.';
+      var bold = document.createElement('b'), c = document.createElement('code'), r = document.createRange(), s = window.getSelection();
+      say(a + name + z, 'err');
+      bold.textContent = 'Error:'; c.textContent = name; note().append(bold, ' ' + a, c, z);
+      r.selectNodeContents(c); s.removeAllRanges(); s.addRange(r);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(function () { say('Copied ' + name + '.', 'ok'); }, fail); else fail();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(done, fail); else fail();
   });
 });
 })();
@@ -372,6 +431,11 @@ def build(tokens_path):
     for p in toks:
         groups.setdefault(group_of(p), []).append(p)
     n = len(toks)
+    prove_short_names(toks, Path(tokens_path).with_name("tokens.css"))
+    eg_long = css_name(SHORT_EXAMPLE)
+    eg_short, eg_surface = short_name(eg_long)
+    if SHORT_EXAMPLE not in toks or not eg_surface:
+        raise SystemExit(f"token_table_build: the example {SHORT_EXAMPLE} is no longer a token that names a surface")
     version = meta.get("tokenSetVersion", "")
     index, body = [], []
     head = ('<colgroup><col class="tt-c1"><col class="tt-c2"><col class="tt-c3"><col class="tt-c4"><col class="tt-c5"></colgroup>'
@@ -384,8 +448,11 @@ def build(tokens_path):
             t = toks[p]
             x = ext(t)
             cn = css_name(p)
+            # B37: Copy hands over the short name of a token that names a surface, and its name says so and names the surface,
+            # which keeps the rows of one role apart (Rule 18.13: every Copy names its own value)
+            short, surface = short_name(cn)
             rows.append(f'<tr><th scope="row"><span class="tt-n">{dots(p)}</span><code class="tt-c">{hyph(cn)}</code>'
-                        f'<button type="button" class="tt-copy" data-copy="{e(cn)}" aria-label="Copy {e(cn)}">Copy</button></th>'
+                        f'<button type="button" class="tt-copy" data-copy="{e(short)}" aria-label="Copy {e(short)}{", on " + surface.capitalize() if surface else ""}">Copy</button></th>'
                         f'<td>{value_html(p, toks)}</td><td>{e(reader(t.get("$description", ""), p))}</td><td>{e(TIER.get(x.get("tier"), "Untiered"))}{", deprecated" if "$deprecated" in t else ""}</td>'
                         f'<td>{contrast_html(p, toks)}</td></tr>')
         body.append(f'<details class="tt-grp" id="{gid}"><summary><span class="tt-gn" id="{gid}-n">{e(g)}</span> <span class="tt-k">({len(paths)})</span></summary>'
@@ -407,9 +474,11 @@ def build(tokens_path):
             f'<span class="tt-t">All {n} tokens, in {len(groups)} groups. Open a group, or search.</span></p></div>'
             f'<p class="tt-about">Every token in tokens.json, version {e(version)}, in {len(groups)} groups by category. Each row gives the name and CSS name, '
             f'the value, the use, the tier and the contrast the token measures where it serves.</p>'
+            f'<p class="tt-about">In your CSS write a color’s short name, the CSS name without its surface. For <code>{e(eg_long)}</code>, write '
+            f'<code>{e(eg_short)}</code> inside <code>.oa-surface-{e(eg_surface)}</code> (Rule 26.3).</p>'
             f'<ul class="tt-index" aria-label="Token groups">{"".join(index)}</ul>'
             f'<div class="tt-groups">{"".join(body)}</div></div>\n'
-            f'<script>{SCRIPT}</script>\n'), n, version
+            f'<script>{SCRIPT.replace("__THEME__", json.dumps(THEME).replace(chr(34), chr(39)))}</script>\n'), n, version
 
 
 def preview(fragment, out):
