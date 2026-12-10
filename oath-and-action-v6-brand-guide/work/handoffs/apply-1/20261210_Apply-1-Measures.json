@@ -302,12 +302,14 @@
   "work/handoffs/phase-2/20261106_Stage-A-Systems-Measurements.json": 86399,
   "work/build/guide/specimens/s-11-16-correct.html": 6954,
   "work/build/guide/specimens/s-11-16-failure.html": 4120,
-  "work/build/guide/shell/guide-shell.css": 94974,
+  "work/build/guide/shell/guide-shell.css": 95112,
   "work/build/guide/shell/guide-shell.js": 50780,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
   "work/build/guide/specimens/s-26-opener.html": 11262,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
-  "work/build/guide/specimens/s-26-5-failure.html": 2337
+  "work/build/guide/specimens/s-26-5-failure.html": 2337,
+  "work/build/scripts/phase-2/guide_build.py": 404940,
+  "work/build/scripts/phase-2/guide_check.js": 392357
  },
  "rows": [
   {
@@ -1950,6 +1952,44 @@
      "after": 11262
     }
    ]
+  },
+  {
+   "time": "2026-12-10T05:26:31Z",
+   "owner": "ES",
+   "label": "the fix turn, after the first row: the search panel scrolls only while open (axe's scrolling region on the clean demo), and the cover's two B sizes in one rule from 64em",
+   "bytes": 138,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 94974,
+     "after": 95112
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T05:26:31Z",
+   "owner": "ES",
+   "label": "the fix turn in the build and the guide check (source, never on the page but for the names): a plate with no label named by its description's first clause (check 7.6), the panel written with no hidden (check 2.3), the larger-text test reading a link shown on focus, four plants and two expectations",
+   "bytes": 71369,
+   "files": [
+    {
+     "path": "work/build/scripts/phase-2/guide_build.py",
+     "before": 362262,
+     "after": 404940
+    },
+    {
+     "path": "work/build/scripts/phase-2/guide_check.js",
+     "before": 363666,
+     "after": 392357
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T05:26:40Z",
+   "owner": "ES",
+   "label": "a correction to the row before this one: its 71,369 bytes are every source change of this chat to guide_build.py and guide_check.js, which no earlier row had measured; the fix turn's share of them is 2,228 and 2,817 bytes; these are scripts, and the page's own figures are in the Engineer S notes under Measures",
+   "bytes": 0,
+   "files": []
   }
  ],
  "pages": [
