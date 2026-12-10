@@ -1,6 +1,6 @@
 # Fresh-eyes elevation report: the whole Edition 06 rebuild, read by a panel that did not make it
 
-Oath & Action Brand Guide, Edition 06. Between Gate 4 and Phase 5's first chat, December 9, 2026. Status: waiting for Dustin's answers. The main session wrote this report from the files each section names.
+Oath & Action Brand Guide, Edition 06. Between Gate 4 and Phase 5's first chat, December 9, 2026. Status: waiting for Dustin's answers. The board to open: https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8. The main session wrote this report from the files each section names.
 
 You asked for the whole rebuild to be seen by specialists who did not live through the chats that made it, held to the bar of the best branding and design firm in the world and to what a member of the public would notice, feel and do. Thirteen reviewers read it cold and then against the record. They trust the work, and several say why in the same words: each figure names its source and each invented item carries its label. They also agree that the home page, the social cards and the video frames never tell a stranger what Oath & Action is, and that most of the pieces that travel carry no name.
 
@@ -45,7 +45,7 @@ The session opened in the cloud environment named "Oath & Action Brand Polish - 
 
 The reviews and the creative director's two files in the third column are in `work/handoffs/fresh-eyes/`, and the two scripts, `fe_findings.py` and `fe_synthesis.py`, are in `work/build/scripts/fresh-eyes/`. All thirteen reviews follow the return form: first impressions, scores, findings in nine columns, three moves, what to leave alone, Tested and Not tested.
 
-**The cost.** The panel took thirteen reviewer runs and two resumed turns, about 6.2 million model tokens by the harness's count, the unit that measures what an agent reads and writes. Each run lasted 15 to 28 minutes. The register analyst's review arrived at 22:18 UTC, and the other twelve ran together from 22:52 to 23:21 UTC (D5-11, D5-13). The pack took about 70 minutes of machine time, 23 of them a recapture after the chart fault. The creative director's read took one run of 28 minutes, the board three builder runs and the editor's read one, which makes 18 agent runs against the 16 the plan named (D5-18).
+**The cost.** The panel took thirteen reviewer runs and two resumed turns, about 6.2 million model tokens by the harness's count, the unit that measures what an agent reads and writes. Each run lasted 15 to 28 minutes. The register analyst's review arrived at 22:18 UTC, and the other twelve ran together from 22:52 to 23:21 UTC (D5-11, D5-13). The pack took about 70 minutes of machine time, 23 of them a recapture after the chart fault. The creative director's read took one run of 28 minutes, the board three builder runs and the editor's read one, which makes 18 agent runs against the 16 the plan named (D5-18). The editor and the creative director each took a second turn on the board, and each builder took one fix turn.
 
 ## 2. What the brand says to a stranger today
 
@@ -520,7 +520,7 @@ The plan's high estimate leaves Phase 5 about 45,000 bytes, which is thin. If th
 
 **Files and run orders.** Package A touches about 30 generators, words modules and shell files. Package B touches every chapter's generator from 01 to 26 but 05 and 07, eleven of the kit's renderers, about 40 specs and 20 chart specs. Every kit chapter's run order reruns (20 to 25), chapters 05 to 07 rebuild through the systems chain, and B26 moves a headline in most exports, so its proof is a pixel comparison that shows only headlines moved. Package C adds master files and redraws chapter 03's and 08's plates.
 
-**Agent runs.** The session ran thirteen reviewers with two resumed turns, the creative director, three board builders and the editor. That makes 18 runs against the 16 the plan named, since the board's sketches took three builders (D5-18). A container restart stopped the three builders and the editor in the middle of their runs, and each resumed from its own transcript (D5-24). The apply pass uses the studio's own agents as owners, about five runs a chat.
+**Agent runs.** The session ran thirteen reviewers with two resumed turns, the creative director, three board builders and the editor. That makes 18 runs against the 16 the plan named, since the board's sketches took three builders (D5-18). A container restart stopped the three builders and the editor in the middle of their runs, and each resumed from its own transcript (D5-24). After that the editor read the board's words, the creative director scored the board, and each builder took its one fix turn. The apply pass uses the studio's own agents as owners, about five runs a chat.
 
 **Chats.** The apply pass is larger than this chat's room. The studio proposes three apply chats, then chat 17:
 
@@ -617,19 +617,26 @@ The studio recommends option 4 as the smallest change, because it carries out th
 
 > Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35, B37, B38 and C1 to C6 as recommended; B20, option __.
 
-The board is being built when this draft is written.
+The board to open is https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8 (version 1796865102-0c89), private to you. It holds 54 studio sketches beside today's work, one card for each named decision, and it opens on this reply line with each code linked to its card. The creative director scored its first build craft 3 and 4 on the other five criteria, and after the builders' fix turns 4 on all six, with no Must open (D5-28, D5-31).
 
 ## 9. Change log
 
-### This session, so far
+### This session
 
 **Created**
 - `work/ledger/20261209_Fresh-Eyes-Elevation-Report.md` (this report)
-- `work/handoffs/fresh-eyes/` (new folder): `20261209_Fresh-Eyes-Brief.md`; thirteen reviews, `20261209_FE1-Brand-Strategist-Review.md` to `20261209_FE13-Register-Analyst-Review.md`; `20261209_Synthesis-Map.json`; the creative director's `20261209_CD-Synthesis-Review.md` and `20261209_CD-Projected-Scores.json`; `20261209_Board-Brief.md`
-- `work/build/scripts/fresh-eyes/` (new folder): `fe_capture.cjs`, `fe_capture_web.cjs`, `fe_pack.py`, `fe_slices.json`, `crop.py`, `fe_findings.py`, `fe_synthesis.py`, `fe_report_template.md`, `fe_report_fill.py`, `fe_report_values.json`, `fe_scorecard.json`, `fe_register_rows.py`
+- `work/handoffs/fresh-eyes/` (new folder): `20261209_Fresh-Eyes-Brief.md`; thirteen reviews, `20261209_FE1-Brand-Strategist-Review.md` to `20261209_FE13-Register-Analyst-Review.md`; `20261209_Synthesis-Map.json`; the creative director's `20261209_CD-Synthesis-Review.md`, `20261209_CD-Projected-Scores.json`, `20261210_CD-Board-Review.md` and `20261210_CD-Board-Scores.json`; `20261209_Board-Brief.md`; the builders' `20261209_Board-Builder-Screens-Notes.md`, `20261209_Board-Builder-Print-Notes.md` and `20261209_Board-Builder-Identity-Notes.md`; the editor's `20261209_Editor-Notes.md`; the builders' scratch changes as `20261210_Sketch-Screens.patch`, `20261210_Sketch-Print.patch` and `20261210_Sketch-Identity.patch`
+- `work/build/scripts/fresh-eyes/` (new folder): `fe_capture.cjs`, `fe_capture_web.cjs`, `fe_pack.py`, `fe_slices.json`, `crop.py`, `fe_findings.py`, `fe_synthesis.py`, `fe_report_template.md`, `fe_report_fill.py`, `fe_report_values.json`, `fe_scorecard.json`, `fe_register_rows.py`, `elevation_board_build.py`
+- `work/boards/fresh-eyes/` (new folder): `20261209_Fresh-Eyes-Elevation-Board.html`; the manifests `sketches-screens.json`, `sketches-print.json` and `sketches-identity.json`; 194 pictures in `img/`; 16 proposed masters in `proposed-masters/`, which are proposals and replace no master
+- `work/handoffs/phase-5/20261210_Next-Session-Handoff_V48.md`, which replaces V47
 
 **Modified**
-- `work/ledger/20261020_Decision-Log.md`: the new section "Fresh-eyes elevation review", DR-458 to DR-464 and D5-01 to D5-19
-- `work/ledger/20261020_Change-Ledger.md`: C-301
+- `work/ledger/20261020_Decision-Log.md`: the new section "Fresh-eyes elevation review", DR-458 to DR-464 and D5-01 to D5-31
+- `work/ledger/20261020_Change-Ledger.md`: C-301 and C-302
+- `work/ledger/20261116_Deferred-Fixes-Register.md`: one new section at its end, 160 rows; no earlier row changed
 
-No chapter, kit file, export or the chapters page has changed; version 21 stands. Every commit is on `claude/friendly-brahmagupta-tonmfa`, pushed. `source/` and `deliverables/` are unchanged. The evidence pack is in scratch and is rebuilt by the scripts above.
+**Outside the repository**
+- The elevation board, new and private: https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8
+- The work tracker: one row for this review and three for the proposed apply chats
+
+No chapter, generator, kit file, content file, export or the chapters page has changed; version 21 stands. Every commit is on `claude/friendly-brahmagupta-tonmfa`, pushed. `source/` and `deliverables/` are unchanged. The evidence pack and the builders' scratch copies are in the session's scratch folder; the scripts above rebuild the pack, and the three patches hold the sketches' changes.

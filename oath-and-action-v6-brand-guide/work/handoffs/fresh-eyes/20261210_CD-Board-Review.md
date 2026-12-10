@@ -118,3 +118,30 @@ No other figure moves. The drawings confirm five items that I held at 4. The gui
 - **B31.** The motion director's reason, that the red mark should move first, is sound for the lever and I take it there. For the hinge it would add an entrance our own motion rule does not hold.
 - **B39.** Holding it leaves Rule 24.5 with one cover drawn of three forms. That is today's state, and it is honest.
 - **The board's length.** After BM-1 and BS-1 the page should fall well under half its height. Until then, use the reply line's links to move between cards.
+
+## After the fix turn
+
+A third look, December 10, 2026, 01:12 to 01:13 UTC, at the board's build of 01:08 UTC (597,878 bytes). One browser run at 1,440 px after `browsers.sh` said "OK to open one": five screens of 1,500 px, all read.
+
+**The board is ready.** Every criterion scores 4 and no Must stands open.
+
+| Item | Craft | Clarity | Brand fidelity | Usefulness | Evidence honesty | Accessibility |
+|---|---|---|---|---|---|---|
+| The fresh-eyes elevation board as a page, after the fix turn | 4 | 4 | 4 | 4 | 4 | 4 |
+
+| Must | Result | The screen I judged from |
+|---|---|---|
+| BM-1, today beside proposed | Met | `d-b13+250`: the three posters stand in one row, each with its margins drawn, and the caption says they are reduced to about 79 percent to share the row. `d-b29+250`: the three covers stand in one row and the three beak crops in a second. `d-b01+300`: the phone pair and the 1,024 px pair stand side by side. `d-b02+300`: the mastheads run down one column. The tool reports the page 180,093 px tall at 1,440 px, where it was 347,690 |
+| BM-2, B02 at 1,024 px | Met | `d-b02+300`: today's two rows at 1,024 px, then Option B with every part on one line, then Option A, whose "Who Do They Answer To?" breaks |
+| BM-3, the rulings in the words | Met | `decide`: the reply line reads B01 to B19, B21 to B33, B35, B37, B38 and C1 to C6, with B20's option blank. The choices table gives B02 as a fifth footer group. The note under it holds B34 and B39 and says the hinge keeps today's order and the lever takes the new one |
+
+Craft rises from 3 to 4. The pairs now stand where the eye can compare them, and the page is about half its first height. I hold craft at 4 and no higher because I read five screens of about 120.
+
+**Nothing new stops you from deciding by sight.** Two small things, neither a Must:
+
+- B13's captions run five lines each, since each says the stated size and the reduced size. The words are honest and could be one sentence shorter.
+- My run measured the page at 180,093 px, and the builder's check gives 179,994. The 99 px may be the host's wrapper. I did not find the cause.
+
+**Tested.** The five screens named above, at 1,440 px, light theme.
+
+**Not tested.** The 390 px view after the fix, the dark theme, axe, the keyboard, and every card but B01, B02, B13 and B29. I did not open the new sketches the Shoulds added: the lever's stills, the Act page's phone screen, the last slide at 67.7 percent, the explainer's two drawings and the pillar row with Act at today's size. The builder's check reports axe at 0, 452 of 452 links and 229 of 229 pictures; I did not run it.

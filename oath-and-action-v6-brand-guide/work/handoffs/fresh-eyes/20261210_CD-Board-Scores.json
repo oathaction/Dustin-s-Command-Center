@@ -230,5 +230,34 @@
   "The 9 px figure for B05 with B08, which is my arithmetic on the builder's 59.4 percent.",
   "The builders' three notes files, beyond what the manifests repeat.",
   "Any real reader (DR-202)."
- ]
+ ],
+ "after_fix": {
+  "date": "2026-12-10",
+  "time_utc": "01:12 to 01:13",
+  "basis": "The board's build of 01:08 UTC (597,878 bytes); one browser run at 1,440 px after browsers.sh said 'OK to open one'; five screens read: decide, d-b13+250, d-b29+250, d-b01+300, d-b02+300.",
+  "scores": {
+   "craft": 4,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4
+  },
+  "must_fix": {
+   "BM-1": "met (d-b13+250, d-b29+250, d-b01+300, d-b02+300; page 180,093 px tall at 1,440 px)",
+   "BM-2": "met (d-b02+300)",
+   "BM-3": "met (decide)"
+  },
+  "must_fix_open": [],
+  "ready": true,
+  "new_blockers": [],
+  "notes": [
+   "B13's captions run five lines each.",
+   "My run measured the page at 180,093 px against the builder's 179,994."
+  ],
+  "not_tested": [
+   "The 390 px view after the fix, the dark theme, axe and the keyboard.",
+   "Every card but B01, B02, B13 and B29, and the new sketches the Shoulds added."
+  ]
+ }
 }
