@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loops | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T20:48:58.800Z",
+ "written": "2026-12-10T21:42:17.704Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -273,7 +273,7 @@
   "work/build/app-kit/renderers/atlas-page.mjs": "1b17201b90da0a466d8342bf2c7371b83d947f2c2d3b0e1f1ed91be5cc752330",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "da05b49f2ea292bf941ba2e49e173ebc9d0685637c763a2d36104a3e8febc6d1",
+  "work/build/app-kit/renderers/web-site.mjs": "df14deacbca70d3971b304b257cf385e7cdc8c118a9f3dc704dd72d52fb9a6b0",
   "work/build/app-kit/specs/a15-atlas-loop-index.json": "8de742ad4959b0b4880100ba774595d10f486c921e3e94c5213d57457c8e9fcc",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
@@ -326,7 +326,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T20:49:59.075Z",
+  "ran": "2026-12-10T21:43:15.768Z",
   "pass": 96,
   "fail": 0,
   "first_fail": null,

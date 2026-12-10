@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "The sheet for Domain D10, Taking part, trust and shared norms | The Register | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T20:49:15.772Z",
+ "written": "2026-12-10T21:42:33.838Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -65,7 +65,7 @@
   "work/build/app-kit/renderers/atlas-page.mjs": "1b17201b90da0a466d8342bf2c7371b83d947f2c2d3b0e1f1ed91be5cc752330",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "da05b49f2ea292bf941ba2e49e173ebc9d0685637c763a2d36104a3e8febc6d1",
+  "work/build/app-kit/renderers/web-site.mjs": "df14deacbca70d3971b304b257cf385e7cdc8c118a9f3dc704dd72d52fb9a6b0",
   "work/build/app-kit/specs/a18-atlas-register-d10.json": "d3ef43b15b95485dc030ff3607205e182962802305ce5231f71d41143561b028",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
@@ -119,7 +119,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T20:49:59.075Z",
+  "ran": "2026-12-10T21:43:15.768Z",
   "pass": 80,
   "fail": 0,
   "first_fail": null,
