@@ -1605,6 +1605,51 @@
     "front matter and part openers": 4596,
     "head and shell": 19871
    }
+  },
+  {
+   "time": "2026-12-10T03:10:20Z",
+   "label": "weigh-in 2: chapters 11, 13, 19 done; the shell in progress",
+   "commit": "70218fab",
+   "exit": 1,
+   "warnings": 124,
+   "rules": 466,
+   "specimens_placed": 889,
+   "page_bytes": 15408448,
+   "net_bytes": 8295,
+   "under_16_mb": 591552,
+   "chapters_moved": {
+    "01": -4481,
+    "02": 10729,
+    "03": 266,
+    "04": 164,
+    "05": 153,
+    "06": 164,
+    "07": 102,
+    "08": 41,
+    "09": 60,
+    "10": -7079,
+    "11": 6688,
+    "12": -925,
+    "13": -1253,
+    "14": 2723,
+    "15": -10582,
+    "16": -135,
+    "17": 12,
+    "18": 647,
+    "19": -6557,
+    "20": 2933,
+    "21": 3910,
+    "22": 75,
+    "23": 122,
+    "24": 2525,
+    "25": -53,
+    "26": 2005
+   },
+   "parts_moved": {
+    "appendix": 99,
+    "front matter and part openers": 4596,
+    "head and shell": -1224
+   }
   }
  ]
 }
