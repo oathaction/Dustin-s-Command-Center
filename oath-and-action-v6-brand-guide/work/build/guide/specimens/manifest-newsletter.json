@@ -8,7 +8,7 @@
   "notes": "Drawn by the application kit (A23, the header views).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a23.json": "e1b068ef3f54bc187daae66e8bdfa8c0e55615659d4967ede099420cf887db6c"
+   "work/build/app-kit/plates/a23.json": "c9726934be2217a1de2104478ca34cef299ef29813df1478a428d4cc80153dd9"
   }
  },
  "s-22-1-failure": {
@@ -32,7 +32,7 @@
   "notes": "Drawn by the application kit (A29, from the step to the footer’s last line).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "4ed7f70add957830a1766c363ae3a6c43c8817b34cf4545819f959457a043a1b"
+   "work/build/app-kit/plates/a29.json": "2b151a9b2dfa6a62d3310038d9bb75273c6c29855d60805e0d2dcb31dbb13929"
   }
  },
  "s-22-10-failure": {
@@ -53,7 +53,7 @@
   "notes": "Drawn by the application kit (A29, the plain-text part).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "4ed7f70add957830a1766c363ae3a6c43c8817b34cf4545819f959457a043a1b",
+   "work/build/app-kit/plates/a29.json": "2b151a9b2dfa6a62d3310038d9bb75273c6c29855d60805e0d2dcb31dbb13929",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -76,9 +76,9 @@
   "notes": "Drawn by the application kit (A22, A23 and A25).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a22.json": "d786dfd58ff3eae8ef29379a131b1a51edaacc6c496acc0e283d1e983094e028",
-   "work/build/app-kit/plates/a23.json": "e1b068ef3f54bc187daae66e8bdfa8c0e55615659d4967ede099420cf887db6c",
-   "work/build/app-kit/plates/a25.json": "ce59861df87423ea91fd5808b3138e22a03b2dc2d4ccf30d0ac768b9268aaac4",
+   "work/build/app-kit/plates/a22.json": "a41b8da29ed53cec1fe6fe5326a52c69bcbc158d48ed5b1899556221b2aecc61",
+   "work/build/app-kit/plates/a23.json": "c9726934be2217a1de2104478ca34cef299ef29813df1478a428d4cc80153dd9",
+   "work/build/app-kit/plates/a25.json": "ae0f317b374c43841d62e785920ccefc19b7905b6544c7620792930fd21b993e",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -101,7 +101,7 @@
   "notes": "Drawn by the application kit (A28: the welcome page and the two welcome emails).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a28.json": "564ffd871116b5d6200806e6ef1fba46327632bd89aadea808c5887195eee8e5",
+   "work/build/app-kit/plates/a28.json": "b81baff7fd8eb0f0ea6705492bb429e68946acac7e2e5f594c9b5edd9220c219",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -126,7 +126,7 @@
   "notes": "Drawn by the application kit (A26, the first screens).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "a243d879a25022a25c54331c984c1cefba655bfe48e3daf9d00072b07b721c5f",
+   "work/build/app-kit/plates/a26.json": "ea12613a833d70b7a5dd30995e93ec4f6212268f720cc08a29162fc8f945c0a5",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -151,7 +151,7 @@
   "notes": "Drawn by the application kit (A26, the end).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "a243d879a25022a25c54331c984c1cefba655bfe48e3daf9d00072b07b721c5f"
+   "work/build/app-kit/plates/a26.json": "ea12613a833d70b7a5dd30995e93ec4f6212268f720cc08a29162fc8f945c0a5"
   }
  },
  "s-22-5-failure": {
@@ -172,7 +172,7 @@
   "notes": "Drawn by the application kit (A26, the chart block); the still is the chart kit’s S28.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "a243d879a25022a25c54331c984c1cefba655bfe48e3daf9d00072b07b721c5f"
+   "work/build/app-kit/plates/a26.json": "ea12613a833d70b7a5dd30995e93ec4f6212268f720cc08a29162fc8f945c0a5"
   }
  },
  "s-22-6-failure": {
@@ -201,7 +201,7 @@
   "notes": "Drawn by the application kit (A27); the plate opens with the crops overlay on, and a reader can switch it off.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a27.json": "a65cd988e504219baed9261dd55e1188a31ed0634fe0003716bb6f566c0257a9",
+   "work/build/app-kit/plates/a27.json": "831cae5fbf1ed5bed7a263206288c2791d9cdc1183bb02a84f7151d82f8b7863",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -226,7 +226,7 @@
   "notes": "Drawn by the application kit (A29, the whole email at both widths).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "4ed7f70add957830a1766c363ae3a6c43c8817b34cf4545819f959457a043a1b",
+   "work/build/app-kit/plates/a29.json": "2b151a9b2dfa6a62d3310038d9bb75273c6c29855d60805e0d2dcb31dbb13929",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -251,7 +251,7 @@
   "notes": "Drawn by the application kit (A29, images off and the dark treatment).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a29.json": "4ed7f70add957830a1766c363ae3a6c43c8817b34cf4545819f959457a043a1b",
+   "work/build/app-kit/plates/a29.json": "2b151a9b2dfa6a62d3310038d9bb75273c6c29855d60805e0d2dcb31dbb13929",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "2bd021583a9ea39e16132d53d5e5289c75227cc1ea49a161eaabc0bb5a37e74f"
   }
  },
@@ -316,8 +316,8 @@
   "notes": "Drawn by the application kit: the post at 390 px beside the working email at 375 px (CD-S3).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a26.json": "a243d879a25022a25c54331c984c1cefba655bfe48e3daf9d00072b07b721c5f",
-   "work/build/app-kit/plates/a29.json": "4ed7f70add957830a1766c363ae3a6c43c8817b34cf4545819f959457a043a1b"
+   "work/build/app-kit/plates/a26.json": "ea12613a833d70b7a5dd30995e93ec4f6212268f720cc08a29162fc8f945c0a5",
+   "work/build/app-kit/plates/a29.json": "2b151a9b2dfa6a62d3310038d9bb75273c6c29855d60805e0d2dcb31dbb13929"
   }
  }
 }

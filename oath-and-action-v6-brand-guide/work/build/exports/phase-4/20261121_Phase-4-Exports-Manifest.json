@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T17:58:49.897Z",
+ "written": "2026-12-10T18:06:47.288Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -1129,7 +1129,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-2",
-   "alt": "2 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "2 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 1, January 16, 2025: A senator introduces the bill. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request."
   },
   {
@@ -1140,7 +1140,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-2",
-   "alt": "2 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "2 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 1, January 16, 2025: A senator introduces the bill. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request."
   },
   {
@@ -1151,8 +1151,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-3",
-   "alt": "3 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. Record: Congress.gov, S. 146, 2025. Oath & Action.",
-   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
+   "alt": "3 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no senator objecting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no senator objecting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -1162,8 +1162,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-3",
-   "alt": "3 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. Record: Congress.gov, S. 146, 2025. Oath & Action.",
-   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
+   "alt": "3 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no senator objecting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no senator objecting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1173,7 +1173,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-4",
-   "alt": "4 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "4 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 5, April 28, 2025: The House votes 409 to 2. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
@@ -1184,7 +1184,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-4",
-   "alt": "4 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "4 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 5, April 28, 2025: The House votes 409 to 2. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
@@ -1195,7 +1195,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-5",
-   "alt": "5 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "5 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 6, May 19, 2025: The President signs it into law. The President signed it, and it became Public Law 119-12."
   },
   {
@@ -1206,7 +1206,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-5",
-   "alt": "5 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "5 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 6, May 19, 2025: The President signs it into law. The President signed it, and it became Public Law 119-12."
   },
   {
@@ -1239,7 +1239,7 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-1",
-   "alt": "1 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "1 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 1, January 16, 2025: A senator introduces the bill. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request."
   },
   {
@@ -1250,8 +1250,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-2",
-   "alt": "2 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. Record: Congress.gov, S. 146, 2025. Oath & Action.",
-   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
+   "alt": "2 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no senator objecting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, with no senator objecting."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
@@ -1261,7 +1261,7 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-3",
-   "alt": "3 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "3 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 5, April 28, 2025: The House votes 409 to 2. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
@@ -1272,7 +1272,7 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-4",
-   "alt": "4 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt": "4 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened on this bill. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
    "alt_short": "Step 6, May 19, 2025: The President signs it into law. The President signed it, and it became Public Law 119-12."
   },
   {
@@ -3130,7 +3130,7 @@
    "theme": "light",
    "size": "3,840 by 2,160 px",
    "view": "thumbnail",
-   "alt": "A Newsprint thumbnail, 3,840 by 2,160 px, with the question “Which age groups reported voting in 2024?” in large type over a Charcoal band at the foot.",
+   "alt": "A Newsprint thumbnail, 3,840 by 2,160 px, with the question “Which age groups reported voting in 2024?” in large type over a Charcoal band at the foot, which holds the Oath & Action wordmark at its left.",
    "alt_short": "Which age groups reported voting in 2024?",
    "carried_by": "The video’s title and description (AL-64)"
   },

@@ -164,21 +164,21 @@
   "work/build/guide/specimens/manifest-tokens.json": 10996,
   "work/build/guide/specimens/s-18-06-anatomy.html": 11526,
   "work/build/guide/specimens/s-18-14-anatomy.html": 4514,
-  "work/build/guide/chapters/23-social-and-video.json": 82887,
+  "work/build/guide/chapters/23-social-and-video.json": 83460,
   "work/build/guide/specimens/manifest-social.json": 36745,
   "work/build/app-kit/plates/a30.json": 21947,
   "work/build/app-kit/plates/a31.json": 25657,
   "work/build/app-kit/plates/a32.json": 78160,
-  "work/build/app-kit/plates/a33.json": 42492,
+  "work/build/app-kit/plates/a33.json": 42691,
   "work/build/app-kit/plates/a34.json": 67162,
-  "work/build/app-kit/plates/a35.json": 99256,
+  "work/build/app-kit/plates/a35.json": 99182,
   "work/build/app-kit/plates/a36.json": 27604,
   "work/build/app-kit/plates/a37.json": 28763,
-  "work/build/app-kit/plates/a39.json": 44077,
-  "work/build/app-kit/plates/a40.json": 74931,
+  "work/build/app-kit/plates/a39.json": 44185,
+  "work/build/app-kit/plates/a40.json": 74926,
   "work/build/app-kit/plates/a41.json": 30385,
-  "work/build/app-kit/plates/a43.json": 52143,
-  "work/build/guide/chapters/22-newsletter-and-email.json": 42369,
+  "work/build/app-kit/plates/a43.json": 52141,
+  "work/build/guide/chapters/22-newsletter-and-email.json": 42409,
   "work/build/guide/specimens/manifest-newsletter.json": 18275,
   "work/build/app-kit/plates/a22.json": 31644,
   "work/build/app-kit/plates/a23.json": 15330,
@@ -241,7 +241,78 @@
   "work/build/guide/specimens/s-16-12-correct.html": 3245,
   "work/build/guide/specimens/s-16-12-failure.html": 2312,
   "work/build/guide/specimens/s-16-13-failure.html": 1420,
-  "work/build/app-kit/plates/atlas-test.json": 83252
+  "work/build/app-kit/plates/atlas-test.json": 83252,
+  "work/build/guide/specimens/s-23-1-correct.html": 3066,
+  "work/build/guide/specimens/s-23-1-failure.html": 1751,
+  "work/build/guide/specimens/s-23-10-correct.html": 2176,
+  "work/build/guide/specimens/s-23-10-failure.html": 1695,
+  "work/build/guide/specimens/s-23-11-correct.html": 4315,
+  "work/build/guide/specimens/s-23-12-correct.html": 2695,
+  "work/build/guide/specimens/s-23-12-failure.html": 2226,
+  "work/build/guide/specimens/s-23-13-correct.html": 4085,
+  "work/build/guide/specimens/s-23-14-correct.html": 3510,
+  "work/build/guide/specimens/s-23-15-correct.html": 4488,
+  "work/build/guide/specimens/s-23-15-failure.html": 2084,
+  "work/build/guide/specimens/s-23-16-correct.html": 2650,
+  "work/build/guide/specimens/s-23-16-failure.html": 2128,
+  "work/build/guide/specimens/s-23-17-correct.html": 2438,
+  "work/build/guide/specimens/s-23-17-failure.html": 2095,
+  "work/build/guide/specimens/s-23-18-correct.html": 941,
+  "work/build/guide/specimens/s-23-18-failure.html": 1911,
+  "work/build/guide/specimens/s-23-19-correct.html": 5055,
+  "work/build/guide/specimens/s-23-19-failure.html": 8571,
+  "work/build/guide/specimens/s-23-2-correct.html": 3077,
+  "work/build/guide/specimens/s-23-2-failure.html": 4709,
+  "work/build/guide/specimens/s-23-20-correct.html": 5582,
+  "work/build/guide/specimens/s-23-20-failure.html": 1690,
+  "work/build/guide/specimens/s-23-21-correct.html": 5259,
+  "work/build/guide/specimens/s-23-21-failure.html": 1912,
+  "work/build/guide/specimens/s-23-22-correct.html": 2768,
+  "work/build/guide/specimens/s-23-22-failure.html": 2228,
+  "work/build/guide/specimens/s-23-23-correct.html": 4410,
+  "work/build/guide/specimens/s-23-23-failure.html": 2128,
+  "work/build/guide/specimens/s-23-24-correct.html": 1828,
+  "work/build/guide/specimens/s-23-24-failure.html": 2522,
+  "work/build/guide/specimens/s-23-3-correct.html": 5900,
+  "work/build/guide/specimens/s-23-3-failure.html": 1778,
+  "work/build/guide/specimens/s-23-4-correct.html": 2729,
+  "work/build/guide/specimens/s-23-4-failure.html": 1681,
+  "work/build/guide/specimens/s-23-5-correct.html": 1532,
+  "work/build/guide/specimens/s-23-5-failure.html": 1604,
+  "work/build/guide/specimens/s-23-6-correct.html": 1208,
+  "work/build/guide/specimens/s-23-6-failure.html": 1593,
+  "work/build/guide/specimens/s-23-7-correct.html": 2645,
+  "work/build/guide/specimens/s-23-7-failure.html": 1620,
+  "work/build/guide/specimens/s-23-8-correct.html": 1705,
+  "work/build/guide/specimens/s-23-8-failure.html": 4699,
+  "work/build/guide/specimens/s-23-9-correct.html": 2715,
+  "work/build/guide/specimens/s-23-9-failure.html": 24016,
+  "work/build/guide/specimens/s-23-opener.html": 2432,
+  "work/build/guide/specimens/s-22-1-correct.html": 1731,
+  "work/build/guide/specimens/s-22-1-failure.html": 1600,
+  "work/build/guide/specimens/s-22-10-correct.html": 1666,
+  "work/build/guide/specimens/s-22-10-failure.html": 1854,
+  "work/build/guide/specimens/s-22-11-correct.html": 1353,
+  "work/build/guide/specimens/s-22-11-failure.html": 1571,
+  "work/build/guide/specimens/s-22-2-correct.html": 3695,
+  "work/build/guide/specimens/s-22-2-failure.html": 1630,
+  "work/build/guide/specimens/s-22-3-correct.html": 2727,
+  "work/build/guide/specimens/s-22-3-failure.html": 2873,
+  "work/build/guide/specimens/s-22-4-correct.html": 3144,
+  "work/build/guide/specimens/s-22-4-failure.html": 1817,
+  "work/build/guide/specimens/s-22-5-correct.html": 1678,
+  "work/build/guide/specimens/s-22-5-failure.html": 2523,
+  "work/build/guide/specimens/s-22-6-correct.html": 2200,
+  "work/build/guide/specimens/s-22-6-failure.html": 4889,
+  "work/build/guide/specimens/s-22-7-correct.html": 2546,
+  "work/build/guide/specimens/s-22-7-failure.html": 1852,
+  "work/build/guide/specimens/s-22-8-correct.html": 2449,
+  "work/build/guide/specimens/s-22-8-failure.html": 1908,
+  "work/build/guide/specimens/s-22-9-correct.html": 2479,
+  "work/build/guide/specimens/s-22-9-failure.html": 1568,
+  "work/build/guide/specimens/s-22-cover.html": 2146,
+  "work/build/guide/specimens/s-22-files.html": 5742,
+  "work/build/guide/specimens/s-22-opener.html": 1930
  },
  "rows": [
   {
@@ -1408,6 +1479,99 @@
      "path": "work/build/app-kit/plates/atlas-test.json",
      "before": 83244,
      "after": 83252
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T18:07:44Z",
+   "owner": "ES",
+   "label": "FE9-08's two failure cards, the editor's S58, S61 to S64 and S29's shorter step, the design director's F5 (chapters 22 and 23, second turn)",
+   "bytes": 2125,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/23-social-and-video.json",
+     "before": 82887,
+     "after": 83460
+    },
+    {
+     "path": "work/build/guide/chapters/22-newsletter-and-email.json",
+     "before": 42369,
+     "after": 42409
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-2-failure.html",
+     "before": 4065,
+     "after": 4709
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-20-correct.html",
+     "before": 5468,
+     "after": 5582
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-22-correct.html",
+     "before": 2835,
+     "after": 2768
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-22-failure.html",
+     "before": 2232,
+     "after": 2228
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-23-correct.html",
+     "before": 4326,
+     "after": 4410
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-24-correct.html",
+     "before": 1895,
+     "after": 1828
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-3-correct.html",
+     "before": 5993,
+     "after": 5900
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-8-failure.html",
+     "before": 4055,
+     "after": 4699
+    },
+    {
+     "path": "work/build/guide/specimens/s-22-4-failure.html",
+     "before": 1773,
+     "after": 1817
+    },
+    {
+     "path": "work/build/guide/specimens/s-22-8-failure.html",
+     "before": 1921,
+     "after": 1908
+    },
+    {
+     "path": "work/build/app-kit/plates/a33.json",
+     "before": 42492,
+     "after": 42691
+    },
+    {
+     "path": "work/build/app-kit/plates/a35.json",
+     "before": 99256,
+     "after": 99182
+    },
+    {
+     "path": "work/build/app-kit/plates/a39.json",
+     "before": 44077,
+     "after": 44185
+    },
+    {
+     "path": "work/build/app-kit/plates/a40.json",
+     "before": 74931,
+     "after": 74926
+    },
+    {
+     "path": "work/build/app-kit/plates/a43.json",
+     "before": 52143,
+     "after": 52141
     }
    ]
   }

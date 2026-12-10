@@ -393,7 +393,11 @@
         },
         {
           "label": "Four pictures",
-          "value": "1,080 by 1,080 px each, every word inside y 270 to 810"
+          "value": "1,080 by 1,080 px each; the tracker with its caret (Rule 23.7), the step’s head and its words inside y 270 to 810"
+        },
+        {
+          "label": "Foot band",
+          "value": "Charcoal from y 758, a carousel slide’s band (Rule 23.7), with our wordmark and the square’s place on one row, the record line under them and the sign-off. A grid that cuts a square to 2:1 keeps the step and may cut the band’s words"
         },
         {
           "label": "Place",
@@ -510,7 +514,7 @@
         },
         {
           "label": "Tracker",
-          "value": "The guide’s six-step bill tracker at the record’s end, steps that never happened under a slash and none marked now, drawn at 2.769 times its 390 px layout"
+          "value": "The guide’s six-step bill tracker at the record’s end, steps that never happened under a slash and none marked now, drawn at 2.769 times its 390 px layout. On slides 2 to 5 a caret, a solid triangle 24 px wide with its point up, stands under the disc of the slide’s own step. It claims no status, and the first and the last slide carry none"
         },
         {
           "label": "First slide",
@@ -688,7 +692,7 @@
         },
         {
           "label": "Source",
-          "value": "The card’s source line, in two lines at 36 px, inside the safe box"
+          "value": "The card’s source line, in three lines or fewer at 36 px, inside the safe box"
         },
         {
           "label": "Sign-off",
