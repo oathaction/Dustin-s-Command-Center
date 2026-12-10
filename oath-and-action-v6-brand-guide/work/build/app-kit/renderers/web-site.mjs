@@ -283,6 +283,7 @@ ${at(BP.desktop, `.ws-home{row-gap:0}
  .ws-card>.ws-kick{grid-row:1}.ws-card>h3{grid-row:2}.ws-card>.dek{grid-row:3}.ws-card>.ws-trk{grid-row:4}.ws-card>.st{grid-row:5}
  .ws-card>.ws-trk-w{grid-row:6}.ws-card>.dt{grid-row:7}.ws-card>.src,.ws-card>.go{grid-row:8}
  .ws-card>.go{justify-self:start}
+ .ws-card>.src{margin-top:8px !important}
  .ws-home>.ws-sec .ws-cell{margin-right:calc(var(--g) / -2)}
  .ws-home>.ws-sec:nth-child(2n) .ws-cell{margin-right:0;margin-left:calc(var(--g) / -2)}
  .ws-home>.ws-sec .ws-cell .ar{position:absolute;grid-area:auto;top:calc(50% - 12px);right:calc(var(--g) / -2);transform:none;z-index:1;background:var(--oa-color-surface-charcoal)}

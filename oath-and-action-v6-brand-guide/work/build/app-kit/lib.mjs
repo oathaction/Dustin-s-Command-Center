@@ -84,7 +84,8 @@ export function today() {
 // The plate's own style, scoped by class: the frame, the scaled drawing, the switch and the overlay. Colors only by token.
 // DR-389: a frame shows as drawn in a forced-colors mode, as an image does. DR-383 (BR-1): in the guide's scaled frames the
 // sign-off lockmark draws with geometricPrecision, so its 1 px links never snap away; the exports, drawn at true pixels with no
-// .oa-app-scale around them, keep crispEdges
+// .oa-app-scale around them, keep crispEdges. FE13-17 (Apply 2, A1-EC-2): a frame whose drawing ends on a dark band draws a
+// strip of that ground past its foot (.oa-app-foot, kit-frame.mjs), cut here at the frame's own edge
 export const PLATE_CSS = `
 .oa-app-plate{display:grid;gap:8px;max-width:100%;margin:0 0 32px}
 .oa-app-head{margin:0;font:var(--oa-type-label-font-style) var(--oa-type-label-font-weight) 0.8125rem/1.3 var(--oa-type-label-font-family);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:uppercase;color:var(--oa-color-text-primary)}
@@ -97,6 +98,8 @@ export const PLATE_CSS = `
 .oa-app-frame.oa-app-feed{flex:0 0 auto;width:min(390px,100%)}
 .oa-app-frame svg.oa-app-scale{display:block;width:100%;height:auto}
 .oa-app-art{forced-color-adjust:none}
+.oa-app-frame:has(.oa-app-foot){overflow:hidden}
+.oa-app-frame:has(.oa-app-foot) svg.oa-app-scale{overflow:visible}
 .oa-app-scale [data-oa-sign-off][shape-rendering=crispEdges]{shape-rendering:geometricPrecision}
 .oa-app-safe{display:none}
 .oa-app-plate:has(.oa-app-switch input:checked) .oa-app-safe{display:inline}

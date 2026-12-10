@@ -10,7 +10,8 @@
 //     floor_px (every word at this size or more, in export px), live ([x, y, w, h] every word and mark stays inside),
 //     alt_words (true: every word the view prints must be in its alt, AL-45), sign_off ({x, y, size}, export px),
 //     screen_vh (Rule 05.1 judged on the first screen of this height, in layout px; 0 judges the whole view),
-//     judge (true: Rule 05.1's limits are faults), frame (false: an export with no guide frame) }
+//     judge (true: Rule 05.1's limits are faults), frame (false: an export with no guide frame),
+//     foot ('charcoal': the ground the view's last rows are painted in, FE13-17) }
 // and build() writes, per view: the export page, a capture at the view's pixels (and the export, with its manifest entry),
 // the view's facts (every word's box, size, weight and inks; the marks; the reds; the dark panels), Rule 05.1's shares by
 // tools/screen_shares.py, the checks, and the guide's frame with its overlay (lib.frame, lib.symbolize, and the video
@@ -76,6 +77,11 @@ export async function chart_card(id) {
   const { m } = await kit();
   const sp = path.join(CK, 'specs', `${id}.json`);
   const spec = JSON.parse(fs.readFileSync(sp, 'utf8'));
+  // B23 with DR-481 (Apply 2; the data lead's contract C2): a card as the kit places it takes the spec's card.placed.labels
+  // over its labels (S95: the portrait's title at 48 px, so its plot stands 320 px tall or more). The chart kit reads no
+  // key of card.placed, so chapter 14's own crop of the chart keeps its drawing
+  const placed = spec.card && spec.card.placed;
+  if (placed) { spec.labels = Object.assign(spec.labels || {}, placed.labels || {}); delete spec.card.placed; }
   const res = m.run_spec(spec, { grounds: ['newsprint'], widths: [1440, 390], spec_path: sp, sweep: false, no_narrow: true });
   return { spec, faults: res.faults, crops: Object.fromEntries(res.drawings.filter((d) => d.crop).map((d) => [d.crop, d.svg])), css: m.kit_parts().css };
 }
@@ -549,7 +555,12 @@ ${r.css}</style>
       .replace('<g class="oa-surface-newsprint" data-oa-theme="light">', '<g class="oa-surface-newsprint" data-oa-theme="light" data-oa-keyed>')
       // DQ-2 (chat 14): a card made for a phone's feed states the width the feed draws it at, so the guide check reads its
       // words at that width against D2-254's phone floor as well as at the frame's own width
-      .replace(` data-w="${W}" data-h="${H_}"`, ` data-w="${W}" data-h="${H_}"${feed ? ` data-feed-w="${feed}"` : ''}`);
+      .replace(` data-w="${W}" data-h="${H_}"`, ` data-w="${W}" data-h="${H_}"${feed ? ` data-feed-w="${feed}"` : ''}`)
+      // FE13-17 (Apply 2, register row A1-EC-2): a view whose drawing ends on a dark band names that ground (foot:
+      // 'charcoal'). The guide scales a frame to a height that is seldom a whole pixel, and the frame's Newsprint ground
+      // then shows through the band's last row as a light seam. The frame draws a strip of the band's ground over its last
+      // 16 px and 16 px past its foot, and PLATE_CSS cuts the strip at the frame's own edge, which sits on a whole pixel
+      .replace(/<\/foreignObject>(?![\s\S]*<\/foreignObject>)/, (m) => (v.foot ? `${m}<rect class="oa-app-foot" x="-4" y="${H_ - 16}" width="${W + 8}" height="32" style="fill:var(--oa-color-surface-${v.foot})"/>` : m));
     frames.push(fr);
     const r5 = rec.rule_05_1 || {};
     views.push({ key: v.key, w: W, h: H_, theme: v.theme || 'light', alt: v.alt, html: fr, ...(legend.length ? { legend } : {}), ...(lines ? { lines: [...lines] } : {}),

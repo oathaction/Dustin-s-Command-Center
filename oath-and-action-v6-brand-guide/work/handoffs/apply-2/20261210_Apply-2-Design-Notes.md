@@ -9,6 +9,9 @@ This file holds the specs for Apply 2's drawings, in the order the engineers nee
 - 15:48 UTC: started. This turn writes specs only. I edit no file but this one and my scratch folder.
 - 16:13 UTC: the first group is in. Spec 1 (B01) and Spec 2 (B02) for EW, Spec 3 (B05 with B08 and B23) for ES and DV, Spec 4 (B10 with B16) for EA. Each was tried by injection in a browser before it was written. Specs 1, 2 and 4 carry the accessibility lead's R1, R3, R4, R5 and R13 to R15.
 - From 16:11 UTC the exports in `work/build/exports/phase-4/` began to change as the engineers built, so every trial after that reads the starting commit's exports in `S/start/`.
+- 16:34 UTC: all ten specs are in. After the first group: Spec 6 (B09), Spec 8 (B31), Spec 7 (B06 and B07), Spec 9 (B32), Spec 10 (B38), then Spec 5 (B03), written in the order the engineers needed them. Two amendments from the main session are made: Spec 3.9 points at the data visualization lead's Contract C2, and Spec 9.4 draws the storyboard's two chart cells as FE7-01 gives them.
+- This turn changed one file in the project, this one. It wrote no file under `work/build/`, moved no export and ran no generator, so it has no measure row.
+- I wait for the main session to resume me for the look and the board.
 
 ## Specs
 
@@ -153,7 +156,9 @@ Tried on the kit's own built views (`plates/a33.json`, `a35.json`, `a36.json`, `
 - The size comes from the figure's measured width, never from a count of characters: the sketch's estimate of 0.6 em a character would set "$1.38 billion" at 122 px. The kit's check then holds the figure to one line inside the live box and stops a card whose figure would fall under 106 px.
 - With the figure at 240 px the X card's words end at y 790 and the Threads card's at 837.
 
-**3.9 The chart card (A34; DV).** The portrait card's title sets one step smaller, 48 px in place of 56 px, by chart S95's own label `card_title: [48, 40]`; the square crop keeps 40 px. The builder's kit build drew the plot 332 px tall with that one setting (192 px today), with no fault. The title then takes four lines and the plot is taller than the title. The setting belongs to the card form, so chapter 14's plate of S95 does not change.
+**3.9 The chart card (A34; DV and ES).** The portrait card's title sets one step smaller, 48 px in place of 56 px, and the square crop keeps 40 px. The title then takes four lines and the plot stands taller than the title.
+- The setting is the data visualization lead's Contract C2 (`20261210_Apply-2-Dataviz-Notes.md`): the value stands in `card.placed.labels.card_title`, `[48, 40]`, in `s95.json`, which the chart kit never reads, and ES merges `card.placed` in the kit's `chart_card` before the card is drawn. Chapter 14's plate of S95 reads `labels` alone and does not change, as DR-481 asks. An earlier form of this spec set the value in `labels.card_title`; that would have redrawn chapter 14's plate, and it is withdrawn.
+- As the data visualization lead drew it with the kit: 0 faults, the title at 48 px on four lines, the plot 332.7 px tall (192 px today, 320 px asked).
 - The chart card takes no wordmark. Its foot is the chart kit's own drawing, which this chat does not open, and its last line already prints our name: "Chart: Oath & Action". It keeps that line and its lockmark. See "Not made".
 
 **3.10 The caret under a slide's own step (FE9-14).** Under the disc of the step a slide tells (slides 2 to 5 and the four squares): a solid triangle in `--oa-color-text-primary-on-newsprint`, 24 px wide and 14 px tall, its point up, centered on the disc's middle, 10 px under the disc's foot. On the tracker row as the cards draw it (2.7755 times its 343 px layout), disc n's middle is at x 64 + 2.7755 × (12 + 63 × (n − 1)): 97 for step 1, 622 for step 4, 797 for step 5 and 972 for step 6. The disc's foot is 83 px under the row's top, so the caret stands from 93 to 107 px under it. It claims no status: no ring, no red, no word. The first slide and the last carry none. Tried on slide 3 and on square 4 (`t9_loc.cjs`, `t9_caret.png`): on a square it stands 14 px over the step's name. The 24 px width is the finding's; a 360 px feed draws it 8 px wide, so I judge it again as built.
@@ -337,7 +342,13 @@ Tried on the same scratch page as Spec 7 (`t7_video.cjs`, `inj_capw.js`). Figure
 
 **9.3 The wide caption.** No change of size (40 px on 46 px, centered in the 1,728 px title-safe width). Its own cue list breaks at 42 characters; three 42-character lines measured 753 to 854 px.
 
-**9.4 The storyboard's four type cells (Rule 16.10's plate, `s-16-10-correct`).** The cells at 0:00, 0:03, 0:50 and 1:00 take the kit's scheme; the two chart cells are the kit's own drawings and do not change.
+**9.4 The storyboard (Rule 16.10's plate, `s-16-10-correct`).** Six cells. The four type cells, at 0:00, 0:03, 0:50 and 1:00, take the kit's scheme. The two chart cells show the build, as FE7-01 gives it: one row built at 0:08 and all four at 0:30.
+- 0:08, one row built: the wide chart frame as the kit draws it, with these parts of the second, third and fourth rows left out: the later year's dot (the filled one), the line between the row's two dots, the later year's figure with the ground behind it, and the change label at the row's right end. Each of those rows keeps its name, its gridline and its earlier year's dot, the open one, with its figure. The first row stands whole, with the two year labels over its dots. The scale stays. Nothing that shows moves: each part stands on the kit's own pixels, which is what "the last frame is the chart kit's drawing, pixel for pixel" needs of every earlier frame too.
+- 0:30, all four rows: today's drawing, whole.
+- Both cells carry Spec 9.1's question over the chart, and each keeps its own caption.
+- The state is a view of A21, its 0:08 frame as that instant draws it, placed in the 0:08 cell in today's view's place. The data visualization lead signs it.
+- What the two cells cost the page, measured on today's placed view of 11,600 bytes: the fifteen parts left out are 1,565 bytes of the drawing's own markup. Left out of the markup, as chapter 17's stills leave out what a frame does not show, the 0:08 cell weighs about 1,565 bytes less than today. Hidden by an attribute instead, it weighs about 300 bytes more. The 0:30 cell costs nothing. Spec 9.1's question adds about 200 bytes to each chart cell. No new plate and no new placement: the storyboard is the only place the guide draws either frame.
+- Every type cell, of the four below, changes colors and a few words and weighs about what it weighs today.
 - Every type cell: ground `--oa-color-surface-newsprint`, the 1 px edge it has today in `--oa-color-border-strong`, words in `--oa-color-text-primary-on-newsprint`, in the cell's own type (the `label` style's face and size, no capitals).
 - 0:00, the title frame: a Charcoal band across the cell's foot, edge to edge, 21.5 percent of the cell's height (24 px on the 200 px cell), as the wide frame's band takes 232 of 1,080 px. The question stands at the lower left over the band, 8 px over it. The note "Drawn in chapter 23" stands at the cell's top left in `--oa-color-text-secondary-on-newsprint`.
 - 0:03, the host: the placeholder's words at the top left; the name plate at the lower left: ground Newsprint, 1 px edge in `--oa-color-border-strong`, primary ink, `padding:2px 6px`, with B06's words. No band.
@@ -411,7 +422,7 @@ These are measures, for the editor's words to fit. Each is the largest count tha
 - **To the main session, with ED: the hinge in video (Spec 7.2).** The wide end frame keeps L8 as its one mark and takes no wordmark, so the hinge plays on the upright end frame only. Rule 17.6's new sentence should say so.
 - **To the main session: the chart card (Spec 3.9).** It takes no wordmark, since its foot is the chart kit's drawing. It prints "Chart: Oath & Action" and keeps the lockmark. A wordmark on it is a change to the card form for chat 17, if Dustin wants it.
 - **To the accessibility lead: three places where a drawing touches a ruling.** Spec 6.2 sets the phone's link under "In short" (the creative director's ruling) where R7 sets it under "As of". Spec 2.3 gives each seam arrow the cell's ground, so R3's ring at −4 px stops clean at the arrows. Spec 1.2 puts the step line's words before the link in one `span`.
-- **To DV:** chart S95's label `card_title: [48, 40]` (Spec 3.9), and a look at Spec 4.8's reached boxes and Spec 4.5's locator against the atlas visual system.
+- **To DV:** the 0:08 build state of the wide chart frame (Spec 9.4) to sign. Spec 3.9 now points at your Contract C2, and you have signed Spec 4.5's locator, Spec 4.8's reached boxes and Spec 9.1's question.
 - **To EM:** the lever's middle still (Spec 8.2).
 - **To ES:** the figure's size comes from its measured width (Spec 3.8), and Rule 05.1's share on each card comes from the kit's own check; my figures for the shares are sums.
 
@@ -469,7 +480,7 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - axe, a keyboard walk, a screen reader, and any real reader (DR-202).
 - Spec 1.3, 2.2 and 2.4 on the accessibility lead's markup. The trials drew the same pictures from other markup: a block beside the icon, the Theme group inside the footer's `nav`, and an underlined `summary` in place of Rule 18.8's row with its chevron.
 - Spec 2.6 in a browser with no subgrid, and from 64em to 90em by eye.
-- Spec 3.9, the chart card: I rely on the builder's kit build (332 px). Slides 2, 4 and 5, squares 2 and 3, the document's page 6 in its new order, and the Threads card by eye.
+- Spec 3.9, the chart card: I rely on the data visualization lead's kit build (332.7 px). Spec 9.4's one-row state was not drawn; its byte count is from today's markup. Slides 2, 4 and 5, squares 2 and 3, the document's page 6 in its new order, and the Threads card by eye.
 - Spec 4.9 with a longer sentence (four parts), which takes a third line. Spec 4.5's locator used a stand-in for the renderer's own `LOC` table, and Spec 4.6 used stand-in bodies.
 - Spec 5.5 drew the footer's small lockmark enlarged; the display master was not placed. Spec 5.8's footer heights are sums.
 - Spec 6.5's ampersand did not draw in the article's trial (the page holds no copy of that master); its spaces were measured.

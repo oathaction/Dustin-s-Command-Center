@@ -43,8 +43,8 @@
  "last_seen": {
   "work/build/guide/chapters/18-components.json": 115959,
   "work/build/guide/chapters/17-motion-and-states.json": 49176,
-  "work/build/guide/specimens/s-17-lever-correct.html": 29954,
-  "work/build/guide/specimens/manifest-identity.json": 59508,
+  "work/build/guide/specimens/s-17-lever-correct.html": 30232,
+  "work/build/guide/specimens/manifest-identity.json": 59649,
   "work/build/guide/chapters/01-purpose.json": 56345,
   "work/build/guide/chapters/02-voice.json": 41121,
   "work/build/guide/specimens/manifest-editor.json": 68216,
@@ -95,7 +95,12 @@
   "work/build/app-kit/plates/a10.json": 14249,
   "work/build/app-kit/plates/web-site.css": 56502,
   "work/build/app-kit/plates/a38.json": 78929,
-  "work/build/app-kit/plates/a21.json": 72325
+  "work/build/app-kit/plates/a21.json": 72325,
+  "work/build/guide/chapters/16-photography.json": 55978,
+  "work/build/guide/specimens/manifest-photography.json": 13965,
+  "work/build/guide/specimens/s-16-10-correct.html": 4330,
+  "work/build/guide/specimens/s-16-10-failure.html": 3341,
+  "work/build/guide/specimens/s-16-13-correct.html": 4358
  },
  "rows": [
   {
@@ -328,6 +333,57 @@
      "path": "work/build/app-kit/plates/a38.json",
      "before": 78923,
      "after": 78929
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:34:20Z",
+   "owner": "EM",
+   "label": "B32 (FE7-11): the storyboard's type cells and Rule 16.13's poster in the kit's scheme; B06 (FE12-10): the name plate's words in chapter 16",
+   "bytes": 300,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/16-photography.json",
+     "before": 55956,
+     "after": 55978
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-photography.json",
+     "before": 13721,
+     "after": 13965
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-10-correct.html",
+     "before": 4489,
+     "after": 4330
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-10-failure.html",
+     "before": 3230,
+     "after": 3341
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-13-correct.html",
+     "before": 4276,
+     "after": 4358
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:34:20Z",
+   "owner": "EM",
+   "label": "B31: the still view's middle frame at 360 ms (the design director's Spec 8.2)",
+   "bytes": 419,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-17-lever-correct.html",
+     "before": 29954,
+     "after": 30232
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 59508,
+     "after": 59649
     }
    ]
   }

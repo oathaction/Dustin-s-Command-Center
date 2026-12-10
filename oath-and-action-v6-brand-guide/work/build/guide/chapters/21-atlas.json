@@ -50,7 +50,7 @@
       "title": "Set every atlas page under the site’s masthead, with the atlas’s title bar beneath.",
       "rule": [
         "Our systems atlas is one part of our website, so every atlas page opens with the site’s masthead, with Who Do They Answer To? marked as the part the reader is in. Directly under it, the atlas’s title bar gives the atlas’s name, the date of its snapshot (Rule 13.10) and its views: Home, Loops, Reforms, The Register and How to read.",
-        "Every page below the home adds a breadcrumb, the trail of links from the home to the page, and on wide screens a small locator that shows where the page sits in the whole system. Each page’s title names the view first, then the atlas, then Oath & Action."
+        "Every page below the home adds a breadcrumb, the trail of links from the home to the page, and a small locator that shows where the page sits in the whole system. Each page’s title names the view first, then the atlas, then Oath & Action."
       ],
       "tokens": [
         "oa.type.label",
@@ -70,7 +70,7 @@
       },
       "correct": {
         "specimen": "s-21-1-correct",
-        "caption": "The top of Loop R18’s page at 1440 px, and at 390 px with the views open: the site’s masthead with the atlas as the current part, the atlas’s title bar, the breadcrumb and, on the desktop, the locator."
+        "caption": "The top of Loop R18’s page at 1440 px, and at 390 px with the views open: the site’s masthead with the atlas as the current part, the atlas’s title bar, the breadcrumb and the locator, which shows at every width."
       },
       "failure": {
         "specimen": "s-21-1-failure",
@@ -99,7 +99,7 @@
         },
         {
           "label": "Locator",
-          "value": "88 by 41 px at the breadcrumb row’s right end from 48em, the parts as boxes and the page’s own filled in ink; a link to the atlas home; hidden under 48em (Rule 12.7)"
+          "value": "88 by 41 px at the breadcrumb row’s right end at every width, the parts as boxes and the page’s own filled in ink; a link to the atlas home, with its sentence in sight beside it, such as “This page sits in Wealth and Your household.” (Rule 12.7)"
         },
         {
           "label": "Page title",
