@@ -301,7 +301,8 @@
      "before": "A product loads the three faces with this link: https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@800&family=Lora:ital,wght@1,400;1,500&display=swap. Its display=swap shows text at once in the fallback and changes face when the file arrives. Ship the font license with any package that carries the files.",
      "after": "A product serves the three faces from its own site, as the asset package’s WOFF2 files, with the @font-face rules in Rule 26.5, so its head asks no other site for type. The package’s files carry the arrows our pillar line needs. Each rule’s font-display: swap shows text at once in the fallback and changes face when the file arrives. Ship the font license with any package that carries the files."
     }
-   ]
+   ],
+   "words_last": true
   },
   {
    "id": "r1420",

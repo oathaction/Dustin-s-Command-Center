@@ -169,6 +169,8 @@ def figure(c, v, side, reduced=None):
         bits.append(f'Reduced here to stand side by side, about {reduced} percent at a 1440 px window; it opens alone at full size.')
     elif taken != d:
         bits.append(f'Enlarged {num(taken // d)} times, {n(w)} px wide here.')
+    elif w > COLW:
+        bits.append(f'Drawn at the column’s width here; it opens alone at its true size, {n(w)} px wide.')
     else:
         bits.append(f'True size, {n(w)} px wide.')
     for k, words in (v.get('say') or {}).items():   # a measure taken with the picture, said in the view's own words
@@ -239,12 +241,14 @@ def card(c, h=3, tag=None):
             out.append(gap(f'The bytes of {c["bytes_label"]}: no measure carries its name yet.'))
     words = c.get('words')
     if item.get('today') and item.get('proposed'):
-        words = [{'where': item.get('code') or c['title'], 'before': item['today'], 'after': item['proposed']}]
-        out.append(words_table(words, now='Proposed'))
-    else:
+        out.append(words_table([{'where': item.get('code') or c['title'], 'before': item['today'], 'after': item['proposed']}], now='Proposed'))
+        words = None
+    if words and not c.get('words_last'):
         out.append(words_table(words))
     for v in c.get('views', []):
         out.append(view_row(c, v))
+    if words and c.get('words_last'):   # a card whose pictures are its subject: the words that changed beside them follow
+        out.append(f'<h{h + 1}>The words that changed with it</h{h + 1}>' + words_table(words))
     if c.get('words_from'):
         rows = (I['m'].get('word_lists') or {}).get(c['words_from'])
         out.append(words_table(rows) if rows else gap(f'The list of word changes for this card ({c["words_from"]}) is not in the manifest yet.'))
@@ -446,10 +450,17 @@ def sec_tested():
 # ================================================================ page
 
 CSS_EXTRA = FE.CSS_EXTRA + r'''
-table.words th[scope="row"] { width: 22%; font-weight: 600 }
-table.words td { width: 39% }
-table.nm th[scope="row"], table.mv th[scope="row"] { white-space: nowrap }
-table.nf th[scope="row"] { width: 18%; font-weight: 600 }
+table.words td, table.words th, table.nf td, table.nm td { overflow-wrap: anywhere }
+@media (min-width: 761px) {
+  table.words { table-layout: fixed }
+  table.words th[scope="row"] { width: 20% }
+  table.words td { width: 40% }
+  table.nf th[scope="row"] { width: 18% }
+  table.nm th[scope="row"], table.mv th[scope="row"] { white-space: nowrap }
+  table.nm td:nth-child(6) { min-width: 8rem }
+  table.nm td:nth-child(7) { min-width: 7rem }
+}
+table.words th[scope="row"], table.nf th[scope="row"] { font-weight: 600 }
 .dcard .cmp { margin-top: 20px }
 .reply { margin-top: 48px }
 '''

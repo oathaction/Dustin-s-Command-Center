@@ -11,7 +11,8 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - A second trial of all ten, by injection over version 21's build, ran before the 02:33 UTC reading. It changed lines in five specs, and each says "second trial" where it stands: the shapes' size in Spec 2, the number's rule in Spec 3, B's measured figures in Spec 4, the swatch and the height in Spec 5, and the opener's height in Spec 7.
 - I write no chapter, generator or shell file in this turn. This notes file is my only output.
 - **Turn 2, part A. The board's script stands, 03:45 UTC.** `work/build/scripts/apply/apply1_board_build.py` wrote its first page, `work/boards/apply-1/20261210_Apply-1-Board.html` (115,450 bytes): six panels, 14 cards, the six charts' 24 pictures placed, and every other picture a labeled gap. Its own text check passes. No browser check has run, as the main session asked. The pictures of today's page wait on the browser gate, which said WAIT (2 browsers open) at the 03:45 reading. The files and how the main session feeds the board are under "The board" below.
-- **Turn 2, part B. "The look" is in, 04:06 UTC.** I looked at every drawing of the ten specs on the build of record (`S/a1/build1/guide.html`, the strict build of 03:59 UTC) at 1440 and 390 px, at Engineer C's Q-EC3 and Q-EC7, and at Engineer S's four routes and masthead. All ten stand as specified. The list holds four fixes, none a Must for the board, and three design points for the creative director.
+- **Turn 2, part B. "The look" is in, 04:06 UTC.** I looked at every drawing of the ten specs on the build of record (`S/a1/build1/guide.html`, the strict build of 03:59 UTC) at 1440 and 390 px, at Engineer C's Q-EC3 and Q-EC7, and at Engineer S's four routes and masthead. All ten stand as specified. The list holds five fixes, none a Must for the board, and three design points for the creative director.
+- **Turn 2, part B. The board's pictures are placed, 04:13 UTC.** `work/boards/apply-1/20261210_Apply-1-Board.html` stands at 211,530 bytes with 144 pictures and no labeled gap: 55 of today's page from version 21's build, 65 of the build of record, and 24 of the data visualization lead's 28 chart pictures (chart S09 did not change, so its four stay in the folder and off the page). Its own text check passes. Its browser check (`--check`) has not run, as the main session asked. I looked at the page by eye at 1440, 390 and 360 px: no sideways scroll at any of the three, and every picture loaded.
 
 ## Specs
 
@@ -362,13 +363,13 @@ Written in turn 2, part A. Four files are mine: the script `work/build/scripts/a
 **How it runs,** from the project folder:
 - `python3 -I work/build/scripts/apply/apply1_board_build.py` builds the page.
 - `... --shoot before` takes today's pictures from version 21's build (`S/build0/guide.html`).
-- `... --shoot after --page <the build of record> --label "<how the board names it>"` takes the built pictures, with the loading aid on and a wait until it has finished (Engineer S's contract C4). `--only <view or card>` takes some again.
+- `... --shoot after --page <the build of record> --label "<how the board names it>"` takes the built pictures, with the loading aid on and a wait until it has finished (Engineer S's contract C4). `--only <view or card>` takes some again. Each shot starts with the window and the rail at their tops and the pointer off every control, so a picture shows the page as it loads.
 - `... --check` runs the board's own check (axe at 1440, 390 and 360 px in both themes, sideways scroll, links, pictures). Not run in part A.
 - Each run with a browser asks the gate first and stops on WAIT.
 
-**What the main session supplies, in one file the script reads at each build:** `work/handoffs/apply-1/20261210_Apply-1-Board-Inputs.md`, with any of these sections, each in Markdown: `## Nearest forms` (panel 3's table: the change, what was specified, what was built, why), `## Found and not made` (panel 4, grouped as the brief asks; without it the script prints every owner's "Not made" rows, grouped by the words each row uses), `## The bytes` (a paragraph over the tables the script draws from the measures file), `## The bytes of B37`, `## Tested` and `## Not tested`. A section that is not there draws a labeled gap, and the build never stops on one.
+**What the main session supplies:** `work/boards/apply-1/board-data.json`, written by its own script and read at each build. The board takes panel 1's titles, asking lines and reply line from `decisions` (my manifest adds the pictures and the words that changed), panel 3's table from `nearest_form`, panel 4 from `moved` and `not_made`, panel 5 from `bytes`, and panel 6 from `tested` and `not_tested`, which show one line each until the close. Panel 4 groups the 53 rows by where each goes, read from each row's status and then its fix and its reason: Apply 2 (8), Apply 3 (2), chat 17 (8), chat 18 (1), Phase 5 (5), for Dustin's eye on this board (8), open with no chat named yet (14), and made or closed since it was flagged (7).
 
-**What the script reads by itself:** the measures file for panel 5; the editor's notes for the list of short titles, word for word; each owner's "Not made" table.
+**What the script reads by itself:** the editor's notes for the list of short titles, word for word, and the measures file for B37's own rows and for what the shorter descriptions returned.
 
 **Pictures.** Each is taken at two device pixels a CSS pixel and shown at half its pixels, as the data visualization lead's are; long plates are taken at one. Mine are WebP at quality 92, named `20261210_<View>-<Before|After>-<width>.webp`. Each pair stands side by side, each figure at its picture's width; two that pass the column stand reduced and say by how much.
 
@@ -393,19 +394,20 @@ Written in turn 2, part B, from the build of record: `S/a1/build1/guide.html`, t
 
 ### Fixes
 
-Four, in order of what a reader would notice first. None is a Must for the board: each can land before or after Dustin reads it, and the board's pictures need retaking only for the plate it touches.
+Five, in order of what a reader would notice first. None is a Must for the board: each can land before or after Dustin reads it, and the board's pictures need retaking only for the plate it touches.
 
 | # | Owner | Where | What I see | The fix, as a measure | Must for the board? |
 |---|---|---|---|---|---|
-| L1 | EC | Chapter 11, "Drawing the marks", where the table stacks (a plate 40rem wide or less: 1024, 390 and 360 px) | The mark's name keeps the width of its old column, so "You can take part now" breaks after "part" with half the line free | When stacked, the name's cell takes the plate's whole width (`display: block; width: 100%`), so every name sets on one line at 390 px | No |
-| L2 | ES | "Skip this specimen", when it takes focus | The link's box runs the plate's whole width, 867 px at 1440 px, so the focus ring draws a long empty bar around three words | The link keeps its own row and hugs its words: `width: fit-content` (or `justify-self: start`) on `.skip-spec`, ring and offset unchanged | No |
-| L3 | ED, in `guide_editor_ch02.py` (EC and ES hold no file here) | "What a piece of ours holds", column 2 and one source line | A rule's name breaks between the word and its number: "Rule" ends a line and "23.7" starts the next, twice in the fifth row at 1440 px | `white-space: nowrap` on each rule link in the plate (`.ed .holds a`) | No |
-| L4 | EC, with one word from ED | Chapter 26's opener, the Emphasis field | The option "Emphasis red" is 108 px wide and the field holds 92 px at 1440 px and 98 px at 360 px, so the closed field reads "Emphasis…" | A shorter option word under the label "Emphasis", such as "Red", if ED signs it. Leave Spec 5's padding and chevron as they are. If no word serves, the ellipsis stays, since the open list and the answer both print the name whole | No |
+| L1 | EC, with ED's words | Rule 26.4's rows, the fifth worked row, "The ask on Newsprint" (FE6-28) | Its value is three sentences in a column 203 px wide at 1440 px, so the row runs fifteen lines where each of the other four runs four | Keep the row to the other rows' form: the three names with `--oa-type-ask`, the ratio and the size, about 30 words and five lines. Move the hover sentence and the focus sentence to the rule's lines for builders. The shell's row grid stays as it is | No |
+| L2 | EC | Chapter 11, "Drawing the marks", where the table stacks (a plate 40rem wide or less: 1024, 390 and 360 px) | The mark's name keeps the width of its old column, so "You can take part now" breaks after "part" with half the line free | When stacked, the name's cell takes the plate's whole width (`display: block; width: 100%`), so every name sets on one line at 390 px | No |
+| L3 | ES | "Skip this specimen", when it takes focus | The link's box runs the plate's whole width, 867 px at 1440 px, so the focus ring draws a long empty bar around three words | The link keeps its own row and hugs its words: `width: fit-content` (or `justify-self: start`) on `.skip-spec`, ring and offset unchanged | No |
+| L4 | ED, in `guide_editor_ch02.py` (EC and ES hold no file here) | "What a piece of ours holds", column 2 and one source line | A rule's name breaks between the word and its number: "Rule" ends a line and "23.7" starts the next, twice in the fifth row at 1440 px | `white-space: nowrap` on each rule link in the plate (`.ed .holds a`) | No |
+| L5 | EC, with one word from ED | Chapter 26's opener, the Emphasis field | The option "Emphasis red" is 108 px wide and the field holds 92 px at 1440 px and 98 px at 360 px, so the closed field reads "Emphasis…" | A shorter option word under the label "Emphasis", such as "Red", if ED signs it. Leave Spec 5's padding and chevron as they are. If no word serves, the ellipsis stays, since the open list and the answer both print the name whole | No |
 
 ### Answers to what was waiting for my eye
 
-- **Q-EC3, chapter 11's table of marks: I accept the nearest form.** The names stay whole, and from 80em the plate takes the room to its left as Rule 26.7's table does. Seen at 1440 and 1280 px on Engineer C's scratch build of 03:55 UTC and again on the build of record: four columns with no sideways scroll, the plate's label on the page margin, the rail hidden while the plate covers it. The plate stands 1,799 px tall at 1440 px, where it stands 1,871 px today. Keep `breakout`. L1 is the one fix.
-- **Q-EC7, what the opener does beyond Spec 5: I accept all of it.** (1) A choice that holds two to four tokens gives one line a token, each with its own Copy, under the one bar: seen for Prussian, State, Warning (two lines) and in Engineer C's own picture for an error on Newsprint (four). The lines sit 52 px apart with 8 px between the buttons, which reads as one list. (2) The no-token line stands alone in the answer with no swatch and no Copy, as specified. (3) "Emphasis red" is L4. (4) Holding the swatch, the color's name and the ratio on one line is right, and better than my spec, which held the first two.
+- **Q-EC3, chapter 11's table of marks: I accept the nearest form.** The names stay whole, and from 80em the plate takes the room to its left as Rule 26.7's table does. Seen at 1440 and 1280 px on Engineer C's scratch build of 03:55 UTC and again on the build of record: four columns with no sideways scroll, the plate's label on the page margin, the rail hidden while the plate covers it. The plate stands 1,799 px tall at 1440 px, where it stands 1,871 px today. Keep `breakout`. L2 is the one fix.
+- **Q-EC7, what the opener does beyond Spec 5: I accept all of it.** (1) A choice that holds two to four tokens gives one line a token, each with its own Copy, under the one bar: seen for Prussian, State, Warning (two lines) and in Engineer C's own picture for an error on Newsprint (four). The lines sit 52 px apart with 8 px between the buttons, which reads as one list. (2) The no-token line stands alone in the answer with no swatch and no Copy, as specified. (3) "Emphasis red" is L5. (4) Holding the swatch, the color's name and the ratio on one line is right, and better than my spec, which held the first two.
 - **The four routes, two by two from 90em: accepted.** Each pair shares one head height (236 px for the first pair, 177 px for the second, on Engineer C's scratch build), the two step lists of a pair end on one line, and 80 px parts the pairs. Four columns would set a step on a line of about 210 px. The line of routes as links stays at every width, which now serves, since the second pair starts under the first screen.
 - **Chapter 01's two plates** stand after the opener and before the rule index, so the index starts two plates lower than today. From 90em the side list "In this chapter" still serves. I accept it; the creative director may want the index first under 90em.
 
@@ -444,6 +446,13 @@ Four, in order of what a reader would notice first. None is a Must for the board
 - D5-xxx | Rule 24.1's labels are six numbered markers over the kit's drawing and a key under it | The drawing is a kit view this chat does not change, and the numbered marker with a key is the guide's own device for naming parts (chapter 18's anatomy plates); words set on the drawing would collide at 390 px
 - D5-xxx | The pair in chapter 02's opener sets its two boxes side by side with no hinge divider and no underlines | The opener has to stay near one screen, and it carries no legend for the dotted and solid underlines
 - D5-xxx | The rail drops its 48 px of bottom padding so the label's box is its foot, and the label's words move 4 px right | A sticky box stops at its parent's padding, which is what let two entries show under the label; the words then stand on the chapter numbers' edge
+- D5-xxx | The board's pictures are WebP at quality 92, taken at two device pixels a CSS pixel and shown at half their pixels; long plates are taken at one | The data visualization lead's pictures set the two-pixel form, and 120 PNG files at that size would weigh about four times as much
+- D5-xxx | Each shot starts with the window and the rail at their tops and the pointer off every control | The first run showed the rail scrolled to chapter 06 and a link underlined by the pointer on both builds, which no reader meets at load
+- D5-xxx | The size switch on the board is one shown by script, and its caption says so | No plate shows its switch at 1440, 1024, 390 or 360 px on this page
+- D5-xxx | Chart S09's four pictures are not placed | B17 named it in error and its spec did not change, so before and after are one picture
+- D5-xxx | Panel 4 groups the rows by each row's own status, then its fix and its reason, with a group for rows that name no chat | The brief's five places do not cover the rows marked for Dustin's eye, for chat 18 or with no chat named
+- D5-xxx | B37's bytes on the board count the six measured rows that open with its code, 10,398 bytes | A seventh row names B37 beside three other changes, so its 240 bytes are not B37's alone
+- D5-xxx | The table of marks' picture at 1440 px takes the page from its left margin | The built plate reaches over the rail's place, and a picture of the column alone cut it in half
 
 ## Not made
 
@@ -467,6 +476,14 @@ All in headless Chromium in this container, by adding style and markup to versio
 - Spec 9: the width of today's three labels and columns at 1440 px.
 - Spec 10: the label's box on the rail's foot at 1440 by 900 px.
 
+**Turn 2.**
+
+- The board's script: built 14 times as it grew; the last build's own text check reports 0 dashes, 0 filler words in the board's own lines, 0 straight apostrophes, every picture with an alt and its size, no heading skip, no duplicate id and no unresolved link.
+- The picture taker on both builds: 55 pictures of version 21's build and 65 of the build of record, each read back from its file for its size. Three targets failed on the first run of each side and were fixed and retaken (the token table's row, Rule 26.5's Fonts row, the opener's select ids, Rule 26.4's fifth row).
+- My own look at the board's page at 1440, 390 and 360 px in one browser: 144 pictures loaded, and the page is no wider than the window at any of the three.
+- "The look": every drawing of the ten specs seen on the build of record at 1440 and 390 px, with the measures the table gives. The table of marks also at 1024 and 1280 px, and Where to start at 1024 px, on Engineer C's scratch build of 03:55 UTC.
+- The word lists on the board: each "today" and "now" pulled by script from the two builds' own markup, then read against the text diff tool's result (`apply_text_diff.py`, 599 changed units).
+
 ## Not tested
 
 - Any spec as built. The main session resumes me for that.
@@ -480,3 +497,14 @@ All in headless Chromium in this container, by adding style and markup to versio
 - Spec 1 at 360 and 320 px, and the legend's float in Firefox and Safari. A floated legend is an ordinary box by the HTML standard's rule for a rendered legend, and I saw it in Chromium alone.
 - A CSS mask in Firefox and Safari; forced colors; print; text at 200 percent. The guide draws on Newsprint alone, so no dark theme applies.
 - Whether a size switch shows on any plate at 1440 or 390 px: none did in version 21's build when I asked the page.
+
+**Turn 2.**
+
+- The board's own browser check (axe, links, pictures at their stated sizes): not run, as the main session asked.
+- The board in the dark theme, and at 1024 px.
+- The fixes in "The look": none is built, so none is seen.
+- Forced colors, print, Firefox, Safari and 200 percent text for any of the ten drawings: the accessibility lead's second turn covers the first and the last, and no owner has the other browsers.
+- The size switch as a reader would meet it: no plate shows one at these widths, so every picture of it is of one shown by script.
+- The four routes and the table of marks at 1024 and 1280 px on the build of record; I saw those two widths on Engineer C's scratch build alone.
+- Chapter 21's folds beyond the home page's plate, and any fold open at 390 px.
+- A written description for every picture: 98 of the 144 carry one (74 of mine and the 24 chart pictures), and the other 46 name their plate and their side.
