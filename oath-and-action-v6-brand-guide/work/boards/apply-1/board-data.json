@@ -4,20 +4,20 @@
   "items": [
    {
     "code": "B37",
-    "title": "Chapter 26’s token tools, as built",
-    "asks": "Your answer on the fresh-eyes board said its apply chat shows you the drawing before it lands. It sits in commits of its own, so a no takes it out."
+    "title": "Chapter 26’s token tools, as built (B37)",
+    "asks": "You asked to see this built before it stays in. It is saved apart from the rest of the pass, so a no takes it out."
    },
    {
     "code": "Rule 14.20",
     "title": "Rule 14.20 follows Rule 14.10",
     "today": "Choose the two years for a reason the measure line states, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
     "proposed": "Choose the two years for a reason the notes state, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
-    "asks": "B21 moved the window’s reason from the measure line to the notes in Rules 14.2 and 14.10. Rule 14.20 says the same thing in its own words, and your answer did not name it. Chat 17 would make it with the chart pass."
+    "asks": "You approved moving a chart’s reason for its first and last dates from the measure line to the notes (B21). Rule 14.20 still says the measure line, and your answer did not name it. Chat 17 would make the change with the chart pass."
    },
    {
     "code": "DR-473",
     "title": "The other short titles",
-    "asks": "The editor found fifteen groups of places outside B18’s named ones where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and the carousel’s law in Apply 2; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand."
+    "asks": "The editor found fifteen groups of places outside B18’s named ones where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and S. 146, the law the carousel follows, in Apply 2; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand."
    }
   ]
  },
@@ -38,13 +38,13 @@
    "change": "B15, the cover’s cropped ampersand B (FE1-11)",
    "specified": "B cropped at the cover’s foot, with 78 px showing on a 1440 by 900 px first screen (the board’s sketch, 37.1 percent of its ink outside)",
    "built": "B stands on the 2 px rule that opens Contents, with 32 percent of its ink outside and its beak whole. It draws from 1440 px wide, and on a 1440 by 900 px first screen none of it shows",
-   "why": "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault. The paragraph and B need 1,081 px of column, which the page reaches at 1440 px"
+   "why": "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault. The paragraph and B need 1,081 px of column, which the page reaches at 1440 px. The creative director’s ruling: keep B on the Contents rule, and close 87 px of the space under the paragraph so that 78 px of B show on a 1440 by 900 px first screen, as the sketch showed you"
   },
   {
    "change": "B33, the search’s label in the masthead (FE6-04)",
    "specified": "Rule 18.15 sets a label above its field",
    "built": "“Find a rule” stands left of its field on one line in the masthead, and above it in the phone menu",
-   "why": "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason"
+   "why": "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason. The creative director accepts the built form and asks that Rule 18.15 gain one clause by your name, which panel 1 asks"
   },
   {
    "change": "B33, the search’s bytes (FE6-04)",
@@ -430,8 +430,8 @@
    "where": "Chapter 11, Rule 11.16's two plates (`apply_systems_ch11_ui.py`, EC's file)",
    "wrong": "They print \"Start at concentration of household wealth\", and Rules 15.19 and 18.22 now print \"Start at the concentration of household wealth\"",
    "fix": "Add \"the\" to the `start` line",
-   "why": "The brief gives me (d) in chapter 15 alone; the words are with EC as entry 32",
-   "status": "Open until EC builds it"
+   "why": "The brief gives the editor this change in chapter 15 alone; the words are with Engineer C",
+   "status": "Open until Engineer C builds it"
   },
   {
    "owner": "Editor",
@@ -468,7 +468,7 @@
    "code": "A1-ED-18",
    "source": "DR-473",
    "where": "Chapters 01, 02, 14, 20, 21 and 23",
-   "wrong": "Fifteen groups of places print a bill's or a law's short title as its name; the list is in these notes under \"DR-473\"",
+   "wrong": "Fifteen groups of places print a bill's or a law's short title as its name; the list is in the editor's notes under \"DR-473\", and panel 1 of the board prints it",
    "fix": "Each row of the list gives the words that would follow H12",
    "why": "DR-473: places outside B18's named ones go to Dustin and stay unchanged",
    "status": "Open, for Dustin on the board"
@@ -776,13 +776,13 @@
    }
   ],
   "rows_by_owner": {
-   "EC": 21961,
-   "ED": -3904,
+   "EC": 22103,
+   "ED": -3885,
    "DV": 2748,
    "RL": 16075,
    "ES": 27955
   },
-  "row_count": 63
+  "row_count": 68
  },
  "tested": [],
  "not_tested": []

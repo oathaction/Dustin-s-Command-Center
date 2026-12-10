@@ -18,14 +18,14 @@ OUT = ROOT / "work/boards/apply-1/board-data.json"
 DECISIONS = {
     "reply_line": "Apply 1: by name, B37 as built: yes; Rule 14.20 takes Rule 14.10’s words: yes; and the short titles as recommended.",
     "items": [
-        {"code": "B37", "title": "Chapter 26’s token tools, as built",
-         "asks": "Your answer on the fresh-eyes board said its apply chat shows you the drawing before it lands. It sits in commits of its own, so a no takes it out."},
+        {"code": "B37", "title": "Chapter 26’s token tools, as built (B37)",
+         "asks": "You asked to see this built before it stays in. It is saved apart from the rest of the pass, so a no takes it out."},
         {"code": "Rule 14.20", "title": "Rule 14.20 follows Rule 14.10",
          "today": "Choose the two years for a reason the measure line states, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
          "proposed": "Choose the two years for a reason the notes state, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
-         "asks": "B21 moved the window’s reason from the measure line to the notes in Rules 14.2 and 14.10. Rule 14.20 says the same thing in its own words, and your answer did not name it. Chat 17 would make it with the chart pass."},
+         "asks": "You approved moving a chart’s reason for its first and last dates from the measure line to the notes (B21). Rule 14.20 still says the measure line, and your answer did not name it. Chat 17 would make the change with the chart pass."},
         {"code": "DR-473", "title": "The other short titles",
-         "asks": "The editor found fifteen groups of places outside B18’s named ones where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and the carousel’s law in Apply 2; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand."},
+         "asks": "The editor found fifteen groups of places outside B18’s named ones where a bill’s or a law’s short title stands as its name. The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and S. 146, the law the carousel follows, in Apply 2; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand."},
     ],
 }
 
@@ -39,10 +39,10 @@ NEAREST = [
      "The kit holds first-screen views for three of a page’s six sizes at most, a new view changes a kit spec (DR-470), and placing each long frame twice would add 100,000 to 200,000 bytes"],
     ["B15, the cover’s cropped ampersand B (FE1-11)", "B cropped at the cover’s foot, with 78 px showing on a 1440 by 900 px first screen (the board’s sketch, 37.1 percent of its ink outside)",
      "B stands on the 2 px rule that opens Contents, with 32 percent of its ink outside and its beak whole. It draws from 1440 px wide, and on a 1440 by 900 px first screen none of it shows",
-     "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault. The paragraph and B need 1,081 px of column, which the page reaches at 1440 px"],
+     "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault. The paragraph and B need 1,081 px of column, which the page reaches at 1440 px. The creative director’s ruling: keep B on the Contents rule, and close 87 px of the space under the paragraph so that 78 px of B show on a 1440 by 900 px first screen, as the sketch showed you"],
     ["B33, the search’s label in the masthead (FE6-04)", "Rule 18.15 sets a label above its field",
      "“Find a rule” stands left of its field on one line in the masthead, and above it in the phone menu",
-     "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason"],
+     "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason. The creative director accepts the built form and asks that Rule 18.15 gain one clause by your name, which panel 1 asks"],
     ["B33, the search’s bytes (FE6-04)", "3,000 to 5,000 bytes of script and style",
      "9,071 bytes: style 3,191, two copies of its markup 1,825, script 4,055",
      "The finding counted one field and a list. What is built is Rule 18.15’s whole pattern in both places: a label, a hint, Clear the search, a status line, the panel, Escape, rows grouped by chapter and the token name that matched"],
