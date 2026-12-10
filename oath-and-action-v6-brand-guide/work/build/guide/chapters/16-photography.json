@@ -742,7 +742,7 @@
       },
       "correct": {
         "specimen": "s-16-10-correct",
-        "caption": "A storyboard for a one-minute video on chart S04. Dustin asks the question over the title frame from 0:00 to 0:03, and the step comes at 0:50. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source line and the captions, and our exports keep them at that size. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
+        "caption": "A storyboard for a one-minute video on chart S04. Dustin asks the question over the title frame from 0:00 to 0:03, he leads to the step from 0:50, and the end frame gives the step from 0:56. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source line and the captions, and our exports keep them at that size. The figures are chart S04’s, reported voting by age (Rule 14.19). Source: U.S. Census Bureau, Current Population Survey Voting and Registration Supplement, Table A-1, reported voting by age, and Table 1 with the Source and Accuracy statements, November 2020 and 2024, United States. Retrieved November 6 and 11, 2026. Self-reported voting among citizens 18 and over; margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose."
       },
       "failure": {
         "specimen": "s-16-10-failure",
