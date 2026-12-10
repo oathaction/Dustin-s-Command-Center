@@ -14,6 +14,7 @@ How to read a ruling: each one gives the element, its role and name, its keyboar
 - R3's forced-colors guards measured in Chromium and confirmed; the table is under R3. ES and DD: nothing in R3 changed, 02:27 UTC.
 - R13 added for ES: the menu's dialog, the rail's foot label and larger text (FE6-07, FE10-14, FE13-09 parts 2 and 3). Thirteen rulings in all, 02:28 UTC.
 - **R10 settled after RL's F8, ED and EC please take its words: the Windows script names no Windows 10 theme and gains a step 7; the Chrome and iPhone steps have their final words, 02:29 UTC.**
+- **Second turn: "The check" of the built page is written, under its own heading before "Requests". No Must; ten Shoulds, each with its owner; proof (e) of the loading aid still open, 04:31 UTC.**
 
 ## Rulings
 
@@ -406,6 +407,113 @@ RL confirmed the sizes: Very large is 24 px and Medium is 16 px, and the setting
 
 **FE10-17, the search field in `s-19-criteria`.** The finding measured outer boxes: the field 42 px, each choice 44 px. EC's change sets 44 px on the input's content, so the field now stands 46 px with its edge. Either passes the 44 px floor. The finding's aim is one height along the row, so give the field `box-sizing: border-box` and its outer box is 44 px, level with the choices.
 
+## The check
+
+Second turn, 03:59 to 04:31 UTC and on. The page: `S/a1/build1/guide.html`, the strict build of 03:59 UTC, 15,419,049 bytes. Chromium 158.0.8127.88, headless, at 1440 by 900 and 390 by 844 px. Each item below is passed or carries a fix, its owner and whether it is a Must. A Must stands in the way of the board; a Should is a fault a careful reader would find and the page can go to the board with it listed.
+
+**The count: 0 Musts. 10 Shoulds. Everything else passed.** Proof (e) of the loading aid was still running when I wrote this, and R5 is met only once it passes.
+
+### 1. The shell
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 1.1 | The size switch as a radio pair (R1) | Passed. 124 fieldsets with the legend "Size of this specimen", 248 radios in 124 groups, no two plates share a name, no `aria-pressed` left. Shown by script on `s-08-3-correct`: Chromium's tree gives group "Size of this specimen", radio "True size" checked, radio "Fit to window"; the faces are 135 and 132 by 44 px with the radio over each; Right Arrow checks Fit to window, sets the plate and rewrites the size line, and a second press wraps back; Tab leaves; the ring is 2 px with a 2 px gap. In forced colors, light and dark, the chosen face keeps its check, bold word and 2 px edge | None. One fact for the record: no plate offers its switch at any width today (0 of 124 at 1440 and at 390 px in my runs; ES read 19 widths), so no reader meets it and the status role on the size line, which the script sets when a switch shows, was read in the code and never seen to run | | No |
+| 1.2 | "Skip this specimen" (R2) | Passed on all six plates at both widths: 1 px until focus, then a line of its own in the plate's head with an underline and the ring, clear of the masthead; Enter puts focus on the caption, 23 px under the masthead with a ring; the next Tab leaves the plate. **Ruled: a code plate is one specimen.** On `c-18-masthead` and `c-18-location` the link sits after the plate's name and lands on the caption under the code. A builder who skips and wants the code is one to six Shift+Tab presses from a Copy button, which is fewer than the 22 and 30 stops skipped | The link stands 21 px tall under focus. Give `.skip-spec` `min-height: var(--oa-size-target-minimum)`, as `.plate-skip` has. It shows to the keyboard alone, so WCAG 2.5.8 does not bite | ES | Should |
+| 1.3 | "Skip to the failure case" (R12) | Passed on all eight plates at both widths: a visible link 165 by 24 px; Enter puts focus on the failure plate's figure, clear of the masthead; the next Tab goes on from there | None | | No |
+| 1.4 | The menu's dialog (R13) | Passed at 390 px. Menu reads button, collapsed, with a dialog popup. Enter opens a modal dialog named "Contents", sets `aria-expanded` true and puts focus on the current place; Close the menu is the dialog's first control and the search field is never the landing place. In 60 Tab presses focus reached no control of the page behind; once it stood on the browser's own stop, as a modal dialog allows. Escape closes it and returns focus to Menu. A chapter link closes it and lands with focus on the chapter's heading | None. Not run by me: a press on Menu before the long script has run, and the late landing's guard (R13, item 6); both are in ES's own proofs | | No |
+| 1.5 | The rail's foot label (R13) | Passed at 1440 px. I gave focus to each of the rail's 42 links in turn: none sat under the label and none outside the rail. `scroll-padding-bottom` is 64 px over a label 61 px tall, `aria-hidden`, `pointer-events: none`. In forced colors it takes the system's ground and a 1 px line over it, light and dark | None | | No |
+| 1.6 | The check mark under forced colors (R3) | Passed. The correct label's check draws black on white and white on black. Rule 05.7's plate keeps its own colors, since a stage sets `forced-color-adjust: none` (AX-S6), and its 14 shapes draw as inline SVG in both. That corrects R3, item 6, which expected CanvasText there; DD's note was right | None | | No |
+
+### 2. The search, "Find a rule" (R4)
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 2.1 | Rule 18.15's pattern, the masthead's copy at 1440 px | Passed, by a keyboard walk and Chromium's tree. One search landmark. The field reads search box, "Find a rule", described by the hint. Typing "focus" writes nothing for 200 ms, then one line, "5 rules match “focus”.", with focus still in the field. The list is named "Rules that match", holds nested lists and no heading, and each link names its rule, title and chapter. Rows stand 44 px or more. Tab goes to Clear the search (44 by 44 px), then the first result. Escape empties the field and closes the list. "focus rng" gives the no-match line whole. Enter on a result goes to the rule with focus on its heading, 58 px under the masthead, the panel closed and the field's words kept; the next Tab is the rule's first link | See 2.3 | | No |
+| 2.2 | The menu's copy at 390 px | Passed. The label stands above its field, the hint shows, and the status line is in the tree before any typing. Same results and keys as 2.1. The first Escape empties the field and the menu stays open; the second closes the menu and returns focus to Menu. A result closes the menu and lands with focus on the rule's heading | None | | No |
+| 2.3 | The masthead's status line and hint sit inside the panel, which is `hidden` until the first letter | The one place R4 is not met as written. Before typing, Chromium's tree holds no status region for the masthead's search ("ignored"); it enters the tree at the first key and its words arrive 200 ms later. That is the usual way round a region that starts hidden, and most screen readers will speak the line; R4 asked for a region that is in the page from the start, as the menu's copy has it, since that is the form that is sure. The same `hidden` keeps the hint from a sighted reader until they have begun to type | Either take `p.find-status` out of the panel so it is always in the tree and draw it at the panel's head as now, or show the panel when the field takes focus (the hint and an empty status line) and let Escape on an empty field close it. The first is smaller and changes nothing on screen | ES, with DD for the second form | Should, first in line |
+| 2.4 | **Ruled: the label left of its field in the masthead** | Passes. The label is visible at all times, 12 px from its field on the same row, tied to it by `for`, 15 px bold, with no placeholder; that is everything Rule 18.15's reason asks ("where it stays in view"). Under 64em and at larger text the menu's copy sets it above. What stays is that Rule 18.15's sentence says "above its field" and the guide's own search sets it beside | A register row, and no change here: when Rule 18.15 is next open, its sentence can read "above its field, or beside it in a bar one row tall". That changes an approved rule's words, so it is Dustin's by name | ED, for the row | Should |
+
+### 3. The loading aid (R5)
+
+**R5 is met on what has run.** Steps 1 to 4 are built as ruled, and ES's four additions are sound: the clip margin, measuring by chapter, off where the browser cannot hold the reader's place (Safari), and the 60 second release whatever happens. The gate for test tools is the main session's ruling; I accept it with contract C4's two lines.
+
+| Proof | ES | My own run | Verdict |
+|---|---|---|---|
+| (a) The tree at rest, aid on against aid off | Run twice | Run at both widths, each way. At 1440 px: 633 headings, 5,570 links, 216 buttons, 32 radios, 5 comboboxes, 1 search landmark, 101 status regions, 2 navigation landmarks, 1,045 figures and 7,236 list items with the aid on, and the same ten counts with it off; the page 1,907,350 px tall both ways; every chapter `visible` and no class left. At 390 px the ten counts match too (633 headings, 4,995 links) | Met |
+| (b) Time to a working shell | Run | With the aid on, DOMContentLoaded at 3.7 s (1440) and 4.5 s (390), and the last chapter released at 20.1 s and 18.8 s. With no aid the search was ready at 26.5 s | Met |
+| (c) The reading position during the pass | Run three times | Not run again. My landings from the search and the skip links, made after the pass, were right | Met on ES's run |
+| (d) Print and captures | Run in part: the print events during the pass, and the check's own captures after it | Not run | Open in part: nobody has printed the whole page to a PDF from the browser. It keeps its line in "Not tested" |
+| (e) `guide_check.js` to its end | Pending at 04:31 UTC | | **Open. The aid stays only if it passes** |
+
+One thing a reader should know, and it is no fault of the build: during the pass a screen reader's lists are short. Ten seconds into the load my run found 97 of the 633 headings in the tree. Today's page gives no working shell at all for those seconds, so the aid takes nothing away.
+
+### 4. Chapter 11's trackers (R6)
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 4.1 | Six plates read item by item | Passed. Each stage is a group named by its plate and described by ED's one sentence. 17 trackers each carry a list named for its record ("Steps of Rule 99002") with six items in Rule 18.20's form and chapter 11's six state words, written straight after the drawing, so each card reads name, steps, sentences. The drawings are out of the tree. The lists and the 29 shape words in the keys draw nothing (1 px, clipped). axe found nothing on the six plates at either width | None | | No |
+| 4.2 | The two reuses | Passed. `s-08-3-correct` and `s-12-signature-correct` stay pictures, and both alts give states ("steps 1 to 3 done, step 4 now and steps 5 and 6 not yet") and no shape | None | | No |
+
+### 5. The folds in chapters 20 and 21 (R12)
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 5.1 | Eight folds | Passed at both widths, by a keyboard walk on the first and by measure on all eight. Native `details`, closed at load; the tree gives its name, "Show each page at full length", and expanded false, then true. Enter opens it and Space closes it, focus stays on the row, and the row stood at the same height before and after, so nothing above it moved. The body's line arrives ("Each page below now runs to its foot. Close this row to see the first screens again."). Closed, each frame is cut to its first window (723 by 452 px for a 1440 px page) with `overflow: clip`, and the rule is keyed on the closed state with a sibling selector, so it needs no `:has()`. "first screen," shows in each row's label while closed and is `display: none` while open. The frames keep their names. The row is 44 px tall with a 2 px ring. At 390 px the wide rows give way to links and their labels are not drawn, so the words never print where no frame shows. axe found nothing on the eight plates | None | | No |
+
+### 6. B14 in chapters 02, 18, 19 and 20 (R8, R9, R10)
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 6.1 | The four rows | Passed. Rule 02.26 "Another language", Rule 18.17 "A send a reader cannot take back", Rule 18.23 "Words or a panel that show on hover or focus" and Rule 20.3 "Two ways to every page" print word for word as R8 gives them, and Rule 20.3's WCAG row holds 2.4.5 | None | | No |
+| 6.2 | The map and the counts | Passed. The four criteria read Met with their rules; 50 carry met and 5 not used, none in part and none a gap. The opener prints "50 Met" and "5 Not used today" and its alt says the same. The filter offers All, Met and Not used today. Rule 19.1 reads "Whether a page passes is for the checks to find, and Rule 19.8 reports what they found", which keeps the count honest | None | | No |
+| 6.3 | The matrix | Passed. 20 checks, and Rule 19.7 says 20. The five new rows match R9: Documents with "and each picture’s alt" and EC's own command; Email without 1.4.3, saying it measures the light scheme; Captions with the transcript and the listen with the picture hidden; Slides with 1.3.1 and 2.4.6; Social posts | None | | No |
+| 6.4 | The Windows script | Passed. No Windows 10 theme is named. ED kept six steps and set the new sentence in step 6 after the first look, "Then choose each of the other themes in turn, which Windows 11 names Aquatic, Desert and Dusk, press Apply and look again", with the theme set back last. That holds R10's order and facts in another form, and I accept it | The list's heading still reads "Windows PC with NVDA and a contrast theme" while Rule 19.9's row reads "its contrast themes". Make the heading plural | ED for the word, EC to type | Should |
+| 6.5 | The iPhone and Chrome scripts | Passed as built. Step 7 ends "Turn Voice Control off when you finish." The Chrome script is three steps | The iPhone step lacks R10's sentence from Apple's own page: "The first time, the phone sets it up and downloads a file, so be on Wi-Fi." A staff member who meets a download with no warning will think the script is wrong | ED for the words, EC to type | Should |
+| 6.6 | The results plate | Passed. Two lists and no table, as its description says. Not tested holds "The five device scripts ... no one has run any of them" | None | | No |
+| 6.7 | axe on the five chapter 19 plates and on Rules 02.26, 18.17, 18.23, 19.1, 19.7, 19.9 and 20.3 | No violation at either width | None | | No |
+
+### 7. B37 (R11), with Engineer C's Q-EC7
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 7.1 | The opener by keyboard | Passed at both widths. Five native selects, each 44 px tall under a visible label with its number; the tree names them "1 Surface" to "5 Component". Tab runs through the five and Copy, then out. Down Arrow on Surface changes it; the answer waits 500 ms and then reads "... inside .oa-surface-prussian, Dim Newsprint, 5.14 to 1"; focus stays on the select and the page does not move. Enter on Copy puts the short name on the clipboard and the line under it says so with its surface class. With the clipboard refused, the error line prints the name, selects it and takes focus, as Rule 18.13 asks. axe found nothing | None | | No |
+| 7.2 | **Q-EC7, item 1: two to four answer lines, each a status with its own Copy. Ruled: accepted** | An error on Newsprint gave four lines and four Copy buttons, each line a polite status in the tree, each made empty half a second before its words. A listener hears the lines in order after one change. One region around all four would read each Copy button's name into the answer, so one region for each line is the better form | None | | No |
+| 7.3 | **Q-EC7, item 2: no token.** | Accepted. Prussian, Data, Emphasis red gave the line "No token holds this choice. Change a step, or ask the editor for a token (Rule 26.2)." and every Copy left the Tab order (five stops) | None | | No |
+| 7.4 | Q-EC7, item 4: "Emphasis red" is cut to "Emphasis…" at 1440 and 360 px | Not seen in my runs at 390 px, where it fits; EC measured it at the other two. A screen reader reads the whole value and the open list shows it, so no criterion fails. A sighted reader at 1440 px cannot read the choice they made | Shorten the option to one word, in ED's word, or give the field the room | EC, with ED | Should |
+| 7.5 | The opener's hidden description at load | It is the old picture's alt, 44 words that give the five values and the answer, and the live selects and answer line then say all of it again. After the first change the script swaps in one sentence | Give it R7's one sentence from the start, the sentence the script writes now: "Five steps to a token. Change a step to see the token it leads to." | ED for the words, EC to type | Should |
+| 7.6 | The opener's name as a group | "The five steps that choose a…, opening figure of chapter 26, interactive specimen". The build names an opener by its description's first six words, cut. A picture never shows that name; a group says it aloud on entry | Name an interactive opener by its own title, here "Five steps to a token". `s-24-opener` has the same cut name from before this chat, so a register row serves if the build cannot take it now | ES | Should |
+| 7.7 | The table's Copy | Passed. 545 buttons, 545 names, no two alike; the 287 surface tokens read "Copy --oa-color-text-secondary, on Charcoal". I pressed one in the group of 145: the status line stood 1,535 px above the window and the same sentence showed in the row, in view, as plain text with no role, one at a time. The clipboard held the short name. **Q-EC7, item 7, ruled: accepted.** Refused, the row's line prints the name and selects it, the status line says the same, and focus stays on Copy, where Control and C still copies the selection | None | | No |
+
+### 8. ED's short descriptions (R7)
+
+| # | What | Result | Fix | Owner | Must |
+|---|---|---|---|---|---|
+| 8.1 | 37 sentences as placed | Passed. All 37 stand on the page as ED wrote them; two differ by a non-breaking space and by "10" for "ten". The longest is 29 words. I read each against its plate's markup: every table, numbered list, list and count the sentences name is there (a `dl` for "a list of terms", 20 items for "20 checks", two lists for the results). By the register's own measure, five-word runs, no sentence repeats its plate's live words; the page's 297 hidden descriptions now weigh 97,986 bytes | None | | No |
+| 8.2 | Two sentences say again what their captions say | `s-19-matrix` ends "each with what it shows, its method and the criteria it serves" and so does its caption. `s-10-list-41` opens with its caption's first 13 words. R7, rule 4 | "The verification matrix as a numbered list of 20 checks." and "A list of 37 drawings, each with its word and ID." | ED for the words; EC and ED to type | Should |
+| 8.3 | ED's question: DR-294's four tables, where the description and the table's hidden caption are the same words | A listener hears the sentence twice running, once for the group and once for the table. The table needs its caption, so its name stands in a screen reader's list of tables. The group does not need the description as well | On a plate that is one table with a caption, leave the stage's description out. If the build asks every readable plate for an alt, write the register row | EC | Should |
+
+### What I ran, and what I did not
+
+**Ran, on the built page.** Four loads in Chromium 158, one browser at a time, each after the gate said OK: at 1440 and at 390 px with the aid on (`window.oaAid = 1`, waiting for the pass to end), and at 1440 and at 390 px as a test tool gets the page. Scripts and results in `S/a1/AL/scripts/t2_1440.cjs`, `t2_b.cjs` and `S/a1/AL/t2/`.
+
+- Chromium's accessibility tree through the DevTools protocol: ten role counts at rest with the aid on and off at both widths, and the name, role and state of each new control.
+- Keyboard walks, by real key presses: the search in the masthead and in the menu, the menu, the first fold, the opener, the table's Copy, the six "Skip this specimen" links and the eight "Skip to the failure case" links, and the size switch shown by script.
+- axe-core 4.10.2 with the tags wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa at 1440 and 390 px on: the masthead with its panel open, the open menu, the plate heads that carry the new links, the rail, the six tracker plates and the two reuses, the eight fold plates, chapter 19's five plates, seven rules of B14, the opener, the token table, Rules 26.5 and 26.7, and Rule 05.7. No violation but one, in Rule 05.7's failure plate, which is a labeled contrast failure, exempt, and unchanged from version 21.
+- Forced colors emulated, light and dark, at 1440 px: the correct label, the size switch, Rule 05.7's plate, the masthead with the search, the rail's label, read from screenshots and computed styles.
+- By script on the page's text, with no browser: the switch's markup on 124 plates, every skip link and its target, the folds' styles, the four rows, the map, the matrix, the scripts, the results plate, the table's 545 button names, the 37 sentences against ED's table and each plate's tags, and every id reference in the changed parts (none unresolved).
+
+**Did not run.**
+
+- Any screen reader. Each "reads" above is Chromium's tree, not a voice.
+- Firefox and Safari.
+- Forced colors at 390 px: that part of my script timed out on a screenshot. A real Windows contrast theme.
+- Print, and the browser's own PDF of the page.
+- The reading position during the pass (ES's proof c) and `guide_check.js` (proof e).
+- A press on Menu before the long script runs, and the late landing's guard.
+- The status role on the size line as the shell sets it, since no plate offers its switch.
+- Chapter 11's pictures against version 21 pixel by pixel; EC's hash of the marks tool covers the drawings.
+- Larger text on the new parts: see the note under this list if a run lands before I close.
+
 ## Requests
 
 - **R-AL0, for the main session and ES: FE6-05 cannot land as approved.** B33 carries the one style rule `section.chapter{content-visibility:auto;...}`. In this container's Chromium that rule takes every chapter away from the window out of the accessibility tree at load: 3 headings of 13 on my test page (R5). I ruled that it ships only as a loading aid that releases each chapter after the start, which gave the whole tree back in my test, or it stays out with a register row. That changes how an approved change is made, so please confirm the ruling or take it to Dustin. The search itself (FE6-04) is not touched by this.
@@ -455,7 +563,7 @@ RL confirmed the sizes: Very large is 24 px and Medium is 16 px, and the setting
 
 ## Tested
 
-Each line is something I ran or read in this turn, in this container.
+The second turn's lists, on the built page, stand at the end of "The check" above: "What I ran, and what I did not". The lines below are the first turn's: each is something I ran or read while writing the rulings, in this container.
 
 - W3C's words for WCAG 2.2 criteria 3.1.2, 3.3.4, 1.4.13, 2.4.5 and 4.1.3: fetched from https://www.w3.org/TR/WCAG22/ (the Recommendation dated December 12, 2024) and quoted from the fetched file. Its definitions of "set of web pages", "process" and "legal commitments" read from the same file.
 - W3C's Understanding pages for 3.1.2 and 2.4.5, fetched from w3.org/WAI/WCAG22/Understanding/: the list of technical terms that holds "habeas corpus", and the six techniques for 2.4.5 of which two are enough.
@@ -471,7 +579,9 @@ Each line is something I ran or read in this turn, in this container.
 
 ## Not tested
 
-- The built work. Nothing of Apply 1 was built when I wrote these rulings. Every "what a screen reader hears" line above is what the markup should give, written from the patterns' own rows and from how NVDA, JAWS and VoiceOver name these roles; none was heard.
+First turn's list, kept as written, with a note where the second turn has since run a line. The second turn's own list is in "The check".
+
+- The built work, in the first turn: nothing of Apply 1 was built when I wrote the rulings. The second turn checked it. Every "what a screen reader hears" line in the rulings is what the markup should give, written from the patterns' own rows and from how NVDA, JAWS and VoiceOver name these roles; none was heard, then or since.
 - Any screen reader. No NVDA, JAWS, VoiceOver or TalkBack runs here. What a listener gets at load under `content-visibility: auto` is inferred from Chromium's tree as the DevTools protocol returns it in a headless browser.
 - Firefox and Safari, for anything: `content-visibility`, `<search>`, the radio group's restore after a reload, `:has()`, masks in forced colors.
 - The browser's own find box. A script cannot press it; I ran `window.find()`.
@@ -482,4 +592,4 @@ Each line is something I ran or read in this turn, in this container.
 - The Escape order inside the menu's dialog (R4): that `preventDefault()` on the field's `keydown` keeps a modal dialog open is the HTML specification's close-request rule as I know it; not run.
 - Whether Firefox restores a checked radio on reload in the way R1 guards against: known behavior, not run.
 - The byte counts in R6: arithmetic, not a measure.
-- ED's 34 sentences, which I read when resumed.
+- ED's sentences: read in the second turn, 37 of them, item 8 of "The check".
