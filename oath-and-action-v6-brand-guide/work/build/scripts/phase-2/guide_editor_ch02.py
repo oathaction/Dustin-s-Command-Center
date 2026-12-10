@@ -581,7 +581,9 @@ def build(book):
          "Send a written comment by 5 p.m. Wednesday, March 3, 2027.", True,
          f'The process piece in {rl("01.22")}.'),
     ]
-    HOLDS_LINE = "Six things a reader can use. Each row gives the rule to read and a line of ours that holds the thing."
+    # The creative director's S8: the line above the table stops at its first sentence, and the caption alone says what
+    # each row gives, so the plate says it once.
+    HOLDS_LINE = "Six things a reader can use."
     HOLDS_CSS = (f".ed .hopt{{{fx('caption')};color:var(--oa-color-text-secondary);margin:0 0 12px;max-width:40rem}}"
                  ".ed .holds>thead th:nth-child(1){width:28%}.ed .holds>thead th:nth-child(2){width:22%}"
                  f".ed .holds th[scope=row]{{{fx('body-small', weight='700')}}}"

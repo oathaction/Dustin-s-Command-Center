@@ -63,7 +63,7 @@
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
   "work/build/guide/specimens/manifest-systems.json": 91342,
-  "work/build/guide/specimens/s-26-token-table.html": 381272,
+  "work/build/guide/specimens/s-26-token-table.html": 381796,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
   "work/build/guide/specimens/manifest-editor.json": 68073,
@@ -213,13 +213,13 @@
   "work/build/guide/chapters/22-newsletter-and-email.json": 42267,
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
   "work/build/guide/chapters/24-reports.json": 40303,
-  "work/build/guide/specimens/manifest-reports.json": 13108,
+  "work/build/guide/specimens/manifest-reports.json": 13118,
   "work/build/guide/specimens/s-20-6-correct.html": 3571,
   "work/build/guide/specimens/s-20-7-correct.html": 3634,
   "work/build/guide/specimens/s-20-8-correct.html": 3649,
   "work/build/guide/specimens/manifest-web.json": 16486,
   "work/build/guide/chapters/20-web.json": 45786,
-  "work/build/guide/specimens/s-02-holds.html": 9228,
+  "work/build/guide/specimens/s-02-holds.html": 9155,
   "work/build/guide/chapters/21-atlas.json": 55948,
   "work/build/guide/specimens/s-21-home.html": 3030,
   "work/build/guide/specimens/s-21-reform.html": 3044,
@@ -227,7 +227,7 @@
   "work/build/guide/specimens/s-21-loop.html": 3038,
   "work/build/guide/specimens/s-21-14-correct.html": 2648,
   "work/build/guide/specimens/manifest-atlas.json": 18667,
-  "work/build/guide/specimens/s-24-1-correct.html": 2325,
+  "work/build/guide/specimens/s-24-1-correct.html": 2335,
   "work/build/guide/specimens/s-13-opener.html": 5572,
   "work/build/guide/chapters/11-icons.json": 77076,
   "work/build/guide/specimens/s-11-1-correct.html": 13979,
@@ -305,7 +305,7 @@
   "work/build/guide/shell/guide-shell.css": 91571,
   "work/build/guide/shell/guide-shell.js": 50397,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
-  "work/build/guide/specimens/s-26-opener.html": 10942,
+  "work/build/guide/specimens/s-26-opener.html": 11018,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
   "work/build/guide/specimens/s-26-5-failure.html": 2337
  },
@@ -1711,6 +1711,63 @@
      "path": "work/build/guide/specimens/s-26-5-failure.html",
      "before": 2324,
      "after": 2337
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:35:03Z",
+   "owner": "EC",
+   "label": "S7 (the creative director's review): names in the table's Copy lines are code and stay whole",
+   "bytes": 524,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-token-table.html",
+     "before": 381272,
+     "after": 381796
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:35:03Z",
+   "owner": "EC",
+   "label": "S7, and the fix of the opener's long names on a phone: names in the answer and in Copy's line stay whole where the line has room",
+   "bytes": 76,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 10942,
+     "after": 11018
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:35:29Z",
+   "owner": "ED",
+   "label": "S8 (the creative director's: s-02-holds says its opening line once)",
+   "bytes": -73,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-02-holds.html",
+     "before": 9228,
+     "after": 9155
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:35:29Z",
+   "owner": "ED",
+   "label": "S10 (the creative director's: Rule 24.1's key, part first in all six labels)",
+   "bytes": 20,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-24-1-correct.html",
+     "before": 2325,
+     "after": 2335
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-reports.json",
+     "before": 13108,
+     "after": 13118
     }
    ]
   }

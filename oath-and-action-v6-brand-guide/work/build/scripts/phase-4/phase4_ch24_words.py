@@ -1109,16 +1109,17 @@ R['24.1'] = {
     # description cannot part.
     # The kit's drawing shades the rail's three columns and the nine beside them, so the fifth label says what the nine
     # are by Rule 24.1's own rows: eight for running text and the one left empty beside the rail.
-    'labels': ['9 pt bleed', '60 pt outside', 'live area, 36 pt in', 'rail, three columns',
-               'text, eight columns, and one left empty beside the rail', '48 pt at the spine'],
+    # The creative director's S10: every label gives the part first and then its measure.
+    'labels': ['Bleed, 9 pt', 'Outside margin, 60 pt', 'Live area, 36 pt in', 'Rail, three columns',
+               'Text, eight columns, and one left empty beside the rail', 'Spine margin, 48 pt'],
     'correct_caption': ('A verso and a recto with the grid drawn over them: the trim, the bleed, the live area, the '
                         'mirrored margins and the twelve columns. Six numbered markers and the key under the drawing '
                         'give the measures.'),
     'correct_alt': ('Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at '
                     'each outside edge and 48 pt at the fold, and twelve columns across each page. Six numbered markers '
-                    'on the left page name the measures in a key under the drawing: 1, 9 pt bleed; 2, 60 pt outside; 3, '
-                    'live area, 36 pt in; 4, rail, three columns; 5, text, eight columns, and one left empty beside the rail; 6, 48 pt '
-                    'at the spine.'),
+                    'on the left page name the measures in a key under the drawing: 1, Bleed, 9 pt; 2, Outside margin, 60 pt; 3, '
+                    'Live area, 36 pt in; 4, Rail, three columns; 5, Text, eight columns, and one left empty beside the rail; 6, '
+                    'Spine margin, 48 pt.'),
     'failure_caption': ('<strong>Fails Rule 24.1.</strong> Equal margins of 54 pt put two wide margins side by side at '
                         'the fold, so the spread splits in two and the gutter outweighs the text.'),
     'failure_alt': ('Two facing pages with equal margins, the gap between them at the fold twice as wide as the margin '

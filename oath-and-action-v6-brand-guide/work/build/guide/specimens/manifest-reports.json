@@ -3,7 +3,7 @@
   "chapter": "24",
   "rule": "24.1",
   "width_px": null,
-  "alt": "Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at each outside edge and 48 pt at the fold, and twelve columns across each page. Six numbered markers on the left page name the measures in a key under the drawing: 1, 9 pt bleed; 2, 60 pt outside; 3, live area, 36 pt in; 4, rail, three columns; 5, text, eight columns, and one left empty beside the rail; 6, 48 pt at the spine.",
+  "alt": "Two facing pages of a brief under an overlay of thin lines: the trim and bleed edges, a 60 pt margin at each outside edge and 48 pt at the fold, and twelve columns across each page. Six numbered markers on the left page name the measures in a key under the drawing: 1, Bleed, 9 pt; 2, Outside margin, 60 pt; 3, Live area, 36 pt in; 4, Rail, three columns; 5, Text, eight columns, and one left empty beside the rail; 6, Spine margin, 48 pt.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A44: system).",
   "readable": true
