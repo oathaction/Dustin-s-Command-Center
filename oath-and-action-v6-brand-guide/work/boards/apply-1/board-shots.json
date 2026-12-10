@@ -1,13 +1,13 @@
 {
  "builds": {
   "after": {
-   "bytes": 15419049,
-   "label": "the strict build of 03:59 UTC",
+   "bytes": 15419889,
+   "label": "the strict build of 05:33 UTC",
    "missing": 0,
-   "path": "/tmp/claude-0/s/452455676017/scratchpad/a1/build1/guide.html",
-   "ran": "2026-12-10T04:52:50.290Z",
-   "sha256": "7577c01ab7ecb183d024574e3490721f61d2e6b2aa5b62d3ba39fb0882d3bcb0",
-   "taken": 67
+   "path": "/tmp/claude-0/s/452455676017/scratchpad/a1/build2/guide.html",
+   "ran": "2026-12-10T05:37:03.029Z",
+   "sha256": "41feaf64bf0cbd5c54ed1b0f830d8aaa55a99d9c3644155c1af3ab4bbd1cdf78",
+   "taken": 69
   },
   "before": {
    "bytes": 15400153,
@@ -295,34 +295,34 @@
   "img/20261210_Ch02-Holds-After-1440.webp": {
    "box": [
     867,
-    1211
+    1190
    ],
    "css": [
     875,
-    1219
+    1198
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     1748,
-    2438
+    2396
    ],
    "side": "after"
   },
   "img/20261210_Ch02-Holds-After-390.webp": {
    "box": [
     350,
-    1666
+    1624
    ],
    "css": [
     350,
-    1666
+    1624
    ],
    "dsf": 1,
    "measure": null,
    "px": [
     350,
-    1666
+    1624
    ],
    "side": "after"
   },
@@ -542,7 +542,7 @@
      "h": 1798.6,
      "hidden": false,
      "left": 286.7,
-     "top": 420267.6,
+     "top": 420206.6,
      "w": 866.7
     }
    },
@@ -555,7 +555,7 @@
   "img/20261210_Ch11-Marks-After-390.webp": {
    "box": [
     350,
-    2905
+    2884
    ],
    "css": [
     350,
@@ -564,10 +564,10 @@
    "dsf": 1,
    "measure": {
     "plate": {
-     "h": 2905.1,
+     "h": 2884.1,
      "hidden": false,
      "left": 20,
-     "top": 555902.5,
+     "top": 555860.5,
      "w": 350
     }
    },
@@ -945,7 +945,7 @@
      "h": 2552.8,
      "hidden": false,
      "left": 286.7,
-     "top": 1448941.8,
+     "top": 1448880.8,
      "w": 866.7
     }
    },
@@ -970,7 +970,7 @@
      "h": 2584.5,
      "hidden": false,
      "left": 20,
-     "top": 1890094.1,
+     "top": 1890055.1,
      "w": 350
     }
    },
@@ -1045,7 +1045,7 @@
      "h": 9971.6,
      "hidden": false,
      "left": 286.7,
-     "top": 1448941.8,
+     "top": 1448880.8,
      "w": 866.7
     }
    },
@@ -1070,7 +1070,7 @@
      "h": 2177.7,
      "hidden": false,
      "left": 286.7,
-     "top": 1485498.6,
+     "top": 1485437.6,
      "w": 866.7
     }
    },
@@ -1176,17 +1176,17 @@
   "img/20261210_Ch26-Copy-Row-After-1440.webp": {
    "box": [
     945,
-    221
+    246
    ],
    "css": [
     957,
-    233
+    258
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     1912,
-    464
+    514
    ],
    "side": "after"
   },
@@ -1210,17 +1210,17 @@
   "img/20261210_Ch26-Copy-Status-After-1440.webp": {
    "box": [
     945,
-    144
+    146
    ],
    "css": [
     957,
-    156
+    158
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     1912,
-    312
+    316
    ],
    "side": "after"
   },
@@ -1380,51 +1380,51 @@
   "img/20261210_Ch26-Opener-Changed-After-1440.webp": {
    "box": [
     867,
-    324
+    351
    ],
    "css": [
     875,
-    332
+    359
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     1748,
-    664
+    718
    ],
    "side": "after"
   },
   "img/20261210_Ch26-Opener-Changed-After-390.webp": {
    "box": [
     350,
-    695
+    682
    ],
    "css": [
     358,
-    704
+    691
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     716,
-    1406
+    1380
    ],
    "side": "after"
   },
   "img/20261210_Ch26-Opener-Copied-After-390.webp": {
    "box": [
     350,
-    598
+    602
    ],
    "css": [
     358,
-    606
+    610
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     716,
-    1212
+    1220
    ],
    "side": "after"
   },
@@ -1499,17 +1499,17 @@
   "img/20261210_Ch26-Worked-Rows-After-1440.webp": {
    "box": [
     755,
-    875
+    656
    ],
    "css": [
     767,
-    887
+    668
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     1534,
-    1774
+    1336
    ],
    "side": "after"
   },
@@ -1682,6 +1682,20 @@
    ],
    "side": "before"
   },
+  "img/20261210_Cover-Foot-After-1280.webp": {
+   "box": null,
+   "css": [
+    1280,
+    800
+   ],
+   "dsf": 2,
+   "measure": null,
+   "px": [
+    2560,
+    1600
+   ],
+   "side": "after"
+  },
   "img/20261210_Cover-Foot-After-1440.webp": {
    "box": null,
    "css": [
@@ -1739,6 +1753,23 @@
    "side": "before"
   },
   "img/20261210_Find-Bar-After-1440.webp": {
+   "box": [
+    360,
+    44
+   ],
+   "css": [
+    384,
+    68
+   ],
+   "dsf": 2,
+   "measure": null,
+   "px": [
+    766,
+    136
+   ],
+   "side": "after"
+  },
+  "img/20261210_Find-Focus-After-1440.webp": {
    "box": [
     360,
     44
@@ -2091,17 +2122,17 @@
   "img/20261210_Skip-This-Specimen-After-1440.webp": {
    "box": [
     867,
-    60
+    63
    ],
    "css": [
     887,
-    80
+    83
    ],
    "dsf": 2,
    "measure": null,
    "px": [
     1772,
-    160
+    166
    ],
    "side": "after"
   },
