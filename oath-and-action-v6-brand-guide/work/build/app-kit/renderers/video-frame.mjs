@@ -34,7 +34,8 @@
 // builds [{n, name}] (A38: a clean frame for each build state). A dd4 chart view draws the chart as it stands at its own
 // time (the words' frames.<view>.time): a row is built from the second the first cue that names it starts, in the view's
 // own cut's list. Its clean_name is then the whole chart, the last state, and the build state it shows is its clean twin.
-// A build's name may carry its row's time as At-M-SS, which the kit holds to the cue list. A wide chart view's question {x, top, px, style} (the
+// A build's name may carry its row's time as At-M-SS, which the kit holds to the cue list. The words' build_alts
+// {<cut>: {<rows built>: alt}} give each state frame its alt in the manifest, {at} standing for the state's time. A wide chart view's question {x, top, px, style} (the
 // video's question above the chart, in exported px); captions.<cut>.size and .lh (a cut's caption type); the words'
 // cues_landscape (the wide cut's own cue list; without it both cuts share cues); captions.<cut>.width (the px a caption
 // line may run, read against each line as drawn).
@@ -1119,7 +1120,10 @@ async function render_dd4(spec) {
       }
       if (v.builds) {
         const open = (cue_lists[ori].find((c) => c.frame === 'chart') || { start: 0 }).start;
-        builds = { full: shown, whole: dr.svg, state, rows: (spec.build_order || []).length, open: mmss(open), whole_at: land && land.length ? mmss(land[land.length - 1]) : null,
+        // the editor's M52: each state frame's alt, by its cut and the count of rows built, with the state's time set in
+        const alts = (W.build_alts || {})[ori] || {};
+        const alt_of = (n, at) => (alts[n] ? { alt: String(alts[n]).replace(/\{at\}/g, at) } : {});
+        builds = { alt_of, full: shown, whole: dr.svg, state, rows: (spec.build_order || []).length, open: mmss(open), whole_at: land && land.length ? mmss(land[land.length - 1]) : null,
           states: v.builds.map((b) => ({ ...b, at: b.n && land ? mmss(land[b.n - 1]) : mmss(open), svg: chart_build(dr.svg, dr.spec, spec.build_order || [], b.n) })) };
         for (const b of builds.states) {
           const m = String(b.name).match(/-At-(\d+)-(\d\d)-/);
@@ -1525,7 +1529,7 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
       const file = stem_new(v.clean_name) + '.png';
       await shoot('clean', '[data-vf21-part="captions"]{visibility:hidden!important}', file, false, part ? v.html.replace(B.full, () => B.whole) : v.html);
       for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png,
-        ...(part ? { build: B.rows, at: B.whole_at, note: `The whole chart, all ${B.rows} rows built, as it stands from ${B.whole_at}, with no caption drawn. It is the last of the chart’s build states.` }
+        ...(part ? { build: B.rows, at: B.whole_at, ...B.alt_of(B.rows, B.whole_at), note: `The whole chart, all ${B.rows} rows built, as it stands from ${B.whole_at}, with no caption drawn. It is the last of the chart’s build states.` }
           : { note: 'The frame for the edit, with no caption drawn. The captioned frame shows where the player’s captions land.' }) });
       if (part && twin) jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: path.join(o.exports, stem_new(twin.name) + '.png'), box: parts.chart, file, build: B.rows });
       else if (!part) jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: shot, box: parts.captions, file });
@@ -1551,7 +1555,7 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
       const file = stem_new(b.name) + '.png';
       await shoot(`build-${b.n}`, '[data-vf21-part="captions"]{visibility:hidden!important}', file, false, v.html.replace(v.builds.full, () => b.svg));
       const shows = part && b === twin;
-      for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png, build: b.n, build_of: rec.clean_png, at: b.at,
+      for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png, build: b.n, build_of: rec.clean_png, at: b.at, ...v.builds.alt_of(b.n, b.at),
         note: (b.n ? `The chart at ${b.at} with ${b.n} of its ${v.builds.rows} rows built, in the voice’s order, with no caption drawn.` : `The chart as it opens at ${b.at}, before a row is built, with no caption drawn.`)
           + ` The last state is ${rec.clean_png}.` + (shows ? ` The captioned frame ${rec.png} shows this state.` : '') });
       // the state the captioned frame shows is read against that frame, as any clean frame is; every other against the whole chart

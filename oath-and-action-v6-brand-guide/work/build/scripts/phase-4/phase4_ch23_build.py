@@ -1155,6 +1155,41 @@ _A38F['1080-s04-short']['alt'] = (
     'closed captions, drawn to show where they land. The short source line reads '
     f'“{PAGES["A38"]["source_short"]}” The captions read “{" ".join(_A38F["1080-s04-short"]["caption"])}”.')
 
+# Apply 2, B32 (the editor's M52, December 10, 2026): an alt for each build-state frame of each cut, by the count of rows
+# built. Each clause follows "Chart S04 shows" in M44's form, rows in the chart's order, each figure read from S04's
+# rows; the whole chart takes the chart's own alt, as the chart kit's spec holds it. The frame's time, size, question
+# and source line go round the clause as in the captioned frames' alts; {at} is the time the kit reads from the cue
+# list. A state frame draws no caption, so its alt names none (Engineer M's joining of the editor's sentences).
+if 'No clear change' not in _ROWW['65_and_over']:
+    stop('s04.json', 'the 65 and over row no longer reads “No clear change”, which the build states’ alts say')
+_R24 = {a: _f1(_S04_RATES[a]) for a in S04['spec']['where']['age_group']}
+_B_HEAD = 'reported voting by age group on a scale from 40 to 80 percent, '
+_B_FIRST = (f'18 to 24, an open dot at {_R20["18_to_24"]} for 2020 and a solid dot at {_R24["18_to_24"]} for 2024, down '
+            f'{_D24} points')
+_B_OLD = f'65 and over, {_R20["65_and_over"]} for 2020 and {_R24["65_and_over"]} for 2024, no clear change'
+_S04_STATES = {
+    '0': (_B_HEAD + f'before the voice has built a row: the open dot for 2020 alone at {_R20["18_to_24"]} for 18 to 24, '
+          f'{_R20["25_to_44"]} for 25 to 44, {_R20["45_to_64"]} for 45 to 64 and {_R20["65_and_over"]} for 65 and over'),
+    '1': _S04_BUILT_1,
+    '2': (_B_HEAD + f'as the voice has built it so far: {_B_FIRST}; {_B_OLD}; and the open dot for 2020 alone at '
+          f'{_R20["25_to_44"]} for 25 to 44 and {_R20["45_to_64"]} for 45 to 64'),
+    '3': (_B_HEAD + f'as the voice has built it so far: {_B_FIRST}; 25 to 44, {_R20["25_to_44"]} for 2020 and '
+          f'{_R24["25_to_44"]} for 2024, down {_D44} points; {_B_OLD}; and the open dot for 2020 alone at '
+          f'{_R20["45_to_64"]} for 45 to 64'),
+}
+_WIDE_LEAD = ('A still from the video at {at}, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, '
+              f'the video’s question reads “{_QUESTION}” ')
+_WIDE_FOOT = f' Under the chart, its source line reads “{S04["source"]}”'
+_TALL_LEAD = 'A still from the video at {at}, an upright frame 1,080 by 1,920 px. '
+_TALL_FOOT = (' Under the chart, a Charcoal band holds a short source line. The short source line reads '
+              f'“{PAGES["A38"]["source_short"]}”')
+PAGES['A38']['build_alts'] = {
+    'landscape': {**{n: _WIDE_LEAD + f'Chart S04 shows {c}.' + _WIDE_FOOT for n, c in _S04_STATES.items()},
+                  '4': _WIDE_LEAD + S04['alt'] + _WIDE_FOOT},
+    'vertical': {**{n: _TALL_LEAD + f'Chart S04 shows {c}.' + _TALL_FOOT for n, c in _S04_STATES.items()},
+                 '4': _TALL_LEAD + S04['alt'] + _TALL_FOOT},
+}
+
 
 def a38_chart_state(time='0:08', cut='cues_landscape'):
     """How many rows of S04 the video has built at a time, read as the application kit reads it: a row is built from the
@@ -1646,10 +1681,12 @@ R['23.13'] = {
     # DR-373: the caption and alt follow version B's upright frame
     'correct_caption': ('Chart S04, reported voting by age, across the whole safe area of the wide frame over its whole '
                         'source line, and at the top of the upright one over a short source line, with the captions in '
-                        'their zone.' + ' The video is not yet made, so its script is Illustrative.'),
+                        'their zone. Each is a still at 0:08, when the voice has built one row.'   # the editor's M54
+                        + ' The video is not yet made, so its script is Illustrative.'),
     'correct_alt': ('Two video frames of chart S04, reported voting by age in 2020 and 2024: the wide frame with the chart '
                     'across its width and four lines of source under it, the upright frame with the chart at the top and '
-                    'a short source line on the Charcoal band, each with captions at the foot.'),
+                    'a short source line on the Charcoal band, each at 0:08 with the 18 to 24 row built and the other '
+                    'three rows showing 2020 alone, and each with captions at the foot.'),
     # DR-373 (W8): the line under the upright frame; the design director places it
     'upright_line': ('This upright frame shows a shorter source line, and the voice names the source. The chart’s whole '
                      'source line runs word for word in the video’s description, in its transcript and on the chart’s '
@@ -1828,10 +1865,12 @@ R['23.19'] = {
               ('Chart', 'The chart kit’s own drawing at 236 px on the layout, nothing redrawn; its red line the photo’s one '
                         'working red'),
               ('Record line', 'Under the chart, two lines, clear of the sign-off by 14 px or more'),
-              ('Place', '“2 of 5”, in the label style, 48 px over the wordmark'),
+              # Apply 2 (the editor's S67; the design director's ruling L4): the chart's photo keeps the lockmark alone
+              ('Place', '“2 of 5”, in the label style, 48 px over the wordmark; on the chart’s photo, at the safe area’s foot'),
               ('Band', 'Charcoal, y 1,380 to 1,920, carrying nothing'),
               ('Sign-off', 'The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons, with our wordmark on its row at '
-                           'x 120')],
+                           'x 120. The chart’s photo keeps the lockmark alone, since its record line leaves the wordmark’s '
+                           'row no room')],
     'builders': ['Read each photo alone at 390 px wide, then read the description without the photos.',
                  'For another chart, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A photo carousel”, which names the '
                  'content file’s keys, the command and both checks.'],

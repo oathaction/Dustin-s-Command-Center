@@ -754,7 +754,7 @@ R['16.10'] = {
                 'sentence outward.',
     # DR-380 (board 2, B1): W1's caption sentence, the alt's 0:03 and the 0:03 and 0:50 rows below
     'correct_caption': 'A storyboard for a one-minute video on chart S04. Dustin asks the question over the title frame '
-                       'from 0:00 to 0:03, and the step comes at 0:50. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source '
+                       'from 0:00 to 0:03, he leads to the step from 0:50, and the end frame gives the step from 0:56. We drew the 0:08 and 0:30 frames at 1920 by 1080 px, with the chart, its source '
                        'line and the captions, and our exports keep them at that size. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.10.</strong> The question arrives at 0:21, after an animated logo and a '
                        'greeting, so a viewer who scrolls on never learns what the video answers.',
