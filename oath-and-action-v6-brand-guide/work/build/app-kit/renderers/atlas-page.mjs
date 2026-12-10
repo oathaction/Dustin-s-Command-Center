@@ -1191,8 +1191,9 @@ ${W} .wa-hubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;grid-aut
 ${at(BP.desktop, `${W} .wa-hubs{grid-template-columns:repeat(5,minmax(0,1fr))}`)}
 ${W} .wa-qs{display:flex;flex-direction:column;gap:8px}
 /* Apply 2 (the creative director's M2): where the five groups share a row every label keeps two lines of height, so the
-   five first boxes share one top edge. S5: the boxes stand on the labels' edge, so a box's focus ring draws inside it */
-${at(BP.desktop, `${W} .wa-hub>.lab{min-height:2lh}`)}
+   five first boxes share one top edge; the height is rounded up to a whole pixel, so what follows the row starts on
+   one. S5: the boxes stand on the labels' edge, so a box's focus ring draws inside it */
+${at(BP.desktop, `${W} .wa-hub>.lab{min-height:round(up,2lh,1px)}`)}
 ${W} button.wa-q:focus-visible{outline-offset:calc(-1 * var(--oa-border-width-focus-ring))}
 ${W} .wa-q{width:100%;justify-content:flex-start;text-align:left;min-height:var(--oa-size-target-touch);padding:8px 12px;${type_css('body-small')}}
 /* the pressed look is chapter 18's own (the check, bold words, a 2 px edge); How to read's sample draws the same look */

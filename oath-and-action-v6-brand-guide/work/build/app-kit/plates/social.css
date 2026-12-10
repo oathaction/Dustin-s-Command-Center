@@ -104,6 +104,7 @@
 .sp-band--named{padding-top:162px}
 .sp-wm{position:absolute;left:64px;top:64px;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
 .sp-fig--fit{margin-top:64px !important;white-space:nowrap}
+.sp-fig-1{font-variant-numeric:proportional-nums}
 
 .sh{position:relative;width:1200px;height:630px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
 .sh p{margin:0}

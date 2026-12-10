@@ -591,9 +591,9 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 85811,
-  "placed": 61924,
-  "rules_kept": 482,
+  "full": 86779,
+  "placed": 62112,
+  "rules_kept": 484,
   "rules_dropped": 107,
   "frames_same": 62
  },
