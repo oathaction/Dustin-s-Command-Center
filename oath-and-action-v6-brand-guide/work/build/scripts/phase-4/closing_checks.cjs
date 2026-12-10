@@ -20,10 +20,14 @@
 //  5. The working email (A24's HTML) at 600 and 375 px, with images on and off: every link and every word still there,
 //     each image's alt text present, no sideways scroll, axe at 0 violations, and the file under Gmail's 102 KB clip.
 //  6. The video's transcript page: axe at 0 violations.
-//  7. The report reader on the guide page (Rule 24's opener) at 1,440 and 390 px: every control reached by Tab and
-//     named; Next turns the page and the status line says so; Previous then leaves its disabled state; the size radios
-//     answer the arrow keys. The page is opened as a reader's browser gets it (Apply 1, Engineer S's contract C4: the
-//     loading aid on, and the check waits for its pass to end).
+//  7. The report reader on the guide page (chapter 24's opener) at 1,440 and 390 px, as Apply 2's B38 built it: every
+//     Tab stop in the figure named and marked, with one stop each for Previous, Next, the page select and the step's
+//     button; the "Page size" group shown behind one stop where the view is 816 px or wider and absent under that; from
+//     48em a named toolbar of thumbnails, one a page, behind one Tab stop, whose arrow keys, Home and End move inside it
+//     and whose Enter turns the page, and no toolbar under 48em; Next turns the page, the status line says so, Previous
+//     leaves its disabled state and the select follows; the arrow keys on the select turn the page and keep the focus;
+//     the step's button goes to the page it names. The page is opened as a reader's browser gets it (Apply 1, Engineer
+//     S's contract C4: the loading aid on, and the check waits for its pass to end).
 // Apply 2 (Engineer W; the accessibility lead's R9, R10 and R11):
 //  8. Forced colors (FE10-05): each web and atlas page at 1,440 and 390 px in a light and in a dark contrast theme,
 //     captured one window at a time (a full-page capture draws the page's own ground where the browser gives the
@@ -402,7 +406,7 @@ async function shot(page, name) {
     results.transcript = { file: TRANSCRIPT, axe: await axe(page, TRANSCRIPT), refs: await refs(page, `${TRANSCRIPT} references`) };
     await ctx.close();
   }
-  // 7: the report reader on the guide page
+  // 7: the report reader on the guide page, as B38 built it (Apply 2)
   if (GUIDE) {
     for (const w of [1440, 390]) {
       const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
@@ -415,51 +419,113 @@ async function shot(page, name) {
       if (w === 1440) results.guide_refs = await refs(page, 'the guide, references');
       const where = `reader ${w}`;
       const r = results.reader[w] = {};
-      // start the walk from the element just before the reader, so Tab enters it as a reader would
-      const ok = await page.evaluate(() => {
-        const rd = document.querySelector('.oa-spreads');
-        if (!rd) return false;
+      // chapter 24's opener holds the reader; its thumbnails stand in the figure beside the reader's own element, so the
+      // figure is the walk's ground. The walk starts just before the figure, so Tab enters it as a reader would
+      const FIG = '#fig-s-24-opener';
+      const facts = await page.evaluate((FIG) => {
+        const fig = document.querySelector(FIG), rd = fig && fig.querySelector('.oa-spreads');
+        if (!rd) return null;
         rd.scrollIntoView({ block: 'center' });
         const t = document.createElement('button'); t.id = 'closing-check-start'; t.textContent = 'start';
-        rd.parentNode.insertBefore(t, rd); t.focus();
-        return true;
-      });
-      if (!ok) { fail(where, 'no reader on the page'); await ctx.close(); continue; }
+        fig.parentNode.insertBefore(t, fig); t.focus();
+        const shown = (e) => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+        const bar = fig.querySelector('.oa-spreads-thumbs');
+        const thumbs = bar ? [...bar.querySelectorAll('.oa-spreads-thumb')] : [];
+        const go = fig.querySelector('select.oa-spreads-goto'), step = fig.querySelector('.oa-spreads-step');
+        const st = fig.querySelector('.oa-spreads-status');
+        return { view: fig.querySelector('.oa-spreads-view').clientWidth, from_48em: matchMedia('(min-width: 48em)').matches,
+          pages: +(((st ? st.textContent : '').match(/of (\d+)/) || [])[1] || 0),
+          toolbar: shown(bar) ? { role: bar.getAttribute('role'), name: bar.getAttribute('aria-label') || '', thumbs: thumbs.length, tab_stops: thumbs.filter((x) => x.tabIndex === 0).length } : null,
+          sizes: [...fig.querySelectorAll('.oa-spreads-size-input')].filter(shown).length,
+          goto: shown(go) ? { name: (go.getAttribute('aria-label') || (go.labels && go.labels[0] ? go.labels[0].textContent : '')).replace(/\s+/g, ' ').trim(), options: go.options.length } : null,
+          step: shown(step) ? (step.getAttribute('aria-label') || step.textContent).replace(/\s+/g, ' ').trim() : null };
+      }, FIG);
+      if (!facts) { fail(where, 'no reader in chapter 24’s opener'); await ctx.close(); continue; }
+      r.facts = facts;
       const stops = [];
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 20; i++) {
         await page.keyboard.press('Tab');
-        const s = await page.evaluate(() => {
-          const e = document.activeElement, rd = document.querySelector('.oa-spreads');
-          if (!rd.contains(e)) return null;
+        const s = await page.evaluate((FIG) => {
+          const e = document.activeElement;
+          if (!document.querySelector(FIG).contains(e)) return null;
           const cs = getComputedStyle(e);
           const name = (e.getAttribute('aria-label') || (e.labels && e.labels[0] && e.labels[0].textContent) || e.innerText || '').replace(/\s+/g, ' ').trim();
-          return { cls: e.className, name, mark: (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' };
-        });
+          return { cls: String(e.className), tag: e.tagName, name, mark: (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || cs.boxShadow !== 'none' };
+        }, FIG);
         if (!s) break;
         stops.push(s);
         if (!s.name) fail(where, `reader stop ${stops.length} (${s.cls}) has no name`);
         if (!s.mark) fail(where, `reader stop ${stops.length} (${s.cls}) draws no focus mark`);
       }
       r.stops = stops;
-      const names = stops.map((s) => s.cls).join(' ');
-      for (const c of ['oa-spreads-prev', 'oa-spreads-next', 'oa-spreads-size-input', 'oa-spreads-view']) {
-        if (!names.includes(c) && c !== 'oa-spreads-view') fail(where, `Tab never reached .${c}`);
+      const count = (c) => stops.filter((s) => s.cls.split(/\s+/).includes(c)).length;
+      for (const c of ['oa-spreads-prev', 'oa-spreads-next', 'oa-spreads-goto', 'oa-spreads-step']) {
+        if (count(c) !== 1) fail(where, `Tab stopped on .${c} ${count(c)} time(s); the reader gives it one stop`);
       }
-      const status = () => page.evaluate(() => { const s = document.querySelector('.oa-spreads [role="status"], .oa-spreads [aria-live]'); return s ? s.textContent.replace(/\s+/g, ' ').trim() : ''; });
-      const before = await status();
-      await page.focus('.oa-spreads-next');
-      await page.keyboard.press('Enter');
-      await page.waitForTimeout(400);
-      const after = await status();
-      const prev = await page.evaluate(() => document.querySelector('.oa-spreads-prev').getAttribute('aria-disabled'));
-      r.turn = { before, after, prev_disabled_after: prev };
-      if (!after || after === before) fail(where, `Next: the status line read "${before}" and then "${after}"`);
-      if (prev === 'true') fail(where, 'Previous stayed disabled after a turn');
-      await page.focus('.oa-spreads-size-input[value="fit"]');
-      await page.keyboard.press('ArrowRight');
-      const size = await page.evaluate(() => (document.querySelector('.oa-spreads-size-input:checked') || {}).value);
-      r.size_after_arrow = size;
-      if (size !== 'full') fail(where, `the size radios: ArrowRight left "${size}"`);
+      // the "Page size" group: offered where the view can hold a page at 816 px, absent under that
+      const sized = facts.view >= 816;
+      if (sized && (facts.sizes !== 2 || count('oa-spreads-size-input') !== 1)) fail(where, `the view is ${facts.view} px wide: ${facts.sizes} size choice(s) shown and ${count('oa-spreads-size-input')} Tab stop(s) among them; the group shows two choices behind one stop`);
+      if (!sized && (facts.sizes || count('oa-spreads-size-input'))) fail(where, `the view is ${facts.view} px wide, under 816: ${facts.sizes} size choice(s) shown and ${count('oa-spreads-size-input')} Tab stop(s) among them; the group is absent there`);
+      // the thumbnails: a named toolbar from 48em, one thumbnail a page, one Tab stop for all of them
+      if (facts.from_48em) {
+        const t = facts.toolbar;
+        if (!t) fail(where, 'no toolbar of thumbnails from 48em');
+        else if (t.role !== 'toolbar' || !t.name || t.thumbs !== facts.pages || t.tab_stops !== 1 || count('oa-spreads-thumb') !== 1) fail(where, `the thumbnails: role "${t.role}", name "${t.name}", ${t.thumbs} thumbnail(s) for ${facts.pages} pages, ${t.tab_stops} in the Tab order, ${count('oa-spreads-thumb')} stop(s) in the walk`);
+      } else if (facts.toolbar || count('oa-spreads-thumb')) fail(where, 'under 48em the page shows the toolbar of thumbnails');
+      // "Go to page": a named select with one option a page
+      if (!facts.goto) fail(where, 'no page select');
+      else if (!facts.goto.name || facts.goto.options !== facts.pages) fail(where, `the page select: name "${facts.goto.name}", ${facts.goto.options} option(s) for ${facts.pages} pages`);
+      const stepPage = facts.step ? +((facts.step.match(/page (\d+)/) || [])[1] || 0) : 0;
+      if (!stepPage) fail(where, `the step's button names no page ("${facts.step}")`);
+      const state = () => page.evaluate((FIG) => {
+        const fig = document.querySelector(FIG), e = document.activeElement, st = fig.querySelector('.oa-spreads-status'), go = fig.querySelector('select.oa-spreads-goto');
+        const thumbs = [...fig.querySelectorAll('.oa-spreads-thumb')];
+        return { status: st ? st.textContent.replace(/\s+/g, ' ').trim() : '', select: go ? go.value : null, focus: String(e.className).split(/\s+/)[0] || e.tagName, thumb: thumbs.indexOf(e) + 1,
+          prev_disabled: fig.querySelector('.oa-spreads-prev').getAttribute('aria-disabled'), size: (fig.querySelector('.oa-spreads-size-input:checked') || {}).value };
+      }, FIG);
+      // the pages the status line names: one page, or the two of a spread ("Pages 2 and 3 of 20")
+      const at = (s) => ((s.status.match(/Pages? (\d+)(?: and (\d+))? of/) || []).slice(1).filter(Boolean)).map(Number);
+      const press = async (key) => { await page.keyboard.press(key); await page.waitForTimeout(300); return state(); };
+      const before = await state();
+      // Next turns the page, the status line says so, Previous leaves its disabled state and the select follows
+      await page.focus(`${FIG} .oa-spreads-next`);
+      const next = await press('Enter');
+      r.next = { before: before.status, after: next.status, prev_disabled_after: next.prev_disabled, select: next.select };
+      if (!next.status || next.status === before.status) fail(where, `Next: the status line read "${before.status}" and then "${next.status}"`);
+      if (next.prev_disabled === 'true') fail(where, 'Previous stayed disabled after a turn');
+      if (facts.goto && !at(next).includes(+next.select)) fail(where, `after Next the status line reads "${next.status}" and the select holds "${next.select}"`);
+      // the select: the arrow keys turn the page (two presses, so a spread of two pages turns too) and the focus stays on it
+      if (facts.goto) {
+        await page.focus(`${FIG} select.oa-spreads-goto`);
+        await press('ArrowDown');
+        const sel = await press('ArrowDown');
+        r.select = { status: sel.status, value: sel.select, focus: sel.focus };
+        if (+sel.select !== +next.select + 2 || !at(sel).includes(+sel.select) || sel.status === next.status) fail(where, `the select, ArrowDown twice from "${next.select}": the status line read "${next.status}" and then "${sel.status}", and the select holds "${sel.select}"`);
+        if (sel.focus !== 'oa-spreads-goto') fail(where, `the select lost the focus to .${sel.focus} when it turned the page`);
+      }
+      // the step's button goes to the page it names
+      if (stepPage) {
+        await page.focus(`${FIG} .oa-spreads-step`);
+        const st = await press('Enter');
+        r.step = { name: facts.step, status: st.status };
+        if (!at(st).includes(stepPage)) fail(where, `the step's button names page ${stepPage}; the status line then read "${st.status}"`);
+      }
+      // the thumbnails: the arrow keys, Home and End move inside the toolbar, and Enter turns to the thumbnail's page
+      if (facts.toolbar) {
+        await page.focus(`${FIG} .oa-spreads-thumb[tabindex="0"]`);
+        const home = await press('Home'), right = await press('ArrowRight'), end = await press('End'), left = await press('ArrowLeft');
+        const enter = await press('Enter');
+        r.thumbs = { home: home.thumb, right: right.thumb, end: end.thumb, left: left.thumb, enter: { status: enter.status, thumb: enter.thumb } };
+        if (home.thumb !== 1 || right.thumb !== 2 || end.thumb !== facts.toolbar.thumbs || left.thumb !== facts.toolbar.thumbs - 1) fail(where, `the thumbnails' keys: Home, Right, End and Left put the focus on thumbnails ${[home.thumb, right.thumb, end.thumb, left.thumb].join(', ')} of ${facts.toolbar.thumbs}`);
+        if (!at(enter).includes(left.thumb) || enter.thumb !== left.thumb) fail(where, `Enter on thumbnail ${left.thumb}: the status line read "${enter.status}" and the focus stood on thumbnail ${enter.thumb}`);
+      }
+      // the size choice, where the view offers it: an arrow key moves between the two
+      if (sized && facts.sizes === 2) {
+        await page.focus(`${FIG} .oa-spreads-size-input[value="fit"]`);
+        const size = await press('ArrowRight');
+        r.size_after_arrow = size.size;
+        if (size.size !== 'full') fail(where, `the size choice: ArrowRight left "${size.size}"`);
+      }
       await ctx.close();
     }
   }

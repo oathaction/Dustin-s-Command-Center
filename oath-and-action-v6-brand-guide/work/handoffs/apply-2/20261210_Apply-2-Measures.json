@@ -94,8 +94,8 @@
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
   "work/build/app-kit/plates/web-site.css": 65509,
-  "work/build/app-kit/plates/a38.json": 84445,
-  "work/build/app-kit/plates/a21.json": 69068,
+  "work/build/app-kit/plates/a38.json": 81092,
+  "work/build/app-kit/plates/a21.json": 65496,
   "work/build/guide/chapters/16-photography.json": 58171,
   "work/build/guide/specimens/manifest-photography.json": 14075,
   "work/build/guide/specimens/s-16-10-correct.html": 4278,
@@ -165,7 +165,7 @@
   "work/build/guide/specimens/s-18-06-anatomy.html": 11526,
   "work/build/guide/specimens/s-18-14-anatomy.html": 4514,
   "work/build/guide/chapters/23-social-and-video.json": 82887,
-  "work/build/guide/specimens/manifest-social.json": 36628,
+  "work/build/guide/specimens/manifest-social.json": 36745,
   "work/build/app-kit/plates/a30.json": 21947,
   "work/build/app-kit/plates/a31.json": 25657,
   "work/build/app-kit/plates/a32.json": 78160,
@@ -231,10 +231,10 @@
   "work/build/app-kit/plates/a44.json": 406611,
   "work/build/app-kit/plates/a03.json": 0,
   "work/build/guide/specimens/s-23-11-failure.html": 2422,
-  "work/build/guide/specimens/s-23-13-failure.html": 9478,
+  "work/build/guide/specimens/s-23-13-failure.html": 7814,
   "work/build/guide/specimens/s-23-14-failure.html": 2503,
   "work/build/guide/shell/guide-shell.css": 96232,
-  "work/build/guide/specimens/s-23-files.html": 13632,
+  "work/build/guide/specimens/s-23-files.html": 13680,
   "work/build/guide/specimens/s-23-captions.html": 5057,
   "work/build/guide/specimens/s-16-11-correct.html": 2894,
   "work/build/guide/specimens/s-16-11-failure.html": 2636,
@@ -1287,6 +1287,39 @@
      "path": "work/build/app-kit/plates/a21.json",
      "before": 71316,
      "after": 69068
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:59:57Z",
+   "owner": "EM",
+   "label": "B32 (FE7-01; the main session's answer to EM2-2): the frames named 0:08 and 0:11 draw the chart with one row built: A38's and A21's plates, Rule 23.13's failure plate, the files table's three renamed states of each cut",
+   "bytes": -8424,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a38.json",
+     "before": 84445,
+     "after": 81092
+    },
+    {
+     "path": "work/build/app-kit/plates/a21.json",
+     "before": 69068,
+     "after": 65496
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-13-failure.html",
+     "before": 9478,
+     "after": 7814
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-files.html",
+     "before": 13632,
+     "after": 13680
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-social.json",
+     "before": 36628,
+     "after": 36745
     }
    ]
   }

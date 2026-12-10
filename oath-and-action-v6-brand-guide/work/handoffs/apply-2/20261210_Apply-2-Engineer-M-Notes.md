@@ -26,6 +26,10 @@ No video exists and none is made. B32 lands as rules, frames, cue files and a tr
 - **`README.md`: done, ES's now, 17:40 UTC**
 - 17:41 UTC: proofs read. The kit's checks: 42 of 42 views pass, 304 of 304 exports pass, 0 faults. Export compare with the start commit: 0 same, 28 moved, 19 new, 0 gone, of 47 files, each listed under Moved exports. Nothing of mine waits.
 - 17:45 UTC: these notes written; second turn ended.
+- 17:46 UTC: third turn, for the main session's answer to row EM2-2: a frame draws the chart as it stands at the frame's own time. `phase4_ch23_build.py` is mine again for this turn.
+- 17:58 UTC: built. `oa-app.mjs build A21` between two runs of chapter 16's generator (17:57), then `oa-app.mjs build A38 A39 A40 A41 A43` (17:58) and chapter 23's generator (17:59): 0 faults. The four frames named 0:08 and 0:11 draw one row built.
+- **`phase4_ch23_build.py`: done, ES's now, 18:01 UTC**
+- 18:01 UTC: proofs read: 42 of 42 views, 304 of 304 exports, export compare 0 same, 28 moved, 19 new, 0 gone, of 47. **For the data visualization lead: the state frames are captured for sign-off** at `/tmp/claude-0/s/869966954917/scratchpad/a2/EM/states/20261210_A38-Chart-Build-States-Wide.png` and `/tmp/claude-0/s/869966954917/scratchpad/a2/EM/states/20261210_A38-Chart-Build-States-Upright.png`, drawn from the exports as they stand.
 
 ## What is built
 
@@ -101,17 +105,36 @@ All in `video-frame.mjs`; its header lists the keys. A real build of A21 and A38
 - **`specs/a21-video-s04.json`:** the two upright frames in A38's upright layout (468 by 832 at scale 2.3077, the chart 286 px wide, the short source line on three lines, captions at 47 px), a still at 0:11 with the cue "down 3.7 points / from 2020."; the watermark key's place on the two wide twins.
 - **Seen** in a guide built to scratch at 17:36 UTC (`guide-t2.html`; `t2shots/`), at 1440 and 390 px on Newsprint: the storyboard (0:08 one row built, 0:30 all four, the question over both, the 0:50 cell's caption), Rule 16.11's plate with its sample file, Rule 16.13's poster, Rule 23.11's, 23.13's and 23.14's failure plates, Rule 23.12's and 23.13's plates, the caption table and the files table. No part of any runs past its box. The scratch build's own sheets of all sixteen A38 frames: `x8/sheet-wide-twins.png`, `x8/sheet-tall-twins.png`; A21's seven: `x9/sheet-wide.png`, `x9/sheet-tall.png`.
 
+### Third turn: a frame draws the chart as it stands at its own time (the main session's answer to EM2-2), built 17:58 UTC
+
+- **The rule in the kit (`video-frame.mjs`).** For a video with a `build_order`, a row counts as built from the second the first cue that names it starts, read from the frame's own cut's list (`build_times()`). Both lists give the same times: 18 to 24 at 0:08, 65 and over at 0:13, 25 to 44 at 0:21, 45 to 64 at 0:27. A chart frame draws the state at its own time (`frames.<view>.time`), cut by `chart_build()` as it was: a state leaves parts out and moves nothing. The build stops if a cut's list names no cue for a row, or names the rows in another order.
+- **The frames that changed.** A38's two chart frames named 0:08 and their safe-areas twins now show one row built. A21's two upright frames at 0:11 and their twin show one row built (`build: 1` in its content file, since A21 holds no cue list).
+- **The state frames, five a cut.** `…-Build-0-Clean-…` (the chart as it opens at 0:08), `…-Build-1-At-0-08-Clean-…`, `…-Build-2-At-0-13-Clean-…`, `…-Build-3-At-0-21-Clean-…`, and `…-Clean-…`, the whole chart, which stands from 0:27. Each of the ten is the same file, byte for byte, as the second turn's (hashes compared before and after), so the last is the whole chart of 17:32 UTC pixel for pixel. Three of each cut took a new name with their time; the kit holds a name's `At-M-SS` to the cue list and stops if they part. Each state's manifest entry names its time (`at`) and says what it shows.
+- **How each is proved inside the build.** The state a captioned frame shows is that frame's clean twin: equal to it outside the caption's box (0 pixels differ) and flat inside it. Every other state, and the whole chart, equals its reference outside the chart's box and differs inside it.
+- **The words.** In `phase4_ch23_build.py`, A38's two chart frames take alts in the editor's form for one row built (M44's clause, each figure read from S04's rows), where the kit wrote their alts before. In `phase4_ch16_build.py`, the two upright frames' alts take the same clause (`S04_BUILT_1`). Rule 23.13's failure plate draws the chart in the state its frame shows, cut by the kit's own `chart_build()` through a small node call, so the missing source line stays its one fault.
+- **Seen** in a guide built to scratch at 18:00 UTC (`guide-t3.html`; `t3shots/sheet.png`): Rule 23.13's plate and its failure plate, and Rule 16.11's failure plate, each with one row built. The state sheets above: all five states of each cut and the captioned frame.
+
 ### What waits
 
-Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:29 UTC and every plate from A22 to A49 lists it as an input, so the page build warns that A22 to A37 and A44 to A49 are older than it until their kit builds run again. My builds drew A21 and A38 to A43 after that change.
+Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UTC (the third turn) and every plate from A22 to A49 lists it as an input, so the page build warns that A22 to A37 and A44 to A49 are older than it until their kit builds run again. My builds drew A21 and A38 to A43 after that change.
 
 ## Contracts
 
-- **The manifest's new keys, for chapter 23's generator and any reader of the manifest.** A clean frame's entry carries `clean_of` (the captioned file's name) and no `view`; an overlay's carries `alpha: true`, `layer` (`name-plate`, `band` or `sign`), `layer_of` and no `view`; a build state's carries `build`, `build_of` and `clean_of`. None carries `overlay`, which still means a safe-areas twin, so `s23_files()` lists the new files and `export_of()` still returns the captioned frame for a view. A caption file's entry carries `pace`, and `check-dimensions.py` reads the pace from it. A file is entered once for each platform row it is checked against, as before.
+- **The manifest's new keys, for chapter 23's generator and any reader of the manifest.** A clean frame's entry carries `clean_of` (the captioned file's name) and no `view`; an overlay's carries `alpha: true`, `layer` (`name-plate`, `band` or `sign`), `layer_of` and no `view`; a build state's carries `build`, `build_of`, `clean_of` and, since the third turn, `at` (the time its row lands, m:ss); the whole chart's clean frame carries `build` (the row count) and `at` too. None carries `overlay`, which still means a safe-areas twin, so `s23_files()` lists the new files and `export_of()` still returns the captioned frame for a view. A caption file's entry carries `pace`, and `check-dimensions.py` reads the pace from it. A file is entered once for each platform row it is checked against, as before.
 - **`check-dimensions.py`, for Engineer W:** format `ics` is checked as your Request 5 lists it (UTF-8, CRLF line ends, 75 octets a line, `BEGIN:VCALENDAR` to `END:VCALENDAR`, `VERSION:2.0`, a `PRODID`, one `VEVENT` with `UID`, `DTSTAMP`, `DTSTART` and `SUMMARY`). Your file passes: "calendar file, 19 lines, 1 event(s)".
 - **A content file's new keys** are listed in the header of `renderers/video-frame.mjs`.
 
 ## Requests
+
+**Third turn, open:**
+
+- **For the editor: four alts I joined from your signed words, for you to read.** A38's wide chart frame at 0:08: "A still from the video at 0:08, 1,920 by 1,080 px, with the L8 monogram at its top right. Above the chart, the video’s question reads “…” Chart S04 shows reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to 24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for 2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over. Under the chart, its source line reads “…” On a Charcoal band at its foot, the player’s closed captions, drawn to show where they land: “…”." The upright one follows it with "a Charcoal band holds a short source line and then the app’s closed captions". Rule 16.11's two upright frames at 0:11 take the same built-so-far clause in place of the whole chart's figures.
+- **For the editor: the facts of the state frames, if the board wants an alt for each.** No page shows them and they carry no alt. State 0, 0:08 as the chart opens: the scale 40 to 80 percent, the four row names, the open dot for 2020 at 51.4, 62.6, 71.0 and 74.5, and "2020" over the first row. State 1, 0:08: the 18 to 24 row whole (47.7, its line, "2024", "Down 3.7 points"). State 2, 0:13: adds 65 and over (74.7, "No clear change (+0.2)"). State 3, 0:21: adds 25 to 44 (60.2, its line, "Down 2.4 points"). The whole chart, from 0:27: adds 45 to 64 (70.0, "Too close to call (−1.0)"). The wide frames carry the question, the whole source line and L8; the upright ones the short source line on the band.
+- **For the editor: words of mine in the manifest's notes.** A state's note now reads "The chart at 0:13 with 2 of its 4 rows built, in the voice’s order, with no caption drawn. The last state is <file>."; the opening state's "The chart as it opens at 0:08, before a row is built, with no caption drawn."; the whole chart's "The whole chart, all 4 rows built, as it stands from 0:27, with no caption drawn. It is the last of the chart’s build states." The state a captioned frame shows adds "The captioned frame <file> shows this state."
+- **For the editor: Rule 23.13's plate.** Its caption and alt still read true and say nothing of the build. The two frames under it now show one row built at 0:08; a clause could say so.
+- **For Engineer S: one fact for the README's video section,** which is yours: a chart frame draws the chart as it stands at its own time, a row built from the second the first cue that names it starts; a build state's name may carry that time as `At-M-SS`, and the kit holds it to the cue list. The renderer's header says the same.
+- **For the main session: six files removed from the exports folder by hand.** The kit leaves a file it no longer writes where it stood. The six state files under their second turn's names (`…-Build-1-Clean-…`, `…-Build-2-Clean-…`, `…-Build-3-Clean-…`, both cuts) were out of the manifest after the build, and I removed each once its bytes were proved equal to the file under its new name.
+- **For the main session: a state's time is its cue's start.** State 0 and state 1 both read 0:08: the chart opens at 0:08.0 and the cue that names 18 to 24 starts at 0:08.0. The cue lists hold no finer time for the moment the voice says "47.7".
 
 **Second turn, open:**
 
@@ -122,7 +145,7 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:29 UT
   2. Rule 16.11's `correct_alt` now says "with the line before, these two lines and their times" (it said "with these two lines, the next two"), since the sample shows the cue before the frame's. Its `failure_alt` reads "... the automatic captions read down 37 points from 2020."
   3. The kit writes the alts of A38's two chart frames from the chart's labels, as it has since chat 14. The wide one gained a clause of mine: "Above the chart, the video’s question: “Which age groups reported voting in 2024?”".
   4. A39's description opens with the question and then S04's title, joined by me as M34 names.
-- **For the main session and the data visualization lead: three frames are named as stills at a time when the chart is part built, and draw it whole.** A38's two chart frames carry the time 0:08 (Rule 23.13's plate prints it) and Rule 16.11's upright frame is a still at 0:11. In the video one row is built by then, as the storyboard's 0:08 cell shows. I kept them whole: Spec 9 and the main session's ruling 1 set their layout and no ruling names their state. A21's views take `build: 1` today; A38's captioned frames would need the same key in the renderer, and each alt would need the editor's words. Register row EM2-2.
+- **Answered by the main session at 17:46 UTC and built in the third turn. For the main session and the data visualization lead: three frames are named as stills at a time when the chart is part built, and draw it whole.** A38's two chart frames carry the time 0:08 (Rule 23.13's plate prints it) and Rule 16.11's upright frame is a still at 0:11. In the video one row is built by then, as the storyboard's 0:08 cell shows. I kept them whole: Spec 9 and the main session's ruling 1 set their layout and no ruling names their state. A21's views take `build: 1` today; A38's captioned frames would need the same key in the renderer, and each alt would need the editor's words. Register row EM2-2.
 - **For the main session: the files table ran far over its estimate.** FE7-12 named about 300 bytes on the page for the new links. `s-23-files.html` gained 3,567 bytes for the nineteen new rows, about 190 bytes a row. A38's plate gained 5,516 bytes for the redrawn frames: 3,504 of them are the wordmark's master among the plate's symbols, and the rest are the frames' new words and layers. No estimate named the plate.
 - **For Engineer S: your row A2-ES-6 is closed.** A38's `title_safe` layer takes `inside: true` and the real build of 17:32 UTC drew it. `key_at` is used by A38's wide chart view and A21's two wide views, at x 1,462, y 802.
 - **For the main session: files of other owners my builds wrote.** The order `A38 A39 A40 A41 A43` rewrote the plates `a39.json`, `a40.json`, `a41.json` and `a43.json` (`a40.json` 5 bytes lighter, from Engineer S's renderer as it stood at 17:31 UTC) and the exports manifest.
@@ -172,6 +195,11 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:29 UT
 - D5-xxx | The three failure plates of Rules 23.11, 23.13 and 23.14 are drawn to the new measures by hand in the generator, as they were drawn before | A failure plate differs from its correct frame only in its fault, so each takes the 47 px caption, the question over the chart and the longer plate
 - D5-xxx | Chapter 17's generator ran alone in the second turn, without the identity chain before it | Nothing of the lever's player changed since the chain's last run; the run moved no file
 - D5-xxx | The build's facts record every caption line's width | The editor asked for one line's width, and the next script's editor will ask the same
+- D5-xxx | A row of the chart's build lands at the start of the first cue that names it, read from each cut's own list | The main session's answer names "the time its row lands in the editor's cue list"; the lists hold cue starts and no finer time
+- D5-xxx | The whole chart keeps its second turn's file, `…-Clean-…`, as the last state; three states of each cut gain `At-M-SS` in their names; the opening state keeps its name | The answer asks each state named for its state and time, and the last to be today's whole chart; the opening state has no row to time
+- D5-xxx | A21's two upright frames take `build: 1` in their content file | A21 holds no cue list to read a time from; the kit reads A38's state from its lists
+- D5-xxx | Rule 23.13's failure plate takes its chart's state from the kit's `chart_build()` through a node call in the generator | One cutter for every state, so the plate cannot drift from the frame it copies
+- D5-xxx | Six state files under their old names were removed from the exports folder by hand, each proved byte for byte equal to its renamed file first | The kit does not remove a file it no longer writes, and a file out of the manifest would stand in the folder unlisted
 - D5-xxx | For the first turn's last proof I built A21 and A38 alone | Engineer S's renderers are mid-change, and the order `A38 A39 A40 A41 A43` would have written its cards half done; that order ran whole at 16:22 UTC and runs again when A38's words land
 
 ## Measures
@@ -190,8 +218,11 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:29 UT
 - B32 (FE7-07, FE10-08, FE10-09, FE7-02, FE7-11): Rule 16.11's rows Lines, Pace and Type, its two sources and its sample from the upright caption file, the short source line's words, Rule 16.10's alt and 0:50 cell, Rule 16.12's rows, Rule 16.13's Poster row (the editor's M21 to M24, M41, M43, M45, set 3): +1,008 bytes in 5 changed file(s) of 10 named (EM)
 - B06, B07, B32: A38's plate (the end frames' place line and wordmark, the plate's third line, the question over the wide chart, 47 px upright captions, both cuts' cue words): +5,516 bytes in 1 changed file(s) of 1 named (EM)
 - B32 (the main session's ruling 1; FE7-07): A21's plate, the upright frames in A38's layout with the short source line and 47 px captions, the new cue words on all four frames: -2,248 bytes in 1 changed file(s) of 2 named (EM)
+- B32 (FE7-01; the main session's answer to EM2-2): the frames named 0:08 and 0:11 draw the chart with one row built: A38's and A21's plates, Rule 23.13's failure plate, the files table's three renamed states of each cut: -8,424 bytes in 5 changed file(s) of 7 named (EM)
 
-My fourteen rows sum to +10,374 bytes. One change ran far over its estimate: the files table, 3,567 bytes for nineteen rows against FE7-12's "about 300 bytes" (the caption table beside it fell 2,232 bytes, since it now prints the wide list's 18 cues). The storyboard was estimated at 15,000 bytes. It and the poster came to 300, with the storyboard's own plate 159 bytes lighter.
+My fifteen rows sum to +1,950 bytes. The third turn took 8,424 bytes off the page, since a chart with one row built holds fewer parts.
+
+After the second turn my fourteen rows summed to +10,374 bytes. One change ran far over its estimate: the files table, 3,567 bytes for nineteen rows against FE7-12's "about 300 bytes" (the caption table beside it fell 2,232 bytes, since it now prints the wide list's 18 cues). The storyboard was estimated at 15,000 bytes. It and the poster came to 300, with the storyboard's own plate 159 bytes lighter.
 
 ## Moved exports
 
@@ -224,16 +255,35 @@ Compared with the start commit by `apply_export_compare.py … --only Video,Capt
 | `20261210_Video-Overlay-Name-Plate-…` (two), `20261210_Video-Overlay-Caption-Band-…` (two), `20261210_Video-Overlay-L8-1920x1080.png` | FE7-12 | New: the name plate, the Charcoal band and L8, each on a clear ground |
 | `20261210_Video-Frame-S04-Title-Safe-Width-Build-0-Clean-1920x1080.png` to `…-Build-3-…`, `20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-0-Clean-1080x1920.png` to `…-Build-3-…` (eight files) | FE7-01 (B32) | New: the chart with 0, 1, 2 and 3 rows built in the voice's order, no caption drawn; the fourth state is the clean chart frame |
 
-The exports manifest moved: it lists the nineteen new files, and each caption file's entry names its pace. The plates `a21.json` and `a38.json` moved with their frames; `a39.json`, `a40.json`, `a41.json` and `a43.json` were written again by the build order.
+**Third turn (17:59 UTC compare, the same counts: 0 same, 28 moved, 19 new, 0 gone, of 47).** Seven of the moved files moved again, and six new files took new names:
+
+| Export | Decision | Region |
+|---|---|---|
+| `20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png` | B32 (FE7-01; the main session's answer to EM2-2) | The same box as above (x 96 to 1,823, y 58 to 955); the chart now shows one row built, 18 to 24 |
+| `20261201_Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080.png` | B32 | The same, with its keys, which the kit set again around the shorter drawing (x 93 to 1,826, y 52 to 1,031) |
+| `20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png`, `…-Safe-Areas-…` | B32 | x 0 to 1,080, y 524 to 1,236: the three rows not yet built, above the band and the caption |
+| `20261124_Video-Frame-S04-Vertical-1080x1920.png`, `…-Misheard-Caption-…`, `…-Safe-Areas-…` | B32 | The same boxes as above; the chart now shows one row built at 0:11 |
+| `20261210_Video-Frame-S04-Title-Safe-Width-Build-1-At-0-08-Clean-1920x1080.png`, `…-Build-2-At-0-13-…`, `…-Build-3-At-0-21-…`, and the three of the upright cut | FE7-01 | New names for six state frames, each with the time its row lands; the same bytes as the second turn's files |
+
+The ten state frames and whole charts are the second turn's files byte for byte. The exports manifest moved: it lists the nineteen new files, each state's entry names its time, and each caption file's entry names its pace. The plates `a21.json` and `a38.json` moved with their frames; `a39.json`, `a40.json`, `a41.json` and `a43.json` were written again by the build order.
 
 ## Not made
 
 | Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
 |---|---|---|---|---|---|---|
 | EM2-1 | Engineer M, Apply 2, two builds on December 10, 2026 | `work/build/app-kit/renderers/video-frame.mjs`, the safe-areas twin's capture in `build()`; any view at scale 2.4 that carries L8 | Under load the twin's second capture of the page can draw L8 with 18 pixels 3 levels or fewer apart from its usual drawing, so a build can report a moved export where nothing changed | Capture each twin on a page of its own, loaded fresh with the overlay in its markup, as the new clean frames are, and prove all twins byte for byte before and after | No decision names the twins' capture, and the change would touch every twin's drawing path | Open |
-| EM2-2 | Engineer M, Apply 2, the second turn's builds on December 10, 2026 | `specs/a38-video-frames.json`, views `1920-s04` and `1080-s04-short` (Rule 23.13's plate, "At 0:08"); `specs/a21-video-s04.json`, views `1080-light` and `1080-light-misheard` (Rule 16.11's plate, a still at 0:11) | Each is named as a still at a time when the chart is part built, and draws the chart whole. The storyboard's 0:08 cell shows one row built | Draw each with one row built (`build: 1`; A38's captioned frames need the key in `render_dd4()`), with the editor's words for each alt; or name the frames by their layout and not by a time | No decision or ruling names these frames' state; Spec 9 and the main session's ruling 1 set their layout alone | Open |
+| EM2-2 | Engineer M, Apply 2, the second turn's builds on December 10, 2026 | `specs/a38-video-frames.json`, views `1920-s04` and `1080-s04-short` (Rule 23.13's plate, "At 0:08"); `specs/a21-video-s04.json`, views `1080-light` and `1080-light-misheard` (Rule 16.11's plate, a still at 0:11) | Each is named as a still at a time when the chart is part built, and draws the chart whole. The storyboard's 0:08 cell shows one row built | Draw each with one row built (`build: 1`; A38's captioned frames need the key in `render_dd4()`), with the editor's words for each alt; or name the frames by their layout and not by a time | No decision or ruling names these frames' state; Spec 9 and the main session's ruling 1 set their layout alone | Made in the third turn, 17:58 UTC, on the main session’s answer of 17:46 UTC: each frame draws the state at its own time |
 
 ## Tested
+
+**Third turn:**
+
+- **The kit, real builds under the lock.** 17:57 UTC: chapter 16's generator, `oa-app.mjs build A21`, the generator again. 17:58 UTC: `oa-app.mjs build A38 A39 A40 A41 A43`, then chapter 23's generator. Exit 0 and 0 faults each. A scratch build of both ran first (`z1/`), 0 faults.
+- **After the builds:** `tools/export_checks.py`, 42 of 42 views pass; `check-dimensions.py`, 304 of 304 entries pass; the export compare, as Moved exports lists.
+- **The state frames against the second turn's files:** all ten equal byte for byte, read by hash and pixel by pixel in the scratch build and by hash again before I removed the six old names.
+- **A hash of every output before and after the turn:** 29 files differ: the two plates of mine, four plates written again by the build order, the manifest, seven frames, the six renamed states (old name gone, new name present), `manifest-social.json`, `s-23-13-failure.html` and `s-23-files.html`. Nothing else.
+- **The generators' checks:** `phase4_ch16_build.py --check` and `phase4_ch23_build.py --check` build with nothing waiting; the failure plate's node call returns the chart kit's own drawing for the whole chart, or the build stops.
+- **By eye:** the four frames that changed (`z1/sheet-frames.png`), the wide state sheet, and three plates at 1440 px in a guide built to scratch (`t3shots/sheet.png`). Five plates measured at 1440 and 390 px with no part past its box.
 
 **Second turn:**
 
@@ -261,6 +311,9 @@ The exports manifest moved: it lists the nineteen new files, and each caption fi
 
 ## Not tested
 
+- **Third turn: the upright state sheet by eye.** I made it from the exports and read the wide one; the upright files are the second turn's bytes, which I read then.
+- **Third turn: A39, A40, A41 and A43's plates.** The build order wrote them again at the same sizes; I did not read them.
+- **Third turn: the data visualization lead's sign-off of the states** is the closing run's.
 - **No video exists, so nothing here was seen in motion or heard.** The chart's build is eight held frames and Rule 23.13's rows; the pace is a count of the script's words against its cue times; the hinge on the upright end frame is a rule and a wordmark at rest.
 - **The lever in motion by eye.** I read the player's times and stills from the page and saw held frames; nobody watched it play.
 - **The guide's dark stage.** The guide page stays light when the device is dark, so every plate was seen on Newsprint alone. The poster on a Charcoal stage was not drawn.

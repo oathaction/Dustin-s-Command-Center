@@ -1,0 +1,1841 @@
+{
+ "board": "work/boards/apply-2/20261210_Apply-2-Board.html",
+ "written_by": "DD, the look, part 1",
+ "note": "One row a picture in img/. \"today\" is the starting commit (f2c641cf); \"built\" is the work as it stood at the look. A view an engineer later fixes is shot again in part 2. The data visualization lead’s eighteen chart pictures (20261210_S*-Before and -After) are in the same folder and listed in its notes.",
+ "shots": [
+  {
+   "file": "20261210_B01-Home-First-Screen-1024x1366-1024-Built.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 1024 by 1366 px",
+   "width": 1024,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    1366
+   ],
+   "bytes": 246326,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-1024x1366-1024-Today.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 1024 by 1366 px",
+   "width": 1024,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    1366
+   ],
+   "bytes": 269614,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-1024x768-1024-Built.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 1024 by 768 px",
+   "width": 1024,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    768
+   ],
+   "bytes": 142350,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-1024x768-1024-Today.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 1024 by 768 px",
+   "width": 1024,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    768
+   ],
+   "bytes": 149119,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-1440x900-1440-Built.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 1440 by 900 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 232760,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-1440x900-1440-Today.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 1440 by 900 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 263910,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-390x844-390-Built.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 390 by 844 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 78982,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B01-Home-First-Screen-390x844-390-Today.png",
+   "decision": "B01",
+   "view": "The home page, first screen, 390 by 844 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 84267,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Cards-1440-Built.png",
+   "decision": "B02",
+   "view": "The four cards at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    1100
+   ],
+   "bytes": 256998,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Cards-1440-Today.png",
+   "decision": "B02",
+   "view": "The four cards at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    1100
+   ],
+   "bytes": 300223,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Footer-1024-Built.png",
+   "decision": "B02",
+   "view": "The footer at 1024 px",
+   "width": 1024,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    436
+   ],
+   "bytes": 37422,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Footer-1440-Built.png",
+   "decision": "B02",
+   "view": "The footer at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    436
+   ],
+   "bytes": 40163,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Footer-1440-Today.png",
+   "decision": "B02",
+   "view": "The footer at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    436
+   ],
+   "bytes": 35679,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Masthead-1024-Built.png",
+   "decision": "B02",
+   "view": "The masthead at 1024 px",
+   "width": 1024,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    170
+   ],
+   "bytes": 29205,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Masthead-1024-Today.png",
+   "decision": "B02",
+   "view": "The masthead at 1024 px",
+   "width": 1024,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1024,
+    170
+   ],
+   "bytes": 21170,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Masthead-1440-Built.png",
+   "decision": "B02",
+   "view": "The masthead at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    170
+   ],
+   "bytes": 30004,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Masthead-1440-Today.png",
+   "decision": "B02",
+   "view": "The masthead at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    170
+   ],
+   "bytes": 22786,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Pillar-Hover-And-Focus-1440-Built.png",
+   "decision": "B02",
+   "view": "The pillar row with Explain under the pointer and Track in focus",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    1440,
+    190
+   ],
+   "bytes": 28276,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Track-Card-1440-Today.png",
+   "decision": "B02",
+   "view": "The Track card",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    334,
+    799
+   ],
+   "bytes": 104029,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B02-Home-Track-Card-Steps-Open-1440-Built.png",
+   "decision": "B02",
+   "view": "The Track card with its six steps open",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Home-Page.html",
+   "px": [
+    334,
+    1256
+   ],
+   "bytes": 146403,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B04-Rule-23-18-Plate-1440-Built.png",
+   "decision": "B04",
+   "view": "Rule 23.18’s plate, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-23-18-correct",
+   "px": [
+    882,
+    958
+   ],
+   "bytes": 96823,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B04-Rule-23-18-Plate-1440-Today.png",
+   "decision": "B04",
+   "view": "Rule 23.18’s plate, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-23-18-correct",
+   "px": [
+    882,
+    958
+   ],
+   "bytes": 95707,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B04-Threads-Profile-Plate-1440-Built.png",
+   "decision": "B04",
+   "view": "Rule 23.8’s plate, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-23-8-correct",
+   "px": [
+    882,
+    1560
+   ],
+   "bytes": 240069,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B04-Threads-Profile-Plate-1440-Today.png",
+   "decision": "B04",
+   "view": "Rule 23.8’s plate, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-23-8-correct",
+   "px": [
+    882,
+    1560
+   ],
+   "bytes": 226365,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B04-X-Profile-Plate-1440-Built.png",
+   "decision": "B04",
+   "view": "Rule 23.4’s plate: the X profile, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-23-4-correct",
+   "px": [
+    882,
+    1560
+   ],
+   "bytes": 169249,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B04-X-Profile-Plate-1440-Today.png",
+   "decision": "B04",
+   "view": "Rule 23.4’s plate: the X profile, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-23-4-correct",
+   "px": [
+    882,
+    1560
+   ],
+   "bytes": 169508,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-Carousel-Slide-1-1080-Built.png",
+   "decision": "B05",
+   "view": "The carousel’s first slide at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 168747,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-Carousel-Slide-1-1080-Today.png",
+   "decision": "B05",
+   "view": "The carousel’s first slide at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 120003,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-Carousel-Slide-3-1080-Built.png",
+   "decision": "B05",
+   "view": "A middle slide of the carousel at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 206932,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-Carousel-Slide-3-1080-Today.png",
+   "decision": "B05",
+   "view": "A middle slide of the carousel at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 173673,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-1-1080-Built.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 1 of 5 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 41886,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-1-1080-Today.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 1 of 5 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 38292,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-2-1080-Built.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 2 of 5 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 33908,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-2-1080-Today.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 2 of 5 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 33908,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-3-1080-Built.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 3 of 5 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 38722,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-3-1080-Today.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 3 of 5 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 36562,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-4-1080-Built.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 4 of 5 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 39170,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-4-1080-Today.webp",
+   "decision": "B05",
+   "view": "TikTok’s photo 4 of 5 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 35084,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Card-Feed-360-Built.png",
+   "decision": "B05",
+   "view": "The X card as a 360 px feed draws it",
+   "width": 360,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png, resized",
+   "px": [
+    360,
+    450
+   ],
+   "bytes": 73292,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Card-Feed-360-Today.png",
+   "decision": "B05",
+   "view": "The X card as a 360 px feed draws it",
+   "width": 360,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png, resized",
+   "px": [
+    360,
+    450
+   ],
+   "bytes": 64656,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Card-Feed-500-Built.png",
+   "decision": "B05",
+   "view": "The X card as a 500 px feed draws it",
+   "width": 500,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png, resized",
+   "px": [
+    500,
+    625
+   ],
+   "bytes": 116850,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Card-Feed-500-Today.png",
+   "decision": "B05",
+   "view": "The X card as a 500 px feed draws it",
+   "width": 500,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png, resized",
+   "px": [
+    500,
+    625
+   ],
+   "bytes": 104142,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-LinkedIn-Document-Page-1-1080-Built.png",
+   "decision": "B05",
+   "view": "The LinkedIn document’s page 1",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf, page 1",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 80222,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-LinkedIn-Document-Page-1-1080-Today.png",
+   "decision": "B05",
+   "view": "The LinkedIn document’s page 1",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf, page 1",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 73603,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-Threads-Card-1080-Built.png",
+   "decision": "B05, B23",
+   "view": "The Threads card at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_Threads-Post-Minimum-Wage-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 170762,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-Threads-Card-1080-Today.png",
+   "decision": "B05, B23",
+   "view": "The Threads card at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_Threads-Post-Minimum-Wage-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 154690,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Card-1080-Built.png",
+   "decision": "B05, B23",
+   "view": "The X card, one figure, at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 159642,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Card-1080-Today.png",
+   "decision": "B05, B23",
+   "view": "The X card, one figure, at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 145562,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-1-1080-Built.png",
+   "decision": "B05, B23",
+   "view": "X’s square 1 of 4 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 143503,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-1-1080-Today.png",
+   "decision": "B05, B23",
+   "view": "X’s square 1 of 4 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 88242,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-2-1080-Built.png",
+   "decision": "B05, B23",
+   "view": "X’s square 2 of 4 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 160742,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-2-1080-Today.png",
+   "decision": "B05, B23",
+   "view": "X’s square 2 of 4 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 138150,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-3-1080-Built.png",
+   "decision": "B05, B23",
+   "view": "X’s square 3 of 4 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 120190,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-3-1080-Today.png",
+   "decision": "B05, B23",
+   "view": "X’s square 3 of 4 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 104429,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B23-Story-1080-Built.png",
+   "decision": "B05, B23",
+   "view": "The Instagram story at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 176580,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B23-Story-1080-Today.png",
+   "decision": "B05, B23",
+   "view": "The Instagram story at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 180922,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-4-1080-Built.png",
+   "decision": "B05, B23, B08",
+   "view": "X’s square 4 of 4 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 109527,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-X-Square-4-1080-Today.png",
+   "decision": "B05, B23, B08",
+   "view": "X’s square 4 of 4 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
+   "px": [
+    1080,
+    1080
+   ],
+   "bytes": 89596,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B06-YouTube-Thumbnail-1280-Built.png",
+   "decision": "B06",
+   "view": "The thumbnail drawn 1280 px wide",
+   "width": 1280,
+   "state": "built",
+   "from": "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png, resized",
+   "px": [
+    1280,
+    720
+   ],
+   "bytes": 144688,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B06-YouTube-Thumbnail-1280-Today.png",
+   "decision": "B06",
+   "view": "The thumbnail drawn 1280 px wide",
+   "width": 1280,
+   "state": "today",
+   "from": "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png, resized",
+   "px": [
+    1280,
+    720
+   ],
+   "bytes": 123867,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B06-YouTube-Thumbnail-168-Built.png",
+   "decision": "B06",
+   "view": "The thumbnail drawn 168 px wide",
+   "width": 168,
+   "state": "built",
+   "from": "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png, resized",
+   "px": [
+    168,
+    94
+   ],
+   "bytes": 16197,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B06-YouTube-Thumbnail-168-Today.png",
+   "decision": "B06",
+   "view": "The thumbnail drawn 168 px wide",
+   "width": 168,
+   "state": "today",
+   "from": "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png, resized",
+   "px": [
+    168,
+    94
+   ],
+   "bytes": 14193,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B06-YouTube-Thumbnail-390-Built.png",
+   "decision": "B06",
+   "view": "The thumbnail drawn 390 px wide",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png, resized",
+   "px": [
+    390,
+    219
+   ],
+   "bytes": 44944,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B06-YouTube-Thumbnail-390-Today.png",
+   "decision": "B06",
+   "view": "The thumbnail drawn 390 px wide",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png, resized",
+   "px": [
+    390,
+    219
+   ],
+   "bytes": 38660,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-X-Thread-Plate-1440-Built.png",
+   "decision": "B08",
+   "view": "Rule 23.5’s plate: the X thread, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-23-5-correct",
+   "px": [
+    882,
+    1394
+   ],
+   "bytes": 206262,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-X-Thread-Plate-1440-Today.png",
+   "decision": "B08",
+   "view": "Rule 23.5’s plate: the X thread, as the guide draws it at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-23-5-correct",
+   "px": [
+    882,
+    1394
+   ],
+   "bytes": 194769,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-5-1080-Built.webp",
+   "decision": "B08, B05",
+   "view": "TikTok’s photo 5 of 5 at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 50580,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B05-TikTok-Photo-5-1080-Today.webp",
+   "decision": "B08, B05",
+   "view": "TikTok’s photo 5 of 5 at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
+   "px": [
+    1080,
+    1920
+   ],
+   "bytes": 46300,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-Carousel-Slide-6-1080-Built.png",
+   "decision": "B08, B05",
+   "view": "The carousel’s last slide at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 206039,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-Carousel-Slide-6-1080-Today.png",
+   "decision": "B08, B05",
+   "view": "The carousel’s last slide at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 148929,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-LinkedIn-Document-Page-6-1080-Built.png",
+   "decision": "B08, B05",
+   "view": "The LinkedIn document’s page 6",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf, page 6",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 91890,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B08-LinkedIn-Document-Page-6-1080-Today.png",
+   "decision": "B08, B05",
+   "view": "The LinkedIn document’s page 6",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf, page 6",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 46263,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-First-Screen-1440-Built.png",
+   "decision": "B09",
+   "view": "The Act page, first screen at 1440 by 900 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 223830,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-First-Screen-1440-Today.png",
+   "decision": "B09",
+   "view": "The Act page, first screen at 1440 by 900 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 209414,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-First-Screen-390-Built.png",
+   "decision": "B09",
+   "view": "The Act page, first screen at 390 by 844 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 83865,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-First-Screen-390-Today.png",
+   "decision": "B09",
+   "view": "The Act page, first screen at 390 by 844 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 98698,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-How-To-Send-1440-Built.png",
+   "decision": "B09",
+   "view": "How to send a comment, at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    1440,
+    1560
+   ],
+   "bytes": 299862,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-How-To-Send-1440-Today.png",
+   "decision": "B09",
+   "view": "How to send a comment, at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    1440,
+    1560
+   ],
+   "bytes": 266784,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-How-To-Send-390-Built.png",
+   "decision": "B09",
+   "view": "How to send a comment, at 390 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    390,
+    1560
+   ],
+   "bytes": 197784,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Act-How-To-Send-390-Today.png",
+   "decision": "B09",
+   "view": "How to send a comment, at 390 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+   "px": [
+    390,
+    1560
+   ],
+   "bytes": 181958,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Article-Last-Section-1440-Built.png",
+   "decision": "B09",
+   "view": "The article’s last section at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Article-Page-Special-Districts.html",
+   "px": [
+    1440,
+    689
+   ],
+   "bytes": 110431,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Article-Last-Section-1440-Today.png",
+   "decision": "B09",
+   "view": "The article’s last section at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Article-Page-Special-Districts.html",
+   "px": [
+    1440,
+    591
+   ],
+   "bytes": 104473,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Article-Last-Section-390-Built.png",
+   "decision": "B09",
+   "view": "The article’s last section at 390 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261121_Web-Article-Page-Special-Districts.html",
+   "px": [
+    390,
+    818
+   ],
+   "bytes": 88069,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B09-Article-Last-Section-390-Today.png",
+   "decision": "B09",
+   "view": "The article’s last section at 390 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261121_Web-Article-Page-Special-Districts.html",
+   "px": [
+    390,
+    720
+   ],
+   "bytes": 84470,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Answer-1440-Built.png",
+   "decision": "B10",
+   "view": "The short answer at 1440 px, whole",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    545
+   ],
+   "bytes": 147464,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Drawing-Band-1440-Built.png",
+   "decision": "B10",
+   "view": "The drawing’s own heading and switch at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 142905,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-First-Screen-1440-Built.png",
+   "decision": "B10",
+   "view": "The atlas home, first screen at 1440 by 900 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 203739,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-First-Screen-1440-Today.png",
+   "decision": "B10",
+   "view": "The atlas home, first screen at 1440 by 900 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 176223,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-First-Screen-390-Built.png",
+   "decision": "B10",
+   "view": "The atlas home, first screen at 390 by 844 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 82984,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-First-Screen-390-Today.png",
+   "decision": "B10",
+   "view": "The atlas home, first screen at 390 by 844 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 87194,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-Pressed-1440-Built.png",
+   "decision": "B10",
+   "view": "A question pressed, at 1440 px: the window as it stands after the press",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 219077,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-Pressed-1440-Today.png",
+   "decision": "B10",
+   "view": "A question pressed, at 1440 px: the window as it stands after the press",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 198173,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-Pressed-390-Built.png",
+   "decision": "B10",
+   "view": "A question pressed, at 390 px: the window as it stands after the press",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 105664,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Home-Pressed-390-Today.png",
+   "decision": "B10",
+   "view": "A question pressed, at 390 px: the window as it stands after the press",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 74158,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Locator-1440-Built.png",
+   "decision": "B10",
+   "view": "The locator on a reform’s page at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Reform-R-23-Page.html",
+   "px": [
+    1440,
+    78
+   ],
+   "bytes": 10936,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Locator-1440-Today.png",
+   "decision": "B10",
+   "view": "The locator on a reform’s page at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Reform-R-23-Page.html",
+   "px": [
+    1440,
+    78
+   ],
+   "bytes": 6579,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Locator-390-Built.png",
+   "decision": "B10",
+   "view": "The locator on a reform’s page at 390 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Reform-R-23-Page.html",
+   "px": [
+    390,
+    128
+   ],
+   "bytes": 9710,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B10-Atlas-Locator-390-Today.png",
+   "decision": "B10",
+   "view": "The locator on a reform’s page at 390 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Reform-R-23-Page.html",
+   "px": [
+    390,
+    78
+   ],
+   "bytes": 4987,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B12-Atlas-How-To-Read-1440-Built.png",
+   "decision": "B12",
+   "view": "How to read, at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-How-To-Read-Page.html",
+   "px": [
+    1440,
+    1560
+   ],
+   "bytes": 281593,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B12-Atlas-How-To-Read-1440-Today.png",
+   "decision": "B12",
+   "view": "How to read, at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-How-To-Read-Page.html",
+   "px": [
+    1440,
+    1560
+   ],
+   "bytes": 237046,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B12-Atlas-How-To-Read-390-Built.png",
+   "decision": "B12",
+   "view": "How to read, at 390 px",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-How-To-Read-Page.html",
+   "px": [
+    390,
+    1560
+   ],
+   "bytes": 175439,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B12-Atlas-How-To-Read-390-Today.png",
+   "decision": "B12",
+   "view": "How to read, at 390 px",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-How-To-Read-Page.html",
+   "px": [
+    390,
+    1560
+   ],
+   "bytes": 141856,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B16-Atlas-Parts-390-Built.png",
+   "decision": "B16",
+   "view": "The parts as a phone lists them, the first screen of the list",
+   "width": 390,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    390,
+    1500
+   ],
+   "bytes": 117436,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B16-Atlas-Parts-390-Today.png",
+   "decision": "B16",
+   "view": "The parts as a phone lists them, the first screen of the list",
+   "width": 390,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    390,
+    1500
+   ],
+   "bytes": 118963,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B16-Atlas-Drawing-1440-Built.png",
+   "decision": "B16, B10",
+   "view": "The drawing with the seven part questions, a question pressed, at 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    635
+   ],
+   "bytes": 121009,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B16-Atlas-Drawing-1440-Today.png",
+   "decision": "B16, B10",
+   "view": "The drawing with the seven part questions, a question pressed, at 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "phase-4/20261122_Atlas-Home-Page.html",
+   "px": [
+    1440,
+    606
+   ],
+   "bytes": 107256,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B23-Chart-Card-1080-Built.png",
+   "decision": "B23",
+   "view": "The chart card at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 246160,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B23-Chart-Card-1080-Today.png",
+   "decision": "B23",
+   "view": "The chart card at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 254112,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B23-LinkedIn-Card-1080-Built.png",
+   "decision": "B23",
+   "view": "The LinkedIn card at true size",
+   "width": 1080,
+   "state": "built",
+   "from": "phase-4/20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 198637,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B23-LinkedIn-Card-1080-Today.png",
+   "decision": "B23",
+   "view": "The LinkedIn card at true size",
+   "width": 1080,
+   "state": "today",
+   "from": "phase-4/20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png",
+   "px": [
+    1080,
+    1350
+   ],
+   "bytes": 169812,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B31-Lever-Player-1440-Built.png",
+   "decision": "B31",
+   "view": "Rule 17.6’s lever player and its still view, 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-17-lever-correct",
+   "px": [
+    882,
+    1504
+   ],
+   "bytes": 173026,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B31-Lever-Player-1440-Today.png",
+   "decision": "B31",
+   "view": "Rule 17.6’s lever player and its still view, 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-17-lever-correct",
+   "px": [
+    883,
+    1461
+   ],
+   "bytes": 158117,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B31-Lever-Player-390-Built.png",
+   "decision": "B31",
+   "view": "Rule 17.6’s lever player and its still view, 390 px",
+   "width": 390,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-17-lever-correct",
+   "px": [
+    366,
+    1560
+   ],
+   "bytes": 97259,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B31-Lever-Player-390-Today.png",
+   "decision": "B31",
+   "view": "Rule 17.6’s lever player and its still view, 390 px",
+   "width": 390,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-17-lever-correct",
+   "px": [
+    366,
+    1560
+   ],
+   "bytes": 92324,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B32-Storyboard-1440-Built.png",
+   "decision": "B32",
+   "view": "Rule 16.10’s storyboard, 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-16-10-correct",
+   "px": [
+    882,
+    1130
+   ],
+   "bytes": 204360,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B32-Storyboard-1440-Today.png",
+   "decision": "B32",
+   "view": "Rule 16.10’s storyboard, 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-16-10-correct",
+   "px": [
+    883,
+    1188
+   ],
+   "bytes": 217825,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B32-Storyboard-390-Built.png",
+   "decision": "B32",
+   "view": "Rule 16.10’s storyboard, 390 px",
+   "width": 390,
+   "state": "built",
+   "from": "the guide page as built at 17:37 UTC, #fig-s-16-10-correct",
+   "px": [
+    366,
+    1560
+   ],
+   "bytes": 125753,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B32-Storyboard-390-Today.png",
+   "decision": "B32",
+   "view": "Rule 16.10’s storyboard, 390 px",
+   "width": 390,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-16-10-correct",
+   "px": [
+    366,
+    1560
+   ],
+   "bytes": 132500,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-390-Built.png",
+   "decision": "B38",
+   "view": "The reader at 390 px, its head",
+   "width": 390,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 85791,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-390-Today.png",
+   "decision": "B38",
+   "view": "The reader at 390 px, its head",
+   "width": 390,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-24-opener",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 80712,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Controls-1440-Built.png",
+   "decision": "B38",
+   "view": "The reader’s controls with “Go to page”, 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 236664,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Controls-1440-Today.png",
+   "decision": "B38",
+   "view": "The reader’s controls, 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 231980,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Controls-And-Words-390-Built.png",
+   "decision": "B38",
+   "view": "The reader at 390 px, the controls and the page’s words",
+   "width": 390,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 85864,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Controls-And-Words-390-Today.png",
+   "decision": "B38",
+   "view": "The reader at 390 px, the controls and the page’s words",
+   "width": 390,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-24-opener",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 77759,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Fit-Width-1440-Built.png",
+   "decision": "B38",
+   "view": "The reader at fit width, 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 257864,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Fit-Width-1440-Today.png",
+   "decision": "B38",
+   "view": "The reader at fit width, 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 255143,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Full-Size-1440-Built.png",
+   "decision": "B38",
+   "view": "Full size: one whole page, 1440 px",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 272517,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Full-Size-1440-Today.png",
+   "decision": "B38",
+   "view": "Full size, 1440 px",
+   "width": 1440,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 245866,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Full-Size-After-A-Turn-1440-Built.png",
+   "decision": "B38",
+   "view": "Full size after Next page: the controls at the window’s foot",
+   "width": 1440,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    1440,
+    900
+   ],
+   "bytes": 267306,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Page-And-Controls-390-Built.png",
+   "decision": "B38",
+   "view": "The reader at 390 px, the page and the controls",
+   "width": 390,
+   "state": "built",
+   "from": "the guide page, #fig-s-24-opener",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 69847,
+   "shot": "the look, part 1"
+  },
+  {
+   "file": "20261210_B38-Reader-Page-And-Controls-390-Today.png",
+   "decision": "B38",
+   "view": "The reader at 390 px, the page and the controls",
+   "width": 390,
+   "state": "today",
+   "from": "the starting build of the guide, #fig-s-24-opener",
+   "px": [
+    390,
+    844
+   ],
+   "bytes": 67433,
+   "shot": "the look, part 1"
+  }
+ ]
+}
