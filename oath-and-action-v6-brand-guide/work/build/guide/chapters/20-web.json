@@ -265,7 +265,7 @@
         },
         {
           "label": "About page",
-          "value": "Who we are, who pays, who decides our positions, and how to send a correction, each with a link"
+          "value": "How we work, our positions and how to read what we publish; our editorial commitment; then who makes it, who funds us, who decides and how to send a correction; our mark and one step. Four of the footer’s links lead to its parts"
         },
         {
           "label": "Help",
@@ -956,7 +956,7 @@
       "after_rule": "20.3",
       "specimen": "s-20-about",
       "label": "The About page",
-      "caption": "The About page at 1440 and 390 px in the light theme. Its fixed parts quote this guide word for word, and four slots wait for our editor’s words: who makes it, who funds us, who decides and corrections."
+      "caption": "The About page at 1440 and 390 px in the light theme. Three Charcoal bands hold the mission, our editorial commitment and our mark. Its fixed parts quote this guide word for word, and four slots wait for our editor’s words: who makes it, who funds us, who decides and corrections."
     },
     {
       "after_rule": "20.9",

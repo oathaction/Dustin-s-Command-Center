@@ -373,8 +373,18 @@
 /* Apply 2 (B03, DR-479; the design director's Spec 5, the accessibility lead's R6): the About page, on the article's grid.
    Its sections are short, so a heading stands 64 px under the part before it. A slot is a box with a dashed edge in the
    strong border color, as tall as its words: its label first, in live text, then one sentence. The lockmark at 96 px
-   from the display master, in the page's inks with the lever in signature red, its line beside it */
+   from the display master stands on a Charcoal band in that ground's colors (nodes and links in the band's ink, the
+   lever in signature red), its line beside it */
 .ws-about .ws-opening{margin-top:24px}
+/* Spec 5.9 (ruling L9, Rule 20.9): three Charcoal bands, each the article's step box: the mission in the head, the
+   commitment and the mark's row under their headings. A band stands 32 px under what precedes it and, from 64em, takes
+   64 px of padding above and below, for this page alone. Its line is set in the h4 style; a paragraph in the band stands
+   12 px under the line, and what follows a band on the page's ground stands 24 px under it */
+.ws-about .ws-stepbox-w{margin-top:32px}
+@container ws (min-width: 64em){.ws-about .ws-stepbox{padding-block:64px}}
+.ws-line{font-family:var(--oa-type-h4-font-family);font-style:var(--oa-type-h4-font-style);font-weight:var(--oa-type-h4-font-weight);font-size:var(--oa-type-h4-font-size);line-height:var(--oa-type-h4-line-height);letter-spacing:var(--oa-type-h4-letter-spacing);text-transform:var(--oa-type-h4-text-transform);font-variant-numeric:var(--oa-type-h4-font-variant-numeric);text-wrap:balance;margin:0;max-width:var(--oa-layout-measure-body-ideal);color:var(--oa-color-text-primary)}
+.ws-stepbox .ws-line+.ws-p{margin-top:12px !important}
+.ws-about .ws-stepbox-w+.ws-body{margin-top:24px}
 /* the name holds one line at the four widths the page is drawn at (Spec 5.2); under 360 px it may break, so the page
    still reflows at 320 px with no sideways scroll (WCAG 1.4.10) */
 @container ws (max-width: 22.499em){.ws-about .ws-h1 .ws-nw{white-space:normal}}
@@ -385,10 +395,9 @@
 .ws-ul{font-family:var(--oa-type-body-font-family);font-style:var(--oa-type-body-font-style);font-weight:var(--oa-type-body-font-weight);font-size:var(--oa-type-body-font-size);line-height:var(--oa-type-body-line-height);letter-spacing:var(--oa-type-body-letter-spacing);text-transform:var(--oa-type-body-text-transform);font-variant-numeric:var(--oa-type-body-font-variant-numeric);padding-left:1.2em;max-width:var(--oa-layout-measure-body-ideal)}
 .ws-ul li+li{margin-top:8px}
 .ws-ul a{text-decoration-thickness:1px;text-underline-offset:.15em}
-.ws-lockrow{display:flex;align-items:center;gap:24px;margin-bottom:16px}
-.ws-lockrow svg{display:block;flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature)}
-.ws[data-oa-theme="dark"] .ws-lockrow svg,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-lockrow svg{--link:var(--oa-color-text-primary)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-lockrow svg{--link:var(--oa-color-text-primary)}}
-.ws-lockrow p{font-family:var(--oa-type-h4-font-family);font-style:var(--oa-type-h4-font-style);font-weight:var(--oa-type-h4-font-weight);font-size:var(--oa-type-h4-font-size);line-height:var(--oa-type-h4-line-height);letter-spacing:var(--oa-type-h4-letter-spacing);text-transform:var(--oa-type-h4-text-transform);font-variant-numeric:var(--oa-type-h4-font-variant-numeric);text-wrap:balance}
+.ws-lockrow{display:flex;align-items:center;gap:24px;margin:0}
+.ws-lockrow svg{display:block;flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-text-primary);--lever:var(--oa-color-identity-signature-on-charcoal)}
+.ws-lockrow p{font-family:var(--oa-type-h4-font-family);font-style:var(--oa-type-h4-font-style);font-weight:var(--oa-type-h4-font-weight);font-size:var(--oa-type-h4-font-size);line-height:var(--oa-type-h4-line-height);letter-spacing:var(--oa-type-h4-letter-spacing);text-transform:var(--oa-type-h4-text-transform);font-variant-numeric:var(--oa-type-h4-font-variant-numeric);text-wrap:balance;color:var(--oa-color-text-primary)}
 .ws-h2--tight{margin-bottom:24px !important}
 .ws-mail{margin-top:24px !important}
 .ws-glance-checked{margin-top:16px !important}

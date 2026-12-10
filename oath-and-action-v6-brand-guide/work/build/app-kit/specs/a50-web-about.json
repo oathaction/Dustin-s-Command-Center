@@ -5,7 +5,7 @@
  "page": "about",
  "part": "page",
  "guide": true,
- "spec_source": "work/handoffs/apply-2/20261210_Apply-2-Design-Notes.md, Spec 5; the accessibility lead's R6; the editor's set 4 (B1 to B21)",
+ "spec_source": "work/handoffs/apply-2/20261210_Apply-2-Design-Notes.md, Spec 5 with 5.9; the accessibility lead's R6; the editor's set 4 (B1 to B21)",
  "widths": [
   {
    "w": 1440,
@@ -39,7 +39,7 @@
   "390-dark"
  ],
  "export_name": "Web-About-Page",
- "alt": "The website’s About page: what Oath & Action is, the mission and the voice line, how we work, our positions, how to read what we publish, four slots that wait for our editor’s words, our editorial commitment, our mark and one step, then the footer.",
+ "alt": "The website’s About page: what Oath & Action is, the mission on a Charcoal band and the voice line under it, how we work, our positions, how to read what we publish, our editorial commitment on a second band, four slots that wait for our editor’s words, our mark on a third band and one step, then the footer.",
  "plate_head": "About page",
  "plate_line": "Drawn by the application kit at build."
 }

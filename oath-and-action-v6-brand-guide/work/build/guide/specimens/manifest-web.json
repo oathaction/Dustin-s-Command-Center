@@ -87,7 +87,7 @@
   "chapter": "20",
   "rule": "20.3",
   "width_px": null,
-  "alt": "Failure case: do not publish. Two footers side by side. The home page’s ends its lists with Help and Contact us; the Act page’s has no Help group and ends its Oath & Action list with Get in touch. Both close on the same Charcoal strip with the lockmark, the tagline and the web address.",
+  "alt": "Failure case: do not publish. Two footers side by side. The home page’s ends its lists with Help, which holds Contact us and Site map; the Act page’s has no Help group and ends its Oath & Action list with Get in touch. Both close on the same Charcoal strip with the lockmark, the tagline and the web address.",
   "illustrative": false,
   "notes": "A drawing of a fault: two footers drawn as the footer is built at a phone’s width (lists on the page’s ground, the Charcoal strip under them), whose help link moves and changes its words; the help links are set in bold here only so the fault can be found.",
   "readable": true
@@ -195,9 +195,9 @@
   "notes": "Each screen’s shares and panels are read from the kit’s plates, measured on its captures (C5). Panels that touch side by side at one height (the pillar row’s four cells) draw and count as one band, and a section’s panel already in view in a first screen is drawn there from the 1440 px export (CE2).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a06.json": "0389306572cfbc1afdb7f5d615101f14996fe64407cf6c4910059d6749316eff",
-   "work/build/app-kit/plates/a07.json": "8e4e187f23dde6daa478632b9179cbde13113f4ac3c4e4d067ef96bf5140b37a",
-   "work/build/app-kit/plates/a08.json": "92093f4066ec511e9ac1d22a5b0320be6946d5125c35496474c1ded79b00b3fb",
+   "work/build/app-kit/plates/a06.json": "e25b77494fbfc22f6246837c105556923959f33105e27dbd68a3286e536e3fc3",
+   "work/build/app-kit/plates/a07.json": "0d29eb59a656884df0d8e1e9431fc80597bd599ce788f297694a86d6da6989e2",
+   "work/build/app-kit/plates/a08.json": "d0659d0846eee75d669c4683ac3a82e0cee3d9fbd488b49e2fda633d2826c9c4",
    "work/build/exports/phase-4/20261121_Web-Home-Page-1440-Light.png": "08d5f576ea8c5f133e735c5971ae3190f8cd7b132bbdc6452f6e7725e338304d",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": "c3d84b35cae18a472b65b7208ee01fac1ad061e1450446eb4e22d1700ce3c5cc",
    "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "fea8feebd7ecb1abbb15efe051ad8df3f60f3c25be983d3ef534e6b7ecc1d896"
@@ -216,7 +216,7 @@
   "chapter": "20",
   "rule": null,
   "width_px": null,
-  "alt": "The About page at two sizes. Under the masthead, the title About Oath & Action, one sentence on what we are, the mission and the voice line; then How we work, Our positions and five lines on how to read what we publish; four boxes with dashed edges, each labeled Waiting for our editor’s words; our editorial commitment; the lockmark beside the line Democracy has a structure; and a last step, Subscribe to the weekly briefing; then the footer.",
+  "alt": "The About page at two sizes. Under the masthead, the title About Oath & Action, one sentence on what we are, the mission on a Charcoal band and the voice line under it; then How we work, Our positions and five lines on how to read what we publish; our editorial commitment on a second band; four boxes with dashed edges, each labeled Waiting for our editor’s words; the lockmark on a third band beside the line Democracy has a structure; and a last step, Subscribe to the weekly briefing; then the footer.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A50): the About page at two views, each cut to its first screen until a reader opens the fold.",
   "readable": true
@@ -230,7 +230,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "043deb8c610f7216ca755688b986eed3b3f1b26de6adeea7a4454afe3049f2b0",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "83595ea1657522a25a40e7eb687c6d250f8733a601db216144ea3b1d7db0858e",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-360-Light.png": "8e9a6e42e04b0566e6819b85199e7a1bb982bad0fac13c0ed5f507a5930ad5be",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Dark.png": "45cf78e09fc2736de8952af346a9d0a0d8144b84c0a26817dedcb9343f5d2d74",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Light.png": "03ec01f78113ef040e55769e7822676dbcae49cb64a27545c194c8651359889f",
@@ -258,12 +258,12 @@
    "work/build/exports/phase-4/20261121_Web-Favicon-16-32-48.ico": "1610106b2fb69d0646d98c3795a15bd70b59f77011801d6f0aba7e4ae0ef4169",
    "work/build/exports/phase-4/20261121_Web-Manifest-Icon-192.png": "3558f95799f3ffa6151c5fe414b71bb67feade0c2c2e77dead4d3628c15e140a",
    "work/build/exports/phase-4/20261121_Web-Manifest-Icon-512-Maskable.png": "3702de1906048ea9ea15ea024c835337911ce44aad538b61e875ddddafa8824d",
-   "work/build/exports/phase-4/20261210_Web-About-Page-1024-Light.png": "a0f840e7a751676636c18b0436820d733b3c364744b84b12ba887d345c2a6595",
-   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Dark.png": "62e3d1a4aac653e060e7bb14420f97386054791950c65f4efe28cc76dee8a9e2",
-   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Light.png": "c29da7a006eb37a4544a7380698ceff819d5569af654216a7862c299aa0a7bae",
-   "work/build/exports/phase-4/20261210_Web-About-Page-360-Light.png": "2200cc98a253abdcd69bad98a6cade6e9db893a4acdb18ebcd76a969eed4cadc",
-   "work/build/exports/phase-4/20261210_Web-About-Page-390-Dark.png": "4f65da2e4e672156797fb176312f3531d11cecfe9eba9ce482dd0a5356eb3492",
-   "work/build/exports/phase-4/20261210_Web-About-Page-390-Light.png": "392e63c7b56ea8f6b54f3d468b664de7533406ed10b1d93e8a8f61c744e28001"
+   "work/build/exports/phase-4/20261210_Web-About-Page-1024-Light.png": "a8e993637cc30848820420872c1e0fbdfd70bb397bf0d64deb40893604f612f5",
+   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Dark.png": "989f3dddb83bc9261411c6bfcca39f290da2104f23265a854549b6c3824a1ae2",
+   "work/build/exports/phase-4/20261210_Web-About-Page-1440-Light.png": "f730a00799479993383e2158574bc486cc29eb5d6eb471afbd2ef7ea073477ff",
+   "work/build/exports/phase-4/20261210_Web-About-Page-360-Light.png": "30a04fb4191b992d20269a99706e056ed088991514b8ed2804951b3016a7817b",
+   "work/build/exports/phase-4/20261210_Web-About-Page-390-Dark.png": "13b5ce86710f0f6207d6f42c19920b5f6cf7dffc508b1740c30f397cf2f61e62",
+   "work/build/exports/phase-4/20261210_Web-About-Page-390-Light.png": "c559fb5d82264389c4f5366b7f1b050ee405c6dd8d034024a6b1f52f23e46235"
   }
  },
  "s-20-opener": {

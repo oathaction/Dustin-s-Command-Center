@@ -485,8 +485,18 @@ ${at(BP.tablet, '.ws-stepbox{padding:32px}')}
 /* Apply 2 (B03, DR-479; the design director's Spec 5, the accessibility lead's R6): the About page, on the article's grid.
    Its sections are short, so a heading stands 64 px under the part before it. A slot is a box with a dashed edge in the
    strong border color, as tall as its words: its label first, in live text, then one sentence. The lockmark at 96 px
-   from the display master, in the page's inks with the lever in signature red, its line beside it */
+   from the display master stands on a Charcoal band in that ground's colors (nodes and links in the band's ink, the
+   lever in signature red), its line beside it */
 .ws-about .ws-opening{margin-top:24px}
+/* Spec 5.9 (ruling L9, Rule 20.9): three Charcoal bands, each the article's step box: the mission in the head, the
+   commitment and the mark's row under their headings. A band stands 32 px under what precedes it and, from 64em, takes
+   64 px of padding above and below, for this page alone. Its line is set in the h4 style; a paragraph in the band stands
+   12 px under the line, and what follows a band on the page's ground stands 24 px under it */
+.ws-about .ws-stepbox-w{margin-top:32px}
+${at(BP.desktop, '.ws-about .ws-stepbox{padding-block:64px}')}
+.ws-line{${type_css('h4')};text-wrap:balance;margin:0;max-width:var(--oa-layout-measure-body-ideal);color:var(--oa-color-text-primary)}
+.ws-stepbox .ws-line+.ws-p{margin-top:12px !important}
+.ws-about .ws-stepbox-w+.ws-body{margin-top:24px}
 /* the name holds one line at the four widths the page is drawn at (Spec 5.2); under 360 px it may break, so the page
    still reflows at 320 px with no sideways scroll (WCAG 1.4.10) */
 ${under(22.5, '.ws-about .ws-h1 .ws-nw{white-space:normal}')}
@@ -497,10 +507,9 @@ ${at(BP.tablet, '.ws-slot{padding:20px 24px}')}
 .ws-ul{${type_css('body')};padding-left:1.2em;max-width:var(--oa-layout-measure-body-ideal)}
 .ws-ul li+li{margin-top:8px}
 .ws-ul a{text-decoration-thickness:1px;text-underline-offset:.15em}
-.ws-lockrow{display:flex;align-items:center;gap:24px;margin-bottom:16px}
-.ws-lockrow svg{display:block;flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature)}
-${dark('.ws-lockrow svg', '--link:var(--oa-color-text-primary)')}
-.ws-lockrow p{${type_css('h4')};text-wrap:balance}
+.ws-lockrow{display:flex;align-items:center;gap:24px;margin:0}
+.ws-lockrow svg{display:block;flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-text-primary);--lever:var(--oa-color-identity-signature-on-charcoal)}
+.ws-lockrow p{${type_css('h4')};text-wrap:balance;color:var(--oa-color-text-primary)}
 .ws-h2--tight{margin-bottom:24px !important}
 .ws-mail{margin-top:24px !important}
 .ws-glance-checked{margin-top:16px !important}
@@ -799,23 +808,33 @@ function article_main(A, figs, pid, cols) {
 function about_main(A, pid, keep) {
   const fid = (x) => (pid === 'site' ? x : `${pid}-${x}`);
   const name = (t) => esc(t).replace(/Oath &amp; Action/g, `<span class="ws-nw"${keep ? ' translate="no"' : ''}>Oath &amp; Action</span>`);
+  // Spec 5.9: a band is the article's step box; band 1 holds the mission alone, and the voice line follows on the page
+  const band = (inner) => `<div class="ws-body ws-stepbox-w"><div class="ws-stepbox oa-surface-charcoal ws-panel">${inner}</div></div>`;
   const head = `<div class="ws-g ws-head"><div class="ws-kick-w">${kicker(A.kicker)}</div>`
     + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${A.headline.map(name).join(' ')}</h1></div>`
     + `<div class="ws-lead" style="margin-top:32px"><p class="ws-intro">${esc(A.intro)}</p></div>`
-    + `<div class="ws-body ws-opening">${A.opening.map((t) => `<p class="ws-p">${esc(t)}</p>`).join('')}</div></div>`;
+    + band(`<p class="ws-line">${esc(A.opening[0])}</p>`)
+    + `<div class="ws-body ws-opening">${A.opening.slice(1).map((t) => `<p class="ws-p">${esc(t)}</p>`).join('')}</div></div>`;
   const part = (s) => {
     const h = `<h2 class="ws-h2" id="${fid(s.id)}">${esc(s.heading)}</h2>`;
+    // Spec 5.9: a part that opens on a band is a marked section, whose opening screen Rule 20.9 measures; the other parts
+    // keep their heading and their name and are running text inside the part their band opens
+    if (s.band || s.mark) {
+      const inner = s.band ? `<p class="ws-line">${esc(s.band.line)}</p><p class="ws-p">${esc(s.band.p)}</p>`
+        // R6.4: beside its line the lockmark takes a name; Spec 5.5 and 5.9: 96 px, the display master, on the band
+        : `<div class="ws-lockrow">${mark(LOCKD, { width: 96, height: 96, label: s.mark.name, red: 'signature' })}<p>${esc(s.mark.line)}</p></div>`;
+      return `<section class="ws-g" data-oa-section="${esc(s.heading)}" aria-labelledby="${fid(s.id)}"><div class="ws-body">${h}</div>${band(inner)}`
+        + (s.mark ? `<div class="ws-body"><p class="ws-p">${esc(s.mark.p)}</p></div>` : '') + `</section>`;
+    }
     const inner = s.slot ? `<div class="ws-slot"><p class="ws-slot-k">${esc(s.slot[0])}</p><p class="ws-p">${esc(s.slot[1])}</p></div>`
       : s.list ? `<ul class="ws-ul">${s.list.map(([t, href]) => `<li>${href ? `<a href="${esc(href)}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul>`
-      // R6.4: beside the sentence that describes it the lockmark takes a name; Spec 5.5: 96 px, the display master
-      : s.mark ? `<div class="ws-lockrow">${mark(LOCKD, { width: 96, height: 96, label: s.mark.name, red: 'signature' })}<p>${esc(s.mark.line)}</p></div><p class="ws-p">${esc(s.mark.p)}</p>`
       : s.p.map((t) => `<p class="ws-p">${esc(t)}</p>`).join('');
-    return `<section class="ws-g" data-oa-section="${esc(s.heading)}" aria-labelledby="${fid(s.id)}"><div class="ws-body">${h}${inner}</div></section>`;
+    return `<section class="ws-g" aria-labelledby="${fid(s.id)}"><div class="ws-body">${h}${inner}</div></section>`;
   };
   // Spec 5.6: the close is Spec 6.5's drawing, the hinge divider, the label, the step as the section's heading, one
   // sentence and a quiet link, with no red and no filled button
   const c = A.close;
-  const close = `<section class="ws-g" data-oa-section="${esc(c.label)}" aria-labelledby="${fid(c.id)}"><div class="ws-body">`
+  const close = `<section class="ws-g" aria-labelledby="${fid(c.id)}"><div class="ws-body">`
     + `<div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div><p class="ws-wycd">${esc(c.label)}</p>`
     + `<h2 class="ws-h2" id="${fid(c.id)}">${esc(c.heading)}</h2><p class="ws-p">${esc(c.p)}</p>`
     + `<p><a class="go" href="${esc(c.link[1])}">${esc(c.link[0])}</a></p></div></section>`;

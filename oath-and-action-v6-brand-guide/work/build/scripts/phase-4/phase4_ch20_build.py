@@ -263,8 +263,12 @@ def _about_lines():
         if not ok:
             raise SystemExit(f'the About page quotes {name}, and the guide no longer holds it in that place; reread the '
                              'page with the editor (B03, F8)')
+    # the colophon's row holds the locked commitment in its quotation marks, then one sentence; the page sets the line on a
+    # band and the sentence under it (Spec 5.9, W79), so the row parts where its quotation closes
+    row = edition['commitment_row']['text']
+    cut = row.index('” ') + 1
     return {'what': what, 'mission': mission, 'work': work, 'never': never[0], 'route': route, 'line': line, 'draws': draws,
-            'close': clause[0].upper() + clause[1:], 'commitment': edition['commitment_row']['text']}
+            'close': clause[0].upper() + clause[1:], 'commitment_line': row[:cut], 'commitment_p': row[cut + 1:]}
 
 
 ABOUT = _about_lines()
@@ -669,6 +673,10 @@ PAGES = {
              'list': [[ABOUT['route'][1], '/explain/special-districts'], [ABOUT['route'][2], '/atlas/how-to-read'],
                       [ABOUT['route'][3], None], [ABOUT['route'][4], '/track/hr-7008'],
                       [ABOUT['route'][6], '/act/fda-nac-rule']]},
+            # Apply 2 (the design director's Spec 5.9, ruling L9; the editor's W79): the commitment stands before the four
+            # slots, its locked line on the page's second Charcoal band and its sentence under the line
+            {'id': 'commitment', 'heading': 'Our editorial commitment',
+             'band': {'line': ABOUT['commitment_line'], 'p': ABOUT['commitment_p']}},
             {'id': 'makes', 'heading': 'Who makes it',
              'slot': ['Waiting for our editor’s words', 'This part will hold our founder and editor’s bio, with his affiliations.']},
             {'id': 'funds', 'heading': 'Who funds us',
@@ -677,7 +685,6 @@ PAGES = {
              'slot': ['Waiting for our editor’s words', 'This part will say who decides what we publish and who decides our positions.']},
             {'id': 'corrections', 'heading': 'Corrections',
              'slot': ['Waiting for our editor’s words', 'This part will say how to send us a correction and where it goes.']},
-            {'id': 'commitment', 'heading': 'Our editorial commitment', 'p': [ABOUT['commitment']]},
             {'id': 'mark', 'heading': 'Our mark, the lockmark',
              'mark': {'name': 'The Oath & Action mark: nine nodes joined by links, with the lever, a larger red node, at '
                               'bottom right.',
@@ -803,8 +810,10 @@ R['20.3'] = {
                         'two by two on phones, four across from 48em, and five across from 64em, with the Theme group'),
               # Apply 2 (B03, FE11-12; the editor's W44 and W45)
               ('Oath & Action list', 'About, How we work, Who funds us, Corrections, Our positions, Subscribe'),
-              ('About page', 'Who we are, who pays, who decides our positions, and how to send a correction, each with a '
-                             'link'),
+              # W80 (Spec 5.9): the row follows the page's order
+              ('About page', 'How we work, our positions and how to read what we publish; our editorial commitment; then '
+                             'who makes it, who funds us, who decides and how to send a correction; our mark and one '
+                             'step. Four of the footer’s links lead to its parts'),
               ('Help', 'The fourth group, with Contact us its first link, on every page, and the Site map link after it'),
               ('Theme', 'The fifth group, from 64em: the theme switch under its legend, which is drawn as the other '
                         'groups’ headings (Rule 18.4); under 64em the menu holds the switch'),
@@ -826,8 +835,8 @@ R['20.3'] = {
                    'the phones the groups sit two by two.',
     'failure_caption': '<strong>Fails Rule 20.3.</strong> Help moves and changes its words from one page to the next, so '
                        'a reader has to hunt for it on the page where they need it most.',
-    'failure_alt': 'Two footers side by side. The home page’s ends its lists with Help and Contact us; the Act page’s has '
-                   'no Help group and ends its Oath & Action list with Get in touch. Both close on the same Charcoal '
+    'failure_alt': 'Two footers side by side. The home page’s ends its lists with Help, which holds Contact us and Site '      # W83
+                   'map; the Act page’s has no Help group and ends its Oath & Action list with Get in touch. Both close on the same Charcoal '
                    'strip with the lockmark, the tagline and the web address.',
     'fail_pages': ['Home page', 'Act page'],
     'fail_other': 'Get in touch',
@@ -1159,13 +1168,15 @@ R['20.11'] = {
 # Apply 2 (B03; the editor's B20): the About page's plate, an extra after Rule 20.3, whose rows name the page
 EXTRA_ABOUT = {
     'label': 'The About page',
-    'caption': 'The About page at 1440 and 390 px in the light theme. Its fixed parts quote this guide word for word, and '
-               'four slots wait for our editor’s words: who makes it, who funds us, who decides and corrections.',
+    # W82 (Spec 5.9)
+    'caption': 'The About page at 1440 and 390 px in the light theme. Three Charcoal bands hold the mission, our editorial '
+               'commitment and our mark. Its fixed parts quote this guide word for word, and four slots wait for our '
+               'editor’s words: who makes it, who funds us, who decides and corrections.',
     'alt': 'The About page at two sizes. Under the masthead, the title About Oath & Action, one sentence on what we are, '
-           'the mission and the voice line; then How we work, Our positions and five lines on how to read what we '
-           'publish; four boxes with dashed edges, each labeled Waiting for our editor’s words; our editorial '
-           'commitment; the lockmark beside the line Democracy has a structure; and a last step, Subscribe to the '
-           'weekly briefing; then the footer.',
+           'the mission on a Charcoal band and the voice line under it; then How we work, Our positions and five lines '
+           'on how to read what we publish; our editorial commitment on a second band; four boxes with dashed edges, '
+           'each labeled Waiting for our editor’s words; the lockmark on a third band beside the line Democracy has a '
+           'structure; and a last step, Subscribe to the weekly briefing; then the footer.',
 }
 EXTRA_FILES = {
     'label': 'The pages and their files',
