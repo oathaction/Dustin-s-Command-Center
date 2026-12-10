@@ -18,11 +18,11 @@ What it reads at each build:
   work/boards/apply-1/board-manifest.json    the cards, their words and their pictures (the design director's file)
   work/boards/apply-1/board-shots.json       what --shoot wrote: each picture's size, the measures taken with it, the build it came from
   work/boards/apply-1/img/                   the pictures (--shoot writes the WebP files; the six charts' PNG files are the data visualization lead's)
-  work/handoffs/apply-1/20261210_Apply-1-Measures.json          the bytes
+  work/boards/apply-1/board-data.json        the main session's file, written by apply1_board_data.py and never by hand:
+                                             panel 1's three items and the reply line, panel 3's rows, panel 4's rows and
+                                             what moved to later chats, panel 5's bytes, panel 6's two lists
+  work/handoffs/apply-1/20261210_Apply-1-Measures.json          what the shorter descriptions returned, and B37's own rows
   work/handoffs/apply-1/20261210_Apply-1-Editor-Notes.md        the list of short titles (DR-473), word for word
-  work/handoffs/apply-1/20261210_Apply-1-*-Notes.md             each owner's "Not made" rows
-  work/handoffs/apply-1/20261210_Apply-1-Board-Inputs.md        the main session's parts, when it exists: "## Nearest forms",
-                                                               "## Found and not made", "## The bytes", "## Tested", "## Not tested"
 A picture, a list or a file that is not there yet is drawn as a labeled gap and never stops the build.
 
 It writes one file, work/boards/apply-1/20261210_Apply-1-Board.html, and with --shoot the pictures and board-shots.json.
@@ -58,9 +58,9 @@ MANIFEST = OUT / 'board-manifest.json'
 SHOTS = OUT / 'board-shots.json'
 HO = ROOT / 'work/handoffs/apply-1'
 MEASURES = HO / '20261210_Apply-1-Measures.json'
-INPUTS = HO / '20261210_Apply-1-Board-Inputs.md'
-NOTES = {'the editor': 'Editor', 'Engineer S': 'Engineer-S', 'Engineer C': 'Engineer-C', 'the research lead': 'Research',
-         'the data visualization lead': 'Dataviz', 'the accessibility lead': 'Accessibility', 'the design director': 'Design'}
+DATA = OUT / 'board-data.json'
+OWNERS = {'Editor': 'The editor', 'Engineer-S': 'Engineer S', 'Engineer-C': 'Engineer C', 'Research': 'The research lead',
+          'Dataviz': 'The data visualization lead', 'Accessibility': 'The accessibility lead', 'Design': 'The design director'}
 _CHAT = Path('/tmp/claude-0/s/452455676017/scratchpad')
 SCRATCH = Path(os.environ.get('OA_BOARD_SCRATCH') or (_CHAT / 'a1/DD/board' if _CHAT.exists() else Path(tempfile.gettempdir()) / 'oa-apply1-board'))
 GATE = Path(os.environ.get('OA_BROWSER_GATE') or (_CHAT / 'browsers.sh' if (_CHAT / 'browsers.sh').exists() else ROOT / 'work/build/scripts/phase-4/browsers_gate.sh'))
@@ -100,10 +100,7 @@ def load():
     I['m'] = json.loads(MANIFEST.read_text(encoding='utf-8'))
     I['shots'] = json.loads(SHOTS.read_text(encoding='utf-8')) if SHOTS.is_file() else {'pictures': {}, 'builds': {}}
     I['measures'] = json.loads(MEASURES.read_text(encoding='utf-8')) if MEASURES.is_file() else None
-    I['inputs'] = {}
-    if INPUTS.is_file():
-        for m in re.finditer(r'^## (.+?)\n(.*?)(?=^## |\Z)', INPUTS.read_text(encoding='utf-8'), flags=re.S | re.M):
-            I['inputs'][m.group(1).strip().lower()] = m.group(2).strip()
+    I['data'] = json.loads(DATA.read_text(encoding='utf-8')) if DATA.is_file() else {}
     names = set()
     for c in I['m']['cards']:
         for v in c.get('views', []):
@@ -205,11 +202,11 @@ def view_row(c, v):
     return '<div class="cmp">' + ''.join(figure(c, v, s) for s in sides) + '</div>'
 
 
-def words_table(rows):
+def words_table(rows, now='Now'):
     if not rows:
         return ''
     body = ''.join(f'<tr><th scope="row">{inline(r["where"])}</th><td>{inline(r.get("before") or "Nothing here today.")}</td><td>{inline(r["after"])}</td></tr>' for r in rows)
-    return ('<table class="words"><thead><tr><th scope="col">Where</th><th scope="col">Today</th><th scope="col">Now</th></tr></thead>'
+    return (f'<table class="words"><thead><tr><th scope="col">Where</th><th scope="col">Today</th><th scope="col">{now}</th></tr></thead>'
             f'<tbody>{body}</tbody></table>')
 
 
@@ -225,22 +222,27 @@ def card(c, h=3, tag=None):
     out = [f'<div class="dcard" id="c-{e(c["id"])}">']
     if tag:
         out.append(f'<p class="tag">{e(tag)}</p>')
-    title = (f'{c["n"]}. ' if c.get('n') else '') + c['title']
+    item = c.get('_item') or {}    # panel 1: the main session's words for this decision
+    title = (f'{c["n"]}. ' if c.get('n') else '') + (item.get('title') or c['title'])
     out.append(f'<h{h} id="h-{e(c["id"])}">{inline(title)}</h{h}>')
+    if item.get('asks'):
+        out.append(f'<p>{inline(item["asks"])}</p>')
     for t in c.get('text', []):
         out.append(f'<p>{inline(t)}</p>')
     if c.get('codes'):
         out.append(f'<p class="note">Findings and decisions behind this card: {e(", ".join(c["codes"]))}.</p>')
     if c.get('bytes_label'):
         b = bytes_for(c['bytes_label'])
-        over = (I['inputs'].get('the bytes of ' + c['bytes_label'].lower()) or '').strip()
-        if over:
-            out.append(md(over, h=h + 1))
-        elif b:
+        if b:
             out.append(f'<p class="rec">On the page, {e(c["bytes_label"])} measures {e(signed(b[0]))} bytes across {num(b[1])} measured {"change" if b[1] == 1 else "changes"}, by the owners’ own measures of the files their generators wrote. A row that names {e(c["bytes_label"])} beside other changes is left out.</p>')
         else:
             out.append(gap(f'The bytes of {c["bytes_label"]}: no measure carries its name yet.'))
-    out.append(words_table(c.get('words')))
+    words = c.get('words')
+    if item.get('today') and item.get('proposed'):
+        words = [{'where': item.get('code') or c['title'], 'before': item['today'], 'after': item['proposed']}]
+        out.append(words_table(words, now='Proposed'))
+    else:
+        out.append(words_table(words))
     for v in c.get('views', []):
         out.append(view_row(c, v))
     if c.get('words_from'):
@@ -275,12 +277,18 @@ def cards_of(panel):
 
 
 def sec_decide():
+    D = I['data'].get('decisions') or {}
     out = [f'<section aria-labelledby="h-decide" id="decide"><h2 id="h-decide">{e(say("h_decide", "What you decide, by name"))}</h2>',
            f'<p class="lede">{e(say("decide_lede", "Three things need your word. Each stands below with today’s words or drawing beside the change. Everything after them on this board is a report of what was built."))}</p>']
+    items = {x.get('code'): x for x in D.get('items') or []}
+    if not items:
+        out.append(gap('The three items and the reply line come from the main session’s data file (board-data.json, “decisions”).'))
     for c in cards_of('decide'):
+        c['_item'] = items.get(c.get('data_code')) or {}
         out.append(card(c, tag=say('tag_decide', 'For your answer')))
+    reply = D.get('reply_line') or I['m'].get('reply') or ''
     out.append(f'<div class="reply" id="reply"><p class="reply-k">{e(say("reply_k", "The reply, if you agree with all three"))}</p>'
-               f'<p class="reply-t">{inline(I["m"]["reply"])}</p>'
+               f'<p class="reply-t">{inline(reply)}</p>'
                f'<p class="note">{e(say("reply_note", "Change any part by name. A no to B37 takes its commits out and leaves the rest of this pass as it is."))}</p></div>')
     return ''.join(out) + '</section>'
 
@@ -298,80 +306,98 @@ def sec_reader():
 def sec_nearest():
     out = [f'<section aria-labelledby="h-nearest" id="nearest"><h2 id="h-nearest">{e(say("h_nearest", "Made in a nearest form"))}</h2>',
            f'<p class="lede">{e(say("nearest_lede", "Where a change could not be made as specified, its owner made the nearest form that keeps its meaning. Each row says what was specified, what was built and why."))}</p>']
-    t = I['inputs'].get('nearest forms')
-    out.append(md(t, h=3) if t else gap('The table of nearest forms comes from the main session’s calls and the owners’ notes (20261210_Apply-1-Board-Inputs.md, “Nearest forms”).'))
+    rows = I['data'].get('nearest_form')
+    if rows:
+        out.append('<table class="nf"><thead><tr><th scope="col">The change</th><th scope="col">Specified</th><th scope="col">Built</th><th scope="col">Why</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><th scope="row">{inline(r["change"])}</th><td>{inline(r["specified"])}</td><td>{inline(r["built"])}</td><td>{inline(r["why"])}</td></tr>' for r in rows)
+                   + '</tbody></table>')
+    else:
+        out.append(gap('The table of nearest forms comes from the main session’s data file (board-data.json, “nearest_form”).'))
     for c in cards_of('nearest'):
         out.append(card(c))
     return ''.join(out) + '</section>'
 
 
-DEST = [('Apply 2', r'Apply 2'), ('Apply 3', r'Apply 3'), ('Chat 17', r'chat 17|chart pass'), ('The atlas’s next version', r'atlas’s next|next version of the atlas|the atlas’s own'),
-        ('Dustin’s finishing pass', r'finishing pass|for Dustin')]
+# Where a row that was found and not made goes next, read from its status first and then from its fix and its reason.
+DEST = [('Apply 2', r'Apply 2'), ('Apply 3', r'Apply 3'), ('Chat 17, the chart pass', r'chat 17'), ('Chat 18', r'chat 18'),
+        ('The atlas’s next version', r'atlas’s next version|next version of the atlas|the atlas’s own (file|data|words)'),
+        ('Phase 5, the finishing pass', r'Phase 5|finishing pass')]
+EYE, DONE, OPEN = 'For your eye on this board', 'Made or closed since it was flagged', 'Open, with no chat named yet'
+
+
+def dest_of(r):
+    st = r.get('status') or ''
+    if re.match(r'(Made|Closed)\b', st):
+        return DONE
+    for name, pat in DEST:
+        if re.search(pat, st, re.I):
+            return name
+    if re.search(r'Dustin', st):
+        return EYE
+    blob = ' '.join([r.get('fix') or '', r.get('why') or ''])
+    for name, pat in DEST:
+        if re.search(pat, blob, re.I):
+            return name
+    return OPEN
 
 
 def sec_notmade():
     out = [f'<section aria-labelledby="h-notmade" id="notmade"><h2 id="h-notmade">{e(say("h_notmade", "Found and not made"))}</h2>']
-    t = I['inputs'].get('found and not made')
-    if t:
-        out.append(md(t, h=3))
-        return ''.join(out) + '</section>'
-    out.append(f'<p class="lede">{e(say("notmade_lede", "Every row an owner flagged and did not make, from each owner’s notes, grouped by where its own words send it. The main session’s grouping replaces this one when it is written."))}</p>')
-    rows = []
-    for who, f in NOTES.items():
-        sec = notes_section(f, 'Not made')
-        for cells in G4.table_rows(sec)[1:]:
-            if len(cells) >= 7 and any(x.strip() for x in cells):
-                rows.append((who, cells[:7]))
+    moved = I['data'].get('moved')
+    rows = I['data'].get('not_made')
+    if moved:
+        out.append(f'<h3 id="h-moved">{e(say("h_moved", "What you moved out of this chat"))}</h3>'
+                   '<table class="narrow mv"><thead><tr><th scope="col">To</th><th scope="col">What</th><th scope="col">By</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><th scope="row">{inline(r["to"])}</th><td>{inline(r["what"])}</td><td>{inline(r["by"])}</td></tr>' for r in moved)
+                   + '</tbody></table>')
     if not rows:
-        out.append(gap('No owner’s notes hold a “Not made” row at this build.'))
+        out.append(gap('The rows found and not made come from the main session’s data file (board-data.json, “not_made”).'))
         return ''.join(out) + '</section>'
+    out.append(f'<p class="lede">{e(say("notmade_lede", f"The owners flagged {num(len(rows))} things in this chat and did not make them. Each row is in its owner’s words. They stand below by where each goes next, read from the row’s own status and reason."))}</p>')
     groups = {}
-    for who, cells in rows:
-        blob = ' '.join(cells[4:7])
-        dest = next((name for name, pat in DEST if re.search(pat, blob, re.I)), 'Not placed yet')
-        groups.setdefault(dest, []).append((who, cells))
-    for dest in [d for d, _ in DEST] + ['Not placed yet']:
+    for r in rows:
+        groups.setdefault(dest_of(r), []).append(r)
+    order = [d for d, _ in DEST] + [EYE, OPEN, DONE]
+    out.append('<nav class="toc cardtoc" aria-label="Where the rows go"><ol>' + ''.join(f'<li><a href="#nm-{i}">{e(d)} ({n(len(groups[d]))})</a></li>' for i, d in enumerate(order) if d in groups) + '</ol></nav>')
+    for i, dest in enumerate(order):
         if dest not in groups:
             continue
-        out.append(f'<h3>{e(dest)} ({n(len(groups[dest]))})</h3><table class="nm"><thead><tr><th scope="col">Code</th><th scope="col">Where</th>'
-                   '<th scope="col">What is wrong</th><th scope="col">Suggested fix</th><th scope="col">Why not made</th><th scope="col">From</th></tr></thead><tbody>'
-                   + ''.join(f'<tr><th scope="row">{inline(c[0])}</th><td>{inline(c[2])}</td><td>{inline(c[3])}</td><td>{inline(c[4])}</td><td>{inline(c[5])}</td><td>{e(who[:1].upper() + who[1:])}</td></tr>' for who, c in groups[dest])
+        out.append(f'<h3 id="nm-{i}">{e(dest)} ({n(len(groups[dest]))})</h3><table class="nm"><thead><tr><th scope="col">Code</th><th scope="col">Where</th>'
+                   '<th scope="col">What is wrong</th><th scope="col">Suggested fix</th><th scope="col">Why not made</th><th scope="col">Status</th><th scope="col">From</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><th scope="row">{inline(r["code"])}</th><td>{inline(r["where"])}</td><td>{inline(r["wrong"])}</td><td>{inline(r["fix"])}</td><td>{inline(r["why"])}</td>'
+                             f'<td>{inline(r["status"])}</td><td>{e(OWNERS.get(r["owner"], r["owner"]))}</td></tr>' for r in groups[dest])
                    + '</tbody></table>')
     return ''.join(out) + '</section>'
 
 
 def sec_bytes():
     out = [f'<section aria-labelledby="h-bytes" id="bytes"><h2 id="h-bytes">{e(say("h_bytes", "The bytes"))}</h2>']
-    t = I['inputs'].get('the bytes')
-    if t:
-        out.append(md(t, h=3))
-    M = I['measures']
-    if not M:
-        out.append(gap('The measures file (20261210_Apply-1-Measures.json) was not found at this build.'))
+    B = I['data'].get('bytes')
+    if not B:
+        out.append(gap('The bytes come from the main session’s data file (board-data.json, “bytes”).'))
         return ''.join(out) + '</section>'
-    pages = M.get('pages') or []
-    last = pages[-1] if pages else None
-    if last:
-        out.append(f'<p class="lede">{e(say("bytes_lede", "The guide is one page. It weighed"))} {n(M["base_page_bytes"])} bytes before this pass. '
-                   f'At the last weigh-in ({inline(last["label"])}) it weighed {n(last["page_bytes"])} bytes, a net change of {e(signed(last["net_bytes"]))}. '
-                   f'The pass stops if the net passes {n(M["stop_net_bytes"])} bytes.</p>')
+    out.append(f'<p class="lede">{e(say("bytes_lede", "The guide is one page. It weighed"))} {n(B["base_page"])} bytes before this pass and weighs {n(B["page"])} now, '
+               f'a net change of {e(signed(B["net"]))} bytes. The pass stops if the net passes {n(B["stop_net"])}. The page stands {n(B["under_16_mb"])} bytes under 16 MB.</p>')
+    ws = B.get('weigh_ins') or []
+    if ws:
         out.append('<h3>Each weigh-in</h3><table class="narrow"><thead><tr><th scope="col">Weigh-in</th><th scope="col" class="num">Page, bytes</th><th scope="col" class="num">Net</th></tr></thead><tbody>'
-                   + ''.join(f'<tr><th scope="row">{inline(p["label"])}</th><td class="num">{n(p["page_bytes"])}</td><td class="num">{e(signed(p["net_bytes"]))}</td></tr>' for p in pages)
+                   + ''.join(f'<tr><th scope="row">{inline(p["label"][:1].upper() + p["label"][1:])}</th><td class="num">{n(p["page_bytes"])}</td><td class="num">{e(signed(p["net_bytes"]))}</td></tr>' for p in ws)
                    + '</tbody></table>')
-        moved = {k: v for k, v in (last.get('chapters_moved') or {}).items() if v}
-        if moved:
-            out.append('<h3>Each chapter’s change at the last weigh-in</h3><table class="narrow"><thead><tr><th scope="col">Chapter</th><th scope="col" class="num">Bytes</th></tr></thead><tbody>'
-                       + ''.join(f'<tr><th scope="row">{e(k)}</th><td class="num">{e(signed(v))}</td></tr>' for k, v in sorted(moved.items()))
-                       + '</tbody></table>')
-        parts = {k: v for k, v in (last.get('parts_moved') or {}).items() if v}
-        if parts:
-            out.append('<h3>Outside the chapters</h3><table class="narrow"><thead><tr><th scope="col">Part of the page</th><th scope="col" class="num">Bytes</th></tr></thead><tbody>'
-                       + ''.join(f'<tr><th scope="row">{e(k[:1].upper() + k[1:])}</th><td class="num">{e(signed(v))}</td></tr>' for k, v in sorted(parts.items()))
-                       + '</tbody></table>')
-    short = [r for r in M['rows'] if re.search(r'FE10-04|FE13-06|short description', r.get('label', ''), re.I)]
+    moved = {k: v for k, v in (B.get('chapters_moved') or {}).items() if v}
+    if moved:
+        out.append('<h3>Each chapter’s change</h3><table class="narrow"><thead><tr><th scope="col">Chapter</th><th scope="col" class="num">Bytes</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><th scope="row">{e(k)}</th><td class="num">{e(signed(v))}</td></tr>' for k, v in sorted(moved.items()))
+                   + '</tbody></table>')
+    parts = {k: v for k, v in (B.get('parts_moved') or {}).items() if v}
+    if parts:
+        out.append('<h3>Outside the chapters</h3><table class="narrow"><thead><tr><th scope="col">Part of the page</th><th scope="col" class="num">Bytes</th></tr></thead><tbody>'
+                   + ''.join(f'<tr><th scope="row">{e(k[:1].upper() + k[1:])}</th><td class="num">{e(signed(v))}</td></tr>' for k, v in sorted(parts.items()))
+                   + '</tbody></table>')
+    M = I['measures']
+    short = [r for r in (M or {}).get('rows', []) if re.search(r'FE10-04|FE13-06|short description', r.get('label', ''), re.I) and r['bytes'] < 0]
     if short:
-        out.append(f'<p>The shorter descriptions (FE10-04 with FE13-06) returned {e(signed(sum(r["bytes"] for r in short)))} bytes across {num(len(short))} measured changes, in the files their generators wrote.</p>')
-    out.append(f'<p class="note">{e(say("bytes_note", "Figures from the measures file, as the main session and the owners wrote them. An owner’s measure counts the files a generator wrote; the page’s own change is the weigh-in’s figure."))}</p>')
+        out.append(f'<p>The shorter descriptions (FE10-04 with FE13-06) returned {e(signed(sum(r["bytes"] for r in short)))} bytes in the files their generators wrote, across {num(len(short))} measured {"change" if len(short) == 1 else "changes"}.</p>')
+    out.append(f'<p class="note">{e(say("bytes_note", "Figures from the main session’s weigh-ins of the built page. An owner’s own measure counts the files a generator wrote, which runs over what reaches the page."))}</p>')
     return ''.join(out) + '</section>'
 
 
@@ -408,9 +434,10 @@ def board_lines():
 def sec_tested():
     t, nt = board_lines()
     out = [f'<section aria-labelledby="h-tested" id="tested"><h2 id="h-tested">{e(say("h_tested", "Tested and Not tested"))}</h2>']
-    for key, head in (('tested', 'Tested'), ('not tested', 'Not tested')):
-        txt = I['inputs'].get(key)
-        out.append(f'<h3>{head}</h3>' + (md(txt, h=4) if txt else gap(f'The list “{head}” comes from the main session at the close (20261210_Apply-1-Board-Inputs.md, “{head}”).')))
+    for key, head in (('tested', 'Tested'), ('not_tested', 'Not tested')):
+        rows = I['data'].get(key)
+        out.append(f'<h3>{head}</h3>' + ('<ul class="plain">' + ''.join(f'<li>{inline(x)}</li>' for x in rows) + '</ul>' if rows
+                                         else f'<p class="note">{e(say("wait_" + key, "This list is written at the close of the chat, once the last checks have run. It is empty until then."))}</p>'))
     out.append('<h3>This board: tested</h3><ul class="plain">' + ''.join(f'<li>{x}</li>' for x in t) + '</ul>'
                '<h3>This board: not tested</h3><ul class="plain">' + ''.join(f'<li>{x}</li>' for x in nt) + '</ul>')
     return ''.join(out) + '</section>'
@@ -421,7 +448,8 @@ def sec_tested():
 CSS_EXTRA = FE.CSS_EXTRA + r'''
 table.words th[scope="row"] { width: 22%; font-weight: 600 }
 table.words td { width: 39% }
-table.nm th[scope="row"] { white-space: nowrap }
+table.nm th[scope="row"], table.mv th[scope="row"] { white-space: nowrap }
+table.nf th[scope="row"] { width: 18%; font-weight: 600 }
 .dcard .cmp { margin-top: 20px }
 .reply { margin-top: 48px }
 '''
@@ -451,14 +479,14 @@ def page(body):
             '<nav class="toc" aria-label="On this board"><ol>' + ''.join(f'<li><a href="#{a}">{e(say("toc_" + a, t))}</a></li>' for a, t in toc) + '</ol></nav>'
             + body +
             '</main><footer class="foot"><p>Built by <code>work/build/scripts/apply/apply1_board_build.py</code> from '
-            '<code>work/boards/apply-1/board-manifest.json</code>, the owners’ notes in <code>work/handoffs/apply-1/</code> and the measures file, '
-            'as each stands at this build.</p></footer></div>\n'
+            '<code>work/boards/apply-1/board-manifest.json</code>, the main session’s <code>board-data.json</code> and the editor’s notes in '
+            '<code>work/handoffs/apply-1/</code>, as each stands at this build.</p></footer></div>\n'
             f'<script>{B2.THEME_JS}</script>\n</body>\n</html>\n')
 
 
 def own_words():
     """Every word this board writes itself: the script's lines and the manifest's."""
-    out = list(SAID.values()) + [I['m']['reply']]
+    out = list(SAID.values())
     for c in I['m']['cards']:
         out += [c['title']] + c.get('text', [])
         for v in c.get('views', []):
@@ -504,8 +532,9 @@ def dump_text(page_html):
     out = ['# The Apply 1 board’s text, for the editor', '',
            f'Written by `apply1_board_build.py` from the built page, {PAGE.relative_to(ROOT)}. Each line: the panel (its section id) and what the text is '
            '(a heading, a paragraph, a list item, a table cell, a caption or a picture’s alt). A card’s title, its paragraphs, each picture’s label and alt '
-           'and each word list are fixed in `work/boards/apply-1/board-manifest.json`. A panel’s heading or opening line is fixed in the script. The list of '
-           'short titles, the “Not made” rows and the bytes are read from the owners’ notes and the measures file at each build.', '']
+           'and each word list are fixed in `work/boards/apply-1/board-manifest.json`. A panel’s heading or opening line is fixed in the script. Panel 1’s '
+           'titles and asking lines, the reply line and panels 3 to 6 are the main session’s words, in `board-data.json`. The list of short titles is the '
+           'editor’s, read from its notes at each build.', '']
     seen = set()
     for sec, t, k, s in d.rows:
         if (sec, t, s) not in seen:

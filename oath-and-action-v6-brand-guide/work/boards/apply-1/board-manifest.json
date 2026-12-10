@@ -1,7 +1,6 @@
 {
  "about": "The Apply 1 board’s manifest: its cards, their words and their pictures. Written by the design director; read by apply1_board_build.py and, for the pictures, by apply1_board_shots.cjs. A view names one picture before (from version 21’s build) and one after (from the build of record), each as a shot of the guide’s page; null means no picture on that side.",
  "date": "20261210",
- "reply": "Apply 1: by name, B37 as built: yes; Rule 14.20 takes Rule 14.10’s words: yes; and the short titles as recommended.",
  "cards": [
   {
    "id": "b37",
@@ -15,9 +14,8 @@
     "FE6-27"
    ],
    "text": [
-    "Your answer on the fresh-eyes board said this chat shows you the drawing before it lands. The opener’s five boxes are now five choices a builder can change, and the line under them gives the token to write, the class that sets its ground, its color and its contrast, with a Copy button.",
-    "In the token table, Copy now hands over the short name for a token that names a surface, and the status line says which class to set. Rules 26.5 and 06.10 tell a product to serve the package’s own font files and give the rules to copy.",
-    "B37 sits in commits of its own, so a no takes it out and leaves the rest of Apply 1 as it is."
+    "The opener’s five boxes are now five choices a builder can change. The lines under them give each token the choice holds: the name to write, the class that sets its ground, its color and its contrast, each with its own Copy button.",
+    "In the token table, Copy now hands over the short name for a token that names a surface, and the status line says which class to set. Rules 26.5 and 06.10 tell a product to serve the package’s own font files, and Rule 26.5’s plate gives the rules to copy."
    ],
    "views": [
     {
@@ -268,7 +266,8 @@
      }
     }
    ],
-   "bytes_label": "B37"
+   "bytes_label": "B37",
+   "data_code": "B37"
   },
   {
    "id": "r1420",
@@ -278,17 +277,10 @@
    "codes": [
     "B21"
    ],
-   "text": [
-    "B21 moved the window’s reason from the measure line to the notes in Rules 14.2 and 14.10. Rule 14.20 says the same thing in its own words, and your answer did not name it. Chat 17 makes the change with the chart pass if you say yes."
-   ],
-   "words": [
-    {
-     "where": "Rule 14.20, its rule text",
-     "before": "Choose the two years for a reason the measure line states, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
-     "after": "Choose the two years for a reason the notes state, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10)."
-    }
-   ],
-   "views": []
+   "text": [],
+   "words": [],
+   "views": [],
+   "data_code": "Rule 14.20"
   },
   {
    "id": "titles",
@@ -300,11 +292,11 @@
     "B18"
    ],
    "text": [
-    "House rule H12 now reads: “A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what the measure does. Print the short title once, as the measure’s own title, when a reader would search for it.” The editor read every place in chapters 01 to 26 where a short title prints. Three groups changed in this chat. The fifteen below did not.",
-    "The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and the carousel’s law in Apply 2, with FE1-13 and B08; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand: a hearing’s subject as its report names it, a law quoting its own title, the atlas’s own words (DR-37), formal titles after a number, and citations."
+    "House rule H12 now reads: “A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what the measure does. Print the short title once, as the measure’s own title, when a reader would search for it.”"
    ],
    "table_from": "editor:dr473",
-   "views": []
+   "views": [],
+   "data_code": "DR-473"
   },
   {
    "id": "front",
