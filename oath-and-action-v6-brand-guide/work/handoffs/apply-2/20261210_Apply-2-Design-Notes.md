@@ -15,6 +15,7 @@ This file holds the specs for Apply 2's drawings, in the order the engineers nee
 - **Turn 2, the look, part 1: done, 18:04 UTC.** "The look, part 1" below holds eight rulings (L1 to L8) and six fixes (F1 to F6). `work/boards/apply-2/board-shots.json` and 131 pictures in `work/boards/apply-2/img/` are written. I edited this file, that manifest and those pictures and nothing else.
 - **Turn 3, the look, part 2: done, 18:59 UTC.** Ruling L9 answers A2-EW-7 with a drawing that passes Rule 20.9, in Spec 5.9; the rule's words stand. L10 to L13 and fixes F7 and F8 are in the two tables under "The look, part 1", and "The look, part 2" says what I saw. `board-shots.json` now lists 194 pictures. The board is not built. I edited this file, that manifest and the pictures and nothing else.
 - **Turn 4, 19:52 UTC: L14 and L15 are in,** with fixes F9 and F10, for Engineer A. Both were tried by injection on the built exports and measured with the kit's `screen_shares.measure` at 1440, 1024, 390 and 360 px (`S/a2/DD/t12_atlas.cjs`, `inj_l14.js`, `inj_l15.js`, `atl_home1/`, `atl_ref1/`). Rule 20.9's words stand. The board is next.
+- **Turn 4, 20:09 UTC: the board is built and its own check passes.** `work/boards/apply-2/20261210_Apply-2-Board.html`, by `work/build/scripts/apply/apply2_board_build.py` from `board-manifest.json`, with 220 pictures in `img/`. See "The board" below. Engineer A built L14 and L15 (its notes, 20:08 UTC), and I measured its two pages: every screen passes at the four widths, with my trial's figures to the tenth.
 
 ## Specs
 
@@ -506,6 +507,25 @@ Sixty-three pictures are added and the two built storyboard pictures are replace
 - Not on the board: the pictures of Spec 5.9's trial, which are in `S/a2/DD/about4/`, and Rule 18.24's anatomy plate, in `S/a2/DD/look/`.
 - Still owed when the board is built: part 1's three (the Tab count, the band's two reds, the X thread's last post) and every view F1 to F8 change.
 
+## The board
+
+Turn 4. `work/boards/apply-2/20261210_Apply-2-Board.html` is one page, 207,182 bytes, with 220 pictures in `work/boards/apply-2/img/` (13.6 MB): 202 of mine as WebP with no loss, and the data visualization lead's eighteen PNG files as it made them. With the page and the three JSON files that is 224 files, inside the 256 files and 64 MiB of one publishing call, so the board is not split. Nothing was dropped for size.
+
+**The files.**
+- `work/build/scripts/apply/apply2_board_build.py`: the board's script, in the form of `apply1_board_build.py`, whose frame, themes, Markdown reader, picture styles and browser check it takes by import. `--shoot today|built|all` takes the pictures (with `--only` for some), `--prune` takes out of `img/` what the manifest does not name, `--check` builds and runs the board's own check.
+- `work/boards/apply-2/board-manifest.json`: mine. The eighteen cards with their words, and how each picture is taken (79 browser jobs and 93 copies of exports). I wrote it with a generator in scratch, `S/a2/DD/board/mk_manifest.py`, which took the labels from the two looks' list.
+- `work/boards/apply-2/board-shots.json`: now written by `--shoot` alone, one entry a picture with its side, size, source and time. The list the two looks kept by hand is in scratch (`S/a2/DD/board/board-shots-look.json`).
+- The script reads the main session's `board-data.json` at each build and draws every list it holds under the panel's heading; a key it does not know is drawn under its own name. It reads the editor's list from "For the board" in its notes, word for word.
+
+**The pictures.** Every picture was taken again in this turn at one device pixel a CSS pixel. Today's come from `S/start/` and `S/build0/guide.html`. The built ones come from `work/build/exports/phase-4/` and `S/closing/guide.html`, the closing run's strict build (15,587,788 bytes). The atlas pictures were taken last, at 20:08 UTC, from the exports Engineer A rebuilt at 20:04 and 20:05 UTC with L14 and L15. The 184 PNG copies from the two looks are out of the folder; each view a card shows has a WebP in its place.
+- New views in this turn: the About page's four slots at 1440 and 390 px and its bio slot; the reader's two selects at 360 px; chapter 18's reader; Rule 18.24's anatomy plate; the X card's foot band beside chapter 03's plate of the lockups; the Track card closed today and open as built.
+- The fixed views, seen again as pictures: the About page with its three bands (F7); the tracker's list with each step numbered once (F1); "Go to page" on one line at 360 px (F3); chapter 18's select with the page's whole name (F4); the bracket at 44 px (F8); the atlas home with its title on the page's ground (F9).
+- Two views from the looks are on no card and were not taken again: the home page's footer at 1440 px under B03's name, which is the same picture as B02's, and the Track card under its second name.
+
+**What the board shows.** Panel 1: the main session's four asks, the reply line, and its list of places where a built decision left its sketch. Then one card a decision: B01 to B10, B12, B16, B23, B31, B32 and B38, with B20's bio slot inside B03, and a card for Rule 18.24's plate. B02's card holds the ten Tab counts. B32's holds the chart's ten build states. Then the four charts before and after, the main session's lists, the editor's list, and Tested and Not tested.
+
+**Two things the creative director's list names that the board shows in another form.** "The X thread's last post with its character count": the kit holds no X thread, so B08's card shows Rule 23.5's plate, X's grid of four with the post over it, and says the post's words run 238 characters, which I counted from the built page. "Five stills of each order" for B31: the card shows the lever's player with its still view as the guide draws it, since the hinge keeps today's order and the fresh-eyes board showed both.
+
 ## Words for ED: the limits each drawing sets
 
 These are measures, for the editor's words to fit. Each is the largest count that held in a trial.
@@ -600,6 +620,11 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - Turn 3: the video's exports read as pictures at half size or more, each beside the starting commit's where one exists: both end frames, the upright one's safe areas, both host plates, the upright and wide chart frames, the wide one's safe areas, the wide title frame, A21's upright frame with its misheard-caption twin, A21's two storyboard frames and the 0:30 frame's safe areas, the thumbnail at a quarter of its size, and Engineer M's two sheets of the ten build states. By pixel: the upright end frame's band, wordmark and caption; the wide chart frame's question, source lines and caption; the upright chart frame's caption.
 - Turn 3: Rule 16.10's storyboard at 1440 and 390 px, Rule 16.13's poster at 1440 and 390 px and Rule 18.24's anatomy plate at 1440 px, on `S/measure/guide.html` and on the starting build, in the light theme.
 - Turn 3: the browser gate before each of the eight browser runs; each said "OK to open one".
+- Turn 4: L14 and L15 by injection on the built atlas home and reform pages at 1440 by 900, 1024 by 768, 390 by 844 and 360 by 780 px, light theme, measured with the kit's `screen_shares.measure` on facts gathered as `kit-frame.mjs` gathers them (each mark's top; each outermost element painted Charcoal or Prussian). The same on the starting commit's two pages, and again on the two pages as Engineer A rebuilt them: 20 of 20 and 24 of 24 screens pass.
+- Turn 4: the board's own check, `apply2_board_build.py --check`, at 20:08 UTC by the check's own clock: axe 0 violations at 1440, 390 and 360 px in the light and the dark theme; sideways scroll 0; 29 in-page links, 0 unresolved; 220 pictures, 0 not loaded, 0 drawn larger than their stated size. The text check: 0 em or en dashes, 0 filler words in the board's own lines, 0 straight apostrophes, every picture with an alt and a size, no heading skips, no duplicate ids. The page stands 147,872 px tall at 1440 px.
+- Turn 4: the board as pictures, eleven views at 1440 px and five at 390 px: the head and the asks, the reply line, B01, B02 with its table, B03, B10, B32's build states, the editor's list, the bytes, Tested.
+- Turn 4: the new and fixed views as pictures: the reader at fit width, its controls, full size and after a turn at 1440 px; three reader views at 390 px and the selects at 360 px; the open Track card; the slots at both widths and the bio slot; the anatomy plate; chapter 18's reader; the lockups plate; the card's band.
+- Turn 4: the browser gate before each of the ten browser runs; each said "OK to open one". For three of them, the two runs of the board's check and the atlas pictures' retake, the board's script ran the gate itself in the same call, and I did not run it on a call of its own first.
 
 ## Not tested
 
@@ -629,4 +654,8 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - Turn 3: the video in motion (the hinge, the chart's build, a caption's change), the upright Shorts cover, the caption band and plate overlays, the two clean title frames, the caption files and the transcript. I did not look at them.
 - Turn 3: the footer on the article, the Act page and the other atlas pages; the footer's dark theme on the home page and the atlas home; any footer at 1024 px.
 - Turn 3: the guide's dark theme, as in turn 2. No axe, no keyboard walk and no screen reader.
-
+- Turn 4: L14 on `a17` and `a20`, the atlas home's two other states; I tried the page of `a11`. The kit's own check on Engineer A's build is Engineer A's to report. The other four atlas pages at 1024 and 360 px, which the kit does not capture.
+- Turn 4: the board in Safari, Firefox or a screen reader, at 1024 px, and inside the host's real wrapper. The board is not published; the main session does that.
+- Turn 4: I did not look at every one of the 220 pictures after the retake. I looked at the views named under Tested and at the board's panels named there. No missing target, cut picture or error was printed by the retake.
+- Turn 4: the reader opener's side rules (F2) on the built picture. My pixel reading of the built picture was not clear, since the strip of thumbnails now stands where I read. The engineer's notes say the fix is in.
+- Turn 4: the main session's and the editor's words on the board. I drew them as they stand and did not edit them.
