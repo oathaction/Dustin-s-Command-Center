@@ -42,7 +42,7 @@
  },
  "last_seen": {
   "work/build/guide/chapters/26-tokens.json": 30148,
-  "work/build/guide/specimens/manifest-tokens.json": 11409,
+  "work/build/guide/specimens/manifest-tokens.json": 11277,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
   "work/build/guide/specimens/s-11-marks-drawn.html": 6098,
   "work/build/guide/specimens/s-19-criteria.html": 47950,
@@ -62,7 +62,7 @@
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
-  "work/build/guide/specimens/manifest-systems.json": 91282,
+  "work/build/guide/specimens/manifest-systems.json": 90937,
   "work/build/guide/specimens/s-26-token-table.html": 381796,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
@@ -208,7 +208,7 @@
   "work/build/guide/code/c-18-download.html": 1446,
   "work/build/guide/specimens/manifest-components.json": 12944,
   "work/build/guide/specimens/s-19-results.html": 6761,
-  "work/build/guide/specimens/manifest-accessibility.json": 9251,
+  "work/build/guide/specimens/manifest-accessibility.json": 9187,
   "work/build/guide/chapters/19-accessibility.json": 22961,
   "work/build/guide/chapters/22-newsletter-and-email.json": 42267,
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
@@ -239,7 +239,7 @@
   "work/build/guide/specimens/s-11-2-correct.html": 6317,
   "work/build/guide/specimens/s-19-opener.html": 1353,
   "work/build/guide/specimens/s-19-matrix.html": 10806,
-  "work/build/guide/specimens/s-19-devices.html": 6531,
+  "work/build/guide/specimens/s-19-devices.html": 6609,
   "work/build/guide/chapters/05-color.json": 34993,
   "work/build/guide/chapters/06-type.json": 28243,
   "work/build/guide/chapters/07-layout.json": 18597,
@@ -305,7 +305,7 @@
   "work/build/guide/shell/guide-shell.css": 91571,
   "work/build/guide/shell/guide-shell.js": 50397,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
-  "work/build/guide/specimens/s-26-opener.html": 11397,
+  "work/build/guide/specimens/s-26-opener.html": 11241,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
   "work/build/guide/specimens/s-26-5-failure.html": 2337
  },
@@ -1868,6 +1868,55 @@
      "path": "work/build/guide/specimens/manifest-systems.json",
      "before": 91342,
      "after": 91282
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:42:05Z",
+   "owner": "EC",
+   "label": "The accessibility lead's 6.4, 6.5 and 8.2 (the editor's entries 45 to 47): the iPhone step's first-use sentence, the Windows heading in the plural, the matrix's description",
+   "bytes": 14,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-devices.html",
+     "before": 6531,
+     "after": 6609
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-accessibility.json",
+     "before": 9251,
+     "after": 9187
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:42:05Z",
+   "owner": "EC",
+   "label": "The accessibility lead's 7.5 (the editor's entry 44): the opener's description is one sentence from the start, and the script no longer writes it",
+   "bytes": -288,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 11397,
+     "after": 11241
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-tokens.json",
+     "before": 11409,
+     "after": 11277
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:42:05Z",
+   "owner": "EC",
+   "label": "The accessibility lead's 8.3 (the editor's entry 48): a description of its own for each of chapter 11's four tables",
+   "bytes": -345,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 91282,
+     "after": 90937
     }
    ]
   }
