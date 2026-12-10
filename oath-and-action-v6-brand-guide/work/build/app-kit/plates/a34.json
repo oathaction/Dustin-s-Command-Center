@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-09T16:03:45.547Z",
+ "written": "2026-12-10T05:43:07.687Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -224,7 +224,7 @@
   "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
   "work/build/data/bjs-imprisonment-rate-by-state.csv": "2035071f160a6f6966fc49911a8b2d539b8a22fe0845aa2578cbd0b88f1fcce5",
   "work/build/data/bjs-imprisonment-rate-by-state.meta.json": "53b944a96cd0433d01c887da0fa45f832e83f9c7e63340e7be681d72fef1e792",
-  "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
+  "work/build/scripts/phase-2/apply_systems_ch11.py": "6e38bb4882d65722d37e735bfa5b8c232d703c7085eda40808419cc7e839ecb9",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
   "work/research/20261121_Platform-Specifications.json": "adf05055f67ed8b71dd7efe27a20e7003aab55be5583ae48f182ea1e86c80285"

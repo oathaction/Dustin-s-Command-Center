@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-09T16:03:35.481Z",
+ "written": "2026-12-10T05:43:00.092Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -20,7 +20,7 @@
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A33",
-   "sha256": "ed9eb6b502f73085c7a3d9f8dc3c348b145d0f44e35ea57f24226959680def9b"
+   "sha256": "63f63e872ba1928ef81dc395afe7e84cb00bbb5bbacf6ccd1934c5410ddec008"
   }
  ],
  "symbols": {
@@ -86,7 +86,7 @@
   "work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg": "f10c0ffbda8b22feafc09b7a8eb11624a3154a215566803a859d2e181e6c5b31",
   "work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg": "875abce60a7744086cb701d02aac7d312bb7a1b4217f1d3b161b2cd677ee6c71",
   "work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg": "9a7d811650a0952e09e713ab68836a0901edd780c04f796c385278015cff423a",
-  "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
+  "work/build/scripts/phase-2/apply_systems_ch11.py": "6e38bb4882d65722d37e735bfa5b8c232d703c7085eda40808419cc7e839ecb9",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/research/20261121_Platform-Specifications.json": "adf05055f67ed8b71dd7efe27a20e7003aab55be5583ae48f182ea1e86c80285"
  }
