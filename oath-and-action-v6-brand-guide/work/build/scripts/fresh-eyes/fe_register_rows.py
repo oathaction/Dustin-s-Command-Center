@@ -54,7 +54,7 @@ APPLY1 = {
     'FE-B19': 'Made in Apply 1 in part: chart S27’s title and first note are made; chart S10’s title with S39’s and S76’s note with the LinkedIn card go to Apply 2, chart S106’s reading guide to Apply 3 (DR-470), and chart S25’s title to chat 17 (DR-466)',
     'FE-B21': 'Rule rows made in Apply 1; the titles, chat 17',
     'FE-B33': MADE,
-    'FE-B37': 'Built in Apply 1; waits on Dustin’s word on the Apply 1 board',
+    'FE-B37': 'Made in Apply 1, December 10; approved as built on the Apply 1 board (DR-474)',
     # the two answers already given
     'FE13-02': MADE,
     'FE13-04': 'Builders line made in Apply 1; the two file types, Apply 2',
