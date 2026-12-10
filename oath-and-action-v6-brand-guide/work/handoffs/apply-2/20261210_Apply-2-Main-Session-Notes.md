@@ -56,3 +56,11 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. The main session's ans
 | The tracker's notes inside the disclosure (W66) | Confirmed | The accessibility lead's R4: the six steps stand once, inside the disclosure, and the notes belong with them |
 | The trimmed script says "our margin of error" in place of the sentence on how each margin was worked out | Confirmed, if the description and the transcript still say how each margin was worked out. The research lead reads the trimmed script against the record | The attribution stays in the voice in three words, and the method stays in the full record |
 | Rule 02.25's plate names the bill by number alone | Confirmed | DR-477 row 2 follows H12 |
+
+## The byte stop, and Dustin’s answer (DR-483), 17:17
+
+The page passed the apply pass's stop at a net 150,000 bytes at 17:12 UTC (a net 156,831 mid-build). Dustin's answer: nothing approved is cut, slimmed or held for size, and if the page needs the room it may be split into two or more files for now. For every owner:
+
+- Build everything on your list as approved. The About page's plate is built. The report reader stays whole.
+- Keep measuring each change (rule 11); the figures go on the board. Say at once if a change of yours runs far over its estimate, as before, so the record is true. No change waits for bytes.
+- Hidden markup is not content: where a frame carries markup no reader can see, say so under Requests.

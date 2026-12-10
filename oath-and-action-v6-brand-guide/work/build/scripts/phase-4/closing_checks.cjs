@@ -195,7 +195,8 @@ async function theme(page, where) {
 
 // 9: every reference by id finds its element (R10.2). Runs in the page, so an id a script makes counts.
 // A paint's url(#id) is read wherever it stands: in an attribute, in an element's own style, and in a style sheet's rule
-// when the rule's selector matches something on the page (a rule that matches nothing draws nothing). A link to a place
+// when an element the rule matches takes its paint from it (a rule that matches nothing, or whose elements point
+// elsewhere by their own style, draws nothing). A link to a place
 // on the page and an ARIA or form reference are read outside the guide's page frames alone: a frame is a picture, inert
 // and hidden from assistive technology, and its links lead nowhere by design.
 async function refs(page, where) {
@@ -218,7 +219,15 @@ async function refs(page, where) {
     }
     const rules = (list) => { for (const r of list) { try {
       if (r.cssRules && r.cssRules.length && !r.selectorText) { rules(r.cssRules); continue; }
-      if (r.selectorText && r.cssText.includes('url(') && /url\(\s*["']?#/.test(r.cssText)) { let hit = false; try { hit = !!document.querySelector(r.selectorText); } catch (e) { hit = true; } if (hit) urls(r.cssText, `the rule ${r.selectorText.slice(0, 60)}`); }
+      if (r.selectorText && r.cssText.includes('url(') && /url\(\s*["']?#/.test(r.cssText)) {
+        // the rule counts where an element it matches takes the paint from it: an element's own style may point elsewhere
+        let els = []; try { els = [...document.querySelectorAll(r.selectorText)]; } catch (e) { els = []; }
+        const PAINTS = ['fill', 'stroke', 'clipPath', 'mask', 'filter', 'markerStart', 'markerMid', 'markerEnd'];
+        for (const m of r.cssText.matchAll(/url\(\s*["']?#([^)"'\s]+)["']?\s*\)/g)) {
+          if (has(m[1])) continue;
+          if (els.some((el) => { const cs = getComputedStyle(el); return PAINTS.some((k) => String(cs[k] || '').includes('#' + m[1])); })) out.push(`url(#${m[1]}) in the rule ${r.selectorText.slice(0, 60)}`);
+        }
+      }
     } catch (e) { /* a sheet the page may not read */ } } };
     for (const s of document.styleSheets) { try { rules(s.cssRules); } catch (e) { /* the same */ } }
     return out;
