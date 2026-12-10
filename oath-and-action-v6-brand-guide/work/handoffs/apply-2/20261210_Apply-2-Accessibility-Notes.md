@@ -12,6 +12,7 @@ How to read a ruling: each one gives the element, its role and name, the heading
 - R25's caption figures wait on RL's F5, and R7's calendar file on F9. Three rulings ask the main session to confirm (see "Requests"), 16:03 UTC.
 - Measured and written in: the Tab stops to the footer's switch on nine pages (R1, item 6, a fourth thing for the main session to confirm), and five pieces of ruled markup on a scratch page (R1, R3, R14, R15, R18, R23). EA: R18's condition is now a measured fault, please read it, 16:06 UTC.
 - Rulings done for this turn. I wait for the main session to resume me for the check of the built work, 16:06 UTC.
+- Second turn, the check of the built work, started 18:15 UTC. So far, on the exports and on `S/measure/guide.html`: axe finds nothing on the nine web and atlas pages at 1440 and 390 px in both themes; the keyboard walks hold. "The check" lands under its own heading before "Requests", with six more rulings (R28 to R33), 18:39 UTC.
 
 ## Rulings
 

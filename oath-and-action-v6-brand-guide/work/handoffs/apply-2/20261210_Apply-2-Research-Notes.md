@@ -13,6 +13,7 @@ Every record below was read on December 10, 2026, between 15:48 and the time on 
 - 16:03 UTC: F5's loudness rows (5.9 to 5.12) and W7 written.
 - 16:12 UTC: F4, F6, F7, F8 and F9 written, with W8 and W9 and Requests 3 to 5. ED, EW, EA, ES, EM and DV may take every row. What stays open is under Not tested.
 - 16:16 UTC: rows 1.6, 2.10, 2.11, 7.9 and 7.10 added from four more records; Routine calls, Not made, Tested and Not tested written. RL's first turn is done.
+- 18:42 UTC: third turn done. The section "Third turn: the built pages against the record" stands before Requests. The About page passes and row 8.13 is closed. T1 to T4, T6 and T7 stand as corrected, and T5 stands as ruled. Two rows of the build-state frames' alts do not hold as written (U1 and U2).
 - 16:58 UTC: second turn done. The section "Second turn: the editor's words against the record" stands before Requests. Seven rows do not hold as written (T1 to T7); every other sentence of fact holds. The About page's export is still to read when it is built.
 
 ## Facts
@@ -449,6 +450,74 @@ Records added in the second turn:
 | R42 | Census Bureau, "CPS Historical Time Series Tables" (educational attainment) and "CPS Historical Time Series Tables on School Enrollment" | https://www.census.gov/data/tables/time-series/demo/educational-attainment/cps-historical-time-series.html and https://www.census.gov/data/tables/time-series/demo/school-enrollment/cps-historical-time-series.html |
 | R43 | Internet Engineering Task Force, RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, section 3.8.2.2 | https://www.rfc-editor.org/rfc/rfc5545.txt |
 
+## Third turn: the built pages against the record
+
+Read between 18:38 and 18:42 UTC on December 10, 2026: the About page's export (built 18:27 UTC), the Act page and the home page (18:26 and 18:27), the calendar file (18:27), the four caption files and the transcript (18:10), the exports manifest's alts for the chart's build-state frames and for the carousel and X's squares, the built guide at `S/measure/guide.html` (18:14), and the generators for chapters 20 and 23. I looked at one build-state frame itself.
+
+### Rows that do not hold as written
+
+Two rows, both in the build-state frames' alts. Neither states a wrong figure.
+
+| # | Where | The words | What the record and the frame show | Words that hold | Who acts |
+|---|---|---|---|---|---|
+| U1 | The manifest's alts for build states 2 and 3, wide and upright (the frames named `Build-2-At-0-13` and `Build-3-At-0-21`) | "65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change" | The figures hold: Table A-1 gives 74.5 and 74.7, and S04's note says the rise of 0.2 sits within a margin of 1.1. The frame prints more than the alt says: "No clear change (+0.2)". I opened the wide frame for build 2 and read the label on it. The alt for the 18 to 24 row gives its label whole, "down 3.7 points", so this row should too. | "65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change (+0.2)". The transcript already prints the label this way | EM |
+| U2 | The same frames' names, alts and notes: "at 0:13" and "at 0:21" | "A still from the video at 0:13 ... as the voice has built it so far", with the row for 65 and over built; the same at 0:21 with the row for 25 to 44 | The built cue list starts "Those 65 and over stayed near 75 percent." at 0:13.8 and "Citizens 25 to 44 fell 2.4 points," at 0:21.3. At 0:13 and at 0:21 the voice has not yet reached those rows, and Rule 23.13 brings a row's dot on when the voice says its figure. The times in the names are the cue starts with their tenths dropped. | Either give the cue's own start in the alt and the note ("at 0:13.8", "at 0:21.3"), or say "from the cue that starts at". The file names can stay | EM, or the main session if a name would change |
+
+### Every check asked
+
+**1. The About page (row 8.13 closes).**
+
+| The line on the built page | Where the guide holds it, word for word | Its rule | Verdict |
+|---|---|---|---|
+| "Oath & Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read." | Chapter 01's opening sentence | Chapter 01's introduction, under no rule number | Holds |
+| "Our mission is “Help people understand and improve the rules that shape their lives.”" | Chapter 01's opening paragraph; the mission in the table of brand lines | Rule 02.23, whose table places the mission on the About page | Holds |
+| The voice line, both sentences | The table of brand lines | Rule 02.23: "The About page, after the mission" | Holds |
+| "Nonpartisan, for us, means ... We report each finding as the record shows it." | Chapter 01's introduction, second paragraph | Chapter 01's introduction | Holds |
+| "When we take a side on a measure, the piece opens with the label “Our position” and gives the strongest case against it." | The newcomer route's sixth line, `front/where-to-start.json` | It points to Rule 01.23 | Holds. The guide's own sentence, as ruled |
+| "The atlas, the trackers and the data never take a position; positions appear only in labeled Act pieces." | Chapter 01, under the pillar row | Chapter 01's introduction | Holds. The guide's own sentence, whole |
+| The five lines under "How to read what we publish" | The newcomer route's lines 2, 3, 4, 5 and 7 | They point to Rule 01.21, house rules H08 and H03, Rule 11.1 and Rule 02.24 | Hold |
+| "“Clarity is our duty. Action is our promise.” Our staff answer to this standard." | `front/edition.json`, `commitment_row`; the commitment in the table of brand lines | Rule 02.23, whose table now places the commitment on the About page | Holds |
+| "Democracy has a structure." | The table of brand lines | Rule 02.23: "Chapter 08 and the About page" | Holds |
+| "The lockmark draws it as nine nodes joined by links, with the lever, a larger red node at bottom right, at the place where one change moves the rest." | Chapter 08's opening | Chapter 08's introduction | Holds |
+| "Every issue ends on one step you can take before its date passes." | The welcome email's pillars sentence, its last clause (`_PILLARS`, chapter 22's generator) | Rule 22.3's example | Holds |
+| The footer's tagline | The table of brand lines, which places it in "every page’s footer" | Rule 02.23 | Holds |
+| No funder and no person | I searched the page's text and every label a screen reader meets. "Dustin" and "Cathcart" appear nowhere. No dollar sign, no name of an organization but Oath & Action, no decision number and no finding code appear. | DR-479 | Holds |
+| The four slots | Each reads "Waiting for our editor’s words" and one sentence on what the part will hold: the bio "with his affiliations", who funds us, who decides, how to send a correction. None states a fact about the publication. | DR-479, DR-100 | Holds |
+
+**2. The margins of error.**
+
+| Where | What it prints | Verdict |
+|---|---|---|
+| The four caption files | "Too close to call means / at our margin of error, / and no clear change / means inside it." | Holds |
+| The transcript | The same sentence at 00:08, and under it the chart's whole source line: "... margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose." | Holds. The transcript says how |
+| The description | The kit keeps it as a string and exports no file for it. The string prints `S04["source"]`, the same whole line the transcript prints, so it says how too. | Holds, read in the generator (line 979) |
+| The description's standing sentence | "These rates are what people told a Census survey, which runs higher than counted ballots." | Unchanged, as ruled. It is register row RL2-8 for chat 17 |
+
+**3. The chart's build-state frames.** Each state's alt against S04's rows and Table A-1.
+
+| State | The alt's figures | Table A-1, citizens | Verdict |
+|---|---|---|---|
+| Build 0, at 0:08 | 2020 alone: 51.4, 62.6, 71.0 and 74.5 | 51.4, 62.6, 71.0, 74.5 | Holds |
+| Build 1, at 0:08 | 18 to 24: 51.4 and 47.7, "down 3.7 points" | 51.4 and 47.7 | Holds |
+| Build 2, at 0:13 | Adds 65 and over: 74.5 and 74.7, "no clear change" | 74.5 and 74.7 | The figures hold. The label: U1. The time: U2 |
+| Build 3, at 0:21 | Adds 25 to 44: 62.6 and 60.2, "down 2.4 points" | 62.6 and 60.2 | The figures hold. U1 and U2 carry over |
+| The last state, at 0:27 | S04's own alt: fell 3.7 points to 47.7 percent; near 75 percent; the gap grew from 23 points to 27 | 23.1 and 27.0 | Holds. The fourth cue, on 45 to 64, starts at 0:27.0 |
+| The order | 18 to 24, 65 and over, 25 to 44, 45 to 64 | The built cue list's order | Holds |
+
+**4. The seven corrections of the second turn, as built.**
+
+| Row | As built | Verdict |
+|---|---|---|
+| T1 | "Surveys often show more voting than ballots do." in both caption files of each shape and in the transcript. No file holds the old sentence. | Stands as corrected |
+| T2 | The Act page's intro and its second record paragraph: "used to treat acetaminophen overdose and thick mucus in some lung conditions". The word "loosen" is gone from the page. | Stands as corrected |
+| T3 | The generator, the captioned upright frame's alt and the clean upright frames' alts: "Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024." | Stands as corrected. I read the alts and the generator; the upright picture itself I did not open |
+| T4 | The alts of slides 2 to 5 and of X's four squares: "never happened on this bill". Slide 1 carries it in its own line. | Stands as corrected |
+| T5 | The home page still prints "Step 2, Hearing: never happened." in the disclosure, with "Step 2: no hearing was held on the bill." above it and the notes under it. | Stands as ruled: the state label is approved work |
+| T6 | The generator's line and the built guide's sources for chapter 20 end "... Rules Committee Print 119-38, July 17, 2026; Library of Congress, Congress.gov, H.R. 9368, 119th Congress. Retrieved December 10, 2026." | Stands as corrected |
+| T7 | The calendar file holds `DTSTART:20270120T045900Z` and no DTEND line. 667 bytes, so "1 KB" still holds. | Stands as corrected |
+
+One more sentence I read in passing: slide 2 as built says "The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request." It differs by a few words from the editor's row S28, and it holds (rows 3.8 to 3.10).
+
 ## Requests
 
 1. To the main session and the editor: the Act page quotes the FDA's summary as two sentences. The summary in the Federal Register has three; the third reads "We also propose to provide that the addition of NAC to a dietary supplement is not a prohibited act under section 301(ll) of the FD&C Act." The two sentences printed are word for word. The stored docket file (`work/research/20261121_Act-Page-Docket.md`) holds only two, so the generator's check passes. Nothing in Apply 2 names this quotation. I flag it so the cite line is not read as "the whole summary".
@@ -509,6 +578,13 @@ Each line is a check I ran today, December 10, 2026, between 15:48 and 16:16 UTC
 - Read the FEC's description of its campaigns file and its page on independent expenditures, for S76's new note.
 - Read the editor's notes as they stood at 16:07 UTC for rows that wait on a fact (W19, W34, W36, S20, S24, S25, M7, D3, D4), and answered each in a row above.
 
+Third turn, between 18:38 and 18:42 UTC:
+
+- Turned the built About page into text and checked by script that each of its eighteen quoted lines stands word for word in the working guide's files, then searched its text and its labels for any person, funder, sum, decision number or finding code.
+- Read the four caption files and the transcript whole, and the description's string in the generator.
+- Read the manifest's alts for every build-state frame, both shapes, against Table A-1, and opened one frame to read its label.
+- Read the built Act page, home page and calendar file again, the manifest's alts for the carousel's six slides and X's four squares, and the built guide's sources for chapter 20, for the seven corrections.
+
 Second turn, between 16:45 and 16:58 UTC:
 
 - Read every row of the editor's five sets of words, the script and both cue lists as they stood at 16:44 UTC, and the main session's rulings.
@@ -533,9 +609,16 @@ Second turn, between 16:45 and 16:58 UTC:
 - Any built export. I read records and the kit's files; I ran no generator, no kit build and no browser.
 - The editor's finished words were not read in my first turn. The second turn read them.
 
+Third turn, between 18:38 and 18:42 UTC:
+
+- Each picture among the exports, but for one: I opened the wide frame of build state 2. Every other frame, card and slide I checked by its alt in the manifest or by the words in its generator.
+- The description as a posted text. The kit exports no file for it, so I read its string in the generator.
+- The About page's links and its six pictures. I read the page's words and labels.
+- The emails, the Substack post, TikTok's photos, the story, the LinkedIn card and document, and the atlas pages as rebuilt. The main session's four checks did not name them, and their words held in the second turn.
+
 Second turn:
 
-- The About page's export. It was not built when I read, so row 8.13 is still open. The editor's words for it name no funder and no person.
+- The About page's export. It was not built when I read, so row 8.13 was still open; the third turn closed it. The editor's words for it name no funder and no person.
 - The builds of chapters 21, 22 and 23 and of chapter 16's video rows. At 16:54 UTC the generator for chapter 23 held slide 1, the heads, the carousel's step and the story's headline, and still held the old script and cue list. I read the editor's words for the rest, and no caption file, transcript, frame, card or email as rebuilt.
 - An official turnout rate for 2020 or 2024. The Clerk publishes counts and no rate, so T1 compares counts, and the survey and the Clerk do not cover the same people.
 - The Actions tab of S. 146 on Congress.gov as a reader sees it (S31). I read the same record through the API.
