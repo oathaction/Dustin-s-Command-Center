@@ -3,12 +3,12 @@
  "type": "web-site",
  "title": "What a special district does | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-10T16:46:39.574Z",
+ "written": "2026-12-10T16:52:43.806Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
   "id": "A05",
-  "sha256": "5a766b67d20959a0d4d1c03eb7162be7ada37bd6e1efaa79595c8632a67474ce"
+  "sha256": "77eaeaa495f42f47aa5b3e6a589688d7cf7b8b43b34e47417ba8a819bee0ccc6"
  },
  "symbols": {
   "oa-app-id-20261109-lockmark-24px-master-outline": "<symbol id=\"oa-app-id-20261109-lockmark-24px-master-outline\" viewBox=\"0 0 24 24\"><g fill=\"var(--link,#5D636D)\"><rect x=\"3.5\" y=\"3.0\" width=\"16.0\" height=\"1\"></rect><rect x=\"3.0\" y=\"3.5\" width=\"1\" height=\"16.0\"></rect><rect x=\"3.5\" y=\"11.0\" width=\"16.0\" height=\"1\"></rect><rect x=\"11.0\" y=\"3.5\" width=\"1\" height=\"16.0\"></rect><rect x=\"3.5\" y=\"19.0\" width=\"16.0\" height=\"1\"></rect><rect x=\"19.0\" y=\"3.5\" width=\"1\" height=\"16.0\"></rect></g><g fill=\"currentColor\"><path d=\"M2 1H5V2H6V5H5V6H2V5H1V2H2Z\"></path><path d=\"M10 1H13V2H14V5H13V6H10V5H9V2H10Z\"></path><path d=\"M18 1H21V2H22V5H21V6H18V5H17V2H18Z\"></path><path d=\"M2 9H5V10H6V13H5V14H2V13H1V10H2Z\"></path><path d=\"M10 9H13V10H14V13H13V14H10V13H9V10H10Z\"></path><path d=\"M18 9H21V10H22V13H21V14H18V13H17V10H18Z\"></path><path d=\"M2 17H5V18H6V21H5V22H2V21H1V18H2Z\"></path><path d=\"M10 17H13V18H14V21H13V22H10V21H9V18H10Z\"></path></g><path fill=\"var(--lever,#E63946)\" d=\"M18 16H21V17H22V18H23V21H22V22H21V23H18V22H17V21H16V18H17V17H18Z\"></path></symbol>"

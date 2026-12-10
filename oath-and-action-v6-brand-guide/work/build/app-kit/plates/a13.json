@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "The sheet for Domain D04, Congress, agencies and public services | The Register | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T16:41:37.171Z",
+ "written": "2026-12-10T16:50:15.155Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -588,15 +588,15 @@
   "work/boards/phase-2/atlas-editorial/shared/20261105_Atlas-Editorial-Data.json": "e8e36a9fbe6100c3a88bfaad14038a2f8797ef5de0e864b465eb1ba538a2f74c",
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "c407e8b067a7c3806bffd6e38835e4d6ea69c2cd219d483175c9ce4099ca0bf5",
-  "work/build/app-kit/renderers/atlas-page.mjs": "9d4078c43749cfe8a6f00999e992c72ec7679fa17fe267490912b652ebfc2d5d",
+  "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
+  "work/build/app-kit/renderers/atlas-page.mjs": "23c27928ef62e284c1b1a5078c9950d55450b653e3620ac830ce37841667c0e0",
   "work/build/app-kit/renderers/site-parts.mjs": "f5cf7879f60e04a28498473f3a2c7f65000d44d06691d7a88e162191e28943e6",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "1cb633e06fef2d687791baf79df3e00c9cb4a8d7b0a7872df5c44d4d3a62f9df",
+  "work/build/app-kit/renderers/web-site.mjs": "c973fa5743bdc42a00a0df57cfdb18c026f6465943f8686de4e2d531c054fa2a",
   "work/build/app-kit/specs/a13-atlas-register.json": "91493bb75dda33fa51211de0d3a2cd2613f9c3d251ff61f9ac92c2234146190a",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
-  "work/build/app-kit/tools/atlas_figures.py": "31ac37dd643ea84261d04963ff7f58fcefdc053eb549b1da3871178c7fd81cab",
-  "work/build/app-kit/tools/atlas_test.py": "73ad4c7532dfb35533c5f38188998bfdd61abe77cdc6446f108584e8eb9d8977",
+  "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
+  "work/build/app-kit/tools/atlas_test.py": "ee6ff91ca6fa78d7a9577ce2ca152e285c960c2677bad3c1cfe881c7c6f2bf4a",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "6fcfaa593b7829d26d7cea22636372c7973b419a4bdd6b1e068a0cb1244f1f88",
@@ -639,24 +639,18 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 61675,
-  "placed": 61675,
-  "rules_kept": 479,
-  "rules_dropped": 0,
+  "full": 85359,
+  "placed": 61879,
+  "rules_kept": 482,
+  "rules_dropped": 106,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T16:43:02.006Z",
+  "ran": "2026-12-10T16:51:52.365Z",
   "pass": 240,
   "fail": 0,
   "first_fail": null,
-  "self_test": "FAIL",
-  "self_test_misses": [
-   "FAIL T1: not planted, no reform page holds '.wa-tag' (a chip whose record the page never names (CE1, R22))",
-   "FAIL T10: not planted, no reform page holds '[data-reading=\"2\"] .ws-p' (a remedy block that no longer rejoins to the stored text)",
-   "FAIL T10: not planted, no reform page holds '[data-reading-label=\"2\"]' (the second reading with no label (RP1, R23))",
-   "FAIL T15: not planted, no reform page holds 'main' (a reform page whose tab title names another record (PR-S9))",
-   "FAIL T9: not planted, no reform page holds '.wa-note [data-atlas-kind=\"Connection\"]' (a drawn connection named nowhere (request 8))"
-  ]
+  "self_test": "PASS",
+  "self_test_misses": []
  }
 }

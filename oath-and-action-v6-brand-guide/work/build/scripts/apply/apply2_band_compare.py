@@ -9,7 +9,10 @@ changed" when they differ. A page that lost 60 px of masthead is the same page b
 the two pictures up by their rows of pixels and prints, for each picture of the same width:
   same rows   runs of rows that are the same in both, with how far each run moved (new y minus old y)
   bands       runs of rows that differ: the old rows and the new rows that stand in their place; where a band's two
-              sides are the same height, the boxes that hold its changed pixels, in the new picture's own pixels
+              sides are the same height, the boxes that hold its changed pixels, in the new picture's own pixels,
+              and the largest difference on any channel. A page drawn 60 px higher meets the browser's raster seams
+              at other rows, so a drawing that crosses a seam can change by a few levels in a few pixels; such a
+              band is a few pixels tall and holds tens of pixels (Engineer W's notes, "Tested", the seam test)
 So "only the bar and the footer moved" reads as: one band at the top, one at the foot, and one run of same rows
 between them, moved by the bar's change in height.
 
@@ -82,7 +85,9 @@ def compare(old, new, min_run=8):
                 bx, n = boxes(mask)
                 for x in bx:
                     x["y"] += j1
-                band.update({"pixels": int(mask.sum()), "boxes": bx, "boxes_in_all": n})
+                # levels: the largest difference on any channel, so a band of anti-aliasing reads apart from a redrawn one
+                band.update({"pixels": int(mask.sum()), "levels": int(abs(a[i1:i2].astype(int) - b[j1:j2].astype(int)).max()),
+                             "boxes": bx, "boxes_in_all": n})
             bands.append(band)
     return {"old": [int(a.shape[1]), int(a.shape[0])], "new": [int(b.shape[1]), int(b.shape[0])], "same": same, "bands": bands,
             "same_rows": sum(s["rows"] for s in same)}
@@ -97,7 +102,7 @@ def line(name, r):
     for b in r["bands"]:
         t = f"    band   old y {b['old_y'][0]} to {b['old_y'][1]} ({b['old_h']} px) -> new y {b['new_y'][0]} to {b['new_y'][1]} ({b['new_h']} px)"
         if "boxes" in b:
-            t += f"; {b['pixels']} px differ in {b['boxes_in_all']} box(es): " + "; ".join(f"x {x['x']} y {x['y']} {x['w']} by {x['h']}" for x in b["boxes"][:6])
+            t += f"; {b['pixels']} px differ by up to {b['levels']} levels in {b['boxes_in_all']} box(es): " + "; ".join(f"x {x['x']} y {x['y']} {x['w']} by {x['h']}" for x in b["boxes"][:6])
         out.append(t)
     return "\n".join(out)
 

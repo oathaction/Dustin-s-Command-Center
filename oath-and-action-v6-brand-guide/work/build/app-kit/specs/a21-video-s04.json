@@ -3,7 +3,7 @@
  "export_date": "20261124",
  "type": "video-frame",
  "guide": true,
- "spec_source": "work/handoffs/phase-4/20261124_Chat-12b-Design-Director-Notes.md, DD12b-R1 and DD12b-R1a; contracts W-C1 to W-C4 in 20261124_Chat-12b-Engineer-W-Notes.md; chat 14d (DR-381, DR-382): DQ-4's numbered keys (keys), S04 at scale 2.4 across EBU R 95's graphics-safe box as A38's 1920-s04 draws it, the upright frames inside video.vertical_shared's shared zone, L8 off the upright frames and from y 18 on the landscape ones",
+ "spec_source": "work/handoffs/phase-4/20261124_Chat-12b-Design-Director-Notes.md, DD12b-R1 and DD12b-R1a; contracts W-C1 to W-C4 in 20261124_Chat-12b-Engineer-W-Notes.md; chat 14d (DR-381, DR-382): DQ-4's numbered keys (keys), S04 at scale 2.4 across EBU R 95's graphics-safe box as A38's 1920-s04 draws it, the upright frames inside video.vertical_shared's shared zone, L8 off the upright frames and from y 18 on the landscape ones; Apply 2 (December 10, 2026; B32, the design director’s Spec 9.1 and the main session’s ruling 5): the video’s question above the chart on the two storyboard frames, the chart 80 px lower, and the 0:08 frame with one row built",
  "chart": "s04",
  "charts": {
   "s04": [
@@ -11,6 +11,12 @@
    720
   ]
  },
+ "build_order": [
+  "18_to_24",
+  "65_and_over",
+  "25_to_44",
+  "45_to_64"
+ ],
  "words_generator": "work/build/scripts/phase-4/phase4_ch16_build.py",
  "views": [
   {
@@ -159,6 +165,14 @@
    "platform": "video.landscape",
    "scale": 2.4,
    "moment": "0:08",
+   "question": {
+    "x": 96,
+    "top": 54,
+    "px": 48,
+    "style": "title",
+    "lh": 1.0
+   },
+   "build": 1,
    "safe_basis": "studio",
    "safe": {
     "type": "insets",
@@ -180,7 +194,7 @@
    "chart": {
     "px": 720,
     "x": 96,
-    "y": 54
+    "y": 134
    },
    "source": {
     "gap": 24,
@@ -255,6 +269,13 @@
    "platform": "video.landscape",
    "scale": 2.4,
    "moment": "0:30",
+   "question": {
+    "x": 96,
+    "top": 54,
+    "px": 48,
+    "style": "title",
+    "lh": 1.0
+   },
    "safe_basis": "studio",
    "safe": {
     "type": "insets",
@@ -276,7 +297,7 @@
    "chart": {
     "px": 720,
     "x": 96,
-    "y": 54
+    "y": 134
    },
    "source": {
     "gap": 24,

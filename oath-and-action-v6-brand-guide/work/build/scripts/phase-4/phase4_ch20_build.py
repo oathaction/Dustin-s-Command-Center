@@ -417,11 +417,15 @@ PAGES = {
             # Apply 2 (B09, FE1-05; the editor's W30): the hinge divider opens the last section under this label
             {'key': 'Step', 'label': 'What you can do', 'heading': 'See which districts your state has', 'blocks': [
                 {'p': 'Each state’s laws decide which kinds of special district it allows and what they may do.'},
-                # Apply 2 (FE3-22; the editor's W68): what to look for; the paragraph now ends on a sentence, so the end
-                # mark follows its last word
-                {'p': 'Read your state’s summary, one for each state and the District of Columbia, in the Census '
-                      'Bureau’s report {link}. Find your state, then the heading “Special District Governments”, which '
-                      'describes each kind your state’s laws allow and the Census Bureau counts as a government.',
+                # Apply 2 (FE3-22; the editor's W68) is typed and held: with W68's second sentence the step's Charcoal
+                # box runs eleven lines at 360 px and the section's opening screen reads 55.9 percent Newsprint, under
+                # Rule 20.9's 60 (the kit's export_checks.py). Nine lines pass. The words wait for the editor or the
+                # design director (my notes, Requests); until then the step keeps the sentence it had
+                # W68: 'Read your state’s summary, one for each state and the District of Columbia, in the Census '
+                #      'Bureau’s report {link}. Find your state, then the heading “Special District Governments”, which '
+                #      'describes each kind your state’s laws allow and the Census Bureau counts as a government.'
+                {'p': 'Read your state’s summary, one for each state and the District of Columbia, arranged by kind of '
+                      'government, in the Census Bureau’s report {link}.',
                  'link': [ISD['title'], ISD['url']], 'link_kind': 'another-site', 'end_mark': True}]},
         ],
         'count_fact': {'figure': '5', 'line1': 'years between censuses of governments',

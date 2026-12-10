@@ -684,7 +684,10 @@ ${r.css}${extra}</style>
     for (const k of pnames.filter((x) => x !== 'ink' && !v.dd4)) {
       if (k === 'captions' && v.caption_zone) { if (!inside(parts[k], v.caption_zone, 1)) vf.push('the captions leave the caption zone'); continue; }
       if (!inside(parts[k], live)) vf.push(`the ${k} leaves the safe area`);
-      if (v.exclude.some((e) => hits(parts[k], e))) vf.push(`the ${k} meets an excluded box`);
+      // Apply 2, B32 (Spec 9.1): the source line against the boxes a platform covers, line by line as its words stand,
+      // as dd4_part_faults reads A38's (its block runs the full width while its last line stops short)
+      const src_lines = k === 'source' ? words.filter((x) => x.part === 'source').flatMap((x) => x.rects) : [];
+      if (v.exclude.some((e) => (src_lines.length ? src_lines.some((rr) => hits(rr, e)) : hits(parts[k], e)))) vf.push(`the ${k} meets an excluded box`);
       if (v.caption_zone && hits(parts[k], v.caption_zone)) vf.push(`the ${k} meets the caption zone`);
     }
     const from_ink = v.band_from_ink != null ? v.band_from_ink * v.scale : 16;   // exported px

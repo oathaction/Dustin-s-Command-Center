@@ -21,6 +21,14 @@
 .so-t.b{font-weight:700}.so-t.sb{font-weight:600}
 .so-band{position:absolute;left:0;right:0;box-sizing:border-box;background:var(--oa-color-surface-charcoal);color-scheme:dark}
 .so-band .so-t{color:var(--oa-color-text-secondary-on-charcoal)}
+.so-wm{color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+.so-wm--np{color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint)}
+.so-caret{fill:var(--oa-color-text-primary-on-newsprint)}
+.so-hinge{display:flex;align-items:center;gap:24px;color:var(--oa-color-text-primary-on-newsprint)}
+.so-hinge::before,.so-hinge::after{content:"";flex:1;height:2px;background:currentColor}
+.so-hinge svg{display:block;flex:none}
+.so-do{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);font-size:36px;line-height:1.4;color:var(--oa-color-text-primary-on-newsprint)}
+.so-step{font-family:var(--oa-type-section-font-family);font-style:var(--oa-type-section-font-style);font-weight:var(--oa-type-section-font-weight);font-size:56px;line-height:1.1;letter-spacing:var(--oa-type-section-letter-spacing);text-transform:var(--oa-type-section-text-transform);font-variant-numeric:var(--oa-type-section-font-variant-numeric);color:var(--oa-color-text-primary-on-newsprint);text-wrap:balance}
 .so-sign{color:var(--oa-color-text-primary-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal)}
 .so-sign--np{color:var(--oa-color-text-primary-on-newsprint);--link:var(--oa-color-text-primary-on-newsprint);--lever:var(--oa-color-identity-signature-on-newsprint)}
 .so-av{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;overflow:hidden;background:var(--oa-component-app-icon-tile)}
@@ -75,6 +83,9 @@
 .vf38-np{position:absolute;margin:0;box-sizing:border-box;background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-strong);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family);font-weight:400;line-height:1.25;white-space:nowrap}
 .vf38-np b{font-weight:600}
 .vf38.host .vf21-sign{background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 8px var(--oa-color-surface-newsprint)}
+.vf38-pl{margin:0;font-family:var(--oa-type-body-font-family);font-weight:400;color:var(--oa-color-text-primary-on-newsprint)}
+.vf38-pl .nb{white-space:nowrap}
+.vf38-wm{position:absolute;display:block;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
 
 .sp{position:relative;width:1080px;height:1350px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
 .sp p{margin:0}
@@ -90,6 +101,9 @@
 .sp-band{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;padding:64px 64px 64px 64px;background:var(--oa-color-surface-charcoal);color-scheme:dark}
 .sp-src{width:824px;font-family:var(--oa-type-body-font-family);font-weight:400;font-size:36px;line-height:47px;color:var(--oa-color-text-secondary-on-charcoal)}
 .sp-sign{position:absolute;left:920px;top:1190px;color:var(--oa-color-text-primary-on-charcoal);--link:var(--oa-color-text-primary-on-charcoal);--lever:var(--oa-color-identity-signature-on-charcoal)}
+.sp-band--named{padding-top:162px}
+.sp-wm{position:absolute;left:64px;top:64px;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
+.sp-fig--fit{margin-top:64px !important;white-space:nowrap}
 
 .sh{position:relative;width:1200px;height:630px;box-sizing:border-box;overflow:hidden;background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint);font-kerning:normal;font-variant-ligatures:common-ligatures}
 .sh p{margin:0}

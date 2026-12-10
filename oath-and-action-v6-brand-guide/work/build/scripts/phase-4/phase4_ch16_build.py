@@ -681,6 +681,13 @@ S04_DRAWN = ('reported voting by age group, an open dot for 2020 and a solid dot
              '64, 71.0 and 70.0, too close to call (−1.0); 65 and over, 74.5 and 74.7, no clear change (+0.2)')
 # Apply 2, B06 (FE12-10; the editor's row M13): the host's name plate, one constant for every place that quotes it
 NAME_PLATE = 'Dustin Cathcart, Founder and Editor, Oath & Action'
+# Apply 2, B32 (FE7-01; the main session's ruling 5): what the storyboard's 0:08 frame shows of chart S04, built as the
+# voice reads it: the 18 to 24 row whole, and the 2020 dot alone on the other three rows. Engineer M's words, true to
+# the frame as the kit draws it, for the editor to read (Engineer M's notes, Requests)
+S04_BUILT_1 = ('reported voting by age group on a scale from 40 to 80 percent, as the voice has built it so far: 18 to '
+               '24, an open dot at 51.4 for 2020 and a solid dot at 47.7 for 2024, down 3.7 points; and the open dot for '
+               '2020 alone at 62.6 for 25 to 44, 71.0 for 45 to 64 and 74.5 for 65 and over')
+_Q16 = 'Which age groups reported voting in 2024?'
 R['16.10'] = {
     'title': 'Make each video answer one question, from its title frame to its step.',
     'rule': ['Each video answers one question a viewer could ask, such as “Which age groups reported voting in 2024?” It '
@@ -723,6 +730,7 @@ R['16.10'] = {
                    'Dustin on camera again at 0:50, with a caption; the end frame at 1:00.',
     'failure_alt': 'The same storyboard with the logo animating to music at 0:00, a greeting at 0:08 and the question only '
                    'at 0:21.',
+    # chapter 23's generator reads this line as it is typed (its guard on _QUESTION), so the words stay spelled out here
     'question': 'Which age groups reported voting in 2024?',
     'slot': 'Drawn in chapter 23',
     # the chart and gap frames are A21's (CD-S7), so they print no label of their own here; their words are the
@@ -752,12 +760,15 @@ R['16.10'] = {
     # each frame's alt carries every word it shows, since the cell shows it at a tenth (D4-211)
     # DR-381 and DR-382 (board 2, B2 and B3): S04 drawn across the graphics-safe width; L8 at the top right, from y 18
     'frame_alts': {
+        # Apply 2, B32 (FE7-06, FE7-01): the question above the chart on both frames, and one row built at 0:08
         '1920-light-chart': 'A still from the video at 0:08, a frame 1920 by 1080 px, with the L8 monogram at its top '
-                            f'right. Across the frame, chart S04 shows {S04_DRAWN}. Under the chart, its source line reads '
+                            f'right. Above the chart, the video’s question reads “{_Q16}” Across the frame, chart S04 '
+                            f'shows {S04_BUILT_1}. Under the chart, its source line reads '
                             f'“{S04_SOURCE}” Across the foot of the frame, a Charcoal band holds the captions, '
                             f'“{CUE_0_08[0]} {CUE_0_08[1]}”.',
         '1920-light-gap': 'A still from the video at 0:30, a frame 1920 by 1080 px, with the L8 monogram at its top '
-                          f'right. Across the frame, chart S04 shows {S04_DRAWN}. Under the chart, its source line reads '
+                          f'right. Above the chart, the video’s question reads “{_Q16}” Across the frame, chart S04 '
+                          f'shows {S04_DRAWN}. Under the chart, its source line reads '
                           f'“{S04_SOURCE}” Across the foot of the frame, a Charcoal band holds the captions, '
                           f'“{CUE_0_30[0]} {CUE_0_30[1]}”',
     },
@@ -766,6 +777,9 @@ R['16.10'] = {
     # where the figure holds
     'frame_scale': 'The 0:08 and 0:30 frames, shown at {pct} percent on a 1440 px screen',
 }
+
+if R['16.10']['question'] != _Q16:
+    raise SystemExit('Rule 16.10’s question and the question its frame alts quote differ')
 
 R['16.11'] = {
     'title': 'Caption every video, and have a person check every word.',
@@ -1681,7 +1695,8 @@ def page_words(aid):
     for key, (rid, t, _) in A21_VIEWS.items():
         lines = a21_caption(key, composed)
         frames[key] = {'time': t, 'caption': lines, 'alt': a21_alt(key, lines, composed)}
-    out = {'frames': frames, 'source': S04_SPEC['source_line'], 'name_plate': None}
+    # Apply 2, B32 (FE7-06): the video's question, which the kit sets above a wide chart
+    out = {'frames': frames, 'source': S04_SPEC['source_line'], 'name_plate': None, 'question': R['16.10']['question']}
     for k in ('legend', 'switch', 'signature'):               # the kit's defaults stand until the editor writes these
         if R['16.11'].get(k):
             out[k] = R['16.11'][k]

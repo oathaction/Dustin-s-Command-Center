@@ -157,12 +157,15 @@ async function pages_of(spec) {
   // Apply 2 (B08; Spec 3.5): with a step, the page opens on it in the tagline's place and style, how to take it and the
   // site's lines follow as body, and the tagline closes the page as its sign-off, in the body's size at weight 600, its last
   // line 64 px over the band. No hinge divider here: the page turn is the break
-  const site_p = (top) => `<p class="dc-body" style="margin-top:${top}px">${esc(site[0])} ${esc(site[1]).split('/').map((x) => (/-/.test(x) ? `<span style="white-space:nowrap">${x}</span>` : x)).join('/<wbr>')} <span class="dc-ill">${esc(site[2])}</span></p>`;
+  const site_p = (top, cls = 'dc-body') => `<p class="${cls}" style="margin-top:${top}px">${esc(site[0])} ${esc(site[1]).split('/').map((x) => (/-/.test(x) ? `<span style="white-space:nowrap">${x}</span>` : x)).join('/<wbr>')} <span class="dc-ill">${esc(site[2])}</span></p>`;
   let last_sign = '';
   if (W.step) {
     P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
       + `<p class="dc-tag" style="margin-top:32px;text-wrap:balance">${esc(W.step)}</p>`
-      + (W.step_how ? `<p class="dc-body" style="margin-top:48px">${esc(W.step_how)}</p>` : '') + site_p(W.step_how ? 24 : 48));
+      // the step's three lines, how to take it and the site's lines do not all fit over the sign-off at the body's 47.8 px
+      // (the two paragraphs run eight lines, and seven fit), so both set in the page's small style, 42.2 px, as pages 4
+      // and 5 set theirs; a docket number stays whole on its line
+      + (W.step_how ? `<p class="dc-small" style="margin-top:32px">${esc(W.step_how).replace(/\b[A-Z]{2,}-\d{4}-\d{4}\b/g, (m) => `<span style="white-space:nowrap">${m}</span>`)}</p>` : '') + site_p(W.step_how ? 24 : 48, W.step_how ? 'dc-small' : 'dc-body'));
     last_sign = `<p class="dc-sign">${esc(tag[0])} <br>${esc(tag[1])}</p>`;
   } else P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
     // AX-8 (chat 14b): the locked tagline one paragraph, its line broken by a <br>; the address broken only after a slash,

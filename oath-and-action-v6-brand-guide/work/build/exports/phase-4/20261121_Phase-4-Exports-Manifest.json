@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T16:47:17.057Z",
+ "written": "2026-12-10T16:57:42.724Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -166,7 +166,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,727 px"
+   "size": "1,440 by 3,673 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1440-Dark.png",
@@ -174,7 +174,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,727 px"
+   "size": "1,440 by 3,673 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1024-Light.png",
@@ -182,7 +182,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,800 px"
+   "size": "1,024 by 3,745 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Light.png",
@@ -190,7 +190,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,147 px"
+   "size": "390 by 5,038 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Dark.png",
@@ -198,7 +198,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,147 px"
+   "size": "390 by 5,038 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-360-Light.png",
@@ -206,7 +206,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 5,272 px"
+   "size": "360 by 5,163 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
@@ -390,7 +390,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,295 px"
+   "size": "1,440 by 3,356 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page-1440-Dark.png",
@@ -398,7 +398,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,295 px"
+   "size": "1,440 by 3,356 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page-390-Light.png",
@@ -406,7 +406,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,263 px"
+   "size": "390 by 5,426 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page-390-Dark.png",
@@ -414,7 +414,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,263 px"
+   "size": "390 by 5,426 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page.html",
@@ -538,7 +538,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 2,393 px"
+   "size": "1,440 by 3,067 px"
   },
   {
    "file": "20261122_Atlas-How-To-Read-Page-390-Light.png",
@@ -546,7 +546,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 4,017 px"
+   "size": "390 by 5,299 px"
   },
   {
    "file": "20261124_Video-Frame-S04-Vertical-1080x1920.png",
@@ -1049,7 +1049,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "x",
-   "alt": "Explainer · Congress. Fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Signed at the lower right with the Oath & Action mark.",
+   "alt": "Explainer · Congress. Fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. Source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Oath & Action.",
    "alt_short": "The 118th Congress, which sat in 2023 and 2024, produced 274 public laws, the fewest of the ten from 2005 to 2024."
   },
   {
@@ -1060,7 +1060,7 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "threads",
-   "alt": "Explainer · Wages. More states top the federal $7.25. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. In the dark band at the foot, the source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. Signed at the lower right with the Oath & Action mark.",
+   "alt": "Explainer · Wages. More states top the federal $7.25. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. Source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. Oath & Action.",
    "alt_short": "More states top the federal $7.25: 30 states and DC had a minimum wage above it on January 1, 2024, up from 14 states and DC in 2010."
   },
   {
@@ -1071,8 +1071,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "linkedin",
-   "alt": "Explainer · Campaign money. Individuals gave the most money. $1,384.1 million: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. In the dark band at the foot, the source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.",
-   "alt_short": "Individuals gave the campaigns of all 1,926 House candidates $1,384.1 million in 2023 and 2024, 61 percent of all they took in and more than any other source.",
+   "alt": "Explainer · Campaign money. Individuals gave House campaigns the most. $1.38 billion: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. Source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.",
+   "alt_short": "Individuals gave the campaigns of all 1,926 House candidates $1.38 billion in 2023 and 2024, 61 percent of all they took in and more than any other source.",
    "carried_by": "LinkedIn’s ALT field takes the full alt (AL-69); the post’s words carry the finding and its source"
   },
   {
@@ -1107,8 +1107,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-1",
-   "alt": "Tracker · Congress. From bill to law in four months. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "From bill to law in four months: the record of S. 146, the TAKE IT DOWN Act, in six slides."
+   "alt": "1 of 6. Tracker · Congress. From bill to law in four months. The bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done. S. 146, titled the TAKE IT DOWN Act, became law on May 19, 2025. The Senate took it from committee and passed it by unanimous consent, so on this bill steps 2 and 3, the hearing and the committee vote, never happened. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "From bill to law in four months: the record of S. 146, titled the TAKE IT DOWN Act, in six slides."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
@@ -1118,8 +1118,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-1",
-   "alt": "Tracker · Congress. From bill to law in four months. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "From bill to law in four months: the record of S. 146, the TAKE IT DOWN Act, in six slides."
+   "alt": "1 of 6. Tracker · Congress. From bill to law in four months. The bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done. S. 146, titled the TAKE IT DOWN Act, became law on May 19, 2025. The Senate took it from committee and passed it by unanimous consent, so on this bill steps 2 and 3, the hearing and the committee vote, never happened. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "From bill to law in four months: the record of S. 146, titled the TAKE IT DOWN Act, in six slides."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
@@ -1129,8 +1129,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-2",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
+   "alt": "2 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 1, January 16, 2025: A senator introduces the bill. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png",
@@ -1140,8 +1140,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-2",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
+   "alt": "2 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 1, January 16, 2025: A senator introduces the bill. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -1151,8 +1151,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-3",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 4, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
+   "alt": "3 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
@@ -1162,8 +1162,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-3",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 3 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 4, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
+   "alt": "3 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1173,8 +1173,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-4",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 5, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
+   "alt": "4 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 5, April 28, 2025: The House votes 409 to 2. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png",
@@ -1184,8 +1184,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-4",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 4 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 5, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
+   "alt": "4 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 5, April 28, 2025: The House votes 409 to 2. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
@@ -1195,8 +1195,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-5",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
+   "alt": "5 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 6, May 19, 2025: The President signs it into law. The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png",
@@ -1206,8 +1206,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-5",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 5 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
+   "alt": "5 of 6. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 6, May 19, 2025: The President signs it into law. The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
@@ -1217,8 +1217,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-6",
-   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
+   "alt": "6 of 6. Finding · Documented: the bill’s record on Congress.gov. S. 146 went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. Source: Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. What you can do: See how your representative voted on April 28, 2025, under Actions for S. 146 at Congress.gov. Oath & Action.",
+   "alt_short": "S. 146 went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
   },
   {
    "file": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
@@ -1228,8 +1228,8 @@
    "theme": "light",
    "size": "1,080 by 1,350 px",
    "view": "slide-6",
-   "alt": "Finding · Documented: the bill’s record on Congress.gov. The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. The band at the foot reads Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. Slide 6 of 6. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "The TAKE IT DOWN Act went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
+   "alt": "6 of 6. Finding · Documented: the bill’s record on Congress.gov. S. 146 went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent. Source: Library of Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. The Senate passed it with no recorded vote. What you can do: See how your representative voted on April 28, 2025, under Actions for S. 146 at Congress.gov. Oath & Action.",
+   "alt_short": "S. 146 went from introduction to law in four months, after the Senate took it from committee and passed it by unanimous consent."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
@@ -1239,8 +1239,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-1",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 1 of 4. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate."
+   "alt": "1 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. A senator introduces the bill. Step 1 · Filed · January 16, 2025. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 1, January 16, 2025: A senator introduces the bill. The bill makes it a federal crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
@@ -1250,8 +1250,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-2",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. First chamber. Step 4 · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 2 of 4. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 4, February 13, 2025: The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
+   "alt": "2 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The Senate passes it with no hearing. Step 4 · First chamber · February 13, 2025. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 4, February 13, 2025: The Senate passes it with no hearing. The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
@@ -1261,8 +1261,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-3",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Second chamber. Step 5 · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 3 of 4. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 5, April 28, 2025: The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
+   "alt": "3 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The House votes 409 to 2. Step 5 · Second chamber · April 28, 2025. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 5, April 28, 2025: The House votes 409 to 2. The House passed it 409 to 2 under a suspension of the rules, which needs two-thirds of those voting."
   },
   {
    "file": "20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
@@ -1272,8 +1272,8 @@
    "theme": "light",
    "size": "1,080 by 1,080 px",
    "view": "x-4",
-   "alt": "At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. President. Step 6 · May 19, 2025. The President signed it, and it became Public Law 119-12. The band at the foot reads Record: Congress.gov, S. 146, 2025, and 4 of 4. Signed at the lower right with the Oath & Action mark.",
-   "alt_short": "Step 6, May 19, 2025: The President signed it, and it became Public Law 119-12."
+   "alt": "4 of 4. The bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. The President signs it into law. Step 6 · President · May 19, 2025. The President signed it, and it became Public Law 119-12. Record: Congress.gov, S. 146, 2025. Oath & Action.",
+   "alt_short": "Step 6, May 19, 2025: The President signs it into law. The President signed it, and it became Public Law 119-12."
   },
   {
    "file": "20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
@@ -2642,7 +2642,7 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-1",
-   "alt": "Photo 1 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Documented: a Census Bureau survey. Homeownership under 35: 37.0 percent. The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 1 of 5. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "1 of 5. Finding · Documented: a Census Bureau survey. Homeownership under 35: 37.0 percent. The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. Oath & Action.",
    "alt_short": "The homeownership rate for householders under 35 stood at 37.0 percent in 2025, up 2.0 points from 2015 and still the lowest of five age groups.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
@@ -2652,7 +2652,7 @@
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "1 of 5"
    ],
-   "bytes": 38292
+   "bytes": 41886
   },
   {
    "file": "20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2662,7 +2662,7 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-2",
-   "alt": "Photo 2 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Finding · Homeownership rate, percent of households, by age of the householder. Under 35, 35.0 in 2015 and 37.0 in 2025; 35 to 44, 58.5 in 2015 and 60.8 in 2025; 45 to 54, 70.0 in 2015 and 69.8 in 2025; 55 to 64, 75.4 in 2015 and 75.9 in 2025; 65 and over, 78.9 in 2015 and 78.6 in 2025. Record: Census Bureau, Housing Vacancy Survey. 2 of 5. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "2 of 5. Finding · Homeownership rate, percent of households, by age of the householder. Under 35, 35.0 in 2015 and 37.0 in 2025; 35 to 44, 58.5 in 2015 and 60.8 in 2025; 45 to 54, 70.0 in 2015 and 69.8 in 2025; 55 to 64, 75.4 in 2015 and 75.9 in 2025; 65 and over, 78.9 in 2015 and 78.6 in 2025. Record: Census Bureau, Housing Vacancy Survey. The chart: Slope lines show the homeownership rate of five age groups in 2015 and 2025. Householders under 35 went from 35.0 to 37.0 percent and those 35 to 44 from 58.5 to 60.8, both past their margins of error; the three older groups changed by less than their margins, from 70.0 to 69.8, 75.4 to 75.9 and 78.9 to 78.6. Oath & Action.",
    "alt_short": "A slope chart of the homeownership rate by age, 2015 and 2025: Under 35, 35.0 and 37.0; 35 to 44, 58.5 and 60.8; 45 to 54, 70.0 and 69.8; 55 to 64, 75.4 and 75.9; 65 and over, 78.9 and 78.6.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
@@ -2681,16 +2681,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-3",
-   "alt": "Photo 3 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: What the rise means. The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 3 of 5. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
-   "alt_short": "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.",
+   "alt": "3 of 5. The rise is larger than its margin of error. A margin of error is the range around a survey figure that sampling allows. For householders under 35 it is about 0.8 points at 90 percent confidence, and the rise is 2.0 points. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. Oath & Action.",
+   "alt_short": "The rise is larger than its margin of error. A margin of error is the range around a survey figure that sampling allows. For householders under 35 it is about 0.8 points at 90 percent confidence, and the rise is 2.0 points.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
-    "What the rise means",
-    "The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence. A margin of error is the range around a survey figure that sampling allows. The rise for those 35 to 44 passes its margin too (2.3 points, margin 1.1), and the changes for the three older groups sit within theirs.",
+    "The rise is larger than its margin of error.",
+    "A margin of error is the range around a survey figure that sampling allows. For householders under 35 it is about 0.8 points at 90 percent confidence, and the rise is 2.0 points.",
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "3 of 5"
    ],
-   "bytes": 36562
+   "bytes": 38722
   },
   {
    "file": "20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2700,16 +2700,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-4",
-   "alt": "Photo 4 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: About the two years. The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. 4 of 5. Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.",
+   "alt": "4 of 5. 2015 sits near the low. The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection. Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025. Oath & Action.",
    "alt_short": "The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
-    "About the two years",
+    "2015 sits near the low.",
     "The rate for householders under 35 was highest in 2004, at 43.1 percent, and lowest in 2016, at 34.5 percent, so 2015 sits near its low. The 2025 average leaves out October 2025, when a lapse in federal funding stopped the survey’s data collection.",
     "Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025",
     "4 of 5"
    ],
-   "bytes": 35084
+   "bytes": 39170
   },
   {
    "file": "20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
@@ -2719,15 +2719,16 @@
    "theme": "light",
    "size": "1,080 by 1,920 px",
    "view": "photo-5",
-   "alt": "Photo 5 of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action. Comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027: email acso.pra@census.gov or go to Regulations.gov, docket USBC-2026-0760. 5 of 5. A Charcoal band at the foot, where TikTok draws its caption.",
-   "alt_short": "The source line, and the step: comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027.",
+   "alt": "5 of 5. Comment by January 4, 2027. The American Community Survey, another Census Bureau survey, also asks whether a home is owned or rented. Comment on its questions by email to acso.pra@census.gov, or at Regulations.gov, docket USBC-2026-0760. Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; margins of the changes computed by Oath & Action.",
+   "alt_short": "The step: comment on the American Community Survey, another Census Bureau survey, by January 4, 2027. Then the source line.",
    "carried_by": "The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)",
    "words": [
-    "Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; the 2025 average leaves out October; margins of the changes computed by Oath & Action.",
-    "Comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027: email acso.pra@census.gov or go to Regulations.gov, docket USBC-2026-0760.",
+    "Comment by January 4, 2027.",
+    "The American Community Survey, another Census Bureau survey, also asks whether a home is owned or rented. Comment on its questions by email to acso.pra@census.gov, or at Regulations.gov, docket USBC-2026-0760.",
+    "Source: U.S. Census Bureau, Current Population Survey/Housing Vacancy Survey, Tables 17 and B-5, 2015 and 2025, United States. Survey estimates; margins of the changes computed by Oath & Action.",
     "5 of 5"
    ],
-   "bytes": 46300
+   "bytes": 50580
   },
   {
    "file": "20261201_LinkedIn-Company-Cover-1512x256.png",
@@ -2804,7 +2805,7 @@
     "4 of 6",
     "Source Source: U.S. Census",
     "5 of 6",
-    "Read the chart on",
+    "What you can do",
     "6 of 6"
    ],
    "alt": "Household income by fifth of households, 2025: six pages on chart S18. Bars show each fifth of households’ share of all household income in 2025 against a tick at 20 percent, its share of households. The lowest fifth received 3.0 percent, the second 8.5, the middle 14.4 and the fourth 22.6; the highest fifth received 51.6 percent, more than the other four together.",

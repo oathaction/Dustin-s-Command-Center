@@ -53,6 +53,9 @@ Checks, per file:
           over footage: the PNG carries an alpha channel, some of it is clear and some of it is drawn
   CLEAN   (Apply 2; FE7-12) an entry with "clean_of" is a frame with no caption drawn, for the edit: the captioned frame
           it names is in the folder, and the two are one size
+  ICS     (Apply 2; Engineer W's request, B09) a calendar file, as RFC 5545 sets one: UTF-8; every line ends CRLF and
+          none runs past 75 octets; it opens BEGIN:VCALENDAR and closes END:VCALENDAR; it holds VERSION:2.0, a PRODID and
+          one VEVENT with a UID, a DTSTAMP, a DTSTART and a SUMMARY
 A file the manifest names that is missing, a row id the table lacks, or a format the row does not list, fails.
 Chat 14b (PR-S3): each line names the row's status and basis after its size (read, search-result, not-found or measured;
 platform or studio-choice), so a pass against a figure the studio chose, or could not find, reads as one; the last line counts
@@ -155,6 +158,52 @@ def check_edit_png(path, ent):
                 if a.size != b.size:
                     faults.append(f"{a.size[0]} by {a.size[1]} px, and its captioned frame is {b.size[0]} by {b.size[1]}")
     return faults
+
+
+def check_ics(path):
+    """Apply 2 (Engineer W's request; B09): a calendar file, by the parts of RFC 5545 a calendar app needs to open it."""
+    faults, facts = [], {}
+    raw = Path(path).read_bytes()
+    try:
+        t = raw.decode("utf-8")
+    except UnicodeDecodeError as e:
+        return [f"not UTF-8 ({e})"], facts
+    if "\n" in t.replace("\r\n", "") or "\r" in t.replace("\r\n", ""):
+        faults.append("a line does not end CRLF")
+    lines = t.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    if lines and lines[-1] == "":
+        lines = lines[:-1]
+    else:
+        faults.append("the last line does not end CRLF")
+    long = [x for x in lines if len(x.encode("utf-8")) > 75]
+    if long:
+        faults.append(f"{len(long)} line(s) run past 75 octets, first {long[0][:30]!r}")
+    un = []                                        # a line that opens with a space or a tab carries on the line before
+    for x in lines:
+        if x[:1] in (" ", "\t") and un:
+            un[-1] += x[1:]
+        else:
+            un.append(x)
+    names = lambda block: [x.split(":", 1)[0].split(";", 1)[0].upper() for x in block]
+    if not un or un[0] != "BEGIN:VCALENDAR":
+        faults.append("does not open BEGIN:VCALENDAR")
+    if not un or un[-1] != "END:VCALENDAR":
+        faults.append("does not close END:VCALENDAR")
+    if "VERSION:2.0" not in un:
+        faults.append("no VERSION:2.0")
+    if "PRODID" not in names(un):
+        faults.append("no PRODID")
+    starts = [i for i, x in enumerate(un) if x == "BEGIN:VEVENT"]
+    ends = [i for i, x in enumerate(un) if x == "END:VEVENT"]
+    facts.update(ics_lines=len(lines), events=len(starts))
+    if len(starts) != 1 or len(ends) != 1 or ends[0] < starts[0]:
+        faults.append(f"{len(starts)} VEVENT(s) opened and {len(ends)} closed; one event, whole")
+    else:
+        have = names(un[starts[0] + 1:ends[0]])
+        for k in ("UID", "DTSTAMP", "DTSTART", "SUMMARY"):
+            if k not in have:
+                faults.append(f"its VEVENT has no {k}")
+    return faults, facts
 
 
 def check_txt(path):
@@ -622,6 +671,8 @@ def run(exports, specs_path, out=None, waivers=None):
                 fa, facts = check_html(f, row, ent)
             elif fmt == "txt":
                 fa, facts = check_txt(f)
+            elif fmt == "ics":
+                fa, facts = check_ics(f)
             elif fmt == "pptx":
                 fa, facts = check_pptx(f, row, ent)
             else:
@@ -647,6 +698,7 @@ def run(exports, specs_path, out=None, waivers=None):
                f"sizes {facts['sizes']} px" if "sizes" in facts else f"viewBox {facts['viewBox']}" if "viewBox" in facts else
                f"page, lang {facts['lang']}, width {facts.get('width')}" if "lang" in facts else
                f"text, {facts['lines']} lines" if "lines" in facts else
+               f"calendar file, {facts['ics_lines']} lines, {facts['events']} event(s)" if "ics_lines" in facts else
                f"{facts.get('width')} x {facts.get('height')} px" if "width" in facts else
                (f"trim {facts['page 1']['trim_in'][0]} x {facts['page 1']['trim_in'][1]} in, media {facts['page 1']['media_in'][0]} x {facts['page 1']['media_in'][1]} in"
                 if "page 1" in facts else ""))
@@ -784,6 +836,16 @@ def self_test():
                 ("Go to Regulations.gov.", 5), ("The figures are the Bureau’s Table A-1, November 2020 and 2024.", 14), ("12,353", 5), ("$1.38 billion", 6),
                 ("Comment on the American Community Survey by January 4, 2027.", 11), ("2005", 3), ("0760", 4)]
         count_ok = all(spoken_words(t) == n for t, n in said)
+        # Apply 2 (Engineer W's request): a calendar file that a calendar app opens; one with bare line feeds, a line of
+        # 80 octets and no UID
+        good = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Test//EN", "BEGIN:VEVENT", "UID:a-1", "DTSTAMP:20261210T000000Z",
+                "DTSTART:20270120T045900Z", "SUMMARY:Comments close", "DESCRIPTION:A long line that is folded at 75 octets, as the ",
+                " standard asks, and carries on here.", "END:VEVENT", "END:VCALENDAR"]
+        (d / "c1.ics").write_bytes(("\r\n".join(good) + "\r\n").encode("utf-8"))
+        bad_ics = [x for x in good if not x.startswith("UID")] + []
+        bad_ics[bad_ics.index("SUMMARY:Comments close")] = "SUMMARY:" + "x" * 72
+        (d / "c2.ics").write_bytes(("\n".join(bad_ics) + "\n").encode("utf-8"))
+        man["files"] += [{"file": "c1.ics", "platform": "page", "format": "ics"}, {"file": "c2.ics", "platform": "page", "format": "ics"}]
         man["files"] += [{"file": "z1.png", "platform": "reel", "still": True, "alpha": True},
                          {"file": "z2.png", "platform": "reel", "still": True, "alpha": True},
                          {"file": "z3.png", "platform": "reel", "still": True, "clean_of": "y.png"},
@@ -794,7 +856,7 @@ def self_test():
         code, res = run(d, d / "specs.json", waivers=tw)
         want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False,
                 True, True, False, True, False, True, True, False, True, False, True, False, True, False,
-                True, True, False, False, True, False, True, False]
+                True, True, False, False, True, False, True, False, True, False]
         got = [r["pass"] for r in res]
         ok = got == want and code == 1 and bool(res[28].get("waived")) and bool(res[29].get("waived")) and count_ok
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
@@ -805,7 +867,7 @@ def self_test():
               f"a vertical still on a max row of two shapes, a still past its limits, and a min row's ratio (21:4 kept, 11 to 1 not, "
               f"11 to 1 under a waiver, and a file under its least size whose waiver sets aside its ratio alone), "
               f"a caption pair held to the pace (both files), a cue up too short a time for its spoken words, a script over 160 words "
-              f"a minute, the spoken-word count on ten cases, "
+              f"a minute, the spoken-word count on ten cases, a calendar file, one with bare line feeds, a long line and no UID, "
               f"a layer on a clear ground, a layer with no alpha channel, a clean frame beside its captioned frame, and one "
               f"whose captioned frame is missing: {got}")
         bad += not ok

@@ -60,7 +60,7 @@
   "work/build/guide/specimens/manifest-data-visualization.json": 82638,
   "work/build/chart-kit/specs/s76.json": 8174,
   "work/build/chart-kit/specs/s95.json": 5809,
-  "work/build/guide/chapters/20-web.json": 45800,
+  "work/build/guide/chapters/20-web.json": 48369,
   "work/build/guide/specimens/s-20-1-correct.html": 1503,
   "work/build/guide/specimens/s-20-1-failure.html": 2539,
   "work/build/guide/specimens/s-20-10-correct.html": 512,
@@ -83,25 +83,25 @@
   "work/build/guide/specimens/s-20-8-failure.html": 2522,
   "work/build/guide/specimens/s-20-9-correct.html": 5375,
   "work/build/guide/specimens/s-20-9-failure.html": 2234,
-  "work/build/guide/specimens/s-20-files.html": 7308,
+  "work/build/guide/specimens/s-20-files.html": 7473,
   "work/build/guide/specimens/s-20-opener.html": 1810,
-  "work/build/guide/specimens/manifest-web.json": 16459,
-  "work/build/app-kit/plates/a04.json": 52110,
-  "work/build/app-kit/plates/a05.json": 34452,
-  "work/build/app-kit/plates/a06.json": 285708,
-  "work/build/app-kit/plates/a07.json": 139494,
-  "work/build/app-kit/plates/a08.json": 238698,
+  "work/build/guide/specimens/manifest-web.json": 16911,
+  "work/build/app-kit/plates/a04.json": 52588,
+  "work/build/app-kit/plates/a05.json": 35015,
+  "work/build/app-kit/plates/a06.json": 294535,
+  "work/build/app-kit/plates/a07.json": 142939,
+  "work/build/app-kit/plates/a08.json": 261498,
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
-  "work/build/app-kit/plates/web-site.css": 56502,
+  "work/build/app-kit/plates/web-site.css": 67193,
   "work/build/app-kit/plates/a38.json": 78929,
-  "work/build/app-kit/plates/a21.json": 72325,
+  "work/build/app-kit/plates/a21.json": 71316,
   "work/build/guide/chapters/16-photography.json": 57126,
   "work/build/guide/specimens/manifest-photography.json": 13965,
   "work/build/guide/specimens/s-16-10-correct.html": 4330,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
   "work/build/guide/specimens/s-16-13-correct.html": 4358,
-  "work/build/guide/chapters/21-atlas.json": 56027,
+  "work/build/guide/chapters/21-atlas.json": 56966,
   "work/build/guide/specimens/s-21-1-correct.html": 1174,
   "work/build/guide/specimens/s-21-1-failure.html": 2999,
   "work/build/guide/specimens/s-21-10-correct.html": 1215,
@@ -115,7 +115,7 @@
   "work/build/guide/specimens/s-21-14-failure.html": 3988,
   "work/build/guide/specimens/s-21-15-correct.html": 2718,
   "work/build/guide/specimens/s-21-15-failure.html": 3460,
-  "work/build/guide/specimens/s-21-16-correct.html": 4889,
+  "work/build/guide/specimens/s-21-16-correct.html": 4905,
   "work/build/guide/specimens/s-21-16-failure.html": 2839,
   "work/build/guide/specimens/s-21-2-correct.html": 1178,
   "work/build/guide/specimens/s-21-2-failure.html": 3358,
@@ -137,18 +137,18 @@
   "work/build/guide/specimens/s-21-opener.html": 1816,
   "work/build/guide/specimens/s-21-reform.html": 3039,
   "work/build/guide/specimens/s-21-register.html": 3041,
-  "work/build/guide/specimens/manifest-atlas.json": 18667,
-  "work/build/app-kit/plates/a11.json": 243507,
-  "work/build/app-kit/plates/a12.json": 143200,
-  "work/build/app-kit/plates/a13.json": 441992,
-  "work/build/app-kit/plates/a14.json": 192253,
-  "work/build/app-kit/plates/a15.json": 149292,
-  "work/build/app-kit/plates/a16.json": 62966,
-  "work/build/app-kit/plates/a17.json": 67178,
-  "work/build/app-kit/plates/a18.json": 55763,
-  "work/build/app-kit/plates/a19.json": 20446,
-  "work/build/app-kit/plates/a20.json": 14659,
-  "work/build/app-kit/plates/atlas-page.css": 61675,
+  "work/build/guide/specimens/manifest-atlas.json": 18991,
+  "work/build/app-kit/plates/a11.json": 242871,
+  "work/build/app-kit/plates/a12.json": 145873,
+  "work/build/app-kit/plates/a13.json": 441356,
+  "work/build/app-kit/plates/a14.json": 191617,
+  "work/build/app-kit/plates/a15.json": 148656,
+  "work/build/app-kit/plates/a16.json": 65106,
+  "work/build/app-kit/plates/a17.json": 66542,
+  "work/build/app-kit/plates/a18.json": 55127,
+  "work/build/app-kit/plates/a19.json": 19810,
+  "work/build/app-kit/plates/a20.json": 14023,
+  "work/build/app-kit/plates/atlas-page.css": 61879,
   "work/build/guide/code/c-18-loop-stepper.css": 5041,
   "work/build/guide/code/c-18-loop-stepper.html": 4776,
   "work/build/guide/code/c-18-loop-stepper.js": 4202,
@@ -159,7 +159,11 @@
   "work/build/guide/specimens/s-18-22-anatomy.html": 8598,
   "work/build/guide/specimens/s-18-24-anatomy.html": 3786,
   "work/build/guide/specimens/s-18-04-anatomy.html": 6682,
-  "work/build/guide/specimens/manifest-anatomy.json": 22801
+  "work/build/guide/specimens/manifest-anatomy.json": 22801,
+  "work/build/app-kit/plates/video-frame.css": 3750,
+  "work/build/guide/specimens/manifest-tokens.json": 10996,
+  "work/build/guide/specimens/s-18-06-anatomy.html": 11526,
+  "work/build/guide/specimens/s-18-14-anatomy.html": 4514
  },
  "rows": [
   {
@@ -637,6 +641,207 @@
      "path": "work/build/guide/specimens/manifest-anatomy.json",
      "before": 22781,
      "after": 22801
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:49:50Z",
+   "owner": "EM",
+   "label": "B06, B07: the kit's video style gains the place line's and the wordmark's rules (video-frame.css, shared by A21 and A38)",
+   "bytes": 302,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/video-frame.css",
+     "before": 3448,
+     "after": 3750
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:52:29Z",
+   "owner": "EA",
+   "label": "A12 built (the kit's pruning step mended by EW); the editor's set 2: Rules 21.2 and 21.3, the opener's words, The atlas's words on How to read (B12, FE3-09, FE10-19), the reform page's gloss (FE5-20 part 1); A1-EC-6 on chapter 26's plate",
+   "bytes": 904,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 243507,
+     "after": 242871
+    },
+    {
+     "path": "work/build/app-kit/plates/a12.json",
+     "before": 143200,
+     "after": 145873
+    },
+    {
+     "path": "work/build/app-kit/plates/a13.json",
+     "before": 441992,
+     "after": 441356
+    },
+    {
+     "path": "work/build/app-kit/plates/a14.json",
+     "before": 192253,
+     "after": 191617
+    },
+    {
+     "path": "work/build/app-kit/plates/a15.json",
+     "before": 149292,
+     "after": 148656
+    },
+    {
+     "path": "work/build/app-kit/plates/a16.json",
+     "before": 62966,
+     "after": 65106
+    },
+    {
+     "path": "work/build/app-kit/plates/a17.json",
+     "before": 67178,
+     "after": 66542
+    },
+    {
+     "path": "work/build/app-kit/plates/a18.json",
+     "before": 55763,
+     "after": 55127
+    },
+    {
+     "path": "work/build/app-kit/plates/a19.json",
+     "before": 20446,
+     "after": 19810
+    },
+    {
+     "path": "work/build/app-kit/plates/a20.json",
+     "before": 14659,
+     "after": 14023
+    },
+    {
+     "path": "work/build/app-kit/plates/atlas-page.css",
+     "before": 61675,
+     "after": 61879
+    },
+    {
+     "path": "work/build/guide/chapters/21-atlas.json",
+     "before": 56027,
+     "after": 56966
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-16-correct.html",
+     "before": 4889,
+     "after": 4905
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-atlas.json",
+     "before": 18667,
+     "after": 18968
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-tokens.json",
+     "before": 11277,
+     "after": 10996
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:54:17Z",
+   "owner": "EA",
+   "label": "the anatomy generator's run also rewrote two plates that are not EA's changes: s-18-06 (EW's masthead code set) and s-18-14 (stale at f2c641cf: its download line said 95 KB where its code set says 105 KB)",
+   "bytes": 111,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-18-06-anatomy.html",
+     "before": 11416,
+     "after": 11526
+    },
+    {
+     "path": "work/build/guide/specimens/s-18-14-anatomy.html",
+     "before": 4513,
+     "after": 4514
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:56:13Z",
+   "owner": "EW",
+   "label": "B01, B02, B09, B18, FE3-02, FE3-06, FE3-22 (Act page), FE4-19, FE12-14, FE12-15, FE1-13, FE11-08c: chapter 20's files (W14 to W70 as typed)",
+   "bytes": 3186,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 45800,
+     "after": 48369
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-files.html",
+     "before": 7308,
+     "after": 7473
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-web.json",
+     "before": 16459,
+     "after": 16911
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:56:13Z",
+   "owner": "EW",
+   "label": "B01, B02, B09 and the words above: the kit's plates for A04 to A10 and the site's style",
+   "bytes": 46804,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a04.json",
+     "before": 52110,
+     "after": 52588
+    },
+    {
+     "path": "work/build/app-kit/plates/a05.json",
+     "before": 34452,
+     "after": 35015
+    },
+    {
+     "path": "work/build/app-kit/plates/a06.json",
+     "before": 285708,
+     "after": 294535
+    },
+    {
+     "path": "work/build/app-kit/plates/a07.json",
+     "before": 139494,
+     "after": 142939
+    },
+    {
+     "path": "work/build/app-kit/plates/a08.json",
+     "before": 238698,
+     "after": 261498
+    },
+    {
+     "path": "work/build/app-kit/plates/web-site.css",
+     "before": 56502,
+     "after": 67193
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:57:12Z",
+   "owner": "EA",
+   "label": "the editor's A4: Rule 21.1's alt names the locator on the phone",
+   "bytes": 23,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-atlas.json",
+     "before": 18968,
+     "after": 18991
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:57:41Z",
+   "owner": "EM",
+   "label": "B32 (FE7-06, FE7-01): A21's plate, the storyboard's two frames with the question over the chart and one row built at 0:08",
+   "bytes": -1009,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a21.json",
+     "before": 72325,
+     "after": 71316
     }
    ]
   }

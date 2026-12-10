@@ -12,7 +12,8 @@ Every record below was read on December 10, 2026, between 15:48 and the time on 
 - 16:01 UTC: F1, F2, F3 and F5 written below, first pass.
 - 16:03 UTC: F5's loudness rows (5.9 to 5.12) and W7 written.
 - 16:12 UTC: F4, F6, F7, F8 and F9 written, with W8 and W9 and Requests 3 to 5. ED, EW, EA, ES, EM and DV may take every row. What stays open is under Not tested.
-- 16:16 UTC: rows 1.6, 2.10, 2.11, 7.9 and 7.10 added from four more records; Routine calls, Not made, Tested and Not tested written. RL's run is done. If the editor writes new sentences of fact from these rows, or the About page's words land, resume me to read them against the record.
+- 16:16 UTC: rows 1.6, 2.10, 2.11, 7.9 and 7.10 added from four more records; Routine calls, Not made, Tested and Not tested written. RL's first turn is done.
+- 16:58 UTC: second turn done. The section "Second turn: the editor's words against the record" stands before Requests. Seven rows do not hold as written (T1 to T7); every other sentence of fact holds. The About page's export is still to read when it is built.
 
 ## Facts
 
@@ -304,6 +305,150 @@ One more sentence the record supports, if the editor wants it in step 3 or step 
 
 **W9. The atlas's gloss (FE5-20, FE10-19).** FE5-20's line: "Parameter is the atlas’s name for this kind of change. The numbers come from Donella Meadows’s list of twelve places to change a system, where a change to a number holds places 12 to 10." Words the record supports: "Parameter is the atlas’s name for this kind of change. The numbers come from Donella Meadows’s list of twelve places to intervene in a system, counted down from 12, the least reach, to 1, the most. The atlas groups places 12 to 10 under Parameter." For the How to read page's entry (FE10-19), the atlas's own glossary sentence can stand first, as stored: "A place in a system where a change has wide effects. The Atlas ranks seven for teaching, using Donella Meadows' ordering from changing a number (low reach) to changing a system's goals (high reach)." The source line: Donella Meadows, Leverage Points: Places to Intervene in a System, The Sustainability Institute, 1999.
 
+## Second turn: the editor's words against the record
+
+Read between 16:45 and 16:58 UTC on December 10, 2026: the editor's notes as they stood at 16:44 UTC (rows W1 to W70, B1 to B22, A1 to A42, S1 to S57, M1 to M42 and D1 to D4, with the script and both cue lists), and the main session's rulings of 16:18 to 16:44 UTC. Where an engineer had already built, I read the built file too: the Act page, the home page and the article as exported at 16:46 and 16:47 UTC, the calendar file, the generators for chapters 16, 20, 21 and 23 as they stood at 16:54 UTC, and specs s10, s39, s76 and a12. A row below is a sentence, or a group of sentences, that states a fact. A row that only names a part of a page, a size or a place is left to its owner.
+
+Verdicts: holds, holds with a change of words, does not hold.
+
+### Rows that do not hold as written
+
+Seven rows. Each gives the words the record supports and who types them.
+
+| # | Code and where it prints | The words | What the record says | Record | Words the record supports | Who acts |
+|---|---|---|---|---|---|---|
+| T1 | The script's sentence 10 (EM, set 3), the wide cue at 0:45.1, the upright cues at 0:45.1 and 0:46.6, and the transcript. Row M39 leans on it for the frame's missing qualification | "People report voting more often than ballots show." | For the two elections the chart shows, the counts run the other way. In Table A-1, 154.6 million people reported voting in 2020 and about 154.4 million in 2024 (61.3 percent of 252,274 thousand, and 59.3 percent of 260,363 thousand). The Clerk of the House counted 158,481,688 votes for president in 2020 and 155,409,352 in 2024. The Bureau's own caution is general, and it speaks of rates: "In general, sample surveys like the CPS tend to yield higher voting rates than official results", and official tallies "typically" show lower turnout. The Bureau adds that the survey "only covers the civilian, noninstitutionalized population residing in the United States", so the two counts do not cover the same people. I found no official turnout rate to set beside the survey's rate. | R37, R40, R41 | The tendency holds and the flat sentence does not. "Surveys tend to show more voting than ballots do." is nine spoken words, so the script runs 173, the limit. "Surveys often show more voting than ballots do." is eight, and the script stays at 172. Holds with a change of words | ED for the sentence and both cue lists, then EM |
+| T2 | W52 (the Act page's intro) and W53 ("What the record shows", second paragraph). Built on the Act page at 16:47 UTC | "... and to loosen thick mucus in some lung conditions (page 73722)" | The rule: "an adjuvant therapy for patients with abnormal, viscid, or inspissated mucous secretions in certain conditions, such as chronic bronchopulmonary disease". It names what the patients have and does not say how the drug acts. "Loosen" was my word in W3, and the page cites the rule for it. | R2, page 73722 | W52: "The FDA approved NAC as a drug in 1963, and it is used to treat acetaminophen overdose and thick mucus in some lung conditions." W53: "As a drug, NAC is used to treat acetaminophen overdose and thick mucus in some lung conditions (page 73722)." One word leaves each. Holds with a change of words | ED, then EW |
+| T3 | M39, the upright chart frame's short source line, with M41 (Rule 16.11's plate) and A21's upright frame | "Source: U.S. Census Bureau, Current Population Survey, Table A-1, November 2020 and 2024." | Each part is true, and the line names no single table. The Bureau's historical tables from this survey on school enrollment and on educational attainment each begin with a Table A-1 as well: "Table A-1. School Enrollment of the Population 3 Years Old and Over ..." and "Table A-1. Years of School Completed by People 25 Years and Over ...". The voting table is "Table A-1. Reported Voting and Registration by Race, Hispanic Origin, Sex and Age Groups: November 1964 to 2024". Only the word "November" leads a reader to it. | R37, R42 | "Source: U.S. Census Bureau, Voting and Registration Supplement, Table A-1, November 2020 and 2024." It is 98 characters, under the limit of about 105, and each phrase is a run of words in S04's whole line. On three lines: the publisher; the supplement and its table; the period. Holds with a change of words | ED, then EM |
+| T4 | S35, the posted alts of the carousel's step slides and X's squares, which keep `_TRACKER` as it is | "steps 2 and 3, the hearing and the committee vote, never happened" | True of S. 146 alone (row 3.2). The main session ruled that words rewritten in this chat say "on this bill", and S35 rewrites these alts. | R14, R17, R34 | "steps 2 and 3, the hearing and the committee vote, never happened on this bill". Slide 1's line (S26) already says so. Holds with a change of words | ED, then ES |
+| T5 | W23 with W66: the home page's disclosure, "The six steps in words", as built | "Step 2, Hearing: never happened." | This is the tracker's state label in chapter 11's words. It was hidden text for a screen reader, and W23 now sets it in sight. Against the record it reads as row 4.6 found: no hearing on the bill, and one on its subject on November 19, 2025. The status line above it and the notes under it both say what the record holds. | R27, R29 | The label is approved work, and the main session ruled that the drawn state stands. I change nothing. If the label is ever reworded for this tracker: "Step 2, Hearing: none held on the bill." Does not hold as a sentence of fact; it stands as a state label, by the ruling | The main session, for the board |
+| T6 | W67, the source line for the tracker's notes | "... Committee on Rules, H. Rept. 119-755, July 20, 2026, and Rules Committee Print 119-38, July 17, 2026. Retrieved December 10, 2026." | The notes say the second bill is "by the same sponsor". None of the four records in the line names H.R. 9368's sponsor. Congress.gov's record of the bill does, and it is the record for the bill's title and committee steps too. | R33 | Add before "Retrieved": "Library of Congress, Congress.gov, H.R. 9368, 119th Congress." Holds with a change of words | ED, then EW |
+| T7 | W60, the calendar file as built (`20261210_Web-Act-Page-Comment-Deadline.ics`) | `DTSTART:20270120T045900Z` and `DTEND:20270120T045900Z` | Every word in the file holds, and the moment is right. The form has one fault: the calendar standard says of DTEND that "its value MUST be later in time than the value of the "DTSTART" property". | R43 | Leave the DTEND line out, or set it one minute on, `DTEND:20270120T050000Z`. The words stay | EW |
+
+### Every row, by the six groups asked
+
+**1. The Act page.**
+
+| Code | The fact | Record | Verdict |
+|---|---|---|---|
+| W51, "In short" | The FDA proposes to let products that contain NAC be sold as dietary supplements; NAC is short for N-acetyl-L-cysteine; the FDA approved it as a drug in 1963; anyone may send a comment until January 19, 2027 | R1, R2 (pages 73717 and 73719), R4, R6 | Holds. Read as built |
+| W52, the intro | Approved as a drug in 1963; used to treat acetaminophen overdose and "to loosen thick mucus"; the agency then decides; comments go to docket FDA-2025-N-2699 | R2 | Holds but for one word: T2 |
+| W53 | The drug's uses, cited to page 73722 | R2 | Holds but for one word: T2 |
+| W54, the request | In 2021 two petitions asked the FDA to conclude that the law does not keep NAC out of supplements; what a citizen petition is, with 21 CFR 10.25 and 10.30 | R2 (page 73720), R5, R6 | Holds |
+| W55, the concerns in the law | Two main reasons the rule names, in plain words and then in the rule's own, page 73720 | R2 | Holds |
+| W56, what the rule finds | A reasonable expectation of safety; no comment since the 2022 guidance that raised a concern or gave data; the FDA invites comment on that question | R2 (pages 73722 and 73723) | Holds |
+| W57, the panel and the chart | Six points in time against the law's five steps; steps 2 and 3 the same in both; the panel's step 5 is the chart's step 4 | The kit's two files (row 1.20) | Holds |
+| W58, step 2 | Anyone may comment; the law's words are "interested persons" (5 U.S.C. 553(c)) | R4, R6 | Holds |
+| W58, step 3 | For or against, and why, with facts and their sources; the FDA's reviewers look for reasoning and good science; the rule asks for comment on several points, among them the one on drug development; the docket number | R6, R2 | Holds |
+| W58, step 5 | 11:59 p.m. Eastern Time on January 19, 2027 | R2, R3 | Holds |
+| W58, step 6 | The law tells the FDA to consider what it received (5 U.S.C. 553(c)); the quality of the comments is the basis for its decision; it then ends the proceeding, proposes again or publishes a final rule (21 CFR 10.40(c)) | R4, R5 | Holds. 21 CFR 10.40(c)(1): "The quality and persuasiveness of the comments will be the basis for the Commissioner's decision." |
+| W59, the mailing address | Four lines, and "to arrive by January 19, 2027" | R2 | Holds |
+| W60, the calendar file's words | Title, the hour and zone, the comment address, the docket number, the paper deadline | R1, R2, R3; the built file, 691 bytes | The words hold, and `20270120T045900Z` is 11:59 p.m. Eastern on January 19. The form: T7. "1 KB" in W36 holds for 691 bytes |
+| W34 and the page's "As of November 21, 2026" | The date the page says its facts were checked | R1, R3, read again today | Holds. I read the record again on December 10 and nothing in it has moved: no correction is listed, and the comment period ends as before |
+
+**2. The home page and the article.**
+
+| Code | The fact | Record | Verdict |
+|---|---|---|---|
+| W16 | The reader promise, exact | Rule 02.23's table | Holds |
+| W19, the step line | Comments on the FDA's proposed rule on NAC close January 19, 2027 | R1, R2 | Holds. Read as built |
+| W63, W64 | The tracker's name; the sponsors' short title; two measures, one in each of two sections | R27, R28 | Holds |
+| W65, the status line | Step 5 of 6; "Step 2: no hearing was held on the bill."; 53 votes on September 30, 2026, seven short of 60 | R27, R29 | Holds |
+| W66, the notes | No hearing on the bill itself; one on the subject on November 19, 2025, before the bill was filed; the report says the committee used it; reported in February 2026 with the stock rules alone; the photo ID section from H.R. 9368, by the same sponsor; H. Res. 1438 agreed to on July 21, 2026, 214 to 211; passed the next day, 232 to 198 | R27 to R33 | Holds. The report's verb is "develop" ("was used to develop H.R. 7008"); "write" is a fair plain word for it |
+| W67, the notes' sources | Four records with their dates | R29 to R32 | Each date holds. One record is missing: T6 |
+| The disclosure's list | "Step 2, Hearing: never happened." | R27, R29 | T5 |
+| W49, the Track card's short source line | "Source: U.S. Senate, roll call vote 253, September 30, 2026; govinfo, bill status file for H.R. 7008." | R27; the card's whole line | Holds as a true citation, and each phrase stands in the whole line |
+| W50, the Connect card's short source line | "Source: Oath & Action’s systems atlas, as of October 15, 2026. Roles as the atlas states them." | The atlas's `meta.snapshot`, 2026-10-15 | Holds |
+| W39 | Chapter 20's introduction names the bill by its number and its two measures | R28 | Holds |
+| W68, the article's step | The heading "Special District Governments" in each state's summary | R26 | Holds. Read as built |
+
+**3. The About page.** Each quoted line checked by script against the working guide's own files at 16:52 UTC (`work/build/guide/chapters/`, `specimens/s-02-lines.html`, `front/where-to-start.json`, `front/edition.json`).
+
+| Code | The line | Where the guide holds it today | Verdict |
+|---|---|---|---|
+| B4 | Chapter 01's opening sentence | Chapter 01; `edition.json`, `cover_purpose` | Holds, word for word |
+| B5 | "Our mission is “Help people understand and improve the rules that shape their lives.”" | Chapter 01's opening paragraph | Holds, word for word |
+| B6 | The voice line | The table of brand lines; its place there is "The About page, after the mission" | Holds, word for word |
+| B8 | The two sentences on nonpartisan | Chapter 01's introduction | Holds, word for word |
+| B10 | "When we take a side on a measure ..." and "The atlas, the trackers and the data never take a position; positions appear only in labeled Act pieces." | The newcomer route's sixth line; chapter 01, under the pillar row | Holds, word for word. Rows 8.5 and 8.6 are met |
+| B12 | Five lines on how to read what we publish | The newcomer route's lines 2, 3, 4, 5 and 7 | Hold, word for word |
+| B17 | "“Clarity is our duty. Action is our promise.” Our staff answer to this standard." | `edition.json`, `commitment_row`. The table of brand lines now places the commitment on the About page | Holds, word for word. Row 8.9 is met |
+| B18 | "Democracy has a structure." and chapter 08's sentence on the lever | The table of brand lines; chapter 08's opening | Hold, word for word |
+| B19 | "Every issue ends on one step you can take before its date passes." | `_PILLARS` in `phase4_ch22_build.py`, its last clause, with a capital | Holds |
+| B13 to B16, the four slots | Each says what the part will hold | DR-479, DR-100 | Hold: no funder is named, and no person. The editor stands in the words by his role alone |
+| B20, the plate's caption | "Its fixed parts quote this guide word for word" | The rows above | Holds |
+| Row 8.13 | The built page names no funder and no person | The page was not built when I read | Not checked. The editor's words pass; the export is still to read |
+
+**4. Social and email.**
+
+| Code | The fact | Record | Verdict |
+|---|---|---|---|
+| S1, S2 | The bio: the reader promise, then the tagline, 114 characters | Rule 02.23's table; my count | Holds |
+| S26, slide 1 | Became law on May 19, 2025; the Senate took it from committee and passed it by unanimous consent; "on this bill" steps 2 and 3 never happened | R14, R15, R17, R34 | Holds. The shorter form in the row holds too |
+| S27 | Four heads and four step lines | R14, R16 | Hold. "The Senate passes it with no hearing." rests on Congress.gov's committee record and on the hearing list an earlier chat read |
+| S28, slide 2 | "The bill makes it a crime to knowingly publish online an intimate image of a person without their consent, real or computer-made. Platforms get 48 hours to remove one after a valid request." | R15, sections 2 and 3 | Holds. The Senate and the House each passed the bill without amendment, so "the bill" as introduced is the law as enacted. My caution on "without their consent" stands (W5) |
+| S29, slide 3's shorter form | The Senate committee "held no hearing and no vote"; unanimous consent, "with no senator objecting" | R14 | Holds |
+| S30, the finding | S. 146 went from introduction to law in four months | R14: January 16 to May 19, 2025, 123 days | Holds |
+| S31, the step | "See how your representative voted on April 28, 2025, under Actions for S. 146 at Congress.gov." | R14: the action of that date carries roll call 104 and the Clerk's link; R16 | Holds. I read the record through Congress.gov's API, and the web page's Actions tab was not opened |
+| S32, S33, the post words | The finding, S62's first note word for word, the source, the step; 497 characters by my count | R14, R15 | Hold |
+| S35, the alts | The tracker's words in each step slide's alt | R14, R17 | T4 |
+| S36, S37, the story | "State prison rates ran from 96 to 652."; one line over both figures; Massachusetts and Mississippi | Row 7.3 | Holds |
+| S38, photo 3 | The rise is larger than its margin of error; about 0.8 points at 90 percent confidence; the rise is 2.0 points | Rows 7.6 and 7.7 | Holds |
+| S39, photo 4's head | "2015 sits near the low." | The kit's file: 34.5 in 2016 is the lowest of the 44 years from 1982 to 2025, and 35.0 in 2015 the next lowest | Holds |
+| S40, S43, photo 5 | "Comment by January 4, 2027."; the American Community Survey also asks whether a home is owned or rented; the email address; the docket | R7 to R10, R36 | Holds |
+| S41, photo 5's source line | The publisher, the survey, the two tables, the years and the place; "margins of the changes computed by Oath & Action" | S20's whole line | Holds as a true citation |
+| S42, the description | Name both surveys in the email's subject line | R8 | Holds |
+| S44, S45, the LinkedIn document | Comment on the American Community Survey by January 4, 2027; the Bureau is taking comments on this survey's questions; the two ways | R7 to R9, R36; the document's own data is the survey's Table B19082 | Holds |
+| S47, S48, S24, S25, the LinkedIn card | "$1.38 billion"; all 1,926 House candidates; 2023 to 2024; 61 percent of all they took in, more than any other source; "Spending by outside groups is a separate record." | Rows 7.4, 7.9 and 7.10 | Holds |
+| S49, the welcome emails | S20's title, its margin sentence and its gloss, word for word | Row 7.6 | Holds |
+| S50, the working email | "310,023 fewer people in 2023 than in 1998" | Row 7.1 | Holds |
+| S52, S53, the Substack post | "almost a quarter fewer locations"; 32,054 in 1998 and 24,698 in 2023; volunteers left out | Row 7.2 | Holds. The fall is 22.9 percent |
+
+**5. The video.**
+
+| Code | The fact | Record | Verdict |
+|---|---|---|---|
+| Sentence 2 | The Census Bureau asks a sample of citizens whether they voted after each federal election | R12, R13 | Holds |
+| Sentences 3 to 7 | 47.7 percent, down 3.7 points from 2020; 65 and over near 75 percent; the gap grew from 23 points to 27; 25 to 44 fell 2.4 points, to 60.2 percent; 45 to 64 fell 1.0 point | R37, Table A-1, citizens: 51.4 and 47.7; 74.5 and 74.7; 62.6 and 60.2; 71.0 and 70.0. The gap is 23.1, then 27.0 | Hold |
+| Sentence 8 | "Too close to call means at our margin of error, and no clear change means inside it." | S04's notes: the margins are Oath & Action's, at 90 percent | Holds. "Our" is true |
+| Whether the description and the transcript still say how each margin was worked out | The description prints `S04["source"]` whole, and the transcript prints the same line: "margins of error computed by Oath & Action from the constants the Bureau publishes for that purpose" | The generator at 16:54 UTC, lines 935 to 940; today's transcript export | Holds today. The trimmed script was not yet typed, so the check to keep is that both still print S04's whole source line |
+| Sentence 9 | "The figures are the Bureau’s Table A-1, November 2020 and 2024." | R37 | Holds |
+| Sentence 10 | "People report voting more often than ballots show." | R37, R40, R41 | T1 |
+| Sentence 11 | The Bureau is taking comments on another survey, one that reports every year on jobs, housing and schooling | R7, R8, R11 | Holds |
+| Sentences 12 and 13, and the end frame's place line (M27, M29, M31) | "Comment on the American Community Survey by January 4, 2027."; "Go to Regulations.gov, docket USBC-2026-0760." | R7, R8, R9, R36 | Hold |
+| The count | 172 spoken words in 65 seconds, 158.8 words a minute | My own count, sentence by sentence, by the editor's rule for numerals | Holds: 8, 15, 19, 8, 15, 14, 13, 17, 14, 8, 18, 11, 5 and 7 |
+| M39 | The upright frame's short source line | R37, R42 | T3 |
+| M14, M7 | 30 frames a second meets Instagram's minimum and sits inside TikTok's and LinkedIn's ranges; a tenth of a second is three frames; the six frame counts | Rows 5.8, 5.11, 5.12; my arithmetic | Holds |
+| M18 | Music 20 decibels quieter than the voice, the measure WCAG 2.2 sets for recorded speech in criterion 1.4.7 (Level AAA) | R18 | Holds, in the form the main session ruled |
+| M19 | "None of the platforms we post to publishes a target" | Row 5.9 | Holds for the pages I could read. Instagram's and X's help pages refused me, so the sentence rests on YouTube's, TikTok's and LinkedIn's |
+| M21 | 42 characters or fewer a line, "the limit in Netflix’s Timed Text Style Guide"; 26 as our own measure | R20; the kit's measure | Holds |
+| M22 | 160 words a minute or fewer, the low end of the BBC's 160 to 180; about 0.3 seconds a word; a four-word line 1.2 seconds | R19, sections 4 and 4.1 | Holds |
+| M23 | 47 px on a 1,080 px frame plays at 17 px on a 390 px phone | 47 times 390 over 1,080 is 16.97 | Holds |
+| M24, the two source lines | BBC, Subtitle Guidelines, version 1.2.5, March 2026, sections 4 and 4.1; Netflix, English (USA) Timed Text Style Guide, as changed to December 19, 2025 | R19, R20 | Hold |
+
+**6. The atlas, and the charts' words.**
+
+| Code | The fact | Record | Verdict |
+|---|---|---|---|
+| A35, the reform page's gloss | Parameter is the atlas's name; Meadows's list of twelve places, counted down from 12 to 1; the atlas groups 12 to 10 | Rows 6.1 to 6.6; spec a12 as built | Holds |
+| A36, the entry on How to read | The atlas's glossary entry "Leverage point", quoted as stored; her list counts twelve places down from 12, the least reach, to 1, the most; the source line | `glossary[38]`; the essay; `sources.W169` | Holds. The quoted sentences match the stored entry, apostrophes and all |
+| A30, the eight meanings | Variable, Connection, Loop, Reform, Issue record and Snapshot, each shortened from the atlas's glossary; Claim and the Register in chapter 21's words | The glossary entries "Variable", "Connection", "Feedback loop", "Reform profile", "Issue record" and "Snapshot", read by script at 16:50 UTC; a claim's record holds `confidence`, `limitation` and `sources` | Hold. Each short form drops words and adds none. The example in "Variable" is B1's stored title, "Money spent to influence politics" |
+| A37 | "Start with “Presidential action without new legislation” (Variable D2), rising." | `nodes.D2.title` | Holds |
+| A20, the stepper's step 1 | "People with more wealth can give more to campaigns, outside groups and lobbyists." | `links.L01.plain`, its first clause as stored | Holds |
+| A14, the key | The stronger line runs from Wealth through Voice, Elections and Checks to Policy, then back to Wealth | Rule 21.2's standing words for the main circuit | Holds against the guide. The data visualization lead signs the drawing |
+| A8, A18, A34 | 16 everyday questions under five heads; eight parts and their names | `meta.counts`; `PARTS` in the chapter 21 generator | Holds |
+| D1, D2 | S10's and S39's titles in the form "as documented"; about three in four | The two specs as built; S10's alt gives 74 percent of 433 claims | Hold. No figure moved |
+| D3, D4 | S76's new note; "$1.38 billion" | Rows 7.9 and 7.4 | Hold |
+
+Records added in the second turn:
+
+| Code | Record | Address |
+|---|---|---|
+| R40 | U.S. Census Bureau, "Voting and Registration in the Election of November 2020", Current Population Reports P20-585, January 2022 | https://www.census.gov/content/dam/Census/library/publications/2022/demo/p20-585.pdf |
+| R41 | Office of the Clerk, U.S. House of Representatives, "Statistics of the Presidential and Congressional Election" of November 3, 2020 (published February 26, 2021) and of November 5, 2024 (published March 10, 2025), the recapitulation of votes for presidential electors | https://clerk.house.gov/member_info/electionInfo/2020/statistics2020.pdf and https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf |
+| R42 | Census Bureau, "CPS Historical Time Series Tables" (educational attainment) and "CPS Historical Time Series Tables on School Enrollment" | https://www.census.gov/data/tables/time-series/demo/educational-attainment/cps-historical-time-series.html and https://www.census.gov/data/tables/time-series/demo/school-enrollment/cps-historical-time-series.html |
+| R43 | Internet Engineering Task Force, RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, section 3.8.2.2 | https://www.rfc-editor.org/rfc/rfc5545.txt |
+
 ## Requests
 
 1. To the main session and the editor: the Act page quotes the FDA's summary as two sentences. The summary in the Federal Register has three; the third reads "We also propose to provide that the addition of NAC to a dietary supplement is not a prohibited act under section 301(ll) of the FD&C Act." The two sentences printed are word for word. The stored docket file (`work/research/20261121_Act-Page-Docket.md`) holds only two, so the generator's check passes. Nothing in Apply 2 names this quotation. I flag it so the cite line is not read as "the whole summary".
@@ -311,6 +456,9 @@ One more sentence the record supports, if the editor wants it in step 3 or step 
 3. To the main session: "Step 2, the hearing, never happened." (FE12-14) is not confirmed as written (row 4.6). The committee's report says a hearing of November 19, 2025 "was used to develop H.R. 7008". The home page's tracker already draws step 2 as "never happened", and that state was approved at Gate 4, so a change to the drawn state is outside this chat's named changes. What this chat can do is print words that are true: W8 gives two forms. Whether the tracker's drawn state for step 2 should change is your call or Dustin's; it would go to the register if not made.
 4. To the main session and the editor: the same question touches the carousel's "never happened" for S. 146 (row 3.2). The Senate committee held no hearing and no vote on it, which the record supports. A House subcommittee held a hearing and the House committee voted 49 to 1, both on the companion bill H.R. 633. W5 gives the three words, "on this bill", that keep slide 1 exact.
 5. To the editor: FE1-06's two sentences under "When we take a position" are not in the guide word for word (rows 8.5 and 8.6). If the About page presents them as the guide's words, take the guide's own sentences.
+6. Second turn, to the main session and the editor: seven rows do not hold as written (T1 to T7 above). T2, T6 and T7 touch files EW has already built, and T1, T3 and T4 touch words ES and EM had not typed when I read.
+7. Second turn, to the main session: T1 reaches approved copy. The same claim stands in chart S04's second note ("which runs higher than counted ballots") and in the video's description, which quotes that note. Both were approved before this chat and no answer names them, so they are register row RL2-8. The voice line is this chat's to trim, and T1 gives it words that hold.
+8. Second turn, to the main session: T5 is yours. The label "Step 2, Hearing: never happened." was hidden and now prints in sight on the home page.
 
 ## Routine calls
 
@@ -318,6 +466,8 @@ One more sentence the record supports, if the editor wants it in step 3 or step 
 - D5-xxx | Checked the About page's lines against the guide as this chat found it (`S/build0/guide.html`) and the working `where-to-start.json`, since the page is not built | F8 asks whether each quoted line stands in the guide today; the editor's words for the page had not landed
 - D5-xxx | Gave the editor a choice of three true steps for the S. 146 series and one for the LinkedIn document, in place of one | The brief asks for "one true step" for each piece; the editor owns the choice of words, and each step names its record
 - D5-xxx | Read the essay the atlas cites for its bands (source W169) at the atlas's own address | FE5-20 asks that the gloss be checked against the atlas's glossary, and the glossary has no entry; the model's source row was the next record
+- D5-xxx | Second turn: set the survey's count of people who reported voting beside the Clerk of the House's count of votes for president, for 2020 and 2024 | The script's sentence 10 compares the survey with ballots, and the Bureau's report names the Clerk's statistics as the official count
+- D5-xxx | Second turn: read the built Act page, home page, article and calendar file as well as the editor's words | The engineer had built them from those words, and a sentence prints from the build
 - D5-xxx | Read the House committee reports' hearing statements for H.R. 7008 and for H.R. 633 | "never happened" is a claim about a record, and a House report must name any hearing used to develop a bill (clause 3(c)(6) of rule XIII)
 
 ## Not made
@@ -332,6 +482,7 @@ Rows for the register (DR-282), in its columns. Each is a fault I met in a recor
 | RL2-4 | RL, Apply 2, row 1.11 | Chapter 20, the Act page's panel, steps 5 and 6 ("Final rule", "In effect"); chart S66's step 4 | The FDA proposes that a final rule "become effective immediately upon publication", citing 5 U.S.C. 553(d)(1), so steps 5 and 6 would fall on one day if the rule is finalized as proposed. S66 says a final rule is published "at least 30 days before it takes effect", which is the general rule and has this exception | One sentence in "Who decides" or the panel's note; S66's note in chat 17 | No decision in Apply 2 names the panel's steps or S66 | Open |
 | RL2-5 | RL, Apply 2, row 5.8 | `work/research/20261121_Platform-Specifications.md`, section 6 | The file holds no frame rate for YouTube. YouTube's page lists "24, 25, 30, 48, 50, 60 frames per second (other frame rates are also acceptable)" | Add the row at the next refresh of the specifications | The specifications file is not in this chat's list of files | Open |
 | RL2-6 | RL, Apply 2, row 7.8 | Chart S17's third note | "it had enacted 138 public laws by November 11, 2026" is true as dated; the count has passed 154 (the U.S. Code's site, current through Public Law 119-154, December 2, 2026) | Refresh the count and its date in chat 17 | S17 is not one of the four specs this chat gives DV | Open |
+| RL2-8 | RL, Apply 2, second turn, row T1 | Chart S04's second note, and the video's description in chapter 23, which quotes it | "These rates are what people told a Census survey, which runs higher than counted ballots." For 2020 and 2024 the survey's count of voters is lower than the Clerk's count of votes for president (154.6 million against 158.5 million; about 154.4 million against 155.4 million). The Bureau says only that surveys "tend to yield higher voting rates than official results" | "These rates are what people told a Census survey, and surveys tend to show more voting than ballot counts do." | S04 is not one of the four specs this chat gives DV, and the note was approved before this chat | Open, for chat 17 |
 | RL2-7 | RL, Apply 2, row 7.1 | Finding FE3-19 and the brief's F7 | The finding names the newspaper chart as S28; in the kit the newspaper chart is S29 and S28 is the civic organizations chart | Read "S29" for the working email and "S28" for the Substack post | A label in a finding; the guide is unaffected. Noted so no owner opens the wrong spec | Closed by this note |
 
 ## Tested
@@ -358,6 +509,17 @@ Each line is a check I ran today, December 10, 2026, between 15:48 and 16:16 UTC
 - Read the FEC's description of its campaigns file and its page on independent expenditures, for S76's new note.
 - Read the editor's notes as they stood at 16:07 UTC for rows that wait on a fact (W19, W34, W36, S20, S24, S25, M7, D3, D4), and answered each in a row above.
 
+Second turn, between 16:45 and 16:58 UTC:
+
+- Read every row of the editor's five sets of words, the script and both cue lists as they stood at 16:44 UTC, and the main session's rulings.
+- Turned the built Act page, home page and article (exported 16:46 and 16:47 UTC) into text and read each new sentence in them against the editor's rows and my records. Read the built calendar file byte for byte and converted its moment to Eastern Time by script.
+- Checked by script that each line the About page quotes (B4 to B19) stands word for word in the working guide's files.
+- Read the Census Bureau's report P20-585 for its words on its estimates against official counts, and the Clerk of the House's statistics for 2020 and 2024 for the total vote for presidential electors. Computed the survey's count of voters for both years from Table A-1.
+- Read the Census Bureau's two other pages of historical tables from the same survey for their Table A-1.
+- Counted the trimmed script's spoken words sentence by sentence, the bio and the carousel's post words, and recomputed the frame counts and the caption's size on a phone.
+- Read the atlas's glossary entries, variable D2, variable B1, link L01 and a claim's record by script, for rows A20, A30, A36 and A37.
+- Read the generators for chapters 20, 16 and 23 and specs a12, s10, s39 and s76 where they already held the editor's words, and the calendar standard's section on an event's end.
+
 ## Not tested
 
 - The Regulations.gov comment form's screen for the NAC docket and for the Census docket. The site answers 403 to an automated reader, and I opened no browser. Row 1.6 rests on GSA's documentation of the system.
@@ -369,4 +531,14 @@ Each line is a check I ran today, December 10, 2026, between 15:48 and 16:16 UTC
 - The County Business Patterns counts (rows 7.1 and 7.2), the Bureau of Justice Statistics table (7.3), the FEC's bulk file (7.4), the count of laws (7.5) and the homeownership tables (7.6) at their sources today. I checked each figure against the kit's data file, as the brief asks. The Census Bureau's data API asked for a key.
 - The About page itself, its words file and its export (row 8.13). None existed when I wrote this.
 - Any built export. I read records and the kit's files; I ran no generator, no kit build and no browser.
-- The editor's finished words. I read the findings' proposed sentences; where the editor writes new ones from these rows, they have not come back to me.
+- The editor's finished words were not read in my first turn. The second turn read them.
+
+Second turn:
+
+- The About page's export. It was not built when I read, so row 8.13 is still open. The editor's words for it name no funder and no person.
+- The builds of chapters 21, 22 and 23 and of chapter 16's video rows. At 16:54 UTC the generator for chapter 23 held slide 1, the heads, the carousel's step and the story's headline, and still held the old script and cue list. I read the editor's words for the rest, and no caption file, transcript, frame, card or email as rebuilt.
+- An official turnout rate for 2020 or 2024. The Clerk publishes counts and no rate, so T1 compares counts, and the survey and the Clerk do not cover the same people.
+- The Actions tab of S. 146 on Congress.gov as a reader sees it (S31). I read the same record through the API.
+- The editor's rows for chapters 01, 02, 08 and 12, which it types itself. The main session's six groups did not name them. I read chapter 01's constants for H.R. 7008 and found them in step with rows 4.5 to 4.7.
+- Character counts and line fits, but for the bio and the carousel's post words.
+- Whether the description and the transcript still print S04's whole source line after the trim is typed. They do today.

@@ -30,8 +30,8 @@
   "notes": "Drawn by the application kit (A36), with Meta’s safe areas in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a36.json": "6c466e44bcc9a2635fd4333134e95db6d6ca896c678749e8f2d00fa16ed975b8",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a36.json": "407ca2fd382a007b37b163ed138265e3c52629f0b0f860d1b9a0ec0c6095f485",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-10-failure": {
@@ -55,8 +55,8 @@
   "notes": "Drawn by the application kit (A38); the safe areas show at load, since the rule teaches them.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "711a46e8111e19c3ba6159132cd5709d3ca55858ac6ccfbe5674de38feed86ed",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a38.json": "d10409344e59d37e27e970a0701770b0f0948f30e5d6460cd23d5686b589320a",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-11-failure": {
@@ -80,8 +80,8 @@
   "notes": "Drawn by the application kit (A38), with YouTube’s end screen box in its overlay.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "711a46e8111e19c3ba6159132cd5709d3ca55858ac6ccfbe5674de38feed86ed",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a38.json": "d10409344e59d37e27e970a0701770b0f0948f30e5d6460cd23d5686b589320a",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-12-failure": {
@@ -105,8 +105,8 @@
   "notes": "Drawn by the application kit (A38): S04 by the chart kit; the upright frame is version B, with a short source line on screen and the source spoken (DR-373).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "711a46e8111e19c3ba6159132cd5709d3ca55858ac6ccfbe5674de38feed86ed",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a38.json": "d10409344e59d37e27e970a0701770b0f0948f30e5d6460cd23d5686b589320a",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-13-failure": {
@@ -137,8 +137,8 @@
   "notes": "Drawn by the application kit (A38).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a38.json": "711a46e8111e19c3ba6159132cd5709d3ca55858ac6ccfbe5674de38feed86ed",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a38.json": "d10409344e59d37e27e970a0701770b0f0948f30e5d6460cd23d5686b589320a",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-14-failure": {
@@ -162,8 +162,8 @@
   "notes": "Drawn by the application kit (A39); the banner’s band shows at load, since the rule teaches it.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "99ecef4005bf59eac9bf484445d74e463d01e04a4847703e7ecd40e1a9643726",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a39.json": "23bdc32527ebe43e41025a5636a282190118afc7449c92bdb8d9c4f7e7ee1c28",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-15-failure": {
@@ -187,8 +187,8 @@
   "notes": "Drawn by the application kit (A39).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "99ecef4005bf59eac9bf484445d74e463d01e04a4847703e7ecd40e1a9643726",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a39.json": "23bdc32527ebe43e41025a5636a282190118afc7449c92bdb8d9c4f7e7ee1c28",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-16-failure": {
@@ -212,7 +212,7 @@
   "notes": "Drawn by the application kit (A39); the 4:5 box shows at load, since the rule teaches it.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a39.json": "99ecef4005bf59eac9bf484445d74e463d01e04a4847703e7ecd40e1a9643726"
+   "work/build/app-kit/plates/a39.json": "23bdc32527ebe43e41025a5636a282190118afc7449c92bdb8d9c4f7e7ee1c28"
   }
  },
  "s-23-17-failure": {
@@ -236,7 +236,7 @@
   "notes": "Drawn by the application kit (A40), the cover A38’s title frame.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a40.json": "ed1aeec246d574be878634d63d8aa2ca3c9c1efe28095599f3988f87268d0714"
+   "work/build/app-kit/plates/a40.json": "fcccabd1fb99e4fd4dc782ddfc0fb3a6598503067938f7bb8d06d4d9d44433eb"
   }
  },
  "s-23-18-failure": {
@@ -255,12 +255,12 @@
   "chapter": "23",
   "rule": "23.19",
   "width_px": null,
-  "alt": "Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of homeownership by age with its record line, two photos of notes, and one with the source line and a step; then the chart’s photo on a phone with TikTok’s buttons as a labeled box.",
+  "alt": "Five tall Newsprint photos, each with its place in words: the finding as a headline, a slope chart of homeownership by age with its record line, two photos of notes, and one with the step and the source line; then the chart’s photo on a phone with TikTok’s buttons as a labeled box.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A40), S20 by the chart kit.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a40.json": "ed1aeec246d574be878634d63d8aa2ca3c9c1efe28095599f3988f87268d0714"
+   "work/build/app-kit/plates/a40.json": "fcccabd1fb99e4fd4dc782ddfc0fb3a6598503067938f7bb8d06d4d9d44433eb"
   }
  },
  "s-23-19-failure": {
@@ -286,13 +286,13 @@
   "chapter": "23",
   "rule": "23.2",
   "width_px": null,
-  "alt": "Two Newsprint cards, each with a kicker, a two-line headline, a large figure and a Charcoal foot band with the source and the lockmark, shown large and in a phone’s feed.",
+  "alt": "Two Newsprint cards, each with a kicker, a two-line headline, a figure in the card’s largest type and a Charcoal foot band with our wordmark, the source and the lockmark, shown large and in a phone’s feed.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A33, A01’s layout with chapter 23’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "84dd093d88de3347de85cfb6ab50d8069de5d9ef4e6360db9723717ad3162376",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a33.json": "180292e72630f5393bbd948067eebdb77bb39304c8749288a4fd1bd76338874a",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-2-failure": {
@@ -316,7 +316,7 @@
   "notes": "Written by this generator from the words the kit drew on each photo (its manifest), or A40’s words until the kit records them; the photos are the kit’s, in Rule 23.19’s plate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-20-failure": {
@@ -337,8 +337,8 @@
   "notes": "Drawn by the application kit (A41); the personal page is our estimate throughout.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a41.json": "33cd6493cbddc75cc8f8163f6815b396484a6b30d504c3d33ac892a35d7ed2c2",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a41.json": "e5c20c6901b60fb978639e62e3bdeac89533096a5b5878e7a26a01857861d7ac",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-21-failure": {
@@ -357,20 +357,20 @@
   "chapter": "23",
   "rule": "23.22",
   "width_px": null,
-  "alt": "A Newsprint card with a headline, the figure $1,384.1 million and what it counts, and a Charcoal band with the source and the lockmark, shown large and in LinkedIn’s feed on a desktop and a phone.",
+  "alt": "A Newsprint card with a headline, the figure $1.38 billion and what it counts, and a Charcoal band with the source and the lockmark, shown large and in LinkedIn’s feed on a desktop and a phone.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A33, A01’s layout with S76’s words).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a33.json": "84dd093d88de3347de85cfb6ab50d8069de5d9ef4e6360db9723717ad3162376",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a33.json": "180292e72630f5393bbd948067eebdb77bb39304c8749288a4fd1bd76338874a",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-22-failure": {
   "chapter": "23",
   "rule": "23.22",
   "width_px": null,
-  "alt": "Failure case: do not publish. A tall card whose foot band with the source lies below a dashed line marked LinkedIn’s 4:5 cut. Its words: “$1,384.1 million”; “LinkedIn’s 4:5 cut”; “Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.”.",
+  "alt": "Failure case: do not publish. A tall card whose foot band with the source lies below a dashed line marked LinkedIn’s 4:5 cut. Its words: “$1.38 billion”; “LinkedIn’s 4:5 cut”; “Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.”.",
   "illustrative": false,
   "notes": "A drawing of a fault, to its frame’s scale in cqi, so its words sit off the scale and some under 13 px: a 1,080 by 1,920 card with the dashed 4:5 cut LinkedIn makes, its band and source line below the cut.",
   "check_exempt": [
@@ -382,13 +382,13 @@
   "chapter": "23",
   "rule": "23.23",
   "width_px": null,
-  "alt": "Six Newsprint pages, each with a Charcoal foot band holding its place and the lockmark: a headline over the finding; the chart of income shares by fifth; the notes; the table; the source line; and the tagline with where to read the chart on our site.",
+  "alt": "Six Newsprint pages, each with a Charcoal foot band holding its place and the lockmark: a headline over the finding; the chart of income shares by fifth; the notes; the table; the source line; and one step under the words What you can do, with the tagline after it as the sign-off.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A43) from the HTML its tagged PDF is written from.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a43.json": "a3098d1d619fe66b989b1f4482b04adeccbf0a03bc37083ec835f6458d3728f0",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a43.json": "650d602445313c2dc5a23560e1e736e86d4a3a178c0efbdbc2ced74757f14074",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-23-failure": {
@@ -412,8 +412,8 @@
   "notes": "Drawn by the application kit (A37), A09’s layout with S24’s words.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a37.json": "c6d0398cf80b286f785996f601997fe10c07dea4458fc25e6867e07144a53184",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a37.json": "005c930c64264ae1aa64e56fca9ae905b0c5d7172b7e4cecb65a3e9e4a069f23",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-24-failure": {
@@ -451,8 +451,8 @@
   "notes": "Drawn by the application kit (A30); every position on X’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a30.json": "acc0f1f67150bb2f57ca45fbcc6c6ab427fef3f2e1a70c5e1a74de5452104a39",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a30.json": "4a8228f6bff85e43e12802b0ab54faf491bda6aeae544db606dabb4b9ee2f3bc",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-4-failure": {
@@ -476,9 +476,9 @@
   "notes": "Drawn by the application kit (A35’s four squares in X’s grid, and A37).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "c8face3816cfa69430da01c01aa777c1de7afd5df290cb5b6ffb748280f4b911",
-   "work/build/app-kit/plates/a37.json": "c6d0398cf80b286f785996f601997fe10c07dea4458fc25e6867e07144a53184",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a35.json": "ee50da3973a6161d5dca428474ec8298aed6ef8bb8656fb42640b4669e57c506",
+   "work/build/app-kit/plates/a37.json": "005c930c64264ae1aa64e56fca9ae905b0c5d7172b7e4cecb65a3e9e4a069f23",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-5-failure": {
@@ -502,7 +502,7 @@
   "notes": "Drawn by the application kit (A31) from the research lead’s measures of a Threads profile.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a31.json": "56e1b049545e72b43eb0f75a3f1ec4fb788ac938e73e469a0d40ea015befcaa5"
+   "work/build/app-kit/plates/a31.json": "a77323988d3521de2c463774e2744701647ffdff49d19e9cdc65be2d3fa22754"
   }
  },
  "s-23-6-failure": {
@@ -521,12 +521,12 @@
   "chapter": "23",
   "rule": "23.7",
   "width_px": null,
-  "alt": "Six Newsprint slides: a headline with the bill’s tracker and a line on the two steps that never happened, four slides each naming one step with its date, and a last slide with the finding and source.",
+  "alt": "Six Newsprint slides: a headline with the bill’s tracker and a line on the two steps that never happened, four slides each naming one step with its date, and a last slide with the finding and source, then the hinge divider and one step under the words What you can do.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A35, the six slides).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "c8face3816cfa69430da01c01aa777c1de7afd5df290cb5b6ffb748280f4b911"
+   "work/build/app-kit/plates/a35.json": "ee50da3973a6161d5dca428474ec8298aed6ef8bb8656fb42640b4669e57c506"
   }
  },
  "s-23-7-failure": {
@@ -550,7 +550,7 @@
   "notes": "Drawn by the application kit (A32); every position on Instagram’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "768ad99b9853412d776faefcaf6c4c5af7d0dfcd3b0b8b407e74b4ecd05312ab"
+   "work/build/app-kit/plates/a32.json": "7d64cb46b3d7aa9e99b2ad101ac1ebe4c343222a1eddd17c094eabd44c220215"
   }
  },
  "s-23-8-failure": {
@@ -574,8 +574,8 @@
   "notes": "Drawn by the application kit (A34): the chart kit’s S95 card, placed and not redrawn.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a34.json": "c72d3d9eaaab793bf68715d4c18794c68d1efb85b36f715f1c86e70c907c3cc5",
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/app-kit/plates/a34.json": "844d0c22b99384002318e7fef6df30cf827cc71e46881c0467c607c6ae72d007",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-9-failure": {
@@ -604,7 +604,7 @@
   "notes": "Written by this generator from the wide cut’s WebVTT export, as the file sets each cue; the four files are the kit’s exports (AL-57, AL-63).",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf",
    "work/build/exports/phase-4/20261201_Video-S04-Captions-Landscape.vtt": "d8e0111b8bb11c84686238cc5073a9ae1069e039619ca7e619d83b8255bfd010"
   }
  },
@@ -617,7 +617,7 @@
   "notes": "Read from the kit’s exports manifest, as chapter 22’s list of files is.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "b14e65f6a7247f1c2ff371e6d02c7dbbc5879d87f801b5f9bf74a22da8f2a1ee"
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "221775605ef89d80d22c238df58180ecb4c138a4efb32b00f43191a238cf9baf"
   }
  },
  "s-23-opener": {
@@ -629,8 +629,8 @@
   "notes": "Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "768ad99b9853412d776faefcaf6c4c5af7d0dfcd3b0b8b407e74b4ecd05312ab",
-   "work/build/app-kit/plates/a30.json": "acc0f1f67150bb2f57ca45fbcc6c6ab427fef3f2e1a70c5e1a74de5452104a39"
+   "work/build/app-kit/plates/a32.json": "7d64cb46b3d7aa9e99b2ad101ac1ebe4c343222a1eddd17c094eabd44c220215",
+   "work/build/app-kit/plates/a30.json": "4a8228f6bff85e43e12802b0ab54faf491bda6aeae544db606dabb4b9ee2f3bc"
   }
  }
 }

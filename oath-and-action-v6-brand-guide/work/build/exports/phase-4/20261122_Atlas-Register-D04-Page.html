@@ -1967,7 +1967,10 @@
 .ws-ol li+li{margin-top:16px}
 .ws-ol li::marker{font-weight:var(--oa-font-weight-bold);font-variant-numeric:tabular-nums}
 .ws-cpanel{padding:24px;margin:32px 0 48px}
-.ws-cpanel--head{margin:0 0 32px}
+/* Apply 2 (FE3-02 with Rule 20.9): the comment panel under its section's heading, its calendar download 8 px under it on
+   the page's ground, then 24 px to the steps */
+.ws-cpanel--head{margin:0 0 8px}
+.ws .ws-cpanel--head+.ws-body>.oa-download-row{margin:0 0 24px}
 .ws-cpanel .lab{margin-bottom:8px !important}
 .ws-cpanel .line{font-family:var(--oa-type-h4-font-family);font-style:var(--oa-type-h4-font-style);font-weight:var(--oa-type-h4-font-weight);font-size:var(--oa-type-h4-font-size);line-height:var(--oa-type-h4-line-height);letter-spacing:var(--oa-type-h4-letter-spacing);text-transform:var(--oa-type-h4-text-transform);font-variant-numeric:var(--oa-type-h4-font-variant-numeric);color:var(--oa-color-text-primary);margin-bottom:24px !important}
 .ws-cpanel>*{max-width:var(--oa-layout-measure-body-ideal)}
@@ -3625,6 +3628,10 @@
 @container ws (min-width: 64em){.ws.wa .wa-marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ws.wa .wa-marks li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;min-height:64px;padding:8px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 .ws.wa .wa-marks b{display:block;font-family:var(--oa-type-ui-font-family);font-style:var(--oa-type-ui-font-style);font-weight:var(--oa-type-ui-font-weight);font-size:var(--oa-type-ui-font-size);line-height:var(--oa-type-ui-line-height);letter-spacing:var(--oa-type-ui-letter-spacing);text-transform:var(--oa-type-ui-text-transform);font-variant-numeric:var(--oa-type-ui-font-variant-numeric);font-weight:var(--oa-font-weight-semibold)}
+/* Apply 2 (B12): a word's row is a mark's row with no mark cell; the gloss on a reform's band links in the text's ink */
+.ws.wa .wa-words li{grid-template-columns:minmax(0,1fr)}
+.ws.wa .wa-gloss a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws.wa .wa-gloss a:hover{text-decoration-thickness:2px}
 .ws.wa .wa-mk{display:flex;align-items:center;justify-content:center;width:120px;min-height:48px;overflow:hidden}
 .ws.wa .wa-mkc{display:flex;flex-direction:column;align-items:center;gap:2px}.ws.wa .wa-mkw{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric)}
 .ws.wa .ln .dm,.wa-sym.ln .dm{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-essential);stroke-width:2px}

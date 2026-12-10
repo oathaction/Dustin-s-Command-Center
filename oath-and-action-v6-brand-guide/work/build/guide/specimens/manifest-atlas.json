@@ -3,7 +3,7 @@
   "chapter": "21",
   "rule": "21.1",
   "width_px": null,
-  "alt": "Two crops of a loop page’s top. On the desktop, the site’s masthead with Who Do They Answer To? underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes with one filled. On the phone, the masthead, then the Charcoal title bar open to five rows with Loops marked, then the breadcrumb.",
+  "alt": "Two crops of a loop page’s top. On the desktop, the site’s masthead with Who Do They Answer To? underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes with one filled. On the phone, the masthead, then the Charcoal title bar open to five rows with Loops marked, then the breadcrumb and the same small map.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A14): the top of the loop page, and at 390 px with the views open.",
   "readable": true
@@ -109,7 +109,7 @@
   "notes": "Drawn by the application kit (A14, dark), with the ratios the kit measured on that frame’s pixels.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a14.json": "ad29e599bed5e5997a87acc666790a9668c3b9f8e0fb7f1489c742216e92531f"
+   "work/build/app-kit/plates/a14.json": "2ec468f105abe3d6c5bf4f1251e8bba8c7c1901574d6f6f0a3ceaf4d23c4f7af"
   }
  },
  "s-21-15-failure": {
@@ -130,10 +130,10 @@
   "width_px": null,
   "alt": "A readable table of the atlas test’s report. Each row is a check, named by its number and what it tests; the four columns are the views Home, Reforms, The Register and Loops. Each cell gives the result, PASS or FAIL, and how many of that view’s frames and pages the check read.",
   "illustrative": false,
-  "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,200 lines, self-test FAIL), counted by check and view for the four views.",
+  "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,408 lines, self-test PASS), counted by check and view for the four views.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/atlas-test.json": "067dae9d92d380313c5967eabf8c5b202db0a2a880a386931e0fc1153c1be236"
+   "work/build/app-kit/plates/atlas-test.json": "8125d7c053e4b6da819a6fb6e1422da72f432b09e1f2ffbd6ad8a3b203525639"
   }
  },
  "s-21-16-failure": {

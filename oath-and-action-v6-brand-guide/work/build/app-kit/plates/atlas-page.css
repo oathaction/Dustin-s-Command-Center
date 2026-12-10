@@ -769,6 +769,9 @@
 @container ws (min-width: 64em){.ws.wa .wa-marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ws.wa .wa-marks li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;min-height:64px;padding:8px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 .ws.wa .wa-marks b{display:block;font-family:var(--oa-type-ui-font-family);font-style:var(--oa-type-ui-font-style);font-weight:var(--oa-type-ui-font-weight);font-size:var(--oa-type-ui-font-size);line-height:var(--oa-type-ui-line-height);letter-spacing:var(--oa-type-ui-letter-spacing);text-transform:var(--oa-type-ui-text-transform);font-variant-numeric:var(--oa-type-ui-font-variant-numeric);font-weight:var(--oa-font-weight-semibold)}
+.ws.wa .wa-words li{grid-template-columns:minmax(0,1fr)}
+.ws.wa .wa-gloss a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws.wa .wa-gloss a:hover{text-decoration-thickness:2px}
 .ws.wa .wa-mk{display:flex;align-items:center;justify-content:center;width:120px;min-height:48px;overflow:hidden}
 .ws.wa .wa-mkc{display:flex;flex-direction:column;align-items:center;gap:2px}
 .ws.wa .wa-mkw{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric)}

@@ -3,19 +3,19 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-10T16:23:25.148Z",
+ "written": "2026-12-10T16:55:49.619Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A41",
-   "sha256": "713d35235eb02470d6de444344cbdde033ca6a20987a00be48ae9518882cb6dd"
+   "sha256": "d28079a8e2dd6851e8088d96487e8e196cda8a8a39f1b917acc09d72ab26d1f2"
   },
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A30",
-   "sha256": "7409b7c4c6ccb018c092b66b288e3667bba5f4f0383e00bd05afb3b6345a22ec"
+   "sha256": "be729a18162d8e8f51c477ca897130893d9345b72c984cefa4affbde59df6c1d"
   }
  ],
  "symbols": {
@@ -154,17 +154,17 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "b6261f9b596c29221dea84903d36852d9af44fed6371a7f9745eb3ca71b1b04c",
-  "work/build/app-kit/oa-app.mjs": "f6c3a9ffdf17643ea8352eeca9e3fcac26659fa08ec906e724966e7770689be1",
+  "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
+  "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
   "work/build/app-kit/renderers/hinge-keyline.mjs": "bafe6f3acfa6ef6ca7775e7cec175c54d21ef88c50b528e9889662bfbdf6740d",
-  "work/build/app-kit/renderers/kit-frame.mjs": "f41554877ad61fc8905725132e7c78d69a5cd16d575ec4c8a8bf2548417f0ff7",
+  "work/build/app-kit/renderers/kit-frame.mjs": "1db23a3579fd9802e5ddb75f6572c0b2a508e10c9d07fb6177993692e61163fc",
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "f5cf7879f60e04a28498473f3a2c7f65000d44d06691d7a88e162191e28943e6",
-  "work/build/app-kit/renderers/social-post.mjs": "37a0e93686e058c7570af08f00fcca170142c44eb386052d330a061675271e4c",
-  "work/build/app-kit/renderers/social.mjs": "63028e83ab7cfb131fe4ee3ba37f2b3824d6cd661b1e696bf24600ba94fa0fe5",
-  "work/build/app-kit/renderers/video-frame.mjs": "fbe8ffe1db8f9d651345bb05b546256f97656ad51212d5cd5c2e9295c010160c",
+  "work/build/app-kit/renderers/social-post.mjs": "b138034cd67c1202f5a59e436d4c338d96cd75e4f81cea6a0058ee145d929856",
+  "work/build/app-kit/renderers/social.mjs": "9a4b17cc08eb125db8e2f40dbfc2a65434abf4028e393e992d78eb7e27131f0f",
+  "work/build/app-kit/renderers/video-frame.mjs": "949d79432706a8ca06b0871c16518ff24fa96aacaaf4706902f281826e02b3e2",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "fd2372c63c5c2c921858bb43a8a3269d32fc11e78b2d316c3f623f3e18fce124",
+  "work/build/app-kit/renderers/web-site.mjs": "c973fa5743bdc42a00a0df57cfdb18c026f6465943f8686de4e2d531c054fa2a",
   "work/build/app-kit/specs/a41-linkedin-profiles.json": "67370cc12e755d77163a2af81d01a03eadb774533e6244143bbf558df771dd5f",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

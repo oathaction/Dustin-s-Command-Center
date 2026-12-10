@@ -307,7 +307,9 @@ function square(i, S) {
     // and a four-line step run under the band, which starts at y 758 with the wordmark (Spec 3.3)
     + `<p class="so-h3" data-fit="sqhead" style="margin-top:32px;font-size:${SQ_HEAD}px;white-space:nowrap">${esc(st.head || st.name)}</p>`
     + `<p class="so-t b" style="margin-top:12px">${esc(step_line(W, st, STEP_N[st.name] || i))}</p>`
-    + `<p class="so-t" style="margin-top:16px">${law_whole(st.what)}</p>`;
+    // Apply 2: the step's words set on 44 px lines, the leading TikTok's place line takes (R-10), so the Senate's step,
+    // five lines at 952 px, ends over the band, which starts at y 758 with the wordmark (Spec 3.3)
+    + `<p class="so-t" style="margin-top:16px;line-height:44px">${law_whole(st.what)}</p>`;
   const band = series_band(1080 - SERIES_BAND, SERIES_BAND, fmt(W.square_place || W.place, i, 4), `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p></div>`);
   return `<div class="so" style="width:1080px;height:1080px"><div style="position:absolute;left:${M}px;top:270px;width:${1080 - 2 * M}px">${top}</div>${band}${sign_off(920, 920)}</div>`;
 }
@@ -946,9 +948,12 @@ async function a40_photos() {
   ];
   // Apply 2 (B05; Spec 3.7): the wordmark on the sign-off's row at x 120, on Newsprint, centered on the lockmark's middle;
   // the place words 48 px over it, from y 1,095
+  // The chart's photo (photo 2) keeps its foot as it was, the place words at the safe area's foot and the lockmark alone:
+  // S20's drawing ends at y 1,111 and its record line at y 1,200, so no row is free for the wordmark with its clear space
+  // or for the place words over it (FE1-02 lets a series' middle pictures keep the lockmark alone; register row A2-ES-2)
   const html = body.map((b, i) => `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:120px;top:240px;width:840px">${b}</div>`
-    + `<p class="so-t" style="position:absolute;left:120px;bottom:${1920 - 1139}px;font-size:${k40(13)}px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)">${esc(place.replace('{n}', i + 1).replace('{total}', body.length))}</p>`
-    + name_mark(120, 1187, 'newsprint') + sign_off(684, 1164, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`);
+    + `<p class="so-t" style="position:absolute;left:120px;bottom:${i === 1 ? 660 : 1920 - 1139}px;font-size:${k40(13)}px;line-height:44px;color:var(--oa-color-text-secondary-on-newsprint)">${esc(place.replace('{n}', i + 1).replace('{total}', body.length))}</p>`
+    + (i === 1 ? '' : name_mark(120, 1187, 'newsprint')) + sign_off(684, 1164, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`);
   // AX-6: the drawing's labels as pairs, read from its own text in drawing order (the two years, the earlier values in
   // the categories' order, then each later value with its category's name); the labels as drawn where that order fails
   const tx = [...d.svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].replace(/&amp;/g, '&').trim()).filter(Boolean);

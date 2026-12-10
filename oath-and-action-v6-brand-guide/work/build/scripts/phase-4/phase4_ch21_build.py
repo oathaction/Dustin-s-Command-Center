@@ -718,7 +718,7 @@ R['21.1'] = {
                    'underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views '
                    'with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes '
                    'with one filled. On the phone, the masthead, then the Charcoal title bar open to five rows with Loops '
-                   'marked, then the breadcrumb.',
+                   'marked, then the breadcrumb and the same small map.',
     'failure_caption': '<strong>Fails Rule 21.1.</strong> The atlas brings a masthead of its own, so a reader sees two sets '
                        'of links and cannot tell whose site they are on, and the tab’s title names no page.',
     'failure_alt': 'The top of an atlas page with two mastheads: the site’s, with no part marked, and under it a second '

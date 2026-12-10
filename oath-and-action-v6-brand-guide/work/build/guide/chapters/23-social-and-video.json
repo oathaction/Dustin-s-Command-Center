@@ -147,7 +147,7 @@
       "id": "23.2",
       "title": "Draw a post at 1,080 by 1,350 px, its words inside the 3:4 box and over the 36 px floor, signed off at 96 px.",
       "rule": [
-        "Draw every card at 1,080 by 1,350 px, the size X, Threads and Instagram all show whole. Keep every word and mark inside the centered 3:4 box, 1,012 px wide, which Instagram’s grid may cut to. Set no word under 36 px, since a feed shows the card at about a third of its size, and sign off with the lockmark at 96 px on the Charcoal foot band."
+        "Draw every card at 1,080 by 1,350 px, the size X, Threads and Instagram all show whole. Keep every word and mark inside the centered 3:4 box, 1,012 px wide, which Instagram’s grid may cut to. Set no word under 36 px, since a feed shows the card at about a third of its size, and sign off on the Charcoal foot band with our wordmark at its left and the lockmark at 96 px at its right."
       ],
       "tokens": [
         "oa.type.title",
@@ -183,12 +183,20 @@
           "value": "36 px; a headline 56 px bold or more, so a hinge headline’s B passes as large text"
         },
         {
+          "label": "Figure",
+          "value": "The card’s largest type, 106 to 240 px, on one line"
+        },
+        {
           "label": "Margin",
           "value": "64 px"
         },
         {
           "label": "Foot band",
-          "value": "Charcoal, with a short source line and the 96 px sign-off"
+          "value": "Charcoal, with our wordmark, a short source line and the 96 px sign-off"
+        },
+        {
+          "label": "Name",
+          "value": "L1 in its Newsprint drawing with the red ampersand, at the band’s top left, 456 px wide or more, so a 360 px feed still draws it at L1’s 152 px minimum"
         },
         {
           "label": "Short source line",
@@ -222,7 +230,7 @@
       "id": "23.3",
       "title": "Give every picture two alts, and carry its words again in the post.",
       "rule": [
-        "Write a full alt, the text a screen reader reads in the picture’s place (Rule 16.7), giving every word on the picture in reading order and then what the drawing shows, in 1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the link last on its own line."
+        "Write a full alt, the text a screen reader reads in the picture’s place (Rule 16.7), giving every word on the picture in reading order and then what the drawing shows, in 1,000 characters or fewer, and a short one in a sentence for a field with a lower limit. Put the finding and its source’s publisher, title and period in the post’s own words, inside each platform’s limit, with the link last on its own line. A series’ post adds its one step before the link, with its date where the record gives one."
       ],
       "tokens": [
         "oa.type.bodySmall"
@@ -339,7 +347,7 @@
         },
         {
           "label": "Bio",
-          "value": "160 characters at most on X, 150 on Instagram and 80 on TikTok (Rule 23.18); ours repeats the tagline"
+          "value": "160 characters at most on X, 150 on Instagram and 80 on TikTok (Rule 23.18); ours gives the reader promise, then the tagline, both word for word, in 114 characters"
         }
       ],
       "related": [
@@ -471,7 +479,7 @@
       "id": "23.7",
       "title": "Carry a sequence in a carousel, one whole step a slide.",
       "rule": [
-        "A carousel is one post of up to 20 pictures a reader swipes through. Give each slide one whole step: its name, its number, its date and what happened, under the tracker, drawn as the record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it sits in the set. Begin with the headline and end with the finding and its source, and never run a sentence from one slide to the next."
+        "A carousel is one post of up to 20 pictures a reader swipes through. Give each slide one whole step: its name, its number, its date and what happened, under the tracker, drawn as the record ends, so a reader who stops on any slide sees where the bill finished. Say on every slide where it sits in the set. Begin with the headline and end with the finding, its source and one step a reader can take, and never run a sentence from one slide to the next."
       ],
       "tokens": [
         "oa.type.h3",
@@ -485,7 +493,7 @@
       },
       "correct": {
         "specimen": "s-23-7-correct",
-        "caption": "The six slides of S. 146’s path to law, from the headline to the finding."
+        "caption": "The six slides of S. 146’s path to law, from the headline to the finding and the step."
       },
       "failure": {
         "specimen": "s-23-7-failure",
@@ -498,7 +506,7 @@
         },
         {
           "label": "Each slide",
-          "value": "One step, its number, its date, what happened, and its place in the set"
+          "value": "One step, its number, its date, what happened, and its place in the set, as “2 of 6”"
         },
         {
           "label": "Tracker",
@@ -510,11 +518,11 @@
         },
         {
           "label": "Foot band",
-          "value": "Charcoal, 224 px, with the record line, the slide’s place and the 96 px sign-off"
+          "value": "Charcoal, 322 px, with our wordmark and the slide’s place on one row, the record line under them and the 96 px sign-off; on the last slide 367 px, where the short source line stands in the record line’s place"
         },
         {
           "label": "Last slide",
-          "value": "The finding and the short source line"
+          "value": "The finding and the short source line, then the hinge divider, “What you can do” and one step, with its date where the record gives one (Rule 02.24)"
         },
         {
           "label": "WCAG 2.2",
@@ -589,7 +597,7 @@
       "id": "23.9",
       "title": "Post a chart as the kit’s social card, the portrait on Instagram.",
       "rule": [
-        "Post a chart as the chart kit’s social card, which redraws it at card scale. On Instagram post the 1,080 by 1,350 px portrait, whose words all sit inside the grid’s 3:4 cut. The 1,080 by 1,080 px square is the kit’s second crop, for a feed that shows a square whole. Each crop carries the chart’s evidence word, its title, a short source line and the sign-off."
+        "Post a chart as the chart kit’s social card, which redraws it at card scale. On Instagram post the 1,080 by 1,350 px portrait, whose words all sit inside the grid’s 3:4 cut. The 1,080 by 1,080 px square is the kit’s second crop, for a feed that shows a square whole. Each crop carries the chart’s evidence word, its title, a short source line and the sign-off, and on the portrait the title sets one step smaller, so the plot stands 320 px tall or more."
       ],
       "tokens": [
         "oa.color.surface.newsprint"
@@ -676,7 +684,7 @@
         },
         {
           "label": "Figures",
-          "value": "Each with what it counts, its place and its date, in one ink, size and weight"
+          "value": "Each with its place, under one line that says what both count and when"
         },
         {
           "label": "Source",
@@ -1232,7 +1240,7 @@
       "id": "23.19",
       "title": "Carry a chart in a photo carousel, one whole thought a photo, the chart drawn at the 36 px floor.",
       "rule": [
-        "Post a chart on TikTok as five photos at 1,080 by 1,920 px, each holding one whole thought: the finding, the chart, what it means, what it leaves out, and the source with the step to take. Draw the chart with the chart kit at 236 px on a 387 px layout, so its smallest words land at 36 px and read at 13 px on a phone, and set a record line under it, so the photo saved alone keeps where its figures come from. Print each photo’s place, “2 of 5”, and sign off at 96 px clear of TikTok’s buttons."
+        "Post a chart on TikTok as five photos at 1,080 by 1,920 px, each holding one whole thought: the finding, the chart, what it means, what it leaves out, and the step to take with the source. Draw the chart with the chart kit at 236 px on a 387 px layout, so its smallest words land at 36 px and read at 13 px on a phone, and set a record line under it, so the photo saved alone keeps where its figures come from. Print each photo’s place, “2 of 5”, and sign off with our wordmark and the lockmark at 96 px, clear of TikTok’s buttons."
       ],
       "tokens": [
         "oa.color.surface.charcoal"
@@ -1270,7 +1278,7 @@
         },
         {
           "label": "Place",
-          "value": "“2 of 5”, in the label style, at the safe area’s foot"
+          "value": "“2 of 5”, in the label style, 48 px over the wordmark"
         },
         {
           "label": "Band",
@@ -1278,7 +1286,7 @@
         },
         {
           "label": "Sign-off",
-          "value": "The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons"
+          "value": "The 96 px lockmark at x 684, y 1,164, clear of TikTok’s buttons, with our wordmark on its row at x 120"
         }
       ],
       "related": [
@@ -1487,7 +1495,7 @@
       "title": "Post a document as a tagged PDF, one whole thought a page, and carry its reading in the post.",
       "rule": [
         "Post a document as a PDF of pages at 1,080 by 1,350 px, tagged, which means it holds a structure a screen reader follows: a title LinkedIn also shows, its language, real text, headings, the page’s reading order and alt text on each chart. Give each page one whole thought and its place in words, “2 of 6”, and run no sentence onto the next page.",
-        "LinkedIn shows each page as a picture with no alt text, so the post carries the reading too: the finding, the source’s publisher, title and period, the number of pages and what they step through, and last the link to the same document on our site."
+        "LinkedIn shows each page as a picture with no alt text, so the post carries the reading too: the finding, the source’s publisher, title and period, the number of pages and what they step through, the one step a reader can take, and last the link to the same document on our site."
       ],
       "tokens": [
         "oa.type.h3",
@@ -1526,7 +1534,7 @@
         },
         {
           "label": "Each page",
-          "value": "One whole thought, its place in words in the foot band, and the 96 px sign-off"
+          "value": "One whole thought, its place in words in the foot band, our wordmark and the 96 px sign-off"
         },
         {
           "label": "Chart",
@@ -1534,7 +1542,7 @@
         },
         {
           "label": "Post words",
-          "value": "The document’s title, the finding, the source’s publisher, title and period, the page count, and the link last; 3,000 characters at most"
+          "value": "The document’s title, the finding, the source’s publisher, title and period, the page count, the step, and the link last; 3,000 characters at most"
         },
         {
           "label": "WCAG 2.2",

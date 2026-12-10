@@ -3,7 +3,7 @@
  "type": "video-frame",
  "title": null,
  "css": "video-frame.css",
- "written": "2026-12-10T16:49:11.517Z",
+ "written": "2026-12-10T16:55:17.968Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -290,7 +290,7 @@
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
   "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
   "work/build/app-kit/renderers/kit-frame.mjs": "1db23a3579fd9802e5ddb75f6572c0b2a508e10c9d07fb6177993692e61163fc",
-  "work/build/app-kit/renderers/video-frame.mjs": "da94bf8084f3de0877f3b5002f6df7cee25aaf3da362f765c31a83c3ae63c778",
+  "work/build/app-kit/renderers/video-frame.mjs": "949d79432706a8ca06b0871c16518ff24fa96aacaaf4706902f281826e02b3e2",
   "work/build/app-kit/specs/a38-video-frames.json": "d4ab8b7709512d81c01a5b85e830b8315475b685e735486f1be0980b0a4c94d7",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
