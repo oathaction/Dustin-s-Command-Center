@@ -644,7 +644,7 @@
       "title": "Build an Act page as a process piece that names who decides and by when, with one way to take part in red.",
       "rule": [
         "An Act page opens on the step and its date: what the agency proposes, who decides and when comments close, with the rule’s steps beside the opening and the ask under the step that is open. It quotes the agency’s own summary, sets out what the record shows, from the request for the change to the concerns the law guards and the agency’s own findings, at the length the record holds, and takes no side.",
-        "After the hinge divider it says who may comment, what to write, where to send it, online and by mail, what becomes public and what happens after comments close, then how to read other comments, and gives the ask again. The ask is a red link to the comment page that names the action and the place, with the docket number beside it, and the page says the day we checked its facts."
+        "After the hinge divider it gives the ask again, then says who may comment, what to write, where to send it, online and by mail, what becomes public and what happens after comments close, and how to read other comments. The ask is a red link to the comment page that names the action and the place, with the docket number beside it, and the page says the day we checked its facts."
       ],
       "tokens": [
         "oa.type.section",
@@ -663,7 +663,7 @@
       },
       "correct": {
         "specimen": "s-20-8-correct",
-        "caption": "The Act page at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark theme. Its red does one job, the step: the take-part mark with the ask under it, and the ask again after the instructions."
+        "caption": "The Act page at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark theme. Its red does one job, the step: the take-part mark with the ask under it, and the ask again under the heading “How to send a comment”, before the six steps."
       },
       "failure": {
         "specimen": "s-20-8-failure",

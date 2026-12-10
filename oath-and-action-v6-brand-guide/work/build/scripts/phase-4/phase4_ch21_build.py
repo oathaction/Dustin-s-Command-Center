@@ -112,9 +112,9 @@ FACT = {
 }
 assert FACT['variables'] == META['counts']['variables'] and FACT['connections'] == META['counts']['connections'], \
     'the model’s own counts disagree with its records'
-# Apply 2 (the editor's A34): the opener's alt and caption print "sixteen" questions under "five" heads in words
+# Apply 2 (the editor's A34 and RB3): the opener's alt and caption print "sixteen" questions under "five" hubs in words
 assert FACT['questions'] == 16 and FACT['hubs'] == 5, \
-    'the opener’s words say sixteen questions under five heads, and the model no longer holds those counts'
+    'the opener’s words say sixteen questions under their five hubs, and the model no longer holds those counts'
 
 
 # ================================================================================================ WORDS
@@ -161,15 +161,15 @@ W = {
                       'theme. A reader has pressed a question about medical bills, and the drawing keeps the parts it '
                       'reaches at full strength.',
     'opener_alt': 'Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. '
-                  'Under the site’s masthead and the atlas’s Charcoal title bar, the everyday questions stand under five '
-                  'heads, with a question about medical bills pressed and its short answer open. Under them the atlas’s '
+                  'Under the site’s masthead and the atlas’s Charcoal title bar, the everyday questions stand under their '
+                  'five hubs, with a question about medical bills pressed and its short answer open. Under them the atlas’s '
                   'eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list '
                   'on the phone, and the parts the question reaches stand on a band while the others are muted.',
     # CD-S4: the opener as the home's first screens, and the whole home's label as an extra (the design director's Words 8)
     'opener_screens_alt': 'The atlas home’s first screen twice, as it loads with no question pressed: on a desktop at 1440 '
                           'px in the light theme and on a phone at 390 px in the dark theme. Under the site’s masthead and '
                           'the atlas’s Charcoal title bar, the desktop shows the atlas’s two opening sentences and all '
-                          'sixteen everyday questions under five heads, and the phone the sentences and the first '
+                          'sixteen everyday questions under their five hubs, and the phone the sentences and the first '
                           'questions.',
     'opener_screens_caption': 'The atlas home’s first screen as it loads, before a reader presses a question, on a desktop '
                               'in the light theme and on a phone in the dark theme. On the desktop all sixteen questions fit '
@@ -907,7 +907,7 @@ R['21.6'] = {
     'basis': 'Rules 13.9 and 18.24; house rule H11 in chapter 02; the codes our atlas repeats across kinds of record',
     'specs': [('Kinds', 'Rule 13.9’s ten words: Variable, Connection, Loop, Reform, Issue, Claim, Domain, Route, Rule '
                         'change and Delivery case'),
-              ('Chip', 'Rule 18.24’s, plain or as a link with a target at least 24 px tall'),
+              ('Chip', 'Rule 18.24’s, plain or as a link, its target 44 px tall where the chip stands alone'),
               ('Link', 'To the record’s own page, or for a connection to its line in the Register, with the record’s name '
                        'as the link’s description where the words around it do not name it'),
               ('First mention', 'The record’s name as the atlas stores it, in quotation marks after the chip, set off by '

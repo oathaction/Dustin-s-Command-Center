@@ -9,9 +9,8 @@
  "pressed_question": "PW06",
  "every_variable": false,
  "claim_open": true,
- "panels": [
-  "System"
- ],
+ "panels": [],
+ "panels_why": "Apply 2 (the design director's L14 and F9): the title band stands on the page's ground, so the atlas's bar is the head's one Charcoal strip and the two section bands are the page's panels",
  "spec_source": "work/handoffs/phase-4/20261122_Atlas-View-Specs.md, sections 12 and 13 (Rule 21.7)",
  "widths": [
   {

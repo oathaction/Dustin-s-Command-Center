@@ -460,7 +460,7 @@
         },
         {
           "label": "Chip",
-          "value": "Rule 18.24’s, plain or as a link with a target at least 24 px tall"
+          "value": "Rule 18.24’s, plain or as a link, its target 44 px tall where the chip stands alone"
         },
         {
           "label": "Link",

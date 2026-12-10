@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-10T19:30:22.581Z",
+ "written": "2026-12-10T19:57:16.552Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -30,7 +30,7 @@
   {
    "generator": "work/build/scripts/phase-4/phase4_ch23_build.py",
    "id": "A35",
-   "sha256": "3dfa6d2a9dfdd50c511833af67f6c99a0aa71487336438a8f0554b03848e2448"
+   "sha256": "e09578cbb0a2efb68aade50a07e8a87731d6197bfc6b773c84db3afe54958660"
   }
  ],
  "symbols": {

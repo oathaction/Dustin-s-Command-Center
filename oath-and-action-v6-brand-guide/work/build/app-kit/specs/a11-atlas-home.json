@@ -12,9 +12,8 @@
   "390-dark-screen"
  ],
  "load_views_why": "CD-R1: a first screen draws the page as it loads (R19: nothing pressed, nothing lit, no answer); the other frames keep pressed_question",
- "panels": [
-  "System"
- ],
+ "panels": [],
+ "panels_why": "Apply 2 (the design director's L14 and F9): the title band stands on the page's ground, so the atlas's bar is the head's one Charcoal strip and the two section bands are the page's panels",
  "spec_source": "work/handoffs/phase-4/20261122_Atlas-View-Specs.md, sections 0 to 7 and 12; chapter 21's plan, section 3.2",
  "widths": [
   {
@@ -44,7 +43,7 @@
   "1440-light-hub"
  ],
  "export_name": "Atlas-Home-Page",
- "alt": "Our systems atlas’s home page: the title Who do they answer to?, the everyday questions under five heads, then a drawing of the atlas’s eight parts, Outside forces, Wealth, Voice, Elections, Checks, Policy, Your household and Technology, with a count on each arrow.",
+ "alt": "Our systems atlas’s home page: the title Who do they answer to?, the everyday questions under their five hubs, then a drawing of the atlas’s eight parts, Outside forces, Wealth, Voice, Elections, Checks, Policy, Your household and Technology, with a count on each arrow.",
  "plate_head": "Atlas home",
  "plate_line": "Drawn by the application kit at build."
 }

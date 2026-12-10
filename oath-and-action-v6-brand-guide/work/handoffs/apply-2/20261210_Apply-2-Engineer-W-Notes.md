@@ -50,6 +50,8 @@ My files (brief, section 2.2): `work/build/app-kit/renderers/web-site.mjs`, `sit
 
 - **The closing run, 19:28 to 19:48 UTC: done, with two faults for the main session, both in `export_checks.py` on atlas pages, and one thing seen and settled on a press PDF.** The section "The closing run" below has the run, the proofs and the lists. The page: 15,587,788 bytes, 0 warnings in the strict build. `closing_checks.cjs` whole: its one known failure and no other. The compare with this chat's start: 86 same, 107 moved, 27 new, 0 gone, of 220 files; every file of A44 to A49 and of A01 and A02 is the same. I changed no source file but `work/build/app-kit/README.md`.
 
+- **RB1, the editor's Must, 19:56 to 20:05 UTC: done.** The editor's W76, W77 and W78 are typed in `R['20.8']` of `phase4_ch20_build.py`: the caption, the alt's ending and the rule's sentence now give the ask under the heading "How to send a comment", before the six steps (the design director's L1). I had typed W71 to W74 of set 5 and missed these three. Chapter 20's order with A50 ran under the lock at 19:57 UTC with 0 faults. **No export of mine moved and no web plate moved:** the words live in `20-web.json` (+45 bytes) and `manifest-web.json` (+59), which are the only two files of mine that changed besides the generator. The plate's alt is the chapter's, so no export's alt carries these words. Engineer A's chapter 21 order ran at the same time; the atlas files that moved in those minutes are its. Its notes ask me for no change to the footer, and the design director's F10 is in `atlas-page.mjs`, so the footer stands as it was.
+
 ## What is built (running list; proof lines follow under Tested)
 
 Written at 16:32 UTC, while the browser gate holds my next build. "Run" below means chapter 20's run order under the lock.
@@ -283,6 +285,8 @@ Numbered in the order I wrote them. Lines 2, 3, 4, 5, 7, 9, 10 and 11 are settle
 - F8 (L10): Rule 18.24's anatomy bracket at 44 px: +146 bytes in 1 changed file(s) of 2 named (EW). `s-18-24-anatomy.html` +146.
 - On the page itself (my scratch strict build of 19:23 UTC against the one of 19:10 UTC): chapter 20 +7 bytes; chapter 18 +444, of which my plate is 146; chapters 21 and 24 moved by other owners' work. The page stood at 15,587,788 bytes.
 
+**RB1** (ledger row of 20:04 UTC): RB1 (L1): Rule 20.8's caption, alt and sentence in the page's order (W76, W77, W78): chapter 20's files: +104 bytes in 2 changed file(s) of 27 named (EW). `20-web.json` +45, `manifest-web.json` +59.
+
 ## Moved exports
 
 Compared with the commit this chat started on (f2c641cf, `S/start/`) after the run of 17:09 UTC, and again at 18:03 UTC after turn 2's runs: `apply_export_compare.py ... --only Web-` prints **9 same, 21 moved, 1 new, 0 gone, of 31 files** both times (`S/a2/EW/compare.json`). Turn 2 moved the article's and the Act page's files again; the paragraph under the table says where.
@@ -426,6 +430,8 @@ Each line is a check I ran, with its result.
 
 **The closing run.** Every check I ran in it, with its result, is in the section "The closing run": each chapter's order with 0 faults in the kit, the hash compare after each step, the three builds of A45, `export_checks.py` (164 of 166), `check-dimensions.py` (311 of 311), the atlas test, `closing_checks.cjs` whole with the guide, the compare with this chat's start, the strict page build (0 warnings) and `git status`.
 
+**RB1.** Chapter 20's run order with A50 under the lock (19:57 UTC): 0 faults. `export_checks.py`: the 33 web views pass. Its whole count read 165 of 166, and the one failure is the atlas's reform page at 390 px, read from my closing run's facts, which Engineer A's mend had not yet replaced in my working folder. `check-dimensions.py`: 311 of 311. `phase4_ch20_build.py --check`: current. My hash record before and after: no web export and no web plate moved. I searched the generator and the Act page's content file for the old order's words and found none left.
+
 ## Not tested
 
 - The guide's own check (`guide_check.js --quick --no-captures`) on my scratch build. I started it at 17:19 UTC and stopped it myself at 17:36 UTC, after sixteen minutes with no result, since it held one of the two browser places and 8 GB while other owners waited. So no run of the guide's check has read chapter 20 as it now stands; the main session's quick check before the commit is the first.
@@ -462,3 +468,4 @@ Each line is a check I ran, with its result.
 - The closing run: the press PDFs in a press's own preflight tool. The kit's preflight read each at 0 faults.
 - The closing run: I did not look at any picture. Every export is the committed file, byte for byte.
 - The closing run: `guide_check.js`, the guide's own check, as before.
+- **RB1.** No page build after it, and the caption and alt on the guide page by eye. I read them in the generator.

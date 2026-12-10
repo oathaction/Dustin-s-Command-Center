@@ -60,7 +60,7 @@
   "work/build/guide/specimens/manifest-data-visualization.json": 82638,
   "work/build/chart-kit/specs/s76.json": 8174,
   "work/build/chart-kit/specs/s95.json": 5809,
-  "work/build/guide/chapters/20-web.json": 49395,
+  "work/build/guide/chapters/20-web.json": 49440,
   "work/build/guide/specimens/s-20-1-correct.html": 1503,
   "work/build/guide/specimens/s-20-1-failure.html": 2539,
   "work/build/guide/specimens/s-20-10-correct.html": 512,
@@ -85,7 +85,7 @@
   "work/build/guide/specimens/s-20-9-failure.html": 2234,
   "work/build/guide/specimens/s-20-files.html": 8710,
   "work/build/guide/specimens/s-20-opener.html": 1810,
-  "work/build/guide/specimens/manifest-web.json": 18685,
+  "work/build/guide/specimens/manifest-web.json": 18744,
   "work/build/app-kit/plates/a04.json": 52588,
   "work/build/app-kit/plates/a05.json": 39550,
   "work/build/app-kit/plates/a06.json": 295685,
@@ -1848,6 +1848,24 @@
    "label": "The research lead's U1 and U2 and the accessibility lead's R30 and R32: the state frames' alts and times in the exports manifest, the place line's tier row, the caption check's record of one break; nothing on the page",
    "bytes": 0,
    "files": []
+  },
+  {
+   "time": "2026-12-10T20:04:52Z",
+   "owner": "EW",
+   "label": "RB1 (L1): Rule 20.8's caption, alt and sentence in the page's order (W76, W77, W78): chapter 20's files",
+   "bytes": 104,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 49395,
+     "after": 49440
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-web.json",
+     "before": 18685,
+     "after": 18744
+    }
+   ]
   }
  ],
  "pages": [

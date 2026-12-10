@@ -1013,9 +1013,10 @@ R['20.8'] = {
              'with the rule’s steps beside the opening and the ask under the step that is open. It quotes the agency’s '
              'own summary, sets out what the record shows, from the request for the change to the concerns the law '
              'guards and the agency’s own findings, at the length the record holds, and takes no side.',
-             'After the hinge divider it says who may comment, what to write, where to send it, online and by mail, '
-             'what becomes public and what happens after comments close, then how to read '
-             'other comments, and gives the ask again. The ask is a red link to the comment page that names the action '
+             # Apply 2 (the editor's W78, the design director's L1): the rule's order is the page's, the ask under the heading
+             'After the hinge divider it gives the ask again, then says who may comment, what to write, where to send it, '
+             'online and by mail, what becomes public and what happens after comments close, and how to read '
+             'other comments. The ask is a red link to the comment page that names the action '
              'and the place, with the docket number beside it, and the page says the day we checked its facts.'],
     'why': 'A reader of any view can use the page, because it tells them how to be heard and leaves what to say to them. '
            'Naming the place in the link tells a reader they are leaving our site before they press it.',
@@ -1052,14 +1053,14 @@ R['20.8'] = {
                  'day comments close.'],
     'correct_caption': 'The Act page at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark '
                        'theme. Its red does one job, the step: the take-part mark with the ask under it, and the ask '
-                       'again after the instructions.',
+                       'again under the heading “How to send a comment”, before the six steps.',      # W76 (L1)
     'correct_alt': 'The Act page at six sizes: the compact pillar row with Act underlined, the kicker Act, How to take '
                    'part, the headline How to comment on the FDA’s proposed rule on NAC, with the short block In short '
                    'in the intro’s place on the phones, and a Charcoal panel of six '
                    'steps with step 3, Comments open, marked in red and a red link under it; then a Charcoal strip '
-                   'naming the proposed rule with the FDA’s summary under it, chart S66, the hinge divider, six steps '
-                   'to comment, the mailing address on its own lines, a Charcoal panel with the deadline and the red '
-                   'link again, and the rule’s facts.',
+                   'naming the proposed rule with the FDA’s summary under it, chart S66, the hinge divider, the heading '      # W77 (L1)
+                   'How to send a comment with a Charcoal panel under it that holds the deadline and the red link again, '
+                   'then six steps to comment, the mailing address on its own lines, and the rule’s facts.',
     'failure_caption': '<strong>Fails Rule 20.8.</strong> “Take action” names no place, so a reader cannot tell where '
                        'the link leads or that it leaves our site.',
     'failure_alt': 'A Charcoal panel with the docket number and the deadline, and a red button that reads Take action.',

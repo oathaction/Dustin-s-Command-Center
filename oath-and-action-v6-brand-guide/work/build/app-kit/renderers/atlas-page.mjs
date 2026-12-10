@@ -475,7 +475,9 @@ function view_reform({ pid, P, A, F, panels, spec }) {
     + bsec('Effects', `${pid}-s3`, P.effects_heading, effects_lede, `<div class="ws-g"><div class="wa-col8">${effects}</div></div>`, ' data-oa-part="effects"')
     // CE11: the reforms it works alongside follow the routes, as Rule 21.4's specification orders them
     + bsec('Routes', `${pid}-s4`, P.routes_heading, '', `<div class="ws-g"><div class="wa-col8">${routes}${routes_lede ? `<div class="wa-cmp">${routes_lede}</div>` : ''}</div></div>`, ' data-oa-part="routes"')
-    + sec('Sources', null, null, `<div class="ws-g"><div class="wa-col8">${srcs}</div></div>`);
+    // Apply 2 (the design director's L15 and F10): the sources are the foot of the record, a section with no mark of its
+    // own, as How to read's parts are, so Rule 20.9 measures no screen for a part that never held a panel
+    + `<section class="wa-sec"><div class="ws-g"><div class="wa-col8">${srcs}</div></div></section>`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------- tables
@@ -1093,7 +1095,11 @@ ${W} .wa-mkc{display:flex;flex-direction:column;align-items:center;gap:2px}${W} 
 ${W} .ln .dm,.wa-sym.ln .dm{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-essential);stroke-width:2px}
 ${W} .wa-qs{min-height:0;padding:4px 8px}
 /* the home (specs 12) */
-${W} .wa-hband{padding-block:24px;box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal)}
+/* Apply 2 (the design director's L14 and F9): the home's title band stands on the page's ground; the hairline is the
+   on-Charcoal one, so it draws on a band that is a Charcoal panel alone (How to read's). The :where keeps the rule at
+   the weight it had, so the rule that takes the hairline off How to read's band from 64em still wins */
+${W} .wa-hband{padding-block:24px}
+${W} .wa-hband:where(.oa-surface-charcoal){box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal)}
 ${W} .wa-hband .ws-g{row-gap:16px;align-items:start}
 ${W} .wa-hh{${type_css('h3')};margin:0}
 ${W} .wa-hi{margin:0}

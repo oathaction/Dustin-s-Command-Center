@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Atlas home | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T19:39:05.200Z",
+ "written": "2026-12-10T20:00:59.402Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -52,11 +52,11 @@
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
   "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
-  "work/build/app-kit/renderers/atlas-page.mjs": "23c27928ef62e284c1b1a5078c9950d55450b653e3620ac830ce37841667c0e0",
+  "work/build/app-kit/renderers/atlas-page.mjs": "e1ff1617fd141ed4f28486a116a6968270b04d1760dbe12f130269f8d87f7006",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "74e5524a5bbc6c68819b0b1d112ad76db7391e95082efe741d42fd4aa80c473a",
-  "work/build/app-kit/specs/a17-atlas-home-every-variable.json": "18bd32c780199a536c45ba36a867eace5c4ee215ccda68ceb9c811c4eca0a260",
+  "work/build/app-kit/specs/a17-atlas-home-every-variable.json": "8c61078e22d08946e6d75fd68ef8c2b75a0e0aaefdc2e8e4b9d0f27713ecf211",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
   "work/build/app-kit/tools/atlas_test.py": "ee6ff91ca6fa78d7a9577ce2ca152e285c960c2677bad3c1cfe881c7c6f2bf4a",
@@ -102,14 +102,14 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 85423,
-  "placed": 61878,
-  "rules_kept": 481,
+  "full": 85671,
+  "placed": 61916,
+  "rules_kept": 482,
   "rules_dropped": 107,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T19:39:54.544Z",
+  "ran": "2026-12-10T20:01:48.886Z",
   "pass": 48,
   "fail": 0,
   "first_fail": null,

@@ -750,7 +750,7 @@ PAGES = {
         # which X counts as 23 (Rule 23.3; check_limits())
         'x_post': ('S. 146, titled the TAKE IT DOWN Act, went from introduction to law in four months. Source: Library of '
                    'Congress, Congress.gov, S. 146, actions, January 16 to May 19, 2025. See how your representative voted on '
-                   f'{STEPS["house"]}, under Actions.\n{ADDRESS}/charts/take-it-down-act (Illustrative)'),
+                   f'{STEPS["house"]}, at Congress.gov.\n{ADDRESS}/charts/take-it-down-act (Illustrative)'),      # the editor's RB4: the step names its place
     },
     'A36': {
         'kicker': ['Explainer', ' · Prisons'],

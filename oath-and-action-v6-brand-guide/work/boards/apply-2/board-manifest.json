@@ -1,0 +1,3096 @@
+{
+ "date": "20261210",
+ "written_by": "DD, the design director, by S/a2/DD/board/mk_manifest.py",
+ "note": "The cards and their words, and how each picture is taken. apply2_board_build.py reads this file; its --shoot takes the pictures and writes board-shots.json.",
+ "cards": [
+  {
+   "id": "B01",
+   "title": "B01. The home page’s first screen",
+   "codes": [
+    "FE1-01",
+    "FE3-01",
+    "FE6-01",
+    "FE6-02",
+    "FE12-01",
+    "Rule 20.6",
+    "A06"
+   ],
+   "text": [
+    "The promise stands under the masthead. Each pillar says in a line what it gives a reader, and on a screen under 1440 px wide the open step leads the page with its mark in ink.",
+    "Each picture ends where the screen ends, so you see what a reader sees before scrolling."
+   ],
+   "views": [
+    {
+     "stem": "B01-Home-First-Screen-390x844-390",
+     "label": "The home page, first screen, 390 by 844 px"
+    },
+    {
+     "stem": "B01-Home-First-Screen-1024x768-1024",
+     "label": "The home page, first screen, 1024 by 768 px"
+    },
+    {
+     "stem": "B01-Home-First-Screen-1024x1366-1024",
+     "label": "The home page, first screen, 1024 by 1366 px",
+     "look": "On an upright tablet the step line’s mark is ink, so the Act card’s red is the screen’s one red."
+    },
+    {
+     "stem": "B01-Home-First-Screen-1440x900-1440",
+     "label": "The home page, first screen, 1440 by 900 px",
+     "look": "The Act card’s link ends inside the screen."
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "title": "B02. The home page’s frame",
+   "codes": [
+    "FE3-07",
+    "FE6-08",
+    "FE6-10",
+    "FE6-15",
+    "Rules 20.1, 18.4 and 20.6",
+    "DR-480",
+    "A04",
+    "A06"
+   ],
+   "text": [
+    "The theme switch is a fifth group in the footer, so the masthead is one row, 80 px tall, where it stood 140 px. Each pillar’s cell is a link. Each tracker gives its six steps in words behind a row that opens in place. Each card carries a short source line.",
+    "The table counts the Tab presses a keyboard reader makes from the top of each page to reach the switch in the footer. The accessibility lead counted them on the built pages."
+   ],
+   "table": {
+    "caption": "Tab presses from the top of the page to the theme switch",
+    "head": [
+     "Page",
+     "Presses"
+    ],
+    "rows": [
+     [
+      "The article",
+      "25"
+     ],
+     [
+      "The About page",
+      "28"
+     ],
+     [
+      "The atlas’s How to read",
+      "31"
+     ],
+     [
+      "The Act page",
+      "32"
+     ],
+     [
+      "The home page",
+      "41"
+     ],
+     [
+      "The atlas home",
+      "46"
+     ],
+     [
+      "A reform’s page",
+      "54"
+     ],
+     [
+      "A loop’s page",
+      "60"
+     ],
+     [
+      "The Register",
+      "83"
+     ],
+     [
+      "The loop index",
+      "92"
+     ]
+    ]
+   },
+   "views": [
+    {
+     "stem": "B02-Home-Masthead-1440",
+     "label": "The masthead at 1440 px"
+    },
+    {
+     "stem": "B02-Home-Masthead-1024",
+     "label": "The masthead at 1024 px"
+    },
+    {
+     "stem": "B02-Home-Footer-1440",
+     "label": "The footer at 1440 px",
+     "look": "Theme is the fifth group."
+    },
+    {
+     "stem": "B02-Home-Footer-1024",
+     "label": "The footer at 1024 px",
+     "look": "From 1024 to 1439 px the Theme group’s three choices take two rows."
+    },
+    {
+     "stem": "B02-Home-Pillar-Hover-And-Focus-1440",
+     "label": "The pillar row with Explain under the pointer and Track in focus"
+    },
+    {
+     "stem": "B02-Home-Cards-1440",
+     "label": "The four cards at 1440 px",
+     "look": "The trackers, the status sentences, the rows that open and the dates read across."
+    },
+    {
+     "stem": "B02-Home-Track-Card-1440",
+     "label": "The Track card: closed today, and with its six steps open as built",
+     "look": "The list draws no numbers of its own, so each step is numbered once."
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "title": "B03. The About page and the footer’s list, with the bio slot of B20",
+   "codes": [
+    "FE1-06",
+    "FE3-08",
+    "FE11-12",
+    "DR-479",
+    "DR-468",
+    "Rule 20.3",
+    "A05",
+    "A50"
+   ],
+   "text": [
+    "A tenth page. It opens three parts on a Charcoal band: the mission, the commitment, and the mark. The commitment’s band opens the part that says who answers for the work, and the four slots follow it.",
+    "Each slot is a dashed box under its own heading that says “Waiting for our editor’s words” and what will stand there. No decision number, no funder’s name and no person’s name is on the page. The first slot is the bio that DR-100 names, which B20’s option 4 builds here.",
+    "The footer’s list now holds six links under Oath & Action and two under Help, with the Site map, on every page."
+   ],
+   "views": [
+    {
+     "label": "The About page, whole, at 1440 px, in the light and the dark theme",
+     "figs": [
+      {
+       "stem": "B03-About-Page-1440",
+       "side": "built",
+       "label": "Light"
+      },
+      {
+       "stem": "B03-About-Page-Dark-1440",
+       "side": "built",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "label": "The About page, whole, at 390 px, in the light and the dark theme",
+     "figs": [
+      {
+       "stem": "B03-About-Page-390",
+       "side": "built",
+       "label": "Light"
+      },
+      {
+       "stem": "B03-About-Page-Dark-390",
+       "side": "built",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "stem": "B03-About-Slots-1440",
+     "label": "The four slots, 1440 px"
+    },
+    {
+     "stem": "B03-About-Slots-390",
+     "label": "The four slots, 390 px"
+    },
+    {
+     "stem": "B03-About-Bio-Slot-1440",
+     "label": "The slot that waits for the editor’s bio"
+    },
+    {
+     "label": "The footer on the About page",
+     "figs": [
+      {
+       "stem": "B03-About-Footer-1440",
+       "side": "built",
+       "label": "Light, 1440 px"
+      },
+      {
+       "stem": "B03-About-Footer-Dark-1440",
+       "side": "built",
+       "label": "Dark, 1440 px"
+      }
+     ]
+    },
+    {
+     "stem": "B03-About-Footer-390",
+     "label": "The footer on the About page, 390 px"
+    },
+    {
+     "stem": "B03-Home-Footer-390",
+     "label": "The footer on the home page, 390 px"
+    },
+    {
+     "stem": "B03-Atlas-Home-Footer-1440",
+     "label": "The footer on the atlas home page, 1440 px"
+    },
+    {
+     "stem": "B03-Atlas-Home-Footer-390",
+     "label": "The footer on the atlas home page, 390 px"
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "title": "B04. The profile bios",
+   "codes": [
+    "FE1-09",
+    "FE1-19",
+    "FE9-13",
+    "Rule 23.4",
+    "Rule 02.23"
+   ],
+   "text": [
+    "Each profile’s bio gives the reader promise first, then the tagline. These are the guide’s own plates of the profiles, as chapter 23 draws them."
+   ],
+   "views": [
+    {
+     "stem": "B04-X-Profile-Plate-1440",
+     "label": "Rule 23.4’s plate: the X profile, as the guide draws it at 1440 px"
+    },
+    {
+     "stem": "B04-Threads-Profile-Plate-1440",
+     "label": "Rule 23.8’s plate, as the guide draws it at 1440 px"
+    },
+    {
+     "stem": "B04-Rule-23-18-Plate-1440",
+     "label": "Rule 23.18’s plate, as the guide draws it at 1440 px"
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "title": "B05. The name on every card",
+   "codes": [
+    "FE1-02",
+    "FE9-01",
+    "FE12-09",
+    "DR-372",
+    "Rules 08.2, 23.2 and 23.7",
+    "A33 to A36, A40 and A43"
+   ],
+   "text": [
+    "Every card, slide, square and photo carries the wordmark in its foot band, 456 px wide, with the lockmark kept. The band is 98 px taller, so the wordmark has its clear space. This brings the wordmark’s own ampersand onto a card, which DR-372 had ruled out, and Rule 08.2 now says so.",
+    "TikTok’s photo 2 holds a chart at its type floor and keeps the lockmark alone. The chart card’s foot is the chart kit’s drawing and takes no wordmark in this chat."
+   ],
+   "views": [
+    {
+     "stem": "B05-X-Card-1080",
+     "label": "The X card, one figure, at true size",
+     "look": "B05’s wordmark, B23’s figure and the lockmark on one card."
+    },
+    {
+     "stem": "B05-X-Card-Feed-500",
+     "label": "The X card as a 500 px feed draws it"
+    },
+    {
+     "stem": "B05-X-Card-Feed-360",
+     "label": "The X card as a 360 px feed draws it",
+     "look": "In a 360 px feed the wordmark draws 152 px wide, the smallest the identity allows."
+    },
+    {
+     "label": "The band’s two reds beside chapter 03’s lockups",
+     "figs": [
+      {
+       "stem": "B05-X-Card-Band-1080",
+       "side": "built",
+       "label": "The X card’s foot band at true size"
+      },
+      {
+       "stem": "B05-Lockups-Plate-1440",
+       "side": "built",
+       "label": "Chapter 03’s plate of the lockups"
+      }
+     ],
+     "look": "The wordmark’s ampersand and the lockmark’s lever are the band’s two reds."
+    },
+    {
+     "stem": "B05-Threads-Card-1080",
+     "label": "The Threads card at true size"
+    },
+    {
+     "stem": "B05-Carousel-Slide-1-1080",
+     "label": "The carousel’s first slide at true size"
+    },
+    {
+     "stem": "B05-Carousel-Slide-3-1080",
+     "label": "A middle slide of the carousel at true size",
+     "look": "A middle slide carries the wordmark too, with the count on its row."
+    },
+    {
+     "stem": "B05-X-Square-1-1080",
+     "label": "X’s square 1 of 4 at true size"
+    },
+    {
+     "stem": "B05-X-Square-2-1080",
+     "label": "X’s square 2 of 4 at true size"
+    },
+    {
+     "stem": "B05-X-Square-3-1080",
+     "label": "X’s square 3 of 4 at true size"
+    },
+    {
+     "stem": "B05-X-Square-4-1080",
+     "label": "X’s square 4 of 4 at true size"
+    },
+    {
+     "stem": "B05-TikTok-Photo-1-1080",
+     "label": "TikTok’s photo 1 of 5 at true size"
+    },
+    {
+     "stem": "B05-TikTok-Photo-2-1080",
+     "label": "TikTok’s photo 2 of 5 at true size"
+    },
+    {
+     "stem": "B05-TikTok-Photo-3-1080",
+     "label": "TikTok’s photo 3 of 5 at true size"
+    },
+    {
+     "stem": "B05-TikTok-Photo-4-1080",
+     "label": "TikTok’s photo 4 of 5 at true size"
+    }
+   ]
+  },
+  {
+   "id": "B23",
+   "title": "B23. Cards that carry the data",
+   "codes": [
+    "FE4-12",
+    "FE5-03",
+    "FE5-04",
+    "FE9-07",
+    "FE9-08",
+    "FE9-09",
+    "FE9-14",
+    "Rules 23.2, 23.7, 23.9 and 23.10"
+   ],
+   "text": [
+    "The figure is the largest type on a card named for it, sized by its measured width: 240 px for “274” and “30”, and one line for “$1.38 billion”. The chart card’s plot is taller, and the story names its two figures."
+   ],
+   "views": [
+    {
+     "stem": "B23-LinkedIn-Card-1080",
+     "label": "The LinkedIn card at true size"
+    },
+    {
+     "stem": "B23-Chart-Card-1080",
+     "label": "The chart card at true size"
+    },
+    {
+     "stem": "B23-Story-1080",
+     "label": "The Instagram story at true size"
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "title": "B06. The name in video",
+   "codes": [
+    "FE7-04",
+    "FE7-16",
+    "FE9-05",
+    "FE12-10",
+    "Rules 23.14 and 23.16",
+    "Rule 12.3",
+    "A38",
+    "A39"
+   ],
+   "text": [
+    "The thumbnail carries the wordmark in its band with capitals 80 px tall on the 1920 px layout. The upright end frame carries it inside the safe area, and the host’s plate names us.",
+    "In YouTube’s suggested column, 168 px wide, no size of the wordmark holds the identity’s minimum. The fresh-eyes board said so, and the picture shows it."
+   ],
+   "views": [
+    {
+     "stem": "B06-YouTube-Thumbnail-1280",
+     "label": "The thumbnail drawn 1280 px wide"
+    },
+    {
+     "stem": "B06-YouTube-Thumbnail-390",
+     "label": "The thumbnail drawn 390 px wide"
+    },
+    {
+     "stem": "B06-YouTube-Thumbnail-168",
+     "label": "The thumbnail drawn 168 px wide"
+    },
+    {
+     "stem": "B06-Host-Plate-Upright-1080",
+     "label": "The host’s plate on the upright frame",
+     "look": "Three lines, with the words on the caption’s left edge."
+    },
+    {
+     "stem": "B06-Host-Plate-Wide-1920",
+     "label": "The host’s plate on the wide frame"
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "title": "B07. The end frame says where to act",
+   "codes": [
+    "FE7-05",
+    "Rule 23.12",
+    "A38"
+   ],
+   "text": [
+    "Both end frames name the place: Regulations.gov and the docket number. On the upright frame the step is 72 px and the place line 36 px on two lines, with the docket number whole on the second. The wide frame sets the place on one line and keeps its small mark at the top right as its one mark."
+   ],
+   "views": [
+    {
+     "stem": "B07-End-Frame-Upright-1080",
+     "label": "The upright end frame at true size"
+    },
+    {
+     "stem": "B07-End-Frame-Upright-Safe-Areas-1080",
+     "label": "The upright end frame with its safe areas",
+     "look": "The wordmark stands inside the area the platform’s buttons leave clear."
+    },
+    {
+     "stem": "B07-End-Frame-Wide-1920",
+     "label": "The wide end frame at true size"
+    },
+    {
+     "label": "The end frames with no caption, as an editor receives them",
+     "figs": [
+      {
+       "stem": "B07-End-Frame-Upright-Clean-1080",
+       "side": "built",
+       "label": "Upright"
+      },
+      {
+       "stem": "B07-End-Frame-Wide-Clean-1920",
+       "side": "built",
+       "label": "Wide"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "title": "B08. A series ends on a step",
+   "codes": [
+    "FE1-03",
+    "FE9-02",
+    "FE9-06",
+    "DR-372",
+    "Rules 02.24, 23.3, 23.7, 23.19 and 23.23",
+    "A35, A40 and A43"
+   ],
+   "text": [
+    "The last slide, the document’s last page and the last photo each end on one step a reader can take, under the hinge divider and the label “What you can do”. The X post that carries the four squares ends on its step too; its words run 238 characters."
+   ],
+   "views": [
+    {
+     "stem": "B08-Carousel-Slide-6-1080",
+     "label": "The carousel’s last slide at true size"
+    },
+    {
+     "stem": "B08-LinkedIn-Document-Page-1-1080",
+     "label": "The LinkedIn document’s page 1"
+    },
+    {
+     "stem": "B08-LinkedIn-Document-Page-6-1080",
+     "label": "The LinkedIn document’s page 6"
+    },
+    {
+     "stem": "B05-TikTok-Photo-5-1080",
+     "label": "TikTok’s photo 5 of 5 at true size"
+    },
+    {
+     "stem": "B08-X-Thread-Plate-1440",
+     "label": "Rule 23.5’s plate: X’s grid of four and the post over it, as the guide draws it at 1440 px"
+    }
+   ]
+  },
+  {
+   "id": "B09",
+   "title": "B09. An Act piece shows how",
+   "codes": [
+    "FE1-05",
+    "FE3-04",
+    "FE3-15",
+    "FE6-16",
+    "FE10-10",
+    "Rules 01.22, 20.7 and 20.8",
+    "A07",
+    "A08"
+   ],
+   "text": [
+    "The Act page opens on “In short”, and on a phone a link under it goes to the steps. Under the heading “How to send a comment” the panel says where a comment goes and by when, then the six steps follow. A reader can download the deadline as a calendar file and copy the mailing address.",
+    "The calendar file is {file:20261210_Web-Act-Page-Comment-Deadline.ics}. The article’s last section now stands under the hinge divider and the label “What you can do”."
+   ],
+   "views": [
+    {
+     "stem": "B09-Act-First-Screen-390",
+     "label": "The Act page, first screen at 390 by 844 px"
+    },
+    {
+     "stem": "B09-Act-First-Screen-1440",
+     "label": "The Act page, first screen at 1440 by 900 px"
+    },
+    {
+     "stem": "B09-Act-How-To-Send-1440",
+     "label": "How to send a comment, at 1440 px"
+    },
+    {
+     "stem": "B09-Act-How-To-Send-390",
+     "label": "How to send a comment, at 390 px"
+    },
+    {
+     "stem": "B09-Article-Last-Section-1440",
+     "label": "The article’s last section at 1440 px"
+    },
+    {
+     "stem": "B09-Article-Last-Section-390",
+     "label": "The article’s last section at 390 px"
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "title": "B10. The atlas home turns to face the reader",
+   "codes": [
+    "FE3-03",
+    "FE3-11",
+    "FE6-03",
+    "FE6-09",
+    "FE6-17",
+    "FE10-18",
+    "FE12-03",
+    "Rules 21.1, 21.2 and 21.3",
+    "DR-478",
+    "A11",
+    "A20"
+   ],
+   "text": [
+    "The sixteen questions come first at every width, and the drawing follows under its own band. A pressed question answers under its own group on a phone and across the row on a wide screen, with a locator that shows where in the system the answer sits.",
+    "The locator shows on every record page at every width: at the right end of the breadcrumb row on a wide screen, and on a row of its own under it on a phone."
+   ],
+   "views": [
+    {
+     "stem": "B10-Atlas-Home-First-Screen-1440",
+     "label": "The atlas home, first screen at 1440 by 900 px"
+    },
+    {
+     "stem": "B10-Atlas-Home-First-Screen-390",
+     "label": "The atlas home, first screen at 390 by 844 px"
+    },
+    {
+     "stem": "B10-Atlas-Home-Pressed-1440",
+     "label": "A question pressed, at 1440 px: the window as it stands after the press"
+    },
+    {
+     "stem": "B10-Atlas-Home-Pressed-390",
+     "label": "A question pressed, at 390 px: the window as it stands after the press"
+    },
+    {
+     "stem": "B10-Atlas-Answer-1440",
+     "label": "The short answer at 1440 px, whole"
+    },
+    {
+     "stem": "B10-Atlas-Drawing-Band-1440",
+     "label": "The drawing’s own heading and switch at 1440 px"
+    },
+    {
+     "stem": "B10-Atlas-Locator-1440",
+     "label": "The locator on a reform’s page at 1440 px"
+    },
+    {
+     "stem": "B10-Atlas-Locator-390",
+     "label": "The locator on a reform’s page at 390 px"
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "title": "B16. The atlas’s three part questions",
+   "codes": [
+    "FE1-08",
+    "FE3-17",
+    "FE11-04",
+    "DR-35",
+    "Rule 21.2",
+    "A11, A17 and A20"
+   ],
+   "text": [
+    "Three of the seven parts take new questions: “Who owns what?”, “Who gets heard?” and “Who do the rules serve?”. Your own atlas file shows today’s words until its next version."
+   ],
+   "views": [
+    {
+     "stem": "B16-Atlas-Drawing-1440",
+     "label": "The drawing with the seven part questions, a question pressed, at 1440 px"
+    },
+    {
+     "stem": "B16-Atlas-Parts-390",
+     "label": "The parts as a phone lists them, the first screen of the list"
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "title": "B12. The reader’s words, on the atlas’s How to read page",
+   "codes": [
+    "FE3-09",
+    "A16"
+   ],
+   "text": [
+    "This chat’s part of B12 is the atlas’s How to read page. It now opens on “The atlas’s words”: eight terms a reader meets, six of them in the atlas glossary’s own wording."
+   ],
+   "views": [
+    {
+     "stem": "B12-Atlas-How-To-Read-1440",
+     "label": "How to read, at 1440 px"
+    },
+    {
+     "stem": "B12-Atlas-How-To-Read-390",
+     "label": "How to read, at 390 px"
+    }
+   ]
+  },
+  {
+   "id": "B31",
+   "title": "B31. Rule 17.6: the red mark moves first",
+   "codes": [
+    "FE7-03",
+    "Rule 17.6"
+   ],
+   "text": [
+    "The lever, the red node, lands first; the links follow and the nodes last. Each time is a sum of chapter 17’s tokens. The middle still is taken at 360 ms, with the links nine tenths drawn. The hinge keeps today’s order."
+   ],
+   "views": [
+    {
+     "stem": "B31-Lever-Player-1440",
+     "label": "Rule 17.6’s lever player and its still view, 1440 px"
+    },
+    {
+     "stem": "B31-Lever-Player-390",
+     "label": "Rule 17.6’s lever player and its still view, 390 px"
+    }
+   ]
+  },
+  {
+   "id": "B32",
+   "title": "B32. The video rules",
+   "codes": [
+    "FE4-04",
+    "FE7-01",
+    "FE7-02",
+    "FE7-06",
+    "FE7-07",
+    "FE7-09",
+    "FE7-10",
+    "FE7-11",
+    "FE7-12",
+    "FE10-08",
+    "FE10-09",
+    "Rules 16.10, 16.11 and 23.13",
+    "A21",
+    "A38"
+   ],
+   "text": [
+    "The wide chart frame carries the question over the chart. An upright caption is 47 px on a 54 px line and holds 26 characters. The upright chart frame’s source line is the short form on three lines. The storyboard’s four type cells are drawn in the kit’s own scheme, and its two chart cells show the chart building.",
+    "The chart builds in five states, in the order the voice names its rows. An editor receives each state with no caption on it."
+   ],
+   "views": [
+    {
+     "stem": "B32-Storyboard-1440",
+     "label": "Rule 16.10’s storyboard, 1440 px"
+    },
+    {
+     "stem": "B32-Storyboard-390",
+     "label": "Rule 16.10’s storyboard, whole, 390 px"
+    },
+    {
+     "stem": "B32-Rule-16-13-Poster-1440",
+     "label": "Rule 16.13’s plate: the poster frame, 1440 px"
+    },
+    {
+     "stem": "B32-Rule-16-13-Poster-390",
+     "label": "Rule 16.13’s plate: the poster frame, 390 px"
+    },
+    {
+     "stem": "B32-Title-Frame-Wide-1920",
+     "label": "The wide title frame, which Rule 16.13’s poster stands in for"
+    },
+    {
+     "stem": "B32-Wide-Chart-Frame-1920",
+     "label": "The wide chart frame, with the question over the chart"
+    },
+    {
+     "stem": "B32-Wide-Chart-Frame-Safe-Areas-1920",
+     "label": "The wide chart frame with its safe areas"
+    },
+    {
+     "stem": "B32-Upright-Chart-Frame-1080",
+     "label": "The upright chart frame with its short source line and a caption"
+    },
+    {
+     "stem": "B32-Upright-Chart-Frame-Safe-Areas-1080",
+     "label": "The upright chart frame with its safe areas"
+    },
+    {
+     "stem": "B32-A21-Upright-Frame-1080",
+     "label": "A21’s upright frame at 0:11"
+    },
+    {
+     "stem": "B32-A21-Upright-Frame-Misheard-Caption-1080",
+     "label": "A21’s upright frame with the misheard caption"
+    },
+    {
+     "stem": "B32-A21-Storyboard-Frame-0-08-1920",
+     "label": "A21’s storyboard frame at 0:08"
+    },
+    {
+     "stem": "B32-A21-Storyboard-Frame-0-08-Safe-Areas-1920",
+     "label": "A21’s storyboard frame at 0:08 with its safe areas"
+    },
+    {
+     "stem": "B32-A21-Storyboard-Frame-0-30-1920",
+     "label": "A21’s storyboard frame at 0:30"
+    },
+    {
+     "stem": "B32-A21-Storyboard-Frame-0-30-Safe-Areas-1920",
+     "label": "A21’s storyboard frame at 0:30 with its safe areas"
+    },
+    {
+     "label": "The wide chart’s five build states",
+     "figs": [
+      {
+       "stem": "B32-Wide-Chart-Build-State-0-1920",
+       "side": "built",
+       "label": "State 0, as the chart opens"
+      },
+      {
+       "stem": "B32-Wide-Chart-Build-State-1-1920",
+       "side": "built",
+       "label": "State 1, at 0:08: 18 to 24"
+      },
+      {
+       "stem": "B32-Wide-Chart-Build-State-2-1920",
+       "side": "built",
+       "label": "State 2, at 0:13: 65 and over"
+      },
+      {
+       "stem": "B32-Wide-Chart-Build-State-3-1920",
+       "side": "built",
+       "label": "State 3, at 0:21: 25 to 44"
+      },
+      {
+       "stem": "B32-Wide-Chart-Build-State-4-1920",
+       "side": "built",
+       "label": "State 4, from 0:27: the whole chart"
+      }
+     ]
+    },
+    {
+     "label": "The upright chart’s five build states",
+     "figs": [
+      {
+       "stem": "B32-Upright-Chart-Build-State-0-1080",
+       "side": "built",
+       "label": "State 0, as the chart opens"
+      },
+      {
+       "stem": "B32-Upright-Chart-Build-State-1-1080",
+       "side": "built",
+       "label": "State 1, at 0:08: 18 to 24"
+      },
+      {
+       "stem": "B32-Upright-Chart-Build-State-2-1080",
+       "side": "built",
+       "label": "State 2, at 0:13: 65 and over"
+      },
+      {
+       "stem": "B32-Upright-Chart-Build-State-3-1080",
+       "side": "built",
+       "label": "State 3, at 0:21: 25 to 44"
+      },
+      {
+       "stem": "B32-Upright-Chart-Build-State-4-1080",
+       "side": "built",
+       "label": "State 4, from 0:27: the whole chart"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B38",
+   "title": "B38. The report reader",
+   "codes": [
+    "FE6-30",
+    "FE6-31",
+    "FE6-32",
+    "FE8-21",
+    "G4-01",
+    "Rule 18.21",
+    "DR-482"
+   ],
+   "text": [
+    "This is the first of the four things that need your word. The reader fills the column. A “Go to page” select jumps to any page, the thumbnails are one toolbar of buttons, and Full size shows one whole page with the controls held at the window’s foot. On a phone the reader opens on the page’s words, and the buttons read “Previous” and “Next”.",
+    "Chapter 18’s own reader is another drawing, a page of words that reflows. Its select now shows each page’s whole name."
+   ],
+   "views": [
+    {
+     "stem": "B38-Reader-Fit-Width-1440",
+     "label": "The reader at fit width, 1440 px"
+    },
+    {
+     "stem": "B38-Reader-Controls-1440",
+     "label": "The reader’s controls, 1440 px"
+    },
+    {
+     "stem": "B38-Reader-Full-Size-1440",
+     "label": "Full size, 1440 px"
+    },
+    {
+     "stem": "B38-Reader-Full-Size-After-A-Turn-1440",
+     "label": "Full size after Next page: the controls at the window’s foot"
+    },
+    {
+     "stem": "B38-Reader-390",
+     "label": "The reader at 390 px, its head"
+    },
+    {
+     "stem": "B38-Reader-Page-And-Controls-390",
+     "label": "The reader at 390 px, the page and the controls"
+    },
+    {
+     "stem": "B38-Reader-Controls-And-Words-390",
+     "label": "The reader at 390 px, the controls and the page’s words"
+    },
+    {
+     "stem": "B38-Reader-Selects-360",
+     "label": "The reader’s two selects at 360 px",
+     "look": "At 360 px the label “Go to page” holds one line beside its field."
+    },
+    {
+     "stem": "B38-Chapter-18-Reader-1440",
+     "label": "Chapter 18’s own reader, 1440 px"
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "title": "Rule 18.24’s anatomy plate",
+   "codes": [
+    "A2-EW-6",
+    "Rule 18.24"
+   ],
+   "text": [
+    "The key’s row 4 now says a chip that stands alone is a target 44 px tall, and the bracket beside the chip is drawn 44 px tall to match."
+   ],
+   "views": [
+    {
+     "stem": "F8-Rule-18-24-Anatomy-1440",
+     "label": "Rule 18.24’s anatomy plate, 1440 px"
+    }
+   ]
+  },
+  {
+   "id": "charts",
+   "title": "The four charts, before and after",
+   "codes": [
+    "S10",
+    "S39",
+    "S76",
+    "S95",
+    "DR-481"
+   ],
+   "text": [
+    "Four chart plates changed in this chat, each by a word or a measure your answers named. The pictures are the data visualization lead’s, taken before and after at 1440 and 390 px, and the chart card is shown at its true size."
+   ],
+   "views": [
+    {
+     "label": "Chart S10’s plate, 1440 px",
+     "files": {
+      "today": "20261210_S10-Before-1440.png",
+      "built": "20261210_S10-After-1440.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S10’s plate, 390 px",
+     "files": {
+      "today": "20261210_S10-Before-390.png",
+      "built": "20261210_S10-After-390.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S39’s plate, 1440 px",
+     "files": {
+      "today": "20261210_S39-Before-1440.png",
+      "built": "20261210_S39-After-1440.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S39’s plate, 390 px",
+     "files": {
+      "today": "20261210_S39-Before-390.png",
+      "built": "20261210_S39-After-390.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S76’s plate, 1440 px",
+     "files": {
+      "today": "20261210_S76-Before-1440.png",
+      "built": "20261210_S76-After-1440.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S76’s plate, 390 px",
+     "files": {
+      "today": "20261210_S76-Before-390.png",
+      "built": "20261210_S76-After-390.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S95’s plate, 1440 px",
+     "files": {
+      "today": "20261210_S95-Before-1440.png",
+      "built": "20261210_S95-After-1440.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "Chart S95’s plate, 390 px",
+     "files": {
+      "today": "20261210_S95-Before-390.png",
+      "built": "20261210_S95-After-390.png"
+     },
+     "made_by": "DV"
+    },
+    {
+     "label": "The chart card, true size",
+     "files": {
+      "today": "20261210_S95-Card-Before-1080.png",
+      "built": "20261210_S95-Card-After-1080.png"
+     },
+     "made_by": "DV"
+    }
+   ]
+  }
+ ],
+ "shots": {
+  "browser": [
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-390x844-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-390x844-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 768,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-1024x768-1024",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 768,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-1024x768-1024",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 1366,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-1024x1366-1024",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 1366,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-1024x1366-1024",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-1440x900-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B01-Home-First-Screen-1440x900-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Masthead-1440",
+    "clip": {
+     "y0": 0,
+     "y1": 170
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 768,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Masthead-1024",
+    "clip": {
+     "y0": 0,
+     "y1": 170
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Footer-1440",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Cards-1440",
+    "clip": {
+     "sel": ".ws-home",
+     "fullw": true,
+     "maxh": 1100
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Masthead-1440",
+    "clip": {
+     "y0": 0,
+     "y1": 170
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 768,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Masthead-1024",
+    "clip": {
+     "y0": 0,
+     "y1": 170
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Footer-1440",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Cards-1440",
+    "clip": {
+     "sel": ".ws-home",
+     "fullw": true,
+     "maxh": 1100
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1024,
+    "h": 768,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Footer-1024",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "focus",
+      ".ws-sec:nth-of-type(2) .ws-cell-a"
+     ],
+     [
+      "hover",
+      ".ws-sec:nth-of-type(1) .ws-cell"
+     ]
+    ],
+    "out": "B02-Home-Pillar-Hover-And-Focus-1440",
+    "clip": {
+     "sel": ".ws-home",
+     "fullw": true,
+     "maxh": 190,
+     "pad": 12
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "open",
+      ".ws-sec:nth-of-type(2) details"
+     ]
+    ],
+    "out": "B02-Home-Track-Card-1440",
+    "clip": {
+     "sel": ".ws-sec:nth-of-type(2)",
+     "maxh": 1500,
+     "pad": 12
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B02-Home-Track-Card-1440",
+    "clip": {
+     "sel": ".ws-sec:nth-of-type(2)",
+     "maxh": 1500,
+     "pad": 12
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-First-Screen-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-First-Screen-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-How-To-Send-1440",
+    "clip": {
+     "sel": "section[data-oa-section=\"Comment\"]",
+     "fullw": true,
+     "maxh": 1560
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-How-To-Send-390",
+    "clip": {
+     "sel": "section[data-oa-section=\"Comment\"]",
+     "fullw": true,
+     "maxh": 1560
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Article-Page-Special-Districts.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Article-Last-Section-1440",
+    "clip": {
+     "sel": ".ws-art section:last-of-type",
+     "fullw": true,
+     "maxh": 900,
+     "pad": 40
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Article-Page-Special-Districts.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Article-Last-Section-390",
+    "clip": {
+     "sel": ".ws-art section:last-of-type",
+     "fullw": true,
+     "maxh": 1200,
+     "pad": 40
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-First-Screen-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-First-Screen-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-How-To-Send-1440",
+    "clip": {
+     "sel": "section[data-oa-section=\"Comment\"]",
+     "fullw": true,
+     "maxh": 1560
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Act-How-To-Send-390",
+    "clip": {
+     "sel": "section[data-oa-section=\"Comment\"]",
+     "fullw": true,
+     "maxh": 1560
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Article-Page-Special-Districts.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Article-Last-Section-1440",
+    "clip": {
+     "sel": ".ws-art section:last-of-type",
+     "fullw": true,
+     "maxh": 900,
+     "pad": 40
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Article-Page-Special-Districts.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B09-Article-Last-Section-390",
+    "clip": {
+     "sel": ".ws-art section:last-of-type",
+     "fullw": true,
+     "maxh": 1200,
+     "pad": 40
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Home-First-Screen-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Home-First-Screen-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "scroll",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)",
+      500
+     ],
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B10-Atlas-Home-Pressed-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [
+     [
+      "scroll",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)",
+      160
+     ],
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B10-Atlas-Home-Pressed-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B16-Atlas-Drawing-1440",
+    "clip": {
+     "sel": ".wa-sysw",
+     "fullw": true,
+     "maxh": 700,
+     "pad": 24
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B16-Atlas-Parts-390",
+    "clip": {
+     "sel": ".wa-plist",
+     "fullw": true,
+     "maxh": 1500,
+     "pad": 16
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Reform-R-23-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Locator-1440",
+    "clip": {
+     "sel": ".wa-crumbs",
+     "fullw": true,
+     "pad": 16
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Reform-R-23-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Locator-390",
+    "clip": {
+     "sel": ".wa-crumbs",
+     "fullw": true,
+     "pad": 16
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Home-First-Screen-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Home-First-Screen-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "scroll",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)",
+      500
+     ],
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B10-Atlas-Home-Pressed-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [
+     [
+      "scroll",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)",
+      160
+     ],
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B10-Atlas-Home-Pressed-390",
+    "clip": "viewport"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B16-Atlas-Drawing-1440",
+    "clip": {
+     "sel": ".wa-sysw",
+     "fullw": true,
+     "maxh": 700,
+     "pad": 24
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B16-Atlas-Parts-390",
+    "clip": {
+     "sel": ".wa-plist",
+     "fullw": true,
+     "maxh": 1500,
+     "pad": 16
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Reform-R-23-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Locator-1440",
+    "clip": {
+     "sel": ".wa-crumbs",
+     "fullw": true,
+     "pad": 16
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Reform-R-23-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B10-Atlas-Locator-390",
+    "clip": {
+     "sel": ".wa-crumbs",
+     "fullw": true,
+     "pad": 16
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "click",
+      ".wa-hub:nth-of-type(1) .wa-q:nth-of-type(3)"
+     ],
+     [
+      "wait",
+      300
+     ]
+    ],
+    "out": "B10-Atlas-Answer-1440",
+    "clip": {
+     "sel": ".wa-answer:not([hidden])",
+     "fullw": true,
+     "maxh": 700,
+     "pad": 24
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "scroll",
+      "#site-drawing",
+      320
+     ]
+    ],
+    "out": "B10-Atlas-Drawing-Band-1440",
+    "clip": "viewport"
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-How-To-Read-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B12-Atlas-How-To-Read-1440",
+    "clip": {
+     "y0": 0,
+     "y1": 1560
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-How-To-Read-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B12-Atlas-How-To-Read-390",
+    "clip": {
+     "y0": 0,
+     "y1": 1560
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-How-To-Read-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B12-Atlas-How-To-Read-1440",
+    "clip": {
+     "y0": 0,
+     "y1": 1560
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-How-To-Read-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B12-Atlas-How-To-Read-390",
+    "clip": {
+     "y0": 0,
+     "y1": 1560
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Page-1440",
+    "clip": "full"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "dark",
+    "steps": [],
+    "out": "B03-About-Page-Dark-1440",
+    "clip": "full"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Footer-1440",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-Atlas-Home-Footer-1440",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-Atlas-Home-Footer-1440",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Page-390",
+    "clip": "full"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "dark",
+    "steps": [],
+    "out": "B03-About-Page-Dark-390",
+    "clip": "full"
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Footer-390",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-Home-Footer-390",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-Atlas-Home-Footer-390",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261121_Web-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-Home-Footer-390",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "today",
+    "page": "exports/20261122_Atlas-Home-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-Atlas-Home-Footer-390",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "dark",
+    "steps": [],
+    "out": "B03-About-Footer-Dark-1440",
+    "clip": {
+     "sel": ".ws-foot",
+     "fullw": true,
+     "maxh": 1400
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Slots-1440",
+    "clip": {
+     "union": ".ws-about section:has(.ws-slot)",
+     "fullw": true,
+     "pad": 16
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Slots-390",
+    "clip": {
+     "union": ".ws-about section:has(.ws-slot)",
+     "fullw": true,
+     "pad": 16
+    }
+   },
+   {
+    "side": "built",
+    "page": "exports/20261210_Web-About-Page.html",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [],
+    "out": "B03-About-Bio-Slot-1440",
+    "clip": {
+     "sel": ".ws-about section:has(.ws-slot)",
+     "pad": 16
+    }
+   },
+   {
+    "side": "today",
+    "page": "guide",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener",
+      110
+     ],
+     [
+      "wait",
+      600
+     ],
+     [
+      "shot",
+      "B38-Reader-Fit-Width-1440",
+      "viewport"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-controls",
+      560
+     ],
+     [
+      "wait",
+      300
+     ],
+     [
+      "shot",
+      "B38-Reader-Controls-1440",
+      "viewport"
+     ],
+     [
+      "eval",
+      "(()=>{const r=document.querySelector('#fig-s-24-opener input[value=full]'); if(r){r.click(); return 'full';} return 'no full';})()"
+     ],
+     [
+      "wait",
+      700
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener",
+      110
+     ],
+     [
+      "shot",
+      "B38-Reader-Full-Size-1440",
+      "viewport"
+     ]
+    ]
+   },
+   {
+    "side": "today",
+    "page": "guide",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener",
+      70
+     ],
+     [
+      "wait",
+      600
+     ],
+     [
+      "shot",
+      "B38-Reader-390",
+      "viewport"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-view",
+      70
+     ],
+     [
+      "wait",
+      200
+     ],
+     [
+      "shot",
+      "B38-Reader-Page-And-Controls-390",
+      "viewport"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-controls",
+      90
+     ],
+     [
+      "wait",
+      200
+     ],
+     [
+      "shot",
+      "B38-Reader-Controls-And-Words-390",
+      "viewport"
+     ]
+    ]
+   },
+   {
+    "side": "today",
+    "page": "guide",
+    "w": 1440,
+    "h": 2600,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "shot",
+      "B31-Lever-Player-1440",
+      {
+       "sel": "#fig-s-17-lever-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B32-Storyboard-1440",
+      {
+       "sel": "#fig-s-16-10-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B32-Rule-16-13-Poster-1440",
+      {
+       "sel": "#fig-s-16-13-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B04-X-Profile-Plate-1440",
+      {
+       "sel": "#fig-s-23-4-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "B08-X-Thread-Plate-1440",
+      {
+       "sel": "#fig-s-23-5-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "B04-Threads-Profile-Plate-1440",
+      {
+       "sel": "#fig-s-23-8-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "B04-Rule-23-18-Plate-1440",
+      {
+       "sel": "#fig-s-23-18-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "F8-Rule-18-24-Anatomy-1440",
+      {
+       "sel": "#fig-s-18-24-anatomy",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B38-Chapter-18-Reader-1440",
+      {
+       "sel": "[data-oa-reader]",
+       "inview": true,
+       "top": 110,
+       "pad": 16,
+       "maxh": 1560
+      }
+     ]
+    ]
+   },
+   {
+    "side": "today",
+    "page": "guide",
+    "w": 390,
+    "h": 2700,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "shot",
+      "B31-Lever-Player-390",
+      {
+       "sel": "#fig-s-17-lever-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2560
+      }
+     ],
+     [
+      "shot",
+      "B32-Storyboard-390",
+      {
+       "sel": "#fig-s-16-10-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2560
+      }
+     ],
+     [
+      "shot",
+      "B32-Rule-16-13-Poster-390",
+      {
+       "sel": "#fig-s-16-13-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2560
+      }
+     ]
+    ]
+   },
+   {
+    "side": "built",
+    "page": "guide",
+    "w": 1440,
+    "h": 900,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener",
+      110
+     ],
+     [
+      "wait",
+      600
+     ],
+     [
+      "shot",
+      "B38-Reader-Fit-Width-1440",
+      "viewport"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-controls",
+      560
+     ],
+     [
+      "wait",
+      300
+     ],
+     [
+      "shot",
+      "B38-Reader-Controls-1440",
+      "viewport"
+     ],
+     [
+      "click",
+      "#fig-s-24-opener .oa-spreads-next"
+     ],
+     [
+      "wait",
+      400
+     ],
+     [
+      "eval",
+      "(()=>{const r=document.querySelector('#fig-s-24-opener input[value=full]'); if(r){r.click(); return 'full';} return 'no full';})()"
+     ],
+     [
+      "wait",
+      700
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener",
+      110
+     ],
+     [
+      "shot",
+      "B38-Reader-Full-Size-1440",
+      "viewport"
+     ],
+     [
+      "click",
+      "#fig-s-24-opener .oa-spreads-next"
+     ],
+     [
+      "wait",
+      700
+     ],
+     [
+      "shot",
+      "B38-Reader-Full-Size-After-A-Turn-1440",
+      "viewport"
+     ]
+    ]
+   },
+   {
+    "side": "built",
+    "page": "guide",
+    "w": 390,
+    "h": 844,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener",
+      70
+     ],
+     [
+      "wait",
+      600
+     ],
+     [
+      "shot",
+      "B38-Reader-390",
+      "viewport"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-view",
+      70
+     ],
+     [
+      "wait",
+      200
+     ],
+     [
+      "shot",
+      "B38-Reader-Page-And-Controls-390",
+      "viewport"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-controls",
+      90
+     ],
+     [
+      "wait",
+      200
+     ],
+     [
+      "shot",
+      "B38-Reader-Controls-And-Words-390",
+      "viewport"
+     ]
+    ]
+   },
+   {
+    "side": "built",
+    "page": "guide",
+    "w": 1440,
+    "h": 2600,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "shot",
+      "B31-Lever-Player-1440",
+      {
+       "sel": "#fig-s-17-lever-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B32-Storyboard-1440",
+      {
+       "sel": "#fig-s-16-10-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B32-Rule-16-13-Poster-1440",
+      {
+       "sel": "#fig-s-16-13-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B04-X-Profile-Plate-1440",
+      {
+       "sel": "#fig-s-23-4-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "B08-X-Thread-Plate-1440",
+      {
+       "sel": "#fig-s-23-5-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "B04-Threads-Profile-Plate-1440",
+      {
+       "sel": "#fig-s-23-8-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "B04-Rule-23-18-Plate-1440",
+      {
+       "sel": "#fig-s-23-18-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ],
+     [
+      "shot",
+      "F8-Rule-18-24-Anatomy-1440",
+      {
+       "sel": "#fig-s-18-24-anatomy",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B38-Chapter-18-Reader-1440",
+      {
+       "sel": "[data-oa-reader]",
+       "inview": true,
+       "top": 110,
+       "pad": 16,
+       "maxh": 1560
+      }
+     ],
+     [
+      "shot",
+      "B05-Lockups-Plate-1440",
+      {
+       "sel": "#fig-s-03-lockups",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2400
+      }
+     ]
+    ]
+   },
+   {
+    "side": "built",
+    "page": "guide",
+    "w": 390,
+    "h": 2700,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "shot",
+      "B31-Lever-Player-390",
+      {
+       "sel": "#fig-s-17-lever-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2560
+      }
+     ],
+     [
+      "shot",
+      "B32-Storyboard-390",
+      {
+       "sel": "#fig-s-16-10-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2560
+      }
+     ],
+     [
+      "shot",
+      "B32-Rule-16-13-Poster-390",
+      {
+       "sel": "#fig-s-16-13-correct",
+       "inview": true,
+       "top": 110,
+       "pad": 8,
+       "maxh": 2560
+      }
+     ]
+    ]
+   },
+   {
+    "side": "built",
+    "page": "guide",
+    "w": 360,
+    "h": 800,
+    "scheme": "light",
+    "steps": [
+     [
+      "aid"
+     ],
+     [
+      "scroll",
+      "#fig-s-24-opener .oa-spreads-controls",
+      300
+     ],
+     [
+      "wait",
+      400
+     ],
+     [
+      "shot",
+      "B38-Reader-Selects-360",
+      "viewport"
+     ]
+    ]
+   }
+  ],
+  "copies": [
+   {
+    "side": "built",
+    "from": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
+    "out": "B05-Carousel-Slide-1-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png",
+    "out": "B05-Carousel-Slide-1-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
+    "out": "B05-Carousel-Slide-3-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png",
+    "out": "B05-Carousel-Slide-3-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_Threads-Post-Minimum-Wage-1080x1350.png",
+    "out": "B05-Threads-Card-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_Threads-Post-Minimum-Wage-1080x1350.png",
+    "out": "B05-Threads-Card-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-1-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-1-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-2-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-2-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-3-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-3-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-4-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-4-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-5-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp",
+    "out": "B05-TikTok-Photo-5-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-Feed-360",
+    "resize": [
+     360,
+     450
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-Feed-360",
+    "resize": [
+     360,
+     450
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-Feed-500",
+    "resize": [
+     500,
+     625
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-Feed-500",
+    "resize": [
+     500,
+     625
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
+    "out": "B05-X-Square-1-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png",
+    "out": "B05-X-Square-1-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
+    "out": "B05-X-Square-2-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png",
+    "out": "B05-X-Square-2-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
+    "out": "B05-X-Square-3-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png",
+    "out": "B05-X-Square-3-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
+    "out": "B05-X-Square-4-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png",
+    "out": "B05-X-Square-4-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Host-Frame-Name-Plate-1080x1920.png",
+    "out": "B06-Host-Plate-Upright-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Host-Frame-Name-Plate-1080x1920.png",
+    "out": "B06-Host-Plate-Upright-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Host-Frame-Name-Plate-1920x1080.png",
+    "out": "B06-Host-Plate-Wide-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Host-Frame-Name-Plate-1920x1080.png",
+    "out": "B06-Host-Plate-Wide-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png",
+    "out": "B06-YouTube-Thumbnail-1280",
+    "resize": [
+     1280,
+     720
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png",
+    "out": "B06-YouTube-Thumbnail-1280",
+    "resize": [
+     1280,
+     720
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png",
+    "out": "B06-YouTube-Thumbnail-168",
+    "resize": [
+     168,
+     94
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png",
+    "out": "B06-YouTube-Thumbnail-168",
+    "resize": [
+     168,
+     94
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png",
+    "out": "B06-YouTube-Thumbnail-390",
+    "resize": [
+     390,
+     219
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png",
+    "out": "B06-YouTube-Thumbnail-390",
+    "resize": [
+     390,
+     219
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-End-Frame-1080x1920.png",
+    "out": "B07-End-Frame-Upright-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-End-Frame-1080x1920.png",
+    "out": "B07-End-Frame-Upright-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-End-Frame-Clean-1080x1920.png",
+    "out": "B07-End-Frame-Upright-Clean-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-End-Frame-Safe-Areas-1080x1920.png",
+    "out": "B07-End-Frame-Upright-Safe-Areas-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-End-Frame-Safe-Areas-1080x1920.png",
+    "out": "B07-End-Frame-Upright-Safe-Areas-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-End-Frame-1920x1080.png",
+    "out": "B07-End-Frame-Wide-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-End-Frame-1920x1080.png",
+    "out": "B07-End-Frame-Wide-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-End-Frame-Clean-1920x1080.png",
+    "out": "B07-End-Frame-Wide-Clean-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
+    "out": "B08-Carousel-Slide-6-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png",
+    "out": "B08-Carousel-Slide-6-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf",
+    "out": "B08-LinkedIn-Document-Page-1-1080",
+    "pdf_page": 1,
+    "resize": [
+     1080,
+     1350
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf",
+    "out": "B08-LinkedIn-Document-Page-1-1080",
+    "pdf_page": 1,
+    "resize": [
+     1080,
+     1350
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf",
+    "out": "B08-LinkedIn-Document-Page-6-1080",
+    "pdf_page": 6,
+    "resize": [
+     1080,
+     1350
+    ]
+   },
+   {
+    "side": "today",
+    "from": "20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf",
+    "out": "B08-LinkedIn-Document-Page-6-1080",
+    "pdf_page": 6,
+    "resize": [
+     1080,
+     1350
+    ]
+   },
+   {
+    "side": "built",
+    "from": "20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
+    "out": "B23-Chart-Card-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png",
+    "out": "B23-Chart-Card-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png",
+    "out": "B23-LinkedIn-Card-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png",
+    "out": "B23-LinkedIn-Card-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
+    "out": "B23-Story-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png",
+    "out": "B23-Story-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-08-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-08-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-08-Safe-Areas-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-08-Safe-Areas-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-08-Safe-Areas-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-08-Safe-Areas-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-30-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-30-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-30-Safe-Areas-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-30-Safe-Areas-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261124_Video-Frame-S04-Storyboard-0-30-Safe-Areas-1920x1080.png",
+    "out": "B32-A21-Storyboard-Frame-0-30-Safe-Areas-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261124_Video-Frame-S04-Vertical-1080x1920.png",
+    "out": "B32-A21-Upright-Frame-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261124_Video-Frame-S04-Vertical-1080x1920.png",
+    "out": "B32-A21-Upright-Frame-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261124_Video-Frame-S04-Vertical-Misheard-Caption-1080x1920.png",
+    "out": "B32-A21-Upright-Frame-Misheard-Caption-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261124_Video-Frame-S04-Vertical-Misheard-Caption-1080x1920.png",
+    "out": "B32-A21-Upright-Frame-Misheard-Caption-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Title-Frame-1920x1080.png",
+    "out": "B32-Title-Frame-Wide-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Title-Frame-1920x1080.png",
+    "out": "B32-Title-Frame-Wide-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-0-Clean-1080x1920.png",
+    "out": "B32-Upright-Chart-Build-State-0-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-1-At-0-08-Clean-1080x1920.png",
+    "out": "B32-Upright-Chart-Build-State-1-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-2-At-0-13-Clean-1080x1920.png",
+    "out": "B32-Upright-Chart-Build-State-2-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-3-At-0-21-Clean-1080x1920.png",
+    "out": "B32-Upright-Chart-Build-State-3-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png",
+    "out": "B32-Upright-Chart-Build-State-4-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
+    "out": "B32-Upright-Chart-Frame-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png",
+    "out": "B32-Upright-Chart-Frame-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920.png",
+    "out": "B32-Upright-Chart-Frame-Safe-Areas-1080"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920.png",
+    "out": "B32-Upright-Chart-Frame-Safe-Areas-1080"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Title-Safe-Width-Build-0-Clean-1920x1080.png",
+    "out": "B32-Wide-Chart-Build-State-0-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Title-Safe-Width-Build-1-At-0-08-Clean-1920x1080.png",
+    "out": "B32-Wide-Chart-Build-State-1-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Title-Safe-Width-Build-2-At-0-13-Clean-1920x1080.png",
+    "out": "B32-Wide-Chart-Build-State-2-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Title-Safe-Width-Build-3-At-0-21-Clean-1920x1080.png",
+    "out": "B32-Wide-Chart-Build-State-3-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png",
+    "out": "B32-Wide-Chart-Build-State-4-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png",
+    "out": "B32-Wide-Chart-Frame-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png",
+    "out": "B32-Wide-Chart-Frame-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261201_Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080.png",
+    "out": "B32-Wide-Chart-Frame-Safe-Areas-1920"
+   },
+   {
+    "side": "today",
+    "from": "20261201_Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080.png",
+    "out": "B32-Wide-Chart-Frame-Safe-Areas-1920"
+   },
+   {
+    "side": "built",
+    "from": "20261128_X-Post-Laws-By-Congress-1080x1350.png",
+    "out": "B05-X-Card-Band-1080",
+    "crop": [
+     0,
+     983,
+     1080,
+     367
+    ]
+   }
+  ]
+ }
+}

@@ -109,7 +109,7 @@
   "notes": "Drawn by the application kit (A14, dark), with the ratios the kit measured on that frame’s pixels.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a14.json": "dd22bea63b5afb9203680362d01887c84167b7ec00b7707d9b0befb7b628958b"
+   "work/build/app-kit/plates/a14.json": "cc0248c5f5cd5b2a6e28a23da9c07cfc329a95454ba78fe3890e5d620b046e22"
   }
  },
  "s-21-15-failure": {
@@ -133,7 +133,7 @@
   "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,408 lines, self-test PASS), counted by check and view for the four views.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/atlas-test.json": "2c0fc71392380ce1c8987606a26dc0326560212ba1f474dc7ab838b0eb335611"
+   "work/build/app-kit/plates/atlas-test.json": "7cfd39f25336204104433a2b372376e047ff361c5a13be5ea2eed0efbebc526c"
   }
  },
  "s-21-16-failure": {
@@ -282,7 +282,7 @@
   "chapter": "21",
   "rule": null,
   "width_px": null,
-  "alt": "Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the everyday questions stand under five heads, with a question about medical bills pressed and its short answer open. Under them the atlas’s eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list on the phone, and the parts the question reaches stand on a band while the others are muted.",
+  "alt": "Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the everyday questions stand under their five hubs, with a question about medical bills pressed and its short answer open. Under them the atlas’s eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list on the phone, and the parts the question reaches stand on a band while the others are muted.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A11, the atlas home): four views, each cut to its first screen until a reader opens the fold.",
   "readable": true
@@ -310,7 +310,7 @@
   "chapter": "21",
   "rule": null,
   "width_px": null,
-  "alt": "The atlas home’s first screen twice, as it loads with no question pressed: on a desktop at 1440 px in the light theme and on a phone at 390 px in the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the desktop shows the atlas’s two opening sentences and all sixteen everyday questions under five heads, and the phone the sentences and the first questions.",
+  "alt": "The atlas home’s first screen twice, as it loads with no question pressed: on a desktop at 1440 px in the light theme and on a phone at 390 px in the dark theme. Under the site’s masthead and the atlas’s Charcoal title bar, the desktop shows the atlas’s two opening sentences and all sixteen everyday questions under their five hubs, and the phone the sentences and the first questions.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A11): its first screen at 1440 px light and 390 px dark, one window tall each (CD-S4).",
   "readable": true

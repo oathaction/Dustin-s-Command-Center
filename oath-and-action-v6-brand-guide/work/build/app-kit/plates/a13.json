@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "The sheet for Domain D04, Congress, agencies and public services | The Register | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T19:38:25.086Z",
+ "written": "2026-12-10T20:05:15.336Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -589,7 +589,7 @@
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
   "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
-  "work/build/app-kit/renderers/atlas-page.mjs": "23c27928ef62e284c1b1a5078c9950d55450b653e3620ac830ce37841667c0e0",
+  "work/build/app-kit/renderers/atlas-page.mjs": "59db85d10c83009cdc0078afa5de72f233ec40efde83c9325db0f96baf20c71a",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
   "work/build/app-kit/renderers/web-site.mjs": "74e5524a5bbc6c68819b0b1d112ad76db7391e95082efe741d42fd4aa80c473a",
@@ -637,20 +637,5 @@
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
   "work/handoffs/phase-3/20261111_Palette-Proposal.json": "8f86bead8cb0c7f9df535ab3558ba8befd6a1062f2f5df8ff693806499086f5f",
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
- },
- "css_pruned": {
-  "full": 85423,
-  "placed": 61878,
-  "rules_kept": 481,
-  "rules_dropped": 107,
-  "frames_same": 62
- },
- "atlas_test": {
-  "ran": "2026-12-10T19:39:54.544Z",
-  "pass": 240,
-  "fail": 0,
-  "first_fail": null,
-  "self_test": "PASS",
-  "self_test_misses": []
  }
 }

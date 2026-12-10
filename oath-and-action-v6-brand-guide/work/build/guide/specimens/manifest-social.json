@@ -478,7 +478,7 @@
   "notes": "Drawn by the application kit (A35’s four squares in X’s grid, and A37).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "5190069be8f368a0021abdd8003bf09a134b700107400e13ec5e7a5188ea974f",
+   "work/build/app-kit/plates/a35.json": "5b2dc770fbafd0a2deb9fc5ebd4ff555bb8446d2f281bab8de57a09088f0a15d",
    "work/build/app-kit/plates/a37.json": "52d980a0830c2cda00d2fb7f3fd7cb831b50cd30967378d880eff05ac601c2f2",
    "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "7b7094e15abcf375416ca4966521a458a04139e07f5eaf4ddda43603bae33fec"
   }
@@ -528,7 +528,7 @@
   "notes": "Drawn by the application kit (A35, the six slides).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a35.json": "5190069be8f368a0021abdd8003bf09a134b700107400e13ec5e7a5188ea974f"
+   "work/build/app-kit/plates/a35.json": "5b2dc770fbafd0a2deb9fc5ebd4ff555bb8446d2f281bab8de57a09088f0a15d"
   }
  },
  "s-23-7-failure": {
@@ -552,7 +552,7 @@
   "notes": "Drawn by the application kit (A32); every position on Instagram’s page is our estimate.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "40ce0a4971b028d2d0a089790fe61a099fc9c9d79cb69b6317865ca914e7e60c"
+   "work/build/app-kit/plates/a32.json": "ebdd647a8c6cabc58d9608c548a10290c3d500986d1fe876ccb104c1923b2c22"
   }
  },
  "s-23-8-failure": {
@@ -631,7 +631,7 @@
   "notes": "Drawn by the application kit: A32’s profile at 1440 px and A30’s at 390 px.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a32.json": "40ce0a4971b028d2d0a089790fe61a099fc9c9d79cb69b6317865ca914e7e60c",
+   "work/build/app-kit/plates/a32.json": "ebdd647a8c6cabc58d9608c548a10290c3d500986d1fe876ccb104c1923b2c22",
    "work/build/app-kit/plates/a30.json": "70816b5f782a548c8c75d33a33c45879800c0b5c410fba5aff7330615c0e6685"
   }
  }
