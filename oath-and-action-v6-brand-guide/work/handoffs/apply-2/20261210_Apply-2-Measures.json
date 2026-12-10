@@ -171,7 +171,7 @@
   "work/build/app-kit/plates/a32.json": 78160,
   "work/build/app-kit/plates/a33.json": 42691,
   "work/build/app-kit/plates/a34.json": 67162,
-  "work/build/app-kit/plates/a35.json": 99182,
+  "work/build/app-kit/plates/a35.json": 99192,
   "work/build/app-kit/plates/a36.json": 27604,
   "work/build/app-kit/plates/a37.json": 28763,
   "work/build/app-kit/plates/a39.json": 44185,
@@ -1864,6 +1864,19 @@
      "path": "work/build/guide/specimens/manifest-web.json",
      "before": 18685,
      "after": 18744
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T20:07:18Z",
+   "owner": "ES",
+   "label": "the editor's RB4 (X's post words for the four squares)",
+   "bytes": 10,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a35.json",
+     "before": 99182,
+     "after": 99192
     }
    ]
   }

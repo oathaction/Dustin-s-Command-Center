@@ -1934,7 +1934,7 @@
     "clip": {
      "union": ".ws-about section:has(.ws-slot)",
      "fullw": true,
-     "pad": 16
+     "pad": 0
     }
    },
    {
@@ -1948,7 +1948,7 @@
     "clip": {
      "union": ".ws-about section:has(.ws-slot)",
      "fullw": true,
-     "pad": 16
+     "pad": 0
     }
    },
    {
@@ -1961,7 +1961,8 @@
     "out": "B03-About-Bio-Slot-1440",
     "clip": {
      "sel": ".ws-about section:has(.ws-slot)",
-     "pad": 16
+     "fullw": true,
+     "pad": 0
     }
    },
    {
