@@ -1093,7 +1093,9 @@ ${W} .wa-gloss a:hover{text-decoration-thickness:2px}
 ${W} .wa-mk{display:flex;align-items:center;justify-content:center;width:120px;min-height:48px;overflow:hidden}
 ${W} .wa-mkc{display:flex;flex-direction:column;align-items:center;gap:2px}${W} .wa-mkw{${type_css('caption')}}
 ${W} .ln .dm,.wa-sym.ln .dm{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-essential);stroke-width:2px}
-${W} .wa-qs{min-height:0;padding:4px 8px}
+/* Apply 2 (the creative director's S5): a rule stood here for How to read's sample of a pressed question, \`.wa-qs\`
+   with 4 px and 8 px of padding. The sample never took it, since the question's own rule comes later, and the
+   questions' groups on the home, which share the class name, did: it set every question box 8 px inside its label */
 /* the home (specs 12) */
 /* Apply 2 (the design director's L14 and F9): the home's title band stands on the page's ground; the hairline is the
    on-Charcoal one, so it draws on a band that is a Charcoal panel alone (How to read's). The :where keeps the rule at
@@ -1188,6 +1190,10 @@ ${W} .wa-fl .b{font-weight:var(--oa-font-weight-bold)}
 ${W} .wa-hubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;grid-auto-flow:row dense}
 ${at(BP.desktop, `${W} .wa-hubs{grid-template-columns:repeat(5,minmax(0,1fr))}`)}
 ${W} .wa-qs{display:flex;flex-direction:column;gap:8px}
+/* Apply 2 (the creative director's M2): where the five groups share a row every label keeps two lines of height, so the
+   five first boxes share one top edge. S5: the boxes stand on the labels' edge, so a box's focus ring draws inside it */
+${at(BP.desktop, `${W} .wa-hub>.lab{min-height:2lh}`)}
+${W} button.wa-q:focus-visible{outline-offset:calc(-1 * var(--oa-border-width-focus-ring))}
 ${W} .wa-q{width:100%;justify-content:flex-start;text-align:left;min-height:var(--oa-size-target-touch);padding:8px 12px;${type_css('body-small')}}
 /* the pressed look is chapter 18's own (the check, bold words, a 2 px edge); How to read's sample draws the same look */
 ${W} .wa-qon{border-width:var(--oa-border-width-rule);font-weight:var(--oa-font-weight-bold)}
@@ -1199,6 +1205,9 @@ ${W} .wa-qon .oa-toggle-check{display:block}
 ${W} .wa-answer{grid-column:1/-1;margin-block:8px;padding-top:16px;border-top:2px solid var(--oa-color-border-strong)}
 ${W} .wa-answer[hidden]{display:none}
 ${at(BP.desktop, `${W} .wa-answer>*{max-width:866.7px}`)}
+/* Apply 2 (the creative director's S6): the answer's paragraphs keep the site's reading measure, 75 characters at most;
+   the head's row, the heading and the claim's record may run wider */
+${W} .wa-answer>.ws-p{max-width:var(--oa-layout-measure-body-max)}
 ${W} .wa-reach{display:flex;align-items:center;gap:12px}
 ${W} .wa-reach p{margin:0}
 ${W} .wa-reach a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);white-space:nowrap}

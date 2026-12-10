@@ -78,6 +78,7 @@ export const name_mark = (x, y, ground = 'charcoal') => wordmark(`so-wm${ground 
 // margin, and the place words stand on its row, right-aligned to the lockmark's right edge, their baseline the wordmark's
 // (the 47 px line box starts 76 px under the band's top). lower: what stands at the band's lower left
 export const SERIES_BAND = 224 + WM.add;
+const CAROUSEL_BAND = 64 + WM.add + 3 * 47 + 64;
 export function series_band(top, h, place, lower = '') {
   return `<div class="so-band" style="top:${top}px;height:${h}px">${name_mark(M, M)}`
     + `<p class="so-t" style="position:absolute;right:${M}px;top:76px;white-space:nowrap">${esc(place)}</p>${lower}</div>`;
@@ -268,7 +269,9 @@ function slide(n, S, s62) {
   const W = S.W, H = 1350;
   const id = `a35-s${n}`;
   // Apply 2 (B05 with B08; Spec 3.3 and 3.4): every slide's band takes the wordmark with the place words on its row
-  let top = '', band_h = SERIES_BAND, band = '', exhibit = '';
+  // the creative director's S1: one band height through the carousel, the last slide's (the wordmark, then its three
+  // lines of source), so the wordmark's row holds still as a reader swipes
+  let top = '', band_h = CAROUSEL_BAND, band = '', exhibit = '';
   const st_n = n >= 2 && n <= 5 ? STEP_N[W.slides[n - 2].name] || n : 0;
   const trow = `<div style="position:relative;height:${r2(32 * ROW_K)}px">${trk()}${st_n ? caret(st_n) : ''}</div>`;
   if (n === 1) {
@@ -292,7 +295,6 @@ function slide(n, S, s62) {
       + (W.step ? `<div class="so-hinge" style="margin-top:56px" aria-hidden="true">${mark(AMP, { width: r2(93.29 * 56 / 102.69), height: 56 })}</div>`
         + `<p class="so-do" style="margin-top:40px">${esc(W.do_label)}</p>`
         + `<p class="so-step" style="margin-top:20px">${law_whole(W.step)}</p>` : '');
-    band_h = 64 + WM.add + 3 * 47 + 64;
   }
   const place = fmt(S.place, n, 6);
   // the record line alone at the band's lower left; on the last slide the short source line, 824 px wide, beside the sign-off
@@ -378,8 +380,10 @@ async function app_a36() {
   const html = `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:65px;top:269px;width:950px">`
     + kicker(W.kicker) + `<div style="margin-top:40px">${hinge(W.headline, 110, 'a36-b')}</div>`
     + (W.counts
-      ? `<p class="so-t" style="margin-top:64px">${esc(W.counts)}</p><div style="margin-top:24px;display:grid;grid-template-columns:459px 459px;column-gap:32px">`
-        + figs.map(([f, w]) => `<div><p class="so-fig">${esc(f)}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
+      // the creative director's S2: the two figures at 160 px, taller than the headline that already prints them, one line
+      // each in its column; the spaces over the line and over the source close to 40 and 36 px to hold them
+      ? `<p class="so-t" style="margin-top:40px">${esc(W.counts)}</p><div style="margin-top:24px;display:grid;grid-template-columns:459px 459px;column-gap:32px">`
+        + figs.map(([f, w]) => `<div><p class="so-fig" style="font-size:160px;white-space:nowrap">${esc(f)}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
       : figs.map(([f, w], i) => `<p class="so-fig" style="margin-top:${i ? 32 : 64}px">${esc(f)}</p><p class="so-t" style="margin-top:8px">${esc(w)}</p>`).join(''))
     + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1127}px;width:950px">${esc(source)}</p>`
     + name_mark(65, 1175, 'newsprint') + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;
@@ -583,7 +587,8 @@ async function fit_a40(args) {
 // Apply 2 (B23, FE9-08; Spec 3.8): each fitted figure laid out once at FIG_MAX on one line, in a page like the export's,
 // and its size written into every view that draws it: the largest whole px from FIG_MIN to FIG_MAX at which it holds one
 // line of the card's 952 px live box. A figure that would need less than FIG_MIN stops the card
-const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)\d+(px">)([^<]*)(<\/p>)/g;
+const FIT_RE = /(<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:)\d+(px">)((?:[^<]|<span class="sp-fig-1">1<\/span>)*)(<\/p>)/g;
+const fig_said = (f) => f.replace(/<[^>]+>/g, '');
 async function fit_figures(args) {
   const { browser, fonts, tokens, dir, r } = args;
   const figs = [...new Set(r.views.flatMap((v) => [...v.html.matchAll(FIT_RE)].map((m) => m[3])))];
@@ -599,8 +604,8 @@ async function fit_figures(args) {
   const live = 1080 - 2 * M, size = {};
   figs.forEach((f, i) => {
     size[f] = Math.min(FIG_MAX, Math.floor(FIG_MAX * live / widths[i]));
-    if (size[f] < FIG_MIN) args.r.faults = [...(args.r.faults || []), `the figure “${f}” holds one line of the ${live} px live box only at ${size[f]} px, under the ${FIG_MIN} px floor (Rule 23.2's Figure row)`];
-    console.log(`  ${args.spec.id} figure “${f}”: ${r2(widths[i])} px wide at ${FIG_MAX} px, set at ${size[f]} px`);
+    if (size[f] < FIG_MIN) args.r.faults = [...(args.r.faults || []), `the figure “${fig_said(f)}” holds one line of the ${live} px live box only at ${size[f]} px, under the ${FIG_MIN} px floor (Rule 23.2's Figure row)`];
+    console.log(`  ${args.spec.id} figure “${fig_said(f)}”: ${r2(widths[i])} px wide at ${FIG_MAX} px, set at ${size[f]} px`);
   });
   for (const v of r.views) v.html = v.html.replace(FIT_RE, (m, a, b, f, c) => `${a}${size[f]}${b}${f}${c}`);
 }

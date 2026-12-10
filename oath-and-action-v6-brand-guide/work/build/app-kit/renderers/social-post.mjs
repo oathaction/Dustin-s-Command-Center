@@ -25,6 +25,11 @@ export const wordmark = (cls, style = '') => mark(WORDMARK, { cls, width: WM.w, 
 // which it holds one line of the live box. The size is taken from the figure's measured width (social.mjs's build lays
 // it out at FIG_MAX and writes the size in), never from a count of characters
 export const FIG_MAX = 240, FIG_MIN = 106;
+// Apply 2 (the creative director's M1): the figure style sets tabular figures, whose "1" stands in a full figure's width,
+// so before a point it leaves a hole wider than a word space ("$1 .38"). In a fitted figure a 1 that stands before a point
+// or a comma takes the font's own proportional 1; every other figure keeps the style's tabular drawing, so a figure with
+// no such pair ("274", "30") is written and drawn as before
+export const fig_html = (t) => esc(t).replace(/1(?=[.,]\d)/g, '<span class="sp-fig-1">1</span>');
 
 export function render(spec) {
   const row = platform(spec.platform);
@@ -58,6 +63,7 @@ export function render(spec) {
 ` + (named ? `.sp-band--named{padding-top:${M + WM.add}px}
 .sp-wm{position:absolute;left:${M}px;top:${M}px;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
 ` : '') + (fit ? `.sp-fig--fit{margin-top:64px !important;white-space:nowrap}
+.sp-fig-1{font-variant-numeric:proportional-nums}
 ` : '');
   const html = `<div class="sp" data-oa-application="${esc(spec.id)}">`
     + `<div class="sp-top">`
@@ -67,7 +73,7 @@ export function render(spec) {
     + (spec.b_where === 'braces'
       ? `<p class="sp-hl">${spec.headline.map((l) => `<span class="ln">${/\{B\}/.test(l) ? esc(l).replace(/ /g, '&nbsp;').replace('{B}', B) : esc(l)}</span>`).join('')}</p>`
       : `<p class="sp-hl"><span class="ln">${esc(spec.headline[0])}</span><span class="ln">${B}&nbsp;${esc(spec.headline[1]).replace(/ /g, '&nbsp;')}</span></p>`)
-    + (fit ? `<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:${FIG_MAX}px">${esc(spec.figure)}</p>` : `<p class="sp-fig">${esc(spec.figure)}</p>`)
+    + (fit ? `<p class="sp-fig sp-fig--fit" data-fit="fig" style="font-size:${FIG_MAX}px">${fig_html(spec.figure)}</p>` : `<p class="sp-fig">${esc(spec.figure)}</p>`)
     + `<p class="sp-what">${esc(spec.counts)}</p>`
     + `<p class="sp-ctx">${esc(spec.context)}</p>`
     + `</div>`

@@ -901,7 +901,8 @@ function act_main(A, figs, pid, cols, marks) {
   // Spec 6.4, R7.5: the mailing address on its own lines, the lines parted by line ends as well as breaks, so the button
   // copies four lines; a paragraph and no address element, which HTML keeps for the page's own author
   const mail = C.mail_lines
-    ? `<p class="ws-p">${esc(C.mail_lead)}</p><div class="oa-copy ws-mailbox" data-oa-copy><div class="oa-copy-row"><p class="oa-copy-value ws-p ws-post" translate="no">${C.mail_lines.map(esc).join('<br>\n')}</p>`
+    // the creative director's S3: the mail's paragraph stands 24 px under step 6, the step the list keeps above it
+    ? `<p class="ws-p ws-mail">${esc(C.mail_lead)}</p><div class="oa-copy ws-mailbox" data-oa-copy><div class="oa-copy-row"><p class="oa-copy-value ws-p ws-post" translate="no">${C.mail_lines.map(esc).join('<br>\n')}</p>`
       + `${copy_button({ label: C.copy, said: C.copy_said })}</div>${copy_status()}</div><p class="ws-p ws-sec-end">${esc(C.mail_after)}</p>`
     : `<p class="ws-p ws-sec-end">${esc(C.mail)}</p>`;
   const comm = `<section class="ws-g" data-oa-section="Comment" aria-labelledby="${cid}">`

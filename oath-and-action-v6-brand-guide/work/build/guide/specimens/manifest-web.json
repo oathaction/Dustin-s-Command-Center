@@ -195,12 +195,12 @@
   "notes": "Each screen’s shares and panels are read from the kit’s plates, measured on its captures (C5). Panels that touch side by side at one height (the pillar row’s four cells) draw and count as one band, and a section’s panel already in view in a first screen is drawn there from the 1440 px export (CE2).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a06.json": "3679169460986cf002d218fea137ae7f75a1280d877a0706b617366f6325db60",
-   "work/build/app-kit/plates/a07.json": "be14fc3959b4e741d99666e5d0bcfa67446f7d0974f095e4cdc4e19c9eed73c6",
-   "work/build/app-kit/plates/a08.json": "83f22d15da7a1236eeda288ab8ac264ae10ef66ddd648c8e85e5832a2df3051f",
+   "work/build/app-kit/plates/a06.json": "6f707473659b3e4ae5fe4a87700b5875f87601e0e54e8b91ee13a33facc9dac9",
+   "work/build/app-kit/plates/a07.json": "2ea64d68eff73b09ddf3879f89d13ac4ab38d9ee55adfaca0724f7c35043708b",
+   "work/build/app-kit/plates/a08.json": "b9f5b36738b235c86edea5173e40307c3faa494ac0082ff69bce8b07c7751806",
    "work/build/exports/phase-4/20261121_Web-Home-Page-1440-Light.png": "08d5f576ea8c5f133e735c5971ae3190f8cd7b132bbdc6452f6e7725e338304d",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": "c3d84b35cae18a472b65b7208ee01fac1ad061e1450446eb4e22d1700ce3c5cc",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "fea8feebd7ecb1abbb15efe051ad8df3f60f3c25be983d3ef534e6b7ecc1d896"
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "ebc958e460b059761c853b66395e4a87e3bafc744b1966d42701f79dd485b8c0"
   }
  },
  "s-20-9-failure": {
@@ -230,7 +230,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "7b7094e15abcf375416ca4966521a458a04139e07f5eaf4ddda43603bae33fec",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "966555adf5dfb09df943283a5ed0d997b55ed1274550840d9fd4d4453679bcc1",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-360-Light.png": "8e9a6e42e04b0566e6819b85199e7a1bb982bad0fac13c0ed5f507a5930ad5be",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Dark.png": "45cf78e09fc2736de8952af346a9d0a0d8144b84c0a26817dedcb9343f5d2d74",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Light.png": "03ec01f78113ef040e55769e7822676dbcae49cb64a27545c194c8651359889f",
@@ -246,12 +246,12 @@
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-360-Light.png": "e10ef6c98069d298b9f33eed568c7905fab1ee37b923acb92d34f42394b4c9aa",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-390-Dark.png": "c13db67589623c1982d49c50401f8eec13770ac98f7d8ee3ce1ab2e5d82fb17f",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-390-Light.png": "0c2788b7b9218f0ae50b8f14ca481320d8082427b6224a1a3de44b1bf2582aa6",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": "5195f01a7741e4c4998592ae7d4d78fb7b50dfb4139cf43518c65acef7e6dc7e",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": "cc18366d7612b76fd4ba486c6617c104f049936d5dfde5f36921c670f8d3cb09",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "fea8feebd7ecb1abbb15efe051ad8df3f60f3c25be983d3ef534e6b7ecc1d896",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png": "c0c9d436e0149522c9587552295dba11be28b1275f642e620254d045e3c514e1",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png": "1300029658cfe33023720fe635ca11d82a5f8527058dcc194a06cf0f292d7092",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png": "80c7cf2a5eca5cab5be678f5f03cc98ea66c9f8cb7a4461e40253e4335b57461",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": "94ef34ff4a22d5dd569b1373d279a2b33ca93a6bd045ea9bc3cf223626f4c72a",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": "d80bb13934162d5fded2d82403f3f7edb91546888b5c42625f532fee6a793b06",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "ebc958e460b059761c853b66395e4a87e3bafc744b1966d42701f79dd485b8c0",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png": "3b0cbc54aa93e4abb171a12a3e556d0e177abec5f31ff536d90f6a9badbe4374",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png": "aaccaf3421cb8605e3c31cf4e79807cf398d5f0c87e5308e39670b116ddba58a",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png": "97b8db2c337199fdca055f369e3cf54e58694d1e1d6f7f61adc7ef33fe240229",
    "work/build/exports/phase-4/20261210_Web-Act-Page-Comment-Deadline.ics": "7a2b759617a7ef563f736690a61ff5c1029131fbde9e3a5e440aca5607000d96",
    "work/build/exports/phase-4/20261121_Web-Share-Preview-Special-Districts-1200x630.png": "54f8cb8974d9a2fff0d0b3867b18fa4cc36a2f57872ae4c293d24075ade7da8d",
    "work/build/exports/phase-4/20261121_Web-Apple-Touch-Icon-180.png": "9d3a8cdfd65176ed4656b0bab93fc34d646c96e0087577cffff1c6d3790a6795",

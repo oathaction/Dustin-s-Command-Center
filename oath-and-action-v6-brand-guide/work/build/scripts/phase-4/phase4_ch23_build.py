@@ -1444,8 +1444,8 @@ R['23.7'] = {
                           'solid triangle 24 px wide with its point up, stands under the disc of the slide’s own step. It '
                           'claims no status, and the first and the last slide carry none'),
               ('First slide', 'The headline, the tracker and a line saying which steps never happened'),
-              ('Foot band', 'Charcoal, 322 px, with our wordmark and the slide’s place on one row, the record line under '
-                            'them and the 96 px sign-off; on the last slide 367 px, where the short source line stands in '
+              ('Foot band', 'Charcoal, 367 px, with our wordmark and the slide’s place on one row, the record line under '
+                            'them and the 96 px sign-off; on the last slide the short source line stands in '
                             'the record line’s place'),
               ('Last slide', 'The finding and the short source line, then the hinge divider, “What you can do” and one '
                              'step, with its date where the record gives one (Rule 02.24)')],
