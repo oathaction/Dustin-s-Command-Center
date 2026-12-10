@@ -600,6 +600,19 @@ function audit(page) {
         return base.concat(chart, sizesIn(art)).some((a) => Math.abs(size - a) <= 0.3)
           || (!!feed && !!fw && SCALE_FLOOR.some((a) => Math.abs(size * feed / fw - a) <= 0.3));
       };
+      // Apply 2 (B23, DR-466; Rule 23.2's row "Figure: the card's largest type, 106 to 240 px, on one line"): a one-figure
+      // card's figure is sized by its measured width, so it sits on no D2-254 size. Allowed, and nothing wider: the card's own
+      // figure paragraph as the kit writes it (p.sp-fig.sp-fig--fit inside .sp, with its 1 before a point in span.sp-fig-1),
+      // in the page of a 1,080 px card frame, at a whole px size from 106 to 240, on one line. Any other word of a card, a
+      // figure outside the range or on two lines, and the same paragraph in any other frame are read as before
+      const cardFigure = (el, art, size) => {
+        const fig = el.closest('p.sp-fig.sp-fig--fit');
+        if (!fig || !art || !(el === fig || (el.matches('span.sp-fig-1') && el.parentElement === fig)) || !fig.closest('.sp') || !art.contains(fig)) return false;
+        const fr = art.closest('[data-oa-page-frame]');
+        if (!fr || parseFloat(fr.getAttribute('data-w')) !== 1080) return false;
+        const own = parseFloat(getComputedStyle(fig).fontSize);
+        return size === own && Number.isInteger(own) && own >= 106 && own <= 240 && fig.getBoundingClientRect().height / scaleOf(art) <= own * 1.5;
+      };
       const offHere = new Map();
       stage.querySelectorAll('*').forEach((el) => {
         if (['SCRIPT', 'STYLE', 'TITLE', 'DESC', 'DEFS', 'OPTION'].includes(el.tagName.toUpperCase()) || el.closest('title,desc,defs,.vh')) return;
@@ -613,6 +626,7 @@ function audit(page) {
         const fart = pageArt(el);
         if (fart && (inImage(el, fart) || platformType(el, fart))) return;   // chat 14, DQ-1 and DQ-3
         const size = drawnSize(el, fart);
+        if (cardFigure(el, fart, size)) return;
         if (fart ? !frameOk(fart, size) : !ok(size)) { const k = +size.toFixed(2); if (!offHere.has(k)) offHere.set(k, own.slice(0, 40)); }
       });
       if (offHere.size) ts.off.push({ specimen: id, width: w, scale: sc === 1 ? undefined : sc, sizes: [...offHere.keys()], sample: [...offHere.values()][0] });
@@ -3366,6 +3380,12 @@ const PLANTS = [
   { key: 'under13', fault: 'the image mark on a box live in the stage, outside any page frame (chat 14, DQ-3)', js: pageFramePlant('imageLive') },
   { key: 'typeScale', expect: false, fault: 'a 1,080 px card frame with data-feed-w="390" and 36 px words, 13 px at the feed\'s width (chat 14, DQ-2; allowed: must not be flagged)', js: pageFramePlant('feed') },
   { key: 'typeScale', fault: 'the same 1,080 px card frame with 36 px words and no feed width (chat 14, DQ-2)', js: pageFramePlant('feedNone') },
+  // Apply 2 (B23, Rule 23.2's Figure row): a card's fitted figure inside 106 to 240 px is allowed, and nothing wider
+  { key: 'typeScale', expect: false, fault: 'a 1,080 px card frame whose figure, the kit\'s fitted paragraph, sets at 172 px on one line, with its 1 before the point in its own span (Apply 2, Rule 23.2; allowed: must not be flagged)', js: pageFramePlant('feedFig') },
+  { key: 'typeScale', fault: 'the same card figure at 250 px, over Rule 23.2\'s 240 (Apply 2)', js: pageFramePlant('feedFigBig') },
+  { key: 'typeScale', fault: 'the same card figure at 172 px on two lines (Apply 2)', js: pageFramePlant('feedFigTwo') },
+  { key: 'typeScale', fault: 'another word of the same card, its counts line, at 172 px (Apply 2)', js: pageFramePlant('feedFigOther') },
+  { key: 'typeScale', fault: 'the fitted figure paragraph at 172 px in a 1,024 px web page frame, which is no card (Apply 2)', js: pageFramePlant('figNoCard') },
   { key: 'typeScale', fault: 'a 390 px page frame whose word takes the title token as the guide\'s window computes it, 110 px at 1440, off the phone floor (chat 14)', js: tokenPlant('noCqi') },
   { key: 'typeScale', expect: false, fault: 'the same word where the page restates the title token in cqi, 56 px at the frame\'s width (chat 14; allowed: must not be flagged)', js: tokenPlant('cqi') },
   { key: 'overlayKeys', fault: 'a keyed overlay numeral at 13 px of a 1,080 px frame drawn at the column\'s width, about 8 px, its switch off at load (chat 14, DQ-4)', js: overlayPlant('keyed') },
@@ -3678,6 +3698,10 @@ function pageFramePlant(variant) {
   const off = variant === 'offScale' ? '<p style="font-size:21.3px;margin:0">A line at a size no token takes.</p>'
     : variant === 'platform' ? plat : variant === 'platformOurs' ? platOurs
     : variant === 'image' ? img(true) : variant === 'imageUnmarked' ? img(false)
+    : variant === 'feedFig' || variant === 'figNoCard' ? '<div class="sp"><p class="sp-fig sp-fig--fit" style="font-size:172px;line-height:1;margin:0;white-space:nowrap">$<span class="sp-fig-1">1</span>.38</p></div>'
+    : variant === 'feedFigBig' ? '<div class="sp"><p class="sp-fig sp-fig--fit" style="font-size:250px;line-height:1;margin:0;white-space:nowrap">274</p></div>'
+    : variant === 'feedFigTwo' ? '<div class="sp"><p class="sp-fig sp-fig--fit" style="font-size:172px;line-height:1;margin:0;width:300px">27 4</p></div>'
+    : variant === 'feedFigOther' ? '<div class="sp"><p class="sp-what" style="font-size:172px;line-height:1;margin:0;white-space:nowrap">274</p></div>'
     : /^feed/.test(variant) ? '<p style="font-size:36px;margin:0">A card\'s words at 36 px.</p>'
     : variant === 'small' ? '<p style="font-size:12px;margin:0">Small words in the page.</p>'
     : variant === 'lowContrast' ? '<p style="font-size:17px;margin:0;color:#C9C6BF">Faint words of the page.</p>'
@@ -3686,7 +3710,7 @@ function pageFramePlant(variant) {
   const second = variant === 'twoArts' ? `<div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art" aria-hidden="true" hidden style="width:${W}px;height:600px"><p style="font-size:17px;margin:0">A second page.</p></div>` : '';
   const type = variant === 'atlas' ? 'atlas-page' : 'web-page';
   const html = `<div class="plate-stage oa-surface-newsprint" data-specimen="s-demo-app" ${role}>`
-    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="${W === 1024 ? 'flex:1024 1 0;max-width:1024px' : 'max-width:none'}" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="${type}" data-w="${W}" data-h="600"${variant === 'feed' ? ' data-feed-w="390"' : ''}>`
+    + `<div class="oa-app-row" data-oa-app="A90"><div class="oa-app-frame" style="${W === 1024 ? 'flex:1024 1 0;max-width:1024px' : 'max-width:none'}" data-oa-page-frame="A90 ${W}-light" data-oa-app-type="${type}" data-w="${W}" data-h="600"${variant === 'feed' || /^feedFig/.test(variant) ? ' data-feed-w="390"' : ''}>`
     + `<svg class="oa-app-scale" viewBox="0 0 ${W} 600" role="img" aria-label="${alt}" style="display:block;width:100%;height:auto">`
     + `<foreignObject x="0" y="0" width="${W}" height="600"><div xmlns="http://www.w3.org/1999/xhtml" class="oa-app-art"${hidden} style="width:${W}px;height:600px">`
     + '<div class="wa" style="container:wa/inline-size;--oa-type-title-font-size:clamp(3.5rem, 2.2464rem + 5.1429cqi, 6.875rem);background:var(--oa-color-surface);color:var(--oa-color-text-primary)">'

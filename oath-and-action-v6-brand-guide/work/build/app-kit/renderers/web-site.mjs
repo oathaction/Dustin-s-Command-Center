@@ -1104,13 +1104,20 @@ export async function render(spec) {
     ...(pw.calendar ? ['oa-sym-u-download-24px'] : []),
     ...((pw.comment || {}).mail_lines ? ['oa-sym-u-copy-24px', 'oa-sym-u-success-16px', 'oa-sym-u-error-16px'] : []),
     ...((pw.pillars || []).filter((p) => p.symbol).flatMap((p) => [`oa-sym-${p.symbol}`, `oa-sym-${p.symbol}-24px`]))];
+  const site_style = site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS('still') + '\n' + AIDS_CSS() + '\n' + AIDS_OWN_CSS + '\n';
+  const mark_style = (css) => css.replace(/\.mk\b/g, '.ws .mk') + `.ws-trk,.ws-steps{${MARK_VARS}}`;
   return {
     id: spec.id, type, page, part: spec.part || 'page', title: pw.title, words_from: W.__from,
     // Apply 2 (FE1-04, FE6-06): how many end marks the page's words ask for; the kit counts the ones a reader sees
     end_marks: (spec.part || 'page') === 'page' ? (pw.sections || []).flatMap((s) => s.blocks || []).filter((b) => b.end_mark).length : null,
     // chapter 11's mark style (MARK_CSS), each selector held inside a website page, with the marks' colors on their holders
-    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS('still') + '\n' + AIDS_CSS() + '\n' + AIDS_OWN_CSS + '\n'
-      + (marks.css ? marks.css.replace(/\.mk\b/g, '.ws .mk') + `.ws-trk,.ws-steps{${MARK_VARS}}` : ''),
+    css: site_style + (marks.css ? mark_style(marks.css) : ''),
+    // The plates' shared style (plates/web-site.css) is one file for every website plate, and the kit writes it from
+    // whichever plate it draws last. So a plate's style always carries chapter 11's mark style, whether or not its own
+    // page draws a tracker. (Found by the guide's check after the About page joined the run order as its last plate: the
+    // file came from a page with no tracker, and the home page's and the Act page's marks drew with no fill rules in the
+    // guide's frames.) The working pages keep their own style, so no export moves.
+    plate_css: site_style + mark_style(marks.css || ch11([]).css),
     // the guide shell's 1x and 2x icon switch (DR-179), which the guide's page already carries and an export page needs
     export_css: res_switch_css() + '\n' + DISCLOSURE_CSS('live') + '\n' + AIDS_PAGE_CSS() + '\n' + LIVE_CSS + PRINT_CSS,
     kit_css, figs, sprite: sprite([...new Set(syms)]),

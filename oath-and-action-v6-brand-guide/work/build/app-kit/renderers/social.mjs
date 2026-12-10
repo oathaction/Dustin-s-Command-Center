@@ -380,10 +380,12 @@ async function app_a36() {
   const html = `<div class="so" style="width:1080px;height:1920px"><div style="position:absolute;left:65px;top:269px;width:950px">`
     + kicker(W.kicker) + `<div style="margin-top:40px">${hinge(W.headline, 110, 'a36-b')}</div>`
     + (W.counts
-      // the creative director's S2: the two figures at 160 px, taller than the headline that already prints them, one line
-      // each in its column; the spaces over the line and over the source close to 40 and 36 px to hold them
+      // the creative director's S2: the two figures taller than the headline that already prints them, one line each in
+      // its column, at 155 px, which a 390 px phone draws at 56 px, a size of the type scale's phone floor (D2-254; the
+      // review asked about 160 px, which sits on no size of the scale); the spaces over the line and over the source close
+      // to 40 and 36 px to hold them
       ? `<p class="so-t" style="margin-top:40px">${esc(W.counts)}</p><div style="margin-top:24px;display:grid;grid-template-columns:459px 459px;column-gap:32px">`
-        + figs.map(([f, w]) => `<div><p class="so-fig" style="font-size:160px;white-space:nowrap">${esc(f)}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
+        + figs.map(([f, w]) => `<div><p class="so-fig" style="font-size:155px;white-space:nowrap">${esc(f)}</p><p class="so-t b" style="margin-top:8px;font-size:56px;line-height:67px">${esc(w)}</p></div>`).join('') + `</div>`
       : figs.map(([f, w], i) => `<p class="so-fig" style="margin-top:${i ? 32 : 64}px">${esc(f)}</p><p class="so-t" style="margin-top:8px">${esc(w)}</p>`).join(''))
     + `</div><p class="so-t" style="position:absolute;left:65px;bottom:${1920 - 1127}px;width:950px">${esc(source)}</p>`
     + name_mark(65, 1175, 'newsprint') + sign_off(919, 1152, 'newsprint') + `<div class="so-band" style="top:1380px;height:540px"></div></div>`;

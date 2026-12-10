@@ -3,7 +3,7 @@
  "type": "share-image",
  "title": null,
  "css": "share-image.css",
- "written": "2026-12-10T20:31:45.742Z",
+ "written": "2026-12-10T21:00:43.714Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -27,7 +27,7 @@
   "work/build/app-kit/renderers/share-image.mjs": "c5b856c1f8eed7f1ca1df3ae8127c760536d618cd787618b6f5d4285c49bc005",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "da05b49f2ea292bf941ba2e49e173ebc9d0685637c763a2d36104a3e8febc6d1",
+  "work/build/app-kit/renderers/web-site.mjs": "df14deacbca70d3971b304b257cf385e7cdc8c118a9f3dc704dd72d52fb9a6b0",
   "work/build/app-kit/specs/a09-web-share-preview.json": "6fe48734cfae82fd56e80aea982634274a91dec8a3a4901cb9de454de847f07a",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
