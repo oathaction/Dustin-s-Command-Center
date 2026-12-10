@@ -3,11 +3,11 @@
   "before": {
    "bytes": 15400153,
    "label": "version 21’s build",
-   "missing": 3,
+   "missing": 0,
    "path": "/tmp/claude-0/s/452455676017/scratchpad/build0/guide.html",
-   "ran": "2026-12-10T03:54:56.053Z",
+   "ran": "2026-12-10T03:58:15.407Z",
    "sha256": "fb8c1f98bf000df2543869d83be4426ca265b01c4fa1d77c4629d5c316eb00f5",
-   "taken": 51
+   "taken": 54
   }
  },
  "pictures": {
@@ -250,13 +250,10 @@
    "side": "before"
   },
   "img/20261210_Ch11-Marks-Before-1440.webp": {
-   "box": [
-    867,
-    1871
-   ],
+   "box": null,
    "css": [
-    875,
-    1879
+    1130,
+    1900
    ],
    "dsf": 1,
    "measure": {
@@ -264,13 +261,13 @@
      "h": 1870.6,
      "hidden": false,
      "left": 286.7,
-     "top": 416571.9,
+     "top": 416544.9,
      "w": 866.7
     }
    },
    "px": [
-    874,
-    1878
+    1130,
+    1900
    ],
    "side": "before"
   },

@@ -217,7 +217,7 @@ def bytes_for(label):
     M = I['measures']
     if not M:
         return None
-    rows = [r for r in M['rows'] if label in r.get('label', '')]
+    rows = [r for r in M['rows'] if r.get('label', '').startswith(label)]   # a row that only mentions the code among others is another change's
     return (sum(r['bytes'] for r in rows), len(rows)) if rows else None
 
 
@@ -237,7 +237,7 @@ def card(c, h=3, tag=None):
         if over:
             out.append(md(over, h=h + 1))
         elif b:
-            out.append(f'<p class="rec">On the page, {e(c["bytes_label"])} measures {e(signed(b[0]))} bytes across {num(b[1])} measured {"change" if b[1] == 1 else "changes"}, by the owners’ own measures of the files their generators wrote.</p>')
+            out.append(f'<p class="rec">On the page, {e(c["bytes_label"])} measures {e(signed(b[0]))} bytes across {num(b[1])} measured {"change" if b[1] == 1 else "changes"}, by the owners’ own measures of the files their generators wrote. A row that names {e(c["bytes_label"])} beside other changes is left out.</p>')
         else:
             out.append(gap(f'The bytes of {c["bytes_label"]}: no measure carries its name yet.'))
     out.append(words_table(c.get('words')))
@@ -353,7 +353,7 @@ def sec_bytes():
     last = pages[-1] if pages else None
     if last:
         out.append(f'<p class="lede">{e(say("bytes_lede", "The guide is one page. It weighed"))} {n(M["base_page_bytes"])} bytes before this pass. '
-                   f'At the last weigh-in ({e(last["label"])}) it weighed {n(last["page_bytes"])} bytes, a net change of {e(signed(last["net_bytes"]))}. '
+                   f'At the last weigh-in ({inline(last["label"])}) it weighed {n(last["page_bytes"])} bytes, a net change of {e(signed(last["net_bytes"]))}. '
                    f'The pass stops if the net passes {n(M["stop_net_bytes"])} bytes.</p>')
         out.append('<h3>Each weigh-in</h3><table class="narrow"><thead><tr><th scope="col">Weigh-in</th><th scope="col" class="num">Page, bytes</th><th scope="col" class="num">Net</th></tr></thead><tbody>'
                    + ''.join(f'<tr><th scope="row">{inline(p["label"])}</th><td class="num">{n(p["page_bytes"])}</td><td class="num">{e(signed(p["net_bytes"]))}</td></tr>' for p in pages)
@@ -603,10 +603,10 @@ def shoot(args):
         rec['pictures'][key] = {'side': side, 'px': px, 'css': x.get('css'), 'dsf': x.get('dsf'), 'box': x.get('box'), 'measure': x.get('measure')}
     blob = src.read_bytes()
     prev = rec['builds'].get(side) or {}
-    full = not only
-    rec['builds'][side] = {'label': args.label or ('version 21’s build' if side == 'before' else str(src)), 'path': str(src), 'bytes': len(blob),
-                           'sha256': hashlib.sha256(blob).hexdigest(), 'ran': res['ran'],
-                           'taken': taken if full else prev.get('taken', 0), 'missing': missing if full else prev.get('missing', 0)}
+    asked = sum(1 for c in I['m']['cards'] for v in c.get('views', []) if v.get(side) is not None and v.get('ext') != 'png')
+    have = sum(1 for x in rec['pictures'].values() if x.get('side') == side)
+    rec['builds'][side] = {'label': args.label or prev.get('label') or ('version 21’s build' if side == 'before' else str(src)), 'path': str(src), 'bytes': len(blob),
+                           'sha256': hashlib.sha256(blob).hexdigest(), 'ran': res['ran'], 'taken': have, 'missing': asked - have}
     SHOTS.write_text(json.dumps(rec, indent=1, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')
     print(f'{side}: {taken} pictures written to {OUT.relative_to(ROOT)}/img, {missing} not taken; {SHOTS.relative_to(ROOT)} updated')
 
