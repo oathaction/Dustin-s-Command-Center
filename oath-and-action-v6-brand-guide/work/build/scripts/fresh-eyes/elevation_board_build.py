@@ -697,6 +697,7 @@ CSS_EXTRA = G4.CSS_EXTRA + r'''
 .tag2 { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: 6px }
 .listed { max-width: 60rem }
 .six { white-space: nowrap; font-variant-numeric: tabular-nums }
+.reply { margin-bottom: 24px }
 .choices li { max-width: 52rem }
 .cardtoc ol { gap: 6px 14px; font-variant-numeric: tabular-nums }
 nav.toc a { display: inline-block; padding: 4px 0; min-height: 24px }
