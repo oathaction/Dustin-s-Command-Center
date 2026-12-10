@@ -58,7 +58,7 @@
         },
         {
           "label": "Source",
-          "value": "Google Fonts, SIL Open Font License"
+          "value": "The asset package’s WOFF2 files, SIL Open Font License 1.1"
         }
       ],
       "related": [
@@ -67,7 +67,7 @@
         "22"
       ],
       "builders": [
-        "Load these weights and no others, with the one link in Rule 06.10. Then set faces only through <code>--oa-font-family-display</code>, <code>--oa-font-family-reading</code> and <code>--oa-font-family-quote</code>."
+        "Load these weights and no others, from the files Rule 06.10 names. Then set faces only through <code>--oa-font-family-display</code>, <code>--oa-font-family-reading</code> and <code>--oa-font-family-quote</code>."
       ]
     },
     {
@@ -548,7 +548,7 @@
       "id": "06.10",
       "title": "Load the three faces, and let no other face stand in.",
       "rule": [
-        "Pages load Inter Tight, Inter and Lora from their published files, in the weights the scale uses. Arial and Georgia appear only as fallbacks inside the font stacks. No other face stands in for ours, including Spectral, Source Sans, Public Sans, IBM Plex, Libre Baskerville, Playfair Display, Cormorant, Helvetica Neue for display, Times New Roman, Calibri, Roboto, Open Sans and Montserrat."
+        "Pages load Inter Tight, Inter and Lora from the asset package’s files, served from our own site, in the weights the scale uses. Arial and Georgia appear only as fallbacks inside the font stacks. No other face stands in for ours, including Spectral, Source Sans, Public Sans, IBM Plex, Libre Baskerville, Playfair Display, Cormorant, Helvetica Neue for display, Times New Roman, Calibri, Roboto, Open Sans and Montserrat."
       ],
       "tokens": [
         "oa.font.family.display",
@@ -595,7 +595,7 @@
         "27"
       ],
       "builders": [
-        "A product loads the three faces with this link: <code>https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Inter+Tight:wght@800&amp;family=Lora:ital,wght@1,400;1,500&amp;display=swap</code>. Its <code>display=swap</code> shows text at once in the fallback and changes face when the file arrives. Ship the font license with any package that carries the files."
+        "A product serves the three faces from its own site, as the asset package’s WOFF2 files, with the <code>@font-face</code> rules in Rule 26.5, so its head asks no other site for type. The package’s files carry the arrows our pillar line needs. Each rule’s <code>font-display: swap</code> shows text at once in the fallback and changes face when the file arrives. Ship the font license with any package that carries the files."
       ]
     }
   ],

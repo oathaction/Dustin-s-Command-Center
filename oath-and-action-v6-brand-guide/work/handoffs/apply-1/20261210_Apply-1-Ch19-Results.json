@@ -1,5 +1,5 @@
 {
- "about": "The guide's own accessibility results on version 21's page, printed by Rule 19.8 through stage_c_ch19_build.py. Written in Apply 1 on December 10, 2026 by Engineer C from the December 9 files named in 'runs' and from one run of its own, veraPDF on the reading PDFs, which the line names with its date. Each line states what ran and what it found, in the sentence forms of the Gate 2 file (20261111_Gate-2-Ch19-Results.json, which stays as the record), with every figure read from the files. A check those files do not hold is in 'not_tested' with the reason. An item still open carries \"open\": true, which the page prints as “Open, to fix before launch.” None is open in these runs. The plate prints again from the final build after the apply chats.",
+ "about": "The guide's own accessibility results on version 21's page, printed by Rule 19.8 through stage_c_ch19_build.py. Written in Apply 1 on December 10, 2026 by Engineer C from the December 9 files named in 'runs' and from two runs of its own on December 10, veraPDF on the reading PDFs and the token tests, each named in its line with its date. Each line states what ran and what it found, in the sentence forms of the Gate 2 file (20261111_Gate-2-Ch19-Results.json, which stays as the record), with every figure read from the files. A check those files do not hold is in 'not_tested' with the reason. An item still open carries \"open\": true, which the page prints as “Open, to fix before launch.” None is open in these runs. The plate prints again from the final build after the apply chats.",
  "date": "December 9, 2026",
  "build": "The preview for approval, 20261209_Guide-Preview-V21.html, 15,400,150 bytes: chapters 01 to 26 with the front pages, 466 rules and 946 specimens, checked in Chromium at 1440, 1024, 390 and 360 px.",
  "runs": {
@@ -7,7 +7,8 @@
   "closing_checks": "work/build/scripts/phase-4/closing_checks.cjs on the nine working pages of the website and the atlas, the email's working issue, the video's transcript and the report reader, ran 2026-12-09T18:22:10Z, pass with 0 failures; work/boards/phase-4/chat-16/20261209_Closing-Checks-Results.json",
   "build_report": "work/boards/phase-4/chat-16/20261209_Build-Report-V21.json: 466 rules, 888 specimens placed (946 stages with each code set's two live stages), 15,400,150 bytes, no warning",
   "verapdf": "/opt/verapdf/verapdf -f ua1 --format xml, veraPDF 1.30.4, run by Engineer C on December 10, 2026 on the seven reading PDFs in work/build/exports/phase-4/ (the five named Reading, the slide deck's PDF and the LinkedIn document); the counts are in work/handoffs/apply-1/20261210_Apply-1-Engineer-C-Notes.md",
-  "not_among_these_runs": "The token tests (last run 2026-11-12 on tokens 6.0.0-gate3.2, work/build/tests/tokens/20261106_Token-Test-Results.json), the sprite check and the font comparison, which the Gate 2 file drew on, are not among the December 9 files, so no line here rests on them."
+  "not_among_these_runs": "The sprite check and the font comparison, which the Gate 2 file drew on, are not among the December 9 files, so no line here rests on them.",
+  "token_tests": "python3 -I work/build/tests/tokens/run_token_tests.py, run by Engineer C under the build lock on December 10, 2026, token set 6.0.0-gate3.3, all six steps passed (545 tokens, 233 semantic color cells measured, 44 of 44 planted breaks caught); work/build/tests/tokens/20261106_Token-Test-Results.json"
  },
  "tested": [
   {
@@ -16,7 +17,7 @@
   },
   {
    "check": "Contrast",
-   "result": "No text measured under 4.5 to 1, or 3 to 1 for large text, outside the labeled failure plates, and no text under 13 px, at all four widths."
+   "result": "No text measured under 4.5 to 1, or 3 to 1 for large text, outside the labeled failure plates, and no text under 13 px, at all four widths. The token tests, run on December 10, 2026, found every role that carries a contrast threshold at or over it on each surface it serves."
   },
   {
    "check": "Keyboard and focus",
@@ -105,8 +106,8 @@
    "why": "Not run on this build."
   },
   {
-   "check": "Token tests and the sprite comparison",
-   "why": "Neither was among these runs. The token tests last ran on November 12, 2026, on the token release before this build’s 6.0.0-gate3.3."
+   "check": "The sprite comparison",
+   "why": "No run here drew each symbol in the page’s sprite against its master."
   },
   {
    "check": "Forced colors on the nine website and atlas pages",
@@ -122,7 +123,7 @@
   },
   {
    "check": "The five device scripts",
-   "why": "No one has run any of Rule 19.9’s five scripts. The machine these checks ran on is no iPhone, Android phone, Windows PC or Mac, and each script runs before launch."
+   "why": "iPhone with VoiceOver and Voice Control, Android with TalkBack, Windows with NVDA and its contrast themes, Mac with VoiceOver, and a browser with larger text: no one has run any of them, and Rule 19.9 runs each before launch."
   },
   {
    "check": "Safari and Firefox",

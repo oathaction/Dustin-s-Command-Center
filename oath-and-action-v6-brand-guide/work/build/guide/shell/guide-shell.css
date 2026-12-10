@@ -193,6 +193,11 @@ main:focus { outline: none }
    than the column. The size stops at 20vw, which never binds at the default text size from 320 px up (the title
    style's floor is 56 px, 20vw is 64 px at 320), and still lets the line grow with the reader's text. */
 .tagline { font-size: min(var(--oa-type-title-font-size), 20vw); overflow-wrap: break-word }
+/* Apply 1 (FE6-23): from 320 to 359 px the 56 px line broke as "A country / that / answers to / its people.", with
+   "that" alone. Under 22.5em the size follows the window, so "that answers" holds one line and the line breaks as it
+   does at 390 px. Measured in Chromium: the three-line break holds up to 15.47vw at every width from 320 to 359 px
+   (49.5 px at 320); 15.25vw leaves a margin, 48.8 px at 320 and 54.7 px at 359. The locked words do not change. */
+@media (max-width: 22.49em) { .tagline { font-size: min(var(--oa-type-title-font-size), 15.25vw) } }
 .pillars { margin: var(--oa-space-600) 0 0; font: var(--oa-type-intro); font-weight: var(--oa-font-weight-semibold); text-wrap: balance }
 .pillars .nw { white-space: nowrap }
 .pillars .arr { color: var(--ink-2); font-weight: var(--oa-font-weight-regular); margin-inline: .1em }

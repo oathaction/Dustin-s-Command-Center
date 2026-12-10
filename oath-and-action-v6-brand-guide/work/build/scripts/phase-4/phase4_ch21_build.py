@@ -1211,7 +1211,7 @@ VIEW_WORDS = {
     # reader meets once it is open, and the words each row's line carries while it is closed
     'fold': 'Show each page at full length',
     'fold_open': 'Each page below now runs to its foot. Close this row to see the first screens again.',
-    'fold_row': 'first screen, ',
+    'fold_row': 'first screen, ', 'fold_rows': 'first screens, ',
 }
 
 WCAG = {
@@ -1690,8 +1690,9 @@ def rows(aid, layout, folded=False):
         views, scale = ' · '.join(view_words(v, aid) for v in r), scale_words(aid, r)
         if not (folded and crop_class(r)):
             return views + scale
-        words = f'<span class="fs">{VIEW_WORDS["fold_row"]}</span>'
-        return f'{views}, {words}{scale[2:]}' if scale else f'{views}<span class="fs">, {VIEW_WORDS["fold_row"].rstrip(", ")}</span>'
+        said = VIEW_WORDS['fold_rows' if len(r) > 1 else 'fold_row']     # a row of several frames takes the plural
+        words = f'<span class="fs">{said}</span>'
+        return f'{views}, {words}{scale[2:]}' if scale else f'{views}<span class="fs">, {said.rstrip(", ")}</span>'
     return ''.join(f'<div class="{row_class(aid, r, layout)}{" " + crop_class(r) if folded and crop_class(r) else ""}">'
                    f'<p class="lab">{line(r)}</p>{app(aid, " ".join(r))}{wide_lines(aid, r)}</div>' for r in layout)
 

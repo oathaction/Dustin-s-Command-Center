@@ -740,7 +740,11 @@
     });
     // Escape empties a field that holds text; in the menu the dialog then stays open, and the next Escape closes it
     input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && input.value) { e.preventDefault(); escAt = Date.now(); reset(); } });
-    if (box) box.addEventListener('cancel', function (e) { if (input.value || Date.now() - escAt < 300) { e.preventDefault(); if (input.value) reset(); } });
+    // (the dialog's own cancel is held back in the same case alone, since browsers differ on what the key event stops;
+    // with focus anywhere else in the menu, Escape closes it at once)
+    if (box) box.addEventListener('cancel', function (e) {
+      if (Date.now() - escAt < 300 || (document.activeElement === input && input.value)) { e.preventDefault(); if (input.value) reset(); }
+    });
     clear.addEventListener('click', reset);
     if (panel) {
       input.addEventListener('focus', function () { if (input.value.trim()) show(true); });
@@ -761,6 +765,9 @@
     if (i < 0) return;
     waiting.splice(i, 1);
     ch.classList.add('oa-live');
+    // sized twice, as a page with no aid sizes every frame (at the start, and again when the fonts are ready): a
+    // flowing stage that breaks out over the rail gives back, on the second pass, the width it took on the first
+    sizeFrames(ch);
     measure(ch);
     if (!waiting.length) {
       rootEl.classList.remove('oa-loading');

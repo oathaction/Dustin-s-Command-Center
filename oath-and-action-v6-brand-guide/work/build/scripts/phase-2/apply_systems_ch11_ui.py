@@ -566,7 +566,7 @@ def stepper(ctx, m, live=True):
         f'.ui .cl .nx{{justify-content:flex-end}}'
         f'.cl svg[hidden]{{display:none}}')
     rise = 'they rise' if plural(first) else 'it rises'
-    start = (f'Start at {first[0].lower() + first[1:]}, and suppose {rise}. Press Play, or Next step to follow one '
+    start = (f'Start at the {first[0].lower() + first[1:]}, and suppose {rise}. Press Play, or Next step to follow one '
              f'connection at a time.')
     data = json.dumps(steps, ensure_ascii=False, separators=(',', ':'))
     head = (f'<p class="k">From our systems atlas, Loop {LOOP_ID}</p><p class="t">“{title}”</p><p class="gd">{LOOP_GRADE}</p>'

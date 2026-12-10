@@ -546,7 +546,7 @@ MATRIX = [
     ('Documents', 'A PDF carries its tags, title, language, heading order, table headers and alt text',
      'veraPDF with the PDF/UA-1 profile on every reading PDF, then a person reads the order of the tags and each picture’s alt',
      '1.1.1, 1.3.1, 1.3.2, 2.4.2, 3.1.1',
-     '<code>verapdf -f ua1 --format xml your-file.pdf</code>, which lists each failed rule and stops with an error when one fails.'),
+     '<code>verapdf -f ua1 --format xml your-file.pdf</code>, which lists each rule a file fails.'),
     ('Email', 'An issue keeps its words with pictures off, in the dark scheme and at 200 percent',
      'A script counts the words lost with pictures off and measures the text’s contrast in the light scheme, and a person reads the three captures',
      '1.1.1, 1.4.4, 1.4.5', ''),

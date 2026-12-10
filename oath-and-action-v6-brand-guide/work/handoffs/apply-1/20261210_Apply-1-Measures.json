@@ -62,7 +62,7 @@
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
-  "work/build/guide/specimens/manifest-systems.json": 92262,
+  "work/build/guide/specimens/manifest-systems.json": 91342,
   "work/build/guide/specimens/s-26-token-table.html": 382677,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
@@ -207,24 +207,24 @@
   "work/build/guide/chapters/18-components.json": 115859,
   "work/build/guide/code/c-18-download.html": 1446,
   "work/build/guide/specimens/manifest-components.json": 12944,
-  "work/build/guide/specimens/s-19-results.html": 6645,
+  "work/build/guide/specimens/s-19-results.html": 6761,
   "work/build/guide/specimens/manifest-accessibility.json": 9251,
   "work/build/guide/chapters/19-accessibility.json": 22961,
   "work/build/guide/chapters/22-newsletter-and-email.json": 42267,
   "work/build/guide/specimens/manifest-newsletter.json": 18244,
   "work/build/guide/chapters/24-reports.json": 40303,
   "work/build/guide/specimens/manifest-reports.json": 13108,
-  "work/build/guide/specimens/s-20-6-correct.html": 3570,
-  "work/build/guide/specimens/s-20-7-correct.html": 3633,
-  "work/build/guide/specimens/s-20-8-correct.html": 3648,
+  "work/build/guide/specimens/s-20-6-correct.html": 3571,
+  "work/build/guide/specimens/s-20-7-correct.html": 3634,
+  "work/build/guide/specimens/s-20-8-correct.html": 3649,
   "work/build/guide/specimens/manifest-web.json": 16486,
   "work/build/guide/chapters/20-web.json": 45786,
   "work/build/guide/specimens/s-02-holds.html": 9209,
   "work/build/guide/chapters/21-atlas.json": 55948,
-  "work/build/guide/specimens/s-21-home.html": 3029,
-  "work/build/guide/specimens/s-21-reform.html": 3043,
-  "work/build/guide/specimens/s-21-register.html": 3045,
-  "work/build/guide/specimens/s-21-loop.html": 3037,
+  "work/build/guide/specimens/s-21-home.html": 3030,
+  "work/build/guide/specimens/s-21-reform.html": 3044,
+  "work/build/guide/specimens/s-21-register.html": 3046,
+  "work/build/guide/specimens/s-21-loop.html": 3038,
   "work/build/guide/specimens/s-21-14-correct.html": 2648,
   "work/build/guide/specimens/manifest-atlas.json": 18667,
   "work/build/guide/specimens/s-24-1-correct.html": 2325,
@@ -238,8 +238,73 @@
   "work/build/guide/specimens/s-11-12-correct.html": 9474,
   "work/build/guide/specimens/s-11-2-correct.html": 6317,
   "work/build/guide/specimens/s-19-opener.html": 1311,
-  "work/build/guide/specimens/s-19-matrix.html": 10839,
-  "work/build/guide/specimens/s-19-devices.html": 6531
+  "work/build/guide/specimens/s-19-matrix.html": 10806,
+  "work/build/guide/specimens/s-19-devices.html": 6531,
+  "work/build/guide/chapters/05-color.json": 34993,
+  "work/build/guide/chapters/06-type.json": 28243,
+  "work/build/guide/chapters/07-layout.json": 18597,
+  "work/build/guide/specimens/s-05-1-correct.html": 7064,
+  "work/build/guide/specimens/s-05-1-failure.html": 7147,
+  "work/build/guide/specimens/s-05-2-correct.html": 5099,
+  "work/build/guide/specimens/s-05-2-failure.html": 3469,
+  "work/build/guide/specimens/s-05-3-correct.html": 4665,
+  "work/build/guide/specimens/s-05-3-corrective.html": 6235,
+  "work/build/guide/specimens/s-05-3-failure.html": 5437,
+  "work/build/guide/specimens/s-05-4-correct.html": 8287,
+  "work/build/guide/specimens/s-05-4-failure.html": 2113,
+  "work/build/guide/specimens/s-05-5-correct.html": 4376,
+  "work/build/guide/specimens/s-05-5-failure.html": 4725,
+  "work/build/guide/specimens/s-05-6-correct.html": 4699,
+  "work/build/guide/specimens/s-05-6-failure.html": 1634,
+  "work/build/guide/specimens/s-05-7-correct.html": 8337,
+  "work/build/guide/specimens/s-05-7-failure.html": 2310,
+  "work/build/guide/specimens/s-05-ask.html": 3178,
+  "work/build/guide/specimens/s-05-opener.html": 2445,
+  "work/build/guide/specimens/s-05-pairs.html": 12215,
+  "work/build/guide/specimens/s-05-palette.html": 4455,
+  "work/build/guide/specimens/s-05-roles.html": 17838,
+  "work/build/guide/specimens/s-06-1-correct.html": 3093,
+  "work/build/guide/specimens/s-06-1-failure.html": 1941,
+  "work/build/guide/specimens/s-06-10-correct.html": 1061,
+  "work/build/guide/specimens/s-06-10-failure.html": 1552,
+  "work/build/guide/specimens/s-06-2-correct.html": 7920,
+  "work/build/guide/specimens/s-06-2-failure.html": 1414,
+  "work/build/guide/specimens/s-06-3-correct.html": 2009,
+  "work/build/guide/specimens/s-06-3-failure.html": 1404,
+  "work/build/guide/specimens/s-06-4-correct.html": 1130,
+  "work/build/guide/specimens/s-06-4-failure.html": 1593,
+  "work/build/guide/specimens/s-06-5-correct.html": 3183,
+  "work/build/guide/specimens/s-06-5-failure.html": 3651,
+  "work/build/guide/specimens/s-06-6-correct.html": 1131,
+  "work/build/guide/specimens/s-06-6-failure.html": 1596,
+  "work/build/guide/specimens/s-06-7-correct.html": 1403,
+  "work/build/guide/specimens/s-06-7-failure.html": 1848,
+  "work/build/guide/specimens/s-06-8-correct.html": 987,
+  "work/build/guide/specimens/s-06-8-failure.html": 1142,
+  "work/build/guide/specimens/s-06-9-correct.html": 1112,
+  "work/build/guide/specimens/s-06-9-failure.html": 1576,
+  "work/build/guide/specimens/s-06-artboards.html": 4051,
+  "work/build/guide/specimens/s-06-opener.html": 2782,
+  "work/build/guide/specimens/s-07-1-correct.html": 4696,
+  "work/build/guide/specimens/s-07-1-failure.html": 2522,
+  "work/build/guide/specimens/s-07-2-correct.html": 6113,
+  "work/build/guide/specimens/s-07-2-failure.html": 2376,
+  "work/build/guide/specimens/s-07-3-correct.html": 2978,
+  "work/build/guide/specimens/s-07-3-failure.html": 3403,
+  "work/build/guide/specimens/s-07-4-correct.html": 2006,
+  "work/build/guide/specimens/s-07-4-failure.html": 2471,
+  "work/build/guide/specimens/s-07-5-correct.html": 2023,
+  "work/build/guide/specimens/s-07-5-failure.html": 1191,
+  "work/build/guide/specimens/s-07-6-correct.html": 1890,
+  "work/build/guide/specimens/s-07-6-failure.html": 1794,
+  "work/build/guide/specimens/s-07-opener.html": 6291,
+  "work/build/guide/specimens/s-07-spans.html": 2296,
+  "work/handoffs/phase-2/20261106_Stage-A-Systems-Measurements.json": 86399,
+  "work/build/guide/specimens/s-11-16-correct.html": 6954,
+  "work/build/guide/specimens/s-11-16-failure.html": 4120,
+  "work/build/guide/shell/guide-shell.css": 91571,
+  "work/build/guide/shell/guide-shell.js": 50341,
+  "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144
  },
  "rows": [
   {
@@ -1329,6 +1394,154 @@
      "path": "work/build/guide/specimens/manifest-systems.json",
      "before": 93614,
      "after": 92262
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:58:05Z",
+   "owner": "EC",
+   "label": "FE10-03, the token tests' line (run December 10) and the editor's device row; B14, the Documents row's command in the editor's words",
+   "bytes": 83,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-results.html",
+     "before": 6645,
+     "after": 6761
+    },
+    {
+     "path": "work/build/guide/specimens/s-19-matrix.html",
+     "before": 10839,
+     "after": 10806
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:58:05Z",
+   "owner": "EC",
+   "label": "B33, 'first screens' on a row of several frames (chapters 20 and 21)",
+   "bytes": 7,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-20-6-correct.html",
+     "before": 3570,
+     "after": 3571
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-7-correct.html",
+     "before": 3633,
+     "after": 3634
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-8-correct.html",
+     "before": 3648,
+     "after": 3649
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-home.html",
+     "before": 3029,
+     "after": 3030
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-reform.html",
+     "before": 3043,
+     "after": 3044
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-register.html",
+     "before": 3045,
+     "after": 3046
+    },
+    {
+     "path": "work/build/guide/specimens/s-21-loop.html",
+     "before": 3037,
+     "after": 3038
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:00:21Z",
+   "owner": "ES",
+   "label": "FE13-03 (Rule 05.7's shapes), FE10-04 (s-05-6-correct's sentence) with the editor's FE2-14, FE2-12 and B37 font words, through the systems chain",
+   "bytes": 240,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/06-type.json",
+     "before": 28137,
+     "after": 28243
+    },
+    {
+     "path": "work/build/guide/specimens/s-05-5-correct.html",
+     "before": 4375,
+     "after": 4376
+    },
+    {
+     "path": "work/build/guide/specimens/s-05-5-failure.html",
+     "before": 4724,
+     "after": 4725
+    },
+    {
+     "path": "work/build/guide/specimens/s-05-7-correct.html",
+     "before": 7301,
+     "after": 8337
+    },
+    {
+     "path": "work/build/guide/specimens/s-06-opener.html",
+     "before": 2766,
+     "after": 2782
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 92262,
+     "after": 91342
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:01:42Z",
+   "owner": "EC",
+   "label": "FE13-16 (d), Rule 11.16's start line takes 'the' (the editor's entry 32)",
+   "bytes": 8,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-11-16-correct.html",
+     "before": 6950,
+     "after": 6954
+    },
+    {
+     "path": "work/build/guide/specimens/s-11-16-failure.html",
+     "before": 4116,
+     "after": 4120
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:07:44Z",
+   "owner": "ES",
+   "label": "the shell pass (FE6-07, FE6-19, FE6-23, FE10-14, FE10-15, FE10-21, FE13-03, FE13-09), B33's search, B15's style, FE6-05's loading aid: the shell's two source files, comments included",
+   "bytes": 27142,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 76184,
+     "after": 91571
+    },
+    {
+     "path": "work/build/guide/shell/guide-shell.js",
+     "before": 38586,
+     "after": 50341
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:07:44Z",
+   "owner": "ES",
+   "label": "FE13-11: the demo front page's fourth route (a fixture, never on the guide's page)",
+   "bytes": 517,
+   "files": [
+    {
+     "path": "work/build/guide/shell/fixtures/where-to-start-demo.json",
+     "before": 1627,
+     "after": 2144
     }
    ]
   }
