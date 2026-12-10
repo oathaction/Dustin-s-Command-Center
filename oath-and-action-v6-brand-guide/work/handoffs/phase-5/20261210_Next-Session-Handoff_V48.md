@@ -1,0 +1,172 @@
+# Handoff for the next session: Oath & Action Edition 06 (forty-eighth handoff, December 10)
+
+Written December 10, 2026 (UTC), in the fresh-eyes elevation review session, at its stop for Dustin's answers. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-5/20261209_Next-Session-Handoff_V47.md`. V5's sections 3 to 5, section 3 of V8 to V47, and section 3 below hold together. This session logged DR-458 to DR-464 and D5-01 to D5-26 when this draft was saved; the change ledger runs to C-301 when this draft was saved. The D5 series continues in the next chat. The next chat is Apply 1 if Dustin approves the plan, and chat 17 (work tracker row `c15`) if he declines it.
+
+## 1. Where things stand
+
+**The fresh-eyes elevation review is done and waits on Dustin's answers.** He asked for it after Gate 4 (DR-458): thirteen outside specialists, each a separate agent on the session's model, read the whole rebuild cold and then with the record. Its report is `work/ledger/20261209_Fresh-Eyes-Elevation-Report.md`. Its board is `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html` (its file; the page was not yet published when this draft was saved) (no version yet), private.
+
+**What the review holds:**
+- 271 findings, each with one outcome by script (`fe_synthesis.py --check`): 47 inside approved scope in the guide's own chapters and shell, 44 inside scope inside an approved export, 2 answers Dustin has already given (DR-291, DR-379), 149 in 39 named decisions on approved work (B01 to B39), 7 in 6 named decisions on locked identity (C1 to C6), 3 for his finishing pass, 15 held for another step, 4 declined with a reason.
+- Ten moves, a scorecard of 33 items with the creative director's forecast, and the register's triage of 381 rows by the register analyst (99 already fixed, 35 to elevate now, 142 for the finishing pass, 74 to decline, 31 that need Dustin's word).
+- The creative director read the synthesis as red team: 20 decisions accepted, 21 changed, one refused (B36, the Act icon as a raised palm), B20 left to Dustin. The editor read the report (108 rows, all placed).
+
+**What Dustin decides.** The report's section 8, and the board's first panel. One reply takes every recommendation:
+
+> Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35, B37 to B39 and C1 to C6 as recommended; B20, option __.
+
+Seven decisions hold a choice with a studio pick (B02, B04, B13, B16, B25, B29, B32). B34 is held. B36 is not recommended and sits outside the reply line. B20, the editor's disclosure, is his alone, with four options; "as recommended" never reaches it (D4-428, D5-22).
+
+**His answers.** Not given when this draft was saved. This handoff was saved as a draft while the board's builders were still drawing, so that a restart loses nothing. If no later commit finishes it, the next chat finishes the board (the builders' notes in `work/handoffs/fresh-eyes/` say what each drew), publishes it privately and stops for Dustin's answers before any apply work.
+
+**Nothing built has changed.** No chapter, generator, kit file, spec, export or the chapters page moved. Version 21 stands as the page of record (`work/boards/phase-4/chat-16/20261209_Guide-Preview-V21.html`, 15,400,150 bytes, 599,850 under 16 MB). Every proposal on the board is a studio sketch from a scratch copy.
+
+**The apply pass is larger than one chat.** The report's section 7 proposes three apply chats before chat 17, and Dustin approves that plan, or changes it, with his answers.
+
+## 2. Next, in order
+
+### A. Opening, for any next chat
+On "Oath & Action Brand Polish - Round 2": `get_environment`, the branch fetched, the setup script's tools proved, the three key tests, a strict build matching version 21's page of record (only the colophon's build time may differ), the browser gate copied from `work/build/scripts/phase-4/browsers_gate.sh` into scratch and proved. If the decision log holds no row after DR-464, Dustin's answers come first: take them from his first message, or ask for them with the reply line above, and log them from DR-465 before any plan. Then post the plan for the chat, with any questions, and wait for his go.
+
+### B. The three apply chats, as the report's section 7 sets them
+Only what Dustin approved is made. A decision he did not name stays a proposal, and its findings stay in the register.
+
+| Chat | What it makes | Ends with |
+|---|---|---|
+| Apply 1: words, rules and the shell | Package A in the guide's chapters; the two answers already given (DR-291, DR-379); B11, B12, B14, B15, B17 to B19 but S25, B21's rule rows, B33, B37; the shell pass; B20's sentence in Rules 01.22 and 01.23 if he picks option 2 | A strict build and the quick check |
+| Apply 2: the kit's screens | B01 to B10, B16, B23, B31, B32, B38, and package A inside the web, atlas, social and video exports; B20's bio inside the About page if he picks option 4 | Chapters 20 to 23's run orders; the closing checks |
+| Apply 3: print and identity | B13, B24 to B30, B35, B39, package C, and package A inside the report and print exports; B20's line or new subject if he picks option 2 or 3 | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check (`--no-captures`); `closing_checks.cjs --guide`; the creative director's rescore; version 22 by patch to https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF |
+
+**The specification for each change** is the finding's own `elevation` cell in `work/handoffs/fresh-eyes/20261209_Synthesis-Map.json` (470 KB; query it by ID or by decision with a short script, never read it whole), as the report's section 5 tables list them, with three later layers that govern where they differ: the creative director's verdict and "what the board must show" for the decision (`20261209_CD-Synthesis-Review.md`, section 3), the editor's repairs to proposed words (`20261209_Editor-Notes.md`, section 2), and Dustin's answer. The board's sketches show one way each change can be drawn; the builders' notes say how each was made and where a reviewer's measure did not fit, and their scratch changes are saved as patches (section 3).
+
+**Rules of the apply pass** (the prompt's step 7 and the report's sections 7 and 8):
+- Every change goes through a generator, a words module, a kit spec or a renderer, never an output file. One writer per file.
+- Measure each change to a chapter before it lands. If the measured net total passes 150,000 bytes, stop and report; these wait in this order: B34 (held already), B39's three covers, B03's About page as a plate (its rule rows and export kept), B28's two slide layouts. B26 wraps r in display lines of 32 px and larger alone unless a measure shows the wider form fits.
+- Every kit chapter's run order reruns after a renderer changes, and every export no answer names is proved byte for byte (build a press PDF alone, MS16b-2). B26 lands last in its chat, alone, with a pixel comparison that shows only headlines moved. C4 moves fourteen files, so every export that draws ampersand B is proved by pixels.
+- Locked identity (C1 to C6): the original master stays in force until the answer is logged, and the proposed masters in `work/boards/fresh-eyes/proposed-masters/` are proposals, never the masters themselves.
+- Facts a reviewer wrote from memory are marked "for the research lead" in the map; the research lead reads the record before a word prints. No fact in the report was verified online.
+- Words that commit the publication wait for Dustin's own: the correction sentence on the brief's page 19 (B24) and every slot of the About page (B03), which holds no invented funder.
+- Each chat ends with the register's rows for anything flagged and not made (DR-282), the ledgers, the tracker and a handoff.
+
+### C. Chat 17, after the apply chats
+V47's section 2 holds as written (Gate 4's answers G4-06, G4-07 and G4-09, the items set for Phase 5, the one data refresh, tokens 6.0.0, the export links, the package's first build), with these changes if Dustin approves the plan:
+- It gains the chart pass: B21's title pass, B22's redraws, and chart S25's title with H09's sentence (the first exception to DR-64 after DR-255's, so it goes to Phase 5 board 1 by name). Every moved chart is shown before and after on Phase 5 board 1.
+- The number form (G4-09) runs after the apply chats, so it reads the new words; run `number_form_count.py` again first, since its 147 places will have moved.
+- The card with a hinge headline (DR-372) takes the cropped ampersand B for first frames with it (FE1-12).
+- Tokens 6.0.0 gains a higher-contrast block (FE10-11) and a plain header (FE13-14), each by name there.
+- Its strict build matches version 22, the apply pass's page of record, in place of version 21.
+
+### D. If Dustin declines the plan
+Chat 17 runs as V47 set it, from version 21. The review's findings stay in the register's fresh-eyes section for chat 19's sort and his finishing pass.
+
+## 3. Working notes added this chat
+
+- **The evidence pack is scratch and is rebuilt by script.** `work/build/scripts/fresh-eyes/fe_capture.cjs` (every plate at 1440 px light at 2x, 390 px light at 2x and 1440 px dark at 1x; `CH=03,04` limits it), `fe_capture_web.cjs` (the nine web and atlas exports at four widths in both themes, their states, the guide's first screens, the identity masters) and `fe_pack.py` (reading tiles of 1,568 px or less, PDF pages, text extracts, the index). About 70 minutes on 4 cores, 1.7 GB.
+- **Chart plates draw as they scroll into view and grow.** A capture that sizes the viewport before the plate has drawn cuts it short: 97 plates were cut on the first run (D5-09). `shot()` scrolls first, waits until the height is steady, sizes the viewport to the plate and shoots again if the plate grew.
+- **The guide's own page is light only** (D2-1133). Plates flip to Charcoal under `data-oa-theme="dark"`; a "dark" capture of the shell is a copy of the light one (D5-12).
+- **Reading pictures stay at 1,568 px a side or less.** `crop.py` cuts and enlarges a region; a contact sheet of thumbnails reads a whole board in a few pictures.
+- **A cold read before the record works.** Part 1 of the reviewers' brief is its first 70 lines; each reviewer wrote "First impressions" from its cold-read list before it read the rubric, the settled list or the record. Thirteen ran in parallel inside an hour once the pack existed, 15 to 28 minutes each.
+- **A synthesis by script keeps every count honest.** `fe_findings.py` checks each review's form; `fe_synthesis.py` gives every finding one outcome and fails on an unmapped ID; `fe_report_fill.py` fills the report's tables from it, so no count is typed. Python strings in `fe_synthesis.py` hold real curly apostrophes: a patch that writes `’` as six characters will not match.
+- **Measure a proposed headline before recommending it.** The first draft recommended a poster headline at a size the sheet cannot hold; the creative director measured it with the kit's own font file (D5-20).
+- **Name every decision a bundle touches.** Search the decision log for the rule number and the piece before a recommendation goes to Dustin: DR-372, DR-425 and DR-330 were each missing from a first draft, and DR-330 made the card keyline's floor locked identity (C6).
+- **A settled answer reopened is set apart with its whole record.** B20 carries DR-100's second sentence, DR-357 as the studio's own recommendation, and four options; the reply line names it apart.
+- **A container restart stops background agents.** Each resumed from its own transcript by a message to its agent id (names no longer resolve). The repository and scratch survived this time; commit and push agents' files as they write, since scratch is not promised.
+- **Sketch patches are saved.** Not yet saved when this draft was written; the builders' scratch copies are under the session's scratch folder, `fe/sketch/<screens|print|identity>/`.
+- **The UTC date turned to December 10 during the session.** Files named in a brief written on December 9 keep that date; files first written after midnight UTC take December 10.
+- **Agents this chat:** thirteen reviewers (two resumed once for more findings), the creative director (one run so far), the editor (one run so far), the design director as three board builders (one run each, resumed once after the restart). The board went up after the main session read a contact sheet of every picture.
+
+## 4. Starting prompts
+
+### The next chat: Apply 1
+
+```
+I'm continuing the Oath & Action Edition 06 brand guide rebuild. All work is on the branch claude/friendly-brahmagupta-tonmfa in the oathaction/Dustin-s-Command-Center repo, in the folder oath-and-action-v6-brand-guide/. Fetch that branch and work from it. Keep committing and pushing to it unless I say otherwise.
+
+I approved Gate 4 in chat 16b (G4-01 to G4-11). A fresh-eyes elevation review then ran in its own session (DR-458 to DR-464): thirteen outside reviewers, a synthesis, the creative director's red team and an elevation board at `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html` (its file; the page was not yet published when this draft was saved). This chat is Apply 1, the first of three apply chats that make my answers before chat 17, as handoff V48 sets it: package A in the guide's chapters, the two answers I had already given (DR-291, DR-379), decisions B11, B12, B14, B15, B17 to B19 but chart S25, B21's rule rows, B33 and B37, and the shell pass.
+
+My answers on the fresh-eyes board:
+[PASTE YOUR REPLY LINE HERE. One reply that takes every recommendation: "Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35, B37 to B39 and C1 to C6 as recommended; B20, option __."]
+If the decision log already holds my answers (rows from DR-465), read them there. If it does not, log them from DR-465 before anything else. Make only what I approved. A decision I did not name stays a proposal, and its findings stay in the register.
+
+This work sits between Gate 4 and Phase 5's first chat. Follow CLAUDE.md. Read the ledgers and work/ledger/20261209_Fresh-Eyes-Elevation-Report.md in full, then section 9 of work/ledger/20261209_Gate-4-Report.md. Phase 5's own work (my Gate 4 answers G4-06, G4-07 and G4-09, the data refresh, tokens 6.0.0, the export links and the package) stays with chat 17.
+
+Outcome. The guide's chapters and shell carrying Apply 1's changes: a strict build with 0 warnings, each change measured in bytes before it lands, the quick check passed, the ledgers, the register and the work tracker current, and handoff V49 with Apply 2's starting prompt. Inputs: everything in work/build/; the report; the synthesis map (work/handoffs/fresh-eyes/20261209_Synthesis-Map.json, queried by script and never read whole); the creative director's review, the editor's notes and the board builders' notes in work/handoffs/fresh-eyes/. Skip: every kit renderer, spec and export (Apply 2 and Apply 3), every chart title and redraw (chat 17), and anything my answers did not name. Verify: the strict build, the quick check, a text diff of the built page that shows only the named words moved, and Tested and Not tested as separate lists.
+
+Before you do anything else, read these in order:
+1. oath-and-action-v6-brand-guide/CLAUDE.md (the studio rules), then its start-of-session reading list: the decision log (from "## Gate 4, approved by Dustin" to the end, which closes with "## Fresh-eyes elevation review"; read the DR rows and that section's main-session rows in full and search the rest), the change ledger (to the last C row), the open questions, and the fresh-eyes report in full.
+2. oath-and-action-v6-brand-guide/work/handoffs/phase-5/20261210_Next-Session-Handoff_V48.md, then section 3 of V5 to V47's handoffs, the creative director's review (work/handoffs/fresh-eyes/20261209_CD-Synthesis-Review.md, section 3), the editor's notes (work/handoffs/fresh-eyes/20261209_Editor-Notes.md, section 2), the reviewers' brief (work/handoffs/fresh-eyes/20261209_Fresh-Eyes-Brief.md, the form for this chat's briefs), and the fresh-eyes section of the deferred fixes register (work/ledger/20261116_Deferred-Fixes-Register.md).
+
+This session should run on the "Oath & Action Brand Polish - Round 2" environment (DR-300). Its setup script installs Ghostscript, veraPDF, the build packages and brotli, and retries apt-get update when a mirror is mid-sync (DR-410, D4-1343, D4-1370); prove each tool at the opening. Data keys are saved there; this chat needs none. Never ask me to paste a key into the chat.
+
+Nonpartisan means one standard of evidence for everyone, with findings reported as the record shows them, even when they fall more on one side (DR-93). Never manufacture balance. No reader tests with real people before launch (DR-202): every audience reading is simulated and labeled simulated.
+
+Settled and not to be changed: the locked identity of Master Brief section 3; the Civic Line icons (DR-144) with the redraws and new drawings I approved (DR-156 to DR-182, DR-207 to DR-211, DR-216, DR-217); Reforms R-01 and R-02 like every other reform (DR-223); the atlas visual system (DR-36); the chart system (Explainer on Newsprint with diverging pair B, DR-52 to DR-61); the chapter 14 coverage plan and build order (DR-62, DR-63); the chart rules of DR-64, with DR-255's one exception; chapter 02's writing rules (DR-73 to DR-83); chapters 01 to 15, 17 to 19 and 26 as approved at Gates 2 and 3; chapters 16 and 20 to 25, the application kit and its exports as approved at Gate 4 (G4-01); and every answer I have given from DR-95 on, including DR-225 to DR-464, my Gate 3 and Gate 4 decisions and my board answers. Each of these changes only where my fresh-eyes answers name the change. Size allocations move as content needs; only the page's 16 MB is fixed (DR-271). If the apply pass's measured net total passes 150,000 bytes, stop and report before going on, as the report's section 7 sets it.
+
+The handles and the web address stay labeled Illustrative while the newsletter and website are on hold (G4-03). Generated images stay narrow (G3-08). Words that commit the publication wait for my own: the correction sentence and every slot of the About page.
+
+Every fix flagged and not made goes into the deferred fixes register before you hand off (DR-282). My finishing pass from it sits inside Phase 5, after the reviews and before the one full verification run (DR-454).
+
+The guide stays one file.
+
+The bar for everything: a finished brand and guide that look like the work of the best branding and design firm in the world, and that resonate with the public. Use specialized agents, red team reviews and the creative director's scoring, as the handoffs describe.
+
+How to work with me:
+- Ask me the questions a good analyst would ask, post a short plan, and wait for my go before building anything new.
+- Make routine calls yourself and log them; the D5 series continues.
+- Show me boards to review at each stage.
+- End every reply with a change log: files created, files modified, and where they live.
+- Follow the writing rules in CLAUDE.md and chapter 02. No em dashes.
+- Never touch source/ or anything I didn't name.
+- Move as fast as quality allows, keep agent runs lean since I am on paid credits, and tell me when this chat should hand off to a new one.
+- When you hand off, put the next chat's starting prompt in your last reply in a code block, ready to copy and paste, as well as in the handoff file.
+```
+
+### Chat 17, after the apply chats (revised from V47)
+
+```
+I'm continuing the Oath & Action Edition 06 brand guide rebuild. All work is on the branch claude/friendly-brahmagupta-tonmfa in the oathaction/Dustin-s-Command-Center repo, in the folder oath-and-action-v6-brand-guide/. Fetch that branch and work from it. Keep committing and pushing to it unless I say otherwise.
+
+I approved Gate 4 in chat 16b (G4-01 to G4-11), and Phase 5 is active. A fresh-eyes elevation review then ran (DR-458 to DR-464), and three apply chats made my answers on its board; version 22 is the page of record. This is chat 17, Phase 5's first chat, as the latest handoff sets it: my Gate 4 answers made (R16-13's chart label slot, CL16-1's PDF/UA step for the LinkedIn document, and the number form, which now reads the apply pass's words), the items already set for Phase 5, the chart pass my fresh-eyes answers approved (B21's titles, B22's redraws, and chart S25's title with H09's sentence), the one data refresh, tokens 6.0.0, the export links pointed into the package, and the package's first build.
+
+This is Phase 5 of the Oath & Action Edition 06 commission. Follow CLAUDE.md. Read the ledgers, work/ledger/20261209_Gate-4-Report.md and section 7 of work/ledger/20261209_Fresh-Eyes-Elevation-Report.md, then Master Brief sections 20 to 24. Work only within the approved Phase 5 proposal and my fresh-eyes answers.
+
+Gate 4 decisions: "Gate 4: items A1 to A5 and C1 as recommended; and by name, items B1, B2, B3 and B4 as recommended." (G4-01 to G4-11 in the decision log; the report's section 9 is the approved proposal, with my finishing pass inside Phase 5 before the one full verification run.) My fresh-eyes answers are in the decision log from DR-465.
+
+Outcome. The three final deliverables in deliverables/, named with the execution date:
+1. YYYYMMDD_Oath-And-Action-Brand-Guide_V6.html, one self-contained file under 16 MB
+2. oath-and-action-v6-asset-package/, structured as in Master Brief section 20, with the asset index and the AI builder implementation brief
+3. YYYYMMDD_Oath-And-Action-V6-Change-And-Validation-Report.md
+Inputs: everything in work/build/, the ledgers and the gate reports. Skip: no new design work beyond fixes found in verification; a PDF of the guide only if I ask for one. Verify: run the full matrix in Master Brief section 22 on the final file and package, and show completed checks and checks the environment could not run as separate lists.
+
+Before you do anything else, read these in order:
+1. oath-and-action-v6-brand-guide/CLAUDE.md (the studio rules), then its start-of-session reading list: the decision log (from "## Gate 3, approved by Dustin" to the end; read the DR and G4 rows and the last chat's main-session rows in full and search the rest), the change ledger (to the last C row), the open questions, and the Gate 4 report (work/ledger/20261209_Gate-4-Report.md) in full.
+2. The latest handoff in oath-and-action-v6-brand-guide/work/handoffs/phase-5/ (the highest V number), then section 2 of V47 and V48, section 3 of V5 to the latest, chat 16b's brief (work/handoffs/phase-4/20261209_Chat-16b-Brief.md, the form for this chat's briefs), the Phase 5 prompt (brief/phase-prompts/20261020_V6-Phase-5-Assembly-Assets-And-Verification.md), Master Brief sections 5, 6 and 18 to 24, the Gate 2 report's section 9 on the data refresh, and the deferred fixes register (work/ledger/20261116_Deferred-Fixes-Register.md): the sections for chats 16 and 16b with Gate 4's answers, the fresh-eyes section, and its rows named for Phase 5.
+
+This session should run on the "Oath & Action Brand Polish - Round 2" environment (DR-300). Its setup script installs Ghostscript, veraPDF, the build packages and brotli, and retries apt-get update when a mirror is mid-sync (DR-410, D4-1343, D4-1370); prove each tool at the opening. Data keys are saved there: the api.data.gov key for api.open.fec.gov and api.congress.gov, and the Census key as CENSUS_API_KEY. Test each with one request before use; the data refresh needs them. Never ask me to paste a key into the chat.
+
+Nonpartisan means one standard of evidence for everyone, with findings reported as the record shows them, even when they fall more on one side (DR-93). Never manufacture balance.
+
+Settled and not to be changed: the Civic Line icons (DR-144) with the redraws and new drawings I approved (DR-156 to DR-182, DR-207 to DR-211, DR-216, DR-217); Reforms R-01 and R-02 like every other reform (DR-223); the atlas visual system (DR-36); the chart system (Explainer on Newsprint with diverging pair B, DR-52 to DR-61); the chapter 14 coverage plan and build order (DR-62, DR-63); the chart rules of DR-64, with DR-255's one exception and any my fresh-eyes answers name; chapter 02's writing rules (DR-73 to DR-83); chapters 13, 14 and 15 as approved at Gate 3; chapters 16 and 20 to 25, the application kit and its exports as approved at Gate 4 (G4-01), each with only the changes my answers make by name (G4-06 to G4-09 and my fresh-eyes answers); and every answer I have given from DR-95 on, including my Gate 3 and Gate 4 decisions, my board 1, 2 and 3 answers and my fresh-eyes answers. A refreshed figure or a moved chart comes to me before and after on Phase 5 board 1. Size allocations move as content needs; only the page's 16 MB is fixed (DR-271).
+
+Phase 4 covered these channels by name, each with its own applications and specifications (DR-292): Substack, X (Twitter), Threads, Instagram, YouTube, TikTok, LinkedIn and my own website. The handles and the web address stay labeled Illustrative while the newsletter and website are on hold (G4-03).
+
+Every fix flagged and not made goes into the deferred fixes register before you hand off (DR-282). My finishing pass from it sits inside Phase 5, after the reviews and before the one full verification run (DR-454).
+
+The guide stays one file.
+
+The bar for everything: a finished product that looks like it was made by the best branding and design firm in the world. For the report and print templates in particular: exceptional, like a product from a globally renowned branding and design firm, far better than V5's. Use specialized agents, red team reviews and the creative director's scoring, as the handoffs describe.
+
+How to work with me:
+- Ask me the questions a good analyst would ask, post a short plan, and wait for my go before building anything new.
+- Make routine calls yourself and log them.
+- Show me boards to review at each stage.
+- End every reply with a change log: files created, files modified, and where they live.
+- Follow the writing rules in CLAUDE.md and chapter 02. No em dashes.
+- Never touch source/ or anything I didn't name.
+- Move as fast as quality allows, keep agent runs lean since I am on paid credits, and tell me when this chat should hand off to a new one.
+- When you hand off, put the next chat's starting prompt in your last reply in a code block, ready to copy and paste, as well as in the handoff file.
+```
+
+## 5. Change log of this chat
+
+Not final: this draft was saved before the board was published. The report's section 9 holds the session's change log so far.
