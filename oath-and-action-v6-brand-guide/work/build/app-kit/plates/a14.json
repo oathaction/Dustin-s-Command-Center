@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Loop R18, “Weakening watchdogs lowers the cost of further unilateral action” | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-09T16:01:39.221Z",
+ "written": "2026-12-10T05:51:25.032Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -629,7 +629,7 @@
   "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg": "90034ceaf3998a2d91217e452b5cbc054bfc4a56e668fd267849ba4fd6f1fef1",
   "work/build/data/v7-reconciliation-rows.json": "f26e82455bdd0da82b7b7f597cde02c5521ab0beca559469a11e22a4012dcd66",
   "work/build/data/v7-reconciliation-rows.meta.json": "37a6c4be2726290b766558403b596d142dd10cf946e5f41538dc018bce16ca57",
-  "work/build/guide/chapters/11-icons.json": "f4f8db054a489eee20a85af333489507ee47d5f7a4b9c9cf5c9a8a022c8738ee",
+  "work/build/guide/chapters/11-icons.json": "96e8fea3c115e2e304931b1c2e5af2c1933d302428dc8636d9dc8d56bbe541e2",
   "work/build/guide/code/c-18-choice.css": "37b9c4471c47cfb649dc7dbe7511f8385de28d7aa276c087d4839df4a1169061",
   "work/build/guide/code/c-18-choice.html": "9ead220c1a2fd768be9994e8d0a0a8bd4e2187b6b9957b3c984f8bced213e595",
   "work/build/guide/code/c-18-disclosure.css": "bfcb4af7f451a22307f31e58d19c231598e1a3b1f6f901a0c5705a25d01f6b5d",
@@ -650,29 +650,14 @@
   "work/build/guide/code/c-18-theme-switch.html": "e2fa99bafbc540966d4c2d4a7ff34d7043bc9605209c99fa332613b6bb7e5f37",
   "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
   "work/build/guide/code/c-18-toggle.css": "be593c8d244766953191d432d1d4df28b957b69e4aee2f67993c831421a06e9c",
-  "work/build/guide/shell/guide-shell.css": "2c702c3b2c11ef3d79c29d2b9e392e6e12b4c04b888b342b044fca665cd74080",
+  "work/build/guide/shell/guide-shell.css": "d5b2d53afb9dcf29ee44738f7b7cf1cf1dcd19464241b4c89583378b769c2a0e",
   "work/build/scripts/phase-2/atlas_concepts_common.py": "6eadcd3bc942f562f36acd06963894427cff31354b852ca5caf7ec3a96b02da5",
-  "work/build/scripts/phase-3/phase3_ch13_build.py": "aa06cabadaf134cc570cd6592b7dcefae9926fc7a1f2982f5d3beb666f5ebeab",
-  "work/build/scripts/phase-3/phase3_ch15_build.py": "daae0b33106c5ccb547482caacbb16e539f2e9861ccfec19a6b7e7118627701c",
+  "work/build/scripts/phase-3/phase3_ch13_build.py": "12d4e67928b070a84042dcb91b047a90c03796c1a3f2f231d6d995109e578f6b",
+  "work/build/scripts/phase-3/phase3_ch15_build.py": "7d5851507c9b9701759d8c879be9dc752179b0bb00f9407d3344cae571c5ad9f",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/build/tokens/tokens.json": "6aae678ab91231d60eb912b2ddf8f6632f72d9bd5971586c72cf3805bad3a4bc",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2",
   "work/handoffs/phase-3/20261111_Palette-Proposal.json": "8f86bead8cb0c7f9df535ab3558ba8befd6a1062f2f5df8ff693806499086f5f",
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
- },
- "css_pruned": {
-  "full": 79118,
-  "placed": 59149,
-  "rules_kept": 459,
-  "rules_dropped": 105,
-  "frames_same": 62
- },
- "atlas_test": {
-  "ran": "2026-12-09T16:02:56.551Z",
-  "pass": 272,
-  "fail": 0,
-  "first_fail": null,
-  "self_test": "PASS",
-  "self_test_misses": []
  }
 }
