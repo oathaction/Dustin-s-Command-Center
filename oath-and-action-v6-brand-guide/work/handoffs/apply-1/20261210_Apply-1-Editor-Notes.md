@@ -26,6 +26,7 @@ Hand-over lines, each with its time from the clock.
 - DR-473's list of short titles: written at 02:45 UTC, in its own section, for the board.
 - The other owners' new words, read by 02:49 UTC: the search's label, hint and three status lines as ES typed them; DV's chart words, signed; the kit's rotation log, with one ruling for RL; EC's results file for chapter 19, signed with one row to change; and EC's built words in chapters 20, 21, 24 and 26 (without B37), which match mine. Chapter 19's B14 parts, chapter 11 and B37 were not built at my last read.
 - Finished at 02:49 UTC. Nothing of mine is mid-edit, and every file I hold is in the state these notes describe.
+- **The fix turn, done at 02:54 UTC.** `guide_editor_ch02.py`: the no-wrap rule is back in the blocks `PLC` and `END` and the fifth part's rule in `VCSS`, so the style blocks of `s-02-23`, `s-02-24` and `s-02-26`'s correct and failure plates are byte for byte identical again. The chain ran under the lock with `stage_b_identity_ch01.py` after it and rewrote four files: `s-02-23-failure.html`, `s-02-24-failure.html`, `s-02-26-correct.html` and `s-02-26-failure.html`. On a strict build to my scratch the three failure figures weigh 4,925, 2,709 and 1,375 bytes, against 4,908, 2,692 and 1,375 in version 21's build and 11,487, 8,801 and 7,737 before the fix. The page: 15,455,399 bytes before, 15,436,485 after, 18,914 fewer. I then compared every specimen's style block at commit 4131623a with today's, 890 fragments: no plate of chapters 01 or 02, or of any other chapter I changed, has lost a block it shared. **One pair outside my files has:** `s-11-5-correct` and `s-11-9-correct` shared a 3,316-byte block at the base commit and no longer do, since chapter 11's tracker plates changed (EC's files). The main session may want the same fix there.
 
 ## Words for ES
 
@@ -351,7 +352,7 @@ The main session answered requests 1 to 3 before 02:29 UTC by the clock: all thr
 - D5-xxx | FE11-09 (b) prints the research lead's fuller form: "The count starts in January 2025, so the maps each state passed after the 2020 census, and any redrawn through 2024, sit outside it." | Fact F3 found a 2023 redraw in North Carolina outside the window, and a count's limits should be whole
 - D5-xxx | FE11-17 prints the form the research lead read in full: "The first is a working paper by university economists, and the second is an analysis by a think tank that labor unions helped found." | Fact F2 could not open the institute's funders page, so "lists labor unions among its funders", "help fund" and "standing" stay out
 - D5-xxx | FE13-15 holds the tagline's last two words with a span that does not wrap, in place of U+00A0 | Rule 02.23 tells builders to copy brand lines from the table, and a copied tagline must hold the locked characters; the line breaks the same way
-- D5-xxx | FE13-15's style and the fifth part's closing style go on the four correct plates alone | Three failure plates share those style strings and would have gained a rule that draws nothing
+- D5-xxx | FE13-15's no-wrap rule and the fifth part's closing rule sit in the style block each rule's two plates share (Rules 02.23, 02.24 and 02.26), so each failure plate carries a rule that draws nothing in it | The page keeps one copy of a style block for plates whose blocks are identical. My first form put the rules on the correct plates alone, and each of the three failure plates then carried its whole block again, about 19,000 bytes in all, found at the weigh-in
 - D5-xxx | H03 gains one sentence, "In a published piece or a kit specimen, the first label also says what the word means, as in “Illustrative: we invented this example.”" | B11 as the creative director limited it; "later labels stay one word" sits in Rule 13.8's row
 - D5-xxx | H03, H12 and the checklist change through `content()` in `guide_editor_ch02.py`, which adds to the approved content file and stops if its words have moved | The content file sits in a board's folder, which this chat does not touch
 - D5-xxx | The sheet's fifth part prints each civic term with a capital and a full stop, and closes on the habit with Rule 01.22's own words | The sheet's fourth part sets terms that way; the finding asked that the habit be named
@@ -398,6 +399,8 @@ The main session answered requests 1 to 3 before 02:29 UTC by the clock: all thr
 - B21 and FE5-22 as the main session ruled them (the Measure line row and FE5-22's sentence in DV's signed words, the notes' one order in Rule 14.10, 1 or more before the point): chapter 14: +316 bytes in 4 changed file(s) of 4 named (ED)
 - FE8-18: the fifth label names the nine shaded columns by Rule 24.1's rows: chapter 24's words: +36 bytes in 1 changed file(s) of 2 named (ED)
 
+- FE10-04 with FE13-06: 21 one-sentence descriptions in chapters 01, 02, 10 and 15 (the manifests carry them): -25,830 bytes in 3 changed file(s) of 3 named (ED)
+- Fix at the weigh-in: FE13-15's no-wrap rule and the sheet's fifth-part rule sit in the style block each rule's two plates share, so the page keeps one copy (Rules 02.23, 02.24, 02.26): +304 bytes in 3 changed file(s) of 9 named (ED). On the page the fix gives back 18,914 bytes, since each pair shares one block again.
 The rows count every output file a run rewrote, the manifests and the entry files among them, so their sum runs over what reaches the page. Chapters 05 and 06 are not in these rows; ES's run of the systems chain measures them.
 
 ## Not made
@@ -436,6 +439,7 @@ The rows count every output file a run rewrote, the manifests and the entry file
 - The eight token names in Rule 26.4's new row are in `tokens.css`. The seven anchors of the writer's route and the links in the new plate are on the page. A17's pressed question is pathway PW06 in its spec, and the atlas's data gives its words.
 - The count of readable plates whose description repeats its live words, by the register's measure: 34 on version 21's page, and 14 on my scratch build after my 21 sentences (ten that wait for EC, ES or a writer, and DR-294's four).
 - The search for short titles ran over version 21's page, text and hidden descriptions: 143 prints in 103 places, each read by hand for the list.
+- The fix turn: each of the three pairs' style blocks compared byte for byte, at the base commit and now (identical both times); every specimen's style block compared with its block at commit 4131623a for a lost share (890 fragments, rebuilt in scratch by reversing `git diff 4131623a`); and two strict builds to scratch, before and after, with each figure's bytes read from the page.
 - A script search of these notes for an em dash and for the listed fillers and corporate verbs, quotations set aside, and a full read of the notes.
 
 ## Not tested

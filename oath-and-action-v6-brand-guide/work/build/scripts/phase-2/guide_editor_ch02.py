@@ -55,6 +55,10 @@ NUM_QUESTIONS = {10: "Ten", 11: "Eleven", 12: "Twelve"}
 # Apply 1, FE13-15: the tagline's last two words hold one line wherever a narrow cell or a sign-off could strand
 # "people." The words sit in a span that does not wrap, in place of the finding's no-break space, so a line copied from
 # the brand lines table keeps the locked characters (Rule 02.23 tells builders to copy from that table).
+# The rule goes into each style block a rule's two plates share (Rules 02.23 and 02.24), and the fifth part's closing rule
+# into Rule 02.26's shared block: the guide's build keeps one copy of a style block for plates whose blocks are identical,
+# so a rule added to the correct plate alone made each failure plate carry its whole block again, about 6,500 bytes each
+# (found at the page's weigh-in, December 10, 2026). In a failure plate the rule draws nothing.
 NW_CSS = ".ed .nw{white-space:nowrap}"
 
 
@@ -512,7 +516,7 @@ def build(book):
            f".ed .ms{{{fx('intro')}}}"
            f".ed .so{{{fx('h4')}}}"
            f".ed .tagslot{{display:flex;flex-direction:column;gap:8px;background:var(--oa-color-surface-white);padding:20px;border:1px solid var(--oa-color-border-hairline)}}"
-           f".ed .tagslot .tg{{{fx('h3')}}}")
+           f".ed .tagslot .tg{{{fx('h3')}}}" + NW_CSS)   # the page keeps one style block for both plates of a rule when their blocks match
     wm = f'<img data-inline src="{WORDMARK24}" alt="Oath & Action" class="wmk" height="24" data-red="signature">'
     places = (f'<div class="ed"><div class="places">'
               f'<div><p class="lab">Home page, under the masthead</p><div class="mh">{wm}<p class="pv">{e(LOCKED["promise"])}</p></div></div>'
@@ -528,7 +532,7 @@ def build(book):
         "tokens": ["oa.font.family.reading", "oa.font.family.quote"],
         "why": {"text": ["A line that appears in the same place every time becomes something a reader recognizes. Moving a line, or swapping one in, spends that recognition."],
                 "basis": "Editorial judgment"},
-        "correct": {"specimen": A("s-02-23-correct", places, css=(BASE, PLC, NW_CSS), rule="02.23",
+        "correct": {"specimen": A("s-02-23-correct", places, css=(BASE, PLC), rule="02.23",
                                   alt=f"Four places, each with its line. Home page: the wordmark with the reader promise beneath it. About page: the mission and the voice line. Colophon, the note on who makes our work: the editorial commitment, quoted. Newsletter, the last lines of an issue: an illustrative dated step, Sign up with the board clerk by April 10 to speak before the vote, then the tagline, {LOCKED['tagline']}"),
                     "caption": "Each line sits where the table puts it, in exact words. In a newsletter the tagline follows the last story’s step as the sign-off, and Rule 02.24 shows the whole ending."},
         "failure": {"specimen": A("s-02-23-failure", bad_slot, css=(BASE, PLC), rule="02.23", width=360,
@@ -601,7 +605,7 @@ def build(book):
     END = (f".ed.end .wycd{{{fx('h4')};margin:0 0 10px}}.ed.end .step{{margin:0 0 12px}}.ed.end .asks{{display:flex;flex-wrap:wrap;gap:10px}}"
            f".ed.end .story{{{fx('body')};margin:0 0 4px}}"
            f".ed.end .sign{{margin-top:28px;border-top:1px solid var(--oa-color-border-hairline);padding-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}}"
-           f".ed.end .sign .so{{{fx('h4')}}}.ed .wmk{{display:block;height:24px;width:auto;color:var(--oa-color-text-primary)}}")
+           f".ed.end .sign .so{{{fx('h4')}}}.ed .wmk{{display:block;height:24px;width:auto;color:var(--oa-color-text-primary)}}" + NW_CSS)
     nl_end = (f'<div class="ed end"><p class="lab">The last story in the issue {ill()}</p>'
               '<p class="story">The Alder County Board of Supervisors votes on backyard cottages at 6 p.m. Tuesday, March 9, 2027, and three of its five votes pass the change.</p>'
               f'{hinge()}<p class="wycd">What you can do</p><p class="step">Send a written comment to the Alder County Board of Supervisors by 5 p.m. Wednesday, March 3, 2027.</p>'
@@ -614,7 +618,7 @@ def build(book):
         "tokens": ["oa.color.action.ask.fill.onNewsprint"],
         "why": {"text": ["Four asks at the end of a piece leave a reader to choose, and a reader with four choices may take none. One dated step is easy to take before the date passes."],
                 "basis": "Editorial judgment"},
-        "correct": {"specimen": A("s-02-24-correct", nl_end, css=(BASE, END, NW_CSS), rule="02.24", illustrative=True, width=360,
+        "correct": {"specimen": A("s-02-24-correct", nl_end, css=(BASE, END), rule="02.24", illustrative=True, width=360,
                                   alt="An illustrative newsletter ending, as a phone shows it. The last story: the Alder County Board of Supervisors votes on backyard cottages at 6 p.m. Tuesday, March 9, 2027. After the hinge divider, What you can do: send a written comment to the board by 5 p.m. Wednesday, March 3, 2027. One red button: Send a comment. Then the sign-off: the wordmark and the tagline, A country that answers to its people."),
                     "caption": "The last story ends on one dated step and its button, and the tagline follows as the issue’s sign-off, with no line in between that sums up the issue."},
         "failure": {"specimen": A("s-02-24-failure", f'<div class="ed end">{dnp()}{hinge()}<p class="wycd">What you can do</p><p class="step">Call your supervisor, email the board, share this post and show up! {ill()}</p>'
@@ -661,9 +665,9 @@ def build(book):
             f".ed .voc>div{{border-top:2px solid var(--oa-color-border-strong);padding-top:10px}}"
             f".ed .voc ul{{margin:0;padding-left:1.1em;{fx('body-small')}}}.ed .voc li{{margin:0 0 4px}}"
             f".ed .voc dl{{display:grid;grid-template-columns:minmax(6rem,42%) minmax(0,1fr);gap:4px 12px;margin:0;{fx('body-small')}}}.ed .voc dt{{font-weight:700}}.ed .voc dd{{margin:0}}"
+            f".ed .voc .vn{{margin:8px 0 0;{fx('body-small')}}}"   # the fifth part's closing line; in the block both plates share
             f".ed .out{{text-decoration:line-through;text-decoration-thickness:1px}}"
             f".ed .bl{{{fx('intro')}}}.ed .lnbox{{max-width:640px;border-top:2px solid var(--oa-color-border-strong);padding-top:12px}}")
-    VN_CSS = f".ed .voc .vn{{margin:8px 0 0;{fx('body-small')}}}"   # the fifth part's closing line, on the correct plate alone
     use = ["rule", "decision", "record", "hearing", "vote", "office", "deadline", "step"]
     leave = [("genuinely, really, truly, actually, simply, just", "a fact, or nothing"), ("leverage (as a verb)", "use"), ("underscore, reflect", "show"),
              ("unprecedented", "the first time since a named date, sourced"), ("broken, crisis, rigged", "what changed, with its measure"),
@@ -698,7 +702,7 @@ def build(book):
                  "define each term of art at first use, and spell the six series names exactly."],
         "why": {"text": ["Every word on the list to leave out has a plainer one that says more. Exact series names let a reader find a series again."],
                 "basis": "Editorial judgment"},
-        "correct": {"specimen": A("s-02-26-correct", voc, css=(BASE, VCSS, VN_CSS), rule="02.26", readable=True,
+        "correct": {"specimen": A("s-02-26-correct", voc, css=(BASE, VCSS), rule="02.26", readable=True,
                                   alt="A vocabulary sheet in five parts. Words we use: rule, decision, record, hearing, vote, office, deadline and step. Words we leave out, with what to write instead: genuinely, really, truly, actually, simply and just; leverage as a verb; underscore and reflect; unprecedented; broken, crisis and rigged; stakeholder; empower; fight, battle and front. Series names: Reform 101 and The Oath for Explain, Dispatch and The Public Record for Track, Field Notes for Connect, Proof It Works for Act. Terms we define at first use: hinge; lockmark, our mark of nine nodes, set in four fixed places; lever, which is a place where one change has wide effects; and evidence grade. Civic terms we explain every time, plain words first: docket, rate case, public comment, primary, roll call and fiscal year, each with its meaning, then the habit of giving the plain words first and the official term after.",
                                   notes="Fifth-edition vocabulary, with the words W17, W18, Rule 01.14 and Rule 01.15 add. The fifth edition's list of words we use was cut short in the text census, so the last four words are the editor's (DR-123). "
                                         "The grid's coding term leaves the list (D2-326), and series routes retire (DR-110); each series keeps its pillar in words. "

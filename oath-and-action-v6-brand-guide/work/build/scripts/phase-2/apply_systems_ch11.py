@@ -724,6 +724,11 @@ def alt_list(bills, nm=None):
 # (apply_systems_ch11_ui.py): prefix_classes() renames every plate class but three, so the shell's own .vh never reaches
 # a plate's markup
 VH_CSS = '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'
+# Apply 1: on the plates that gain hidden words (FE13-07, FE10-04) the rule stands in a style block of its own, before the
+# plate's block. The guide build draws a repeated style block once (its weight step 3a), and it shares a block only where
+# the block is byte for byte the same and its place among the plate's blocks holds: one small block then serves all seven
+# plates, and each plate's own block stays the block it shared before (Rule 11.9's with Rule 11.5's)
+VH_STYLE = f'<style>{VH_CSS}</style>'
 
 
 # Apply 1 (FE13-07; the accessibility lead's rulings R6 and R7): six tracker plates are read as live text, item by item.
@@ -878,7 +883,7 @@ def s_11_1(ctx):
         nm = names(b.get('kind', 'state'))
         blocks += (f'<div class="sig"><p class="kd">{label}</p><ul class="rows">{row(b, "s", nm, listed=True)}</ul>'
                    f'{key(nm, show, shapes=True)}</div>')
-    html = (f'<style>{css}{VH_CSS}</style><div class="pc"><p>{ILLUS}</p><p class="hd">Three bills that wait for a signature</p>'
+    html = (f'{VH_STYLE}<style>{css}</style><div class="pc"><p>{ILLUS}</p><p class="hd">Three bills that wait for a signature</p>'
             f'{blocks}</div>')
     # Apply 1 (FE13-07): the plate is read as live text, item by item, so its long alt gives way to one sentence
     spec(ctx, 's-11-1-correct', html, '11.1', READ_ITEM_BY_ITEM['s-11-1-correct'], width=360, illustrative=True, readable=True,
@@ -911,7 +916,7 @@ def s_11_2(ctx):
     cards = ''.join(f'<li class="sk-c"><div class="sk-m" aria-hidden="true">{sample(s, 26)}</div>'
                     f'<p class="sk-n">{STATE_WORD[s]}<span class="vh">, {MARK_SHAPE[s]}</span></p>'
                     f'<p class="sk-t">{STATE_MEANS[s]}</p></li>' for s in STATE_ORDER)
-    html = (f'<style>{css}{VH_CSS}</style><p class="sk-h">Each mark is drawn on step 4, at true size in a 26 px circle.</p>'
+    html = (f'{VH_STYLE}<style>{css}</style><p class="sk-h">Each mark is drawn on step 4, at true size in a 26 px circle.</p>'
             f'<ul class="sk-l">{cards}</ul>')
     alt = 'The six states of a step in a list, each with its mark, its name and its meaning.'
     spec(ctx, 's-11-2-correct', html, '11.2', alt, readable=True,
@@ -1238,12 +1243,12 @@ def alt_key(nm, show):
 def records_piece(ctx, title, items, nm, show, band='', listed=False):
     """listed=True (Apply 1, FE13-07): the plate is read item by item, so each tracker carries its hidden list of steps
     and the key its shapes in words (step_list(), key())."""
-    css = piece_css(ctx, 'n', 's') + records_css(ctx) + (VH_CSS if listed else '')
+    css = piece_css(ctx, 'n', 's') + records_css(ctx)
     fcss = ''
     if band:
         fcss, band = ctx.fail_band(flush=True)
     rows = ''.join(row(b, 's', nm, listed=listed) for b in items)
-    return (f'<style>{css}{fcss}</style>{band}<div class="pc"><p>{ILLUS}</p><p class="hd">{title}</p>'
+    return (f'{VH_STYLE if listed else ""}<style>{css}{fcss}</style>{band}<div class="pc"><p>{ILLUS}</p><p class="hd">{title}</p>'
             f'<ul class="rows">{rows}</ul>{key(nm, show, shapes=listed)}</div>')
 
 

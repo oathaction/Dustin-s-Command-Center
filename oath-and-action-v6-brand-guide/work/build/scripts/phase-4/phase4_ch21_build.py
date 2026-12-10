@@ -1660,6 +1660,13 @@ def crop_class(r):
     return f'c{w}' if w in WINDOW and all(len(k.split('-')) == 2 for k in r) else ''
 
 
+def fold_style(layout):
+    """The fold's rules in a style block of their own, after the plate's block. The guide build draws a repeated style
+    block once (its weight step 3a) where the block is byte for byte the same, so the chapter's folded plates share this
+    one, and each plate's own block stays the block it shared with the chapter's other plates before."""
+    return f'<style>{fold_css(layout)}</style>'
+
+
 def fold_css(layout):
     shut = '.plate-fold:not([open])~'
     out = [f'{shut}.rw2 [data-oa-app]>*{{min-height:0;overflow:hidden;overflow:clip;border-bottom:0}}']
@@ -1716,7 +1723,7 @@ def screens_opener():
 
 
 def s_opener():
-    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{fold()}{rows("A11", PAGE_ROWS, folded=True)}</div>'
+    html = css(ROWS_CSS) + fold_style(PAGE_ROWS) + f'<div class="w">{fold()}{rows("A11", PAGE_ROWS, folded=True)}</div>'
     spec('s-21-home', html, None, W['opener_alt'],
          notes='Drawn by the application kit (A11, the atlas home): four views, each cut to its first screen until a reader '
                'opens the fold.')
@@ -1730,7 +1737,7 @@ def s_opener():
 
 def s_view(sid, aid, rid, what):
     r = R[rid]
-    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{fold()}{rows(aid, PAGE_ROWS, folded=True)}</div>'
+    html = css(ROWS_CSS) + fold_style(PAGE_ROWS) + f'<div class="w">{fold()}{rows(aid, PAGE_ROWS, folded=True)}</div>'
     return spec(sid, html, rid, r['correct_alt'], skip_to=f's-21-{rid.split(".")[1]}-failure',
                 notes=f'Drawn by the application kit ({aid}, {what}): four views, each cut to its first screen until a reader '
                       'opens the fold.')
@@ -1751,8 +1758,8 @@ def s21_loop():
 def s_parts(sid, rid, layout, notes, folded=False, skip=False):
     """folded=True (Apply 1): a plate of whole pages takes the fold, as s_view()'s do. skip=True: the plate stands taller
     than 3,000 px at a 1440 px window, so it names its failure plate for "Skip to the failure case"."""
-    fcss = fold_css([r for _, lay in layout for r in lay]) if folded else ''
-    html = (css(ROWS_CSS + fcss) + '<div class="w">' + (fold() if folded else '')
+    fstyle = fold_style([r for _, lay in layout for r in lay]) if folded else ''
+    html = (css(ROWS_CSS) + fstyle + '<div class="w">' + (fold() if folded else '')
             + ''.join(rows(aid, lay, folded=folded) for aid, lay in layout) + '</div>')
     return spec(sid, html, rid, R[rid]['correct_alt'], notes=notes,
                 skip_to=f's-21-{rid.split(".")[1]}-failure' if (folded or skip) else None)

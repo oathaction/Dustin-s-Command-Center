@@ -154,13 +154,13 @@
   "work/build/guide/specimens/s-02-22-correct.html": 17479,
   "work/build/guide/specimens/s-02-22-failure.html": 9193,
   "work/build/guide/specimens/s-02-23-correct.html": 7939,
-  "work/build/guide/specimens/s-02-23-failure.html": 7014,
+  "work/build/guide/specimens/s-02-23-failure.html": 7041,
   "work/build/guide/specimens/s-02-24-correct.html": 7211,
-  "work/build/guide/specimens/s-02-24-failure.html": 6868,
+  "work/build/guide/specimens/s-02-24-failure.html": 6895,
   "work/build/guide/specimens/s-02-25-correct.html": 8845,
   "work/build/guide/specimens/s-02-25-failure.html": 6920,
   "work/build/guide/specimens/s-02-26-correct.html": 9382,
-  "work/build/guide/specimens/s-02-26-failure.html": 6765,
+  "work/build/guide/specimens/s-02-26-failure.html": 7015,
   "work/build/guide/specimens/s-02-27-correct.html": 13947,
   "work/build/guide/specimens/s-02-27-failure.html": 10140,
   "work/build/guide/specimens/s-02-3-fault.html": 8503,
@@ -1205,6 +1205,29 @@
      "path": "work/build/guide/specimens/s-19-results.html",
      "before": 6689,
      "after": 6645
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:53:44Z",
+   "owner": "ED",
+   "label": "Fix at the weigh-in: FE13-15's no-wrap rule and the sheet's fifth-part rule sit in the style block each rule's two plates share, so the page keeps one copy (Rules 02.23, 02.24, 02.26)",
+   "bytes": 304,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-02-23-failure.html",
+     "before": 7014,
+     "after": 7041
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-24-failure.html",
+     "before": 6868,
+     "after": 6895
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-26-failure.html",
+     "before": 6765,
+     "after": 7015
     }
    ]
   }

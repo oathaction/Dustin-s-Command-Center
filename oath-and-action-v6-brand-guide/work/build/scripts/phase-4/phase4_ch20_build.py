@@ -1207,6 +1207,13 @@ def crop_class(r):
     return f'c{w}' if w in WINDOW and all(len(k.split('-')) == 2 for k in r) else ''
 
 
+def fold_style(layout):
+    """The fold's rules in a style block of their own, after the plate's block. The guide build draws a repeated style
+    block once (its weight step 3a) where the block is byte for byte the same, so the chapter's folded plates share this
+    one, and each plate's own block stays the block it shared with the chapter's other plates before."""
+    return f'<style>{fold_css(layout)}</style>'
+
+
 def fold_css(layout):
     shut = '.plate-fold:not([open])~'
     out = [f'{shut}.rw2 [data-oa-app]>*{{min-height:0;overflow:hidden;overflow:clip;border-bottom:0}}']
@@ -1454,7 +1461,7 @@ def s20_5_failure():
 # 20.6 to 20.8, the three pages
 def s20_6_correct():
     r = R['20.6']
-    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{rows("A06", PAGE_ROWS, folded=True)}</div>'
+    html = css(ROWS_CSS) + fold_style(PAGE_ROWS) + f'<div class="w">{rows("A06", PAGE_ROWS, folded=True)}</div>'
     return spec('s-20-6-correct', html, '20.6', r['correct_alt'], skip_to='s-20-6-failure',
                 notes='Drawn by the application kit (A06): six views, each cut to its first screen until a reader opens the fold.')
 
@@ -1481,7 +1488,7 @@ def s20_6_failure():
 
 def s20_7_correct():
     r = R['20.7']
-    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{rows("A07", PAGE_ROWS, folded=True)}</div>'
+    html = css(ROWS_CSS) + fold_style(PAGE_ROWS) + f'<div class="w">{rows("A07", PAGE_ROWS, folded=True)}</div>'
     return spec('s-20-7-correct', html, '20.7', r['correct_alt'], skip_to='s-20-7-failure',
                 notes='Drawn by the application kit (A07): six views, each cut to its first screen until a reader opens the fold.')
 
@@ -1502,7 +1509,7 @@ def s20_7_failure():
 
 def s20_8_correct():
     r = R['20.8']
-    html = css(ROWS_CSS + fold_css(PAGE_ROWS)) + f'<div class="w">{rows("A08", PAGE_ROWS, folded=True)}</div>'
+    html = css(ROWS_CSS) + fold_style(PAGE_ROWS) + f'<div class="w">{rows("A08", PAGE_ROWS, folded=True)}</div>'
     return spec('s-20-8-correct', html, '20.8', r['correct_alt'], skip_to='s-20-8-failure',
                 notes='Drawn by the application kit (A08): six views, each cut to its first screen until a reader opens the fold.')
 

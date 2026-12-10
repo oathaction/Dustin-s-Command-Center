@@ -4392,7 +4392,9 @@ def _self_test():
         if not faulty:   # CL-075 Housing, as the icon designer names and keys it (DR-207, D2-1262)
             s = (ASSETS / "civic-line-new-topics/svg/20261110_Housing-Option-A-Black.svg").read_text()
             (cl / "20261111_Oath-And-Action-Civic-Line-CL-075-Housing-Black.svg").write_text(s.replace(' data-id="Housing"', ' data-id="CL-075"', 1))
-        utility = {"24": [("Menu", "A"), ("Close", "A")] + ([] if faulty else [("Success", "A")]), "16": [] if faulty else [("Close", "A")]}
+        # Apply 1 (B33): the full set holds Search, the magnifier of the guide's own search; the faulty set does not, and
+        # the search then draws no magnifier
+        utility = {"24": [("Menu", "A"), ("Close", "A")] + ([] if faulty else [("Success", "A"), ("Search", "A")]), "16": [] if faulty else [("Close", "A")]}
         for size, names in utility.items():
             d = root / f"utility/svg-{size}"
             d.mkdir(parents=True)
@@ -4570,8 +4572,8 @@ def _self_test():
           "absent": ["s-10-use inlines", "s-10-sheet inlines", "chapter 10] weighs"],
           "html": ['<section class="chapter" id="pillar-icons"', 'data-sprite="civic-line"', '<symbol id="oa-sym-cl-019" viewBox="0 0 128 128">',
                    'var(--oa-icon-accent,currentColor)', 'href="#oa-sym-cl-025"'],
-          "tests": [("the sprite holds the two symbols referenced and the masthead's menu glyph, and only those",
-                     lambda pg: sorted(s for s, _ in symbols_of(pg)) == ["oa-sym-cl-019", "oa-sym-cl-025", "oa-sym-u-menu-24px"]),
+          "tests": [("the sprite holds the two symbols referenced, the masthead's menu glyph and the search's two glyphs (Apply 1), and only those",
+                     lambda pg: sorted(s for s, _ in symbols_of(pg)) == ["oa-sym-cl-019", "oa-sym-cl-025", "oa-sym-u-close-24px", "oa-sym-u-menu-24px", "oa-sym-u-search-24px"]),
                     ("one sprite for the family, placed once", lambda pg: [f for f, _ in sprites_of(pg)].count("civic-line") == 1),
                     ("the sprite draws in currentColor, never the master's ink", lambda pg: all("#121212" not in b for _, b in sprites_of(pg))),
                     ("the contact sheet is an image under 150 KB", lambda pg: 0 < len((re.search(r'data:image/png;base64,([A-Za-z0-9+/=]+)', pg) or [None, ""])[1]) * 3 / 4 < 150_000)]}),
@@ -5221,7 +5223,7 @@ def _self_test():
                     ("the search holds no placeholder, no heading and no list of rules", lambda pg: all(
                         "placeholder" not in m and "<h" not in m and "<li" not in m for m in re.findall(r"<search.*?</search>", pg, re.S))),
                     ("the masthead's copy stands between the edition and the part links, the menu's first in the menu's scroller", lambda pg:
-                     -1 < pg.find('class="edition"') < pg.find('find--bar') < pg.find('class="partnav"') and '<div class="menu-scroll">\n      <search class="find find--menu"' in pg),
+                     -1 < pg.find('class="edition"') < pg.find('<search class="find find--bar"') < pg.find('class="partnav"') and '<div class="menu-scroll">\n      <search class="find find--menu"' in pg),
                     ("the aid's switch is set from the head, never in the markup, and stays off for a test tool unless it asks", lambda pg:
                      '<html lang="en" data-oa-theme="light">' in pg and "navigator.webdriver||w.oaAid" in pg.split("</head>")[0]
                      and 'CSS.supports("overflow-anchor","auto")' in pg.split("</head>")[0]),

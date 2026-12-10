@@ -584,8 +584,10 @@ def correct(rid):
         parts.append('<div class="nc">' + d_spreads() + '</div>')   # CR-M5: on its own Newsprint card
     if r.get('table') == 'lengths':
         parts.append('<div class="nc mt24">' + t_lengths() + '</div>')   # on Newsprint, so its rules keep their edges
-    html = (css(SC + NC + (MK if rid == '24.1' else '') + (VS if r.get('drawing') == 'spreads' else '') + (TB if r.get('table') else ''))
-            + '<div class="w">' + ''.join(parts) + '</div>')
+    # the markers' rules in a style block of their own, so the plate's block stays the one it shares with the chapter's
+    # other plates (the guide build draws a repeated block once, its weight step 3a)
+    html = (css(SC + NC + (VS if r.get('drawing') == 'spreads' else '') + (TB if r.get('table') else ''))
+            + (f'<style>{MK}</style>' if rid == '24.1' else '') + '<div class="w">' + ''.join(parts) + '</div>')
     return spec(f's-24-{rid.split(".")[1]}-correct', html, rid, w(f'R.{rid}.correct_alt'),
                 notes=f'Drawn by the application kit (A44: {", ".join(r["views"]) or "none"})'
                       + (' and a table of the editor’s words' if r.get('table') else '') + '.')
