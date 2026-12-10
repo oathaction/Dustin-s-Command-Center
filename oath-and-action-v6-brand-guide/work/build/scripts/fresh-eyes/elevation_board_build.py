@@ -62,8 +62,8 @@ CHECK_DIR = SCRATCH / 'check'
 TEXT_DUMP = SCRATCH / '20261209_Elevation-Board-Text.md'
 
 # The brief's three slices (its section 4): which builder owes a decision's sketch, for the label on a gap.
-SLICES = {'screens': 'B01 B02 B03 B05 B06 B07 B08 B09 B10 B15 B16 B21 B23 B31 B32 B33'.split(),
-          'print': 'B11 B13 B24 B25 B26 B28 B29'.split(), 'identity': 'B30 C1 C2 C3 C4 C5'.split()}
+SLICES = {'screens': 'B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B15 B16 B21 B23 B31 B32 B33'.split(),
+          'print': 'B11 B13 B24 B25 B26 B28 B29 B39'.split(), 'identity': 'B30 C1 C2 C3 C4 C5 C6'.split()}
 TODAY_PICKS = ['B01', 'B05', 'B10', 'B13']   # panel 2's pictures of today's work, each the first Today picture of its decision
 
 SEARCH = ('A private review board for the Oath & Action brand guide, Edition 06, after a panel of outside specialists read the '
@@ -185,6 +185,7 @@ def load():
                 if m:
                     I['who'][m.group(1)] = m.group(2)
     load_decisions()
+    I['reply_sets'] = reply_sets()
 
 
 DEC = {}       # code -> {code, grp, title, names, panel, rec, today, proposed}
@@ -224,6 +225,38 @@ def load_decisions():
 
 def render(bl):
     return md('\n\n'.join(b for _, b in bl)) if bl else ''
+
+
+def expand(text):
+    """The decision codes a run of the report's words names, with each "B01 to B19" opened into its codes."""
+    out = []
+    for m in re.finditer(r'\b([BC])(\d+)(?: to ([BC])(\d+))?', text):
+        a, b = int(m.group(2)), int(m.group(4) or m.group(2))
+        w = len(m.group(2))
+        out += [f'{m.group(1)}{str(i).zfill(w)}' for i in range(a, b + 1)]
+    return [c for c in out if c in DEC]
+
+
+def reply_sets():
+    """From the report's reply line: the codes it takes as recommended, and the codes it names apart after them."""
+    title, text = I['secs'].get('8', ('', ''))
+    q = re.search(r'(?m)^> (.+)$', text)
+    if not q:
+        return set(), set()
+    line = q.group(1)
+    cut = line.rfind('as recommended')
+    return set(expand(line[:cut] if cut > 0 else line)), set(expand(line[cut:]) if cut > 0 else [])
+
+
+def standing(d):
+    """How a decision stands in the reply line: 'rec' (taken as recommended), 'alone' (named apart), 'no' (not
+    recommended: its recommendation cell opens with No) or 'out' (left out for another reason, such as a hold)."""
+    rec, alone = I['reply_sets']
+    if d['code'] in rec:
+        return 'rec'
+    if d['code'] in alone:
+        return 'alone'
+    return 'no' if re.match(r'No\b', d['rec']) else 'out'
 
 
 # ================================================================ pictures and sketches
@@ -371,6 +404,13 @@ def sec_decide():
     t5 = next((b for k, b in blocks(subsections(I['secs'].get('5', ('', ''))[1])[0][1]) if k == 'table'), None)
     if t5:
         out.append(f'<h3 id="h-counts">{e(say("h_counts", "The plan’s packages, by count"))}</h3>' + md(t5))
+    left = [d for d in DEC.values() if standing(d) in ('no', 'out')]
+    if left:
+        out.append(f'<div class="solo apart" id="left-out"><p class="tag">{e(say("left_tag", "Set apart: the reply line leaves these out"))}</p>'
+                   f'<h3 id="h-left">{e(say("h_left", "Not in the reply line"))}</h3><ul class="plain">'
+                   + ''.join(f'<li><strong>{d["code"]}, {inline(d["title"])}.</strong> '
+                             + (f'<span class="label">{e(say("k_notrec", "Not recommended"))}</span> ' if standing(d) == 'no' else '') + inline(d['rec']) + '</li>' for d in left)
+                   + '</ul></div>')
     if alone:
         code = re.match(r'\*\*(B\d\d|C\d)', alone[0][1]).group(1)
         d = DEC.get(code, {})
@@ -441,8 +481,11 @@ def card(d, tag, alone=None):
     H = DEC_HEADS.get(d['grp'], {})
     main, brief = H.get('main', ['', '', '', '', '']), H.get('brief', ['', '', ''])
     code = d['code']
-    out = [f'<article class="dcard" id="d-{code.lower()}" aria-labelledby="h-{code.lower()}"><p class="tag">{e(tag)}</p>'
-           f'<h3 id="h-{code.lower()}"><span class="dn">{code}</span> {inline(d["title"])}</h3>'
+    st = standing(d)
+    tag2 = {'no': say('k_notrec', 'Not recommended'), 'out': say('k_out', 'Left out of the reply line'), 'alone': say('k_yours', 'Yours alone: “as recommended” never reaches this one')}.get(st)
+    out = [f'<article class="dcard{" apartcard" if st in ("no", "out") else ""}" id="d-{code.lower()}" aria-labelledby="h-{code.lower()}"><p class="tag">{e(tag)}</p>'
+           + (f'<p class="tag tag2">{e(tag2)}</p>' if tag2 else '')
+           + f'<h3 id="h-{code.lower()}"><span class="dn">{code}</span> {inline(d["title"])}</h3>'
            f'<p class="names"><strong>{inline(main[2])}:</strong> {inline(d["names"])}</p>']
     if d['today'] or d['proposed']:
         out.append(f'<div class="tp"><div class="tp-c"><p class="tp-k">{inline(brief[1])}</p><p>{inline(d["today"] or "")}</p></div>'
@@ -455,10 +498,9 @@ def card(d, tag, alone=None):
         who = owes(code)
         if who:
             out.append(gap(f'The sketch for {code} is not in the {who} builder’s manifest at this build.', who))
-        elif wants:
-            out.append(f'<p class="note">{e(say("k_nosketch", "No sketch was asked of the board’s builders for this decision. The words above and the panel’s words below carry it."))}</p>')
         else:
-            out.append(f'<p class="note">{e(say("k_words_only", "This decision changes words, rules or files and no drawing, so it has no sketch."))}</p>')
+            out.append(f'<p class="listed"><span class="label">{e(say("k_listed", "Listed, not drawn"))}</span> '
+                       + e(say('k_listed_note', 'No sketch was asked of the board’s builders for this decision. Its words above, from the report’s table, and the panel’s words below carry it.')) + '</p>')
     out.append(f'<p class="panel"><strong>{inline(main[3])}:</strong> {inline(d["panel"])}</p>')
     if alone:
         out.append(f'<div class="courses"><p class="note">{e(say("k_alone", "This decision carries no recommendation inside “as recommended”. Its courses, as the report sets them out:"))}</p>{alone}</div>')
@@ -520,9 +562,17 @@ def sec_scores():
             if not (six and cd and not done):
                 out.append(md(b))
                 continue
-            done = True
             H = rows[0]
             at = max(i for i, c in enumerate(rows[1]) if re.fullmatch(r'(\d ){5}\d', c))   # the last column of six scores: after the plan
+            pairs = [(r[at], ' '.join(str(cd[norm(r[0])].get(k, '')) for k in crit)) for r in rows[1:] if norm(r[0]) in cd]
+            if pairs and all(a == b for a, b in pairs):
+                # the report's own column already is the creative director's forecast: print the table as it stands
+                done = True
+                used.update(norm(r[0]) for r in rows[1:])
+                out.append(md(b) + f'<p class="note">{e(say("cd_same", "Checked at this build: the creative director’s forecast file holds the same six figures as the table’s forecast column for"))} '
+                           f'{num(len(pairs))} {e(say("cd_same2", "of its rows, matched by name"))}{"" if len(pairs) == len(rows) - 1 else e(say("cd_same3", "; the other rows have no row of that name in the file"))}.</p>')
+                continue
+            done = True
             cdh = say('cd_head', 'The creative director’s projection')
             th = ''.join(f'<th scope="col">{inline(c)}</th>' + (f'<th scope="col">{e(cdh)}</th>' if i == at else '') for i, c in enumerate(H))
             trs = []
@@ -641,6 +691,10 @@ CSS_EXTRA = G4.CSS_EXTRA + r'''
 .fnd { font-size: 15px; max-width: 52rem }
 .solo { margin-top: 40px; padding: 20px 20px 8px; border: 3px solid var(--ink); max-width: 62rem }
 .gap { border-style: dashed }
+.apart { border-style: dashed }
+.apartcard { border-top-style: dashed }
+.tag2 { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: 6px }
+.listed { max-width: 60rem }
 .choices li { max-width: 52rem }
 .cardtoc ol { gap: 6px 14px; font-variant-numeric: tabular-nums }
 nav.toc a { display: inline-block; padding: 4px 0; min-height: 24px }
