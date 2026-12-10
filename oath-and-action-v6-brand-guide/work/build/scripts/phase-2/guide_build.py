@@ -1765,6 +1765,18 @@ def code_plate(rid, block, ctx, where):
                       f'aria-describedby="{nid}">Copy {what}</button></div>{note}'
                       f'<pre class="code" id="{pid}" data-plate-scroll data-frame-name="{label} of the {e(name[0].lower() + name[1:])}"><code>{e(text)}</code></pre></div>')
     cap = inline(block.get("caption"), ctx) if block.get("caption") else ""
+    # Apply 1 (FE10-21, as the main session ruled it on December 10): a code plate is one specimen. Its Tab stops as built
+    # are the controls of its two live stages, one Copy button a panel, and one more a panel for the panel itself, which
+    # takes a Tab stop whenever its code scrolls. Over 20, the plate's head ends on "Skip this specimen", which lands on
+    # the caption under the whole plate. "skip_link" in the rule's code block asks for it or keeps it off.
+    stops = tab_stops("".join(stages))[0] + 2 * len(panels)
+    asked = block.get("skip_link") if isinstance(block.get("skip_link"), bool) else None
+    skip_spec = stops > SKIP_SPEC_OVER if asked is None else asked
+    if skip_spec and not cap:
+        R.warn(where, f"code set {sid}: takes \"{SKIP_SPEC_WORDS}\" ({stops} Tab stops), which lands on the plate's caption, and it has none")
+        skip_spec = False
+    if skip_spec:
+        SKIP_SPEC.append({"specimen": sid, "stops": stops, "folded": 0, "asked": asked is True})
     # AX-S8 in words: which landmarks the live demos draw as groups, and that the code keeps them
     kinds = unlandmark(parts["html"])[1]
     lm = ""
@@ -1778,11 +1790,12 @@ def code_plate(rid, block, ctx, where):
     script = f'<script data-oa-code-js="{e(sid)}">\n{parts["js"]}\n</script>' if "js" in parts else ""
     return (f'<figure class="plate plate--code" id="code-{e(sid)}" data-code-set="{e(sid)}">{style}'
             f'<div class="plate-head"><p class="plate-label"><span class="plate-label-t">Code to copy</span></p>'
-            f'<p class="plate-size" id="{nid}">{e(name)}</p></div>'
+            f'<p class="plate-size" id="{nid}">{e(name)}</p>'
+            + (f'<a class="skip-spec" href="#cap-{e(sid)}">{SKIP_SPEC_WORDS}</a>' if skip_spec else "") + '</div>'
             f'<p class="vh" id="{aid}" aria-hidden="true">{e(alt)}</p><div class="code-demo{" code-demo--pair" if sid in CODE_PAIRS else ""}">{"".join(stages)}</div>{lm}'
             f'<div class="code-panels">{"".join(panels)}</div>'
             + status_line(f"code-{sid}-status", cls="status code-status")
-            + (f'<figcaption class="plate-cap">{cap}</figcaption>' if cap else "")
+            + (f'<figcaption class="plate-cap"' + (f' id="cap-{e(sid)}" tabindex="-1"' if skip_spec else "") + f'>{cap}</figcaption>' if cap else "")
             + f'{script}</figure>')
 
 
@@ -3877,6 +3890,13 @@ def find_block(key, sprites):
 # window.oaAid first: the sixty-odd check and capture scripts written before the aid measure a page at load, and a
 # chapter still waiting would hand them stand-in figures. guide_check.js sets oaAid, so it checks what a reader gets.
 # Sixty seconds after the load event the class goes whatever happened, so no fault in a script can leave it on.
+#
+# FOR ANY SCRIPT THAT OPENS THE BUILT PAGE IN A BROWSER (the main session's ruling, December 10, 2026: the gate stays).
+# A script written before the aid needs no change: its browser gets the page with no aid, as it always did.
+# A script that wants the page as a reader's browser gets it needs two lines, as guide_check.js has them:
+#     await context.addInitScript(() => { window.oaAid = 1; });          // before the page loads
+#     await page.waitForFunction(() => !document.documentElement.classList.contains('oa-loading'));   // after each load
+# and it measures or shoots only after the second line returns. At rest the page is the same either way.
 AID_JS = ('(function(w,c){if(w.CSS&&CSS.supports("content-visibility","auto")&&CSS.supports("overflow-anchor","auto")'
           '&&(!navigator.webdriver||w.oaAid)){c.add("oa-loading");w.addEventListener("load",function(){'
           'setTimeout(function(){c.remove("oa-loading")},6e4)})}})(window,document.documentElement.classList);')

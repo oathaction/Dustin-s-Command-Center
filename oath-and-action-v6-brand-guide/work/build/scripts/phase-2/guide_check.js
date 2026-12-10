@@ -55,7 +55,8 @@
 //   sizeSwitch         every True size / Fit to window switch is Rule 18.3's radio group: a fieldset whose legend names it
 //                      and two radios whose name no other plate shares; a plate's head holds no pressed button (FE10-15)
 //   skipSpecimen       a stage that holds more than 20 Tab stops as built carries "Skip this specimen", last in its plate's
-//                      head, and the link lands on that plate's caption, which can take focus (FE10-21)
+//                      head, and the link lands on that plate's caption, which can take focus (FE10-21); a code plate
+//                      counts as one specimen, its two live stages and its panels together
 //   skipFailure        every "Skip to the failure case" link lands on a failure plate the page holds (FE6-13)
 //   menuEarly          the menu's dialog stands straight after the masthead, with its short script after it, so Menu
 //                      answers before the long script runs (FE6-07)
@@ -2541,11 +2542,14 @@ async function apply1Audit(page) {
       }
       return n;
     };
-    for (const fig of document.querySelectorAll('figure.plate:not(.plate--code)')) {
+    for (const fig of document.querySelectorAll('figure.plate')) {
+      // a code plate is one specimen: its two live stages and its panels together (the main session's ruling, Apply 1)
+      const code = fig.classList.contains('plate--code');
       const stage = fig.querySelector('.plate-stage'); if (!stage) continue;
-      const n = stops(stage), link = fig.querySelector(':scope > .plate-head > a.skip-spec');
+      const n = code ? [...fig.querySelectorAll('.code-demo, .code-panels')].reduce((k, part) => k + stops(part), 0) : stops(stage);
+      const link = fig.querySelector(':scope > .plate-head > a.skip-spec');
       if (n > 20) out.longStages.push([fig.id, n, !!link]);
-      if (n > 20 && !link) add('skipSpecimen', `${fig.id}: its stage holds ${n} Tab stops and its head carries no "Skip this specimen" (FE10-21)`);
+      if (n > 20 && !link) add('skipSpecimen', `${fig.id}: its ${code ? 'live stages and panels hold' : 'stage holds'} ${n} Tab stops and its head carries no "Skip this specimen" (FE10-21)`);
       if (!link) continue;
       out.skipLinks++;
       const cap = document.getElementById((link.getAttribute('href') || '').slice(1)), why = [];
