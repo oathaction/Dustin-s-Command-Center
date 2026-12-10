@@ -343,7 +343,48 @@ function welcome(spec) {
     words_records: [{ generator: GEN22, id: 'A28' }] };
 }
 
-const APPS = { logo, wordmark, banner, post, share, welcome };
+// DR-379 (Apply 2, FE13-04; DR-465): a chart still from a producer's own content file: type "substack" with "app":
+// "still" and the chart's id (README.md, "A chart still for a post"). It is the chart kit's own drawing at its 327 px phone
+// form with the kit's own source block under it, nothing redrawn and no word typed, exported 1,456 px wide for Substack's
+// post body (substack.post_chart: at most 1,456 px wide, never taller than wide). A form taller than wide is set whole on
+// a square ground, centered, so Substack shows all of it (the fit pass in build() measures it and sets the ground); if its
+// words would then read under 13 px in Substack's 358 px phone column, the floor check stops it
+const COL_390 = 358;
+async function still(spec) {
+  if (!spec.chart) return { views: [], faults: ['a still names its chart by its chart kit id ("chart": "s05")'], words_records: [] };
+  const id = String(spec.chart).toLowerCase(), ground = spec.ground === 'charcoal' ? 'charcoal' : 'newsprint';
+  const ch = await chart_still(id, STILL_PX, ground);
+  const faults = ch.faults.map((x) => `${id.toUpperCase()}: ${x}`);
+  const name = spec.export_name || `Substack-Post-Chart-${id.toUpperCase()}`;
+  const sv = { key: 'still', w: STILL_PX, h: 0, scale: 1456 / STILL_PX, theme: 'light', frame: false, measure: true, floor_px: +(13 * 1456 / COL_390).toFixed(2),
+    pad_bottom: 0, still_fit: true, alt: ch.spec.alt,
+    html: `<div class="sb" style="width:${STILL_PX}px;height:HEIGHTpx${ground === 'charcoal' ? ';background:var(--oa-color-surface-charcoal)' : ''}"><div data-measure="block" data-still style="width:${STILL_PX}px;margin:0 auto">${still_html(ch, ground)}</div></div>`,
+    export: { name: `${name}-1456xHEIGHT`, platform: 'substack.post_chart' } };
+  return { views: [sv], kit_css: ch.css, faults, words_records: [] };
+}
+// a still is laid out once at 327 px; where it stands taller than wide, its view takes a square ground as wide as the
+// still is tall, with the still centered on it, and the export's scale follows, so the file is 1,456 px wide and square
+async function fit_still(browser, args) {
+  const { fonts, tokens, dir, r } = args;
+  for (const v of r.views.filter((x) => x.still_fit)) {
+    const pf = path.join(dir, `fit-${v.key}.html`);
+    fs.writeFileSync(pf, `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}</style><style>${tokens}</style><style>${r.kit_css || ''}</style><style>html,body{margin:0}${r.css}</style></head>`
+      + `<body><div class="oa-app-art" style="position:relative;width:${v.w}px">${v.html.replace('height:HEIGHTpx', 'height:auto')}</div></body></html>`);
+    const p = await browser.newPage({ viewport: { width: v.w, height: 2000 } });
+    await p.goto('file://' + pf, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    const h = await p.evaluate(() => document.querySelector('[data-still]').getBoundingClientRect().height);
+    await p.close();
+    const side = Math.ceil(h - 0.001);
+    console.log(`  ${args.spec.id} still: ${v.w} by ${Math.round(h * 100) / 100} px on the layout${side > v.w ? `, taller than wide, so set on a ${side} px square ground` : ''}`);
+    if (side <= v.w) continue;
+    v.html = v.html.replace(`<div class="sb" style="width:${v.w}px`, `<div class="sb" style="width:${side}px`);
+    v.w = side; v.scale = 1456 / side;
+    if (side > COL_390) args.r.faults = [...(args.r.faults || []), `still: the chart’s phone form with its source block is ${side} px tall on the ${STILL_PX} px layout; on the square ground Substack needs, its 13 px words would read ${(13 * COL_390 / side).toFixed(1)} px in the ${COL_390} px phone column, under 13 (Rule 22.6). A form up to ${COL_390} px tall fits`];
+  }
+}
+
+const APPS = { logo, wordmark, banner, post, share, welcome, still };
 
 export async function render(spec) {
   const f = APPS[spec.app];
@@ -417,6 +458,7 @@ async function clip_above_label(browser, args) {
 
 export async function build(args) {
   await clip_above_label(args.browser, args);
+  await fit_still(args.browser, args);
   const out = await build_views(args);
   const { r, spec, o, manifest } = args;
   if (o.export) for (const v of r.views) {
