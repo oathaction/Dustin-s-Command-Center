@@ -141,7 +141,7 @@ def main():
     L = [HEAD, '',
          'Thirteen outside reviewers read the whole rebuild between Gate 4 and Phase 5’s first chat (DR-458). Their findings are in `work/handoffs/fresh-eyes/`, one review for each of FE1 to FE13, and '
          '`work/handoffs/fresh-eyes/20261209_Synthesis-Map.json` gives each finding its full words and its place in the plan. The plan is `work/ledger/20261209_Fresh-Eyes-Elevation-Report.md`. '
-         'Dustin answered on December 10 (DR-465 to DR-469 in the decision log). Apply 1 made its rows on December 10, 2026 and marked each here; Apply 2 and Apply 3 make the rest and mark theirs. The decisions carry the codes FE-B01 to FE-B39 and FE-C1 to FE-C6 here, so they never repeat an earlier board’s B1.', '',
+         'Dustin answered on December 10 (DR-465 to DR-469 in the decision log). Apply 1 and Apply 2 made their rows on December 10, 2026 and marked each here; Apply 3 and the chats after it make the rest and mark theirs.The decisions carry the codes FE-B01 to FE-B39 and FE-C1 to FE-C6 here, so they never repeat an earlier board’s B1.', '',
          '### The named decisions', '', '| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |', '|---|---|---|---|---|---|---|']
     for b, v in d['bundles'].items():
         today, prop = brief.get(b, ('See the report’s section 5', 'See the report’s section 5'))
