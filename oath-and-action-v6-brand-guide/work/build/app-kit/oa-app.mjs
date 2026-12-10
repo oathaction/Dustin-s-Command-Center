@@ -218,6 +218,34 @@ function PRUNE(arg) {
   return { removed: out.length, html: root.outerHTML };
 }
 
+// Apply 2 (Engineer A's contract W-EA1): a crop the kit cannot draw alone keeps the page clipped to it, so what ends
+// above the crop's top is never seen. Each such block gives way to an empty box of its own height. Runs in the page;
+// returns the root's markup. The caller captures the crop again and keeps the result only if no pixel moved.
+function PRUNE_ABOVE(top) {
+  const root = document.querySelector('.ws');
+  const out = [];
+  const walk = (el) => {
+    for (const c of [...el.children]) {
+      if (c instanceof SVGElement || /^(STYLE|SCRIPT)$/.test(c.tagName)) continue;
+      const r = c.getBoundingClientRect();
+      if (!r.height) continue;
+      if (r.bottom + scrollY <= top && getComputedStyle(c).position === 'static' && !c.querySelector('[data-oa-part]')) out.push(c);
+      else if (r.top + scrollY < top) walk(c);
+    }
+  };
+  walk(root);
+  let emptied = 0;
+  for (const c of out) {
+    if (!c.firstChild) continue;
+    const h = c.getBoundingClientRect().height;
+    c.textContent = '';
+    c.style.boxSizing = 'border-box';
+    c.style.height = `${h}px`;
+    emptied += 1;
+  }
+  return { emptied, html: root.outerHTML };
+}
+
 // A style sheet's text as a tree of rules, comments out: { tree: [{ prelude, body | children, sel }], selectors }; each
 // style rule's selector is numbered in the order it appears, for css_rebuild
 function css_rules(css) {
@@ -953,6 +981,19 @@ ${r.head_links || ''}
               await p.goto('file://' + mp, { waitUntil: 'load' });
               await p.evaluate(() => document.fonts.ready);
               await p.evaluate(PRUNE, { limit: y0 + h, careful: true });
+              // W-EA1: what stands whole above the crop gives way to empty boxes, kept only if the crop's rows draw the
+              // same pixels; otherwise the page goes back to the clipped form it had
+              const above = await p.evaluate(PRUNE_ABOVE, y0);
+              const shot = above.emptied ? await p.screenshot({ clip: { x: 0, y: y0, width: wv.w, height: h } }) : null;
+              if (shot && Buffer.compare(shot, after) === 0) {
+                facts.subtree[key].above = { emptied: above.emptied, bytes_before: Buffer.byteLength(pruned.html), bytes_after: Buffer.byteLength(above.html) };
+                pruned.html = above.html;
+              } else if (above.emptied) {
+                facts.subtree[key].above = { emptied: 0, kept: 'the crop moved with the blocks above it emptied' };
+                await p.goto('file://' + mp, { waitUntil: 'load' });
+                await p.evaluate(() => document.fonts.ready);
+                await p.evaluate(PRUNE, { limit: y0 + h, careful: true });
+              }
             }
           }
           // step 4: each identity master by <use> of one symbol the page carries once; captured again, it must match

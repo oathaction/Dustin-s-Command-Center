@@ -3,13 +3,13 @@
  "type": "favicon-set",
  "title": null,
  "css": "favicon-set.css",
- "written": "2026-12-10T17:23:29.404Z",
+ "written": "2026-12-10T17:41:11.988Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
   "id": "A10,A06",
-  "sha256": "f2eddf5a476310fee1e49e7e82c0fad62b31775bfd866acf205ff7f15d675828"
+  "sha256": "68176812b57ce16583fbc4ac8cab826d37300bf6fdb23c9bd23e294d7d500587"
  },
  "views": [
   {
@@ -63,11 +63,11 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
+  "work/build/app-kit/oa-app.mjs": "432a676b2704070a3cf0a9d75504b409781e7ead17e8bed85f0ec48c89511905",
   "work/build/app-kit/renderers/favicon-set.mjs": "8f3ff25bde39bc4e18c82b0841ce51877295dfbbc5bc7aa57eae35c8d9d6104c",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "15be70aac470555338f75974db236d7a924133abf4a83efb1a5b87307ebd5dc8",
+  "work/build/app-kit/renderers/web-site.mjs": "e6995ac2b46fa377ff9e9c5b50f877cfe4ccd8f32c523bd5c2944a1edc3df4bc",
   "work/build/app-kit/specs/a10-web-favicons.json": "115bc1b2a01237fd61cae1be5397e5c5dabf6a7ad537dc7e874d6fccca467679",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

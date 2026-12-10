@@ -64,3 +64,9 @@ The page passed the apply pass's stop at a net 150,000 bytes at 17:12 UTC (a net
 - Build everything on your list as approved. The About page's plate is built. The report reader stays whole.
 - Keep measuring each change (rule 11); the figures go on the board. Say at once if a change of yours runs far over its estimate, as before, so the record is true. No change waits for bytes.
 - Hidden markup is not content: where a frame carries markup no reader can see, say so under Requests.
+
+## Answer to the video engineer's row EM2-2, 17:46
+
+| Item | The main session's answer | Reason |
+|---|---|---|
+| A38's two chart frames named 0:08 and Rule 16.11's upright frame at 0:11 draw the chart whole (EM2-2) | A frame draws the chart as it stands at the frame's own time. A38 exports the chart's build states for each cut as frames, from the opening state to the whole chart, each named for its state and the time its row lands; the last is today's whole chart, pixel for pixel. The frame named 0:08 draws the state at 0:08, as the storyboard's cell does, and Rule 16.11's frame draws the state at 0:11. The data visualization lead signs the states at the closing run | Rule 23.13 now says the chart builds as the voice reads it, and finding FE7-01 priced "a build state for each chart view" with two to four new exports. An editor cutting the video needs each state as a frame, and a frame named 0:08 that shows all four rows would contradict the rule beside it |

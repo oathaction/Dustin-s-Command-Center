@@ -907,7 +907,8 @@ export function calendar_file(c, stamp) {
   };
   if (!/^\d{8}T\d{6}Z$/.test(c.start_utc)) throw new Error(`the calendar file's moment ${c.start_utc} is not a UTC date and time`);
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Oath & Action//Application kit//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', `UID:${c.uid}`, `DTSTAMP:${stamp}T000000Z`, `DTSTART:${c.start_utc}`, `DTEND:${c.start_utc}`,
+    // the research lead's T7: a start alone marks a moment; an end equal to its start is no valid event (RFC 5545)
+    'BEGIN:VEVENT', `UID:${c.uid}`, `DTSTAMP:${stamp}T000000Z`, `DTSTART:${c.start_utc}`,
     `SUMMARY:${text(c.title)}`, `DESCRIPTION:${text(c.notes)}`, `URL:${c.url}`, 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR']
     .map(fold).join('\r\n') + '\r\n';
 }

@@ -94,11 +94,11 @@
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
   "work/build/app-kit/plates/web-site.css": 65509,
-  "work/build/app-kit/plates/a38.json": 78929,
-  "work/build/app-kit/plates/a21.json": 71316,
-  "work/build/guide/chapters/16-photography.json": 57126,
-  "work/build/guide/specimens/manifest-photography.json": 13965,
-  "work/build/guide/specimens/s-16-10-correct.html": 4330,
+  "work/build/app-kit/plates/a38.json": 84445,
+  "work/build/app-kit/plates/a21.json": 69068,
+  "work/build/guide/chapters/16-photography.json": 58171,
+  "work/build/guide/specimens/manifest-photography.json": 14075,
+  "work/build/guide/specimens/s-16-10-correct.html": 4278,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
   "work/build/guide/specimens/s-16-13-correct.html": 4358,
   "work/build/guide/chapters/21-atlas.json": 57127,
@@ -233,7 +233,14 @@
   "work/build/guide/specimens/s-23-11-failure.html": 2422,
   "work/build/guide/specimens/s-23-13-failure.html": 9478,
   "work/build/guide/specimens/s-23-14-failure.html": 2503,
-  "work/build/guide/shell/guide-shell.css": 96232
+  "work/build/guide/shell/guide-shell.css": 96232,
+  "work/build/guide/specimens/s-23-files.html": 13632,
+  "work/build/guide/specimens/s-23-captions.html": 5057,
+  "work/build/guide/specimens/s-16-11-correct.html": 2894,
+  "work/build/guide/specimens/s-16-11-failure.html": 2636,
+  "work/build/guide/specimens/s-16-12-correct.html": 3245,
+  "work/build/guide/specimens/s-16-12-failure.html": 2312,
+  "work/build/guide/specimens/s-16-13-failure.html": 1420
  },
  "rows": [
   {
@@ -1203,6 +1210,83 @@
      "path": "work/build/app-kit/plates/a20.json",
      "before": 14023,
      "after": 14291
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:40:04Z",
+   "owner": "EM",
+   "label": "B32 (FE7-12, FE7-01, FE7-07): chapter 23's files table with the nineteen new files for the edit, and its caption table from the wide cut's own list",
+   "bytes": 1335,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-23-files.html",
+     "before": 10065,
+     "after": 13632
+    },
+    {
+     "path": "work/build/guide/specimens/s-23-captions.html",
+     "before": 7289,
+     "after": 5057
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:40:04Z",
+   "owner": "EM",
+   "label": "B32 (FE7-07, FE10-08, FE10-09, FE7-02, FE7-11): Rule 16.11's rows Lines, Pace and Type, its two sources and its sample from the upright caption file, the short source line's words, Rule 16.10's alt and 0:50 cell, Rule 16.12's rows, Rule 16.13's Poster row (the editor's M21 to M24, M41, M43, M45, set 3)",
+   "bytes": 1008,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/16-photography.json",
+     "before": 57126,
+     "after": 58171
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-photography.json",
+     "before": 13965,
+     "after": 14075
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-10-correct.html",
+     "before": 4330,
+     "after": 4278
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-11-correct.html",
+     "before": 2970,
+     "after": 2894
+    },
+    {
+     "path": "work/build/guide/specimens/s-16-12-correct.html",
+     "before": 3264,
+     "after": 3245
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:40:05Z",
+   "owner": "EM",
+   "label": "B06, B07, B32: A38's plate (the end frames' place line and wordmark, the plate's third line, the question over the wide chart, 47 px upright captions, both cuts' cue words)",
+   "bytes": 5516,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a38.json",
+     "before": 78929,
+     "after": 84445
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:40:05Z",
+   "owner": "EM",
+   "label": "B32 (the main session's ruling 1; FE7-07): A21's plate, the upright frames in A38's layout with the short source line and 47 px captions, the new cue words on all four frames",
+   "bytes": -2248,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a21.json",
+     "before": 71316,
+     "after": 69068
     }
    ]
   }

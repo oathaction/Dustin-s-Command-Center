@@ -797,7 +797,6 @@
 .ws.wa .wa-plist{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
 .ws.wa .wa-sys{position:relative;width:1312px}
 .ws.wa .wa-sysw:has(.wa-switch[aria-pressed="true"]) .wa-sys:not(.wa-sys--open),.ws.wa .wa-sys--open{display:none}
-.ws.wa .ws-in:has(.wa-switch[aria-pressed="true"]) .wa-sys--open{display:block}
 .ws.wa .wa-sys--only{display:block}
 .ws.wa .wa-flows{position:absolute;left:0;top:0}
 .ws.wa .wa-flows .ln,.wa-sym.wa-flows .ln{fill:none;stroke-width:2px}

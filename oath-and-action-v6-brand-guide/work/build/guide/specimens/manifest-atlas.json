@@ -109,7 +109,7 @@
   "notes": "Drawn by the application kit (A14, dark), with the ratios the kit measured on that frame’s pixels.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a14.json": "50351d9cc9ff79298e0f2a31a9a260d6c2bbdd4d7ebf96bebe6dd3055feef8d0"
+   "work/build/app-kit/plates/a14.json": "c4a90c24fc4aec68c3c44115da15c40a9931ec5badca34d5a2a876f4eb8ab099"
   }
  },
  "s-21-15-failure": {
@@ -130,10 +130,10 @@
   "width_px": null,
   "alt": "A readable table of the atlas test’s report. Each row is a check, named by its number and what it tests; the four columns are the views Home, Reforms, The Register and Loops. Each cell gives the result, PASS or FAIL, and how many of that view’s frames and pages the check read.",
   "illustrative": false,
-  "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,408 lines, self-test PASS), counted by check and view for the four views.",
+  "notes": "Read from the atlas test’s report (plates/atlas-test.json, 1,410 lines, self-test PASS), counted by check and view for the four views.",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/atlas-test.json": "4d7ad2485b4c8f2cfae4dd00346f564e6980fbe9850bb747f2b62bb3863697a1"
+   "work/build/app-kit/plates/atlas-test.json": "409eb0b4ced22c2de6c9a28c7f4314b297aa49cc082d5c69e58bed309686c9e1"
   }
  },
  "s-21-16-failure": {

@@ -176,8 +176,8 @@ if (HOUSE_YES, HOUSE_NO) != (232, 198):
     raise SystemExit(f'the tracker’s notes say the House passed the bill 232 to 198; the roll call file holds {HOUSE_YES} to {HOUSE_NO}')
 TRACK_NOTES_SOURCE = ('Source for the tracker’s notes: Committee on House Administration, H. Rept. 119-479, February 3, '
                       '2026; U.S. House of Representatives, H. Res. 1438, 119th Congress, section 8; Committee on Rules, '
-                      'H. Rept. 119-755, July 20, 2026, and Rules Committee Print 119-38, July 17, 2026. Retrieved '
-                      'December 10, 2026.')
+                      'H. Rept. 119-755, July 20, 2026, and Rules Committee Print 119-38, July 17, 2026; Library of '
+                      'Congress, Congress.gov, H.R.' + NB + '9368, 119th Congress. Retrieved December 10, 2026.')
 
 if HR_META['date_retrieved'] != '2026-11-11':
     raise SystemExit('H.R. 7008’s data was retrieved again; set the Track card’s “As of” date from it')
@@ -451,10 +451,10 @@ PAGES = {
                           'dietary supplements. NAC is short for N-acetyl-L-cysteine, which the FDA approved as a drug in '
                           '1963. Anyone may send the FDA a comment until ' + DOCKET['closes'] + '.',
                   'link': 'How to send a comment'},
-        # W52 (FE3-22; F1, row 1.19): the drug's uses, the rule's own, from page 73722
+        # W52 (FE3-22; F1, row 1.19; the research lead's T2): what the drug treats, the rule's own, from page 73722
         'intro': 'The Food and Drug Administration proposes to let products containing N-acetyl-L-cysteine (NAC) be sold '
                  'as dietary supplements. The FDA approved NAC as a drug in 1963, and it is used to treat acetaminophen '
-                 'overdose and to loosen thick mucus in some lung conditions. Anyone may comment until '
+                 'overdose and thick mucus in some lung conditions. Anyone may comment until '
                  + DOCKET['closes'] + ', and the agency then decides whether to make the rule final. Comments go to the '
                  'rule’s docket, ' + DOCKET['docket'] + ', its public file of documents and comments.',
         # DF3: a status takes “As of” (Rule 13.10), as the home page’s tracker does
@@ -519,7 +519,7 @@ PAGES = {
                           + REC['incentives'] + '” (page 73720). The FDA approved NAC as a drug on September 14, 1963, '
                           'before it was sold as a supplement or a food, and in 2001, 2010 and 2020 the FDA said products '
                           'containing NAC are excluded from the definition (pages 73719 to 73720). As a drug, NAC is used '
-                          'to treat acetaminophen overdose and to loosen thick mucus in some lung conditions (page 73722).',
+                          'to treat acetaminophen overdose and thick mucus in some lung conditions (page 73722).',
                           'What the rule finds. The FDA finds it reasonable to expect NAC to be safe as a supplement. It '
                           'says that since its 2022 guidance it has received no comment that raised a concern or gave '
                           'data showing that supplement sales would affect work on NAC as a drug, and it invites comment '
