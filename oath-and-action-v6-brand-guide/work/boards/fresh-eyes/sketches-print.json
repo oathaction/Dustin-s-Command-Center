@@ -313,5 +313,174 @@
   "findings": [
    "FE8-08"
   ]
+ },
+ {
+  "id": "B26-display-spacing-cover",
+  "sketch_no": 4,
+  "decision": "B26",
+  "move": 8,
+  "title": "Display spacing on the report’s cover: a word space, and the letter after r",
+  "today": [
+   {
+    "file": "img/20261209_B26-Cover-Headline-Today.webp",
+    "label": "Today: Rule 06.4’s tracking, the font’s own word space",
+    "px": [
+     2800,
+     720
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "alt": "The cover’s headline at twice size, “The decision behind the service.”, in Inter Tight 800 at 59 pt. The words stand close, and in “service” the r touches the v."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B26-Cover-Headline-Option-C-Both.webp",
+    "label": "Both: a word space of +0.025 em and the letter after r at the font’s own space",
+    "px": [
+     2800,
+     720
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "alt": "The same headline with slightly wider gaps between the words and a clear gap between the r and the v of “service”. It holds its two lines."
+   },
+   {
+    "file": "img/20261209_B26-Cover-Headline-Option-A-Word-Space.webp",
+    "label": "Word space alone, +0.04 em: the most this line holds",
+    "px": [
+     2800,
+     720
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "alt": "The same headline with wider gaps between the words; the r and the v of “service” still touch. The second line ends just inside its measure."
+   },
+   {
+    "file": "img/20261209_B26-Cover-Headline-Option-B-After-R.webp",
+    "label": "The letter after r alone, at the font’s own space",
+    "px": [
+     2800,
+     720
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 180 px crop of the page shown 1,400 by 360 px",
+    "alt": "The same headline with today’s word gaps and a clear gap between the r and the v of “service”."
+   },
+   {
+    "file": "img/20261209_B26-Cover-Headline-As-Specified.webp",
+    "label": "As specified, +0.05 em: the second line breaks",
+    "px": [
+     2800,
+     1040
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 260 px crop of the page shown 1,400 by 520 px",
+    "alt": "The headline at +0.05 em: “service.” falls to a third line and prints over the first line of the paragraph under the headline."
+   }
+  ],
+  "caption": "Studio sketch. The cover’s second line measures 498.9 pt on a 504 pt measure. At +0.05 em it measures 504.8 pt, so the kit breaks it onto a third line and stops the build. It holds at +0.04 em (503.6 pt), and with the letter after r at the font’s own space it holds at +0.025 em (503.6 pt). The r repair alone adds 1.8 pt.",
+  "alt_today": "The cover’s headline at twice size, “The decision behind the service.”, with today’s spacing: the words stand close and the r touches the v in “service”.",
+  "alt_proposed": "Four versions of the same headline at twice size: with a wider word space and the r repaired, which holds two lines; with the wider word space alone; with the r repaired alone; and at the +0.05 em the finding sets, where “service.” falls to a third line over the paragraph below.",
+  "how_made": "The kit’s own report renderer in the scratch copy, with a word-spacing rule on the Inter Tight styles of 32 pt and above and a span round each r and the letter after it; A44 built by the kit’s command once for each version. Each crop is captured at device scale 4 from the page the kit drew, so it stands at twice true size.",
+  "fits": "No, as specified. FE8-02 reckoned the cover’s second line had 8 pt to spare; by the kit’s measure it has 5.1 pt, and two word spaces at +0.05 em add 5.9 pt. Page 12’s headline breaks too: 412.3 pt on a 418 pt measure, and it breaks at +0.04 em (418.7 pt). Drawn at the nearest steps that hold. With the r repaired, +0.025 em is the largest word space I tested that builds all twenty pages with no fault; the two tight headlines would need a rebreak or a wider measure to take +0.05 em. The r repair is drawn another way than FE2-05’s builders note: a span round the r alone starts a new text run in Chromium and drops the pair’s kerning, so “ry” and “rv” open by 0.014 em and “re” and “rd” by 0.058 em (measured at 110 px). A span round the r and the letter after it, with its right margin set to the style’s tracking, keeps the kerning and opens every pair by the 0.03 em the rule removes.",
+  "findings": [
+   "FE8-02",
+   "FE2-05"
+  ]
+ },
+ {
+  "id": "B26-display-spacing-opener",
+  "sketch_no": 4,
+  "decision": "B26",
+  "move": 8,
+  "title": "Display spacing on a part opener: page 8’s question",
+  "today": [
+   {
+    "file": "img/20261209_B26-Opener-Headline-Today.webp",
+    "label": "Today: Rule 06.4’s tracking, the font’s own word space",
+    "px": [
+     2800,
+     800
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "alt": "Page 8’s question at twice size, “What does the record show?”, white on Prussian in Inter Tight 800 at 69 pt. The words stand close, and in “record” the letters after each r sit tight against it."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B26-Opener-Headline-Option-C-Both.webp",
+    "label": "Both, as specified: +0.05 em and the letter after r",
+    "px": [
+     2800,
+     800
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "alt": "The same question with wider gaps between the words and more room after each r of “record”."
+   },
+   {
+    "file": "img/20261209_B26-Opener-Headline-Option-A-Word-Space.webp",
+    "label": "Word space alone, +0.05 em",
+    "px": [
+     2800,
+     800
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "alt": "The same question with wider gaps between the words and today’s letters."
+   },
+   {
+    "file": "img/20261209_B26-Opener-Headline-Option-B-After-R.webp",
+    "label": "The letter after r alone, at the font’s own space",
+    "px": [
+     2800,
+     800
+    ],
+    "shown_at": "half its pixels: twice true size, a 700 by 200 px crop of the page shown 1,400 by 400 px",
+    "alt": "The same question with today’s word gaps and more room after each r of “record”."
+   }
+  ],
+  "caption": "Studio sketch. On page 8 both changes fit as specified: at +0.05 em each word gap grows 3.45 pt, and the lines measure 451.6 and 423.3 pt on the 504 pt measure, against 444.7 and 415.7 pt today. Page 4’s “answer to?” takes the word space the same way; it has no r before a letter.",
+  "alt_today": "Page 8’s question at twice size, “What does the record show?”, white on Prussian, with today’s spacing.",
+  "alt_proposed": "Three versions of the same question at twice size: with a word space of +0.05 em and the letters after r at the font’s own space; with the word space alone; and with the r repair alone.",
+  "how_made": "As for the cover’s headline: the scratch kit’s renderer, A44 built once for each version, each crop captured at device scale 4 from the kit’s page.",
+  "fits": "Yes. Both lines stay inside the 504 pt measure with 52 pt or more to spare.",
+  "findings": [
+   "FE8-02",
+   "FE2-05"
+  ]
+ },
+ {
+  "id": "B26-tagline",
+  "sketch_no": 4,
+  "decision": "B26",
+  "move": 8,
+  "title": "The tagline at display size, with the r repaired",
+  "today": [
+   {
+    "file": "img/20261209_B26-Tagline-Today.webp",
+    "label": "Today",
+    "px": [
+     1640,
+     840
+    ],
+    "shown_at": "half its pixels: true size, an 820 by 420 px crop of a 1,440 px wide window, where the title style sets at 110 px",
+    "alt": "The tagline “A country that answers to its people.” on three lines in Inter Tight 800 at 110 px on Newsprint. In “country” the arm of the r touches the y, and in “answers” the r sits against the s."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B26-Tagline-Proposed.webp",
+    "label": "Proposed: the letter after r at the font’s own space",
+    "px": [
+     1640,
+     840
+    ],
+    "shown_at": "half its pixels: true size, an 820 by 420 px crop of a 1,440 px wide window, where the title style sets at 110 px",
+    "alt": "The same tagline with a clear gap between the r and the y of “country” and between the r and the s of “answers”. Every other letter stands where it stood."
+   }
+  ],
+  "caption": "Studio sketch. The locked line’s words do not change. In the title style the letter after each r takes the font’s own space, 0.03 em more than Rule 06.4’s tracking gives it: 3.3 px at 110 px. The two pairs are “ry” in “country” and “rs” in “answers”.",
+  "alt_today": "The tagline “A country that answers to its people.” at 110 px: the r touches the y in “country”.",
+  "alt_proposed": "The same tagline with a clear gap after the r in “country” and in “answers”.",
+  "how_made": "Drawn by hand in HTML with the guide’s own fonts and tokens and the cover’s own tagline rule (the title style, 11ch wide, balanced), since the sketch does not rebuild the guide. Captured at device scale 2 in a 1,440 px window.",
+  "fits": "Yes. The tagline keeps its three lines.",
+  "findings": [
+   "FE2-05"
+  ]
  }
 ]

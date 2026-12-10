@@ -2,10 +2,8 @@
  {
   "id": "B01-home-first-screen",
   "sketch_no": 1,
+  "ord": 1,
   "decision": "B01",
-  "also": [
-   "B02"
-  ],
   "move": 1,
   "title": "The home page’s first screen says what Oath & Action is",
   "today": [
@@ -25,7 +23,18 @@
      780,
      1560
     ],
-    "shown_at": "half its pixels: true size, 390 by 780 px"
+    "shown_at": "half its pixels: true size, 390 by 780 px",
+    "alt": "Today’s home page at 390 px: the wordmark and Menu, then a Charcoal cell that reads Explain and one explainer card. No sentence says what Oath & Action is."
+   },
+   {
+    "file": "img/20261209_B01-Home-First-Screen-1024-Today.webp",
+    "label": "Today, 1,024 by 768 px",
+    "px": [
+     2048,
+     1536
+    ],
+    "shown_at": "half its pixels: true size, 1,024 by 768 px",
+    "alt": "Today’s home page at 1,024 px: the masthead with its row of three theme buttons, then the cells Explain and Track over their two cards."
    }
   ],
   "proposed": [
@@ -45,14 +54,25 @@
      780,
      1560
     ],
-    "shown_at": "half its pixels: true size, 390 by 780 px"
+    "shown_at": "half its pixels: true size, 390 by 780 px",
+    "alt": "The proposed home page at 390 px. Under the masthead the promise takes three lines. Then, after a Charcoal dot, “You can take part now. Comments on the FDA’s proposed rule on NAC close January 19, 2027.” and the link “How to send a comment”. Then the cell Explain, with “How a rule or a decision works” under the word."
+   },
+   {
+    "file": "img/20261209_B01-Home-First-Screen-1024-Proposed.webp",
+    "label": "Proposed, 1,024 by 768 px",
+    "px": [
+     2048,
+     1536
+    ],
+    "shown_at": "half its pixels: true size, 1,024 by 768 px",
+    "alt": "The proposed home page at 1,024 px. The promise takes two lines. The step line holds one line with its link. The cells Explain and Track each carry a line under the word, and the bill’s card ends its status with “Step 2, the hearing, never happened.”"
    }
   ],
-  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1,440 px and on three lines at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. On the phone the open step, its date and its link stand 179 px down, where today the step’s link sits 2,045 px down. The masthead returns to 81 px from 141, since the theme switch moves to the footer (B02).",
-  "alt_today": "Today’s home page at 1,440 px and at 390 px. The masthead, a row with three theme buttons, then a Charcoal band with the words Explain, Track, Connect and Act, then four cards. No sentence says what Oath & Action is.",
-  "alt_proposed": "The proposed home page at 1,440 px and at 390 px. Under the masthead one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it, such as “How a rule or a decision works”. On the phone a line reads “You can take part now. Comments on the FDA’s proposed rule on NAC close January 19, 2027.” with the link “How to send a comment”.",
-  "how_made": "The kit’s own website renderer (web-site.mjs) changed in the scratch copy, then A06 built by the kit’s command with no fault. Both pictures are first screens captured from the kit’s exported page at device scale 2. Today’s page is the scratch kit’s build before the change, byte for byte the repository’s export.",
-  "fits": "Yes, with one change of size. Two of the four pillar lines take two lines in a 322 px cell at 1,440 px (“How a rule or a decision works” and “Who decides and how to reach them”), so the band stands 148 px tall where today’s stands 112, and the Act card’s link sits at 815 px of the 900 px screen where today it sits at 750. The promise holds one line at 1,440 px at 22 px type, 867 px wide, inside FE6-01’s eight columns. The open step shows only under 90em, where the pillar row wraps, as FE6-02 sets it.",
+  "caption": "Studio sketch. The reader promise sets under the masthead, word for word, on one line at 1,440 px, two at 1,024 px and three at 390 px. Each pillar’s word carries one line from Rule 01.21 and links to its part. Where the pillar row wraps, a line gives the open step, its date and its link, with its take-part mark in ink, so the Act card’s red stays the screen’s one red. On the phone that link stands about 250 px down, where today the step’s link sits 2,045 px down. The masthead is B02’s first option, one row 81 px tall.",
+  "alt_today": "Today’s home page at 1,440 px. The masthead, a row with three theme buttons, then a Charcoal band with the words Explain, Track, Connect and Act, then four cards. No sentence says what Oath & Action is.",
+  "alt_proposed": "The proposed home page at 1,440 px. Under a one-row masthead that ends in a control named Theme, one line reads “We explain how a decision is made and give you a practical way to take part.” Each pillar word has a line under it: “How a rule or a decision works”, “Where a decision stands”, “Who decides and how to reach them” and “One step you can take now”. The four cards follow.",
+  "how_made": "The kit’s own website renderer (web-site.mjs) changed in the scratch copy behind a switch, then A06 built by the kit’s command with no fault. Each picture is a first screen captured from the kit’s exported page at device scale 2. With the switch off the scratch kit writes today’s page byte for byte.",
+  "fits": "Yes, with one change of size. Two of the four pillar lines take two lines in a 322 px cell at 1,440 px (“How a rule or a decision works” and “Who decides and how to reach them”), so the band stands 148 px tall where today’s stands 112, and the Act card’s link sits at 815 px of the 900 px screen where today it sits at 750. The promise holds one line at 1,440 px at 22 px type, 867 px wide, inside FE6-01’s eight columns. The step line shows only under 90em, where the pillar row wraps. Not drawn: the first screen at 1,024 by 1,366 px, which the creative director asked to see.",
   "findings": [
    "FE1-01",
    "FE3-01",
@@ -67,13 +87,14 @@
  {
   "id": "B02-home-frame",
   "sketch_no": 1,
+  "ord": 2,
   "decision": "B02",
   "move": 1,
-  "title": "The theme switch moves to the footer from 64em",
+  "title": "The theme switch as one control in the masthead’s first row, or as a footer group",
   "today": [
    {
     "file": "img/20261209_B02-Home-Masthead-1440-Today.webp",
-    "label": "Today: the masthead at 1,440 px, 141 px tall",
+    "label": "Today: the masthead at 1,440 px, 141 px tall. The switch is the 10th Tab stop",
     "px": [
      2880,
      320
@@ -87,7 +108,8 @@
      2880,
      874
     ],
-    "shown_at": "half its pixels: true size"
+    "shown_at": "half its pixels: true size",
+    "alt": "Today’s footer at 1,440 px: four groups of links, Our work, The atlas, Oath & Action and Help, over a Charcoal strip with the tagline."
    },
    {
     "file": "img/20261209_B02-Home-Track-Card-Today.webp",
@@ -96,13 +118,14 @@
      620,
      1550
     ],
-    "shown_at": "half its pixels: true size, 310 px wide"
+    "shown_at": "half its pixels: true size, 310 px wide",
+    "alt": "Today’s Track card: six numbered circles with no names in sight, three lines of status and a source that runs thirteen lines."
    }
   ],
   "proposed": [
    {
-    "file": "img/20261209_B02-Home-Masthead-1440-Proposed.webp",
-    "label": "Proposed: the masthead at 1,440 px, 81 px tall",
+    "file": "img/20261209_B02-Home-Masthead-1440-Option-A.webp",
+    "label": "Option A, recommended: one control named Theme in the masthead’s first row, 81 px tall. It is the 10th Tab stop",
     "px": [
      2880,
      320
@@ -110,33 +133,56 @@
     "shown_at": "half its pixels: true size, the page’s top 160 px"
    },
    {
-    "file": "img/20261209_B02-Home-Footer-1440-Proposed.webp",
-    "label": "Proposed: the footer with a fifth group, Theme",
+    "file": "img/20261209_B02-Home-Footer-1440-Option-B.webp",
+    "label": "Option B: the switch as a fifth footer group, Theme. It is the 36th Tab stop of 36",
     "px": [
      2880,
      874
     ],
-    "shown_at": "half its pixels: true size"
+    "shown_at": "half its pixels: true size",
+    "alt": "The footer with a fifth group headed Theme after Help, holding the buttons Light, Dark and Match my device."
    },
    {
     "file": "img/20261209_B02-Home-Track-Card-Proposed.webp",
-    "label": "Proposed: the Track card with “The six steps in words” open",
+    "label": "Proposed: the Track card with a short source line and “The six steps in words” open",
     "px": [
      620,
-     2070
+     1734
     ],
-    "shown_at": "half its pixels: true size, 310 px wide"
+    "shown_at": "half its pixels: true size, 310 px wide",
+    "alt": "The proposed Track card. Its status ends “Step 2, the hearing, never happened.” Under it “The six steps in words” stands open and lists Filed, Hearing, Committee vote, First chamber, Second chamber and President, each with its state. The source takes four lines."
+   },
+   {
+    "file": "img/20261209_B02-Home-Masthead-1440-Option-A-Open.webp",
+    "label": "Option A, pressed: the three choices open under the control",
+    "px": [
+     2880,
+     400
+    ],
+    "shown_at": "half its pixels: true size, the page’s top 200 px",
+    "alt": "The masthead with the Theme control pressed. A small panel under it holds the buttons Light, Dark and Match my device, the last one checked."
+   },
+   {
+    "file": "img/20261209_B02-Home-Masthead-1440-Option-B.webp",
+    "label": "Option B: the masthead with no switch, 81 px tall",
+    "px": [
+     2880,
+     320
+    ],
+    "shown_at": "half its pixels: true size, the page’s top 160 px",
+    "alt": "The masthead in one row with the wordmark and seven parts and no theme control."
    }
   ],
-  "caption": "Studio sketch. From 64em the switch leaves the masthead’s second row and stands in the footer as a fifth group named Theme, with its three choices unchanged. The masthead falls from 141 px to 81 px. Under 64em the switch stays at the top of the phone menu, as today. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears, and the bill’s status line gains “Step 2, the hearing, never happened.”",
-  "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device. Today’s footer: four groups of links and a Charcoal strip with the tagline. Today’s Track card: six numbered circles with no names in sight.",
-  "alt_proposed": "The proposed masthead at 1,440 px: one row, the wordmark and seven parts, then the reader promise. The proposed footer: the four groups, then a fifth headed Theme with the buttons Light, Dark and Match my device. The proposed Track card: under the status line, “The six steps in words” stands open and lists Filed, Hearing, Committee vote, First chamber, Second chamber and President, each with its state.",
-  "how_made": "The same scratch build of A06 as B01’s sketch. The kit’s theme check presses the footer’s switch in the scratch copy and passes: the choice holds after a reload.",
-  "fits": "Yes. The four link groups take two columns each and the Theme group four, 421 px wide at 1,440 px, so the three buttons hold one line. Not drawn: the arrow’s new place at 1,024 px, where two cells share a line.",
+  "caption": "Studio sketch. Both options return the masthead to one row, 81 px tall where today’s is 141. Option A keeps the switch in the masthead as one control named Theme, which opens the three choices; a keyboard reader reaches it in ten Tab presses, as today. Option B moves the three buttons to the footer, where they are the last Tab stop of 36. Under 64em the switch stays at the top of the phone menu in both. Each pillar’s word links to its part. Under each tracker a disclosure, “The six steps in words”, shows the list a screen reader already hears. The Track card’s source runs four lines where today’s runs thirteen; the short line is the studio’s cut from runs of today’s line. Fact to be confirmed by the research lead.",
+  "alt_today": "Today’s masthead at 1,440 px: the wordmark and seven parts, then a second row with the buttons Light, Dark and Match my device.",
+  "alt_proposed": "The proposed masthead at 1,440 px: one row with the wordmark, seven parts and, after a short rule, a control named Theme with a small arrow. The reader promise stands under it.",
+  "how_made": "The same scratch renderer as B01’s sketch, built twice by the kit’s command with no fault, once for each option. The kit’s theme check presses the switch where each option draws it and passes: the choice holds after a reload. Tab stops counted by script on the exported page at 1,440 px.",
+  "fits": "Yes at 1,440 px. At 1,024 px Option A’s control joins a full row, and the part “Who Do They Answer To?” breaks onto two lines. In Option B the four link groups take two columns each and the Theme group four, 421 px wide, so the three buttons hold one line. At 1,024 px the arrow after Track now follows its word, as FE6-10 asks for an arrow at a line’s end.",
   "findings": [
    "FE6-08",
    "FE6-10",
-   "FE3-07"
+   "FE3-07",
+   "FE6-15"
   ]
  },
  {

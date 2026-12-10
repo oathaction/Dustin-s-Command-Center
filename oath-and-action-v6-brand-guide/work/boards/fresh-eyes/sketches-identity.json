@@ -283,5 +283,125 @@
   "findings": [
    "FE1-17"
   ]
+ },
+ {
+  "id": "B30-phone-masthead",
+  "sketch_no": "I5",
+  "decision": "B30",
+  "move": 9,
+  "title": "The site’s masthead on a phone: the pixel master at twice its size, and the display master",
+  "today": [
+   {
+    "file": "img/20261209_B30-Phone-Masthead-Today.webp",
+    "label": "Today: the 24 px and 16 px masters on a 2x phone",
+    "px": [
+     1360,
+     1124
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the masthead strips are true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B30-Phone-Masthead-Proposed.webp",
+    "label": "Proposed: the display master at the same heights",
+    "px": [
+     1360,
+     1124
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the masthead strips are true size"
+   }
+  ],
+  "caption": "Studio sketch. On a phone today the masthead draws the 24 px master at 48 device pixels, so its squared ampersand and pixel steps show. The display master at the same 24 px height is round and even, and the bar keeps its size. At 16 px, on a 360 px phone, the display master also closes the letter gaps the 16 px master opened.",
+  "alt_today": "Today. The website’s masthead on a 390 px phone and on a 360 px phone, each with the wordmark at left and a Menu button at right, and each wordmark shown again enlarged. The enlarged ampersand is flat-topped and angular, and the letters’ curves show steps.",
+  "alt_proposed": "Proposed. The same two mastheads with the display master. Enlarged, the ampersand is round with a beak, and the letters’ curves are smooth. On the 360 px phone the wordmark is a little narrower and its letters sit closer together.",
+  "how_made": "The kit’s exported home page, the same bytes as the approved export, opened in headless Chromium at 390 and 360 px wide at device scale 2. Today’s strips are the page as built. For the proposal the masthead’s two wordmark drawings were replaced in the open page with the display master at the same heights, by hand: the masthead’s markup is chapter 18’s code set, and carrying a third drawing behind a media query is the apply pass’s work. The enlargements are cut from the same captures by nearest neighbor.",
+  "fits": "Yes at 24 px. The display master draws 217.4 by 24 px where the 24 px master draws 221 by 24; the bar is 390 by 57 px in both captures and the Menu button keeps its place. Its ampersand stands 2.7 percent taller than the capitals, where the 24 px master’s stands 9 percent taller. At 16 px it fits, with a caution for Dustin’s eye. The display master is 144.9 px wide against the 16 px master’s 152, because the 16 px master opens its letter gaps for small sizes: 10.86 cap heights wide against 9.78. On a 2x screen the display master’s gap from C to T is 0.59 CSS px, 1.2 device pixels, against 1.60 CSS px in the 16 px master, and T to H is 0.99 CSS px against 3.05. Its capitals stand 14.8 px, above the 14 px floor. If the 360 px strip reads too tight, the rule can start the display master at 20 px tall on denser screens and leave 16 to 19 px to the 16 px master.",
+  "findings": [
+   "FE2-01"
+  ]
+ },
+ {
+  "id": "B30-keyline-floor",
+  "sketch_no": "I5",
+  "decision": "B30",
+  "move": 9,
+  "title": "Ampersand B in a 26 px hinge headline on Newsprint: today’s keyline and two ways to set a floor",
+  "today": [
+   {
+    "file": "img/20261209_B30-Keyline-26px-Today.webp",
+    "label": "Today: red B with a 1 px Charcoal keyline",
+    "px": [
+     1360,
+     1756
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the headlines are true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B30-Keyline-26px-Option-A.webp",
+    "label": "Option A, recommended: under 32 px, B takes the headline’s ink",
+    "px": [
+     1360,
+     1756
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the headlines are true size"
+   },
+   {
+    "file": "img/20261209_B30-Keyline-26px-Option-B.webp",
+    "label": "Option B: under 32 px, B stays red with no keyline",
+    "px": [
+     1360,
+     1756
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the headlines are true size"
+   }
+  ],
+  "caption": "Studio sketch. At 26 px, the size a phone gets, today’s keyline leaves 28 percent of B’s pixels red on a 2x screen and turns 48 percent Charcoal. Both options keep the keyline from 32 px, where 54 percent of B stays red. Under that floor, option A sets B in the headline’s ink and option B leaves it red with no edge.",
+  "alt_today": "Today. The headline The records law & the answer. at 26 px on Newsprint, its ampersand red with a dark edge. Enlarged, the ampersand is mostly dark outline with thin red inside. Below, The filing deadline & the ballot. at 44 px with a red ampersand and a fine dark edge.",
+  "alt_proposed": "Two options. In option A the 26 px headline’s ampersand is Charcoal, the same ink as the words. In option B it is plain red with no edge. Each shows the ampersand enlarged, and the 44 px headline unchanged below with its red, edged ampersand.",
+  "how_made": "The guide’s own headline function (stage_a_identity_s04.headline) with the guide’s tokens and fonts, run from the scratch copy: with its keyline, with red off, and with the keyline off. Captured in headless Chromium at device scale 2 and 1; each picture sets the true-size cut and two nearest-neighbor enlargements of B on a labeled page.",
+  "fits": "Yes. Counted on the captures. At 26 px type B stands 18.9 px, from the 16 px master. With today’s keyline on a 2x screen, 28.2 percent of B’s ink pixels are red and 47.8 percent are Charcoal edge; on a 1x screen, 17.9 and 31.4 percent. With no keyline, 84.8 percent are red on a 2x screen. At 44 px type, where B stands 32 px and both options keep the keyline, 54.3 percent are red on a 2x screen and 45.0 percent on a 1x screen; at 56 px, 63.5 percent. Option A gives B the words’ ink, 13.29 to 1 on Newsprint. Option B leaves a red mark at 2.96 to 1 with no edge, which is the case Rule 05.3’s keyline was written for. The floor reads “where B stands 32 px or taller”; B’s height is the type’s cap height (Rule 04.3), so the floor falls at 44 px type, the section style.",
+  "findings": [
+   "FE2-06"
+  ]
+ },
+ {
+  "id": "B30-chapter-03-opener",
+  "sketch_no": "I5",
+  "decision": "B30",
+  "move": 9,
+  "title": "Chapter 03’s opener leading with four lockups named by job",
+  "today": [
+   {
+    "file": "img/20261209_B30-Chapter-03-Opener-Today.webp",
+    "label": "Today: seven lockups, each under its code",
+    "px": [
+     1620,
+     1108
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 810 px wide; the lockups are true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B30-Chapter-03-Opener-Proposed.webp",
+    "label": "Proposed: four lockups by job, then three under a hairline",
+    "px": [
+     1620,
+     1438
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 810 px wide; the lockups are true size"
+   }
+  ],
+  "caption": "Studio sketch. The opener leads with the four lockups a producer places most, each named by its job with its code second. L4, L7 and L5 follow under a hairline and the label “For taglines and sections”, and one sentence joins the chapter’s introduction.",
+  "alt_today": "Today’s opener plate: seven lockups in two columns, labeled L1 Wordmark, L8 Monogram, S1 Stacked, L4 Monogram and tagline, L3 Horizontal with the lockmark, L7 Section masthead and L5 Wordmark and tagline.",
+  "alt_proposed": "The proposed opener plate. Four lockups first: Wordmark (L1), Masthead (L3), Stacked (S1) and Monogram (L8). Under a hairline and the words For taglines and sections: Monogram and tagline (L4), Section masthead (L7) and Wordmark and tagline (L5). Under the plate, a sentence added to the introduction: Two marks carry the brand: the wordmark and ampersand B. Start with four lockups: the wordmark, the masthead, the stacked lockup and the monogram.",
+  "how_made": "The guide’s own lockup functions (stage_a_identity_lib and stage_a_identity_s03 in the scratch copy) on the opener plate’s own grid of two 340 px columns, with the guide’s tokens and fonts, drawn into a frame made by hand to stand for the plate’s stage. Today’s picture is drawn the same way and matches the pack’s capture of the built plate. Captured in headless Chromium at device scale 2.",
+  "fits": "In part. The four lead lockups stand at the sizes today’s plate sets: the wordmark 32 px tall, the masthead 282 by 48 px, the stacked lockup with 40 px capitals and the monogram 120 px wide. “Smaller” holds for one of the three under the hairline. L7 drops from 294 px to its 250 px minimum. L4 already stands at its 304 px minimum and stays. L5 goes from 400 px to its 388 px minimum and is still wider than the wordmark above it, 295 px. The stage grows from 506 to 572 px tall. The phone form, which drops L5 under 400 px, is not drawn.",
+  "findings": [
+   "FE2-08"
+  ]
  }
 ]
