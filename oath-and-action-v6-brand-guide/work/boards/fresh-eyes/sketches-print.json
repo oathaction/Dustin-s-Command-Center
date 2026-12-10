@@ -276,7 +276,7 @@
     "alt": "The proposed page 19 at true size from “How to cite it” down: “How to correct it. If a figure or a date in this brief is wrong, write to the editor with the page number and the record you read. We print each correction in the reading file with its date.” and “What comes next. On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out.”"
    }
   ],
-  "caption": "Studio sketch. Two slots join the page between “How to cite it” and the colophon, each a head and its lines in the main column, in FE8-08’s words. The band of empty paper between the last line of text and the colophon falls from 231 pt to 82.5 pt, baseline to baseline. Both blocks are invented under the page’s Illustrative label. The correction sentence commits the publication, so it needs Dustin’s word.",
+  "caption": "Studio sketch. Two slots join the page between “How to cite it” and the colophon, each a head and its lines in the main column, in FE8-08’s words. The correction sentence is marked Waiting for Dustin’s own words: “We print each correction in the reading file with its date.” commits the publication, and the print designer’s words stand in only as a placeholder. The band of empty paper between the last line of text and the colophon falls from 231 pt to 82.5 pt, baseline to baseline. Both blocks are invented under the page’s Illustrative label.",
   "alt_today": "Today’s page 19 of Research brief 01: “How we made it” and “How to cite it” at the head, the colophon and the wordmark strip at the foot, and an empty band between.",
   "alt_proposed": "Studio sketch of page 19: under “How to cite it” two new blocks, “How to correct it” and “What comes next”, fill most of the band above the colophon.",
   "how_made": "The kit’s own report renderer changed in the scratch copy to set two more slots on the About template, hung from the citation on the page’s 33 pt spaces; A44 built by the kit’s command with no fault on any page. Pictures as for page 10.",
@@ -452,6 +452,431 @@
   "fits": "Yes. The tagline keeps its three lines.",
   "findings": [
    "FE2-05"
+  ]
+ },
+ {
+  "id": "B29-cover-crop",
+  "sketch_no": 5,
+  "decision": "B29",
+  "move": 9,
+  "title": "The report’s cover with ampersand B’s beak inside the trim, two ways",
+  "today": [
+   {
+    "file": "img/20261209_B29-Cover-Today.webp",
+    "label": "Today: the right trim cuts off the beak",
+    "px": [
+     816,
+     1056
+    ],
+    "shown_at": "half its pixels: half of true size, the US Letter page 408 by 528 px",
+    "alt": "Today’s cover of Research brief 01. A very large ampersand runs off the lower right corner. The page’s right edge cuts through it left of its beak, so no beak shows, and the contents list stands at the lower left."
+   },
+   {
+    "file": "img/20261209_B29-Cover-Beak-Today.webp",
+    "label": "Today, the lower right at true size",
+    "px": [
+     880,
+     992
+    ],
+    "shown_at": "half its pixels: true size, a 440 by 496 px crop of the page from 376 px across and 560 px down",
+    "alt": "The lower right of today’s cover at true size: the ampersand’s upper loop and its diagonal run off the right edge, and no beak shows."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B29-Cover-Option-A.webp",
+    "label": "Option A, the studio’s pick: B at today’s scale, moved left and down, the contents list moved up",
+    "px": [
+     816,
+     1056
+    ],
+    "shown_at": "half its pixels: half of true size, the US Letter page 408 by 528 px",
+    "alt": "Studio sketch of the cover. The ampersand keeps today’s size and stands further left and lower, so its whole upper loop and its beak with the square flag are inside the page, and the bottom edge takes its bowl and tail. The contents list stands under the opening paragraph, and the date stays at the lower left."
+   },
+   {
+    "file": "img/20261209_B29-Cover-Beak-Option-A.webp",
+    "label": "Option A, the lower right at true size",
+    "px": [
+     880,
+     992
+    ],
+    "shown_at": "half its pixels: true size, a 440 by 496 px crop of the page from 376 px across and 560 px down",
+    "alt": "The lower right of option A at true size: the ampersand’s loop, its crossing strokes and the beak with its square flag, whole, 18 pt inside the right edge."
+   },
+   {
+    "file": "img/20261209_B29-Cover-Option-B.webp",
+    "label": "Option B: B at two-thirds of today’s scale, its left edge where it is",
+    "px": [
+     816,
+     1056
+    ],
+    "shown_at": "half its pixels: half of true size, the US Letter page 408 by 528 px",
+    "alt": "Studio sketch of the cover with a smaller ampersand in the lower right corner, beak inside, cut by the bottom edge. The contents list keeps today’s place, and most of the cover’s lower half is open Newsprint."
+   },
+   {
+    "file": "img/20261209_B29-Cover-Beak-Option-B.webp",
+    "label": "Option B, the lower right at true size",
+    "px": [
+     880,
+     992
+    ],
+    "shown_at": "half its pixels: true size, a 440 by 496 px crop of the page from 376 px across and 560 px down",
+    "alt": "The lower right of option B at true size: the smaller ampersand whole above the bottom edge, with its beak inside the right edge."
+   }
+  ],
+  "caption": "Studio sketch. In all three the trim takes 34.6 percent of B’s ink, inside Rule 04.8’s 25 to 40. Today the right trim falls at 60.8 of B’s 93.29 units and the beak starts at 64.71. In option A B keeps 4.8 pt to the unit, its left edge moves from 320 to 190 pt and its top from 353.6 to 432 pt, so the beak ends 18 pt inside the trim and the bottom edge alone cuts ink, 75 units down. The contents list moves up 247.5 pt to stand above B. In option B B sets at 3.2 pt to the unit from 320 pt, its top at 552 pt.",
+  "alt_today": "Today’s cover of Research brief 01 and its lower right at true size: the large ampersand runs off the right edge left of its beak, so no beak shows.",
+  "alt_proposed": "Two studio sketches of the cover, each with a true-size crop. In option A the ampersand keeps today’s size, stands further left and lower with its beak inside the page, and the contents list stands under the opening paragraph. In option B the ampersand is two-thirds the size in the lower right corner, beak inside.",
+  "how_made": "The kit’s own report renderer in the scratch copy, with the cover’s crop of B and the list’s first row placed by a flag; A44 built by the kit’s command for each option. The whole covers are the kit’s 1,632 by 2,112 px proofs resampled to half; the crops are the proofs’ own pixels. The ink shares are counted on a 933 by 1,027 px raster of the display master. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Option A fits: the build holds no fault, and the cover stays inside Rule 05.1’s three limits (Newsprint 79.0 percent, as today’s 78.9). With B this far left the contents list at today’s place would clear B’s ink by 19 pt, so it is moved above B, as the creative director asked; I chose the 18 pt between the beak and the trim, the page system’s safe measure. Option B does not pass the kit: at two-thirds scale the cover is 87.4 percent Newsprint, outside Rule 05.1’s 60 to 85 for a cover, and the build stops there. The trim takes 34.6 percent of B’s ink in each: today through the right and bottom edges, in both options through the bottom edge alone.",
+  "findings": [
+   "FE8-07",
+   "FE2-03"
+  ]
+ },
+ {
+  "id": "B25-page-5",
+  "sketch_no": 3,
+  "decision": "B25",
+  "move": 8,
+  "title": "Research brief 01, page 5: the resident’s question in the quotation’s place",
+  "today": [
+   {
+    "file": "img/20261209_B25-Page-05-Today.webp",
+    "label": "Today, page 5",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s page 5. Under the kicker “A resident’s question” the large italic words read “I finally understood why the council meeting mattered while there was still time to speak.” on five lines, with “Maria T., a resident and home health aide” under them, then three short sections and margin notes."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B25-Page-05-Proposed.webp",
+    "label": "Proposed, page 5",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of page 5. The large italic words read “The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?” on four lines across the page, with the same name under them. The three sections and the margin notes follow, one line higher than today."
+   }
+  ],
+  "caption": "Studio sketch. Her question stands where the quotation stood, in FE4-03’s words, attributed as today. It sets on four lines across the twelve columns, where today’s quotation takes five lines on ten, so the sections under it rise 49.5 pt. The question and the resident are invented under the page’s Illustrative label.",
+  "alt_today": "Today’s page 5 of Research brief 01: under “A resident’s question” a quotation reads “I finally understood why the council meeting mattered while there was still time to speak.”",
+  "alt_proposed": "Studio sketch of page 5: the large words read “The doors close at 5 p.m., and I am not free until 7. Who set those hours, and what did they look at?”, attributed to Maria T., a resident and home health aide.",
+  "how_made": "The kit’s own report renderer in the scratch copy, with page 5’s quotation replaced by a flag and its measure widened; A44 built by the kit’s command with no fault on page 5. The pages are the kit’s proofs resampled to two-thirds. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Not on today’s measure. On the ten columns the question takes a sixth line, as FE4-03 warned, and the kit stops: the third margin note ends on 723.25 pt, past 693. Drawn across the twelve columns, where it takes four lines and the build holds no fault on the page. A no-break space joins “5” to “p.m.”.",
+  "findings": [
+   "FE4-03",
+   "FE4-09"
+  ]
+ },
+ {
+  "id": "B25-cover-title",
+  "sketch_no": 3,
+  "decision": "B25",
+  "move": 8,
+  "title": "The report’s cover with both titles",
+  "today": [
+   {
+    "file": "img/20261209_B25-Cover-Title-Today.webp",
+    "label": "Today: “The decision behind the service.”",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s cover: the title “The decision behind the service.” on two lines, and under it “We follow one town’s budget for a public service to the office that sets its hours, and to the meeting where you can ask about them.”"
+   },
+   {
+    "file": "img/20261209_B25-Cover-Title-Crop-Today.webp",
+    "label": "Today, the title at true size",
+    "px": [
+     1400,
+     640
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 320 px crop of the page from 40 px across and 130 px down",
+    "alt": "Today’s title and opening paragraph at true size: “The decision behind the service.” over three lines of text."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B25-Cover-Title-Proposed.webp",
+    "label": "Proposed: “Who sets the hours?”",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of the cover: the title “Who sets the hours?” on two lines, and under it “We follow one town’s budget for its service counter to the office that sets the counter’s hours, and to the meeting where you can ask about them.” on four lines. The ampersand and the contents list are today’s."
+   },
+   {
+    "file": "img/20261209_B25-Cover-Title-Crop-Proposed.webp",
+    "label": "Proposed, the title at true size",
+    "px": [
+     1400,
+     640
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 320 px crop of the page from 40 px across and 130 px down",
+    "alt": "The proposed title and opening paragraph at true size: “Who sets” over “the hours?”, then four lines of text ending “about them.” alone on the last."
+   }
+  ],
+  "caption": "Studio sketch. The cover with FE12-07’s title, “Who sets the hours?”, the creative director’s pick, on two lines in the cover style, and FE4-09’s paragraph, which names the service counter. Page 4 already asks “Who do they answer to?”, so the editor reads the two questions together. The title is also the PDF’s title, the citation and the running feet, which this sketch does not redraw.",
+  "alt_today": "Today’s cover of Research brief 01 with the title “The decision behind the service.”",
+  "alt_proposed": "Studio sketch of the cover with the title “Who sets the hours?” on two lines and a four-line paragraph that names the town’s service counter.",
+  "how_made": "The kit’s own report renderer in the scratch copy, with the cover’s title and paragraph replaced by a flag; A44 built by the kit’s command. Whole covers resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "The title fits. The paragraph does not pass the kit’s line check: FE4-09’s words take four lines on the eight columns and end on a widow, “about them.”, where the kit stops the build. The editor’s next pass would rebreak or trim it.",
+  "findings": [
+   "FE12-07",
+   "FE4-09"
+  ]
+ },
+ {
+  "id": "B11-first-label-cover",
+  "sketch_no": 7,
+  "decision": "B11",
+  "move": 4,
+  "title": "The first Illustrative label with its meaning: the report’s cover",
+  "today": [
+   {
+    "file": "img/20261209_B11-Cover-Label-Today.webp",
+    "label": "Today",
+    "px": [
+     1400,
+     600
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 300 px crop of the page from 40 px across and 40 px down",
+    "alt": "The head of today’s cover at true size: the masthead, then “Report · The Public Record” with the boxed word Illustrative after it, then the title."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B11-Cover-Label-Proposed.webp",
+    "label": "Proposed",
+    "px": [
+     1400,
+     600
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 300 px crop of the page from 40 px across and 40 px down",
+    "alt": "The head of the proposed cover at true size: after “Report · The Public Record” the boxed word Illustrative is followed by “: we invented everything in this brief, from the town to its figures, to show how a brief works.” on two lines, over the title."
+   }
+  ],
+  "caption": "Studio sketch. The first label keeps its box, and its meaning follows in the caption style, in FE12-02’s words: “Illustrative: we invented everything in this brief, from the town to its figures, to show how a brief works.” It takes two lines, so the kicker’s row rises one unit, from 115.5 to 99 pt. Later labels in the brief stay one word.",
+  "alt_today": "The head of today’s cover: “Report · The Public Record” with the boxed word Illustrative.",
+  "alt_proposed": "The head of the proposed cover: the boxed word Illustrative followed by “: we invented everything in this brief, from the town to its figures, to show how a brief works.”",
+  "how_made": "The kit’s own report renderer in the scratch copy, with the meaning set after the cover’s label by a flag; A44 built by the kit’s command with no fault on the cover. The crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Yes, on two lines, with the kicker’s row one unit higher. The finding says “in the caption style”; I kept the label’s box on the word and set the rest in the caption style, so a reader meets the same boxed word on every later page.",
+  "findings": [
+   "FE12-02"
+  ]
+ },
+ {
+  "id": "B11-first-label-explainer",
+  "sketch_no": 7,
+  "decision": "B11",
+  "move": 4,
+  "title": "The first Illustrative label with its meaning: the explainer’s front",
+  "today": [
+   {
+    "file": "img/20261209_B11-Explainer-Label-Today.webp",
+    "label": "Today",
+    "px": [
+     1400,
+     360
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 180 px crop of the page from 60 px across and 440 px down",
+    "alt": "The middle of today’s explainer front at true size: the last lines of the three blocks, the line “The back counts states by primary type and names each source.” with open space above and below it, then the tracker’s head, “H.99011”, with its boxed Illustrative label."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B11-Explainer-Label-Proposed.webp",
+    "label": "Proposed",
+    "px": [
+     1400,
+     360
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 180 px crop of the page from 60 px across and 440 px down",
+    "alt": "The same part of the proposed front at true size: under the blocks, the boxed word Illustrative followed by “: we invented bill H.99011 and its hearing to show how an explainer works. The rule and the vote on Question 3 are on the public record.” on two lines, then the line about the back directly under it, then the tracker’s head directly under that."
+   }
+  ],
+  "caption": "Studio sketch. FE12-02’s sentence for the explainer runs 143 characters. It stands as its own two lines across the twelve columns, on 396 and 409.75 pt, with a label box of its own, and the line that points to the back moves down one unit to 429 pt, 16.5 pt over the tracker’s head.",
+  "alt_today": "The middle of today’s explainer front: the blocks’ last lines, the line pointing to the back, and the tracker’s head.",
+  "alt_proposed": "The same part with two new lines: the boxed word Illustrative and “: we invented bill H.99011 and its hearing to show how an explainer works. The rule and the vote on Question 3 are on the public record.”",
+  "how_made": "The kit’s own print-piece renderer in the scratch copy, with the two lines added by a flag; A45 built by the kit’s command with no fault. The crops are the proofs’ own pixels. Today’s is the repository’s export.",
+  "fits": "Only by crowding. The front’s first label sits on block 03’s head in a 160 pt column, where the sentence would take about five lines and push the block past its last line, so it cannot stand at that label. The front has no free row either: drawn on the two rows between the blocks and the pointer line, which then stands one unit over the tracker’s head where chat 15b set two. The kit’s checks pass, and the page reads tight there. The front now carries six label boxes.",
+  "findings": [
+   "FE12-02"
+  ]
+ },
+ {
+  "id": "B11-first-label-poster",
+  "sketch_no": 7,
+  "decision": "B11",
+  "move": 4,
+  "title": "The first Illustrative label with its meaning: the poster",
+  "today": [
+   {
+    "file": "img/20261209_B11-Poster-Label-Band-Today.webp",
+    "label": "Today, the head of the poster",
+    "px": [
+     2304,
+     700
+    ],
+    "shown_at": "half its pixels: half of true size, the top 700 px of the 2,304 px wide poster shown 1,152 by 350 px",
+    "alt": "The head of today’s poster: the masthead, then “Act · How to take part” with the boxed word Illustrative, then the top of the headline."
+   },
+   {
+    "file": "img/20261209_B11-Poster-Label-Today.webp",
+    "label": "Today, at true size",
+    "px": [
+     2880,
+     840
+    ],
+    "shown_at": "half its pixels: true size, a 1,440 by 420 px crop of the poster from 96 px across and 60 px down",
+    "alt": "The left of the same head at true size: the wordmark and lockmark, then “Act · How to take part” and the boxed word Illustrative."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B11-Poster-Label-Band-Proposed.webp",
+    "label": "Proposed, the head of the poster",
+    "px": [
+     2304,
+     700
+    ],
+    "shown_at": "half its pixels: half of true size, the top 700 px of the 2,304 px wide poster shown 1,152 by 350 px",
+    "alt": "The head of the proposed poster: after the boxed word Illustrative the line runs on, “: we invented this workshop to show”, and a second line under the kicker reads “how a poster works, so no event is on this date.”, close over the headline."
+   },
+   {
+    "file": "img/20261209_B11-Poster-Label-Proposed.webp",
+    "label": "Proposed, at true size",
+    "px": [
+     2880,
+     840
+    ],
+    "shown_at": "half its pixels: true size, a 1,440 by 420 px crop of the poster from 96 px across and 60 px down",
+    "alt": "The left of the same head at true size: the kicker, the boxed word Illustrative, the start of its meaning running off the crop, and the second line, “how a poster works, so no event is on this date.”, over the tops of the headline’s letters."
+   }
+  ],
+  "caption": "Studio sketch, on today’s poster. The first label keeps its box and its meaning follows at 30 pt, the sign scale’s text size, in FE12-02’s words: “Illustrative: we invented this workshop to show how a poster works, so no event is on this date.” The second line sits on 288 pt, 23 pt over the capitals of the 288 pt headline.",
+  "alt_today": "The head of today’s poster: “Act · How to take part” with the boxed word Illustrative over the headline.",
+  "alt_proposed": "The head of the proposed poster: the boxed word Illustrative followed by “: we invented this workshop to show how a poster works, so no event is on this date.” on two lines over the headline.",
+  "how_made": "The kit’s own print-piece renderer in the scratch copy, with the meaning read from the content file (A92, today’s words); built by the kit’s command with no fault. The band is the kit’s proof at its own pixels; the true-size crop is captured at device scale 2 from the kit’s page.",
+  "fits": "Yes by the kit’s checks, and tight by eye: the meaning’s second line stands 23 pt over the headline. With a 272 pt headline the gap would be 35 pt.",
+  "findings": [
+   "FE12-02"
+  ]
+ },
+ {
+  "id": "B39-three-covers",
+  "sketch_no": 8,
+  "decision": "B39",
+  "move": 8,
+  "title": "Three covers side by side: the crop of B, one figure and a photograph’s frame",
+  "today": [
+   {
+    "file": "img/20261209_B39-Cover-Issue-01.webp",
+    "label": "Issue 01, as built: the crop of B",
+    "px": [
+     816,
+     1056
+    ],
+    "shown_at": "half its pixels: half of true size, the US Letter page 408 by 528 px",
+    "alt": "The cover of issue 01 as built: the masthead with the numeral 01, the title “The decision behind the service.”, a paragraph, the contents list and the large cropped ampersand."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B39-Cover-Issue-02.webp",
+    "label": "Issue 02, Illustrative: one figure",
+    "px": [
+     816,
+     1056
+    ],
+    "shown_at": "half its pixels: half of true size, the US Letter page 408 by 528 px",
+    "alt": "Studio sketch of an invented issue 02 on the same masthead and grid: the numeral 02, “Report · The Public Record” with the Illustrative label, the title “The bids behind the road.”, a very large figure 3 and under it “bids the town received for one mile of road”."
+   },
+   {
+    "file": "img/20261209_B39-Cover-Issue-03.webp",
+    "label": "Issue 03, Illustrative: a photograph’s frame",
+    "px": [
+     816,
+     1056
+    ],
+    "shown_at": "half its pixels: half of true size, the US Letter page 408 by 528 px",
+    "alt": "Studio sketch of an invented issue 03 on the same masthead and grid: the numeral 03, the Illustrative label, the title “The vote behind the bus route.”, and a keyline frame with crop marks labeled Placeholder that reads “Photograph to commission. A library bulletin board with meeting notices. Flat, overhead or straight on. Pins and paper.”"
+   }
+  ],
+  "caption": "Studio sketch of the new plate FE8-03 asks for: three issues at one scale on one masthead and one grid. Issues 02 and 03 are invented, and each carries the Illustrative label. The finding gives each a title and no paragraph, contents or date, so none is drawn. Issue 03’s frame takes its subject and direction word for word from row 10 of chapter 16’s shot list. Their titles follow “The decision behind the service.”, so they wait on B25’s title.",
+  "alt_today": "The cover of issue 01 as built, with the cropped ampersand.",
+  "alt_proposed": "Two invented covers beside it: issue 02 with the title “The bids behind the road.” and a very large figure 3, and issue 03 with the title “The vote behind the bus route.” and a labeled placeholder frame for a photograph.",
+  "how_made": "The kit’s own report renderer in the scratch copy: the cover’s photograph form as the kit holds it, and a one-figure form added for the sketch (the figure in the act numeral’s style at 264 pt, its label in the intro style); A44 built by the kit’s command once for each issue. Covers resampled to half. Issue 01 is the repository’s export.",
+  "fits": "The drawings set with no layout fault. Neither new cover passes Rule 05.1’s limits for a cover as drawn: issue 02 is 92.4 percent Newsprint and issue 03, with an empty frame, 94.6, against 60 to 85. A real photograph would bring issue 03 inside; the one-figure form needs a heavier figure or the rule needs a word on it. The one-figure form is my drawing: no approved specification places the figure.",
+  "findings": [
+   "FE8-03"
+  ]
+ },
+ {
+  "id": "B28-explainer-back",
+  "sketch_no": 6,
+  "decision": "B28",
+  "move": 8,
+  "title": "The explainer’s back with its notes in two columns",
+  "today": [
+   {
+    "file": "img/20261209_B28-Explainer-Back-Today.webp",
+    "label": "Today, the back",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s back of the explainer: the chart of six primary types, the six definitions in two columns, then the Louisiana note, the source line and the Question 3 note in lines that run the full width of the page."
+   },
+   {
+    "file": "img/20261209_B28-Explainer-Back-Notes-Today.webp",
+    "label": "Today, the notes at true size",
+    "px": [
+     1400,
+     800
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 400 px crop of the page from 60 px across and 570 px down",
+    "alt": "Today’s notes at true size: under the two columns of definitions, twelve lines of 10 pt type run the full 504 pt width, about a hundred characters a line."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B28-Explainer-Back-Proposed.webp",
+    "label": "Proposed, the back",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of the back: the same chart and definitions, then the Louisiana note, the source line and the Question 3 note in two columns under the two columns of definitions."
+   },
+   {
+    "file": "img/20261209_B28-Explainer-Back-Notes-Proposed.webp",
+    "label": "Proposed, the notes at true size",
+    "px": [
+     1400,
+     800
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 400 px crop of the page from 60 px across and 570 px down",
+    "alt": "The proposed notes at true size: two columns of thirteen lines each, about fifty characters a line, the left opening “Louisiana, multi-party” and the right ending “the shares leave out blank ballots.”"
+   }
+  ],
+  "caption": "Studio sketch. The Louisiana note, the source line and the Question 3 note set in two columns of six grid columns each, 246 pt, at the same 10 pt on 13.75, under the definitions’ two columns. The words do not change. The block is one line taller than today’s and ends above the foot rule. Not drawn: the front’s tracker on the grid, the ask slide and the section slide, and the letterhead’s rows.",
+  "alt_today": "Today’s back of the explainer: its notes run in twelve full-width lines under the definitions.",
+  "alt_proposed": "Studio sketch of the back: the same notes in two columns of thirteen lines each under the definitions.",
+  "how_made": "The kit’s own print-piece renderer in the scratch copy, with the notes’ paragraphs flowed in two balanced columns by a flag; A45 built by the kit’s command with no fault. Whole pages resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export.",
+  "fits": "Yes as balanced columns. FE8-11’s own split, with the count’s limits heading the right column, does not fit: the left column runs longer and the block ends on 729 pt, 19 pt into the foot zone, where the kit stops. Flowed in two balanced columns the right column opens mid-sentence at “describes them in Types of Elections”.",
+  "findings": [
+   "FE8-11"
   ]
  }
 ]

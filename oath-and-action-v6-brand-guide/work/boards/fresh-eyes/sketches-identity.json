@@ -83,6 +83,43 @@
   ]
  },
  {
+  "id": "C1-card-sign-off",
+  "sketch_no": "I1",
+  "decision": "C1",
+  "move": 9,
+  "title": "The 96 px sign-off on a card, today’s and with the smooth display master",
+  "today": [
+   {
+    "file": "img/20261209_C1-Card-Sign-Off-96px-Today.webp",
+    "label": "Today: the card at 360 px wide, its corner at true size, and the sign-off 4 times",
+    "px": [
+     1344,
+     498
+    ],
+    "shown_at": "its own pixels: the card’s corner is true size, one card pixel to one picture pixel"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C1-Card-Sign-Off-96px-Proposed.webp",
+    "label": "Proposed: the same three views with the smooth display master",
+    "px": [
+     1344,
+     498
+    ],
+    "shown_at": "its own pixels: the card’s corner is true size, one card pixel to one picture pixel"
+   }
+  ],
+  "caption": "Studio sketch. On a card the sign-off draws the 48 px master at twice its size, so each node is a stepped octagon. The smooth display master draws round 14 px nodes on 2 px links in the same 96 px box, and still passes Rule 08.2’s feed test at 500 and 360 px wide.",
+  "alt_today": "Today. The X card, Fewest laws in ten Congresses, reduced to 360 px wide; its lower right corner at true size with the lockmark in Newsprint and red on the Charcoal band; and the lockmark enlarged four times, its nodes stepped octagons.",
+  "alt_proposed": "Proposed. The same card, corner and enlargement with round nodes joined by fine links and a round red lever.",
+  "how_made": "By hand, over the approved export 20261128_X-Post-Laws-By-Congress-1080x1350.png: a script paints the smooth display master at 96 px into the sign-off’s own box, drawn eight times over and reduced, and makes the three views with nearest neighbor for the enlargement and Lanczos for the feed size. The kit’s renderer was not used: a scratch build of A33 with the file name changed in social.mjs came out byte for byte the same as the approved cards, so the sign-off takes its drawing somewhere I did not find in the time.",
+  "fits": "Yes. Nodes 14 px, lever 18 px, links 2 px, in the box today’s sign-off fills, 64 px from the card’s right and bottom edges. Rule 08.2’s feed test for a dark card, run by my own script with Lanczos resampling: today’s card keeps 8 of 8 nodes and 54 red pixels at 500 px wide, and 8 of 8 and 32 at 360 px; the proposed keeps 8 of 8 and 50, and 8 of 8 and 24. The floor is 4 red pixels. The kit’s own feed test was not run on the proposal, and the picture’s circles are PIL’s, close to and not the same as Chromium’s.",
+  "findings": [
+   "FE2-02"
+  ]
+ },
+ {
   "id": "C2-wordmark-small-masters",
   "sketch_no": "I2",
   "decision": "C2",
@@ -126,6 +163,44 @@
   "fits": "16 px master, drawn as FE2-04’s starting sketch gives it. Stem and bar edges of T, H, I and N on whole pixels: 18 of 18 (today 0 of 18). Both O 13 px wide with a 7 px counter and 3 px strokes (today the second 12.232 px, counter 5.617, strokes 3.616 and 2.999). Both T: bar 11 px at x 28 to 39 and 104 to 115, stem 3 px centered under it (today bars 11.143 and 12.071, stems 3.386 and 3.917, 0.46 and 0.26 px off center). H stems 3 and 3 px (3.451 and 3.000). I 3 px. N stems 3 and 3 px (3.128 and 3.000), its diagonal kept at today’s 3.09 px across. Letter widths in px, O A T H & A C T I O N: 13, 14.002, 11, 12, 14, 14.002, 13.666, 11, 3, 13, 11 (today 13, 14.002, 11.143, 12, 14, 14.019, 13.666, 12.071, 3, 12.232, 10.714). Gaps: T to H, H to the ampersand, T to I, I to O and O to N all 3 px (today 3.053, 2.958, 2.989, 3.552, 3.342). C to the second T opens from 1.596 to 2.326 px; at the bar’s foot C stands 3.05 px from the bar and A stands 3.27 px from the first T’s. No edge moves more than 0.88 px. Width 152 px kept; the N ends at x 151. On a 1x screen, on Newsprint: gray pixels 473 to 313, solid ink pixels 677 to 746. 24 px master. Stem and bar edges on whole pixels: 18 of 18 (today 0 of 18). Both O 21 px wide with an 11 px counter and 5 px strokes (today the second 20.891 px, strokes 5.876 and 5.000). Both T: bar 19 px, stem 5 px centered (today bars 18.308 and 18.309, stems 5.102 and 5.385). H at x 61 to 80 with 5 px stems (60.847 to 79.847, stems 5.182 and 5.000). I 5 px. N stems 5 and 5 px (5.233 and 5.000). Letter widths: 21, 22.001, 19, 19, 21, 22.001, 20.333, 19, 5, 21, 18 (today 21, 22.001, 18.308, 19, 21, 22.006, 20.333, 18.309, 5, 20.891, 17.917). Gaps: T to H 2, H to the ampersand 3, T to I 2, I to O 3, O to N 3 px (today 2.039, 3.153, 2.716, 3.000, 3.223). No edge moves more than 0.98 px. Width 221 px kept; the N ends at x 221. Gray pixels 763 to 521, solid ink pixels 1,908 to 2,011. Where the finding is silent. It names no A: the second A is a copy of the first, the more even of the two (its apex 0.14 px off center at 16 px against 0.49), moved 58 px at 16 px and 85 px at 24 px. At 24 px it places no bar, I or N. The studio set the bars at x 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221. A second bar at 149 to 168, nearer today’s, would leave C 1.44 px from it; at 150, C clears the bar by 2.44 px and A clears the first bar by 2.37 px. T to I then closes from 2.716 to 2 px, the same as T to H. In the capture the twin O’s draw the same pixels but for 2 of 208 at 16 px and 2 of 504 at 24 px, which differ by 7 of 255 levels at most, where the first O meets the file’s left edge. The twin T’s and A’s match in every pixel compared. Not drawn: S1’s 16 and 24 px masters, L3’s masthead master and the Prussian copies, which are cut from these two files after an answer.",
   "findings": [
    "FE2-04"
+  ]
+ },
+ {
+  "id": "C3-lockup-master-files",
+  "sketch_no": "I3",
+  "decision": "C3",
+  "move": 9,
+  "title": "Master files for L4, L5, L6 and L7, each beside the lockup Rule 03.2’s sheet assembles today",
+  "today": [
+   {
+    "file": "img/20261209_C3-Lockups-L4-To-L7-Today.webp",
+    "label": "Today: each lockup as Rule 03.2’s sheet assembles it, at its minimum and at display size",
+    "px": [
+     2752,
+     3326
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; every lockup is true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C3-Lockups-L4-To-L7-Proposed.webp",
+    "label": "Proposed: each lockup placed from one master file, at the same sizes",
+    "px": [
+     2752,
+     3326
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; every lockup is true size"
+   }
+  ],
+  "caption": "Studio sketch. Seven files: L4, L5, L6 and one L7 for each pillar. Each holds the approved masters at the places Rule 03.2’s sheet gives them, with the hairline, the tagline and the pillar word inside the file as outlines. L4, L5 and L6 land within half a pixel of today’s assemblies at every size shown.",
+  "alt_today": "Today’s lockups as the guide builds them on the page. On Newsprint and on Charcoal: L4, the O & A monogram, a hairline and the tagline on two lines; L5, the wordmark over the tagline; L7, the wordmark, a hairline and a pillar word, for Connect, Explain, Track and Act. On Prussian, all in White: L6, the wordmark over the tagline at left and the lockmark at right.",
+  "alt_proposed": "The same lockups at the same sizes, each drawn from one proposed master file. They look the same as today’s; at the smallest size the L7 lockups are a few pixels narrower.",
+  "how_made": "Seven proposed masters written as SVG by a script from the figures in the guide’s own lockup functions (stage_a_identity_s03: l4, l5, l6, l7), with the approved masters nested inside: proposed-masters/20261209_L4-Monogram-And-Tagline-Proposed.svg, 20261209_L5-Wordmark-And-Tagline-Proposed.svg, 20261209_L6-Editorial-Signature-Proposed.svg and 20261209_L7-Section-Masthead-Explain, -Track, -Connect and -Act-Proposed.svg. The taglines are the re-exported outlines; each pillar word is outlined with fontTools from the guide’s Inter at weight 600, its letters placed where Chromium places the live word, kerning included. Today’s page calls the guide’s functions with the guide’s tokens; both pages share one layout and were captured in headless Chromium at device scale 2.",
+  "fits": "L4 (706.7 by 108 units), L5 (978.31 by 175.5) and L6 (1,400 by 300): yes. Measured on the two captures, each lockup’s ink box matches today’s assembly within 1 device pixel, half a CSS pixel, at its minimum (304, 388 and 884 px) and at display size. L7: yes at display size, where the two differ by the 1 px the CSS hairline adds to today’s assembly. Its files are 1,487.97 (Explain), 1,407.54 (Track), 1,550.9 (Connect) and 1,280.86 (Act) units wide by 108; with the pillar word at 13 px they stand 233.6, 221.0, 243.5 and 201.1 px wide, so the longest is 6.5 px under Rule 03.2’s 250 px, which rests on an estimate of each word’s width. What does not match at L7’s smallest size: today’s assembly draws the wordmark from the 24 px pixel master scaled down to 17 px tall, 2.5 px wider than the display master there, so the proposed files draw 1.5 to 3.5 px narrower. Rule 03.4 gives that height to the 16 px master on a 1x screen. One L7 file from the display master serves print, denser screens and any width from about 575 px; a 1x screen under that would need small masters of L7, as S1 and L3 have. Each hairline is a 1 px line that keeps its width at every size, centered on its place; today’s CSS hairline starts at its place, so the two sit half a pixel apart. L6’s lockmark is today’s display master in White; if C1 is approved it takes the smooth display master. Not drawn: the Prussian twins of L4, L5 and L7.",
+  "findings": [
+   "FE2-07",
+   "FE13-10"
   ]
  },
  {
@@ -285,6 +360,52 @@
   ]
  },
  {
+  "id": "C6-keyline-floor",
+  "sketch_no": "I5",
+  "decision": "C6",
+  "move": 9,
+  "title": "The keyline’s floor: ampersand B in a 26 px hinge headline on Newsprint",
+  "today": [
+   {
+    "file": "img/20261209_C6-Keyline-26px-Today.webp",
+    "label": "Today: red B with its 1 px Charcoal keyline (DR-330)",
+    "px": [
+     2752,
+     1878
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C6-Keyline-26px-Proposed.webp",
+    "label": "Proposed: in H3 and smaller on Newsprint, B takes the headline’s ink",
+    "px": [
+     2752,
+     1878
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+   },
+   {
+    "file": "img/20261209_C6-Keyline-26px-Not-Recommended.webp",
+    "label": "Not recommended: 2.96 to 1 on Newsprint",
+    "px": [
+     2752,
+     1878
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+   }
+  ],
+  "caption": "Studio sketch. The floor by type style: the title and section styles keep the red B with its keyline; H3 and smaller take the headline’s ink on Newsprint and stay red on White and Charcoal. At 26 px on a phone today’s keyline leaves 28 percent of B’s pixels red and turns 48 percent Charcoal; at 44 px, where B stands 32 px, 54 percent stay red.",
+  "alt_today": "Today. The headline The records law & the answer. at 26 px on Newsprint at true size, at twice size, and its second line at eight times. The ampersand is red with a dark edge; enlarged, it is mostly dark outline with thin red inside. Below, the title and section headlines with red, edged ampersands, and the 26 px headline on White and on Charcoal with a plain red ampersand.",
+  "alt_proposed": "Proposed. The same headline at true size, at twice size and at eight times, its ampersand Charcoal like the words. Below, the title and section headlines keep red, edged ampersands, and the 26 px headline on White and on Charcoal keeps a plain red ampersand. A third picture, labeled Not recommended, shows the 26 px ampersand in plain red with no edge on Newsprint.",
+  "how_made": "The guide’s own headline function (stage_a_identity_s04.headline) with the guide’s tokens and fonts, run from the scratch copy: with its keyline, with red off, and with the keyline off, on Newsprint, White and Charcoal. Captured in headless Chromium at device scale 2; each picture sets the true-size cut and its nearest-neighbor enlargements, twice and eight times, on a labeled page.",
+  "fits": "Yes. Counted on the captures. At 26 px type B stands 18.9 px, from the 16 px master. With today’s keyline on a 2x screen, 28.2 percent of B’s ink pixels are red and 47.8 percent are Charcoal edge; on a 1x screen, 17.9 and 31.4 percent. With no keyline, 84.8 percent are red on a 2x screen. At 44 px type B stands 32.01 px and keeps the keyline: 54.3 percent red on a 2x screen, 45.0 percent on a 1x screen. At 56 px, 63.5 percent. By type style the floor needs no pixel figure: title and section keep red B with its keyline; H3, H4 and smaller take the headline’s ink on Newsprint. On White and Charcoal nothing changes, since Rule 04.3 gives B no keyline there. The eight-times view shows the second line alone: the whole headline at that scale is 1,524 px wide, wider than the board.",
+  "findings": [
+   "FE2-06"
+  ]
+ },
+ {
   "id": "B30-phone-masthead",
   "sketch_no": "I5",
   "decision": "B30",
@@ -359,87 +480,116 @@
   ]
  },
  {
-  "id": "C6-keyline-floor",
-  "sketch_no": "I5",
-  "decision": "C6",
+  "id": "B35-pillar-row-48px",
+  "sketch_no": "I6",
+  "decision": "B35",
   "move": 9,
-  "title": "The keyline’s floor: ampersand B in a 26 px hinge headline on Newsprint",
+  "title": "The pillar row at 48 px with a 2 px line, on a 1x and a 2x screen",
   "today": [
    {
-    "file": "img/20261209_C6-Keyline-26px-Today.webp",
-    "label": "Today: red B with its 1 px Charcoal keyline (DR-330)",
+    "file": "img/20261209_B35-Pillar-Row-48px-Today.webp",
+    "label": "Today: each icon’s master, line 1.26 px",
     "px": [
      2752,
-     1878
+     2464
     ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; each row is true size"
    }
   ],
   "proposed": [
    {
-    "file": "img/20261209_C6-Keyline-26px-Proposed.webp",
-    "label": "Proposed: in H3 and smaller on Newsprint, B takes the headline’s ink",
+    "file": "img/20261209_B35-Pillar-Row-48px-Proposed.webp",
+    "label": "Proposed: each master with a 2 px line, and Act at 1.19 times its size",
     "px": [
      2752,
-     1878
+     2500
     ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
-   },
-   {
-    "file": "img/20261209_C6-Keyline-26px-Not-Recommended.webp",
-    "label": "Not recommended: 2.96 to 1 on Newsprint",
-    "px": [
-     2752,
-     1878
-    ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; each row is true size"
    }
   ],
-  "caption": "Studio sketch. The floor by type style: the title and section styles keep the red B with its keyline; H3 and smaller take the headline’s ink on Newsprint and stay red on White and Charcoal. At 26 px on a phone today’s keyline leaves 28 percent of B’s pixels red and turns 48 percent Charcoal; at 44 px, where B stands 32 px, 54 percent stay red.",
-  "alt_today": "Today. The headline The records law & the answer. at 26 px on Newsprint at true size, at twice size, and its second line at eight times. The ampersand is red with a dark edge; enlarged, it is mostly dark outline with thin red inside. Below, the title and section headlines with red, edged ampersands, and the 26 px headline on White and on Charcoal with a plain red ampersand.",
-  "alt_proposed": "Proposed. The same headline at true size, at twice size and at eight times, its ampersand Charcoal like the words. Below, the title and section headlines keep red, edged ampersands, and the 26 px headline on White and on Charcoal keeps a plain red ampersand. A third picture, labeled Not recommended, shows the 26 px ampersand in plain red with no edge on Newsprint.",
-  "how_made": "The guide’s own headline function (stage_a_identity_s04.headline) with the guide’s tokens and fonts, run from the scratch copy: with its keyline, with red off, and with the keyline off, on Newsprint, White and Charcoal. Captured in headless Chromium at device scale 2; each picture sets the true-size cut and its nearest-neighbor enlargements, twice and eight times, on a labeled page.",
-  "fits": "Yes. Counted on the captures. At 26 px type B stands 18.9 px, from the 16 px master. With today’s keyline on a 2x screen, 28.2 percent of B’s ink pixels are red and 47.8 percent are Charcoal edge; on a 1x screen, 17.9 and 31.4 percent. With no keyline, 84.8 percent are red on a 2x screen. At 44 px type B stands 32.01 px and keeps the keyline: 54.3 percent red on a 2x screen, 45.0 percent on a 1x screen. At 56 px, 63.5 percent. By type style the floor needs no pixel figure: title and section keep red B with its keyline; H3, H4 and smaller take the headline’s ink on Newsprint. On White and Charcoal nothing changes, since Rule 04.3 gives B no keyline there. The eight-times view shows the second line alone: the whole headline at that scale is 1,524 px wide, wider than the board.",
+  "caption": "Studio sketch. The four icons keep their shapes and take a 2 px line at 48 px, so they hold their own beside the bold words. Act is today’s drawing at 1.19 times its size. The 1x pixel fit the finding asks for is not drawn yet; the 1x views show the master at that line.",
+  "alt_today": "Today’s pillar row: Explain, Track, Connect and Act, each a thin line drawing beside a bold word, with arrows between. Shown at true size on a 1x and a 2x screen, then each icon enlarged. The lines are fine and gray at the edges; Act is the narrowest of the four.",
+  "alt_proposed": "The proposed pillar row, the same four drawings with a heavier line, shown the same way. Act is larger: about as tall as the open book of Explain and a little taller than its neighbors.",
+  "how_made": "Chapter 09’s own row function (stage_b_identity_ch09.row) with the guide’s tokens and fonts, run from the scratch copy. Today’s row draws the four Civic Line masters. The proposed row draws the same files with stroke-width set to 5.3333 of 128 units, and Act inside a group scaled 1.1894 about its ink’s center with its line held at 2 px. Captured in headless Chromium at device scale 1 and 2; the enlargements are nearest neighbor.",
+  "fits": "In part. From 2x: yes. The line is 5.33 units, 2.0 px at 48 px (today 3.35 units, 1.26 px), and no shape changes. Under 2x: FE2-19 asks for a pixel fit on the 48 px grid, four new drawings for the icon designer, and none is drawn here. The 1x views show the master at the 2 px line: 39 to 43 percent of each icon’s ink pixels stand at full color (Explain 42.7, Track 40.0, Connect 39.2, Act 41.6), against 17 to 26 percent today, counting a pixel within 16 of 255 levels of the ink. The studio’s floor for a fit is 60 percent. Act at its neighbors’ size: at 76 of 128 units wide, FE2-20’s figure, Act’s ink stands 28 by 38 px on a 1x screen (today 24 by 32). Its neighbors stand 40 by 30 (Explain), 42 by 32 (Track) and 42 by 26 (Connect). So Act is still the narrowest and becomes the tallest by 6 px; its box area, 1,064 square px, sits between Connect’s 1,092 and Explain’s 1,200. A scale near 1.0 in height and a wider drawing cannot both hold with today’s shape. Track’s pin and Act’s knuckles stay open at this line on both captures, judged by eye on the enlargements.",
   "findings": [
-   "FE2-06"
+   "FE2-19",
+   "FE2-20"
   ]
  },
  {
-  "id": "C3-lockup-master-files",
-  "sketch_no": "I3",
-  "decision": "C3",
+  "id": "B35-symbols-24px-2x",
+  "sketch_no": "I6",
+  "decision": "B35",
   "move": 9,
-  "title": "Master files for L4, L5, L6 and L7, each beside the lockup Rule 03.2’s sheet assembles today",
+  "title": "All 41 symbols at 24 px on a 2x screen: today’s line and the line at 4.3 units",
   "today": [
    {
-    "file": "img/20261209_C3-Lockups-L4-To-L7-Today.webp",
-    "label": "Today: each lockup as Rule 03.2’s sheet assembles it, at its minimum and at display size",
+    "file": "img/20261209_B35-Symbols-24px-2x-Today.webp",
+    "label": "Today: each master at 24 px, line 0.63 px",
     "px": [
      2752,
-     3326
+     1712
     ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; every lockup is true size"
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; each symbol stands at true size over its enlargement"
    }
   ],
   "proposed": [
    {
-    "file": "img/20261209_C3-Lockups-L4-To-L7-Proposed.webp",
-    "label": "Proposed: each lockup placed from one master file, at the same sizes",
+    "file": "img/20261209_B35-Symbols-24px-2x-Proposed.webp",
+    "label": "Proposed: each master at 24 px, line 0.8 px; a red frame marks a drawing that keeps today’s line",
     "px": [
      2752,
-     3326
+     1748
     ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; every lockup is true size"
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; each symbol stands at true size over its enlargement"
    }
   ],
-  "caption": "Studio sketch. Seven files: L4, L5, L6 and one L7 for each pillar. Each holds the approved masters at the places Rule 03.2’s sheet gives them, with the hairline, the tagline and the pillar word inside the file as outlines. L4, L5 and L6 land within half a pixel of today’s assemblies at every size shown.",
-  "alt_today": "Today’s lockups as the guide builds them on the page. On Newsprint and on Charcoal: L4, the O & A monogram, a hairline and the tagline on two lines; L5, the wordmark over the tagline; L7, the wordmark, a hairline and a pillar word, for Connect, Explain, Track and Act. On Prussian, all in White: L6, the wordmark over the tagline at left and the lockmark at right.",
-  "alt_proposed": "The same lockups at the same sizes, each drawn from one proposed master file. They look the same as today’s; at the smallest size the L7 lockups are a few pixels narrower.",
-  "how_made": "Seven proposed masters written as SVG by a script from the figures in the guide’s own lockup functions (stage_a_identity_s03: l4, l5, l6, l7), with the approved masters nested inside: proposed-masters/20261209_L4-Monogram-And-Tagline-Proposed.svg, 20261209_L5-Wordmark-And-Tagline-Proposed.svg, 20261209_L6-Editorial-Signature-Proposed.svg and 20261209_L7-Section-Masthead-Explain, -Track, -Connect and -Act-Proposed.svg. The taglines are the re-exported outlines; each pillar word is outlined with fontTools from the guide’s Inter at weight 600, its letters placed where Chromium places the live word, kerning included. Today’s page calls the guide’s functions with the guide’s tokens; both pages share one layout and were captured in headless Chromium at device scale 2.",
-  "fits": "L4 (706.7 by 108 units), L5 (978.31 by 175.5) and L6 (1,400 by 300): yes. Measured on the two captures, each lockup’s ink box matches today’s assembly within 1 device pixel, half a CSS pixel, at its minimum (304, 388 and 884 px) and at display size. L7: yes at display size, where the two differ by the 1 px the CSS hairline adds to today’s assembly. Its files are 1,487.97 (Explain), 1,407.54 (Track), 1,550.9 (Connect) and 1,280.86 (Act) units wide by 108; with the pillar word at 13 px they stand 233.6, 221.0, 243.5 and 201.1 px wide, so the longest is 6.5 px under Rule 03.2’s 250 px, which rests on an estimate of each word’s width. What does not match at L7’s smallest size: today’s assembly draws the wordmark from the 24 px pixel master scaled down to 17 px tall, 2.5 px wider than the display master there, so the proposed files draw 1.5 to 3.5 px narrower. Rule 03.4 gives that height to the 16 px master on a 1x screen. One L7 file from the display master serves print, denser screens and any width from about 575 px; a 1x screen under that would need small masters of L7, as S1 and L3 have. Each hairline is a 1 px line that keeps its width at every size, centered on its place; today’s CSS hairline starts at its place, so the two sit half a pixel apart. L6’s lockmark is today’s display master in White; if C1 is approved it takes the smooth display master. Not drawn: the Prussian twins of L4, L5 and L7.",
+  "caption": "Studio sketch. On a dense screen the 41 symbols at 24 px take a line of 4.3 units, 0.8 px, where today’s is 0.63 px. One drawing keeps today’s line by the studio’s count: CL-051, Market Power, where a gap closes.",
+  "alt_today": "Today’s 41 symbols at 24 px on a 2x screen, in a grid, each at true size over an enlargement, with its number and word. The lines are hairlines.",
+  "alt_proposed": "The same 41 symbols with a heavier line. One, CL-051 Market Power, carries a red frame: a gap in it closes at the heavier line.",
+  "how_made": "Each symbol’s Civic Line master placed inline at 24 px, by hand, with its stroke-width as filed (3.3508 units) and set to 4.3 units. The 41 are the 37 symbols with a 24 px fit in use and the four pillar icons. Captured in headless Chromium at device scale 2; each enlargement draws a device pixel 4 times. A script counts the separate regions of ground in each drawing, with ink where a pixel is nearer Charcoal than Newsprint, and frames a drawing whose count falls.",
+  "fits": "Yes for 40 of 41. The line goes from 3.35 to 4.3 of 128 units: 0.63 to 0.81 px at 24 px, 1.3 to 1.6 device pixels on a 2x screen. By the count of open regions, one drawing loses a gap at 4.3 units: CL-051, Market Power, 6 regions to 5. It would keep today’s line. The count finds a gap that closes whole; a gap that narrows to one device pixel passes it, so the icon designer’s eye on this sheet is still owed before the rule lands. The 1x fits are not touched.",
   "findings": [
-   "FE2-07",
-   "FE13-10"
+   "FE2-21",
+   "FE2-19"
+  ]
+ },
+ {
+  "id": "B36-act-raised-palm",
+  "sketch_no": "I7",
+  "decision": "B36",
+  "move": 9,
+  "title": "Act: today’s drawing, and the raised palm kept for the record",
+  "today": [
+   {
+    "file": "img/20261209_B36-Act-Today.webp",
+    "label": "Today: Act, CL-022, at 16, 24, 48 and 240 px",
+    "px": [
+     1360,
+     1388
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the small drawings are true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B36-Act-Raised-Palm-Not-Recommended.webp",
+    "label": "Not recommended: Act as a raised open hand, at 16, 24, 48 and 240 px",
+    "px": [
+     1360,
+     1460
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the small drawings are true size"
+   }
+  ],
+  "caption": "Not recommended. A first studio sketch of the raised open hand the identity designer proposed, beside today’s Act. The creative director refuses it: a raised palm is the gesture of an oath, and a palm held forward also says stop. Act takes its neighbors’ size inside B35.",
+  "alt_today": "Today’s Act icon: a hand with one finger pressing a round control, with three short rays at its upper right, at 16, 24 and 48 px with enlargements and at 240 px.",
+  "alt_proposed": "Not recommended. A line drawing of an open right hand raised from the wrist, palm forward, four fingers up and the thumb out to the left, with three short rays at its upper right, at 16, 24 and 48 px with enlargements and at 240 px.",
+  "how_made": "Drawn by hand as SVG: five stroked paths and three rays in the Civic Line’s line (3.35 of 128 units, round ends and joins), written as proposed-masters/20261209_Pillar-Act-Proposed.svg. Today’s Act is its approved pixel fits at 16 and 24 px and its master at 48 and 240 px. Captured in headless Chromium at device scale 2; the enlargements draw a device pixel 4 times.",
+  "fits": "A first sketch, for the record. What holds: the Civic Line’s line weight, round ends and joins; fingers 9.2 units wide, as today’s Act draws its fingers; today’s three rays at their lengths and angles, moved to the hand’s upper right; ink about 73 of 128 units wide, near FE2-20’s 76. What a finished drawing would still need: pixel fits at 16 and 24 px (here the outline stands at a 1 px line, and the fingers merge at 16 px); the likeness test beside the other 40 symbols; a tile; and the check FE2-20 names, that it does not read as stop beside the word Act. None was run.",
+  "findings": [
+   "FE2-20"
   ]
  }
 ]
