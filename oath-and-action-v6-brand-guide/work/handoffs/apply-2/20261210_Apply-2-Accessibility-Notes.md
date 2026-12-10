@@ -12,7 +12,8 @@ How to read a ruling: each one gives the element, its role and name, the heading
 - R25's caption figures wait on RL's F5, and R7's calendar file on F9. Three rulings ask the main session to confirm (see "Requests"), 16:03 UTC.
 - Measured and written in: the Tab stops to the footer's switch on nine pages (R1, item 6, a fourth thing for the main session to confirm), and five pieces of ruled markup on a scratch page (R1, R3, R14, R15, R18, R23). EA: R18's condition is now a measured fault, please read it, 16:06 UTC.
 - Rulings done for this turn. I wait for the main session to resume me for the check of the built work, 16:06 UTC.
-- Second turn, the check of the built work, started 18:15 UTC. So far, on the exports and on `S/measure/guide.html`: axe finds nothing on the nine web and atlas pages at 1440 and 390 px in both themes; the keyboard walks hold. "The check" lands under its own heading before "Requests", with six more rulings (R28 to R33), 18:39 UTC.
+- Second turn, the check of the built work, started 18:15 UTC. "The check" lands under its own heading before "Requests", with six more rulings (R28 to R33), 18:39 UTC.
+- **Second turn done: "The check" is written. One Must, a question for Dustin on the video's docket number (R31); eight Shoulds (EA five, EW one, EM two, with ED); the About page checked last, on its final export. R28 to R33 answer the six points the owners left to me, 19:13 UTC.**
 
 ## Rulings
 
@@ -433,6 +434,174 @@ WCAG 1.1.1 is the frame: a picture of code has an alt, but an alt cannot be copi
 | R21 | "Go to the step you can take, page 16" as a link | A `button`, since it turns pages inside the reader |
 | R22 | "Leave Full size out" where the view is narrow | The whole "Page size" group is hidden there, since one radio is no choice |
 
+## The check (second turn)
+
+What I checked: the built exports in `work/build/exports/phase-4/` and the guide's page as built, `S/measure/guide.html`, opened as a reader gets it. Kit pages are judged from the exports; the reader, chapters 16 to 18 and 20 to 24, and the code sets from the guide's page. Every figure below is one I measured in Chromium with my own scripts (`S/a2/AL/c/`), unless the line names its owner. The exports are the files built between 18:26 and 18:29 UTC, after the About page landed; the guide's page carries the time 18:14 UTC.
+
+**The short of it.** No fault that stops the close in anything built. One Must, and it is a question for Dustin: the video's docket number (R31). Eight Shoulds, each with its owner and its measure. axe finds nothing on any web or atlas page, on the About page, on the transcript, in the reader's figure, or in chapters 20, 22, 23 and 24 of the guide's page. In chapters 16, 17, 18 and 21 its only findings are low contrast inside seven labeled failure plates, which draw the fault they name.
+
+### Tab presses to the footer's theme switch, for the board beside B02
+
+Counted by pressing Tab from the top of each built page at 1440 by 900 px until focus stood on the footer's switch. The count is the same in the light and the dark theme.
+
+| Page | Presses at 1440 px |
+|---|---|
+| Article, special districts | 25 |
+| About | 28 |
+| Atlas, How to read | 31 |
+| Act page | 32 |
+| Home | 41 |
+| Atlas home | 46 |
+| Atlas, reform R-23 | 54 |
+| Atlas, loop R18 | 60 |
+| Atlas, register D04 | 83 |
+| Atlas, loop index | 92 |
+
+My first turn's figures, worked out before anything was built, were within one press of these on every page.
+
+Under 64em the footer's copy is not drawn and the menu's copy serves. At 390 px on the home page it is five presses from the top: Tab to the skip link, the home link and Menu, Enter, then Tab from "Close the menu" to the switch. On a page inside a part, the menu opens with focus on that part's link, and the switch is one to five presses of Shift+Tab before it.
+
+### What holds on the website and the atlas, ruling by ruling
+
+Measured at 1440 by 900 and 390 by 844 px, in the light and the dark theme, on the final exports.
+
+| Ruling | As built | The measure |
+|---|---|---|
+| R1, the footer's switch | Holds | The fieldset stands after the footer's `nav` and outside it; its legend holds an `h2`. Chromium's tree gives a group and a level 2 heading, both named from "Theme". The bar's copy is gone from the markup. At 390 px the footer's copy is `display: none` and the menu's copy serves. With focus on the footer's checked radio, Left chose Dark at once, the page's ground went to Charcoal, focus stayed, and the menu's copy showed Dark too. Each face is 44 px tall |
+| R2, "Footer" and the Site map link | Holds | The footer's `nav` is named "Footer" on every page. The Help group ends on "Site map". The Oath & Action group holds six links, and its four new ones go to parts of the About page that exist (`#work`, `#funds`, `#corrections`, `#positions`) |
+| R3, the pillar links | Holds | Each link sits inside its `h2`, named by its word, with its line as its description ("Explain", "How a rule or a decision works"). A press at each corner and at the centre of every cell reached the link, at both widths (cells 322 to 334 by 152 px wide, 350 by 102 to 126 px on a phone). The ring is 2 px on the cell's edge at 4 px inside, 13.29 to 1 against Charcoal |
+| R4, the six steps in words | Holds, with R28 | One list in each tracker's disclosure and no hidden list left. The `summary` is 44 px tall; Enter opened it, Space closed it, and focus stayed on it. Six items. The browser's own numbers stand before the items' numbers (R28) |
+| R5, the promise and the step line | Holds | The promise is the first thing in `main`. The step line shows at 390 px with its link 44 px tall, and is `display: none` at 1440 px. Its link and the Act card's link both go to `/act/fda-nac-rule#comment`. On a phone the Tab order is skip link, home, Menu, the step line's link, then the first pillar |
+| R6, the About page | Holds | One `h1`, "About Oath & Action", and ten `h2`s, each naming its region, with no level skipped. Each of the four slots opens on its label in live text, "Waiting for our editor’s words", 13 px at 5.49 to 1 (7.26 in dark), then its sentence. The dashed edge measures 13.29 to 1 and still draws in forced colors. The lockmark is 96 px and named "The Oath & Action mark: nine nodes joined by links, with the lever, a larger red node, at bottom right." About is the current part in the bar and in the menu. Every link is 44 px tall or more. axe finds nothing at either width in either theme |
+| R7, the Act page | Holds | "In short" is a `p` with its label run in. At 390 px the intro is `display: none` and "In short" shows; at 1440 px both show. Every fact of the intro stands elsewhere on the page, read fact by fact from the export's words, so a narrow window loses nothing. The phone's link stands under "In short" (R29); on the press, focus landed on "How to send a comment" and the next Tab reached the ask. Both downloads are named "Download the comment deadline, calendar file (ICS), 1 KB", 44 to 60 px tall, underlined. "Copy the address" copied the four lines with their breaks, the status line said "Copied the address.", and focus stayed |
+| R8, print | Holds | Under print media on the home page, the Act page and the About page: the skip link, the parts, Menu, the footer's lists with the switch, the copy button, the downloads and the phone's link do not draw. The wordmark, the headline, both asks with their addresses, the mailing address, the sources and the footer's strip do. Every disclosure stands open. An outside link prints its address after its words, and an ask prints none |
+| R9, forced colors | Holds | With forced colors on, light and dark, the pillar icons, the arrows, the footer's mark, the locator's boxes, the atlas's key swatches and the flows all compute to the system's text color against its ground. I looked at the home page, the atlas home and reform R-23 in both |
+| R10, references | Holds | No `id` twice, and no ARIA reference, `href="#…"` or `url(#…)` without its element, on any of the pages |
+| R11, the tracker's digits | Holds | With the root's text at 150 and 200 percent the mark draws 486 and 648 px wide, its discs 36 and 48 px, and each digit stays inside its disc (24 and 31 px tall). No sideways scroll at 1440 px |
+| R12, names not translated | Holds | `translate="no"` on the home link, the footer's "Oath & Action" head, the address, the held runs on the working page, and every chip's code (62 of 62 on the loop index, 73 of 73 on the register sheet) |
+| R13, the order on the atlas home | Holds | Headings in order: the `h1`, "Start from a question", "See the whole system". "Show every variable" stands in the drawing's section, 103 px above the drawing. The intro's words "the drawing of the whole system" link to the drawing |
+| R14, a pressed question | Holds | At both widths, for a question in the first group and one in the third: `aria-pressed` went to true, focus stayed on the question, the page did not scroll, one answer showed, and the status line, which is in the page and hidden from sight, took the sentence. At 1440 px the five groups kept one row (every top at 445 px) and the answer opened across the row under them. At 390 px the answer opened 32 px under its own group. Tab reached "See these parts on the drawing" in 2 to 4 presses; the link is 44 px tall. On the press, focus landed on the drawing's group. On release the status line emptied and the answer closed |
+| R15, the locator | Holds | On reform R-23, loop R18 and register D04 at both widths: the link is named "Atlas home. This page sits in Wealth and Your household." (or its page's parts), the sentence is in sight at 13 px and underlined, and the box is 44 px tall. It shows at 390 px |
+| R16, Escape on Views | Holds | At 390 px: Enter opened the list; Escape on the button closed it with focus on the button; Escape from inside the list closed it and returned focus to the button; Escape on a closed list did nothing; Tab out of the list closed it and left focus on the next control; a press outside closed it. At 1440 px the button is not drawn and the list stands open |
+| R17, the tables' names | Holds | "Reinforcing (18)" and "Balancing (5)" on the loop index; "The Register" and the sheet's own name on register D04 |
+| R18, the chip's target | Holds, 2 px short | The target is on for 23 of 62 chips on the loop index, 25 of 47 on the register sheet, 5 of 17 on the reform and 7 of 22 on the loop, and off inside sentences. A press at the centre and the corners of every link and button on each atlas page reached that control: no target covers another. The target measures 42 px tall, since the overlay is set from the chip's inner edge (S1). The reform page's two grade links carry the target too, 45 px tall and 52 px apart, so the two do not meet; "Its source" stands inside a sentence and takes none |
+| R24, the cards' alts | Holds | Read in the kit's plates for A33, A35, A36, A40 and A43: each posted alt gives the place first ("1 of 6."), the card's words in order, and ends on "Oath & Action." once. None names the wordmark, the mark, the band or a color. The plates' own alts for the in-feed views name the parts, as R24 allows |
+| R25, the captions | Holds, with R32 | Rule 16.11's rows print each figure with its source: 47 px on a 54 px line upright, 42 characters wide by Netflix's guide, 26 upright as the kit's own measure, 160 words a minute by the BBC's guidelines. My own read of both WebVTT files: 18 and 29 cues, none over two lines, no line over 42 or 26 characters once the speaker's tag is set aside, the shortest cue 2.0 and 1.2 seconds, the last cue ending at 65.0 seconds. One upright line breaks inside a name (R32) |
+| R26, the lever's player | Holds | With reduced motion on, pictures of the stage at rest and at about 60 ms, 300 ms and 1.5 seconds after Play are the same picture, for the lever and for the hinge; the status line says "Last frame: the lockmark as its master draws it". With it off, the picture at 60 ms differs ("Playing.") and the last equals the rest. The step list is live text in the new order: the lever at 0 ms, the links at 240 ms, the nodes at 360 ms, at rest at 560 ms. The hinge keeps its order. Play becomes "Play again"; axe finds nothing in either figure |
+| R27, the chapter 26 plate | Holds | The stage is a group described by the editor's sentence. The code is live text a reader can select, it wraps with no sideways scroll at 1440 and 390 px, and axe finds nothing in the figure |
+
+Also measured on every web and atlas page and on the About page: no sideways scroll at 1440, 390 or 320 px; every Tab stop carried a focus ring in its computed style, on itself or on its face, and none was covered when it took focus; Escape closed the menu and returned focus to Menu. The storyboard (Rule 16.10's plate) is a readable group with its six frames' times and words as live text, no word under 13 px or under 4.5 to 1, and nothing from axe. The email shows two findings from axe's best practices (no `main`, words outside a landmark). The start's file has the same structure, twelve layout tables and no `main`; neither finding is a WCAG criterion, and a mail client strips landmarks.
+
+### Rulings on the six points the owners left to me (R28 to R33)
+
+### R28. The tracker's open list: drop the marker, and say `role="list"` (the design director's F1). For EW.
+
+The open list reads "1. Step 1, Filed: done." because the browser's number stands before the item's own. Measured on the built home page: `list-style-type: decimal` on the `ol` inside `details.ws-trk-w`.
+
+1. Drop the marker and its indent: `.ws-trk-w ol{list-style:none;margin:0;padding:0}`. The items keep Rule 18.20's words, "Step 1, Filed: done.", which already say the number.
+2. Yes, the list then needs the role: `<ol role="list">`. Safari with VoiceOver stops calling a list a list once `list-style: none` removes its marker, and `role="list"` restores "list, 6 items". R6 of Apply 1 wrote the trackers' hidden lists the same way.
+3. It stays an `ol`. The order is the meaning.
+4. Nothing else changes: the notes paragraph under the list stays a `p`, and the `summary` keeps its 44 px and its chevron.
+
+WCAG 1.3.1 decides, in the words quoted in R4.
+
+### R29. The disclosure's `ws-disclosure` class names, the steps heading's `id="comment"`, and the phone link's place. All three stand. For EW.
+
+1. **The class names.** A class carries no meaning to a browser or a screen reader. R4 asked for Rule 18.8's element, keys and drawing, and the built control has them: a native `details` and `summary`, one Tab stop, Enter and Space open and close it with focus staying on the `summary`, 44 px tall at 1440 and 390 px, the house ring in both themes, six items inside. The website's own names stand.
+2. **`id="comment"`.** It stands, and it is the better choice than my `site-comment`: the home page's two links, the phone's link and "How to send a comment, step by step" all go to one address. The id is the page's only `comment`, the heading carries `tabindex="-1"`, and on the press focus lands on "How to send a comment, heading level 2" with the next Tab on the ask.
+3. **The phone's link under "In short"** (Spec 6.2, DR-466) stands over my R7, item 3, which set it under the "As of" line. Measured at 390 px: "In short" at 439 px, the link at 668 px, the status panel at 736 px. The link comes before the first ask in sight and in the Tab order.
+
+### R30. The wide end frame's place line at 40 px stands, as a named exception to AL-55. For EM.
+
+AL-55 asks 64 px or more for every word on a 1,920 by 1,080 title or end frame, since a feed plays that frame at about 390 px wide, where 64 px draws at 13 px. At 40 px the place line draws at 8.1 px there. It stands for three reasons.
+
+1. Dustin approved the measure by name (DR-466, with finding FE7-05's 40 px), and at 64 px the line takes two lines and pushes the tagline past the limit for words, by EM's measure.
+2. 40 px is the frame's caption size. AL-55 already holds every other word in a chart or host frame to that floor, "so no word outside the chart is smaller than the captions". The place line joins that tier.
+3. The line is a thing to type, and a viewer types it from the description, where it is text that can be copied and enlarged. The frame is never its only carrier.
+
+What EM types: in the kit's tier table, one row, "The end frame's place line: 36 px upright, 40 px wide (DR-466)", in place of the general floor for that part, and the same sentence in `check-dimensions.py`'s record of the tiers. What the exception rests on: the description and the transcript print the place line word for word, which the built transcript does twice, and R31 holds.
+
+No WCAG criterion sets a size for words in a video. WCAG 1.4.4 leaves "captions and images of text" out of its 200 percent, so the floor is the house's own.
+
+### R31. The docket number, shown and not spoken: it does not pass as a standing rule, and the choice of mend is Dustin's. For ED and EM, through the main session.
+
+As built, the end frame shows "Go to Regulations.gov, docket USBC-2026-0760." and the voice says "Go to Regulations.gov." Rule 23.12 now reads "Say every word on the frame aloud while it shows, but for a docket number, which the description and the transcript give".
+
+1. **What it meets.** WCAG 1.2.3, Level A: "An alternative for time-based media or audio description of the prerecorded video content is provided for synchronized media". The transcript prints the number, so Level A holds.
+2. **What it misses.** WCAG 1.2.5, Level AA, which is the house's target: "Audio description is provided for all prerecorded video content in synchronized media." W3C defines audio description as "narration added to the soundtrack to describe important visual details that cannot be understood from the main soundtrack alone", and its first note names "on-screen text". The docket number is on-screen text a viewer needs in order to act, and the soundtrack does not carry it.
+3. **What is weaker than the finding.** Dustin approved FE7-05's voice line, "The docket number is on screen and in the description." The built cut dropped that sentence for room. A listener who cannot see the frame now hears a website's name and learns neither that a docket number exists nor where to find it.
+4. **The two forms that pass my floor.** (a) The voice says the number: "Go to Regulations.gov, docket U S B C, 2026, 0760." This meets 1.2.5. (b) The voice says where it is, in the finding's own words. This meets Level A alone, and tells every listener where to look. Each adds about ten said words by the editor's count.
+5. **Why I cannot settle it.** 65 seconds at the row's 160 words a minute hold 173 said words, and the cut stands at 172. Either form costs something Dustin approved: the reason clause in sentence 11 (FE3-13), the 65 seconds (B32), or the spoken place (B07). That is a choice among his own answers.
+6. **My recommendation for the board:** form (a), with the end frame held about four seconds longer, so the pace stays at 160 words a minute and no approved sentence leaves. If the cut must hold 65 seconds, form (a) with the editor's shorter sentence 11.
+7. **Until his word,** the frames, the cue files and Rule 23.12's words stand as built, register row A2-ED-8 stays open, and the board asks by name. What ED types then: Rule 23.12's sentence returns to "Say every word on the frame aloud while it shows", with no exception, and the "Spoken" row to "Every word on the frame". What EM types then: the new cue in all four caption files, and the transcript's "On screen at 0:56" line loses the place line, since the voice then says it.
+
+### R32. The upright caption that breaks inside a name stands, as the one named exception to R25, item 2. For ED and EM.
+
+"American Community Survey" draws 665.8 px at 47 px, by EM's measure, and an upright line holds 660 px. The name cannot stand on one line, so no break keeps it whole.
+
+1. The built break stands: "Comment on the American" over "Community Survey". The whole name is inside one cue, the break falls between whole words, and the second line keeps "Community Survey" together.
+2. R25, item 2 now reads: a line never breaks inside a name that fits on one line. A name longer than a line breaks once, between whole words, with the whole name inside one cue.
+3. The cue stays up 2.1 seconds for its six words, which is over the row's 0.3 seconds a word, so a reader has time for the turn of the line.
+4. What EM types: one record in the kit's caption check, the name and the cue's time, so the check passes this break and fails any other break inside a name. What ED types: register row A2-ED-11 closes as "ruled, stands".
+5. A smaller caption for one cue is ruled out. FE10-08's 47 px is the repair this chat was asked for, and one small line would undo it for the one reader who has no other way in.
+
+No WCAG criterion covers a caption's line breaks; WCAG 1.2.2 asks that the captions exist.
+
+### R33. The report reader as built against R19 to R23, and Rule 18.21's own reader. For EA, with ED.
+
+**The reader in chapter 24, as built, holds R19 to R23.** Measured on the guide page at 1440, 390 and 360 px.
+
+| Ruling | As built | The measure |
+|---|---|---|
+| R19, "Go to page" | Holds | A native select with its label in sight, twenty options in the form "16 The meeting", 44 px tall with 17 px text. It comes after Previous page and Next page in the Tab order. A choice turned the view at once and focus stayed. After Next page its value followed the view, and when I chose page 19 with pages 18 and 19 open it kept 19 |
+| R20, the thumbnails | Holds | One toolbar named "All pages" over the strip, twenty buttons named as the options are, one Tab stop. Right and Left moved along the row and stopped at its ends; Home and End went to the first and last. Enter and Space turned to the page with focus staying. `aria-current` sat on the buttons of the pages in view, two for an opening. Each button is 40 by 68 px or more, none overlaps, and the ring is 2 px inside the button at 3.37 to 1. A pointer press worked the same way. Under 48em the toolbar is not built |
+| R21, focus and the status line | Holds | Every control kept focus after its move, and the one status line gave the result each time ("Pages 16 and 17 of 20: The meeting, and After the meeting"). "Go to the step you can take, page 16" is a button, 44 px tall, drawn as an underlined link. At full size the controls row is sticky at the window's foot with `scroll-padding-bottom` of its own 122 px; after Next page the new page's top stood at 124 px, under the guide's bar, and the focused button stayed in sight. Each later Tab stop was in sight and uncovered. In a window 520 px tall the row is not sticky |
+| R22, Full size | Holds | At 1440 px the view is 867 px wide and Full size shows one page 816 px wide with no sideways scroll; the status line changed to "Page 14 of 20: What you can do". The Full size radio points to the sentence "At full size the reader shows one page at a time." At 390 and 360 px the whole "Page size" group is hidden. With Full size on, narrowing the window to 760 px returned the view to Fit width, checked that radio and hid the group; widening brought the group and the toolbar back |
+| R23, the phone | Holds | At 390 and 360 px "Page 1 as text" stood open on load; after I closed it and turned the page it stayed closed. The two buttons show "Previous" and "Next", 45 px tall on one line, with "page" clipped and still in the name: Chromium's tree gives "Previous page" and "Next page" |
+
+axe finds nothing in the reader's figure at any of the three widths. In the reader as drawn, words on the controls measure 13.29 to 1, the unavailable button's words 5.49 to 1, and no control covers another.
+
+**The dark theme.** The guide's own page is light only (`data-oa-theme="light"`, `color-scheme: only light`), and chapter 24's reader stands on a Newsprint stage, so no built page draws that reader dark. I checked dark two ways. First, the code set's own dark stage, as built: words measure 13.29 to 1 on Charcoal, the unavailable button and its reason line 7.26 to 1, edges 13.29 to 1, the ring is 2 px in Newsprint, and Next page turned the page with focus staying. Second, a probe: I set chapter 24's stage to the dark theme by script at 1440 and 390 px. Every control then measures 13.29 to 1 and the unavailable button 7.26 to 1, the rings draw in Newsprint, the sticky row takes the Charcoal ground at full size, and axe finds nothing. One part does not survive the probe: the strip's page numbers and its bar under the current pages are drawn in ink by the report renderer and measure 1 to 1 on Charcoal. The code set a product copies has no strip, so no built state shows this; it is listed under "Seen".
+
+**Forced colors,** light and dark, at 1440 px and dark at 390 px: the controls take the system's colors, the unavailable button its dashed edge, the chosen size its check, and the toolbar's ring shows. Chapter 24's stage keeps its own ground, as a stage that names its surface does. axe's contrast rule reads the page's own colors, so under forced colors it reports pairs the browser never draws (18 to 37 nodes around Rule 18.21's stages, and the opener's caption). I set those aside after reading the computed colors and the pictures: black on white in the light scheme, white on black in the dark.
+
+**Four things to mend** are S2, S3, S4 and S8 under "Shoulds".
+
+**Rule 18.21's own reader** (register row A2-EA-5). My ruling:
+
+1. **Its buttons keep both words.** At 360 px each button stands on its own row, 296 px wide, and holds "Previous page" on one line. R23, item 4 applies only "where the two buttons cannot hold their words on one line", and here they can.
+2. **Its Full size stays as it is in this chat.** The rule's reader shows one short page of live text, and where Full size overflows, its own script gives the frame a Tab stop, a role, a name and the hint line. At 1440 px its page fits the stage and nothing scrolls; I did not make it overflow in this turn. R22 is a rule for pictures of whole pages at true size, which is chapter 24's case. Taking the size choice out under 816 px would remove a state from the rule's own live plate, as EA says.
+3. **The difference is recorded, and closed for this chat.** Row A2-EA-5 stays in the register for the next pass on chapter 18, with this as its fix: draw Rule 18.21's plate on a stage 816 px wide or more, then give its reader R22's form. No word of Rule 18.21 changes now.
+4. **Its select at 360 px** cuts "1 Where the money comes from" by 13 px (the name needs 255 px and the select holds 242). The page's whole name stands in the status line above it and in the open list, so nothing is lost, and a cut letter still reads as a fault. The mend is S4.
+
+### Musts
+
+| No. | Owner | What | The measure that mends it |
+|---|---|---|---|
+| M1 | The main session, then ED and EM | The video's docket number is on the end frame and in no word the voice says, and Rule 23.12 now makes that a standing exception. It meets WCAG 1.2.3 through the transcript and misses 1.2.5 (R31) | Ask Dustin on the board by name, with R31's two forms and what each costs. On his word, ED and EM type what R31, item 7 lists |
+
+### Shoulds
+
+| No. | Owner | What | The measure that mends it |
+|---|---|---|---|
+| S1 | EA | The chip's target is 42 px tall, 2 px short of the 44 px FE10-13 asked. The overlay's `inset: -10px 0` is set from the chip's inner edge, inside its 1 px border | `inset: -11px -1px` on `.oa-chip--link::after` where the target is on. I measured 42 px on every chip that has it, on four atlas pages |
+| S2 | EA | In chapter 24's reader at Full size, choosing Fit width by keyboard leaves the focused radio off the screen: the page above it shrinks, and the radio moved from 177 px below the window's top to 315 px above it | In the size radios' `change` handler, after the view is redrawn, call `input.scrollIntoView({ block: 'nearest' })` on the checked radio, with no smooth scroll. From another scroll position the radio stayed in sight (844 px to 71 px), so the fault depends on where the row stands |
+| S3 | EA | Chapter 24's select is 240 px wide, which leaves 186 px for words, and its longest names need 198 px. "18 Sources and methods" shows as "18 Sources and method" at 1440, 390 and 360 px | From 48em let the select take its words' own width: `width:auto;min-width:240px;max-width:100%`, the form F4 gave Rule 18.21's. Under 48em, S4's ellipsis |
+| S4 | EA | Rule 18.21's reader at 360 px: the select cuts its longest name by 13 px (255 px of words in 242 px) | In both code sets, on the select: `text-overflow: ellipsis; white-space: nowrap; overflow: hidden`, so a name too long for its box ends on an ellipsis. The status line and the open list still give the name whole |
+| S5 | EW | The tracker's open list numbers each step twice (the design director's F1) | R28: `list-style: none` with no indent, and `role="list"` on the `ol` |
+| S6 | EM | The kit's tier table and `check-dimensions.py` hold the end frame's place line to a floor no row names | R30: one row, "The end frame's place line: 36 px upright, 40 px wide (DR-466)" |
+| S7 | EM, ED | The kit's caption check has no record of the one break inside a name it must let through | R32, item 4: one record, the name and its cue; row A2-ED-11 closes |
+| S8 | EA | With Full size on and focus on a "Page size" radio, a window that narrows under 816 px hides the group and focus falls to the page | Before the script hides the group, if the group holds focus, move focus to the "Go to page" select |
+
+### Seen, and not this chat's to mend
+
+| What | Where | Whose |
+|---|---|---|
+| The chart's "The table and notes" row is 30 px tall on the home page, the article and the Act page, under the 44 px the house asks. It passes WCAG 2.5.8 at 24 px | The chart kit's `summary` | Chat 17, as FE10-13's last part already says |
+| Chromium gives the footer's five heads to a screen reader in capitals ("OUR WORK", "THEME"), since the style sets them in capitals. Some screen readers may then spell a short head letter by letter; I ran none. It was so before this chat for four of the five | The footer's heads' `text-transform` | The register, for the next pass on chapter 20: set the capitals in the words or drop the transform |
+| On a dark ground the reader's strip would lose its page numbers and its current bar, which the report renderer draws in ink (1 to 1 in my probe). No built page draws the strip on dark | `report-page.mjs`, the pacing strip | The register, for the chat that next edits the report renderer: draw both in `currentColor` |
+| Under forced colors axe reports contrast pairs the browser does not draw | axe-core's contrast rule | Nobody's to mend. A check that runs axe with forced colors on must read computed colors or pictures for contrast |
+
 ## Requests
 
 - **Main session, to decide or confirm:** R14, item 3 changes where an answer opens (under its own group) and asks EA for a dense grid from the desktop breakpoint. It serves the decision's own words, "a pressed question answers beside the reader", and it is more than the sketch drew. If you would keep the sketch's place, tell EA and me, and item 11's register row applies.
@@ -443,6 +612,15 @@ WCAG 1.1.1 is the frame: a picture of code has an alt, but an alt cannot be copi
 - **RL:** R25 waits on F5 for every caption figure, and R7 on F9 for the calendar file's hour and zone.
 - **DD:** R7, item 1 turns on whether "In short" is run in or on a line of its own; R15, item 4 on where the locator's sentence wraps under 48em.
 - **EA and EW:** the questions in each ruling that end "tell me under Requests" come to me through your notes; the main session resumes me.
+
+**Second turn, from the check.**
+
+- **Main session:** M1. The board asks Dustin by name about the video's docket number, with R31's two forms and what each costs. Until his word the frames, the cue files and Rule 23.12 stand as built, and row A2-ED-8 stays open.
+- **Main session:** the Tab presses for the board beside B02 are in the table under "The check". Two new register rows are under "Not made" (AL2-1, AL2-2). Row A2-EA-5 stays open by R33, with its fix written there.
+- **EW:** S5, by R28. Your three choices under Requests, item 6 stand (R29).
+- **EA:** S1 to S4 and S8, in the reader's code sets and `atlas-page.mjs`. R33 answers row A2-EA-5.
+- **EM:** S6 (R30) and S7 (R32). R31 waits on Dustin.
+- **ED:** row A2-ED-11 closes as ruled (R32). Row A2-ED-8 stays open for the board (R31); if Dustin chooses a spoken number, Rule 23.12's sentence and its "Spoken" row return to their words before this chat.
 
 ## Routine calls
 
@@ -459,8 +637,25 @@ WCAG 1.1.1 is the frame: a picture of code has an alt, but an alt cannot be copi
 - D5-xxx | The reader's thumbnails are one toolbar with one Tab stop | Twenty stops in front of the pages is too many, and the select gives the same jump
 - D5-xxx | "Go to the step you can take" is a button | It turns pages in place and has no address
 - D5-xxx | A card's posted alt ends on the name and never describes the marks | A listener needs the card's words and who made it
+- D5-xxx | The tracker's open list drops its marker and takes `role="list"` (R28) | The items already say their numbers, and Safari with VoiceOver stops calling a list a list once its marker is gone
+- D5-xxx | The website's own class names on the tracker's disclosure, the steps heading's `id="comment"` and the phone's link under "In short" all stand (R29) | The built control has Rule 18.8's element, keys and size by measure; one id serves all four links; DR-466 sets the link's place
+- D5-xxx | The wide end frame's place line stands at 40 px, as a named row in the video tiers (R30) | Dustin approved the measure; 40 px is the frame's caption size; the description carries the line as text
+- D5-xxx | The docket number, shown and not spoken, goes to the board as a question for Dustin (R31) | It meets WCAG 1.2.3 and misses 1.2.5, and each mend costs something he approved
+- D5-xxx | One upright caption line breaks inside "American Community Survey", as a named exception (R32) | The name is 5.8 px wider than a line at 47 px, and a smaller caption would undo FE10-08
+- D5-xxx | Rule 18.21's reader keeps its Full size and its two-word buttons in this chat (R33) | Its buttons hold their words on one line at 360 px, and its plate is narrower than the 816 px R22 needs
+- D5-xxx | Chapters 16, 17, 18 and 20 to 24 took axe at 1440 and 390 px in the light theme alone | The guide's page has no dark theme; the code sets' dark stages are inside those chapters
+- D5-xxx | axe's contrast findings under forced colors are set aside | The rule reads the page's own colors; the computed colors and the pictures show the system's pairs
+
+## Not made
+
+| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |
+|---|---|---|---|---|---|---|
+| AL2-1 | AL, the check, 19:13 UTC | The footer's five heads on every web and atlas page (`web-site.mjs`, the site's style) | The style sets the heads in capitals, and Chromium gives a screen reader the capitals ("OUR WORK", "THEME"). Some screen readers may spell a short head letter by letter | Type the heads as they should be read and draw the capitals another way, or drop the transform | An approved look on every page, named by no answer; four of the five heads stood so before this chat | Open, for the next pass on chapter 20 |
+| AL2-2 | AL, the check, 19:13 UTC | The reader's pacing strip (`report-page.mjs`) | The strip's page numbers and the bar under the current pages are drawn in ink and measure 1 to 1 on a Charcoal stage. No built page draws the strip on dark; I saw it by setting the stage dark by script | Draw both in `currentColor`, so the strip follows its stage | `report-page.mjs` is on the list nobody touches in this chat | Open, for the chat that next edits the report renderer |
 
 ## Tested
+
+**First turn (rulings).**
 
 - Read whole, with `fe_find.py`: B01, B02, B03, B09, B10, B31, B38, FE6-10, FE6-12, FE6-18, FE6-21, FE10-05, FE10-06, FE10-07, FE10-08, FE10-09, FE10-13, FE10-16, FE10-18 and FE10-20; register rows AL1-1 and A1-EC-6 in the Deferred Fixes Register; the creative director's rulings on B02, B05 with B08, B09, B10 and B31 in `20261210_CD-Board-Review.md`.
 - Read today's markup, with the styles, scripts and drawings stripped by my own script (`S/a2/AL/skel.py`), in nine exports: the home page, the article, the Act page, and the atlas home, reform R-23, loop index, loop R18, register D04 and How to read pages. From them: the footer's `nav` named "Site map" and its four groups; the bar's and the menu's theme switch; the pillar cell with no link; the tracker's hidden list; the Act card's link address; the Act page's two asks, its address in a paragraph and its heading `site-comment`; the atlas's question buttons, status line and answers; the Views button and list; the locator's hidden sentence; the loop index's two tables with no name.
@@ -473,7 +668,23 @@ WCAG 1.1.1 is the frame: a picture of code has an alt, but an alt cannot be copi
   - Today's nine exports at 1,440 by 900 px: the Tab stops in the masthead, the atlas bar, `main` and the footer, counted from the markup as the browser lays it out (radios of one name as one stop; nothing hidden, inert or inside a closed part). I pressed no key.
   - A scratch page of my own with five pieces of ruled markup. The accessibility tree, read through the browser's own protocol: R1's legend with a heading inside gives a group named "Theme" and a level 2 heading "Theme"; R3's link is named "Explain" with the pillar line as its description; R15's link is named "Atlas home. This page sits in Wealth and Your household."; R23's button with the clipped inner span is named "Previous page". Boxes: R14's dense grid held five groups in one row with an answer open after the first, third and fifth group, and set the answer under its own group in one column. Hit points: R18's overlay on two chips 29 px apart let the lower chip take presses on the upper chip's drawn box.
 
+**Second turn (the check).** All in headless Chromium through Playwright, one browser and one tab at a time, each opened after the gate said "OK to open one". Scripts and their results are in `S/a2/AL/c/`.
+
+- **axe** (axe-core, the rules for WCAG 2.0, 2.1 and 2.2 at A and AA, and its best practices) on the home page, the article, the Act page, the About page, the six atlas pages, the working email and the video's transcript, each at 1440 by 900 and 390 by 844 px with the device set to light and to dark: 48 runs.
+- **A keyboard walk** on the same pages and settings: Tab pressed from the top until focus left the page, with each stop's name, size, place, focus ring and whether anything covered it recorded (`chk_site.cjs`). At 390 px, the menu opened by keyboard, walked, and closed with Escape.
+- **The Tab presses to the footer's switch** on each page at 1440 px, counted from that walk.
+- **The rulings' own behaviors** on the home page, the Act page, the atlas home and the five atlas record pages (`chk_act.cjs`), and on the About page (`chk_about.cjs`): each line of the two tables under "What holds". Names, roles and descriptions were read from Chromium's accessibility tree.
+- **A hit test of every link, button and `summary`** on those pages: a press at the centre and the corners of each must reach it.
+- **Forced colors,** light and dark, at 1440 px on the home page, the atlas home, reform R-23 and the About page: computed colors read, and each picture looked at by eye.
+- **Text size:** the home page with the root's text at 150 and 200 percent, for the tracker's mark.
+- **320 px:** each built page for sideways scroll.
+- **Print media** on the home page, the Act page and the About page: which parts show, which disclosures open, what follows an outside link.
+- **The guide's page** (`chk_guide.cjs` and `chk_guide2.cjs` to `chk_guide4.cjs`): chapter 24's reader at 1440, 390 and 360 px, by keyboard, with axe on its figure; the same in forced colors, light and dark at 1440 px and dark at 390 px; Rule 18.21's reader at the three widths; the code set's dark stage, and chapter 24's reader with its stage set dark by script; the lever's and the hinge's players with reduced motion on and off, by comparing pictures of the stage at rest and at about 60 ms, 300 ms and 1.5 seconds after Play; the storyboard plate; the chapter 26 plate; and axe on chapters 16, 17, 18 and 20 to 24 whole, at 1440 px and at 390 px.
+- **Read as files:** both WebVTT caption files (cues, lines, lengths, times); the transcript's words; the calendar file; the posted alts in the kit's plates for A33, A35, A36, A40 and A43; the Act page's words, for each fact of its intro; the two end frames, by eye.
+
 ## Not tested
+
+**First turn.**
 
 - Nothing built. This turn holds rulings alone; the check of the built pages, with axe and a keyboard walk, is my later turn.
 - No picture of any page: I looked at no export by eye. What I say of today's pages comes from their markup, my count of Tab stops and the reviewers' own measures, which I did not repeat.
@@ -486,3 +697,20 @@ WCAG 1.1.1 is the frame: a picture of code has an alt, but an alt cannot be copi
 - The Tab stops by pressing Tab. The counts in R1 come from the layout of today's pages plus the new stops added by hand, so the built pages may differ by a few.
 - Platform limits on alt text: I read none and state none.
 - A browser's translation of the pages (R12): not run.
+
+**Second turn.**
+
+- **No screen reader, no voice control, no switch device and no real phone.** What a screen reader says is read from Chromium's accessibility tree. R28's reason, that Safari with VoiceOver drops a list's role with its marker, is known behavior that I did not run here.
+- **No browser but Chromium.** Firefox and Safari were not opened.
+- **The dark theme on the guide's own page.** It has none. Chapter 24's reader in dark is a probe with its stage's theme set by my script; the code set's dark stage is the built state I checked.
+- **Chapters' axe in one theme.** The guide's page is light only. I ran chapters 16, 17, 18 and 20 to 24 at 1440 and 390 px. Chapters outside that list were not run in this turn, but for the chapter 26 plate.
+- **The kit's plates inside the guide's page** were stale by the main session's word, so I judged every kit page from its export and did not compare a plate with its export.
+- **Pictures of the exports** (the PNG files): I looked at the two video end frames and at my own captures. I did not look at the cards, the slides, the story, TikTok's photos, the LinkedIn document's pages or the thumbnail, and measured no contrast on them. Their alts I read as text.
+- **The email and the transcript** beyond axe and a keyboard walk: no mail client, and no check of the transcript against the caption files word for word.
+- **Print on paper.** I read which parts show under print media; I printed nothing and made no PDF. EW's notes say it read a PDF back.
+- **The calendar file in a calendar.** I read it as text and opened it in no program.
+- **A browser's translator** (R12), and **zoom to 400 percent**. The 320 px window stands in for the second.
+- **The video.** None exists. R30 to R32 rest on the frames, the cue files and the script.
+- **The chapters' findings against the start's page.** I placed each of axe's findings in chapters 16, 17, 18 and 21 on a labeled failure plate by its figure. I did not count them on the start's page; that part of my run stopped on a fault in my own script.
+- **Rule 18.21's reader with its frame overflowing.** At 1440 px its page fits; I read the guard in its script and did not press it.
+- **Focus rings by picture.** The walk reads each stop's ring from its computed style. I looked at a picture of a focused control only for the reader's toolbar and for the link in an open atlas answer.
