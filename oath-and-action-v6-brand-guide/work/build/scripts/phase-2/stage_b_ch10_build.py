@@ -1571,7 +1571,10 @@ def chapter(rows, reads24, like, sheets, figs, icons):
             'variable or a reform in our systems atlas.',
             f'The library after Rule 10.1 shows all {n_all} drawings by category, each with its word and ID. The rules '
             'after it say how a drawing is built, how small it may go, which word it carries and when it keeps its red.'],
-        'opener': 's-10-opener',
+        # Apply 1, FE2-26: the opener takes a caption, since two of its six drawings carry a chip the text explains later
+        'opener': {'specimen': 's-10-opener',
+                   'caption': vis(f'Six of the {n_all} drawings, each with its word. The last two name parts of our systems '
+                                  'atlas, so each carries a chip with its kind and its ID.')},
         'groups': groups, 'rules': rules, 'extras': extras,
         'related_chapters': [
             {'chapter': '05', 'reason': 'One working red in each view, and the surfaces each edition serves.'},
@@ -1625,7 +1628,7 @@ def main():
             if r.get(kk):
                 used.add(r[kk]['specimen'])
     if ch.get('opener'):
-        used.add(ch['opener'])
+        used.add(ch['opener']['specimen'] if isinstance(ch['opener'], dict) else ch['opener'])
     for x in ch.get('extras', []):
         used.add(x['specimen'])
     missing, unused = used - set(ctx.specs), set(ctx.specs) - used

@@ -390,3 +390,122 @@ of the chapter's generator (it records each plate's hash):
 
 Chapters 16, 20 and 21 are approved: after any change to a shared file (`oa-app.mjs`, `lib.mjs`, a renderer they load),
 their run orders must leave every export byte for byte the same.
+
+## The kit's rotation log
+
+For the editors. The kit's pieces are the first things a stranger sees, so the kit counts as one unit under Rule 01.9,
+and this is its log, with the six fields Rule 01.12 names: the example, its atlas domain, its state, its region, its
+level of government, and the coalition behind any reform shown. Written December 10, 2026 by the research lead (Apply 1,
+finding FE11-16) from the 47 content files in `specs/` and the plates the kit drew from them.
+
+**Keep it current.** When a piece is added or swapped, write its row first, count again, and pick the next example by
+the count. Before a kit ships, the log is filled and counted, the coalition column included.
+
+**How to read it.** A piece that carries several examples of its own has one row for each. A piece that shows only the
+identity has a row that says so. Regions are the Census Bureau's four: Northeast, Midwest, South and West. "No reform
+shown" and "Invented" are used as chapter 01's own log uses them.
+
+**Where each field comes from.**
+
+- **Domain.** For an example drawn as a chart, the `domain` in the chart's own spec, named here by the chart's id. For
+  the atlas's four views, the rotation set in decision D4-164. For Loop R18, the atlas's records for its two variables.
+  For the studio sample A01, the research lead's reading.
+- **State and region.** The `states` in each chart's spec and the words on each piece. The regions are the research
+  lead's reading of those states.
+- **Level of government.** The research lead's reading of each piece's words.
+- **Coalition.** For H.R. 7008 and S. 146, the bills' records on Congress.gov, read December 10, 2026. Every cell that
+  says "Our reading" is the research lead's own and was not checked against a record; replace it when a record is read.
+
+| Piece | Example | Atlas domain | State | Region | Level of government | Coalition behind any reform shown |
+|---|---|---|---|---|---|---|
+| A01, studio sample, Instagram portrait post | The Freedom of Information Act's 20 working days | News, records and public information | None named | National | Federal | No reform shown |
+| A02, studio sample, article page | What a special district does (chart S86) | Congress, agencies and public services | 50 states, none named | Every region | Special districts, counted nationally | No reform shown |
+| A03, Research brief 01, page 3 | Page 3 of A44; counts with A44 | Congress, agencies and public services | An unnamed town (invented) | None, invented | Town | Invented |
+| A04, masthead and menu | Drawn on A07's article on special districts; no example of its own | Congress, agencies and public services | 50 states, none named | Every region | Special districts, counted nationally | No reform shown |
+| A05, footer | Drawn on A07's article on special districts; no example of its own | Congress, agencies and public services | 50 states, none named | Every region | Special districts, counted nationally | No reform shown |
+| A06, home page, Explain card | What a special district does | Congress, agencies and public services | 50 states, none named | Every region | Special districts, counted nationally | No reform shown |
+| A06, home page, Track card | The tracker for H.R. 7008, a bill on members' stock purchases and photo ID to vote | Congress, agencies and public services (chart S61's domain) | None named | National | Federal | A Republican sponsor, and 91 of 93 cosponsors are Republicans; the House passed it 232 to 198 |
+| A06, home page, Connect card | Who sets your electric bill (the atlas's everyday answer, chart S68) | Competition and market power | None named | National | State commissions and local boards | No reform shown |
+| A06, home page, Act card | Comment on the FDA's proposed rule on NAC | Checks on power and equal justice (chart S66's domain) | None named | National | Federal agency | No reform shown. A proposed agency rule; the page says two citizen petitions asked for it |
+| A06, home page, atlas block | The atlas's 16 everyday answers and its claims by grade (chart S10) | All ten domains | None named | National | No one level | No reform shown |
+| A07, article page | What a special district does (chart S86) | Congress, agencies and public services | 50 states, none named | Every region | Special districts, counted nationally | No reform shown |
+| A08, Act page | How to comment on the FDA's proposed rule on NAC (chart S66) | Checks on power and equal justice | None named | National | Federal agency | No reform shown. A proposed agency rule; the page says two citizen petitions asked for it |
+| A09, share preview | The share image of A07's article on special districts | Congress, agencies and public services | 50 states, none named | Every region | Special districts, counted nationally | No reform shown |
+| A10, favicon set | No example: the identity alone | None | None | None | None | No reform shown |
+| A11, atlas home | The everyday answer "Why can the same care produce different bills?" | Housing, health care and getting ahead | None named | National | Private contracts under federal and state rules | No reform shown |
+| A12, reform page | Reform R-23, a minimum wage that rises with an index | Work, pay and bargaining power | None named | National | State, with city, ballot and federal routes | Our reading: labor unions and worker groups, with Democratic sponsors in most legislatures |
+| A13, the Register, sheet D04 | Domain D04's sheet, with Reform R-35, term limits for legislators, shown as a rejected option | Congress, agencies and public services | None named | National | Federal and state legislatures | Shown as rejected. Our reading, after the studio's balance review of chapter 21: a reform the right favors more |
+| A14, loop page | Loop R18, weakened watchdogs, with Reform R-11, a Federal Election Commission able to act | Checks on power and equal justice | None named | National | Federal | Our reading: campaign finance and oversight groups, with more Democratic than Republican sponsors |
+| A15, loop index | The atlas's loops as one list | All ten domains | None named | National | No one level | No reform shown |
+| A16, How to read | The atlas's own signs and words | All ten domains | None named | National | No one level | No reform shown |
+| A17, atlas home, every variable | A11's example with every variable shown | Housing, health care and getting ahead | None named | National | Private contracts under federal and state rules | No reform shown |
+| A18, the Register, sheet D10 | Domain D10's sheet | Taking part, trust and shared norms | None named | National | No one level | No reform shown |
+| A19, loop page, step 2 | A14's example on its second step | Checks on power and equal justice | None named | National | Federal | As A14 |
+| A20, atlas home, a claim open | A11's example with one claim's record open | Housing, health care and getting ahead | None named | National | Private contracts under federal and state rules | No reform shown |
+| A21, video frames on chart S04 | Reported voting by age group, 2020 and 2024 (chart S04) | Taking part, trust and shared norms | None named | National | Federal elections | No reform shown |
+| A22, avatar and Substack logo | No example: the identity alone | None | None | None | None | No reform shown |
+| A23, Substack wordmark | No example: the identity alone | None | None | None | None | No reform shown |
+| A25, Substack email banner | No example: the identity alone | None | None | None | None | No reform shown |
+| A26, Substack post | Civic groups with paid staff, 1998 to 2023 (chart S28) | Taking part, trust and shared norms | None named | National | None: civic groups | No reform shown |
+| A27, Substack share image | The share image of A26's post | Taking part, trust and shared norms | None named | National | None: civic groups | No reform shown |
+| A28, Substack welcome page and emails | No example: the reader promise and the four pillars | None | None | None | None | No reform shown |
+| A29, working email, lead story | Newspaper publishers' staff, 1998 to 2023 (chart S29) | News, records and public information | None named | National | None: an industry | No reform shown |
+| A29, working email, last story and step | Comment on the FDA's proposed rule on NAC | Checks on power and equal justice | None named | National | Federal agency | No reform shown. A proposed agency rule; the email says two citizen petitions asked for it |
+| A30, X header and profile | No example: the tagline and the identity | None | None | None | None | No reform shown |
+| A31, Threads profile, with one post | A33's minimum wage card (chart S84) | Work, pay and bargaining power | 50 states and DC, none named | Every region | State | No reform shown |
+| A32, Instagram profile and grid | Four posts shown again: A35's first slide, A34's card, and A33's laws and minimum wage cards | News, records and public information; Checks on power and equal justice; Congress, agencies and public services; Work, pay and bargaining power | As those four rows | As those four rows | Federal; State; Federal; State | As those four rows |
+| A33, one-figure card on X | Laws passed by each Congress, 2005 to 2024 (chart S17) | Congress, agencies and public services | None named | National | Federal | No reform shown |
+| A33, one-figure card on Threads | States with a minimum wage above the federal $7.25 (chart S84) | Work, pay and bargaining power | 50 states and DC, none named | Every region | State | No reform shown |
+| A33, one-figure card on LinkedIn | Where 2024 House campaigns' money came from (chart S76) | Money, lobbying and influence | None named | National | Federal | No reform shown |
+| A34, chart card on Instagram | State imprisonment rates at the end of 2023 (chart S95) | Checks on power and equal justice | 50 states; names Massachusetts and Mississippi | Every region; names the Northeast and the South | State | No reform shown |
+| A35, six slides and X's four squares | S. 146, the TAKE IT DOWN Act, from bill to law (chart S62) | News, records and public information | None named | National | Federal | Both parties: the Senate passed it by unanimous consent and the House 409 to 2 |
+| A36, Instagram story | A34's example (chart S95) | Checks on power and equal justice | 50 states; names Massachusetts and Mississippi | Every region; names the Northeast and the South | State | No reform shown |
+| A37, link cards | Applications to start a business, 2019 to 2025 (chart S24) | Competition and market power | 50 states and DC; names Wyoming | Every region; names the West | None: businesses, counted by state | No reform shown |
+| A38, video frames | A21's example (chart S04) | Taking part, trust and shared norms | None named | National | Federal elections | No reform shown |
+| A39, YouTube channel, thumbnail and cover | A21's example, as the question "Which age groups reported voting in 2024?" | Taking part, trust and shared norms | None named | National | Federal elections | No reform shown |
+| A40, TikTok photo post | Homeownership for householders under 35, 2015 and 2025 (chart S20) | Housing, health care and getting ahead | None named | National | None: households | No reform shown |
+| A40, TikTok profile grid | Two posts shown again: A38's cover and this post's first photo | Taking part, trust and shared norms; Housing, health care and getting ahead | None named | National | Federal elections; None: households | No reform shown |
+| A41, LinkedIn covers and pages | No example: the tagline and the identity | None | None | None | None | No reform shown |
+| A43, LinkedIn document | Household income by fifth, 2025 (chart S18) | Taxes, wealth and economic security | None named | National | None: households | No reform shown |
+| A44, Research brief 01 | One town's public service and the office that sets its hours (Illustrative; charts S100 to S110) | Congress, agencies and public services | An unnamed town (invented) | None, invented | Town | Invented |
+| A45, one-page explainer | Open primaries in Massachusetts and the hearing on H.99011, an Illustrative bill (charts S106 and S107) | Elections and representation | Massachusetts; the back counts 50 states and names New Mexico and Louisiana | Northeast; the back names the West and the South | State | The bill is invented. For the reform, our reading: election reform groups and voters enrolled in no party, with party organizations on both sides often against |
+| A46, letterhead | The letter to the committee's chair for A45's hearing; one event with A45 | Elections and representation | Massachusetts | Northeast | State | As A45 |
+| A47, slides, cover and content slide | The deck for A45's hearing; one event with A45 | Elections and representation | Massachusetts | Northeast | State | As A45 |
+| A47, slides, data slide | A21's example (chart S04) | Taking part, trust and shared norms | None named | National | Federal elections | No reform shown |
+| A48, event poster | A workshop on testifying for the first time, at Wrenfield Public Library (Illustrative); one event with A45 by the studio's notes | Elections and representation | Wrenfield (invented), which the studio's notes set in Massachusetts | None, invented | A state hearing, taught at a town library | Invented |
+| A49, table tent | The sign-in for A48's workshop; one event with A45 | Elections and representation | Wrenfield (invented) | None, invented | A state hearing, taught at a town library | Invented |
+
+### The count, December 10, 2026
+
+The kit holds 24 examples. A chart or a record used on several pieces counts once, and the pieces made for one event,
+the explainer, the letter, the slides, the poster and the tent, count as one (Rule 01.9). One of the 24, the atlas
+shown as a whole, sits in all ten domains, so 23 are counted by domain.
+
+| Atlas domain | Examples | Which |
+|---|---|---|
+| Congress, agencies and public services | 5 of 23 | Special districts; the H.R. 7008 tracker; the Register's sheet D04; laws by Congress; Research brief 01 |
+| News, records and public information | 3 of 23 | The records law's 20 days; newspaper publishers' staff; S. 146 from bill to law |
+| Checks on power and equal justice | 3 of 23 | The FDA's proposed rule; Loop R18; state imprisonment rates |
+| Taking part, trust and shared norms | 3 of 23 | The Register's sheet D10; reported voting by age; civic groups with paid staff |
+| Competition and market power | 2 of 23 | Who sets your electric bill; applications to start a business |
+| Work, pay and bargaining power | 2 of 23 | Reform R-23; states above the federal minimum wage |
+| Housing, health care and getting ahead | 2 of 23 | The medical bills answer; homeownership under 35 |
+| Elections and representation | 1 of 23 | Open primaries in Massachusetts |
+| Money, lobbying and influence | 1 of 23 | House campaigns' money |
+| Taxes, wealth and economic security | 1 of 23 | Household income by fifth |
+
+One in four of 23 is 5.75, so no domain may supply six, and the largest supplies five. One in five of 23 is 4.6, and
+the state named most, Massachusetts, appears in two examples. Mississippi, Wyoming, New Mexico and Louisiana appear in
+one each. The kit meets Rule 01.9 today.
+
+What the count shows an editor who picks the next piece:
+
+- Both examples in Work, pay and bargaining power are the minimum wage: the one reform with a page of its own, and one
+  of chapter 23's nine examples.
+- No Midwest state is named, and no real county, city or school district carries an example. The two local examples
+  are a national count of special districts and an invented town.
+- Six examples show a bill or a reform. Two rest on the record: H.R. 7008, with a Republican sponsor, and S. 146, which
+  both parties passed. Four rest on our reading and are not yet checked: the indexed minimum wage, the Federal Election
+  Commission, term limits shown as a rejected option, and open primaries behind an invented bill.
+- Elections and representation, Money, lobbying and influence, and Taxes, wealth and economic security hold one
+  example each.

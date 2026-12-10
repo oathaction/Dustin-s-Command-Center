@@ -34,6 +34,37 @@ H08_AFTER_OLD = "and payrolls shrank in seven [+of the 57+] months [+charted+]."
 H08_AFTER_NEW = H08_AFTER_OLD + f" [+{PAYROLL_MOE}+]"
 H06_EXAMPLE_NEW = f"{PAYROLL_COUNT[0].upper()}{PAYROLL_COUNT[1:]}. {PAYROLL_MOE}"
 
+# Apply 1, December 10, 2026 (Dustin's fresh-eyes answers, DR-465 and DR-466). Three additions to the approved writing
+# section, each made here and checked, since the board's content file stays as Board 5 approved it:
+#   B11: H03 gains one sentence. The first label in a published piece or a kit specimen says what the word means; this
+#        guide's own plates keep the one word, which Where to start defines.
+#   B18: H12 gains three sentences on a bill's or a law's short title (DR-473 governs the tracker's name).
+#   B12 (FE3-10): the checklist gains an eleventh question.
+H03_OLD = "Put the word Illustrative beside every invented person, quote, place or figure a reader could take for real."
+H03_ADDED = ("In a published piece or a kit specimen, the first label also says what the word means, as in "
+             "“Illustrative: we invented this example.”")
+H12_OLD = "Call a contested policy by its official or plain name. When one side’s term has to appear, say who uses it."
+H12_ADDED = ("A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what "
+             "the measure does. Print the short title once, as the measure’s own title, when a reader would search for it.")
+CHECK_11 = "Would a reader who has never been to a public meeting find every term explained beside it?"
+NUM_QUESTIONS = {10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+# Apply 1, FE13-15: the tagline's last two words hold one line wherever a narrow cell or a sign-off could strand
+# "people." The words sit in a span that does not wrap, in place of the finding's no-break space, so a line copied from
+# the brand lines table keeps the locked characters (Rule 02.23 tells builders to copy from that table).
+NW_CSS = ".ed .nw{white-space:nowrap}"
+
+
+def tagline_nw(t):
+    """The tagline as escaped text, with "its people." and a closing quote mark after it, if one follows, held together."""
+    tail = "its people."
+    if t.count(tail) != 1:
+        raise SystemExit("tagline_nw: the text does not hold the tagline's last two words once")
+    i = t.index(tail)
+    j = i + len(tail) + (1 if t[i + len(tail): i + len(tail) + 1] == "”" else 0)
+    return f'{t[:i]}<span class="nw">{t[i:j]}</span>{t[j:]}'
+
+
 # The fifth edition's supporting lines, retired with no role: DR-77's four, whole, and DR-122's two, which our copy of
 # that edition keeps only as their first 50 characters, quoted to the end of their last whole sentence.
 RETIRED_WHOLE = ["Know the rules. Find the lever.", "Institutions endure when people act.", "The fine print affects the big picture.",
@@ -65,10 +96,21 @@ def content():
             if not h["example"].endswith(H08_AFTER_OLD):
                 raise SystemExit("H08's after line no longer ends with the approved count DR-239 adds to")
             h["example"] = h["example"][: -len(H08_AFTER_OLD)] + H08_AFTER_NEW
+        if h["id"] == "H03":
+            if curl(h["rule"]) != H03_OLD:
+                raise SystemExit("H03's rule no longer holds the approved sentence B11 adds to")
+            h["rule"] = f"{H03_OLD} {H03_ADDED}"
+        if h["id"] == "H12":
+            if curl(h["rule"]) != H12_OLD:
+                raise SystemExit("H12's rule no longer holds the approved sentences B18 adds to")
+            h["rule"] = f"{H12_OLD} {H12_ADDED}"
+    if len(C["checklist"]) != 10 or CHECK_11 in C["checklist"]:
+        raise SystemExit("the checklist no longer holds the ten approved questions B12 adds to")
+    C["checklist"] = list(C["checklist"]) + [CHECK_11]
     return C
 
 WHY = {
-    "W01": "Most readers meet us on a phone, between other things. A sentence they can follow by ear the first time is the one they can act on.",
+    "W01": "We expect many readers to meet us on a phone, between other things. A sentence they can follow by ear the first time is the one they can act on.",
     "W02": "People can hold an office to account only when they can name it. Putting the actor first gives them the name in the first breath.",
     "W03": "Speech rises and falls. When every sentence runs the same length, a listener starts to hear the beat over the words.",
     "W04": "Words such as because and once carry the logic a listener needs. Without them, the reader has to guess how one short sentence leads to the next.",
@@ -244,7 +286,7 @@ def build(book):
         ("Supporting line", q("Democracy has a structure."), "The lockmark’s explanatory line, followed by a sentence that names the lever", "Chapter 08 and the About page"),
         ("Founding line", q("From spectators to stewards."), "A record of where we started, with no role as a brand line", "Chapter 01, as a record"),
     ]
-    trs = "".join(f'<tr><th scope="row">{e(a)}</th><td><span class="{"lk" if i < 4 or i >= 5 else "pl"}">{e(b)}</span></td><td data-k="Role">{e(c)}</td><td data-k="Where">{e(d)}</td></tr>'
+    trs = "".join(f'<tr><th scope="row">{e(a)}</th><td><span class="{"lk" if i < 4 or i >= 5 else "pl"}">{tagline_nw(e(b)) if a == "Tagline" else e(b)}</span></td><td data-k="Role">{e(c)}</td><td data-k="Where">{e(d)}</td></tr>'
                   for i, (a, b, c, d) in enumerate(lines))
     retired = RETIRED_WHOLE
     rec = ('<div class="ret"><p class="lab">Retired, kept as a record</p><p>Our fifth edition’s six supporting lines retire with no role. '
@@ -253,7 +295,7 @@ def build(book):
            + "</ul><p>Our copy of that edition keeps only the openings of the last two.</p></div>")
     LCSS = (f".ed .lines td:nth-child(2){{min-width:14rem;{fx('body')}}}@media (max-width:47.99em){{.ed .lines td:nth-child(2){{min-width:0}}}}"
             f".ed .lines .pl{{font-weight:600}}.ed .ret{{margin-top:16px;border-top:1px solid var(--oa-color-border-hairline);padding-top:10px;{fx('body-small')};max-width:72ch}}"
-            f".ed .ret ul{{margin:8px 0 8px;padding-left:1.1em}}.ed .ret li{{margin:0 0 4px}}")
+            f".ed .ret ul{{margin:8px 0 8px;padding-left:1.1em}}.ed .ret li{{margin:0 0 4px}}" + NW_CSS)
     A("s-02-lines", f'<div class="ed"><table class="lines stack"><thead><tr><th scope="col">Line</th><th scope="col">Exact wording</th><th scope="col">Role</th>'
       f'<th scope="col">Where it appears</th></tr></thead><tbody>{trs}</tbody></table>{rec}</div>', css=(BASE, LCSS),
       rule=None, readable=True, label="The brand lines",
@@ -371,6 +413,8 @@ def build(book):
             exm = e(h["example"])
             if h["id"] == "H03":
                 exm = exm.replace(" Illustrative", " " + ill())
+            if h["id"] == "H01":
+                exm = tagline_nw(exm)
             ex = f'<p class="hb">{exm}</p>'
         if h.get("example_source"):
             ex += f'<p class="hsrc">{e(h["example_source"])}</p>'
@@ -384,7 +428,7 @@ def build(book):
             f".ed .house tr:target{{outline:3px solid var(--oa-color-focus-ring);outline-offset:-3px}}"
             f"@media (max-width:47.99em){{.ed .house,.ed .house>tbody,.ed .house>tbody>tr,.ed .house>tbody>tr>th,.ed .house>tbody>tr>td{{display:block;width:100%}}.ed .house>thead{{display:none}}"
             f".ed .house>tbody>tr{{border-bottom:1px solid var(--oa-color-border-strong);padding:10px 0}}.ed .house>tbody>tr>th,.ed .house>tbody>tr>td{{border:0;padding:4px 0}}"
-            f".ed .house td[data-k]::before{{content:attr(data-k) \": \";font-weight:700}}.ed .house .grades td[data-k]::before{{content:attr(data-k) \": \"}}}}")
+            f".ed .house td[data-k]::before{{content:attr(data-k) \": \";font-weight:700}}.ed .house .grades td[data-k]::before{{content:attr(data-k) \": \"}}}}" + NW_CSS)
     house_tbl = (f'<div class="ed"><table class="house"><thead><tr><th scope="col">Rule</th><th scope="col">What it asks</th><th scope="col">Example</th></tr></thead>'
                  f'<tbody>{"".join(hrow(h) for h in house)}</tbody></table></div>')
     FCSS = (flow(".ed.prf .txt", "intro") + ".ed.prf .txt{line-height:1.7}"
@@ -435,7 +479,7 @@ def build(book):
              f".ed .ckh{{{fx('h4')};margin:0 0 6px}}")
     extras.append({"after_rule": "02.22", "specimen": A("s-02-checklist", f'<div class="ed"><p class="ckh">Read it aloud, then ask</p><ol class="check">{check}</ol></div>',
                                                          css=(BASE, CKCSS), rule=None, readable=True, label="Before you publish",
-                                                         alt="Ten questions to ask before you publish, each worded so that yes means pass: " + " ".join(f"{i + 1}. {x}" for i, x in enumerate(C["checklist"]))),
+                                                         alt=NUM_QUESTIONS[len(C["checklist"])] + " questions to ask before you publish, each worded so that yes means pass: " + " ".join(f"{i + 1}. {x}" for i, x in enumerate(C["checklist"]))),
                    "label": "Before you publish", "caption": "Each question is worded so that a yes means the draft passes."})
 
     # --- Rules 02.23 to 02.27: the brand's lines and words, carried from the fifth edition -------------------------
@@ -454,7 +498,7 @@ def build(book):
               f'<div><p class="lab">Home page, under the masthead</p><div class="mh">{wm}<p class="pv">{e(LOCKED["promise"])}</p></div></div>'
               f'<div><p class="lab">About page</p><div class="mh"><p class="ms">{e(LOCKED["mission"])}</p><p class="pv">{e(VOICE_LINE_B)}</p></div></div>'
               f'<div><p class="lab">Colophon, the note on who makes our work</p><div class="mh"><p class="pv"><span class="lk">{e(q(LOCKED["commitment"]))}</span> Corrections and our method are linked from every page.</p></div></div>'
-              f'<div><p class="lab">Newsletter, the last lines of an issue</p><div class="mh"><p class="pv">Sign up with the board clerk by April 10 to speak before the vote. {ill()}</p><p class="so">{e(LOCKED["tagline"])}</p></div></div>'
+              f'<div><p class="lab">Newsletter, the last lines of an issue</p><div class="mh"><p class="pv">Sign up with the board clerk by April 10 to speak before the vote. {ill()}</p><p class="so">{tagline_nw(e(LOCKED["tagline"]))}</p></div></div>'
               f'</div></div>')
     bad_slot = f'<div class="ed">{dnp()}<div class="tagslot">{wm}<p class="tg">From spectators to stewards.</p></div></div>'
     rules.append({
@@ -464,7 +508,7 @@ def build(book):
         "tokens": ["oa.font.family.reading", "oa.font.family.quote"],
         "why": {"text": ["A line that appears in the same place every time becomes something a reader recognizes. Moving a line, or swapping one in, spends that recognition."],
                 "basis": "Editorial judgment"},
-        "correct": {"specimen": A("s-02-23-correct", places, css=(BASE, PLC), rule="02.23",
+        "correct": {"specimen": A("s-02-23-correct", places, css=(BASE, PLC, NW_CSS), rule="02.23",
                                   alt=f"Four places, each with its line. Home page: the wordmark with the reader promise beneath it. About page: the mission and the voice line. Colophon, the note on who makes our work: the editorial commitment, quoted. Newsletter, the last lines of an issue: an illustrative dated step, Sign up with the board clerk by April 10 to speak before the vote, then the tagline, {LOCKED['tagline']}"),
                     "caption": "Each line sits where the table puts it, in exact words. In a newsletter the tagline follows the last story’s step as the sign-off, and Rule 02.24 shows the whole ending."},
         "failure": {"specimen": A("s-02-23-failure", bad_slot, css=(BASE, PLC), rule="02.23", width=360,
@@ -493,15 +537,15 @@ def build(book):
               '<p class="story">The Alder County Board of Supervisors votes on backyard cottages at 6 p.m. Tuesday, March 9, 2027, and three of its five votes pass the change.</p>'
               f'{hinge()}<p class="wycd">What you can do</p><p class="step">Send a written comment to the Alder County Board of Supervisors by 5 p.m. Wednesday, March 3, 2027.</p>'
               '<span class="ask" data-red="working" data-red-job="ask">Send a comment</span>'
-              f'<div class="sign"><p class="lab">The sign-off</p>{wm}<p class="so">{e(LOCKED["tagline"])}</p></div></div>')
+              f'<div class="sign"><p class="lab">The sign-off</p>{wm}<p class="so">{tagline_nw(e(LOCKED["tagline"]))}</p></div></div>')
     rules.append({
         "id": "02.24", "title": "Close every piece on one next step, with its date.",
         "rule": ["End every piece on the one step a reader is most likely to take, with its date and place and the way to take it. Link other ways to "
                  "take part from the step’s page. In a newsletter, the step ends the last story, and the tagline follows it as the issue’s sign-off."],
         "tokens": ["oa.color.action.ask.fill.onNewsprint"],
-        "why": {"text": ["Four asks at the end of a piece leave a reader to choose, and most choose none. One dated step is easy to take before the date passes."],
+        "why": {"text": ["Four asks at the end of a piece leave a reader to choose, and a reader with four choices may take none. One dated step is easy to take before the date passes."],
                 "basis": "Editorial judgment"},
-        "correct": {"specimen": A("s-02-24-correct", nl_end, css=(BASE, END), rule="02.24", illustrative=True, width=360,
+        "correct": {"specimen": A("s-02-24-correct", nl_end, css=(BASE, END, NW_CSS), rule="02.24", illustrative=True, width=360,
                                   alt="An illustrative newsletter ending, as a phone shows it. The last story: the Alder County Board of Supervisors votes on backyard cottages at 6 p.m. Tuesday, March 9, 2027. After the hinge divider, What you can do: send a written comment to the board by 5 p.m. Wednesday, March 3, 2027. One red button: Send a comment. Then the sign-off: the wordmark and the tagline, A country that answers to its people."),
                     "caption": "The last story ends on one dated step and its button, and the tagline follows as the issue’s sign-off, with no line in between that sums up the issue."},
         "failure": {"specimen": A("s-02-24-failure", f'<div class="ed end">{dnp()}{hinge()}<p class="wycd">What you can do</p><p class="step">Call your supervisor, email the board, share this post and show up! {ill()}</p>'
@@ -552,6 +596,7 @@ def build(book):
             f".ed .voc dl{{display:grid;grid-template-columns:minmax(6rem,42%) minmax(0,1fr);gap:4px 12px;margin:0;{fx('body-small')}}}.ed .voc dt{{font-weight:700}}.ed .voc dd{{margin:0}}"
             f".ed .out{{text-decoration:line-through;text-decoration-thickness:1px}}"
             f".ed .bl{{{fx('intro')}}}.ed .lnbox{{max-width:640px;border-top:2px solid var(--oa-color-border-strong);padding-top:12px}}")
+    VN_CSS = f".ed .voc .vn{{margin:8px 0 0;{fx('body-small')}}}"   # the fifth part's closing line, on the correct plate alone
     use = ["rule", "decision", "record", "hearing", "vote", "office", "deadline", "step"]
     leave = [("genuinely, really, truly, actually, simply, just", "a fact, or nothing"), ("leverage (as a verb)", "use"), ("underscore, reflect", "show"),
              ("unprecedented", "the first time since a named date, sourced"), ("broken, crisis, rigged", "what changed, with its measure"),
@@ -561,10 +606,23 @@ def build(book):
              ("Lockmark", "Our mark of nine nodes in a three by three grid, set in four fixed places: the masthead, page headers, footers and the sign-off. Chapter 08."),
              ("Lever", "A place where one change has wide effects. In the lockmark, the larger red node at bottom right stands for it. Chapter 08."),
              ("Evidence grade", "How sure a claim is: documented, well supported, plausible, contested or hypothesis. Chapter 13.")]
+    # Apply 1, B12 (FE3-10): the civic terms a reader lacks, each with the gloss our pieces already use. The research lead
+    # read each against a public body's own definition on December 10, 2026 (fact F7) and reworded two, public comment and
+    # primary. The closing line names the habit Rule 01.22's plate models and quotes that plate.
+    civic = [("Docket", "The public file of documents and comments on a rule."),
+             ("Rate case", "A state commission’s formal review of a utility’s request to change what it charges."),
+             ("Public comment", "The part of a meeting when members of the public may speak."),
+             ("Primary", "The election that narrows the field before the general election, in most states by choosing each party’s candidate."),
+             ("Roll call", "A vote that records each member’s name."),
+             ("Fiscal year", "The 12 months a budget covers.")]
+    civic_habit = ("In a sentence, give the plain words first and the official term after, as in “one small cottage behind a house, "
+                   "which the zoning code calls an accessory dwelling unit” (Rule 01.22).")
     voc = (f'<div class="ed"><div class="voc"><div><p class="lab">Words we use</p><p>{e(", ".join(use[:-1]) + " and " + use[-1])}</p></div>'
            f'<div><p class="lab">Words we leave out, and what to write</p><dl>' + "".join(f'<dt><span class="out">{e(a)}</span></dt><dd>{e(b)}</dd>' for a, b in leave) + "</dl></div>"
            f'<div><p class="lab">Series names, exactly</p><dl>' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in series) + "</dl></div>"
-           f'<div><p class="lab">Terms we define at first use</p><dl>' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in terms) + "</dl></div></div></div>")
+           f'<div><p class="lab">Terms we define at first use</p><dl>' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in terms) + "</dl></div>"
+           f'<div><p class="lab">Civic terms we explain every time, plain words first</p><dl>' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in civic)
+           + f'</dl><p class="vn">{e(civic_habit)}</p></div></div></div>')
     bad_v = ('<div class="ed">' + dnp() + '<div class="lnbox"><p class="bl">Stakeholders must leverage this unprecedented moment to empower communities and fix a broken system. '
              + ill() + '</p></div></div>')
     rules.append({
@@ -573,8 +631,8 @@ def build(book):
                  "define each term of art at first use, and spell the six series names exactly."],
         "why": {"text": ["Every word on the list to leave out has a plainer one that says more. Exact series names let a reader find a series again."],
                 "basis": "Editorial judgment"},
-        "correct": {"specimen": A("s-02-26-correct", voc, css=(BASE, VCSS), rule="02.26", readable=True,
-                                  alt="A vocabulary sheet in four parts. Words we use: rule, decision, record, hearing, vote, office, deadline and step. Words we leave out, with what to write instead: genuinely, really, truly, actually, simply and just; leverage as a verb; underscore and reflect; unprecedented; broken, crisis and rigged; stakeholder; empower; fight, battle and front. Series names: Reform 101 and The Oath for Explain, Dispatch and The Public Record for Track, Field Notes for Connect, Proof It Works for Act. Terms we define at first use: hinge; lockmark, our mark of nine nodes, set in four fixed places; lever, which is a place where one change has wide effects; and evidence grade.",
+        "correct": {"specimen": A("s-02-26-correct", voc, css=(BASE, VCSS, VN_CSS), rule="02.26", readable=True,
+                                  alt="A vocabulary sheet in five parts. Words we use: rule, decision, record, hearing, vote, office, deadline and step. Words we leave out, with what to write instead: genuinely, really, truly, actually, simply and just; leverage as a verb; underscore and reflect; unprecedented; broken, crisis and rigged; stakeholder; empower; fight, battle and front. Series names: Reform 101 and The Oath for Explain, Dispatch and The Public Record for Track, Field Notes for Connect, Proof It Works for Act. Terms we define at first use: hinge; lockmark, our mark of nine nodes, set in four fixed places; lever, which is a place where one change has wide effects; and evidence grade. Civic terms we explain every time, plain words first: docket, rate case, public comment, primary, roll call and fiscal year, each with its meaning, then the habit of giving the plain words first and the official term after.",
                                   notes="Fifth-edition vocabulary, with the words W17, W18, Rule 01.14 and Rule 01.15 add. The fifth edition's list of words we use was cut short in the text census, so the last four words are the editor's (DR-123). "
                                         "The grid's coding term leaves the list (D2-326), and series routes retire (DR-110); each series keeps its pillar in words. "
                                         "The lockmark's four places follow DR-110. CP-S7: lever joins W04's definition to the lockmark's node."),

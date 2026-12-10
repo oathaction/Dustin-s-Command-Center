@@ -25,6 +25,7 @@
     "snapshot": "2026-10-15"
   },
   "title": "The atlas codes nine of the 11 state statutes in its log as moving the rules away from voters.",
+  "reading_guide": "People who support a change coded away from voters would describe it in other words. The table under Rule 14.49’s chart lists every entry, so you can count them another way.",
   "measure_line": "Entries in the atlas’s repair log, its dated list of changes to the rules that decide who officials answer to, by how each rule changed and the direction the atlas assigns it, August 1965 to the November 3, 2026 ballot",
   "notes": [
     "As of November 11, 2026: voters have cast their ballots on all three measures this chart counts as pending (repair-log entries RL62, RL63 and RL64), and none is certified. Massachusetts Question 3, for one all-candidate primary with the top two advancing, failed 61.0 percent to 39.0 in the unofficial count. Missouri Proposition A, the referendum on the 2025 congressional map, failed 61.8 percent to 38.2 in the unofficial statewide count; a no vote keeps the 2022 districts. Alaska Ballot Measure 2, which would repeal the top-four primary and ranked-choice general elections, trailed 47.4 percent to 52.6 in the unofficial count of November 10, with mailed and overseas ballots still to come. Sources: NBC Boston, Massachusetts ballot question results, November 9, 2026, a secondary source; State of Alaska, Division of Elections, 2026 General Election summary report, unofficial results, November 10, 2026; Missouri Secretary of State, unofficial statewide returns, via St. Charles County, Missouri, November 4, 2026. Retrieved November 11, 2026.",
@@ -57,12 +58,12 @@
       },
       {
         "field": "away_from_voters",
-        "label": "Away from voters",
+        "label": "Coded away from voters by the atlas",
         "format": "integer"
       },
       {
         "field": "toward_voters",
-        "label": "Toward voters",
+        "label": "Coded toward voters by the atlas",
         "format": "integer"
       },
       {
@@ -83,7 +84,7 @@
     ]
   },
   "chart_notes": [
-    "Key: away from voters, solid; toward voters, open; voters kept existing rules, gray; mixed, hatched; pending, dashed outline.",
+    "Key: coded away from voters by the atlas, solid; coded toward voters by the atlas, open; voters kept existing rules, gray; mixed, hatched; pending, dashed outline.",
     "Labels at the bars: Ballot initiative, 17, none away from voters; State statute, 11, nine away from voters."
   ],
   "phone": "same",
@@ -105,12 +106,12 @@
     "parts": [
       {
         "field": "away_from_voters",
-        "label": "Away from voters",
+        "label": "Coded away from voters by the atlas",
         "style": "solid"
       },
       {
         "field": "toward_voters",
-        "label": "Toward voters",
+        "label": "Coded toward voters by the atlas",
         "style": "open"
       },
       {
@@ -138,6 +139,7 @@
     "No disclosure (DR-100, D2-1756); Phase 2 printed it under this chart.",
     "W09: Phase 2's 'not every rule change in the country' and 'carries no judgment' are recast without the corrective turn; the facts are unchanged.",
     "Counts checked by script against v7-repair-log.json: maps are RL38, RL40, RL53, RL54 and RL56; the three ranked-choice limits are RL08, RL46 and RL47.",
-    "D3-98: the first note, dated under Rule 13.10, gives the three November 3 outcomes as the record stands, with their sources (research ledger P7-036a to P7-036c); the chart keeps V7's snapshot values. Statistics P2-S10: the measure line glosses the repair log in Rule 13.11's words, and the first-listed note says how a referendum differs from a citizen initiative."
+    "D3-98: the first note, dated under Rule 13.10, gives the three November 3 outcomes as the record stands, with their sources (research ledger P7-036a to P7-036c); the chart keeps V7's snapshot values. Statistics P2-S10: the measure line glosses the repair log in Rule 13.11's words, and the first-listed note says how a referendum differs from a citizen initiative.",
+    "Apply 1 (December 10, 2026; B17, FE11-03, DR-466): the key, the table’s two headings and the key in words say whose codes they are, and the chart gains a reading guide. The guide’s second sentence points to Rule 14.49’s chart (S08), whose table lists every entry; this chart’s table holds counts by instrument. The key takes one more line at 298 of the 465 widths the kit draws, so the bars sit 18 to 23 px lower there and none moves against another. The labels at the bars keep their words, since longer ones would shorten the bars."
   ]
 }

@@ -66,6 +66,13 @@ HR7008_STATUS = ("A Senate vote to end debate on taking it up got 53 votes on Se
 HR7008_EARLIER = ("The committee held no hearing on this bill, so step 2 has a slash, and it voted 7 to 4 on January 14, "
                   "2026, on a version without the photo ID section.")
 HR7008_AS_OF = "November 5, 2026"
+# Apply 1, B18 under DR-473 (December 10, 2026): the tracker takes the bill's number for its name, and its card's deck
+# prints the short title once, as the sponsors' own, with both provisions (DR-98's other parts stand). The research lead
+# read the bill's text again on December 10 (fact F4). guide_editor_common's HR7008_TRACKER is no longer used here; its
+# HR7008_FIRST still sets Rule 02.25's sentence, which stays as approved.
+TRACKER_NAME = "H.R. 7008 Tracker"
+TRACKER_DECK = ("The bill, which its sponsors titled the Stop Insider Trading Act, would limit stock purchases by members of "
+                "Congress and require photo ID to vote in federal elections.")
 NBSP = "\u00a0"
 STATE_WORDS = {"done": "done", "now": "the bill is here now", "take": "the bill is here now, and you can take part",
                "notyet": "not yet", "skipped": "never happened", "stopped": "stopped here"}
@@ -123,6 +130,9 @@ SRC_R4A_TX = ("Sources: Texas Legislature, H.B. 4, 89th Legislature, second call
 # Round 3 (PP-S12): Virginia's sentence names the statewide vote by voters, as the Department of Elections' May 8, 2026
 # release names it (research round 2, section 4).
 R4A_SCOPE = ("Our systems atlas records eight new congressional maps passed between censuses in 2025 and 2026. "
+             # Apply 1, FE11-09 (b), in the research lead's fuller form: redraws of 2023 and 2024 sit outside the count too
+             "The count starts in January 2025, so the maps each state passed after the 2020 census, and any redrawn "
+             "through 2024, sit outside it. "
              "Republican-led legislatures or commissions passed seven, and California’s Democratic-led legislature passed "
              "one, which voters approved. Missouri’s voters rejected their state’s map, one of the seven, on November 3, "
              "2026, according to unofficial returns. Virginia’s Democratic-led legislature sought a ninth through a "
@@ -150,6 +160,9 @@ R4A_HOW = ("We counted each map by the party that led the legislature or commiss
 SRC_PAY = ("Sources: Anna M. Stansbury and Lawrence H. Summers, Harvard University, “Productivity and Pay: Is the Link "
            "Broken?”, National Bureau of Economic Research Working Paper 24165, December 2017, 1973 to 2016, United States; "
            "Economic Policy Institute, “The Productivity-Pay Gap”, 1979 to 2026, United States. Retrieved November 6, 2026. "
+           # Apply 1, FE11-17: the kind of each source; the institute's own history gives its founding (research notes, F2)
+           "The first is a working paper by university economists, and the second is an analysis by a think tank that "
+           "labor unions helped found. "
            "The two differ in the price index they use and in how they count benefits; our systems atlas grades the "
            "connection plausible and contested.")
 SRC_MINWAGE = ("Source: U.S. Department of Labor, Wage and Hour Division, State Minimum Wage Laws, updated July 1, 2026, "
@@ -182,7 +195,7 @@ def piece_explain():
 <div class="blk"><p class="lab">Who decides</p><p>For an investor-owned utility, your state’s public utility commission sets rates in a rate case, its formal review of the utility’s request. For public power and cooperatives, a city council, a utility board or a co-op board does.</p></div>
 {hinge()}
 <p class="wycd">What you can do</p>
-<p class="step">Find your utility’s name on your bill, then look up its open rate case on your state commission’s site for the dates to comment.</p>
+<p class="step">Find your utility’s name on your bill. Then look up its open rate case, your state commission’s formal review of what the utility may charge, and note the dates to comment.</p>
 <span class="ask" data-red="working" data-red-job="ask">Find your rate case</span>
 <p class="by">{e(SRC_ELECTRIC)}</p>
 </div>'''
@@ -249,13 +262,13 @@ def track_steps():
 
 
 def piece_track():
-    """The Track piece: H.R. 7008's tracker as a story card, named whole with both provisions at first mention (DR-98).
+    """The Track piece: H.R. 7008's tracker as a story card, with both provisions at first mention (DR-98, DR-473).
     The card's words hold now; the numbered steps arrive with the research lead's mapping (round two)."""
     votes = "" if HR7008_STEPS else f'<p class="st">{e(HR7008_VOTES)}</p>'
     return f'''<div class="pc">
 {kicker("Tracker", "Congress")}
-<p class="hl">{e(HR7008_TRACKER)}</p>
-<p class="dek">{e(HR7008_FIRST)}.</p>
+<p class="hl">{e(TRACKER_NAME)}</p>
+<p class="dek">{e(TRACKER_DECK)}</p>
 <p class="lab asof">{e(("As of " + HR7008_AS_OF).replace(" ", NBSP))}</p>
 {track_steps()}{votes}
 {hinge()}
@@ -274,7 +287,7 @@ def piece_connect():
 <div class="blk"><p class="lab">What to say in 90 seconds</p><p>Give the street and the date you reported the damage. Then ask the board when the repair is scheduled and what it will cost.</p></div>
 {hinge()}
 <p class="wycd">What you can do</p>
-<p class="step">Speak at the board’s public comment period, 6 p.m. Tuesday, April 13, 2027.</p>
+<p class="step">Find your supervisor, then speak at the board’s public comment period, 6 p.m. Tuesday, April 13, 2027.</p>
 <span class="ask" data-red="working" data-red-job="ask">Find your supervisor</span>
 </div>'''
 
@@ -314,7 +327,7 @@ def process_piece(fail=False):
         '<div class="sec"><p class="lab">What each side has said</p><div class="two">'
         '<p><b>Supporters</b> said more homes would ease rents.</p>'
         '<p><b>Opponents</b> said sewers were sized for fewer homes.</p></div></div>')
-    step2 = "" if fail else '<p class="step">Or speak for two minutes at 6 p.m. Tuesday, March 9, 2027.</p>'
+    step2 = "" if fail else '<p class="step">Or speak for two minutes at 6 p.m. Tuesday, March 9, 2027, in the board’s chamber.</p>'
     track = "" if fail else '<p class="foot">Follow the vote on the Backyard Cottages Tracker.</p>'
     return f'''<div class="art">
 {kicker("Act · How to take part", illus=True)}
@@ -1107,7 +1120,7 @@ def build(book):
              # CA-S15: one source per line, as a short list, and the method as its own paragraph under its own head
              f".ed .srl{{list-style:none;margin:4px 0 0;padding:0}}.ed .srl li{{margin-top:12px}}"
              f".ed .how{{max-width:34rem;margin:20px 0 0}}.ed .how .lab{{margin:0 0 4px}}.ed .how .src{{margin-top:0}}")
-    tx = "In August 2025, Texas’s Republican-led legislature passed a congressional map aimed at five more Republican seats, and Governor Greg Abbott signed it."
+    tx = "In August 2025, Texas’s Republican-led legislature passed a congressional map aimed at five more Republican seats, and the state’s governor signed it."
     ca = "In August 2025, California’s Democratic-led legislature passed a congressional map aimed at five more Democratic seats, and voters approved it in November."
     if words(tx) != words(ca):
         raise SystemExit(f"Rule 01.11: the two cases differ in length ({words(tx)} and {words(ca)} words)")
@@ -1349,7 +1362,7 @@ def build(book):
     KCSS2 = (f".ed .kl{{display:grid;gap:12px;max-width:600px}}.ed .kl>div{{border-top:1px solid var(--oa-color-border-hairline);padding-top:10px}}"
              f".ed .kl .kick{{margin:0 0 4px}}.ed .kl .kt{{{fx('body')}}}.ed .kl .kw{{{fx('caption')};color:var(--oa-color-text-secondary);margin-top:4px}}")
     kl = [("Explainer", "Utility rates", "Why is my electric bill going up?", False, None),
-          ("Tracker", "Congress", HR7008_TRACKER, False, None),
+          ("Tracker", "Congress", TRACKER_NAME, False, None),
           ("Analysis", "Productivity", "Does pay rise with productivity?", False, "CL-055"),
           ("Report", "State legislatures", "Oath & Action Report 3: How state committees record their votes", True, None),
           ("Guide", "Field Notes", "Who answers for the repair on your street?", True, None),
@@ -1380,7 +1393,7 @@ def build(book):
                 "basis": "Design judgment"},
         "correct": {"specimen": A("s-01-21-correct", kl_ok, css=(BASE, KCSS2), rule="01.21",
                                   alt="Seven kickers, one per content label, each over a headline. Explainer, utility rates: Why is my electric bill going up? "
-                                      f"Tracker, Congress: {HR7008_TRACKER}. Analysis, workers’ share of income, with its atlas symbol, a person in the wedge cut from a circle, directly before those words: Does pay rise with productivity? Report, state legislatures, "
+                                      f"Tracker, Congress: {TRACKER_NAME}. Analysis, workers’ share of income, with its atlas symbol, a person in the wedge cut from a circle, directly before those words: Does pay rise with productivity? Report, state legislatures, "
                                       "illustrative. Guide, Field Notes, illustrative. Act, how to take part, illustrative. Our position, committee votes, "
                                       "in a Charcoal label, illustrative. Each of the four invented headlines carries the Illustrative label at the end of its kicker."),
                     "caption": ("Each kicker opens with its label and adds at most a series or a topic. The Analysis kicker holds the one picture a "
@@ -1420,7 +1433,7 @@ def build(book):
         "why": {"text": ["A reader of any view can use a process piece, because it tells them how to be heard and leaves what to say to them."],
                 "basis": "Design judgment"},
         "correct": {"specimen": A("s-01-22-correct", f'<div class="ed">{process_piece(False)}</div>', css=(BASE, ARTICLE), rule="01.22", illustrative=True, width=360,
-                                  alt="An illustrative process piece. Kicker: Act, how to take part. Headline: Alder County votes on backyard cottages March 9. Send a comment by March 3 or speak at the meeting. Who decides: five county supervisors, and three votes pass the change. What each side has said: supporters said more homes would ease rents; opponents said sewers were sized for fewer homes. After the hinge divider, What you can do: send a written comment by 5 p.m. Wednesday, March 3, 2027, or speak for two minutes at 6 p.m. Tuesday, March 9, 2027. One red button: Send a comment. A line pointing to the Backyard Cottages Tracker."),
+                                  alt="An illustrative process piece. Kicker: Act, how to take part. Headline: Alder County votes on backyard cottages March 9. Send a comment by March 3 or speak at the meeting. Who decides: five county supervisors, and three votes pass the change. What each side has said: supporters said more homes would ease rents; opponents said sewers were sized for fewer homes. After the hinge divider, What you can do: send a written comment by 5 p.m. Wednesday, March 3, 2027, or speak for two minutes at 6 p.m. Tuesday, March 9, 2027, in the board’s chamber. One red button: Send a comment. A line pointing to the Backyard Cottages Tracker."),
                     "caption": "The piece names who decides, gives both sides one sentence each, then turns at the hinge divider to two dated ways to take part. The red sits on the ask alone."},
         "failure": {"specimen": A("s-01-22-failure", f'<div class="ed">{dnp()}{process_piece(True)}</div>', css=(BASE, ARTICLE), rule="01.22", illustrative=True, width=360,
                                   alt=f"{FC}The same piece with only the supporters' case, under the label Why it matters, and a red button reading Tell the supervisors to vote yes."),
@@ -1465,7 +1478,7 @@ def build(book):
           f".ed .pnl .pd{{display:block;{fx('caption')};color:var(--oa-color-text-secondary)}}")
     pn_ok = [("Oath & Action, the weekly briefing", "The newsletter", False),
              ("Who Do They Answer To? The Oath & Action Systems Atlas", "The atlas, the one product named as a question", False),
-             (HR7008_TRACKER, "A tracker, named for the bill it follows", False),
+             (TRACKER_NAME, "A tracker, named for the bill it follows", False),
              ("Reform 101 / Cloture", "An explainer: series, slash, topic", False),
              ("Oath & Action Report 3: How state committees record their votes, March 2027", "A report, numbered and dated", True)]
     pn_bad = [("Rent & Reform Tracker", "An ampersand in a product name", True), ("The Senator Scorecard", "A product that grades officials", True),
@@ -1479,7 +1492,7 @@ def build(book):
         "why": {"text": ["Every product carries one name, Oath & Action, so a reader who trusts the newsletter can trust the tracker it links to. A plain name tells them what they will get before they open it."],
                 "basis": "Design judgment"},
         "correct": {"specimen": A("s-01-24-correct", pnl(pn_ok), css=(BASE, PN), rule="01.24", readable=True,
-                                  alt=f"Five product names, each with what it is: Oath & Action, the weekly briefing, the newsletter. Who Do They Answer To? The Oath & Action Systems Atlas, the one product named as a question. {HR7008_TRACKER}, named for the bill it follows. Reform 101 / Cloture, an explainer. Oath & Action Report 3: How state committees record their votes, March 2027, numbered and dated, labeled Illustrative."),
+                                  alt=f"Five product names, each with what it is: Oath & Action, the weekly briefing, the newsletter. Who Do They Answer To? The Oath & Action Systems Atlas, the one product named as a question. {TRACKER_NAME}, named for the bill it follows. Reform 101 / Cloture, an explainer. Oath & Action Report 3: How state committees record their votes, March 2027, numbered and dated, labeled Illustrative."),
                     "caption": "Each name says what the product does, and the only ampersand belongs to Oath & Action."},
         "failure": {"specimen": A("s-01-24-failure", pnl(pn_bad, fail=True), css=(BASE, PN), rule="01.24", readable=True,
                                   alt=f"{FC}Three names that break the rule. Rent & Reform Tracker, labeled Illustrative, with an ampersand. The Senator Scorecard, labeled Illustrative, which grades officials. Dispatch from the Front, our fifth edition's series name, a war metaphor."),
@@ -1501,9 +1514,11 @@ def build(book):
 
     extras = [{"specimen": "s-01-words", "label": "Words this guide uses",
                "caption": "We define each word once here and keep it the same through the guide. The link beside it opens the rule or chapter that sets it."},
-              {"specimen": "s-01-hinge-lines", "label": "The hinge in the locked lines",
+              # Apply 1, FE1-10 (B15): this plate and the next stand in the chapter's head, after the opener and before
+              # the rule index, so the idea comes before the conduct. Ids, captions and alts are unchanged.
+              {"specimen": "s-01-hinge-lines", "label": "The hinge in the locked lines", "placement": "head",
                "caption": "Each locked line splits at the hinge, its commitment first, set in bold, and the action after it. The pillars split the same way, between Track and Connect, where a reader stops learning about a decision and starts taking part in it."},
-              {"specimen": "s-01-pillars", "label": "The four pillars, always in this order",
+              {"specimen": "s-01-pillars", "label": "The four pillars, always in this order", "placement": "head",
                "caption": ("Each pillar’s icon sits beside its word, and a page that serves one pillar underlines that word; from 48\u00a0px its "
                            "icon also shows its red accent as a second sign, as Track’s icon does here. The icons belong to the Civic Line, our set of symbols, and "
                            "chapter 09 sets their sizes. "

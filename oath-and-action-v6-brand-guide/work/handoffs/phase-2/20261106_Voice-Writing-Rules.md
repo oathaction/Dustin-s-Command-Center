@@ -413,7 +413,7 @@ What changed: The rewrite’s comma and “and” tell a listener that the vote 
 
 <small>Our systems atlas, Who Do They Answer To?, glossary entry “Cloture”</small>
 
-**H03 Label what is invented beside it.** Put the word Illustrative beside every invented person, quote, place or figure a reader could take for real.
+**H03 Label what is invented beside it.** Put the word Illustrative beside every invented person, quote, place or figure a reader could take for real. In a published piece or a kit specimen, the first label also says what the word means, as in “Illustrative: we invented this example.”
 
 > Alder County votes on backyard cottages March 9. Illustrative
 
@@ -455,7 +455,7 @@ After
 
 > Loop R10, the safe-seat loop
 
-**H12 Use the neutral name for a contested policy.** Call a contested policy by its official or plain name. When one side’s term has to appear, say who uses it.
+**H12 Use the neutral name for a contested policy.** Call a contested policy by its official or plain name. When one side’s term has to appear, say who uses it. A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what the measure does. Print the short title once, as the measure’s own title, when a reader would search for it.
 
 > Public Law 119-21, the July 2025 tax law
 
@@ -471,6 +471,7 @@ After
 8. Does every public policy statistic carry its full source line?
 9. Are parties named in words, in the same ink as the text, and is each contested policy called by its neutral name?
 10. Are months written as words, numbers under ten spelled out, minus signs true and em dashes gone?
+11. Would a reader who has never been to a public meeting find every term explained beside it?
 
 ## Notes for the main session and for Dustin
 
@@ -623,8 +624,19 @@ Each item from the creative director’s review and the coordinator’s message,
 17. Section 2 of the review corrects my earlier note: the V5 census does record the closing heading, cut by its markup to “Put the promise”, so the source of the line W08 builds on holds.
 18. Left for the main session: review items 7 to 10 and should-fix 8, the board’s sections, chips, phone layout, type and the hinge divider.
 
+### Apply 1, December 10, 2026
+
+Dustin's answers to the fresh-eyes review (DR-465 and DR-466) add three things to the text above, and nothing else in it changed. The notes above stay as the record of November 6, so their counts of ten checklist questions describe the file as Board 5 approved it.
+
+- H03 gains one sentence (B11): the first label in a published piece or a kit specimen says what the word means. The guide's own plates keep the one word, which Where to start defines, and Rule 13.8 carries the matching row.
+- H12 gains three sentences on a bill's or a law's short title (B18). DR-473 sets the tracker's name, "H.R. 7008 Tracker".
+- The checklist gains an eleventh question (B12, FE3-10).
+
+The guide prints all three from `work/build/scripts/phase-2/guide_editor_ch02.py`, whose `content()` adds them to the approved content file and stops if that file's words have moved.
+
 ### Change log
 
+- Apply 1, December 10, 2026: H03's second sentence, H12's three sentences and the checklist's eleventh question, as the section above records.
 - Modified `work/handoffs/phase-2/20261106_Voice-Writing-Rules.md` (this file) and `work/boards/phase-2/voice/20261106_Voice-Rules-Content.json`, both created earlier today.
 - Created: none.
 - Board 5 answers folded in by the main session, November 6, 2026: status line, deck count, H11 and H12 approved, W21's typesetting note, each decision's answer. Same edits in `work/boards/phase-2/voice/20261106_Voice-Rules-Content.json`.

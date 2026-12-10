@@ -56,11 +56,11 @@
   "chart_notes": [
     "The heavy line holds flat through each tax year and steps up or down in the year a law changed the amount. The scale runs from $0 to $4,000.",
     "Thin gray line: $3,600 for a child under 6, in 2021 only.",
-    "Labels on the line: Public Law 115-97 at 2018, Public Law 117-2 at 2021, the 2021 rules lapsing at 2022 and Public Law 119-21 at 2025."
+    "Labels on the line: the 2017 tax law at 2018, the 2021 relief law at 2021, the 2021 rules lapsing at 2022 and the 2025 tax law at 2025."
   ],
   "phone": "same",
   "phone_notes": [
-    "The line steps at 2018 (Public Law 115-97), 2021 (Public Law 117-2), 2022 (the 2021 rules lapsed) and 2025 (Public Law 119-21)."
+    "The line steps at 2018 (the 2017 tax law), 2021 (the 2021 relief law), 2022 (the 2021 rules lapsed) and 2025 (the 2025 tax law)."
   ],
   "artboard": "reading",
   "domain": "D08",
@@ -84,7 +84,7 @@
       "at": {
         "x": 2018
       },
-      "text": "Public Law 115-97",
+      "text": "2017 tax law",
       "place": "below",
       "anchor": "start",
       "dx": 6,
@@ -96,7 +96,7 @@
       "at": {
         "x": 2021
       },
-      "text": "Public Law 117-2",
+      "text": "2021 relief law",
       "place": "below",
       "anchor": "end",
       "dx": -6,
@@ -120,7 +120,7 @@
       "at": {
         "x": 2025
       },
-      "text": "Public Law 119-21",
+      "text": "2025 tax law",
       "place": "below",
       "anchor": "start",
       "dx": 6,
@@ -137,6 +137,7 @@
     "H09: the window starts with the last year before Public Law 115-97 and the measure line says so; the steps fall at tax years, which no inauguration date splits.",
     "Phone: the four law labels leave the plot (hide) and phone_notes names them in one line; the notes list every law in full on both widths.",
     "The kit prints no dollar format; the step labels carry the dollar sign through the label template, and the axis prints plain figures with the measure line naming dollars. Request R-B2 asks the engineer for a dollars format.",
-    "Data lead DL-B8 applied to note 4. DL-R3 asks the research lead to describe max_credit_per_child as the amount for a child 6 or older in 2021; the words above already say so."
+    "Data lead DL-B8 applied to note 4. DL-R3 asks the research lead to describe max_credit_per_child as the amount for a child 6 or older in 2021; the words above already say so.",
+    "Apply 1 (December 10, 2026; B18, FE5-13, DR-470): the three law labels on the line name each law by its year and what it did (the research lead’s fact F5); the labels in words and the phone’s line of labels follow them, and the notes keep each law’s number. No mark moved at any width."
   ]
 }

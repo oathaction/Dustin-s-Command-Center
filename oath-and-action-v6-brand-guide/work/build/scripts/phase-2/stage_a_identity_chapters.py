@@ -194,7 +194,8 @@ CH03 = {
           "The display master at 440 px wide on Newsprint, with its construction drawn in: the cap line and baseline, x, one cap height of clear space and the white on each side of the ampersand.",
           "The name typed in Inter Tight 800 for a slide. The font's own ampersand stands in for B, the gaps come out wide and uneven, and the result no longer matches the masthead the reader saw a minute earlier.",
           tokens=["oa.color.text.primary.onNewsprint", "oa.color.identity.signature.onNewsprint"],
-          specs=[S("Width", "One width, 9.78x at every size: the width our fifth edition drew, with ampersand B as refined"),
+          # Apply 1, FE2-09: 978.31 / 100, 221 / 22 and 152 / 14, from the three rows below
+          specs=[S("Width", "9.78 cap heights at display size. The 24 px master is 10.05 cap heights wide and the 16 px master 10.86, because small letters need more room between them"),
                  S("Display master", "From 40 px tall; 978.31 by 108 units, capitals 100 units"),
                  S("24 px master", "From 20 to 39 px tall; 221 by 24 px, capitals 22 px"),
                  S("16 px master", "From 16 to 19 px tall; 152 by 16 px, capitals 14 px"),
@@ -472,7 +473,8 @@ CH04 = {
 # 08.3 to 08.9, the codes table, the stages sheet and the composer leave the chapter.
 CH08 = {
     "number": "08", "anchor": "lockmark", "title": "The lockmark", "part": "Foundations",
-    "instruction": "Draw the lockmark from its master, and place it only in its four fixed places.",
+    # Apply 1, FE4-17: the contents page prints this line, so it says what the lockmark is
+    "instruction": "Draw the lockmark, our mark of nine nodes, from its master, and place it only in its four fixed places.",
     "opener": {"specimen": "s-08-opener", "caption": "The lockmark in its four places at true size, each cropped to the part that holds it. Rule 08.2 sets the size for each place."},
     "intro": [
         "Democracy has a structure. The lockmark draws it as nine nodes joined by links, with the lever, a larger red node at bottom right, at the place where one change moves the rest. It signs our work in four fixed places: the masthead, the page header, the footer and the sign-off.",

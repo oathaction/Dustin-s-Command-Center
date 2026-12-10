@@ -294,7 +294,7 @@
    "source": "s05.json"
   },
   {
-   "example": "Home prices rose in every state and DC from 1991 to 2026, most in Montana and Utah, each more than seven times their level in early 1991.",
+   "example": "In dollars not adjusted for inflation, home prices rose in every state and DC from 1991 to 2026.",
    "domain": "D09",
    "states": [
     "MT",

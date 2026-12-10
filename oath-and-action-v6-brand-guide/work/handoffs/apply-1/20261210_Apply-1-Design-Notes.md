@@ -6,7 +6,10 @@ This file holds the specs for ten drawings, in the order the engineers need them
 
 ## Status
 
-- Specs: being written, in the order 1 to 10 below. Each spec is usable as soon as its heading shows "ready".
+- Specs: being written. Each spec is usable as soon as its heading says Ready. Spec 6 was written out of order at the main session's word, for Engineer C.
+- Specs 1 and 2: ready, 02:08 UTC; amended 02:16 UTC after the accessibility lead's R1 and R3 and my own trial in the browser (the notes under each say what changed).
+- Spec 6: ready, 02:16 UTC.
+- Specs 3 and 4: ready, 02:22 UTC.
 
 ## Specs
 
@@ -40,18 +43,20 @@ For ES. It replaces the two `.fit-btn` buttons in `plate()` of `guide_build.py` 
 - `.fit-opt { position: relative; display: inline-flex; vertical-align: top; cursor: pointer }`, and `.fit-opt + .fit-opt { margin-left: var(--oa-space-100) }`.
 - `.fit-in`: the native radio, kept for the keyboard, laid over the face and invisible: `position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit`.
 - `.fit-face`, not chosen: `display: inline-flex; align-items: center; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch); padding: var(--oa-space-100) calc(var(--oa-space-200) + 1px); border: var(--oa-border-width-hairline) solid var(--rule-strong); font: var(--oa-type-ui); color: var(--ink); background: transparent`. That is 44 px tall with a 1 px edge, 17 px of side padding and 15 px words.
-- The check: `.fit-face::before`, a 24 px box (`width` and `height: var(--oa-size-icon-medium)`, `flex: none`, `content: ""`) painted `background: currentColor` through the mask `--check-24` of Spec 2. Both faces hold the check's box. The face not chosen hides it with `visibility: hidden`, so choosing moves nothing but the few pixels the bold word adds (the list form of Rule 18.3 holds the check's place the same way).
-- Chosen, `.fit-in:checked + .fit-face`: `border-width: var(--oa-border-width-rule); padding: calc(var(--oa-space-100) - 1px) var(--oa-space-200); font-weight: var(--oa-font-weight-bold)`, and its `::before` visible. No fill and no underline: today's Charcoal fill and its underline both go, since the check, the bold word and the 2 px edge are the one look for a current choice (Rule 17.10).
+- Chosen, `.fit-in:checked + .fit-face`: `border-width: var(--oa-border-width-rule); padding: calc(var(--oa-space-100) - 1px) var(--oa-space-200); font-weight: var(--oa-font-weight-bold)`. No fill and no underline: today's Charcoal fill and its underline both go, since the check, the bold word and the 2 px edge are the one look for a current choice (Rule 17.10).
+- The check: `.fit-in:checked + .fit-face::before`, a box 1.5rem square (24 px, the 24 px master's size; rem so it grows with the reader's text, as R3 asks), `flex: none; content: ""`, painted `background: currentColor` through the mask `--check-24` of Spec 2. The face not chosen draws no box for it, as the row form of Rule 18.3 draws it. Amended 02:16 UTC: my first draft held the check's place in both faces, and the trial showed an empty 32 px at the left of the face not chosen, so its words sat off center. The pair stands left in a row of its own, so a face that widens pushes nothing.
 - Hover, `.fit-opt:hover .fit-face`: `text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em`.
 - Focus, `.fit-in:focus-visible + .fit-face`: `outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset)`, around the whole face.
 
-**Widths.** The pair measures about 306 px (136 + 8 + 162). It fits a 390 px phone (358 px column) and a 360 px phone (328 px). At 320 px the second face wraps under the first; give `.fit-opt` a bottom margin of `var(--oa-space-050)` only if AL asks for it there.
+**Class names.** AL's R1 writes the legend, the radio and the face as bare elements inside `.fit-switch` and `.fit-opt`. That is fine and saves bytes on 127 plates: read `.fit-legend` as `.fit-switch legend`, `.fit-in` as `.fit-opt input` and `.fit-face` as `.fit-opt span`. The measures are the same either way. R1 governs the name of the group, the keyboard, the status role on the size line and the reload case.
+
+**Widths, measured in the trial at 1440 px.** The legend is 141 px wide. With True size chosen the pair is about 276 px (135 + 8 + 133). It fits the 350 px column of a 390 px phone and the 328 px column of a 360 px phone. At 320 px the second face wraps under the first; give `.fit-opt` a bottom margin of `var(--oa-space-050)` only if AL asks for it there. From 48em the legend and the pair share one line 429 px wide.
 
 **390 px.** Head, top to bottom: the plate's label; the size line; "Size of this specimen"; the pair, 44 px tall; the scroll hint when the frame scrolls.
 
-**1440 px.** Row one as today. Row two: "Size of this specimen", 12 px, then the pair. Row three: the hint.
+**1440 px.** Row one as today. Row two: "Size of this specimen", 12 px, then the pair. Row three: the hint. The head stands 86 px tall with the switch showing (38 px without), measured in the trial.
 
-**Forced colors.** Replace the two `.fit-btn` lines in the forced-colors block with: `.fit-face { border-color: ButtonText }` and `.fit-face::before { forced-color-adjust: none; background: ButtonText }`. AL's ruling governs if it differs.
+**Forced colors.** As R1 and R3 rule: delete the `.fit-btn[aria-pressed="true"]` line; `.fit-face { border-color: ButtonText }`; the check `forced-color-adjust: none; background: ButtonText`.
 
 **Print.** `.fit-switch` is already in the print block's hidden list. Keep it there.
 
@@ -81,25 +86,159 @@ The paths, line widths, caps and joins are the masters' own (16 px: 1.5 px line;
 One rule for both:
 
 ```css
-.plate-glyph:empty, .plate-use > span:empty { flex: none; align-self: center; width: var(--oa-size-icon-small); height: var(--oa-size-icon-small); background: currentColor; -webkit-mask: var(--check-16) center / 100% no-repeat; mask: var(--check-16) center / 100% no-repeat }
+.plate-glyph:empty, .plate-use > span:empty { flex: none; align-self: center; width: 1rem; height: 1rem; background: currentColor; -webkit-mask: var(--check-16) center / 100% no-repeat; mask: var(--check-16) center / 100% no-repeat }
 ```
 
-Size and seat: the box is 16 px, the master's own size, so nothing is scaled. Its ink is 11.5 px wide and 8.5 px tall, inside the 13 px label's 9.5 px cap height. `align-self: center` seats the ink's middle on the middle of the capitals (the label's line is 18.2 px tall and Inter's capitals center in it). It takes the label's own ink through `currentColor`. The label's `.6em` gap stays, so the words move about 3 px to the right of today's place.
+Size and seat: the box is 1rem, which is 16 px at the default text size, the master's own size, so nothing is scaled there, and it grows with the reader's text (R3, item 3). Today's glyph is set at 1rem too. Its ink is 11.5 px wide and 8.5 px tall, inside the 13 px label's 9.5 px cap height. `align-self: center` seats the ink's middle on the middle of the capitals (the label's line is 18.2 px tall and Inter's capitals center in it). It takes the label's own ink through `currentColor`. The label's `.6em` gap stays, so the words move about 3 px to the right of today's place.
 
 **Where the 24 px check draws.** The size switch's faces (Spec 1): `.fit-face::before { -webkit-mask: var(--check-24) center / 100% no-repeat; mask: var(--check-24) center / 100% no-repeat }`.
 
-**Forced colors.** A masked box is a background, and forced colors repaints backgrounds in the page's own ground, so the check would vanish. In the forced-colors block: `.plate-glyph:empty, .plate-use > span:empty { forced-color-adjust: none; background: CanvasText }`. AL's ruling governs if it differs.
+**The three guards of R3, item 4, apply to both masks:** the forced-colors line (`forced-color-adjust: none; background: CanvasText`, and `ButtonText` on the radio's check), `print-color-adjust: exact`, and the `@supports` wrapper so a browser with no mask draws nothing.
 
-**Rule 05.7's three shapes (14 marks on `s-05-7-correct`: the up triangle, the down triangle and the square, in the boxed `.ar` span).** Draw them as CSS boxes inside the fragment's own style, so no font and no file is involved:
+**Seen in the trial** (the rule injected into version 21's build, 1440 px, two device pixels per CSS pixel): the check sits level with the capitals of "CORRECT APPLICATION" and reads at the label's weight.
 
-- Keep the `.ar` box as it is (1 px edge in `currentColor`, 4 px side padding, the data label's type). Inside it write one empty `<i>` for each shape in place of each character: `<span class="ar" aria-hidden="true"><i class="dn"></i><i class="dn"></i></span>` for "Falls a lot", one `.dn` for "Falls a little", one `.sq` for "Little change", one `.up` and two `.up` for the rises.
-- `.ar { display: inline-flex; align-items: center; gap: 2px; min-height: 18px }`. The box keeps today's height (13 px type at a line height of 1.4 is 18.2 px).
-- `.ar i { display: block; width: 8px; height: 8px; background: currentColor }`.
-- `.ar .up { clip-path: polygon(50% 0, 100% 100%, 0 100%); height: 7px }` and `.ar .dn { clip-path: polygon(0 0, 100% 0, 50% 100%); height: 7px }`. An 8 by 7 px triangle is the equal-sided one, so its weight matches the 8 px square beside it. The square is 8 by 8 px, drawn 1 px smaller a side than the triangles' base would suggest only if it looks heavy when I see it built; start at 8.
+**Rule 05.7's three shapes (14 marks on `s-05-7-correct`: the up triangle, the down triangle and the square, in the boxed `.ar` span).** Amended 02:16 UTC: draw them as inline SVG in the fragment, the route R3 says needs no guard. An SVG shape filled with `currentColor` prints without background graphics and follows a contrast theme with no extra rule.
+
+- Keep the `.ar` box as it is (1 px edge in `currentColor`, 4 px side padding). Add to its rule: `display: inline-flex; align-items: center; gap: 2px; min-height: 18px`, so the box keeps today's height (13 px type at a line height of 1.4 is 18.2 px).
+- In place of each character write one shape, 8 px square, `aria-hidden` inherited from the span:
+  - up: `<svg class="sh" viewBox="0 0 8 8"><path d="M4 .5 8 7.5H0z"/></svg>`
+  - down: `<svg class="sh" viewBox="0 0 8 8"><path d="M0 .5H8L4 7.5z"/></svg>`
+  - square: `<svg class="sh" viewBox="0 0 8 8"><path d="M.5 .5h7v7h-7z"/></svg>`
+- `.sh { display: block; flex: none; width: 8px; height: 8px; fill: currentColor }`.
+- "Falls a lot" holds two down shapes, "Falls a little" one, "Little change" the square, "Rises a little" one up and "Rises a lot" two up.
+- An 8 by 7 px triangle is the equal-sided one. The square is 7 by 7 px, a pixel under the triangle's base, so the two carry equal weight side by side (a square of the full 8 px reads heavier than a triangle of the same width).
 - The marks take each cell's label color through `currentColor`, as the characters do today, so every label ratio on the plate stands.
-- The stage keeps its colors in forced colors (`.plate-stage` sets `forced-color-adjust: none`), so these need no forced-colors rule.
+- My trial drew CSS boxes (8 by 7 px triangles and an 8 px square) over version 21's build, and the plate kept its heights. The SVG form and the 7 px square are not yet seen; I look at them when the plate is built.
 
 The alt text of the plate does not change: it already names the arrows in words.
+
+### Spec 3. "Find a rule": the field, its results and its status lines (B33, FE6-04). Ready, 02:22 UTC
+
+For ES. AL's R4 governs the element, the ids, the keyboard, the status region and the two copies. This spec gives the look. Everything below is Rule 18.15's search, with the measures of `c-18-search.css`, in the shell's own classes (a build without chapter 18 holds no `.oa-search` style). I drew it over version 21's build at 1440, 1024 and 390 px before writing this.
+
+**Shared parts, both copies.**
+- The label: "Find a rule", `font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold)`, visible at all times.
+- The box around the field: `display: flex; align-items: center; min-height: var(--oa-size-target-touch); border: var(--oa-border-width-hairline) solid var(--rule-strong); background: var(--oa-color-field-ground-on-newsprint); color: var(--ink)`. White on the Newsprint page, 44 px tall, square corners.
+- The magnifier: the sprite's `oa-sym-u-search-24px` at `--oa-size-icon-medium`, `margin: 0 var(--oa-space-100) 0 var(--oa-space-150)`, `aria-hidden`.
+- The field: `flex: 1 1 auto; align-self: stretch; min-width: 0; padding: 0 var(--oa-space-050); border: 0; background: transparent; font: var(--oa-type-body); appearance: none`, and no browser cancel button. The 17 px body size keeps an iPhone from zooming the page on focus.
+- Focus: the ring goes around the whole box, `.find-box:has(input:focus-visible) { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }`, and the field's own outline is off.
+- Clear the search: the sprite's `oa-sym-u-close-24px` in a button 44 by 44 px at the box's end, `margin: -1px -1px -1px 0`, no edge, its ring inside its edge (offset `calc(-1 * (var(--oa-border-width-focus-ring) + var(--oa-border-focus-offset)))`).
+- The status line: `margin: 0; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-bold)`, and `:empty { display: none }` so an empty region takes no room.
+- The hint, "Type a word, a rule number or a token name.": `font: var(--oa-type-caption); color: var(--oa-color-text-secondary)`.
+- The results: a list of chapters, each a label over its rules.
+  - The chapter's label, plain text, never a heading and never a link: its number and name, such as "18 Components and interaction", in the label style (`font: var(--oa-type-label); letter-spacing: var(--oa-type-label-letter-spacing); text-transform: uppercase; color: var(--oa-color-text-secondary)`), `margin: var(--oa-space-200) 0 var(--oa-space-050)`.
+  - Each rule, one link a row: the number in a span `.n` (`flex: none; min-width: 3rem; color: var(--oa-color-text-secondary); font-variant-numeric: tabular-nums`), then the title in a span `.t`. No underline at rest and an underline on the title on hover, as the rail's links draw. Where R4 wants the chapter's name inside each link's own words, put it in a `.vh` span after the title, so the eye reads it once on the label.
+  - Optional, if the bytes allow: where a rule matched by a token's name, print that name under the title in the code style (`font-family: var(--mono); font-size: .8125rem; color: var(--oa-color-text-secondary)`), so the reader sees why the rule is there.
+
+**The masthead's copy, from 64em.**
+- Place: in `.mh-bar`, after `.edition` and before `.partnav`, pushed to the right end of the first row with `margin-left: auto`. The part links keep their own `margin-left: auto` and take the second row, as they do at 1440 px today.
+- Layout: `display: flex; align-items: center; gap: var(--oa-space-150); position: relative`. The label stands left of the box on one line (`white-space: nowrap`). The box is `width: 17rem` (272 px). Label, gap and box take 360 px. At 1024 px the first row holds the wordmark, the edition and the search with room to spare (seen in the trial).
+- Under 64em it does not draw (`display: none`); the menu's copy serves.
+- The masthead's height: 101 px at 1440 px, as today, since the part links already take a second row there. From about 1530 px up the part links share the first row today (64 px); with the search they move to the second row at every width from 64em, so the masthead stands 101 px there too. The floor for a page without its script (`--head-floor: 6.25rem`, line 39) then needs to cover every width from 64em, with no upper limit.
+- Before the script has built its list: keep the search's room, so the part links never jump rows when it arrives. `.find--bar[hidden] { display: flex !important; visibility: hidden }` (R4 allows this form).
+- The hint: in the masthead it is the last line of the results panel (below). While the panel is closed it is hidden from the eye and still read to a screen reader through `aria-describedby`.
+- **The results panel.** It hangs under the field, its right edge on the field's right edge: `position: absolute; top: calc(100% + var(--oa-space-100)); right: 0; width: min(30rem, calc(100vw - 2 * var(--m)))`. 480 px wide, 8 px under the box. It lies over the part links' row while it is open.
+  - Surface: White with a 1 px edge. Give the panel the class `oa-surface-white` and `background: var(--oa-color-surface-white); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); padding: var(--oa-space-200)`. No shadow and no rounded corner. The White panel under the White field reads as one object on the Newsprint page.
+  - Height: `max-height: calc(100vh - var(--head-h) - var(--oa-space-300)); overflow-y: auto; overscroll-behavior: contain`.
+  - Order inside: the status line; the results; the hint.
+  - Rows: `display: flex; gap: var(--oa-space-100); align-items: baseline; min-height: var(--oa-size-target-touch); padding: calc(var(--oa-space-100) + 2px) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-body-small); line-height: 1.4; text-decoration: none`. A title that passes the row wraps under itself, clear of the number.
+  - The hint closes the panel: `margin: var(--oa-space-200) 0 0; padding-top: var(--oa-space-150); border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline)`.
+  - No match: the panel holds the status line and the hint alone.
+  - Forced colors: R4's line (a 1 px CanvasText edge on the box and the panel).
+
+**The menu's copy, under 64em.**
+- Place: first thing inside `.menu-scroll`, above the list of chapters, so the results scroll with the menu and never pass the dialog's foot. "You are in Cover." stays above it, where it is.
+- Layout: `display: block; padding: var(--oa-space-200) 0 var(--oa-space-300)`. The label stands above the box (`display: block; margin: 0 0 var(--oa-space-100)`), the box takes the menu's full width, and the hint shows under the box at all times (`margin: var(--oa-space-100) 0 0`).
+- The status line: under the hint, `margin: var(--oa-space-200) 0 0`.
+- The results draw in the flow, under the status line, and push the chapter list down. Their rows are the menu's own rows: the existing `.menu a` rule already gives a link in the menu its 44 px height, its hairline and the body type, so a result takes that look with no new rule. Add only `align-items: baseline; padding-block: var(--oa-space-100)` for a title of two lines, and the `.n` width above.
+- 390 px, seen in the trial: the head, "You are in Cover.", then "Find a rule", the box 350 px wide, the hint on one line, 24 px, and the chapter list from "Cover".
+- 320 px: the label, the hint and each title wrap; nothing has a fixed width.
+
+**Status lines, as the finding gives them (ED signs the words):** "12 rules match “focus”." and "No rule matches “focus rng”. Check the spelling or try one word." One match reads "1 rule matches “hinge”."
+
+**Print.** The search hides with the masthead and the menu.
+
+**Bytes.** By my count the style above is about 1,500 bytes before the script.
+
+### Spec 4. The cover's cropped ampersand B, beak inside (B15, FE1-11). Ready, 02:22 UTC
+
+For ES (the cover template and `guide-shell.css`). Rule 04.8 as it stands today governs. I drew this over version 21's build at 1440 and 1728 px, with the cover's new sentence in place.
+
+**The drawing.** Ampersand B's display master, `work/build/assets/identity/ampersand/20261028_Amp-B-Display-Master.svg`, unchanged, in the cover's ink. Rule 04.1 gives the display master from 48 px up. Inline it as the hinge divider's master is inlined (`svg_inline`, 935 bytes), or draw the sprite's `oa-app-id-20261028-amp-b-display-master` with one `<use>` if the sprite holds it in every build; ES chooses by bytes and by the self-test's lab pages.
+
+**Markup.** Last child of `section.cover`: `<div class="cover-amp" aria-hidden="true">(the master)</div>`. No `data-red`: it is not red.
+
+**Size.** B stands 26rem tall (416 px), which is the cover wordmark's width. Its width follows the master, 23.6rem (378 px).
+
+**The crop.** Three quarters of B's height stay inside the frame and one quarter, 6.5rem, runs under it. That quarter is `--oa-space-1300`.
+- Share of ink outside the frame: 32 percent, counted on a raster of the master's own path (`a1/DD/ampfrac.py` in scratch). Rule 04.8 allows 25 to 40.
+- What stays inside is one piece. The beak's stem joins the diagonal stroke at y 67.29 of the master's 100-unit cap height, and the cut sits at y 75.7, so 8.4 units (35 px) of the join stay inside. A cut above y 67.29 would leave the beak alone at the edge, which Rule 04.8 forbids; a cut above y 69.1 would also pass 40 percent. The board's sketch cut at about y 71.5 (37.1 percent); I take the lower line for a thicker join.
+- The cut is at the foot only. Nothing is cut at the right, so the beak is whole.
+
+**The frame's edge.** The crop needs a drawn edge. The cover's own foot is an unmarked line with 104 px of Newsprint under it, and a letter cut flat there would read as a fault. The next drawn line is the 2 px rule that opens Contents, exactly `--oa-space-1300` under the cover's foot. B stands on that rule: the rule is the frame, and the quarter of B that the crop hides is the quarter that would fall below it. This is the one place where I leave the board's sketch, which cut B at the cover's own foot inside a picture that ended there.
+
+**Style.**
+
+```css
+.cover { position: relative }
+.cover-amp { display: none }
+@media (min-width: 90em) {
+  .cover-amp { display: block; position: absolute; right: 0; bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover-amp svg { display: block; width: auto; height: 26rem }
+}
+```
+
+The wrapper is the frame: its foot lies on the top edge of the Contents rule, and `overflow: hidden` on the wrapper alone makes the cut, so the cover itself clips nothing (a focus ring on "Open the contents" stays whole). `19.5rem` is three quarters of 26rem. The cover gains no height.
+
+**Clear of the text.** At 1440 px the paragraph ends 46 px left of B's box (Rule 04.8 asks for one line of the text, 33 px for the cover's paragraph), and B's first ink is another 60 px in, since its top is the round of the upper bowl. B's top stands 52 px above the paragraph's last baseline area, beside its last line and the two links. The visible ink ends 37 px inside the column's right edge, since the master's box runs out to the tail, which is under the cut.
+
+**What shows where.**
+- From 90em (1440 px): as above. On a 1440 by 900 px first screen B starts about 10 px under the fold, so the cover still opens as type on Newsprint, and B arrives with the first scroll, standing on the Contents rule. On a window 1,000 px tall or more its top shows on the first screen. The report's table gave 78 px showing at 1440 by 900 for the sketch's cut at the cover's foot; with the rule as the frame that figure is 0.
+- Under 90em, tablets and phones included: B does not draw, and the cover is today's with the new sentence. The paragraph is 670 px wide and B 378 px, so the two need 1,081 px of column with one line between them, and the column first reaches that at 90em. "On a phone the crop gives way to the text" then holds for every width under 1440 px.
+- 390 px: no B. The cover's paragraph runs eight lines where it ran four, as the board's sketch showed.
+
+**Forced colors.** The master draws in `currentColor`, so it takes CanvasText with no rule.
+
+**Print.** Add `.cover-amp` to the print block's hidden list: on paper Contents starts a new page and the rule is no longer under the cover.
+
+**Red.** B is Charcoal. The cover's one red stays the ampersand in the wordmark.
+
+### Spec 6. "Skip to the failure case", and the fold as a crop in place (FE6-13, B33). Ready, 02:16 UTC
+
+For EC (the fragments of chapters 20 and 21) and ES (the shell's `.plate-skip` and `.plate-fold*` rules). Written for form 1 of Q-EC1, which the main session chose: every full-length frame stays where it is, once, and is cropped to its page's first window until the reader opens the fold. Class names are ES's contracts C1 and C2.
+
+**"Skip to the failure case" (C1, the shell).**
+- Place: row one of the plate's head, straight after the label, before the size line. The head's own column gap (`--oa-space-300`) separates it from the label, and `.plate-size` keeps `margin-left: auto`, so the size line still ends the row.
+- Look: a link as Rule 18.5 draws one. `.plate-skip { display: inline-flex; align-items: center; min-height: var(--oa-size-target-minimum); font: var(--oa-type-ui); color: var(--ink) }`, with the shell's own underline (1 px, 2 px on hover) and focus ring. No box, no arrow, no icon.
+- 390 px: it wraps to a line of its own under the label. Nothing else changes.
+- It stays on every plate that passes 3,000 px with its fold open, since a reader may open the fold.
+- Print: add `.plate-skip` to the print block's hidden list.
+
+**Where the fold's control sits.** One `details.plate-fold` a plate, first thing inside the plate's content (in chapter 20, first child of `.sx-w`, above the first row's label). It stands above every frame it lengthens, so opening it moves nothing the reader has already passed.
+
+**The control's look: Rule 18.8's row, with the measures of `c-18-disclosure.css`, in the stage's own inks.**
+- `.plate-fold { margin: 0 0 var(--oa-space-300); border-bottom: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline) }`. That is 24 px between the control and the first row's label.
+- `.plate-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch); padding: var(--oa-space-100) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-ui); color: var(--oa-color-text-primary); cursor: pointer; list-style: none; overflow-wrap: anywhere }`, with `::-webkit-details-marker { display: none }`. The row spans the plate's content, its words at the left and its chevron at the right end.
+- `.plate-fold-label { min-width: 0 }`; on hover of the row the label underlines (1 px, offset .2em).
+- `.plate-fold-chevron { display: block; flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium); transition: transform var(--oa-motion-duration-standard) var(--oa-motion-easing-standard) }`; `.plate-fold[open] .plate-fold-chevron { transform: rotate(180deg) }`. Down while closed, up while open.
+- Focus: the shell's ring on the summary, `outline-offset: var(--oa-border-focus-offset)`.
+- These short color names follow the stage's surface class, so the row draws right on a Newsprint stage and on a Charcoal one.
+- Forced colors: `.plate-fold, .plate-fold-summary { border-color: CanvasText }` only if the stage is one that follows the system; a picture stage keeps its colors (`forced-color-adjust: none` on `.plate-stage`).
+- Print: the shell opens every details at print, so the frames print at full length.
+
+**The line that says what opened.** `.plate-fold-body { padding: 0 0 var(--oa-space-200) }` holds one paragraph: `font: var(--oa-type-body-small); margin: 0; max-width: var(--oa-layout-measure-body-max); color: var(--oa-color-text-primary)`. My words for it, for ED to sign or change: "Each frame below now runs to the foot of its page. Close this row to see the first screens again." It is the first thing a screen reader meets after the summary, and it sits above the frames it describes.
+
+**The crop, while the fold is closed (EC, in the fragment's own style).** The rule keys on the fold's state, such as `.sx-w:has(> .plate-fold:not([open])) .oa-app-frame`.
+- Each frame is cut to its page's first window at the row's own scale: `aspect-ratio: 1440 / 900` for a 1440 px page, `1024 / 768` for a 1024 px page and `390 / 844` for a 390 px page, with `overflow: hidden`. Give the 360 px page `360 / 844`, so the three phone frames of one row end on one line (236 and 218 px wide, both 511 px tall at 1440 px).
+- The frame keeps its width, its place in the row and its scale. Nothing is scaled, moved or placed twice. At 1440 px Rule 20.6's rows then stand 452, 542, 511 and 452 px tall where they stand 1,607, 2,654, 3,487 and 1,607 px today, and the plate falls from 9,857 px to about 2,500 px.
+- **The cut edge.** The kit draws each frame with a 1 px edge in `--oa-color-border-strong` on all four sides. While cropped, the frame draws no line along the cut: `border-bottom: 0`. The edge then runs down both sides and stops, and the page's own content runs to the cut, so the frame reads as open at its foot. A closed box would read as a short page. No fade, no torn edge and no dashed line (D1-21): the open foot and the control's words carry it.
+- **Words on each row, so the cut is never the only sign.** Each row's label gains two words while the fold is closed, in a span the same rule hides once the fold opens: "1440 px, light, <span class="sx-fs">first screen, </span>shown at 50 percent on a 1440 px screen". ED signs the words. If the span costs more than it is worth in chapter 21, leave it out there and say so.
+- No motion: the frames lengthen at once. The chevron's turn is the only movement.
+- Under 48em chapter 20 already swaps the two wide rows for links to the true-size files and stacks the phone frames. The same rule crops the stacked phone frames (350 px wide at 390 px, so 757 px tall each). The control and its line are the same at every width.
+
+**Chapter 21.** The same control, the same place (first in the plate's content) and the same crop on any frame that runs past its first window. A plate whose frames already show "the top of the page" takes no fold.
+
+**What I check when the main session resumes me:** the cut edge on a dark page and on a light page at 1440 and 390 px, the control's row against the first label under it, and the head's row one with the link in it.
 
 ## Requests
 

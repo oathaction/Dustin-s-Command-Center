@@ -29,7 +29,7 @@
  ],
  "group_heading_level": 3,
  "intro": [
-  "This chapter sets how Oath & Action shows numbers. A guide to choosing a chart comes first, with every form listed under the question it answers. Fourteen rules then hold for every chart, and a plate after Rule 14.5 sets out the four data palettes step by step. Each of the 127 forms has its own entry, grouped by its question, with when to use it and what to use instead. A core or extended form shows a finished example that our chart kit draws from a fixed copy of its source’s data, with its table as live text, and a reference form or a form to avoid is drawn as a sketch. Three charts in full close the chapter, each putting several forms and rules together on one subject.",
+  "This chapter sets how Oath & Action shows numbers. A guide to choosing a chart comes first, with every form listed under the question it answers. Fourteen rules then hold for every chart, and a plate after Rule 14.5 sets out the four data palettes step by step. Each of the 127 forms has its own entry, grouped by its question, with when to use it and what to use instead. A core or extended form shows a finished example that our chart kit draws from a fixed copy of its source’s data, with its table as live text, and a reference form or a form to avoid is drawn as a sketch. Eight of the worked charts count our atlas’s own records, to show a form. Three charts in full close the chapter, each putting several forms and rules together on one subject.",
   "Chapter 13 sets the evidence every chart carries: its label, its grade, its source line and its dates. The rules here cite those rules by number and add what a drawing needs, from its scale and colors to its labels, its phone drawing and its files."
  ],
  "groups": [
@@ -234,6 +234,18 @@
     {
      "label": "Order",
      "value": "Evidence label and grade line, title, measure line, reading guide, chart, notes, source line, table"
+    },
+    {
+     "label": "Title",
+     "value": "One finding in one sentence: aim for 16 words and stop at 20, three lines at 1440 px. A second finding takes the first note or its own chart"
+    },
+    {
+     "label": "Measure line",
+     "value": "The measure, its unit, the place and the period, and no more. The window’s reason opens the notes (Rule 14.10)"
+    },
+    {
+     "label": "Large amounts",
+     "value": "In a title, a note and a card, an amount in the largest unit that leaves a digit before the point. The table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s figures and round it last, never from two rounded amounts"
     },
     {
      "label": "Evidence label",
@@ -716,7 +728,7 @@
    "id": "14.10",
    "title": "Choose the window from the question, and draw an inauguration only as a dated note.",
    "rule": [
-    "Choose the window, the first and last period a chart shows, from the reader’s question, and print its reason in the measure line: the first year a series exists, the first year a method holds, the span the question names, or a round span back from the latest figure when no earlier start has a reason of its own. Rule 13.7 gives charts shown together one window.",
+    "Choose the window, the first and last period a chart shows, from the reader’s question, and print its reason in the first note: the first year a series exists, the first year a method holds, the span the question names, or a round span back from the latest figure when no earlier start has a reason of its own. Rule 13.7 gives charts shown together one window.",
     "An inauguration or an election may appear inside the window as a dated note on an unbroken line. The line keeps one ink and one weight across the date, and no band, color or break divides the period into one officeholder’s years and another’s (house rule H09)."
    ],
    "why": {
@@ -731,11 +743,11 @@
    "related": [
     "13"
    ],
-   "builders": "Put the window’s reason in measure_line and any event in annotations; the kit draws one line with no band.",
+   "builders": "Put the window’s reason first in notes and any event in annotations; the kit draws one line with no band.",
    "specs": [
     {
      "label": "Window",
-     "value": "From the question, its reason printed in the measure line"
+     "value": "From the question, its reason printed in the first note"
     },
     {
      "label": "Charts shown together",

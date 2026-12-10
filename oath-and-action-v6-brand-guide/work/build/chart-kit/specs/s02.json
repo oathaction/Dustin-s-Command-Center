@@ -39,6 +39,7 @@
   "notes": [
     "Census changed its survey or method in 2013, 2017 and 2019. The line breaks there, and each of those years shows two estimates, one for each method.",
     "Margins of error, at 90 percent, run from 0.4 to 0.9 points for the supplemental measure and are in the table; the Bureau prints none for the official measure. The 2021 low and the 2022 rise each pass them.",
+    "Under Public Law 119-21, at most $1,700 of the credit per child is refundable for 2025 and 2026, and only above $2,500 in earnings.",
     "The 2025 law’s credit amount comes from the atlas’s repair log, entry RL35, snapshot of October 15, 2026."
   ],
   "source_line": "Source: U.S. Census Bureau, Poverty in the United States: 2025 (P60-290), Table 8, Supplemental Poverty Measure, and Table 3, official poverty measure, children under 18, 2009 to 2025, United States. Retrieved November 6, 2026. Figures for 2019 to 2024 include the Bureau’s August 2026 correction to the poverty thresholds, and 2024 also takes new population weights; they differ by up to 0.4 points from the earlier release.",
@@ -93,7 +94,7 @@
   "chart_notes": [
     "Lines: the heavy line is the Supplemental Poverty Measure; the thin gray line is the official measure. The scale runs from 0 to 25 percent.",
     "2021: the expanded child tax credit was in force, and it lapsed after that year. The timing alone does not show how much of the drop came from the credit.",
-    "2025: both measures stood at 13.4 percent. In July 2025, Public Law 119-21 set the child tax credit at up to $2,200 per child, at most $1,700 of it refundable and only above $2,500 in earnings."
+    "2025: both measures stood at 13.4 percent. A July 2025 law set the child tax credit at up to $2,200 per child."
   ],
   "phone": "same",
   "artboard": "reading",
@@ -171,7 +172,7 @@
         "x": 2025,
         "series": "spm"
       },
-      "text": "Both measures: 13.4% in 2025. In July 2025, Public Law 119-21 set the child tax credit at up to $2,200 per child, at most $1,700 of it refundable and only above $2,500 in earnings.",
+      "text": "Both measures: 13.4% in 2025. A July 2025 law set the child tax credit at up to $2,200 per child.",
       "place": "above",
       "anchor": "end",
       "dy": -118,
@@ -194,7 +195,8 @@
     "R1: the source line is the sidecar's source_line_both_measures variant, which names Tables 8 and 3. ENG-5 will reword its last sentence; switch to the new text when it lands.",
     "X6: on a phone the two long notes leave the plot for full-width text under the axis, and the series names become a line key above the plot, as Phase 2's phone drew them (E5).",
     "Fix pass 2: the 2025 note adds RL35's refundable cap and earnings floor (statistics P2-S6); the series sort puts the Supplemental measure first, so the phone key leads with the line the title names (brand KS10); the official measure's blank margins read 'Not published' once the kit prints `empty` (access S4).",
-    "Round 2 fix pass (D3-904, D3-911; placement only): in a desk column under 620 px the 2025 note sits under the chart, as on a phone, since there its words would cross the official measure’s dots; under 520 px the 2021 note joins it there (510 px by the widened sweep, after the second pass)."
+    "Round 2 fix pass (D3-904, D3-911; placement only): in a desk column under 620 px the 2025 note sits under the chart, as on a phone, since there its words would cross the official measure’s dots; under 520 px the 2021 note joins it there (510 px by the widened sweep, after the second pass).",
+    "Apply 1 (December 10, 2026; B18, FE5-13, DR-470): the 2025 note on the drawing names the law by its date and what it did, and its refundability terms are a note of their own in the research lead’s words (fact F5: the $1,700 is the law’s $1,400 after the yearly inflation step, so the note names 2025 and 2026). The note is two lines shorter, so the desk drawing is 20 px shorter from 620 px; every mark keeps its place against the scale."
   ],
   "formats": {
     "y": "percent:1",

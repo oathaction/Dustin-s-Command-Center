@@ -564,14 +564,27 @@ def records_css(ctx):
             f'.wn b{{font-weight:700}}')
 
 
-def key(nm, show=('done', 'now', 'notyet', 'skipped', 'stopped', 'take'), steps=True, red=True):
+def key(nm, show=('done', 'now', 'notyet', 'skipped', 'stopped', 'take'), steps=True, red=True, shapes=False):
+    """shapes=True (Apply 1, FE13-07, the accessibility lead's R6, item 4), on a plate a screen reader reads as live text:
+    each mark's shape follows its word, hidden from sight, in the words alt_key() uses, since the drawing beside the
+    word is hidden from a listener."""
     k = ''
     if steps:
         k = (f'<p class="kh">The {C.num(len(nm))} steps</p><ol class="ks">'
              + ''.join(f'<li><b>{i + 1}</b> {n}</li>' for i, n in enumerate(nm)) + '</ol>')
-    lis = ''.join(f'<li>{svg(38, 38, node(19, 19, 24, s, 4, red=red), cls="mk mk-s")}<span>{STATE_WORD[s]}</span></li>'
+    lis = ''.join(f'<li>{svg(38, 38, node(19, 19, 24, s, 4, red=red), cls="mk mk-s")}<span>{STATE_WORD[s]}</span>'
+                  + (f'<span class="vh">, {MARK_SHAPE[s]}</span>' if shapes else '') + '</li>'
                   for s in show)
     return f'<div class="key">{k}<p class="kh">What the marks mean</p><ul class="km">{lis}</ul></div>'
+
+
+def step_list(b, nm):
+    """Apply 1 (FE13-07, the accessibility lead's R6): a tracker's steps as a list hidden from sight, written straight
+    after its drawing, so a listener steps through them where a sighted reader sees them: after the record's name and
+    before its sentences. Each item takes Rule 18.20's form, "Step N, the step's name: the state", with the state in
+    chapter 11's own words (STATE_WORD) and never a shape. The drawing itself, steps_svg(), is not touched."""
+    lis = ''.join(f'<li>Step {i + 1}, {nm[i]}: {STATE_WORD[st].lower()}.</li>' for i, st in enumerate(b['states']))
+    return f'<ol class="vh" role="list" aria-label="Steps of {b.get("noun", "Bill")} {b["id"]}">{lis}</ol>'
 
 
 def take_part(b, size='s', red=True):
@@ -583,14 +596,15 @@ def take_part(b, size='s', red=True):
             f'<p class="ctaw"><span class="cta">{b["cta"]}{ARROW}</span></p>')
 
 
-def row(b, size, nm=None, red_progress=False, step_word=None, kind_label=None, red=True):
+def row(b, size, nm=None, red_progress=False, step_word=None, kind_label=None, red=True, listed=False):
     nm = nm or names(b.get('kind', 'state'))
     W, d = (328, 26) if size == 's' else (552, 30)
     if size == 'card':
         W, d = 328, 24
     head = (f'<span class="kd">{kind_label}</span> ' if kind_label else '')
     bill = f'<p class="bill">{head}<span><b>{b.get("noun", "Bill")} {b["id"]}</b>, {b["title"]}</span></p>'
-    marks = f'<div class="mkw">{steps_svg(b["states"], W, d, red_progress, hang=(size != "l"), red=red)}</div>'
+    marks = (f'<div class="mkw">{steps_svg(b["states"], W, d, red_progress, hang=(size != "l"), red=red)}'
+             f'{step_list(b, nm) if listed else ""}</div>')
     lab = labels(nm, b['states'], W) if size == 'l' else ''
     sw = step_word or status_words(b, nm)
     st = f'<p class="st"><b>{sw}</b> {b["line"]}</p>'
@@ -712,6 +726,21 @@ def alt_list(bills, nm=None):
 VH_CSS = '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'
 
 
+# Apply 1 (FE13-07; the accessibility lead's rulings R6 and R7): six tracker plates are read as live text, item by item.
+# Each stage is a group named by its plate and described once by one sentence, which says what the plate holds and the form
+# it takes and repeats none of its words. The editor's sentences.
+READ_ITEM_BY_ITEM = {
+    's-11-1-correct': '',
+    's-11-8-correct': '',
+    's-11-9-correct': '',
+    's-11-10-correct': '',
+    's-11-11-correct': '',
+    's-11-12-correct': '',
+}
+READ_NOTE = ('Read as live text (the accessibility lead’s R6): each tracker’s steps are also a list hidden from sight, '
+             'written after its drawing, and each mark in the key carries its shape in words. The drawings are unchanged.')
+
+
 def vh_caption(head):
     """Board 3, reply 20 (AX-S3): a step table's or the marks table's caption, the plate's head sentence, hidden from sight
     by the visually hidden rule in VH_CSS, so a screen reader's list of tables names the table and the screen is unchanged."""
@@ -802,14 +831,19 @@ def s_marks_table(ctx):
            f'{ctx.v("oa.color.border.hairline.onNewsprint")}}}'
            f'thead th{{{T("label")};color:{ctx.v("oa.color.text.secondary.onNewsprint")};border-bottom:2px solid '
            f'{ctx.v("oa.color.border.strong.onNewsprint")}}}'
-           # Apply 1 (FE13-19): a token name stays whole on one line. Where a name is wider than the plate, the plate's
-           # own frame scrolls, as the shell's token tables do
+           # Apply 1 (FE13-19): a token name stays whole on one line. As a table, the two token columns take the width
+           # their names need and the words beside them keep a floor of 16.5rem, the width they have had; the plate takes
+           # the room to its left from 80em (the manifest's breakout key, set below), and under that its frame scrolls,
+           # as the shell's token tables do. Stacked, a name moves to a line of its own and breaks only where it is wider
+           # than the plate, so a phone never scrolls sideways for one name
            f'tbody th{{{T("ui")};font-weight:700;width:8.5rem}}.nw{{white-space:nowrap}}td code{{{T("dataLabel")};letter-spacing:0;'
            f'text-transform:none;font-variant-numeric:normal;white-space:nowrap}}'
+           f'td:nth-child(2){{min-width:16.5rem}}'
            f'td:nth-child(3),td:nth-child(4){{width:10rem}}'
            f'@container (max-width:40rem){{thead{{display:none}}tr{{display:block;padding:12px 0;border-bottom:1px solid '
            f'{ctx.v("oa.color.border.hairline.onNewsprint")}}}th,td,td:nth-child(3),td:nth-child(4){{display:block;width:auto;'
-           f'padding:0 0 6px;border:0}}'
+           f'padding:0 0 6px;border:0}}td:nth-child(2){{min-width:0}}'
+           f'td code{{display:inline-block;max-width:100%;white-space:normal}}'
            f'td:nth-child(3)::before{{content:"Line or size: "}}td:nth-child(4)::before{{content:"Color: "}}}}'
            f'.wr{{container-type:inline-size}}' + VH_CSS)
     # board 3, reply 20 (AX-S3): the alt is the head sentence alone, and the table takes it as a caption hidden from sight
@@ -820,8 +854,10 @@ def s_marks_table(ctx):
             f'it at 24, 26, 28 and 30 px</th><th scope="col">Line or size token</th><th scope="col">Color token</th>'
             f'</tr></thead><tbody>{rows}</tbody></table></div>')
     alt = head
-    return spec(ctx, 's-11-marks-drawn', html, None, alt, readable=True,
-                notes='A readable table (D2-255) for PP-M1. Every figure is computed from node() and line_segments().')
+    sid = spec(ctx, 's-11-marks-drawn', html, None, alt, readable=True,
+               notes='A readable table (D2-255) for PP-M1. Every figure is computed from node() and line_segments().')
+    ctx.specs[sid]['meta']['breakout'] = True      # Apply 1 (FE13-19): room for the token names, as Rule 26.7's table takes
+    return sid
 
 
 def s_11_1(ctx):
@@ -838,20 +874,13 @@ def s_11_1(ctx):
                            (FED_BILL, 'A federal bill', ('done', 'now')),
                            (NE_BILL, 'A Nebraska bill', ('done', 'skipped', 'now'))):
         nm = names(b.get('kind', 'state'))
-        blocks += (f'<div class="sig"><p class="kd">{label}</p><ul class="rows">{row(b, "s", nm)}</ul>'
-                   f'{key(nm, show)}</div>')
-    html = (f'<style>{css}</style><div class="pc"><p>{ILLUS}</p><p class="hd">Three bills that wait for a signature</p>'
+        blocks += (f'<div class="sig"><p class="kd">{label}</p><ul class="rows">{row(b, "s", nm, listed=True)}</ul>'
+                   f'{key(nm, show, shapes=True)}</div>')
+    html = (f'<style>{css}{VH_CSS}</style><div class="pc"><p>{ILLUS}</p><p class="hd">Three bills that wait for a signature</p>'
             f'{blocks}</div>')
-    alt = ('Three Illustrative bills at 360 px on Newsprint, one above the other, each drawn as six numbered steps with '
-           'its own key. A state bill, H.99003, Library hours, has steps 1 to 5 done and stands now at step 6: “Step 6 of 6: '
-           'Governor. Both chambers passed it, and it waits for the governor to sign or veto it.” Its key reads 1 Filed, '
-           '2 Hearing, 3 Committee vote, 4 First chamber, 5 Second chamber, 6 Governor. A federal bill, H.R. 99012, '
-           'Passport wait times, has steps 1 to 5 done and stands now at the same place: “Step 6 of 6: President. Both chambers passed it, and it waits '
-           'for the President to sign or veto it.” Its key ends 6 President. A Nebraska bill, LB 99008, Rural clinic '
-           'grants, has steps 1 to 4 done; step 5 never happened, and the bill stands now at step 6: “Step 6 of '
-           '6: Governor. Nebraska has one chamber. The Legislature passed the bill on Final Reading on April 14, and it '
-           'waits for the governor to sign or veto it.” Its key adds the mark for a step that never happened.')
-    spec(ctx, 's-11-1-correct', html, '11.1', alt, width=360, illustrative=True)
+    # Apply 1 (FE13-07): the plate is read as live text, item by item, so its long alt gives way to one sentence
+    spec(ctx, 's-11-1-correct', html, '11.1', READ_ITEM_BY_ITEM['s-11-1-correct'], width=360, illustrative=True, readable=True,
+         notes=READ_NOTE)
     fcss, band = ctx.fail_band(flush=True)
     css2 = piece_css(ctx, 'n', 's') + fcss
     b = dict(LIST_BILLS[2])
@@ -1188,18 +1217,8 @@ REQ_KEY = ('done', 'now', 'notyet', 'skipped', 'stopped')
 RULE_KEY = ('done', 'take', 'notyet', 'skipped', 'stopped')
 
 
-def alt_rows(items, nm):
-    """One sentence per record for an alt: its number, title, status words, line, wait and check, and each step's state."""
-    out = []
-    for b in items:
-        st = '; '.join(f'{i + 1} {nm[i]} {STATE_WORD[s].lower()}' for i, s in enumerate(b['states']))
-        tp = f' You can take part now: {b["take"]}' if 'take' in b['states'] else ''
-        wt = f' {b["wait"]}' if b.get('wait') else ''
-        ck = f' Beside the warning mark and a 4 px bar in ink: Warning: {b["checked"]}' if b.get('checked') else ''
-        out.append(f'{b.get("noun", "Bill")} {b["id"]}, {b["title"]}: {status_words(b, nm)} {b["line"]}{wt} Steps: {st}.{tp}{ck}')
-    return ' '.join(out)
-
-
+# Apply 1 (FE13-07): alt_rows(), which wrote one sentence a record for the long alts of Rules 11.8 to 11.12's correct plates,
+# left with those alts. Each plate is read as live text now, and step_list() gives every tracker's steps in words.
 # RS-1 (second pass after rounds 4 and 5, the editor's words): each mark's shape in words, as Rule 11.2's alt gives it
 MARK_SHAPE = {'done': 'a filled circle', 'now': 'a heavy ring',
               'take': 'the heavy ring with a small red disc at its upper right', 'notyet': 'a fine ring',
@@ -1214,23 +1233,23 @@ def alt_key(nm, show):
     return f'The {C.num(len(nm))} steps: {steps}. What the marks mean: {marks}.'
 
 
-def records_piece(ctx, title, items, nm, show, band=''):
-    css = piece_css(ctx, 'n', 's') + records_css(ctx)
+def records_piece(ctx, title, items, nm, show, band='', listed=False):
+    """listed=True (Apply 1, FE13-07): the plate is read item by item, so each tracker carries its hidden list of steps
+    and the key its shapes in words (step_list(), key())."""
+    css = piece_css(ctx, 'n', 's') + records_css(ctx) + (VH_CSS if listed else '')
     fcss = ''
     if band:
         fcss, band = ctx.fail_band(flush=True)
-    rows = ''.join(row(b, 's', nm) for b in items)
+    rows = ''.join(row(b, 's', nm, listed=listed) for b in items)
     return (f'<style>{css}{fcss}</style>{band}<div class="pc"><p>{ILLUS}</p><p class="hd">{title}</p>'
-            f'<ul class="rows">{rows}</ul>{key(nm, show)}</div>')
+            f'<ul class="rows">{rows}</ul>{key(nm, show, shapes=listed)}</div>')
 
 
 def s_11_8(ctx):
     nm = names('request')
-    html = records_piece(ctx, 'Where three records requests stand', REQUESTS, nm, REQ_KEY)
-    alt = ('Three Illustrative records requests at 360 px on Newsprint, each drawn as six numbered steps with the bill '
-           'tracker’s marks, and a key of the six steps, Requested, Acknowledged, Searching, Reviewing, Answered and '
-           'Appeal, and of the marks. ' + alt_rows(REQUESTS, nm))
-    spec(ctx, 's-11-8-correct', html, '11.8', alt, width=360, illustrative=True)
+    html = records_piece(ctx, 'Where three records requests stand', REQUESTS, nm, REQ_KEY, listed=True)
+    spec(ctx, 's-11-8-correct', html, '11.8', READ_ITEM_BY_ITEM['s-11-8-correct'], width=360, illustrative=True, readable=True,
+         notes=READ_NOTE)
     bad = dict(REQUESTS[2], end='Full denial for reasons other than exemptions.',
                line='The agency closed the request on April 9.')
     html2 = records_piece(ctx, 'Where the park ranger records request stands', [bad], nm, ('done', 'stopped'), band=True)
@@ -1243,11 +1262,9 @@ def s_11_8(ctx):
 
 def s_11_9(ctx):
     nm = names('rule')
-    html = records_piece(ctx, 'Where three agency rules stand', RULES, nm, RULE_KEY)
-    alt = ('Three Illustrative federal agency rules at 360 px on Newsprint, each drawn as six numbered steps with the bill '
-           'tracker’s marks, and a key of the six steps, Early notice, Proposed, Comments open, Comments closed, Final '
-           'rule and In effect, and of the marks. ' + alt_rows(RULES, nm))
-    spec(ctx, 's-11-9-correct', html, '11.9', alt, width=360, illustrative=True)
+    html = records_piece(ctx, 'Where three agency rules stand', RULES, nm, RULE_KEY, listed=True)
+    spec(ctx, 's-11-9-correct', html, '11.9', READ_ITEM_BY_ITEM['s-11-9-correct'], width=360, illustrative=True, readable=True,
+         notes=READ_NOTE)
     bad = dict(RULES[1], states=['skipped', 'done', 'done', 'done', 'done', 'done'],
                line='The agency published the final rule on August 1.')
     html2 = records_piece(ctx, 'Where the grain dust rule stands', [bad], nm, ('done', 'skipped'), band=True)
@@ -1278,11 +1295,9 @@ def s_11_10(ctx):
     makes on election night, a count read as a result."""
     nm = names('ballot')
     title, show = 'Where three ballot measures stand', used_marks(BALLOTS)
-    html = records_piece(ctx, title, BALLOTS, nm, show)
-    # RS-1: the alt reads the plate in its own order, the Illustrative label and the title first and the key last
-    alt = (f'Illustrative. {title}. The plate is 360 px wide on Newsprint and draws each state ballot measure as six '
-           'numbered steps with the bill tracker’s marks. ' + alt_rows(BALLOTS, nm) + ' ' + alt_key(nm, show))
-    spec(ctx, 's-11-10-correct', html, '11.10', alt, width=360, illustrative=True)
+    html = records_piece(ctx, title, BALLOTS, nm, show, listed=True)
+    spec(ctx, 's-11-10-correct', html, '11.10', READ_ITEM_BY_ITEM['s-11-10-correct'], width=360, illustrative=True,
+         readable=True, notes=READ_NOTE)
     bad = dict(BALLOTS[0], states=['done', 'done', 'done', 'skipped', 'done', 'done'], end='Approved by voters.',
                line=f'Yes leads with 52{C.NBSP}percent of the votes counted on election night, November 3.')
     title2, show2 = 'Where the park entry fee measure stands', ('done', 'skipped')
@@ -1300,11 +1315,9 @@ def s_11_11(ctx):
     denied petition as a Supreme Court ruling."""
     nm = names('court')
     title, show = 'Where three court cases stand', used_marks(COURTS)
-    html = records_piece(ctx, title, COURTS, nm, show)
-    # RS-1: the alt reads the plate in its own order, the Illustrative label and the title first and the key last
-    alt = (f'Illustrative. {title}. The plate is 360 px wide on Newsprint and draws each federal civil case as six '
-           'numbered steps with the bill tracker’s marks. ' + alt_rows(COURTS, nm) + ' ' + alt_key(nm, show))
-    spec(ctx, 's-11-11-correct', html, '11.11', alt, width=360, illustrative=True)
+    html = records_piece(ctx, title, COURTS, nm, show, listed=True)
+    spec(ctx, 's-11-11-correct', html, '11.11', READ_ITEM_BY_ITEM['s-11-11-correct'], width=360, illustrative=True,
+         readable=True, notes=READ_NOTE)
     bad = dict(COURTS[2], states=['done'] * 6, end=f'{AFFIRMED} by the Supreme Court on January 11.',
                line='The Supreme Court left the appeals court’s ruling in place.')
     title2, show2 = 'Where the highway noise walls case stands', ('done',)
@@ -1355,11 +1368,9 @@ def s_11_12(ctx):
                       'August 3.')
     items = [WAIT_REQUEST, later]
     title, show = 'Two records requests, one paused and one past the agency', ('done', 'now', 'notyet')
-    html = records_piece(ctx, title, items, nm, show)
-    # RS-1: the alt reads the plate in its own order, the Illustrative label and the title first and the key last
-    alt = (f'Illustrative. {title}. The plate is 360 px wide on Newsprint and draws each request as six numbered steps '
-           'with the bill tracker’s marks. ' + alt_rows(items, nm) + ' ' + alt_key(nm, show))
-    spec(ctx, 's-11-12-correct', html, '11.12', alt, width=360, illustrative=True)
+    html = records_piece(ctx, title, items, nm, show, listed=True)
+    spec(ctx, 's-11-12-correct', html, '11.12', READ_ITEM_BY_ITEM['s-11-12-correct'], width=360, illustrative=True,
+         readable=True, notes=READ_NOTE)
     nm7 = nm[:3] + ['Fee estimate'] + nm[3:]
     bad = dict(WAIT_REQUEST, states=['done', 'done', 'done', 'now', 'notyet', 'notyet', 'notyet'],
                line='The agency sent a fee estimate on April 2.', wait=None, checked=None)
@@ -1939,8 +1950,9 @@ def build(ctx):
                      'an injunction, a court order to do or to stop doing something, and the law sends the appeal straight '
                      'to the Supreme Court.',
                      'The words say how each court ruled, with the court and the date. A trial court’s judgment reads '
+                     # Apply 1 (FE13-16 b, the editor's words): a lawyer's phrase gives way to plain words
                      'Decided for the plaintiff or Decided for the defendant, with “without a trial” where the court '
-                     'decided on the record alone. A higher court’s ruling reads as the court enters it: ' + AFFIRMED + ', '
+                     'decided from the written filings alone. A higher court’s ruling reads as the court enters it: ' + AFFIRMED + ', '
                      'which leaves the ruling below in place; Reversed; Vacated, which cancels the ruling below; or '
                      'Modified. When the court returns the case, the words add “and sent back”, which the court enters as '
                      'remanded. '

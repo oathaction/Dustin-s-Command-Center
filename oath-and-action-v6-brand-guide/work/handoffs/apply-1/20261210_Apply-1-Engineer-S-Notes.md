@@ -7,6 +7,8 @@ Files I alone write: `work/build/scripts/phase-2/guide_build.py`, `work/build/gu
 ## Status
 
 - Contracts C1, C2 and C3 for Engineer C: written, 02:03 UTC. The build side lands with the shell pass.
+- Contracts amended, 02:18 UTC: C2 now follows form 1 of Q-EC1 (the frames stay in place and the plate's own style crops them; the fold's body holds one line), as the design director's spec 6 draws it, and C3's link takes the accessibility lead's names from ruling R2. The class names and the manifest keys did not change.
+- The build side of C1, C2 and C3 is in `guide_build.py`, `guide-shell.css` and `guide-shell.js` as of 02:18 UTC: a build of yours now reads `skip_to` and `skip_link`, and styles `.plate-fold*`.
 
 ## Contracts
 
@@ -21,29 +23,29 @@ For Engineer C. Written at 02:03 UTC, before the design director's measures and 
 
 ### C2. The fold of full-length frames (B33, FE6-13): markup you write in the fragment, classes the shell styles
 
-Write the frames a reader always sees (each page's first screen at the six sizes) as you place frames today. Wrap the full-length frames in this, with these class names, exactly:
+Amended 02:18 UTC for form 1 of Q-EC1, which the main session chose and the design director's spec 6 draws: every full-length frame stays where it is, once, and your plate's own style crops it to its page's first window while the fold is closed. The fold's control is this, first in the plate's content, with these class names, exactly:
 
 ```html
 <details class="plate-fold">
 <summary class="plate-fold-summary"><span class="plate-fold-label">Show each page at full length</span><svg class="plate-fold-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-icon="U-chevron" data-icon-family="utility"><use href="#oa-sym-u-chevron-24px"/></svg></summary>
-<div class="plate-fold-body">
-  (the full-length frames, as the plate holds them today)
-</div>
+<div class="plate-fold-body"><p>(the one line that says what opened, in the editor's words)</p></div>
 </details>
 ```
+
+The crop is yours, in the fragment's own style, keyed on the fold's state, such as `.sx-w:has(> .plate-fold:not([open])) .oa-app-frame { ... }`. The shell styles the row, its chevron and the body's one paragraph, and nothing in your frames.
 
 - It is Rule 18.8's disclosure on native details and summary: closed by default (no `open` attribute), a row at least 44 px tall, its words before a chevron that points down while closed and up while open. The chevron is the sprite's drawing, the same `<use>` the colophon's licenses draw, so the page gains no drawing.
 - The words in `plate-fold-label` are the editor's to read. One fold a plate, or one for each page where a plate holds several pages; where a plate holds several folds, each label names its own page, such as "Show the home page at full length", so no two controls in a plate carry one name. Ask the editor for those words if you need them.
 - The plate's manifest entry must say `"readable": true` (or `"interactive": true`). A summary is a control, and the build warns on a control inside an image stage. Chapter 20's long plates are readable today.
-- Write no style for `.plate-fold*` in a fragment's own `<style>`, and no script. A fragment's scoped rule would win over the shell's and the folds would drift apart.
-- Ids inside a fold work as before. What the shell does for you: a link, a search result or a hash whose target sits inside a closed fold opens the fold before the page lands on it; print opens every fold and closes it again after (the shell does this today for every closed details); Chromium's own find opens a closed details when it matches words inside.
+- Write no rule whose subject is a `.plate-fold*` element in a fragment's own `<style>`, and no script. A fragment's scoped rule would win over the shell's and the folds would drift apart. A rule that reads the fold's state to style your own frames is the plan.
+- What the shell does for you: print opens every fold and closes it again after (the shell does this today for every closed details), so the frames print at full length; a hash whose target sits inside a closed details opens it before the page lands. A frame's words stay in the page while it is cropped, so the browser's find and a screen reader still reach them; the frames are pictures named by their alts, as today.
 - What you still check yourself: a capture script that shoots a plate at full length must open the fold first (`document.querySelectorAll('details.plate-fold').forEach(d => d.open = true)`), and the kit's plate hashes (D5-35) if a generator's output moves.
 
 ### C3. "Skip this specimen" (FE10-21): the build counts, a generator asks only if it has to
 
-- The build counts the Tab stops in each specimen's fragment as the page places it: links with an href, buttons, fields, selects, text areas, summaries, anything with `tabindex` of 0 or more or `contenteditable`, and audio or video with controls; less anything disabled, `hidden`, `inert` or `tabindex="-1"`. It counts a control inside a closed disclosure too, since a reader who opens it meets them all. Over 20, the build adds the link by itself. Today that is `s-19-criteria` (184), `s-14-selection-guide` (150), `s-26-token-table` (580, of which 545 sit in closed groups), `s-15-25-correct` (107, of which 99 sit in closed groups) and the code plate `c-18-masthead` (24).
+- The build counts the Tab stops in each specimen's fragment as built, by the accessibility lead's ruling R2: links with an href, buttons, fields, selects, text areas, summaries, anything with `tabindex` of 0 or more or `contenteditable`, and audio or video with controls; the radios of one name count once; nothing disabled, `hidden`, `inert` or `tabindex="-1"` counts. Amended 02:18 UTC: a control inside a closed disclosure is no Tab stop as built, so it does not count toward the 20; the build report lists those apart ("folded"). Over 20, the build adds the link by itself. On the tree as it stood at 02:16 UTC that is four plates: `s-19-criteria` (180), `s-14-selection-guide` (150), `s-26-token-table` (35 as built, 545 more inside closed groups) and `s-24-opener` (24). A code plate is two stages, and none holds more than 20, so `c-18-masthead` takes none.
 - A generator asks only where the build cannot see the controls, because the specimen's own script makes them when the page runs: set `"skip_link": true` in the manifest entry. `"skip_link": false` keeps the link off a plate the count would give it to; put the reason in the entry's `notes`.
-- What the build writes, for your information only: `<a class="plate-skip plate-skip--past" href="#fig-<id>--cap">Skip this specimen</a>` as the first thing in the plate's head, shown on focus as the page's two skip links are, and `id="fig-<id>--cap"` on the plate's caption, where the link lands and focus moves. So a plate that takes the link needs a caption; the build warns when one has none.
+- What the build writes, for your information only (ruling R2's names): `<a class="skip-spec" href="#cap-<id>">Skip this specimen</a>` as the last thing in the plate's head, shown in place on focus, and `id="cap-<id>" tabindex="-1"` on the plate's caption, where the link lands and focus moves. So a plate that takes the link needs a caption; the build warns when one has none.
 - If your chapter 26 opener (B37's five selects) or chapter 19's new plates pass 20 Tab stops, they take the link with no work of yours.
 
 ### What these three cost in bytes (my estimate, to be measured)

@@ -234,10 +234,13 @@ def s_12_signature_correct():
             '</div></div>')
     # ED14d-1 (D4-1014): the alt follows the drawing (the video still's corner at half size); the editor's turn names
     # the right edge for both of its measures from that side, as Rule 23.11's Signature row does
+    # Apply 1 (FE13-07, part 2; the accessibility lead's R6): each step's state in chapter 11's own state words, as
+    # video_frame() draws them. The editor's words
     alt = ("Two Illustrative pieces. At true size, a report's running head on White: the L8 monogram, O & A with a red "
            "ampersand, 48 pixels wide and opaque, then Report 3, How state committees record their votes, and the page "
            "number 7. Then the top right quarter of a still from an explainer video, a 1,920 by 1,080 pixel frame on "
-           "Charcoal shown at half size: a bill's six numbered steps with the fourth current, the words Step 4 of 6: First "
+           "Charcoal shown at half size: a bill's six numbered steps, steps 1 to 3 done, step 4 now and steps 5 and 6 "
+           "not yet, the words Step 4 of 6: First "
            "chamber, a dashed line where the graphics-safe area starts, 54 pixels from the top and 96 from the right edge, "
            "and above that line L8 in Newsprint with its red ampersand, 96 pixels wide, 24 pixels in from the right edge "
            "and 18 from the top.")

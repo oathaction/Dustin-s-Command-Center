@@ -269,9 +269,11 @@ def _bill_card(mark_html, gap=12):
 @spec
 def s_08_3_correct():
     body = f'<div>{_bill_card(steps(BILL_STATES, 328, 26, flush=True, tag=True))}</div>'
+    # Apply 1 (FE13-07, part 2; the accessibility lead's R6): each step's state in chapter 11's own state words, never its
+    # shape. The editor's sentence
     alt = ("A bill in a tracker list at true size on a 358 pixel phone column: Bill S.99002, School bus contracts, with six "
-           "numbered steps on a line. Steps 1 to 3 are filled circles, step 4 is a heavy ring marking the step the bill is at, "
-           "and steps 5 and 6 are fine rings ahead. Under them: Step 4 of 6: First chamber. The committee sent it on, and the "
+           "numbered steps on a line. Steps 1 to 3 done; step 4, First chamber, now; steps 5 and 6 not yet. Under them: "
+           "Step 4 of 6: First chamber. The committee sent it on, and the "
            "Senate votes next. No lockmark sits in the row. Illustrative.")
     return rec("s-08-3-correct", "08.3", PHONE, alt, body, illustrative=True,
                notes="Chapter 11 owns these marks (DR-108, DR-109, D2-324). Drawn as chapter 11's 360 px list draws S.99002 in "

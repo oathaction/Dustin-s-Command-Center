@@ -27,6 +27,11 @@
   --ink-2: var(--oa-color-text-secondary-on-newsprint);
   --rule-strong: var(--oa-color-border-strong-on-newsprint);
   --rule-hair: var(--oa-color-border-hairline-on-newsprint);
+  /* Apply 1 (FE13-03): the check mark as a shape the guide owns. The embedded Inter files hold no check mark, so each
+     reader's device drew its own on every correct plate. These are the utility icon Selected check, its 16 px and 24 px
+     masters path for path (1.5 px and 2 px lines, round caps and joins), each as a mask a label paints in its own ink. */
+  --check-16: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.5 11.5 13.5 4.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check-24: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5 9 17.5 20 6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 @media (min-width: 24.375em) { :root { --m: var(--oa-layout-grid-phone-margin); --g: var(--oa-layout-grid-phone-gutter) } }
 @media (min-width: 48em) { :root { --m: var(--oa-layout-grid-tablet-margin); --g: var(--oa-layout-grid-tablet-gutter); --mc: 8 } }
@@ -135,8 +140,11 @@ nav.rail { display: none }   /* the shell's own rail only: a plate's drawing may
 nav.rail.is-covered { visibility: hidden }
 /* CA-S8 (round 2): while the rail can scroll further down, its foot fades and says "More below"; the cue sits in the
    flow, so showing it never changes how far the rail scrolls, and it lets every press through to the links under it */
-.rail { padding-bottom: 0 }
-.rail-more { position: sticky; bottom: 0; margin: var(--oa-space-200) 0 0; padding: var(--oa-space-500) var(--oa-space-150) var(--oa-space-200);
+/* Apply 1 (FE10-14): the cue sits on the rail's foot, so no entry draws under it. The rail's own foot padding goes (the
+   rule below now outranks the one that set it), and the cue's top padding falls from 40 px to 24 px, so its fade covers
+   less of the row above it. */
+nav.rail { padding-bottom: 0 }
+.rail-more { position: sticky; bottom: 0; margin: var(--oa-space-200) 0 0; padding: var(--oa-space-300) var(--oa-space-150) var(--oa-space-200);
   background: linear-gradient(to bottom, transparent, var(--oa-color-surface-newsprint) 60%); font: var(--oa-type-caption); color: var(--ink-2);
   pointer-events: none; opacity: 0; transition: opacity var(--oa-motion-duration-fast) var(--oa-motion-easing-standard) }
 .rail.can-scroll .rail-more { opacity: 1 }
@@ -144,6 +152,9 @@ nav.rail.is-covered { visibility: hidden }
 .rail a { display: flex; gap: var(--oa-space-100); align-items: baseline; padding: var(--oa-space-050) var(--oa-space-150); min-height: var(--oa-size-target-minimum);
   font: var(--oa-type-body-small); line-height: 1.4; text-decoration: none; border-left: var(--oa-border-width-bar) solid transparent }
 .rail a .t { text-wrap: balance }
+/* Apply 1 (FE10-14, FE13-09 part 2): for a reader who enlarges text alone, a word wider than the rail breaks inside it,
+   so the rail never clips "APPLICATIONS"; at the default text size every word fits and nothing moves */
+.rail a { overflow-wrap: anywhere }
 .rail a:hover { text-decoration: underline }
 .rail .n { color: var(--ink-2); min-width: 1.5rem }
 .rail a.rail-partlink { margin-top: var(--oa-space-300); font: var(--oa-type-label); letter-spacing: var(--oa-type-label-letter-spacing); text-transform: uppercase }
@@ -233,11 +244,11 @@ a.toc-part-k:hover { text-decoration: underline }
 .toc-start + .toc-parts { margin-top: var(--oa-space-600) }
 
 /* ---------------------------------------------------------------- Where to start (Gate 2, D2-1698)
-   The first page after the contents, with the contents' head. Under it stand the three routes. From 90em they sit side
-   by side on main's columns, so a reader compares them at a glance; their heads share one row (subgrid), so the first
-   steps of all three start on one line. From 48em to 90em each route is a row: its name and lede on the first three
-   columns, its steps on the rest, as a Rule ID hangs beside its text (Rule 07.2). On phones they stack under a line of
-   the three routes as links, which goes once the three stand side by side. A step is one link: its words, underlined
+   The first page after the contents, with the contents' head. Under it stand the routes (four since Apply 1), under a
+   line of the routes as links. From 90em they sit two by two on main's columns; each pair's heads share one row
+   (subgrid), so their first steps start on one line. From 48em to 90em each route is a row: its name and lede on the
+   first three columns, its steps on the rest, as a Rule ID hangs beside its text (Rule 07.2). On phones they stack.
+   A step is one link: its words, underlined
    (Rule 18.5), then the place it opens in caption type. Its number hangs in the contents' fixed 36 px box (CA-N8), on
    the first line's baseline. A step that comes later is quiet text with no link; its words say it comes later. */
 /* CD-A2 (Gate 2 fix pass): the routes' line is a line of underlined links, as Rule 18.5 sets for a link, each 24 px tall at
@@ -287,9 +298,11 @@ a.toc-part-k:hover { text-decoration: underline }
   .route-head { grid-column: 1 / span 3; position: sticky; top: calc(var(--head-h) + var(--oa-space-300)) }
   .steps { grid-column: 4 / -1; margin-top: 0; border-top: var(--oa-border-width-rule) solid var(--rule-strong) }
 }
+/* Apply 1 (FE13-11, B15): a fourth route, for a writer. Four columns on main would set each step on a 210 px line, so
+   from 90em the routes stand two by two: each pair's heads share a row (subgrid), so both first steps start on one
+   line. The second pair sits under the first, so the line of routes as links stays in view at every width. */
 @media (min-width: 90em) {
-  .route-index { display: none }
-  .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto }
+  .routes { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .route { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0 }
 }
 
@@ -404,7 +417,16 @@ a.toc-part-k:hover { text-decoration: underline }
   .rt, .rg-t { grid-column: var(--txt-col) }
   .rule > .plate { grid-column: 1 / -1 }
   .rule > .rule-foot { grid-column: var(--foot-col) }
+  /* Apply 1 (FE13-09 part 2): at 200 percent text a rule's number ran into its headline ("25.9Preflight"), since a grid
+     track cannot grow with its words. The rule head is a flex row instead: the number's box is as wide as the ID
+     columns at least, so at the default size the headline starts on the text column as before, and a number wider than
+     that pushes the headline over and keeps the gutter between them. From 90em the headline keeps the text column's
+     five-column width (--rt-max). */
+  .rule-h { display: flex; column-gap: var(--g); align-items: baseline }
+  .rule-h > .rid { flex: none; min-width: calc((100% - (var(--bc) - 1) * var(--g)) / var(--bc) * var(--idn) + (var(--idn) - 1) * var(--g)) }
+  .rule-h > .rt { flex: 1 1 0; min-width: 0; max-width: var(--rt-max, none) }
 }
+@media (min-width: 90em) { .rule-h { --rt-max: calc((100% - 7 * var(--g)) / 8 * 5 + 4 * var(--g)) } }
 .label { margin: var(--oa-space-400) 0 var(--oa-space-100); color: var(--ink-2) }
 .why p:not(.label):not(.basis) { margin: 0 0 var(--oa-space-200); max-width: var(--oa-layout-measure-body-max) }
 /* Phase 3, round 1 (DR-240): an entry's "Use it when" and "Use instead", in the rule's text column */
@@ -440,6 +462,8 @@ a.toc-part-k:hover { text-decoration: underline }
 /* CR-S22 (fix pass after rounds 4 and 5): a one-value token's swatch and value as one unit, so a long name that fills its
    line takes both to the next line together; the gap is the box's own, so a box whose parts share a line keeps its size */
 .tok-v { display: inline-flex; align-items: center; gap: var(--oa-space-100) }
+/* Apply 1 (FE13-09 part 3): the unit is the value's own span with the swatch inside it, so it carries the value's type */
+.tok-v { font: var(--oa-type-caption); color: var(--ink-2) }
 
 /* The hinge divider (DR-96): ampersand B's 24 px master at 24 px, centered on a 1 px line as wide as the text it
    divides, 12 px of clear line on each side of B, in the surface's ink (D1-22, D1-26). */
@@ -457,6 +481,15 @@ a.toc-part-k:hover { text-decoration: underline }
 h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 .plate-label-t { min-width: 0; overflow-wrap: break-word }
 .plate-glyph { font: var(--oa-type-ui); font-size: 1rem; line-height: 1 }
+/* Apply 1 (FE13-03; the design director's spec 2, the accessibility lead's ruling R3): the check of a correct label and of
+   "Use instead" is the guide's own drawing, a 16 px box at the default text size (1rem, so it grows with a reader's
+   text), painted in the label's ink through the mask. The span stays empty and hidden from a screen reader. A browser
+   with no mask draws nothing, never a filled box. Print keeps the fill. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .plate-glyph:empty, .plate-use > span:empty { flex: none; align-self: center; width: 1rem; height: 1rem; background: currentColor;
+    -webkit-mask: var(--check-16) center / 100% no-repeat; mask: var(--check-16) center / 100% no-repeat;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
 .plate-size { margin: 0 0 0 auto; font: var(--oa-type-caption); color: var(--ink-2) }
 /* AX-S12: the line that says a frame scrolls sits in the plate head, before the specimen */
 .plate-hint { flex-basis: 100%; margin: 0; font: var(--oa-type-caption); color: var(--ink-2) }
@@ -537,15 +570,57 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 .plate--opener > .plate-scroll { padding-block: var(--oa-space-300) }
 .plate--opener > .plate-head { border-top: 0; padding: 0 }
 .plate--opener.is-wide > .plate-head { padding: var(--oa-space-100) 0 }
-/* The True size / Fit to window switch (D2-251) */
-.fit-switch { display: inline-flex; border: var(--oa-border-width-hairline) solid var(--rule-strong) }
-.fit-btn { min-height: var(--oa-size-target-touch); padding: 0 var(--oa-space-150); border: 0; background: transparent; color: var(--ink); font: var(--oa-type-ui); cursor: pointer }
-.fit-btn + .fit-btn { border-left: var(--oa-border-width-hairline) solid var(--rule-strong) }
-/* DR-153: the switch stands 44 px tall, as Rule 11.7 sets for controls. C-5: the pressed option is underlined as well
-   as filled, so it reads without color, as the current item does in the part links. */
-.fit-btn[aria-pressed="true"] { background: var(--oa-color-action-primary-fill-on-newsprint); color: var(--oa-color-action-primary-label-on-newsprint);
-  text-decoration: underline; text-decoration-thickness: var(--oa-border-width-rule); text-underline-offset: .3em }
-.fit-btn:hover { text-decoration: underline }
+/* The True size / Fit to window switch (D2-251). Apply 1 (FE10-15, FE13-09 part 1; the design director's spec 1, the
+   accessibility lead's ruling R1): it is Rule 18.3's choice, drawn with the measures of chapter 18's own code set. A
+   fieldset whose legend names the group, on a row of its own in the plate's head; two native radios, each laid over its
+   face and invisible, so a touch finds the radio where the face is drawn; each face 44 px tall (DR-153) and all of it
+   the label. The chosen face takes the one look for a current choice (Rule 17.10): the check before the word, the word
+   in bold and a 2 px edge. No fill and no underline. The face not chosen draws no box for the check, as the row form of
+   Rule 18.3 draws it; the pair stands left on its own row, so a face that widens pushes nothing. The plate's head holds
+   no other fieldset, so the parts are reached through .fit-switch. */
+.fit-switch { flex-basis: 100%; min-width: 0; margin: 0; padding: 0; border: 0 }
+.fit-switch legend { margin: 0 0 var(--oa-space-050); padding: 0; font: var(--oa-type-caption); color: var(--ink-2) }
+@media (min-width: 48em) { .fit-switch legend { float: left; margin: 0 var(--oa-space-150) 0 0; line-height: var(--oa-size-target-touch) } }
+.fit-switch label { position: relative; display: inline-flex; vertical-align: top; cursor: pointer }
+.fit-switch label + label { margin-left: var(--oa-space-100) }
+.fit-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit }
+.fit-switch span { display: inline-flex; align-items: center; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch);
+  padding: var(--oa-space-100) calc(var(--oa-space-200) + 1px); border: var(--oa-border-width-hairline) solid var(--rule-strong);
+  font: var(--oa-type-ui); color: var(--ink); background: transparent }
+.fit-switch input:checked + span { border-width: var(--oa-border-width-rule); padding: calc(var(--oa-space-100) - 1px) var(--oa-space-200); font-weight: var(--oa-font-weight-bold) }
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .fit-switch input:checked + span::before { content: ""; flex: none; width: 1.5rem; height: 1.5rem; background: currentColor;
+    -webkit-mask: var(--check-24) center / 100% no-repeat; mask: var(--check-24) center / 100% no-repeat }
+}
+.fit-switch label:hover span { text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
+.fit-switch input:focus-visible + span { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
+/* Apply 1 (FE10-21, the accessibility lead's ruling R2): "Skip this specimen", last in the head of a plate whose stage
+   holds more than 20 Tab stops. Hidden as the page's two skip links are, and shown in place on focus, underlined, with
+   the shell's ring, so the sticky masthead never covers it. It lands on the plate's caption, which keeps its ring. */
+.skip-spec { flex-basis: 100%; font: var(--oa-type-ui); overflow-wrap: anywhere }
+.skip-spec:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.plate-cap[tabindex]:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset) }
+/* Apply 1 (FE6-13; the design director's spec 6): "Skip to the failure case", on row one of the head of a plate taller
+   than 3,000 px, straight after its label. A link as Rule 18.5 draws one, underlined, its target 24 px tall at least.
+   No box, no arrow, no icon. On a phone it wraps to a line of its own under the label. */
+.plate-skip { display: inline-flex; align-items: center; min-height: var(--oa-size-target-minimum); font: var(--oa-type-ui); color: var(--ink) }
+/* Apply 1 (B33, FE6-13; spec 6): the fold of a plate's full-length frames, Rule 18.8's disclosure on details and summary
+   with the measures of chapter 18's own code set, in the stage's inks (the short names follow the stage's surface). One
+   a plate, first in the plate's content, so opening it moves nothing the reader has passed. Its body holds the one line
+   that says what opened; the plate's own style lengthens its frames by the fold's state. A stage keeps its colors when
+   the system forces its own, so the row needs no forced-colors rule. Print opens every details (guide-shell.js). */
+.plate-fold { margin: 0 0 var(--oa-space-300); border-bottom: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline) }
+.plate-fold-summary { display: flex; align-items: center; justify-content: space-between; gap: var(--oa-space-100); min-height: var(--oa-size-target-touch);
+  padding: var(--oa-space-100) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-ui);
+  color: var(--oa-color-text-primary); cursor: pointer; list-style: none; overflow-wrap: anywhere }
+.plate-fold-summary::-webkit-details-marker { display: none }
+.plate-fold-label { min-width: 0 }
+.plate-fold-summary:hover .plate-fold-label { text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em }
+.plate-fold-chevron { display: block; flex: none; width: var(--oa-size-icon-medium); height: var(--oa-size-icon-medium);
+  transition: transform var(--oa-motion-duration-standard) var(--oa-motion-easing-standard) }
+.plate-fold[open] .plate-fold-chevron { transform: rotate(180deg) }
+.plate-fold-body { padding: 0 0 var(--oa-space-200) }
+.plate-fold-body p { margin: 0; max-width: var(--oa-layout-measure-body-max); font: var(--oa-type-body-small); color: var(--oa-color-text-primary) }
 
 /* Rule foot (C-S5): the specifications run across the whole text column; Related chapters and For builders share
    one row under them. One hairline opens the foot and one closes each specification row. */
@@ -785,7 +860,7 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 /* ---------------------------------------------------------------- Forced colors, print */
 @media (forced-colors: active) {
   .rail a, .menu a { border-left-color: Canvas }
-  .rail-more { background: Canvas; color: CanvasText }
+  .rail-more { background: Canvas; color: CanvasText; border-top: 1px solid CanvasText }   /* FE10-14: an edge where the fade cannot draw */
   .rail a[aria-current], .menu a[aria-current] { border-left-color: Highlight; text-decoration: underline }
   .hinge-line { border-top-color: CanvasText }
   .lic-summary, .lic-stack, .lic-rule, .colophon-sign { border-color: CanvasText }
@@ -797,8 +872,13 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
   /* the frame as an outline inside its box, so it takes no width: a border made 360 px stages 2 px too wide at
      390 px and showed their scroll hints (round 2, November 10, 2026) */
   .plate-scroll:not(:focus-visible) { outline: 1px solid CanvasText; outline-offset: -1px }
-  .btn, .fit-btn { border: 1px solid ButtonText }
-  .fit-btn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText }
+  .btn { border: 1px solid ButtonText }
+  /* Apply 1 (rulings R1 and R3): the switch's chosen face shows by its check, its bold word and its 2 px edge, and none of
+     the three needs a color. A masked box is a background, which forced colors repaints in the page's ground, so each
+     check names its system color: the label's in the text color, the chosen face's in the button's. */
+  .fit-switch span { border-color: ButtonText }
+  .fit-switch input:checked + span::before { forced-color-adjust: none; background: ButtonText }
+  .plate-glyph:empty { forced-color-adjust: none; background: CanvasText }
   .bars { color: ButtonText }
   /* CA-S16 (round 3): the masthead wordmark takes one system color, the page's text color, ampersand included, as
      its one-color edition does; it no longer turns link blue around a red ampersand */
@@ -808,7 +888,7 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 @media print {
   /* AX-M1: print hides the masthead, so its measured height is not read there; the two bars' sum stands, as before */
   :root { --head-h: calc(var(--bar-h) + var(--where-h)) }
-  .masthead, nav.rail, .menu, .skip, .chapnav, .return, .btn, .btn-row, .status, .fit-switch, .plate-hint, .route-index { display: none !important }
+  .masthead, nav.rail, .menu, .skip, .chapnav, .return, .btn, .btn-row, .status, .fit-switch, .plate-hint, .route-index, .skip-spec, .plate-skip { display: none !important }
   .frame { display: block; padding: 0 }
   body, .plate-scroll { background: none }
   .appendix, .plate.is-breakout > .plate-scroll { margin-left: 0 }

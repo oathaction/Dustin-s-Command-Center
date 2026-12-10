@@ -8,7 +8,10 @@
     "A symbol here is one of the Civic Line drawings, our family of line drawings, each drawn in a square box. A topic symbol names the subject of a piece, such as Voting or Public records, and an atlas symbol names a variable or a reform in our systems atlas.",
     "The library after Rule 10.1 shows all 125 drawings by category, each with its word and ID. The rules after it say how a drawing is built, how small it may go, which word it carries and when it keeps its red."
   ],
-  "opener": "s-10-opener",
+  "opener": {
+    "specimen": "s-10-opener",
+    "caption": "Six of the 125 drawings, each with its word. The last two name parts of our systems atlas, so each carries a chip with its kind and its ID."
+  },
   "groups": [
     {
       "before_rule": "10.1",

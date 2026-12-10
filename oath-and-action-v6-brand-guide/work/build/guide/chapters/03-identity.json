@@ -36,7 +36,7 @@
    "specs": [
     {
      "label": "Width",
-     "value": "One width, 9.78x at every size: the width our fifth edition drew, with ampersand B as refined"
+     "value": "9.78 cap heights at display size. The 24 px master is 10.05 cap heights wide and the 16 px master 10.86, because small letters need more room between them"
     },
     {
      "label": "Display master",

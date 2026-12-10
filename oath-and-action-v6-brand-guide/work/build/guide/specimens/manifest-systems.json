@@ -1121,7 +1121,8 @@
   "alt": "Drawing the marks: a table of each mark, how to draw it at the four circle sizes, its line or size token and its color token.",
   "illustrative": false,
   "notes": "A readable table (D2-255) for PP-M1. Every figure is computed from node() and line_segments().",
-  "readable": true
+  "readable": true,
+  "breakout": true
  },
  "s-11-menu": {
   "chapter": "11",

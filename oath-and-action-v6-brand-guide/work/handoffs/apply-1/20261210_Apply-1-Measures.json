@@ -41,10 +41,10 @@
   "appendix": 130482
  },
  "last_seen": {
-  "work/build/guide/chapters/26-tokens.json": 29314,
+  "work/build/guide/chapters/26-tokens.json": 29948,
   "work/build/guide/specimens/manifest-tokens.json": 11166,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
-  "work/build/guide/specimens/s-11-marks-drawn.html": 5964,
+  "work/build/guide/specimens/s-11-marks-drawn.html": 6089,
   "work/build/guide/specimens/s-19-criteria.html": 48004,
   "work/build/guide/specimens/s-14-selection-guide.html": 141825,
   "work/build/guide/specimens/s-14-selection-guide.meta.json": 960,
@@ -56,7 +56,143 @@
   "work/build/guide/specimens/s-13-8-correct.html": 1833,
   "work/build/guide/specimens/s-13-8-failure.html": 2402,
   "work/build/guide/chapters/23-social-and-video.json": 79160,
-  "work/build/guide/specimens/manifest-social.json": 36359
+  "work/build/guide/specimens/manifest-social.json": 36359,
+  "work/build/chart-kit/specs/s03.json": 9584,
+  "work/build/chart-kit/specs/s08.json": 10431,
+  "work/build/chart-kit/specs/s30.json": 6515,
+  "work/build/chart-kit/specs/s02.json": 8107,
+  "work/build/chart-kit/specs/s27.json": 6702,
+  "work/build/guide/specimens/manifest-systems.json": 106865,
+  "work/build/guide/specimens/s-26-token-table.html": 382677,
+  "work/build/guide/chapters/01-purpose.json": 56035,
+  "work/build/guide/chapters/02-voice.json": 40345,
+  "work/build/guide/specimens/manifest-editor.json": 76486,
+  "work/build/guide/specimens/manifest-identity-ch01.json": 1195,
+  "work/build/guide/specimens/s-01-1-correct.html": 8182,
+  "work/build/guide/specimens/s-01-1-failure.html": 8282,
+  "work/build/guide/specimens/s-01-10-correct.html": 7663,
+  "work/build/guide/specimens/s-01-10-failure.html": 6614,
+  "work/build/guide/specimens/s-01-11-correct.html": 11551,
+  "work/build/guide/specimens/s-01-11-failure.html": 9002,
+  "work/build/guide/specimens/s-01-12-correct.html": 9775,
+  "work/build/guide/specimens/s-01-12-failure.html": 8608,
+  "work/build/guide/specimens/s-01-13-correct.html": 6165,
+  "work/build/guide/specimens/s-01-13-failure.html": 6009,
+  "work/build/guide/specimens/s-01-14-correct.html": 5904,
+  "work/build/guide/specimens/s-01-14-failure.html": 6034,
+  "work/build/guide/specimens/s-01-15-correct.html": 6067,
+  "work/build/guide/specimens/s-01-15-failure.html": 6161,
+  "work/build/guide/specimens/s-01-16-correct.html": 9011,
+  "work/build/guide/specimens/s-01-16-failure.html": 8314,
+  "work/build/guide/specimens/s-01-17-correct.html": 6100,
+  "work/build/guide/specimens/s-01-17-failure.html": 6033,
+  "work/build/guide/specimens/s-01-18-correct.html": 7986,
+  "work/build/guide/specimens/s-01-18-failure.html": 8148,
+  "work/build/guide/specimens/s-01-19-correct.html": 10108,
+  "work/build/guide/specimens/s-01-19-failure.html": 8050,
+  "work/build/guide/specimens/s-01-2-correct.html": 8170,
+  "work/build/guide/specimens/s-01-2-failure.html": 8437,
+  "work/build/guide/specimens/s-01-20-correct.html": 8723,
+  "work/build/guide/specimens/s-01-20-failure.html": 8067,
+  "work/build/guide/specimens/s-01-21-correct.html": 7802,
+  "work/build/guide/specimens/s-01-21-failure.html": 7478,
+  "work/build/guide/specimens/s-01-22-correct.html": 8051,
+  "work/build/guide/specimens/s-01-22-failure.html": 7917,
+  "work/build/guide/specimens/s-01-23-correct.html": 8338,
+  "work/build/guide/specimens/s-01-23-failure.html": 7625,
+  "work/build/guide/specimens/s-01-24-correct.html": 6453,
+  "work/build/guide/specimens/s-01-24-failure.html": 6313,
+  "work/build/guide/specimens/s-01-3-correct.html": 11196,
+  "work/build/guide/specimens/s-01-3-failure.html": 9314,
+  "work/build/guide/specimens/s-01-4-correct.html": 6514,
+  "work/build/guide/specimens/s-01-4-failure.html": 6606,
+  "work/build/guide/specimens/s-01-5-correct.html": 26333,
+  "work/build/guide/specimens/s-01-5-failure.html": 26097,
+  "work/build/guide/specimens/s-01-6-correct.html": 6765,
+  "work/build/guide/specimens/s-01-6-failure.html": 7022,
+  "work/build/guide/specimens/s-01-7-correct.html": 7693,
+  "work/build/guide/specimens/s-01-7-failure.html": 7729,
+  "work/build/guide/specimens/s-01-8-correct.html": 6837,
+  "work/build/guide/specimens/s-01-8-failure.html": 6637,
+  "work/build/guide/specimens/s-01-9-correct.html": 9094,
+  "work/build/guide/specimens/s-01-9-failure.html": 8869,
+  "work/build/guide/specimens/s-01-founding-line.html": 5995,
+  "work/build/guide/specimens/s-01-hinge-lines.html": 7754,
+  "work/build/guide/specimens/s-01-opener.html": 7471,
+  "work/build/guide/specimens/s-01-pieces.html": 22843,
+  "work/build/guide/specimens/s-01-pillars.html": 14414,
+  "work/build/guide/specimens/s-01-uneven.html": 7228,
+  "work/build/guide/specimens/s-01-words.html": 8794,
+  "work/build/guide/specimens/s-02-1-fault.html": 8074,
+  "work/build/guide/specimens/s-02-1-pair.html": 7336,
+  "work/build/guide/specimens/s-02-10-fault.html": 8207,
+  "work/build/guide/specimens/s-02-10-pair.html": 7340,
+  "work/build/guide/specimens/s-02-11-fault.html": 8093,
+  "work/build/guide/specimens/s-02-11-pair.html": 7487,
+  "work/build/guide/specimens/s-02-12-fault.html": 8140,
+  "work/build/guide/specimens/s-02-12-pair.html": 7410,
+  "work/build/guide/specimens/s-02-13-fault.html": 8076,
+  "work/build/guide/specimens/s-02-13-pair.html": 7459,
+  "work/build/guide/specimens/s-02-14-fault.html": 8037,
+  "work/build/guide/specimens/s-02-14-pair.html": 7354,
+  "work/build/guide/specimens/s-02-15-fault.html": 8150,
+  "work/build/guide/specimens/s-02-15-pair.html": 7417,
+  "work/build/guide/specimens/s-02-16-fault.html": 8314,
+  "work/build/guide/specimens/s-02-16-pair.html": 7593,
+  "work/build/guide/specimens/s-02-17-fault.html": 8116,
+  "work/build/guide/specimens/s-02-17-pair.html": 7472,
+  "work/build/guide/specimens/s-02-18-fault.html": 8272,
+  "work/build/guide/specimens/s-02-18-pair.html": 7500,
+  "work/build/guide/specimens/s-02-19-fault.html": 7986,
+  "work/build/guide/specimens/s-02-19-pair.html": 7343,
+  "work/build/guide/specimens/s-02-2-fault.html": 8099,
+  "work/build/guide/specimens/s-02-2-pair.html": 7356,
+  "work/build/guide/specimens/s-02-20-fault.html": 8198,
+  "work/build/guide/specimens/s-02-20-pair.html": 7878,
+  "work/build/guide/specimens/s-02-21-fault.html": 8243,
+  "work/build/guide/specimens/s-02-21-pair.html": 7706,
+  "work/build/guide/specimens/s-02-22-correct.html": 17479,
+  "work/build/guide/specimens/s-02-22-failure.html": 9193,
+  "work/build/guide/specimens/s-02-23-correct.html": 7939,
+  "work/build/guide/specimens/s-02-23-failure.html": 7014,
+  "work/build/guide/specimens/s-02-24-correct.html": 7211,
+  "work/build/guide/specimens/s-02-24-failure.html": 6868,
+  "work/build/guide/specimens/s-02-25-correct.html": 8845,
+  "work/build/guide/specimens/s-02-25-failure.html": 6920,
+  "work/build/guide/specimens/s-02-26-correct.html": 9382,
+  "work/build/guide/specimens/s-02-26-failure.html": 6765,
+  "work/build/guide/specimens/s-02-27-correct.html": 13947,
+  "work/build/guide/specimens/s-02-27-failure.html": 10140,
+  "work/build/guide/specimens/s-02-3-fault.html": 8503,
+  "work/build/guide/specimens/s-02-3-pair.html": 7760,
+  "work/build/guide/specimens/s-02-4-fault.html": 8101,
+  "work/build/guide/specimens/s-02-4-pair.html": 7367,
+  "work/build/guide/specimens/s-02-5-fault.html": 8237,
+  "work/build/guide/specimens/s-02-5-pair.html": 7547,
+  "work/build/guide/specimens/s-02-6-fault.html": 8093,
+  "work/build/guide/specimens/s-02-6-pair.html": 7362,
+  "work/build/guide/specimens/s-02-7-fault.html": 8520,
+  "work/build/guide/specimens/s-02-7-pair.html": 7951,
+  "work/build/guide/specimens/s-02-8-fault.html": 8155,
+  "work/build/guide/specimens/s-02-8-pair.html": 7570,
+  "work/build/guide/specimens/s-02-9-fault.html": 8164,
+  "work/build/guide/specimens/s-02-9-pair.html": 7346,
+  "work/build/guide/specimens/s-02-about.html": 9012,
+  "work/build/guide/specimens/s-02-checklist.html": 7415,
+  "work/build/guide/specimens/s-02-lines.html": 9273,
+  "work/build/guide/specimens/s-02-opener.html": 2893,
+  "work/build/guide/specimens/s-02-sound.html": 6252,
+  "work/build/app-kit/README.md": 47781,
+  "work/build/guide/chapters/03-identity.json": 27322,
+  "work/build/guide/chapters/08-lockmark.json": 15367,
+  "work/build/guide/specimens/s-03-3-correct.html": 4692,
+  "work/build/guide/specimens/s-03-3-failure.html": 4516,
+  "work/build/guide/chapters/10-symbols.json": 37705,
+  "work/build/guide/chapters/14-data-visualization.json": 311573,
+  "work/build/guide/entries/14-002.json": 4139,
+  "work/build/guide/entries/14-010.json": 3027,
+  "work/build/guide/entries/14-chapter.json": 16807,
+  "work/build/guide/entries/14-example-log.json": 27734
  },
  "rows": [
   {
@@ -177,6 +313,297 @@
      "path": "work/build/guide/chapters/23-social-and-video.json",
      "before": 78911,
      "after": 79160
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:14:44Z",
+   "owner": "DV",
+   "label": "B17 (FE11-03): S03 key, table headings and reading guide; S08 reading guide",
+   "bytes": 1451,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s03.json",
+     "before": 8723,
+     "after": 9584
+    },
+    {
+     "path": "work/build/chart-kit/specs/s08.json",
+     "before": 9841,
+     "after": 10431
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:14:50Z",
+   "owner": "DV",
+   "label": "B18 (FE5-13): S30 three law labels, S02 note on the drawing and its terms as a note",
+   "bytes": 712,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s30.json",
+     "before": 6225,
+     "after": 6515
+    },
+    {
+     "path": "work/build/chart-kit/specs/s02.json",
+     "before": 7685,
+     "after": 8107
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:14:50Z",
+   "owner": "DV",
+   "label": "B19 (FE5-14): S27 title and first note",
+   "bytes": 538,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s27.json",
+     "before": 6164,
+     "after": 6702
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:16:12Z",
+   "owner": "EC",
+   "label": "FE13-19, the final form (floor, stacked names, breakout key)",
+   "bytes": 145,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-11-marks-drawn.html",
+     "before": 5964,
+     "after": 6089
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-systems.json",
+     "before": 106845,
+     "after": 106865
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:16:53Z",
+   "owner": "EC",
+   "label": "FE6-28, FE4-17 (chapter 26's words)",
+   "bytes": 634,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/26-tokens.json",
+     "before": 29314,
+     "after": 29948
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:19:05Z",
+   "owner": "EC",
+   "label": "FE6-29",
+   "bytes": 1738,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-token-table.html",
+     "before": 381054,
+     "after": 382792
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:19:27Z",
+   "owner": "EC",
+   "label": "FE6-29, the script's comment shortened",
+   "bytes": -115,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-token-table.html",
+     "before": 382792,
+     "after": 382677
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:21:34Z",
+   "owner": "ED",
+   "label": "Chapter 01: FE3-21, FE11-09, FE11-17, FE1-10 (B15), B18 under DR-473 (the tracker's name and deck). Chapter 02: FE4-18, FE13-15, B11 (H03), B18 (H12), B12 FE3-10 (the sheet's fifth part and the eleventh question)",
+   "bytes": 2770,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/01-purpose.json",
+     "before": 55854,
+     "after": 56035
+    },
+    {
+     "path": "work/build/guide/chapters/02-voice.json",
+     "before": 40308,
+     "after": 40345
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-editor.json",
+     "before": 75898,
+     "after": 76486
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity-ch01.json",
+     "before": 1263,
+     "after": 1195
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-11-correct.html",
+     "before": 11416,
+     "after": 11551
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-11-failure.html",
+     "before": 9000,
+     "after": 9002
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-16-correct.html",
+     "before": 8878,
+     "after": 9011
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-21-correct.html",
+     "before": 7817,
+     "after": 7802
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-22-correct.html",
+     "before": 8025,
+     "after": 8051
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-24-correct.html",
+     "before": 6468,
+     "after": 6453
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-opener.html",
+     "before": 7468,
+     "after": 7471
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-pieces.html",
+     "before": 22840,
+     "after": 22843
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-22-correct.html",
+     "before": 17066,
+     "after": 17479
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-23-correct.html",
+     "before": 7888,
+     "after": 7939
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-24-correct.html",
+     "before": 7160,
+     "after": 7211
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-26-correct.html",
+     "before": 8287,
+     "after": 9382
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-checklist.html",
+     "before": 7316,
+     "after": 7415
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-lines.html",
+     "before": 9222,
+     "after": 9273
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:23:05Z",
+   "owner": "RL",
+   "label": "FE11-16, the kit's rotation log (README, no page bytes)",
+   "bytes": 16075,
+   "files": [
+    {
+     "path": "work/build/app-kit/README.md",
+     "before": 31706,
+     "after": 47781
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:23:13Z",
+   "owner": "ED",
+   "label": "FE2-09, FE2-13, FE4-17 (chapter 08's sentence): chapters 03 and 08, the identity chain",
+   "bytes": 90,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/03-identity.json",
+     "before": 27259,
+     "after": 27322
+    },
+    {
+     "path": "work/build/guide/chapters/08-lockmark.json",
+     "before": 15342,
+     "after": 15367
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-3-correct.html",
+     "before": 4691,
+     "after": 4692
+    },
+    {
+     "path": "work/build/guide/specimens/s-03-3-failure.html",
+     "before": 4515,
+     "after": 4516
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:24:36Z",
+   "owner": "ED",
+   "label": "FE2-26: chapter 10's opener caption",
+   "bytes": 180,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/10-symbols.json",
+     "before": 37525,
+     "after": 37705
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:25:59Z",
+   "owner": "ED",
+   "label": "B21 (Rule 14.2's three rows, Rule 14.10's sentence, row and builders line), FE5-22: chapter 14; the example log's S27 row is DV's title arriving through the assembler",
+   "bytes": 1465,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/14-data-visualization.json",
+     "before": 310808,
+     "after": 311573
+    },
+    {
+     "path": "work/build/guide/entries/14-002.json",
+     "before": 3469,
+     "after": 4139
+    },
+    {
+     "path": "work/build/guide/entries/14-010.json",
+     "before": 3032,
+     "after": 3027
+    },
+    {
+     "path": "work/build/guide/entries/14-chapter.json",
+     "before": 16731,
+     "after": 16807
+    },
+    {
+     "path": "work/build/guide/entries/14-example-log.json",
+     "before": 27775,
+     "after": 27734
     }
    ]
   }

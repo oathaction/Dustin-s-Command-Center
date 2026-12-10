@@ -1007,7 +1007,8 @@ async function fitAudit(page) {
       if (!sw || sw.hidden || getComputedStyle(sw).display === 'none') continue;
       const stage = fig.querySelector('.plate-stage'); if (!stage) continue;
       const id = stage.getAttribute('data-specimen');
-      const fitBtn = sw.querySelector('[data-fit="fit"]'), trueBtn = sw.querySelector('[data-fit="true"]');
+      // Apply 1 (FE10-15): the switch is Rule 18.3's radio pair; a click on a radio checks it and fires its change
+      const fitBtn = sw.querySelector('input[value="fit"]'), trueBtn = sw.querySelector('input[value="true"]');
       const was = fig.getAttribute('data-fit') === 'fit';
       fitBtn.click(); await settle();
       const scale = stage.getBoundingClientRect().width / (stage.offsetWidth || 1);
@@ -1263,7 +1264,7 @@ async function sbAudit(page) {
     }
     // DR-153: the Fit to window switch stands 44 px tall, measured where it shows and from its minimum height where hidden.
     out.switchHeights = [];
-    for (const el of document.querySelectorAll('.fit-switch button')) {
+    for (const el of document.querySelectorAll('.fit-switch span')) {   // Apply 1 (FE10-15): each radio's face, all of it the label
       const h = rendered(el) ? el.getBoundingClientRect().height : parseFloat(getComputedStyle(el).minHeight) || 0;
       if (h < 43.5) out.switchHeights.push({ ...desc(el), h: Math.round(h * 10) / 10, shown: rendered(el) });
     }
@@ -2719,7 +2720,8 @@ async function fontsLocal(browser, file, width, opts = {}) {
 
 // startPage and startFocus  The "Where to start" page (D2-1698), in a fresh page per width. Structure: its place between
 //             the contents and the first part; a link to it from the cover, the contents, the rail and the phone menu;
-//             three routes (newcomer, designer, builder) of four to seven steps; each step link lands on an id inside
+//             four routes (newcomer, designer, builder, writer; the fourth from Apply 1, FE13-11) of four to seven steps;
+//             each step link lands on an id inside
 //             a rule, a chapter, a part, the appendix or the colophon, and is 44 px tall at least; a later step holds
 //             no link. Focus: from
 //             the page's own heading, as a reader arriving from the contents has it, Tab visits each visible control
@@ -2745,7 +2747,8 @@ async function startAudit(browser, file, width, opts = {}) {
     for (const [k, sel] of Object.entries(linked)) if (!document.querySelector(sel)) out.why.push(`no link to it from the ${k}`);
     const routes = [...st.querySelectorAll('.route')];
     out.routes = routes.map((r) => ({ id: r.getAttribute('data-route'), steps: r.querySelectorAll('.route-step').length, later: r.querySelectorAll('[data-later]').length }));
-    if (routes.map((r) => r.getAttribute('data-route')).join() !== 'newcomer,designer,builder') out.why.push(`its routes are ${out.routes.map((r) => r.id).join(', ')}; the page holds newcomer, designer and builder, in that order`);
+    // Apply 1 (FE13-11, B15): a fourth route, for a writer, after the three approved ones
+    if (routes.map((r) => r.getAttribute('data-route')).join() !== 'newcomer,designer,builder,writer') out.why.push(`its routes are ${out.routes.map((r) => r.id).join(', ')}; the page holds newcomer, designer, builder and writer, in that order`);
     for (const r of out.routes) if (r.steps < 4 || r.steps > 7) out.why.push(`route ${r.id} has ${r.steps} steps; four to seven`);
     out.links = 0; out.targets = {};
     for (const a of st.querySelectorAll('a[href]')) {
@@ -3067,7 +3070,7 @@ const PLANTS = [
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p>Read the <a href="#top">full record <svg data-icon="U-another-site" data-icon-family="utility" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M4 12 12 4" stroke="currentColor" stroke-width="1.5"/></svg></a> before you write to the office.</p>'); },
     verify: (r) => r.runs[0].stageB.inlineTargets >= 1 },
   { key: 'iconTargets', fault: 'the Fit to window switch back at 36 px (DR-153)', js: () => {
-    const st = document.createElement('style'); st.textContent = '.fit-btn{min-height:36px !important}'; document.head.append(st); } },
+    const st = document.createElement('style'); st.textContent = '.fit-switch span{min-height:36px !important}'; document.head.append(st); } },
   { key: 'iconSizes', fault: 'a topic symbol at 16 px (DR-136, B-3)', js: () => {
     document.querySelector('.rule .why').insertAdjacentHTML('beforeend', '<p><svg data-icon="CL-001" data-icon-family="topic" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg> Voting</p>'); } },
   // round 2, November 10, 2026: the list of 41 and the family required in chapter 10

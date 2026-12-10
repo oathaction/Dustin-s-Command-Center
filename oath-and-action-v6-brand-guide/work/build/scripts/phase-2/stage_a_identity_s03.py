@@ -393,7 +393,8 @@ def _page_head(gap_px, failure=False):
         zone = (f'<span aria-hidden="true" style="position:absolute;left:{-cs}px;top:{-cs}px;width:calc(100% + {2 * cs}px);'
                 f'height:{h + 2 * cs}px;border:1px solid {pal("stone")}"></span>'
                 f'<span class="oai-tag" style="position:absolute;left:calc(100% + {cs + 8}px);top:{-cs - 2}px;white-space:nowrap">1.0x</span>')
-    head = f'<p style="{ty("h3", 520)};margin-top:{gap_px}px;max-width:22ch">What the county board decides on Tuesday</p>'
+    # Apply 1, FE2-13: a no-break space after "decides" balances the two lines (Rule 06.6); the alts keep the plain space
+    head = f'<p style="{ty("h3", 520)};margin-top:{gap_px}px;max-width:22ch">What the county board decides\u00a0on Tuesday</p>'
     return (f'<div style="padding:{40 if not failure else 24}px 56px 24px 56px">'
             f'<div style="position:relative;display:inline-block">{wm}{zone}</div>{head}'
             f'<p style="margin-top:8px">{illus()}<span class="oai-tag">The headline is invented.</span></p></div>')

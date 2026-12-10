@@ -32,6 +32,18 @@
    "value": "Evidence label and grade line, title, measure line, reading guide, chart, notes, source line, table"
   },
   {
+   "label": "Title",
+   "value": "One finding in one sentence: aim for 16 words and stop at 20, three lines at 1440 px. A second finding takes the first note or its own chart"
+  },
+  {
+   "label": "Measure line",
+   "value": "The measure, its unit, the place and the period, and no more. The window’s reason opens the notes (Rule 14.10)"
+  },
+  {
+   "label": "Large amounts",
+   "value": "In a title, a note and a card, an amount in the largest unit that leaves a digit before the point. The table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s figures and round it last, never from two rounded amounts"
+  },
+  {
    "label": "Evidence label",
    "value": "On the chip fill, in the label style",
    "token": "oa.chart.color.chip.fill.onNewsprint"

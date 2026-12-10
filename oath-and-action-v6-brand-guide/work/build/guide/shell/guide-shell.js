@@ -194,6 +194,11 @@
     if (!id) { pendingReturn = null; return; }
     var target = document.getElementById(id);
     if (!target) { pendingReturn = null; return; }
+    // Apply 1 (B33, the fold of chapters 20 and 21): a target inside a closed disclosure opens it, so the page lands on
+    // something drawn; the browser could not scroll to a part that was not drawn, so the script does
+    var shut = target.parentElement && target.parentElement.closest('details:not([open])'), opened = !!shut;
+    for (; shut; shut = shut.parentElement && shut.parentElement.closest('details:not([open])')) shut.open = true;
+    if (opened) target.scrollIntoView();
     // a V5 alias such as #grid stands at the top of its new chapter
     var host = target.classList.contains('alias') ? target.parentElement : target;
     var sec = sectionFor(host);
@@ -389,15 +394,18 @@
     }
     if (size) size.textContent = on ? (s < 1 ? 'Fit to window, ' + Math.round(s * 100) + ' percent of true size' : 'Fits at true size, ' + w.toLocaleString('en-US') + ' px wide') : size.getAttribute('data-true');
   }
+  // Apply 1 (FE10-15, FE13-09; the accessibility lead's ruling R1): the switch is Rule 18.3's radio group. A choice
+  // applies at once, on the radio's change, and focus stays on the radio. The size line says the result, and it is a
+  // status from the moment the switch first shows (offerFit), so a screen reader hears the new size after a choice.
   function setFit(fig, mode) {
     fig.setAttribute('data-fit', mode);
-    $$('.fit-btn', fig).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-fit') === mode)); });
+    $$('.fit-switch input', fig).forEach(function (x) { x.checked = x.value === mode; });
     applyFit(fig);
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.fit-btn');
-    if (!b) return;
-    setFit(b.closest('.plate'), b.getAttribute('data-fit'));
+  document.addEventListener('change', function (e) {
+    var r = e.target;
+    if (!r.matches || !r.matches('.fit-switch input') || !r.checked) return;
+    setFit(r.closest('.plate'), r.value);
     frames();
     snapStages();
   });
@@ -434,8 +442,13 @@
       var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var s = Math.min(1, avail / stage.offsetWidth);
       var ok = s < 0.999 && smallestText(stage) * s >= FLOOR - 0.05;
-      sw.hidden = !ok;
+      // ruling R1: a switch that is withdrawn checks True size first; one that shows makes the size line a status
+      // before any choice changes its words; and a radio the browser restored on a reload sets the plate to match it
       if (!ok && fig.getAttribute('data-fit') === 'fit') setFit(fig, 'true');
+      var size = $('.plate-size', fig), on = $('input:checked', sw);
+      if (ok && size && !size.hasAttribute('role')) size.setAttribute('role', 'status');
+      sw.hidden = !ok;
+      if (ok && on && on.value !== (fig.getAttribute('data-fit') || 'true')) setFit(fig, on.value);
     });
   }
 

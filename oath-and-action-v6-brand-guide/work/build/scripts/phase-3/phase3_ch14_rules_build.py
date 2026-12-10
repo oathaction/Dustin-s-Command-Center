@@ -644,6 +644,15 @@ def rule_14_2(B):
         ["Readers learn where things are after a few charts. When every chart puts its source in the same place, a reader can check any "
          "figure in seconds, and a chart that lacks a part shows the gap."],
         [("Order", "Evidence label and grade line, title, measure line, reading guide, chart, notes, source line, table"),
+         # Apply 1, B21 (December 10, 2026): the title's length as an aim and a limit, the measure line's four parts, and
+         # large amounts with the rule for a difference. The worked charts meet these rows after the chart pass that follows.
+         ("Title", "One finding in one sentence: aim for 16 words and stop at 20, three lines at 1440 px. A second finding takes "
+                   "the first note or its own chart"),
+         ("Measure line", "The measure, its unit, the place and the period, and no more. The window’s reason opens the notes "
+                          "(Rule 14.10)"),
+         ("Large amounts", "In a title, a note and a card, an amount in the largest unit that leaves a digit before the point. The "
+                           "table and the labels on the marks keep the publisher’s unit. Work out a difference from the publisher’s "
+                           "figures and round it last, never from two rounded amounts"),
          ("Evidence label", "On the chip fill, in the label style", "oa.chart.color.chip.fill.onNewsprint"),
          ("Grade line for a count of the atlas’s records", "“Graded by the atlas, claim by claim: our count of its register of claims”, "
           "or record by record for its issue records, since the atlas grades each record and never the count (Rule 13.1)")],
@@ -1290,7 +1299,8 @@ def rule_14_10(B):
           alt=FC + "The same line cut into four presidential terms by shaded bands at each inauguration, each band named for a president.")
     return entry(
         "14.10", "Choose the window from the question, and draw an inauguration only as a dated note.",
-        ["Choose the window, the first and last period a chart shows, from the reader’s question, and print its reason in the measure line: "
+        # Apply 1, B21: the reason moves from the measure line to the first note, in the rule, its row and its builders line
+        ["Choose the window, the first and last period a chart shows, from the reader’s question, and print its reason in the first note: "
          "the first year a series exists, the first year a method holds, the span the question names, or a round span back from the "
          "latest figure when no earlier start has a reason of its own. Rule 13.7 gives charts shown together one window.",
          "An inauguration or an election may appear inside the window as a dated note on an unbroken line. The line keeps one ink and one "
@@ -1298,12 +1308,12 @@ def rule_14_10(B):
         ["A window that starts where a line looks best can make a long fall look like a rise, and a reader cannot see what was left out. "
          "Bands at each inauguration ask the reader to credit or blame each officeholder for whatever the line does inside them, which the "
          "chart cannot show."],
-        [("Window", "From the question, its reason printed in the measure line"),
+        [("Window", "From the question, its reason printed in the first note"),
          ("Charts shown together", "One window, printed once (Rule 13.7)"),
          ("An event", "A dated note with a leader, on an unbroken line", "oa.chart.color.leader.onNewsprint"),
          ("An inauguration", "No band, color change or break at the date (house rule H09)")],
         ["13.7", "14.29"],
-        "Put the window’s reason in measure_line and any event in annotations; the kit draws one line with no band.",
+        "Put the window’s reason first in notes and any event in annotations; the kit draws one line with no band.",
         B.plate("s-14-10-correct", "The window runs from the first year these industry codes allow to the latest count, and the measure line "
                                    "says so. The line runs unbroken across every inauguration in it."),
         B.plate("s-14-10-failure", fails("14.10", "Bands at each inauguration cut a 25-year fall into four presidencies, so the drawing invites "
@@ -1689,7 +1699,10 @@ def chapter(B, sources):
             "step by step. Each of the 127 forms has its own entry, grouped by its question, with when to use it and what to use instead. "
             "A core or extended form shows a finished example that our chart kit draws from a fixed copy of its source’s data, with its "
             "table as live text, and "
-            "a reference form or a form to avoid is drawn as a sketch. Three charts in full close the chapter, each putting several forms "
+            "a reference form or a form to avoid is drawn as a sketch. "
+            # Apply 1, FE5-22: S10, S21, S23, S38, S39, S60, S71 and S74
+            "Eight of the worked charts count our atlas’s own records, to show a form. "
+            "Three charts in full close the chapter, each putting several forms "
             "and rules together on one subject.",
             "Chapter 13 sets the evidence every chart carries: its label, its grade, its source line and its dates. The rules here cite those "
             "rules by number and add what a drawing needs, from its scale and colors to its labels, its phone drawing and its files."],
