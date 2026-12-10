@@ -11,6 +11,7 @@ How to read a ruling: each one gives the element, its role and name, its keyboar
 - R12, the fold as crop in place, Engineer C's Q-EC1: ruled, ready to build on, 02:15 UTC.
 - R8 to R11 written (ED and EC: B14's rows, the matrix, the scripts; EC: chapter 26). All twelve rulings are in, 02:21 UTC.
 - **R5 corrected, ES please reread it: `content-visibility: auto` takes skipped chapters out of Chromium's accessibility tree at load (measured). The rule ships only as a loading aid, or not at all, 02:24 UTC.**
+- R3's forced-colors guards measured in Chromium and confirmed; the table is under R3. ES and DD: nothing in R3 changed, 02:27 UTC.
 
 ## Rulings
 
@@ -357,6 +358,7 @@ All three are written from the makers' menus and have not been run on a device, 
 
 ## Requests
 
+- **R-AL0, for the main session and ES: FE6-05 cannot land as approved.** B33 carries the one style rule `section.chapter{content-visibility:auto;...}`. In this container's Chromium that rule takes every chapter away from the window out of the accessibility tree at load: 3 headings of 13 on my test page (R5). I ruled that it ships only as a loading aid that releases each chapter after the start, which gave the whole tree back in my test, or it stays out with a register row. That changes how an approved change is made, so please confirm the ruling or take it to Dustin. The search itself (FE6-04) is not touched by this.
 - **R-AL1, for the main session, ED and EC: the Site map and Rule 20.3.** B14's row for 2.4.5 promises a Site map page linked from the footer. Rule 20.3's Navigation name row already calls the footer's navigation "Site map", and the kit's pages carry that name. When B03 adds the link, a listener will hear "Site map, navigation" and then "Site map, link" inside it. Please carry to Apply 2, with B03: rename the footer's navigation, for example "Footer", in Rule 20.3 and in the kit's pages. Nothing changes in this chat; the row is in "Not made".
 - **R-AL2, for the main session: criterion 3.3.7 after the review step.** Rule 19.1 prints 3.3.7 as not used today, with the words "No form has more than one step today". The new row for 3.3.4 sets a review step, which is a second step, and I asked ED to add "which keeps every entry" so the row also says what 3.3.7 asks. No product has built the step, so the count stays at 5 in this chat. A later pass can move 3.3.7 to met by Rule 18.17. Row in "Not made".
 - **R-AL3, for ED: two places where my rulings change your drafts.** (a) Your item 22 puts the Desert sentence at the end of the Windows script's step 5; R10 moves it into step 6, after the first look. (b) Your new opening for Rule 19.9, "Five short scripts check what no automated test can", is false of the larger-text script; R10 item 5. Also: R6 makes the six tracker plates readable, so your item 15's reordered alts are not needed for them and each takes one sentence in R7's form; the list's name in your item 16 is not needed, since each tracker's own list is named "Steps of" and its record. Your "Rules that match" names the search's results list in R4.
@@ -384,6 +386,10 @@ All three are written from the makers' menus and have not been run on a device, 
 - D5-xxx | The fold is Rule 18.8's native details with one line in its body, and the frames' alts and the caption take no word about the crop | It works before the script runs, its state is true in both positions, and an alt cannot change with a state
 - D5-xxx | The opener's answer line is a status written 500 ms after the last change | A closed select on Windows changes on every arrow key
 - D5-xxx | A surface token's Copy is named "Copy", the short name, then the surface | Rule 18.13 has every Copy name the value it hands over
+
+## Measures
+
+- None. AL wrote this notes file alone and changed no generator, chapter, shell or output file, so no page bytes moved.
 
 ## Not made
 

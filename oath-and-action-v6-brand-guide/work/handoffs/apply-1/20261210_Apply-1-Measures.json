@@ -45,7 +45,7 @@
   "work/build/guide/specimens/manifest-tokens.json": 11166,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
   "work/build/guide/specimens/s-11-marks-drawn.html": 6089,
-  "work/build/guide/specimens/s-19-criteria.html": 48004,
+  "work/build/guide/specimens/s-19-criteria.html": 48032,
   "work/build/guide/specimens/s-14-selection-guide.html": 141825,
   "work/build/guide/specimens/s-14-selection-guide.meta.json": 960,
   "work/build/guide/front/where-to-start.json": 6137,
@@ -61,7 +61,7 @@
   "work/build/chart-kit/specs/s08.json": 10431,
   "work/build/chart-kit/specs/s30.json": 6515,
   "work/build/chart-kit/specs/s02.json": 8107,
-  "work/build/chart-kit/specs/s27.json": 6702,
+  "work/build/chart-kit/specs/s27.json": 6749,
   "work/build/guide/specimens/manifest-systems.json": 106865,
   "work/build/guide/specimens/s-26-token-table.html": 382677,
   "work/build/guide/chapters/01-purpose.json": 56035,
@@ -618,6 +618,32 @@
      "path": "work/build/guide/specimens/manifest-identity.json",
      "before": 59485,
      "after": 59459
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:27:41Z",
+   "owner": "DV",
+   "label": "B19 (FE5-14): S27's record line, after the figure check's phrase changed (prints nowhere)",
+   "bytes": 47,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s27.json",
+     "before": 6702,
+     "after": 6749
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:28:05Z",
+   "owner": "EC",
+   "label": "FE10-17, revised to R11 (the box stays 44 px)",
+   "bytes": 28,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-19-criteria.html",
+     "before": 48004,
+     "after": 48032
     }
    ]
   }
