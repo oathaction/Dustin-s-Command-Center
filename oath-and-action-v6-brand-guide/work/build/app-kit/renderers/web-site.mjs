@@ -829,7 +829,13 @@ function about_main(A, pid, keep) {
         + (s.mark ? `<div class="ws-body"><p class="ws-p">${esc(s.mark.p)}</p></div>` : '') + `</section>`;
     }
     const inner = s.slot ? `<div class="ws-slot"><p class="ws-slot-k">${esc(s.slot[0])}</p><p class="ws-p">${esc(s.slot[1])}</p></div>`
-      : s.list ? `<ul class="ws-ul">${s.list.map(([t, href]) => `<li>${href ? `<a href="${esc(href)}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul>`
+      // the creative director's S10, the editor's W85: a line's link is the phrase that names the thing, a run of the line
+      : s.list ? `<ul class="ws-ul">${s.list.map(([t, href, ph]) => {
+        if (!href) return `<li>${esc(t)}</li>`;
+        const i = ph ? t.indexOf(ph) : -1;
+        if (i < 0) throw new Error(`the About page's link words "${ph}" are not in their line`);
+        return `<li>${esc(t.slice(0, i))}<a href="${esc(href)}">${esc(ph)}</a>${esc(t.slice(i + ph.length))}</li>`;
+      }).join('')}</ul>`
       : s.p.map((t) => `<p class="ws-p">${esc(t)}</p>`).join('');
     return `<section class="ws-g" aria-labelledby="${fid(s.id)}"><div class="ws-body">${h}${inner}</div></section>`;
   };

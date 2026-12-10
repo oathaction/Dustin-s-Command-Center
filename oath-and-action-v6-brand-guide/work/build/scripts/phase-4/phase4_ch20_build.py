@@ -518,11 +518,12 @@ PAGES = {
                           '1963. Anyone may send the FDA a comment until ' + DOCKET['closes'] + '.',
                   'link': 'How to send a comment'},
         # W52 (FE3-22; F1, row 1.19; the research lead's T2): what the drug treats, the rule's own, from page 73722
-        'intro': 'The Food and Drug Administration proposes to let products containing N-acetyl-L-cysteine (NAC) be sold '
-                 'as dietary supplements. The FDA approved NAC as a drug in 1963, and it is used to treat acetaminophen '
-                 'overdose and thick mucus in some lung conditions. Anyone may comment until '
-                 + DOCKET['closes'] + ', and the agency then decides whether to make the rule final. Comments go to the '
-                 'rule’s docket, ' + DOCKET['docket'] + ', its public file of documents and comments.',
+        # Apply 2 (the creative director's S4; the editor's W84): from 64em the intro stands under "In short", so it opens
+        # on what the drug treats, which the block does not give, and leaves the proposal, the 1963 approval and the
+        # closing day to the block one line above it
+        'intro': 'As a drug, NAC is used to treat acetaminophen overdose and thick mucus in some lung conditions. After '
+                 'comments close, the FDA decides whether to make the rule final. Comments go to the rule’s docket, '
+                 + DOCKET['docket'] + ', its public file of documents and comments.',
         # DF3: a status takes “As of” (Rule 13.10), as the home page’s tracker does
         'checked': 'As of ' + DOCKET['checked'],
         'byline': ['Dustin Cathcart, Founder and Editor', 'November 21, 2026', '2026-11-21'],
@@ -668,11 +669,15 @@ PAGES = {
         'parts': [
             {'id': 'work', 'heading': 'How we work', 'p': [ABOUT['work']]},
             {'id': 'positions', 'heading': 'Our positions', 'p': [ABOUT['route'][5] + ' ' + ABOUT['never']]},
-            # each line links to a live example where the kit draws one; the third takes no link
+            # each line links to a live example where the kit draws one; the third takes no link. Apply 2 (the creative
+            # director's S10; the editor's W85): the link is the phrase that names the thing, a run of its line word for
+            # word, and the rest of the line is plain text
             {'id': 'read', 'heading': 'How to read what we publish',
-             'list': [[ABOUT['route'][1], '/explain/special-districts'], [ABOUT['route'][2], '/atlas/how-to-read'],
-                      [ABOUT['route'][3], None], [ABOUT['route'][4], '/track/hr-7008'],
-                      [ABOUT['route'][6], '/act/fda-nac-rule']]},
+             'list': [[ABOUT['route'][1], '/explain/special-districts', 'the label above a headline'],
+                      [ABOUT['route'][2], '/atlas/how-to-read', 'The evidence grade beside a claim'],
+                      [ABOUT['route'][3], None, None],
+                      [ABOUT['route'][4], '/track/hr-7008', 'how a tracker follows a bill'],
+                      [ABOUT['route'][6], '/act/fda-nac-rule', 'one step you can take']]},
             # Apply 2 (the design director's Spec 5.9, ruling L9; the editor's W79): the commitment stands before the four
             # slots, its locked line on the page's second Charcoal band and its sentence under the line
             {'id': 'commitment', 'heading': 'Our editorial commitment',
@@ -694,6 +699,11 @@ PAGES = {
                   'p': ABOUT['close'], 'link': ['Subscribe', '/subscribe']},
     },
 }
+
+for _line, _href, _phrase in next(x for x in PAGES['A50']['parts'] if x['id'] == 'read')['list']:
+    if _href and _line.count(_phrase) != 1:
+        raise SystemExit(f'the About page links “{_phrase}”, and the newcomer route’s line no longer holds it once; '
+                         'reread the line with the editor (W85)')
 
 R = {}
 
