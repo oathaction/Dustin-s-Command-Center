@@ -842,13 +842,14 @@ def s_marks_table(ctx):
            # their names need and the words beside them keep a floor of 16.5rem, the width they have had; the plate takes
            # the room to its left from 80em (the manifest's breakout key, set below), and under that its frame scrolls,
            # as the shell's token tables do. Stacked, a name moves to a line of its own and breaks only where it is wider
-           # than the plate, so a phone never scrolls sideways for one name
+           # than the plate, so a phone never scrolls sideways for one name. The fix turn (the design director's L2): stacked,
+           # the mark's name takes the plate's whole width too; it had kept its column's 8.5rem
            f'tbody th{{{T("ui")};font-weight:700;width:8.5rem}}.nw{{white-space:nowrap}}td code{{{T("dataLabel")};letter-spacing:0;'
            f'text-transform:none;font-variant-numeric:normal;white-space:nowrap}}'
            f'td:nth-child(2){{min-width:16.5rem}}'
            f'td:nth-child(3),td:nth-child(4){{width:10rem}}'
            f'@container (max-width:40rem){{thead{{display:none}}tr{{display:block;padding:12px 0;border-bottom:1px solid '
-           f'{ctx.v("oa.color.border.hairline.onNewsprint")}}}th,td,td:nth-child(3),td:nth-child(4){{display:block;width:auto;'
+           f'{ctx.v("oa.color.border.hairline.onNewsprint")}}}th,tbody th,td,td:nth-child(3),td:nth-child(4){{display:block;width:auto;'
            f'padding:0 0 6px;border:0}}td:nth-child(2){{min-width:0}}'
            f'td code{{display:inline-block;max-width:100%;white-space:normal}}'
            f'td:nth-child(3)::before{{content:"Line or size: "}}td:nth-child(4)::before{{content:"Color: "}}}}'

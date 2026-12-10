@@ -41,10 +41,10 @@
   "appendix": 130482
  },
  "last_seen": {
-  "work/build/guide/chapters/26-tokens.json": 30138,
+  "work/build/guide/chapters/26-tokens.json": 30148,
   "work/build/guide/specimens/manifest-tokens.json": 11409,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
-  "work/build/guide/specimens/s-11-marks-drawn.html": 6089,
+  "work/build/guide/specimens/s-11-marks-drawn.html": 6098,
   "work/build/guide/specimens/s-19-criteria.html": 47887,
   "work/build/guide/specimens/s-14-selection-guide.html": 141825,
   "work/build/guide/specimens/s-14-selection-guide.meta.json": 960,
@@ -305,9 +305,9 @@
   "work/build/guide/shell/guide-shell.css": 91571,
   "work/build/guide/shell/guide-shell.js": 50397,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
-  "work/build/guide/specimens/s-26-opener.html": 10832,
+  "work/build/guide/specimens/s-26-opener.html": 10942,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
-  "work/build/guide/specimens/s-26-5-failure.html": 2324
+  "work/build/guide/specimens/s-26-5-failure.html": 2337
  },
  "rows": [
   {
@@ -1659,6 +1659,58 @@
      "path": "work/build/guide/specimens/s-02-holds.html",
      "before": 9209,
      "after": 9228
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:24:45Z",
+   "owner": "EC",
+   "label": "L2 (the design director's look): stacked, the mark's name takes the plate's whole width in chapter 11's table of marks",
+   "bytes": 9,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-11-marks-drawn.html",
+     "before": 6089,
+     "after": 6098
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:24:45Z",
+   "owner": "EC",
+   "label": "L1 (the editor's entry 39): Rule 26.4's fifth row in the other rows' form, its hover and focus sentences as a line for builders",
+   "bytes": 10,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/26-tokens.json",
+     "before": 30138,
+     "after": 30148
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:24:45Z",
+   "owner": "EC",
+   "label": "L5 (the editor's entry 40): the opener's option Emphasis red reads Red",
+   "bytes": 110,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 10832,
+     "after": 10942
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T04:24:45Z",
+   "owner": "EC",
+   "label": "The editor's entry 41: the failure plate's comment in Rule 26.5",
+   "bytes": 13,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-5-failure.html",
+     "before": 2324,
+     "after": 2337
     }
    ]
   }
