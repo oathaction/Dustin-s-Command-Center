@@ -163,9 +163,14 @@ O_LEAD, O_INSIDE, O_NONE = "The token: ", " inside ", "None"
 O_STEPS = ("Surface", "Role", "Emphasis", "State", "Component")
 
 
-def o_words(k):
-    """A part of a token's name as an option's words: emphasisRed -> Emphasis red; nothing to choose -> None."""
-    return (k[0].upper() + re.sub(r"([A-Z])", r" \1", k[1:]).lower()) if k else O_NONE
+def o_words(k, step=""):
+    """A part of a token's name as an option's words: essential -> Essential; nothing to choose -> None. An option whose
+    words start with its step's own word drops that word when another is left, so under "3 Emphasis" emphasisRed reads
+    Red and emphasis reads Emphasis (the fix turn: the design director's L5, the editor's entry 40)."""
+    if not k:
+        return O_NONE
+    w = k[0].upper() + re.sub(r"([A-Z])", r" \1", k[1:]).lower()
+    return w[len(step) + 1].upper() + w[len(step) + 2:] if step and w.startswith(step + " ") else w
 
 
 def o_color(path):
@@ -362,10 +367,12 @@ var start = () => {
   comp.forEach(t => { t.k = (by[t.to] || {}).k; });
   var eq = (t, n) => t.k && sel.slice(1, n + 1).every((s, i) => s.value === t.k[i]);
   // a select keeps its choice where the new list still offers it, and takes the first option where it does not; a list
-  // of one, with nothing to choose, reads None
+  // of one, with nothing to choose, reads None. An option whose words start with its step's own word drops that word
+  // when another is left: under "3 Emphasis", emphasisRed reads Red
   var opt = (s, vals) => {
-    var v = s.value; s.textContent = '';
-    vals.forEach(x => { s.appendChild(el('option', x && vals[1] ? words(x, 1) : __NONE__)).value = x; });
+    var v = s.value, step = s.labels[0].lastChild.data.trim() + ' ';
+    s.textContent = '';
+    vals.forEach(x => { var w = x && vals[1] ? words(x, 1) : __NONE__; s.appendChild(el('option', w.indexOf(step) ? w : words(w.slice(step.length), 1))).value = x; });
     s.value = vals.includes(v) ? v : vals[0];
   };
   // the selects after the one that changed take new lists; the answer is the tokens the five hold on the chosen surface
@@ -465,7 +472,7 @@ def specimens():
                               f'data-icon-family="utility"><use href="#oa-sym-u-{name}-16px"/></svg>')
     o_fields = "".join(
         f'<li><label class="c26o-k" for="c26o-{i}"><span class="c26o-n">{i}</span> {k}</label><span class="c26o-f">'
-        f'<select class="c26o-sel" id="c26o-{i}"><option value="{e(v)}">{e(o_words(v))}</option></select>{chev}</span></li>'
+        f'<select class="c26o-sel" id="c26o-{i}"><option value="{e(v)}">{e(o_words(v, k))}</option></select>{chev}</span></li>'
         for i, (k, v) in enumerate(zip(O_STEPS, O_OPEN), 1))
     o_script = "\n".join(line.strip() for line in O_SCRIPT.splitlines() if line.strip() and not line.strip().startswith("//"))
     for key, val in (("__ROLES__", list(O_ROLES)), ("__HEAD__", O_HEAD_LIVE), ("__NO__", O_NO_TOKEN), ("__LEAD__", O_LEAD), ("__INSIDE__", O_INSIDE),
@@ -660,7 +667,7 @@ def specimens():
     head_link = '<link rel="stylesheet" href="tokens.css">'
     head = (head_top + fonts_note + "<style>\n  " + "\n  ".join(font_rules()) + "\n</style>\n" + head_link
             + "\n<style>\n  body { margin: 0; font: var(--oa-type-body) }\n</style>")
-    head_fail = head_top + fonts_note + f"<style>\n  /* the {WORDS[len(font_rules())]} @font-face rules of the correct plate */\n</style>\n" + head_link
+    head_fail = head_top + fonts_note + f"<style>\n  /* The {WORDS[len(font_rules())]} @font-face rules, as the correct plate prints them */\n</style>\n" + head_link
     page_css = (".sx-pg{margin:12px 0 0;border:2px solid var(--oa-color-border-strong-on-newsprint);background:var(--oa-color-surface-newsprint)}"
                 ".sx-bar2{margin:0;padding:6px 12px;background:var(--oa-color-surface-white);border-bottom:2px solid var(--oa-color-border-strong-on-newsprint);"
                 "font:var(--oa-type-caption);color:var(--oa-color-text-secondary-on-white)}")
@@ -989,13 +996,15 @@ def chapter():
                    {"label": "Button that waits", "value": f"<code>--oa-component-button-disabled-label</code> and <code>-edge</code>, dashed: {F['ds_w']} to 1 on White, with a reason line", "token": "oa.component.button.disabled.label.onWhite"},
                    {"label": "Highlighted bar", "value": f"<code>--oa-color-data-emphasis</code> beside <code>--oa-color-data-context</code>: {F['char_n']} and {F['stone_n']} to 1 on Newsprint, {F['char_stone']} apart", "token": "oa.color.data.emphasis.onNewsprint"},
                    {"label": "Warning on Prussian", "value": f"<code>--oa-color-state-warning-text</code> and <code>-mark</code>: {F['white_pr']} and {F['news_pr']} to 1, with the triangle and the word", "token": "oa.color.state.warning.mark.onPrussian"},
-                   # Apply 1 (FE6-28): the one part every Act piece needs, with its states; the editor's words
-                   {"label": "The ask on Newsprint", "value": "<code>--oa-component-button-ask-fill</code>, <code>-label</code> and <code>-keyline</code> with <code>--oa-type-ask</code>. "
-                                                              f"White on Pillar Red measures {F['ask']} to 1 at {ASK_PX} px bold, inside a 1 px keyline. Hover underlines the word at "
-                                                              "<code>--oa-border-width-underline-hover</code> and keeps the fill (Rule 18.1). Focus draws <code>--oa-color-focus-ring</code> at "
-                                                              "<code>--oa-border-width-focus-ring</code>, set <code>--oa-border-focus-offset</code> away.", "token": "oa.component.button.ask.fill.onNewsprint"}],
+                   # Apply 1 (FE6-28): the one part every Act piece needs; the editor's words. The fix turn (the design director's
+                   # L1, the editor's entry 39): the row takes the other four rows' form, and its hover and focus sentences
+                   # are the rule's second line for builders
+                   {"label": "The ask on Newsprint", "value": "<code>--oa-component-button-ask-fill</code>, <code>-label</code> and <code>-keyline</code> with <code>--oa-type-ask</code>: "
+                                                              f"White on Pillar Red, {F['ask']} to 1 at {ASK_PX} px bold, inside a 1 px keyline", "token": "oa.component.button.ask.fill.onNewsprint"}],
          "related": ["05", "11", "12", "18"],
-         "builders": ["Each code set's CSS opens with the five steps it took and the ratios they give, so you can follow the same path for a part of your own."]},
+         "builders": ["Each code set's CSS opens with the five steps it took and the ratios they give, so you can follow the same path for a part of your own.",
+                      "On the ask, hover underlines the word at <code>--oa-border-width-underline-hover</code> and keeps the fill (Rule 18.1). Focus draws "
+                      "<code>--oa-color-focus-ring</code> at <code>--oa-border-width-focus-ring</code>, set <code>--oa-border-focus-offset</code> away."]},
         {"id": "26.5", "title": "Start every page from tokens.css: link it, then set the body's margin and type.",
          "rule": ["Declare the brand's fonts from the asset package's own files and link tokens.css before your own styles, then give the body one rule: <code>body { margin: 0; font: var(--oa-type-body) }</code>. "
                   "It sets Inter at 17 px with a line height of 1.6 wherever text asks for no other style, and removes the browser's 8 px margin, so a component sits where "

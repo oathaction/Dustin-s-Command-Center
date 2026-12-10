@@ -42,8 +42,9 @@ if (p[1] === 'component') { t.c = p[2]; comp.push(t); }
 comp.forEach(t => { t.k = (by[t.to] || {}).k; });
 var eq = (t, n) => t.k && sel.slice(1, n + 1).every((s, i) => s.value === t.k[i]);
 var opt = (s, vals) => {
-var v = s.value; s.textContent = '';
-vals.forEach(x => { s.appendChild(el('option', x && vals[1] ? words(x, 1) : 'None')).value = x; });
+var v = s.value, step = s.labels[0].lastChild.data.trim() + ' ';
+s.textContent = '';
+vals.forEach(x => { var w = x && vals[1] ? words(x, 1) : 'None'; s.appendChild(el('option', w.indexOf(step) ? w : words(w.slice(step.length), 1))).value = x; });
 s.value = vals.includes(v) ? v : vals[0];
 };
 var pick = from => {

@@ -309,7 +309,7 @@
     },
     {
      "label": "The ask on Newsprint",
-     "value": "<code>--oa-component-button-ask-fill</code>, <code>-label</code> and <code>-keyline</code> with <code>--oa-type-ask</code>. White on Pillar Red measures 4.17 to 1 at 19 px bold, inside a 1 px keyline. Hover underlines the word at <code>--oa-border-width-underline-hover</code> and keeps the fill (Rule 18.1). Focus draws <code>--oa-color-focus-ring</code> at <code>--oa-border-width-focus-ring</code>, set <code>--oa-border-focus-offset</code> away.",
+     "value": "<code>--oa-component-button-ask-fill</code>, <code>-label</code> and <code>-keyline</code> with <code>--oa-type-ask</code>: White on Pillar Red, 4.17 to 1 at 19 px bold, inside a 1 px keyline",
      "token": "oa.component.button.ask.fill.onNewsprint"
     }
    ],
@@ -320,7 +320,8 @@
     "18"
    ],
    "builders": [
-    "Each code set’s CSS opens with the five steps it took and the ratios they give, so you can follow the same path for a part of your own."
+    "Each code set’s CSS opens with the five steps it took and the ratios they give, so you can follow the same path for a part of your own.",
+    "On the ask, hover underlines the word at <code>--oa-border-width-underline-hover</code> and keeps the fill (Rule 18.1). Focus draws <code>--oa-color-focus-ring</code> at <code>--oa-border-width-focus-ring</code>, set <code>--oa-border-focus-offset</code> away."
    ]
   },
   {
