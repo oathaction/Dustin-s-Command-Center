@@ -47,6 +47,20 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by EA, Enginee
 - 20:09 UTC: Rule 21.1's “Title bar” row loses its last clause, “; on the atlas home, the head band below joins it”, at the main session's word, so the row ends “in a navigation named Atlas views”; the editor signs it in its last read. I searched chapter 21's words, alts and captions for “joins it”, “head band”, “title band” and “Charcoal band”: no twin. The one other hit, in Rule 21.1's reason, speaks of the Charcoal band that opens the atlas's section on the website's home page, which stands. Chapter 21's generator ran under the lock. A strict page build to scratch exits 0 with no plate older than an input, so no kit build was needed. Files that moved: `phase4_ch21_build.py` and `chapters/21-atlas.json`; no export and no plate moved.
 - **EA: all done, 20:09 UTC.**
 
+- 20:43 UTC: the creative director's M2, S5 and S6 on the atlas home, and S7 on the reader (the review's section 4).
+  - **M2.** From 64em up, where the five groups share a row, each group's label keeps two lines of height (`min-height:round(up,2lh,1px)` in `atlas-page.mjs`, 37 px). On the built home with a question pressed, at 1440 and at 1024 px: the five labels are each 37 px tall, their tops are equal, and the five first boxes share one top edge (490 px at 1440 px, 514 px at 1024 px). The review's own picture had three columns at 374 and two at 392.
+  - **S5.** One rule of mine gave each group's list 8 px of side padding by accident; it is gone. A box's left edge is its label's at all four widths (64, 40, 20 and 16 px at 1440, 1024, 390 and 360 px), and the last box ends on the band's edge (1376, 984, 370 and 344 px). The focus ring on a box draws inside it (2 px, offset -2 px, measured). A pressed box's 2 px edge was already inside: its padding gives up the pixel the edge takes (read in the style, not measured).
+  - **S6.** The answer's paragraphs hold the site's reading column, `--oa-layout-measure-body-max` (598 px). At 1440 px the short answer runs about 62 characters a line over 11 lines, where it ran about 105; the review asks for 75 at most. The “Who can change this” paragraph is 598 px too. The answer's head row, with the locator, keeps its 867 px, as the review allows.
+  - **S7, the heading.** `.oa-spreads-h` in `c-24-report-reader.css` takes `text-wrap: balance`. On a strict page build to scratch, in the guide's own type, at 390 and at 360 px the heading reads “Research brief 01,” over “page by page”, and the page does not scroll sideways. At 1440 px on the scratch reader page it stays on one line.
+  - **S7, the missing space.** It comes from the report renderer. `report-page.mjs` (line 499) sets a part's numeral and its name in one paragraph with no space between them, and the page's words as text take that paragraph's text. The file is Apply 3's, so nothing is changed; register row A2-EA-6 gives the place and the fix.
+  - Chapter 21's run order: 0 faults; the atlas test 1,408 PASS, 0 FAIL; self-test PASS. `export_checks.py` on my kit folder: 40 of 40 views pass, and each of the 20 atlas views holds no fault. My first build of this turn stopped on A11 (“drawing the identity masters by <use> changed the frame's pixels”): two lines of height came to 36.4 px, which put the drawing on a part of a pixel. Rounding the height up to a whole pixel mended it; A11 was not moved by the build that stopped.
+  - The atlas home's shares of Newsprint by the kit's measure, at 1440, 1024, 390 and 360 px (the design director's `t12_atlas.cjs` and `about_measure.py` on the built export; facts in `S/a2/EA/l14b`), every screen passing: first screen 74.3, 69.1, 71.0, 65.2; System 68.2, 76.3, 77.9, 76.5; Questions 66.7, 76.4, 78.7, 77.6; Drawing 79.2, 79.9, 68.7, 66.1; Footer 81.4, 79.5, 81.7, 80.0. The kit's own record at its two widths agrees.
+  - Chapter 24's run order: the generator, `oa-app.mjs build A44` alone (exit 0), A03, the generator again. The compare with `--only Research-Brief` prints 22 same, 0 moved.
+  - Captures, against the copies I kept before this turn (`S/a2/EA/prev`): the home's four moved and the other sixteen are the same. Against f2c641cf the compare with `--only Atlas-` reads 0 same, 26 moved, as before this turn.
+  - Files that moved. Atlas: `atlas-page.mjs`; the ten atlas plates (a11, a17 and a20 in their frames, the others in their records) with `atlas-page.css` and `atlas-test.json`; the exports manifest; the home's four captures; the six atlas HTML exports, each of which carries the atlas's style; `manifest-atlas.json` and `s-21-16-correct.html` from chapter 21's generator. B38's, for its own commit: `c-24-report-reader.css`. `git status` read a clean tree at 20:41 UTC, so the main session had these in before this note was written.
+  - **For the main session:** a strict page build to scratch at 20:41 UTC exits 1 on 35 warnings, all in chapters 22 and 23 and none in 21 or 24. Twenty-six name a kit plate (A22, A23, A25 to A28) older than `web-site.mjs`. Nine say a chapter 22 plate printed the exports manifest as it was before the kit's last build; my atlas build rewrites that manifest, so chapter 22's generator wants one more run. Both are EW's to run.
+- **EA: the creative director's four built, 20:43 UTC.**
+
 ## Contracts
 
 **W-EA1, for EW: the kit's pruning step, to take about 23,000 characters out of two crop frames. A patch for `work/build/app-kit/oa-app.mjs`; I did not edit the file.**
@@ -165,6 +179,11 @@ Rule 18.21's control is the four-page reader of chapter 18 (`c-18-report-reader`
 - D5-xxx | The select's chevron is drawn by the field's wrapper in `currentColor`, not as a background picture | A background picture cannot take the text's ink in both themes and in a contrast theme
 - D5-xxx | The reader's keyboard path in `stage_c_ch18_build.py` gained two steps in this turn, before the editor's rows | Without them the guide check's walk fails, since Tab from Next page now reaches the select
 
+- D5-xxx | The two lines of height on a group's label are rounded up to a whole pixel (37 px), and apply from 64em, where the groups share a row | At 36.4 px the drawing below stood on a part of a pixel and the kit's frame check stopped A11; under 64em each group has its own row and needs no shared top
+- D5-xxx | The 8 px of side padding on a group's list is removed outright, and How to read's sample box keeps its own padding | The rule was an accident of mine; the sample never took it
+- D5-xxx | A question box's focus ring draws inside the box | The creative director's S5 asks for it, and the boxes now end on the band's edge
+- D5-xxx | The answer's paragraphs take the body measure token (598 px, about 62 characters), under the review's 75 | The site's reading column is that token; a second measure for one page would be a new value
+
 ## Measures
 
 - B10, B16, DR-478, FE5-11, FE10-16, FE10-13, FE10-20, FE10-05 (atlas), FE12-17 (A11): chapter 21's words and plates' text, nine of ten applications built: +73 bytes in 3 changed file(s) of 37 named (EA)
@@ -192,6 +211,9 @@ Rule 18.21's control is the four-page reader of chapter 18 (`c-18-report-reader`
 
 - Rule 21.1's Title bar row loses the clause F9 left stale: -49 bytes in 1 changed file(s) of 37 named (EA).
 
+- the creative director's M2, S5 and S6 on the atlas home: +4,185 bytes in 4 changed file(s) of 48 named (EA). A11's plate +4,022, `atlas-page.css` +202, A20's plate -20, A17's -19. My three rules add about 200 bytes to the style; I did not trace the rest of A11's growth, which is larger than the rules explain.
+- B38, the creative director's S7, the reader's heading balanced: +22 bytes in 1 changed file(s) (EA), `c-24-report-reader.css`.
+
 ## Moved exports
 
 Compared with f2c641cf by `apply_export_compare.py --only Atlas-` at 16:53 UTC: 1 same, 25 moved, 0 new, 0 gone, of 26 files. The tool gives no pixel boxes where a picture's height changed, so the regions below are from my own row comparer (`S/a2/EA/tools/band_diff.py`, results in `S/a2/EA/bands.txt`), which matches the rows that are the same in both pictures, in order, and prints each band that is not.
@@ -210,6 +232,8 @@ Compared with f2c641cf by `apply_export_compare.py --only Atlas-` at 16:53 UTC: 
 Stray pixels, reported as found: in four captures a vector mark below a moved band differs from the start in a few edge pixels, with no change a reader can see. Loop at 390 px: 2 pixels in the loop drawing and 25 in a check mark, largest step 6 of 255 in a channel. Loop at 1440 px: six bands one or two rows tall in the drawing and one row in two other marks. Register at 390 px: 4 rows in a check mark. Reform: the red outline of one target and one chevron. Each mark's shape, place and color are as they were. I did not find the cause; the marks sit where the page moved up or down by a whole number of pixels.
 
 B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new, 0 gone, of 22 files (A44's twenty page proofs and two PDFs). B38 moves no export.
+
+The creative director's M2, S5 and S6, against the copies kept before that turn (my row comparer): the home's four captures moved and the other sixteen are the same. At 1440 px the groups' row is 11 px taller (the page 2,313 to 2,324 px): the labels' two lines, the boxes 8 px wider on each side, and, with a question pressed, the answer's narrower paragraphs. At 390 px the boxes stand on the labels' edge and the page is 108 px shorter (5,143 to 5,035 px), since wider boxes wrap fewer questions. The six atlas HTML exports moved in their style alone, which each carries whole. S7 moves no export: `--only Research-Brief` prints 22 same after it.
 
 ## Not made
 
@@ -246,6 +270,8 @@ B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new
 
 - The five Shoulds, as the Status line gives them. Not looked at: chapter 24's select at 360 px with page 18 chosen (its ellipsis is measured by the room it has, 187 px against 198 px, and seen only on chapter 18's reader).
 
+- The creative director's four. M2, S5 and S6 by script on the built home export with the first question pressed, at 1440, 1024, 390 and 360 px (`S/a2/EA/tools/cd_probe.cjs`): the figures under Status, and no sideways scroll at any of the four. Chapter 21's run order twice (the first stopped on A11, the second with 0 faults), `export_checks.py`, the shares at four widths, chapter 24's run order, both compares and both measures. S7's heading by script on the scratch reader page at 390, 360 and 1440 px and on a strict page build to scratch at 390 and 360 px. `node --check` on `atlas-page.mjs` after each save.
+
 ## Not tested
 
 - B38 beyond the walk above: the guide check, `closing_checks.cjs` and axe were not run, and no screen reader. No dark theme, no forced colors, no print, no 200 percent text and no 360 px for the reader on the guide page. Rule 24.3's live code plate and Rule 18.21's live plate were not opened on the built page; chapter 18's reader was walked on a scratch page only.
@@ -259,3 +285,5 @@ B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new
 - The home page's `What you can do` line in a frame: the plates press the medical bills question, which has no guide; the line was seen on the working page for the electric bill question.
 - `closing_checks.cjs`, which is EW's.
 - The cause of the stray edge pixels under Moved exports.
+- The creative director's four, by eye: I looked at no picture of the home or of the reader after these changes; every figure is measured. The dark theme, forced colors and a tablet width between 390 and 1024 px were not measured for M2, S5 or S6. A question's focus ring was read from its computed style and not pressed for by keyboard. The reader's heading was not read at widths between 390 and 1440 px.
+- Why A11's plate grew by 4,022 bytes when my rules add about 200.
