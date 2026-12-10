@@ -6,7 +6,7 @@
    "guide_bytes": 15587788,
    "guide_sha256": "3ccb983a213668642c6092267ac52b2aa77c4cf4cc2a14b47185ff67f154e2c4",
    "label": "the built exports and the closing run’s strict build of the guide",
-   "ran": "2026-12-10T20:07:40.716Z",
+   "ran": "2026-12-10T20:08:00.901Z",
    "taken": 116
   },
   "today": {
@@ -328,7 +328,7 @@
     524
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B03-Atlas-Home-Footer-1440-Today.webp": {
    "bytes": 8438,
@@ -348,7 +348,7 @@
     759
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B03-Atlas-Home-Footer-390-Today.webp": {
    "bytes": 8312,
@@ -1148,7 +1148,7 @@
     545
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Drawing-Band-1440-Built.webp": {
    "bytes": 37078,
@@ -1158,7 +1158,7 @@
     900
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Home-First-Screen-1440-Built.webp": {
    "bytes": 45590,
@@ -1168,7 +1168,7 @@
     900
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Home-First-Screen-1440-Today.webp": {
    "bytes": 47188,
@@ -1188,7 +1188,7 @@
     844
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Home-First-Screen-390-Today.webp": {
    "bytes": 24580,
@@ -1208,7 +1208,7 @@
     900
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Home-Pressed-1440-Today.webp": {
    "bytes": 45236,
@@ -1228,7 +1228,7 @@
     844
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Home-Pressed-390-Today.webp": {
    "bytes": 16438,
@@ -1248,7 +1248,7 @@
     78
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Locator-1440-Today.webp": {
    "bytes": 1628,
@@ -1268,7 +1268,7 @@
     128
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B10-Atlas-Locator-390-Today.webp": {
    "bytes": 1588,
@@ -1281,14 +1281,14 @@
    "taken": "2026-12-10T20:05:27.191Z"
   },
   "20261210_B12-Atlas-How-To-Read-1440-Built.webp": {
-   "bytes": 60642,
+   "bytes": 60630,
    "from": "phase-4/20261122_Atlas-How-To-Read-Page.html",
    "px": [
     1440,
     1560
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B12-Atlas-How-To-Read-1440-Today.webp": {
    "bytes": 52116,
@@ -1308,7 +1308,7 @@
     1560
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B12-Atlas-How-To-Read-390-Today.webp": {
    "bytes": 30952,
@@ -1328,7 +1328,7 @@
     635
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B16-Atlas-Drawing-1440-Today.webp": {
    "bytes": 26884,
@@ -1348,7 +1348,7 @@
     1500
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:08:00.901Z"
   },
   "20261210_B16-Atlas-Parts-390-Today.webp": {
    "bytes": 21202,

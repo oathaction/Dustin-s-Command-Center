@@ -101,7 +101,7 @@
   "work/build/guide/specimens/s-16-10-correct.html": 4278,
   "work/build/guide/specimens/s-16-10-failure.html": 3341,
   "work/build/guide/specimens/s-16-13-correct.html": 4358,
-  "work/build/guide/chapters/21-atlas.json": 57127,
+  "work/build/guide/chapters/21-atlas.json": 57144,
   "work/build/guide/specimens/s-21-1-correct.html": 1174,
   "work/build/guide/specimens/s-21-1-failure.html": 2999,
   "work/build/guide/specimens/s-21-10-correct.html": 1215,
@@ -137,9 +137,9 @@
   "work/build/guide/specimens/s-21-opener.html": 1816,
   "work/build/guide/specimens/s-21-reform.html": 3039,
   "work/build/guide/specimens/s-21-register.html": 3041,
-  "work/build/guide/specimens/manifest-atlas.json": 19088,
-  "work/build/app-kit/plates/a11.json": 231648,
-  "work/build/app-kit/plates/a12.json": 146923,
+  "work/build/guide/specimens/manifest-atlas.json": 19098,
+  "work/build/app-kit/plates/a11.json": 231440,
+  "work/build/app-kit/plates/a12.json": 145995,
   "work/build/app-kit/plates/a13.json": 442352,
   "work/build/app-kit/plates/a14.json": 192611,
   "work/build/app-kit/plates/a15.json": 149152,
@@ -148,7 +148,7 @@
   "work/build/app-kit/plates/a18.json": 55127,
   "work/build/app-kit/plates/a19.json": 19810,
   "work/build/app-kit/plates/a20.json": 14291,
-  "work/build/app-kit/plates/atlas-page.css": 61878,
+  "work/build/app-kit/plates/atlas-page.css": 61924,
   "work/build/guide/code/c-18-loop-stepper.css": 5041,
   "work/build/guide/code/c-18-loop-stepper.html": 4776,
   "work/build/guide/code/c-18-loop-stepper.js": 4202,
@@ -1877,6 +1877,39 @@
      "path": "work/build/app-kit/plates/a35.json",
      "before": 99182,
      "after": 99192
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T20:08:10Z",
+   "owner": "EA",
+   "label": "the design director's L14 (F9) and L15 (F10); the editor's RB2 and RB3",
+   "bytes": -1063,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/21-atlas.json",
+     "before": 57127,
+     "after": 57144
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-atlas.json",
+     "before": 19088,
+     "after": 19098
+    },
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 231648,
+     "after": 231440
+    },
+    {
+     "path": "work/build/app-kit/plates/a12.json",
+     "before": 146923,
+     "after": 145995
+    },
+    {
+     "path": "work/build/app-kit/plates/atlas-page.css",
+     "before": 61878,
+     "after": 61924
     }
    ]
   }
