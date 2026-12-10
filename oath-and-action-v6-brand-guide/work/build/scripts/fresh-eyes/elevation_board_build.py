@@ -590,6 +590,7 @@ def sec_scores():
             if left:
                 out.append(f'<p class="note">{e(say("cd_left", "Rows in the creative director’s file that match no row of the report’s table by name"))}: '
                            + '; '.join(f'{inline(x.get("item", ""))}, ' + ' '.join(str(x.get(k, '')) for k in crit) for x in left) + '.</p>')
+    out = [re.sub(r'<td([^>]*)>((?:\d ){5}\d)</td>', r'<td\1><span class="six">\2</span></td>', x) for x in out]   # six scores stay on one line
     if not I['cd']:
         out.append(f'<p class="note">{e(say("cd_missing", "The creative director’s projection file is not written at this build, so the table shows the main session’s projection alone."))}</p>')
     elif not done:
@@ -695,6 +696,7 @@ CSS_EXTRA = G4.CSS_EXTRA + r'''
 .apartcard { border-top-style: dashed }
 .tag2 { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: 6px }
 .listed { max-width: 60rem }
+.six { white-space: nowrap; font-variant-numeric: tabular-nums }
 .choices li { max-width: 52rem }
 .cardtoc ol { gap: 6px 14px; font-variant-numeric: tabular-nums }
 nav.toc a { display: inline-block; padding: 4px 0; min-height: 24px }
