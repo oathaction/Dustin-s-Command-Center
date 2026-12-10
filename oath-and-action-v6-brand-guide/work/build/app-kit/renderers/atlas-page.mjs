@@ -1146,6 +1146,8 @@ ${W} .wa-pill>span{line-height:18px}
 ${W} .wa-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px !important;${type_css('caption')};color:var(--oa-color-text-secondary)}
 ${W} .wa-ks{display:inline-block;width:40px;height:2px;vertical-align:middle;margin-right:8px}
 ${W} .wa-kp{display:inline-flex;align-items:center}
+/* Apply 2 (FE5-11): the key's phrases are sentences now, and a sentence that wraps must not squeeze its line sample */
+${W} .wa-kp .wa-ks{flex:none}
 ${W} .wa-fl .wa-ks{width:24px}${W} .wa-fl li.b .wa-ks{height:3px}
 ${W} .wa-ks.mc{background:var(--oa-color-graphic-essential)}${W} .wa-ks.of{background:var(--oa-color-graphic-subtle)}
 ${W} .wa-plist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
