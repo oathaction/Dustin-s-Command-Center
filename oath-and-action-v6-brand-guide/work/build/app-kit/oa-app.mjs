@@ -697,6 +697,12 @@ ${r.head_links || ''}
           fs.writeFileSync(path.join(dir, 'export.html'), html);
           if (exp) { fs.writeFileSync(path.join(o.exports, file), html); manifest.files.push({ file, spec: spec.id, platform: 'website.page_1440', format: 'html', width: 1440, size: 'the working page, at any width', note: 'the working page; every width and theme is captured from it' }); }
           facts.page_html = file;
+          // Apply 2 (B09, FE6-16): the files a page links beside itself (the Act page's calendar file), each named by the
+          // renderer with its bytes, format and platform row
+          for (const x of (exp && r.files) || []) {
+            fs.writeFileSync(path.join(o.exports, x.file), x.content);
+            manifest.files.push({ file: x.file, spec: spec.id, platform: x.platform, format: x.format, size: x.size, note: x.note });
+          }
         }
         const heights = {};
         const needs = new Set((spec.views || []).map((k) => k.split('-').slice(0, 2).join('-')));
@@ -725,6 +731,13 @@ ${r.head_links || ''}
                 .map((s) => ({ cls: s.getAttribute('class'), in_span: !!s.closest('.ws-end') })));
               const stray = f.end_marks.filter((x) => !x.in_span).length;
               if (f.end_marks.length !== r.end_marks || stray) faults.push(`at ${wv.w} px in the ${t} theme the page shows ${f.end_marks.length} end mark(s)${stray ? `, ${stray} outside its span` : ''}, and its words ask for ${r.end_marks} (Rule 04.6: ampersand B once, after the last word)`);
+            }
+            // Apply 2 (B02; the design director's Spec 2.5, Rule 23.2): a card's short source line sets in three lines or
+            // fewer in the 310 px card at 1440 px, counted from the line boxes the page drew
+            if (wv.w === 1440 && spec.type === 'web-site') {
+              f.card_source_lines = await p.evaluate(() => [...document.querySelectorAll('.ws-card .src')].map((e) => { const r = document.createRange(); r.selectNodeContents(e);
+                return { words: e.textContent.trim().slice(0, 40), lines: new Set([...r.getClientRects()].filter((x) => x.width > 1 && x.height > 4).map((x) => Math.round(x.top))).size }; }));
+              for (const x of f.card_source_lines) if (x.lines > 3) faults.push(`at 1440 px in the ${t} theme a card's source line ("${x.words}...") sets in ${x.lines} lines; a card takes a short source line of three lines or fewer (Rule 23.2)`);
             }
             if (wv.w === 1440) {
               const other = t === 'light' ? 'dark' : 'light';

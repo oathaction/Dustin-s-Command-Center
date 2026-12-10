@@ -29,7 +29,16 @@
 // Apply 2 (B32, FE7-12; B06, FE7-16): a dd4 view may name clean_name (the same frame with no caption drawn, for the edit)
 // and name_plate.hang (the px its plate's box may hang left of the words' safe area, so its words share the captions'
 // edge); the content file may name overlays [{from (a view's key), part (name-plate, band or sign), name}], each that part
-// alone on a clear ground at the frame's size, and new_export_date, the date a file first made in this pass takes
+// alone on a clear ground at the frame's size, and new_export_date, the date a file first made in this pass takes.
+// B32: build_order (the chart's row keys in the voice's order); a view's build (A21: how many rows its chart has built) or
+// builds [{n, name}] (A38: a clean frame for each build state); a wide chart view's question {x, top, px, style} (the
+// video's question above the chart, in exported px); captions.<cut>.size and .lh (a cut's caption type); the words'
+// cues_landscape (the wide cut's own cue list; without it both cuts share cues); captions.<cut>.width (the px a caption
+// line may run, read against each line as drawn).
+// B06 and B07 (the design director's Spec 7): an end view's place {gap, px, lh} (the line under the step that names where
+// to act, from the words' place, a list of runs that each stay whole on a line) and wordmark {x, foot, h} (the display
+// master on the Charcoal band, on an upright end frame alone); a name plate's lines 3 (name, role and our name, the
+// words' name_plate.org, broken after each comma)
 // Words (W-C2): `phase4_ch16_build.py --page-words all`, entry "A21": frames.<key>.caption, frames.<key>.alt,
 // frames.<key>.time, source, name_plate, signature, safe_labels {vertical, landscape, buttons, controls}, switch. Until the
 // generator prints them, the file OA_PAGE_WORDS_A21 names (a stand-in), and the plate records provisional_words.
@@ -45,6 +54,9 @@ const GEN16 = 'work/build/scripts/phase-4/phase4_ch16_build.py';
 const CK = path.join(ROOT, 'work/build/chart-kit');
 const L8 = 'work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg';
 const L8_RATIO = 108 / 299.67;   // the master's viewBox, height to width
+// Apply 2, B06 (FE7-04): the wordmark's display master, for an upright end frame's sign-off on its Charcoal band
+const WM = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg';
+const WM_RATIO = 978.31 / 108;   // the master's viewBox, width to height
 
 // ------------------------------------------------------------------------------------------------------------- words
 let WORDS = null;
@@ -172,6 +184,12 @@ function said21(W, key) {
   return x;
 }
 
+// Apply 2, B32 (FE7-06): the video's question on a wide chart frame, one line in the title style's face; Q is the view's
+// question {x, top, px, style, lh}, each in exported px, and q turns exported px into the layout page's
+function chart_question(Q, text, q) {
+  return `<p class="vf38-q ${Q.style || 'title'}" data-vf21-part="chart-question" style="left:${q(Q.x)}px;top:${q(Q.top)}px;font-size:${q(Q.px)}px;white-space:nowrap${Q.lh ? `;line-height:${Q.lh}` : ''}">${esc(text)}</p>`;
+}
+
 export async function render(spec) {
   if (spec.dd4) return render_dd4(spec);   // chat 14, DD-4a: A38 (below); A21 never sets dd4
   const css = VF21_CSS + VF38_CSS;
@@ -195,8 +213,15 @@ export async function render(spec) {
     const dr = await chart_parts(spec.chart, c.px || 420);
     chart_faults.push(...dr.faults.map((f) => `${v.key}: ${f}`));
     kit_css = dr.css;
+    // Apply 2, B32 (FE7-01): a view may show the chart with its first rows built, in the voice's order
+    if (v.build != null) dr.svg = chart_build(dr.svg, dr.spec, spec.build_order || [], v.build);
     const s = v.source || {};
     const parts = [];
+    // Apply 2, B32 (FE7-06): the video's question above a wide chart, for as long as the chart shows
+    if (v.question) {
+      if (!W.question) throw new Error(`${spec.id} ${v.key}: the view sets the question above its chart, and the words print no question`);
+      parts.push(chart_question(v.question, W.question, q));
+    }
     // DD12b-R1a: the frame's copy of the source line holds a table's code together ("Table A-1"), the words as the spec has them
     const src = (dr.src || '').replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>');
     const b = v.band || {};
@@ -632,7 +657,7 @@ ${r.css}${extra}</style>
     }
     // the parts that hold words (the chart's ink, the source line, the captions, a name plate) keep clear of each other; the
     // band is a ground, so it may run to the frame's edges and under the app's buttons (DD12b-R1a), and is judged by its gaps
-    const pnames = ['ink', 'source', 'captions', 'name-plate', ...(v.dd4 ? ['question', 'end-words', 'placeholder'] : [])].filter((k) => parts[k]);
+    const pnames = ['ink', 'source', 'captions', 'name-plate', 'chart-question', ...(v.dd4 ? ['question', 'end-words', 'placeholder'] : [])].filter((k) => parts[k]);
     for (let i = 0; i < pnames.length; i++) for (let j = i + 1; j < pnames.length; j++) {
       if (hits(parts[pnames[i]], parts[pnames[j]])) vf.push(`the ${pnames[i]} and the ${pnames[j]} overlap`);
     }
@@ -724,7 +749,7 @@ ${r.css}${extra}</style>
     await p.close();
     // Apply 2, B32 (FE7-12): the files an editor cuts with, each drawn on a page of its own once the view's page is closed,
     // so no export that stood before is drawn any other way than it was
-    if (o.export && v.export_name && v.dd4 && (v.clean_name || (v.cuts || []).length)) vf.push(...(await edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manifest, rec, shot, parts, dir })));
+    if (o.export && v.export_name && v.dd4 && (v.clean_name || (v.cuts || []).length || v.builds)) vf.push(...(await edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manifest, rec, shot, parts, dir })));
     facts.views.push(rec);
     faults.push(...vf.map((x) => `${v.key}: ${x}`));
     // the guide build gives every id in a specimen its specimen's prefix and rewrites url(#...) in the fragment, but not the
@@ -740,7 +765,7 @@ ${r.css}${extra}</style>
     const r5 = rec.rule_05_1 || {};
     console.log(`  ${spec.id} ${v.key}: ${W} by ${H} px at ${v.scale} (${v.px.join(' by ')}); ink to ${rec.chart_ink_bottom}, band ${parts.band ? parts.band.map(Math.round).join(',') : '-'}, source ${parts.source ? Math.round(parts.source[1]) + ' to ' + src_end : '-'} (${rec.source_lines} lines), captions ${parts.captions ? Math.round(parts.captions[1]) + ' to ' + Math.round(parts.captions[1] + parts.captions[3]) : '-'}; Newsprint ${r5.newsprint}, dark ${r5.dark}, red ${r5.red}, ${r5.panels} panel(s); ${vf.length} fault(s)`);
   }
-  if (r.dd4) faults.push(...(await dd4_files({ r, spec, o, manifest, stem, facts, tokens })));
+  if (r.dd4) faults.push(...(await dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, fonts, dir })));
   facts.faults = faults;
   return {
     faults, kit_css: r.kit_css, sprite,
@@ -783,6 +808,9 @@ const VF38_CSS = `
 .vf38-np{position:absolute;margin:0;box-sizing:border-box;background:var(--oa-color-surface-newsprint);border:1px solid var(--oa-color-border-strong);color:var(--oa-color-text-primary-on-newsprint);font-family:var(--oa-type-body-font-family);font-weight:400;line-height:1.25;white-space:nowrap}
 .vf38-np b{font-weight:600}
 .vf38.host .vf21-sign{background:var(--oa-color-surface-newsprint);box-shadow:0 0 0 8px var(--oa-color-surface-newsprint)}
+.vf38-pl{margin:0;font-family:var(--oa-type-body-font-family);font-weight:400;color:var(--oa-color-text-primary-on-newsprint)}
+.vf38-pl .nb{white-space:nowrap}
+.vf38-wm{position:absolute;display:block;color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)}
 `;
 
 // The words: chapter 23's generator prints A38 (--page-words all, read-only); until it does, each word a frame shows is a
@@ -901,6 +929,10 @@ async function render_dd4(spec) {
   if (tagline !== 'A country that answers to its people.') throw new Error(`A38: the tagline reads "${tagline}", not the locked line (H01)`);
   const np = W.name_plate || {};
   const np_name = said(W, 'A38 name_plate.name', np.name, SAID.name), np_role = said(W, 'A38 name_plate.role', np.role, SAID.role);
+  // Apply 2, B06 (FE12-10): our name after the title, where the words give it (name_plate.org)
+  const np_org = np.org || null;
+  // Apply 2, B07 (FE7-05): the end frame's line that names where to act, a list of runs that each stay whole on a line
+  const place = W.place ? (Array.isArray(W.place) ? W.place : [W.place]) : null;
   const views = [], symbols = {};
   let kit_css = '';
   const chart_faults = [...words_fault];
@@ -912,7 +944,10 @@ async function render_dd4(spec) {
   const short_faults = phrases.filter((p) => !norm(src_line).includes(norm(p))).map((p) => `the short source line's phrase "${p}" is not in s04.json's source_line (DL14-10)`);
   // the cue list: the editor's (W.cues), else the stand-in; each frame shows the cue spoken at its moment
   const cues = (W.cues && W.cues.length) ? W.cues : (COMPOSED38.push({ where: 'A38 cues', words: '(the stand-in cue list, below)' }), stand_in_cues({ question }, src_line, step));
-  const cue_for = (kind) => cues.find((c) => c.frame === kind) || null;
+  // Apply 2, B32 (FE7-07): the wide cut may take a cue list of its own (cues_landscape), set in two-line cues at its own
+  // width; without one both cuts share cues, as they did. A frame shows the cue its own cut holds at its moment.
+  const cue_lists = { vertical: cues, landscape: (W.cues_landscape && W.cues_landscape.length) ? W.cues_landscape : cues };
+  const cue_for = (kind, cut) => cue_lists[cut].find((c) => c.frame === kind) || null;
   const leg = (key) => said(W, `A38 legend.${key}`, (W.legend || {})[key], SAID.legend[key]);
   for (const v of spec.views) {
     const fw = (W.frames || {})[v.key] || {};
@@ -924,11 +959,12 @@ async function render_dd4(spec) {
     const ori = v.zones, z = Z[ori];
     const parts = [];
     const cap_n = spec.captions[ori].chars;
-    const cue = fw.caption ? null : cue_for(v.kind);
+    const cue = fw.caption ? null : cue_for(v.kind, ori);
     const cap = fw.caption || (cue ? cue_lines(cue, cap_n) : []);
     if (!fw.caption) COMPOSED38.push({ where: `A38 frames.${v.key}.caption`, words: cap.join(' / ') });
     if (cap.length > 2) throw new Error(`A38 ${v.key}: ${cap.length} caption lines; Rule 16.11 allows two`);
-    const csz = ori === 'landscape' ? 40 : 37.5, clh = ori === 'landscape' ? 46 : 43.125;
+    // Apply 2, B32 (FE10-08): a cut's caption size and line where the content file sets them, else Rule 16.11's first sizes
+    const csz = spec.captions[ori].size || (ori === 'landscape' ? 40 : 37.5), clh = spec.captions[ori].lh || (ori === 'landscape' ? 46 : 43.125);
     const capp = (style) => `<p class="vf38-cap" data-vf21-part="captions" data-oa-type="platform" style="${style};font-size:${q(csz)}px;line-height:${q(clh)}px">${cap.map((l) => `<span class="ln">${esc(l)}</span>`).join('')}</p>`;
     const full_band = (top) => {
       // one full-bleed Charcoal band from top to the frame's foot (landscape) or the safe foot (vertical), the captions at
@@ -939,7 +975,7 @@ async function render_dd4(spec) {
         : `left:${q(120)}px;width:${q(660)}px;text-align:left;bottom:${q(foot - z.lines_foot)}px`;
       return `<div class="vf38-band oa-surface-charcoal" data-vf21-part="band" style="left:0;top:${q(top)}px;width:${w}px;height:${r2(q(foot) - q(top))}px">${cap.length ? capp('position:absolute;' + cstyle.replace(/left:([\d.]+)px/, (m0, x) => `left:${x}px`)) : ''}</div>`;
     };
-    let alt_lead = '', src_html = null, chart = null, anchor = null;
+    let alt_lead = '', src_html = null, chart = null, anchor = null, builds = null;
     // DR-382 (chat 14d): L8 on a landscape frame 24 px from the side and from y 18, wholly above the graphics-safe area; none
     // on an upright frame, which each app signs with our avatar and handle (sign false)
     const sg = v.sign === false ? null : { right: 24, top: 24, ...(v.sign || {}) };
@@ -950,12 +986,19 @@ async function render_dd4(spec) {
       anchor = v.kind === 'title' ? { part: 'question', el: 'question', edge: 'bottom', at: Q.foot } : { part: 'step', el: 'end-words', edge: 'top', at: Q.top };
       if (v.kind === 'title') parts.push(`<p class="vf38-q ${Q.style}" data-vf21-part="question" style="left:${q(Q.x)}px;${pos};width:${q(Q.w)}px;font-size:${Q.size}px${Q.lh ? `;line-height:${Q.lh}` : ''}">${esc(text)}</p>`);
       else {
-        const T = v.tagline;
+        const T = v.tagline, P = v.place;
+        if (P && !place) throw new Error(`A38 ${v.key}: the view sets a place line under the step, and the words give no place`);
         parts.push(`<div data-vf21-part="end-words" style="position:absolute;left:${q(Q.x)}px;${pos};width:${q(Q.w)}px">`
           + `<p class="vf38-q ${Q.style}" data-vf21-part="step" style="position:static;font-size:${Q.size}px">${esc(text)}</p>`
+          + (P ? `<p class="vf38-pl" data-vf21-part="place" style="margin-top:${q(P.gap)}px;font-size:${q(P.px)}px;line-height:${q(P.lh)}px">${place.map((x) => `<span class="nb">${esc(x)}</span>`).join(' ')}</p>` : '')
           + `<p class="vf38-tag" data-vf21-part="tagline" style="margin-top:${q(T.gap)}px;font-size:${T.size}px"><span class="ln">${esc(tag_lines[0])}</span> <span class="ln">${esc(tag_lines[1])}</span></p></div>`);
       }
       parts.push(full_band(v.band_top || z.band_top));
+      // Apply 2, B06 (FE7-04; Spec 7.1): the wordmark's display master on the band, where the hinge comes to rest
+      if (v.kind === 'end' && v.wordmark) {
+        const M = v.wordmark, mw = r2(M.h * WM_RATIO);
+        parts.push(mark(WM, { cls: 'vf38-wm', width: q(mw), height: q(M.h), label: 'Oath & Action', red: 'signature', attrs: `data-vf21-part="wordmark" style="left:${q(M.x)}px;top:${q(M.foot - M.h)}px"` }));
+      }
       alt_lead = v.kind === 'title' ? `The video’s title frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint${l8}.`
         : `The video’s end frame, ${PW.toLocaleString('en-US')} by ${PH.toLocaleString('en-US')} px, on Newsprint${l8}.`;
     } else if (v.kind === 'host') {
@@ -967,7 +1010,9 @@ async function render_dd4(spec) {
       const sx = ori === 'landscape' ? 96 : 120, sy = ori === 'landscape' ? Math.max(54, (24 + 24) * k) : 288;
       parts.push(`<p class="vf38-phw" data-vf21-part="placeholder" style="left:${q(sx)}px;top:${q(sy)}px;width:${q(ori === 'landscape' ? 1200 : 660)}px;font-size:20px">${ph.map((x) => `<span class="ln">${esc(x)}</span>`).join('')}</p>`);
       const N = v.name_plate;
-      const npl = N.lines === 2 ? `<span class="ln"><b>${esc(np_name)}</b>,</span><span class="ln">${esc(np_role)}</span>` : `<b>${esc(np_name)}</b>, ${esc(np_role)}`;
+      if (N.lines === 3 && !np_org) throw new Error(`A38 ${v.key}: the name plate is set on three lines, and the words give no name_plate.org`);
+      const npl = N.lines === 3 ? `<span class="ln"><b>${esc(np_name)}</b>,</span><span class="ln">${esc(np_role)},</span><span class="ln">${esc(np_org)}</span>`
+        : N.lines === 2 ? `<span class="ln"><b>${esc(np_name)}</b>,</span><span class="ln">${esc(np_role)}</span>` : `<b>${esc(np_name)}</b>, ${esc(np_role)}${np_org ? `, ${esc(np_org)}` : ''}`;
       parts.push(`<p class="vf38-np" data-vf21-part="name-plate" style="left:${q(N.x)}px;bottom:${r2(h - q(N.foot))}px;font-size:${N.size}px;padding:12px 16px">${npl}</p>`);
       const B = v.band;
       if (cap.length) {
@@ -983,6 +1028,10 @@ async function render_dd4(spec) {
       const dr = await chart_parts(spec.chart, c.px);
       chart_faults.push(...dr.faults.map((f) => `${v.key}: ${f}`));
       kit_css = dr.css;
+      // Apply 2, B32 (FE7-01): each build state the view asks a clean frame for, the kit's drawing with fewer rows built;
+      // (FE7-06) the video's question above a wide chart
+      if (v.builds) builds = { full: dr.svg, states: v.builds.map((b) => ({ ...b, svg: chart_build(dr.svg, dr.spec, spec.build_order || [], b.n) })) };
+      if (v.question) parts.push(chart_question(v.question, question, q));
       let src = (dr.src || '').replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>');
       if (v.source_short) src = `<p class="oac-source" data-role="source"><span class="oac-src-k">Source:</span> ${esc(short.replace(/^Source:\s*/, '')).replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>')}</p>`;
       src_html = src;
@@ -1031,13 +1080,14 @@ async function render_dd4(spec) {
       safe_basis: 'platform', source_gap: chart ? chart.gap : q(24), min_gap_band: 16, band_from_ink: chart && chart.in_band ? chart.from_ink : null, gap_src_cap: 24,
       min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null, overlay_note: v.overlay_note || null,
       // Apply 2 (FE7-12, FE7-16): the clean frame's name, the overlays cut from this view, the plate's hang
-      clean_name: v.clean_name || null, cuts: (spec.overlays || []).filter((x) => x.from === v.key), np_hang: (v.name_plate || {}).hang || 0 });
+      clean_name: v.clean_name || null, cuts: (spec.overlays || []).filter((x) => x.from === v.key), np_hang: (v.name_plate || {}).hang || 0,
+      builds, cap_px: csz });
   }
   return {
     id: spec.id, type, dd4: true, css: VF21_CSS + VF38_CSS, kit_css, views, symbols, chart_faults: [...chart_faults, ...short_faults], source: src_line, chart_source: src_line,
     switch_words: W.switch || 'Show the safe areas', words_from: GEN23,
     words_records: from_gen ? [{ generator: GEN23, id: 'A38' }] : [{ generator: GEN23, id: 'A30:frame' }, { generator: GEN23, id: 'A30:tagline' }],
-    composed: COMPOSED38.splice(0), cues, question, step, tagline, tag_lines, short, frame_words: W, shared,
+    composed: COMPOSED38.splice(0), cues, cue_lists, question, step, tagline, tag_lines, short, frame_words: W, shared,
     plate: { head: spec.plate_head, line: spec.plate_line },
   };
 }
@@ -1056,9 +1106,11 @@ function dd4_word_faults(v, x) {
   }
   // AL-55's tiers for each part
   let need = null, why = '';
-  if (x.part === 'captions') { need = land ? 40 : 37.5; why = 'Rule 16.11’s caption size'; }
+  if (x.part === 'captions') { need = v.cap_px || (land ? 40 : 37.5); why = 'Rule 16.11’s caption size'; }
   else if (x.svg || x.part === 'source') { need = 13 * v.scale; why = 'the chart kit’s 13 px at the frame’s scale'; }
   else if (x.part === 'question' || x.part === 'step') { need = land ? 100 : 56; why = 'the large size, bold (AL-55)'; }
+  // Apply 2, B07 (DR-466; Spec 7.2): the end frame's place line, 36 px upright and 40 px wide, the floor for other words
+  else if (x.part === 'place') { need = land ? 40 : 36; why = 'the place line’s size (B07), the floor for other words (AL-55)'; }
   else if (v.kind === 'title' || v.kind === 'end') { need = land ? 64 : 36; why = 'a title or end frame’s floor (AL-55)'; }
   else { need = land ? 40 : 36; why = 'the floor for other words (AL-55)'; }
   if (px < need - 0.05) out.push(`${t} at ${px} px, under ${+need.toFixed(2)} px, ${why}`);
@@ -1067,7 +1119,7 @@ function dd4_word_faults(v, x) {
 // the parts that hold words, against the zones (the chart's ink may run to x 888 above y 840, DD-4a)
 function dd4_part_faults(v, parts) {
   const out = [], Z = v.zones;
-  for (const k of ['ink', 'source', 'question', 'end-words', 'placeholder', 'name-plate']) {
+  for (const k of ['ink', 'source', 'question', 'chart-question', 'end-words', 'placeholder', 'name-plate']) {
     const b = parts[k]; if (!b) continue;
     const tol = k === 'ink' ? 1 : 0.5;
     // Apply 2, B06 (FE7-16): a name plate's box may hang left of the words' safe area by its own edge and padding, as a
@@ -1078,6 +1130,18 @@ function dd4_part_faults(v, parts) {
     for (const [n, c] of Z.clear) if (hits(b, c, tol)) out.push(`the ${k} meets ${n}`);
   }
   if (parts.captions && !inside(parts.captions, Z.caption, 1)) out.push(`the captions [${parts.captions.map(Math.round)}] leave the caption zone`);
+  // Apply 2, B06 (Spec 7.1): the wordmark stands whole on the Charcoal band, inside the safe area, left of TikTok's
+  // buttons, and keeps its own height clear over it to the band's top and under it to the caption zone (Rule 03.3)
+  const wm = parts.wordmark, band = parts.band;
+  if (wm) {
+    if (!inside(wm, Z.words, 1)) out.push(`the wordmark [${wm.map(Math.round)}] leaves the words' safe area`);
+    if (!band || !inside(wm, band, 1)) out.push(`the wordmark [${wm.map(Math.round)}] does not stand on the band`);
+    if (hits(wm, Z.caption)) out.push('the wordmark meets the caption zone');
+    for (const [n, c] of Z.clear) if (hits(wm, c)) out.push(`the wordmark meets ${n}`);
+    if (Z.below != null && wm[1] + wm[3] > Z.below + 0.5 && wm[0] + wm[2] > Z.below_right + 0.75) out.push(`the wordmark runs right of x ${Z.below_right} below y ${Z.below}, under TikTok's buttons`);
+    if (band && wm[1] - band[1] < wm[3] - 0.75) out.push(`the wordmark stands ${(wm[1] - band[1]).toFixed(1)} px under the band's top, less than its own ${wm[3].toFixed(1)} px`);
+    if (Z.caption[1] - (wm[1] + wm[3]) < wm[3] - 0.75) out.push(`the wordmark ends ${(Z.caption[1] - wm[1] - wm[3]).toFixed(1)} px over the caption zone, less than its own ${wm[3].toFixed(1)} px`);
+  }
   return out;
 }
 // the frame's marks a key's chip keeps clear of, in layout px: the chart's dots and lines, L8, the name plate's edge; and
@@ -1085,7 +1149,7 @@ function dd4_part_faults(v, parts) {
 function dd4_marks() {
   const out = [];
   const fw = document.querySelector('.vf21').getBoundingClientRect().width;
-  document.querySelectorAll('.vf21 [data-vf21-part="chart"] svg circle, .vf21 [data-vf21-part="chart"] svg line, .vf21 [data-vf21-part="chart"] svg path, .vf21 [data-vf21-part="sign"], .vf21 [data-vf21-part="name-plate"], .vf21 .cm, .vf21 [data-vf21-part="band"]').forEach((e) => {
+  document.querySelectorAll('.vf21 [data-vf21-part="chart"] svg circle, .vf21 [data-vf21-part="chart"] svg line, .vf21 [data-vf21-part="chart"] svg path, .vf21 [data-vf21-part="sign"], .vf21 [data-vf21-part="wordmark"], .vf21 [data-vf21-part="name-plate"], .vf21 .cm, .vf21 [data-vf21-part="band"]').forEach((e) => {
     const b = e.getBoundingClientRect();
     if (e.getAttribute('data-vf21-part') === 'band' && b.width >= 0.9 * fw) return;
     if (b.width || b.height) out.push({ cls: '', rect: [b.left, b.top, Math.max(1, b.width), Math.max(1, b.height)] });
@@ -1101,11 +1165,11 @@ function dd4_alt(v, words, r) {
     ? ` A Charcoal band holds the player’s closed captions, drawn to show where they land: “${cap}”` : '';
   let body = '';
   if (v.kind === 'title') body = ` The question, in large type: “${by('question')}”`;
-  else if (v.kind === 'end') body = ` The step, in large type: “${by('step')}” Under it, the tagline: “${by('tagline')}”`;
+  else if (v.kind === 'end') body = ` The step, in large type: “${by('step')}”${by('place') ? ` Under it, where to act: “${by('place')}”` : ''} Under it, the tagline: “${by('tagline')}”`;
   else if (v.kind === 'host') body = ` Its words: “${by('placeholder')}”. A name plate on Newsprint reads “${by('name-plate')}”.`;
   else {
     const chart = words.filter((x) => x.svg).map((x) => x.text).join(', ');
-    body = ` Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read ${chart}. Under it, the source line: “${by('source')}”`;
+    body = `${by('chart-question') ? ` Above the chart, the video’s question: “${by('chart-question')}”` : ''} Chart S04, drawn by the chart kit, shows reported voting by age group in 2020 and 2024; its labels read ${chart}. Under it, the source line: “${by('source')}”`;
   }
   // the editor's item 9 (chat 14d): the caption is quoted as it shows, and the sentence closes after the quotation, so the
   // alt adds no period the caption never shows ("…: “Citizens 18 to 24 reported voting”.")
@@ -1120,19 +1184,62 @@ function dd4_manifest(v, r) {
 }
 // AL-57 and AL-59: the caption files, one cue list written as WebVTT and SubRip for each cut's line width, and the
 // transcript as live HTML; each enters the manifest and is checked by check-dimensions.py
-async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
+// Apply 2, B32 (the design director's Spec 9.2): each caption line as a frame draws it, Inter 600 at its cut's size, measured
+// in the browser on one page, so a line is held to the px its cut gives a line and not to a count of characters alone
+async function cue_widths(browser, fonts, tokens, dir, jobs) {
+  const pf = path.join(dir, 'cue-widths.html');
+  fs.writeFileSync(pf, `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>cue widths</title><style>${fonts}</style><style>${tokens}</style>`
+    + `<style>span{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--oa-type-body-font-family);font-weight:600}</style></head><body></body></html>\n`);
+  const p = await browser.newPage({ viewport: { width: 1920, height: 400 }, deviceScaleFactor: 1 });
+  await p.goto('file://' + pf, { waitUntil: 'load' });
+  const out = await p.evaluate(async (js) => {
+    const els = js.map((j) => j.lines.map((t) => { const e = document.createElement('span'); e.style.fontSize = j.px + 'px'; e.textContent = t; document.body.appendChild(e); return e; }));
+    await document.fonts.ready;
+    return els.map((row) => row.map((e) => +e.getBoundingClientRect().width.toFixed(2)));
+  }, jobs);
+  await p.close();
+  return out;
+}
+
+async function dd4_files({ r, spec, o, manifest, stem, facts, tokens, browser, fonts, dir }) {
   const faults = [];
   const cues = r.cues;
-  // AL-57's checks on the list itself
-  cues.forEach((c, i) => {
-    const d = c.end - c.start;
-    if (d < 1 - 1e-6 || d > 7 + 1e-6) faults.push(`cue ${i + 1} lasts ${d.toFixed(2)} s, outside 1 to 7 (AL-57)`);
-    const t = cue_text(c);
-    if (t.length / d > 20 + 1e-6) faults.push(`cue ${i + 1} runs ${(t.length / d).toFixed(1)} characters a second, over 20 (AL-57)`);
-    for (const [cut, c2] of Object.entries(spec.captions)) { const ls = cue_lines(c, c2.chars); if (ls.length > 2 || ls.some((x) => x.length > c2.chars)) faults.push(`cue ${i + 1} does not set in two lines of ${c2.chars} characters for the ${cut} cut (AL-57)`); }
-    if (i && c.start < cues[i - 1].end - 1e-6) faults.push(`cue ${i + 1} overlaps cue ${i}`);
-  });
+  // Apply 2, B32 (FE7-07): each cut's list, the one list for both where the words give the wide cut none of its own
+  const lists = r.cue_lists || { vertical: cues, landscape: cues };
+  const own = lists.landscape !== lists.vertical;
+  // AL-57's checks on each list itself
+  for (const [cut, list] of own ? Object.entries(lists) : [[null, cues]]) {
+    const who = cut ? `the ${cut} cut’s ` : '';
+    list.forEach((c, i) => {
+      const d = c.end - c.start;
+      if (d < 1 - 1e-6 || d > 7 + 1e-6) faults.push(`${who}cue ${i + 1} lasts ${d.toFixed(2)} s, outside 1 to 7 (AL-57)`);
+      const t = cue_text(c);
+      if (t.length / d > 20 + 1e-6) faults.push(`${who}cue ${i + 1} runs ${(t.length / d).toFixed(1)} characters a second, over 20 (AL-57)`);
+      for (const [cut2, c2] of Object.entries(spec.captions)) { if (cut && cut2 !== cut) continue; const ls = cue_lines(c, c2.chars); if (ls.length > 2 || ls.some((x) => x.length > c2.chars)) faults.push(`${who}cue ${i + 1} does not set in two lines of ${c2.chars} characters for the ${cut2} cut (AL-57)`); }
+      if (i && c.start < list[i - 1].end - 1e-6) faults.push(`${who}cue ${i + 1} overlaps cue ${i}`);
+    });
+  }
+  // one video takes one script: both lists hold the same words in the same order, and end together
+  if (own) {
+    const flat = (l) => norm(l.map(cue_text).join(' '));
+    if (flat(lists.landscape) !== flat(lists.vertical)) faults.push('the wide cut’s cue list and the upright cut’s do not hold the same words in the same order');
+    const last = (l) => (l.length ? l[l.length - 1].end : 0);
+    if (Math.abs(last(lists.landscape) - last(lists.vertical)) > 1e-6) faults.push(`the wide cut’s cues end at ${last(lists.landscape)} s and the upright cut’s at ${last(lists.vertical)} s`);
+    facts.cues_landscape = lists.landscape;
+  }
   facts.cues = cues;
+  // Spec 9.2: where a cut names the px a caption line may run (captions.<cut>.width), every line of its list is drawn and read
+  const wj = Object.entries(spec.captions).filter(([, c]) => c.width).map(([cut, c]) => ({ cut, px: c.size || (cut === 'landscape' ? 40 : 37.5), width: c.width,
+    at: lists[cut].flatMap((cu, i) => cue_lines(cu, c.chars).map(() => i + 1)), lines: lists[cut].flatMap((cu) => cue_lines(cu, c.chars)) }));
+  if (wj.length && browser) {
+    const got = await cue_widths(browser, fonts, tokens, dir, wj);
+    facts.cue_widths = {};
+    wj.forEach((j, k) => {
+      const ws = got[k], top = ws.indexOf(Math.max(...ws));
+      facts.cue_widths[j.cut] = { px: j.px, limit: j.width, lines: ws.length, widest: ws[top], widest_line: j.lines[top] };
+      ws.forEach((w, i) => { if (w > j.width + 0.5) faults.push(`the ${j.cut} cut’s cue ${j.at[i]} line “${j.lines[i]}” draws ${w} px wide at ${j.px} px, over the ${j.width} px a caption line holds`); });
+    });
+  }
   facts.composed = r.composed;
   // CE3 and ST-3 (chat 14b): the script is Illustrative (Dustin has not said these words); the editor's sentence under the
   // transcript's title, in a NOTE block in each WebVTT file and in the manifest's note on all five files
@@ -1142,11 +1249,11 @@ async function dd4_files({ r, spec, o, manifest, stem, facts, tokens }) {
   if (!o.export) return faults;
   const row = { landscape: 'video.landscape', vertical: 'video.vertical_shared' };
   for (const [ori, c] of Object.entries(spec.captions)) {
-    const { vtt, srt } = write_cues(cues, c.chars, ill);
+    const { vtt, srt } = write_cues(lists[ori], c.chars, ill);
     for (const [ext, text] of [['vtt', vtt], ['srt', srt]]) {
       const file = stem(c.name) + '.' + ext;
       fs.writeFileSync(path.join(o.exports, file), text);
-      manifest.files.push({ file, spec: spec.id, platform: row[ori], format: ext, chars: c.chars, cues: cues.length, pair: stem(c.name) + (ext === 'vtt' ? '.srt' : '.vtt'),
+      manifest.files.push({ file, spec: spec.id, platform: row[ori], format: ext, chars: c.chars, cues: lists[ori].length, pair: stem(c.name) + (ext === 'vtt' ? '.srt' : '.vtt'),
         note: (ori === 'landscape' ? 'closed captions for the landscape cut (YouTube, LinkedIn)' : 'closed captions for the vertical cut (YouTube Shorts where Studio takes a file, LinkedIn); TikTok and Reels take the app’s own captions, corrected (AL-56)') + `. ${ill}` });
     }
   }
@@ -1307,6 +1414,20 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
     jobs.push({ kind: 'layer', png: path.join(o.exports, file), box: b, pad: (c.part === 'sign' ? 8 * v.scale : 0) + 1.5, file, part: c.part });
     (rec.layer_pngs = rec.layer_pngs || []).push({ part: c.part, png: file });
   }
+  // B32 (FE7-01): a clean frame for each build state, the view's own page with the chart's drawing changed for the state's
+  if (v.builds) {
+    if (!rec.clean_png || !v.html.includes(v.builds.full)) faults.push(!rec.clean_png ? 'build states are asked for, and the view names no clean frame to read them against' : 'the frame does not hold the chart kit’s drawing as drawn, so its build states cannot be set in it');
+    else for (const b of v.builds.states) {
+      const file = stem_new(b.name) + '.png';
+      const html0 = v.html;
+      v.html = html0.replace(v.builds.full, b.svg);
+      try { await shoot(`build-${b.n}`, '[data-vf21-part="captions"]{visibility:hidden!important}', file, false); } finally { v.html = html0; }
+      for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png, build: b.n, build_of: rec.clean_png,
+        note: `The chart with ${b.n} of its ${(spec.build_order || []).length} rows built, in the voice’s order, with no caption drawn. The last state is ${rec.clean_png}.` });
+      jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: path.join(o.exports, rec.clean_png), box: parts.chart, file, build: b.n });
+      (rec.build_pngs = rec.build_pngs || []).push({ n: b.n, png: file });
+    }
+  }
   if (!jobs.length) return faults;
   const ji = path.join(dir, `edit-${v.key}.in.json`);
   fs.writeFileSync(ji, JSON.stringify(jobs));
@@ -1317,7 +1438,11 @@ async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manif
   got.forEach((g, i) => {
     const j = jobs[i];
     if (g.fault) { faults.push(`${j.file}: ${g.fault}`); return; }
-    if (j.kind === 'clean') {
+    if (j.build != null) {
+      // a build state against the view's clean frame: the same outside the chart's box, and not yet the whole chart inside it
+      if (g.outside) faults.push(`${j.file}: ${g.outside} pixel(s) differ from the clean frame outside the chart's box`);
+      if (!g.inside) faults.push(`${j.file}: no pixel differs from the clean frame inside the chart's box, so no row is left to build`);
+    } else if (j.kind === 'clean') {
       if (g.outside) faults.push(`${j.file}: ${g.outside} pixel(s) differ from the captioned frame outside the caption's box`);
       if (!g.inside) faults.push(`${j.file}: no pixel differs from the captioned frame inside the caption's box, so the caption is still drawn`);
       if (g.spread > 0) faults.push(`${j.file}: the caption's box is not one flat color (${g.spread} levels apart), so something is still drawn there`);

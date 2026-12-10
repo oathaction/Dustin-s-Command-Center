@@ -679,6 +679,8 @@ for _said in SAID_0_08 + SAID_0_30:
 S04_DRAWN = ('reported voting by age group, an open dot for 2020 and a solid dot for 2024 on a scale from 40 to 80 percent: '
              '18 to 24, 51.4 in 2020 and 47.7 in 2024, down 3.7 points; 25 to 44, 62.6 and 60.2, down 2.4 points; 45 to '
              '64, 71.0 and 70.0, too close to call (−1.0); 65 and over, 74.5 and 74.7, no clear change (+0.2)')
+# Apply 2, B06 (FE12-10; the editor's row M13): the host's name plate, one constant for every place that quotes it
+NAME_PLATE = 'Dustin Cathcart, Founder and Editor, Oath & Action'
 R['16.10'] = {
     'title': 'Make each video answer one question, from its title frame to its step.',
     'rule': ['Each video answers one question a viewer could ask, such as “Which age groups reported voting in 2024?” It '
@@ -686,7 +688,7 @@ R['16.10'] = {
              'between them. The first sentence spoken asks the question or answers it. Every chart on screen carries its '
              'source line for as long as it shows.',
              'The video ends on a step a viewer can take, then the end frame. The first time Dustin appears, his name plate '
-             'reads “Dustin Cathcart, Founder and Editor”. L8, the monogram, signs a landscape frame’s top corner (Rule 12.3). Chapter 23 '
+             f'reads “{NAME_PLATE}”. L8, the monogram, signs a landscape frame’s top corner (Rule 12.3). Chapter 23 '
              'draws the title frame, the end frame, the name plate and each platform’s safe areas.'],
     'why': 'A viewer scrolling a feed decides fast whether to stay, so the question comes first. A video that answers one '
            'question can be captioned, described and summed up in one sentence, which its card needs (Rule 16.13).',
@@ -695,7 +697,7 @@ R['16.10'] = {
               ('Forms', 'Dustin on camera as host; his voice over charts and atlas views'),
               ('First sentence', 'Asks or answers the question'),
               ('Charts', 'From the chart kit, each with its source line on screen while it shows (Rule 13.6)'),
-              ('Name plate', '“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions'),
+              ('Name plate', f'“{NAME_PLATE}”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions'),
               # DR-392 (Q14d-1): the Signature row in its approved words
               ('Signature', 'L8, the monogram, on a landscape frame, 24 px in from the side and wholly above the graphics-safe area; an upright frame carries none (Rule 12.3)'),
               ('Ending', 'The step, then the end frame. A process piece names the step and leaves the position to the viewer (Rule 01.22); a position piece shows its label before the ask (Rule 01.23)'),
@@ -711,8 +713,8 @@ R['16.10'] = {
                        'greeting, so a viewer who scrolls on never learns what the video answers.',
     'correct_alt': 'A storyboard of six video frames with their times and words: the title frame with the question at 0:00; '
                    'Dustin on camera with his name plate at 0:03; at 0:08 and 0:30, chart S04 with its source line under '
-                   'it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; the '
-                   'step at 0:50; the end frame at 1:00.',
+                   'it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; '
+                   'Dustin on camera again at 0:50, with a caption; the end frame at 1:00.',
     'failure_alt': 'The same storyboard with the logo animating to music at 0:00, a greeting at 0:08 and the question only '
                    'at 0:21.',
     'question': 'Which age groups reported voting in 2024?',
@@ -725,13 +727,15 @@ R['16.10'] = {
          'The Census Bureau asks a sample of citizens whether they voted after each federal election.'),
         ('0:08', 'chart', '', ' '.join(SAID_0_08)),
         ('0:30', 'gap', '', ' '.join(SAID_0_30)),
-        ('0:50', 'step', 'Comment on the American Community Survey by January 4, 2027.',
+        ('0:50', 'host', 'Placeholder: Dustin Cathcart on camera',
          'The Bureau that ran this survey asks what you think of the questions on another, the American Community Survey. '
          'Send yours by email or at Regulations.gov.'),
         ('1:00', 'end', 'End frame', ''),
     ],
-    'name_plate': 'Dustin Cathcart, Founder and Editor',
-    'step_head': 'The step',
+    'name_plate': NAME_PLATE,
+    # Apply 2, B32 (FE7-11; the design director's Spec 9.4): the caption a host cell shows, by its time. The words stand
+    # until the editor's cue list lands
+    'frame_caps': {'0:50': 'The Bureau that ran this survey'},
     'fail_frames': [
         ('0:00', 'logo', 'The lockmark animates to music for eight seconds', ''),
         ('0:08', 'host', 'Placeholder: Dustin Cathcart on camera', 'Hey everyone, welcome back.'),
@@ -919,8 +923,8 @@ R['16.13'] = {
                        'title frame, the title, the length, the finding in one sentence, Play and two links. ' + S04_FIGURES,
     'failure_caption': '<strong>Fails Rule 16.13.</strong> The player failed to load and the page offers nothing in its '
                        'place, so a reader gets no finding, no transcript and no link.',
-    'correct_alt': 'A video card: a Charcoal poster with the question Which age groups reported voting in 2024? and L8 at '
-                   'its corner; under it the title, the length 1:05, a one-sentence finding, a Play button and the links '
+    'correct_alt': 'A video card: a Newsprint poster with a Charcoal band at its foot, the question Which age groups '
+                   'reported voting in 2024? and L8 at its corner; under it the title, the length 1:05, a one-sentence finding, a Play button and the links '
                    'Read the transcript and Watch on YouTube.',
     'failure_alt': 'An empty dark box at video size with the words Video unavailable in small gray type, and nothing else.',
     'title_text': 'Which age groups reported voting in 2024?',
@@ -951,8 +955,8 @@ TOKENS = {
     '16.10': ['oa.color.surface.charcoal', 'oa.color.surface.newsprint', 'oa.type.label', 'oa.type.caption'],
     '16.11': ['oa.color.surface.charcoal', 'oa.color.text.primary.onCharcoal', 'oa.color.border.hairline.onNewsprint', 'oa.type.label'],
     '16.12': ['oa.type.bodySmall', 'oa.type.label', 'oa.color.border.hairline.onNewsprint'],
-    '16.13': ['oa.size.target.touch', 'oa.color.surface.charcoal', 'oa.color.text.primary.onCharcoal',
-              'oa.color.border.hairline.onCharcoal', 'oa.type.h4', 'oa.type.bodySmall', 'oa.type.label'],
+    '16.13': ['oa.size.target.touch', 'oa.color.surface.newsprint', 'oa.color.surface.charcoal',
+              'oa.color.text.primary.onNewsprint', 'oa.type.h4', 'oa.type.bodySmall', 'oa.type.label'],
 }
 RELATED = {
     '16.1': (['01', '02'], ['01.6', '01.8', '01.9', '01.10', '01.12', '02.9']),
@@ -1372,16 +1376,24 @@ VF = (f'.sb{{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 16px;alig
       f'.vf{{position:relative;aspect-ratio:16/9;border:1px solid var(--oa-color-border-strong);padding:10px;display:flex;'
       f'flex-direction:column;justify-content:space-between;gap:4px;overflow:hidden;{ty("label")};text-transform:none;letter-spacing:0}}'
       '.vf.dkf{background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal);border-color:var(--oa-color-surface-charcoal)}'
-      '.vf .slot{color:var(--oa-color-text-secondary-on-charcoal)}'
+      # Apply 2, B32 (FE7-11; the design director's Spec 9.4): a type cell takes the kit's own scheme, as chapter 23's
+      # frames are drawn: a Newsprint ground with its words in the primary ink on any stage; on a title or end cell a
+      # Charcoal band across the foot, edge to edge, in the wide frame's own share (232 of 1,080 px), with the frame's
+      # words 8 px over it and the note at the top left; a Newsprint name plate with a 1 px edge; a caption in a
+      # Charcoal box fitted round its words, centered, 8 px over the cell's foot
+      '.kf{background:var(--oa-color-surface-newsprint);color:var(--oa-color-text-primary-on-newsprint)}'
+      '.kf .slot{color:var(--oa-color-text-secondary-on-newsprint)}'
+      '.q{margin-top:auto}'
+      '.bn{margin:4px -10px -10px;aspect-ratio:1920/232;background:var(--oa-color-surface-charcoal)}'
       # DR-380 (board 2, B1; CB-M5): on the correct plate each cell drawn in type keeps 16:9 as its least height and grows
       # to hold its words at their own sizes: the step's label five lines at 19 px in a 200 px cell, as board 2's sketch
       # drew it (set inside the 16:9 box it would fall to 12.5 px, under the 13 px floor), and at a 1024 px window the
       # title and host cells, whose words ran 6 and 10 px past their boxes and were cut. With its overflow visible the box
       # is no scroll container, so its ratio's automatic minimum height is its content's (CSS Box Sizing 4)
       '.vfs{overflow:visible}'
-      '.np{align-self:flex-start;padding:2px 6px;background:var(--oa-color-surface-charcoal);color:var(--oa-color-text-primary-on-charcoal)}'
-      f'.ask{{align-self:flex-start;padding:6px 10px;{ty("ask")};background:var(--oa-color-action-ask-fill-on-newsprint);'  # quick check: the ask's own type, as Rule 18.2's button
-      f'color:var(--oa-color-action-ask-label-on-newsprint);box-shadow:inset 0 0 0 1px var(--oa-component-button-ask-keyline-on-newsprint)}}'
+      '.np{align-self:flex-start;padding:2px 6px;border:1px solid var(--oa-color-border-strong-on-newsprint)}'
+      '.cp{align-self:center;margin-bottom:-2px;padding:2px 6px;background:var(--oa-color-surface-charcoal);'
+      'color:var(--oa-color-text-primary-on-charcoal);text-align:center}'
       '.said{margin-top:8px}')
 
 
@@ -1400,15 +1412,16 @@ def frame(t, kind, label, said, r, grow=False):
         words = f'<p class="said sm">{said}</p>' if said else ''
         return (f'<div><p class="lab num">{t}</p><div class="mt8">{a21(A21_KEYS[kind], switch="none")}</div>'
                 f'{words}</div>')
-    if kind == 'title':
-        box = f'<div class="vf dkf"><span>{r["question"]}</span><span class="slot">{r["slot"]}</span></div>'
-    elif kind == 'end':
-        box = f'<div class="vf dkf"><span>{label}</span><span class="slot">{r["slot"]}</span></div>'
+    if kind in ('title', 'end'):
+        # Spec 9.4: the note at the top left, the frame's words over the band, the band across the foot
+        words = r['question'] if kind == 'title' else label
+        box = (f'<div class="vf kf"><span class="slot">{r["slot"]}</span><span class="q">{words}</span>'
+               '<span class="bn"></span></div>')
     elif kind == 'host':
-        box = f'<div class="vf"><span>{label}</span><span class="np">{r["name_plate"]}</span></div>'
-    elif kind == 'step':
-        box = (f'<div class="vf"><span class="sec">{r["step_head"]}</span>'
-               f'<span class="ask" data-red="working" data-red-job="ask">{label}</span></div>')
+        # the name plate the first time the host appears; where the cell's time names a caption, the caption in its place
+        capn = r.get('frame_caps', {}).get(t)
+        foot = f'<span class="cp">{capn}</span>' if capn else f'<span class="np">{r["name_plate"]}</span>'
+        box = f'<div class="vf kf"><span>{label}</span>{foot}</div>'
     elif kind == 'logo':
         box = f'<div class="vf dkf"><span>{label}</span></div>'
     else:
@@ -1430,7 +1443,9 @@ def s16_10_correct():
                 notes='The video is not made, so the plate carries the Illustrative label at its head; every figure is '
                       'chart S04’s (work/build/chart-kit/specs/s04.json). The 0:08 and 0:30 cells are the application '
                       f'kit’s A21 frames at 1920 by 1080 (views 1920-light-chart and 1920-light-gap), shown at {SB_PCT} '
-                      'percent. The step frame holds the view’s one working red.')
+                      'percent. The four cells drawn in type take the kit’s own scheme (Apply 2, FE7-11): Newsprint, a '
+                      'Charcoal band at the foot of the title and end cells, a Newsprint name plate, and the host again '
+                      'at 0:50 with its caption. No cell carries a red.')
 
 
 def s16_10_failure():
@@ -1535,11 +1550,14 @@ def s16_12_failure():
     return spec('s-16-12-failure', html, '16.12', r['failure_alt'], illustrative=True)
 
 
-CARD = (f'.vc{{max-width:540px}}.pst{{position:relative;aspect-ratio:16/9;background:var(--oa-color-surface-charcoal);'
-        f'color:var(--oa-color-text-primary-on-charcoal);padding:24px;display:flex;align-items:flex-end}}'
-        # CR-17 (chat 12): on a Charcoal stage the poster keeps its edge, 1 px of oa.color.border.hairline.onCharcoal; the
-        # guide scopes a plate's style to its stage (@scope), which carries the surface class, hence :scope
-        ':scope:where([class~="oa-surface-charcoal"]) .pst{box-shadow:0 0 0 1px var(--oa-color-border-hairline-on-charcoal)}'
+# Apply 2, B32 (FE7-11; the design director's Spec 9.4): the poster takes the storyboard's scheme, as chapter 23's title
+# frame is drawn: a Newsprint ground with a 1 px edge on any stage, the question in the primary ink, a Charcoal band
+# across the foot in the wide frame's own share (21.5 percent of its height, 12.1 percent of its width), and L8 in its
+# Newsprint-ground colors. The edge takes the place of CR-17's, which a Charcoal poster needed on a Charcoal stage
+CARD = (f'.vc{{max-width:540px}}.pst{{position:relative;aspect-ratio:16/9;background:var(--oa-color-surface-newsprint);'
+        f'color:var(--oa-color-text-primary-on-newsprint);border:1px solid var(--oa-color-border-strong);'
+        f'padding:24px 24px calc(12.1% + 16px);display:flex;align-items:flex-end}}'
+        '.pst::after{content:"";position:absolute;left:0;right:0;bottom:0;height:21.5%;background:var(--oa-color-surface-charcoal)}'
         f'.pq{{{ty("h3")};max-width:22rem;text-wrap:balance}}'
         '.l8{position:absolute;top:24px;right:24px;line-height:0}'
         f'.vt{{{ty("h4")};margin-top:16px;text-wrap:balance}}'
@@ -1556,7 +1574,7 @@ def s16_13_correct():
     r = R['16.13']
     l8 = ('<span class="l8"><img data-inline src="work/build/assets/identity/lockups/20261028_L8-Monogram-Master.svg" '
           'alt="Oath &amp; Action" width="48" height="17.3" data-red="signature" '
-          'style="color:var(--oa-color-text-primary-on-charcoal);--amp:var(--oa-color-identity-signature-on-charcoal)"></span>')
+          'style="color:var(--oa-color-text-primary-on-newsprint);--amp:var(--oa-color-identity-signature-on-newsprint)"></span>')
     html = (css(CARD) + f'<div class="w"><div class="vc"><div class="pst">{l8}<p class="pq">{r["title_text"]}</p></div>'
             f'<p class="vt">{r["title_text"]} {ILLUS}</p><p class="sm sec num mt8">{r["length"]}</p>'
             f'<p class="sm mt8">{r["summary"]}</p><div class="ctl">'

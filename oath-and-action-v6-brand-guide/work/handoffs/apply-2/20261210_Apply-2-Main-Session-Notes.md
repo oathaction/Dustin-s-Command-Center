@@ -26,3 +26,11 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. The main session's ans
 | The About page's "When we take a position" (rows 8.5, 8.6) | The page takes the guide's own sentences, word for word | The page is built from words the guide already holds (B03) |
 | The tracker's notes, how H.R. 7008 came to hold both parts (FE11-08 part c) | W8's words, with both dates (the rule agreed to on July 21, 2026; the bill passed on July 22) and its three sources. Where Apply 1's sentence "added on July 22" is reused in chapters 01, 02 or 20, it takes "in July 2026" or both dates | The record |
 | RL2-3 to RL2-6 | Register rows for chat 17, unmade | None is named by an answer; each belongs to the data refresh or the chart pass |
+
+## Answers to the data visualization lead's requests (its report, item 8), 16:32
+
+| Item | The main session's answer | Reason |
+|---|---|---|
+| Rule 12.7's "Place" row says the atlas locator is hidden on phones (A2-DV-6) | The row stays as it is. The board asks Dustin by name, with the words it would take, and Apply 3 makes it on his yes. Until then Rule 21.1's new Locator row cites Rule 12.7 for the drawing alone | His answer named Rule 21.1 (DR-478). A twin in an approved chapter changes only on his word, as Rule 14.20 did in Apply 1 (D5-49, DR-475) |
+| The storyboard's chart cells (FE7-01 against the design director's Spec 9.4) | The finding governs: the 0:08 cell draws one row built and the 0:30 cell all four. DD amends Spec 9.4, or writes the measured reason it cannot | The sentence is in the finding Dustin approved inside B32 |
+| The chart card's title (Spec 3.9 against DR-481) | The data visualization lead's contract C2 governs: the value sits in `card.placed`, the chart kit never reads it, and chapter 14's S95 plate stays byte for byte | DR-481: S95 grows on the card alone |

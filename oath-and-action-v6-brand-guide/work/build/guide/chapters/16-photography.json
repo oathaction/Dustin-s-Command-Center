@@ -726,7 +726,7 @@
       "title": "Make each video answer one question, from its title frame to its step.",
       "rule": [
         "Each video answers one question a viewer could ask, such as “Which age groups reported voting in 2024?” It takes one of two forms, Dustin on camera as host or his voice over charts and atlas views, and it may move between them. The first sentence spoken asks the question or answers it. Every chart on screen carries its source line for as long as it shows.",
-        "The video ends on a step a viewer can take, then the end frame. The first time Dustin appears, his name plate reads “Dustin Cathcart, Founder and Editor”. L8, the monogram, signs a landscape frame’s top corner (Rule 12.3). Chapter 23 draws the title frame, the end frame, the name plate and each platform’s safe areas."
+        "The video ends on a step a viewer can take, then the end frame. The first time Dustin appears, his name plate reads “Dustin Cathcart, Founder and Editor, Oath & Action”. L8, the monogram, signs a landscape frame’s top corner (Rule 12.3). Chapter 23 draws the title frame, the end frame, the name plate and each platform’s safe areas."
       ],
       "tokens": [
         "oa.color.surface.charcoal",
@@ -767,7 +767,7 @@
         },
         {
           "label": "Name plate",
-          "value": "“Dustin Cathcart, Founder and Editor”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions"
+          "value": "“Dustin Cathcart, Founder and Editor, Oath & Action”, the first time he appears; chapter 23 places it above the caption zone, clear of each platform’s buttons and the captions"
         },
         {
           "label": "Signature",
@@ -960,9 +960,9 @@
       ],
       "tokens": [
         "oa.size.target.touch",
+        "oa.color.surface.newsprint",
         "oa.color.surface.charcoal",
-        "oa.color.text.primary.onCharcoal",
-        "oa.color.border.hairline.onCharcoal",
+        "oa.color.text.primary.onNewsprint",
         "oa.type.h4",
         "oa.type.bodySmall",
         "oa.type.label"

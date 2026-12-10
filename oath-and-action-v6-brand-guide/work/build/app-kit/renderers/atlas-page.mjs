@@ -893,13 +893,12 @@ ${W} .wa-facts dd{margin:0}
 /* FE10-13 (the accessibility lead's R18): a 44 px target that moves nothing, and never over another target's drawn box.
    Chapter 18's code set gives a linked chip the target; on these pages it stays off every chip inside a sentence, a tag
    line, a stepper line or a cell of running words, where lines stand closer than 44 px, and goes on a chip that stands
-   alone: in the breadcrumb, a table's row head, an evidence row, a route's name, a heading, the loop's weakest step
-   and How to read's sample. Under 48em a connection's card sets its variables straight under its row head, so that
-   chip keeps its drawn box there. The two grade links in the status panel take the same target, 13 px above and below
-   their 19 px line */
+   alone: in the breadcrumb, a table's row head, an evidence row, a route's name, a heading and the loop's weakest
+   step. A chip later in the page draws over an earlier chip's target, so a row head's target never takes a press on a
+   chip in the cell under it (measured on every page at 1440 and 390 px). The two grade links in the status panel take
+   the same target, 13 px above and below their 19 px line */
 ${W} .oa-chip--link::after{content:none}
-${W} :is(.wa-crumbs li,.wa-rh,.wa-ev li,.wa-rt .n,.wa-bh,.ws-h3,.wa-mk,.wa-facts dd:not(.wa-stored))>.oa-chip--link::after{content:""}
-${under(BP.tablet, `${W} .wa-conns .wa-rh>.oa-chip--link::after{content:none}`)}
+${W} :is(.wa-crumbs li,.wa-rh,.wa-ev li,.wa-rt .n,.wa-bh,.ws-h3,.wa-facts dd:not(.wa-stored))>.oa-chip--link::after{content:""}
 ${W} .wa-facts dd:not(.wa-stored)>a:not(.oa-chip){position:relative}
 ${W} .wa-facts dd:not(.wa-stored)>a:not(.oa-chip)::after{content:"";position:absolute;inset:-13px 0}
 ${W} .wa-ticks line,.wa-sym.wa-ticks line{stroke:var(--oa-color-graphic-essential);stroke-width:2px}
@@ -1174,6 +1173,13 @@ ${W} .wa-reach a{display:inline-flex;align-items:center;min-height:var(--oa-size
 ${W} .wa-answer>.wa-reach+*{margin-top:16px !important}
 ${W} .wa-ah{margin:0;${type_css('h4')}}${W} .wa-ah .lab{display:block}
 ${W} .wa-answer>*+*{margin-top:12px !important}
+/* FE10-05, the atlas's part (the accessibility lead's R9): in a contrast theme every drawing takes the system's own
+   colors. The atlas's marks read three tokens for their lines, fills and cut-outs; here those tokens are the system's
+   text and ground on the page and inside every panel that sets them for Charcoal, so a tick, a grade line, a record
+   square or a locator box on a panel the system has turned white stands in the system's ink. The key's line samples are
+   boxes with a ground, which a contrast theme would blank, so they keep their own. Nothing changes outside forced colors */
+@media (forced-colors: active){.ws.wa,.ws.wa :is(.oa-surface-charcoal,.wa-sband--c48,.wa-rband,.wa-crumbs,.wa-headon thead :is(.ln,.rs)){--oa-color-graphic-essential:CanvasText;--oa-color-graphic-subtle:CanvasText;--oa-color-surface:Canvas}
+ .ws.wa .wa-ks{forced-color-adjust:none}}
 ${fig_css}
 `;
 }

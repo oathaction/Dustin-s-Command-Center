@@ -18,7 +18,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, fluid_cqi, mark, touch, type_css } from '../lib.mjs';
 import { chart_figure, res_switch_css, sprite } from './web-page.mjs';
-import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, set_icon, set_rules, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
+import { UTILITY_SPRITE, close_on_widen_js, copy_button, copy_js, copy_status, download_row, masthead, masthead_css, masthead_js, set_icon, set_rules, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
 
 export const type = 'web-site';
 const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
@@ -82,6 +82,12 @@ const kick = (k) => (Array.isArray(k) ? k : [k, null]);
 // ---------------------------------------------------------------------------------------------------------------- style
 // Rule 18.8's disclosure as the home page's cards draw it (details and summary), from chapter 18's own file
 const DISCLOSURE_CSS = () => set_rules('disclosure', ['oa-disclosure', 'oa-disclosure-summary', 'oa-disclosure-label', 'oa-disclosure-chevron', 'oa-disclosure-body']);
+// Apply 2 (B09): Rule 18.14's download and Rule 18.13's copy button on the Act page, from chapter 18's own files. What a
+// frame draws rides with the plates' style; what only a press shows (the status line, its marks, the field a blocked copy
+// leaves) rides with the working page alone
+const AIDS_CSS = () => set_rules('download', ['oa-download-row', 'oa-download', 'oa-download-label', 'oa-download-icon'])
+  + '\n' + set_rules('copy', ['oa-copy', 'oa-copy-button', 'oa-copy-icon', 'oa-copy-vh']);
+const AIDS_PAGE_CSS = () => set_rules('copy', ['oa-copy-status', 'oa-copy-words', 'oa-copy-mark', 'oa-copy-mark--ok', 'oa-copy-fallback']);
 const g = (k) => `--c:var(--oa-layout-grid-${k}-columns);--g:var(--oa-layout-grid-${k}-gutter);--m:var(--oa-layout-grid-${k}-margin)`;
 const at = (em, body) => `@container ws (min-width: ${em}em){${body}}`;
 // W2 (the accessibility lead's walk): a rule for the dark page, chosen or by the device, keyed as tokens.css keys the dark
@@ -221,14 +227,12 @@ ${at(BP.tablet, '.ws-main{padding-top:48px}')}
    then, where the pillar row runs to more than one line (under 90em), the step line with the take-part disc in the text's
    ink, a hairline under it. Neither is a heading. main takes no top padding on the home page: the promise makes the space */
 .ws-main.ws-main--home{padding-top:0}
-.ws-promise{${type_css('intro')};text-wrap:pretty;color:var(--oa-color-text-primary);margin:24px 0 16px !important}
+.ws-promise{margin:24px 0 16px !important}
 ${at(BP.desktop, '.ws-promise{grid-column:1/9}')}
 ${at(BP.wide, '.ws-promise{margin-bottom:24px !important}.ws-now-w{display:none}')}
-.ws-now{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;${type_css('body-small')};color:var(--oa-color-text-primary);border-bottom:1px solid var(--oa-color-border-hairline);padding-bottom:3px;margin:0 0 24px !important}
+.ws-now{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;border-bottom:1px solid var(--oa-color-border-hairline);padding-bottom:3px;margin:0 0 24px !important}
 .ws-now .tpm{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px}
 .ws-now b{font-weight:var(--oa-font-weight-bold)}
-.ws-now .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('ui')};text-decoration-thickness:1px;text-underline-offset:.2em}
-.ws-now .go:hover{text-decoration-thickness:2px}
 .ws-home{row-gap:48px}
 .ws-sec{display:block;min-width:0}
 /* Apply 2 (B01 and B02; the design director's Spec 1.3 and 2.3 on the accessibility lead's R3): a pillar's cell holds its
@@ -244,7 +248,7 @@ ${at(BP.wide, '.ws-promise{margin-bottom:24px !important}.ws-now-w{display:none}
 .ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .ws .ws-cell-a:focus-visible{outline:none}
 .ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
-.ws-cell .ws-cell-l{grid-column:1/-1;grid-row:2;${type_css('body-small', { lh: '24px' })};color:var(--oa-color-text-primary);text-wrap:balance;margin:-10px 0 0 60px}
+.ws-cell .ws-cell-l{grid-column:1/-1;grid-row:2;color:var(--oa-color-text-primary);text-wrap:balance;margin:-10px 0 0 60px}
 /* the arrow to the next pillar: straight after the word, 12 px from it, centered on the word's line box and pointing
    down, wherever the next cell stands under this one; on the seam between two cells that stand side by side, where it
    takes the cell's own ground on its 24 px box, so the focus ring stops clean at each side of it */
@@ -257,7 +261,7 @@ ${at(BP.wide, '.ws-promise{margin-bottom:24px !important}.ws-now-w{display:none}
 .ws-card h3 a{--pad:max(0px, calc((var(--oa-size-target-touch) - 1lh) / 2));display:block;padding-block:var(--pad);margin-block:calc(-1 * var(--pad));text-decoration:none}
 .ws-card h3 a:hover,.ws-card h3 a:focus-visible{text-decoration:underline;text-decoration-thickness:2px}
 .ws-card .dek{${type_css('body-small')};text-wrap:pretty}
-.ws-card .st{${type_css('body-small')}}
+.ws-card .st,.ws-now,.ws-cell-l,.ws-trk-w ol{${type_css('body-small')}}
 .ws-card .ws-trk svg{display:block;max-width:100%;height:auto}
 /* Apply 2 (FE6-18, FE10-07): a tracker's discs and numerals grow together with the reader's text size: the drawing is as
    wide in rem as its artboard is in px at the default size, and its numerals are set in the drawing's own units */
@@ -266,8 +270,8 @@ ${TRACK_WS.map((w) => `.ws-card .ws-trk svg[width="${w}"]{width:${w / 16}rem}`).
 .ws-card .st b{font-weight:var(--oa-font-weight-bold)}
 .ws-card .dt,.ws-card .src{${type_css('caption')};color:var(--oa-color-text-secondary)}
 .ws-card .dt+.src{margin-top:8px !important}
-.ws-card .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('ui')};text-decoration-thickness:1px;text-underline-offset:.2em}
-.ws-card .go:hover{text-decoration-thickness:2px}
+.ws .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('ui')};text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws .go:hover{text-decoration-thickness:2px}
 ${at(BP.tablet, `.ws-cell{min-height:112px;padding:32px 24px}.ws-cell h2{font-size:1.375rem;line-height:32px}.ws-cell .ws-cell-l{margin-top:-8px}.ws-card{padding-top:32px}`)}
 /* Apply 2 (B02; Spec 2.6): from 64em the cards of one line share one set of rows (the cell, then the card's eight: kicker,
    headline, dek, tracker, status, the steps in words, date line, source or link), so each part starts level with the same
@@ -296,7 +300,8 @@ ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
 .ws-card>.ws-trk-w{margin-top:0 !important}
 .ws-card>.ws-trk-w:not([open]){margin-bottom:-10px}
 .ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
-.ws .ws-trk-w ol{${type_css('body-small')};margin:0;padding-left:1.4em}
+.ws .ws-trk-w ol{margin:0;padding-left:1.4em}
+.ws .ws-trk-w ol+p{margin-top:8px !important}
 /* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
    system's ground; these three take the system's text color there */
 @media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
@@ -329,6 +334,15 @@ ${at(BP.wide, `.ws-atlas .intro{grid-column:1/8}.ws-atlas .pair .ws-qs{grid-colu
 .ws-open-col .ws-kick+.ws-h1{margin-top:24px !important}
 .ws-open-col .ws-h1+*{margin-top:32px !important}
 .ws-intro{${type_css('intro')};text-wrap:pretty}
+/* Apply 2 (B09; Spec 6.1 and 6.2, R7): "In short", a paragraph straight after the headline with its label run in, a 2 px
+   rule on its left; under 64em it stands in the intro's place, with one link to the steps 12 px under it */
+.ws-short,.ws .ws-post{border-left:2px solid var(--oa-color-border-strong);padding-left:20px}
+.ws-short b{font-weight:var(--oa-font-weight-bold)}
+.ws-open-col>.ws-tosteps{margin-top:12px !important}
+${under(BP.desktop, '.ws-has-short>.ws-intro{display:none}')}
+${at(BP.desktop, '.ws-tosteps{display:none}')}
+/* Spec 6.5: the label over a last section's heading, under the hinge divider */
+.ws-wycd+.ws-h2{margin-top:0 !important}
 .ws-checked{${type_css('caption')};color:var(--oa-color-text-secondary)}
 .ws-by{display:flex;flex-wrap:wrap;column-gap:24px;align-items:baseline;padding-top:16px;border-top:1px solid var(--oa-color-border-hairline)}
 .ws-by .nm{${type_css('ui')}}
@@ -414,7 +428,7 @@ ${under(BP.desktop, '.ws-art .ws-count{margin-top:32px}.ws-art .ws-count+.ws-lea
 .ws-addr{${type_css('caption')};color:var(--oa-color-text-secondary);overflow-wrap:anywhere;margin-top:12px !important}
 .ws-doc{padding:24px}
 ${at(BP.tablet, '.ws-doc{padding:32px}')}
-.ws-doc .lab{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}
+.ws-doc .lab,.ws-wycd{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}
 .ws-doc .parts{${type_css('body-small')};color:var(--oa-color-text-primary);list-style:none;padding:0;margin:0}
 ${at(BP.tablet, '.ws-doc .parts{display:flex;flex-wrap:wrap}.ws-doc .parts li+li::before{content:"·" / "";margin-inline:8px}')}
 .ws-runin{font-weight:var(--oa-font-weight-semibold)}
@@ -466,16 +480,46 @@ ${at(BP.tablet, '.ws-stepbox{padding:32px}')}
 `;
 }
 
-// Apply 2 (FE6-12): the working page on paper. The parts' navigation, Menu, the skip link, the theme switch and the footer's
-// lists go; the wordmark, the headline, the steps and both asks with their addresses stay; each outside link prints its
-// address after its words, the asks excepted, since each ask prints its address under it. A guide frame is a picture of
-// the screen, so this block rides with the export page alone (export_css) and never with the plates' style.
+// the website's own rules over chapter 18's sets. They follow the sets' rules in the sheet and outrank them by .ws
+const AIDS_OWN_CSS = `
+/* Apply 2 (B09; the design director's Spec 6.3): the calendar download under an ask's address, drawn quiet on its panel,
+   so the red ask stays the panel's one filled control: no fill and no edge, its words in the panel's ink, underlined */
+.ws .oa-download-row{margin:8px 0 0}
+.ws .oa-download,.ws .oa-download[href]:hover{background:transparent;border-color:transparent;padding-inline:0;color:var(--oa-color-text-primary);text-decoration:none}
+.ws .oa-download-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws .oa-download:hover .oa-download-label{text-decoration-thickness:2px}
+/* Spec 6.4: the mailing address on its own lines, set apart from the running text by the rule "In short" takes, with
+   Rule 18.13's button 12 px under it */
+.ws .ws-mailbox{margin-top:16px;max-width:var(--oa-layout-measure-body-ideal)}
+.ws .ws-post{margin:0 0 12px !important}
+.ws .ws-mailbox+.ws-p{margin-top:16px !important}
+`;
+// Apply 2 (FE6-12; the accessibility lead's R8): the working page on paper. Hidden: the skip link, the parts' navigation,
+// Menu and its dialog, the footer's lists with the theme switch, the copy button and its status line, the calendar
+// download and the phone's link to the steps. Kept: the wordmark, the headline, "In short" or the intro as the paper's
+// width shows, the steps, both asks with their addresses, the mailing address, the source lines and the footer's strip.
+// Each outside link prints its address after its words, the asks excepted, since each ask prints its address under it.
+// The page prints its own grounds and inks (print-color-adjust is inherited), so a Charcoal panel keeps its fill under
+// its pale words and a tracker's discs and the take-part mark stay on the paper. Every disclosure prints open: the script
+// opens each closed one before the print and closes it after, and a browser that knows ::details-content shows a closed
+// one's words with no script. A guide frame is a picture of the screen, so this block rides with the export page alone
+// (export_css), never with the plates' style.
 const PRINT_CSS = `
-@media print{.ws-skip,.ws .oa-masthead-nav,.ws .oa-masthead-menu,.ws .oa-masthead-dialog,.ws .oa-theme,.ws-foot-lists{display:none !important}
+@media print{html{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.ws-skip,.ws .oa-masthead-nav,.ws .oa-masthead-menu,.ws .oa-masthead-dialog,.ws-foot-lists,.ws .oa-copy-button,.ws .oa-copy-status,.ws .oa-download-row,.ws-tosteps{display:none !important}
 .ws-foot{margin-top:48px}
 .ws a[href^="http"]:not(.ws-ask)::after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-weight:var(--oa-font-weight-regular)}
 .ws a[href^="http"] svg{display:none}}
+@media print{.ws details::details-content{content-visibility:visible}}
 `;
+const PRINT_JS = `(function () {
+  var shut = [];
+  window.addEventListener('beforeprint', function () {
+    shut = [].slice.call(document.querySelectorAll('.ws details:not([open])'));
+    shut.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () { shut.forEach(function (d) { d.open = false; }); shut = []; });
+})();`;
 
 // ---------------------------------------------------------------------------------------------------------------- parts
 const use = (id, px, cls = '', extra = '') => `<svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''}${extra}><use href="#oa-sym-${id}"/></svg>`;
@@ -623,11 +667,12 @@ function card_tracker(t, marks, w) {
   if ((t.pending || []).length) return '';
   return `<div class="ws-trk">${marks.rows[`${t.kind}:${w || 'page'}`]}</div>`;
 }
-function steps_words(t, marks, label) {
+// notes: a paragraph under the steps, for what the record holds behind a step (the Track card's, FE11-08 part c)
+function steps_words(t, marks, label, notes) {
   if ((t.pending || []).length) return '';
   const say = t.steps.map((x) => `<li>Step ${x.n}, ${esc(x.name)}: ${esc(STEP_SAY(marks.words, ch11_state(x)))}.</li>`).join('');
   return `<details class="oa-disclosure ws-trk-w"><summary class="oa-disclosure-summary"><span class="oa-disclosure-label">${esc(label)}</span>${set_icon('disclosure', 'oa-disclosure-chevron')}</summary>`
-    + `<div class="oa-disclosure-body"><ol>${say}</ol></div></details>`;
+    + `<div class="oa-disclosure-body"><ol>${say}</ol>${notes ? `<p>${esc(notes)}</p>` : ''}</div></details>`;
 }
 
 function home_main(A, figs, pid, cols, marks, w) {
@@ -641,9 +686,10 @@ function home_main(A, figs, pid, cols, marks, w) {
       + `<p class="ws-cell-l" id="${pid}-p${i}-l">${esc(p.line)}</p>` + (i < 3 ? use('u-arrow-24px', 24, 'ar') : '') + `</div>`
       + `<div class="ws-card">${kicker(p.kicker, p.symbol)}<h3><a href="${esc(p.href)}">${esc(p.headline)}</a></h3>`
       + `<p class="dek">${esc(p.dek)}</p>` + (p.tracker ? card_tracker(p.tracker, marks, w) : '') + st
-      + (p.tracker ? steps_words(p.tracker, marks, A.steps_label) : '')
+      + (p.tracker ? steps_words(p.tracker, marks, A.steps_label, p.notes) : '')
       + (p.dateline ? `<p class="dt">${esc(p.dateline)}</p>` : '')
-      + (p.source ? `<p class="src">${esc(p.source)}</p>` : '')
+      // Apply 2 (B02; Spec 2.5): a card prints its short source line; the whole line stands on the piece's own page
+      + (p.source_short || p.source ? `<p class="src">${esc(p.source_short || p.source)}</p>` : '')
       + (p.link ? `<a class="go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '')
       + `</div></section>`;
   }).join('');
@@ -659,7 +705,7 @@ function home_main(A, figs, pid, cols, marks, w) {
   // Apply 2 (B01; R5): the promise first in main, then the step line; neither is a heading. The disc is the take-part disc
   // in the text's ink, a drawing, so a contrast theme keeps it
   const sl = A.step_line;
-  const promise = `<div class="ws-g"><p class="ws-promise">${esc(A.promise)}</p></div>`
+  const promise = `<div class="ws-g"><p class="ws-intro ws-promise">${esc(A.promise)}</p></div>`
     + `<div class="ws-g ws-now-w"><p class="ws-now"><span><svg class="tpm" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/></svg>`
     + `<b>${esc(sl.bold)}</b> ${esc(sl.words)}</span><a class="go" href="${esc(sl.link[1])}">${esc(sl.link[0])}</a></p></div>`;
   return `${promise}<div class="ws-g ws-home">${secs}<div class="ws-atlas-w" style="grid-column:1/-1">${atlas.replace('class="pair"', 'class="pair"')}</div></div>`;
@@ -687,7 +733,8 @@ function article_main(A, figs, pid, cols) {
     + s.blocks.reduce((acc, b) => { if (b.chart) acc.push({ fig: b.chart }); else if (acc.length && acc[acc.length - 1].ps) acc[acc.length - 1].ps.push(b); else acc.push({ ps: [b] }); return acc; }, [])
       // DD-5, 11.2: the closing step (the paragraph that ends on B) stands in a step box, the section's one dark panel
       .map((g, j) => (g.fig ? (j === 0 ? `<div class="ws-body"><h2 class="ws-h2" id="${pid}-s${i}">${esc(s.heading)}</h2></div>` : '') + figure(figs[g.fig], pid, cols ? cols.figure : null)
-        : `<div class="ws-body">${j === 0 ? `<h2 class="ws-h2" id="${pid}-s${i}">${esc(s.heading)}</h2>` : ''}${g.ps.filter((b) => !b.end_mark).map(paragraph).join('')}</div>`
+        // Apply 2 (B09, FE1-05; Spec 6.5): a section that carries a label opens on the hinge divider, the label over its heading
+        : `<div class="ws-body">${j === 0 ? (s.label ? `<div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div><p class="ws-wycd">${esc(s.label)}</p>` : '') + `<h2 class="ws-h2" id="${pid}-s${i}">${esc(s.heading)}</h2>` : ''}${g.ps.filter((b) => !b.end_mark).map(paragraph).join('')}</div>`
           + g.ps.filter((b) => b.end_mark).map((b) => `<div class="ws-body ws-stepbox-w"><div class="ws-stepbox oa-surface-charcoal ws-panel">${paragraph(b)}</div></div>`).join(''))
         + (j === 0 && s.key === 'Count' ? fact : '')).join('')
     + (i === A.sections.length - 1 ? `<div class="ws-body"><p class="ws-src">${esc(A.def_source)}</p></div>` : '')
@@ -720,12 +767,21 @@ function act_main(A, figs, pid, cols, marks) {
   // reached and 1 px after the current one
   const steps = shown.map((x, i) => `<li class="${x.state}${shown[i + 1] && shown[i + 1].state !== 'ahead' ? ' on' : ''}">${pending ? '' : `<span class="mkw">${marks.steps[x.n]}</span>`}`
     + `<span><span class="nm"><span class="vh">Step ${x.n}: </span>${esc(x.name)}</span><span class="sw">${esc(sw[x.state] || '')}</span>${x.note ? `<span class="nt">${esc(x.note)}</span>` : ''}</span></li>`).join('');
+  // Apply 2 (B09; R7, Spec 6): the working page's steps answer to #comment, the address the home page's link has always
+  // used; under each ask's address the calendar download (FE6-16), and under the first one a link to the steps (FE6-11)
+  const cid = pid === 'site' ? 'comment' : `${pid}-comment`;
+  const dl = A.calendar ? download_row({ href: A.calendar.file, name: A.calendar.file, label: A.calendar.label_html }) : '';
+  const to_steps = A.ask.steps_link ? `<p><a class="go" href="#${cid}">${esc(A.ask.steps_link)}</a></p>` : '';
   const status = `<div class="ws-status oa-surface-charcoal ws-panel"><p class="lab">${esc(S.label)}</p><ol class="ws-steps${pending ? ' ws-steps--words' : ''}" start="${shown[0].n}">${steps}</ol>`
-    + `<div class="ws-box"><p>${runs(S.box)}</p><p class="lab ws-ask-lab">${esc(A.comment.panel_label)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p></div></div>`;
+    + `<div class="ws-box"><p>${runs(S.box)}</p><p class="lab ws-ask-lab">${esc(A.comment.panel_label)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p>${dl}${to_steps}</div></div>`;
   const by = `<p class="ws-by"><span class="nm">${esc(A.byline[0])}</span><time datetime="${esc(A.byline[2])}">${esc(A.byline[1])}</time></p>`;
   // specs 13.1 (chat 12, CR-12): the heading's last two words held together, so no line of it holds one word
-  const head = `<div class="ws-g ws-head"><div class="ws-op ws-open-col">${pillar_row(A.current)}${kicker(A.kicker)}<h1 class="ws-h1">${join_last(A.headline)}</h1>`
-    + `<p class="ws-intro">${esc(A.intro)}</p></div>${status}<div class="ws-op ws-open-col ws-op2"><p class="ws-checked">${esc(A.checked)}</p>${by}</div></div>`;
+  // "In short" straight after the headline, a paragraph with its label run in (R7.1); under 64em it stands in the intro's
+  // place and the link to the steps follows it (Spec 6.2)
+  const short = A.short ? `<p class="ws-p ws-short"><b>${esc(A.short.label)}:</b> ${esc(A.short.text)}</p>` : '';
+  const phone_link = A.short && A.short.link ? `<p class="ws-tosteps"><a class="go" href="#${cid}">${esc(A.short.link)}</a></p>` : '';
+  const head = `<div class="ws-g ws-head"><div class="ws-op ws-open-col${short ? ' ws-has-short' : ''}">${pillar_row(A.current)}${kicker(A.kicker)}<h1 class="ws-h1">${join_last(A.headline)}</h1>`
+    + `${short}<p class="ws-intro">${esc(A.intro)}</p>${phone_link}</div>${status}<div class="ws-op ws-open-col ws-op2"><p class="ws-checked">${esc(A.checked)}</p>${by}</div></div>`;
   const P = A.proposal;
   // specs 13.2 (chat 12, CR-14): a paragraph that opens on a short sentence of its own ("The request.") sets it as a run-in
   // head at 600, then a space and the sentence after it at 400
@@ -741,13 +797,19 @@ function act_main(A, figs, pid, cols, marks) {
     + figure(figs[P.chart], pid, cols ? cols.figure : null) + `</section>`;
   const C = A.comment;
   const glance = `<table class="ws-glance"><tbody>${C.glance.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
-  const comm = `<section class="ws-g" data-oa-section="Comment" aria-labelledby="${pid}-comment">`
+  // Spec 6.4, R7.5: the mailing address on its own lines, the lines parted by line ends as well as breaks, so the button
+  // copies four lines; a paragraph and no address element, which HTML keeps for the page's own author
+  const mail = C.mail_lines
+    ? `<p class="ws-p">${esc(C.mail_lead)}</p><div class="oa-copy ws-mailbox" data-oa-copy><div class="oa-copy-row"><p class="oa-copy-value ws-p ws-post" translate="no">${C.mail_lines.map(esc).join('<br>\n')}</p>`
+      + `${copy_button({ label: C.copy, said: C.copy_said })}</div>${copy_status()}</div><p class="ws-p ws-sec-end">${esc(C.mail_after)}</p>`
+    : `<p class="ws-p ws-sec-end">${esc(C.mail)}</p>`;
+  const comm = `<section class="ws-g" data-oa-section="Comment" aria-labelledby="${cid}">`
     + `<div class="ws-body"><div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div>`
-    + `<h2 class="ws-h2 ws-h2--tight" id="${pid}-comment">${esc(C.heading)}</h2>`
+    + `<h2 class="ws-h2 ws-h2--tight" id="${cid}" tabindex="-1">${esc(C.heading)}</h2>`
     + `<ol class="ws-ol">${C.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>`
     // DD-4, 10.5: the comment panel right after the steps, so it stands in the section's opening screen
-    + `<div class="ws-cpanel oa-surface-charcoal ws-panel"><p class="lab">${esc(C.panel_label)}</p><p class="line">${esc(C.deadline)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p></div>`
-    + `<div class="ws-body"><p class="ws-p ws-sec-end">${esc(C.mail)}</p><h3 class="ws-h3">${esc(C.others_heading)}</h3><p class="ws-p ws-sec-end">${esc(C.others)}</p>`
+    + `<div class="ws-cpanel oa-surface-charcoal ws-panel"><p class="lab">${esc(C.panel_label)}</p><p class="line">${esc(C.deadline)}</p>${ask(A)}<p class="ws-addr">${esc(A.ask.address)}</p>${dl}</div>`
+    + `<div class="ws-body">${mail}<h3 class="ws-h3">${esc(C.others_heading)}</h3><p class="ws-p ws-sec-end">${esc(C.others)}</p>`
     + `<h3 class="ws-h3">${esc(C.glance_heading)}</h3>${glance}<p class="ws-checked ws-glance-checked">${esc(C.checked)}</p>`
     + `<ul class="ws-links">${C.links.map(([w, h]) => `<li>${out_link(w, h, '', A.ask.hidden || '(another site)', true)}</li>`).join('')}</ul></div></section>`;
   return `<article class="ws-act">${head}${prop}${comm}</article>`;
@@ -793,6 +855,29 @@ export function site_head({ pid, parts, site, sw, theme_for = null, home_page = 
   if (width) head = frame_masthead(head, width, open);
   if (theme_for) head = head.replace(/\saria-controls="([^"]+)"/, ' aria-controls="$1"');
   return head;
+}
+
+// Apply 2 (B09, FE6-16): a calendar file (RFC 5545) for one moment: its title, its notes, its address. c: { title, notes,
+// start_utc: 'YYYYMMDDTHHMMSSZ', url, uid }; stamp: the day the file was made, YYYYMMDD. Text is escaped as the format
+// asks, each line ends CRLF, and a line past 75 octets folds onto the next behind one space, never inside a character.
+export function calendar_file(c, stamp) {
+  const text = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const fold = (line) => {
+    const out = [];
+    let cur = '', n = 0;
+    for (const ch of line) {
+      const b = Buffer.byteLength(ch);
+      if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; n = 0; }
+      cur += ch; n += b;
+    }
+    out.push(cur);
+    return out.join('\r\n ');
+  };
+  if (!/^\d{8}T\d{6}Z$/.test(c.start_utc)) throw new Error(`the calendar file's moment ${c.start_utc} is not a UTC date and time`);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Oath & Action//Application kit//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:${c.uid}`, `DTSTAMP:${stamp}T000000Z`, `DTSTART:${c.start_utc}`, `DTEND:${c.start_utc}`,
+    `SUMMARY:${text(c.title)}`, `DESCRIPTION:${text(c.notes)}`, `URL:${c.url}`, 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR']
+    .map(fold).join('\r\n') + '\r\n';
 }
 
 // ---------------------------------------------------------------------------------------------------------------- render
@@ -887,23 +972,36 @@ export async function render(spec) {
     const style = vh ? ` style="--ws-vh:${vh}px"` : '';
     return `<div class="ws${open ? ' ws-open' : ''}" id="${pid}"${theme_for ? ` data-oa-theme="${theme}"` : ''}${style} data-oa-application="${esc(spec.id)}"><div class="ws-in">${inner}</div></div>`;
   };
+  // Apply 2 (B09, FE6-16; R7.4, F9): the calendar file, a new export under today's date (the content file's
+  // new_export_date and calendar_name); its size, as built, goes into the download's name as Rule 18.14 rounds it
+  const files = [];
+  if (pw.calendar) {
+    if (!spec.calendar_name || !spec.new_export_date) throw new Error(`${spec.id}: its words carry a calendar file, and its content file names no calendar_name and new_export_date`);
+    const file = `${spec.new_export_date}_${spec.calendar_name}.ics`;
+    const content = calendar_file(pw.calendar, spec.new_export_date);
+    const size = `${Math.max(1, Math.round(Buffer.byteLength(content) / 1000)).toLocaleString('en-US')} KB`;
+    pw.calendar = { ...pw.calendar, file, label_html: esc(pw.calendar.label).replace('{size}', size.replace(' ', '&nbsp;')) };
+    files.push({ file, content, format: 'ics', platform: 'website.page_1440', size, note: 'the comment deadline as a calendar file; the Act page links it under each ask' });
+  }
   const kit_css = Object.values(figs)[0] ? Object.values(figs)[0].css : '';
   const syms = [...UTILITY_SPRITE, 'oa-sym-u-arrow-16px', 'oa-sym-u-arrow-24px', ...PILLAR_SYMS.flatMap((x) => [`oa-sym-${x}`, `oa-sym-${x}-24px`]),
     ...(pw.symbol ? [`oa-sym-${pw.symbol}`, `oa-sym-${pw.symbol}-24px`] : []),
     ...((pw.pillars || []).some((p) => p.tracker) ? ['oa-sym-u-chevron-24px'] : []),   // the disclosure under a tracker
+    ...(pw.calendar ? ['oa-sym-u-download-24px'] : []),
+    ...((pw.comment || {}).mail_lines ? ['oa-sym-u-copy-24px', 'oa-sym-u-success-16px', 'oa-sym-u-error-16px'] : []),
     ...((pw.pillars || []).filter((p) => p.symbol).flatMap((p) => [`oa-sym-${p.symbol}`, `oa-sym-${p.symbol}-24px`]))];
   return {
     id: spec.id, type, page, part: spec.part || 'page', title: pw.title, words_from: W.__from,
     // Apply 2 (FE1-04, FE6-06): how many end marks the page's words ask for; the kit counts the ones a reader sees
     end_marks: (spec.part || 'page') === 'page' ? (pw.sections || []).flatMap((s) => s.blocks || []).filter((b) => b.end_mark).length : null,
     // chapter 11's mark style (MARK_CSS), each selector held inside a website page, with the marks' colors on their holders
-    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS() + '\n'
+    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS() + '\n' + AIDS_CSS() + '\n' + AIDS_OWN_CSS + '\n'
       + (marks.css ? marks.css.replace(/\.mk\b/g, '.ws .mk') + `.ws-trk,.ws-steps{${MARK_VARS}}` : ''),
     // the guide shell's 1x and 2x icon switch (DR-179), which the guide's page already carries and an export page needs
-    export_css: res_switch_css() + PRINT_CSS,
+    export_css: res_switch_css() + '\n' + AIDS_PAGE_CSS() + PRINT_CSS,
     kit_css, figs, sprite: sprite([...new Set(syms)]),
-    body, widths: spec.widths, views: spec.views,
-    scripts: { head: switch_head_js(), tail: [masthead_js(), switch_js(), close_on_widen_js(NAV_BP)].join('\n') },
+    body, widths: spec.widths, views: spec.views, files,
+    scripts: { head: switch_head_js(), tail: [masthead_js(), switch_js(), close_on_widen_js(NAV_BP), ...((pw.comment || {}).mail_lines ? [copy_js()] : []), PRINT_JS].join('\n') },
     head_extra: '',
     plate: { head: spec.plate_head, line: spec.plate_line },
   };

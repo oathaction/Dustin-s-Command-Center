@@ -21,9 +21,9 @@
   "chapter": "16",
   "rule": "16.10",
   "width_px": null,
-  "alt": "A storyboard of six video frames with their times and words: the title frame with the question at 0:00; Dustin on camera with his name plate at 0:03; at 0:08 and 0:30, chart S04 with its source line under it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; the step at 0:50; the end frame at 1:00.",
+  "alt": "A storyboard of six video frames with their times and words: the title frame with the question at 0:00; Dustin on camera with his name plate at 0:03; at 0:08 and 0:30, chart S04 with its source line under it and the captions on a Charcoal band, the 0:30 captions saying the gap grew from 23 points to 27; Dustin on camera again at 0:50, with a caption; the end frame at 1:00.",
   "illustrative": true,
-  "notes": "The video is not made, so the plate carries the Illustrative label at its head; every figure is chart S04’s (work/build/chart-kit/specs/s04.json). The 0:08 and 0:30 cells are the application kit’s A21 frames at 1920 by 1080 (views 1920-light-chart and 1920-light-gap), shown at 10 percent. The step frame holds the view’s one working red.",
+  "notes": "The video is not made, so the plate carries the Illustrative label at its head; every figure is chart S04’s (work/build/chart-kit/specs/s04.json). The 0:08 and 0:30 cells are the application kit’s A21 frames at 1920 by 1080 (views 1920-light-chart and 1920-light-gap), shown at 10 percent. The four cells drawn in type take the kit’s own scheme (Apply 2, FE7-11): Newsprint, a Charcoal band at the foot of the title and end cells, a Newsprint name plate, and the host again at 0:50 with its caption. No cell carries a red.",
   "readable": true
  },
  "s-16-10-failure": {
@@ -75,7 +75,7 @@
   "chapter": "16",
   "rule": "16.13",
   "width_px": null,
-  "alt": "A video card: a Charcoal poster with the question Which age groups reported voting in 2024? and L8 at its corner; under it the title, the length 1:05, a one-sentence finding, a Play button and the links Read the transcript and Watch on YouTube.",
+  "alt": "A video card: a Newsprint poster with a Charcoal band at its foot, the question Which age groups reported voting in 2024? and L8 at its corner; under it the title, the length 1:05, a one-sentence finding, a Play button and the links Read the transcript and Watch on YouTube.",
   "illustrative": true,
   "notes": "Controls drawn as text, since nothing can load in the guide; L8 from its master, 48 px wide, 24 px in from the poster’s top and right edges (Rule 12.3).",
   "readable": true

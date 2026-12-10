@@ -93,6 +93,32 @@ export function set_icon(name, cls) {
   return sprite_icons(m[0]).replace(/\s*\n\s*/g, ' ');
 }
 
+// Apply 2 (B09; the accessibility lead's R7): Rule 18.14's download and Rule 18.13's copy button, each as chapter 18's set
+// draws it, with the page's own words and file. download_row: the set's first row, its link pointed at file under its
+// name; copy_button and copy_status: the set's button with its label, and its status line, empty until a press.
+// said: the words the set's script puts after "Copied" in the status line, hidden from a screen reader in the button,
+// whose name is its label alone.
+export function download_row({ href, name, label }) {
+  const m = read('c-18-download.html').match(/<p class="oa-download-row"><a\s+class="oa-download"\s+href="[^"]*"\s+download="[^"]*">[\s\S]*?<\/a><\/p>/);
+  if (!m) throw new Error('chapter 18\'s download set has no row to read');
+  const row = m[0].replace(/href="[^"]*"/, `href="${esc(href)}"`).replace(/download="[^"]*"/, `download="${esc(name)}"`)
+    .replace(/(<span class="oa-download-label">)[\s\S]*?(<\/span>)/, `$1${label}$2`);
+  return sprite_icons(row).replace(/\s*\n\s*/g, ' ').replace(/<a /, '<a ');
+}
+export function copy_button({ label, said }) {
+  const m = read('c-18-copy.html').match(/<button type="button" class="oa-copy-button">[\s\S]*?<\/button>/);
+  if (!m) throw new Error('chapter 18\'s copy set has no button to read');
+  const b = m[0].replace(/(<span class="oa-copy-label">)[\s\S]*?(<\/span>)/, `$1${esc(label)}$2`)
+    .replace(/<span class="oa-copy-vh">[\s\S]*?<\/span>/, `<span class="oa-copy-vh" aria-hidden="true">${esc(said)}</span>`);
+  return sprite_icons(b).replace(/\s*\n\s*/g, ' ');
+}
+export function copy_status() {
+  const m = read('c-18-copy.html').match(/<p class="oa-copy-status" role="status">[\s\S]*?<\/p>/);
+  if (!m) throw new Error('chapter 18\'s copy set has no status line to read');
+  return sprite_icons(m[0]).replace(/\s*\n\s*/g, ' ');
+}
+export const copy_js = () => read('c-18-copy.js');
+
 export const masthead_css = () => read('c-18-masthead.css');
 export const switch_css = () => read('c-18-theme-switch.css');
 export const masthead_js = () => read('c-18-masthead.js');

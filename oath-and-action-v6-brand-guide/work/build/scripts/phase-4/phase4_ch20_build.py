@@ -108,6 +108,20 @@ DOCKET = {
     'checked': 'November 21, 2026',
 }
 _need(_DK, *[v for k, v in DOCKET.items() if k not in ('agency', 'checked', 'citation_short')], where=DOCKET_FILE)
+# Apply 2 (B09; F9, rows 9.1 and 9.2): the moment comments close, in UTC, worked out from the docket's closing day:
+# 11:59 p.m. Eastern Time is 04:59 UTC on the next day while Eastern Standard Time holds (November to March)
+import datetime as _dt
+_cl = _dt.datetime.strptime(DOCKET['closes'], '%B %d, %Y')
+if not (_cl.month in (11, 12, 1, 2) or (_cl.month == 3 and _cl.day < 8)):
+    raise SystemExit('the closing day may fall in daylight time; work out the calendar file’s moment again')
+CLOSES_UTC = (_cl + _dt.timedelta(days=1)).strftime('%Y%m%d') + 'T045900Z'
+if CLOSES_UTC != '20270120T045900Z':
+    raise SystemExit('the docket’s closing day moved; the research lead confirms the calendar file’s moment again (F9)')
+# Apply 2 (B09; F9.5): the mailing address on four lines, the docket's own address parted at three of its commas
+MAIL_LINES = ['Dockets Management Staff (HFA-305)', 'Food and Drug Administration', '5630 Fishers Lane, Rm. 1061',
+              'Rockville, MD 20852']
+if ', '.join(MAIL_LINES) != DOCKET['mail']:
+    raise SystemExit('the mailing address on its own lines no longer joins to the docket’s address')
 _need(_DK, '11:59 p.m. Eastern Time', 'Food and Drug Administration (FDA), Department of Health and Human Services',
       'between 9 a.m. and 4 p.m., Monday through Friday', 'THIS DOCUMENT CONTAINS CONFIDENTIAL INFORMATION',
       'medical information, your or anyone else’s Social Security number, or confidential business information',
@@ -148,6 +162,23 @@ if (SEN_YES, 60 - SEN_YES) != (53, 7):
 HR_META = _meta('congress-hr7008-roll-calls')
 HR_SOURCE = HR_META['printed_source_line']
 HR_ASOF = 'November 11, 2026'
+# Apply 2 (FE11-08 part c; the editor's W66 and W67; the research lead's F4, rows 4.5 to 4.8): how one bill came to hold
+# both parts. The House's count on passage is the roll call file's, and the words stop the build if it moves
+HOUSE_YES = sum(int(r['yea']) for (ch, _), r in HR.items() if ch == 'House')
+HOUSE_NO = sum(int(r['nay']) for (ch, _), r in HR.items() if ch == 'House')
+TRACK_NOTES = ('The Committee on House Administration held no hearing on the bill itself. It held one on the subject on '
+               'November 19, 2025, before the bill was filed, and its report says it used that hearing to write the bill. '
+               'The committee reported the bill in February 2026 with the stock rules alone. The photo ID section comes '
+               'from a second bill by the same sponsor, H.R.' + NB + '9368. The House joined the two through its rule for '
+               'debate, H. Res. 1438, which it agreed to on July 21, 2026, 214 to 211, and it passed the joined bill the '
+               'next day, 232 to 198.')
+if (HOUSE_YES, HOUSE_NO) != (232, 198):
+    raise SystemExit(f'the tracker’s notes say the House passed the bill 232 to 198; the roll call file holds {HOUSE_YES} to {HOUSE_NO}')
+TRACK_NOTES_SOURCE = ('Source for the tracker’s notes: Committee on House Administration, H. Rept. 119-479, February 3, '
+                      '2026; U.S. House of Representatives, H. Res. 1438, 119th Congress, section 8; Committee on Rules, '
+                      'H. Rept. 119-755, July 20, 2026, and Rules Committee Print 119-38, July 17, 2026. Retrieved '
+                      'December 10, 2026.')
+
 if HR_META['date_retrieved'] != '2026-11-11':
     raise SystemExit('H.R. 7008’s data was retrieved again; set the Track card’s “As of” date from it')
 
@@ -245,6 +276,7 @@ W = {
         'Census of Governments glossary, retrieved November 21, 2026. Behind the article.',
         COG_SOURCE + ' The article’s counts.',
         HR_SOURCE + ' The home page’s tracker.',
+        TRACK_NOTES_SOURCE,
         EL_SOURCE + ' The home page’s guide.',
         'Source: the platform rows for our website in our platform specifications, checked November 21, 2026: the share '
         'preview at 1200 by 630 px, the favicons and the app icons. Behind Rules 20.10 and 20.11.',
@@ -295,21 +327,33 @@ PAGES = {
             {'pillar': 'track', 'word': 'Track', 'icon': 'cl-020', 'part': '/track',
              'line': 'Where a decision stands',
              'kicker': ['Tracker', 'Congress'], 'symbol': None,
-             'headline': 'H.R.' + NB + '7008, the Stop Insider Trading Act', 'href': '/track/hr-7008',
-             'dek': 'The bill would limit stock purchases by members of Congress and require photo ID to vote in federal '
-                    'elections.',
+             # Apply 2 (B18, DR-473, FE11-08, FE12-15, FE1-13; the editor's W63 and W64; the research lead's F4): the
+             # tracker takes the bill's number for its name, and the short title prints once, in the deck, as its sponsors'
+             'headline': 'H.R.' + NB + '7008 Tracker', 'href': '/track/hr-7008',
+             'dek': 'The bill, which its sponsors titled the Stop Insider Trading Act, carries two measures. One section '
+                    'would limit stock purchases by members of Congress, and another would require photo ID to vote in '
+                    'federal elections.',
              'tracker': {'kind': 'bill', 'steps': [
                  {'n': 1, 'name': 'Filed', 'state': 'done'}, {'n': 2, 'name': 'Hearing', 'state': 'never'},
                  {'n': 3, 'name': 'Committee vote', 'state': 'done'}, {'n': 4, 'name': 'First chamber', 'state': 'done'},
                  {'n': 5, 'name': 'Second chamber', 'state': 'now'}, {'n': 6, 'name': 'President', 'state': 'ahead'}],
                  'pending': []},
+             # W65 (FE12-14, as the main session ruled at 16:18 UTC on F4's row 4.6): what the record holds for step 2
              'status': [['Step 5 of 6: Second chamber.', True],
+                        ['Step 2: no hearing was held on the bill.', False],
                         [f'On September 30, 2026, a Senate vote to take it up got {SEN_YES} votes, seven short of the 60 '
                          'it needed.', False]],
+             # W66 (FE11-08 part c; F4, rows 4.6 to 4.8): the tracker's notes, a paragraph under the six steps in words
+             'notes': TRACK_NOTES,
              'dateline': 'As of November 21, 2026',
+             # W49 (B02, DR-466; Spec 2.5): the card prints the short line; the whole line stands on the piece's own page
+             # and is kept here, with the notes' sources (W67), for the check that each phrase of the short line is a run
+             # of it
+             'source_short': 'Source: U.S. Senate, roll call vote 253, September 30, 2026; govinfo, bill status file for '
+                             'H.R.' + NB + '7008.',
              'source': HR_SOURCE + ' Source for the steps: U.S. Government Publishing Office, govinfo, bill status file for '
                        'H.R.' + NB + '7008, 119th Congress, actions from January 12 to September 30, 2026, file updated '
-                       'October 1, 2026, United States. Retrieved November 21, 2026.',
+                       'October 1, 2026, United States. Retrieved November 21, 2026. ' + TRACK_NOTES_SOURCE,
              'link': None},
             {'pillar': 'connect', 'word': 'Connect', 'icon': 'cl-021', 'part': '/connect',
              'line': 'Who decides and how to reach them',
@@ -317,7 +361,11 @@ PAGES = {
              'headline': 'Who sets your electric bill?', 'href': '/connect/electric-bills',
              'dek': 'A regulator or a board approves your rate. Our systems atlas lists eight bodies behind an electric '
                     'bill, and six of them can change the rules that set it.',
-             'tracker': None, 'status': None, 'dateline': None, 'source': EL_SOURCE, 'link': None},
+             # W50: the card's short source line; the whole line is kept for the phrase check
+             'tracker': None, 'status': None, 'dateline': None,
+             'source_short': 'Source: Oath & Action’s systems atlas, as of October 15, 2026. Roles as the atlas states '
+                             'them.',
+             'source': EL_SOURCE, 'link': None},
             {'pillar': 'act', 'word': 'Act', 'icon': 'cl-022', 'part': '/act',
              'line': 'One step you can take now',
              'kicker': ['Act · How to take part', None], 'symbol': None,
@@ -365,10 +413,14 @@ PAGES = {
                       'creates it names the jobs it may do, from running a library to building a transit line.'}]},
             # the report explains how each state organizes its governments, in one summary a state, so the step is to
             # read your state's summary (the report's page, read by the design director at 19:03 UTC)
-            {'key': 'Step', 'heading': 'See which districts your state has', 'blocks': [
+            # Apply 2 (B09, FE1-05; the editor's W30): the hinge divider opens the last section under this label
+            {'key': 'Step', 'label': 'What you can do', 'heading': 'See which districts your state has', 'blocks': [
                 {'p': 'Each state’s laws decide which kinds of special district it allows and what they may do.'},
-                {'p': 'Read your state’s summary, one for each state and the District of Columbia, arranged by kind of '
-                      'government, in the Census Bureau’s report {link}.',
+                # Apply 2 (FE3-22; the editor's W68): what to look for; the paragraph now ends on a sentence, so the end
+                # mark follows its last word
+                {'p': 'Read your state’s summary, one for each state and the District of Columbia, in the Census '
+                      'Bureau’s report {link}. Find your state, then the heading “Special District Governments”, which '
+                      'describes each kind your state’s laws allow and the Census Bureau counts as a government.',
                  'link': [ISD['title'], ISD['url']], 'link_kind': 'another-site', 'end_mark': True}]},
         ],
         'count_fact': {'figure': '5', 'line1': 'years between censuses of governments',
@@ -386,8 +438,18 @@ PAGES = {
         'current': 'Act',
         'kicker': 'Act · How to take part',
         'headline': 'How to comment on the FDA’s proposed rule on NAC',
-        'intro': 'The Food and Drug Administration proposes to let products containing N-acetyl-L-cysteine (NAC), which it '
-                 'approved as a drug in 1963, be sold as dietary supplements. Anyone may comment until '
+        # Apply 2 (B09, FE10-10; the editor's W51 and W35; the research lead's F1, rows 1.2 to 1.4, 1.12 and 1.13): "In
+        # short", a paragraph straight after the headline with its label run in; under 64em it stands in the intro's place,
+        # with the link to the steps
+        'short': {'label': 'In short',
+                  'text': 'The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as '
+                          'dietary supplements. NAC is short for N-acetyl-L-cysteine, which the FDA approved as a drug in '
+                          '1963. Anyone may send the FDA a comment until ' + DOCKET['closes'] + '.',
+                  'link': 'How to send a comment'},
+        # W52 (FE3-22; F1, row 1.19): the drug's uses, the rule's own, from page 73722
+        'intro': 'The Food and Drug Administration proposes to let products containing N-acetyl-L-cysteine (NAC) be sold '
+                 'as dietary supplements. The FDA approved NAC as a drug in 1963, and it is used to treat acetaminophen '
+                 'overdose and to loosen thick mucus in some lung conditions. Anyone may comment until '
                  + DOCKET['closes'] + ', and the agency then decides whether to make the rule final. Comments go to the '
                  'rule’s docket, ' + DOCKET['docket'] + ', its public file of documents and comments.',
         # DF3: a status takes “As of” (Rule 13.10), as the home page’s tracker does
@@ -409,8 +471,21 @@ PAGES = {
             'box': [['You can take part now.', True],
                     ['Comments close ' + DOCKET['closes'] + ', at 11:59 p.m. Eastern Time.', False]],
         },
+        # Apply 2 (B09, FE6-11; the editor's W35): the link under the first ask's printed address, to the steps
         'ask': {'words': 'Comment at Regulations.gov', 'href': DOCKET['comment_url'],
-                'hidden': '(another site)', 'address': DOCKET['comment_url']},
+                'hidden': '(another site)', 'address': DOCKET['comment_url'],
+                'steps_link': 'How to send a comment, step by step'},
+        # Apply 2 (B09, FE6-16; the editor's W36 and W60; the research lead's F9): the calendar file under each ask's
+        # address. The kit writes the file and puts its size, as built, in the download's name (Rule 18.14). The moment is
+        # 11:59 p.m. Eastern Time at the end of the closing day, which is 04:59 UTC on the next (F9, rows 9.1 and 9.2),
+        # and the words say the hour and its zone, so the deadline reads right in a calendar set to any zone
+        'calendar': {'label': 'Download the comment deadline, calendar file (ICS), {size}',
+                     'title': 'Comments close on the FDA’s proposed rule on NAC',
+                     'notes': 'Comments close at 11:59 p.m. Eastern Time on ' + DOCKET['closes'] + '. Send a comment at '
+                              + DOCKET['comment_url'] + ' and include the docket number, ' + DOCKET['docket'] + '. A mailed '
+                              'comment has to arrive by ' + DOCKET['closes'] + '.',
+                     'start_utc': CLOSES_UTC, 'url': DOCKET['comment_url'],
+                     'uid': 'comments-close-' + DOCKET['docket'].lower() + '-' + CLOSES_UTC.lower()},
         'proposal': {
             'heading': 'What the FDA proposes',
             'doc_label': 'The proposed rule',
@@ -426,35 +501,66 @@ PAGES = {
             # comments, as the record holds them (DR-93); CE4: why NAC was excluded, from page 73719
             'sides': {'heading': 'What the record shows',
                       'paragraphs': [
-                          'The request. The rule says: “' + REC['petitions'] + '” (page 73720).',
-                          'The concerns in the law. The rule says Congress kept some drug ingredients out of the '
-                          'definition of a dietary supplement for two main reasons: “' + REC['first_reason'] + '”, and “'
+                          # Apply 2 (FE3-06, FE3-22; the editor's W53 to W56; F1, rows 1.15 to 1.19): each paragraph
+                          # opens on plain sentences and keeps the record's own words after them
+                          'The request. In 2021, two petitions asked the FDA to conclude that the law does not keep NAC '
+                          'out of dietary supplements. A citizen petition is a written request that any person or group '
+                          'may file, asking the FDA to issue, change or cancel a regulation or to take some other action '
+                          '(21 CFR 10.25 and 10.30). The rule says: “' + REC['petitions'] + '” (page 73720).',
+                          'The concerns in the law. Congress keeps some drug ingredients out of the supplement category '
+                          'for two main reasons the rule names: so that makers cannot skip the review of safety and '
+                          'effectiveness that a drug must pass, and so that companies still have a reason to develop new '
+                          'drugs. In the rule’s words, the first is “' + REC['first_reason'] + '”, and the second is “'
                           + REC['incentives'] + '” (page 73720). The FDA approved NAC as a drug on September 14, 1963, '
                           'before it was sold as a supplement or a food, and in 2001, 2010 and 2020 the FDA said products '
-                          'containing NAC are excluded from the definition (pages 73719 to 73720).',
-                          'What the rule finds. On safety, the rule finds “' + REC['safety'] + '” (page 73722). On drug '
+                          'containing NAC are excluded from the definition (pages 73719 to 73720). As a drug, NAC is used '
+                          'to treat acetaminophen overdose and to loosen thick mucus in some lung conditions (page 73722).',
+                          'What the rule finds. The FDA finds it reasonable to expect NAC to be safe as a supplement. It '
+                          'says that since its 2022 guidance it has received no comment that raised a concern or gave '
+                          'data showing that supplement sales would affect work on NAC as a drug, and it invites comment '
+                          'on that question now. On safety, the rule finds “' + REC['safety'] + '” (page 73722). On drug '
                           'development, it looks back to its 2022 draft guidance, which took comments for 30 days, and '
                           'says: “' + REC['no_concern'] + '” (page 73723). It asks commenters on this rule “'
                           + REC['question'] + '” (page 73723).']},
             'decides_heading': 'Who decides',
+            # W57 (FE3-22; F1, row 1.20): the panel's steps and the chart's, tied in words
             'decides': 'The FDA decides whether to make the rule final. Once it does, Congress and the President can '
-                       'strike the rule down, and a court can set it aside. The chart numbers the five steps the law '
-                       'sets for every rule. The panel at the top tracks this rule in six steps of its own, from its '
-                       'early notice to the day it would take effect, so the two count their steps differently.',
+                       'strike the rule down, and a court can set it aside. The panel at the top follows this rule '
+                       'through six points in time, and the chart below shows the five steps the law sets for every '
+                       'federal rule. Steps 2 and 3 are the same in both, and the panel’s step 5, the final rule, is the '
+                       'chart’s step 4.',
             'chart': 's66',
         },
         'comment': {
             'heading': 'How to send a comment',
+            # W58 (FE3-02; F1, rows 1.4, 1.7, 1.8 and 1.11): six steps. The first, fourth and fifth are the page's own
+            # steps from before, word for word
             'steps': ['Open the docket’s comment page on Regulations.gov, the website most federal agencies use for '
                       'comments.',
-                      'Write your comment, and include the docket number, ' + DOCKET['docket'] + ', which files your '
-                      'comment with this rule.',
+                      'Anyone may comment: a person, a business or a group. The law’s words are “interested persons” '
+                      '(5 U.S.C. 553(c)).',
+                      'Write in your own words. Say whether you are for or against the rule, or a part of it, and why, '
+                      'and give any facts you have with where they come from. The FDA says its reviewers look for '
+                      'reasoning and good science. The rule asks for comment on several points by name, among them '
+                      'whether selling NAC as a supplement has hurt work on NAC as a drug, or is expected to. Include '
+                      'the docket number, ' + DOCKET['docket'] + ', which files your comment with this rule.',
                       'Leave out medical information, Social Security numbers and confidential business information. '
                       'Regulations.gov posts each comment unchanged, with any name or contact details in it.',
-                      'Send it by 11:59 p.m. Eastern Time on ' + DOCKET['closes'] + '.'],
-            'mail': 'You can also mail a comment, or have it delivered, to arrive by ' + DOCKET['closes'] + ': '
-                    + DOCKET['mail'] + '. Confidential information goes this way only, in two copies, one marked '
-                    '“THIS DOCUMENT CONTAINS CONFIDENTIAL INFORMATION” and one with that information blacked out.',
+                      'Send it by 11:59 p.m. Eastern Time on ' + DOCKET['closes'] + '.',
+                      'After comments close, the law tells the FDA to consider what it received before it adopts a rule '
+                      '(5 U.S.C. 553(c)). Under the FDA’s own rules, the quality of the comments is the basis for its '
+                      'decision, and it then ends the proceeding, proposes again or publishes a final rule (21 CFR '
+                      '10.40(c)). The panel at the top of this page shows the step the rule has reached.'],
+            # Apply 2 (B09, FE6-16; Spec 6.4, R7.5; the research lead's F9.5; the editor's W59 and W36): the sentence
+            # that leads to the address, the address on its own four lines with Rule 18.13's button, and the sentence on
+            # confidential information as a paragraph of its own. The lines are the docket's address parted at three of
+            # its commas, and must join back to it
+            'mail_lead': 'You can also mail a comment, or have it delivered, to arrive by ' + DOCKET['closes']
+                         + ', at this address.',
+            'mail_lines': MAIL_LINES,
+            'copy': 'Copy the address', 'copy_said': 'the address',
+            'mail_after': 'Confidential information goes this way only, in two copies, one marked '
+                          '“THIS DOCUMENT CONTAINS CONFIDENTIAL INFORMATION” and one with that information blacked out.',
             'panel_label': 'Docket ' + DOCKET['docket'],
             'deadline': 'Comments close ' + DOCKET['closes'] + ', at 11:59 p.m. Eastern Time.',
             'others_heading': 'Read other comments',
@@ -577,7 +683,7 @@ R['20.3'] = {
     'title': 'Close every page with the same footer: the parts, help in one place, and the lockmark with the tagline.',
     'rule': ['Every page ends with the same footer. Four lists name the site again: our work by pillar, the atlas, Oath & '
              'Action, and Help, whose one link, Contact us, opens our contact page. Help keeps its place in that order on every '
-             'page, the atlas’s pages included.',
+             'page, the atlas’s pages included. From 64em a fifth group, Theme, holds the theme switch.',
              'Under the lists, a Charcoal strip closes the page with the lockmark at 24 px and the tagline on one line, '
              'and the web address after them.'],
     'why': 'A reader who gets stuck finds help where they found it last time, which matters most on the page where they '
@@ -590,9 +696,12 @@ R['20.3'] = {
                          'in both themes and the footer’s one dark panel, with a 1 px hairline edge in the dark theme'),
               ('Space', '104 px above the footer and 48 px between its line and the lists; the strip 48 px under the '
                         'lists, with 56 px of padding above and below from 48em and 40 px on phones'),
-              ('Lists', 'Four groups, each a heading in the label style and links in the small body style on 44 px rows; '
-                        'four across from 48em, two by two on phones'),
+              # Apply 2 (B02; the editor's W43 and W46)
+              ('Lists', 'Four lists, each a heading in the label style and links in the small body style on 44 px rows; '
+                        'two by two on phones, four across from 48em, and five across from 64em, with the Theme group'),
               ('Help', 'The fourth group, with Contact us its first link, on every page'),
+              ('Theme', 'The fifth group, from 64em: the theme switch under its legend, which is drawn as the other '
+                        'groups’ headings (Rule 18.4); under 64em the menu holds the switch'),
               ('Lockmark row', 'In the strip: the lockmark’s 24 px master, a 12 px gap, then the tagline, on one line at '
                                'the left'),
               ('Web address', 'At the row’s right end from 48em, and on its own line under the row on phones, in the '
@@ -605,7 +714,8 @@ R['20.3'] = {
     'builders': ['Draw the footer from one source for every page, and never move or rename the help link for one page.'],
     'correct_caption': 'The footer at 1440, 1024, 390 and 360 px in the light theme, and at 1440 px in the dark theme, '
                        'where a hairline edges its Charcoal strip.',
-    'correct_alt': 'Five footers. Each shows four link groups, Our work, The atlas, Oath & Action and Help, then a '
+    'correct_alt': 'Five footers. Each shows four link groups, Our work, The atlas, Oath & Action and Help, and from '
+                   '1024 px a fifth group, Theme, with the three choices of the theme switch; then a '
                    'Charcoal strip with the lockmark, the tagline and the web address with its Illustrative label. On '
                    'the phones the groups sit two by two.',
     'failure_caption': '<strong>Fails Rule 20.3.</strong> Help moves and changes its words from one page to the next, so '
@@ -745,7 +855,8 @@ R['20.7'] = {
     'rule': ['An article opens with the compact pillar row, its kicker and a headline that answers the reader’s question, '
              'then an intro of two or three sentences and the byline. Its body runs at the reading measure, and a chart '
              'keeps all its parts, its source line and its table in the body’s column.',
-             'The last section ends on a step the reader can take, and the last word carries ampersand B.'],
+             'The hinge divider opens the last section, which ends on a step the reader can take, and the last word '
+             'carries ampersand B.'],
     'why': 'A reader who came with a question gets the answer in the headline and the evidence in the column they are '
            'already reading. Ending on a step tells them what to do with what they learned.',
     'basis': 'Rules 01.21, 02.8, 04.6, 07.3, 09.1 and 14.2; the counts from the Census Bureau’s 2022 Census of '
@@ -759,6 +870,7 @@ R['20.7'] = {
                            'source line under it on Newsprint'),
               ('Chart', 'S86, the count of governments by type, whole, six of 12 columns at 1440, each frame carrying '
                         'only the drawing its width shows'),
+              ('Hinge divider', 'Before the last section (Rule 04.4), with “What you can do” as its label'),
               ('Ending', 'The step on a Charcoal box, across the content width from 64em with its words in the body’s '
                          'columns: a link to another site with its mark, and B after the last word'),
               ('Title', '“What a special district does | Oath & Action”')],
@@ -768,7 +880,8 @@ R['20.7'] = {
                        'theme. The count panel is the first screen’s one dark panel.',
     'correct_alt': 'The article What a special district does at six sizes: the compact pillar row with Explain '
                    'underlined, the kicker, the headline, the intro beside a Charcoal panel reading 39,555, the byline, '
-                   'a section with a Charcoal fact box and chart S86, and a closing section whose step, on a Charcoal '
+                   'a section with a Charcoal fact box and chart S86, then the hinge divider and, under the label What '
+                   'you can do, a closing section whose step, on a Charcoal '
                    'box, points to the Census Bureau’s report on each state and ends on ampersand B.',
     'failure_caption': '<strong>Fails Rule 20.7.</strong> The article ends on a slogan, so a reader who wants to see '
                        'which districts their state has finishes with nowhere to go.',
@@ -782,7 +895,8 @@ R['20.8'] = {
              'with the rule’s steps beside the opening and the ask under the step that is open. It quotes the agency’s '
              'own summary, sets out what the record shows, from the request for the change to the concerns the law '
              'guards and the agency’s own findings, at the length the record holds, and takes no side.',
-             'After the hinge divider it lists how to comment, online and by mail, what becomes public and how to read '
+             'After the hinge divider it says who may comment, what to write, where to send it, online and by mail, '
+             'what becomes public and what happens after comments close, then how to read '
              'other comments, and gives the ask again. The ask is a red link to the comment page that names the action '
              'and the place, with the docket number beside it, and the page says the day we checked its facts.'],
     'why': 'A reader of any view can use the page, because it tells them how to be heard and leaves what to say to them. '
@@ -790,8 +904,10 @@ R['20.8'] = {
     'basis': 'Rules 01.22, 04.4, 11.4, 11.6, 11.9 and 11.15; the docket as the Federal Register and govinfo.gov printed '
              'it, retrieved November 21, 2026; the page’s subject approved by our founder and editor on November 21, '
              '2026',
+    # Apply 2 (B09; the editor's W33, W34 and W37)
     'specs': [('Opening', 'The 24 px pillar row with Act current, the kicker “Act · How to take part” alone, the headline '
-                          'in the section style, the intro and “As of November 21, 2026”'),
+                          'in the section style, the intro and “As of November 21, 2026”; under 64em, “In short” stands '
+                          'in the intro’s place, with the link “How to send a comment” under the “As of” line'),
               ('Status panel', 'Charcoal, beside the opening from 64em: the rule’s six steps down the panel, 28 px '
                                'circles, step 3 with the take-part mark, and under it the deadline and the ask'),
               ('Document strip', 'Charcoal, across the content width from 64em, the section’s one dark panel: the '
@@ -801,12 +917,16 @@ R['20.8'] = {
               ('Who decides', 'One paragraph and chart S66, the steps of federal rule making, whole with its source '
                               'line'),
               ('Hinge divider', 'Before the steps to comment (Rule 04.4)'),
+              ('How', 'Who may take part, what to bring or write, where to send or take it, what happens next'),
               ('The ask', 'A link that names the action and the place, “Comment at Regulations.gov”, on one line where '
                           'its panel gives it 304 px and in two phrases where it does not, as on phones, White '
                           'on Pillar Red in the ask style, 48 px tall at least, with the mark for another site and '
                           '“(another site)” for screen readers; on Charcoal, so it needs no keyline; the docket number '
                           'in the panel’s label above it'),
               ('The address', 'Printed in full under each ask, so a reader can copy it or read it on paper'),
+              ('Calendar file', 'Under each ask’s address, a download named as Rule 18.14 sets it, with the deadline’s '
+                                'day, hour and time zone and the comment address in its notes'),
+              ('Mailing address', 'An address block on its own lines, with the button “Copy the address” (Rule 18.13)'),
               ('Red', 'One job, the step: the take-part mark and each ask; the two asks never share a screen'),
               ('Title', '“How to comment on the FDA’s proposed rule on NAC | Oath & Action”')],
     'builders': ['Check the docket on the day the page goes up and again the week it closes, and take the red away the '
@@ -815,10 +935,12 @@ R['20.8'] = {
                        'theme. Its red does one job, the step: the take-part mark with the ask under it, and the ask '
                        'again after the instructions.',
     'correct_alt': 'The Act page at six sizes: the compact pillar row with Act underlined, the kicker Act, How to take '
-                   'part, the headline How to comment on the FDA’s proposed rule on NAC, and a Charcoal panel of six '
+                   'part, the headline How to comment on the FDA’s proposed rule on NAC, with the short block In short '
+                   'in the intro’s place on the phones, and a Charcoal panel of six '
                    'steps with step 3, Comments open, marked in red and a red link under it; then a Charcoal strip '
-                   'naming the proposed rule with the FDA’s summary under it, chart S66, the hinge divider, the steps '
-                   'to comment, a Charcoal panel with the deadline and the red link again, and the rule’s facts.',
+                   'naming the proposed rule with the FDA’s summary under it, chart S66, the hinge divider, six steps '
+                   'to comment, the mailing address on its own lines, a Charcoal panel with the deadline and the red '
+                   'link again, and the rule’s facts.',
     'failure_caption': '<strong>Fails Rule 20.8.</strong> “Take action” names no place, so a reader cannot tell where '
                        'the link leads or that it leaves our site.',
     'failure_alt': 'A Charcoal panel with the docket number and the deadline, and a red button that reads Take action.',
@@ -1852,6 +1974,23 @@ def page_words(aid):
     raise SystemExit(f'no application {aid}; use A04 to A10 or all')
 
 
+def check_short_sources():
+    """Apply 2 (B02; Spec 2.5, Rule 23.2): each phrase of a card's short source line is a run of its whole source line,
+    read as the kit reads a card's (oa-app.mjs): case, a no-break space and an apostrophe's shape set aside."""
+    def n(x):
+        return re.sub(r'\s+', ' ', x.lower().replace('’', "'").replace(NB, ' ')).strip()
+    for p in PAGES['A06']['pillars']:
+        if not p.get('source_short'):
+            continue
+        whole = n(p['source'])
+        for ph in re.split(r',\s|;\s|\.\s', re.sub(r'^(source|record):\s*', '', n(p['source_short']))):
+            ph = ph.rstrip('.').strip()
+            if ph and ph not in whole:
+                raise SystemExit(f'the {p["word"]} card’s short source line: “{ph}” is not a run of its whole source line')
+        if len(p['source_short']) > 110:
+            raise SystemExit(f'the {p["word"]} card’s short source line runs past 110 characters (Spec 2.5)')
+
+
 def check_words():
     """Every word the pages print passes chapter 02's mechanical checks, as the specimens' words do."""
     def walk(x, where):
@@ -1866,6 +2005,7 @@ def check_words():
                 walk(v, f'{where}[{i}]')
     walk(SITE, 'SITE')
     walk(PAGES, 'PAGES')
+    check_short_sources()
 
 
 def main():

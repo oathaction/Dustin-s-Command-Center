@@ -3,7 +3,7 @@
  "type": "video-frame",
  "title": null,
  "css": "video-frame.css",
- "written": "2026-12-09T15:59:09.758Z",
+ "written": "2026-12-10T16:22:44.484Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -151,10 +151,10 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
-  "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
-  "work/build/app-kit/renderers/kit-frame.mjs": "f84b71effbb189ae5d895037b883a6c1d4cce6b3b4bc8acc9d65b3ba95976083",
-  "work/build/app-kit/renderers/video-frame.mjs": "bacdb7f57a387e8650908dd6d21c934bc1684d86702625093973164165e500a2",
+  "work/build/app-kit/lib.mjs": "b6261f9b596c29221dea84903d36852d9af44fed6371a7f9745eb3ca71b1b04c",
+  "work/build/app-kit/oa-app.mjs": "f6c3a9ffdf17643ea8352eeca9e3fcac26659fa08ec906e724966e7770689be1",
+  "work/build/app-kit/renderers/kit-frame.mjs": "f41554877ad61fc8905725132e7c78d69a5cd16d575ec4c8a8bf2548417f0ff7",
+  "work/build/app-kit/renderers/video-frame.mjs": "fbe8ffe1db8f9d651345bb05b546256f97656ad51212d5cd5c2e9295c010160c",
   "work/build/app-kit/specs/a21-video-s04.json": "188b7bbc4c6a64450e01bbefc8a75b4cfc638833770e965d6f2fd8de152cd009",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

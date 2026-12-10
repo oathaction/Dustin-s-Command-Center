@@ -93,7 +93,9 @@
   "work/build/app-kit/plates/a08.json": 238698,
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
-  "work/build/app-kit/plates/web-site.css": 56502
+  "work/build/app-kit/plates/web-site.css": 56502,
+  "work/build/app-kit/plates/a38.json": 78929,
+  "work/build/app-kit/plates/a21.json": 72325
  },
  "rows": [
   {
@@ -313,6 +315,19 @@
      "path": "work/build/app-kit/plates/web-site.css",
      "before": 54832,
      "after": 56502
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:25:10Z",
+   "owner": "EM",
+   "label": "FE7-15, FE7-16, FE7-12: A38's plate (the band, the upright name plate; the new files place no plate)",
+   "bytes": 6,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a38.json",
+     "before": 78923,
+     "after": 78929
     }
    ]
   }
