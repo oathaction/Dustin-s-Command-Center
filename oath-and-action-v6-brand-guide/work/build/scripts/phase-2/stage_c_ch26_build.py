@@ -229,8 +229,8 @@ O_SHORT, O_SURFACE = _tt.short_name(css(O_TOKEN))
 assert O_SURFACE == O_OPEN[0].lower() and o_color(O_TOKEN) == "Dim Newsprint"
 for _t in o_model()[0] + o_model()[1]:
     o_color(_t["path"])                                         # every color the chooser can name has a name or a hex
-# each contrast the table prints for a token the chooser can reach reads "<ratio> to 1 on <ground>", with one " on ",
-# which is where the script parts the ratio it holds together from its ground
+# each contrast the table prints for a token the chooser can reach reads "<ratio> to 1 on <ground>", with one " on ": the
+# script prints the cell whole, as one unit that stays on a line
 _toks = _tt.flatten(TREE)
 for _t in o_model()[0] + o_model()[1]:
     _r = re.search(r'<span class="tt-r">([^<]+)</span>', _tt.contrast_html(_t["path"], _toks))
@@ -375,7 +375,7 @@ var start = () => {
   T.querySelectorAll('tbody tr').forEach(tr => {
     var q = c => (c = tr.querySelector(c)) ? c.textContent : '';
     var name = q('.tt-n'), p = name.split('.'), n = p[p.length - 1];
-    var t = by[name] = { p, n, css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r').split(' on ') };
+    var t = by[name] = { p, n, css: q('.tt-c'), to: q('.tt-via code'), hex: q('.tt-v'), r: q('.tt-r') };
     if (!/^on[A-Z]/.test(n)) return;
     t.on = n.slice(2);
     // the key is role, emphasis, state: a state token's next part is its state, and any other role's is its emphasis
@@ -403,23 +403,22 @@ var start = () => {
     c = sel[4].value;
     return (c ? cs.filter(t => t.c === c) : role.filter(t => eq(t, 3))).filter(t => t.on === sel[0].value);
   };
-  // one line for each token, in the opening line's form: the short name, its surface class, the color and its contrast
-  // with the ground it was measured on, in the table's own words ("7.26 to 1 on Charcoal", "4.17 to 1 on fill Newsprint").
-  // Two or more tokens take one lead line, and each of their lines opens with its name. The swatch stays with the color's
-  // first word and the contrast holds together, so the line can wrap between them at any text size
+  // one line for each token, in the opening line's form: the short name, its surface class, then two units that each
+  // stay whole on a line, the swatch with the color's name and the contrast with the ground it was measured on, in the
+  // table's own words ("7.26 to 1 on Charcoal", "4.17 to 1 on fill Newsprint"). Two or more tokens take one lead line,
+  // and each of their lines opens with its name
   var show = ts => {
     A.firstChild.textContent = ts[1] ? __COUNT__[ts.length - 2] + __MANY__ : '';
     rows.forEach((row, i) => {
-      var t = ts[i], w = row.firstChild, b = row.lastChild, h = t, n, c, at;
+      var t = ts[i], w = row.firstChild, b = row.lastChild, h = t, n, c;
       w.textContent = t || i ? '' : __NO__; b.hidden = !t;
       if (!t) return;
       while (by[h.to]) h = by[h.to];
       n = t.css.replace(/-on-\w+$/, '');
-      h = /^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex; at = (h + ' ').indexOf(' ');
-      c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), h.slice(0, at));
+      c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), (/^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex) + (t.r ? ',' : ''));
       c.firstChild.style.background = 'var(' + t.css + ')'; c.firstChild.setAttribute('aria-hidden', 'true');
-      w.append(ts[1] ? '' : __LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c, h.slice(at));
-      if (t.r[1]) w.append(', ', el('span', t.r[0], 'c26o-c'), ' on ' + t.r[1]);
+      w.append(ts[1] ? '' : __LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c);
+      if (t.r) w.append(' ', el('span', t.r, 'c26o-c'));
       b.lastChild.textContent = ' ' + n;
     });
   };
@@ -478,10 +477,13 @@ def specimens():
              ".c26o-r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--oa-space-100) var(--oa-space-300)}"
              # a line still empty takes no room: the script adds a line half a second before it writes its words (R11, item 5)
              ".c26o-r+.c26o-r:not(:has(.c26o-w:empty)){margin-top:var(--oa-space-100)}.c26o .c26o-l:not(:empty){margin-bottom:var(--oa-space-100)}"
+             # The last fix (the creative director, on the board's first pictures): the swatch with the color's whole name is one
+             # unit and the contrast with its ground is another (.c26o-c), so a line breaks between the two and never inside
+             # either, but where one is wider than the whole line, as at 360 px with the text doubled.
              # The fix turn (S7, and a fault of the first build): a name is code and stays whole. It moves to the next line where
              # this one lacks the room, and breaks after a hyphen only where it is wider than the whole line, as the longest
              # names are on a phone (337 px in a line of 298 px at 390 px). Set nowrap, they ran past the answer's edge there
-             ".c26o-w{flex:1 1 16rem;min-width:0}.c26o-a code,.c26o-m code{display:inline-block;max-width:100%;overflow-wrap:normal}.c26o-c{white-space:nowrap}"
+             ".c26o-w{flex:1 1 16rem;min-width:0}.c26o-a code,.c26o-m code,.c26o-c{display:inline-block;max-width:100%;overflow-wrap:normal}"
              ".c26o-sw{display:inline-block;width:1.25rem;height:1.25rem;margin-right:var(--oa-space-100);vertical-align:-.3em;"
              "box-shadow:inset 0 0 0 var(--oa-border-width-hairline) var(--oa-color-border-strong);forced-color-adjust:none}"
              ".c26o-copy{flex:none;box-sizing:border-box;min-height:var(--oa-size-target-touch);padding:0 calc(var(--oa-space-200) - 1px);"
@@ -504,13 +506,11 @@ def specimens():
         f'<select class="c26o-sel" id="c26o-{i}"><option value="{e(v)}">{e(o_words(v, k))}</option></select>{chev}</span></li>'
         for i, (k, v) in enumerate(zip(O_STEPS, O_OPEN), 1))
     o_script = "\n".join(line.strip() for line in O_SCRIPT.splitlines() if line.strip() and not line.strip().startswith("//"))
-    o_first, _, o_rest = o_color(O_TOKEN).partition(" ")        # the swatch stays with the color's first word
-    o_rest = " " + o_rest if o_rest else ""
     # The fix turn (the creative director's review, section 2, at the main session's word): the contrast keeps its ground
     # in words, as the table's own cell has it, since the swatch draws on the plate's Newsprint and the ratio is against
     # another ground. The script prints each row's cell; the opening line is the same cell, read here
-    o_ratio, o_ground = re.search(r'<span class="tt-r">([^<]+)</span>', _tt.contrast_html(O_TOKEN, _tt.flatten(TREE))).group(1).split(" on ")
-    assert o_ratio == f'{F["dim_c"]} to 1' and o_ground == O_OPEN[0], (o_ratio, o_ground)
+    o_contrast = re.search(r'<span class="tt-r">([^<]+)</span>', _tt.contrast_html(O_TOKEN, _tt.flatten(TREE))).group(1)
+    assert o_contrast == f'{F["dim_c"]} to 1 on {O_OPEN[0]}', o_contrast
     for key, val in (("__ROLES__", list(O_ROLES)), ("__HEAD__", O_HEAD_LIVE), ("__NO__", O_NO_TOKEN), ("__LEAD__", O_LEAD), ("__INSIDE__", O_INSIDE),
                      ("__NONE__", O_NONE), ("__THEME__", _tt.THEME), ("__TABLE__", _tt.SID), ("__INVITE__", O_INVITE), ("__COUNT__", list(O_COUNT)),
                      ("__MANY__", O_MANY)):
@@ -522,7 +522,7 @@ def specimens():
         f'<div class="c26o"><p class="c26o-t">{O_HEAD_STILL}</p><ol class="c26o-s">{o_fields}</ol>'
         f'<div class="c26o-a"><p class="c26o-l" role="status"></p><div class="c26o-r"><p class="c26o-w" role="status">{O_LEAD}<code>{O_SHORT}</code>{O_INSIDE}'
         f'<code>.oa-surface-{O_SURFACE}</code>, <span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>'
-        f'{o_first}</span>{o_rest}, <span class="c26o-c">{o_ratio}</span> on {o_ground}</p>'
+        f'{o_color(O_TOKEN)},</span> <span class="c26o-c">{o_contrast}</span></p>'
         f'<button type="button" class="c26o-copy">Copy<span class="vh"> {O_SHORT}</span></button></div></div>'
         f'<p class="c26o-m" role="status">{mark("c26o-ok", "success")}{mark("c26o-er", "error")}<span class="c26o-mt"></span></p></div>\n'
         f"<script>\n{o_script}\n</script>\n")
