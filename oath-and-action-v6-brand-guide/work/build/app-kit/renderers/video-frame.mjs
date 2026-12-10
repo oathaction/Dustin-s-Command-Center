@@ -202,7 +202,8 @@ export async function render(spec) {
     if (!fw) throw new Error(`${spec.id}: the words print no frame ${v.key} (frames.${v.key})`);
     const row = platform(v.platform);
     const PW = row.width, PH = row.height;                 // the exported frame, px
-    const k = v.scale || 2;                                // its device scale
+    // its device scale; Apply 2 (Spec 9.2): from the layout page's width where the view names one, as A38's views do
+    const k = v.layout ? PW / v.layout[0] : (v.scale || 2);
     const w = r2(PW / k), h = r2(PH / k);                  // the layout page, CSS px
     const q = (x) => r2(x / k);                            // a ruling's px on the layout page
     // the safe area: the row's own, or the content file's for a row that has none (video.landscape), in exported px
@@ -223,7 +224,17 @@ export async function render(spec) {
       parts.push(chart_question(v.question, W.question, q));
     }
     // DD12b-R1a: the frame's copy of the source line holds a table's code together ("Table A-1"), the words as the spec has them
-    const src = (dr.src || '').replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>');
+    let src = (dr.src || '').replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>');
+    // Apply 2, B32 (Spec 9.2; the main session's ruling of December 10, 2026): an upright frame may carry a short source
+    // line, the publisher, the record and the period, each phrase a run of the chart's whole line (DL14-10), as A38's
+    // upright chart frame does; the whole line stays in the words (source) and is still checked against the chart's spec
+    if (v.source_short) {
+      if (!W.source_short) throw new Error(`${spec.id} ${v.key}: the view sets a short source line, and the words print none (source_short)`);
+      const whole = dr.spec.source_line;
+      for (const ph of W.source_short.replace(/^Source:\s*/, '').split(/(?:,\s|;\s|\.\s)/).map((x) => x.replace(/\.$/, '').trim()).filter(Boolean))
+        if (!norm(whole).includes(norm(ph))) chart_faults.push(`${v.key}: the short source line's phrase "${ph}" is not in ${spec.chart}.json's source_line (DL14-10)`);
+      src = `<p class="oac-source" data-role="source"><span class="oac-src-k">Source:</span> ${esc(W.source_short.replace(/^Source:\s*/, '')).replace(/\b([A-Z])-(\d+)\b/g, '<span class="ws-nb">$1-$2</span>')}</p>`;
+    }
     const b = v.band || {};
     const cap = fw.caption || [];
     if (cap.length > 2) throw new Error(`${spec.id} ${v.key}: ${cap.length} caption lines; Rule 16.11 allows two`);

@@ -112,6 +112,9 @@ FACT = {
 }
 assert FACT['variables'] == META['counts']['variables'] and FACT['connections'] == META['counts']['connections'], \
     'the model’s own counts disagree with its records'
+# Apply 2 (the editor's A34): the opener's alt and caption print "sixteen" questions under "five" heads in words
+assert FACT['questions'] == 16 and FACT['hubs'] == 5, \
+    'the opener’s words say sixteen questions under five heads, and the model no longer holds those counts'
 
 
 # ================================================================================================ WORDS
@@ -124,8 +127,8 @@ W = {
                    'sits a step from every claim.',
     'intro': [
         'Our systems atlas, Who Do They Answer To?, lives inside our website, under the site’s masthead, with a title '
-        'bar of its own. Its home page draws the whole system and starts from a question a reader brings. Each proposed '
-        'change the atlas weighs, a reform, has a page, and so does each loop, a chain of causes that returns to where it '
+        'bar of its own. Its home page starts from a question a reader brings and draws the whole system under the '
+        'questions. Each proposed change the atlas weighs, a reform, has a page, and so does each loop, a chain of causes that returns to where it '
         'started. The Register files every one of the atlas’s {connections} connections once, with its evidence. A '
         'connection is an arrow from one variable, a quantity or condition that can rise or fall, to another. An index '
         'lists the loops, and a page called How to read explains every mark. The plates follow four views chosen in '
@@ -158,17 +161,19 @@ W = {
                       'theme. A reader has pressed a question about medical bills, and the drawing keeps the parts it '
                       'reaches at full strength.',
     'opener_alt': 'Four frames of the atlas’s home page, at 1440 px and 390 px, each in the light and the dark theme. '
-                  'Under the site’s masthead and the atlas’s Charcoal title bar, the atlas’s eight parts sit as boxes with '
-                  'a count on each arrow between them on the desktop, and as a stacked list on the phone. A question '
-                  'about medical bills is pressed, and the parts it reaches stay in full ink while the others are muted.',
+                  'Under the site’s masthead and the atlas’s Charcoal title bar, the everyday questions stand under five '
+                  'heads, with a question about medical bills pressed and its short answer open. Under them the atlas’s '
+                  'eight parts sit as boxes with a count on each arrow between them on the desktop, and as a stacked list '
+                  'on the phone, and the parts the question reaches stand on a band while the others are muted.',
     # CD-S4: the opener as the home's first screens, and the whole home's label as an extra (the design director's Words 8)
     'opener_screens_alt': 'The atlas home’s first screen twice, as it loads with no question pressed: on a desktop at 1440 '
                           'px in the light theme and on a phone at 390 px in the dark theme. Under the site’s masthead and '
-                          'the atlas’s Charcoal title bar, the desktop shows the whole drawing of the eight parts at full '
-                          'strength with a count on each arrow, and the phone the start of the stacked list.',
+                          'the atlas’s Charcoal title bar, the desktop shows the atlas’s two opening sentences and all '
+                          'sixteen everyday questions under five heads, and the phone the sentences and the first '
+                          'questions.',
     'opener_screens_caption': 'The atlas home’s first screen as it loads, before a reader presses a question, on a desktop '
-                              'in the light theme and on a phone in the dark theme. On the desktop the whole circuit and its '
-                              'key fit the first screen, as Rule 21.2 asks; on the phone the stacked list of parts begins.',
+                              'in the light theme and on a phone in the dark theme. On the desktop all sixteen questions fit '
+                              'the first screen, as Rule 21.3 asks; on the phone the first of them do.',
     'home_label': 'The atlas home, full length',
     'related_chapters': [
         ('05', 'One working red a view, and each section’s opening screen measured as Rule 05.1 sets.'),
@@ -584,10 +589,33 @@ PAGES = {
         'crumbs': [['Home', '/atlas']],
         'page': {
             'h1': 'How to read our atlas',
-            'intro': 'Each mark below appears on our atlas’s pages, and its row says what the mark means.',
+            # Apply 2 (B12, FE3-09, FE10-19; the editor's A15, A16, A30 and A36): the page opens on the atlas's own words
+            'intro': 'Each word and mark below appears on our atlas’s pages, and its row says what it means.',
+            # "The atlas's words", the first group: a term and its meaning a row. The last row quotes the atlas: {term}
+            # and {definition} are the glossary entry the page's content file names, and {title} the title of the source
+            # it names, each read from the model by the kit and printed as stored (DR-37); a reform page's gloss links
+            # to that row. The term and the title are the atlas's and Donella Meadows's own words, so they are not typed
+            # here, where chapter 02's word check would stop them
+            'words': [
+                ['Variable', 'A quantity or condition that can rise or fall, such as money spent to influence politics.'],
+                ['Connection', 'A claimed relationship between two variables, drawn as an arrow with a sign, a grade and '
+                               'a delay.'],
+                ['Loop', 'A chain of causes that returns to where it started.'],
+                ['Reform', 'A proposed change, filed with the connections it aims at and the routes it could travel.'],
+                ['Claim', 'One statement in an everyday answer, with its grade, its limit and its sources.'],
+                ['Issue record', 'A record of a documented problem, case or policy, with its evidence grade, its status '
+                                 'and its sources.'],
+                ['The Register', 'Our list of every connection, filed once with its sign, its grade and its source, on '
+                                 'the sheet for its subject area.'],
+                ['Snapshot', 'The dated state of the research behind the atlas. A fact that was checked carries its own '
+                             'check date.'],
+                ['{term}', '“{definition}” A reform’s page gives her numbers, as in “Meadows levels 12 to 10”: her list '
+                           'counts twelve places down from 12, the least reach, to 1, the most. Source: Donella Meadows, '
+                           '{title}, The Sustainability Institute, 1999.'],
+            ],
             # editor: the five groups and each mark's name and meaning (specs 11.2; DD-11C-2, no rule numbers on the
             # page); the kit reads them once it draws the page (Requests)
-            'groups': {'signs': 'Signs and types', 'grades': 'Grades', 'delay': 'Delay',
+            'groups': {'words': 'The atlas’s words', 'signs': 'Signs and types', 'grades': 'Grades', 'delay': 'Delay',
                        'loops': 'Loops and reforms', 'every': 'On every page'},
             'marks': {
                 'raises': ['Plus sign, raises', 'The two variables tend to move the same way: when one rises, so does '
@@ -625,8 +653,8 @@ PAGES = {
             },
         },
         'frame_alts': {
-            'A16 390-light-marks': 'Every mark the atlas’s pages use, in five groups, each beside its name and meaning. At '
-                                   '390 px, in the light theme.',
+            'A16 390-light-marks': 'The atlas’s eight words and every mark its pages use, in six groups, each beside its '
+                                   'name and meaning. At 390 px, in the light theme.',
         },
     },
 }
@@ -699,20 +727,23 @@ R['21.1'] = {
     'fail_label': 'The top of the page at 1440 px, and its tab',
 }
 R['21.2'] = {
-    'title': 'Open the atlas home on the whole system, with a count on every arrow.',
-    'rule': ['Start the atlas’s home page with the whole system on the first screen. Each of its eight parts takes a box '
+    'title': 'Draw the whole system on the atlas home, with a count on every arrow.',
+    'rule': ['Draw the whole system on the atlas’s home page, in a section of its own under the questions (Rule 21.3). '
+             'Each of its eight parts takes a box '
              'with its name, its question and the count of connections inside it. Where two parts connect, an arrow runs '
              'each way that connections run, with the count it carries.',
              'Draw the main circuit, from Wealth through Voice, Elections, Checks and Policy and back to Wealth, in the '
              'essential ink with its counts in bold, and the other arrows in the subtle ink, every arrow at one width. A '
-             'switch, Show every variable, opens each box in place to list its variables and closes them again, so the '
-             'page draws the system once.'],
+             'switch at the head of the drawing, Show every variable, opens each box in place to list its variables and '
+             'closes them again, so the page draws the system once.'],
     'why': 'A newcomer sees how the parts fit together before reading any one of them, and every number on the drawing is '
-           'a count a reader can check in the Register. One drawing that opens in place keeps the first screen short.',
+           'a count a reader can check in the Register. One drawing that opens in place keeps the page short.',
     'basis': 'The plain names and questions our founder and editor gave the atlas’s parts, with the model’s titles '
              'beneath; Rules 15.1, 15.2 and 15.9; the model’s parts and connections, counted by one written method; '
              'design judgment, from our earlier drawings of the atlas (Rule 15.25)',
-    'specs': [('Parts', 'Eight boxes in the order effects travel: Outside forces, Wealth, Voice, Elections, Checks, '
+    'specs': [('Place', 'A section of its own after the questions, in the markup and on the page at every width, headed '
+                        '“See the whole system”, with the atlas’s counts as its lede and the switch in its band'),
+              ('Parts', 'Eight boxes in the order effects travel: Outside forces, Wealth, Voice, Elections, Checks, '
                         'Policy, Your household and Technology, each with its plain name, its question and, on a line '
                         'labeled “In our atlas”, the atlas’s own title for the part'),
               ('Boxes and pills', 'A part takes a box with square corners, and a variable a pill (Rule 15.2)'),
@@ -743,13 +774,16 @@ R['21.2'] = {
 }
 R['21.3'] = {
     'title': 'Light the parts an everyday question reaches, and name them in words.',
-    'rule': ['Offer the atlas’s everyday questions under the topics the atlas calls hubs, each question as a button. When '
+    'rule': ['Offer the atlas’s everyday questions first on its home page, before the drawing, under the topics the atlas '
+             'calls hubs, each question as a button. When '
              'a reader presses one, it takes the pressed look of Rule 17.10: a check before its words, bold words and a '
              '2 px edge.',
-             'The parts that hold the question’s variables stay at full strength with the words “The question you '
-             'pressed reaches here”, and the others turn muted (Rule 17.8). A status line names the reached parts in '
-             'words, and the question’s own short answer opens below, headed by the question, with each figure in it '
-             'linked to its evidence. The page loads with no question pressed and every part at full strength.'],
+             'The question’s own short answer opens under its group of questions, headed by the question. It opens with '
+             'a small locator whose reached parts are filled, a sentence that names those parts and the link “See these '
+             'parts on the drawing”, and it closes on who can change this. Each figure in it links to its evidence. On '
+             'the drawing, the parts that hold the question’s variables take the selected band of Rule 17.10 with the '
+             'words “The question you pressed reaches here”, and the others turn muted (Rule 17.8). The page loads with '
+             'no question pressed and every part at full strength.'],
     'why': 'A reader who arrives with a bill in hand sees at once which parts of the system decide it. Words carry the '
            'result too, so a reader who cannot see the shading, or who prints the page in gray, gets the same answer.',
     'basis': 'Rules 17.8 and 17.10; the variables each question’s own record names in the atlas; WCAG 2.2 SC 1.4.1 and '
@@ -757,22 +791,27 @@ R['21.3'] = {
     'specs': [('Question', 'A toggle button with aria-pressed, one pressed at a time'),
               ('Pressed look', 'The selected check before the words, bold words and a 2 px edge in the strong border '
                                'color, where an unpressed question keeps 1 px (Rule 17.10)'),
-              ('Lit parts', 'Each part that holds a variable the question’s own record names, at full strength with the '
-                            'words “The question you pressed reaches here”'),
+              ('Lit parts', 'Each part that holds a variable the question’s own record names, on the selected band, the '
+                            'band’s ground and a 4 px bar in the strong border color at its left edge (Rule 17.10), with '
+                            'the words “The question you pressed reaches here”'),
               ('The rest', 'Muted outlines (Rule 17.8), their words still in the text’s ink'),
-              ('Status line', 'Names the reached parts in words after each press, and stays silent on load'),
-              ('Answer', 'The pressed question’s own short answer, headed by the question and tied to it by '
-                         'aria-controls; where its record stores none, words that say so; hidden while no question is '
-                         'pressed'),
+              ('Status line', 'For a screen reader, names the reached parts after each press and says the short answer '
+                              'follows the group; silent on load'),
+              ('Answer', 'Under the pressed question’s own group, tied to the question by aria-controls: a head with the '
+                         'locator, the reached parts in words and the link “See these parts on the drawing”; the question '
+                         'as its heading; the short answer; “Who can change this” with the bodies the atlas lists and, '
+                         'where a guide exists, “What you can do” with its link; where the record stores no answer, words '
+                         'that say so; hidden while no question is pressed'),
               ('Hubs', 'Named in words, with no chip (Rule 10.8)')],
     'builders': ['Light a part only where the question’s own record names a variable in it, and write the same parts in '
                  'the status line.'],
     'correct_caption': 'A question about medical bills pressed beside questions left unpressed, and the parts it reaches '
                        'at full strength, at 1440 and 390 px in the light and the dark theme.',
-    'correct_alt': 'Crops of the atlas home. The drawing, with the parts the question reaches in full ink, each labeled '
-                   '“The question you pressed reaches here”, and the other parts muted; and the questions under their '
-                   'hubs, one marked by a check, bold words and a heavier edge, on the desktop and on a light and a dark '
-                   'phone.',
+    'correct_alt': 'Crops of the atlas home. The questions under their hubs, one marked by a check, bold words and a '
+                   'heavier edge, with its short answer open under its group: a small map with the reached parts filled, '
+                   'the parts named in words, a link to the drawing and the line Who can change this. Then the drawing, '
+                   'with the parts the question reaches on a band with a bar at its left, each labeled “The question you '
+                   'pressed reaches here”, and the other parts muted. On the desktop and on a light and a dark phone.',
     'failure_caption': '<strong>Fails Rule 21.3.</strong> Only the weight of its words shows which question is pressed, and '
                        'only a tint shows which parts it reaches, so the answer is lost in gray print and to a reader who '
                        'cannot see the tint.',

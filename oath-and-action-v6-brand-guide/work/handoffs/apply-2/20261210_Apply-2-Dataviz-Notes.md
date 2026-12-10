@@ -198,20 +198,43 @@ Read against the design director's Specs 4.5, 4.8 and 4.9, the renderer as it st
 
 **The condition.** Rule 12.7's own "Place" row still says "hidden on phones in the atlas, where the breadcrumb carries it". After DR-478, Rule 21.1 says the locator shows at every width and cites Rule 12.7, so the two rules would disagree. The finding names both rules (FE6-17). Chapter 12's builder is the editor's file in this chat for Rule 12.3 alone. See "Requests", item 1.
 
-### 3. B32's chart build rows in Rule 23.13: waits on the editor's rows
+### 3. B32's chart build in Rule 23.13 and the storyboard's 0:08 state: signed
 
-At 16:29 UTC the editor's rows for Rule 23.13 had not landed (the editor's notes hold "EM, set 1" alone, and Rules 23.12 to 23.16 are in sets 2 and 3), so I have not read the build rows as they will print. I read the design director's Spec 9 at 16:29 UTC. It draws the question over the wide chart, the captions and the storyboard's type cells, and it gives no build row.
+Written at 16:48 UTC, in my second turn. It takes the place of the section that stood here at 16:29 UTC, which waited on the editor's rows. Read: the editor's rows M32 and M33 ("Words for EM"), the design director's amended Spec 9.4, Engineer M's notes and `chart_build()` in `video-frame.mjs` as it stood at 16:45 UTC, chart S04's spec and its two data files.
 
-Signed now, from Spec 9.1: the video's question over the wide chart. "Which age groups reported voting in 2024?" names what chart S04 measures and claims no finding, so the frame still carries no chart title, as Rule 23.13 has it. The question stands outside the kit's drawing, and the drawing keeps its 1,728 px, 80 px lower. Nothing in the chart is redrawn.
+**Rule 23.13's four sentences and four rows (M33): signed as written.** Row by row, from `census-cps-reported-voting.csv`, `census-cps-voting-age-gap-moe.csv` and S04's own labels:
 
-One difference for the main session to settle: the finding asks for the storyboard's 0:08 cell with one row built and its 0:30 cell with all four, and Spec 9.4 says the two chart cells "are the kit’s own drawings and do not change". Either is true to the evidence. A cell with one row built is the kit's drawing with three rows' later dots, lines and labels not yet on.
+| Row | 2020 | 2024 | Change | Its margin of error, 90 percent | The chart's label | Reports a change? | In the build |
+|---|---|---|---|---|---|---|---|
+| 18 to 24 | 51.4 | 47.7 | −3.7 points | 1.7 | Down 3.7 points | Yes | Slides, 83.9 px on the wide frame |
+| 25 to 44 | 62.6 | 60.2 | −2.4 points | 1.0 | Down 2.4 points | Yes | Slides, 54.4 px |
+| 45 to 64 | 71.0 | 70.0 | −1.0 point | 0.96 | Too close to call (−1.0) | No | Lands |
+| 65 and over | 74.5 | 74.7 | +0.2 point | 1.1 | No clear change (+0.2) | No | Lands |
 
-What I can say of the build rows from the finding (FE7-01) and chart S04's own spec:
+- Two rows slide and two land, as the rule's sentences sort them, and each label is true to its row's margin: 3.7 and 2.4 are past theirs, 0.2 is inside its own, and 1.0 against 0.96 is too close to call because the published rates are rounded to a tenth (S04's third note).
+- Both slides run toward the lower rate, the direction the label gives. The distances are the kit's own: I drew S04 at the frame's 720 px layout and read 22.67 px a point at the frame's scale, so 83.9 and 54.4 px. The finding gave 84 and 54.
+- "Open on the scale, the row names and the earlier year's dots" is true to the drawing: each row's 2020 dot is the open one, and it stands with its figure and the year's name.
+- "Order: the voice's order" is, in the trimmed script, 18 to 24, 65 and over, 25 to 44, then 45 to 64: a slide, a land, a slide, a land. The first row built is the row that carries the two years' names, so "2024" comes on with the first later dot. Keep that true if the script's order ever changes.
+- The row for no reported change says nothing of the row's line. On S04 nothing is seen to draw: the two dots stand 22.7 px and 4.5 px apart on the wide frame and cover the line between them. For another chart, read the row as "the line, where one shows, comes on with its dot and is never drawn out". This reading is for the kit's README or chat 17; the row's words stand.
+- The sentences are written for a chart of two years' dots. `chart_build()` stops on any other form, which is right: a video with another chart has no build until a rule gives it one. That is a register row for chat 17, and I ask the main session to carry it.
+- M32, the question over the wide chart: signed at 16:29 UTC from Spec 9.1, and the row's words agree with it. The question is the video's and claims no finding; the finding stays in the voice and the caption.
 
-- The split is true to the chart. S04's labels report a change for two rows, "Down 3.7 points" (18 to 24) and "Down 2.4 points" (25 to 44), each past its margin of error by the chart's third note. They say "Too close to call (−1.0)" for 45 to 64 and "No clear change (+0.2)" for 65 and over. So two rows slide and two land, as the finding has it.
-- The distances agree with the scale: at 22.65 px a point on the wide frame, 3.7 points is 84 px and 2.4 points is 54 px.
-- One thing the rows must say, or the build will not end on the kit's drawing: the kit draws a line between the two dots in every row, the two short ones too. In a row with no reported change that line arrives with its dot and is never drawn as a motion.
-- "The last frame is the chart kit’s drawing, pixel for pixel" needs a proof and not only a sentence: Contract C4.
+**"The last frame is the chart kit's drawing, pixel for pixel": signed for the code, not yet for a built frame.** I ran `chart_build()` on the kit's own drawing of S04 at 720 and 286 px, five states each, in the voice's order (`S/a2/DV/tools/s04_build_states.mjs`):
+
+- With all four rows built it returns the kit's string itself, character for character.
+- Every earlier state is the kit's string with runs taken out and nothing added or moved: for each row not yet built, its later dot, the line between its dots, the later figure with the ground behind it, and the row's words; and "2024" until the first row is built.
+- The kit's own check passes its drawing at both widths with 0 faults.
+
+**The 0:08 state (Spec 9.4): signed as specified.** Engineer M has not built it: at 16:45 UTC its notes say "No frame uses it yet", and neither content file names a build state. So I sign the spec, and I drew the state myself from Engineer M's function and the kit's drawing, in the kit's own style, at 720 px (`S/a2/DV/s04/states.png`, states 0, 1 and 4):
+
+- State 1 is what Spec 9.4 describes. The first row stands whole: 47.7, its solid dot, the line, the open dot and 51.4, with "2024" and "2020" over the dots and "Down 3.7 points" at the right. Rows two to four keep their names, gridlines and open 2020 dots with 62.6, 71.0 and 74.5. The scale stays, and nothing that shows has moved.
+- It is true to the evidence: every figure on it is the file's, the open dots are named 2020 by the year over the first row, and no row shows a change the voice has not yet read.
+- One thing for the cell's words, which are the editor's: the cue under the 0:08 cell reads two rows, 18 to 24 and then 65 and over. One row built is the frame once the voice has said the first figure. The cell's alt should say one row is built, so the picture and its words agree.
+- The 0:30 state is the kit's drawing whole, which the last-frame proof above covers.
+
+**What a built frame still has to show** (for Engineer M, and for whoever checks the closing run): the 0:30 frame's chart is the kit's string unchanged, 80 px lower under Spec 9.1's question; the 0:08 frame's chart is state 1 of the order above; and the kit's frame checks pass both. I have not seen either frame built.
+
+**On sign-off 2's condition.** The main session ruled at 16:32 UTC that Rule 12.7's "Place" row stays and goes to Dustin by name on the board, and that Rule 21.1's new Locator row cites Rule 12.7 for the drawing alone. That meets the condition. Its other two rulings stand as I wrote them: the storyboard follows the finding, and Contract C2 governs the chart card.
 
 ## Words for ED
 

@@ -370,10 +370,12 @@ _L_KICK = ['Explainer', ' · Campaign money']      # CE1: Rule 01.21 keeps "Find
 _L_HEAD = ['Individuals gave', 'House campaigns', 'the most.']      # Apply 2 (B19, FE11-15): three lines, each inside the live box
 _L_COUNTS = 'given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024'
 _L_CONTEXT = '61 percent of all they took in, more than any other source.'
+# Apply 2 (FE11-15, the editor's S25): the band's new sentence, "Spending by outside groups is a separate record.", is not
+# printed. With it the band runs five lines at 36 px, past Rule 23.2's three, covers the card's last line, and Newsprint
+# falls to 53.4 percent, under Rule 05.1's 60 (the kit's measure on December 10, 2026). The band keeps its words,
+# and the sentence waits for a form of three lines (Engineer S's notes, Requests and register row A2-ES-1)
 _L_SRC = ('Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath '
-          '& Action. Spending by outside groups is a separate record.')
-if 'Spending by outside groups is a separate record' not in S76['spec']['notes'][0]:
-    stop('s76.json', 'the first note no longer holds the sentence the LinkedIn card’s band quotes (the data lead’s C1)')
+          '& Action.')
 _X_SRC = ('Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, '
           'short or long.')
 _X_CONTEXT = 'The fewest of the ten Congresses from 2005 to 2024.'

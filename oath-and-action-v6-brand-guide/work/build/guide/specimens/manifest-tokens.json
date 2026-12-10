@@ -148,9 +148,10 @@
   "chapter": "26",
   "rule": "26.5",
   "width_px": null,
-  "alt": "The lines a page’s head needs: for a product with the theme switch, the head script first; then the color scheme meta tag, the font rules that read the asset package’s WOFF2 files, tokens.css, and the body rule margin 0 with the body type. Under them, a browser window drawn as a frame, and the page inside it: a sentence in Inter at 17 px that starts at the window’s edge, with no margin.",
+  "alt": "The head’s lines and the six font rules for Rule 26.5, as code a reader can select and copy.",
   "illustrative": false,
-  "notes": ""
+  "notes": "",
+  "readable": true
  },
  "s-26-5-failure": {
   "chapter": "26",

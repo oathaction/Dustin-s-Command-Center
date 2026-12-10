@@ -157,7 +157,9 @@
   "work/build/guide/code/c-18-id-chip.html": 831,
   "work/build/guide/code/c-18-id-chip.keys.json": 1211,
   "work/build/guide/specimens/s-18-22-anatomy.html": 8598,
-  "work/build/guide/specimens/s-18-24-anatomy.html": 3786
+  "work/build/guide/specimens/s-18-24-anatomy.html": 3786,
+  "work/build/guide/specimens/s-18-04-anatomy.html": 6682,
+  "work/build/guide/specimens/manifest-anatomy.json": 22801
  },
  "rows": [
   {
@@ -617,6 +619,24 @@
      "path": "work/build/app-kit/plates/a17.json",
      "before": 69122,
      "after": 67178
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:46:24Z",
+   "owner": "EW",
+   "label": "B02 Rule 18.4's anatomy key, Its place (W5)",
+   "bytes": 40,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-18-04-anatomy.html",
+     "before": 6662,
+     "after": 6682
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-anatomy.json",
+     "before": 22781,
+     "after": 22801
     }
    ]
   }

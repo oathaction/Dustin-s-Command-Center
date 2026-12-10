@@ -114,7 +114,7 @@
   "chapter": "20",
   "rule": "20.5",
   "width_px": null,
-  "alt": "Two phone screens of the home page side by side, light and dark. Each shows the wordmark and Menu, then the Explain cell on Charcoal and the explainer under it; on the dark screen thin lines above and below set off the Charcoal cell.",
+  "alt": "Two phone screens of the home page side by side, light and dark. Each shows the wordmark and Menu, the reader promise and the step line, then the Explain cell on Charcoal and the explainer under it; on the dark screen thin lines above and below set off the Charcoal cell.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A06): the home page’s first screen at 390 px in both themes.",
   "readable": true
@@ -195,12 +195,12 @@
   "notes": "Each screen’s shares and panels are read from the kit’s plates, measured on its captures (C5). Panels that touch side by side at one height (the pillar row’s four cells) draw and count as one band, and a section’s panel already in view in a first screen is drawn there from the 1440 px export (CE2).",
   "readable": true,
   "kit_inputs": {
-   "work/build/app-kit/plates/a06.json": "ee0c1be846c34d07672d4dec37516d6a8e6117ef31ecee7d722063b565504d73",
-   "work/build/app-kit/plates/a07.json": "a091a6b892789e57c14839ec29e96f68c4d9826cd6be48dca4bc69ac38d68b92",
-   "work/build/app-kit/plates/a08.json": "5cbfa2dd0f024b63d79e7c442855e8ac4b02f83c2d20f3f0698b83813dbab4bd",
+   "work/build/app-kit/plates/a06.json": "ad343c78eff37051ec90603d93267f31b548248a6e239d294e5f7131ad7c4fc0",
+   "work/build/app-kit/plates/a07.json": "165be3681ec05337105408557981b616db0033c8929cbe40fcd039ddeaeb58cb",
+   "work/build/app-kit/plates/a08.json": "132f902b819d31b5c8a19435d6502a011f62eebe136f85f43253abdc0a43d5dc",
    "work/build/exports/phase-4/20261121_Web-Home-Page-1440-Light.png": "fe77fafa121ddf9d37ad315056d8415c2cdca50fbab792a065c7827f052be082",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": "ec74e22901b816aaf116c09d0336357870ae6bf5772ff0b00a58e355733d0ce4",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "421485cbbc3557094beb467a370dc984d3e711a4882d33554b14217d7d383205"
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "2b2b5116127a38f81bb657826fd1d3c41ce586fe9dbfa6fde9c473be3b864a4c"
   }
  },
  "s-20-9-failure": {
@@ -221,7 +221,7 @@
   "notes": "Read from the kit’s exports manifest; each size read from its file.",
   "readable": true,
   "kit_inputs": {
-   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "57228e6bd16ca0469e54e7125bef5bf792b48004d77cb3ace19bad4658c011f6",
+   "work/build/exports/phase-4/20261121_Phase-4-Exports-Manifest.json": "90b5c1e69cc212db03a3c9afad385f09dfd5c89adde5a5a2f202d6a586d56253",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-360-Light.png": "8e9a6e42e04b0566e6819b85199e7a1bb982bad0fac13c0ed5f507a5930ad5be",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Dark.png": "45cf78e09fc2736de8952af346a9d0a0d8144b84c0a26817dedcb9343f5d2d74",
    "work/build/exports/phase-4/20261121_Web-Menu-Open-390-Light.png": "03ec01f78113ef040e55769e7822676dbcae49cb64a27545c194c8651359889f",
@@ -237,12 +237,12 @@
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-360-Light.png": "1a8575d3b1be5a2186e3dbb9bffa9553173d38c5427d861d62b728030e4c0f61",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-390-Dark.png": "b716fd081f833baf78beb8632099ed7365846bee6258a2d40bd959898673419b",
    "work/build/exports/phase-4/20261121_Web-Article-Page-Special-Districts-390-Light.png": "28184c2db78dd3078520ab4106e7cc7c4ca66fe8107ec1132d3a1572ab8cca8c",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": "f0d635ca5a511ace5320dfac4660962e2f11bf58a7e20423ba743a1b4820e6b5",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": "c4138909184de70af670f98d61e8ac925833708495cc3e0b86d504476a2da7d9",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "421485cbbc3557094beb467a370dc984d3e711a4882d33554b14217d7d383205",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png": "911fa5da94f0145e25df92cf7c20894935dcb7484e0da1159bccc72f13cbafbc",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png": "3a083205010fd3a0c2db2e475eda0747708eaae80471016146e76ed993951a52",
-   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png": "fdbedc4a1205470ab4b8965d8fb7009d989b0e788aec3b8748029c1a7f59c869",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": "091a727f8b230f3623b031beda8c290e3f08caa2fbafc522ee78ff379ffdf0b8",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": "a21115ba688c68d1fe93963e084dfb6156309672815d321ac3f3c594f5a0eca0",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": "2b2b5116127a38f81bb657826fd1d3c41ce586fe9dbfa6fde9c473be3b864a4c",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png": "02faa7d017f6e12873887c49636c11dcd6a6eb666073f4daad2847b72bf260dc",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png": "177c5cf1a16378d7b1dfa779eb46378c337ca041467c2ebfe2dc1eb2ea7538a1",
+   "work/build/exports/phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png": "65819e44055ae7bf36860ae6bd346bbb063b8c21dc859ba530dd089e7de133ea",
    "work/build/exports/phase-4/20261121_Web-Share-Preview-Special-Districts-1200x630.png": "54f8cb8974d9a2fff0d0b3867b18fa4cc36a2f57872ae4c293d24075ade7da8d",
    "work/build/exports/phase-4/20261121_Web-Apple-Touch-Icon-180.png": "9d3a8cdfd65176ed4656b0bab93fc34d646c96e0087577cffff1c6d3790a6795",
    "work/build/exports/phase-4/20261121_Web-Favicon-16-32-48.ico": "1610106b2fb69d0646d98c3795a15bd70b59f77011801d6f0aba7e4ae0ef4169",
@@ -254,7 +254,7 @@
   "chapter": "20",
   "rule": null,
   "width_px": null,
-  "alt": "The home page’s first screen twice: on a desktop at 1440 px in the light theme, and on a phone at 390 px in the dark theme. Each shows the masthead, the pillar row and the first pieces under it.",
+  "alt": "The home page’s first screen twice: on a desktop at 1440 px in the light theme, and on a phone at 390 px in the dark theme. Each shows the masthead, the reader promise, the pillar row and the first pieces under it.",
   "illustrative": false,
   "notes": "Drawn by the application kit (A06, the home page): its first screen at 1440 px light and 390 px dark, one window tall each.",
   "readable": true

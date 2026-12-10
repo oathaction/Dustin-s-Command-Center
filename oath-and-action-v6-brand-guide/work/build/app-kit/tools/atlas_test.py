@@ -1116,6 +1116,13 @@ def t16(pg):
         for m in ID_RE.finditer(t):
             if m.group(1) in set(LO) | set(RF) and not re.search(r"(Loop|Reform)\s+" + re.escape(m.group(1)), t):
                 faults.append(f"{m.group(1)}: a bare loop or reform code in a title, {t!r}")
+    # Apply 2 (FE10-19, DR-37): a glossary entry a page quotes under a term is the atlas's own entry for that term, whole
+    for el in pg.all('[data-atlas-field="glossary"][data-atlas-term]'):
+        n += 1
+        term = el.get("data-atlas-term")
+        want = next((x["definition"] for x in V["glossary"] if x["term"] == term), None)
+        if want is None or norm(text(el)) != norm(want):
+            faults.append(f"the glossary entry quoted for {term!r} reads {norm(text(el))[:50]!r}…, the atlas stores {norm(want or '')[:50]!r}… (FE10-19, DR-37)")
     return faults, n
 
 
@@ -1296,6 +1303,8 @@ PLANTS = [
     ("T12", "home", ".wa-reach rect[data-current]", lambda el, q: el.attrs.pop("data-current"), "an answer's head whose map leaves out a part its question reaches (FE6-03)"),
     ("T12", "home", '.wa-who [data-atlas-field="who"]', lambda el, q: setattr(el, "string", "A body the record does not list"),
      "a body under who can change this that the answer's record does not list (FE3-11, DR-37)"),
+    ("T16", "how-to-read", '[data-atlas-field="glossary"][data-atlas-term]', lambda el, q: setattr(el, "string", "A place in a system where a change has narrow effects."),
+     "a glossary entry How to read quotes that the atlas does not store (FE10-19, DR-37)"),
     ("T13", "loop", "@style:-soup-contains('.ws ')", lambda el, q: el.append(NavigableString(".x{color:#ffffff}")), "a literal White in the page's style"),
     ("T14", "loop", "main", lambda el, q: setattr(q, "facts", {"words": [{"text": "small words", "size": 12, "color": "rgb(18, 18, 18)", "bg": "rgb(250, 247, 240)", "weight": "400"}]}), "words at 12 px"),
     ("T14", "register", "main", lambda el, q: setattr(q, "facts", {"words": [], "chips": [{"text": "Connection LT15", "box": 107.2, "inner": 99.2, "over": 7.4, "at": [64, 900]}]}),

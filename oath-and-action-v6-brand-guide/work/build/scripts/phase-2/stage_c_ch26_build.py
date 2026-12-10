@@ -442,7 +442,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 def specimens():
     S, M = {}, {}
 
-    def add(sid, rule, body, alt, width=None, notes="", illustrative=False, exempt=None, interactive=False):
+    def add(sid, rule, body, alt, width=None, notes="", illustrative=False, exempt=None, interactive=False, readable=False):
         if illustrative:
             body = body.replace(BAND, BAND + CHIP, 1) if BAND in body else body.replace("</style>\n", "</style>\n" + CHIP, 1)
         S[sid] = body
@@ -451,6 +451,10 @@ def specimens():
             m["check_exempt"] = exempt
         if interactive:
             m["interactive"] = True
+        if readable:
+            # Apply 2 (A1-EC-6; the accessibility lead's R27): the build's readable form, a group named by its plate and
+            # described once by the alt, so the plate's words are live text a reader can hear line by line and copy
+            m["readable"] = True
         M[sid] = m
 
     ink_n = "var(--oa-color-text-primary-on-newsprint)"
@@ -714,9 +718,10 @@ def specimens():
     add("s-26-5-correct", "26.5", spec(page_css + ".sx-in{margin:0;padding:0}.sx-in p{margin:0;font:var(--oa-type-body)}",
         f'<p class="sx-k">In the head</p>{code(head)}<div class="sx-pg"><p class="sx-bar2">Browser window. The frame is its edge, and the text starts there.</p>'
         f'<div class="sx-in"><p>{para}</p></div></div>'),
-        "The lines a page's head needs: for a product with the theme switch, the head script first; then the color scheme meta tag, the font rules that "
-        "read the asset package's WOFF2 files, tokens.css, and the body rule margin 0 with the body type. Under them, a browser window drawn as a frame, and the page inside it: a "
-        "sentence in Inter at 17 px that starts at the window's edge, with no margin.")
+        # Apply 2 (A1-EC-6, R27; the editor's A38): the plate holds rules to copy, so it is readable, and its one sentence
+        # says what it holds and its form, with none of its lines
+        f"The head’s lines and the {WORDS[len(font_rules())]} font rules for Rule 26.5, as code a reader can select and copy.",
+        readable=True)
     add("s-26-5-failure", "26.5", spec(page_css + ".sx-in{margin:0;padding:8px}.sx-in p{margin:0;font:400 16px/normal Georgia,\"Times New Roman\",serif}",
         f'{BAND}<p class="sx-k">In the head</p>{code(head_fail)}<div class="sx-pg"><p class="sx-bar2">Browser window. The frame is its edge.</p>'
         f'<div class="sx-in"><p>{para}</p></div></div>'),

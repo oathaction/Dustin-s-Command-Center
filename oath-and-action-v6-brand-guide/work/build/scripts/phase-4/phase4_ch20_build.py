@@ -245,7 +245,8 @@ W = {
          'The preview a shared link shows, and the icons a browser and a phone draw for the site.'),
     ],
     'opener_alt': 'The home page’s first screen twice: on a desktop at 1440 px in the light theme, and on a phone at 390 px '
-                  'in the dark theme. Each shows the masthead, the pillar row and the first pieces under it.',
+                  'in the dark theme. Each shows the masthead, the reader promise, the pillar row and the first pieces '
+                  'under it.',
     'opener_caption': 'The home page’s first screen on a desktop in the light theme and on a phone in the dark theme. On '
                       'the desktop the pillar row heads one piece for each pillar, the last of them a step a reader can '
                       'take now; on the phone each pillar heads its own section.',
@@ -555,8 +556,7 @@ PAGES = {
             # that leads to the address, the address on its own four lines with Rule 18.13's button, and the sentence on
             # confidential information as a paragraph of its own. The lines are the docket's address parted at three of
             # its commas, and must join back to it
-            'mail_lead': 'You can also mail a comment, or have it delivered, to arrive by ' + DOCKET['closes']
-                         + ', at this address.',
+            'mail_lead': 'You can also mail a comment, or have it delivered, to arrive by ' + DOCKET['closes'] + ':',
             'mail_lines': MAIL_LINES,
             'copy': 'Copy the address', 'copy_said': 'the address',
             'mail_after': 'Confidential information goes this way only, in two copies, one marked '
@@ -787,8 +787,11 @@ R['20.5'] = {
                  'panel or mark that disappeared.'],
     'correct_caption': 'The home page’s first screen at 390 px in the light and the dark theme, from the same markup. On '
                        'the dark page each head cell of the pillar row keeps a 1 px edge along its top and foot.',
+    # Apply 2 (B01; the editor's W70, which says to tell what the frame shows: the 390 px first screen still holds the
+    # explainer under the Explain cell, so that clause stays)
     'correct_alt': 'Two phone screens of the home page side by side, light and dark. Each shows the wordmark and Menu, '
-                   'then the Explain cell on Charcoal and the explainer under it; on the dark screen thin lines above '
+                   'the reader promise and the step line, then the Explain cell on Charcoal and the explainer under it; '
+                   'on the dark screen thin lines above '
                    'and below set off the Charcoal cell.',
     'failure_caption': '<strong>Fails Rule 20.5.</strong> With no edge, the pillar cell melts into the dark page, and '
                        'only its icon and word show where the section begins.',
@@ -906,8 +909,9 @@ R['20.8'] = {
              '2026',
     # Apply 2 (B09; the editor's W33, W34 and W37)
     'specs': [('Opening', 'The 24 px pillar row with Act current, the kicker “Act · How to take part” alone, the headline '
-                          'in the section style, the intro and “As of November 21, 2026”; under 64em, “In short” stands '
-                          'in the intro’s place, with the link “How to send a comment” under the “As of” line'),
+                          'in the section style, the block “In short” under it, the intro and “As of November 21, '
+                          '2026”; under 64em “In short” stands in the intro’s place, with the link “How to send a '
+                          'comment” under it'),
               ('Status panel', 'Charcoal, beside the opening from 64em: the rule’s six steps down the panel, 28 px '
                                'circles, step 3 with the take-part mark, and under it the deadline and the ask'),
               ('Document strip', 'Charcoal, across the content width from 64em, the section’s one dark panel: the '

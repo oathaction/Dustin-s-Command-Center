@@ -207,10 +207,10 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 85033,
+  "full": 61675,
   "placed": 61675,
   "rules_kept": 479,
-  "rules_dropped": 106,
+  "rules_dropped": 0,
   "frames_same": 62
  },
  "atlas_test": {

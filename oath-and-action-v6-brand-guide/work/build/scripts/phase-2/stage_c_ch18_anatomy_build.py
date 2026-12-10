@@ -626,8 +626,9 @@ def p04():
     bracket(items[0], 3)
     pin(q(items[0], 'oa-theme-face'), 4)
     pin(q(items[2], 'oa-theme-face'), 5, 'rm')
-    key = [(1, 'Its place', 'At the top of the phone menu, under its title, or in the masthead, in the same place on '
-                            'every page'),
+    # Apply 2 (B02, DR-466; the editor's W5): the switch's place is the footer, or the top of the phone menu
+    key = [(1, 'Its place', 'At the top of the phone menu, under its title, or in the footer as a group of its own, in '
+                            'the same place on every page'),
            (2, 'Legend', 'The word Theme names the group of three'),
            (3, 'Height', 'Each segment 44 px tall'),
            (4, 'A choice', 'Light, Dark and Match my device, each its word inside a 1 px edge'),

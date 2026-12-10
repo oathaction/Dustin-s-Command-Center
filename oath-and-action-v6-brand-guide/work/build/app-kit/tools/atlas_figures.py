@@ -611,7 +611,18 @@ def view_how_to_read(spec):
     g = next((x["definition"] for x in model()["glossary"] if x["term"].startswith("Positive sign")), "")
     note = next((x for x in c15().BS.sentences(g) if "does not mean" in x), None)
     need(note, "the atlas's glossary no longer says what a positive sign does not mean (Rule 15.3)")
-    return {"marks": marks, "sign_note": note}
+    # Apply 2 (FE10-19; the editor's A36): the glossary entry the content file names, and the title of the source it
+    # names, each as the atlas stores it (DR-37), for How to read's row where a reform page's numbered places find
+    # their meaning
+    out = {"marks": marks, "sign_note": note}
+    ge = spec.get("glossary_entry")
+    if ge:
+        lev = next((x for x in model()["glossary"] if x["term"] == ge["term"]), None)
+        need(lev, f"the atlas's glossary holds no entry for {ge['term']} (FE10-19)")
+        src = model()["sources"].get(ge["source"])
+        need(src and src.get("title"), f"the atlas holds no source {ge['source']} with a title (FE10-19)")
+        out["leverage"] = {"term": lev["term"], "definition": lev["definition"], "source": ge["source"], "title": src["title"]}
+    return out
 
 
 def pill_h(C, rows, half_w=85, edge=3, ink=7, room=5):

@@ -411,12 +411,18 @@ function view_reform({ pid, P, A, F, panels, spec }) {
   const gw = (g) => `<b>${esc(g.word)}</b>`;
   // PR-S10: the panel dates the status by the word "Checked", so it never prints "As of" twice where the stored status
   // itself opens "As of ..." (15 of the 50 reforms)
+  // Apply 2 (FE5-20, part 1, with FE10-19; the editor's A35): under the atlas's stored sentence on the reform's band, one
+  // line in the page's own voice that says what the band's name and its numbers mean, from the content file; the words it
+  // names link to How to read's entry. The atlas's sentence stays as stored (DR-37)
+  const bg = spec.band_gloss;
+  if (bg && bg.link && !String(bg.text).includes(bg.link)) throw new Error(`${spec.id}: the band's gloss does not hold the words "${bg.link}" it links (FE5-20)`);
+  const gloss = (cls) => (bg && r.band_words ? `<p class="wa-cap wa-gloss${cls ? ' ' + cls : ''}">${bg.link ? esc(bg.text).replace(esc(bg.link), `<a href="${esc(bg.href)}">${esc(bg.link)}</a>`) : esc(bg.text)}</p>` : '');
   const status = `<div class="wa-facts${panels.includes('Reform') ? ' oa-surface-charcoal ws-panel' : ''}" data-oa-part="status"><p class="lab">${esc(P.status_label)}</p>`
     + `<p class="wa-small" data-status-date="${esc(r.status.checked || 'none')}" data-atlas-reform="${esc(r.id)}">${esc(r.status.checked ? fill(A.checked, { date: r.status.checked_words }) : A.not_checked)}</p>`
     + `<p class="wa-small wa-stored wa-wide48" data-atlas-field="status">${stored(r.status.text, I)}</p>`
     + `<dl><div><dt>${esc(P.problem)}</dt><dd><a href="#${pid}-problem">${gw(r.problem.grade)}</a></dd></div><div><dt>${esc(P.remedy)}</dt><dd><a href="#${pid}-remedy">${gw(r.remedy.grade)}</a></dd></div></dl>`
-    + `<p class="wa-cap wa-wide48">${esc(r.band_words || '')}</p></div>`
-    + `<div class="wa-narrow48 wa-after"><p class="wa-small wa-stored" data-atlas-field="status">${stored(r.status.text, I)}</p><p class="wa-cap">${esc(r.band_words || '')}</p></div>`;
+    + `<p class="wa-cap wa-wide48">${esc(r.band_words || '')}</p>${gloss('wa-wide48')}</div>`
+    + `<div class="wa-narrow48 wa-after"><p class="wa-small wa-stored" data-atlas-field="status">${stored(r.status.text, I)}</p><p class="wa-cap">${esc(r.band_words || '')}</p>${gloss('')}</div>`;
   const head = `<div class="ws-g wa-head"><div class="wa-op"><p class="ws-kick">${chip('Reform', r.id)}<span class="d" aria-hidden="true">·</span><span class="b">${esc(band)}</span></p>`
     + `<h1 class="ws-h1 wa-t1" id="${pid}-h1">${esc(r.title)}</h1><p class="ws-intro wa-stored" data-atlas-field="summary">${stored(r.summary, I)}</p></div>${status}</div>`;
   // where it acts: the figure step's drawing of the targets, red, with the other reforms' ink tags (Rules 12.5, 21.5)
@@ -626,9 +632,22 @@ function view_how_to_read({ pid, P, A, F }) {
   const groups = Object.entries(LAYOUT).map(([gk, keys], i) => `<div class="ws-g"><h2 class="ws-h2" id="${pid}-m${i}">${esc(wd(G, gk, 'A16.groups'))}</h2></div>` + (`<div class="ws-g"><ul class="wa-marks wa-col12">`
     + keys.map((k) => { const [nm, mean] = MK[k] || [`⟦${k}⟧`, '']; if (!MK[k]) MISSING.add(`A16.marks.${k}`);
       return `<li><span class="wa-mk">${extra_cells[k] || cell(CELL[k] || k)}</span><span><b>${k === 'documented' ? M.record_square : ''}${esc(nm)}</b><span class="wa-small">${stored(mean, F.ids)}</span>${k === 'lowers' ? sign_note : ''}</span></li>`; }).join('') + `</ul></div>`)).join('');
+  // Apply 2 (B12, FE3-09, FE10-19; the editor's A15, A30 and A36): "The atlas's words", the first group, a term and its
+  // meaning a row in the marks' own row style, with no mark. A row whose meaning holds {definition} quotes the atlas's
+  // glossary entry for its term as stored (DR-37), read by the figure step, and takes the anchor a reform page's gloss
+  // links to
+  const lev = F.view.leverage;
+  const word_rows = (P.words || []).map(([nm_, mean]) => {
+    const quotes = String(mean).includes('{definition}');
+    if (quotes && !lev) throw new Error(`How to read's last word quotes the atlas's glossary, and the content file names no entry ("glossary_entry"; DR-37)`);
+    const nm = quotes ? fill(nm_, { term: lev.term }) : nm_;
+    return `<li${quotes ? ` id="${pid === 'site' ? '' : pid + '-'}${slug(nm)}"` : ''}><span><b${quotes ? ' class="wa-stored" data-atlas-field="term"' : ''}>${esc(nm)}</b><span class="wa-small">`
+      + fill_html(mean, quotes ? { definition: `<span class="wa-stored" data-atlas-field="glossary" data-atlas-term="${esc(lev.term)}">${esc(lev.definition)}</span>`,
+        title: `<span class="wa-stored" data-atlas-field="source_title" data-atlas-source="${esc(lev.source)}">${esc(lev.title)}</span>` } : {}) + `</span></span></li>`; }).join('');
+  const words = word_rows ? `<div class="ws-g"><h2 class="ws-h2" id="${pid}-mw">${esc(wd(G, 'words', 'A16.groups'))}</h2></div><div class="ws-g"><ul class="wa-marks wa-words wa-col12">${word_rows}</ul></div>` : '';
   return `<section class="wa-sec" data-oa-section="Marks" aria-labelledby="${pid}-h1"><div class="wa-hband wa-hband--read oa-surface-charcoal ws-panel"><div class="ws-g"><h1 class="ws-h1 wa-hh" id="${pid}-h1">${esc(wd(P, 'h1', 'A16'))}</h1>`
-    // specs 15.3 (CD-S3): the five groups in one block, "marks", for a crop of the legend at true size
-    + `<p class="ws-p wa-hi">${esc(wd(P, 'intro', 'A16'))}</p></div></div><div class="wa-marksw" data-oa-part="marks">${groups}</div></section>`;
+    // specs 15.3 (CD-S3): the groups in one block, "marks", for a crop of the legend at true size
+    + `<p class="ws-p wa-hi">${esc(wd(P, 'intro', 'A16'))}</p></div></div><div class="wa-marksw" data-oa-part="marks">${words}${groups}</div></section>`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------- home
@@ -1065,6 +1084,10 @@ ${W} .wa-marks{list-style:none;margin:0;padding:0;display:grid;grid-template-col
 ${at(BP.desktop, `${W} .wa-marks{grid-template-columns:repeat(2,minmax(0,1fr))}`)}
 ${W} .wa-marks li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;min-height:64px;padding:8px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 ${W} .wa-marks b{display:block;${type_css('ui')};font-weight:var(--oa-font-weight-semibold)}
+/* Apply 2 (B12): a word's row is a mark's row with no mark cell; the gloss on a reform's band links in the text's ink */
+${W} .wa-words li{grid-template-columns:minmax(0,1fr)}
+${W} .wa-gloss a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+${W} .wa-gloss a:hover{text-decoration-thickness:2px}
 ${W} .wa-mk{display:flex;align-items:center;justify-content:center;width:120px;min-height:48px;overflow:hidden}
 ${W} .wa-mkc{display:flex;flex-direction:column;align-items:center;gap:2px}${W} .wa-mkw{${type_css('caption')}}
 ${W} .ln .dm,.wa-sym.ln .dm{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-essential);stroke-width:2px}

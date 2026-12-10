@@ -201,6 +201,11 @@ function PRUNE(arg) {
     if (limit && e.getBoundingClientRect().top + scrollY >= limit) {
       const par = e.parentElement;
       if (careful && par && flowing(par) && par.getBoundingClientRect().top + scrollY < limit) { kept.push(e); continue; }
+      // Apply 2 (Engineer A's request, 16:10 UTC): on an atlas page an inline mark whose line starts inside the window is
+      // that line's text, as a held run of words is (CR-13), so it stays: with the bar on one row (B02) A12's first screen
+      // ends inside a line whose record square starts one pixel under the window, and taking the square out closed the
+      // line up and moved its pixels. The test is the one Engineer A ran on A12's own frame
+      if (careful && par && /^inline/.test(getComputedStyle(e).display) && [...par.getClientRects()].some((q) => q.top + scrollY < limit && q.bottom + scrollY > e.getBoundingClientRect().top + scrollY)) { kept.push(e); continue; }
       out.push(e);
     }
   }

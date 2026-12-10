@@ -5,6 +5,11 @@
  "guide": true,
  "view": "how-to-read",
  "panels": [],
+ "glossary_entry": {
+  "term": "Leverage point",
+  "source": "W169",
+  "why": "FE10-19 (the editor's A36): the atlas's own glossary entry and the source of its numbered places, which the last row of The atlas's words quotes as stored"
+ },
  "spec_source": "work/handoffs/phase-4/20261122_Atlas-View-Specs.md, section 11.2; chapter 21's plan, section 3.8",
  "widths": [
   {

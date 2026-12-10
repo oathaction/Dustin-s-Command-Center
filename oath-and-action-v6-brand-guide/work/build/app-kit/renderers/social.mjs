@@ -107,6 +107,7 @@ function tracker_row(states, W) {
 const END_STATES = ['done', 'skipped', 'skipped', 'done', 'done', 'done'];
 const STEP_N = { 'Filed': 1, 'Hearing': 2, 'Committee vote': 3, 'First chamber': 4, 'Second chamber': 5, 'President': 6 };
 const ROW_W = 343, ROW_K = (1080 - 2 * M) / ROW_W;   // a 343 px row drawn 2.776 times: its 13 px numbers land at 36.1 px
+const SQ_HEAD = 72, SQ_HEAD_MIN = 48;
 
 // ------------------------------------------------------------------------------------------------------------- style
 const MARK_VARS = '--ink:var(--oa-color-graphic-essential-on-newsprint);--sub:var(--oa-color-graphic-subtle-on-newsprint);--bg:var(--oa-color-surface-newsprint);'
@@ -301,7 +302,10 @@ function slide(n, S, s62) {
 function square(i, S) {
   const W = S.W, st = W.slides[i - 1];
   const top = `<div style="position:relative;height:${r2(32 * ROW_K)}px">${trk()}${caret(STEP_N[st.name] || i)}</div>`
-    + `<p class="so-h3" style="margin-top:32px;font-size:72px;text-wrap:balance">${esc(st.head || st.name)}</p>`
+    // Apply 2 (FE4-12 on a square): the head holds one line, at one size for the four squares, the largest whole px from
+    // SQ_HEAD (72) down at which the longest head fits the 952 px width (the fit pass writes it in). On two lines a head
+    // and a four-line step run under the band, which starts at y 758 with the wordmark (Spec 3.3)
+    + `<p class="so-h3" data-fit="sqhead" style="margin-top:32px;font-size:${SQ_HEAD}px;white-space:nowrap">${esc(st.head || st.name)}</p>`
     + `<p class="so-t b" style="margin-top:12px">${esc(step_line(W, st, STEP_N[st.name] || i))}</p>`
     + `<p class="so-t" style="margin-top:16px">${law_whole(st.what)}</p>`;
   const band = series_band(1080 - SERIES_BAND, SERIES_BAND, fmt(W.square_place || W.place, i, 4), `<div style="position:absolute;left:${M}px;bottom:${M}px;width:${1080 - 2 * M - SIGN - 32}px"><p class="so-t">${esc(S.record)}</p></div>`);
@@ -335,7 +339,9 @@ async function app_a35() {
   }
   // X's grid of four, each cell cut to 2:1 (the studio's assumption, labeled), at X's column as the studio estimates it
   const cw = 251, chh = r2(cw / 2), k = cw / 1080;
-  const cells = [1, 2, 3, 4].map((i) => `<div class="so-cell" style="width:${cw}px;height:${chh}px"><div style="left:0;top:${r2(-270 * k)}px;width:1080px;height:1080px;transform:scale(${r2(k * 100000) / 100000})">${square(i, S).replace(/a35-s\d-b/g, '')}</div></div>`).join('');
+  // Apply 2: the 2:1 cut ends at y 810 of a square, over the place words on the wordmark's row (from y 834), so a cell
+  // draws them hidden, as the cut leaves them; the kit then reads no word the reader cannot see
+  const cells = [1, 2, 3, 4].map((i) => `<div class="so-cell" style="width:${cw}px;height:${chh}px"><div style="left:0;top:${r2(-270 * k)}px;width:1080px;height:1080px;transform:scale(${r2(k * 100000) / 100000})">${square(i, S).replace(/a35-s\d-b/g, '').replace('top:76px;white-space:nowrap">', 'top:76px;white-space:nowrap;visibility:hidden">')}</div></div>`).join('');
   const F = page_words(GEN23).A30.frame;
   views.push({ key: 'x-grid', w: 538, h: 0, measure: true, pad_bottom: 16, theme: 'light', judge: false,
     html: `<div class="so so--white" style="width:538px;height:HEIGHTpx"><div data-measure="block" style="position:absolute;left:16px;top:16px;width:506px;display:grid;gap:8px">`
@@ -595,10 +601,40 @@ async function fit_figures(args) {
   });
   for (const v of r.views) v.html = v.html.replace(FIT_RE, (m, a, b, f, c) => `${a}${size[f]}${b}${f}${c}`);
 }
+// Apply 2 (FE4-12): the four squares' heads, each laid out once on one line at SQ_HEAD, take one size: the largest whole
+// px at which the longest holds the square's 952 px width; under SQ_HEAD_MIN the squares stop
+const SQ_RE = /(<p class="so-h3" data-fit="sqhead" style="margin-top:32px;font-size:)\d+(px;white-space:nowrap">)([^<]*)(<\/p>)/g;
+async function fit_square_heads(args) {
+  const { browser, fonts, tokens, dir, r } = args;
+  const heads = [...new Set(r.views.flatMap((v) => [...v.html.matchAll(SQ_RE)].map((m) => m[3])))];
+  if (!heads.length) return;
+  const pf = path.join(dir, 'fit-square-heads.html');
+  fs.writeFileSync(pf, `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${fonts}</style><style>${tokens}</style><style>html,body{margin:0}${r.css}</style></head>`
+    + `<body><div class="so">${heads.map((h) => `<p class="so-h3" style="font-size:${SQ_HEAD}px;white-space:nowrap;width:max-content">${h}</p>`).join('')}</div></body></html>`);
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
+  await p.goto('file://' + pf, { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  const widths = await p.evaluate(() => [...document.querySelectorAll('.so-h3')].map((e) => e.getBoundingClientRect().width));
+  await p.close();
+  const live = 1080 - 2 * M, size = Math.min(SQ_HEAD, Math.floor(SQ_HEAD * live / Math.max(...widths)));
+  if (size < SQ_HEAD_MIN) args.r.faults = [...(args.r.faults || []), `a square's head holds one line of the ${live} px width only at ${size} px, under ${SQ_HEAD_MIN} px`];
+  console.log(`  ${args.spec.id} the squares' heads: the longest ${r2(Math.max(...widths))} px wide at ${SQ_HEAD} px, each set at ${size} px`);
+  for (const v of r.views) v.html = v.html.replace(SQ_RE, (m, a, b, h, c) => `${a}${size}${b}${h}${c}`);
+}
 export async function build(args) {
   if (args.spec.id === 'A40' || args.spec.carousel) await fit_a40(args);
   await fit_figures(args);
+  await fit_square_heads(args);
   const out = await build_views(args);
+  // Apply 2 (B05): on a card, a slide or a square whose band holds the wordmark, every word set over the band ends 8 px or
+  // more above it. The band's top is 64 px over the wordmark. No other check reads a word the band covers
+  for (const rec of args.facts.views || []) {
+    const wm = (rec.marks || []).find((m) => /\b(sp|so)-wm\b/.test(m.cls) && !/so-wm--np/.test(m.cls));
+    if (!wm || !/^(x|threads|linkedin|slide-\d|x-\d)$/.test(rec.key)) continue;
+    const top = wm.rect[1] - M;
+    const under = (rec.words || []).filter((w) => !w.label && !/rgb\(18, 18, 18\)/.test(w.bg) && w.rects.some((q) => q[1] < top && q[1] + q[3] > top - 8));
+    if (under.length) out.faults.push(`${rec.key}: “${under[0].text.slice(0, 40)}” ends ${Math.round(top - Math.max(...under[0].rects.map((q) => q[1] + q[3])))} px over the band's top at y ${Math.round(top)}, under 8, or runs beneath the band`);
+  }
   const { r, spec, o, manifest, facts } = args;
   // chat 14: the new applications' exports and cards, whose words sit in fixed budgets
   if (['A39', 'A40', 'A41'].includes(spec.id) || spec.id === 'A33') for (const rec of facts.views || []) {

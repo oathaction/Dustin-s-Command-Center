@@ -347,6 +347,10 @@
 .ws-ol li+li{margin-top:16px}
 .ws-ol li::marker{font-weight:var(--oa-font-weight-bold);font-variant-numeric:tabular-nums}
 .ws-cpanel{padding:24px;margin:32px 0 48px}
+/* Apply 2 (FE3-02 with Rule 20.9): the comment panel under its section's heading, its calendar download 8 px under it on
+   the page's ground, then 24 px to the steps */
+.ws-cpanel--head{margin:0 0 8px}
+.ws .ws-cpanel--head+.ws-body>.oa-download-row{margin:0 0 24px}
 .ws-cpanel .lab{margin-bottom:8px !important}
 .ws-cpanel .line{font-family:var(--oa-type-h4-font-family);font-style:var(--oa-type-h4-font-style);font-weight:var(--oa-type-h4-font-weight);font-size:var(--oa-type-h4-font-size);line-height:var(--oa-type-h4-line-height);letter-spacing:var(--oa-type-h4-letter-spacing);text-transform:var(--oa-type-h4-text-transform);font-variant-numeric:var(--oa-type-h4-font-variant-numeric);color:var(--oa-color-text-primary);margin-bottom:24px !important}
 .ws-cpanel>*{max-width:var(--oa-layout-measure-body-ideal)}

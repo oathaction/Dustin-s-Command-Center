@@ -664,7 +664,7 @@
       "specs": [
         {
           "label": "Opening",
-          "value": "The 24 px pillar row with Act current, the kicker “Act · How to take part” alone, the headline in the section style, the intro and “As of November 21, 2026”; under 64em, “In short” stands in the intro’s place, with the link “How to send a comment” under the “As of” line"
+          "value": "The 24 px pillar row with Act current, the kicker “Act · How to take part” alone, the headline in the section style, the block “In short” under it, the intro and “As of November 21, 2026”; under 64em “In short” stands in the intro’s place, with the link “How to send a comment” under it"
         },
         {
           "label": "Status panel",

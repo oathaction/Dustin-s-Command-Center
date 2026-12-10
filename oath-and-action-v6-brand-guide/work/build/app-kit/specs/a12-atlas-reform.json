@@ -9,6 +9,12 @@
   "Reform"
  ],
  "remedy_split": 4,
+ "band_gloss": {
+  "text": "Parameter is the atlas’s name for this kind of change. The numbers come from Donella Meadows’s list of twelve places to intervene in a system, counted down from 12, the least reach, to 1, the most. The atlas groups places 12 to 10 under Parameter.",
+  "link": "Donella Meadows’s list",
+  "href": "/atlas/how-to-read#leverage-point",
+  "why": "FE5-20 and FE10-19 (the editor's A35): our own line under the atlas's stored sentence on the reform's band; the words in link open How to read's entry"
+ },
  "spec_source": "work/handoffs/phase-4/20261122_Atlas-View-Specs.md, sections 0 to 7 and 9; chapter 21's plan, section 3.3",
  "widths": [
   {
