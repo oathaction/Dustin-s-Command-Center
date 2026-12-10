@@ -34,6 +34,9 @@ No video exists and none is made. B32 lands as rules, frames, cue files and a tr
 - 18:11 UTC: typed and built: M49 in `phase4_ch16_build.py`; M52, M54 and S67 in `phase4_ch23_build.py`. M50, M51 and M53 sign my words as they stand, so nothing of them changed. Chapter 16's generator, `oa-app.mjs build A21`, the generator again; `oa-app.mjs build A38 A39 A40 A41 A43`, then chapter 23's generator. 0 faults; 42 of 42 views, 304 of 304 exports; export compare 0 same, 28 moved, 19 new, 0 gone, of 47. No exported picture moved in this turn.
 - **`phase4_ch23_build.py`: done, 18:12 UTC; I hold it no longer**
 - **EM: all done, 18:12 UTC**
+- 19:15 UTC: fifth turn, for four fixes from the research lead's and the accessibility lead's reads (U1, U2, R30, R32) and a note on R31.
+- 19:24 UTC: built and proved. Chapter 16's generator, `oa-app.mjs build A21`, the generator again (19:22); `oa-app.mjs build A38 A39 A40 A41 A43` and chapter 23's generator (19:23). 0 faults; 42 of 42 views; 311 of 311 exports; export compare 0 same, 28 moved, 19 new, 0 gone, of 47. No exported picture and no page file moved. R31 waits on Dustin; what each mend takes is under Contracts.
+- **EM: all done, 19:24 UTC**
 
 ## What is built
 
@@ -126,17 +129,34 @@ All in `video-frame.mjs`; its header lists the keys. A real build of A21 and A38
 - **M52:** an alt for each of the ten state frames. The words are in `phase4_ch23_build.py` (`PAGES['A38']['build_alts']`, by cut and by rows built), each figure read from S04's rows; the whole chart takes the chart spec's own alt. The kit writes each into the frame's entry in the exports manifest (`alt`), with the state's time set in from the cue list. No page prints them.
 - **Moved,** by a hash of every output before and after: the exports manifest (+28,814 bytes, since a file is entered once for each platform row and each entry carries the alt), chapter 16's and chapter 23's chapter files, `manifest-social.json`, and six plates written again at the same sizes. No export other than the manifest moved.
 
+### Fifth turn: four fixes from the reads, built 19:23 UTC
+
+- **U1 (the research lead).** The alts of the states with two and three rows built now give the 65 and over row its label whole: "65 and over, 74.5 for 2020 and 74.7 for 2024, no clear change (+0.2)". The words are read from S04's row words in `phase4_ch23_build.py`, so they cannot part from the frame.
+- **U2 (the research lead).** A state's time is its cue's own start, to the tenth of a second: 0:08, 0:13.8, 0:21.3, 0:27. The manifest's `at`, each note and each alt say so ("A still from the video at 0:13.8"; "The chart at 0:13.8 with 2 of its 4 rows built"). The file names stay. A frame now draws a row only once its cue has started, so a frame named 0:13 would draw one row; no frame of ours changed state.
+- **R30 (the accessibility lead).** The kit's tier table in `video-frame.mjs` holds one row of its own for that part: "The end frame's place line: 36 px upright, 40 px wide (DR-466)". `check-dimensions.py` reads no word's size, so its header gains a TIERS entry that says where the tiers are held, with the same sentence.
+- **R32 (the accessibility lead).** The kit's caption check now holds each phrase a content file lists under `keep_whole` (a name, a figure with its unit, a date) to one line and one cue, and passes a break only where `keep_whole_breaks` records it by phrase, cut and cue time. A38's content file lists thirteen phrases and one record: "American Community Survey", the upright cut, 0:56. Proved both ways: the real lists pass, and a scratch build with the record taken out stops with "the vertical cut’s cue 26 breaks a line inside “American Community Survey”".
+- **Moved,** by a hash of every output before and after: the exports manifest (+208 bytes) and seven files written again at the same sizes. No picture, caption file, transcript or page file moved.
+
 ### What waits
 
 Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UTC (the third turn) and every plate from A22 to A49 lists it as an input, so the page build warns that A22 to A37 and A44 to A49 are older than it until their kit builds run again. My builds drew A21 and A38 to A43 after that change.
 
 ## Contracts
 
+- **R31, the end frame's docket number: what each mend would take from me, once Dustin answers.** As built the voice says "Go to Regulations.gov." in a cue of 2.0 seconds (0:59.5 to 1:01.5), the script holds 172 said words in 65 seconds (158.8 a minute), and the kit stops a build over 160 a minute or a cue up less than 0.3 seconds a said word. Counts below are the kit's own counter's.
+  - **(a) The voice says the number, and the end frame holds about four seconds longer.** "Go to Regulations.gov, docket U S B C, 2026, 0760." counts 16 said words where today's line counts 5, so the script goes to 183 words. At 160 a minute that needs 68.6 seconds, so the video runs 69 seconds (159.1 a minute). The cue needs 4.8 seconds or more on screen; with four seconds added it has 6.0, and the tagline's cue moves to 1:05.5 to 1:09. From me, on the editor's cue lines and times: both cue lists in `phase4_ch23_build.py`; the kit build, which rewrites the four caption files, the transcript (its "On screen at 0:56" line loses the place line, its length reads 1 minute 9 seconds) and the two end frames with their twins (their caption at 1:00 becomes the new cue); the video's length where chapters 16 and 23 print 1:05. The upright cue's two lines are to be measured against 660 px. No change to the renderer. One short turn, about fifteen minutes with the builds.
+  - **(b) The voice points to it.** "The docket number is on screen and in the description." counts 10 said words, so the script goes to 182. In 65 seconds that is 168.0 a minute and the kit stops the build. It passes only if the video also runs to 69 seconds (158.3 a minute) or the editor takes nine said words out elsewhere. From me: the new cue in both lists (a wide cue of two lines; one or two upright cues), the kit build for the four caption files and the transcript, which gains the sentence and keeps its "On screen at 0:56" line. The end frames move only if the cue at 1:00 changes. The same short turn.
 - **The manifest's new keys, for chapter 23's generator and any reader of the manifest.** A clean frame's entry carries `clean_of` (the captioned file's name) and no `view`; an overlay's carries `alpha: true`, `layer` (`name-plate`, `band` or `sign`), `layer_of` and no `view`; a build state's carries `build`, `build_of`, `clean_of` and, since the third turn, `at` (the time its row lands, m:ss); the whole chart's clean frame carries `build` (the row count) and `at` too. None carries `overlay`, which still means a safe-areas twin, so `s23_files()` lists the new files and `export_of()` still returns the captioned frame for a view. A caption file's entry carries `pace`, and `check-dimensions.py` reads the pace from it. A file is entered once for each platform row it is checked against, as before.
 - **`check-dimensions.py`, for Engineer W:** format `ics` is checked as your Request 5 lists it (UTF-8, CRLF line ends, 75 octets a line, `BEGIN:VCALENDAR` to `END:VCALENDAR`, `VERSION:2.0`, a `PRODID`, one `VEVENT` with `UID`, `DTSTAMP`, `DTSTART` and `SUMMARY`). Your file passes: "calendar file, 19 lines, 1 event(s)".
 - **A content file's new keys** are listed in the header of `renderers/video-frame.mjs`.
 
 ## Requests
+
+**Fifth turn, open:**
+
+- **For the editor: two of your signed rows now read otherwise, on the research lead's U1 and U2.** M52's clause for 65 and over ends "no clear change (+0.2)". M53's notes and M52's alts give a state's time to the tenth: "at 0:13.8", "at 0:21.3".
+- **For the main session: the README's video section lacks three facts,** since the file is no longer mine: a chart frame draws the chart as it stands at its own time; a build state's name may carry its time as `At-M-SS`; `keep_whole` and `keep_whole_breaks` in a content file. The renderer's header holds all three.
+- **For the main session: R30's sentence in `check-dimensions.py`.** That check holds no record of the tiers, so I wrote one entry in its header that names where they are held. It checks nothing new.
 
 **Fourth turn, open:**
 
@@ -221,6 +241,9 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UT
 - D5-xxx | Six state files under their old names were removed from the exports folder by hand, each proved byte for byte equal to its renamed file first | The kit does not remove a file it no longer writes, and a file out of the manifest would stand in the folder unlisted
 - D5-xxx | A state frame's alt stands in its entry in the exports manifest, written by the kit from chapter 23's words | The frames are on no page, and the manifest is where a file's note already stands
 - D5-xxx | The whole chart's state takes the chart spec's `alt` | The editor's M52: "the chart's own alt, as the kit writes it for the whole chart"
+- D5-xxx | A row of the build counts as built once its cue has started, to the tenth of a second, where the third turn counted from the whole second | The research lead's U2: at 0:13 the voice has not reached the row whose cue starts at 0:13.8
+- D5-xxx | The phrases a caption line keeps whole are a list in the content file, and a break that stands is a record beside it | The kit cannot know a name from another word; R32 asks one record, the name and the cue's time
+- D5-xxx | A38's list holds the script's five names, its date and its seven figures with their units | R25's item 2 names a name, a figure with its unit and a date; all pass as the lists stand
 - D5-xxx | For the first turn's last proof I built A21 and A38 alone | Engineer S's renderers are mid-change, and the order `A38 A39 A40 A41 A43` would have written its cards half done; that order ran whole at 16:22 UTC and runs again when A38's words land
 
 ## Measures
@@ -241,8 +264,9 @@ Nothing of mine. For the closing run: `video-frame.mjs` last changed at 17:54 UT
 - B32 (the main session's ruling 1; FE7-07): A21's plate, the upright frames in A38's layout with the short source line and 47 px captions, the new cue words on all four frames: -2,248 bytes in 1 changed file(s) of 2 named (EM)
 - B32 (FE7-01; the main session's answer to EM2-2): the frames named 0:08 and 0:11 draw the chart with one row built: A38's and A21's plates, Rule 23.13's failure plate, the files table's three renamed states of each cut: -8,424 bytes in 5 changed file(s) of 7 named (EM)
 - B32, B05: the editor's last rows: Rule 16.10's caption (M49), Rule 23.13's caption and alt on the build (M54), Rule 23.19's rows Place and Sign-off (S67); the state frames' alts stand in the exports manifest (M52), off the page: +353 bytes in 3 changed file(s) of 5 named (EM)
+- The research lead's U1 and U2 and the accessibility lead's R30 and R32: the state frames' alts and times in the exports manifest, the place line's tier row, the caption check's record of one break; nothing on the page: +0 bytes in 0 changed file(s) of 5 named (EM)
 
-My sixteen rows sum to +2,303 bytes.
+My seventeen rows sum to +2,303 bytes.
 
 After the third turn my fifteen rows summed to +1,950 bytes. The third turn took 8,424 bytes off the page, since a chart with one row built holds fewer parts.
 
@@ -300,6 +324,13 @@ The ten state frames and whole charts are the second turn's files byte for byte.
 
 ## Tested
 
+**Fifth turn:**
+
+- **The kit, real builds under the lock,** 19:22 and 19:23 UTC, as Status lists: exit 0 and 0 faults each. Then `tools/export_checks.py`, 42 of 42 views; `check-dimensions.py`, 311 of 311 entries, and its self-test; the export compare.
+- **The caption check, both ways:** the real lists pass with the record; a scratch build without it stops on cue 26 of the upright list (`z3/`).
+- **The manifest read back** from a scratch build before the real one (`z2/`): the five states' times read 0:08, 0:08, 0:13.8, 0:21.3 and 0:27, and both later states' alts hold "no clear change (+0.2)".
+- **The two mends' word counts** by the kit's own `spoken_words()` (`tools/r31_count.mjs`): 5, 16 and 10.
+
 **Fourth turn:**
 
 - **The kit, real builds under the lock,** 18:10 UTC: chapter 16's generator, `oa-app.mjs build A21`, the generator again; `oa-app.mjs build A38 A39 A40 A41 A43`; chapter 23's generator. Exit 0 and 0 faults each. Then `tools/export_checks.py`, 42 of 42 views; `check-dimensions.py`, 304 of 304 entries; the export compare, the same counts as the third turn's.
@@ -341,6 +372,8 @@ The ten state frames and whole charts are the second turn's files byte for byte.
 
 ## Not tested
 
+- **Fifth turn: the real manifest's ten alts read back one by one.** I read the scratch build's, made by the same code and words minutes before.
+- **Fifth turn: the cross-cue half of the caption check.** No list of ours parts a kept phrase between two cues, so that fault has not been seen to fire.
 - **Fourth turn: the changed words on a built page.** I read M49, M54 and S67 in the generators and did not build a guide to read them on the page.
 - **Fourth turn: the state alts against their frames word by word.** No check reads them; I compared each clause with the state sheet by eye for the wide cut.
 - **Third turn: the upright state sheet by eye.** I made it from the exports and read the wide one; the upright files are the second turn's bytes, which I read then.
