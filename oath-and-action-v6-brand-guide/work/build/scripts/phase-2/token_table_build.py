@@ -295,6 +295,10 @@ STYLE = """
 .tt-copy:hover { border-width: var(--oa-border-width-rule); padding: 0 calc(var(--oa-space-200) - 2px); text-decoration: underline }
 /* Apply 1 (B37): what Copy did, in the pressed row, under its button */
 .tt-said { display: block; margin-top: var(--oa-space-100); font: var(--oa-type-caption); color: var(--oa-color-text-secondary) }
+/* The fix turn (the creative director's S7): a name in either line is code and stays whole. It moves to the next line
+   where this one lacks the room, and breaks after a hyphen only where it is wider than the whole line (48 characters
+   are 405 px, and a 390 px screen's line is 326 px) */
+.tt-status code, .tt-said code { display: inline-block; max-width: 100%; overflow-wrap: normal }
 .tt-sw { display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: var(--oa-space-100); vertical-align: -.3em;
   box-shadow: inset 0 0 0 var(--oa-border-width-hairline) var(--oa-color-border-strong) }
 .tt-v { font-variant-numeric: tabular-nums }
@@ -352,10 +356,16 @@ S.querySelectorAll('.tt').forEach(function (box) {
       return [best, n];
     }).sort(by).forEach(function (x) { groups[0].parentNode.appendChild(groups[x[1]]); });
   };
+  // a line's parts: words, or a list of one for a name, which is set in code so it stays whole; gives back the first name
+  var fill = function (to, parts, err) {
+    to.textContent = '';
+    if (err) { var b = document.createElement('b'); b.textContent = 'Error:'; to.append(b, ' '); }
+    [].concat(parts).forEach(function (x) { var c = x; if (x.pop) { c = document.createElement('code'); c.textContent = x[0]; } to.append(c); });
+    return to.querySelector('code');
+  };
   // the line carries the count with its advice (F-5), and a copy's result with the success or the error mark (F-7)
   var say = function (t, mark) {
-    words.textContent = '';
-    if (mark === 'err') { var b = document.createElement('b'); b.textContent = 'Error:'; words.appendChild(b); words.appendChild(document.createTextNode(' ' + t)); } else words.textContent = t;
+    fill(words, t, mark === 'err');
     status.querySelector('.tt-ok').toggleAttribute('hidden', mark !== 'ok');
     status.querySelector('.tt-er').toggleAttribute('hidden', mark !== 'err');
     status.classList.toggle('is-error', mark === 'err');
@@ -388,17 +398,15 @@ S.querySelectorAll('.tt').forEach(function (box) {
     if (!b) return;
     var name = b.getAttribute('data-copy'), row = b.parentNode, full = row.querySelector('.tt-c').textContent;
     var on = name !== full && /-on-(\\w+)$/.exec(full);
-    var where = !on ? '' : ' Set .oa-surface-' + on[1] + ' on the block' + (THEME[on[1]] ? ', or let the ' + THEME[on[1]] + ' theme set the ground.' : '.');
+    var where = !on ? ['.'] : ['. Set ', ['.oa-surface-' + on[1]], ' on the block' + (THEME[on[1]] ? ', or let the ' + THEME[on[1]] + ' theme set the ground.' : '.')];
     // the sentence also stands in the pressed row until the next press, where a reader far down the table sees it
     var note = function () { if (said) said.remove(); said = row.appendChild(document.createElement('span')); said.className = 'tt-said'; return said; };
-    var done = function () { var t = 'Copied ' + name + '.' + where; say(t, 'ok'); note().textContent = t; };
+    var done = function () { var t = ['Copied ', [name]].concat(where); say(t, 'ok'); fill(note(), t); };
     // refused: the row's line prints the name to copy, selected, so the words and the selection agree
     var fail = function () {
-      var a = 'The browser blocked copying. ', z = ' is selected: press Control and C, or Command and C.';
-      var bold = document.createElement('b'), c = document.createElement('code'), r = document.createRange(), s = window.getSelection();
-      say(a + name + z, 'err');
-      bold.textContent = 'Error:'; c.textContent = name; note().append(bold, ' ' + a, c, z);
-      r.selectNodeContents(c); s.removeAllRanges(); s.addRange(r);
+      var t = ['The browser blocked copying. ', [name], ' is selected: press Control and C, or Command and C.'], r = document.createRange(), s = window.getSelection();
+      say(t, 'err');
+      r.selectNodeContents(fill(note(), t, 1)); s.removeAllRanges(); s.addRange(r);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(done, fail); else fail();
   });

@@ -343,7 +343,7 @@ A.addEventListener('click', ev => {
     c.tabIndex = -1; c.focus(); r.selectNodeContents(c); g.removeAllRanges(); g.addRange(r);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(() => {
-    say(' is-ok').textContent = 'Copied ' + name + '. Set .oa-surface-' + on + ' on the block' + (THEME[on] ? ', or let the ' + THEME[on] + ' theme set the ground.' : '.');
+    say(' is-ok').append('Copied ', el('code', name), '. Set ', el('code', '.oa-surface-' + on), ' on the block' + (THEME[on] ? ', or let the ' + THEME[on] + ' theme set the ground.' : '.'));
   }, fail); else fail();
 });
 var start = () => {
@@ -452,7 +452,10 @@ def specimens():
              ".c26o-r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--oa-space-100) var(--oa-space-300)}"
              # a line still empty takes no room: the script adds a line half a second before it writes its words (R11, item 5)
              ".c26o-r+.c26o-r:not(:has(.c26o-w:empty)){margin-top:var(--oa-space-100)}"
-             ".c26o-w{flex:1 1 16rem;min-width:0}.c26o-a code,.c26o-m code,.c26o-c{white-space:nowrap}"
+             # The fix turn (S7, and a fault of the first build): a name is code and stays whole. It moves to the next line where
+             # this one lacks the room, and breaks after a hyphen only where it is wider than the whole line, as the longest
+             # names are on a phone (337 px in a line of 298 px at 390 px). Set nowrap, they ran past the answer's edge there
+             ".c26o-w{flex:1 1 16rem;min-width:0}.c26o-a code,.c26o-m code{display:inline-block;max-width:100%;overflow-wrap:normal}.c26o-c{white-space:nowrap}"
              ".c26o-sw{display:inline-block;width:1.25rem;height:1.25rem;margin-right:var(--oa-space-100);vertical-align:-.3em;"
              "box-shadow:inset 0 0 0 var(--oa-border-width-hairline) var(--oa-color-border-strong);forced-color-adjust:none}"
              ".c26o-copy{flex:none;box-sizing:border-box;min-height:var(--oa-size-target-touch);padding:0 calc(var(--oa-space-200) - 1px);"
