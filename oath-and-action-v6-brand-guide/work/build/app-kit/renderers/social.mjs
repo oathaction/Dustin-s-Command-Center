@@ -936,9 +936,13 @@ async function app_a40() {
     const n = i + 1, key = `photo-${n}`;
     // AX-6 (chat 14b): photo 2's chart labels read in pairs ("Under 35, 35.0 in 2015 and 37.0 in 2025; …"), each block
     // with its stop, then the chart's own alt
-    const words = blocks(h, { chart: false }).map((b) => (b === null ? A.pairs : b)).filter(Boolean).map((b) => (/[.?!]$/.test(b) ? b : b + '.')).join(' ')
+    // Apply 2 (the accessibility lead's R24): the photo's place first, its words in the order the eye takes them, and the
+    // name once at the end; no word about a band or a mark
+    const bl = blocks(h, { chart: false }).map((b) => (b === null ? A.pairs : b)).filter(Boolean);
+    const pl = A.place.replace('{n}', n).replace('{total}', A.html.length);
+    const words = bl.filter((b, j) => !(j === bl.length - 1 && b === pl)).map((b) => (/[.?!]$/.test(b) ? b : b + '.')).join(' ')
       + (n === 2 ? ` The chart: ${s.alt}` : '');
-    const alt = pick(VA(W, key), `A40 ${key} alt`, `Photo ${n} of 5 in the TikTok post, 1,080 by 1,920 px, on Newsprint: ${words}${/Oath & Action/.test(words) ? ' A Charcoal band at the foot, where TikTok draws its caption.' : ' Signed with the Oath & Action mark at the lower right of the words, over a Charcoal band where TikTok draws its caption.'}`);
+    const alt = pick(VA(W, key), `A40 ${key} alt`, `${pl}. ${words}${/Oath & Action\.?$/.test(words.trim()) ? '' : ' Oath & Action.'}`);
     views.push({ key, w: 1080, h: 1920, theme: 'light', html: h, alt, alt_words: true, floor_px: k40(13), live: [120, 240, 840, 1020], judge: true, min_draw: ROW_MIN,
       sign_off: { x: 684, y: 1164, size: SIGN, ground: 'newsprint' },
       layers: [{ x: 120, y: 240, w: 840, h: 1020, sw: c.sw, label: lg('safe', 'TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side') },

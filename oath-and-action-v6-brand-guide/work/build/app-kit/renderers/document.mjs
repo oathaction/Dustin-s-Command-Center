@@ -192,8 +192,11 @@ export async function render(spec) {
     // BB14-1 and the editor's words (chat 14b): the hinge headline's B read as its own label, "and" (AL-69), where the tags
     // alone left "The top fifth the bottom fifth."; each drawn block ending with a stop; the Illustrative chip in brackets;
     // the sign-off in words (AL13b-8) unless the page's words already name Oath & Action
-    const words = block_words(h.replace(/<span class="dc-ill">([^<]*)<\/span>/g, '($1)')) + (i === 1 ? ` The chart: ${D.s.alt}` : '');
-    const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `Page ${i + 1} of the LinkedIn document, 1,080 by 1,350 px, on Newsprint: ${words} A Charcoal band at the foot holds the page’s place.${/Oath & Action/.test(words) ? '' : ' Signed at the lower right with the Oath & Action mark.'}`);
+    // Apply 2 (the accessibility lead's R24): the page's place first, its words in the order the eye takes them, and the
+    // name once at the end; no word about a band or a mark
+    const pl = D.place.replace('{n}', i + 1).replace('{total}', D.n);
+    const words = block_words(h.replace(/<span class="dc-ill">([^<]*)<\/span>/g, '($1)').replace(/<div class="dc-band">[\s\S]*?<\/div>/, '')) + (i === 1 ? ` The chart: ${D.s.alt}` : '');
+    const alt = pick((W.page_alts || {})[key], `A43 ${key} alt`, `${pl}. ${words}${/Oath & Action\.?$/.test(words.trim()) ? '' : ' Oath & Action.'}`);
     return { key, w: 1080, h: 1350, theme: 'light', html: h, alt, alt_words: true, floor_px: FLOOR, judge: true, min_draw: ROW_MIN,
       live: [M, M, 1080 - 2 * M, 1350 - 2 * M], sign_off: { x: 920, y: 1190, size: SIGN },
       layers: [{ x: M, y: M, w: 1080 - 2 * M, h: 1350 - 2 * M, sw, ls, label: pick(((W.legend || {}).margin), 'A43 legend.margin', 'The margin, 64 px on every side') },

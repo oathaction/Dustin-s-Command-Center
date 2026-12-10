@@ -369,7 +369,7 @@ function frame_facts() {
     let size = parseFloat(cs.fontSize);
     if (svg && svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) size *= svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     const part = el.closest('[data-vf21-part]');
-    out.words.push({ text: t, size: +size.toFixed(2), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''),
+    out.words.push({ text: t, size: +size.toFixed(2), lh: svg || isNaN(parseFloat(cs.lineHeight)) ? null : parseFloat(cs.lineHeight), weight: cs.fontWeight, color: svg ? cs.fill : cs.color, bg: bg(el), svg: !!svg, tick: !!el.closest('.oac-t-tick') || /\boac-t-tick\b/.test(el.getAttribute('class') || ''),
       part: part ? part.getAttribute('data-vf21-part') : null, rects });
   }
   root.querySelectorAll('[data-vf21-part]').forEach((e) => {
@@ -401,6 +401,13 @@ const norm = (s) => String(s || '').normalize('NFKC').replace(/[‘’]/g, "'").
 const lum = (c) => { const m = String(c).match(/[\d.]+/g); if (!m) return null; return m.slice(0, 3).map((x) => +x / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0); };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); if (x == null || y == null) return null; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const inside = (r, b, tol = 0.75) => r[0] >= b[0] - tol && r[1] >= b[1] - tol && r[0] + r[2] <= b[0] + b[2] + tol && r[1] + r[3] <= b[1] + b[3] + tol;
+// Apply 2, B32 (the design director's Spec 9.1 and 9.2): a caption line and the question over a chart are set by their
+// line boxes, a caption's two lines filling the caption zone's first 108 px and the question's line starting on the safe
+// area's top. A face's own box is taller than such a line (Inter's 56 px on a 54 px line, Inter Tight's 58 px on 48),
+// so its rect hangs a pixel or two past the line above and below while its letters stay inside. For these two parts a
+// word is read on its line box: its rect cut back to its line's height, about its middle.
+const line_box = (x, rr, scale = 1) => (x.lh && (x.part === 'captions' || x.part === 'chart-question') && rr[3] > x.lh * scale
+  ? [rr[0], rr[1] + (rr[3] - x.lh * scale) / 2, rr[2], x.lh * scale] : rr);
 const hits = (a, b, tol = 0.5) => a[0] < b[0] + b[2] - tol && b[0] < a[0] + a[2] - tol && a[1] < b[1] + b[3] - tol && b[1] < a[1] + a[3] - tol;
 
 // DD12b-Q5b (W12b-3): the overlay that lib.mjs draws in Charcoal ink vanishes where it crosses A21's full-bleed Charcoal
@@ -637,14 +644,15 @@ ${r.css}${extra}</style>
     }
     const X = (b) => b.map((x) => +(x * v.scale).toFixed(2));          // layout px to the exported frame's px
     const live = v.live;
-    const words = f.words.map((x) => ({ ...x, rects: x.rects.map(X) }));
+    const words = f.words.map((x) => ({ ...x, lh: x.lh != null ? +(x.lh * v.scale).toFixed(2) : null, rects: x.rects.map(X) }));
     const parts = Object.fromEntries(Object.entries(f.parts).map(([k, b]) => [k, X(b)]));
     // the checks: every word inside the live box and clear of every excluded box (L8 is Rule 12.3's, outside it); the parts
     // clear of each other; each HTML word 4.5 to 1 or more on its ground; the floor, where the view names one; the alt
     for (const x of words) {
       if (x.part === 'sign') continue;
       if (v.dd4) { vf.push(...dd4_word_faults(v, x)); if (!x.svg) { const cr = ratio(x.color, x.bg); if (cr !== null && cr < 4.5) vf.push(`"${x.text.slice(0, 40)}" at ${cr.toFixed(2)} to 1`); } continue; }
-      for (const rr of x.rects) {
+      for (const rr0 of x.rects) {
+        const rr = line_box(x, rr0);
         // DR-381 (chat 14d): where a view names its caption zone, the captions stand for the player's own and are judged by
         // that zone alone, and the zone holds nothing else (AL-58, as A38's frames keep it)
         if (v.caption_zone && x.part === 'captions') { if (!inside(rr, v.caption_zone)) { vf.push(`"${x.text.slice(0, 40)}" (captions) leaves the caption zone at [${rr.map(Math.round)}]`); break; } continue; }
@@ -661,7 +669,7 @@ ${r.css}${extra}</style>
     for (let i = 0; i < pnames.length; i++) for (let j = i + 1; j < pnames.length; j++) {
       if (hits(parts[pnames[i]], parts[pnames[j]])) vf.push(`the ${pnames[i]} and the ${pnames[j]} overlap`);
     }
-    if (v.dd4) vf.push(...dd4_part_faults(v, parts));
+    if (v.dd4) vf.push(...dd4_part_faults(v, parts, words));
     for (const k of pnames.filter((x) => x !== 'ink' && !v.dd4)) {
       if (k === 'captions' && v.caption_zone) { if (!inside(parts[k], v.caption_zone, 1)) vf.push('the captions leave the caption zone'); continue; }
       if (!inside(parts[k], live)) vf.push(`the ${k} leaves the safe area`);
@@ -1138,7 +1146,8 @@ async function render_dd4(spec) {
 function dd4_word_faults(v, x) {
   const out = [], Z = v.zones, px = +(x.size * v.scale).toFixed(2), t = `"${x.text.slice(0, 40)}"`;
   const land = v.ori === 'landscape';
-  for (const rr of x.rects) {
+  for (const rr0 of x.rects) {
+    const rr = line_box(x, rr0);
     if (x.part === 'captions') { if (!inside(rr, Z.caption)) { out.push(`${t} (captions) leaves the caption zone at [${rr.map(Math.round)}]`); break; } continue; }
     if (!inside(rr, Z.words)) { out.push(`${t} leaves the words' safe area at [${rr.map(Math.round)}]`); break; }
     if (Z.below != null && rr[1] + rr[3] > Z.below + 0.5 && rr[0] + rr[2] > Z.below_right + 0.75) { out.push(`${t} runs right of x ${Z.below_right} below y ${Z.below}, under TikTok's buttons`); break; }
@@ -1159,8 +1168,12 @@ function dd4_word_faults(v, x) {
   return out;
 }
 // the parts that hold words, against the zones (the chart's ink may run to x 888 above y 840, DD-4a)
-function dd4_part_faults(v, parts) {
+function dd4_part_faults(v, parts, words = []) {
   const out = [], Z = v.zones;
+  // Apply 2, B32 (Spec 9.1): with the question over it the wide chart sits 80 px lower, and its source line's last line
+  // now stands beside YouTube's watermark box. The source line is read against the boxes a platform covers line by
+  // line, as its words stand, since its block runs the full width while its last line stops short
+  const src_lines = words.filter((x) => x.part === 'source').flatMap((x) => x.rects);
   for (const k of ['ink', 'source', 'question', 'chart-question', 'end-words', 'placeholder', 'name-plate']) {
     const b = parts[k]; if (!b) continue;
     const tol = k === 'ink' ? 1 : 0.5;
@@ -1169,7 +1182,7 @@ function dd4_part_faults(v, parts) {
     const zone = k === 'name-plate' && v.np_hang ? [Z.words[0] - v.np_hang, Z.words[1], Z.words[2] + v.np_hang, Z.words[3]] : Z.words;
     if (!inside(b, zone, 1)) out.push(`the ${k} [${b.map(Math.round)}] leaves the words' safe area`);
     if (hits(b, Z.caption, tol)) out.push(`the ${k} meets the caption zone`);
-    for (const [n, c] of Z.clear) if (hits(b, c, tol)) out.push(`the ${k} meets ${n}`);
+    for (const [n, c] of Z.clear) if (k === 'source' && src_lines.length ? src_lines.some((rr) => hits(rr, c, tol)) : hits(b, c, tol)) out.push(`the ${k} meets ${n}`);
   }
   if (parts.captions && !inside(parts.captions, Z.caption, 1)) out.push(`the captions [${parts.captions.map(Math.round)}] leave the caption zone`);
   // Apply 2, B06 (Spec 7.1): the wordmark stands whole on the Charcoal band, inside the safe area, left of TikTok's
