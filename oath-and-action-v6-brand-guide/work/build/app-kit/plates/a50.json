@@ -1,0 +1,371 @@
+{
+ "id": "A50",
+ "type": "web-site",
+ "title": "About Oath & Action | Oath & Action",
+ "css": "web-site.css",
+ "written": "2026-12-10T18:18:53.874Z",
+ "by": "work/build/app-kit/oa-app.mjs",
+ "words": {
+  "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
+  "id": "A50",
+  "sha256": "5d347859906f8ff379399e8fd275bf5b7dd77f2c5e297eb2ead0b3b56fdc9231"
+ },
+ "symbols": {
+  "oa-app-id-20261110-l3-horizontal-master": "<symbol id=\"oa-app-id-20261110-l3-horizontal-master\" viewBox=\"0 -12 282 48\"><path fill=\"currentColor\" d=\"M10.508 23Q7.29 23 4.919 21.87Q2.548 20.741 1.275 18.478Q0 15.827 0 12.016Q0 8.189 1.275 5.522Q2.548 3.248 4.919 2.124Q7.29 1 10.508 1Q13.71 1 16.075 2.124Q18.44 3.248 19.719 5.522Q21 8.189 21 12.016Q21 15.827 19.719 18.488Q18.44 20.752 16.075 21.876Q13.71 23 10.508 23ZM189.95 23Q186.898 23 184.312 21.87Q181.726 20.741 180.231 18.478Q178.732 15.827 178.732 12.016Q178.732 8.189 180.231 5.522Q181.726 3.248 184.312 2.124Q186.898 1 189.95 1Q192.674 1 194.869 2.124Q197.061 3.248 198.342 5.719Q199.623 8.189 199.623 12.016Q199.623 15.827 198.342 18.488Q197.061 20.752 194.869 21.876Q192.674 23 189.95 23ZM220.763 1V23H216.529L208.24 10.302H208.079V23H202.846V1H207.365L215.598 13.668H215.763V1ZM27.318 23H21.578L28.623 1H36.318L43.579 23H37.579L36.116 18H28.885ZM111.506 23H106.211L113.464 1H120.399L128.217 23H122.219L120.817 18H113.271ZM60.847 23V1H66.029V10H74.847V1H79.847V23H74.847V14H66.029V23ZM138.741 23Q135.714 23 133.325 21.87Q130.933 20.741 129.59 18.414Q128.329 15.437 128.329 11.895Q128.329 8.334 129.602 5.545Q130.965 3.248 133.369 2.124Q135.774 1 138.741 1Q140.764 1 142.488 1.475Q144.212 1.952 145.522 2.866Q146.833 3.781 147.644 5.131Q148.452 6.822 148.662 9H143.207Q143.102 8.089 142.765 7.35Q142.428 6.609 141.865 6.09Q141.305 5.569 140.554 5.283Q139.807 5 138.875 5Q137.259 5 136.089 5.87Q134.921 6.74 134.291 8.373Q133.662 9.875 133.662 11.895Q133.662 13.969 134.298 15.481Q134.935 17.236 136.096 18.118Q137.259 19 138.862 19Q139.746 19 140.481 18.729Q141.213 18.459 141.776 17.943Q142.339 17.428 142.705 16.686Q143.073 15.945 143.207 15H148.662Q148.512 16.731 147.807 18.425Q147.103 19.814 145.853 20.811Q144.6 21.806 142.819 22.404Q141.035 23 138.741 23ZM149.707 5V1H168.016V5H161.362V23H155.977V5ZM40.5 5V1H58.808V5H52.154V23H47.052V5ZM10.508 19Q12.221 19 13.455 18.191Q14.688 17.382 15.344 15.827Q16 14.272 16 12.016Q16 9.745 15.344 8.18Q14.688 6.618 13.455 5.809Q12.221 5 10.508 5Q8.795 5 7.562 5.809Q6.331 6.618 5.666 8.18Q5 9.745 5 12.016Q5 14.272 5.666 15.827Q6.331 17.382 7.562 18.191Q8.795 19 10.508 19ZM189.95 19Q191.408 19 192.457 18.191Q193.507 17.382 194.065 15.827Q194.623 14.272 194.623 12.016Q194.623 9.745 194.065 8.18Q193.507 6.618 192.457 5.809Q191.408 5 189.906 5Q188.404 5 187.17 5.809Q185.937 6.618 185.274 8.18Q184.608 9.745 184.608 12.016Q184.608 14.272 185.274 15.827Q185.937 17.382 187.17 18.191Q188.404 19 189.95 19ZM175.732 1V23H170.732V1ZM119.696 14 117.566 6.4H117.364L114.682 14ZM34.946 14 32.723 6.4H32.521L30.139 14Z\"></path><path fill=\"var(--amp,#E63946)\" d=\"M89.6 0H93.6C96 0 97 2 97 4.4V6.6C97 8.8 95.6 10.6 94.3 12L99 16V14.2C99 13.5 98.6 13 98.2 13H98V11H102V14.6Q102 16.7 100.8 18.2C101.6 20 102.6 20.9 104 21V24H102.4C100.6 24 99.2 23 98 21.8C96.6 23.3 94.6 24 92 24H90.4C86 24 83 21.6 83 18.6V17.6C83 14.8 85.6 13.2 89.1 12C87.4 10.6 86 8.6 86 6.6V4.6C86 1.8 87.6 0 89.6 0ZM90.6 14.3C89 14.8 88 15.6 88 16.8V18.6C88 20 88.9 21 90.4 21H92.8C94 21 95 20.8 95.9 20.2ZM91.5 3C90.6 3 90 3.8 90 5V6.4C90 8 91 9.4 92.2 10.4C92.8 9.4 93 8.3 93 7V5C93 3.8 92.4 3 91.5 3Z\"></path><svg x=\"234\" y=\"-12\" width=\"48\" height=\"48\" viewBox=\"0 0 48 48\"><g fill=\"var(--link,#5D636D)\"><rect x=\"4.5\" y=\"4\" width=\"38\" height=\"1\"></rect><rect x=\"4\" y=\"4.5\" width=\"1\" height=\"38\"></rect><rect x=\"4.5\" y=\"23\" width=\"38\" height=\"1\"></rect><rect x=\"23\" y=\"4.5\" width=\"1\" height=\"38\"></rect><rect x=\"4.5\" y=\"42\" width=\"38\" height=\"1\"></rect><rect x=\"42\" y=\"4.5\" width=\"1\" height=\"38\"></rect></g><g fill=\"currentColor\"><path d=\"M3 1H6V2H7V3H8V6H7V7H6V8H3V7H2V6H1V3H2V2H3Z\"></path><path d=\"M22 1H25V2H26V3H27V6H26V7H25V8H22V7H21V6H20V3H21V2H22Z\"></path><path d=\"M41 1H44V2H45V3H46V6H45V7H44V8H41V7H40V6H39V3H40V2H41Z\"></path><path d=\"M3 20H6V21H7V22H8V25H7V26H6V27H3V26H2V25H1V22H2V21H3Z\"></path><path d=\"M22 20H25V21H26V22H27V25H26V26H25V27H22V26H21V25H20V22H21V21H22Z\"></path><path d=\"M41 20H44V21H45V22H46V25H45V26H44V27H41V26H40V25H39V22H40V21H41Z\"></path><path d=\"M3 39H6V40H7V41H8V44H7V45H6V46H3V45H2V44H1V41H2V40H3Z\"></path><path d=\"M22 39H25V40H26V41H27V44H26V45H25V46H22V45H21V44H20V41H21V40H22Z\"></path></g><path fill=\"var(--lever,#E63946)\" d=\"M40 38H45V39H46V40H47V45H46V46H45V47H40V46H39V45H38V40H39V39H40Z\"></path></svg></symbol>",
+  "oa-app-id-20261107-lockmark-display-master": "<symbol id=\"oa-app-id-20261107-lockmark-display-master\" viewBox=\"0 0 123.5 123.5\"><g stroke=\"var(--link,#5D636D)\" stroke-width=\"1\" vector-effect=\"non-scaling-stroke\"><line x1=\"11.75\" y1=\"11.75\" x2=\"111.75\" y2=\"11.75\" vector-effect=\"non-scaling-stroke\"></line><line x1=\"11.75\" y1=\"61.75\" x2=\"111.75\" y2=\"61.75\" vector-effect=\"non-scaling-stroke\"></line><line x1=\"11.75\" y1=\"111.75\" x2=\"111.75\" y2=\"111.75\" vector-effect=\"non-scaling-stroke\"></line><line x1=\"11.75\" y1=\"11.75\" x2=\"11.75\" y2=\"111.75\" vector-effect=\"non-scaling-stroke\"></line><line x1=\"61.75\" y1=\"11.75\" x2=\"61.75\" y2=\"111.75\" vector-effect=\"non-scaling-stroke\"></line><line x1=\"111.75\" y1=\"11.75\" x2=\"111.75\" y2=\"111.75\" vector-effect=\"non-scaling-stroke\"></line></g><circle cx=\"11.75\" cy=\"11.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"61.75\" cy=\"11.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"111.75\" cy=\"11.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"11.75\" cy=\"61.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"61.75\" cy=\"61.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"111.75\" cy=\"61.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"11.75\" cy=\"111.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"61.75\" cy=\"111.75\" r=\"3.8\" fill=\"currentColor\"></circle><circle cx=\"111.75\" cy=\"111.75\" r=\"4.75\" fill=\"var(--lever,#E63946)\"></circle></symbol>",
+  "oa-app-id-20261028-amp-b-24px-master": "<symbol id=\"oa-app-id-20261028-amp-b-24px-master\" viewBox=\"0 0 21 24\"><path fill=\"currentColor\" d=\"M6.6 0H10.6C13 0 14 2 14 4.4V6.6C14 8.8 12.6 10.6 11.3 12L16 16V14.2C16 13.5 15.6 13 15.2 13H15V11H19V14.6Q19 16.7 17.8 18.2C18.6 20 19.6 20.9 21 21V24H19.4C17.6 24 16.2 23 15 21.8C13.6 23.3 11.6 24 9 24H7.4C3 24 0 21.6 0 18.6V17.6C0 14.8 2.6 13.2 6.1 12C4.4 10.6 3 8.6 3 6.6V4.6C3 1.8 4.6 0 6.6 0ZM7.6 14.3C6 14.8 5 15.6 5 16.8V18.6C5 20 5.9 21 7.4 21H9.8C11 21 12 20.8 12.9 20.2ZM8.5 3C7.6 3 7 3.8 7 5V6.4C7 8 8 9.4 9.2 10.4C9.8 9.4 10 8.3 10 7V5C10 3.8 9.4 3 8.5 3Z\"></path></symbol>",
+  "oa-app-id-20261109-lockmark-24px-master-outline": "<symbol id=\"oa-app-id-20261109-lockmark-24px-master-outline\" viewBox=\"0 0 24 24\"><g fill=\"var(--link,#5D636D)\"><rect x=\"3.5\" y=\"3.0\" width=\"16.0\" height=\"1\"></rect><rect x=\"3.0\" y=\"3.5\" width=\"1\" height=\"16.0\"></rect><rect x=\"3.5\" y=\"11.0\" width=\"16.0\" height=\"1\"></rect><rect x=\"11.0\" y=\"3.5\" width=\"1\" height=\"16.0\"></rect><rect x=\"3.5\" y=\"19.0\" width=\"16.0\" height=\"1\"></rect><rect x=\"19.0\" y=\"3.5\" width=\"1\" height=\"16.0\"></rect></g><g fill=\"currentColor\"><path d=\"M2 1H5V2H6V5H5V6H2V5H1V2H2Z\"></path><path d=\"M10 1H13V2H14V5H13V6H10V5H9V2H10Z\"></path><path d=\"M18 1H21V2H22V5H21V6H18V5H17V2H18Z\"></path><path d=\"M2 9H5V10H6V13H5V14H2V13H1V10H2Z\"></path><path d=\"M10 9H13V10H14V13H13V14H10V13H9V10H10Z\"></path><path d=\"M18 9H21V10H22V13H21V14H18V13H17V10H18Z\"></path><path d=\"M2 17H5V18H6V21H5V22H2V21H1V18H2Z\"></path><path d=\"M10 17H13V18H14V21H13V22H10V21H9V18H10Z\"></path></g><path fill=\"var(--lever,#E63946)\" d=\"M18 16H21V17H22V18H23V21H22V22H21V23H18V22H17V21H16V18H17V17H18Z\"></path></symbol>",
+  "oa-app-id-chapter-18-wordmark-24px": "<symbol id=\"oa-app-id-chapter-18-wordmark-24px\" viewBox=\"0 0 221 24\"> <path class=\"oa-masthead-ink\" fill=\"currentColor\" d=\"M10.508 23Q7.29 23 4.919 21.87Q2.548 20.741 1.275 18.478Q0 15.827 0 12.016Q0 8.189 1.275 5.522Q2.548 3.248 4.919 2.124Q7.29 1 10.508 1Q13.71 1 16.075 2.124Q18.44 3.248 19.719 5.522Q21 8.189 21 12.016Q21 15.827 19.719 18.488Q18.44 20.752 16.075 21.876Q13.71 23 10.508 23ZM189.95 23Q186.898 23 184.312 21.87Q181.726 20.741 180.231 18.478Q178.732 15.827 178.732 12.016Q178.732 8.189 180.231 5.522Q181.726 3.248 184.312 2.124Q186.898 1 189.95 1Q192.674 1 194.869 2.124Q197.061 3.248 198.342 5.719Q199.623 8.189 199.623 12.016Q199.623 15.827 198.342 18.488Q197.061 20.752 194.869 21.876Q192.674 23 189.95 23ZM220.763 1V23H216.529L208.24 10.302H208.079V23H202.846V1H207.365L215.598 13.668H215.763V1ZM27.318 23H21.578L28.623 1H36.318L43.579 23H37.579L36.116 18H28.885ZM111.506 23H106.211L113.464 1H120.399L128.217 23H122.219L120.817 18H113.271ZM60.847 23V1H66.029V10H74.847V1H79.847V23H74.847V14H66.029V23ZM138.741 23Q135.714 23 133.325 21.87Q130.933 20.741 129.59 18.414Q128.329 15.437 128.329 11.895Q128.329 8.334 129.602 5.545Q130.965 3.248 133.369 2.124Q135.774 1 138.741 1Q140.764 1 142.488 1.475Q144.212 1.952 145.522 2.866Q146.833 3.781 147.644 5.131Q148.452 6.822 148.662 9H143.207Q143.102 8.089 142.765 7.35Q142.428 6.609 141.865 6.09Q141.305 5.569 140.554 5.283Q139.807 5 138.875 5Q137.259 5 136.089 5.87Q134.921 6.74 134.291 8.373Q133.662 9.875 133.662 11.895Q133.662 13.969 134.298 15.481Q134.935 17.236 136.096 18.118Q137.259 19 138.862 19Q139.746 19 140.481 18.729Q141.213 18.459 141.776 17.943Q142.339 17.428 142.705 16.686Q143.073 15.945 143.207 15H148.662Q148.512 16.731 147.807 18.425Q147.103 19.814 145.853 20.811Q144.6 21.806 142.819 22.404Q141.035 23 138.741 23ZM149.707 5V1H168.016V5H161.362V23H155.977V5ZM40.5 5V1H58.808V5H52.154V23H47.052V5ZM10.508 19Q12.221 19 13.455 18.191Q14.688 17.382 15.344 15.827Q16 14.272 16 12.016Q16 9.745 15.344 8.18Q14.688 6.618 13.455 5.809Q12.221 5 10.508 5Q8.795 5 7.562 5.809Q6.331 6.618 5.666 8.18Q5 9.745 5 12.016Q5 14.272 5.666 15.827Q6.331 17.382 7.562 18.191Q8.795 19 10.508 19ZM189.95 19Q191.408 19 192.457 18.191Q193.507 17.382 194.065 15.827Q194.623 14.272 194.623 12.016Q194.623 9.745 194.065 8.18Q193.507 6.618 192.457 5.809Q191.408 5 189.906 5Q188.404 5 187.17 5.809Q185.937 6.618 185.274 8.18Q184.608 9.745 184.608 12.016Q184.608 14.272 185.274 15.827Q185.937 17.382 187.17 18.191Q188.404 19 189.95 19ZM175.732 1V23H170.732V1ZM119.696 14 117.566 6.4H117.364L114.682 14ZM34.946 14 32.723 6.4H32.521L30.139 14Z\"></path> <path class=\"oa-masthead-amp\" d=\"M89.6 0H93.6C96 0 97 2 97 4.4V6.6C97 8.8 95.6 10.6 94.3 12L99 16V14.2C99 13.5 98.6 13 98.2 13H98V11H102V14.6Q102 16.7 100.8 18.2C101.6 20 102.6 20.9 104 21V24H102.4C100.6 24 99.2 23 98 21.8C96.6 23.3 94.6 24 92 24H90.4C86 24 83 21.6 83 18.6V17.6C83 14.8 85.6 13.2 89.1 12C87.4 10.6 86 8.6 86 6.6V4.6C86 1.8 87.6 0 89.6 0ZM90.6 14.3C89 14.8 88 15.6 88 16.8V18.6C88 20 88.9 21 90.4 21H92.8C94 21 95 20.8 95.9 20.2ZM91.5 3C90.6 3 90 3.8 90 5V6.4C90 8 91 9.4 92.2 10.4C92.8 9.4 93 8.3 93 7V5C93 3.8 92.4 3 91.5 3Z\"></path> </symbol>"
+ },
+ "views": [
+  {
+   "key": "1440-light",
+   "w": 1440,
+   "h": 3879,
+   "theme": "light",
+   "alt": "The website’s About page: what Oath & Action is, the mission and the voice line, how we work, our positions, how to read what we publish, four slots that wait for our editor’s words, our editorial commitment, our mark and one step, then the footer. At 1440 px, in the light theme.",
+   "screens": [
+    {
+     "name": "first",
+     "newsprint": 93.6,
+     "dark": 3.8,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 93.6 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "How we work",
+     "newsprint": 95.5,
+     "dark": 1.4,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 95.5 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Our positions",
+     "newsprint": 95.7,
+     "dark": 1.4,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 95.7 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "How to read what we publish",
+     "newsprint": 96.2,
+     "dark": 1.3,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 96.2 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Who makes it",
+     "newsprint": 97.5,
+     "dark": 0.8,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 97.5 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Who funds us",
+     "newsprint": 97.4,
+     "dark": 1,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 97.4 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Who decides",
+     "newsprint": 97.1,
+     "dark": 1.2,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 97.1 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Corrections",
+     "newsprint": 97.4,
+     "dark": 1,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 97.4 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Our editorial commitment",
+     "newsprint": 97,
+     "dark": 1.4,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 97.0 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Our mark, the lockmark",
+     "newsprint": 97,
+     "dark": 1.3,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 97.0 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "What you can do",
+     "newsprint": 86.2,
+     "dark": 12.5,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 86.2 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Footer",
+     "newsprint": 83,
+     "dark": 15.7,
+     "red": 0,
+     "panels": 1,
+     "panels_box": [
+      {
+       "x": 0,
+       "y": 84.9,
+       "w": 100,
+       "h": 15.1
+      }
+     ],
+     "judged": "all three limits",
+     "faults": []
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A50 1440-light\" data-oa-app-type=\"web-site\" data-w=\"1440\" data-h=\"3879\"><svg class=\"oa-app-scale\" viewBox=\"0 0 1440 3879\" role=\"img\" aria-label=\"The website’s About page: what Oath &amp; Action is, the mission and the voice line, how we work, our positions, how to read what we publish, four slots that wait for our editor’s words, our editorial commitment, our mark and one step, then the footer. At 1440 px, in the light theme.\"><foreignObject x=\"0\" y=\"0\" width=\"1440\" height=\"3879\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:1440px;height:3879px\"><div class=\"ws\" id=\"a50-1440-light\" data-oa-theme=\"light\" style=\"--ws-vh:900px\" data-oa-application=\"A50\"><div class=\"ws-in\"><a class=\"ws-skip\" href=\"#a50-1440-light-main\">Skip to the content</a><header class=\"oa-masthead\" data-oa-masthead=\"\"> <div class=\"oa-masthead-bar\"> <a class=\"oa-masthead-home\" translate=\"no\" href=\"#a50-1440-light-main\"><svg role=\"img\" aria-label=\"Oath &amp; Action, home\" focusable=\"false\" data-oa-master=\"20261110_L3-Horizontal-Master\" class=\"ws-l3\" width=\"282\" height=\"48\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -12 282 48\"><use href=\"#oa-app-id-20261110-l3-horizontal-master\" x=\"0\" y=\"-12\" width=\"282\" height=\"48\"/></svg>  </a> <nav class=\"oa-masthead-nav\" aria-label=\"Parts of the site\"> <ul class=\"oa-masthead-parts\"><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\">Explain</a></li><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\">Track</a></li><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\">Connect</a></li><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\">Act</a></li><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\">Who Do They Answer To?</a></li><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\" aria-current=\"page\">About</a></li><li><a class=\"oa-masthead-part\" href=\"#a50-1440-light-main\">Subscribe</a></li></ul> </nav>  </div>  </header><main id=\"a50-1440-light-main\" class=\"ws-main\" tabindex=\"-1\"><article class=\"ws-art ws-about\"><div class=\"ws-g ws-head\"><div class=\"ws-kick-w\"><p class=\"ws-kick\"><span class=\"a\">About</span></p></div><div class=\"ws-h1-w\" style=\"margin-top:24px\"><h1 class=\"ws-h1\">About <span class=\"ws-nw\">Oath &amp; Action</span></h1></div><div class=\"ws-lead\" style=\"margin-top:32px\"><p class=\"ws-intro\">Oath &amp; Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.</p></div><div class=\"ws-body ws-opening\"><p class=\"ws-p\">Our mission is “Help people understand and improve the rules that shape their lives.”</p><p class=\"ws-p\">We’ll explain the rules and track what happens to them. When a decision is coming, we’ll connect you with the people making it, so you can act in time.</p></div></div><section class=\"ws-g\" data-oa-section=\"How we work\" aria-labelledby=\"a50-1440-light-work\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-work\">How we work</h2><p class=\"ws-p\">Nonpartisan, for us, means one standard of evidence and one way of describing sources, actors and parties, applied to everyone. We report each finding as the record shows it.</p></div></section><section class=\"ws-g\" data-oa-section=\"Our positions\" aria-labelledby=\"a50-1440-light-positions\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-positions\">Our positions</h2><p class=\"ws-p\">When we take a side on a measure, the piece opens with the label “Our position” and gives the strongest case against it. The atlas, the trackers and the data never take a position; positions appear only in labeled Act pieces.</p></div></section><section class=\"ws-g\" data-oa-section=\"How to read what we publish\" aria-labelledby=\"a50-1440-light-read\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-read\">How to read what we publish</h2><ul class=\"ws-ul\"><li><a href=\"/explain/special-districts\">Check the label above a headline to see what kind of piece you are reading.</a></li><li><a href=\"/atlas/how-to-read\">The evidence grade beside a claim, from documented to hypothesis, tells you how sure that claim is.</a></li><li>Read the word Illustrative as our sign that the item beside it is invented.</li><li><a href=\"/track/hr-7008\">See how a tracker follows a bill through six numbered steps, from filing to the governor’s or president’s desk.</a></li><li><a href=\"/act/fda-nac-rule\">Every article, newsletter, report, video and social series ends on one step you can take and says how to take it. A single card ends on its source line and a link.</a></li></ul></div></section><section class=\"ws-g\" data-oa-section=\"Who makes it\" aria-labelledby=\"a50-1440-light-makes\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-makes\">Who makes it</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will hold our founder and editor’s bio, with his affiliations.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Who funds us\" aria-labelledby=\"a50-1440-light-funds\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-funds\">Who funds us</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will say who funds Oath &amp; Action.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Who decides\" aria-labelledby=\"a50-1440-light-decides\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-decides\">Who decides</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will say who decides what we publish and who decides our positions.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Corrections\" aria-labelledby=\"a50-1440-light-corrections\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-corrections\">Corrections</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will say how to send us a correction and where it goes.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Our editorial commitment\" aria-labelledby=\"a50-1440-light-commitment\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-commitment\">Our editorial commitment</h2><p class=\"ws-p\">“Clarity is our duty. Action is our promise.” Our staff answer to this standard.</p></div></section><section class=\"ws-g\" data-oa-section=\"Our mark, the lockmark\" aria-labelledby=\"a50-1440-light-mark\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-1440-light-mark\">Our mark, the lockmark</h2><div class=\"ws-lockrow\"><svg role=\"img\" aria-label=\"The Oath &amp; Action mark: nine nodes joined by links, with the lever, a larger red node, at bottom right.\" focusable=\"false\" data-oa-master=\"20261107_Lockmark-Display-Master\" width=\"96\" height=\"96\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 123.5 123.5\"><use href=\"#oa-app-id-20261107-lockmark-display-master\" x=\"0\" y=\"0\" width=\"123.5\" height=\"123.5\"/></svg><p>Democracy has a structure.</p></div><p class=\"ws-p\">The lockmark draws it as nine nodes joined by links, with the lever, a larger red node at bottom right, at the place where one change moves the rest.</p></div></section><section class=\"ws-g\" data-oa-section=\"What you can do\" aria-labelledby=\"a50-1440-light-step\"><div class=\"ws-body\"><div class=\"ws-hinge\" aria-hidden=\"true\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-24px-Master\" width=\"21\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 21 24\"><use href=\"#oa-app-id-20261028-amp-b-24px-master\" x=\"0\" y=\"0\" width=\"21\" height=\"24\"/></svg></div><p class=\"ws-wycd\">What you can do</p><h2 class=\"ws-h2\" id=\"a50-1440-light-step\">Subscribe to the weekly briefing</h2><p class=\"ws-p\">Every issue ends on one step you can take before its date passes.</p><p><a class=\"go\" href=\"/subscribe\">Subscribe</a></p></div></section></article></main><footer class=\"ws-foot\" data-oa-section=\"Footer\"><div class=\"ws-g\"><div class=\"ws-foot-lists\"><nav aria-label=\"Footer\"><div class=\"ws-g\"><div class=\"grp\"><h2 id=\"a50-1440-light-fg0\">Our work</h2><ul aria-labelledby=\"a50-1440-light-fg0\"><li><a href=\"/explain\">Explain</a></li><li><a href=\"/track\">Track</a></li><li><a href=\"/connect\">Connect</a></li><li><a href=\"/act\">Act</a></li></ul></div><div class=\"grp\"><h2 id=\"a50-1440-light-fg1\">The atlas</h2><ul aria-labelledby=\"a50-1440-light-fg1\"><li><a href=\"/atlas\">Who Do They Answer To?</a></li></ul></div><div class=\"grp\"><h2 id=\"a50-1440-light-fg2\" translate=\"no\">Oath &amp; Action</h2><ul aria-labelledby=\"a50-1440-light-fg2\"><li><a href=\"/about\">About</a></li><li><a href=\"/about#work\">How we work</a></li><li><a href=\"/about#funds\">Who funds us</a></li><li><a href=\"/about#corrections\">Corrections</a></li><li><a href=\"/about#positions\">Our positions</a></li><li><a href=\"/subscribe\">Subscribe</a></li></ul></div><div class=\"grp\"><h2 id=\"a50-1440-light-fg3\">Help</h2><ul aria-labelledby=\"a50-1440-light-fg3\"><li><a href=\"/contact\">Contact us</a></li><li><a href=\"/site-map\">Site map</a></li></ul></div></div></nav><div class=\"grp grp-theme\"><fieldset class=\"oa-theme oa-site-switch-foot\" data-oa-theme-for=\"a50-1440-light\"> <legend class=\"oa-theme-legend\"><h2>Theme</h2></legend> <div class=\"oa-theme-row\"> <label class=\"oa-theme-item\"> <input class=\"oa-theme-input\" type=\"radio\" name=\"oa-theme-a50-1440-light-foot\" value=\"light\" checked=\"\" style=\"\"> <span class=\"oa-theme-face\"><svg class=\"oa-theme-check\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\" data-icon=\"U-selected-check\" data-icon-family=\"utility\"><use href=\"#oa-sym-u-selected-check-24px\"></use></svg><span class=\"oa-theme-label\">Light</span></span> </label> <label class=\"oa-theme-item\"> <input class=\"oa-theme-input\" type=\"radio\" name=\"oa-theme-a50-1440-light-foot\" value=\"dark\" style=\"\"> <span class=\"oa-theme-face\"><span class=\"oa-theme-label\">Dark</span></span> </label> <label class=\"oa-theme-item\"> <input class=\"oa-theme-input\" type=\"radio\" name=\"oa-theme-a50-1440-light-foot\" value=\"device\" style=\"\"> <span class=\"oa-theme-face\"><span class=\"oa-theme-label\">Match my device</span></span> </label> </div> </fieldset></div></div></div><div class=\"ws-strip oa-surface-charcoal ws-panel\"><div class=\"ws-g\"><div class=\"row\"><p class=\"sig\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-24px-Master-Outline\" width=\"24\" height=\"24\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use href=\"#oa-app-id-20261109-lockmark-24px-master-outline\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"/></svg><span>A country that answers to its people.</span></p><p class=\"addr\"><span translate=\"no\">oathandaction.org</span><span class=\"ws-illus\">Illustrative</span></p></div></div></div></footer></div></div></div></foreignObject></svg></div>"
+  },
+  {
+   "key": "390-light",
+   "w": 390,
+   "h": 4298,
+   "theme": "light",
+   "alt": "The website’s About page: what Oath & Action is, the mission and the voice line, how we work, our positions, how to read what we publish, four slots that wait for our editor’s words, our editorial commitment, our mark and one step, then the footer. At 390 px, in the light theme.",
+   "screens": [
+    {
+     "name": "first",
+     "newsprint": 86.6,
+     "dark": 5.4,
+     "red": 0.1,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 86.6 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "How we work",
+     "newsprint": 88,
+     "dark": 3.4,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 88.0 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Our positions",
+     "newsprint": 86.6,
+     "dark": 3.9,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 86.6 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "How to read what we publish",
+     "newsprint": 88.1,
+     "dark": 3.7,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 88.1 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Who makes it",
+     "newsprint": 92.4,
+     "dark": 2.2,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 92.4 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Who funds us",
+     "newsprint": 91.6,
+     "dark": 2.6,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 91.6 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Who decides",
+     "newsprint": 91.3,
+     "dark": 3,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 91.3 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Corrections",
+     "newsprint": 91.5,
+     "dark": 2.9,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 91.5 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Our editorial commitment",
+     "newsprint": 90.7,
+     "dark": 3.4,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 90.7 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Our mark, the lockmark",
+     "newsprint": 92.5,
+     "dark": 2.8,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 92.5 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "What you can do",
+     "newsprint": 95.2,
+     "dark": 1.6,
+     "red": 0,
+     "panels": 0,
+     "panels_box": [],
+     "judged": "all three limits",
+     "faults": [
+      "Newsprint 95.2 percent, outside 60 to 85"
+     ]
+    },
+    {
+     "name": "Footer",
+     "newsprint": 81.7,
+     "dark": 15.6,
+     "red": 0,
+     "panels": 1,
+     "panels_box": [
+      {
+       "x": 0,
+       "y": 83.9,
+       "w": 100,
+       "h": 16.1
+      }
+     ],
+     "judged": "all three limits",
+     "faults": []
+    }
+   ],
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A50 390-light\" data-oa-app-type=\"web-site\" data-w=\"390\" data-h=\"4298\"><svg class=\"oa-app-scale\" viewBox=\"0 0 390 4298\" role=\"img\" aria-label=\"The website’s About page: what Oath &amp; Action is, the mission and the voice line, how we work, our positions, how to read what we publish, four slots that wait for our editor’s words, our editorial commitment, our mark and one step, then the footer. At 390 px, in the light theme.\"><foreignObject x=\"0\" y=\"0\" width=\"390\" height=\"4298\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:390px;height:4298px\"><div class=\"ws\" id=\"a50-390-light\" data-oa-theme=\"light\" style=\"--ws-vh:844px\" data-oa-application=\"A50\"><div class=\"ws-in\"><a class=\"ws-skip\" href=\"#a50-390-light-main\">Skip to the content</a><header class=\"oa-masthead\" data-oa-masthead=\"\"> <div class=\"oa-masthead-bar\"> <a class=\"oa-masthead-home\" translate=\"no\" href=\"#a50-390-light-main\"><svg class=\"oa-masthead-wm oa-masthead-wm--24\" width=\"221\" height=\"24\" role=\"img\" aria-label=\"Oath &amp; Action, home\" focusable=\"false\" data-red=\"signature\" viewBox=\"0 0 221 24\"><use href=\"#oa-app-id-chapter-18-wordmark-24px\" x=\"0\" y=\"0\" width=\"221\" height=\"24\"/></svg>  </a>  <button type=\"button\" class=\"oa-masthead-menu\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg class=\"oa-masthead-icon\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\" data-icon=\"U-menu\" data-icon-family=\"utility\"><use href=\"#oa-sym-u-menu-24px\"></use></svg><span>Menu</span></button> </div>  </header><main id=\"a50-390-light-main\" class=\"ws-main\" tabindex=\"-1\"><article class=\"ws-art ws-about\"><div class=\"ws-g ws-head\"><div class=\"ws-kick-w\"><p class=\"ws-kick\"><span class=\"a\">About</span></p></div><div class=\"ws-h1-w\" style=\"margin-top:24px\"><h1 class=\"ws-h1\">About <span class=\"ws-nw\">Oath &amp; Action</span></h1></div><div class=\"ws-lead\" style=\"margin-top:32px\"><p class=\"ws-intro\">Oath &amp; Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.</p></div><div class=\"ws-body ws-opening\"><p class=\"ws-p\">Our mission is “Help people understand and improve the rules that shape their lives.”</p><p class=\"ws-p\">We’ll explain the rules and track what happens to them. When a decision is coming, we’ll connect you with the people making it, so you can act in time.</p></div></div><section class=\"ws-g\" data-oa-section=\"How we work\" aria-labelledby=\"a50-390-light-work\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-work\">How we work</h2><p class=\"ws-p\">Nonpartisan, for us, means one standard of evidence and one way of describing sources, actors and parties, applied to everyone. We report each finding as the record shows it.</p></div></section><section class=\"ws-g\" data-oa-section=\"Our positions\" aria-labelledby=\"a50-390-light-positions\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-positions\">Our positions</h2><p class=\"ws-p\">When we take a side on a measure, the piece opens with the label “Our position” and gives the strongest case against it. The atlas, the trackers and the data never take a position; positions appear only in labeled Act pieces.</p></div></section><section class=\"ws-g\" data-oa-section=\"How to read what we publish\" aria-labelledby=\"a50-390-light-read\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-read\">How to read what we publish</h2><ul class=\"ws-ul\"><li><a href=\"/explain/special-districts\">Check the label above a headline to see what kind of piece you are reading.</a></li><li><a href=\"/atlas/how-to-read\">The evidence grade beside a claim, from documented to hypothesis, tells you how sure that claim is.</a></li><li>Read the word Illustrative as our sign that the item beside it is invented.</li><li><a href=\"/track/hr-7008\">See how a tracker follows a bill through six numbered steps, from filing to the governor’s or president’s desk.</a></li><li><a href=\"/act/fda-nac-rule\">Every article, newsletter, report, video and social series ends on one step you can take and says how to take it. A single card ends on its source line and a link.</a></li></ul></div></section><section class=\"ws-g\" data-oa-section=\"Who makes it\" aria-labelledby=\"a50-390-light-makes\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-makes\">Who makes it</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will hold our founder and editor’s bio, with his affiliations.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Who funds us\" aria-labelledby=\"a50-390-light-funds\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-funds\">Who funds us</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will say who funds Oath &amp; Action.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Who decides\" aria-labelledby=\"a50-390-light-decides\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-decides\">Who decides</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will say who decides what we publish and who decides our positions.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Corrections\" aria-labelledby=\"a50-390-light-corrections\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-corrections\">Corrections</h2><div class=\"ws-slot\"><p class=\"ws-slot-k\">Waiting for our editor’s words</p><p class=\"ws-p\">This part will say how to send us a correction and where it goes.</p></div></div></section><section class=\"ws-g\" data-oa-section=\"Our editorial commitment\" aria-labelledby=\"a50-390-light-commitment\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-commitment\">Our editorial commitment</h2><p class=\"ws-p\">“Clarity is our duty. Action is our promise.” Our staff answer to this standard.</p></div></section><section class=\"ws-g\" data-oa-section=\"Our mark, the lockmark\" aria-labelledby=\"a50-390-light-mark\"><div class=\"ws-body\"><h2 class=\"ws-h2\" id=\"a50-390-light-mark\">Our mark, the lockmark</h2><div class=\"ws-lockrow\"><svg role=\"img\" aria-label=\"The Oath &amp; Action mark: nine nodes joined by links, with the lever, a larger red node, at bottom right.\" focusable=\"false\" data-oa-master=\"20261107_Lockmark-Display-Master\" width=\"96\" height=\"96\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 123.5 123.5\"><use href=\"#oa-app-id-20261107-lockmark-display-master\" x=\"0\" y=\"0\" width=\"123.5\" height=\"123.5\"/></svg><p>Democracy has a structure.</p></div><p class=\"ws-p\">The lockmark draws it as nine nodes joined by links, with the lever, a larger red node at bottom right, at the place where one change moves the rest.</p></div></section><section class=\"ws-g\" data-oa-section=\"What you can do\" aria-labelledby=\"a50-390-light-step\"><div class=\"ws-body\"><div class=\"ws-hinge\" aria-hidden=\"true\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261028_Amp-B-24px-Master\" width=\"21\" height=\"24\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 21 24\"><use href=\"#oa-app-id-20261028-amp-b-24px-master\" x=\"0\" y=\"0\" width=\"21\" height=\"24\"/></svg></div><p class=\"ws-wycd\">What you can do</p><h2 class=\"ws-h2\" id=\"a50-390-light-step\">Subscribe to the weekly briefing</h2><p class=\"ws-p\">Every issue ends on one step you can take before its date passes.</p><p><a class=\"go\" href=\"/subscribe\">Subscribe</a></p></div></section></article></main><footer class=\"ws-foot\" data-oa-section=\"Footer\"><div class=\"ws-g\"><div class=\"ws-foot-lists\"><nav aria-label=\"Footer\"><div class=\"ws-g\"><div class=\"grp\"><h2 id=\"a50-390-light-fg0\">Our work</h2><ul aria-labelledby=\"a50-390-light-fg0\"><li><a href=\"/explain\">Explain</a></li><li><a href=\"/track\">Track</a></li><li><a href=\"/connect\">Connect</a></li><li><a href=\"/act\">Act</a></li></ul></div><div class=\"grp\"><h2 id=\"a50-390-light-fg1\">The atlas</h2><ul aria-labelledby=\"a50-390-light-fg1\"><li><a href=\"/atlas\">Who Do They Answer To?</a></li></ul></div><div class=\"grp\"><h2 id=\"a50-390-light-fg2\" translate=\"no\">Oath &amp; Action</h2><ul aria-labelledby=\"a50-390-light-fg2\"><li><a href=\"/about\">About</a></li><li><a href=\"/about#work\">How we work</a></li><li><a href=\"/about#funds\">Who funds us</a></li><li><a href=\"/about#corrections\">Corrections</a></li><li><a href=\"/about#positions\">Our positions</a></li><li><a href=\"/subscribe\">Subscribe</a></li></ul></div><div class=\"grp\"><h2 id=\"a50-390-light-fg3\">Help</h2><ul aria-labelledby=\"a50-390-light-fg3\"><li><a href=\"/contact\">Contact us</a></li><li><a href=\"/site-map\">Site map</a></li></ul></div></div></nav></div></div><div class=\"ws-strip oa-surface-charcoal ws-panel\"><div class=\"ws-g\"><div class=\"row\"><p class=\"sig\"><svg aria-hidden=\"true\" focusable=\"false\" data-oa-master=\"20261109_Lockmark-24px-Master-Outline\" width=\"24\" height=\"24\" data-red=\"signature\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use href=\"#oa-app-id-20261109-lockmark-24px-master-outline\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"/></svg><span>A country that answers to its people.</span></p><p class=\"addr\"><span translate=\"no\">oathandaction.org</span><span class=\"ws-illus\">Illustrative</span></p></div></div></div></footer></div></div></div></foreignObject></svg></div>"
+  }
+ ],
+ "inputs": {
+  "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
+  "work/build/app-kit/oa-app.mjs": "ced0d918fa7a3cf9c13dafa2563abddb163eb9c022cce68e177c1e452969827c",
+  "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
+  "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
+  "work/build/app-kit/renderers/web-site.mjs": "d3aeb7a390bccc4dd663fafc262f94713cf5a2577b7df18bd31d1cca94a7617f",
+  "work/build/app-kit/specs/a50-web-about.json": "fc2d39638da2c5d1d82355a544adefef3166e9373fb83c472baecdb1b5700d53",
+  "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",
+  "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin.woff2": "6fcfaa593b7829d26d7cea22636372c7973b419a4bdd6b1e068a0cb1244f1f88",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin-Ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+  "work/build/assets/fonts/inter/20261111_Inter-Latin.woff2": "85d832d02cca297c52f92be02164efaeb5158b86b42a54eab4d6ca5e01930cf7",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin-Ext.woff2": "45f989df83f3a9f40007d2ecdea98bff248c8767a1a0bbe60e94fb37b605ecee",
+  "work/build/assets/fonts/lora/20261111_Lora-Italic-Latin.woff2": "d824d807d4d832d12c87932d0b8ec1314dcfd502157a56dee6bb04cf8a3768ae",
+  "work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg": "78e237c09788d3c7ffdbedebb4b282d91850134c230b1eba39725cb87885b938",
+  "work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg": "cb82d8da3427df4505fecf35f5090ec98bd9cf83f7fe3107556fe6652e6069b9",
+  "work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg": "209ec533cd490ee4c7047c9b22a2a4169b64593fb4c2dad32a66c96f526dbc8a",
+  "work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg": "90034ceaf3998a2d91217e452b5cbc054bfc4a56e668fd267849ba4fd6f1fef1",
+  "work/build/guide/code/c-18-copy.css": "f3f96188e9d1faa0a82f903aa2983b8e62380c9ec7fd8d064d54ca22e8ca8042",
+  "work/build/guide/code/c-18-disclosure.css": "bfcb4af7f451a22307f31e58d19c231598e1a3b1f6f901a0c5705a25d01f6b5d",
+  "work/build/guide/code/c-18-download.css": "96528a86b9ee06841beaf4a2f6959631ee644fc9df5b708b9be57d12878b1e09",
+  "work/build/guide/code/c-18-masthead.css": "b2e2e49e15cf1b7610f212d4b75c0ec59e88aeb8447b973397ecb50e6569ab6b",
+  "work/build/guide/code/c-18-masthead.html": "a2b06ac48304b01f2dba3519a6751408934fa61bd17a1be45f43b05816a072c1",
+  "work/build/guide/code/c-18-masthead.js": "d5e2f6b76b9f004b6c3b5eb1dad6dd08e5a6bc52aa3e09b9e1394ffbad2e0314",
+  "work/build/guide/code/c-18-theme-switch.css": "9ae16d833a4adb10873b8c6813b69954fd68eba8a66c0e4197ab32c6542142a1",
+  "work/build/guide/code/c-18-theme-switch.head.js": "756b380e1dc93146673ee58ee671636a1f00958a80a879c1c1e577d702eda61a",
+  "work/build/guide/code/c-18-theme-switch.html": "e2fa99bafbc540966d4c2d4a7ff34d7043bc9605209c99fa332613b6bb7e5f37",
+  "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
+  "work/build/guide/shell/guide-shell.css": "f86d0737c0ee3d5c3b3d8e4ab441fbfe5e7c4e92a0378c1e8cf709a10a4637e1",
+  "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d"
+ }
+}

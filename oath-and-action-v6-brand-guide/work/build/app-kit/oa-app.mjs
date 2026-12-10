@@ -218,6 +218,9 @@ function PRUNE(arg) {
   return { removed: out.length, html: root.outerHTML };
 }
 
+// Apply 2 (B03): identity masters a web plate writes as their files do, since a plate drawn from the files carries them
+const FILE_FORM = new Set(['oa-app-id-20261107-lockmark-display-master']);
+
 // Apply 2 (Engineer A's contract W-EA1): a crop the kit cannot draw alone keeps the page clipped to it, so what ends
 // above the crop's top is never seen. Each such block gives way to an empty box of its own height. Runs in the page;
 // returns the root's markup. The caller captures the crop again and keeps the result only if no pixel moved.
@@ -1056,6 +1059,11 @@ ${r.head_links || ''}
             ...(atl ? { bytes_atlas_symbols: Buffer.byteLength(atl.html), atlas_symbol_groups: atl.groups, atlas_kept_inline: atl.kept_inline } : {}) };
           if (atl) { sym.html = atl.html; Object.assign(sym.symbols, atl.symbols); }
           Object.assign(plate_symbols, sym.symbols);
+          // Apply 2 (B03): the About page draws the lockmark's display master, which the report's plate (A44) also
+          // carries, written as its file writes it (<line .../>). A frame's markup comes from the browser, which writes
+          // <line ...></line>, and the guide's build asks that every plate write one drawing one way (contract C4). So a
+          // master named in FILE_FORM takes its file's form in a web plate: the same elements, each closed in its own tag
+          for (const id of Object.keys(plate_symbols)) if (FILE_FORM.has(id)) plate_symbols[id] = plate_symbols[id].replace(/<(line|circle|rect|path|ellipse|polygon|polyline)\b([^>]*)><\/\1>/g, '<$1$2/>');
           // a crop draws the page moved up by its part's top, inside a frame as tall as the part
           // (CD-S2: and moved left by the box's left edge, the page kept at its own width so it lays out as before)
           const frame_html = fy || fw !== wv.w || pad_foot ? `<div class="oa-app-crop${pad_foot ? ` oa-surface-${t === 'dark' ? 'charcoal' : 'newsprint'}` : ''}" style="margin-top:-${fy}px${fw !== wv.w ? `;margin-left:-${fx}px;width:${wv.w}px` : ''}${pad_foot ? `;padding-bottom:${pad_foot}px` : ''}">${sym.html}</div>` : sym.html;

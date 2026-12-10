@@ -25,7 +25,8 @@ Words. Every word a reader sees sits in the WORDS section near the top of this f
 nothing else changes (brief section 9a; contract DD-3 in the design director's notes):
     W            the chapter's title, instruction, intro, group lines, opener caption and alt, related chapters, sources
     SITE         the masthead, menu and footer every page shares (applications A04 and A05, and A06 to A08)
-    PAGES        each page's words: A06 home, A07 article, A08 Act page, A09 share preview, A10 favicons
+    PAGES        each page's words: A06 home, A07 article, A08 Act page, A09 share preview, A10 favicons, A50 About
+    ABOUT_PLATE  the one switch the About page's plate stands behind (Apply 2, B03)
     R['20.1'] to R['20.11']   each rule's title, rule, why, basis, specs, builders, captions and alts, then the words drawn
                  inside its failure plate under the keys that follow
     EXTRA_FILES  the extra after Rule 20.9
@@ -214,6 +215,63 @@ TAGLINE = 'A country that answers to its people.'
 PROMISE = 'We explain how a decision is made and give you a practical way to take part.'
 ADDRESS = 'oathandaction.org'
 
+# Apply 2 (B03, DR-479; the editor's set 4, the research lead's F8): the About page is built from words the guide already
+# holds, each read from the file that holds it, so a change to the guide's words reaches the page, and a line that moves
+# out of its place stops the build. The locked mission and the voice line are typed once here, as the promise is, and
+# each must stand in its file word for word.
+MISSION = 'Help people understand and improve the rules that shape their lives.'
+VOICE_LINE = ('We’ll explain the rules and track what happens to them. When a decision is coming, we’ll connect you with '
+              'the people making it, so you can act in time.')
+
+
+def _sentences(text):
+    return re.split(r'(?<=[.”])\s+(?=[A-Z“])', text)
+
+
+def _about_lines():
+    ch01 = json.loads(_read('work/build/guide/chapters/01-purpose.json'))
+    ch08 = json.loads(_read('work/build/guide/chapters/08-lockmark.json'))
+    start = json.loads(_read('work/build/guide/front/where-to-start.json'))
+    edition = json.loads(_read('work/build/guide/front/edition.json'))
+    # chapter 01's introduction: its opening sentence and the mission's sentence, then the two sentences on nonpartisan
+    what, mission = _sentences(ch01['intro'][0])[:2]
+    work = ' '.join(_sentences(ch01['intro'][1])[:2])
+    # chapter 01's sentence under the pillar row
+    never = re.findall(r'The atlas, the trackers and the data never take a position;[^.]*\.', json.dumps(ch01, ensure_ascii=False))
+    # the newcomer route's seven lines (Where to start): its second to fifth and its seventh are how to read us, its sixth
+    # is the first sentence on positions; its first points at the guide itself
+    route = [x['text'] for r in start['routes'] if r['id'] == 'newcomer' for x in r['steps']]
+    # chapter 08's introduction opens on the supporting line and the sentence that says what the lockmark draws
+    line, draws = _sentences(ch08['intro'][0])[:2]
+    # the welcome email's sentence on the pillars ends on the clause the close takes, with a capital
+    ch22 = re.sub(r"'\s*\n\s*'", '', _read('work/build/scripts/phase-4/phase4_ch22_build.py'))
+    clause = 'every issue ends on one step you can take before its date passes.'
+    voice_home = _html.unescape(_read('work/build/guide/specimens/s-02-23-correct.html'))
+    checks = [
+        (what.startswith('Oath & Action is a nonpartisan publication'), 'chapter 01’s opening sentence'),
+        (mission == f'Our mission is “{MISSION}”', 'the mission’s sentence in chapter 01’s introduction'),
+        (work.startswith('Nonpartisan, for us, means') and work.endswith('as the record shows it.'), 'chapter 01’s two sentences on nonpartisan'),
+        (len(never) == 1, 'chapter 01’s sentence under the pillar row'),
+        (len(route) == 7 and route[1].startswith('Check the label') and route[5].startswith('When we take a side')
+         and route[6].startswith('Every article'), 'the newcomer route’s seven lines'),
+        (line == 'Democracy has a structure.' and draws.startswith('The lockmark draws it as nine nodes'), 'chapter 08’s opening two sentences'),
+        (clause in ch22, 'the welcome email’s sentence on the pillars'),
+        (VOICE_LINE in voice_home, 'the voice line in Rule 02.23’s table'),
+        (edition['commitment_row']['text'].startswith('“Clarity is our duty. Action is our promise.”'), 'the colophon’s commitment row'),
+    ]
+    for ok, name in checks:
+        if not ok:
+            raise SystemExit(f'the About page quotes {name}, and the guide no longer holds it in that place; reread the '
+                             'page with the editor (B03, F8)')
+    return {'what': what, 'mission': mission, 'work': work, 'never': never[0], 'route': route, 'line': line, 'draws': draws,
+            'close': clause[0].upper() + clause[1:], 'commitment': edition['commitment_row']['text']}
+
+
+ABOUT = _about_lines()
+# The About page's plate in chapter 20 stands behind this one switch (the brief's rule 18). Off, the chapter keeps the
+# page's rule rows and the kit keeps its export, and the plate and the introduction's four words leave the chapter.
+ABOUT_PLATE = True
+
 
 # ================================================================================================ WORDS
 # Everything a reader sees. The editor's fields.
@@ -222,7 +280,8 @@ W = {
     'instruction': 'Build each web page from the system, opening on the reader’s question.',
     'intro': [
         'This chapter sets how our website looks and works. It covers the masthead, the menu and the footer every page '
-        'shares; the home page, an article and an Act page; the preview a link shows when someone shares it; and the '
+        'shares; ' + ('the home page, an article, an Act page and the About page' if ABOUT_PLATE else
+                      'the home page, an article and an Act page') + '; the preview a link shows when someone shares it; and the '
         'icon in a browser tab. Every page is built from the tokens and the components in chapter 18, in the '
         'light and the dark theme, at the four widths we test. Each row of frames says the scale it is shown at, and '
         'our exports keep every frame at true size.',
@@ -292,11 +351,16 @@ SITE = {
               ['Who Do They Answer To?', '/atlas'], ['About', '/about'], ['Subscribe', '/subscribe']],
     'menu': {'button': 'Menu', 'title': 'Menu', 'close': 'Close the menu', 'nav_label': 'Parts of the site, in the menu'},
     'footer': {
-        'nav_label': 'Site map',
+        # Apply 2 (B03, FE11-12, AL1-1; the editor's W40 and W41, the accessibility lead's R2): the navigation is named
+        # Footer; Oath & Action holds six links, four of them to the About page's parts, each under the heading that
+        # carries the link's own words; Help gains the Site map
+        'nav_label': 'Footer',
         'groups': [['Our work', [['Explain', '/explain'], ['Track', '/track'], ['Connect', '/connect'], ['Act', '/act']]],
                    ['The atlas', [['Who Do They Answer To?', '/atlas']]],
-                   ['Oath & Action', [['About', '/about'], ['Subscribe', '/subscribe']]],
-                   ['Help', [['Contact us', '/contact']]]],
+                   ['Oath & Action', [['About', '/about'], ['How we work', '/about#work'], ['Who funds us', '/about#funds'],
+                                      ['Corrections', '/about#corrections'], ['Our positions', '/about#positions'],
+                                      ['Subscribe', '/subscribe']]],
+                   ['Help', [['Contact us', '/contact'], ['Site map', '/site-map']]]],
         'tagline': TAGLINE,
         'address': ADDRESS,
         'illustrative': 'Illustrative',
@@ -587,6 +651,41 @@ PAGES = {
         'alt': 'Explainer, Local government: What a special district does. Oath & Action.',
     },
     'A10': {'favicon_ink': '--oa-color-identity-signature'},
+    # Apply 2 (B03, DR-479): the About page. The editor's B1 to B19, in the page's order; the design director's Spec 5; the
+    # accessibility lead's R6. Each part's id is the fragment the footer's link carries (W41). A slot holds the editor's
+    # label and one sentence on what will stand there: no funder, no person and no decision number is named.
+    'A50': {
+        'title': 'About Oath & Action | Oath & Action',
+        'current': 'About', 'current_page': True,
+        'kicker': 'About',
+        'headline': ['About', 'Oath & Action'],          # the name never breaks (Spec 5.2)
+        'intro': ABOUT['what'],
+        'opening': [ABOUT['mission'], VOICE_LINE],
+        'parts': [
+            {'id': 'work', 'heading': 'How we work', 'p': [ABOUT['work']]},
+            {'id': 'positions', 'heading': 'Our positions', 'p': [ABOUT['route'][5] + ' ' + ABOUT['never']]},
+            # each line links to a live example where the kit draws one; the third takes no link
+            {'id': 'read', 'heading': 'How to read what we publish',
+             'list': [[ABOUT['route'][1], '/explain/special-districts'], [ABOUT['route'][2], '/atlas/how-to-read'],
+                      [ABOUT['route'][3], None], [ABOUT['route'][4], '/track/hr-7008'],
+                      [ABOUT['route'][6], '/act/fda-nac-rule']]},
+            {'id': 'makes', 'heading': 'Who makes it',
+             'slot': ['Waiting for our editor’s words', 'This part will hold our founder and editor’s bio, with his affiliations.']},
+            {'id': 'funds', 'heading': 'Who funds us',
+             'slot': ['Waiting for our editor’s words', 'This part will say who funds Oath & Action.']},
+            {'id': 'decides', 'heading': 'Who decides',
+             'slot': ['Waiting for our editor’s words', 'This part will say who decides what we publish and who decides our positions.']},
+            {'id': 'corrections', 'heading': 'Corrections',
+             'slot': ['Waiting for our editor’s words', 'This part will say how to send us a correction and where it goes.']},
+            {'id': 'commitment', 'heading': 'Our editorial commitment', 'p': [ABOUT['commitment']]},
+            {'id': 'mark', 'heading': 'Our mark, the lockmark',
+             'mark': {'name': 'The Oath & Action mark: nine nodes joined by links, with the lever, a larger red node, at '
+                              'bottom right.',
+                      'line': ABOUT['line'], 'p': ABOUT['draws']}},
+        ],
+        'close': {'id': 'step', 'label': 'What you can do', 'heading': 'Subscribe to the weekly briefing',
+                  'p': ABOUT['close'], 'link': ['Subscribe', '/subscribe']},
+    },
 }
 
 R = {}
@@ -684,8 +783,9 @@ R['20.2'] = {
 R['20.3'] = {
     'title': 'Close every page with the same footer: the parts, help in one place, and the lockmark with the tagline.',
     'rule': ['Every page ends with the same footer. Four lists name the site again: our work by pillar, the atlas, Oath & '
-             'Action, and Help, whose one link, Contact us, opens our contact page. Help keeps its place in that order on every '
-             'page, the atlas’s pages included. From 64em a fifth group, Theme, holds the theme switch.',
+             'Action, and Help, whose first link, Contact us, opens our contact page and whose second opens the Site map. '
+             'Help keeps its place in that order on every page, the atlas’s pages included. From 64em a fifth group, Theme, '
+             'holds the theme switch.',
              'Under the lists, a Charcoal strip closes the page with the lockmark at 24 px and the tagline on one line, '
              'and the web address after them.'],
     'why': 'A reader who gets stuck finds help where they found it last time, which matters most on the page where they '
@@ -701,14 +801,18 @@ R['20.3'] = {
               # Apply 2 (B02; the editor's W43 and W46)
               ('Lists', 'Four lists, each a heading in the label style and links in the small body style on 44 px rows; '
                         'two by two on phones, four across from 48em, and five across from 64em, with the Theme group'),
-              ('Help', 'The fourth group, with Contact us its first link, on every page'),
+              # Apply 2 (B03, FE11-12; the editor's W44 and W45)
+              ('Oath & Action list', 'About, How we work, Who funds us, Corrections, Our positions, Subscribe'),
+              ('About page', 'Who we are, who pays, who decides our positions, and how to send a correction, each with a '
+                             'link'),
+              ('Help', 'The fourth group, with Contact us its first link, on every page, and the Site map link after it'),
               ('Theme', 'The fifth group, from 64em: the theme switch under its legend, which is drawn as the other '
                         'groups’ headings (Rule 18.4); under 64em the menu holds the switch'),
               ('Lockmark row', 'In the strip: the lockmark’s 24 px master, a 12 px gap, then the tagline, on one line at '
                                'the left'),
               ('Web address', 'At the row’s right end from 48em, and on its own line under the row on phones, in the '
                               'caption style, with the Illustrative label until our address is settled'),
-              ('Navigation name', '“Site map”, which differs from the masthead’s'),
+              ('Navigation name', '“Footer”, which differs from the masthead’s'),      # W47 (R2)
               # Apply 1 (B14, FE10-01; the editor's words, ruled sound by the accessibility lead, R8): the row that
               # closes WCAG 2.4.5. The kit's footer gains the Site map link in Apply 2 (B03)
               ('Two ways to every page', 'Each part’s page lists every piece in it, and a Site map page, linked from the '
@@ -1052,13 +1156,24 @@ R['20.11'] = {
                        'too small to read as our mark.',
     'failure_alt': 'A browser tab with the lockmark at 16 px as its icon, a small cluster of dots, before the page title.',
 }
+# Apply 2 (B03; the editor's B20): the About page's plate, an extra after Rule 20.3, whose rows name the page
+EXTRA_ABOUT = {
+    'label': 'The About page',
+    'caption': 'The About page at 1440 and 390 px in the light theme. Its fixed parts quote this guide word for word, and '
+               'four slots wait for our editor’s words: who makes it, who funds us, who decides and corrections.',
+    'alt': 'The About page at two sizes. Under the masthead, the title About Oath & Action, one sentence on what we are, '
+           'the mission and the voice line; then How we work, Our positions and five lines on how to read what we '
+           'publish; four boxes with dashed edges, each labeled Waiting for our editor’s words; our editorial '
+           'commitment; the lockmark beside the line Democracy has a structure; and a last step, Subscribe to the '
+           'weekly briefing; then the footer.',
+}
 EXTRA_FILES = {
     'label': 'The pages and their files',
     'caption': 'Each page, preview, icon and download this chapter shows, as a file in our exports, with its size.',
     'head': ['Application', 'File', 'Size'],
     'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
     'apps': {'A04': 'Masthead and menu', 'A05': 'Footer', 'A06': 'Home page', 'A07': 'Article page', 'A08': 'Act page',
-             'A09': 'Share preview', 'A10': 'Favicon set'},
+             'A09': 'Share preview', 'A10': 'Favicon set', 'A50': 'About page'},
     # Apply 2 (the editor's W73): a calendar file has no pixels, so its row prints its weight in Rule 18.14's form
     'size_words': {'px': '{w} by {h} px', 'ico': '{sizes} px', 'svg': 'Any size', 'html': 'A working page',
                    'ics': 'A calendar file, {size}'},
@@ -1926,6 +2041,16 @@ def s20_11_failure():
                 notes='A drawing of a fault: the lockmark’s 16 px master as a favicon (Rule 08.2’s row says never).')
 
 
+ABOUT_ROWS = [['1440-light'], ['390-light']]
+
+
+def s20_about():
+    html = css(ROWS_CSS) + fold_style(ABOUT_ROWS) + f'<div class="w">{rows("A50", ABOUT_ROWS, folded=True)}</div>'
+    return spec('s-20-about', html, None, EXTRA_ABOUT['alt'],
+                notes='Drawn by the application kit (A50): the About page at two views, each cut to its first screen until '
+                      'a reader opens the fold.')
+
+
 class Waiting(Exception):
     """A plate whose facts come from the kit's output, which does not exist yet."""
 
@@ -1933,7 +2058,7 @@ class Waiting(Exception):
 PLATES = [s_opener, s20_1_correct, s20_1_failure, s20_2_correct, s20_2_failure, s20_3_correct, s20_3_failure,
           s20_4_correct, s20_4_failure, s20_5_correct, s20_5_failure, s20_6_correct, s20_6_failure, s20_7_correct,
           s20_7_failure, s20_8_correct, s20_8_failure, s20_9_correct, s20_9_failure, s20_files, s20_10_correct,
-          s20_10_failure, s20_11_correct, s20_11_failure]
+          s20_10_failure, s20_11_correct, s20_11_failure] + ([s20_about] if ABOUT_PLATE else [])
 
 
 # ------------------------------------------------------------------------------------------------ the chapter
@@ -1965,8 +2090,10 @@ def build_chapter():
         'instruction': W['instruction'], 'intro': W['intro'],
         'groups': [{'before_rule': b, 'number': i, 'title': t, 'line': l} for i, (b, t, l) in enumerate(W['groups'], 1)],
         'rules': rules,
-        'extras': [{'after_rule': '20.9', 'specimen': 's-20-files', 'label': EXTRA_FILES['label'],
-                    'caption': EXTRA_FILES['caption']}],
+        'extras': ([{'after_rule': '20.3', 'specimen': 's-20-about', 'label': EXTRA_ABOUT['label'],
+                     'caption': EXTRA_ABOUT['caption']}] if ABOUT_PLATE else [])
+                  + [{'after_rule': '20.9', 'specimen': 's-20-files', 'label': EXTRA_FILES['label'],
+                      'caption': EXTRA_FILES['caption']}],
         'related_chapters': [{'chapter': c, 'reason': t} for c, t in W['related_chapters']],
         'sources': W['sources'],
     }
@@ -1975,14 +2102,14 @@ def build_chapter():
 
 def page_words(aid):
     if aid == 'all':
-        return {k: page_words(k) for k in ('A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10')}
+        return {k: page_words(k) for k in ('A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A50')}
     if aid in ('A04', 'A05'):
         return {'site': SITE, 'article': PAGES['A07']}
-    if aid in ('A06', 'A07', 'A08'):
+    if aid in ('A06', 'A07', 'A08', 'A50'):
         return {'site': SITE, **PAGES[aid]}
     if aid in PAGES:
         return PAGES[aid]
-    raise SystemExit(f'no application {aid}; use A04 to A10 or all')
+    raise SystemExit(f'no application {aid}; use A04 to A10, A50 or all')
 
 
 def check_short_sources():
@@ -2022,7 +2149,7 @@ def check_words():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='build in memory and report; write nothing')
-    ap.add_argument('--page-words', metavar='ID', help='print one application’s words as JSON (A04 to A10, or all)')
+    ap.add_argument('--page-words', metavar='ID', help='print one application’s words as JSON (A04 to A10, A50, or all)')
     a = ap.parse_args()
     if a.page_words:
         print(json.dumps(page_words(a.page_words), ensure_ascii=False, indent=1))

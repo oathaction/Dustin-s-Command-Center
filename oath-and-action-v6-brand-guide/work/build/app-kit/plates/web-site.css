@@ -200,7 +200,7 @@
 /* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
    system's ground; these three take the system's text color there. An svg also keeps a ground of its own, so the seam
    arrow's Charcoal box takes the system's ground with them */
-@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
+@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg,.ws .ws-lockrow svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
 .ws[data-oa-theme="dark"] .ws-cell,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}
@@ -370,6 +370,25 @@
 .ws-stepbox .ws-p{color:var(--oa-color-text-primary)}
 @container ws (min-width: 48em){.ws-stepbox{padding:32px}}
 .ws-body:empty{display:none}
+/* Apply 2 (B03, DR-479; the design director's Spec 5, the accessibility lead's R6): the About page, on the article's grid.
+   Its sections are short, so a heading stands 64 px under the part before it. A slot is a box with a dashed edge in the
+   strong border color, as tall as its words: its label first, in live text, then one sentence. The lockmark at 96 px
+   from the display master, in the page's inks with the lever in signature red, its line beside it */
+.ws-about .ws-opening{margin-top:24px}
+/* the name holds one line at the four widths the page is drawn at (Spec 5.2); under 360 px it may break, so the page
+   still reflows at 320 px with no sideways scroll (WCAG 1.4.10) */
+@container ws (max-width: 22.499em){.ws-about .ws-h1 .ws-nw{white-space:normal}}
+.ws-about .ws-body>.ws-h2:first-child{margin-top:64px !important}
+.ws-slot{border:1px dashed var(--oa-color-border-strong);padding:16px 20px;max-width:var(--oa-layout-measure-body-ideal)}
+@container ws (min-width: 48em){.ws-slot{padding:20px 24px}}
+.ws-slot-k{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}
+.ws-ul{font-family:var(--oa-type-body-font-family);font-style:var(--oa-type-body-font-style);font-weight:var(--oa-type-body-font-weight);font-size:var(--oa-type-body-font-size);line-height:var(--oa-type-body-line-height);letter-spacing:var(--oa-type-body-letter-spacing);text-transform:var(--oa-type-body-text-transform);font-variant-numeric:var(--oa-type-body-font-variant-numeric);padding-left:1.2em;max-width:var(--oa-layout-measure-body-ideal)}
+.ws-ul li+li{margin-top:8px}
+.ws-ul a{text-decoration-thickness:1px;text-underline-offset:.15em}
+.ws-lockrow{display:flex;align-items:center;gap:24px;margin-bottom:16px}
+.ws-lockrow svg{display:block;flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature)}
+.ws[data-oa-theme="dark"] .ws-lockrow svg,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-lockrow svg{--link:var(--oa-color-text-primary)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-lockrow svg{--link:var(--oa-color-text-primary)}}
+.ws-lockrow p{font-family:var(--oa-type-h4-font-family);font-style:var(--oa-type-h4-font-style);font-weight:var(--oa-type-h4-font-weight);font-size:var(--oa-type-h4-font-size);line-height:var(--oa-type-h4-line-height);letter-spacing:var(--oa-type-h4-letter-spacing);text-transform:var(--oa-type-h4-text-transform);font-variant-numeric:var(--oa-type-h4-font-variant-numeric);text-wrap:balance}
 .ws-h2--tight{margin-bottom:24px !important}
 .ws-mail{margin-top:24px !important}
 .ws-glance-checked{margin-top:16px !important}
@@ -778,4 +797,3 @@
 .ws .ws-post{margin:0 0 12px !important}
 .ws .ws-mailbox+.ws-p{margin-top:16px !important}
 
-.ws .mk{display:block;overflow:visible;flex:none}.ws .mk .fi{fill:var(--ink)}.ws .mk .fs{fill:var(--sub)}.ws .mk .fb{fill:var(--bg)}.ws .mk .ft{fill:var(--txt2)}.ws .mk .fr{fill:var(--red)}.ws .mk .si{stroke:var(--ink)}.ws .mk .ss{stroke:var(--sub)}.ws .mk .sk{stroke:var(--key)}.ws .mk line,.ws .mk .nf{fill:none}.ws .mk text{font-family:var(--oa-font-family-reading);font-weight:700;font-variant-numeric:tabular-nums;text-anchor:middle}.ws .mk text:not([font-size]){font-size:0.8125rem}.ws .mk text.tl{font-weight:600}.ws .mk text.halo{paint-order:stroke;stroke:var(--bg);stroke-width:var(--oa-component-mark-halo);stroke-linejoin:round}.ws .mk .rn{stroke-width:var(--oa-component-mark-ring-now)}.ws .mk .ra{stroke-width:var(--oa-component-mark-ring-ahead)}.ws .mk .sl{stroke-width:var(--oa-component-mark-slash)}.ws .mk .lr{height:var(--oa-component-mark-line-reached)}.ws .mk .la{height:var(--oa-component-mark-line-ahead)}.ws .mk .td{r:calc(var(--oa-component-mark-take-part-disc) / 2)}.ws .mk .tk{stroke-width:var(--oa-component-mark-take-part-keyline)}.ws .mk .tc{r:calc(var(--oa-component-mark-take-part-disc) / 2 + var(--oa-component-mark-take-part-cut))}.ws .mk .tk{r:calc(var(--oa-component-mark-take-part-disc) / 2 - var(--oa-component-mark-take-part-keyline) / 2)}.ws-trk,.ws-steps{--ink:var(--oa-color-graphic-essential);--sub:var(--oa-color-graphic-subtle);--bg:var(--oa-color-surface);--txt:var(--oa-color-text-primary);--txt2:var(--oa-color-text-secondary);--red:var(--oa-color-palette-pillar-red);--key:var(--oa-component-button-ask-keyline-on-newsprint)}

@@ -2,7 +2,8 @@
 // (work/handoffs/phase-4/20261121_Web-Page-Specs.md, sections 0 to 7) with the site's words from the chapter 20 generator
 // (DD-3: phase4_ch20_build.py --page-words <id>; until it exists, the file OA_PAGE_WORDS names, a stand-in from the specs'
 // drafts). One renderer draws every page kind and every view the guide asks for:
-//   page "home" (A06), "article" (A07), "act" (A08), each full length at its widths and themes, and one window tall (R1);
+//   page "home" (A06), "article" (A07), "act" (A08), "about" (A50, Apply 2), each full length at its widths and themes,
+//   and one window tall (R1);
 //   part "masthead" (A04: the article page's masthead band, closed, and the menu open one window tall) and part "footer" (A05).
 // Each page lays out by container queries on its own root (.ws, reset to 1rem, its fluid type restated in cqi, contract C3),
 // so the same markup draws a standalone export at its window and a guide frame at its width. Chapter 18's masthead, dialog,
@@ -26,6 +27,7 @@ export const type = 'web-site';
 const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
 const L3 = 'work/build/assets/identity/lockups/20261110_L3-Horizontal-Master.svg';
 const LOCK24 = 'work/build/assets/identity/lockmark/20261109_Lockmark-24px-Master-Outline.svg';
+const LOCKD = 'work/build/assets/identity/lockmark/20261107_Lockmark-Display-Master.svg';   // for 49 px and up
 const AMP16 = 'work/build/assets/identity/ampersand/20261028_Amp-B-16px-Master.svg';
 const AMP24 = 'work/build/assets/identity/ampersand/20261028_Amp-B-24px-Master.svg';
 const AMP14FIT = 'work/build/assets/identity/ampersand/20261109_Amp-B-14px-End-Mark-Fit-B.svg';
@@ -52,7 +54,7 @@ export function words() {
   }
   return WORDS;
 }
-const PAGE_ID = { home: 'A06', article: 'A07', act: 'A08' };
+const PAGE_ID = { home: 'A06', article: 'A07', act: 'A08', about: 'A50' };
 // DD-6: the trackers' marks are chapter 11's own drawing (tools/ch11_marks.py runs apply_systems_ch11.py's steps_svg and
 // sample, read-only); the states map from the generator's words to chapter 11's
 const CH11 = { done: 'done', now: 'now', ahead: 'notyet', never: 'skipped', stopped: 'stopped' };
@@ -310,7 +312,7 @@ ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
 /* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
    system's ground; these three take the system's text color there. An svg also keeps a ground of its own, so the seam
    arrow's Charcoal box takes the system's ground with them */
-@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
+@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg,.ws .ws-lockrow svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
 ${dark('.ws-cell', 'box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)')}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}
@@ -480,6 +482,25 @@ ${at(BP.wide, `.ws-art .ws-stepbox{padding-left:calc(2 * var(--colw) + 2 * var(-
 .ws-stepbox .ws-p{color:var(--oa-color-text-primary)}
 ${at(BP.tablet, '.ws-stepbox{padding:32px}')}
 .ws-body:empty{display:none}
+/* Apply 2 (B03, DR-479; the design director's Spec 5, the accessibility lead's R6): the About page, on the article's grid.
+   Its sections are short, so a heading stands 64 px under the part before it. A slot is a box with a dashed edge in the
+   strong border color, as tall as its words: its label first, in live text, then one sentence. The lockmark at 96 px
+   from the display master, in the page's inks with the lever in signature red, its line beside it */
+.ws-about .ws-opening{margin-top:24px}
+/* the name holds one line at the four widths the page is drawn at (Spec 5.2); under 360 px it may break, so the page
+   still reflows at 320 px with no sideways scroll (WCAG 1.4.10) */
+${under(22.5, '.ws-about .ws-h1 .ws-nw{white-space:normal}')}
+.ws-about .ws-body>.ws-h2:first-child{margin-top:64px !important}
+.ws-slot{border:1px dashed var(--oa-color-border-strong);padding:16px 20px;max-width:var(--oa-layout-measure-body-ideal)}
+${at(BP.tablet, '.ws-slot{padding:20px 24px}')}
+.ws-slot-k{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}
+.ws-ul{${type_css('body')};padding-left:1.2em;max-width:var(--oa-layout-measure-body-ideal)}
+.ws-ul li+li{margin-top:8px}
+.ws-ul a{text-decoration-thickness:1px;text-underline-offset:.15em}
+.ws-lockrow{display:flex;align-items:center;gap:24px;margin-bottom:16px}
+.ws-lockrow svg{display:block;flex:none;color:var(--oa-color-text-primary);--link:var(--oa-color-palette-stone);--lever:var(--oa-color-identity-signature)}
+${dark('.ws-lockrow svg', '--link:var(--oa-color-text-primary)')}
+.ws-lockrow p{${type_css('h4')};text-wrap:balance}
 .ws-h2--tight{margin-bottom:24px !important}
 .ws-mail{margin-top:24px !important}
 .ws-glance-checked{margin-top:16px !important}
@@ -509,6 +530,7 @@ const AIDS_OWN_CSS = `
 // (R3.5, Spec 2.3). The calendar download: hover thickens its underline and takes no fill (Spec 6.3)
 const LIVE_CSS = `
 .ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.ws-ul a:hover{text-decoration-thickness:2px}
 .ws .ws-cell-a:focus-visible{outline:none}
 .ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
 .ws .oa-download[href]:hover{background:transparent;border-color:transparent;text-decoration:none}
@@ -770,6 +792,36 @@ function article_main(A, figs, pid, cols) {
   return `<article class="ws-art">${head}${secs}</article>`;
 }
 
+// Apply 2 (B03, DR-479): the About page. The article's grid with no pillar row, byline or figure panel (Spec 5.1). Each
+// part is a section named by its h2 (R6.1); on the working page a part's id is the fragment the footer's link carries
+// (/about#funds), and in a frame it takes the frame's prefix. A slot is the editor's label and one sentence in a dashed
+// box (R6.2, Spec 5.4). keep: the working page, where the name is marked so a browser's translator leaves it (FE10-20)
+function about_main(A, pid, keep) {
+  const fid = (x) => (pid === 'site' ? x : `${pid}-${x}`);
+  const name = (t) => esc(t).replace(/Oath &amp; Action/g, `<span class="ws-nw"${keep ? ' translate="no"' : ''}>Oath &amp; Action</span>`);
+  const head = `<div class="ws-g ws-head"><div class="ws-kick-w">${kicker(A.kicker)}</div>`
+    + `<div class="ws-h1-w" style="margin-top:24px"><h1 class="ws-h1">${A.headline.map(name).join(' ')}</h1></div>`
+    + `<div class="ws-lead" style="margin-top:32px"><p class="ws-intro">${esc(A.intro)}</p></div>`
+    + `<div class="ws-body ws-opening">${A.opening.map((t) => `<p class="ws-p">${esc(t)}</p>`).join('')}</div></div>`;
+  const part = (s) => {
+    const h = `<h2 class="ws-h2" id="${fid(s.id)}">${esc(s.heading)}</h2>`;
+    const inner = s.slot ? `<div class="ws-slot"><p class="ws-slot-k">${esc(s.slot[0])}</p><p class="ws-p">${esc(s.slot[1])}</p></div>`
+      : s.list ? `<ul class="ws-ul">${s.list.map(([t, href]) => `<li>${href ? `<a href="${esc(href)}">${esc(t)}</a>` : esc(t)}</li>`).join('')}</ul>`
+      // R6.4: beside the sentence that describes it the lockmark takes a name; Spec 5.5: 96 px, the display master
+      : s.mark ? `<div class="ws-lockrow">${mark(LOCKD, { width: 96, height: 96, label: s.mark.name, red: 'signature' })}<p>${esc(s.mark.line)}</p></div><p class="ws-p">${esc(s.mark.p)}</p>`
+      : s.p.map((t) => `<p class="ws-p">${esc(t)}</p>`).join('');
+    return `<section class="ws-g" data-oa-section="${esc(s.heading)}" aria-labelledby="${fid(s.id)}"><div class="ws-body">${h}${inner}</div></section>`;
+  };
+  // Spec 5.6: the close is Spec 6.5's drawing, the hinge divider, the label, the step as the section's heading, one
+  // sentence and a quiet link, with no red and no filled button
+  const c = A.close;
+  const close = `<section class="ws-g" data-oa-section="${esc(c.label)}" aria-labelledby="${fid(c.id)}"><div class="ws-body">`
+    + `<div class="ws-hinge" aria-hidden="true">${mark(AMP24, { width: 21, height: 24 })}</div><p class="ws-wycd">${esc(c.label)}</p>`
+    + `<h2 class="ws-h2" id="${fid(c.id)}">${esc(c.heading)}</h2><p class="ws-p">${esc(c.p)}</p>`
+    + `<p><a class="go" href="${esc(c.link[1])}">${esc(c.link[0])}</a></p></div></section>`;
+  return `<article class="ws-art ws-about">${head}${A.parts.map(part).join('')}${close}</article>`;
+}
+
 function ask(A) {
   return `<div class="ws-ask-w">${ask_link(A)}</div>`;
 }
@@ -982,7 +1034,8 @@ export async function render(spec) {
   // DR-316 (AL11-1): the current part's link carries aria-current="page" on that part's own front page and "true" on the
   // pages inside it. The kit draws no part's front page: its article sits inside Explain and its Act page inside Act, so
   // both take "true"; the home page marks its home link "page" (below)
-  const parts = site.parts.map(([label, href]) => ({ label, href, current: pw.current && label === pw.current ? 'true' : false }));
+  // Apply 2 (B03; R6.6): the About page is its part's own front page, so its link takes "page" in the bar and in the menu
+  const parts = site.parts.map(([label, href]) => ({ label, href, current: pw.current && label === pw.current ? (pw.current_page ? 'page' : 'true') : false }));
   const body = ({ pid, theme, theme_for = null, part = 'page', width = null, vh = null, open = false, fig_w = null } = {}) => {
     const group = `oa-theme-${pid}`;
     const sw = { theme: theme_for ? theme : 'device', target: theme_for, group };
@@ -990,7 +1043,7 @@ export async function render(spec) {
     const fw = width || fig_w;
     const cols = fw ? columns(spec, fw) : null;
     const F = fw && figs_at[fw] ? figs_at[fw] : figs;
-    let main = part !== 'page' ? '' : page === 'home' ? home_main(pw, F, pid, cols, marks, fw) : page === 'article' ? article_main(pw, F, pid, cols) : act_main(pw, F, pid, cols, marks);
+    let main = part !== 'page' ? '' : page === 'home' ? home_main(pw, F, pid, cols, marks, fw) : page === 'article' ? article_main(pw, F, pid, cols) : page === 'about' ? about_main(pw, pid, !width) : act_main(pw, F, pid, cols, marks);
     // W3 (2.1.1): on a working page each chart table's scroll frame is a Tab stop, a named group (the guide's pattern,
     // D4-92); a guide frame is a picture and takes none
     if (!width) main = main.replace(/<div class="oac-tw" role="group"/g, '<div class="oac-tw" role="group" tabindex="0"');

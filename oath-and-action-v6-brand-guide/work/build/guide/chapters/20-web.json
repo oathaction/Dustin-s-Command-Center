@@ -9,7 +9,7 @@
   },
   "instruction": "Build each web page from the system, opening on the reader’s question.",
   "intro": [
-    "This chapter sets how our website looks and works. It covers the masthead, the menu and the footer every page shares; the home page, an article and an Act page; the preview a link shows when someone shares it; and the icon in a browser tab. Every page is built from the tokens and the components in chapter 18, in the light and the dark theme, at the four widths we test. Each row of frames says the scale it is shown at, and our exports keep every frame at true size.",
+    "This chapter sets how our website looks and works. It covers the masthead, the menu and the footer every page shares; the home page, an article, an Act page and the About page; the preview a link shows when someone shares it; and the icon in a browser tab. Every page is built from the tokens and the components in chapter 18, in the light and the dark theme, at the four widths we test. Each row of frames says the scale it is shown at, and our exports keep every frame at true size.",
     "The pages here are real. The home page leads with one piece for each pillar: our explainer on special districts; our tracker for H.R. 7008, a bill that would limit stock purchases by members of Congress and require photo ID to vote in federal elections; a guide to who sets an electric bill; and a rule open for comment. The Act page walks through commenting on that rule, checked November 21, 2026. Only the web address is a stand-in, labeled Illustrative until our founder and editor settles it."
   ],
   "groups": [
@@ -219,7 +219,7 @@
       "id": "20.3",
       "title": "Close every page with the same footer: the parts, help in one place, and the lockmark with the tagline.",
       "rule": [
-        "Every page ends with the same footer. Four lists name the site again: our work by pillar, the atlas, Oath & Action, and Help, whose one link, Contact us, opens our contact page. Help keeps its place in that order on every page, the atlas’s pages included. From 64em a fifth group, Theme, holds the theme switch.",
+        "Every page ends with the same footer. Four lists name the site again: our work by pillar, the atlas, Oath & Action, and Help, whose first link, Contact us, opens our contact page and whose second opens the Site map. Help keeps its place in that order on every page, the atlas’s pages included. From 64em a fifth group, Theme, holds the theme switch.",
         "Under the lists, a Charcoal strip closes the page with the lockmark at 24 px and the tagline on one line, and the web address after them."
       ],
       "tokens": [
@@ -260,8 +260,16 @@
           "value": "Four lists, each a heading in the label style and links in the small body style on 44 px rows; two by two on phones, four across from 48em, and five across from 64em, with the Theme group"
         },
         {
+          "label": "Oath & Action list",
+          "value": "About, How we work, Who funds us, Corrections, Our positions, Subscribe"
+        },
+        {
+          "label": "About page",
+          "value": "Who we are, who pays, who decides our positions, and how to send a correction, each with a link"
+        },
+        {
           "label": "Help",
-          "value": "The fourth group, with Contact us its first link, on every page"
+          "value": "The fourth group, with Contact us its first link, on every page, and the Site map link after it"
         },
         {
           "label": "Theme",
@@ -277,7 +285,7 @@
         },
         {
           "label": "Navigation name",
-          "value": "“Site map”, which differs from the masthead’s"
+          "value": "“Footer”, which differs from the masthead’s"
         },
         {
           "label": "Two ways to every page",
@@ -944,6 +952,12 @@
     }
   ],
   "extras": [
+    {
+      "after_rule": "20.3",
+      "specimen": "s-20-about",
+      "label": "The About page",
+      "caption": "The About page at 1440 and 390 px in the light theme. Its fixed parts quote this guide word for word, and four slots wait for our editor’s words: who makes it, who funds us, who decides and corrections."
+    },
     {
       "after_rule": "20.9",
       "specimen": "s-20-files",

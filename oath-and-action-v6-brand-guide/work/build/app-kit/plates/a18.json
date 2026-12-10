@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "The sheet for Domain D10, Taking part, trust and shared norms | The Register | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T17:54:08.812Z",
+ "written": "2026-12-10T18:20:53.239Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -14,7 +14,7 @@
   {
    "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
    "id": "A06:site",
-   "sha256": "5afed2cc894bb3604eee28301df67f88545b0f08fab179ac2aafc3e019f48af0"
+   "sha256": "999fd83e12aea6f51e106a287350e1b11cda24132b174f74dbfdc685448efedb"
   }
  ],
  "styles": [
@@ -65,7 +65,7 @@
   "work/build/app-kit/renderers/atlas-page.mjs": "23c27928ef62e284c1b1a5078c9950d55450b653e3620ac830ce37841667c0e0",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "e6995ac2b46fa377ff9e9c5b50f877cfe4ccd8f32c523bd5c2944a1edc3df4bc",
+  "work/build/app-kit/renderers/web-site.mjs": "d3aeb7a390bccc4dd663fafc262f94713cf5a2577b7df18bd31d1cca94a7617f",
   "work/build/app-kit/specs/a18-atlas-register-d10.json": "d3ef43b15b95485dc030ff3607205e182962802305ce5231f71d41143561b028",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "efdc9923f851d01c057a2b6e4b64d557a4fce064e5e84d8608445f08be70df72",
@@ -101,7 +101,7 @@
   "work/build/guide/code/c-18-theme-switch.html": "e2fa99bafbc540966d4c2d4a7ff34d7043bc9605209c99fa332613b6bb7e5f37",
   "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
   "work/build/guide/code/c-18-toggle.css": "be593c8d244766953191d432d1d4df28b957b69e4aee2f67993c831421a06e9c",
-  "work/build/guide/shell/guide-shell.css": "74d89a160da86d2a7e6596f28678fc71430e6af18ed8b0643893cee465292bdb",
+  "work/build/guide/shell/guide-shell.css": "f86d0737c0ee3d5c3b3d8e4ab441fbfe5e7c4e92a0378c1e8cf709a10a4637e1",
   "work/build/scripts/phase-2/atlas_concepts_common.py": "6eadcd3bc942f562f36acd06963894427cff31354b852ca5caf7ec3a96b02da5",
   "work/build/scripts/phase-3/phase3_ch13_build.py": "12d4e67928b070a84042dcb91b047a90c03796c1a3f2f231d6d995109e578f6b",
   "work/build/scripts/phase-3/phase3_ch15_build.py": "7d5851507c9b9701759d8c879be9dc752179b0bb00f9407d3344cae571c5ad9f",
@@ -119,7 +119,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T17:54:55.357Z",
+  "ran": "2026-12-10T18:21:40.201Z",
   "pass": 80,
   "fail": 0,
   "first_fail": null,
