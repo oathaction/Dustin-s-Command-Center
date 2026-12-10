@@ -1,0 +1,61 @@
+{
+ "base_commit": "4131623a",
+ "base_page_bytes": 15400153,
+ "stop_net_bytes": 150000,
+ "base_chapters": {
+  "01": 486707,
+  "02": 343892,
+  "03": 414530,
+  "04": 205402,
+  "05": 249841,
+  "06": 138425,
+  "07": 99226,
+  "08": 100092,
+  "09": 106764,
+  "10": 467022,
+  "11": 492734,
+  "12": 166038,
+  "13": 239591,
+  "14": 2151954,
+  "15": 570190,
+  "16": 310758,
+  "17": 387114,
+  "18": 1133878,
+  "19": 162398,
+  "20": 786621,
+  "21": 1258000,
+  "22": 352970,
+  "23": 794309,
+  "24": 427407,
+  "25": 244837,
+  "26": 1024257
+ },
+ "base_parts": {
+  "head and shell": 183167,
+  "sprites": 210685,
+  "fonts": 343545,
+  "photographs": 489462,
+  "chart kit": 573032,
+  "map geometry": 133117,
+  "front matter and part openers": 31845,
+  "appendix": 130482
+ },
+ "last_seen": {},
+ "rows": [],
+ "pages": [
+  {
+   "time": "2026-12-10T01:54:11Z",
+   "label": "base: version 21's sources, before Apply 1",
+   "commit": "4131623a",
+   "exit": 0,
+   "warnings": 0,
+   "rules": 466,
+   "specimens_placed": 888,
+   "page_bytes": 15400153,
+   "net_bytes": 0,
+   "under_16_mb": 599847,
+   "chapters_moved": {},
+   "parts_moved": {}
+  }
+ ]
+}
