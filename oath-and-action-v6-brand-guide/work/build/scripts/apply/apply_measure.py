@@ -12,6 +12,9 @@ Usage, from anywhere (paths are relative to the project folder, oath-and-action-
 
 The ledger is work/handoffs/apply-1/20261210_Apply-1-Measures.json. The base is commit 4131623a (version 21's sources) and
 its strict build of December 10, 2026: 15,400,153 bytes (version 21's 15,400,150 with a two-digit day in its build date).
+A later apply chat keeps its own ledger and counts its rows from its own starting commit: set APPLY_LEDGER (a path
+relative to the project folder) and APPLY_ROW_BASE (that chat's starting commit). The page's net is always against
+15,400,153, the base of the whole apply pass, since the stop at a net 150,000 counts all three chats.
 Times come from the clock. Nothing here edits a chapter, a generator or an export.
 """
 import argparse
@@ -27,8 +30,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]          # the project folder
 GIT_ROOT = ROOT.parent
 BASE_COMMIT = "4131623a"  # the last commit before Apply 1 (version 21's sources)
-BASE_SHORT = "4131623a"
-LEDGER = ROOT / "work/handoffs/apply-1/20261210_Apply-1-Measures.json"
+BASE_SHORT = os.environ.get("APPLY_ROW_BASE", "4131623a")
+LEDGER = ROOT / os.environ.get("APPLY_LEDGER", "work/handoffs/apply-1/20261210_Apply-1-Measures.json")
 BASE_PAGE_BYTES = 15400153
 STOP_NET = 150000
 DEFAULT_LOCK = os.environ.get("APPLY_LOCK", "/tmp/claude-0/s/452455676017/scratchpad/build.lock")
