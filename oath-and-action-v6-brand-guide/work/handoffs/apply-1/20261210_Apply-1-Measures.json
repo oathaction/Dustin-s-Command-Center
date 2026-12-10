@@ -192,7 +192,8 @@
   "work/build/guide/entries/14-002.json": 4139,
   "work/build/guide/entries/14-010.json": 3027,
   "work/build/guide/entries/14-chapter.json": 16807,
-  "work/build/guide/entries/14-example-log.json": 27734
+  "work/build/guide/entries/14-example-log.json": 27734,
+  "work/build/guide/specimens/manifest-identity.json": 59459
  },
  "rows": [
   {
@@ -604,6 +605,19 @@
      "path": "work/build/guide/entries/14-example-log.json",
      "before": 27775,
      "after": 27734
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T02:27:22Z",
+   "owner": "EC",
+   "label": "FE13-07 part 2 (two alts, chapters 08 and 12)",
+   "bytes": -26,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 59485,
+     "after": 59459
     }
    ]
   }

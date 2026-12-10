@@ -123,7 +123,7 @@ st = {k: x for k, x in v.items() if k != "US"}
 hi2 = sorted(st, key=st.get, reverse=True)[:2]
 if set(hi2) != {"MT", "UT"} or min(st[k] for k in hi2) <= 700 or min(st, key=st.get) != "CT" or min(st.values()) <= 100:
     faults.append("S27: Montana and Utah are not the two highest above 700, or Connecticut is not the lowest above 100")
-need("S27", t, "most in Montana and Utah, each more than seven times", f"Montana, {round(v['MT'])}", f"Utah, {round(v['UT'])}",
+need("S27", t, "each more than seven times its level in early 1991", f"Montana, {round(v['MT'])}", f"Utah, {round(v['UT'])}",
      f"{round(v['MT'])} and {round(v['UT'])}", f"United States, {round(v['US'])}", f"reached {round(v['US'])}", f"to {round(v['CT'])}")
 
 # Check 7, S31: the low, the high after the gap, the rise against the monthly interval, the latest rate, the gap

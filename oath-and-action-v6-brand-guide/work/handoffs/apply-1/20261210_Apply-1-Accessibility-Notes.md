@@ -103,13 +103,24 @@ The three places: `span.plate-glyph` on 437 correct plates, the bare `span[aria-
 1. **Hidden from a screen reader, as today.** Each span keeps `aria-hidden="true"` and holds no character. The words beside it carry the meaning ("Correct application", "Use instead", "Rises a little"), and they do not change. A listener hears what they hear today.
 2. **Drawn in the words' own color.** The shape takes `currentColor`, so it keeps its label's contrast on all four surfaces and in both themes, with no token of its own.
 3. **Sized in em**, to the label's cap height, so it grows with the reader's text size.
-4. **Either route in the finding is sound.** The inline SVG route needs nothing more for forced colors: an SVG drawn with `currentColor` follows the system's text color. The CSS route (a `mask` or a `clip-path` over a filled box) needs three guards, and without them the mark vanishes:
+4. **Either route in the finding is sound.** The inline SVG route needs nothing more for forced colors: an SVG drawn with `currentColor` follows the system's text color. The CSS route (a `mask` or a `clip-path` over a filled box) needs three guards, and without them the mark vanishes. The forced-colors lines here and in item 5 are measured: Chromium 158 with forced colors emulated, light and dark, seven ways of drawing one mark, read pixel by pixel (table under item 7):
    - **Forced colors.** The browser forces `background-color` to the page's ground, so a masked box filled with `currentColor` draws ground on ground and disappears in every contrast theme, light and dark. In `@media (forced-colors: active)` write `forced-color-adjust: none; background: CanvasText` on the shape. On the chosen radio's check in R1, write `ButtonText`. Name the system color; under `forced-color-adjust: none`, `currentColor` goes back to the author's color.
    - **Print.** Chromium drops background fills in print unless the reader turns on "Background graphics". Write `print-color-adjust: exact` (and `-webkit-print-color-adjust: exact`) on the shape, or the 437 marks leave the printed guide.
    - **No mask, no box.** Wrap the rule in `@supports (mask-image: url("")) or (-webkit-mask-image: url(""))`, so a browser with no mask draws nothing where it would draw a filled square.
 5. **Never a border triangle.** Forced colors paints a transparent border in a system color, so a triangle made from borders turns into a filled square. Never a `background-image` with a fixed fill: it keeps one color and vanishes in one of the two contrast themes.
 6. **Rule 05.7's plate is the proof case.** The plate teaches that direction rides on a shape and a word when color is gone. In forced colors its rows lose their fills, and the shapes must still draw in CanvasText beside their words. I will look at this plate in Desert and in Night sky when I check the built page.
 7. **The failure plates' cross and the two arrows stay characters.** U+00D7 and U+2192 are in the embedded Latin files; only the check, the two triangles and the square leave.
+
+What each way of drawing a 40 px mark did in my test (`S/a1/AL/fc/`, `scripts/fc_test.cjs`; ink pixels of 1,600, counted against the page's ground):
+
+| Drawn as | No forced colors | Forced, light ground | Forced, dark ground |
+|---|---|---|---|
+| A mask over `background: currentColor`, no guard | 344 | 0, gone | 0, gone |
+| The same mask with the guard (`forced-color-adjust: none; background: CanvasText`) | 344 | 346, in black | 346, in white |
+| Inline SVG, `stroke="currentColor"` | 344 | 346, in black | 345, in white |
+| A triangle from borders, two of them transparent | 840, a triangle | 1,600, a filled square | 1,600, a filled square |
+| A gradient fill | 1,600 | 0, gone | 0, gone |
+| A `background-image` SVG with a fixed dark stroke | 344 | 344, kept its own color | 0 that can be seen, dark on black |
 
 ### R4. The guide's own search, "Find a rule", by Rule 18.15's pattern (B33, FE6-04). For ES, with DD's spec and ED's words.
 
@@ -139,9 +150,9 @@ Build it on Rule 18.15's own set (`c-18-search.html`, `.css`, `.js`). The decisi
 
 **Until the script has built its list.** The `<search>` carries `hidden` in the markup and the script removes it once the list is built. A field that takes typing and answers nothing is worse than no field. If DD wants the masthead's room kept so nothing shifts when it arrives, the shell may style `search[hidden]` as `display: block; visibility: hidden`; either way no reader can reach a dead field.
 
-**Build the list from `textContent`.** Read headings and token chips with `textContent`. Never read `innerText`, `offsetWidth`, `getBoundingClientRect` or computed style across the chapters to build it: under R5's rule each of those forces the browser to lay out a chapter it had skipped, and the load time comes back.
+**Build the list from `textContent`.** Read headings and token chips with `textContent`. Never read `innerText`, `offsetWidth`, `getBoundingClientRect` or computed style across the chapters to build it: while R5's loading aid is on, each of those forces the browser to lay out a chapter it had skipped, and the load time comes back.
 
-**What a screen reader hears.** "Search, landmark. Find a rule, search field. Type a word, a rule number or a token name." After a pause in typing: "12 rules match focus." Then by Tab: "Clear the search, button", and each result as a link with its number, title and chapter.
+**What a screen reader hears.** "Search, landmark. Find a rule, search field. Type a word, a rule number or a token name." After a pause in typing: "12 rules match focus." Then by Tab: "Clear the search, button", and each result as a link with its rule number and title.
 
 **Forced colors.** The field's edge in CanvasText. Clear's cross in ButtonText with a 1 px ButtonText edge. The panel takes a 1 px CanvasText border, since a shadow or a tint will not draw. A result under the pointer or focus shows by its underline and the system's ring, never by a fill.
 
@@ -157,7 +168,7 @@ Build it on Rule 18.15's own set (`c-18-search.html`, `.css`, `.js`). The decisi
 
 | What | Without the rule | With the rule, at load |
 |---|---|---|
-| Nodes in the accessibility tree | 3,067 | 522 |
+| Nodes in the accessibility tree, ignored ones left out | 3,005 | 510 |
 | Headings in the tree | 13 of 13 | 3 of 13: the page's title and the first chapter's two |
 | A far chapter's heading, asked for by itself | role heading, with its name | "ignored", reason "notRendered" |
 | Buttons and links of a far chapter | in the tree | absent |
@@ -169,7 +180,7 @@ Build it on Rule 18.15's own set (`c-18-search.html`, `.css`, `.js`). The decisi
 
 After every chapter had been drawn once (I tabbed through the page), the tree held 3,003 nodes and all 13 headings again.
 
-**What it means.** In this Chromium, a chapter the browser skips is left out of the accessibility tree until it has been drawn. I wrote the opposite here at 02:07 from memory of older versions; the test says otherwise, and the test governs. The specification allows what Chromium does. CSS Containment Module Level 2 (W3C Working Draft, September 17, 2022, read today at w3.org/TR/css-contain-2/), section 4.5: a browser that skips layout for off-screen content "must similarly avoid doing that work on off-screen content for representing in the accessibility tree. If this is not possible ... then the user agent must omit the skipped contents from the accessibility tree entirely."
+**What it means.** In this Chromium, a chapter the browser skips is left out of the accessibility tree until it has been drawn. The first version of this ruling said the opposite, from my memory of older versions; the test says otherwise, and the test governs. The specification allows what Chromium does. CSS Containment Module Level 2 (W3C Working Draft, September 17, 2022, read today at w3.org/TR/css-contain-2/), section 4.5: a browser that skips layout for off-screen content "must similarly avoid doing that work on off-screen content for representing in the accessibility tree. If this is not possible ... then the user agent must omit the skipped contents from the accessibility tree entirely."
 
 For a reader with a screen reader in Chromium, that means: at load, the list of headings, the list of links and the list of form controls hold the chapters near the window and nothing of the other twenty or more. Moving by heading is how a listener crosses a page of 26 chapters. The rail's links and the contents still work, since a jump draws its chapter. The guide's own check "Reading order and headings" (Rule 19.7) reads this tree, and `guide_check.js` may too, so both would read a short page.
 
@@ -395,6 +406,8 @@ Each line is something I ran or read in this turn, in this container.
 - Rules 18.3, 18.8, 18.13, 18.15, 18.17, 18.20, 19.1, 19.7, 19.9, 20.1 to 20.4 and 02.26 read where the guide prints them (the chapter files), and the code sets `c-18-choice`, `c-18-search`, `c-18-tracker` and `c-18-copy`.
 - Chapter 19's map in `stage_c_ch19_build.py` read for the four criteria and its counts: 46 met, 2 in part, 2 gaps, 5 not used, 55 in all.
 - The closing checks' results file read for what the email check measures: links, empty alts, words lost with pictures off, overflow and axe, at 375 and 600 px, with no dark scheme entry.
+- Forced colors in Chromium 158.0.8127.88, emulated, on a light and on a dark ground: seven ways of drawing a mark, each screenshot read pixel by pixel against the page's ground. Figures in R3. Files in `S/a1/AL/fc/`.
+- WCAG 3.3.7's sentence, read in the same fetched Recommendation, for the clause R8 adds to the row for 3.3.4.
 - The notes of ED, DD, ES and EC read for what touches these rulings, and R12, R8, R10 and the requests reconciled with them.
 
 ## Not tested
@@ -404,7 +417,7 @@ Each line is something I ran or read in this turn, in this container.
 - Firefox and Safari, for anything: `content-visibility`, `<search>`, the radio group's restore after a reload, `:has()`, masks in forced colors.
 - The browser's own find box. A script cannot press it; I ran `window.find()`.
 - `content-visibility` on the guide itself. My test page has six chapters and about 3,000 nodes; the guide has 26 chapters and about 175,000 elements, with the shell's scripts running. The loading aid's time and its effect on the guide's load are ES's to measure.
-- Forced colors, for anything. R3's three guards for a masked shape come from the CSS Color Adjustment rules as I know them (the browser forces `background-color`, keeps `mask`, and drops gradients) and were not run. I will look at the built marks in a contrast theme, light and dark, when resumed.
+- A real contrast theme on Windows. R3's forced-colors lines were measured with Chromium's emulation of forced colors, which uses black and white. Desert, Night sky and the other themes use other colors; the rule they follow is the same. I will look at the built marks, light and dark, when resumed.
 - Print with "Background graphics" off, which R3's print guard is for.
 - The three device scripts. Written from memory of the makers' menus; RL's F8 reads the makers' pages. No device was touched.
 - Chrome's "Very large" as 24 px: from memory, not read today.
