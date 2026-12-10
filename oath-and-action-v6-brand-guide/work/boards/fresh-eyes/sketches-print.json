@@ -135,5 +135,183 @@
    "FE4-02",
    "FE1-07"
   ]
+ },
+ {
+  "id": "B24-page-10",
+  "sketch_no": 2,
+  "decision": "B24",
+  "move": 8,
+  "title": "Research brief 01, page 10: the route under its own title and reading guide",
+  "today": [
+   {
+    "file": "img/20261209_B24-Page-10-Today.webp",
+    "label": "Today, page 10",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s page 10. Under the kicker “The route” and the evidence line, the four-lane drawing of four numbered steps starts at once and fills the page. No title and no reading guide stand over it."
+   },
+   {
+    "file": "img/20261209_B24-Page-10-Head-Today.webp",
+    "label": "Today, the head at true size",
+    "px": [
+     1400,
+     600
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 300 px crop of the page from 58 px across and 36 px down",
+    "alt": "The head of today’s page 10 at true size: the kicker, the evidence line, then the lane names Resident, Town clerk, Council and Council office and the first step’s box."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B24-Page-10-Proposed.webp",
+    "label": "Proposed, page 10",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of page 10. Under the evidence line the title reads “Every step belongs to someone.” and one line under it reads “Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.” The four-lane drawing starts 33 pt lower and ends on the same line as today."
+   },
+   {
+    "file": "img/20261209_B24-Page-10-Head-Proposed.webp",
+    "label": "Proposed, the head at true size",
+    "px": [
+     1400,
+     600
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 300 px crop of the page from 58 px across and 36 px down",
+    "alt": "The head of the proposed page 10 at true size: the kicker, the evidence line, the title “Every step belongs to someone.” in Inter Tight at 20 pt, the one-line reading guide, then the lane names and the first step’s box."
+   }
+  ],
+  "caption": "Studio sketch. Page 10 prints chart S100’s own title and reading guide, word for word from its spec: the title at 20 pt on 107.25 pt, the guide on one line at 10 pt on 123.75 pt. The drawing starts at 132 pt in place of 99 and stands 542.9 pt against 575.9, since each of its three row gaps falls from 27 to 13 kit px. Page 11’s shorter guide is not drawn.",
+  "alt_today": "Today’s page 10 of Research brief 01: the kicker “The route”, the evidence line, then the four-lane drawing of four numbered steps with no title and no reading guide.",
+  "alt_proposed": "Studio sketch of page 10: under the evidence line, the title “Every step belongs to someone.” and the line “Read the four steps in number order; each names who acts. You can take part at steps 2 and 3.”, then the same four-lane drawing, 33 pt shorter.",
+  "how_made": "The kit’s own report renderer (report-page.mjs) changed in the scratch copy to print the chart spec’s title and reading guide on the full-page route, and chart S100’s row gap changed in its spec; A44 built by the kit’s command with no fault on any of its 20 pages. The whole pages are the kit’s 1,632 by 2,112 px proofs resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Yes, with the head set close. The guide takes one line of the 504 pt width, as FE8-01 sets it. The 33 pt comes from the three row gaps, and the drawing ends at 674.9 pt, inside its 676.5 pt limit. The title’s capitals stand 10 pt under the evidence line’s baseline and the lane names about 18 pt under the guide, closer than the brief’s other chart heads. One more unit of air would need a row gap near 6 kit px, which I did not draw.",
+  "findings": [
+   "FE8-01"
+  ]
+ },
+ {
+  "id": "B24-page-13",
+  "sketch_no": 2,
+  "decision": "B24",
+  "move": 8,
+  "title": "Research brief 01, page 13: the six events as a numbered list under the axis",
+  "today": [
+   {
+    "file": "img/20261209_B24-Page-13-Today.webp",
+    "label": "Today, page 13",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s page 13. Over one axis with six numbered dots, six dated labels float on leaders. Read down the page they run 1, 2, 6, 5, 4, 3. The years 2026 and 2027 sit under the line with no tick."
+   },
+   {
+    "file": "img/20261209_B24-Page-13-Timeline-Today.webp",
+    "label": "Today, the timeline at true size",
+    "px": [
+     1400,
+     1040
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 520 px crop of the page from 50 px across and 290 px down",
+    "alt": "Today’s timeline at true size: the labels “1 December 9, 2025”, “2 March 3, 2026”, then “6 January 12, 2027”, “5 November 10, 2026”, “4 October 13, 2026” and “3 September 15, 2026”, each over its dot on the axis."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B24-Page-13-Proposed.webp",
+    "label": "Proposed, page 13",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of page 13. The axis keeps its six numbered dots and gains a tick at each January 1. Under it the six events stand as a numbered list in two columns of three, in time order. The notes and the source line rise, and the foot of the page is open."
+   },
+   {
+    "file": "img/20261209_B24-Page-13-Timeline-Proposed.webp",
+    "label": "Proposed, the timeline at true size",
+    "px": [
+     1400,
+     1040
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 520 px crop of the page from 50 px across and 290 px down",
+    "alt": "The proposed timeline at true size: the axis with dots 1 to 6 and ticks at 2026 and 2027, then the list: “1 December 9, 2025. The council adopts the fiscal 2026 budget.”, “2 March 3, 2026. The clerk revises the route, five steps to four.”, “3 September 15, 2026. The resident sends her question.”, and in the second column 4 October 13, 2026, 5 November 10, 2026 and 6 January 12, 2027."
+   }
+  ],
+  "caption": "Studio sketch. The axis, its six numbered dots and its year labels stay, with a tick at each January 1. The six floating labels and their leaders leave, and the six events set under the axis as a numbered list in time order: two columns of three across the eight text columns, 10 pt on 13.75, each number and date in Inter 600. The chart’s words do not change. The axis and the list stand 179 pt tall, where today’s drawing stands 259 pt.",
+  "alt_today": "Today’s page 13 of Research brief 01: six dated labels float over one axis and read 1, 2, 6, 5, 4, 3 down the page.",
+  "alt_proposed": "Studio sketch of page 13: the axis with six numbered dots and a tick at 2026 and at 2027, and under it the six events as a numbered list in two columns, 1 to 3 at the left and 4 to 6 at the right.",
+  "how_made": "The chart kit’s timeline form changed in the scratch copy to draw the axis, the numbered dots and the year ticks with no labels (a new key in chart S110’s spec), and the kit’s report renderer changed to set the list from the same six rows of the brief’s data file; A44 built by the kit’s command with no fault on any page. Pictures as for page 10.",
+  "fits": "Yes. Each list row takes two or three lines in its 146 pt column, so the rows stand three baseline units apart. The drawing with its list falls from 259 pt to 179 pt; FE8-04 estimated about 150 pt. The notes move up from 561 pt to 478.5 pt and the source line from 610.5 to 528, which leaves about 80 pt more open paper at the foot of the page. A period closes each row, as the finding’s example sets it, and the row that ends “7 p.m.” takes no second period.",
+  "findings": [
+   "FE8-04",
+   "FE5-15"
+  ]
+ },
+ {
+  "id": "B24-page-19",
+  "sketch_no": 2,
+  "decision": "B24",
+  "move": 8,
+  "title": "Research brief 01, page 19: how to correct it, and what comes next",
+  "today": [
+   {
+    "file": "img/20261209_B24-Page-19-Today.webp",
+    "label": "Today, page 19",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s page 19. Under “This brief is a worked example.” stand “How we made it” and “How to cite it”. An empty band runs from there to the colophon’s five lines and the wordmark strip at the foot."
+   },
+   {
+    "file": "img/20261209_B24-Page-19-Band-Today.webp",
+    "label": "Today, the band at true size",
+    "px": [
+     1400,
+     840
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 420 px crop of the page from 50 px across and 330 px down",
+    "alt": "Today’s page 19 at true size from “How to cite it” down: the citation’s two lines, then empty paper to the colophon’s first line."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B24-Page-19-Proposed.webp",
+    "label": "Proposed, page 19",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of page 19. Two new blocks stand under “How to cite it”: “How to correct it”, with three lines, and “What comes next”, with two. The colophon and the strip keep their places."
+   },
+   {
+    "file": "img/20261209_B24-Page-19-Band-Proposed.webp",
+    "label": "Proposed, the band at true size",
+    "px": [
+     1400,
+     840
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 420 px crop of the page from 50 px across and 330 px down",
+    "alt": "The proposed page 19 at true size from “How to cite it” down: “How to correct it. If a figure or a date in this brief is wrong, write to the editor with the page number and the record you read. We print each correction in the reading file with its date.” and “What comes next. On January 12, 2027, we publish what the council decided and whether the step it named happened, as page 17 sets out.”"
+   }
+  ],
+  "caption": "Studio sketch. Two slots join the page between “How to cite it” and the colophon, each a head and its lines in the main column, in FE8-08’s words. The band of empty paper between the last line of text and the colophon falls from 231 pt to 82.5 pt, baseline to baseline. Both blocks are invented under the page’s Illustrative label. The correction sentence commits the publication, so it needs Dustin’s word.",
+  "alt_today": "Today’s page 19 of Research brief 01: “How we made it” and “How to cite it” at the head, the colophon and the wordmark strip at the foot, and an empty band between.",
+  "alt_proposed": "Studio sketch of page 19: under “How to cite it” two new blocks, “How to correct it” and “What comes next”, fill most of the band above the colophon.",
+  "how_made": "The kit’s own report renderer changed in the scratch copy to set two more slots on the About template, hung from the citation on the page’s 33 pt spaces; A44 built by the kit’s command with no fault on any page. Pictures as for page 10.",
+  "fits": "Yes. “How to correct it” takes three lines and “What comes next” two, each inside the four the finding allows. From the citation’s last line to the last new line is 148.5 pt, against the finding’s estimate of about 170.",
+  "findings": [
+   "FE8-08"
+  ]
  }
 ]

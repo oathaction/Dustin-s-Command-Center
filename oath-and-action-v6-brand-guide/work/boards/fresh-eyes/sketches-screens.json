@@ -256,6 +256,163 @@
   ]
  },
  {
+  "id": "B06-youtube-thumbnail",
+  "sketch_no": 4,
+  "ord": 1,
+  "decision": "B06",
+  "move": 2,
+  "title": "The YouTube thumbnail with the wordmark on its band",
+  "today": [
+   {
+    "file": "img/20261209_B06-YouTube-Thumbnail-Today.webp",
+    "label": "Today",
+    "px": [
+     1920,
+     1080
+    ],
+    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3,840 px file"
+   },
+   {
+    "file": "img/20261209_B06-YouTube-Thumbnail-Feed-360-Today.webp",
+    "label": "Today, 360 px wide",
+    "px": [
+     720,
+     406
+    ],
+    "shown_at": "half its pixels: 360 by 203 px, as a 360 px list draws it"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B06-YouTube-Thumbnail-Proposed.webp",
+    "label": "Proposed: the wordmark 811 px wide on the 1,920 px layout",
+    "px": [
+     1920,
+     1080
+    ],
+    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3,840 px file"
+   },
+   {
+    "file": "img/20261209_B06-YouTube-Thumbnail-Feed-360-Proposed.webp",
+    "label": "Proposed, 360 px wide: the wordmark 152 px",
+    "px": [
+     720,
+     406
+    ],
+    "shown_at": "half its pixels: 360 by 203 px, as a 360 px list draws it"
+   },
+   {
+    "file": "img/20261209_B06-YouTube-Thumbnail-Option-72-Cap.webp",
+    "label": "As FE9-05 gives it: a 72 px cap height, 704 px wide",
+    "px": [
+     1920,
+     1080
+    ],
+    "shown_at": "half its pixels: 960 by 540 px, a quarter of the 3,840 px file"
+   },
+   {
+    "file": "img/20261209_B06-YouTube-Thumbnail-Feed-360-Option-72-Cap.webp",
+    "label": "As FE9-05 gives it, 360 px wide: the wordmark 132 px",
+    "px": [
+     720,
+     406
+    ],
+    "shown_at": "half its pixels: 360 by 203 px, as a 360 px list draws it"
+   }
+  ],
+  "caption": "Studio sketch. The wordmark stands on the Charcoal band’s left, from x 96 on the 1,920 px layout, centered on the band, with the lower right kept clear for YouTube’s length. The question keeps its words and its size.",
+  "alt_today": "Today’s thumbnail: “Which age groups reported voting in 2024?” over an empty Charcoal band. The second picture shows it 360 px wide.",
+  "alt_proposed": "The same thumbnail with the Oath & Action wordmark on the left of the Charcoal band. Further pictures show it 360 px wide and at the finding’s smaller size.",
+  "how_made": "The kit’s own thumbnail page (A39, built in the scratch copy), with the wordmark’s display master added to the page by script before the capture. The kit’s renderer was not changed, so the kit’s checks did not read the wordmark.",
+  "fits": "In part. FE9-05’s 72 px cap height draws the wordmark 704 px wide on the 1,920 px layout and 132 px in a 360 px list, under L1’s 152 px minimum. The first picture is the nearest thing that fits: an 83 px cap height, 811 px wide, which draws 152 px at 360 px. In YouTube’s 168 px suggested column either size falls under the minimum; YouTube prints the channel’s name beside the thumbnail there.",
+  "findings": [
+   "FE9-05",
+   "FE7-04",
+   "FE12-10"
+  ]
+ },
+ {
+  "id": "B06-upright-end-frame",
+  "sketch_no": 4,
+  "ord": 2,
+  "decision": "B06",
+  "also": [
+   "B07"
+  ],
+  "move": 2,
+  "title": "The upright end frame signs off with the wordmark",
+  "today": [
+   {
+    "file": "img/20261209_B06-Upright-End-Frame-Today.webp",
+    "label": "Today, 1,080 by 1,920 px",
+    "px": [
+     2160,
+     3840
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B06-Upright-End-Frame-Proposed.webp",
+    "label": "Proposed, 1,080 by 1,920 px",
+    "px": [
+     2160,
+     3840
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+   }
+  ],
+  "caption": "Studio sketch. The wordmark sits on the Charcoal band above the caption zone, Newsprint with its red ampersand, 64 px tall and 580 px wide, at x 120 with its foot at y 1,072. Under the step, B07’s line names the place. No other upright frame carries a mark. The hinge would play here once; a still cannot show it.",
+  "alt_today": "Today’s upright end frame: “Comment on the American Community Survey by January 4, 2027.”, then the tagline, then a Charcoal band with one caption line. No name is on the frame.",
+  "alt_proposed": "The same frame with the line “At Regulations.gov, docket USBC-2026-0760.” under the step, and the Oath & Action wordmark on the Charcoal band above the caption.",
+  "how_made": "The kit’s own end frame page (A38, built in the scratch copy), with the wordmark and the line added to the page by script before the capture. The kit’s renderer was not changed, so the kit’s safe-area and caption checks did not read the new parts.",
+  "fits": "Yes, by measure on the capture. The wordmark’s foot at y 1,072 leaves 117 px above the caption line at y 1,189. With B07’s line the tagline ends at y 940, 20 px above the band at y 960, where today it ends 85 px above.",
+  "findings": [
+   "FE7-04",
+   "FE7-05",
+   "FE12-10"
+  ]
+ },
+ {
+  "id": "B07-end-frame-where",
+  "sketch_no": 4,
+  "ord": 3,
+  "decision": "B07",
+  "move": 3,
+  "title": "The end frame says where to act",
+  "today": [
+   {
+    "file": "img/20261209_B07-End-Frame-Step-Today.webp",
+    "label": "Today: the step and the tagline",
+    "px": [
+     2160,
+     1500
+    ],
+    "shown_at": "half its pixels: true size, a 1,080 by 750 px crop of the upright end frame"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B07-End-Frame-Step-Proposed.webp",
+    "label": "Proposed: the place under the step",
+    "px": [
+     2160,
+     1500
+    ],
+    "shown_at": "half its pixels: true size, a 1,080 by 750 px crop of the upright end frame"
+   }
+  ],
+  "caption": "Studio sketch. Under the step, “At Regulations.gov, docket USBC-2026-0760.” in Inter 400 at 30 px, 24 px under the step, with the tagline 48 px under that. Our own address stays in the description. Fact to be confirmed by the research lead, who reads the docket page before the line prints.",
+  "alt_today": "A crop of today’s upright end frame: the step “Comment on the American Community Survey by January 4, 2027.” and the tagline “A country that answers to its people.”",
+  "alt_proposed": "The same crop with “At Regulations.gov, docket USBC-2026-0760.” between the step and the tagline.",
+  "how_made": "A crop of B06’s end frame sketch: the kit’s own page with the line added by script before the capture.",
+  "fits": "Yes on the upright frame: the line holds one line at 30 px, 660 px wide. The wide frame’s 40 px line was not drawn.",
+  "findings": [
+   "FE7-05"
+  ]
+ },
+ {
   "id": "B08-carousel-slide-6",
   "sketch_no": 5,
   "decision": "B08",
@@ -446,6 +603,121 @@
    "FE1-08",
    "FE11-04",
    "FE3-17"
+  ]
+ },
+ {
+  "id": "B09-act-six-steps",
+  "sketch_no": 9,
+  "ord": 1,
+  "decision": "B09",
+  "move": 3,
+  "title": "The Act page shows how: six steps and an “In short” block",
+  "today": [
+   {
+    "file": "img/20261209_B09-Act-Steps-1440-Today.webp",
+    "label": "Today: “How to send a comment”, four steps",
+    "px": [
+     1440,
+     1644
+    ],
+    "shown_at": "half its pixels: true size, a 720 px wide crop of the page at 1,440 px"
+   },
+   {
+    "file": "img/20261209_B09-Act-First-Screen-1440-Today.webp",
+    "label": "Today: the first screen at 1,440 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B09-Act-First-Screen-390-Today.webp",
+    "label": "Today: the first screen at 390 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B09-Act-Steps-1440-Proposed.webp",
+    "label": "Proposed: six steps",
+    "px": [
+     1440,
+     2198
+    ],
+    "shown_at": "half its pixels: true size, a 720 px wide crop of the page at 1,440 px"
+   },
+   {
+    "file": "img/20261209_B09-Act-First-Screen-1440-Proposed.webp",
+    "label": "Proposed: “In short” under the headline, 1,440 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B09-Act-First-Screen-390-Proposed.webp",
+    "label": "Proposed: “In short” under the headline, 390 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "caption": "Studio sketch. The list grows from four steps to six, in FE3-02’s words: who may comment, what to write, what to leave out, the deadline and what happens next. Under the headline a block reads “In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. Anyone may send the FDA a comment until January 19, 2027. This page shows where to send it and what to include.” Fact to be confirmed by the research lead: the statute’s words, the FDA’s question and each fact in the block.",
+  "alt_today": "Today’s Act page. The section “How to send a comment” lists four steps; the second reads “Write your comment, and include the docket number”. Two more pictures show the page’s first screen at 1,440 px and at 390 px, the headline followed by the intro.",
+  "alt_proposed": "The proposed section with six numbered steps, from “Open the docket’s comment page on Regulations.gov” to “After comments close, the law tells the FDA to consider them before it publishes a final rule”. Two more pictures show the first screen with a block that begins “In short:” between the headline and the intro.",
+  "how_made": "The kit’s website renderer (web-site.mjs) changed in the scratch copy behind a switch, then A08 built by the kit’s command with no fault. Captured from the kit’s exported page at device scale 2.",
+  "fits": "Yes at 1,440 px: the six steps stand 542 px tall where four stand 266. On a phone the “In short” block works against B09’s own aim: it takes 222 px and moves the page’s first ask from 1,516 px down to 1,763 px, from 1.9 screens to 2.3 at 780 px. The phone link to the steps (FE6-11) and the calendar file were not drawn.",
+  "findings": [
+   "FE3-02",
+   "FE3-04",
+   "FE10-10"
+  ]
+ },
+ {
+  "id": "B09-article-hinge",
+  "sketch_no": 9,
+  "ord": 2,
+  "decision": "B09",
+  "move": 3,
+  "title": "The article turns on the hinge divider and ends on one end mark",
+  "today": [
+   {
+    "file": "img/20261209_B09-Article-Last-Section-1440-Today.webp",
+    "label": "Today: the last section, with two end marks",
+    "px": [
+     2880,
+     1024
+    ],
+    "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B09-Article-Last-Section-1440-Proposed.webp",
+    "label": "Proposed: the hinge divider, “What you can do” and one end mark",
+    "px": [
+     2880,
+     1220
+    ],
+    "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows"
+   }
+  ],
+  "caption": "Studio sketch. Before the article’s last section the hinge divider sets in the page’s ink at the width of the text column, with “What you can do” in the label style above the heading. The end mark draws once: the period and the mark share one span, as FE6-06 sets out. The end mark is inside approved scope; it is drawn here because the two changes meet in one section.",
+  "alt_today": "The article’s last section today: the heading “See which districts your state has”, a paragraph, then a Charcoal box whose last line ends with a period and two ampersands of different sizes.",
+  "alt_proposed": "The same section with an ampersand between two rules above it, the label “What you can do” over the heading, and one ampersand at the end of the last line.",
+  "how_made": "The kit’s website renderer (web-site.mjs) changed in the scratch copy behind the same switch, then A07 built by the kit’s command with no fault. A count on the built page finds one end mark showing where today’s shows two.",
+  "fits": "Yes. The divider is 533 px wide, the text column’s width at 1,440 px.",
+  "findings": [
+   "FE1-05",
+   "FE6-06"
   ]
  }
 ]

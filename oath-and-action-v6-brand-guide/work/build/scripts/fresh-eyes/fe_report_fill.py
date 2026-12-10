@@ -36,6 +36,17 @@ def main():
         vals[k] = tables[k]
     vals.update({'TOTAL': str(total), 'NA': str(counts.get('A', 0)), 'NA2': str(counts.get('A2', 0)), 'NG': str(counts.get('G', 0)), 'NB': str(counts.get('B', 0)),
                  'NC': str(counts.get('C', 0)), 'ND': str(counts.get('D', 0)), 'NH': str(counts.get('H', 0)), 'NX': str(counts.get('X', 0))})
+    # the scorecard: the main session's rows with the creative director's forecast (its file, when it exists)
+    card = json.load(open(HERE / 'fe_scorecard.json', encoding='utf-8'))
+    cdp = Path('work/handoffs/fresh-eyes/20261209_CD-Projected-Scores.json')
+    cd = {i['item']: i for i in json.load(open(cdp, encoding='utf-8'))['items']} if cdp.exists() else {}
+    L = ['| Item | Today | The panel\u2019s reading | What raises each criterion | After the plan, by the creative director\u2019s forecast | Why a figure stays at 4 |', '|---|---|---|---|---|---|']
+    for r in card:
+        c = cd.get(r['item'])
+        after = ' '.join(str(c[k]) for k in ('craft', 'clarity', 'brand_fidelity', 'usefulness', 'evidence_honesty', 'accessibility')) if c else r['first_projection']
+        note = (c or {}).get('note', '').rstrip('.')
+        L.append(f'| {r["item"]} | {r["today"]} | {r["panel"]} | {r["raises"]} | {after} | {note or "The same as today"} |')
+    vals['SCORECARD'] = '\n'.join(L)
     t = (HERE / 'fe_report_template.md').read_text(encoding='utf-8')
     missing = sorted({m for m in re.findall(r'\{\{(\w+)\}\}', t) if m not in vals})
     if missing:

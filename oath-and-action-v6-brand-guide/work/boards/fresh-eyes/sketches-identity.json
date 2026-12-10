@@ -1,0 +1,287 @@
+[
+ {
+  "id": "C1-lockmark-five-sizes",
+  "sketch_no": "I1",
+  "decision": "C1",
+  "move": 9,
+  "form": "sheet: each picture holds the original row over the proposal row, on Newsprint and on Charcoal; show it at full width",
+  "title": "The lockmark at 16, 24, 48, 96 and 240 px: today’s masters over the two smooth masters",
+  "today": [],
+  "proposed": [
+   {
+    "file": "img/20261209_C1-Lockmark-Five-Sizes-Scale-1-Original-And-Proposed.webp",
+    "label": "Original over proposal, device scale 1",
+    "px": [
+     1376,
+     1776
+    ],
+    "shown_at": "its own pixels: true size as a 1x screen draws it. On a denser screen, set image-rendering: pixelated so each pixel stays a square"
+   },
+   {
+    "file": "img/20261209_C1-Lockmark-Five-Sizes-Scale-2-Original-And-Proposed.webp",
+    "label": "Original over proposal, device scale 2",
+    "px": [
+     2752,
+     3552
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide"
+   },
+   {
+    "file": "img/20261209_C1-Lockmark-Pixels-Original-And-Proposed.webp",
+    "label": "The 16, 24 and 48 px drawings in hard pixels: 8 times on a 1x screen, and each device pixel 4 times on a 2x screen",
+    "px": [
+     1376,
+     2324
+    ],
+    "shown_at": "its own pixels: each square is one pixel of the screen, enlarged by nearest neighbor"
+   }
+  ],
+  "caption": "Studio sketch. The lockmark becomes one drawing at two weights: the approved 24 px and 48 px masters drawn with true circles and links that grow with the mark. At 240 px its nodes stand 35 px across on 5 px links, where today’s display master draws 14.8 px nodes on 1 px links. On a 1x screen 16, 24 and 48 px keep today’s pixel masters.",
+  "alt_today": "Today’s lockmark in the upper row of each picture: nine nodes on a three by three grid with a red node at bottom right. Heavy at 16, 24 and 48 px. At 96 px the social card’s sign-off has stepped, octagonal nodes, and beside it the display master is a thin wire grid with small nodes. At 240 px the display master is a wire grid with nodes about a sixteenth of its width.",
+  "alt_proposed": "The proposed lockmark in the lower row of each picture. At 96 px both places draw the same mark with round nodes and 2 px links. At 240 px the mark is heavy, with round nodes 35 px across joined by 5 px links and a red lever 45 px across. On the device scale 2 picture the 16, 24 and 48 px marks are round too. A third picture shows the small sizes in hard pixels.",
+  "how_made": "Two proposed masters written as SVG by a script from FE2-02’s figures: proposed-masters/20261209_Lockmark-Smooth-Display-Proposed.svg and 20261209_Lockmark-Smooth-Small-Proposed.svg. The sheet is one HTML page drawn by hand, which places today’s master files and the proposed files inline; a media query swaps in the smooth masters on a denser screen, as the proposal would. Captured in headless Chromium at device scale 1 and 2. The hard-pixel picture is cut from those two captures and enlarged by nearest neighbor.",
+  "fits": "Drawn as FE2-02 specifies, with one size that does not hold. Smooth display master: field 48 units, node centers at 4.5, 23.5 and 42.5, nodes 7 units across (14.6 percent of the mark), lever 9 units (18.8 percent), links 1 unit (2.1 percent); node over the distance between centers 0.368, the approved 48 px master’s own. Smooth small master: field 24 units, centers at 3.5, 11.5 and 19.5, nodes 5 units (20.8 percent), lever 7 units (29.2 percent), links 1 unit (4.2 percent); node over that distance 0.625, the approved 24 px master’s own. Today’s display master: nodes 7.6 of 123.5 units (6.2 percent), lever 9.5 units, node over that distance 0.152, links 1 px at every size. In pixels, proposed and then today: at 96 px nodes 14 and 5.9, lever 18 and 7.4, links 2 and 1; at 240 px nodes 35 and 14.8, lever 45 and 18.5, links 5 and 1. On a 1x screen no pixel changes at 16, 24 or 48 px (0 of 256, 576 and 2,304 pixels differ in the capture). What does not hold: at 16 px on a 2x screen the smooth small master’s links are 1.33 device pixels wide and fall between device pixels, so each draws as one solid pixel beside one at a third strength, or as two at two thirds. Today’s 16 px master already draws round nodes and lands each link on two whole device pixels. At 24 px and 48 px on a 2x screen every link lands on whole device pixels. The studio would keep the 16 px master from 16 to 23 px on every screen and start the smooth small master at 24 px. Each link stays at or above one device pixel in every use the finding names: 1.33 device pixels at 16 px on a 2x screen, 0.75 pt at 0.25 in in print.",
+  "findings": [
+   "FE2-02"
+  ]
+ },
+ {
+  "id": "C1-report-sign-offs",
+  "sketch_no": "I1",
+  "decision": "C1",
+  "move": 9,
+  "title": "Research brief 01’s cover and page 5 with one lockmark",
+  "today": [
+   {
+    "file": "img/20261209_C1-Report-Cover-And-Page-5-Today.webp",
+    "label": "Today: the cover and page 5, with each lockmark enlarged",
+    "px": [
+     1360,
+     984
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the page heads are at 96 px to the inch"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C1-Report-Cover-And-Page-5-Proposed.webp",
+    "label": "Proposed: the cover and page 5 with the smooth masters",
+    "px": [
+     1360,
+     984
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the page heads are at 96 px to the inch"
+   }
+  ],
+  "caption": "Studio sketch. Today the brief prints two drawings of the lockmark: a wire grid with 2.2 pt nodes on its cover and stepped 3.75 pt nodes on page 5. With the smooth masters the cover’s nodes are 5.25 pt across, page 5’s are round, and both read as one mark.",
+  "alt_today": "Today. The cover’s head: the wordmark, then a lockmark drawn as a thin wire grid with very small nodes. Page 5’s head: a small, heavy lockmark whose nodes are stepped octagons, beside the words A resident’s question and an Illustrative label. Each lockmark is shown again enlarged.",
+  "alt_proposed": "Proposed. The cover’s head with a lockmark of round nodes joined by fine links, heavier than today’s. Page 5’s head with the same mark at half the size, its nodes round. Each lockmark is shown again enlarged.",
+  "how_made": "The kit’s own report renderer (report-page.mjs) in the scratch copy, with two file names changed: the page header’s 24 px master to the smooth small master, and the cover’s L3 print master to proposed-masters/20261209_L3-Horizontal-Print-Proposed.svg, the approved print master with the smooth display lockmark in the same box. A44 built by the kit’s command with no fault. Today’s crops come from the approved proofs in work/build/exports/phase-4; both sets are cut from 1,632 by 2,112 px proofs, and the enlargements draw each proof pixel 4 times.",
+  "fits": "Yes. The scratch kit built A44 with 0 faults; 11 of its 20 page proofs match the approved exports byte for byte, and the 9 that differ are the cover and the eight right-hand pages that carry a lockmark in their head. On the cover the lockmark stands 0.50 in, with nodes 5.25 pt across on 0.75 pt links (today 2.2 pt nodes on 0.75 pt links). On page 5 it stands 0.25 in, with round nodes 3.75 pt across on 0.75 pt links (today stepped nodes 3.75 pt across). The lockmark’s box on the cover keeps its place, 0.60 cap heights after the wordmark. Its ink now starts 0.65 cap heights after the N, where today’s starts 0.74, because the smooth master’s nodes reach nearer the edge of its field; the masthead’s pixel master stands at 0.65. Not drawn: page 20’s closing strip, which the kit places by the display master’s ink and which keeps today’s drawing in this sketch.",
+  "findings": [
+   "FE2-02"
+  ]
+ },
+ {
+  "id": "C2-wordmark-small-masters",
+  "sketch_no": "I2",
+  "decision": "C2",
+  "move": 9,
+  "form": "sheet: each picture holds the original row over the proposal row, on Newsprint and on Charcoal; show it at full width",
+  "title": "The wordmark’s 16 px and 24 px masters redrawn, beside today’s, at five sizes",
+  "today": [],
+  "proposed": [
+   {
+    "file": "img/20261209_C2-Wordmark-Five-Sizes-Scale-1-Original-And-Proposed.webp",
+    "label": "Original over proposal, device scale 1",
+    "px": [
+     1376,
+     2524
+    ],
+    "shown_at": "its own pixels: true size as a 1x screen draws it. On a denser screen, set image-rendering: pixelated so each pixel stays a square"
+   },
+   {
+    "file": "img/20261209_C2-Wordmark-Five-Sizes-Scale-2-Original-And-Proposed.webp",
+    "label": "Original over proposal, device scale 2",
+    "px": [
+     2752,
+     5176
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide"
+   },
+   {
+    "file": "img/20261209_C2-Wordmark-Pixels-Original-And-Proposed.webp",
+    "label": "The 16 px and 24 px masters in hard pixels, 8 times, on a 1x screen",
+    "px": [
+     1376,
+     3182
+    ],
+    "shown_at": "its own pixels: each square is one pixel of the screen, enlarged by nearest neighbor"
+   }
+  ],
+  "caption": "Studio sketch. In both small masters the two O’s, the two T’s and the two A’s are now one drawing each, and every stem of T, H, I and N starts and ends on a whole pixel. On a 1x screen the 16 px master’s gray edge pixels fall from 473 to 313. The display master is unchanged, so 48 px and up draw the same in both rows.",
+  "alt_today": "Today’s wordmark in the upper row of each pair: OATH and ACTION in heavy capitals with a red ampersand, at 16, 24, 48, 96 and 144 px tall. In the hard-pixel picture the 16 px master’s stems carry gray columns beside them and its second O has a smaller hole than its first.",
+  "alt_proposed": "The proposed wordmark in the lower row of each pair. At 16 and 24 px the stems of T, H, I and N are solid columns with no gray beside them, and the two O’s, the two T’s and the two A’s match. At 48, 96 and 144 px the row is the same as today’s.",
+  "how_made": "Two proposed masters written as SVG by a script that edits today’s master paths: proposed-masters/20261209_Wordmark-16px-Proposed.svg and 20261209_Wordmark-24px-Proposed.svg. Five of each file’s fourteen outlines keep today’s numbers (the first O and its counter, the first A and its counter, and C), and the ampersand is untouched. The sheet is an HTML page drawn by hand that places the files inline, captured in headless Chromium at device scale 1 and 2; the hard-pixel picture is cut from the device scale 1 capture and enlarged by nearest neighbor.",
+  "fits": "16 px master, drawn as FE2-04’s starting sketch gives it. Stem and bar edges of T, H, I and N on whole pixels: 18 of 18 (today 0 of 18). Both O 13 px wide with a 7 px counter and 3 px strokes (today the second 12.232 px, counter 5.617, strokes 3.616 and 2.999). Both T: bar 11 px at x 28 to 39 and 104 to 115, stem 3 px centered under it (today bars 11.143 and 12.071, stems 3.386 and 3.917, 0.46 and 0.26 px off center). H stems 3 and 3 px (3.451 and 3.000). I 3 px. N stems 3 and 3 px (3.128 and 3.000), its diagonal kept at today’s 3.09 px across. Letter widths in px, O A T H & A C T I O N: 13, 14.002, 11, 12, 14, 14.002, 13.666, 11, 3, 13, 11 (today 13, 14.002, 11.143, 12, 14, 14.019, 13.666, 12.071, 3, 12.232, 10.714). Gaps: T to H, H to the ampersand, T to I, I to O and O to N all 3 px (today 3.053, 2.958, 2.989, 3.552, 3.342). C to the second T opens from 1.596 to 2.326 px; at the bar’s foot C stands 3.05 px from the bar and A stands 3.27 px from the first T’s. No edge moves more than 0.88 px. Width 152 px kept; the N ends at x 151. On a 1x screen, on Newsprint: gray pixels 473 to 313, solid ink pixels 677 to 746. 24 px master. Stem and bar edges on whole pixels: 18 of 18 (today 0 of 18). Both O 21 px wide with an 11 px counter and 5 px strokes (today the second 20.891 px, strokes 5.876 and 5.000). Both T: bar 19 px, stem 5 px centered (today bars 18.308 and 18.309, stems 5.102 and 5.385). H at x 61 to 80 with 5 px stems (60.847 to 79.847, stems 5.182 and 5.000). I 5 px. N stems 5 and 5 px (5.233 and 5.000). Letter widths: 21, 22.001, 19, 19, 21, 22.001, 20.333, 19, 5, 21, 18 (today 21, 22.001, 18.308, 19, 21, 22.006, 20.333, 18.309, 5, 20.891, 17.917). Gaps: T to H 2, H to the ampersand 3, T to I 2, I to O 3, O to N 3 px (today 2.039, 3.153, 2.716, 3.000, 3.223). No edge moves more than 0.98 px. Width 221 px kept; the N ends at x 221. Gray pixels 763 to 521, solid ink pixels 1,908 to 2,011. Where the finding is silent. It names no A: the second A is a copy of the first, the more even of the two (its apex 0.14 px off center at 16 px against 0.49), moved 58 px at 16 px and 85 px at 24 px. At 24 px it places no bar, I or N. The studio set the bars at x 40 to 59 and 150 to 169, I at 171 to 176 and N at 203 to 221. A second bar at 149 to 168, nearer today’s, would leave C 1.44 px from it; at 150, C clears the bar by 2.44 px and A clears the first bar by 2.37 px. T to I then closes from 2.716 to 2 px, the same as T to H. In the capture the twin O’s draw the same pixels but for 2 of 208 at 16 px and 2 of 504 at 24 px, which differ by 7 of 255 levels at most, where the first O meets the file’s left edge. The twin T’s and A’s match in every pixel compared. Not drawn: S1’s 16 and 24 px masters, L3’s masthead master and the Prussian copies, which are cut from these two files after an answer.",
+  "findings": [
+   "FE2-04"
+  ]
+ },
+ {
+  "id": "C4-amp-b-five-sizes",
+  "sketch_no": "I2",
+  "decision": "C4",
+  "move": 9,
+  "form": "sheet: each picture holds the original row over the proposal row, on Newsprint and on Charcoal; show it at full width",
+  "title": "Ampersand B at 16, 24, 48, 96 and 240 px: today’s masters over the display master with one edge made straight",
+  "today": [],
+  "proposed": [
+   {
+    "file": "img/20261209_C4-Amp-B-Five-Sizes-Scale-1-Original-And-Proposed.webp",
+    "label": "Original over proposal, device scale 1",
+    "px": [
+     1376,
+     1716
+    ],
+    "shown_at": "its own pixels: true size as a 1x screen draws it. On a denser screen, set image-rendering: pixelated so each pixel stays a square"
+   },
+   {
+    "file": "img/20261209_C4-Amp-B-Five-Sizes-Scale-2-Original-And-Proposed.webp",
+    "label": "Original over proposal, device scale 2",
+    "px": [
+     2752,
+     3432
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide"
+   },
+   {
+    "file": "img/20261209_C4-Amp-B-Pixels-Original-And-Proposed.webp",
+    "label": "The 16 px and 24 px masters in hard pixels, 8 times, on a 1x screen: unchanged",
+    "px": [
+     1376,
+     1620
+    ],
+    "shown_at": "its own pixels: each square is one pixel of the screen, enlarged by nearest neighbor"
+   }
+  ],
+  "caption": "Studio sketch. The change is to the display master alone, and at 240 px it moves one edge by 0.30 px at most. The 16 px and 24 px masters hold no such curves and stay as they are.",
+  "alt_today": "Today’s ampersand B in the upper row of each picture, in the ground’s ink, at 16, 24, 48, 96 and 240 px: a slab-serif ampersand with a beak at the top right and a tail on the baseline.",
+  "alt_proposed": "The proposed ampersand B in the lower row of each picture at the same five sizes. At this scale the two rows look the same.",
+  "how_made": "One proposed master, proposed-masters/20261209_Amp-B-Display-Proposed.svg: today’s display path with FE2-11’s two curves replaced by V67.29, by a script. The sheet is an HTML page drawn by hand that places the files inline in the ground’s ink, captured in headless Chromium at device scale 1 and 2; the hard-pixel picture is cut from the device scale 1 capture.",
+  "fits": "Yes, and by less than the finding’s bound. Measured along the two curves, the edge stands 0.127 of B’s 100 units from the straight line at its farthest, at y 63.5; the finding’s 0.18 is the farthest handle. That is 0.06 px at 48 px, 0.12 px at 96 px and 0.30 px at 240 px. The path goes from 33 commands to 32 and from 134 numbers to 123: one point on the edge and four handles go. Every other number in the path is the same. In the captures, on Newsprint at device scale 1: no pixel differs at 16 or 24 px, 18 of 2,112 differ at 48 px by 11 of 255 levels at most, 23 of 8,352 at 96 px by 21 levels at most, and 353 of 52,320 at 240 px by 44 levels at most. Some of those pixels lie away from the changed edge: Chromium draws a path with fewer points a few levels differently along its other edges. Not drawn: the other ten master files that carry the same two curves (the wordmark’s display master, S1, L3 and their Prussian copies). proposed-masters/20261209_Wordmark-Display-Proposed.svg shows the same edit in the wordmark.",
+  "findings": [
+   "FE2-11"
+  ]
+ },
+ {
+  "id": "C4-amp-b-inner-edge",
+  "sketch_no": "I2",
+  "decision": "C4",
+  "move": 9,
+  "title": "The inner edge of B’s arm, enlarged 23 times",
+  "today": [
+   {
+    "file": "img/20261209_C4-Amp-B-Inner-Edge-Today.webp",
+    "label": "Today: two curves through five extra points",
+    "px": [
+     1360,
+     1708
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; B’s units are drawn 23 times"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C4-Amp-B-Inner-Edge-Proposed.webp",
+    "label": "Proposed: one straight segment",
+    "px": [
+     1360,
+     1676
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; B’s units are drawn 23 times"
+   }
+  ],
+  "caption": "Studio sketch. Today the inner edge of B’s arm runs through one extra point and four handles and bows 0.127 units to the right. The proposal draws it as one straight line between the same two ends.",
+  "alt_today": "Today. A close view of ampersand B’s arm in Charcoal. Its inner edge runs down a dashed line at x 71 and bows very slightly to the right of it; three squares and four rings mark the points and handles that draw it.",
+  "alt_proposed": "Proposed. The same close view. The inner edge lies on the dashed line, with one square at each end and no ring.",
+  "how_made": "Drawn by hand as SVG from the two path texts, today’s master and the proposed file, with the points of the changed segment marked. Captured in headless Chromium at device scale 2.",
+  "fits": "Yes. The segment from 71, 58 to 71, 67.29 is 9.29 units long; the two curves leave the line by 0.127 units at most. Nothing a reader can see at any size the guide uses: 0.30 px at 240 px.",
+  "findings": [
+   "FE2-11"
+  ]
+ },
+ {
+  "id": "C5-hinge-diagram-second-word",
+  "sketch_no": "I4",
+  "decision": "C5",
+  "move": 9,
+  "title": "The hinge diagram with IMPROVE in place of IMPACT",
+  "today": [
+   {
+    "file": "img/20261209_C5-Hinge-Diagram-600-And-533-Today.webp",
+    "label": "Today, at 600 px and at the 533 px minimum, on both grounds",
+    "px": [
+     1360,
+     1792
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide"
+   },
+   {
+    "file": "img/20261209_C5-Hinge-Diagram-1320-Today.webp",
+    "label": "Today, the display master at 1,320 px wide",
+    "px": [
+     2752,
+     866
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide"
+   },
+   {
+    "file": "img/20261209_C5-Hinge-Label-Pixels-Today.webp",
+    "label": "Today: IMPACT at the 533 px minimum in hard pixels, 8 times",
+    "px": [
+     680,
+     524
+    ],
+    "shown_at": "its own pixels: each square is one pixel of the screen, enlarged by nearest neighbor"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C5-Hinge-Diagram-600-And-533-Proposed.webp",
+    "label": "Proposed, at 600 px and at the 533 px minimum, on both grounds",
+    "px": [
+     1360,
+     1792
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide"
+   },
+   {
+    "file": "img/20261209_C5-Hinge-Diagram-1320-Proposed.webp",
+    "label": "Proposed, the display master at 1,320 px wide",
+    "px": [
+     2752,
+     866
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide"
+   },
+   {
+    "file": "img/20261209_C5-Hinge-Label-Pixels-Proposed.webp",
+    "label": "Proposed: IMPROVE at the 533 px minimum in hard pixels, 8 times",
+    "px": [
+     680,
+     572
+    ],
+    "shown_at": "its own pixels: each square is one pixel of the screen, enlarged by nearest neighbor"
+   }
+  ],
+  "caption": "Studio sketch. One word changes. Under ACTION the diagram says IMPROVE, so its two labels are the mission’s two verbs, “understand and improve”. The label grows from 55 to 64 px at the diagram’s 533 px minimum and stays centered under ACTION.",
+  "alt_today": "Today’s hinge diagram: OATH and ACTION in heavy capitals on a line with four nodes, a red ampersand in a ring between them and two arcs running clockwise. Under OATH the small capitals read UNDERSTAND; under ACTION they read IMPACT. Shown at 600 and 533 px on Newsprint and on Charcoal, at 1,320 px, and with the label enlarged.",
+  "alt_proposed": "The proposed hinge diagram, the same drawing with one word changed: under ACTION the small capitals read IMPROVE. Shown at 600 and 533 px on Newsprint and on Charcoal, at 1,320 px, and with the label enlarged.",
+  "how_made": "The master’s own file with its second label replaced by a script, written as proposed-masters/20261209_Hinge-Diagram-Display-Proposed.svg. IMPROVE is outlined with fontTools from the guide’s Inter file at weight 600, its overlaps joined, in the way the diagram’s generator sets its labels (p1_marks.text_outline). The sheets are HTML pages drawn by hand that place the master and the proposed file inline, captured in headless Chromium at device scale 2; the label’s hard pixels come from a device scale 1 capture.",
+  "fits": "Yes. IMPROVE is 176.8 units wide where IMPACT is 152.05: 64.3 px against 55.3 at the 533 px minimum, 72.4 against 62.3 at 600 px. It keeps the label’s setting, Inter 600 capitals 26 units tall, tracked 0.08 em with no kerning, on the same baseline, y 166, and the same center, x 1,174.38, the middle of ACTION’s 508.63 units. The view box (1,464.7 by 349 units), the 533 px minimum and the 13 px label floor all hold. The check on the method: UNDERSTAND and IMPACT outlined the same way land within 0.02 units of the master’s own outlines. Not shown at 16, 24, 48 and 96 px: the display master starts at 533 px, and the compact master, from 245 px, carries no labels and does not change. Not drawn: the condensed and Prussian copies of the display master.",
+  "findings": [
+   "FE1-17"
+  ]
+ }
+]

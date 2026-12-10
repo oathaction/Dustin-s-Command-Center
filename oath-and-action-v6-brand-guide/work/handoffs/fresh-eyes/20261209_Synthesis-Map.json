@@ -37,11 +37,12 @@
    "title": "The home page’s frame",
    "names": "Rules 20.1, 18.4 and 20.6, DR-204, exports A04 and A06",
    "sketch": true,
-   "recommendation": "Yes, in part: the theme switch moves to the footer, each pillar cell becomes a link and each tracker gives its steps in words; the cards’ sources stay in sight",
+   "recommendation": "Yes: the theme switch becomes one compact control in the masthead’s first row, each pillar cell becomes a link, each tracker gives its steps in words, and each card carries Rule 23.2’s short source line with the full line on the piece’s own page",
    "members": [
     "FE3-07",
     "FE6-08",
-    "FE6-10"
+    "FE6-10",
+    "FE6-15"
    ]
   },
   "B03": {
@@ -61,7 +62,7 @@
    "title": "The profile bios and the table of places",
    "names": "Rule 23.4 and Rule 02.23’s table",
    "sketch": false,
-   "recommendation": "Yes: the tagline, then the reader promise",
+   "recommendation": "Yes: the reader promise, then the tagline",
    "members": [
     "FE1-09",
     "FE1-19",
@@ -71,9 +72,9 @@
   "B05": {
    "move": 2,
    "title": "Our name on every card",
-   "names": "Rules 08.2, 23.2 and 23.7; the cards of A33 to A36, A40 and A43",
+   "names": "DR-372 (ampersand B on no card); Rules 08.2, 23.2 and 23.7; the cards of A33 to A36, A40 and A43",
    "sketch": true,
-   "recommendation": "Yes: the wordmark in the foot band, the lockmark kept",
+   "recommendation": "Yes: the wordmark in the foot band, the lockmark kept. It brings the wordmark’s own ampersand onto every card, which DR-372 ruled out",
    "members": [
     "FE1-02",
     "FE9-01",
@@ -85,9 +86,10 @@
    "title": "Our name in video",
    "names": "Rules 23.14 and 23.16, Rule 12.3 as DR-382 set it; exports A38 and A39",
    "sketch": true,
-   "recommendation": "Yes: the thumbnail and the upright end frame carry the wordmark, and the host’s plate names us",
+   "recommendation": "Yes: the thumbnail carries the wordmark 80 px tall or more on its 1,920 px layout, the upright end frame carries it, and the host’s plate names us",
    "members": [
     "FE7-04",
+    "FE7-16",
     "FE9-05",
     "FE12-10"
    ]
@@ -97,7 +99,7 @@
    "title": "The end frame says where to act",
    "names": "Rule 23.12’s \"Address and handle\" row; A38’s end frames",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes, with the upright line at 36 px or more",
    "members": [
     "FE7-05"
    ]
@@ -105,7 +107,7 @@
   "B08": {
    "move": 3,
    "title": "A series ends on a step",
-   "names": "Rules 23.3, 23.7, 23.19 and 23.23; exports A35, A40 and A43",
+   "names": "DR-372 (the hinge divider draws ampersand B on a card); Rules 02.24, 23.3, 23.7, 23.19 and 23.23; exports A35, A40 and A43",
    "sketch": true,
    "recommendation": "Yes",
    "members": [
@@ -133,7 +135,7 @@
    "title": "The atlas home turns to face the reader",
    "names": "Rules 21.1, 21.2 and 21.3; exports A11 and A20",
    "sketch": true,
-   "recommendation": "Yes: the questions come first on a phone and a pressed question answers beside the reader",
+   "recommendation": "Yes: the questions come before the drawing in the markup at every width and stand beside it from 64em, and a pressed question answers beside the reader",
    "members": [
     "FE3-03",
     "FE3-11",
@@ -147,9 +149,9 @@
   "B11": {
    "move": 4,
    "title": "\"Illustrative\" says what it means the first time",
-   "names": "Rule 13.8 and house rule H03; the first label on each specimen",
+   "names": "Rule 13.8 and house rule H03; the first label on each published piece and kit specimen",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes, for published pieces and the kit’s specimens; the guide’s own plates keep the one word, which Where to start defines",
    "members": [
     "FE12-02"
    ]
@@ -157,12 +159,13 @@
   "B12": {
    "move": 4,
    "title": "The reader’s words",
-   "names": "Rule 02.26’s sheet, chapter 02’s opener, export A16, Rule 15.22’s title and two approved code sets",
+   "names": "Rule 02.26’s sheet, chapter 02’s opener and a new plate in chapter 02, export A16, Rule 15.22’s title and two approved code sets",
    "sketch": false,
    "recommendation": "Yes",
    "members": [
     "FE3-09",
     "FE3-10",
+    "FE4-06",
     "FE4-13",
     "FE13-16"
    ]
@@ -172,16 +175,15 @@
    "title": "The poster",
    "names": "Export A48 (DR-424, DR-425, DR-436), Rule 25.7, and Rule 02.27’s failure plate",
    "sketch": true,
-   "recommendation": "Yes: a headline that passes Rule 02.27, an access line, and the two small fixes",
+   "recommendation": "Yes: \"You get 90 seconds.\" at 272 pt, an access line, the standfirst and the question line. Dustin chooses the headline from three drawings",
    "members": [
     "FE1-07",
-    "FE2-17",
     "FE3-05",
     "FE3-18",
     "FE4-02",
     "FE8-16",
-    "FE12-12",
-    "FE12-16"
+    "FE12-08",
+    "FE12-12"
    ]
   },
   "B14": {
@@ -200,10 +202,11 @@
   "B15": {
    "move": 5,
    "title": "The front pages",
-   "names": "The colophon (DR-442), Where to start (DR-443) and the cover",
+   "names": "The colophon (DR-442), Where to start (DR-443), the cover, and the order of chapter 01’s opening plates",
    "sketch": true,
    "recommendation": "Yes",
    "members": [
+    "FE1-10",
     "FE1-16",
     "FE1-18",
     "FE4-05",
@@ -249,7 +252,7 @@
    "title": "Titles that claim what their count holds",
    "names": "The approved titles and notes of S10, S25, S27, S76 and S106, house rule H09 (DR-64) and the LinkedIn card",
    "sketch": false,
-   "recommendation": "Yes",
+   "recommendation": "Yes for S10, S27, S76, S106 and the card. S25’s title and H09’s sentence would be the first exception to DR-64, so both come to you on Phase 5 board 1 with the monthly series drawn",
    "members": [
     "FE5-14",
     "FE11-11",
@@ -261,9 +264,9 @@
   "B20": {
    "move": 6,
    "title": "The editor’s disclosure",
-   "names": "DR-100, DR-223 and DR-357; Rules 01.22 and 01.23; export A45",
+   "names": "DR-100, DR-223 and DR-357; Rules 01.22 and 01.23; exports A45, A46 and A47",
    "sketch": false,
-   "recommendation": "Yours alone. The studio recommends you reopen it; your earlier answers stand until you say otherwise",
+   "recommendation": "Yours alone: four courses in section 8. Your earlier answers stand until you say otherwise",
    "members": [
     "FE11-01"
    ]
@@ -273,7 +276,7 @@
    "title": "Charts: the drawing sooner",
    "names": "Rules 14.2 and 14.10; the approved titles and measure lines of the charts named; the kit’s title guard",
    "sketch": true,
-   "recommendation": "Yes to the rule rows now; each moved title comes to you before and after on Phase 5 board 1, with the data refresh",
+   "recommendation": "Yes to the rule rows now, with a title’s aim at 16 words and its limit at 20; each moved title comes to you before and after on Phase 5 board 1, with the data refresh",
    "members": [
     "FE5-01",
     "FE5-02",
@@ -306,7 +309,7 @@
    "title": "Cards that carry the data",
    "names": "Rules 23.2, 23.7, 23.9 and 23.10; exports A33 to A36; D4-864’s headlines",
    "sketch": true,
-   "recommendation": "Yes, in part: the figure becomes the card’s largest type, the chart card’s plot grows, the story names its figures and three headlines state their finding",
+   "recommendation": "Yes: the figure becomes the card’s largest type, the chart card’s plot grows, the story names its figures and three headlines state their finding. The comparison drawn on a one-figure card is left out",
    "members": [
     "FE4-12",
     "FE5-03",
@@ -334,19 +337,21 @@
   "B25": {
    "move": 8,
    "title": "Research brief 01: the person kept to the last page",
-   "names": "DR-353’s worked example; export A44, pages 1, 3 to 5 and 7; Rule 24.10",
+   "names": "DR-353’s worked example; export A44, pages 1, 3 to 5, 7, 13, 14, 16 and 17; chart S110’s label; the brief’s title; Rule 24.10",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes, with the cover’s title as \"Who sets the hours?\"",
    "members": [
+    "FE4-01",
     "FE4-03",
     "FE4-09",
-    "FE4-10"
+    "FE4-10",
+    "FE12-07"
    ]
   },
   "B26": {
    "move": 8,
    "title": "Display type: a word space, and the letter after r",
-   "names": "Rules 06.4 and 24.2; every headline in the title, section and figure styles",
+   "names": "DR-425 (Rule 06.4 keeps its words; the poster’s spacing); Rules 06.4 and 24.2; every headline in the title, section and figure styles",
    "sketch": true,
    "recommendation": "Yes",
    "members": [
@@ -381,9 +386,9 @@
   "B29": {
    "move": 9,
    "title": "Every large B keeps its beak",
-   "names": "Rules 04.8, 12.2, 12.4 and 24.5 (DR-117); export A44, page 1",
+   "names": "Rule 04.8 and its title, Rules 12.2, 12.4 and 24.5 (DR-117); export A44, page 1, and its contents list",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes: Dustin chooses the cover from two drawings",
    "members": [
     "FE2-03",
     "FE8-07"
@@ -392,12 +397,11 @@
   "B30": {
    "move": 9,
    "title": "The marks on dense screens and in print",
-   "names": "Rules 03.4, 03.6, 04.1, 04.3, 04.7 and 08.2; DR-330; chapter 03’s opener",
+   "names": "Rules 03.4, 03.6, 04.1, 04.7 and 08.2; chapter 03’s opener",
    "sketch": true,
-   "recommendation": "Yes: Dustin chooses the keyline’s floor",
+   "recommendation": "Yes",
    "members": [
     "FE2-01",
-    "FE2-06",
     "FE2-08",
     "FE2-10",
     "FE2-16"
@@ -408,7 +412,7 @@
    "title": "Rule 17.6: the red mark moves first",
    "names": "Rule 17.6 and its two players",
    "sketch": true,
-   "recommendation": "Yes, after the creative director sees the frames",
+   "recommendation": "Yes for the lever. For the hinge, on sight of both orders as frames",
    "members": [
     "FE7-03"
    ]
@@ -418,7 +422,7 @@
    "title": "The video rules",
    "names": "Rules 16.10, 16.11 and 23.13; DR-380 and DR-381; exports A21 and A38 with their caption files",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes, with one pace and one caption length once the research lead reads a published captioning guideline. Dustin chooses the cut’s length",
    "members": [
     "FE4-04",
     "FE7-01",
@@ -434,13 +438,14 @@
    ]
   },
   "B33": {
-   "move": 0,
-   "title": "The guide’s own search",
+   "move": 5,
+   "title": "The guide’s own search, and a faster load",
    "names": "The guide’s shell and chapter 20’s long plates",
    "sketch": false,
    "recommendation": "Yes",
    "members": [
-    "FE6-04"
+    "FE6-04",
+    "FE6-05"
    ]
   },
   "B34": {
@@ -473,13 +478,13 @@
    "title": "The Act icon as a person taking part",
    "names": "The Act icon, CL-022, which Dustin chose twice with its set",
    "sketch": true,
-   "recommendation": "On sight of the drawing: the studio recommends it if the sketch holds at 16 and 24 px",
+   "recommendation": "No, as drawn. The creative director refuses the raised palm: it is the gesture of an oath, on the pillar that stands for action, and a palm held forward also says stop. B35 sizes Act to its neighbors. If you want the picture reopened, the studio briefs two other drawings of a person taking part",
    "members": [
     "FE2-20"
    ]
   },
   "B37": {
-   "move": 0,
+   "move": 5,
    "title": "Chapter 26: the token table hands over the name the chapter teaches",
    "names": "Rules 06.10, 26.5 and 26.7 (Gate 2) and chapter 26’s opener",
    "sketch": false,
@@ -501,6 +506,16 @@
     "FE6-31",
     "FE6-32",
     "FE8-21"
+   ]
+  },
+  "B39": {
+   "move": 8,
+   "title": "Three covers side by side: the look of a series",
+   "names": "A new plate beside Rule 24.5’s, with two invented issues labeled Illustrative",
+   "sketch": true,
+   "recommendation": "Yes, once B25 settles the brief’s title",
+   "members": [
+    "FE8-03"
    ]
   },
   "C1": {
@@ -552,6 +567,16 @@
    "recommendation": "Yes: IMPROVE in place of IMPACT, so the diagram quotes the mission’s two verbs",
    "members": [
     "FE1-17"
+   ]
+  },
+  "C6": {
+   "move": 9,
+   "title": "Ampersand B’s keyline has a floor",
+   "names": "Locked identity: DR-330, the keyline inside B in a hinge headline on Newsprint, and Rule 04.3",
+   "sketch": true,
+   "recommendation": "Yes: the title and section styles keep the red B with its keyline; smaller styles on Newsprint take the headline’s ink, and stay red on White and Charcoal",
+   "members": [
+    "FE2-06"
    ]
   }
  },
@@ -732,8 +757,8 @@
    "class": "inside scope",
    "priority": "high",
    "move": 1,
-   "outcome": "A",
-   "bundle": null,
+   "outcome": "B",
+   "bundle": "B15",
    "note": "Chapter 01 shows its idea before its conduct: two plates move up, ids unchanged"
   },
   "FE1-11": {
@@ -1002,9 +1027,9 @@
    "class": "approved work",
    "priority": "high",
    "move": 9,
-   "outcome": "B",
-   "bundle": "B30",
-   "note": "The keyline’s floor (DR-330)"
+   "outcome": "C",
+   "bundle": "C6",
+   "note": ""
   },
   "FE2-07": {
    "id": "FE2-07",
@@ -1200,9 +1225,9 @@
    "class": "approved work",
    "priority": "polish",
    "move": 8,
-   "outcome": "B",
-   "bundle": "B13",
-   "note": "The poster’s date and its colon"
+   "outcome": "X",
+   "bundle": null,
+   "note": "The print designer, who owns the poster, leaves its date at +0.03 em, and Dustin set that spacing in DR-425. It returns on his word"
   },
   "FE2-18": {
    "id": "FE2-18",
@@ -1812,9 +1837,9 @@
    "class": "inside scope",
    "priority": "transformative",
    "move": 8,
-   "outcome": "A2",
-   "bundle": null,
-   "note": "Maria T. is carried through pages 13, 14, 16 and 17; every figure in the data file holds"
+   "outcome": "B",
+   "bundle": "B25",
+   "note": "Maria T. is carried through pages 13, 14, 16 and 17; it changes chart S110’s label"
   },
   "FE4-02": {
    "id": "FE4-02",
@@ -1901,10 +1926,10 @@
    "who": "FE4",
    "class": "mixed, inside scope first",
    "priority": "high",
-   "move": 0,
-   "outcome": "A",
-   "bundle": null,
-   "note": "A new plate in chapter 02, \"What a piece of ours holds\", about 8,000 bytes"
+   "move": 4,
+   "outcome": "B",
+   "bundle": "B12",
+   "note": "A new plate in chapter 02, \"What a piece of ours holds\", about 8,000 bytes; its opening line must claim no rule asks for each thing"
   },
   "FE4-07": {
    "id": "FE4-07",
@@ -2639,10 +2664,10 @@
    "who": "FE6",
    "class": "inside scope",
    "priority": "high",
-   "move": 0,
-   "outcome": "A",
-   "bundle": null,
-   "note": "One style rule that halved the guide’s load time in a trial; proved for find, captures and print before it ships"
+   "move": 5,
+   "outcome": "B",
+   "bundle": "B33",
+   "note": "One style rule that halved the guide’s load time in a trial; it lands with the search, since it hides far chapters from the browser’s own find"
   },
   "FE6-06": {
    "id": "FE6-06",
@@ -2820,9 +2845,9 @@
    "class": "approved work",
    "priority": "high",
    "move": 1,
-   "outcome": "X",
-   "bundle": null,
-   "note": "In part. The four cards align on shared rows, which is inside scope. The sources stay in sight: FE1, FE9 and FE11 each name the source line as the brand’s proof"
+   "outcome": "B",
+   "bundle": "B02",
+   "note": "The board draws the Track card three ways: today’s, Rule 23.2’s short source line, and the fold FE6 proposed. The studio takes the short line, in sight"
   },
   "FE6-16": {
    "id": "FE6-16",
@@ -3413,10 +3438,10 @@
    "who": "FE7",
    "class": "mixed, inside scope first",
    "priority": "polish",
-   "move": 0,
-   "outcome": "A2",
-   "bundle": null,
-   "note": "The host frame’s plate and caption share one edge"
+   "move": 2,
+   "outcome": "B",
+   "bundle": "B06",
+   "note": "The host frame’s plate and caption share one edge; it moves Rule 23.14’s Place row"
   },
   "FE7-17": {
    "id": "FE7-17",
@@ -3486,9 +3511,9 @@
    "class": "inside scope",
    "priority": "transformative",
    "move": 8,
-   "outcome": "A",
-   "bundle": null,
-   "note": "A new plate: three covers side by side, issues 02 and 03 labeled Illustrative; about 25,000 bytes, the largest inside-scope item"
+   "outcome": "B",
+   "bundle": "B39",
+   "note": ""
   },
   "FE8-04": {
    "id": "FE8-04",
@@ -4622,7 +4647,7 @@
    "move": 6,
    "outcome": "X",
    "bundle": null,
-   "note": "A second finding added so a plate shows both parties is the balance DR-93 rules out, and Rule 01.9’s rotation already spreads the examples. Say the word and it returns as a by-name item"
+   "note": "A second finding added so a plate shows both parties is the counterweight DR-93 rules out. Rule 01.12 logs each example’s backing coalition, and FE11-16 adds that log to the kit; read the plate again when the log exists"
   },
   "FE11-11": {
    "id": "FE11-11",
@@ -4890,9 +4915,9 @@
    "class": "inside scope",
    "priority": "high",
    "move": 4,
-   "outcome": "A2",
-   "bundle": null,
-   "note": "The cover’s title as the resident’s question; the editor reads it beside page 4’s"
+   "outcome": "B",
+   "bundle": "B25",
+   "note": "The cover’s title, which is also the PDF’s title, the citation and the running feet"
   },
   "FE12-08": {
    "id": "FE12-08",
@@ -4908,8 +4933,8 @@
    "class": "inside scope",
    "priority": "high",
    "move": 4,
-   "outcome": "A2",
-   "bundle": null,
+   "outcome": "B",
+   "bundle": "B13",
    "note": "The poster’s standfirst says the workshop is free and for speaking at a hearing"
   },
   "FE12-09": {
@@ -5052,9 +5077,9 @@
    "class": "approved work",
    "priority": "polish",
    "move": 8,
-   "outcome": "B",
-   "bundle": "B13",
-   "note": "A labeled place for a code on the poster’s ask"
+   "outcome": "X",
+   "bundle": null,
+   "note": "DR-424 settled that the printed poster carries no placeholder. A code joins the poster once the web address is set"
   },
   "FE12-17": {
    "id": "FE12-17",

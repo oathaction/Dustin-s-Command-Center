@@ -1,0 +1,233 @@
+[
+ {
+  "item": "The front pages and the guide's own shell",
+  "today": "4 4 4 4 4 4",
+  "panel": "BF 3 (FE1): the cover uses no device of the brand beyond the wordmark. EH 3 (FE4): the front promises a step at the end of every piece, and eight posts hold none. U 3 for the shell (FE6): no search, 23 seconds to load",
+  "raises": "Cr: the check mark and the shell pass (A), B26. Cl: the cover's sentence (A). BF and EH: B15. U: B33's search and faster load",
+  "first_projection": "5 5 5 5 5 4"
+ },
+ {
+  "item": "01 Purpose",
+  "today": "4 4 4 4 5 4",
+  "panel": "BF 5 (FE1). EH 4 (FE11): one governor named and none in the other state",
+  "raises": "Cl: the idea before the conduct (B15), three glosses (A). U: B09. EH: Rule 01.11's sentence and Rule 01.16's source kinds (A), B18",
+  "first_projection": "4 5 5 5 5 4"
+ },
+ {
+  "item": "02 Voice",
+  "today": "4 4 4 4 4 4",
+  "panel": "Cl 5 (FE3). BF 5 (FE4): the pairs from our own work",
+  "raises": "U: B12, with its new plate, and B04. EH: two reasons reworded (A), B18, B19. A: B14's row for another language",
+  "first_projection": "4 5 5 5 5 4"
+ },
+ {
+  "item": "03 Identity",
+  "today": "4 5 5 5 4 4",
+  "panel": "Cr 3, Cl 4, BF 4, U 4 (FE2): the phone masthead draws a pixel master at twice its size; twin letters differ in the small masters; three lockups have no file",
+  "raises": "Cr: B30's choice of master by device pixels, C2. Cl: B30's opener. BF: C2. U: C3, the Width row (A)",
+  "first_projection": "5 5 5 5 4 4"
+ },
+ {
+  "item": "04 The Ampersand and the hinge",
+  "today": "4 4 4 4 4 4",
+  "panel": "The 4s defended (FE2). BF 4 (FE1)",
+  "raises": "Cr: C6's keyline floor, C4. BF: B29, C5, the article's end mark (A2), B09's divider",
+  "first_projection": "5 4 5 4 4 4"
+ },
+ {
+  "item": "05 Color",
+  "today": "4 5 5 4 4 4",
+  "panel": "Agreed, at contact-sheet size (FE2)",
+  "raises": "Cr: one line break (A)",
+  "first_projection": "4 5 5 4 4 4"
+ },
+ {
+  "item": "06 Type",
+  "today": "4 5 4 5 4 4",
+  "panel": "Cr 4 defended (FE2): two joined pairs in the tagline",
+  "raises": "Cr: B26, the opener's labels (A)",
+  "first_projection": "5 5 4 5 4 4"
+ },
+ {
+  "item": "07 Layout and spacing",
+  "today": "4 4 4 4 4 4",
+  "panel": "Agreed, at contact-sheet size (FE2)",
+  "raises": "Nothing in this pass",
+  "first_projection": "4 4 4 4 4 4"
+ },
+ {
+  "item": "08 The lockmark",
+  "today": "4 4 4 4 4 4",
+  "panel": "Cr 3, BF 3 (FE2): one report prints two drawings of the mark; at 16 px it reads as a menu sign",
+  "raises": "Cr: C1, B30. Cl: B30's \"Never a control\". BF: C1, and B05 sets the name beside it",
+  "first_projection": "5 5 4 4 4 4"
+ },
+ {
+  "item": "09 Pillar icons",
+  "today": "4 4 5 4 4 4",
+  "panel": "BF 4 (FE2): a book, a magnifier, two rings and a tapping finger point to no one",
+  "raises": "Cr: B35's drawing for 48 px, with Act sized to its neighbors. BF: nothing in the plan, since B36 is not recommended as drawn",
+  "first_projection": "5 4 5 4 4 4"
+ },
+ {
+  "item": "10 Topic and atlas symbols",
+  "today": "4 4 4 5 4 4",
+  "panel": "Agreed (FE2): usefulness earns its 5",
+  "raises": "Cr: B35. Cl: B35's look-alike group, the opener's caption (A)",
+  "first_projection": "5 5 4 5 4 4"
+ },
+ {
+  "item": "11 Status and utility icons",
+  "today": "4 4 4 5 4 4",
+  "panel": "Cl 5 and BF 5 (FE2): the tracker is ours with the wordmark covered",
+  "raises": "Cr: B35's Search ring. A: the trackers read item by item (A)",
+  "first_projection": "5 5 5 5 4 4"
+ },
+ {
+  "item": "12 Graphic devices and patterns",
+  "today": "4 4 4 4 4 4",
+  "panel": "Agreed, at contact-sheet size (FE2)",
+  "raises": "BF: B29, the watermark keeps the beak",
+  "first_projection": "4 4 5 4 4 4"
+ },
+ {
+  "item": "13 Evidence and sourcing",
+  "today": "4 4 4 4 4 4",
+  "panel": "BF 5 and EH 5 (FE5): the evidence tag is the system's most ownable device. EH 4 (FE11)",
+  "raises": "Cl: B11, B21's estimate lines, the opener's caption (A). EH: B17, one law by its number (A)",
+  "first_projection": "4 5 5 4 5 4"
+ },
+ {
+  "item": "14 Data visualization",
+  "today": "4 4 5 5 5 4",
+  "panel": "Cl 3 at 390 px, U 4 (FE5): a median of 75 words before the drawing. EH 4 (FE11): thirteen charts count the atlas's own records",
+  "raises": "Cl and U: B21, B22, the example questions (G). Cr: B21's guard, small spacing (A). EH: B19",
+  "first_projection": "5 5 5 5 5 4"
+ },
+ {
+  "item": "15 Systems graphics",
+  "today": "4 4 5 5 5 4",
+  "panel": "Not read beyond contact sheets and search",
+  "raises": "Cl: B12's word fixes",
+  "first_projection": "4 4 5 5 5 4"
+ },
+ {
+  "item": "16 Photography, illustration and video",
+  "today": "4 4 4 4 5 4",
+  "panel": "The video rules Cr 3, U 3 (FE7): no frame rate, pace or sound level; the storyboard draws a scheme the kit does not use",
+  "raises": "Cr and U: B32",
+  "first_projection": "4 4 4 5 5 4"
+ },
+ {
+  "item": "17 Motion and states",
+  "today": "4 4 4 4 4 4",
+  "panel": "U 3 (FE7): no rule says where the hinge ever plays",
+  "raises": "Cl and BF: B31. U: B32, and B06 gives the hinge a home",
+  "first_projection": "4 5 5 4 4 4"
+ },
+ {
+  "item": "18 Components and interaction",
+  "today": "4 5 4 5 4 4",
+  "panel": "Both 5s defended (FE6)",
+  "raises": "BF: the guide's own switch follows Rule 18.3, and Rule 18.6's caption (A). A: B14's two rows",
+  "first_projection": "4 5 5 5 4 4"
+ },
+ {
+  "item": "19 Accessibility",
+  "today": "4 4 4 4 4 4",
+  "panel": "EH 3 (FE10): the results plate describes a build four weeks old",
+  "raises": "EH: today's results (A). Cl, U: B14",
+  "first_projection": "4 5 4 5 5 4"
+ },
+ {
+  "item": "20 Web: the home page",
+  "today": "4 5 5 4 5 4",
+  "panel": "Cl 3 (FE1, FE3, FE6, FE12). Cr 3 (FE10): the chart's \"Contested\" hatch never draws",
+  "raises": "Cl and BF: B01, B02. Cr: the hatch and the tracker's digits (A2). EH: B19's S10 title, B03",
+  "first_projection": "4 5 5 4 5 4"
+ },
+ {
+  "item": "20 Web: the article and the Act page",
+  "today": "4 5 5 4 5 4",
+  "panel": "Cr 3 for the article (FE1, FE6): two end marks. The Act page Cl 5, BF 5 (FE6)",
+  "raises": "Cr: the end mark (A2). BF: B09. U: the six steps (A2), B09",
+  "first_projection": "4 5 5 5 5 4"
+ },
+ {
+  "item": "21 The atlas",
+  "today": "4 4 4 4 5 4",
+  "panel": "Cl 3 on a phone (FE3, FE5, FE12). BF 3 (FE1) and EH 3 (FE11): three part questions assume their answer",
+  "raises": "Cl: B10, the intro (A2), B12. BF and EH: B16, B17",
+  "first_projection": "4 5 4 4 4 4"
+ },
+ {
+  "item": "22 Newsletter and email",
+  "today": "4 5 4 4 5 4",
+  "panel": "A 5 for the working email (FE10), checked. Cl 4 (FE3): the headline takes two readings",
+  "raises": "Cl: the headline as a count, the welcome emails (A2)",
+  "first_projection": "4 5 4 4 5 4"
+ },
+ {
+  "item": "23 Social: the cards and series",
+  "today": "4 4 4 4 5 4",
+  "panel": "BF 3 (FE1, FE9): a card names nobody. Cl 3 for TikTok, the chart card and slide 1 (FE9, FE5, FE12). EH 4 (FE11)",
+  "raises": "BF: B05. Cl: B08, B23, six word changes (A2). EH: B19",
+  "first_projection": "4 5 5 4 5 4"
+ },
+ {
+  "item": "23 Video frames and YouTube",
+  "today": "4 4 4 5 5 4",
+  "panel": "The video system Cl 3, BF 3, U 3 (FE7). YouTube BF 3 (FE9): the thumbnail carries no mark",
+  "raises": "BF: B06. Cl: B07, B32. U: B32",
+  "first_projection": "4 5 5 5 5 4"
+ },
+ {
+  "item": "24 Reports: Research brief 01",
+  "today": "4 4 4 4 4 4",
+  "panel": "Pages 10 and 13 Cl 3; pages 13 and 19 Cr 3; Rules 24.9 to 24.13 U 3 (FE8). Page 5 Cl 3 (FE4)",
+  "raises": "Cl: B24, B25, eight word changes (A2). Cr: B24, B26, B29. BF: B39's three covers. U: B27. EH: B11",
+  "first_projection": "4 5 5 5 5 4"
+ },
+ {
+  "item": "The report reader",
+  "today": "4 4 4 4 4 4",
+  "panel": "Cl 3 (FE6): no page's body type can be read at the fitted size, and full size never shows a whole page",
+  "raises": "Cl and Cr: B38",
+  "first_projection": "5 5 4 4 4 4"
+ },
+ {
+  "item": "25 Print: the poster",
+  "today": "4 5 4 4 5 4",
+  "panel": "BF 3 (FE3, FE4): its headline is Rule 02.27's failure example",
+  "raises": "BF and U: B13",
+  "first_projection": "4 5 5 5 5 4"
+ },
+ {
+  "item": "25 Print: the explainer, the letterhead, the slides, the tent",
+  "today": "4 4 4 4 4 4",
+  "panel": "The explainer Cr 3 (FE8) and EH 3 (FE11). The letterhead and the slides U 3 (FE8)",
+  "raises": "Cr and U: B28. EH: B19's reading guide, and B20 if you reopen it",
+  "first_projection": "4 4 4 5 4 4"
+ },
+ {
+  "item": "26 Tokens and how to choose them",
+  "today": "4 4 4 4 4 4",
+  "panel": "U 3 and EH 3 (FE6): Copy hands over the name the failure plate warns against; the chapter prints one token version and its files carry another",
+  "raises": "U and Cl: B37, a fifth worked row (A). EH: the version read from the files, with a build check (A)",
+  "first_projection": "4 5 4 5 5 4"
+ },
+ {
+  "item": "The identity masters and proofs",
+  "today": "4 4 5 4 4 4",
+  "panel": "Cr 3, BF 4 (FE2)",
+  "raises": "Cr: C1, C2, C4, B30. U: C3",
+  "first_projection": "5 4 5 5 4 4"
+ },
+ {
+  "item": "The application kit, for a producer",
+  "today": "4 4 4 5 4 4",
+  "panel": "BF 3 for the exports A22 to A43 (FE9)",
+  "raises": "BF: B05, B06. U: the two producer types (G), B32's clean frames, B28",
+  "first_projection": "4 4 5 5 4 4"
+ }
+]
