@@ -60,7 +60,7 @@
   "work/build/guide/specimens/manifest-data-visualization.json": 82638,
   "work/build/chart-kit/specs/s76.json": 8174,
   "work/build/chart-kit/specs/s95.json": 5809,
-  "work/build/guide/chapters/20-web.json": 48442,
+  "work/build/guide/chapters/20-web.json": 49182,
   "work/build/guide/specimens/s-20-1-correct.html": 1503,
   "work/build/guide/specimens/s-20-1-failure.html": 2539,
   "work/build/guide/specimens/s-20-10-correct.html": 512,
@@ -70,7 +70,7 @@
   "work/build/guide/specimens/s-20-2-correct.html": 1043,
   "work/build/guide/specimens/s-20-2-failure.html": 3115,
   "work/build/guide/specimens/s-20-3-correct.html": 1478,
-  "work/build/guide/specimens/s-20-3-failure.html": 5151,
+  "work/build/guide/specimens/s-20-3-failure.html": 5442,
   "work/build/guide/specimens/s-20-4-correct.html": 5002,
   "work/build/guide/specimens/s-20-4-failure.html": 3125,
   "work/build/guide/specimens/s-20-5-correct.html": 1010,
@@ -83,17 +83,17 @@
   "work/build/guide/specimens/s-20-8-failure.html": 2522,
   "work/build/guide/specimens/s-20-9-correct.html": 5375,
   "work/build/guide/specimens/s-20-9-failure.html": 2234,
-  "work/build/guide/specimens/s-20-files.html": 7495,
+  "work/build/guide/specimens/s-20-files.html": 8710,
   "work/build/guide/specimens/s-20-opener.html": 1810,
-  "work/build/guide/specimens/manifest-web.json": 17049,
+  "work/build/guide/specimens/manifest-web.json": 18602,
   "work/build/app-kit/plates/a04.json": 52588,
-  "work/build/app-kit/plates/a05.json": 35015,
-  "work/build/app-kit/plates/a06.json": 294195,
-  "work/build/app-kit/plates/a07.json": 143417,
-  "work/build/app-kit/plates/a08.json": 261412,
+  "work/build/app-kit/plates/a05.json": 39550,
+  "work/build/app-kit/plates/a06.json": 295685,
+  "work/build/app-kit/plates/a07.json": 144913,
+  "work/build/app-kit/plates/a08.json": 262908,
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
-  "work/build/app-kit/plates/web-site.css": 65509,
+  "work/build/app-kit/plates/web-site.css": 66919,
   "work/build/app-kit/plates/a38.json": 81092,
   "work/build/app-kit/plates/a21.json": 65496,
   "work/build/guide/chapters/16-photography.json": 58219,
@@ -138,12 +138,12 @@
   "work/build/guide/specimens/s-21-reform.html": 3039,
   "work/build/guide/specimens/s-21-register.html": 3041,
   "work/build/guide/specimens/manifest-atlas.json": 19088,
-  "work/build/app-kit/plates/a11.json": 230652,
-  "work/build/app-kit/plates/a12.json": 145873,
-  "work/build/app-kit/plates/a13.json": 441356,
-  "work/build/app-kit/plates/a14.json": 191617,
-  "work/build/app-kit/plates/a15.json": 148656,
-  "work/build/app-kit/plates/a16.json": 65104,
+  "work/build/app-kit/plates/a11.json": 231648,
+  "work/build/app-kit/plates/a12.json": 146923,
+  "work/build/app-kit/plates/a13.json": 442352,
+  "work/build/app-kit/plates/a14.json": 192611,
+  "work/build/app-kit/plates/a15.json": 149152,
+  "work/build/app-kit/plates/a16.json": 65355,
   "work/build/app-kit/plates/a17.json": 48418,
   "work/build/app-kit/plates/a18.json": 55127,
   "work/build/app-kit/plates/a19.json": 19810,
@@ -312,7 +312,9 @@
   "work/build/guide/specimens/s-22-9-failure.html": 1568,
   "work/build/guide/specimens/s-22-cover.html": 2146,
   "work/build/guide/specimens/s-22-files.html": 5742,
-  "work/build/guide/specimens/s-22-opener.html": 1930
+  "work/build/guide/specimens/s-22-opener.html": 1930,
+  "work/build/guide/specimens/s-20-about.html": 2632,
+  "work/build/app-kit/plates/a50.json": 43125
  },
  "rows": [
   {
@@ -1618,6 +1620,115 @@
      "path": "work/build/guide/code/c-18-report-reader.css",
      "before": 9662,
      "after": 9719
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T18:35:01Z",
+   "owner": "EW",
+   "label": "B03 (DR-479, FE11-12, AL1-1): the About page's plate and rows, the footer's lists, Rule 20.3 (W40 to W47, B20, B22): chapter 20's files",
+   "bytes": 6431,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 48442,
+     "after": 49182
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-3-failure.html",
+     "before": 5151,
+     "after": 5442
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-about.html",
+     "before": 0,
+     "after": 2632
+    },
+    {
+     "path": "work/build/guide/specimens/s-20-files.html",
+     "before": 7495,
+     "after": 8710
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-web.json",
+     "before": 17049,
+     "after": 18602
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T18:35:01Z",
+   "owner": "EW",
+   "label": "B03: the kit's plates for A04 to A10 and A50, and the site's style",
+   "bytes": 53552,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a05.json",
+     "before": 35015,
+     "after": 39550
+    },
+    {
+     "path": "work/build/app-kit/plates/a06.json",
+     "before": 294195,
+     "after": 295685
+    },
+    {
+     "path": "work/build/app-kit/plates/a07.json",
+     "before": 143417,
+     "after": 144913
+    },
+    {
+     "path": "work/build/app-kit/plates/a08.json",
+     "before": 261412,
+     "after": 262908
+    },
+    {
+     "path": "work/build/app-kit/plates/a50.json",
+     "before": 0,
+     "after": 43125
+    },
+    {
+     "path": "work/build/app-kit/plates/web-site.css",
+     "before": 65509,
+     "after": 66919
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T18:35:01Z",
+   "owner": "EW",
+   "label": "B03: the footer's lists on the atlas pages; Engineer A's plates and chapter 21's files, moved by the site's words",
+   "bytes": 4783,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 230652,
+     "after": 231648
+    },
+    {
+     "path": "work/build/app-kit/plates/a12.json",
+     "before": 145873,
+     "after": 146923
+    },
+    {
+     "path": "work/build/app-kit/plates/a13.json",
+     "before": 441356,
+     "after": 442352
+    },
+    {
+     "path": "work/build/app-kit/plates/a14.json",
+     "before": 191617,
+     "after": 192611
+    },
+    {
+     "path": "work/build/app-kit/plates/a15.json",
+     "before": 148656,
+     "after": 149152
+    },
+    {
+     "path": "work/build/app-kit/plates/a16.json",
+     "before": 65104,
+     "after": 65355
     }
    ]
   }
