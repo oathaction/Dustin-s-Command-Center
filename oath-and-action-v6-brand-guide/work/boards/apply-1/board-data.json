@@ -802,11 +802,11 @@
  "bytes": {
   "base_page": 15400153,
   "stop_net": 150000,
-  "page": 15419889,
-  "net": 19736,
-  "under_16_mb": 580111,
-  "label": "weigh-in 5: after the kit's run orders; the page for the closing check",
-  "time": "2026-12-10T05:55:25Z",
+  "page": 15419787,
+  "net": 19634,
+  "under_16_mb": 580213,
+  "label": "weigh-in 6: the closing page, with the last line break in chapter 26's opener",
+  "time": "2026-12-10T06:16:20Z",
   "chapters_moved": {
    "01": -4478,
    "02": 10681,
@@ -833,7 +833,7 @@
    "23": 122,
    "24": 2545,
    "25": -53,
-   "26": 12933
+   "26": 12831
   },
   "parts_moved": {
    "appendix": 99,
@@ -882,16 +882,23 @@
     "page_bytes": 15419889,
     "net_bytes": 19736,
     "warnings": 0
+   },
+   {
+    "time": "2026-12-10T06:16:20Z",
+    "label": "weigh-in 6: the closing page, with the last line break in chapter 26's opener",
+    "page_bytes": 15419787,
+    "net_bytes": 19634,
+    "warnings": 0
    }
   ],
   "rows_by_owner": {
-   "EC": 22549,
+   "EC": 22447,
    "ED": -3998,
    "DV": 2748,
    "RL": 16075,
    "ES": 103248
   },
-  "row_count": 90
+  "row_count": 91
  },
  "tested": [
   "The opening: a strict build of the sources Apply 1 started from matched version 21’s page byte for byte on all but three of its 22,902 lines, which hold the build date twice and the build time.",
@@ -906,7 +913,7 @@
   "The token tests on tokens 6.0.0-gate3.3: all six steps pass (545 tokens, 44 of 44 planted faults caught). Their last recorded run was November 12, on the version before.",
   "Ten facts, each read by the research lead in the record on December 10, with the record’s address beside it in its notes. Four came back with changed words, and the page prints those.",
   "This board: axe finds 0 violations at 1440, 390 and 360 px in both themes; no width scrolls sideways; every in-page link resolves and every picture loads at its stated size. The creative director scored the first build and confirmed its five Musts from the retaken pictures.",
-  "The bytes: 90 rows, one or more for each change, from the files its generator wrote, and 6 weigh-ins of the whole page by strict build."
+  "The bytes: 91 rows, one or more for each change, from the files its generator wrote, and 7 weigh-ins of the whole page by strict build."
  ],
  "not_tested": [
   "Any real reader. Every audience reading in this pass is simulated (DR-202).",
