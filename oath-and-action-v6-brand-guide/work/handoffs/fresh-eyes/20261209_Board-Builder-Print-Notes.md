@@ -2,8 +2,8 @@
 
 Written December 10, 2026, 00:35 UTC, by the design director as the print builder of the fresh-eyes elevation board (brief `20261209_Board-Brief.md`, section 4, sketches P1 to P8). Started 23:38 UTC on December 9. The container restarted at about 00:13 UTC; nothing on disk was lost, and the work went on from the eighth manifest entry.
 
-- Manifest: `work/boards/fresh-eyes/sketches-print.json`, 16 entries, 56 pictures.
-- Pictures: `work/boards/fresh-eyes/img/20261209_B11-*`, `B13-*`, `B24-*`, `B25-*`, `B26-*`, `B28-*`, `B29-*` and `B39-*`, lossless WebP, 3,940,874 bytes together.
+- Manifest: `work/boards/fresh-eyes/sketches-print.json`, 17 entries, 62 pictures, after the fix turn of 00:52 to 00:56 UTC.
+- Pictures: `work/boards/fresh-eyes/img/20261209_B11-*`, `B13-*`, `B20-*`, `B24-*`, `B25-*`, `B26-*`, `B28-*`, `B29-*` and `B39-*`, lossless WebP, 4,506,108 bytes together.
 - Scratch copy: `/tmp/claude-0/s/609202627849/scratchpad/fe/sketch/print/oath-and-action-v6-brand-guide/`. My working folder: `/tmp/claude-0/s/609202627849/scratchpad/fe/sketch/print/w/`.
 
 Every proposal is a studio sketch. Nothing in the guide, the kit, the specs or the exports of the repository changed.
@@ -27,6 +27,7 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 | B29-cover-crop | P5 | The cover three ways: today's, B at today's scale with the list moved, B at two-thirds | Kit, A44 with `bcrop` and `acts` |
 | B28-explainer-back | P6 | The explainer's back with its notes in two columns | Kit, A45 with `b28` |
 | B11-first-label-cover, -explainer, -poster | P7 | The first Illustrative label with its meaning on three pieces | Kit: A44 with `label`, A45 with `label`, content file A92 |
+| B20-explainer-disclosure-line | Fix turn | The explainer's front with option 2's one line | Kit, A45 with `b20` |
 | B39-three-covers | P8 | Issues 01, 02 and 03 at one scale | Kit: the photograph form as built, and a one-figure form I added for the sketch |
 
 ## Where a finding's measure did not fit, and what I drew
@@ -42,7 +43,7 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 9. **B29, B at two-thirds scale (FE8-07's first test).** The kit stops: the cover is 87.4 percent Newsprint, outside Rule 05.1's 60 to 85. Shown as built.
 10. **B25, the question on page 5 (FE4-03).** On the ten columns it takes a sixth line and the third margin note ends on 723.25 pt, past 693. Drawn across the twelve columns in four lines.
 11. **B25, the cover's paragraph (FE4-09).** It ends on a widow, "about them.", where the kit's line check stops. Shown as built.
-12. **B11, the explainer's front.** The 143-character sentence cannot stand at the first label, which sits in a 160 pt column. Drawn as two lines across the twelve columns with a label box of its own, and the pointer line one unit lower. The kit passes; the page reads tight there.
+12. **B11, the explainer's front.** The 143-character sentence cannot stand at the first label, which sits in a 160 pt column. Drawn as two lines across the twelve columns with a label box of its own, and the pointer line one unit lower. The kit passes; the page reads tight there, and the creative director refused it. The short form at block 03's own label, "Illustrative: we invented this bill and its hearing.", is now the first picture. The kit stops it by one line: the label takes two more rows, the block had one to spare, and its text ends on 396 pt, past 379.5.
 13. **B11, the poster.** It fits by the kit's checks, with the second line 23 pt over the headline.
 14. **B39, issues 02 and 03.** Neither passes Rule 05.1's limits for a cover as drawn (92.4 and 94.6 percent Newsprint).
 15. **B28, the back's notes (FE8-11's split).** With the count's limits heading the right column the block ends on 729 pt, 19 pt into the foot zone. Drawn as two balanced columns, one line taller than today's.
@@ -55,7 +56,7 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 - **B26:** page 6's headline, which the creative director's table names, and a pixel proof that headlines alone moved.
 - **B29:** the watermark and the plates of Rules 04.8 and 12.2.
 - **B13:** Rule 02.27's failure plate; the date's tracking, the colon and the code's place, which the creative director refused (DR-425, DR-424).
-- **B11:** any plate of the guide itself.
+- **B11:** any plate of the guide itself, and the sentence on Question 3 moved to the back's notes, which the creative director's ruling adds.
 - The PDFs' titles, running feet and alts that a new cover title would change.
 
 ## Routine calls
@@ -74,6 +75,8 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 - D5-xxx | Issues 02 and 03 carry no paragraph, contents or date | FE8-03 gives none, and I invented no words
 - D5-xxx | The one-figure cover sets its figure in the act numeral's style at 264 pt on the left margin | No approved specification places it; the style is the report's largest figure
 - D5-xxx | B26's opener is page 8, "What does the record show?" | It holds both an r before a letter and word spaces; page 4 has no r before a letter
+- D5-xxx | B11's short form sets the label alone on its row and the box with its meaning on the two caption lines under it | "03 The bill" and the box fill the 160 pt row, and a colon cannot open a line
+- D5-xxx | B20's line stands on the kicker's row, set right, in the caption style | The explainer's front has no byline and no free row under its standfirst
 - D5-xxx | Three B13 pictures from my first pass were removed from `img/` | The creative director's review replaced them, and no manifest entry named them
 
 ## Tested
@@ -83,7 +86,8 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 - Each build that the kit stopped, read and reported above: the word space at +0.05 and +0.04 em, B at two-thirds, the question on ten columns, the cover's paragraph, the back's split, the covers of issues 02 and 03.
 - Headline widths measured in the kit's pages by script (the cover, pages 4, 8 and 12), and the pair widths of r with v, y, s, e and d at 110 px.
 - B's ink outside the trim, counted on a raster of the display master: 34.6 percent in all three covers.
-- The manifest by script: 16 entries, each key present, 56 pictures on disk at the size the entry states, each a WebP, no straight quote and no dash in any caption, label or alt.
+- Fix turn: A45 with the short label (the kit stopped it by one line, as reported) and A45 with B20's line (no fault), each looked at by eye.
+- The manifest by script: 17 entries, each key present, 62 pictures on disk at the size the entry states, each a WebP, no straight quote and no dash in any caption, label or alt.
 - By eye: the posters, pages 5, 10, 13 and 19, the covers, the spacing strips, the tagline pair, the explainer's label rows and its back.
 
 ## Not tested
@@ -100,10 +104,12 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 Created in the repository:
 
 - `work/boards/fresh-eyes/sketches-print.json`
-- `work/boards/fresh-eyes/img/`: 56 files named `20261209_B11-…`, `B13-…`, `B24-…`, `B25-…`, `B26-…`, `B28-…`, `B29-…`, `B39-….webp`
+- `work/boards/fresh-eyes/img/`: 62 files named `20261209_B11-…`, `B13-…`, `B20-…`, `B24-…`, `B25-…`, `B26-…`, `B28-…`, `B29-…`, `B39-….webp`
 - `work/handoffs/fresh-eyes/20261209_Board-Builder-Print-Notes.md`
 
 Removed from the repository: three pictures of my own first pass, `20261209_B13-Poster-Option-C.webp`, `…-Option-A-As-Specified.webp` and `…-Option-B-As-Specified.webp`, which no entry names.
+
+Fix turn, 00:52 to 00:56 UTC on December 10: six pictures added (two for B11's explainer, four for B20), one entry added (B20-explainer-disclosure-line), and words changed in three entries as the main session asked: B11-first-label-explainer (the short form first, the crowded drawing labeled "As specified: not recommended"), B26-display-spacing-cover (the first picture's label names the studio's pick) and B39-three-covers (the caption says the creative director holds it).
 
 Modified in the repository: nothing else. No git command was run.
 
