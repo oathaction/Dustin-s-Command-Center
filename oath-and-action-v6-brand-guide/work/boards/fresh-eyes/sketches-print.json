@@ -306,7 +306,7 @@
   "proposed": [
    {
     "file": "img/20261209_B26-Cover-Headline-Option-C-Both.webp",
-    "label": "Both: a word space of +0.025 em and the letter after r at the font’s own space",
+    "label": "The studio’s pick: a word space of +0.025 em and the letter after r at the font’s own space",
     "px": [
      2800,
      720
@@ -681,6 +681,16 @@
   "title": "The first Illustrative label with its meaning: the explainer’s front",
   "today": [
    {
+    "file": "img/20261209_B11-Explainer-Label-Blocks-Today.webp",
+    "label": "Today, the three blocks at true size",
+    "px": [
+     1400,
+     560
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 280 px crop of the page from 60 px across and 262 px down",
+    "alt": "The three blocks of today’s explainer front at true size. Block 03’s head reads “03 The bill” with the boxed word Illustrative beside it, and its text starts on the same line as the other two blocks’."
+   },
+   {
     "file": "img/20261209_B11-Explainer-Label-Today.webp",
     "label": "Today",
     "px": [
@@ -693,8 +703,18 @@
   ],
   "proposed": [
    {
+    "file": "img/20261209_B11-Explainer-Label-Short-Form.webp",
+    "label": "The studio’s pick: the short form at block 03’s own label",
+    "px": [
+     1400,
+     560
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 280 px crop of the page from 60 px across and 262 px down",
+    "alt": "The three blocks of the proposed front at true size. Block 03’s head reads “03 The bill”; under it the boxed word Illustrative is followed by “: we invented this bill and its hearing.” on two short lines, and the block’s text starts two lines lower than the other two blocks’."
+   },
+   {
     "file": "img/20261209_B11-Explainer-Label-Proposed.webp",
-    "label": "Proposed",
+    "label": "As specified: not recommended",
     "px": [
      1400,
      360
@@ -703,11 +723,11 @@
     "alt": "The same part of the proposed front at true size: under the blocks, the boxed word Illustrative followed by “: we invented bill H.99011 and its hearing to show how an explainer works. The rule and the vote on Question 3 are on the public record.” on two lines, then the line about the back directly under it, then the tracker’s head directly under that."
    }
   ],
-  "caption": "Studio sketch. FE12-02’s sentence for the explainer runs 143 characters. It stands as its own two lines across the twelve columns, on 396 and 409.75 pt, with a label box of its own, and the line that points to the back moves down one unit to 429 pt, 16.5 pt over the tracker’s head.",
-  "alt_today": "The middle of today’s explainer front: the blocks’ last lines, the line pointing to the back, and the tracker’s head.",
-  "alt_proposed": "The same part with two new lines: the boxed word Illustrative and “: we invented bill H.99011 and its hearing to show how an explainer works. The rule and the vote on Question 3 are on the public record.”",
-  "how_made": "The kit’s own print-piece renderer in the scratch copy, with the two lines added by a flag; A45 built by the kit’s command with no fault. The crops are the proofs’ own pixels. Today’s is the repository’s export.",
-  "fits": "Only by crowding. The front’s first label sits on block 03’s head in a 160 pt column, where the sentence would take about five lines and push the block past its last line, so it cannot stand at that label. The front has no free row either: drawn on the two rows between the blocks and the pointer line, which then stands one unit over the tracker’s head where chat 15b set two. The kit’s checks pass, and the page reads tight there. The front now carries six label boxes.",
+  "caption": "Studio sketch. The studio’s pick is the short form at block 03’s own label: “Illustrative: we invented this bill and its hearing.” on two caption lines in the block’s 160 pt column, with the block’s text two units lower. As specified, FE12-02’s sentence for the explainer runs 143 characters. It stands as its own two lines across the twelve columns, on 396 and 409.75 pt, with a label box of its own, and the line that points to the back moves down one unit to 429 pt, 16.5 pt over the tracker’s head.",
+  "alt_today": "Today’s explainer front at true size, in two crops: the three blocks, with block 03’s head and its boxed Illustrative label, and under them the line pointing to the back and the tracker’s head.",
+  "alt_proposed": "Two drawings. The studio’s pick: under block 03’s head the boxed word Illustrative is followed by “: we invented this bill and its hearing.” on two short lines. As specified, not recommended: two new full-width lines under the blocks, the boxed word Illustrative and “: we invented bill H.99011 and its hearing to show how an explainer works. The rule and the vote on Question 3 are on the public record.”",
+  "how_made": "The kit’s own print-piece renderer in the scratch copy, with each form added by a flag; A45 built by the kit’s command for each. The as-specified form builds with no fault; the kit stops the short form by one line, and its picture is the kit’s own staged proof. The crops are the proofs’ own pixels. Today’s is the repository’s export.",
+  "fits": "The short form misses the kit’s limit by one line: block 03’s text ends on 396 pt, past 379.5, since the label takes two more rows and the block had one to spare. It stays clear of the pointer line, which ends at about 360 pt, left of block 03’s column. One line cut from block 03’s words, or a limit one unit lower for this block, would pass it. The kit’s line check also counts the meaning’s first line as short, because it leaves the box out of its measure. As specified: Only by crowding. The front’s first label sits on block 03’s head in a 160 pt column, where the sentence would take about five lines and push the block past its last line, so it cannot stand at that label. The front has no free row either: drawn on the two rows between the blocks and the pointer line, which then stands one unit over the tracker’s head where chat 15b set two. The kit’s checks pass, and the page reads tight there. The front now carries six label boxes.",
   "findings": [
    "FE12-02"
   ]
@@ -811,7 +831,7 @@
     "alt": "Studio sketch of an invented issue 03 on the same masthead and grid: the numeral 03, the Illustrative label, the title “The vote behind the bus route.”, and a keyline frame with crop marks labeled Placeholder that reads “Photograph to commission. A library bulletin board with meeting notices. Flat, overhead or straight on. Pins and paper.”"
    }
   ],
-  "caption": "Studio sketch of the new plate FE8-03 asks for: three issues at one scale on one masthead and one grid. Issues 02 and 03 are invented, and each carries the Illustrative label. The finding gives each a title and no paragraph, contents or date, so none is drawn. Issue 03’s frame takes its subject and direction word for word from row 10 of chapter 16’s shot list. Their titles follow “The decision behind the service.”, so they wait on B25’s title.",
+  "caption": "Studio sketch of the new plate FE8-03 asks for: three issues at one scale on one masthead and one grid. Issues 02 and 03 are invented, and each carries the Illustrative label. The finding gives each a title and no paragraph, contents or date, so none is drawn. Issue 03’s frame takes its subject and direction word for word from row 10 of chapter 16’s shot list. Their titles follow “The decision behind the service.”, so they wait on B25’s title. The creative director holds it until the one-figure form has a specification that passes Rule 05.1.",
   "alt_today": "The cover of issue 01 as built, with the cropped ampersand.",
   "alt_proposed": "Two invented covers beside it: issue 02 with the title “The bids behind the road.” and a very large figure 3, and issue 03 with the title “The vote behind the bus route.” and a labeled placeholder frame for a photograph.",
   "how_made": "The kit’s own report renderer in the scratch copy: the cover’s photograph form as the kit holds it, and a one-figure form added for the sketch (the figure in the act numeral’s style at 264 pt, its label in the intro style); A44 built by the kit’s command once for each issue. Covers resampled to half. Issue 01 is the repository’s export.",
@@ -877,6 +897,65 @@
   "fits": "Yes as balanced columns. FE8-11’s own split, with the count’s limits heading the right column, does not fit: the left column runs longer and the block ends on 729 pt, 19 pt into the foot zone, where the kit stops. Flowed in two balanced columns the right column opens mid-sentence at “describes them in Types of Elections”.",
   "findings": [
    "FE8-11"
+  ]
+ },
+ {
+  "id": "B20-explainer-disclosure-line",
+  "sketch_no": 9,
+  "decision": "B20",
+  "move": 6,
+  "title": "B20, option 2: one line on the explainer’s front",
+  "today": [
+   {
+    "file": "img/20261209_B20-Explainer-Front-Today.webp",
+    "label": "Today, the explainer’s front",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Today’s front of the explainer “Open primaries, explained.”: the masthead, the kicker “Explainer · Reform 101”, the headline, three blocks, the bill tracker and the ask card. No line says who at Oath & Action works on the campaign."
+   },
+   {
+    "file": "img/20261209_B20-Explainer-Head-Today.webp",
+    "label": "Today, the head at true size",
+    "px": [
+     1400,
+     380
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 190 px crop of the page from 60 px across and 40 px down",
+    "alt": "The head of today’s front at true size: the masthead, a rule, “Explainer · Reform 101” alone on its row, then the headline."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B20-Explainer-Front-Option-2.webp",
+    "label": "Option 2: one line that says so",
+    "px": [
+     1088,
+     1408
+    ],
+    "shown_at": "half its pixels: two-thirds of true size, the US Letter page 544 by 704 px",
+    "alt": "Studio sketch of the front with one new line on the kicker’s row, set to the right: “[Editor’s name] works on this campaign as [role]. Read the bio.” Nothing else on the page moves."
+   },
+   {
+    "file": "img/20261209_B20-Explainer-Head-Option-2.webp",
+    "label": "Option 2, the head at true size",
+    "px": [
+     1400,
+     380
+    ],
+    "shown_at": "half its pixels: true size, a 700 by 190 px crop of the page from 60 px across and 40 px down",
+    "alt": "The head of the proposed front at true size: on the row of “Explainer · Reform 101”, at the right, the line “[Editor’s name] works on this campaign as [role]. Read the bio.” in the caption style."
+   }
+  ],
+  "caption": "Studio sketch. B20 is Dustin’s alone. This draws option 2 of four: the piece says so in one line, with that person’s role and a link to their bio. The line has no approved words. The name and the role stand in brackets, waiting for Dustin’s words, and the sentence around them is a plain stand-in. The studio recommends option 4.",
+  "alt_today": "Today’s front of the explainer and its head at true size: the kicker “Explainer · Reform 101” stands alone on its row, and no line names an editor’s role in the campaign.",
+  "alt_proposed": "Studio sketch of the front and its head at true size, with one new line at the right of the kicker’s row: “[Editor’s name] works on this campaign as [role]. Read the bio.”",
+  "how_made": "The kit’s own print-piece renderer in the scratch copy, with the line added by a flag; A45 built by the kit’s command with no fault. The whole pages are the kit’s proofs resampled to two-thirds; the crops are the proofs’ own pixels. Today’s is the repository’s export.",
+  "fits": "Yes. The explainer’s front carries no byline, so the line stands in the caption style on the kicker’s row, set to the right edge of the twelve columns. On paper “Read the bio.” would need the bio’s address beside it.",
+  "findings": [
+   "FE11-01"
   ]
  }
 ]
