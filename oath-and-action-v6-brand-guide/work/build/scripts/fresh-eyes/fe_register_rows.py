@@ -4,9 +4,10 @@ Usage, from the project folder:
   python3 -I work/build/scripts/fresh-eyes/fe_register_rows.py [--dry]
 
 Reads work/handoffs/fresh-eyes/20261209_Synthesis-Map.json and the report's "Today and proposed, in brief" table, and
-writes one section at the end of work/ledger/20261116_Deferred-Fixes-Register.md: one row for each named decision
+writes one section of work/ledger/20261116_Deferred-Fixes-Register.md (at its end on the first run): one row for each named decision
 (codes FE-B01 to FE-B39 and FE-C1 to FE-C6, so they never repeat an earlier board's B1), and one row for each finding
-the plan does not put in a named decision. A second run replaces the section it wrote. No earlier row changes.
+the plan does not put in a named decision. A second run replaces the section it wrote, from its heading to the next line
+that starts with "## ", and keeps every section before and after it byte for byte.
 """
 import json
 import re
@@ -40,6 +41,42 @@ def answered(b):
         return 'Locked identity, approved by name (DR-467); the original stays in force until the proposed master is built and proved', f'Approved December 10; open, {APPLY[b]}'
     return 'Approved work, approved by name (DR-466); the apply pass makes it', f'Approved December 10; open, {APPLY[b]}'
 HOLD = {'17': 'Open, Phase 5 (chat 17)', 'R': 'For relaunch', 'V': 'For the atlas V7.1 list', 'P': 'Open (waits on a printed proof)'}
+# Apply 1's outcomes, December 10 (DR-470 to DR-473): a row named here takes this status; every other row keeps the status above
+MADE = 'Made in Apply 1, December 10'
+APPLY1 = {
+    # the named decisions
+    'FE-B11': 'Made in Apply 1 in part: Rule 13.8’s row and H03’s sentence are made; the first labels on the brief, the explainer and the poster go to Apply 3 (DR-470, A1-ED-10)',
+    'FE-B12': 'Made in Apply 1 in part: the vocabulary sheet’s fifth part, the eleventh question, the new plate, the opener’s pair and the word fixes in chapters 11, 15 and 24 are made; “The atlas’s words” on A16 and the stepper’s step 1 go to Apply 2 (DR-470)',
+    'FE-B14': MADE,
+    'FE-B15': MADE,
+    'FE-B17': 'Made in Apply 1 in part: chart S03’s key and headings, Rule 13.11’s plate and the sentence in S03’s and S08’s reading guides are made; chart S08’s key and its table’s Direction column go to chat 17 (A1-DV-1, A1-DV-4); chart S09 prints no direction and takes no change (A1-DV-2)',
+    'FE-B18': 'Made in Apply 1 in part: H12’s three sentences, the tracker’s name and deck in chapter 01 (DR-473), chart S30’s four labels and chart S02’s note are made; the tracker’s name on A06 and the sentence on how the bill came to hold both parts go to Apply 2 (DR-470, A1-ED-17); the other short titles wait on Dustin’s word on the Apply 1 board (A1-ED-18)',
+    'FE-B19': 'Made in Apply 1 in part: chart S27’s title and first note are made; chart S10’s title with S39’s and S76’s note with the LinkedIn card go to Apply 2, chart S106’s reading guide to Apply 3 (DR-470), and chart S25’s title to chat 17 (DR-466)',
+    'FE-B21': 'Rule rows made in Apply 1; the titles, chat 17',
+    'FE-B33': MADE,
+    'FE-B37': 'Built in Apply 1; waits on Dustin’s word on the Apply 1 board',
+    # the two answers already given
+    'FE13-02': MADE,
+    'FE13-04': 'Builders line made in Apply 1; the two file types, Apply 2',
+    # package A, moved by Dustin (DR-470, DR-471)
+    'FE12-17': 'Open, Apply 2',
+    'FE10-13': 'Open, Apply 2',
+    'FE5-21': 'Open, chat 17',
+    # package A, no part made in Apply 1 (the main session's call D5-66)
+    'FE13-17': 'Open, Apply 2: no part made in Apply 1, since the kit’s check refuses the one legend line and the stroke and the band live in kit files (D5-66, A1-EC-1 to A1-EC-3)',
+    # package A, made in part or in a nearest form
+    'FE1-11': 'Made in Apply 1 in part: built in a nearest form, with B standing on the rule that opens Contents and 79 px of it on a 1440 by 900 px first screen (D5-46, D5-61, A1-ES-11); nothing is left to make, and it is for Dustin’s eye on the Apply 1 board',
+    'FE5-22': 'Made in Apply 1 in part: built in a nearest form, the sentence counting “what our atlas itself holds” (D5-51); nothing is left to make',
+    'FE6-13': 'Made in Apply 1 in part: the link is made, and the fold is built in a nearest form, a crop in place where the finding asked for first screens at the six sizes (D5-38); nothing is left to make',
+    'FE11-16': 'Made in Apply 1 in part: the kit’s rotation log is made; the line for chapter 28’s checklist goes to chat 18 (RL-A1-7), and four coalition cells rest on the research lead’s reading until Phase 5 (RL-A1-6)',
+    'FE11-17': 'Made in Apply 1 in part: the source line prints the form the research lead read in full; the institute’s list of funders waits for a person to read its page (RL-A1-4)',
+    'FE13-15': 'Made in Apply 1 in part: built in a nearest form, a span that does not wrap where the finding asked for U+00A0 (A1-ED-15); nothing is left to make, and it is for Dustin’s eye on the Apply 1 board',
+    'FE13-19': 'Made in Apply 1 in part: built in a nearest form, with whole names, a floor on the words column and the plate’s breakout where the finding gave nowrap alone (D5-151); nothing is left to make',
+}
+for k in ['FE2-09', 'FE2-12', 'FE2-13', 'FE2-14', 'FE2-15', 'FE2-26', 'FE3-20', 'FE3-21', 'FE4-15', 'FE4-17', 'FE4-18', 'FE6-07', 'FE6-19', 'FE6-22',
+          'FE6-23', 'FE6-25', 'FE6-28', 'FE6-29', 'FE7-14', 'FE7-17', 'FE8-10', 'FE8-18', 'FE10-03', 'FE10-04', 'FE10-14', 'FE10-15', 'FE10-17',
+          'FE10-21', 'FE11-07', 'FE11-09', 'FE12-11', 'FE13-03', 'FE13-06', 'FE13-07', 'FE13-09', 'FE13-18']:
+    APPLY1[k] = MADE
 
 
 def cell(s, n=260):
@@ -61,7 +98,7 @@ def main():
     L = [HEAD, '',
          'Thirteen outside reviewers read the whole rebuild between Gate 4 and Phase 5’s first chat (DR-458). Their findings are in `work/handoffs/fresh-eyes/`, one review for each of FE1 to FE13, and '
          '`work/handoffs/fresh-eyes/20261209_Synthesis-Map.json` gives each finding its full words and its place in the plan. The plan is `work/ledger/20261209_Fresh-Eyes-Elevation-Report.md`. '
-         'Dustin answered on December 10 (DR-465 to DR-469 in the decision log). Nothing below has been made yet: the apply chats make each approved row and mark it here. The decisions carry the codes FE-B01 to FE-B39 and FE-C1 to FE-C6 here, so they never repeat an earlier board’s B1.', '',
+         'Dustin answered on December 10 (DR-465 to DR-469 in the decision log). Apply 1 made its rows on December 10, 2026 and marked each here; Apply 2 and Apply 3 make the rest and mark theirs. The decisions carry the codes FE-B01 to FE-B39 and FE-C1 to FE-C6 here, so they never repeat an earlier board’s B1.', '',
          '### The named decisions', '', '| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |', '|---|---|---|---|---|---|---|']
     for b, v in d['bundles'].items():
         today, prop = brief.get(b, ('See the report’s section 5', 'See the report’s section 5'))
@@ -70,7 +107,7 @@ def main():
             f0 = d['findings'][v['members'][0]]
             today, prop = cell(f0['meets'], 240), cell(f0['elevation'], 240)
         L.append(f'| FE-{b} | Fresh-eyes panel: {", ".join(v["members"])} | {cell(v["names"], 200)} | {cell(today)} | {cell(v["title"] + ". " + prop, 300)} | '
-                 f'{answered(b)[0]} | {answered(b)[1]} |')
+                 f'{answered(b)[0]} | {APPLY1.get("FE-" + b, answered(b)[1])} |')
     L += ['', '### The findings outside the named decisions', '', '| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |', '|---|---|---|---|---|---|---|']
     for i in sorted(d['findings'], key=key):
         f = d['findings'][i]
@@ -80,6 +117,7 @@ def main():
         who = i.split('-')[0]
         why = WHY.get(o) or f['note']
         status = HOLD[f['bundle']] if o == 'H' else STATUS[o]
+        status = APPLY1.get(i, status)
         L.append(f'| {i} | Fresh-eyes panel, the {ROLE[who]} | {cell(f["where"], 150)} | {cell(f["meets"], 220)} | {cell(f["note"] or f["elevation"], 240)} | {cell(why, 240)} | {status} |')
     L += ['', '### The register analyst’s triage of the 381 rows that stood before this review', '',
           'FE13 gave each standing row one outcome, with its proof or reason and a decision number: 99 already fixed, 35 to elevate now (they feed FE13-01 to FE13-19 above), 142 for the finishing pass, 74 to decline and 31 that need Dustin’s word, 18 of them the relaunch checklist. '
@@ -87,9 +125,13 @@ def main():
     block = '\n'.join(L)
     t = open(REG, encoding='utf-8').read()
     i = t.find(HEAD)
+    after = ''
     if i >= 0:
+        # replace this section alone: from its heading to the next line that starts with "## ", or to the end of the file
+        m = re.search(r'^## ', t[i + len(HEAD):], re.M)
+        after = t[i + len(HEAD) + m.start():] if m else ''
         t = t[:i].rstrip('\n') + '\n'
-    out = t.rstrip('\n') + '\n\n' + block
+    out = t.rstrip('\n') + '\n\n' + block + ('\n' + after if after else '')
     rows = sum(1 for l in L if l.startswith('| FE'))
     print(f'{rows} rows: {sum(1 for l in L if l.startswith("| FE-"))} decisions, {rows - sum(1 for l in L if l.startswith("| FE-"))} findings; em dashes {block.count(chr(0x2014))}')
     if '--dry' not in sys.argv:

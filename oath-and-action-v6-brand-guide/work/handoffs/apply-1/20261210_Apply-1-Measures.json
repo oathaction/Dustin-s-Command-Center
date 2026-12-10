@@ -2261,6 +2261,51 @@
     "front matter and part openers": 4596,
     "head and shell": -518
    }
+  },
+  {
+   "time": "2026-12-10T05:55:25Z",
+   "label": "weigh-in 5: after the kit's run orders; the page for the closing check",
+   "commit": "1f6341a0",
+   "exit": 0,
+   "warnings": 0,
+   "rules": 466,
+   "specimens_placed": 889,
+   "page_bytes": 15419889,
+   "net_bytes": 19736,
+   "under_16_mb": 580111,
+   "chapters_moved": {
+    "01": -4478,
+    "02": 10681,
+    "03": 273,
+    "04": 171,
+    "05": 153,
+    "06": 132,
+    "07": 102,
+    "08": 41,
+    "09": 62,
+    "10": -7142,
+    "11": 6352,
+    "12": -931,
+    "13": -1253,
+    "14": 2723,
+    "15": -10588,
+    "16": -129,
+    "17": 9,
+    "18": 849,
+    "19": -6438,
+    "20": 2912,
+    "21": 3879,
+    "22": 69,
+    "23": 122,
+    "24": 2545,
+    "25": -53,
+    "26": 12933
+   },
+   "parts_moved": {
+    "appendix": 99,
+    "front matter and part openers": 4596,
+    "head and shell": -518
+   }
   }
  ]
 }
