@@ -27,6 +27,11 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by EA, Enginee
 - 17:33 UTC, the last short turn: the editor's set 3 is typed. A2 as revised (Rule 21.1's Locator row), A4 and A17 as corrected, A43 (the How to read extra's two captions and its alt), A44 to A46 (six frame alts), A47 (Rule 21.3's caption), A48 (Rule 18.24's sentence on the target, its anatomy line, its Target row, and `oa.size.target.touch` in its tokens) and A49 (the comment in `c-18-id-chip.css`). A50 asks for no change, and A37 is withdrawn, so the read-aloud line stays as it was. Chapter 18's two generators ran, then chapter 21's run order: 0 kit faults, the atlas test 1,408 PASS and 0 FAIL, its self-test PASS. Against the last commit only the six atlas HTML exports moved, in their style text (my comment and the website's own style, which is EW's); no capture moved. Against f2c641cf the compare still reads 1 same, 25 moved. Files that moved in this turn: `phase4_ch21_build.py`, `stage_c_ch18_build.py`, `c-18-id-chip.css`, `chapters/21-atlas.json`, `specimens/manifest-atlas.json`, `chapters/18-components.json`, the ten atlas plates with `atlas-test.json`, the exports manifest and the six atlas HTML exports.
 - **EA: all done, 17:35 UTC.**
 
+- **B38, the design director's three fixes from the look: done, 18:14 UTC.** Files that moved: `work/build/guide/shell/guide-shell.css`, `work/build/guide/code/c-24-report-reader.css`, `work/build/guide/code/c-18-report-reader.css`. Chapter 24's run order ran (A44 alone exit 0, A03, the generator before and after) and A44's 22 exports print “same”; no chapter 24 output moved.
+  - F2: the rule down each side was the stage's own keyline. Its two shadows were the stage's size, and the column starts on a fraction of a pixel, so each shadow showed as a faint line at the stage's sides (181, 180, 178 at x 287 and 172, 172, 172 at x 1153). The shadows are now one hairline narrower at each side and moved two hairlines up and down. On the rebuilt page the column at x 1153 is Newsprint and the column at x 287 reads 215, 213, 206, five levels from Newsprint, which I could not see in the picture.
+  - F3: the label takes `white-space:nowrap;flex:none` and, under 48em, the select's holder `flex:1 1 0;min-width:0`. At 360 px the label is 79 by 21 px on one line and the select 241 px; at 390 px the select is 263 px.
+  - F4: chapter 18's select takes `width:auto;min-width:240px;max-width:100%`. At 1440 and 390 px it is 309 px wide and holds its longest name, “1 Where the money comes from”, whole. **At 360 px it does not:** the reader there is 296 px wide, the select fills it, and the longest name still wants 13 px more than the 242 px the select has for words.
+
 ## Contracts
 
 **W-EA1, for EW: the kit's pruning step, to take about 23,000 characters out of two crop frames. A patch for `work/build/app-kit/oa-app.mjs`; I did not edit the file.**
@@ -163,6 +168,8 @@ Rule 18.21's control is the four-page reader of chapter 18 (`c-18-report-reader`
 - the editor's set 3 (A2, A4, A17, A43 to A47, A48, A49): +1,367 bytes in 7 changed file(s) (EA). `21-atlas.json` +161, `manifest-atlas.json` +97, `18-components.json` +300, `c-18-id-chip.css` -15, A11's plate +558, A20's +268, A16's -2.
 - EA in all, by the ledger's rows: the atlas and its words +24,577; B38 +18,225.
 
+- B38, the design director's fixes F2, F3 and F4: +449 bytes in 3 changed file(s) of 12 named (EA). `guide-shell.css` +340, `c-24-report-reader.css` +52, `c-18-report-reader.css` +57.
+
 ## Moved exports
 
 Compared with f2c641cf by `apply_export_compare.py --only Atlas-` at 16:53 UTC: 1 same, 25 moved, 0 new, 0 gone, of 26 files. The tool gives no pixel boxes where a picture's height changed, so the regions below are from my own row comparer (`S/a2/EA/tools/band_diff.py`, results in `S/a2/EA/bands.txt`), which matches the rows that are the same in both pictures, in order, and prints each band that is not.
@@ -211,6 +218,8 @@ B38, compared at 17:09 UTC with `--only Research-Brief`: 22 same, 0 moved, 0 new
 - B38 on the built guide page (`S/a2/EA/tools/b38_page.cjs`, on a strict build to scratch; the build's only warnings are plates older than an input and three of chapter 20's, none mine): the figures under Status at 1440, 1024 and 390 px; Next page, Tab to Go to page, a choice of page 16, Right and Enter in the toolbar, Full size and Next page at full size, each with the status line it should give. By eye: one picture, Full size at 1440 px after Next page, with page 17 whole at true size and the two rows of controls at the window's foot. Every chapter opener's frame and stage box against `S/build0/guide.html` at the three widths: 26 openers, one moved.
 
 - The last turn: `stage_c_ch18_build.py` and `stage_c_ch18_anatomy_build.py`, then chapter 21's run order at 17:32 UTC (0 faults; 1,408 PASS, 0 FAIL; self-test PASS); `git status` on the exports (six atlas HTML files, no capture); the compare against f2c641cf (1 same, 25 moved). W-EA1's function on the two pair frames, as its table gives.
+
+- The three fixes, on a strict page build to scratch at 1440, 390 and 360 px (`S/a2/EA/tools/b38_fix.cjs`, `edge.cjs`): the figures under Status; no sideways scroll at any of the three; by eye, one sheet with the opener at 390 and 1440 px and chapter 18's reader at 1440 px. The build's warnings are stale plates and other owners' generators.
 
 ## Not tested
 

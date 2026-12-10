@@ -191,10 +191,10 @@
   "work/build/app-kit/plates/social-post.css": 0,
   "work/build/app-kit/plates/document.css": 4591,
   "work/build/app-kit/plates/substack.css": 7092,
-  "work/build/guide/code/c-24-report-reader.css": 15429,
+  "work/build/guide/code/c-24-report-reader.css": 15481,
   "work/build/guide/code/c-24-report-reader.html": 4280,
   "work/build/guide/code/c-24-report-reader.js": 14591,
-  "work/build/guide/code/c-18-report-reader.css": 9662,
+  "work/build/guide/code/c-18-report-reader.css": 9719,
   "work/build/guide/code/c-18-report-reader.html": 5747,
   "work/build/guide/code/c-18-report-reader.js": 2862,
   "work/build/guide/code/c-18-report-reader.keys.json": 2949,
@@ -233,7 +233,7 @@
   "work/build/guide/specimens/s-23-11-failure.html": 2422,
   "work/build/guide/specimens/s-23-13-failure.html": 7814,
   "work/build/guide/specimens/s-23-14-failure.html": 2503,
-  "work/build/guide/shell/guide-shell.css": 96232,
+  "work/build/guide/shell/guide-shell.css": 96572,
   "work/build/guide/specimens/s-23-files.html": 13680,
   "work/build/guide/specimens/s-23-captions.html": 5057,
   "work/build/guide/specimens/s-16-11-correct.html": 2894,
@@ -1597,6 +1597,29 @@
      "after": 36835
     }
    ]
+  },
+  {
+   "time": "2026-12-10T18:14:06Z",
+   "owner": "EA",
+   "label": "B38, the design director's fixes F2, F3 and F4",
+   "bytes": 449,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 96232,
+     "after": 96572
+    },
+    {
+     "path": "work/build/guide/code/c-24-report-reader.css",
+     "before": 15429,
+     "after": 15481
+    },
+    {
+     "path": "work/build/guide/code/c-18-report-reader.css",
+     "before": 9662,
+     "after": 9719
+    }
+   ]
   }
  ],
  "pages": [
@@ -1672,6 +1695,37 @@
    },
    "parts_moved": {
     "head and shell": 360
+   }
+  },
+  {
+   "time": "2026-12-10T18:14:55Z",
+   "label": "all built but B03; EA and EM done",
+   "commit": "82ae5a23",
+   "exit": 1,
+   "warnings": 145,
+   "rules": 466,
+   "specimens_placed": 889,
+   "page_bytes": 15539558,
+   "net_bytes": 139405,
+   "under_16_mb": 460442,
+   "chapters_moved": {
+    "01": 287,
+    "02": 186,
+    "08": 455,
+    "12": 217,
+    "14": 145,
+    "16": -2893,
+    "17": 911,
+    "18": 7955,
+    "20": 43095,
+    "21": 6723,
+    "22": 77,
+    "23": 35098,
+    "24": 27196,
+    "26": -137
+   },
+   "parts_moved": {
+    "head and shell": 456
    }
   }
  ]
