@@ -450,7 +450,7 @@
    },
    "correct": {
     "specimen": "s-26-token-table",
-    "caption": "Every token in tokens.json, version 6.0.0-gate3.2. Search, then copy a name."
+    "caption": "Every token in tokens.json, version 6.0.0-gate3.3. Search, then copy a name."
    },
    "failure": {
     "specimen": "s-26-7-failure",
@@ -484,7 +484,7 @@
    "rule": [
     "tokens.css and tokens.json carry one version number, in three parts. A renamed or removed token, or a changed palette color, raises the first part, and may break a page. A new token, or a changed value that still passes its contrast, raises the second. A change to descriptions alone raises the third.",
     "A replaced token keeps its old CSS name as an alias for one more release of the second part, marked as deprecated, so a page that reads it keeps working while you move it. Every version comes with a change note: its date, the tokens it touches, what changed and why.",
-    "The files in this draft carry <code>6.0.0-gate3.2</code>. The part after the hyphen marks a draft before 6.0.0, the first release. Since 6.0.0-gate2.8, <code>--oa-color-state-error-mark</code> is the deprecated old name of <code>--oa-color-state-error-bar</code>, and it leaves with 6.1.0."
+    "The files in this draft carry <code>6.0.0-gate3.3</code>. The part after the hyphen marks a draft before 6.0.0, the first release. Since 6.0.0-gate2.8, <code>--oa-color-state-error-mark</code> is the deprecated old name of <code>--oa-color-state-error-bar</code>, and it leaves with 6.1.0."
    ],
    "downloads": [
     "tokens.css",
@@ -499,7 +499,7 @@
    },
    "correct": {
     "specimen": "s-26-8-correct",
-    "caption": "The change note for 6.0.0-gate3.2, as tokens.json records it."
+    "caption": "The change note for 6.0.0-gate3.3, as tokens.json records it."
    },
    "failure": {
     "specimen": "s-26-8-failure",
