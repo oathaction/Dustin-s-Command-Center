@@ -41,8 +41,8 @@
   "appendix": 130482
  },
  "last_seen": {
-  "work/build/guide/chapters/26-tokens.json": 29948,
-  "work/build/guide/specimens/manifest-tokens.json": 11166,
+  "work/build/guide/chapters/26-tokens.json": 30138,
+  "work/build/guide/specimens/manifest-tokens.json": 11409,
   "work/build/guide/specimens/s-26-8-correct.html": 2104,
   "work/build/guide/specimens/s-11-marks-drawn.html": 6089,
   "work/build/guide/specimens/s-19-criteria.html": 47887,
@@ -63,7 +63,7 @@
   "work/build/chart-kit/specs/s02.json": 8107,
   "work/build/chart-kit/specs/s27.json": 6749,
   "work/build/guide/specimens/manifest-systems.json": 91342,
-  "work/build/guide/specimens/s-26-token-table.html": 382677,
+  "work/build/guide/specimens/s-26-token-table.html": 381158,
   "work/build/guide/chapters/01-purpose.json": 56035,
   "work/build/guide/chapters/02-voice.json": 41033,
   "work/build/guide/specimens/manifest-editor.json": 68073,
@@ -303,8 +303,11 @@
   "work/build/guide/specimens/s-11-16-correct.html": 6954,
   "work/build/guide/specimens/s-11-16-failure.html": 4120,
   "work/build/guide/shell/guide-shell.css": 91571,
-  "work/build/guide/shell/guide-shell.js": 50341,
-  "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144
+  "work/build/guide/shell/guide-shell.js": 50397,
+  "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
+  "work/build/guide/specimens/s-26-opener.html": 10832,
+  "work/build/guide/specimens/s-26-5-correct.html": 4453,
+  "work/build/guide/specimens/s-26-5-failure.html": 2324
  },
  "rows": [
   {
@@ -1542,6 +1545,81 @@
      "path": "work/build/guide/shell/fixtures/where-to-start-demo.json",
      "before": 1627,
      "after": 2144
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:41:22Z",
+   "owner": "ES",
+   "label": "the same two shell files after 03:07 UTC: FE6-23's rule, the code plate's link, the second Escape, the frames sized twice on release",
+   "bytes": 56,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.js",
+     "before": 50341,
+     "after": 50397
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:43:09Z",
+   "owner": "EC",
+   "label": "B37, FE6-24: the token table's Copy hands over the short name (287 rows), with its line in the pressed row and the sentence above the table",
+   "bytes": -1519,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-token-table.html",
+     "before": 382677,
+     "after": 381158
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:43:09Z",
+   "owner": "EC",
+   "label": "B37, FE6-26: chapter 26's opener as five selects with its answer lines and Copy",
+   "bytes": 9270,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 1562,
+     "after": 10832
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:43:09Z",
+   "owner": "EC",
+   "label": "B37, FE6-27: Rule 26.5's plates print the six font rules in place of the font service's link",
+   "bytes": 2100,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-5-correct.html",
+     "before": 2335,
+     "after": 4453
+    },
+    {
+     "path": "work/build/guide/specimens/s-26-5-failure.html",
+     "before": 2342,
+     "after": 2324
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T03:43:09Z",
+   "owner": "EC",
+   "label": "B37: chapter 26's words (Rules 26.5 and 26.7) and its manifest",
+   "bytes": 433,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/26-tokens.json",
+     "before": 29948,
+     "after": 30138
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-tokens.json",
+     "before": 11166,
+     "after": 11409
     }
    ]
   }

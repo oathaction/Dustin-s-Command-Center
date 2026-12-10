@@ -1,0 +1,1701 @@
+{
+ "about": "The Apply 1 board’s manifest: its cards, their words and their pictures. Written by the design director; read by apply1_board_build.py and, for the pictures, by apply1_board_shots.cjs. A view names one picture before (from version 21’s build) and one after (from the build of record), each as a shot of the guide’s page; null means no picture on that side.",
+ "date": "20261210",
+ "reply": "Apply 1: by name, B37 as built: yes; Rule 14.20 takes Rule 14.10’s words: yes; and the short titles as recommended.",
+ "cards": [
+  {
+   "id": "b37",
+   "panel": "decide",
+   "n": 1,
+   "title": "B37 as built: chapter 26 hands over the name it teaches",
+   "codes": [
+    "B37",
+    "FE6-24",
+    "FE6-26",
+    "FE6-27"
+   ],
+   "text": [
+    "Your answer on the fresh-eyes board said this chat shows you the drawing before it lands. The opener’s five boxes are now five choices a builder can change, and the line under them gives the token to write, the class that sets its ground, its color and its contrast, with a Copy button.",
+    "In the token table, Copy now hands over the short name for a token that names a surface, and the status line says which class to set. Rules 26.5 and 06.10 tell a product to serve the package’s own font files and give the rules to copy.",
+    "B37 sits in commits of its own, so a no takes it out and leaves the rest of Apply 1 as it is."
+   ],
+   "views": [
+    {
+     "name": "Ch26-Opener",
+     "w": 1440,
+     "h": 900,
+     "label": "Chapter 26’s opener at 1440 px, as it opens",
+     "before": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4
+     },
+     "after": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4
+     },
+     "alt_before": "Today’s opener at 1440 px: the line “Five steps to a token, for a caption on a Charcoal panel”, five boxes numbered 1 to 5 (Surface, Charcoal; Role, Text; Emphasis, Secondary; State, None; Component, None), and the line “The token: --oa-color-text-secondary, Dim Newsprint on Charcoal, 7.26 to 1”."
+    },
+    {
+     "name": "Ch26-Opener",
+     "w": 390,
+     "h": 844,
+     "label": "The opener at 390 px, as it opens",
+     "before": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4,
+      "fresh": true
+     },
+     "after": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4,
+      "fresh": true
+     }
+    },
+    {
+     "name": "Ch26-Opener-Changed",
+     "w": 1440,
+     "h": 900,
+     "label": "The opener after a builder chooses Prussian, State and Warning",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4,
+      "steps": [
+       {
+        "select": [
+         "#c26o-1",
+         {
+          "label": "Prussian"
+         }
+        ],
+        "wait": 500
+       },
+       {
+        "select": [
+         "#c26o-2",
+         {
+          "label": "State"
+         }
+        ],
+        "wait": 500
+       },
+       {
+        "select": [
+         "#c26o-4",
+         {
+          "label": "Warning"
+         }
+        ],
+        "wait": 1200
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ch26-Opener-Changed",
+     "w": 390,
+     "h": 844,
+     "label": "The same choice at 390 px",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4,
+      "steps": [
+       {
+        "select": [
+         "#c26o-1",
+         {
+          "label": "Prussian"
+         }
+        ],
+        "wait": 500
+       },
+       {
+        "select": [
+         "#c26o-2",
+         {
+          "label": "State"
+         }
+        ],
+        "wait": 500
+       },
+       {
+        "select": [
+         "#c26o-4",
+         {
+          "label": "Warning"
+         }
+        ],
+        "wait": 1200
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ch26-Opener-Copied",
+     "w": 390,
+     "h": 844,
+     "label": "The opener at 390 px after Copy is pressed",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-26-opener",
+      "pad": 4,
+      "steps": [
+       {
+        "click": "#fig-s-26-opener .c26o-copy",
+        "wait": 900
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ch26-Copy-Row",
+     "w": 1440,
+     "h": 900,
+     "label": "The token table’s row for the secondary text color on Charcoal, after Copy is pressed",
+     "before": {
+      "sel": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\"))",
+      "pad": 6,
+      "steps": [
+       {
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "wait": 500
+       },
+       {
+        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
+        "wait": 700
+       }
+      ]
+     },
+     "after": {
+      "sel": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\"))",
+      "pad": 6,
+      "steps": [
+       {
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "wait": 500
+       },
+       {
+        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
+        "wait": 700
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ch26-Copy-Status",
+     "w": 1440,
+     "h": 900,
+     "label": "The table’s status line after the same press",
+     "before": {
+      "sel": "#fig-s-26-token-table .tt-find",
+      "pad": 6,
+      "steps": [
+       {
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "wait": 500
+       },
+       {
+        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
+        "wait": 700
+       }
+      ]
+     },
+     "after": {
+      "sel": "#fig-s-26-token-table .tt-find",
+      "pad": 6,
+      "steps": [
+       {
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "wait": 500
+       },
+       {
+        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
+        "wait": 700
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ch26-Fonts-Row",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 26.5’s Fonts row",
+     "before": {
+      "sel": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\"))",
+      "pad": 6
+     },
+     "after": {
+      "sel": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\"))",
+      "pad": 6
+     }
+    },
+    {
+     "name": "Ch26-Fonts-Plate",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 26.5’s correct plate, the head of a page",
+     "before": {
+      "sel": "#fig-s-26-5-correct",
+      "pad": 4,
+      "maxh": 1500
+     },
+     "after": {
+      "sel": "#fig-s-26-5-correct",
+      "pad": 4,
+      "maxh": 1500
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch06-Fonts-Rule",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 06.10’s text",
+     "before": {
+      "sel": "#rule-06-10 .rule-body",
+      "pad": 6
+     },
+     "after": {
+      "sel": "#rule-06-10 .rule-body",
+      "pad": 6
+     }
+    }
+   ],
+   "bytes_label": "B37"
+  },
+  {
+   "id": "r1420",
+   "panel": "decide",
+   "n": 2,
+   "title": "Rule 14.20 follows Rule 14.10",
+   "codes": [
+    "B21"
+   ],
+   "text": [
+    "B21 moved the window’s reason from the measure line to the notes in Rules 14.2 and 14.10. Rule 14.20 says the same thing in its own words, and your answer did not name it. Chat 17 makes the change with the chart pass if you say yes."
+   ],
+   "words": [
+    {
+     "where": "Rule 14.20, its rule text",
+     "before": "Choose the two years for a reason the measure line states, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10).",
+     "after": "Choose the two years for a reason the notes state, and when a longer record would change how a reader sees the move, give that record in a note (Rule 14.10)."
+    }
+   ],
+   "views": []
+  },
+  {
+   "id": "titles",
+   "panel": "decide",
+   "n": 3,
+   "title": "The other short titles (DR-473)",
+   "codes": [
+    "DR-473",
+    "B18"
+   ],
+   "text": [
+    "House rule H12 now reads: “A bill’s or a law’s short title is the name its sponsors chose. Give the number and say in plain words what the measure does. Print the short title once, as the measure’s own title, when a reader would search for it.” The editor read every place in chapters 01 to 26 where a short title prints. Three groups changed in this chat. The fifteen below did not.",
+    "The studio recommends that rows 1 to 5, 7 and 8 follow H12’s new sentence in the chat that opens each: H.R. 7008 in chapters 01, 02 and 20 and the carousel’s law in Apply 2, with FE1-13 and B08; charts S01, S61 and S62 in chat 17. Rows 6 and 9 to 15 stand: a hearing’s subject as its report names it, a law quoting its own title, the atlas’s own words (DR-37), formal titles after a number, and citations."
+   ],
+   "table_from": "editor:dr473",
+   "views": []
+  },
+  {
+   "id": "front",
+   "panel": "reader",
+   "title": "The front pages",
+   "codes": [
+    "B15",
+    "FE1-11",
+    "FE12-11",
+    "FE13-01",
+    "FE13-11",
+    "FE1-18",
+    "DR-472"
+   ],
+   "text": [
+    "The cover’s paragraph now opens by saying what Oath & Action is. Ampersand B stands at the cover’s foot in Charcoal, cropped by the rule that opens Contents, with a quarter of its height under the rule and its beak whole.",
+    "B draws on windows 1440 px wide or wider. On a 1440 by 900 px first screen none of it shows: it arrives with the first scroll. On a taller window its top shows on the first screen. Under 1440 px the cover is today’s with the new sentence.",
+    "The colophon gains the row “Editorial commitment”. Where to start gains a fourth route, for a writer, and the newcomer’s steps take a new order."
+   ],
+   "views": [
+    {
+     "name": "Cover-First-Screen",
+     "w": 1440,
+     "h": 900,
+     "label": "The cover’s first screen at 1440 by 900 px",
+     "before": {},
+     "after": {},
+     "alt_before": "Today’s first screen at 1440 by 900 px: the masthead with its eight part links, the chapter list at the left, the wordmark, “Brand Guide, Edition 06”, the tagline “A country that answers to its people.” in large type, the pillar row and the first lines of a paragraph that begins “This guide holds the rules”. The right two fifths of the cover are empty."
+    },
+    {
+     "name": "Cover-First-Screen",
+     "w": 1728,
+     "h": 1117,
+     "label": "The first screen at 1728 by 1117 px",
+     "before": {},
+     "after": {}
+    },
+    {
+     "name": "Cover-First-Screen",
+     "w": 390,
+     "h": 844,
+     "label": "The first screen at 390 by 844 px",
+     "before": {},
+     "after": {}
+    },
+    {
+     "name": "Cover-Foot",
+     "w": 1440,
+     "h": 900,
+     "label": "The cover’s foot at 1440 px, with the rule that opens Contents",
+     "before": {
+      "at": "#contents",
+      "offset": 560
+     },
+     "after": {
+      "at": "#contents",
+      "offset": 560
+     }
+    },
+    {
+     "name": "Cover-Foot",
+     "w": 390,
+     "h": 844,
+     "label": "The cover’s foot at 390 px",
+     "before": {
+      "at": "#contents",
+      "offset": 520
+     },
+     "after": {
+      "at": "#contents",
+      "offset": 520
+     }
+    },
+    {
+     "name": "Colophon",
+     "w": 1440,
+     "h": 900,
+     "label": "The colophon’s first rows",
+     "before": {
+      "sel": "#colophon .colophon-list",
+      "pad": 8,
+      "maxh": 380
+     },
+     "after": {
+      "sel": "#colophon .colophon-list",
+      "pad": 8,
+      "maxh": 380
+     }
+    },
+    {
+     "name": "Where-To-Start",
+     "w": 1440,
+     "h": 900,
+     "label": "Where to start at 1440 px",
+     "before": {
+      "sel": "#start",
+      "pad": 8,
+      "maxh": 1700
+     },
+     "after": {
+      "sel": "#start",
+      "pad": 8,
+      "maxh": 1700
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Where-To-Start",
+     "w": 390,
+     "h": 844,
+     "label": "Where to start at 390 px, its first two screens",
+     "before": {
+      "sel": "#start",
+      "pad": 0,
+      "maxh": 1688
+     },
+     "after": {
+      "sel": "#start",
+      "pad": 0,
+      "maxh": 1688
+     },
+     "dsf": 1
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "panel": "reader",
+   "title": "The guide’s own search, the folds and the load",
+   "codes": [
+    "B33",
+    "FE6-04",
+    "FE6-05",
+    "FE6-13"
+   ],
+   "text": [
+    "The guide has its own search, “Find a rule”, in the masthead from 1024 px and at the top of the phone menu. It builds its list when the page loads, from the rule headings and token names already on the page.",
+    "In chapters 20 and 21 each full-length page is cut to its first screen until a reader opens “Show each page at full length”. A plate that runs past 3,000 px carries the link “Skip to the failure case”."
+   ],
+   "views": [
+    {
+     "name": "Masthead",
+     "w": 1440,
+     "h": 900,
+     "label": "The masthead at 1440 px",
+     "before": {
+      "sel": ".masthead",
+      "pad": 0,
+      "fixed": true,
+      "measure": {
+       "mast": ".masthead"
+      }
+     },
+     "after": {
+      "sel": ".masthead",
+      "pad": 0,
+      "fixed": true,
+      "measure": {
+       "mast": ".masthead"
+      }
+     },
+     "say": {
+      "mast": "The masthead stands {h} px tall here."
+     },
+     "alt_before": "Today’s masthead at 1440 px: the wordmark and “Brand Guide Edition 06” on the first row, and eight part links on the second, from Contents to Appendix."
+    },
+    {
+     "name": "Masthead",
+     "w": 1024,
+     "h": 768,
+     "label": "The masthead at 1024 px",
+     "before": {
+      "sel": ".masthead",
+      "pad": 0,
+      "fixed": true,
+      "measure": {
+       "mast": ".masthead"
+      }
+     },
+     "after": {
+      "sel": ".masthead",
+      "pad": 0,
+      "fixed": true,
+      "measure": {
+       "mast": ".masthead"
+      }
+     },
+     "say": {
+      "mast": "The masthead stands {h} px tall here."
+     }
+    },
+    {
+     "name": "Masthead",
+     "w": 1728,
+     "h": 1117,
+     "label": "The masthead at 1728 px",
+     "before": {
+      "sel": ".masthead",
+      "pad": 0,
+      "fixed": true,
+      "measure": {
+       "mast": ".masthead"
+      }
+     },
+     "after": {
+      "sel": ".masthead",
+      "pad": 0,
+      "fixed": true,
+      "measure": {
+       "mast": ".masthead"
+      }
+     },
+     "say": {
+      "mast": "The masthead stands {h} px tall here."
+     }
+    },
+    {
+     "name": "Search-Results",
+     "w": 1440,
+     "h": 900,
+     "label": "The panel with results, after “focus” is typed",
+     "before": null,
+     "after": {
+      "steps": [
+       {
+        "fill": [
+         "#find-d",
+         "focus"
+        ],
+        "wait": 900
+       }
+      ],
+      "undo": [
+       {
+        "fill": [
+         "#find-d",
+         ""
+        ],
+        "wait": 400
+       }
+      ],
+      "crop": [
+       720,
+       0,
+       720,
+       760
+      ]
+     }
+    },
+    {
+     "name": "Search-No-Match",
+     "w": 1440,
+     "h": 900,
+     "label": "The panel with no match",
+     "before": null,
+     "after": {
+      "steps": [
+       {
+        "fill": [
+         "#find-d",
+         "focus rng"
+        ],
+        "wait": 900
+       }
+      ],
+      "undo": [
+       {
+        "fill": [
+         "#find-d",
+         ""
+        ],
+        "wait": 400
+       }
+      ],
+      "crop": [
+       720,
+       0,
+       720,
+       360
+      ]
+     }
+    },
+    {
+     "name": "Menu",
+     "w": 390,
+     "h": 844,
+     "label": "The phone menu at 390 px",
+     "before": {
+      "steps": [
+       {
+        "click": "#menubtn",
+        "wait": 600
+       }
+      ],
+      "undo": [
+       {
+        "eval": "document.getElementById('menu').close()"
+       }
+      ]
+     },
+     "after": {
+      "steps": [
+       {
+        "click": "#menubtn",
+        "wait": 600
+       }
+      ],
+      "undo": [
+       {
+        "eval": "document.getElementById('menu').close()"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Menu-Results",
+     "w": 390,
+     "h": 844,
+     "label": "The phone menu with results",
+     "before": null,
+     "after": {
+      "steps": [
+       {
+        "click": "#menubtn",
+        "wait": 600
+       },
+       {
+        "fill": [
+         "#find-m",
+         "focus"
+        ],
+        "wait": 900
+       }
+      ],
+      "undo": [
+       {
+        "fill": [
+         "#find-m",
+         ""
+        ],
+        "wait": 300
+       },
+       {
+        "eval": "document.getElementById('menu').close()"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ch20-Fold",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 20.6’s correct plate at 1440 px, from its top",
+     "before": {
+      "sel": "#fig-s-20-6-correct",
+      "pad": 4,
+      "maxh": 1100,
+      "measure": {
+       "plate": "#fig-s-20-6-correct"
+      }
+     },
+     "after": {
+      "sel": "#fig-s-20-6-correct",
+      "pad": 4,
+      "maxh": 1100,
+      "measure": {
+       "plate": "#fig-s-20-6-correct"
+      }
+     },
+     "dsf": 1,
+     "say": {
+      "plate": "The whole plate stands {h} px tall."
+     }
+    },
+    {
+     "name": "Ch20-Fold-Open",
+     "w": 1440,
+     "h": 900,
+     "label": "The same plate with the fold open",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-20-6-correct",
+      "pad": 4,
+      "maxh": 1100,
+      "steps": [
+       {
+        "click": "#fig-s-20-6-correct .plate-fold-summary",
+        "wait": 600
+       }
+      ],
+      "undo": [
+       {
+        "click": "#fig-s-20-6-correct .plate-fold-summary"
+       }
+      ],
+      "measure": {
+       "plate": "#fig-s-20-6-correct"
+      }
+     },
+     "dsf": 1,
+     "say": {
+      "plate": "The whole plate stands {h} px tall."
+     }
+    },
+    {
+     "name": "Ch20-Fold",
+     "w": 390,
+     "h": 844,
+     "label": "The same plate at 390 px, from its top",
+     "before": {
+      "sel": "#fig-s-20-6-correct",
+      "pad": 0,
+      "maxh": 1100,
+      "measure": {
+       "plate": "#fig-s-20-6-correct"
+      }
+     },
+     "after": {
+      "sel": "#fig-s-20-6-correct",
+      "pad": 0,
+      "maxh": 1100,
+      "measure": {
+       "plate": "#fig-s-20-6-correct"
+      }
+     },
+     "dsf": 1,
+     "say": {
+      "plate": "The whole plate stands {h} px tall."
+     }
+    },
+    {
+     "name": "Ch21-Fold",
+     "w": 1440,
+     "h": 900,
+     "label": "Chapter 21’s home page plate at 1440 px, from its top",
+     "before": {
+      "sel": "#fig-s-21-home",
+      "pad": 4,
+      "maxh": 1100,
+      "measure": {
+       "plate": "#fig-s-21-home"
+      }
+     },
+     "after": {
+      "sel": "#fig-s-21-home",
+      "pad": 4,
+      "maxh": 1100,
+      "measure": {
+       "plate": "#fig-s-21-home"
+      }
+     },
+     "dsf": 1,
+     "say": {
+      "plate": "The whole plate stands {h} px tall."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shell",
+   "panel": "reader",
+   "title": "The shell pass",
+   "codes": [
+    "FE13-03",
+    "FE10-15",
+    "FE13-09",
+    "FE10-21",
+    "FE10-14",
+    "FE6-07"
+   ],
+   "text": [
+    "The check mark that opens every “Correct application” label is now the guide’s own drawing, the utility icon Selected check. Until now each reader’s device drew one from its own symbol font.",
+    "The size switch is the radio pair Rule 18.3 teaches, with its legend. A specimen with more than 20 Tab stops offers “Skip this specimen”. The rail’s “More below” label sits on the rail’s foot. The menu opens as soon as the masthead has loaded."
+   ],
+   "views": [
+    {
+     "name": "Check-Mark",
+     "w": 1440,
+     "h": 900,
+     "label": "The label “Correct application”, enlarged four times",
+     "before": {
+      "sel": "#fig-s-18-03-anatomy .plate-label",
+      "pad": 6
+     },
+     "after": {
+      "sel": "#fig-s-18-03-anatomy .plate-label",
+      "pad": 6
+     },
+     "dsf": 8,
+     "shown_div": 2,
+     "alt_before": "Today’s label “Correct application”, enlarged four times. The check before it is drawn from the symbol font of the machine that took the picture."
+    },
+    {
+     "name": "Size-Switch",
+     "w": 1440,
+     "h": 900,
+     "label": "The size switch in a plate’s head at 1440 px, shown by script",
+     "before": {
+      "sel": "#fig-s-01-1-correct .plate-head",
+      "pad": 10,
+      "steps": [
+       {
+        "eval": "(() => { const f = document.querySelector('#fig-s-01-1-correct'); f.classList.remove('plate--fit'); const s = f.querySelector('.fit-switch'); s.hidden = false; s.removeAttribute('hidden'); })()",
+        "wait": 300
+       }
+      ]
+     },
+     "after": {
+      "sel": "#fig-s-01-1-correct .plate-head",
+      "pad": 10,
+      "steps": [
+       {
+        "eval": "(() => { const f = document.querySelector('#fig-s-01-1-correct'); f.classList.remove('plate--fit'); const s = f.querySelector('.fit-switch'); s.hidden = false; s.removeAttribute('hidden'); })()",
+        "wait": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Size-Switch",
+     "w": 390,
+     "h": 844,
+     "label": "The same at 390 px",
+     "before": {
+      "sel": "#fig-s-01-1-correct .plate-head",
+      "pad": 10,
+      "steps": [
+       {
+        "eval": "(() => { const f = document.querySelector('#fig-s-01-1-correct'); f.classList.remove('plate--fit'); const s = f.querySelector('.fit-switch'); s.hidden = false; s.removeAttribute('hidden'); })()",
+        "wait": 300
+       }
+      ]
+     },
+     "after": {
+      "sel": "#fig-s-01-1-correct .plate-head",
+      "pad": 10,
+      "steps": [
+       {
+        "eval": "(() => { const f = document.querySelector('#fig-s-01-1-correct'); f.classList.remove('plate--fit'); const s = f.querySelector('.fit-switch'); s.hidden = false; s.removeAttribute('hidden'); })()",
+        "wait": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Skip-This-Specimen",
+     "w": 1440,
+     "h": 900,
+     "label": "The link “Skip this specimen”, with focus on it",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-19-criteria .plate-head",
+      "pad": 10,
+      "steps": [
+       {
+        "focus": "#fig-s-19-criteria .skip-spec",
+        "wait": 300
+       }
+      ]
+     }
+    },
+    {
+     "name": "Rail-Foot",
+     "w": 1440,
+     "h": 900,
+     "label": "The rail’s foot on a 1440 by 900 px first screen",
+     "before": {
+      "crop": [
+       40,
+       560,
+       280,
+       340
+      ]
+     },
+     "after": {
+      "crop": [
+       40,
+       560,
+       280,
+       340
+      ]
+     },
+     "alt_before": "Today’s rail at the foot of a 1440 by 900 px window: the label “More below” floats over the list, and two chapter entries show under it."
+    }
+   ]
+  },
+  {
+   "id": "ch01",
+   "panel": "reader",
+   "title": "Chapter 01, Purpose",
+   "codes": [
+    "B15",
+    "B18",
+    "DR-473",
+    "FE1-10",
+    "FE11-08",
+    "FE11-09",
+    "FE11-17"
+   ],
+   "text": [
+    "The tracker takes its bill’s number for its name, and its deck says once whose title the short title is. The chapter’s two plates on the hinge and the pillars now stand in its head, before Rule 01.1."
+   ],
+   "views": [
+    {
+     "name": "Ch01-Head",
+     "w": 1440,
+     "h": 900,
+     "label": "The chapter’s head at 1440 px",
+     "before": {
+      "sel": "#purpose",
+      "pad": 0,
+      "maxh": 2600
+     },
+     "after": {
+      "sel": "#purpose",
+      "pad": 0,
+      "maxh": 2600
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch01-Tracker",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 01.24’s correct plate",
+     "before": {
+      "sel": "#fig-s-01-24-correct",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-01-24-correct",
+      "pad": 4,
+      "maxh": 1300
+     }
+    },
+    {
+     "name": "Ch01-Pieces",
+     "w": 1440,
+     "h": 900,
+     "label": "“One piece from each pillar”",
+     "before": {
+      "sel": "#fig-s-01-pieces",
+      "pad": 4,
+      "maxh": 1500
+     },
+     "after": {
+      "sel": "#fig-s-01-pieces",
+      "pad": 4,
+      "maxh": 1500
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch01-Rule-11",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 01.11’s correct plate",
+     "before": {
+      "sel": "#fig-s-01-11-correct",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-01-11-correct",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch01-Rule-16",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 01.16’s correct plate",
+     "before": {
+      "sel": "#fig-s-01-16-correct",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-01-16-correct",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "dsf": 1
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "panel": "reader",
+   "title": "Chapter 02, Voice",
+   "codes": [
+    "B11",
+    "B12",
+    "B14",
+    "B18",
+    "FE3-10",
+    "FE4-06",
+    "FE4-13"
+   ],
+   "text": [
+    "The chapter now opens on one line before and after its rule, so a reader hears the voice before reading the rules. A new plate, “What a piece of ours holds”, gathers six things a piece gives a reader, each with its rule and a line of ours.",
+    "The vocabulary sheet gains a fifth part for civic terms, and the checklist an eleventh question."
+   ],
+   "views": [
+    {
+     "name": "Ch02-Opener",
+     "w": 1440,
+     "h": 900,
+     "label": "The opener at 1440 px",
+     "before": {
+      "sel": "#fig-s-02-opener",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-02-opener",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "alt_before": "Today’s opener at 1440 px: the four locked lines, each under its label (Tagline, Mission, Reader promise, Editorial commitment), then the pillars in order."
+    },
+    {
+     "name": "Ch02-Opener",
+     "w": 390,
+     "h": 844,
+     "label": "The opener at 390 px",
+     "before": {
+      "sel": "#fig-s-02-opener",
+      "pad": 0,
+      "maxh": 1500
+     },
+     "after": {
+      "sel": "#fig-s-02-opener",
+      "pad": 0,
+      "maxh": 1500
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch02-Holds",
+     "w": 1440,
+     "h": 900,
+     "label": "“What a piece of ours holds” at 1440 px",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-02-holds",
+      "pad": 4,
+      "maxh": 1500
+     }
+    },
+    {
+     "name": "Ch02-Holds",
+     "w": 390,
+     "h": 844,
+     "label": "The same at 390 px",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-02-holds",
+      "pad": 0,
+      "maxh": 2400
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch02-Vocabulary",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 02.26’s vocabulary sheet",
+     "before": {
+      "sel": "#fig-s-02-26-correct",
+      "pad": 4,
+      "maxh": 2400
+     },
+     "after": {
+      "sel": "#fig-s-02-26-correct",
+      "pad": 4,
+      "maxh": 2400
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch02-Checklist",
+     "w": 1440,
+     "h": 900,
+     "label": "“Before you publish”",
+     "before": {
+      "sel": "#fig-s-02-checklist",
+      "pad": 4,
+      "maxh": 1500
+     },
+     "after": {
+      "sel": "#fig-s-02-checklist",
+      "pad": 4,
+      "maxh": 1500
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch02-H03",
+     "w": 1440,
+     "h": 900,
+     "label": "House rule H03’s row",
+     "before": {
+      "sel": "#s-02-22-correct--h03",
+      "pad": 6
+     },
+     "after": {
+      "sel": "#s-02-22-correct--h03",
+      "pad": 6
+     }
+    },
+    {
+     "name": "Ch02-H12",
+     "w": 1440,
+     "h": 900,
+     "label": "House rule H12’s row",
+     "before": {
+      "sel": "#s-02-22-correct--h12",
+      "pad": 6
+     },
+     "after": {
+      "sel": "#s-02-22-correct--h12",
+      "pad": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "ch1314",
+   "panel": "reader",
+   "title": "Chapters 13 and 14, Evidence and Data visualization",
+   "codes": [
+    "B11",
+    "B17",
+    "B18",
+    "B19",
+    "B21",
+    "DR-291",
+    "FE11-07",
+    "FE13-02"
+   ],
+   "text": [
+    "Rule 13.8’s plates name the law by its number and what it did. Rule 13.11’s plate and charts S03 and S08 say who did the coding: “Coded toward voters by the atlas” and “Coded away from voters by the atlas”.",
+    "Chart S30’s labels and chart S02’s note name each law by its year and what it did. Chart S27’s title says its dollars are not adjusted for inflation. “Choose a chart” now prints one example question under each of its sixteen questions.",
+    "Chart S08’s key and chart S09 are not made here; the table under “Found and not made” says why."
+   ],
+   "views": [
+    {
+     "name": "Ch13-Rule-8",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 13.8’s correct plate",
+     "before": {
+      "sel": "#fig-s-13-8-correct",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-13-8-correct",
+      "pad": 4,
+      "maxh": 1300
+     }
+    },
+    {
+     "name": "Ch13-Rule-8-Failure",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 13.8’s failure plate",
+     "before": {
+      "sel": "#fig-s-13-8-failure",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-13-8-failure",
+      "pad": 4,
+      "maxh": 1300
+     }
+    },
+    {
+     "name": "Ch13-Rule-11",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 13.11’s correct plate",
+     "before": {
+      "sel": "#fig-s-13-11-correct",
+      "pad": 4,
+      "maxh": 1600
+     },
+     "after": {
+      "sel": "#fig-s-13-11-correct",
+      "pad": 4,
+      "maxh": 1600
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch14-Choose-A-Chart",
+     "w": 1440,
+     "h": 900,
+     "label": "“Choose a chart”, from its top",
+     "before": {
+      "sel": "#fig-s-14-selection-guide",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "after": {
+      "sel": "#fig-s-14-selection-guide",
+      "pad": 4,
+      "maxh": 1300
+     },
+     "dsf": 1
+    },
+    {
+     "name": "S03",
+     "w": 1440,
+     "h": 900,
+     "label": "Chart S03 (Rule 14.15) at 1440 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S03 on today’s page at 1440 px: its key reads “Away from voters” and “Toward voters”, and no reading guide stands over the drawing.",
+     "alt_after": "Chart S03 as built at 1440 px: its key reads “Coded away from voters by the atlas” and “Coded toward voters by the atlas”, and a reading guide of two sentences stands over the drawing."
+    },
+    {
+     "name": "S03",
+     "w": 390,
+     "h": 900,
+     "label": "Chart S03 (Rule 14.15) at 390 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S03 on today’s page at 390 px: its key reads “Away from voters” and “Toward voters”, and no reading guide stands over the drawing.",
+     "alt_after": "Chart S03 as built at 390 px: its key reads “Coded away from voters by the atlas” and “Coded toward voters by the atlas”, and a reading guide of two sentences stands over the drawing."
+    },
+    {
+     "name": "S03-Table",
+     "w": 1440,
+     "h": 900,
+     "label": "Chart S03’s table at 1440 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S03’s table on today’s page at 1440 px, with the column heads “Away from voters” and “Toward voters”.",
+     "alt_after": "Chart S03’s table as built at 1440 px, with the column heads “Coded away from voters by the atlas” and “Coded toward voters by the atlas”."
+    },
+    {
+     "name": "S03-Table",
+     "w": 390,
+     "h": 900,
+     "label": "Chart S03’s table at 390 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S03’s table on today’s page at 390 px, with the column heads “Away from voters” and “Toward voters”.",
+     "alt_after": "Chart S03’s table as built at 390 px, with the column heads “Coded away from voters by the atlas” and “Coded toward voters by the atlas”."
+    },
+    {
+     "name": "S08",
+     "w": 1440,
+     "h": 900,
+     "label": "Chart S08 (Rule 14.49) at 1440 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S08 on today’s page at 1440 px, with no reading guide over its drawing.",
+     "alt_after": "Chart S08 as built at 1440 px. A reading guide over the drawing reads “People who support a change coded away from voters would describe it in other words. The table lists every entry, so you can count them another way.” Its key keeps “Toward voters” and “Away from voters”."
+    },
+    {
+     "name": "S08",
+     "w": 390,
+     "h": 900,
+     "label": "Chart S08 (Rule 14.49) at 390 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S08 on today’s page at 390 px, with no reading guide over its drawing.",
+     "alt_after": "Chart S08 as built at 390 px. A reading guide over the drawing reads “People who support a change coded away from voters would describe it in other words. The table lists every entry, so you can count them another way.” Its key keeps “Toward voters” and “Away from voters”."
+    },
+    {
+     "name": "S30",
+     "w": 1440,
+     "h": 900,
+     "label": "Chart S30 (Rule 14.36) at 1440 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S30 on today’s page at 1440 px: the labels on its line name three laws by number, Public Law 115-97, Public Law 117-2 and Public Law 119-21.",
+     "alt_after": "Chart S30 as built at 1440 px: the labels on its line read “2017 tax law”, “2021 relief law”, “The 2021 rules lapsed” and “2025 tax law”."
+    },
+    {
+     "name": "S30",
+     "w": 390,
+     "h": 900,
+     "label": "Chart S30 (Rule 14.36) at 390 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S30 on today’s page at 390 px: the line under the drawing gives each step of the line with its law’s number.",
+     "alt_after": "Chart S30 as built at 390 px: the line under the drawing gives each step with its law’s year and what it did, such as “the 2017 tax law”."
+    },
+    {
+     "name": "S02",
+     "w": 1440,
+     "h": 900,
+     "label": "Chart S02 (Rule 14.29) at 1440 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S02 on today’s page at 1440 px: the note on the drawing names Public Law 119-21 and gives the credit’s refund terms.",
+     "alt_after": "Chart S02 as built at 1440 px: the note on the drawing reads “Both measures: 13.4% in 2025. A July 2025 law set the child tax credit at up to $2,200 per child.”, and the refund terms stand in the notes under the chart."
+    },
+    {
+     "name": "S02",
+     "w": 390,
+     "h": 900,
+     "label": "Chart S02 (Rule 14.29) at 390 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S02 on today’s page at 390 px: the note on the drawing names Public Law 119-21 and gives the credit’s refund terms.",
+     "alt_after": "Chart S02 as built at 390 px: the note on the drawing reads “Both measures: 13.4% in 2025. A July 2025 law set the child tax credit at up to $2,200 per child.”, and the refund terms stand in the notes under the chart."
+    },
+    {
+     "name": "S27",
+     "w": 1440,
+     "h": 900,
+     "label": "Chart S27 (Rule 14.31) at 1440 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S27 on today’s page at 1440 px, under a title of 27 words that begins “Home prices rose in every state and DC from 1991 to 2026”.",
+     "alt_after": "Chart S27 as built at 1440 px, under the title “In dollars not adjusted for inflation, home prices rose in every state and DC from 1991 to 2026.”"
+    },
+    {
+     "name": "S27",
+     "w": 390,
+     "h": 900,
+     "label": "Chart S27 (Rule 14.31) at 390 px",
+     "before": null,
+     "after": null,
+     "ext": "png",
+     "made_by": "DV",
+     "alt_before": "Chart S27 on today’s page at 390 px, under a title of 27 words that begins “Home prices rose in every state and DC from 1991 to 2026”.",
+     "alt_after": "Chart S27 as built at 390 px, under the title “In dollars not adjusted for inflation, home prices rose in every state and DC from 1991 to 2026.”"
+    }
+   ]
+  },
+  {
+   "id": "ch19",
+   "panel": "reader",
+   "title": "Chapter 19, Accessibility",
+   "codes": [
+    "B14",
+    "FE10-01",
+    "FE10-02",
+    "FE10-03",
+    "FE10-12",
+    "FE13-08"
+   ],
+   "text": [
+    "Four new rule rows close the four criteria the chapter listed as open, so the opener now counts 50 criteria met by a rule and 5 not used today. The matrix gains five checks, for documents, email, captions, slides and social posts, and the device scripts gain three.",
+    "The results plate now prints what the December 9 and 10 runs found. No one has run a device script on a device."
+   ],
+   "views": [
+    {
+     "name": "Ch19-Opener",
+     "w": 1440,
+     "h": 900,
+     "label": "The opener",
+     "before": {
+      "sel": "#fig-s-19-opener",
+      "pad": 4,
+      "maxh": 900
+     },
+     "after": {
+      "sel": "#fig-s-19-opener",
+      "pad": 4,
+      "maxh": 900
+     }
+    },
+    {
+     "name": "Ch19-Matrix",
+     "w": 1440,
+     "h": 900,
+     "label": "The matrix of checks",
+     "before": {
+      "sel": "#fig-s-19-matrix",
+      "pad": 4,
+      "maxh": 3200
+     },
+     "after": {
+      "sel": "#fig-s-19-matrix",
+      "pad": 4,
+      "maxh": 3200
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch19-Devices",
+     "w": 1440,
+     "h": 900,
+     "label": "The device scripts",
+     "before": {
+      "sel": "#fig-s-19-devices",
+      "pad": 4,
+      "maxh": 3200
+     },
+     "after": {
+      "sel": "#fig-s-19-devices",
+      "pad": 4,
+      "maxh": 3200
+     },
+     "dsf": 1
+    },
+    {
+     "name": "Ch19-Results",
+     "w": 1440,
+     "h": 900,
+     "label": "The results plate",
+     "before": {
+      "sel": "#fig-s-19-results",
+      "pad": 4,
+      "maxh": 3200
+     },
+     "after": {
+      "sel": "#fig-s-19-results",
+      "pad": 4,
+      "maxh": 3200
+     },
+     "dsf": 1
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "panel": "reader",
+   "title": "Chapter 11, Status and utility icons",
+   "codes": [
+    "FE13-07",
+    "FE13-19",
+    "FE13-16"
+   ],
+   "text": [
+    "The trackers’ pictures are unchanged. A screen reader now steps through each tracker item by item, where it heard one long description before."
+   ],
+   "reads_from": "ch11",
+   "views": [
+    {
+     "name": "Ch11-Tracker",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 11.1’s correct plate",
+     "before": {
+      "sel": "#fig-s-11-1-correct",
+      "pad": 4,
+      "maxh": 1400
+     },
+     "after": {
+      "sel": "#fig-s-11-1-correct",
+      "pad": 4,
+      "maxh": 1400
+     },
+     "dsf": 1
+    }
+   ]
+  },
+  {
+   "id": "ch26",
+   "panel": "reader",
+   "title": "Chapter 26 without B37",
+   "codes": [
+    "FE6-25",
+    "FE6-28",
+    "FE6-29",
+    "FE4-17"
+   ],
+   "text": [
+    "The chapter prints the token version its files carry, and the build now stops if a chapter prints another. Rule 26.4 gains a fifth worked row, the ask on Newsprint. The token table’s search offers five words to try."
+   ],
+   "views": [
+    {
+     "name": "Ch26-Version",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 26.8’s correct plate, the change note",
+     "before": {
+      "sel": "#fig-s-26-8-correct",
+      "pad": 4,
+      "maxh": 1200
+     },
+     "after": {
+      "sel": "#fig-s-26-8-correct",
+      "pad": 4,
+      "maxh": 1200
+     }
+    },
+    {
+     "name": "Ch26-Search-Examples",
+     "w": 1440,
+     "h": 900,
+     "label": "The token table’s search field",
+     "before": {
+      "sel": "#fig-s-26-token-table .tt-find",
+      "pad": 6,
+      "fresh": true
+     },
+     "after": {
+      "sel": "#fig-s-26-token-table .tt-find",
+      "pad": 6,
+      "fresh": true
+     }
+    },
+    {
+     "name": "Ch26-Fifth-Row",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 26.4’s fifth worked row",
+     "before": null,
+     "after": {
+      "sel": "#fig-s-26-4-5-correct",
+      "pad": 4,
+      "maxh": 1300
+     }
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "panel": "reader",
+   "title": "Small changes",
+   "codes": [
+    "FE2-12",
+    "FE8-18",
+    "FE13-03"
+   ],
+   "text": [
+    "Three small drawings, then the word changes in chapters 03, 05, 06, 08, 10, 15 to 18 and 21 to 24 as a list."
+   ],
+   "words_from": "small",
+   "views": [
+    {
+     "name": "Ch06-Opener",
+     "w": 1440,
+     "h": 900,
+     "label": "Chapter 06’s opener",
+     "before": {
+      "sel": "#fig-s-06-opener",
+      "pad": 4
+     },
+     "after": {
+      "sel": "#fig-s-06-opener",
+      "pad": 4
+     },
+     "alt_before": "Today’s opener: three columns for the three faces. Two labels break at the dot, and the display sample reads “Who decides what happens next?” on three lines."
+    },
+    {
+     "name": "Ch24-Grid",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 24.1’s drawing",
+     "before": {
+      "sel": "#fig-s-24-1-correct",
+      "pad": 4,
+      "maxh": 1100
+     },
+     "after": {
+      "sel": "#fig-s-24-1-correct",
+      "pad": 4,
+      "maxh": 1100
+     },
+     "alt_before": "Today’s drawing of Rule 24.1’s grid at 1440 px: a verso and a recto with the bleed, the trim, the margins and twelve columns, and no measure named on it."
+    },
+    {
+     "name": "Ch24-Grid",
+     "w": 390,
+     "h": 844,
+     "label": "The same at 390 px",
+     "before": {
+      "sel": "#fig-s-24-1-correct",
+      "pad": 0,
+      "maxh": 1100
+     },
+     "after": {
+      "sel": "#fig-s-24-1-correct",
+      "pad": 0,
+      "maxh": 1100
+     }
+    },
+    {
+     "name": "Ch05-Shapes",
+     "w": 1440,
+     "h": 900,
+     "label": "Rule 05.7’s correct plate, its diverging scale",
+     "before": {
+      "sel": "#fig-s-05-7-correct .plate-stage",
+      "pad": 0,
+      "maxh": 420
+     },
+     "after": {
+      "sel": "#fig-s-05-7-correct .plate-stage",
+      "pad": 0,
+      "maxh": 420
+     }
+    }
+   ]
+  },
+  {
+   "id": "nearest-ch11",
+   "panel": "nearest",
+   "title": "Chapter 11’s table of marks (FE13-19)",
+   "codes": [
+    "FE13-19"
+   ],
+   "text": [],
+   "views": [
+    {
+     "name": "Ch11-Marks",
+     "w": 1440,
+     "h": 900,
+     "label": "The table of marks at 1440 px",
+     "before": {
+      "sel": "#fig-s-11-marks-drawn",
+      "pad": 4,
+      "maxh": 2200,
+      "measure": {
+       "plate": "#fig-s-11-marks-drawn"
+      }
+     },
+     "after": {
+      "sel": "#fig-s-11-marks-drawn",
+      "pad": 4,
+      "maxh": 2200,
+      "measure": {
+       "plate": "#fig-s-11-marks-drawn"
+      }
+     },
+     "dsf": 1,
+     "say": {
+      "plate": "The whole plate stands {h} px tall."
+     }
+    },
+    {
+     "name": "Ch11-Marks",
+     "w": 390,
+     "h": 844,
+     "label": "The same at 390 px, from its top",
+     "before": {
+      "sel": "#fig-s-11-marks-drawn",
+      "pad": 0,
+      "maxh": 1600,
+      "measure": {
+       "plate": "#fig-s-11-marks-drawn"
+      }
+     },
+     "after": {
+      "sel": "#fig-s-11-marks-drawn",
+      "pad": 0,
+      "maxh": 1600,
+      "measure": {
+       "plate": "#fig-s-11-marks-drawn"
+      }
+     },
+     "dsf": 1,
+     "say": {
+      "plate": "The whole plate stands {h} px tall."
+     }
+    }
+   ]
+  }
+ ],
+ "lists": {
+  "ch11": {
+   "title": "What a screen reader now steps through on the first of the three trackers",
+   "note": "Read from the built plate’s markup, in the order a screen reader meets it. No screen reader was run for this list. On today’s page the same plate is one picture with one description of 192 words.",
+   "items": [
+    "“Illustrative”, then the plate’s heading: “Three bills that wait for a signature”.",
+    "“A state bill”, then the bill’s name: “Bill H.99003, Library hours”.",
+    "A list named “Steps of Bill H.99003”, six items: “Step 1, Filed: done.” “Step 2, Hearing: done.” “Step 3, Committee vote: done.” “Step 4, First chamber: done.” “Step 5, Second chamber: done.” “Step 6, Governor: now.”",
+    "The status line: “Step 6 of 6: Governor. Both chambers passed it, and it waits for the governor to sign or veto it.”",
+    "“The six steps”, a list of the six step names with their numbers.",
+    "“What the marks mean”: “Done, a filled circle” and “Now, a heavy ring”."
+   ]
+  }
+ }
+}

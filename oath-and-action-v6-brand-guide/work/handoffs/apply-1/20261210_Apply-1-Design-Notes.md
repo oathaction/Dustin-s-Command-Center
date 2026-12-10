@@ -10,6 +10,7 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - Specs 1 and 2 were amended after the 02:16 reading, once the accessibility lead's R1 and R3 were in and I had tried both in the browser. The notes under each say what changed.
 - A second trial of all ten, by injection over version 21's build, ran before the 02:33 UTC reading. It changed lines in five specs, and each says "second trial" where it stands: the shapes' size in Spec 2, the number's rule in Spec 3, B's measured figures in Spec 4, the swatch and the height in Spec 5, and the opener's height in Spec 7.
 - I write no chapter, generator or shell file in this turn. This notes file is my only output.
+- **Turn 2, part A. The board's script stands, 03:45 UTC.** `work/build/scripts/apply/apply1_board_build.py` wrote its first page, `work/boards/apply-1/20261210_Apply-1-Board.html` (115,450 bytes): six panels, 14 cards, the six charts' 24 pictures placed, and every other picture a labeled gap. Its own text check passes. No browser check has run, as the main session asked. The pictures of today's page wait on the browser gate, which said WAIT (2 browsers open) at the 03:45 reading. The files and how the main session feeds the board are under "The board" below.
 
 ## Specs
 
@@ -352,6 +353,23 @@ For ES (`guide-shell.css`, lines 130 to 146 and the forced-colors block).
 - **Forced colors.** `.rail-more { background: Canvas; color: CanvasText; border-top: 1px solid CanvasText; padding-top: var(--oa-space-100) }`: a bar with a line over it, 8 px above the words, in place of a tall empty box.
 - **Text enlarged alone.** `.rail a .t { overflow-wrap: anywhere }`, as the finding gives it.
 - Measured in the second trial at 1440 by 900 px: the label's box ran from y 840 to y 901, the rail's own foot, with no entry under it, and its words stood on the chapter numbers' left edge.
+
+## The board
+
+Written in turn 2, part A. Four files are mine: the script `work/build/scripts/apply/apply1_board_build.py`, its picture taker `work/build/scripts/apply/apply1_board_shots.cjs`, the manifest `work/boards/apply-1/board-manifest.json` (the cards, their words, each picture's target on the guide's page) and `work/boards/apply-1/board-shots.json` (what the picture taker wrote). The script is in the form of the fresh-eyes board's and takes its frame, picture rows and browser check by import.
+
+**How it runs,** from the project folder:
+- `python3 -I work/build/scripts/apply/apply1_board_build.py` builds the page.
+- `... --shoot before` takes today's pictures from version 21's build (`S/build0/guide.html`).
+- `... --shoot after --page <the build of record> --label "<how the board names it>"` takes the built pictures, with the loading aid on and a wait until it has finished (Engineer S's contract C4). `--only <view or card>` takes some again.
+- `... --check` runs the board's own check (axe at 1440, 390 and 360 px in both themes, sideways scroll, links, pictures). Not run in part A.
+- Each run with a browser asks the gate first and stops on WAIT.
+
+**What the main session supplies, in one file the script reads at each build:** `work/handoffs/apply-1/20261210_Apply-1-Board-Inputs.md`, with any of these sections, each in Markdown: `## Nearest forms` (panel 3's table: the change, what was specified, what was built, why), `## Found and not made` (panel 4, grouped as the brief asks; without it the script prints every owner's "Not made" rows, grouped by the words each row uses), `## The bytes` (a paragraph over the tables the script draws from the measures file), `## The bytes of B37`, `## Tested` and `## Not tested`. A section that is not there draws a labeled gap, and the build never stops on one.
+
+**What the script reads by itself:** the measures file for panel 5; the editor's notes for the list of short titles, word for word; each owner's "Not made" table.
+
+**Pictures.** Each is taken at two device pixels a CSS pixel and shown at half its pixels, as the data visualization lead's are; long plates are taken at one. Mine are WebP at quality 92, named `20261210_<View>-<Before|After>-<width>.webp`. Each pair stands side by side, each figure at its picture's width; two that pass the column stand reduced and say by how much.
 
 ## Requests
 
