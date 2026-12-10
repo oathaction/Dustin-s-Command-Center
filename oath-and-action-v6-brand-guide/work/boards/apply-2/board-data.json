@@ -196,7 +196,7 @@
   },
   {
    "title": "The quick check",
-   "body": "__QUICK__"
+   "body": "Passed on a clean copy of the closing commit at 1440 and 390 px: 466 rules, 948 specimens, 5,727 same-page links, 0 failures. The first run, on an earlier commit, failed 11 times under seven kinds. Two faults were real. The home page’s trackers lost their colors on the guide’s own page when the About page was added, while every export stayed right. The new report reader failed four tests: button names, state cues, text at 200 percent on a phone, and its code against the copy a builder takes. Both were mended before this run. The other failures were two type sizes the rules allow, a card’s fitted figure and the step on the upright end frame; the check now names both. One more size was found on the way and changed: the story’s figures, from 160 to 155 px. Every review before the first run had read the exports, and none had read the guide’s own page. Apply 3 runs this check early."
   },
   {
    "title": "The kit’s own checks",
@@ -223,8 +223,12 @@
    "body": "The research lead read 39 primary records and then read the built pages against them: the About page’s eighteen quoted lines, the Act page, the carousel, the trimmed script and the chart’s build frames."
   },
   {
+   "title": "The creative director’s scores",
+   "body": "After the fixes every score stands at 4 or more of 5 but one. B07’s accessibility stands at 3 until you answer ask 3, since the mend changes the 65 seconds you chose."
+  },
+  {
    "title": "This board",
-   "body": "__BOARD__"
+   "body": "Its own browser check ran on the build that goes up, at 1440, 390 and 360 px: axe finds nothing, no sideways scroll, 29 of 29 links land, and 220 of 220 pictures load. Its built pictures were all taken again from the closing commit."
   }
  ],
  "not_tested": [
@@ -250,7 +254,7 @@
   },
   {
    "title": "Pictures by eye",
-   "body": "The creative director opened 125 of the board’s 220 pictures and no browser. The engineers proved most pictures by the kit’s checks and by pixel compares, and opened some by eye."
+   "body": "The creative director opened 125 of the board’s 220 pictures, then 16 of the re-shot ones after the fixes, and no browser. The engineers proved most pictures by the kit’s checks and by pixel compares, and opened some by eye."
   },
   {
    "title": "The recipes in the kit’s README",

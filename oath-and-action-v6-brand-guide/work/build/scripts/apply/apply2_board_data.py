@@ -87,7 +87,7 @@ D = {
  "tested": [
   {"title": "The strict build", "body": "Exit 0 with 0 warnings at the closing commit, 579c5690: 466 rules, 890 specimens, 15,595,414 bytes."},
   {"title": "A clean copy of the closing commit", "body": "A fresh checkout of the closing commit builds the same page as the working folder, byte for byte but for the minute in the build time."},
-  {"title": "The quick check", "body": "__QUICK__"},
+  {"title": "The quick check", "body": "Passed on a clean copy of the closing commit at 1440 and 390 px: 466 rules, 948 specimens, 5,727 same-page links, 0 failures. The first run, on an earlier commit, failed 11 times under seven kinds. Two faults were real. The home page’s trackers lost their colors on the guide’s own page when the About page was added, while every export stayed right. The new report reader failed four tests: button names, state cues, text at 200 percent on a phone, and its code against the copy a builder takes. Both were mended before this run. The other failures were two type sizes the rules allow, a card’s fitted figure and the step on the upright end frame; the check now names both. One more size was found on the way and changed: the story’s figures, from 160 to 155 px. Every review before the first run had read the exports, and none had read the guide’s own page. Apply 3 runs this check early."},
   {"title": "The kit’s own checks", "body": "Every kit build of chapters 20 to 25 ran with 0 faults in the closing run. The screen check reads every view inside Rule 20.9. The dimension checks pass 311 of 311. The atlas test passes 1,408 of 1,408, and its self-test catches its planted faults."},
   {"title": "The closing checks", "body": "Ten web and atlas pages, the working email, the transcript and the report reader pass: axe, a keyboard walk, the menu, and the theme switch in its new place. One known failure stands: a hatch reference in the report renderer, broken since before this chat and Apply 3’s to mend."},
   {"title": "The exports against the commit this chat started on", "body": "Of 220 files, 86 the same byte for byte, 107 moved and 27 new. Every file of chapters 24 and 25 and the studio samples is the same."},
@@ -95,7 +95,7 @@ D = {
   {"title": "The accessibility lead’s check", "body": "axe and a keyboard walk on the ten web and atlas pages and the About page at 1440 and 390 px in both themes, the transcript, and the reader at three widths. axe finds nothing on any of them."},
   {"title": "The facts", "body": "The research lead read 39 primary records and then read the built pages against them: the About page’s eighteen quoted lines, the Act page, the carousel, the trimmed script and the chart’s build frames."},
   {"title": "The creative director’s scores", "body": "After the fixes every score stands at 4 or more of 5 but one. B07’s accessibility stands at 3 until you answer ask 3, since the mend changes the 65 seconds you chose."},
-  {"title": "This board", "body": "__BOARD__"},
+  {"title": "This board", "body": "Its own browser check ran on the build that goes up, at 1440, 390 and 360 px: axe finds nothing, no sideways scroll, 29 of 29 links land, and 220 of 220 pictures load. Its built pictures were all taken again from the closing commit."},
  ],
  "not_tested": [
   {"title": "Any real reader", "body": "No one outside the studio has seen this work (DR-202). Every audience reading is simulated."},
