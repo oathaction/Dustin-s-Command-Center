@@ -4,7 +4,7 @@
  "title": "Tokens and how to choose them",
  "part": "Production",
  "opener": "s-26-opener",
- "instruction": "Choose a token step by step from its surface, and call it by name.",
+ "instruction": "Choose a token, a named value for a color, size, space or speed, step by step from its surface, and call it by name.",
  "intro": [
   "Every color, size, space and speed in this guide comes from a design token: a named value kept in the token files, which the guide, the asset package and every product read. This chapter shows how the names work, when a new token may join, and how to choose the right one in five steps, with four worked examples to copy.",
   "The files are tokens.css, for a web page, and tokens.json, for design tools and build scripts. Both hold the same 545 tokens and the same version, and Rule 26.8 has both to download."
@@ -179,7 +179,7 @@
     },
     {
      "label": "4 State",
-     "value": "Muted, disabled, loading, selected, warning, error, empty, success; hover and focus have their own tokens (chapter 17)"
+     "value": "Muted, disabled, loading, selected, warning, error, empty, success; hover and focus have their own tokens (Rules 17.9 and 18.1)"
     },
     {
      "label": "5 Component",
@@ -306,6 +306,11 @@
      "label": "Warning on Prussian",
      "value": "<code>--oa-color-state-warning-text</code> and <code>-mark</code>: 13.28 and 9.42 to 1, with the triangle and the word",
      "token": "oa.color.state.warning.mark.onPrussian"
+    },
+    {
+     "label": "The ask on Newsprint",
+     "value": "<code>--oa-component-button-ask-fill</code>, <code>-label</code> and <code>-keyline</code> with <code>--oa-type-ask</code>. White on Pillar Red measures 4.17 to 1 at 19 px bold, inside a 1 px keyline. Hover underlines the word at <code>--oa-border-width-underline-hover</code> and keeps the fill (Rule 18.1). Focus draws <code>--oa-color-focus-ring</code> at <code>--oa-border-width-focus-ring</code>, set <code>--oa-border-focus-offset</code> away.",
+     "token": "oa.component.button.ask.fill.onNewsprint"
     }
    ],
    "related": [

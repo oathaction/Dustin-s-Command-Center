@@ -19,6 +19,9 @@ color, the contrast it measures on each surface it serves at the threshold its k
 A search field above filters by any of these words, and a polite status line says how many rows show. The table reads
 every color through var(--oa-...), so a swatch draws what tokens.css holds, and it carries no literal color.
 
+Apply 1, December 10, 2026 (FE6-29): one line of examples under the field, in the editor's words, and a search ranks a row
+whose name or use holds a typed word whole above a row that holds it inside another word.
+
 Stage C, round 0, November 10, 2026, by the guide engineer (Stage C brief, Engineer, item 5). The chapter's words come
 in round 1. guide_check.js will hold the rendered table to tokens.json in round 1 (row count, and each swatch's computed
 color against its hex); --check holds the file to tokens.json now.
@@ -193,6 +196,12 @@ def contrast_html(p, toks):
     return ""
 
 
+# Apply 1 (FE6-29): the line under the search field, in the editor's words. build() stops if one of its examples finds no row.
+# In the script, rank() puts a row whose name or use holds a typed word whole above a row that holds it inside another
+# word, and a group with such a row above a group without one; an empty search puts every row and group back.
+TRY = "Try caption, ask, focus, hover or group 2."
+TRY_WORDS = ("caption", "ask", "focus", "hover", "group 2")
+
 STYLE = """
 .tt { font: var(--oa-type-body-small); color: var(--oa-color-text-primary) }
 .tt-find { display: flex; flex-wrap: wrap; align-items: end; gap: var(--oa-space-100) var(--oa-space-300); margin: 0 0 var(--oa-space-200) }
@@ -204,6 +213,9 @@ STYLE = """
 /* Gate 2 fix pass (AX-4): under 48em the line keeps room for two lines, so "Copied" and a long name never push the table, and the
    Copy button that keeps focus, down the screen */
 @media (max-width: 47.99em) { .tt-status { min-height: calc(2em * var(--oa-type-caption-line-height) + 2 * var(--oa-space-100)) } }
+/* Apply 1 (FE6-29): the examples under the field. From 48em the status line keeps its place beside the field, a line higher */
+.tt-try { margin: var(--oa-space-050) 0 0; font: var(--oa-type-caption); color: var(--oa-color-text-secondary) }
+@media (min-width: 48em) { .tt-status { margin-bottom: calc(1em * var(--oa-type-caption-line-height) + var(--oa-space-050)) } }
 .tt-about { margin: 0 0 var(--oa-space-150); font: var(--oa-type-caption); color: var(--oa-color-text-secondary) }
 .tt-index { margin: 0 0 var(--oa-space-300); padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--oa-space-300) }
 .tt-index li { display: flex; align-items: center; min-height: 1.75rem }
@@ -275,6 +287,19 @@ S.querySelectorAll('.tt').forEach(function (box) {
   var total = rows.length, timer = null, searching = false, setting = false;
   groups.forEach(function (g) { g.addEventListener('toggle', function () { if (!searching && !setting) g.setAttribute('data-user-open', g.open ? '1' : ''); }); });
   var openTo = function (g, on) { setting = true; g.open = on; setting = false; };
+  // whole-word matches in a name or a use stand first, rows and groups (FE6-29); an empty search restores the order
+  var key = rows.map(function (r) { return (r.querySelector('.tt-n').textContent + ' ' + r.querySelector('.tt-c').textContent + ' ' + r.cells[2].textContent).toLowerCase(); });
+  var mine = groups.map(function (g) { return Array.prototype.slice.call(g.querySelectorAll('tbody tr')).map(function (r) { return rows.indexOf(r); }); });
+  var rank = function (ws) {
+    var res = ws.map(function (w) { return new RegExp('(^|[^a-z0-9])' + w.replace(/[^a-z0-9]/g, '\\\\$&') + '($|[^a-z0-9])'); });
+    var sc = rows.map(function (r, i) { return r.hidden ? -1 : res.filter(function (x) { return x.test(key[i]); }).length; });
+    var by = function (a, b) { return b[0] - a[0] || a[1] - b[1]; };
+    groups.map(function (g, n) {
+      var tb = g.querySelector('tbody'), best = -1;
+      mine[n].map(function (i) { best = Math.max(best, sc[i]); return [sc[i], i]; }).sort(by).forEach(function (x) { tb.appendChild(rows[x[1]]); });
+      return [best, n];
+    }).sort(by).forEach(function (x) { groups[0].parentNode.appendChild(groups[x[1]]); });
+  };
   // the line carries the count with its advice (F-5), and a copy's result with the success or the error mark (F-7)
   var say = function (t, mark) {
     words.textContent = '';
@@ -293,6 +318,7 @@ S.querySelectorAll('.tt').forEach(function (box) {
       if (searching) { g.hidden = !any; openTo(g, any); if (any) open++; }
       else { g.hidden = false; openTo(g, g.getAttribute('data-user-open') === '1'); }
     });
+    rank(ws);
     say(!searching ? 'All ' + total + ' tokens, in ' + groups.length + ' groups. Open a group, or search.'
       : shown ? 'Showing ' + shown + ' of ' + total + ' tokens, in ' + open + (open === 1 ? ' group.' : ' groups.')
       : 'Showing 0 of ' + total + ' tokens. No token matches. Try a role, such as text or focus, or a surface, such as Charcoal.');
@@ -364,12 +390,17 @@ def build(tokens_path):
                         f'<td>{contrast_html(p, toks)}</td></tr>')
         body.append(f'<details class="tt-grp" id="{gid}"><summary><span class="tt-gn" id="{gid}-n">{e(g)}</span> <span class="tt-k">({len(paths)})</span></summary>'
                     f'<table aria-labelledby="{gid}-n">{head}<tbody>{"".join(rows)}</tbody></table></details>')
+    texts = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", r))).lower() for b in body for r in re.findall(r"<tr>.*?</tr>", b.split("<tbody>", 1)[1], re.S)]
+    for q in TRY_WORDS:
+        if q not in TRY or not any(all(w in t for w in q.split()) for t in texts):
+            raise SystemExit(f"token_table_build: the example {q!r} finds no token, or the line under the field does not print it")
     return (f'<!-- Generated by work/build/scripts/phase-2/token_table_build.py from work/build/tokens/tokens.json, version {e(version)}, {n} tokens. '
             f'Do not edit by hand: run the script; its --check fails when this file and tokens.json disagree. -->\n'
             f'<style>{STYLE}</style>\n'
             f'<div class="tt" data-token-count="{n}" data-token-version="{e(version)}">'
             f'<div class="tt-find"><div><label for="tt-q">Search the tokens</label>'
-            f'<input class="tt-q" id="tt-q" type="search" autocomplete="off" spellcheck="false" aria-describedby="tt-status"></div>'
+            f'<input class="tt-q" id="tt-q" type="search" autocomplete="off" spellcheck="false" aria-describedby="tt-try tt-status">'
+            f'<p class="tt-try" id="tt-try">{e(TRY)}</p></div>'
             f'<p class="tt-status tt-st" id="tt-status" role="status">'
             f'<svg class="tt-mk tt-ok" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" data-icon="U-success" data-icon-family="utility" hidden><use href="#oa-sym-u-success-16px"/></svg>'
             f'<svg class="tt-mk tt-er" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" data-icon="U-error" data-icon-family="utility" hidden><use href="#oa-sym-u-error-16px"/></svg>'

@@ -116,6 +116,15 @@ F = {
     "char_c": r2(ratio(P["charcoal"], P["charcoal"])), "news_c": r2(ratio(P["newsprint"], P["charcoal"])),
     "char_n_body": r2(ratio(P["charcoal"], P["newsprint"])),
 }
+# Apply 1 (FE6-28): the ask on Newsprint, Rule 26.4's fifth row. Its ratio, type size, weight and keyline are read here,
+# and each token its words name must be in the file
+ASK = "oa.component.button.ask"
+F["ask"] = r2(ratio(hexof(f"{ASK}.label.onNewsprint"), hexof(f"{ASK}.fill.onNewsprint")))
+_ask = FLAT[chain(f"{ASK}.labelType")[-1]]["$value"]
+ASK_PX = f"{_ask['fontSize']['value'] * 16:g}"
+assert chain(f"{ASK}.labelType")[-1] == "oa.type.ask" and _ask["fontSize"]["unit"] == "rem" and _ask["fontWeight"] == "{oa.font.weight.bold}"
+assert FLAT["oa.border.width.hairline"]["$value"] == {"value": 1, "unit": "px"} and f"{ASK}.keyline.onNewsprint" in FLAT
+assert all(k in FLAT for k in ("oa.border.width.underlineHover", "oa.color.focus.ring.onNewsprint", "oa.border.width.focusRing", "oa.border.focusOffset"))
 N_TOKENS = len(FLAT)
 # the token table's groups, as token_table_build.py makes them (round 2, call 13)
 _spec = importlib.util.spec_from_file_location("token_table_build", Path(__file__).with_name("token_table_build.py"))
@@ -700,7 +709,7 @@ def chapter():
          "specs": [{"label": "1 Surface", "value": "Newsprint, White, Charcoal or Prussian; in CSS, <code>.oa-surface-newsprint</code> and the rest, or the theme (Rule 26.6)"},
                    {"label": "2 Role", "value": "The token's job: text, graphic, border, focus, data, action, state, field"},
                    {"label": "3 Emphasis", "value": "Primary or secondary text; essential or subtle graphic; strong or hairline border; emphasis or context in data"},
-                   {"label": "4 State", "value": "Muted, disabled, loading, selected, warning, error, empty, success; hover and focus have their own tokens (chapter 17)"},
+                   {"label": "4 State", "value": "Muted, disabled, loading, selected, warning, error, empty, success; hover and focus have their own tokens (Rules 17.9 and 18.1)"},
                    {"label": "5 Component", "value": "A token under <code>oa.component</code> for the part you draw; it wins over the token the first four steps reach"},
                    {"label": "No state", "value": "A notice with no state: <code>--oa-color-text-primary</code> words, a <code>--oa-color-graphic-essential</code> bar at <code>--oa-border-width-bar</code>", "token": "oa.color.graphic.essential.onNewsprint"}],
          "related": ["05", "17", "18"],
@@ -735,7 +744,12 @@ def chapter():
          "specs": [{"label": "Caption", "value": f"<code>--oa-color-text-secondary</code>, caption type: {F['ds_n']} to 1 on Newsprint, {F['dim_c']} on Charcoal", "token": "oa.color.text.secondary.onNewsprint"},
                    {"label": "Button that waits", "value": f"<code>--oa-component-button-disabled-label</code> and <code>-edge</code>, dashed: {F['ds_w']} to 1 on White, with a reason line", "token": "oa.component.button.disabled.label.onWhite"},
                    {"label": "Highlighted bar", "value": f"<code>--oa-color-data-emphasis</code> beside <code>--oa-color-data-context</code>: {F['char_n']} and {F['stone_n']} to 1 on Newsprint, {F['char_stone']} apart", "token": "oa.color.data.emphasis.onNewsprint"},
-                   {"label": "Warning on Prussian", "value": f"<code>--oa-color-state-warning-text</code> and <code>-mark</code>: {F['white_pr']} and {F['news_pr']} to 1, with the triangle and the word", "token": "oa.color.state.warning.mark.onPrussian"}],
+                   {"label": "Warning on Prussian", "value": f"<code>--oa-color-state-warning-text</code> and <code>-mark</code>: {F['white_pr']} and {F['news_pr']} to 1, with the triangle and the word", "token": "oa.color.state.warning.mark.onPrussian"},
+                   # Apply 1 (FE6-28): the one part every Act piece needs, with its states; the editor's words
+                   {"label": "The ask on Newsprint", "value": "<code>--oa-component-button-ask-fill</code>, <code>-label</code> and <code>-keyline</code> with <code>--oa-type-ask</code>. "
+                                                              f"White on Pillar Red measures {F['ask']} to 1 at {ASK_PX} px bold, inside a 1 px keyline. Hover underlines the word at "
+                                                              "<code>--oa-border-width-underline-hover</code> and keeps the fill (Rule 18.1). Focus draws <code>--oa-color-focus-ring</code> at "
+                                                              "<code>--oa-border-width-focus-ring</code>, set <code>--oa-border-focus-offset</code> away.", "token": "oa.component.button.ask.fill.onNewsprint"}],
          "related": ["05", "11", "12", "18"],
          "builders": ["Each code set's CSS opens with the five steps it took and the ratios they give, so you can follow the same path for a part of your own."]},
         {"id": "26.5", "title": "Start every page from tokens.css: link it, then set the body's margin and type.",
@@ -829,7 +843,7 @@ def chapter():
     ]
     return {
         "number": "26", "anchor": "tokens", "title": "Tokens and how to choose them", "part": "Production", "opener": "s-26-opener",
-        "instruction": "Choose a token step by step from its surface, and call it by name.",
+        "instruction": "Choose a token, a named value for a color, size, space or speed, step by step from its surface, and call it by name.",
         "intro": [f"Every color, size, space and speed in this guide comes from a design token: a named value kept in the token files, which the guide, the asset package "
                   f"and every product read. This chapter shows how the names work, when a new token may join, and how to choose the right one in five steps, with "
                   f"four worked examples to copy.",
