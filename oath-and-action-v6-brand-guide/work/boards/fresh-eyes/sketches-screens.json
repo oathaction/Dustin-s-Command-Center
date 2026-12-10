@@ -596,11 +596,11 @@
     "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
    }
   ],
-  "caption": "Studio sketch. The wordmark sits on the Charcoal band above the caption zone, Newsprint with its red ampersand, 64 px tall and 580 px wide, at x 120 with its foot at y 1,072. Under the step, B07’s line names the place. No other upright frame carries a mark. The hinge would play here once; a still cannot show it.",
+  "caption": "Studio sketch. The wordmark sits on the Charcoal band above the caption zone, Newsprint with its red ampersand, 64 px tall and 580 px wide, at x 120 with its foot at y 1,072. No other upright frame carries a mark. The hinge would play here once; a still cannot show it. The line under the step is B07’s, here at the finding’s 30 px; B07’s card shows it at 36 px.",
   "alt_today": "Today’s upright end frame: “Comment on the American Community Survey by January 4, 2027.”, then the tagline, then a Charcoal band with one caption line. No name is on the frame.",
   "alt_proposed": "The same frame with the line “At Regulations.gov, docket USBC-2026-0760.” under the step, and the Oath & Action wordmark on the Charcoal band above the caption.",
   "how_made": "The kit’s own end frame page (A38, built in the scratch copy), with the wordmark and the line added to the page by script before the capture. The kit’s renderer was not changed, so the kit’s safe-area and caption checks did not read the new parts.",
-  "fits": "Yes, by measure on the capture. The wordmark’s foot at y 1,072 leaves 117 px above the caption line at y 1,189. With B07’s line the tagline ends at y 940, 20 px above the band at y 960, where today it ends 85 px above.",
+  "fits": "Yes for the wordmark, by measure on the capture: its foot at y 1,072 leaves 117 px above the caption line at y 1,189. The frame’s safe areas were not drawn over it, and the host’s plate on three lines was not drawn.",
   "findings": [
    "FE7-04",
    "FE7-05",
@@ -616,31 +616,41 @@
   "title": "The end frame says where to act",
   "today": [
    {
-    "file": "img/20261209_B07-End-Frame-Step-Today.webp",
-    "label": "Today: the step and the tagline",
+    "file": "img/20261209_B06-Upright-End-Frame-Today.webp",
+    "label": "Today, 1,080 by 1,920 px",
     "px": [
      2160,
-     1500
+     3840
     ],
-    "shown_at": "half its pixels: true size, a 1,080 by 750 px crop of the upright end frame"
+    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
    }
   ],
   "proposed": [
    {
-    "file": "img/20261209_B07-End-Frame-Step-Proposed.webp",
-    "label": "Proposed: the place under the step",
+    "file": "img/20261209_B07-End-Frame-36-Fit.webp",
+    "label": "The nearest thing that fits: the line at 36 px, the step at 72 px",
     "px": [
      2160,
-     1500
+     3840
     ],
-    "shown_at": "half its pixels: true size, a 1,080 by 750 px crop of the upright end frame"
+    "shown_at": "half its pixels: true size, 1,080 by 1,920 px"
+   },
+   {
+    "file": "img/20261209_B07-End-Frame-36-As-Given.webp",
+    "label": "As the report gives it: the line at 36 px under today’s step. The tagline runs into the band",
+    "px": [
+     2160,
+     3840
+    ],
+    "shown_at": "half its pixels: true size, 1,080 by 1,920 px",
+    "alt": "The end frame with the line at 36 px on two lines under today’s step. The tagline’s second line sits on the Charcoal band’s top edge."
    }
   ],
-  "caption": "Studio sketch. Under the step, “At Regulations.gov, docket USBC-2026-0760.” in Inter 400 at 30 px, 24 px under the step, with the tagline 48 px under that. Our own address stays in the description. Fact to be confirmed by the research lead, who reads the docket page before the line prints.",
-  "alt_today": "A crop of today’s upright end frame: the step “Comment on the American Community Survey by January 4, 2027.” and the tagline “A country that answers to its people.”",
-  "alt_proposed": "The same crop with “At Regulations.gov, docket USBC-2026-0760.” between the step and the tagline.",
-  "how_made": "A crop of B06’s end frame sketch: the kit’s own page with the line added by script before the capture.",
-  "fits": "Yes on the upright frame: the line holds one line at 30 px, 660 px wide. The wide frame’s 40 px line was not drawn.",
+  "caption": "Studio sketch. Under the step, “At Regulations.gov, docket USBC-2026-0760.” in Inter 400 at 36 px, 24 px under the step, with the tagline 48 px under that. Our own address stays in the description. The wordmark on the band is B06’s. Fact to be confirmed by the research lead, who reads the docket page before the line prints.",
+  "alt_today": "Today’s upright end frame: “Comment on the American Community Survey by January 4, 2027.”, then the tagline, then a Charcoal band with one caption line.",
+  "alt_proposed": "The end frame with the step in slightly smaller type on four lines, then “At Regulations.gov, docket USBC-2026-0760.” on two lines, then the tagline, all above the Charcoal band, which carries the wordmark.",
+  "how_made": "The kit’s own end frame page (A38, built in the scratch copy), with the line and the wordmark added and the sizes set by script before the capture. The kit’s renderer was not changed, so its checks did not read the new parts.",
+  "fits": "No, as given. At 36 px the line takes two lines of the 660 px column. Under today’s step, at 82.5 px, the step, the line and the tagline need 696 px, and the frame’s zone for words runs 624 px, from y 288 to y 912: the tagline ends at y 993, 33 px into the band. The first picture is the nearest thing that fits: the step at 72 px on four lines, from y 288, which ends the tagline at y 855. At the finding’s 30 px the line holds one line, and the tagline still ends at y 940, 28 px past the zone.",
   "findings": [
    "FE7-05"
   ]
@@ -763,6 +773,56 @@
   ]
  },
  {
+  "id": "B10-atlas-home-1440",
+  "sketch_no": 6,
+  "ord": 2,
+  "decision": "B10",
+  "move": 4,
+  "title": "The atlas home at 1,440 px with the questions first",
+  "today": [
+   {
+    "file": "img/20261209_B10-Atlas-Home-1440-Today.webp",
+    "label": "Today: the first screen at 1,440 by 900 px, the drawing first",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B10-Atlas-Home-1440-Proposed.webp",
+    "label": "Proposed: the questions first, above the drawing",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B10-Atlas-Home-1440-Pressed.webp",
+    "label": "Proposed: “Why did my rent go up?” pressed, the answer under the questions",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows",
+    "alt": "The atlas home at 1,440 px with the rent question pressed. Under the sixteen questions the answer opens with the small locator, the line “This question reaches Wealth, Your household and Technology.” and the link “See these parts on the drawing”."
+   }
+  ],
+  "caption": "Studio sketch. The questions stand before the drawing in the markup at every width, as the creative director set it. At 1,440 px “Start from a question” rises from 994 px to 420 px and the first question from 1,157 px to 583 px, and the drawing starts at 979 px, under the first screen. A pressed question’s answer opens 412 px under its button, with the locator and the link to the drawing.",
+  "alt_today": "Today’s atlas home at 1,440 px: the masthead, the atlas’s title band with its intro, then the drawing of eight parts filling the screen. The questions are under it.",
+  "alt_proposed": "The proposed atlas home at 1,440 px: the title band with the reader-first intro, then the band “Start from a question” and the sixteen questions in their groups. The drawing starts under the screen’s foot.",
+  "how_made": "The same scratch renderer as the phone sketch, with a switch that keeps the questions first at every width. A11 built by the kit’s command with no fault; first screens captured from the exported page at device scale 2.",
+  "fits": "In part. The questions come first in the markup and on the screen at every width. “Beside the drawing from 64em” is not drawn and does not fit as it stands: the drawing is authored 1,312 px wide, the full twelve columns at 1,440 px. With the questions in four columns beside it, the drawing would have about 866 px, two thirds of its size, and its 13 px words would draw at about 8.6 px. It needs a narrower drawing from the atlas’s figure step, which this sketch did not make.",
+  "findings": [
+   "FE6-09",
+   "FE6-03",
+   "FE3-03"
+  ]
+ },
+ {
   "id": "B16-atlas-part-questions",
   "sketch_no": 7,
   "ord": 1,
@@ -836,6 +896,87 @@
    "FE1-08",
    "FE11-04",
    "FE3-17"
+  ]
+ },
+ {
+  "id": "B03-about-page",
+  "sketch_no": 8,
+  "ord": 1,
+  "decision": "B03",
+  "move": 1,
+  "title": "An About page from words the guide already holds",
+  "today": [
+   {
+    "file": "img/20261209_B02-Home-Masthead-1440-Today.webp",
+    "label": "Today: every masthead links to About, and no About page is drawn",
+    "px": [
+     2880,
+     320
+    ],
+    "shown_at": "half its pixels: true size, the home page’s top 160 px",
+    "alt": "Today’s masthead at 1,440 px, with About among its seven parts. No About page exists in the kit."
+   },
+   {
+    "file": "img/20261209_B02-Home-Footer-1440-Today.webp",
+    "label": "Today: the footer’s Oath & Action list holds About and Subscribe",
+    "px": [
+     2880,
+     874
+    ],
+    "shown_at": "half its pixels: true size",
+    "alt": "Today’s footer at 1,440 px: four groups of links. The group Oath & Action holds About and Subscribe."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B03-About-Page-1440-Proposed.webp",
+    "label": "Proposed: the first screen at 1,440 by 900 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   },
+   {
+    "file": "img/20261209_B03-About-Footer-1440-Proposed.webp",
+    "label": "Proposed: the footer’s full list, with the Site map",
+    "px": [
+     2880,
+     1052
+    ],
+    "shown_at": "half its pixels: true size",
+    "alt": "The footer on the About page. The group Oath & Action lists About, How we work, Who funds us, Corrections, Our positions and Subscribe. The group Help lists Contact us and Site map."
+   },
+   {
+    "file": "img/20261209_B03-About-Page-390-Proposed.webp",
+    "label": "Proposed: the first screen at 390 by 780 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px",
+    "alt": "The About page at 390 px: the masthead, the label About, the title “About Oath & Action”, the opening sentence and the heading “Our mission”."
+   },
+   {
+    "file": "img/20261209_B03-About-Page-Slots-1440-Proposed.webp",
+    "label": "Proposed: the slots that wait for Dustin’s words, 1,440 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows",
+    "alt": "Further down the About page: the headings “Who makes it”, “Who pays for it”, “Who decides” and “How to send a correction”, each over a box with a dashed edge labeled “Waiting for Dustin’s words”. No funder is named."
+   }
+  ],
+  "caption": "Studio sketch. One page, drawn with the site’s own masthead, type and footer. It opens on chapter 01’s sentence, then gives the mission and the voice line word for word, how we stay nonpartisan, when we take a position, and the newcomer route’s seven lines on how to read what we publish. Four facts only Dustin holds stand as slots marked “Waiting for Dustin’s words”: who makes it, who pays for it, who decides, and how to send a correction. No funder is invented. The page closes on the lockmark with “Democracy has a structure.”, the hinge divider and one step, “Subscribe to the weekly briefing.” The footer lists About, How we work, Who funds us, Corrections, Our positions, Subscribe and the Site map.",
+  "alt_today": "Today’s masthead at 1,440 px, with About among its seven parts. No About page exists in the kit.",
+  "alt_proposed": "The proposed About page at 1,440 px. Under the site’s masthead, with About marked as the current part, the label About, the title “About Oath & Action” on two lines, and the sentence “Oath & Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.” Then the heading “Our mission” with the mission and the voice line.",
+  "how_made": "The kit’s website renderer (web-site.mjs) given one new page kind in the scratch copy, and a content file of its own (A90) with a words file. Built by the kit’s command with no fault. The masthead is today’s, with its theme row, so the sketch stands apart from B02.",
+  "fits": "Yes. The page stands 4,008 px tall at 1,440 px and 4,399 px at 390 px, with no sideways scroll. The title breaks before its ampersand at 1,440 px; the editor may want “About Oath & Action” held on one line or broken after the ampersand. The newcomer route’s last line says every piece ends on one step, which waits on B08.",
+  "findings": [
+   "FE1-06",
+   "FE3-08",
+   "FE11-12"
   ]
  },
  {
@@ -954,6 +1095,45 @@
   ]
  },
  {
+  "id": "B21-chart-s25-phone",
+  "sketch_no": 10,
+  "ord": 1,
+  "decision": "B21",
+  "move": 7,
+  "title": "Chart S25 on a phone with its title cut to one finding",
+  "today": [
+   {
+    "file": "img/20261209_B21-Chart-S25-390-Today.webp",
+    "label": "Today: the first screen at 390 px, the drawing from 556 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B21-Chart-S25-390-Proposed.webp",
+    "label": "Proposed: the drawing from 414 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px"
+   }
+  ],
+  "caption": "Studio sketch. The title stops at its first finding, 20 words where today’s runs 31, and takes four lines where today’s takes six. The measure line stops at the measure and takes four lines where today’s takes eight; its sentence on the window opens the notes, unchanged, and “Of the 37 largest in January 2022, 33 shrank.” follows it. The drawing rises 142 px, and the first bar stands at 501 px where today it stands at 643 px. The words are FE5-01’s and FE5-02’s. Each moved title comes to you again on Phase 5 board 1.",
+  "alt_today": "Today’s chart S25 at 390 px: a label, a six-line title, an eight-line measure line and a three-line reading guide. The first bar, Defense, starts near the foot of the screen.",
+  "alt_proposed": "The same chart with a four-line title and a four-line measure line. The scale and seven bars show on the first screen, from Defense at minus 73,248 to Agriculture at minus 5,887.",
+  "how_made": "Chart S25’s spec changed in the scratch copy (its title, its measure line and its first two notes), then drawn by the chart kit’s own command at 390 px: 0 faults before and after. Captured from the chart kit’s page at device scale 2.",
+  "fits": "Yes, with one measure over the finding’s aim: the cut title runs 20 words, at the limit the report now sets and four over the aim of 16.",
+  "findings": [
+   "FE5-01",
+   "FE5-02"
+  ]
+ },
+ {
   "id": "B32-wide-chart-frame",
   "sketch_no": 11,
   "ord": 1,
@@ -990,6 +1170,201 @@
   "findings": [
    "FE7-06",
    "FE7-01"
+  ]
+ },
+ {
+  "id": "B31-hinge-stills",
+  "sketch_no": 11,
+  "ord": 2,
+  "decision": "B31",
+  "move": 10,
+  "title": "The hinge in five stills of each order",
+  "today": [],
+  "proposed": [
+   {
+    "file": "img/20261209_B31-Hinge-Stills-Newsprint.webp",
+    "label": "On Newsprint: today’s order at the left, the proposed at the right, at 0, 200, 360, 520 and 680 ms",
+    "px": [
+     2880,
+     1224
+    ],
+    "shown_at": "half its pixels: true size, 1,440 px wide, the display master 64 px tall, where the window allows"
+   },
+   {
+    "file": "img/20261209_B31-Hinge-Stills-Charcoal.webp",
+    "label": "On Charcoal: the same ten stills",
+    "px": [
+     2880,
+     1226
+    ],
+    "shown_at": "half its pixels: true size, 1,440 px wide, where the window allows",
+    "alt": "The same ten stills on Charcoal, the letters in Newsprint and the ampersand in its red for dark grounds."
+   }
+  ],
+  "caption": "Studio sketch. Each row is one moment, with today’s order at the left and the proposed at the right. Today OATH and ACTION slide in from 54 px apart and settle by 320 ms, and the ampersand lands from 480 ms. In the proposed order the ampersand lands first, alone, by 200 ms, and from 360 ms OATH and ACTION appear 54 px apart and close on it. Both end on the master at 680 ms. The tokens are the same in both: 200 ms with the enter easing for the ampersand, 320 ms with the standard easing for the words.",
+  "alt_today": "",
+  "alt_proposed": "Ten stills of the wordmark in two columns. At the left, today’s order: at 0 ms OATH and ACTION stand apart with a gap between them; at 200 ms they are nearly closed; at 360 ms they are closed with no ampersand; at 520 ms the red ampersand has arrived, slightly large; at 680 ms the wordmark is whole. At the right, the proposed order: at 0 and 200 ms the red ampersand stands alone; at 360 ms OATH and ACTION appear apart on either side of it; at 520 ms they are nearly closed; at 680 ms the wordmark is whole.",
+  "how_made": "Drawn by hand in HTML from Rule 17.6’s own code set: the player’s tracks and its two drawings read from the specimen s-17-hinge-correct, each track paused at the stated time by the browser’s animation clock, with the durations and easings read from tokens.css. The proposed order moves two delays and changes no token. The lever was not drawn, and nobody has seen either order play.",
+  "fits": "Yes. Both orders end on the master at 680 ms, pixel for pixel in the last row. In the proposed order the words are hidden until 360 ms, which the finding’s “holds alone” implies and does not state.",
+  "findings": [
+   "FE7-03"
+  ]
+ },
+ {
+  "id": "B15-guide-cover",
+  "sketch_no": 12,
+  "ord": 1,
+  "decision": "B15",
+  "move": 5,
+  "title": "The guide’s cover with chapter 01’s sentence and a cropped ampersand B, and the colophon’s new row",
+  "today": [
+   {
+    "file": "img/20261209_B15-Guide-Cover-1440-Today.webp",
+    "label": "Today: the cover at 1,440 px, whole",
+    "px": [
+     2180,
+     1968
+    ],
+    "shown_at": "half its pixels: true size, 1,090 px wide"
+   },
+   {
+    "file": "img/20261209_B15-Guide-Colophon-Today.webp",
+    "label": "Today: the colophon’s first rows",
+    "px": [
+     1794,
+     392
+    ],
+    "shown_at": "half its pixels: true size, 897 px wide",
+    "alt": "Today’s colophon: the rows Edition, Contact and Approval. No row gives the editorial commitment."
+   },
+   {
+    "file": "img/20261209_B15-Guide-Cover-390-Today.webp",
+    "label": "Today: the cover’s first screen at 390 px",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px",
+    "alt": "Today’s cover at 390 px: the masthead, the wordmark, “Brand Guide, Edition 06”, the tagline in large type and the pillar row."
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B15-Guide-Cover-1440-Proposed.webp",
+    "label": "Proposed: the cover with the sentence and the cropped B",
+    "px": [
+     2180,
+     2034
+    ],
+    "shown_at": "half its pixels: true size, 1,090 px wide"
+   },
+   {
+    "file": "img/20261209_B15-Guide-Colophon-Proposed.webp",
+    "label": "Proposed: the colophon with the row “Editorial commitment”",
+    "px": [
+     1794,
+     526
+    ],
+    "shown_at": "half its pixels: true size, 897 px wide",
+    "alt": "The colophon with a new row above Approval. Its label reads “Editorial commitment” and its words read “Clarity is our duty. Action is our promise.” in quotation marks, then “Our staff answer to this standard.”"
+   },
+   {
+    "file": "img/20261209_B15-Guide-Cover-390-Proposed.webp",
+    "label": "Proposed: the cover’s first screen at 390 px, the crop left out",
+    "px": [
+     780,
+     1560
+    ],
+    "shown_at": "half its pixels: true size, 390 by 780 px",
+    "alt": "The proposed cover at 390 px. The first screen is the same as today’s down to the pillar row; the longer paragraph starts under it and no ampersand is drawn."
+   }
+  ],
+  "caption": "Studio sketch. The cover’s paragraph opens with chapter 01’s sentence: “Oath & Action is a nonpartisan publication and a set of tools for people in every state who live under public rules they rarely get to read.” Ampersand B stands in Charcoal at the cover’s bottom right, 416 px tall, with its tail and the foot of its bowl under the cover’s edge and its beak inside. The colophon gains one row above Approval, in FE13-01’s words. The writer’s route and chapter 01’s new order are words and were not drawn.",
+  "alt_today": "Today’s cover at 1,440 px: the wordmark, “Brand Guide, Edition 06”, the tagline “A country that answers to its people.” in large type, the pillar row, a three-line paragraph that begins “This guide holds the rules” and two links. The right two fifths of the cover are empty.",
+  "alt_proposed": "The proposed cover at 1,440 px. The paragraph now runs four lines and begins “Oath & Action is a nonpartisan publication”. At the bottom right a large black ampersand rises from the cover’s lower edge, its lower third cut off and its small beak at the right kept whole.",
+  "how_made": "Drawn by hand in HTML: the guide’s own cover, masthead and colophon markup and style, lifted from the strict build of the page into a light page with no chapters, then changed by script. The guide’s generator and shell were not changed. The ink outside the frame was counted in pixels on a canvas.",
+  "fits": "In part. With the beak kept inside, the crop can take only B’s foot, so B sits at the cover’s foot: 37.1 percent of its ink is outside the frame, inside Rule 04.8’s proposed 25 to 40 percent, and it clears the paragraph by 40 px. On a 1,440 by 900 px first screen only its top 78 px shows, so the cover still opens as type on Newsprint. The paragraph grows from three lines to four at 1,440 px and from four to eight at 390 px, where the links fall 114 px lower.",
+  "findings": [
+   "FE1-11",
+   "FE12-11",
+   "FE13-01"
+  ]
+ },
+ {
+  "id": "B33-guide-find-a-rule",
+  "sketch_no": 12,
+  "ord": 2,
+  "decision": "B33",
+  "move": 0,
+  "title": "The guide’s masthead with a “Find a rule” field",
+  "today": [
+   {
+    "file": "img/20261209_B33-Guide-First-Screen-1440-Today.webp",
+    "label": "Today: the guide’s first screen at 1,440 by 900 px",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B33-Guide-First-Screen-1440-Proposed.webp",
+    "label": "Proposed: “Find a rule” in the masthead’s first row",
+    "px": [
+     2880,
+     1800
+    ],
+    "shown_at": "half its pixels: true size, 1,440 by 900 px, where the window allows"
+   }
+  ],
+  "caption": "Studio sketch. The guide’s own search stands in the masthead’s first row from 64em: the label “Find a rule” and a 44 px field, 272 px wide, with the hint “Type a word, a rule number or a token name.” read to a screen reader. The parts keep their row under it, and the masthead keeps its 101 px. The picture also shows B15’s cover. The results list, the phone menu’s field and the folded frames were not drawn.",
+  "alt_today": "The guide’s first screen today: a masthead with the wordmark, “Brand Guide Edition 06” and eight parts, the chapter list at the left, and the cover with the tagline in large type.",
+  "alt_proposed": "The same screen with a label, “Find a rule”, and an empty search field with a magnifier at the right end of the masthead’s first row. At the foot of the screen the top of a large black ampersand shows.",
+  "how_made": "Drawn by hand in HTML on the same light page as B15’s sketch: a field in the form of Rule 18.15’s search, added to the guide’s own masthead markup by script. No search runs behind it.",
+  "fits": "Yes at 1,440 px: the field and its label take 360 px of the first row and move nothing. Not measured at 1,024 px.",
+  "findings": [
+   "FE6-04"
+  ]
+ },
+ {
+  "id": "B04-x-profile-bio",
+  "sketch_no": 13,
+  "ord": 1,
+  "decision": "B04",
+  "move": 1,
+  "title": "The bio in both orders on X’s profile",
+  "today": [
+   {
+    "file": "img/20261209_B04-X-Profile-390-Today.webp",
+    "label": "As the kit draws it today: the tagline, then the promise",
+    "px": [
+     780,
+     880
+    ],
+    "shown_at": "half its pixels: true size, 390 by 440 px"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_B04-X-Profile-390-Proposed.webp",
+    "label": "Recommended: the promise, then the tagline",
+    "px": [
+     780,
+     880
+    ],
+    "shown_at": "half its pixels: true size, 390 by 440 px"
+   }
+  ],
+  "caption": "Studio sketch. The same 114 characters in two orders, on X’s profile at a phone’s width, under the header that already prints the tagline. With the promise first, the bio opens on what a reader gets, and the tagline is read twice on the screen with a sentence between. Threads and Instagram were not drawn.",
+  "alt_today": "X’s profile at 390 px: the header with “A country that answers to its people.”, the avatar, the name and handle, and a three-line bio that begins with the tagline and goes on “We explain how a decision is made and give you a practical way to take part.”",
+  "alt_proposed": "The same profile with the bio in the other order: “We explain how a decision is made and give you a practical way to take part. A country that answers to its people.”",
+  "how_made": "The kit’s own profile page (A30, built in the scratch copy), with the bio’s two sentences swapped by script before the capture.",
+  "fits": "Yes. Both orders run 114 characters on three lines.",
+  "findings": [
+   "FE1-09",
+   "FE9-13"
   ]
  }
 ]
