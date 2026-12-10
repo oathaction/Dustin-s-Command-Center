@@ -3,7 +3,7 @@
  "type": "report-page",
  "title": null,
  "css": "report-page.css",
- "written": "2026-12-09T16:05:45.275Z",
+ "written": "2026-12-10T05:48:31.696Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the page grid",
  "words": [
@@ -439,7 +439,7 @@
   "work/build/chart-kit/words.json": "ccf985a3a9458241e28e9cf848d1677a96d3aa28a61eb050ae72549d32c6266b",
   "work/build/data/illustrative-research-brief-01.csv": "204ca94c4d29ac0d08ef3dbc9ffbef234aba4d018f48efac443106c4817d7af4",
   "work/build/data/illustrative-research-brief-01.meta.json": "83bb58dce06cba41bc7747305e9ca8e8f34cbc0e94e2884d9f996013c323045e",
-  "work/build/guide/chapters/24-reports.json": "ab89db964a024923d443412dc69da3d81730037a56764d32da8744cdddeadd18",
+  "work/build/guide/chapters/24-reports.json": "6b7d4b458a39e7b9fa2134ea9f94b884d768c5f286afbced085febd85744373b",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2"
  }

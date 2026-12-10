@@ -46,8 +46,8 @@ NEAREST = [
      "A crop in place: each frame stays once and is cropped to its page’s first window until the reader opens the row “Each page at full length”",
      "The kit holds first-screen views for three of a page’s six sizes at most, a new view changes a kit spec (DR-470), and placing each long frame twice would add 100,000 to 200,000 bytes"],
     ["B15, the cover’s cropped ampersand B (FE1-11)", "B cropped at the cover’s foot, with 78 px showing on a 1440 by 900 px first screen (the board’s sketch, 37.1 percent of its ink outside)",
-     "B stands on the 2 px rule that opens Contents, with 32 percent of its ink outside and its beak whole. It draws from 1440 px wide, and on a 1440 by 900 px first screen none of it shows",
-     "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault. The paragraph and B need 1,081 px of column, which the page reaches at 1440 px. The creative director’s ruling: keep B on the Contents rule, and close 87 px of the space under the paragraph so that 78 px of B show on a 1440 by 900 px first screen, as the sketch showed you"],
+     "B stands on the 2 px rule that opens Contents, with 32 percent of its ink outside and its beak whole. From 1440 px wide, 79 px of it show on a 1440 by 900 px first screen and 247 px at 1728 by 1117 px. From 1024 to 1439 px wide a smaller B stands on the same rule and arrives with the first scroll. On a phone it does not draw",
+     "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault, so the rule that opens Contents is the frame. The first build showed none of B on a 1440 by 900 px first screen. The creative director ruled that the first screen must show it, and the space between the cover and Contents closed by 88 px"],
     ["B33, the search’s label in the masthead (FE6-04)", "Rule 18.15 sets a label above its field",
      "“Find a rule” stands left of its field on one line in the masthead, and above it in the phone menu",
      "A label above the field would raise the masthead’s first row. The label stays visible at all times, which is the rule’s reason. The creative director and the accessibility lead accept the built form, and panel 1 asks you for one clause in Rule 18.15"],
@@ -102,12 +102,12 @@ NEAREST = [
      "The build counts Tab stops and places the link. Six plates take it on this build, two of them code plates, since a code plate counts as one specimen",
      "The finding says “any specimen”, so a code plate takes the link too. Its figure of about 15 was a guess at the count, which is six"],
     ["Three small faults in chapter 23’s plates (FE13-17)", "One legend line, the overlay’s stroke inside its box, the band snapped to whole pixels",
-     "The legend line is in the generator and reaches the page at the kit’s next run. The stroke and the band are not made",
-     "Both live in kit files, which this chat does not change (DR-470)"],
+     "None of the three is made",
+     "The kit’s own check asks one legend line for each note a frame draws, so it refused the one line for two; the stroke and the band live in kit files. This chat changes no kit file (DR-470), so all three go to Apply 2"],
 ]
 
 MOVED = [
-    ["Apply 2", "“The atlas’s words” on How to read (A16) and the loop stepper’s step 1 (B12); the tracker’s name on the home page (B18); chart S10’s title with S39’s, and S76’s note with the LinkedIn card (B19); the frame alts in A06’s and A11’s specs (FE12-17); the ID chip’s 44 px hit area (FE10-13); DR-379’s two producer file types; how H.R. 7008 came to hold both parts (FE11-08 part c)", "DR-470"],
+    ["Apply 2", "“The atlas’s words” on How to read (A16) and the loop stepper’s step 1 (B12); the tracker’s name on the home page (B18); chart S10’s title with S39’s, and S76’s note with the LinkedIn card (B19); the frame alts in A06’s and A11’s specs (FE12-17); the ID chip’s 44 px hit area (FE10-13); DR-379’s two producer file types; how H.R. 7008 came to hold both parts (FE11-08 part c); three small faults in chapter 23’s plates (FE13-17); the footer’s navigation, which is named “Site map” and would clash with the new Site map link", "DR-470"],
     ["Apply 3", "The first labels on the brief, the explainer and the poster (B11); chart S106’s reading guide (B19)", "DR-470"],
     ["Chat 17", "The small spacing in seven charts (FE5-21); four estimate lines (FE5-18); the kit’s new check and the title guard’s list (B21); chart S08’s key (B17)", "DR-471, and the kit’s overlap check"],
 ]

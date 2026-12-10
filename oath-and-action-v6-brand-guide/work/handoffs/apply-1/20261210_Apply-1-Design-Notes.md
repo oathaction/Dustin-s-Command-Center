@@ -16,6 +16,7 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - **Turn 3, part one. The cover's amendment is in for ES, 04:40 UTC.** "Spec 4, amended in turn 3" holds the creative director's M2, S1 and S2, each tried by injection over the build of record. M2 and S1 stand as the creative director gives them, set on the spacing scale: 79 px of B show on a 1440 by 900 px first screen. One point differs from the review's arithmetic: the space under the links comes from the gap between the cover and Contents, since the cover's bottom padding would leave the links 6 px above the foot of a tall window. **S2 stands on its first trial, and its spec is in the same block**, so ES can build the three in one turn. At 1728 by 1117 px 247 px of B show, where the review expected 294.
 - **Turn 3, part one. The board holds S9 and the main session's four points, 04:53 UTC.** `work/boards/apply-1/20261210_Apply-1-Board.html` stands at 234,079 bytes with 146 pictures and no labeled gap. Panel 1 holds four cards, and the four asks stand as four linked lines under the opening paragraph. Seventeen of the editor's rows for the board's words are placed by script; four wait for their retakes. Every picture has a description and every caption a phrase of what to look for. The board's own check (`--check`) has still not run; it is part two's.
 - **Turn 3, part two, step 1. The cover and the masthead stand as built, 05:36 UTC.** Seen and measured on the build of record, `S/a1/build2/guide.html` (the strict build of 05:33 UTC, 15,419,889 bytes), with the loading aid on. The cover: 79 px of B on a 1440 by 900 px first screen (B's top at y 821, the rule at y 1133), 247 px at 1728 by 1117 px, the smaller B on the rule at 1366 by 768 and 1024 by 768 px with its top 78 and 77 px under the paragraph, and none on a 1440 by 800 px first screen. A count of pixels puts the ink's right end on the rule's right end at all six sizes I ran, and the page has no sideways scroll at any. Engineer S's one change of form, the frame on the column's edge with the offset as the drawing's margin, puts the ink on the same pixels as my spec's form, and I accept it. The masthead: the search field's box starts 8 px under the window's top at 1440 and 1024 px, the bar stays 101 px, and with focus in the field the 2 px ring shows on all four sides (ring rows at y 4 to 5 and y 54 to 55, counted on the pictures). No fix from me.
+- **Turn 3, part two, steps 2 to 4. The board is retaken, carries the rulings and passes its own check, 05:48 UTC.** `work/boards/apply-1/20261210_Apply-1-Board.html` stands at 237,848 bytes with 149 pictures and no labeled gap. All 69 built pictures are from the build of 05:33 UTC. The editor's rows 20 and 25 to 27 are placed, so all 21 of mine are in. The front card and the search card state the creative director's rulings as made, and my two "Not made" rows read Made. The board's own check ran once on this build and found nothing: axe 0 at 1440, 390 and 360 px in the light and the dark theme, no sideways scroll, 29 in-page links with none unresolved, 149 pictures with none unloaded and none off its stated size. Panel 6's two lists are not in the data file yet, so its line stands. The check is tied to the page as built; after the data file next changes, run `--check` again.
 
 ## Specs
 
@@ -459,6 +460,14 @@ Written in turn 2, part A. Four files are mine: the script `work/build/scripts/a
 - **The fold's label.** "Each page at full length" stands in the manifest's four places where the old words stood. The pictures of the fold still show the old label until part two's retake.
 - **Panel 4.** The data file gives 57 rows, and the board groups them as before: Apply 2 (8), Apply 3 (2), chat 17 (8), chat 18 (1), Phase 5 (5), for Dustin's eye on this board (9), open with no chat named yet (17), made or closed since it was flagged (7). My own two rows changed status in this file in turn 3 and will read so at the data script's next run.
 - **New fields the script reads.** In the manifest: `look` on a view, `together` on a card (its built pictures stand in one row) and `split` on the card `titles`. In the data file: `more` and `h12` on an item.
+**Turn 3, part two: what changed on the board.**
+
+- **The retake.** One run took all 69 built pictures from `S/a1/build2/guide.html` (the strict build of 05:33 UTC, 15,419,889 bytes), with none missed. The phone menu's search took in the full run. Against the pictures of the 03:59 UTC build, 31 changed and 38 are the same to the byte, by `git diff --stat` on the pictures' folder.
+- **Three new pictures.** The cover's foot at 1280 px, today and as built, shows the smaller B (the front card). The search field with focus in it at 1440 px shows the ring on four sides (the search card).
+- **The editor's rows 20, 25, 26 and 27.** Each went in after its new words were seen in the retaken picture: Rule 26.4's fifth row, Rule 24.1's key, the no-match line and the opener's two lead lines.
+- **Descriptions.** Nine changed with their pictures: the cover's first screen at 1440 and 1728 px and its foot at 1440 px, the opener as it opens, the device scripts, "What a piece of ours holds", the table of marks at 390 px, "Skip this specimen" and the opener's two answer lines. I read every other changed picture against its description, and each still holds.
+- **M4, the rulings as made.** The front card's second paragraph says the cover changed, with the measures as built: 79 px of B on a 1440 by 900 px first screen, 247 px at 1728 by 1117 px, and a smaller B from 1024 to 1439 px wide. The search card's second paragraph says the creative director accepts the label left of its field and the masthead at 101 px, points to item 3 of panel 1 for the clause in Rule 18.15, and gives the field's 8 px. No card says "rules on this point" any more.
+- **Counts on the page.** 149 pictures: 56 of today's page, 69 of the build of record and 24 of the data visualization lead's.
 
 ## The look
 
@@ -593,6 +602,16 @@ All in headless Chromium in this container, by adding style and markup to versio
 - My own look at the board's page at 1440, 390 and 360 px in one browser, before the last change to the linked lines' height: 146 pictures loaded, none broken, and the page no wider than the window at any of the three. At 390 px a pair's two pictures stand one over the other, today's first. Seen by eye: the top with its four linked lines at 390 px, Rule 18.15's card at 1440 px, the first table of short titles at 390 px and a stacked pair at 390 px.
 - The two new pictures of the search, taken from the build of record and seen side by side.
 
+**Turn 3, part two.**
+
+- The cover and the masthead as built, on the build of 05:33 UTC with the loading aid on (`a1/DD/p2/look1.cjs` in scratch): the cover measured at 1440 by 900, 1728 by 1117, 1366 by 768, 1024 by 768, 1440 by 800 and 1280 by 800 px, with a count of pixels for the ink's right end at each; the search field with keyboard focus at 1440 and 1024 px, with a count of the ring's pixels on its four sides. Seen by eye: the cover's first screen and foot at 1440 by 900 px, its first screen at 1728 by 1117 px, its foot at 1024 px and at 1280 px, and the focused field at 1440 and 1024 px. At 1366 px I measured the cover and did not view its picture.
+- The retake: 69 built pictures and 3 of today's cover foot, each written and none missed.
+- Seen by eye among the retaken pictures: the no-match panel, the focused field, "Skip this specimen", the folds closed at 1440 and 390 px and open at 1440 px, chapter 21's fold, Rule 26.4's rows, the table of marks at 390 px, Rule 24.1's drawing at 1440 and 390 px, "What a piece of ours holds" at 1440 and 390 px, the device scripts' first four lists, the opener at 1440 px as it opens and after a choice, the opener at 390 px in three states, the token table's row and status line after Copy, the token table's search field, Rule 26.8's plate, the colophon and the search's results.
+- The new words in the built page, by a count of each string in the build's file: the no-match line, "Change a step to see another.", "Each page at full length" (eight places, and the old label in none), the key's three labels and "Six things a reader can use."
+- The manifest's changes (`a1/DD/p2/p2_manifest.py` in scratch): four editor's rows and two rulings placed, each after counting its old words once; nine descriptions set; no line left that says the creative director rules on a point.
+- The board's own check, once, on the build that stands: axe 0 violations at 1440, 390 and 360 px in the light and the dark theme; sideways scroll 0; 29 in-page links, 0 unresolved; 149 pictures, 0 not loaded and 0 drawn off their stated size. The text check passes on the same build.
+- My own look at the board after the check, at 1440 and 390 px: the front card with its new paragraph and the cover's pairs, the search card with its new paragraph, and Rule 18.15's card at 390 px with its two pictures one over the other. Each linked line at the top is 44 px tall at 1440 px and 44 or 68 px at 390 px.
+
 ## Not tested
 
 - Any spec as built. The main session resumes me for that.
@@ -628,3 +647,12 @@ All in headless Chromium in this container, by adding style and markup to versio
 - The board in the dark theme and at 1024 px.
 - The seven descriptions I wrote, by a second reader. Each is from the two pictures and the text diff; the editor has not read them.
 - The picture of the phone menu's search inside a full run of pictures. Taken after a wider shot in the same tab, the menu button did not answer the click within 8 seconds; taken alone it worked twice. Part two's full retake will show whether the order matters.
+
+**Turn 3, part two.**
+
+- The board at 1024 px, in Firefox or Safari, with a screen reader, and inside the host's real wrapper. The check runs in Chromium on a copy that carries the host's base style.
+- The board's check after any later change to the data file. Its result is tied to the page as built, so the next data refresh needs one more run of `--check`.
+- The 38 built pictures that came back the same to the byte: not viewed again, since nothing in them changed.
+- The cover and the masthead in Firefox, Safari, forced colors and print, and with the text size changed. Engineer S's notes report its own run with the text doubled.
+- The seven descriptions I wrote in part one, by a second reader.
+

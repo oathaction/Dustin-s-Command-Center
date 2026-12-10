@@ -3,7 +3,7 @@
  "type": "social",
  "title": null,
  "css": "social.css",
- "written": "2026-12-09T16:03:42.489Z",
+ "written": "2026-12-10T05:46:08.589Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": [
@@ -187,7 +187,7 @@
   "work/build/chart-kit/specs/s76.json": "8c5bf6101084aca98ddcd0438330766716caafbe24b2a510f11f54d70e12ca30",
   "work/build/data/fec-house-campaigns-2024-by-candidate.csv": "805785c90e638a20f3f4940cd24d304b25fdff07d6b8b79c5f786d0696547931",
   "work/build/data/fec-house-campaigns-2024-money-in-out.csv": "cda91a3034be3981543b61b10fe0d387a9ef8554e27bf815f7a1df4f826b5825",
-  "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
+  "work/build/scripts/phase-2/apply_systems_ch11.py": "6e38bb4882d65722d37e735bfa5b8c232d703c7085eda40808419cc7e839ecb9",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/research/20261121_Platform-Specifications.json": "adf05055f67ed8b71dd7efe27a20e7003aab55be5583ae48f182ea1e86c80285"
  }

@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "How to comment on the FDA’s proposed rule on NAC | Oath & Action",
  "css": "web-site.css",
- "written": "2026-12-09T16:00:01.184Z",
+ "written": "2026-12-10T05:49:50.256Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -579,8 +579,8 @@
   "work/build/guide/code/c-18-theme-switch.head.js": "756b380e1dc93146673ee58ee671636a1f00958a80a879c1c1e577d702eda61a",
   "work/build/guide/code/c-18-theme-switch.html": "e2fa99bafbc540966d4c2d4a7ff34d7043bc9605209c99fa332613b6bb7e5f37",
   "work/build/guide/code/c-18-theme-switch.js": "f49cf9b3c959262759b4a78a29c2cb91b5207843f999a015be5f39e686d63378",
-  "work/build/guide/shell/guide-shell.css": "2c702c3b2c11ef3d79c29d2b9e392e6e12b4c04b888b342b044fca665cd74080",
-  "work/build/scripts/phase-2/apply_systems_ch11.py": "c678e32ce337a047980d70ea19078877764b3af88eac5bab59cde4427ee5dcb4",
+  "work/build/guide/shell/guide-shell.css": "d5b2d53afb9dcf29ee44738f7b7cf1cf1dcd19464241b4c89583378b769c2a0e",
+  "work/build/scripts/phase-2/apply_systems_ch11.py": "6e38bb4882d65722d37e735bfa5b8c232d703c7085eda40808419cc7e839ecb9",
   "work/build/tokens/tokens.css": "3ecfb1cb943a8844e55c7bf46dcce934d8ce255dce4f95c47de7074ccf3e3d0d",
   "work/extract/atlas-v7-data.json": "ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2"
  }

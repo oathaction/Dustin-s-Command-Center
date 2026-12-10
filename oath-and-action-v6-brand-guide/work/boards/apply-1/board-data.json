@@ -52,8 +52,8 @@
   {
    "change": "B15, the cover’s cropped ampersand B (FE1-11)",
    "specified": "B cropped at the cover’s foot, with 78 px showing on a 1440 by 900 px first screen (the board’s sketch, 37.1 percent of its ink outside)",
-   "built": "B stands on the 2 px rule that opens Contents, with 32 percent of its ink outside and its beak whole. It draws from 1440 px wide, and on a 1440 by 900 px first screen none of it shows",
-   "why": "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault. The paragraph and B need 1,081 px of column, which the page reaches at 1440 px. The creative director’s ruling: keep B on the Contents rule, and close 87 px of the space under the paragraph so that 78 px of B show on a 1440 by 900 px first screen, as the sketch showed you"
+   "built": "B stands on the 2 px rule that opens Contents, with 32 percent of its ink outside and its beak whole. From 1440 px wide, 79 px of it show on a 1440 by 900 px first screen and 247 px at 1728 by 1117 px. From 1024 to 1439 px wide a smaller B stands on the same rule and arrives with the first scroll. On a phone it does not draw",
+   "why": "The cover’s own foot is an unmarked line, and a letter cut flat there would read as a fault, so the rule that opens Contents is the frame. The first build showed none of B on a 1440 by 900 px first screen. The creative director ruled that the first screen must show it, and the space between the cover and Contents closed by 88 px"
   },
   {
    "change": "B33, the search’s label in the masthead (FE6-04)",
@@ -166,14 +166,14 @@
   {
    "change": "Three small faults in chapter 23’s plates (FE13-17)",
    "specified": "One legend line, the overlay’s stroke inside its box, the band snapped to whole pixels",
-   "built": "The legend line is in the generator and reaches the page at the kit’s next run. The stroke and the band are not made",
-   "why": "Both live in kit files, which this chat does not change (DR-470)"
+   "built": "None of the three is made",
+   "why": "The kit’s own check asks one legend line for each note a frame draws, so it refused the one line for two; the stroke and the band live in kit files. This chat changes no kit file (DR-470), so all three go to Apply 2"
   }
  ],
  "moved": [
   {
    "to": "Apply 2",
-   "what": "“The atlas’s words” on How to read (A16) and the loop stepper’s step 1 (B12); the tracker’s name on the home page (B18); chart S10’s title with S39’s, and S76’s note with the LinkedIn card (B19); the frame alts in A06’s and A11’s specs (FE12-17); the ID chip’s 44 px hit area (FE10-13); DR-379’s two producer file types; how H.R. 7008 came to hold both parts (FE11-08 part c)",
+   "what": "“The atlas’s words” on How to read (A16) and the loop stepper’s step 1 (B12); the tracker’s name on the home page (B18); chart S10’s title with S39’s, and S76’s note with the LinkedIn card (B19); the frame alts in A06’s and A11’s specs (FE12-17); the ID chip’s 44 px hit area (FE10-13); DR-379’s two producer file types; how H.R. 7008 came to hold both parts (FE11-08 part c); three small faults in chapter 23’s plates (FE13-17); the footer’s navigation, which is named “Site map” and would clash with the new Site map link",
    "by": "DR-470"
   },
   {
@@ -336,7 +336,7 @@
    "wrong": "No cropped B draws there. The column cannot hold the paragraph, one line of clear space and a 26rem B",
    "fix": "A smaller B, 15.5rem tall, under the paragraph and standing on the Contents rule, as the creative director's S2 sketches it",
    "why": "Nobody had drawn it when the cover was built. I drew it in turn 3 at 1024, 1100, 1280, 1366 and 1439 px, and its spec stands under Spec 4",
-   "status": "Specified in turn 3; Engineer S builds it in this chat"
+   "status": "Made in this chat: Engineer S built it, and I saw it on the build of 05:33 UTC at 1024, 1280 and 1366 px"
   },
   {
    "owner": "Design",
@@ -346,7 +346,7 @@
    "wrong": "None of B shows before the first scroll (the sketch showed 78 px)",
    "fix": "From 90em the Contents rule comes up 88 px, as the creative director's M2 rules, and 79 px of B show",
    "why": "In turn 2 I held the built spacing and left B where the rule stood. The creative director ruled that the cover changes, and the spec stands under Spec 4",
-   "status": "Specified in turn 3; Engineer S builds it in this chat"
+   "status": "Made in this chat: Engineer S built it, and I measured 79 px of B on a 1440 by 900 px first screen of the build of 05:33 UTC"
   },
   {
    "owner": "Editor",
@@ -574,9 +574,9 @@
    "source": "FE13-17 (register CD14d-S2)",
    "where": "`s-23-22`, `s-23-24`; the legend lines the kit writes into plates A33 and A37 from chapter 23's page words",
    "wrong": "The page still prints two legend lines that differ only in a width",
-   "fix": "None here: the editor's one line is in `phase4_ch23_build.py`",
-   "why": "The line reaches the page when the kit draws A33 and A37 again, in the close's run orders",
-   "status": "Open until the close"
+   "fix": "In the kit: let one legend line serve two notes that draw the same words (`renderers/kit-frame.mjs`, check L3d, \"one line a note\"), then give the one line in `phase4_ch23_build.py`",
+   "why": "I was wrong that the line would reach the page at the close. The kit refuses it: one line for the two notes is a fault of its check, and the kit's renderers are not this chat's to change (DR-470). Found at 05:42 UTC, in the close",
+   "status": "Open, for Apply 2"
   },
   {
    "owner": "Engineer-C",
@@ -689,6 +689,46 @@
    "status": "Open, for the main session"
   },
   {
+   "owner": "Engineer-S",
+   "code": "A1-ES-09",
+   "source": "FE13-03, the design director's Spec 2",
+   "where": "Rule 05.7's shapes, `stage_a_systems_ch05.py`",
+   "wrong": "The spec's line after its second trial gives `.sh` 10 px; the plate holds 8 px, the size that trial drew and the size the design director's own routine call still names (\"an 8 by 7 px triangle and a 7 px square\"). I did not take up the amended line",
+   "fix": "`width:10px;height:10px` in the `.sh` rule, then one run of the systems chain, if the design director wants it",
+   "why": "Found in the fix turn. The design director's look passed the 8 px plate and called the shapes sharp; at 10 px the square's edges fall between pixels, and nobody has seen that size. A change the design director has not seen, this late, is hers to ask for",
+   "status": "Open, for the design director"
+  },
+  {
+   "owner": "Engineer-S",
+   "code": "A1-ES-10",
+   "source": "The accessibility lead's check 7.6",
+   "where": "Ten openers: `s-05`, `s-07`, `s-08`, `s-11`, `s-13`, `s-14`, `s-19`, `s-23`, `s-24` and `s-25`",
+   "wrong": "Each keeps a name of six words and an ellipsis, since its description's first clause runs past eight words. Six of the ten are groups, which say the name aloud",
+   "fix": "A first clause of three to eight words in each description (contract C5), when its chapter next opens",
+   "why": "The descriptions are the editor's and Engineer C's; the fault was on the page before this chat, as the check says of `s-24-opener`",
+   "status": "Open, for the editor and Engineer C"
+  },
+  {
+   "owner": "Engineer-S",
+   "code": "A1-ES-11",
+   "source": "The design director's Spec 4, amended in turn 3",
+   "where": "The cover's B, `guide-shell.css`",
+   "wrong": "The spec moves B's frame into the page margin; at doubled text that scrolls the page sideways, 4 px at 1024 px and 10 px at 1440 px",
+   "fix": "The spec's two figures on the drawing, inside a frame on the column's edge",
+   "why": "Made in that form. The ink is on the spec's pixels; the frame's right edge is the rule's right end where the spec's tables give x 1006, x 1348 and x 1413",
+   "status": "Made in a nearest form, for the design director's eye"
+  },
+  {
+   "owner": "Engineer-S",
+   "code": "A1-ES-12",
+   "source": "The brief's proofs",
+   "where": "`guide_check.js`",
+   "wrong": "It holds no print test: nothing reads the page under print styles. My notes said its print tests had run; they had not, since there are none",
+   "fix": "A print pass in the guide check: the hidden list, the tall plates' marks, the cover's B hidden",
+   "why": "Not in this chat's list, and a new test needs its plants and a full run",
+   "status": "Open, for the main session"
+  },
+  {
    "owner": "Research",
    "code": "RL-A1-1",
    "source": "F6, the research lead, December 10, 2026",
@@ -762,43 +802,43 @@
  "bytes": {
   "base_page": 15400153,
   "stop_net": 150000,
-  "page": 15419049,
-  "net": 18896,
-  "under_16_mb": 580951,
-  "label": "weigh-in 3: every owner's first pass in, B37 included; before the looks",
-  "time": "2026-12-10T03:59:32Z",
+  "page": 15419889,
+  "net": 19736,
+  "under_16_mb": 580111,
+  "label": "weigh-in 4: every fix in, before the kit's run orders",
+  "time": "2026-12-10T05:33:56Z",
   "chapters_moved": {
-   "01": -4481,
-   "02": 10729,
-   "03": 266,
-   "04": 164,
+   "01": -4478,
+   "02": 10681,
+   "03": 273,
+   "04": 171,
    "05": 153,
-   "06": 164,
+   "06": 132,
    "07": 102,
    "08": 41,
-   "09": 60,
-   "10": -7079,
-   "11": 6688,
-   "12": -925,
+   "09": 62,
+   "10": -7142,
+   "11": 6352,
+   "12": -931,
    "13": -1253,
    "14": 2723,
-   "15": -10582,
-   "16": -135,
-   "17": 12,
-   "18": 859,
-   "19": -6557,
-   "20": 2933,
-   "21": 3910,
-   "22": 75,
+   "15": -10588,
+   "16": -129,
+   "17": 9,
+   "18": 849,
+   "19": -6438,
+   "20": 2912,
+   "21": 3879,
+   "22": 69,
    "23": 122,
-   "24": 2525,
+   "24": 2545,
    "25": -53,
-   "26": 12376
+   "26": 12933
   },
   "parts_moved": {
    "appendix": 99,
    "front matter and part openers": 4596,
-   "head and shell": -1206
+   "head and shell": -518
   },
   "weigh_ins": [
    {
@@ -828,16 +868,23 @@
     "page_bytes": 15419049,
     "net_bytes": 18896,
     "warnings": 124
+   },
+   {
+    "time": "2026-12-10T05:33:56Z",
+    "label": "weigh-in 4: every fix in, before the kit's run orders",
+    "page_bytes": 15419889,
+    "net_bytes": 19736,
+    "warnings": 124
    }
   ],
   "rows_by_owner": {
-   "EC": 22528,
+   "EC": 22549,
    "ED": -3998,
    "DV": 2748,
    "RL": 16075,
-   "ES": 27955
+   "ES": 103248
   },
-  "row_count": 80
+  "row_count": 85
  },
  "tested": [],
  "not_tested": []
