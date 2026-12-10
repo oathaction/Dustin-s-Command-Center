@@ -55,6 +55,8 @@ My files (brief, section 2.2): `work/build/app-kit/renderers/web-site.mjs`, `sit
 - **The creative director's three Shoulds, 20:26 to 20:40 UTC: done.** S3: on the Act page the mail's paragraph stands 24 px under step 6 (`web-site.mjs`, one class on that paragraph; the rule was there and the paragraph had lost it when I built the address block). S4: the editor's W84 is the Act page's intro (`phase4_ch20_build.py`, `PAGES['A08']['intro']`). S10: the editor's W85, the link on the phrase that names the thing in four of the About page's five lines.
 - **S10 is B03's, made last. The files it touched by my hand:** `work/build/app-kit/renderers/web-site.mjs` (in `about_main()`, the list's seven lines that set the link on its phrase) and `work/build/scripts/phase-4/phase4_ch20_build.py` (the `read` part's `list` in `PAGES['A50']`, and the five-line stop just above `R = {}` that holds each phrase to its line). The same two files hold S3 (`web-site.mjs`, `act_main()`, the mail paragraph's class with its comment line) and S4 (the generator, `PAGES['A08']['intro']` with its comment), so the main session parts them by those hunks. What S10 moved: the About page's seven exports. `a50.json` moved in its frames' markup and kept its size to the byte.
 
+- **The final closing run, 20:44 to 20:57 UTC: done, with no fault.** The strict page build ends with 0 warnings at 15,589,489 bytes; `export_checks.py` 166 of 166 views; `check-dimensions.py` 311 of 311; the atlas test 1,408 PASS, 0 FAIL; `closing_checks.cjs` whole with its one known failure; the compare with this chat's start 86 same, 107 moved, 27 new, 0 gone, of 220, with every file of A44 to A49 and of A01 and A02 the same. I changed no source file. The section "The final closing run" has the rest.
+
 ## What is built (running list; proof lines follow under Tested)
 
 Written at 16:32 UTC, while the browser gate holds my next build. "Run" below means chapter 20's run order under the lock.
@@ -173,6 +175,29 @@ Every export that prints "same" (86), by application:
 - **A48, the poster (3):** `20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png`, `20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf`, `20261205_Poster-Hearing-Workshop-Reading.pdf`.
 - **A49, the table tent (4):** `20261205_Table-Tent-Sign-In-Flat-Proof-2112x3264.png`, `20261205_Table-Tent-Sign-In-Press-PDFX4.pdf`, `20261205_Table-Tent-Sign-In-Reading.pdf`, `20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png`.
 
+## The final closing run
+
+Run from 20:44 to 20:57 UTC, every step under the build lock, the gate read before each kit build, in the working folder of the closing run (`S/closing/out`, `TMPDIR` at `S/closing/tmp`). No source file changed. The tree was clean at the start (`git status --short` printed nothing).
+
+**1. The strict page build, and the orders that ran.**
+- 20:44 UTC, the first build to `S/closing/guide.html`: 35 warnings, all chapter 22's. The plates A22, A23, A25, A26, A27 and A28 read older than `web-site.mjs` (26 lines), and nine of chapter 22's specimens printed the exports manifest as it was before the kit's last build.
+- **Chapter 22's order ran once:** `phase4_ch22_build.py`, `oa-app.mjs build A22 A23 A25 A26 A27 A28 A29`, the generator again. 0 faults, 0 exports moved, six plates' records moved. Then `phase4_ch23_build.py` once, since Rule 23.1 places A22.
+- 20:45 UTC, the second build: **0 warnings, 15,589,489 bytes.**
+- **Two more orders ran once each, for the checks and not for the build:** chapter 23's (the placed S95 card, PASS with 0 faults; `A30` to `A37`; `A38 A39 A40 A41 A43`; the generator) and chapter 21's (`A11` to `A20`; the generator). `export_checks.py` reads each application's facts from one working folder, and Engineer A and Engineer S had rebuilt the atlas pages and three social pieces in their own folders after my closing run, so my folder's facts for them were old. Each ran with 0 faults and moved 0 exports; chapter 21's printed "62 of 62 frames the same" and **atlas test: 1408 PASS, 0 FAIL; self-test PASS**. Chapters 16, 24 and 25 did not run: no warning named them and none of their exports had moved since the closing run, so no press PDF was built. Chapter 20's kit build did not run either: its facts in the folder were from my last turn. Its generator and chapters 22's and 23's ran a last time after the last kit build.
+- 20:50 UTC, the third build, after all of it: **0 warnings, 15,589,489 bytes.**
+- Across the run, the first hash reading against the last: 0 exports moved; 17 plate files moved in their write times and records of inputs alone (I read the plates' whole diff for any other line and found none).
+
+**2. The proofs.**
+- **`export_checks.py`: 166 of 166 views pass.** None fails. The two atlas screens of the closing run pass since Engineer A's mend.
+- **`check-dimensions.py`:** 311 of 311 exports pass.
+- **The atlas test:** 1,408 PASS, 0 FAIL, self-test PASS (the kit's run at 20:49 UTC).
+- **`closing_checks.cjs` whole, with the guide** (20:53 to 20:55 UTC): 10 pages, the email, the transcript and the reader; 1 failure, the known `url(#rp-sys-hatch)`. **One other browser was open through it and through this whole run, and it is not mine:** `node scripts/phase-2/guide_check.js .../wt-build/guide.html --quick --no-captures`, process 6195, started at 20:12 UTC. I did not stop it. The theme walk passed on every page all the same.
+- **The compare with the commit this chat started on** (`S/a2/EW/final-compare.json`, 20:56 UTC): **86 same, 107 moved, 27 new, 0 gone, of 220 files.** No file's state changed since the closing run's compare, so the list of 86 under "The closing run" stands. **Every file of A44 to A49 is the same** (22, 5, 3, 5, 3 and 4 files), **and every file of A01 and A02** (1 and 8).
+
+**3. Plate A11's growth, traced.** The pruning above the crop still works. A11's `1440-light-pair` frame holds 5,788 characters with 14 blocks emptied (5,808 before Engineer A's last turn), and A17's holds 10,009 with 15 emptied; both records in the kit's facts say so. The growth is in two other frames of A11, the phone's first screen: `390-light-screen` grew by 1,903 bytes and `390-dark-screen` by 1,899 (my reading of the plate against its form three commits back, frame by frame: every other frame moved by 20 bytes or fewer, 3,771 bytes in all). What arrived is one group of questions, "Health and care", with its four buttons. On the page at 390 px that group's list now starts at y 817.5, 26.5 px above the first window's foot at 844 px; before Engineer A's turn it started under the foot and the kit's prune took it out. The prune takes out what starts below a frame's foot, and this list now starts above it, so the frame keeps it. That is the prune doing its job on a page whose top grew shorter. One saving is left on the table and I did not take it (Request 21).
+
+**4. `git status --short` at the end: 20 files and my notes.** Sixteen plates' records (`a11.json` to `a20.json`, `a22.json`, `a23.json`, `a25.json` to `a28.json`), `atlas-test.json`, and three chapters' manifests (`manifest-atlas.json`, `manifest-newsletter.json`, `manifest-social.json`). No export, no source file and nothing else.
+
 ## Contracts
 
 **W1. The masthead and the footer, for EA's atlas pages (B02 with DR-480).** `atlas-page.mjs` needs no change to draw the new frame.
@@ -213,6 +238,8 @@ Numbered in the order I wrote them. Lines 2, 3, 4, 5, 7, 9, 10 and 11 are settle
 18. *(Settled at 18:59 UTC by the design director's L9 and Spec 5.9, built in turn 4.)* **DD, and the main session: Rule 20.9 against the About page (register row A2-EW-7).** Spec 5 draws the page with no dark panel. Rule 20.9 asks each first and opening screen for 60 to 85 percent Newsprint and its section's dark panel. Measured by the kit on the four light pictures: the first screen 93.6 percent at 1440 px, 92.3 at 1024, 86.6 at 390 and 86.3 at 360; the ten sections' opening screens 86.2 to 97.5; the whole picture 92.7, 91.6, 87.6 and 87.3. Each footer screen passes (79.5 to 83.0). I built the spec and left the check failing. Two ways out that I can see, neither mine to choose: the page takes a Charcoal panel where its first screen and its longer stretches need one, by a spec; or Rule 20.9 says in the editor's words what a page of short sections with no panel does.
 19. *(Settled by the editor's W83, typed in turn 4.)* **ED, Rule 20.3's failure alt.** The failure plate draws the footer's lists as the site has them, so its home page's footer now ends on Help with Contact us and Site map. The alt still says it "ends its lists with Help and Contact us". Words wanted, or a word that the alt stands.
 20. **The main session, stale plates again.** `oa-app.mjs` moved at 18:25 UTC (five lines for the display master's form), so every plate the kit made before then reads older than its inputs. My strict scratch build of 18:32 UTC prints 150 warnings: 123 on the plates A21 to A49 and 27 on chapter 22's and 23's generators. None names chapter 18, 20 or 21.
+
+21. **The main session, a saving in a first-screen frame (DR-483's "hidden markup").** In A11's two phone first-screen frames the "Health and care" list starts 26.5 px above the window's foot, so the frame keeps all four of its buttons, about 1,900 bytes a frame, and three of the four start under the foot where the frame never shows them. The kit's prune takes out a block that starts below the foot and does not look inside a block that straddles it. Looking one level deeper would take about 1,400 bytes out of each of those two frames, with the pixel proof the prune already runs. Not made: this turn changes no source.
 
 ## Routine calls
 
@@ -465,6 +492,8 @@ Each line is a check I ran, with its result.
 - **By eye,** three crops at 1440 px (`S/a2/EW/cd/look.png`): "In short" and the intro, which now opens on what the drug treats; the About page's list with four short underlines; the space after step 6.
 - **A strict build of the guide into my scratch** at 20:36 UTC: chapter 20 is 609 bytes lighter than at the closing run. It printed 74 warnings while other owners' runs were under way, one of them mine (`s-20-files` and the manifest), which the generator's last run answers.
 
+**The final closing run.** Every check I ran in it, with its result, is in the section "The final closing run".
+
 ## Not tested
 
 - The guide's own check (`guide_check.js --quick --no-captures`) on my scratch build. I started it at 17:19 UTC and stopped it myself at 17:36 UTC, after sixteen minutes with no result, since it held one of the two browser places and 8 GB while other owners waited. So no run of the guide's check has read chapter 20 as it now stands; the main session's quick check before the commit is the first.
@@ -503,3 +532,4 @@ Each line is a check I ran, with its result.
 - The closing run: `guide_check.js`, the guide's own check, as before.
 - **RB1.** No page build after it, and the caption and alt on the guide page by eye. I read them in the generator.
 - **The creative director's Shoulds.** The page build after my last generator run; the atlas plates, which read `web-site.mjs` and are Engineer A's to run; the five other pictures of each page by eye.
+- **The final closing run.** `closing_checks.cjs` with no other browser open: another session's `guide_check.js` held one through the whole run. The press PDFs of chapters 24 and 25, which did not need a build. Any picture by eye. Where the "Health and care" list stood at 390 px before Engineer A's last turn: I measured where it stands now and read that the old frame did not hold it.

@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Reform R-23, Minimum wage that rises with an index | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T20:33:54.724Z",
+ "written": "2026-12-10T20:48:04.342Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -634,7 +634,7 @@
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T20:35:59.949Z",
+  "ran": "2026-12-10T20:49:59.075Z",
   "pass": 208,
   "fail": 0,
   "first_fail": null,
