@@ -154,30 +154,32 @@
      "h": 900,
      "label": "The token table’s row for the secondary text color on Charcoal, after Copy is pressed",
      "before": {
-      "sel": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\"))",
+      "sel": "#dd-row",
+      "pre": "#fig-s-26-token-table",
       "pad": 6,
       "steps": [
        {
-        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { const tr = n.closest('tr'); tr.id = 'dd-row'; tr.closest('details').open = true; tr.scrollIntoView({ block: 'center' }); } }); })()",
         "wait": 500
        },
        {
-        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
-        "wait": 700
+        "click": "#dd-row .tt-copy",
+        "wait": 800
        }
       ]
      },
      "after": {
-      "sel": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\"))",
+      "sel": "#dd-row",
+      "pre": "#fig-s-26-token-table",
       "pad": 6,
       "steps": [
        {
-        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { const tr = n.closest('tr'); tr.id = 'dd-row'; tr.closest('details').open = true; tr.scrollIntoView({ block: 'center' }); } }); })()",
         "wait": 500
        },
        {
-        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
-        "wait": 700
+        "click": "#dd-row .tt-copy",
+        "wait": 800
        }
       ]
      }
@@ -189,29 +191,31 @@
      "label": "The table’s status line after the same press",
      "before": {
       "sel": "#fig-s-26-token-table .tt-find",
+      "pre": "#fig-s-26-token-table",
       "pad": 6,
       "steps": [
        {
-        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { const tr = n.closest('tr'); tr.id = 'dd-row'; tr.closest('details').open = true; tr.scrollIntoView({ block: 'center' }); } }); })()",
         "wait": 500
        },
        {
-        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
-        "wait": 700
+        "click": "#dd-row .tt-copy",
+        "wait": 800
        }
       ]
      },
      "after": {
       "sel": "#fig-s-26-token-table .tt-find",
+      "pre": "#fig-s-26-token-table",
       "pad": 6,
       "steps": [
        {
-        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { n.closest('details').open = true; n.scrollIntoView({ block: 'center' }); } }); })()",
+        "eval": "(() => { document.querySelectorAll('#fig-s-26-token-table .tt-n').forEach((n) => { if (n.textContent === 'oa.color.text.secondary.onCharcoal') { const tr = n.closest('tr'); tr.id = 'dd-row'; tr.closest('details').open = true; tr.scrollIntoView({ block: 'center' }); } }); })()",
         "wait": 500
        },
        {
-        "click": "#fig-s-26-token-table tr:has(.tt-n:text-is(\"oa.color.text.secondary.onCharcoal\")) .tt-copy",
-        "wait": 700
+        "click": "#dd-row .tt-copy",
+        "wait": 800
        }
       ]
      }
@@ -222,11 +226,13 @@
      "h": 900,
      "label": "Rule 26.5’s Fonts row",
      "before": {
-      "sel": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\"))",
+      "sel": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\")) dd",
+      "also": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\")) dt",
       "pad": 6
      },
      "after": {
-      "sel": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\"))",
+      "sel": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\")) dd",
+      "also": "#rule-26-5 .spec-row:has(dt:text-is(\"Fonts\")) dt",
       "pad": 6
      }
     },
@@ -1632,20 +1638,30 @@
     {
      "name": "Ch11-Marks",
      "w": 1440,
-     "h": 900,
-     "label": "The table of marks at 1440 px",
+     "h": 2000,
+     "label": "The table of marks at 1440 px, with the rail’s place at its left",
      "before": {
-      "sel": "#fig-s-11-marks-drawn",
-      "pad": 4,
-      "maxh": 2200,
+      "at": "#fig-s-11-marks-drawn",
+      "offset": 120,
+      "crop": [
+       40,
+       100,
+       1130,
+       1900
+      ],
       "measure": {
        "plate": "#fig-s-11-marks-drawn"
       }
      },
      "after": {
-      "sel": "#fig-s-11-marks-drawn",
-      "pad": 4,
-      "maxh": 2200,
+      "at": "#fig-s-11-marks-drawn",
+      "offset": 120,
+      "crop": [
+       40,
+       100,
+       1130,
+       1900
+      ],
       "measure": {
        "plate": "#fig-s-11-marks-drawn"
       }

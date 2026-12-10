@@ -4695,10 +4695,15 @@ def _self_test():
         "c-01-bad.css": ":scope { color: #E63946 } .oa-bad { color: var(--oa-color-text-primary-on-newsprint); background: white; font-size: 11px }\n"
                         "button { padding: 0 } .oa-bad .btn { color: var(--oa-no-such-token) } body .oa-bad { margin: 0 }\n",
         "c-01-bad.js": "import x from './x.js'; document.getElementById('panel');\n",
+        # Apply 1 (FE10-21): nine buttons, so the plate's two live stages hold 18 Tab stops and its two panels 4 more
+        "c-01-many.html": '<div class="oa-many">' + "".join(f'<button type="button" class="oa-many-btn">Step {k}</button>' for k in range(1, 10)) + '</div>\n',
+        "c-01-many.css": ".oa-many { font: var(--oa-type-body); color: var(--oa-color-text-primary); background: var(--oa-color-surface) }\n"
+                         ".oa-many-btn { font: var(--oa-type-ui); background: var(--oa-color-action-primary-fill); color: var(--oa-color-action-primary-label) }\n",
     }
     code01 = chapter("01", "purpose", "Purpose", [rule("01.1", {"code": {"set": "c-01-good", "name": "Show button", "caption": "A fixture."}}),
                                                   rule("01.2", {"code": {"set": "c-01-bad", "name": "Bad button"}}),
-                                                  rule("01.3", {"code": "c-01-missing"}), rule("01.4", {"code": {"set": "c-01-good", "name": "Show button"}})])
+                                                  rule("01.3", {"code": "c-01-missing"}), rule("01.4", {"code": {"set": "c-01-good", "name": "Show button"}}),
+                                                  rule("01.5", {"code": {"set": "c-01-many", "name": "Many buttons", "caption": "A fixture."}})])
     scenarios += [
         ("opener (D2-1134, call 3): chapter 09's figure under its intro and before its rules; 03's is placed too; a 600 px opener is too wide",
          {"03-identity.json": op03, "04-ampersand.json": op04, "09-pillar-icons.json": op09, "10-symbols.json": op10}, {"specimens": op_specs, "manifest": op_manifest},
@@ -4726,7 +4731,12 @@ def _self_test():
                    '>Copy the HTML</button>', '>Copy the CSS</button>', '>Copy the script</button>', '<style data-oa-code-css="c-01-good">',
                    '<script data-oa-code-js="c-01-good">', 'Code set <code>c-01-missing</code> is not in'],
           "tests": [("the HTML panel keeps the builder's own ids", lambda pg: 'aria-controls=&quot;panel&quot;' in pg and 'id=&quot;panel&quot;' in pg),
-                    ("the status line carries the success and the error marks, hidden", lambda pg: 'id="code-c-01-good-status"><svg class="st-mark st-ok"' in pg)]}),
+                    ("the status line carries the success and the error marks, hidden", lambda pg: 'id="code-c-01-good-status"><svg class="st-mark st-ok"' in pg),
+                    # Apply 1 (FE10-21, the main session's ruling): a code plate is one specimen
+                    ("a code plate of 22 Tab stops (two live stages of 9, two panels) ends its head on Skip this specimen, which lands on its caption", lambda pg:
+                     '<p class="plate-size" id="code-c-01-many-name">Many buttons</p><a class="skip-spec" href="#cap-c-01-many">Skip this specimen</a></div>' in pg
+                     and '<figcaption class="plate-cap" id="cap-c-01-many" tabindex="-1">A fixture.</figcaption>' in pg),
+                    ("a code plate of 8 Tab stops takes none", lambda pg: 'href="#cap-c-01-good"' not in pg and '<figcaption class="plate-cap">A fixture.</figcaption>' in pg)]}),
     ]
     # round 1 (November 11, 2026): names per live stage, color words, the theme switch's target, the head script, AX-S8
     r1_code = {

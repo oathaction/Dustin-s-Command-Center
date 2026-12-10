@@ -15,6 +15,7 @@
 //   steps    what a reader does first: {click}, {fill:[sel,text]}, {select:[sel,value]}, {focus}, {press}, {eval}, {wait}
 //   undo     steps run after the picture, so the next shot meets the page as it loaded
 //   measure  { name: selector } heights and widths to read into results, after the steps
+//   also     a second element whose box joins the first
 //   fixed    take the element where it stands at the top of the page, with no scroll (the masthead)
 //   fresh    load the page again first, so the shot meets it as it loads
 // The loading aid: with aid true the page loads as a reader's browser gets it (Engineer S's contract C4) and the
@@ -100,6 +101,14 @@ async function doSteps(page, steps) {
               await sleep(450);
             }
             box = await el.boundingBox();
+            if (s.also) {   // a second element whose box joins the first, such as a row's label beside its value
+              const el2 = await page.$(s.also);
+              const b2 = el2 && await el2.boundingBox();
+              if (b2) {
+                const x0 = Math.min(box.x, b2.x), y0 = Math.min(box.y, b2.y);
+                box = { x: x0, y: y0, width: Math.max(box.x + box.width, b2.x + b2.width) - x0, height: Math.max(box.y + box.height, b2.y + b2.height) - y0 };
+              }
+            }
             const vp = page.viewportSize();
             const x = Math.max(0, box.x - pad), y = Math.max(0, box.y - pad);
             clip = { x, y, width: Math.min(vp.width - x, box.width + 2 * pad), height: Math.min(want, vp.height - y) };
