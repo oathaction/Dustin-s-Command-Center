@@ -12,6 +12,17 @@ Written December 9 and 10, 2026 by the design director, acting as the identity b
 - 00:29 UTC: I6 (B35, two sketches) and I7 (B36). 00:31 UTC: C1's sign-off on a card.
 - 00:32 UTC: finished. The manifest holds 14 entries and 36 pictures; `proposed-masters/` holds 16 files. Every sketch in my slice is reached. What is drawn in part is listed under "Not drawn".
 
+- 00:54 UTC: the fix turn, on the creative director's board review (BS-7). The manifest now holds 14 entries and 38 pictures.
+
+## Fix turn, 00:52 to 00:54 UTC
+
+- **B35.** The director rules that Act keeps today's size and takes the 2 px line. New picture, first under `proposed` in `B35-pillar-row-48px`: `20261209_B35-Pillar-Row-48px-Option-A.webp`, labeled "The studio's pick: each master with a 2 px line, Act at today's size", made as the other rows were, by chapter 09's row function at device scale 1 and 2. The row with Act at 1.19 times stays second, labeled "As specified: Act sized to its neighbors"; its own heading now says the same, so that picture was captured again.
+- Measured on the pick: Act's ink stands 24 by 32 px on a 1x screen, as today, level with Track's 32. At full color on a 1x screen: Explain 42.7 percent, Track 40.0, Connect 39.2, Act 39.4.
+- **C1.** New picture, first under `proposed` in `C1-lockmark-five-sizes`: `20261209_C1-Lockmark-As-Ruled-Scale-2-Proposed.webp`, a small sheet on both grounds at device scale 2 with today's 16 px master at 16 px, the smooth small master at 24 px and the smooth display master at 48 and 96 px. The entry's caption now opens with the floor. The device scale 2 sheet still draws the smooth small master at 16 px, as FE2-02 specifies.
+- Words changed in the manifest: C1's caption and its new first label; B35's two labels. Nothing else.
+- Words left as they were, for the editor and the main session: in `B35-pillar-row-48px` the caption's sentence "Act is today's drawing at 1.19 times its size", the proposed alt and the Act paragraph of `fits` describe the second picture. The pick's measures are in this section.
+- D5-xxx | The pick's picture is named Option-A | The brief names a choice's pictures Option A and on, with the studio's pick first
+
 ## What I drew, and how
 
 | Entry | Decision | How |
@@ -102,7 +113,7 @@ Written December 9 and 10, 2026 by the design director, acting as the identity b
 Created in the repository:
 
 - `work/boards/fresh-eyes/sketches-identity.json`
-- `work/boards/fresh-eyes/img/`: 36 lossless WebP pictures whose names start `20261209_C1-`, `C2-`, `C3-`, `C4-`, `C5-`, `C6-`, `B30-`, `B35-` and `B36-`
+- `work/boards/fresh-eyes/img/`: 38 lossless WebP pictures (36 in the first pass, 2 in the fix turn) whose names start `20261209_C1-`, `C2-`, `C3-`, `C4-`, `C5-`, `C6-`, `B30-`, `B35-` and `B36-`
 - `work/boards/fresh-eyes/proposed-masters/`: 16 SVG files, each titled as a proposal: the two smooth lockmarks, L3's print lockup, the two small wordmarks, the wordmark's and ampersand B's display drawings, the hinge diagram, L4, L5, L6, four L7 and the raised palm
 - `work/handoffs/fresh-eyes/20261209_Board-Builder-Identity-Notes.md`
 

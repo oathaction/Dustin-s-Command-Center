@@ -3,13 +3,13 @@
   "1": "Say what Oath & Action is at every door",
   "2": "Put the name on everything that travels",
   "3": "End every piece on the step, and show how to take it",
-  "4": "Start from the reader’s question and the reader’s words",
+  "4": "Start from the reader’s question and words",
   "5": "Make the guide and the kit keep their own rules",
   "6": "Hold the brand’s labels to its own tests",
   "7": "Bring the drawing up to the reader",
   "8": "Finish the report and the print pieces at the level of their best pages",
   "9": "Draw each mark once for the screens people use, and protect the beak",
-  "10": "Let motion direct the eye, and set the clock by the voice"
+  "10": "Let motion direct the eye, and time the video by the voice"
  },
  "holds": {
   "17": "Phase 5’s first chat",
@@ -37,7 +37,7 @@
    "title": "The home page’s frame",
    "names": "Rules 20.1, 18.4 and 20.6, DR-204, exports A04 and A06",
    "sketch": true,
-   "recommendation": "Yes: the theme switch becomes one compact control in the masthead’s first row, each pillar cell becomes a link, each tracker gives its steps in words, and each card carries Rule 23.2’s short source line with the full line on the piece’s own page",
+   "recommendation": "Yes: the theme switch moves to a fifth footer group, each pillar cell becomes a link, each tracker gives its steps in words, and each card carries Rule 23.2’s short source line with the full line on the piece’s own page",
    "members": [
     "FE3-07",
     "FE6-08",
@@ -74,7 +74,7 @@
    "title": "The name on every card",
    "names": "DR-372 (ampersand B on no card); Rules 08.2, 23.2 and 23.7; the cards of A33 to A36, A40 and A43",
    "sketch": true,
-   "recommendation": "Yes: the wordmark in the foot band, the lockmark kept. It brings the wordmark’s own ampersand onto every card, which DR-372 ruled out",
+   "recommendation": "Yes: the wordmark in the foot band, the lockmark kept, and on a series’ last slide the slide count on the wordmark’s row. It brings the wordmark’s own ampersand onto every card, which DR-372 ruled out",
    "members": [
     "FE1-02",
     "FE9-01",
@@ -99,7 +99,7 @@
    "title": "The end frame says where to act",
    "names": "Rule 23.12’s \"Address and handle\" row; A38’s end frames",
    "sketch": true,
-   "recommendation": "Yes, with the upright line at 36 px or more",
+   "recommendation": "Yes, with the upright line at 36 px on two lines and the step at 72 px",
    "members": [
     "FE7-05"
    ]
@@ -121,7 +121,7 @@
    "title": "An Act piece shows how",
    "names": "Rules 01.22, 20.7 and 20.8; exports A07 and A08",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes, with \"In short\" in the intro’s place on a phone",
    "members": [
     "FE1-05",
     "FE3-04",
@@ -135,7 +135,7 @@
    "title": "The atlas home turns to face the reader",
    "names": "Rules 21.1, 21.2 and 21.3; exports A11 and A20",
    "sketch": true,
-   "recommendation": "Yes: the questions come before the drawing in the markup at every width and stand beside it from 64em, and a pressed question answers beside the reader",
+   "recommendation": "Yes: the questions come before the drawing in the markup at every width, and a pressed question answers beside the reader",
    "members": [
     "FE3-03",
     "FE3-11",
@@ -151,7 +151,7 @@
    "title": "\"Illustrative\" says what it means the first time",
    "names": "Rule 13.8 and house rule H03; the first label on each published piece and kit specimen",
    "sketch": true,
-   "recommendation": "Yes, for published pieces and the kit’s specimens; the guide’s own plates keep the one word, which Where to start defines",
+   "recommendation": "Yes, for published pieces and the kit’s specimens, with a short form on the explainer’s front; the guide’s own plates keep the one word, which Where to start defines",
    "members": [
     "FE12-02"
    ]
@@ -353,7 +353,7 @@
    "title": "Display type: a word space, and the letter after r",
    "names": "DR-425 (Rule 06.4 keeps its words; the poster’s spacing); Rules 06.4 and 24.2; every headline in the title, section and figure styles",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes, at +0.025 em with the letter after r repaired",
    "members": [
     "FE2-05",
     "FE8-02"
@@ -412,7 +412,7 @@
    "title": "Rule 17.6: the red mark moves first",
    "names": "Rule 17.6 and its two players",
    "sketch": true,
-   "recommendation": "Yes for the lever. For the hinge, on sight of both orders as frames",
+   "recommendation": "Yes for the lever. The hinge keeps today’s order, on sight of both orders as frames",
    "members": [
     "FE7-03"
    ]
@@ -463,7 +463,7 @@
    "title": "The icons at the sizes they live at",
    "names": "The pillar icons CL-019 to CL-022 (DC-02, DR-111), Rules 09.3, 10.4 and 10.9 (DR-179, DR-209), the 24 px fits of CL-032 and CL-039, and the Search icon (DR-168)",
    "sketch": true,
-   "recommendation": "Yes: the shapes stay as approved; the line and the pixel fit change",
+   "recommendation": "Yes: the shapes stay as approved and Act keeps today’s size; the line and the pixel fit change",
    "members": [
     "FE2-19",
     "FE2-21",
@@ -478,7 +478,7 @@
    "title": "The Act icon as a person taking part",
    "names": "The Act icon, CL-022, which you chose twice with its set",
    "sketch": true,
-   "recommendation": "No, as drawn. The creative director refuses the raised palm: it is the gesture of an oath, on the pillar that stands for action, and a palm held forward also says stop. B35 sizes Act to its neighbors. If you want the picture reopened, the studio briefs two other drawings of a person taking part",
+   "recommendation": "No, as drawn. The creative director refuses the raised palm: it is the gesture of an oath, on the pillar that stands for action, and a palm held forward also says stop. B35 gives Act the 2 px line at today’s size. If you want the picture reopened, the studio briefs two other drawings of a person taking part",
    "members": [
     "FE2-20"
    ]
@@ -488,7 +488,7 @@
    "title": "Chapter 26: the token table hands over the name the chapter teaches",
    "names": "Rules 06.10, 26.5 and 26.7 (Gate 2) and chapter 26’s opener",
    "sketch": false,
-   "recommendation": "Yes",
+   "recommendation": "Yes; its apply chat shows you the drawing before it lands",
    "members": [
     "FE6-24",
     "FE6-26",
@@ -500,7 +500,7 @@
    "title": "The report reader: a way to jump, a full size that shows a page, words first on a phone",
    "names": "The reader’s design, approved with chapter 24 (G4-01), and Rule 18.21’s control",
    "sketch": true,
-   "recommendation": "Yes",
+   "recommendation": "Yes; its apply chat shows you the drawing before it lands",
    "members": [
     "FE6-30",
     "FE6-31",
@@ -513,7 +513,7 @@
    "title": "Three covers side by side: the look of a series",
    "names": "A new plate beside Rule 24.5’s, with two invented issues labeled Illustrative",
    "sketch": true,
-   "recommendation": "Yes, once B25 settles the brief’s title",
+   "recommendation": "Hold: neither new cover passes Rule 05.1 as drawn. It returns when the one-figure form has a specification that passes and a photograph exists",
    "members": [
     "FE8-03"
    ]
@@ -523,7 +523,7 @@
    "title": "The lockmark: smooth masters on the approved proportions",
    "names": "Locked identity: the lockmark’s geometry (DR-131, DR-181)",
    "sketch": true,
-   "recommendation": "Yes, on sight of the five sizes",
+   "recommendation": "Yes, with today’s 16 px master kept from 16 to 23 px",
    "members": [
     "FE2-02"
    ]

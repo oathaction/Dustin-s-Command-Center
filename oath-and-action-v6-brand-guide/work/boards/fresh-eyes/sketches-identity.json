@@ -9,6 +9,15 @@
   "today": [],
   "proposed": [
    {
+    "file": "img/20261209_C1-Lockmark-As-Ruled-Scale-2-Proposed.webp",
+    "label": "The proposal as ruled, on a 2x screen: today’s 16 px master stays from 16 to 23 px on every screen, and the smooth small master starts at 24 px",
+    "px": [
+     1360,
+     1200
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide"
+   },
+   {
     "file": "img/20261209_C1-Lockmark-Five-Sizes-Scale-1-Original-And-Proposed.webp",
     "label": "Original over proposal, device scale 1",
     "px": [
@@ -36,7 +45,7 @@
     "shown_at": "its own pixels: each square is one pixel of the screen, enlarged by nearest neighbor"
    }
   ],
-  "caption": "Studio sketch. The lockmark becomes one drawing at two weights: the approved 24 px and 48 px masters drawn with true circles and links that grow with the mark. At 240 px its nodes stand 35 px across on 5 px links, where today’s display master draws 14.8 px nodes on 1 px links. On a 1x screen 16, 24 and 48 px keep today’s pixel masters.",
+  "caption": "Studio sketch. Today’s 16 px master stays from 16 to 23 px on every screen, and the smooth small master starts at 24 px. The lockmark becomes one drawing at two weights: the approved 24 px and 48 px masters drawn with true circles and links that grow with the mark. At 240 px its nodes stand 35 px across on 5 px links, where today’s display master draws 14.8 px nodes on 1 px links. On a 1x screen 16, 24 and 48 px keep today’s pixel masters.",
   "alt_today": "Today’s lockmark in the upper row of each picture: nine nodes on a three by three grid with a red node at bottom right. Heavy at 16, 24 and 48 px. At 96 px the social card’s sign-off has stepped, octagonal nodes, and beside it the display master is a thin wire grid with small nodes. At 240 px the display master is a wire grid with nodes about a sixteenth of its width.",
   "alt_proposed": "The proposed lockmark in the lower row of each picture. At 96 px both places draw the same mark with round nodes and 2 px links. At 240 px the mark is heavy, with round nodes 35 px across joined by 5 px links and a red lever 45 px across. On the device scale 2 picture the 16, 24 and 48 px marks are round too. A third picture shows the small sizes in hard pixels.",
   "how_made": "Two proposed masters written as SVG by a script from FE2-02’s figures: proposed-masters/20261209_Lockmark-Smooth-Display-Proposed.svg and 20261209_Lockmark-Smooth-Small-Proposed.svg. The sheet is one HTML page drawn by hand, which places today’s master files and the proposed files inline; a media query swaps in the smooth masters on a denser screen, as the proposal would. Captured in headless Chromium at device scale 1 and 2. The hard-pixel picture is cut from those two captures and enlarged by nearest neighbor.",
@@ -498,8 +507,17 @@
   ],
   "proposed": [
    {
+    "file": "img/20261209_B35-Pillar-Row-48px-Option-A.webp",
+    "label": "The studio’s pick: each master with a 2 px line, Act at today’s size",
+    "px": [
+     2752,
+     2500
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; each row is true size"
+   },
+   {
     "file": "img/20261209_B35-Pillar-Row-48px-Proposed.webp",
-    "label": "Proposed: each master with a 2 px line, and Act at 1.19 times its size",
+    "label": "As specified: Act sized to its neighbors",
     "px": [
      2752,
      2500

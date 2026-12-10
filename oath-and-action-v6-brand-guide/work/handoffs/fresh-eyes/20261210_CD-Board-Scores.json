@@ -1,0 +1,234 @@
+{
+ "title": "Creative director's scores for the fresh-eyes elevation board, with rulings and one change to the forecast",
+ "date": "2026-12-10",
+ "author": "Creative director (oa-creative-director), subagent of the main session, second turn",
+ "basis": "The board's build of 00:39 UTC on December 10, 2026 (work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html, 649,707 bytes, 294 picture placements), eleven screens at 1,440 and 390 px in four browser runs after browsers.sh said 'OK to open one'; the three sketch manifests; 46 pictures from 18 of the 53 sketches, set side by side in scratch; the report's subsection 'What the first drawings showed'.",
+ "review": "work/handoffs/fresh-eyes/20261210_CD-Board-Review.md",
+ "threshold": "4 on every criterion; the board is ready when every score is 4 or more and it has no Must fix",
+ "criteria": [
+  {
+   "key": "craft",
+   "name": "Craft"
+  },
+  {
+   "key": "clarity",
+   "name": "Clarity"
+  },
+  {
+   "key": "brand_fidelity",
+   "name": "Brand fidelity"
+  },
+  {
+   "key": "usefulness",
+   "name": "Usefulness"
+  },
+  {
+   "key": "evidence_honesty",
+   "name": "Evidence honesty"
+  },
+  {
+   "key": "accessibility",
+   "name": "Accessibility"
+  }
+ ],
+ "board": {
+  "key": "fresh-eyes-elevation-board",
+  "name": "The fresh-eyes elevation board as a page",
+  "scores": {
+   "craft": 3,
+   "clarity": 4,
+   "brand_fidelity": 4,
+   "usefulness": 4,
+   "evidence_honesty": 4,
+   "accessibility": 4
+  },
+  "reasons": {
+   "craft": "Today's picture and the proposed one stack at 1,440 px on every card I opened, because each figure takes its caption's width (up to 46rem). B13's three posters and B29's three covers cannot be seen together, and the page stands 347,690 px tall at 1,440 px against 308,781 px at 390 px.",
+   "clarity": "The first screen says what the board is and what Dustin decides; the reply line leaves B20 blank and B36 out; each card runs in one order.",
+   "brand_fidelity": "The guide's faces on Newsprint with a dark theme; red stays in the wordmark and inside the pictures.",
+   "usefulness": "Most decisions can be answered from their cards. Eleven cards carry no sketch and say so, and every sketch stands twice on the page.",
+   "evidence_honesty": "Every proposal is labeled a studio sketch and each card shows where a proposal failed as specified. Four small slips: twelve or thirteen source lines on B02's card, a four-line 'short source line', 'true size' under reduced pictures in the stranger row, and 'See section 8' on B20's card.",
+   "accessibility": "One column at 390 px with no sideways scroll, and each picture opens alone from a named link. The builder reports axe at 0; I did not run axe or open the dark theme."
+  },
+  "must_fix": [
+   "BM-1",
+   "BM-2",
+   "BM-3"
+  ],
+  "ready": false
+ },
+ "must_fix": [
+  {
+   "id": "BM-1",
+   "owner": "the screens builder",
+   "what": "Set today's picture and its proposed pictures side by side at 1,440 px wherever their widths allow: give each figure its picture's width with the caption inside it, and put every picture of one view in one row. Check B13, B29, B01 and B02."
+  },
+  {
+   "id": "BM-2",
+   "owner": "the screens builder",
+   "what": "Add the masthead at 1,024 px for both of B02's options to its card. Option A's row is in B01's 1,024 by 768 px capture; Option B's needs one capture."
+  },
+  {
+   "id": "BM-3",
+   "owner": "the main session",
+   "what": "Carry this review's rulings into the report, so the board's choice table, cards and reply line say what the studio now recommends (B02, B31, B39, B09, B11, B26, B35, C1, B05 with B08)."
+  }
+ ],
+ "should_fix": [
+  {
+   "id": "BS-1",
+   "owner": "the screens builder",
+   "what": "Show each sketch once: under the ten moves, the first pair and a link to the card."
+  },
+  {
+   "id": "BS-2",
+   "owner": "the screens builder",
+   "what": "In the stranger row, drop 'true size' and the pixel sizes from the captions, or say 'reduced here'."
+  },
+  {
+   "id": "BS-3",
+   "owner": "the screens builder, with the editor",
+   "what": "On B02's card, count the Track card's source lines once (twelve), and cut the short source line to Rule 23.2's three lines or give the home card its own limit."
+  },
+  {
+   "id": "BS-4",
+   "owner": "the main session",
+   "what": "B20's Proposed cell: 'Four options, set out below.'"
+  },
+  {
+   "id": "BS-5",
+   "owner": "the print builder",
+   "what": "Draw the explainer's front with option 2's one line beside today's, and B11's short form at block 03's own label."
+  },
+  {
+   "id": "BS-6",
+   "owner": "the screens builder",
+   "what": "Draw the lever in five stills of each order; the Act page's phone first screen with 'In short' in the intro's place and the link to the steps; the carousel's last slide with the wordmark and 'Slide 6 of 6' on one row."
+  },
+  {
+   "id": "BS-7",
+   "owner": "the identity builder",
+   "what": "Draw the pillar row at the 2 px line with Act at today's size; on C1's card, lead with today's 16 px master from 16 to 23 px."
+  },
+  {
+   "id": "BS-8",
+   "owner": "the main session",
+   "what": "Say on B38's and B37's cards that the apply pass shows each drawing before it lands."
+  }
+ ],
+ "rulings": [
+  {
+   "decision": "B29",
+   "ruling": "Option A: B at today's scale, moved left, with the contents list above it.",
+   "picture": "B29-Cover-Today, -Option-A and -Option-B, side by side"
+  },
+  {
+   "decision": "B13",
+   "ruling": "'You get 90 seconds.' at 272 pt.",
+   "picture": "B13-Poster-Today, -Option-A and -Option-B, side by side"
+  },
+  {
+   "decision": "B02",
+   "ruling": "Option B, the footer group; the short source line on the card, yes. This reverses the pick the studio took from my first review.",
+   "picture": "B02-Home-Masthead-1440-Option-A, -Option-A-Open, -Option-B, B02-Home-Footer-1440-Option-B and B01-Home-First-Screen-1024x768-Proposed"
+  },
+  {
+   "decision": "B16",
+   "ruling": "'Who owns what?', 'Who gets heard?', 'Who do the rules serve?'",
+   "picture": "B16-Atlas-Drawing-1440-Today over -Option-A"
+  },
+  {
+   "decision": "B31",
+   "ruling": "The hinge keeps today's order; the lever takes the proposed order.",
+   "picture": "B31-Hinge-Stills-Newsprint"
+  },
+  {
+   "decision": "B07",
+   "ruling": "The nearest fit: the step at 72 px and the place line at 36 px on two lines.",
+   "picture": "B07-End-Frame-36-As-Given beside -36-Fit"
+  },
+  {
+   "decision": "B09",
+   "ruling": "Keep 'In short', in the intro's place on a phone, with the link to the steps under it.",
+   "picture": "B09-Act-First-Screen-390-Today beside -Proposed"
+  },
+  {
+   "decision": "B05 with B08",
+   "ruling": "Both on the last slide, with 'Slide 6 of 6' on the wordmark's row. The miss is 0.6 of a point.",
+   "picture": "B08-Carousel-Slide-6-Proposed beside -Option-With-Wordmark"
+  },
+  {
+   "decision": "B11, the explainer's front",
+   "ruling": "Refuse the two full lines as drawn; a short form at block 03's own label, and the sentence on Question 3 in the back's notes.",
+   "picture": "B11-Explainer-Label-Today over -Proposed"
+  },
+  {
+   "decision": "B26",
+   "ruling": "+0.025 em with the letter after r at the font's own space, one value for every display line in print.",
+   "picture": "B26-Cover-Headline-Today, -Option-C-Both, -Option-A-Word-Space, -Option-B-After-R and -As-Specified, stacked"
+  },
+  {
+   "decision": "B39",
+   "ruling": "Hold it until the one-figure form has a specification that passes Rule 05.1 and a photograph exists.",
+   "picture": "B39-Cover-Issue-01, -02 and -03, side by side"
+  },
+  {
+   "decision": "C1 at 16 px on a dense screen",
+   "ruling": "Keep today's 16 px master from 16 to 23 px on every screen; the smooth small master starts at 24 px.",
+   "picture": "C1-Lockmark-Pixels-Original-And-Proposed"
+  },
+  {
+   "decision": "B35",
+   "ruling": "Act keeps today's size and takes the 2 px line; Market Power (CL-051) keeps today's line as the one named exception.",
+   "picture": "B35-Pillar-Row-48px-Today over -Proposed"
+  }
+ ],
+ "withdrawn": [
+  {
+   "decision": "B10",
+   "what": "My first review's 'the questions beside the drawing from 64em'. The drawing is authored 1,312 px wide, so the questions stand above it at every width."
+  }
+ ],
+ "forecast_changes": [
+  {
+   "item": "24 Reports: Research brief 01",
+   "criterion": "brand_fidelity",
+   "from": 4,
+   "to": 5,
+   "reason": "Option A of B29 is drawn and builds with no fault at 79.0 percent Newsprint; by sight the cover is ours with the wordmark covered."
+  }
+ ],
+ "forecast_items_changed": [
+  {
+   "item": "24 Reports: Research brief 01",
+   "craft": 4,
+   "clarity": 5,
+   "brand_fidelity": 5,
+   "usefulness": 4,
+   "evidence_honesty": 5,
+   "accessibility": 4,
+   "note": "Brand fidelity 5, raised from 4 on sight of the cover's Option A: ampersand B at today's scale with its beak inside the trim, built with no fault at 79.0 percent Newsprint. Clarity holds its 5 if the cover's title changes (FE12-07); with today's title I would hold 4. U 4: no printer has read the press rows."
+  }
+ ],
+ "forecast_file_unchanged": "work/handoffs/fresh-eyes/20261209_CD-Projected-Scores.json",
+ "tested": [
+  "Browser run 1 (00:41 UTC, after 'OK to open one'): the board at 1,440 px, seven screens; six read.",
+  "Browser run 2 (after 'OK to open one'): five screens at 1,440 px; B20 and B31 read.",
+  "Browser runs 3 and 4 (back to back, after one 'OK to open one'): the top and B29 at 390 px, the stranger section at 1,440 px; the page's height at both widths.",
+  "The three manifests: every entry's fits; eleven captions.",
+  "46 pictures from 18 sketches, set side by side or stacked by my own script and read.",
+  "The board's HTML by script: 294 pictures, 45 cards, eleven listed and not drawn, 104 placements before the first card; six cards' words.",
+  "The board script's picture function and layout rules, and two earlier scripts' rules for the same classes.",
+  "The report's subsection 'What the first drawings showed', whole."
+ ],
+ "not_tested": [
+  "axe, the keyboard, the dark theme, and the board at 360 and 1,024 px.",
+  "Most of the page: eleven screens of 347,690 px.",
+  "The 37 contact sheets, built and not opened; no picture of 35 sketches.",
+  "The lever in stills or in motion, and any motion.",
+  "B11's short form, B09's phone screen with 'In short' in the intro's place, and B08's last slide with the count on the wordmark's row: none is drawn.",
+  "The 9 px figure for B05 with B08, which is my arithmetic on the builder's 59.4 percent.",
+  "The builders' three notes files, beyond what the manifests repeat.",
+  "Any real reader (DR-202)."
+ ]
+}

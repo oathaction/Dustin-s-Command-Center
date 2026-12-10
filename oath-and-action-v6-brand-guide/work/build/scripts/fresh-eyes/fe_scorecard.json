@@ -66,7 +66,7 @@
   "item": "09 Pillar icons",
   "today": "4 4 5 4 4 4",
   "panel": "BF 4 (FE2): a book, a magnifier, two rings and a tapping finger point to no one",
-  "raises": "Cr: B35's drawing for 48 px, with Act sized to its neighbors. BF: nothing in the plan, since B36 is not recommended as drawn",
+  "raises": "Cr: B35's drawing for 48 px at a 2 px line. BF: nothing in the plan, since B36 is not recommended as drawn",
   "first_projection": "5 4 5 4 4 4"
  },
  {
@@ -122,7 +122,7 @@
   "item": "17 Motion and states",
   "today": "4 4 4 4 4 4",
   "panel": "U 3 (FE7): no rule says where the hinge ever plays",
-  "raises": "Cl and BF: B31. U: B32, and B06 gives the hinge a home",
+  "raises": "Cl and BF: B31, for the lever. U: B32, and B06 gives the hinge a home",
   "first_projection": "4 5 5 4 4 4"
  },
  {
@@ -185,7 +185,7 @@
   "item": "24 Reports: Research brief 01",
   "today": "4 4 4 4 4 4",
   "panel": "Pages 10 and 13 Cl 3; pages 13 and 19 Cr 3; Rules 24.9 to 24.13 U 3 (FE8). Page 5 Cl 3 (FE4)",
-  "raises": "Cl: B24, B25, eight word changes (A2). Cr: B24, B26, B29. BF: B39's three covers. U: B27. EH: B11",
+  "raises": "Cl: B24, B25, eight word changes (A2). Cr: B24, B26, B29. BF: B29's cover with the beak inside; B39's three covers are held. U: B27. EH: B11",
   "first_projection": "4 5 5 5 5 4"
  },
  {

@@ -43,6 +43,11 @@ def main():
     card = json.load(open(HERE / 'fe_scorecard.json', encoding='utf-8'))
     cdp = Path('work/handoffs/fresh-eyes/20261209_CD-Projected-Scores.json')
     cd = {i['item']: i for i in json.load(open(cdp, encoding='utf-8'))['items']} if cdp.exists() else {}
+    # the creative director's second turn changed figures on sight of the drawings; its first file stays as written
+    cdp2 = Path('work/handoffs/fresh-eyes/20261210_CD-Board-Scores.json')
+    if cdp2.exists():
+        for i in json.load(open(cdp2, encoding='utf-8')).get('forecast_items_changed', []):
+            cd[i['item']] = i
     L = ['| Item | Today | The panel\u2019s reading | What raises each criterion | After the plan, by the creative director\u2019s forecast | Why a figure stays at 4, in the creative director\u2019s words |', '|---|---|---|---|---|---|']
     for r in card:
         c = cd.get(r['item'])
