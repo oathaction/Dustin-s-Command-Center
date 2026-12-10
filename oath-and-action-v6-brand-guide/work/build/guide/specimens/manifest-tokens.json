@@ -3,9 +3,10 @@
   "chapter": "26",
   "rule": null,
   "width_px": null,
-  "alt": "The five steps that choose a token, for a caption on a Charcoal panel, in order: surface, Charcoal; role, text; emphasis, secondary; state, none; component, none. They lead to --oa-color-text-secondary, which is Dim Newsprint on Charcoal at 7.26 to 1.",
+  "interactive": true,
+  "alt": "The five steps that choose a token, for a caption on a Charcoal panel, in order: surface, Charcoal; role, text; emphasis, secondary; state, none; component, none. They lead to --oa-color-text-secondary inside .oa-surface-charcoal, which is Dim Newsprint at 7.26 to 1.",
   "illustrative": false,
-  "notes": "Chapter 26's opener (call 8 of the round 2 fix brief, D2-1134, D2-1550, CD-S18): Rule 26.3's five steps on its own worked example, flowing with the column; short names only, so it follows the page's theme. The ratio is computed from tokens.json."
+  "notes": "Chapter 26's opener (call 8 of the round 2 fix brief, D2-1134, D2-1550, CD-S18): Rule 26.3's five steps on its own worked example, flowing with the column; short names only, so it follows the page's theme. The ratio is computed from tokens.json. Apply 1 (B37): the five steps are five native selects, and the plate's script reads Rule 26.7's token table for what each offers and for the answer, so the plate holds no token data."
  },
  "s-26-1-correct": {
   "chapter": "26",
@@ -147,7 +148,7 @@
   "chapter": "26",
   "rule": "26.5",
   "width_px": null,
-  "alt": "The lines a page’s head needs: for a product with the theme switch, the head script first; then the color scheme meta tag, the brand’s fonts from Google Fonts, tokens.css, and the body rule margin 0 with the body type. Under them, a browser window drawn as a frame, and the page inside it: a sentence in Inter at 17 px that starts at the window’s edge, with no margin.",
+  "alt": "The lines a page’s head needs: for a product with the theme switch, the head script first; then the color scheme meta tag, the font rules that read the asset package’s WOFF2 files, tokens.css, and the body rule margin 0 with the body type. Under them, a browser window drawn as a frame, and the page inside it: a sentence in Inter at 17 px that starts at the window’s edge, with no margin.",
   "illustrative": false,
   "notes": ""
  },
