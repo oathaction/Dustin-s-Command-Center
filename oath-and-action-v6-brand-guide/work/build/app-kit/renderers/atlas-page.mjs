@@ -206,11 +206,17 @@ function title_bar({ pid, A, M, current, cur_val, open, frame = false }) {
 
 // the locator (Rule 12.7; specs 3.2): eight boxes on whole pixels, the page's parts filled in ink
 const LOC = { X: [0, 0, 88, 8], A: [0, 11, 15, 15], B: [18, 11, 15, 15], C: [36, 11, 16, 15], D: [55, 11, 15, 15], E: [73, 11, 15, 15], EC: [0, 29, 52, 12], TC: [55, 29, 33, 12] };
+const loc_svg = (filled, mark, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 88 41" width="88" height="41" aria-hidden="true" focusable="false">`
+  + Object.entries(LOC).map(([k, [x, y, w, h]]) => `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" ${mark}="${k}"${filled.includes(k) ? ' data-current' : ''}/>`).join('') + `</svg>`;
+// Apply 2 (DR-478, FE10-18; the accessibility lead's R15): the link's name keeps its first sentence, "Atlas home.", for
+// a screen reader, and the sentence that says where the page sits prints beside the drawing, so the words in sight are
+// part of the name (2.5.3). One string of the editor's words, split after its first sentence
 function locator({ A, filled, href }) {
-  const boxes = Object.entries(LOC).map(([k, [x, y, w, h]]) => `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" data-part="${k}"${filled.includes(k) ? ' data-current' : ''}/>`).join('');
   const names = filled.map((k) => (A.parts && A.parts[k] ? A.parts[k][0] : k)).join(' and ');
-  return `<a class="wa-loc" href="${esc(href)}"><svg viewBox="0 0 88 41" width="88" height="41" aria-hidden="true" focusable="false">${boxes}</svg>`
-    + `<span class="vh">${esc(fill(A.locator_alt || '{part}', { part: names }))}</span></a>`;
+  const words = fill(A.locator_alt || '{part}', { part: names });
+  const cut = words.indexOf('. ') + 2;
+  return `<a class="wa-loc" href="${esc(href)}">${loc_svg(filled, 'data-part')}`
+    + `<span class="wa-loc-w">${cut > 1 ? `<span class="vh">${esc(words.slice(0, cut))}</span>` : ''}${esc(words.slice(Math.max(cut, 0)))}</span></a>`;
 }
 
 // the breadcrumb (specs 3.1): the places, then the current page, a record's typed chip in bold or the view's words
@@ -505,8 +511,9 @@ function view_register({ pid, P, A, F, panels, spec }) {
   // specs 14.6 (C8.1): from 64em the h1 and intro sit in a head band on Charcoal joined to the title bar, as How to read's
   const index = `<div class="wa-rband"><div class="ws-g wa-head"><div class="wa-op"><h1 class="ws-h1 wa-t1" id="${pid}-h1">${esc(wd(P, 'h1', 'A13'))}</h1><p class="ws-intro">${esc(wd(P, 'intro', 'A13'))}</p></div></div></div>`
     + `<div class="ws-g"><div class="wa-col12 wa-tablewrap" data-oa-part="index">${key}`
-    // FE10-16: each table takes its name from the heading over it (the index from the page's h1, the connections from
-    // their own h3), so a screen reader's list of tables names both
+    // FE10-16 (the accessibility lead's R17): each table takes its name from its section's heading, so a screen reader's
+    // list of tables names it. The index's section is headed by the page's h1; the connections' by the sheet's h2, and
+    // their own h3 follows it in the name, since the sheet's section holds more than the table
     + table(`wa-index${panels.includes('Index') ? ' wa-headon' : ''}`, head, rows + whole, ` aria-labelledby="${pid}-h1"`) + `<p class="wa-cap">${fill_html(wd(P, 'whole_note', 'A13'), { retired: count(W_.retired, 'atlas:issues-retired', esc(nword(W_.retired))),
       numbered: count(W_.loops, 'atlas:loops-numbered', String(W_.loops)), loops: count(W_.loops_all, 'atlas:loops', String(W_.loops_all)),
       conceptual: count(W_.loops_conceptual, 'atlas:loops-conceptual', esc(nword(W_.loops_conceptual))) })}</p></div></div>`;
@@ -532,7 +539,7 @@ function view_register({ pid, P, A, F, panels, spec }) {
   // specs 15.2's "sheettop": the connections' heading and the table's first three rows, in a body of their own; the
   // sheet's band sits a whole variables list above them on a phone, so the band leaves the part (the crop 1,884 px tall)
   const conns = `<h3 class="ws-h3" id="${pid}-conns" data-oa-part="sheettop">${esc(wd(P, 'connections_heading', 'A13'))}</h3>`
-    + table('wa-conns', chead, crows.slice(0, 3).join(''), ` aria-labelledby="${pid}-conns"`).replace('<tbody role="rowgroup">', '<tbody role="rowgroup" data-oa-part="sheettop">')
+    + table('wa-conns', chead, crows.slice(0, 3).join(''), ` aria-labelledby="${pid}-s2 ${pid}-conns"`).replace('<tbody role="rowgroup">', '<tbody role="rowgroup" data-oa-part="sheettop">')
       .replace(/<\/tbody><\/table>$/, `</tbody>${crows.length > 3 ? `<tbody role="rowgroup">${crows.slice(3).join('')}</tbody>` : ''}</table>`);
   const sheet = `<div class="ws-g"><div class="wa-col12" data-oa-part="sheet">${band}<div class="wa-col8in">${vars}</div>${conns}</div></div>`;
   // what the atlas set aside: the rejected option under its stored title (DD-11C-1) and the reviewed connections (Rule 21.10)
@@ -645,15 +652,34 @@ function view_home({ pid, P, A, F, panels, spec, frame, load = false }) {
   // pressed question is the plates' state (frames)
   const lit_now = frame && !load ? v.lit : [];
   const lit_of = (id) => (lit_now.length ? ` data-lit="${lit_now.includes(id)}"` : '');
-  const intro = fill_html(wd(P, 'intro', 'A11'), {
+  // Apply 2 (B10; the editor's A8 and A9; the design director's Spec 4.2 and 4.7): the intro is one string of words, split
+  // after its second sentence. The two sentences stand in the title band at every width, and the sentences that count
+  // the atlas's records stand at the head of the drawing's section. The words the editor names ("intro_link") link to
+  // the drawing, so a keyboard reader may pass the sixteen questions (R13, item 6)
+  const intro_t = String(wd(P, 'intro', 'A11'));
+  const lead_m = /^(?:[^.!?]*[.!?]\s+){2}/.exec(intro_t);
+  if (!lead_m || !intro_t.slice(lead_m[0].length).trim()) throw new Error("the atlas home's intro holds fewer than three sentences, so it cannot stand in two places (the editor's A9; contract C9)");
+  const cvals = {
+    answers: count(F.counts.answers, 'atlas:pathways', String(F.counts.answers)),
     variables: count(F.counts.variables, 'atlas:variables', String(F.counts.variables)), connections: count(F.counts.connections, 'atlas:connections', String(F.counts.connections)),
     loops: count(F.counts.loops, 'atlas:loops', String(F.counts.loops)), reforms: count(F.counts.reforms, 'atlas:reforms', String(F.counts.reforms)),
-    issues: count(F.counts.issues, 'atlas:issues', String(F.counts.issues)) });
+    issues: count(F.counts.issues, 'atlas:issues', String(F.counts.issues)) };
+  let lead = fill_html(lead_m[0].trim(), cvals);
+  const counts_line = fill_html(intro_t.slice(lead_m[0].length).trim(), cvals);
+  const lw = wd(P, 'intro_link', 'A11');
+  if (P.intro_link != null) {
+    if (!lead.includes(esc(lw))) throw new Error(`the atlas home's first two sentences do not hold the words "${lw}", which link to the drawing (contract C9)`);
+    lead = lead.replace(esc(lw), `<a href="#${pid}-drawing">${esc(lw)}</a>`);
+  }
   const tsrc = fs.readFileSync(path.join(CODE, 'c-18-toggle.html'), 'utf8');
   const tcheck = sprite_icons(tsrc.match(/<svg\s+class="oa-toggle-check"[\s\S]*?<\/svg>/)[0]).replace(/\s*\n\s*/g, ' ');
   const sw = `<button type="button" class="oa-toggle wa-switch" aria-pressed="${v.every_variable}">${tcheck}<span class="oa-toggle-label">${esc(wd(P, 'switch', 'A11'))}</span></button>`;
   const band = `<div class="wa-hband${panels.includes('System') ? ' oa-surface-charcoal ws-panel' : ''}"><div class="ws-g"><h1 class="ws-h1 wa-hh" id="${pid}-h1">${esc(wd(P, 'h1', 'A11'))}</h1>`
-    + `<p class="ws-p wa-hi wa-wide64">${intro}</p><div class="wa-hs">${sw}</div></div></div><div class="ws-g wa-narrow64 wa-hi2"><p class="ws-p">${intro}</p></div>`;
+    + `<p class="ws-p wa-hi wa-wide64">${lead}</p></div></div><div class="ws-g wa-narrow64 wa-hi2"><p class="ws-p">${lead}</p></div>`;
+  // the drawing's own section band (R13, items 2 to 4; Spec 4.7): its h2, the counts as its lede, and the switch that
+  // changes the drawing, which stands with it
+  const dband = `<div class="ws-g"><div class="wa-sband wa-dband oa-surface-charcoal ws-panel"><div class="wa-dhead"><h2 class="ws-h2" id="${pid}-s1">${esc(wd(P, 'drawing_heading', 'A11'))}</h2>`
+    + `<div class="wa-lede"><p>${counts_line}</p></div></div><div class="wa-hs">${sw}</div></div></div>`;
   // the drawing (specs 12.2): HTML boxes over the figure step's arrows, closed and open; the switch shows one
   // every variable shown (A17): the open drawing alone, shown whatever the switch's place in the page (a crop to the
   // drawing carries no switch)
@@ -673,28 +699,47 @@ function view_home({ pid, P, A, F, panels, spec, frame, load = false }) {
   // each sample held to its words, so a phone's narrow key never leaves a line sample at the end of the line before
   const kp = (cls, t) => `<span class="wa-kp"><span class="wa-ks ${cls}"></span>${esc(t)}</span>`;
   const key = `<p class="wa-key">${kp('mc', wd(P, 'key_main', 'A11'))} ${kp('of', wd(P, 'key_other', 'A11'))} <span>${esc(wd(P, 'key_counts', 'A11'))}</span></p>`;
-  const drawing = `<div class="ws-g"><div class="wa-col12 wa-sysw" role="group" aria-label="${esc(wd(P, 'drawing_label', 'A11'))}" data-oa-part="drawing">`
+  // R13, item 2: the drawing's group is the landing place of the links "the drawing of the whole system" and "See these
+  // parts on the drawing", so it takes an id and can take focus
+  const drawing = `<div class="ws-g"><div class="wa-col12 wa-sysw" id="${pid}-drawing" tabindex="-1" role="group" aria-label="${esc(wd(P, 'drawing_label', 'A11'))}" data-oa-part="drawing">`
     + `<div class="wa-wide">${v.every_variable ? draw(v.drawing_open, true) : draw(v.drawing, false) + draw(v.drawing_open, true)}</div>`
     + `<ol class="wa-plist">${cards}</ol>${key}</div></div>`;
   // the questions under their hubs (Rule 21.3): toggles, one pressed at a time, the parts each lights in data-parts
   const pressed = frame && !load ? v.pressed : null;
   const aid = (q) => `${pid}-answer-${low(q)}`;
   const say_parts = (q) => { const ps_ = q.parts.map(names); return ps_.length < 2 ? ps_.join('') : ps_.slice(0, -1).join(', ') + ' and ' + ps_[ps_.length - 1]; };
-  const hubs = `<div class="wa-hubs" data-oa-part="questions">` + v.hubs.map((h) => `<div class="wa-hub"${pressed && h.questions.some((q) => q.id === pressed) ? ' data-oa-part="hub"' : ''}><p class="lab">${esc(h.title)}</p><div class="wa-qs" role="group" aria-label="${esc(h.title)}">`
-    + h.questions.map((q) => `<button type="button" class="oa-toggle wa-q" aria-pressed="${q.id === pressed}" aria-controls="${aid(q.id)}" data-pathway="${esc(q.id)}" data-parts="${esc(q.parts.join(' '))}"`
-      + ` data-say="${esc(fill(wd(P, 'status', 'A11'), { parts: say_parts(q) }))}">${tcheck}<span class="oa-toggle-label wa-stored" data-atlas-field="question">${esc(q.question)}</span></button>`).join('')
-    + `</div></div>`).join('') + `</div>`;
   const pq = v.hubs.flatMap((h) => h.questions).find((q) => q.id === pressed);
-  const status = `<p class="wa-small wa-status" role="status">${frame && pq ? esc(fill(wd(P, 'status', 'A11'), { parts: say_parts(pq) })) : ''}</p>`;
+  // R14, items 5 and 6: the live status line stays one element, after the groups, apart from the answers, and out of
+  // sight now that each answer's head shows the sentence; where the question's record stores a short answer it also
+  // says where the answer is (the editor's A23)
+  const stored_answer = new Set((v.answers || []).filter((a) => a.sentences.length).map((a) => a.id));
+  const say = (q) => fill(wd(P, 'status', 'A11'), { parts: say_parts(q) }) + (stored_answer.has(q.id) && P.status_answer ? ' ' + P.status_answer : '');
+  const status = `<p class="wa-status vh" role="status">${frame && pq ? esc(say(pq)) : ''}</p>`;
   // R19 and R20: each question's own stored answer under a heading that names it, hidden until its question is pressed,
   // its claim chips one a claim a sentence at the sentence's end, each claim's record in a disclosure under its answer;
   // a frame draws the pressed question's answer alone (it shows no other)
   const curl = (t) => esc(t).replace(/(^|[\s(“—])'/g, '$1‘').replace(/'/g, '’');
+  // FE3-11 (the editor's A13; Spec 4.6): the Connect guide a short answer leads to, where the website has one. The page
+  // words name the answer and the website's piece ("guides": { "PW03": "connect" }); the guide's title and address are
+  // chapter 20's own, and its source line must name the answer, or the build stops
+  const guide_of = (a) => {
+    const key = (P.guides || {})[a.id];
+    if (!key) return null;
+    const g = ((site_words().A06 || {}).pillars || []).find((x) => x.pillar === key);
+    if (!g || !g.headline || !g.href) throw new Error(`the atlas home's words give ${a.id} the website's "${key}" piece as its guide, and chapter 20's words hold no such piece (contract C9)`);
+    if (!String(g.source || '').includes(a.title)) throw new Error(`the website's "${key}" piece does not cite the everyday answer “${a.title}”, so it is no guide to ${a.id} (FE3-11)`);
+    return g;
+  };
   const region = (a) => {
     const q = v.hubs.flatMap((h) => h.questions).find((x) => x.id === a.id);
     const head = P.answer_heading ? fill_html(P.answer_heading, { question: curl(a.question) })
       : `<span class="lab">${esc(wd(P, 'answer_label', 'A11'))}</span><span class="vh">: </span><span class="wa-aq">${curl(a.question)}</span>`;
-    if (!a.sentences.length) return `<div class="wa-answer" id="${aid(a.id)}" data-pathway-answer="${esc(a.id)}"${a.id === pressed ? '' : ' hidden'}><h3 class="wa-ah">${head}</h3><p class="ws-p">${esc(wd(P, 'answer_none', 'A11'))}</p></div>`;
+    // FE6-03 (R14, item 4; Spec 4.5): the answer's head, where the reader's eye is: the locator with the reached parts
+    // filled, a drawing and no link, beside the sentence that names them and a link to the drawing
+    const reach = `<div class="wa-reach">${loc_svg(q.parts, 'data-reach', 'wa-reach-loc')}<p class="wa-small">${esc(fill(wd(P, 'status', 'A11'), { parts: say_parts(q) }))} `
+      + `<a href="#${pid}-drawing">${esc(wd(P, 'see_parts', 'A11'))}</a></p></div>`;
+    const part_ = a.id === pressed ? ' data-oa-part="answer"' : '';
+    if (!a.sentences.length) return `<div class="wa-answer" id="${aid(a.id)}" data-pathway-answer="${esc(a.id)}"${part_}${a.id === pressed ? '' : ' hidden'}>${reach}<h3 class="wa-ah">${head}</h3><p class="ws-p">${esc(wd(P, 'answer_none', 'A11'))}</p></div>`;
     const txt = a.sentences.map((x) => {
       let t = curl(x.text);
       if (!x.claims.length) return t;
@@ -708,13 +753,26 @@ function view_home({ pid, P, A, F, panels, spec, frame, load = false }) {
         + [['grade', `<b>${esc(r.grade.word)}</b>, ${esc(r.grade.gloss)}`], ['population', curl(r.population)], ['jurisdiction', curl(r.jurisdiction)], ['period', curl(r.period)], ['limitation', curl(r.limitation)],
           ['sources', r.sources.map((s_) => curl([s_.publisher, s_.title, s_.year].filter(Boolean).join(', '))).join('; ')]]
           .map(([k, val]) => `<div><dt>${esc(wd(P.claim_labels || {}, k, 'A11.claim_labels'))}</dt><dd>${val}</dd></div>`).join('') + `</dl></div></details>`; }).join('');
-    return `<div class="wa-answer" id="${aid(a.id)}" data-pathway-answer="${esc(a.id)}"${a.id === pressed ? '' : ' hidden'}><h3 class="wa-ah">${head}</h3>`
-      + `<p class="ws-p wa-stored" data-atlas-field="short_answer">${txt}</p>${discs}</div>`;
+    // FE3-11: the bodies the atlas's own record says can change the rule, as stored and in its order (DR-37), then the
+    // guide, where one exists
+    const who = (a.changers || []).length ? `<p class="ws-p wa-who" data-atlas-changers="${esc(a.id)}"><b>${esc(wd(P, 'who_label', 'A11'))}:</b> `
+      + a.changers.map((w) => `<span class="wa-stored" data-atlas-field="who">${curl(w)}</span>`).join('; ') + `.</p>` : '';
+    const g = guide_of(a);
+    const todo = g ? `<p class="ws-p wa-do"><b>${esc(wd(P, 'do_label', 'A11'))}:</b> <a href="${esc(g.href)}">${esc(g.headline)}</a></p>` : '';
+    return `<div class="wa-answer" id="${aid(a.id)}" data-pathway-answer="${esc(a.id)}"${part_}${a.id === pressed ? '' : ' hidden'}>${reach}<h3 class="wa-ah">${head}</h3>`
+      + `<p class="ws-p wa-stored" data-atlas-field="short_answer">${txt}</p>${who}${todo}${discs}</div>`;
   };
   const shown = frame ? (v.answers || []).filter((a) => a.id === pressed) : (v.answers || []);
-  const answer = shown.length ? `<div class="wa-answers" data-oa-part="answer">${shown.map(region).join('')}</div>` : '';
-  return `<section class="wa-sec" data-oa-section="System" aria-labelledby="${pid}-h1">${band}${drawing}</section>`
-    + bsec('Questions', `${pid}-s2`, wd(P, 'questions_heading', 'A11'), `<p>${esc(wd(P, 'questions_lede', 'A11'))}</p>`, `<div class="ws-g"><div class="wa-col12">${hubs}${status}</div><div class="wa-col8">${answer}</div></div>`);
+  // R14, item 3: each group's answers follow that group in the markup, as children of the groups' grid, so a phone's
+  // answer opens under its own group and, from 64em, across the full row under the five groups (a dense grid; no node moves)
+  const hubs = `<div class="wa-hubs" data-oa-part="questions">` + v.hubs.map((h) => `<div class="wa-hub"${pressed && h.questions.some((q) => q.id === pressed) ? ' data-oa-part="hub"' : ''}><p class="lab">${esc(h.title)}</p><div class="wa-qs" role="group" aria-label="${esc(h.title)}">`
+    + h.questions.map((q) => `<button type="button" class="oa-toggle wa-q" aria-pressed="${q.id === pressed}" aria-controls="${aid(q.id)}" data-pathway="${esc(q.id)}" data-parts="${esc(q.parts.join(' '))}"`
+      + ` data-say="${esc(say(q))}">${tcheck}<span class="oa-toggle-label wa-stored" data-atlas-field="question">${esc(q.question)}</span></button>`).join('')
+    + `</div></div>` + shown.filter((a) => h.questions.some((q) => q.id === a.id)).map(region).join('')).join('') + `</div>`;
+  // R13, item 1 (Spec 4.1): one order at every width: the title band, the questions, the drawing's section
+  return `<section class="wa-sec" data-oa-section="System" aria-labelledby="${pid}-h1">${band}</section>`
+    + bsec('Questions', `${pid}-s2`, wd(P, 'questions_heading', 'A11'), `<p>${esc(wd(P, 'questions_lede', 'A11'))}</p>`, `<div class="ws-g"><div class="wa-col12">${hubs}${status}</div></div>`).replace('class="wa-sec wa-bsec"', 'class="wa-sec wa-bsec wa-qsec"')
+    + `<section class="wa-sec wa-bsec wa-dsec" data-oa-section="Drawing" aria-labelledby="${pid}-s1">${dband}${drawing}</section>`;
 }
 
 // the atlas's own script, beside chapter 18's: one question pressed at a time, the parts it lights and the line that names
@@ -727,17 +785,22 @@ export const atlas_js = () => `(function () {
       var l = document.getElementById(b.getAttribute('aria-controls'));
       if (l && b.getAttribute('aria-expanded') !== 'true') l.hidden = true;
       b.hidden = false;
-      // FE6-21: Escape closes the open list and returns focus to Views, as the site's Menu does; the list also closes
-      // when focus leaves the title bar, so it never stays open behind a reader who has moved on
+      // FE6-21 (the accessibility lead's R16): with the list open, Escape on Views or inside the list closes it and
+      // returns focus to Views, as the site's Menu does; the list also closes, with no move of focus, when focus goes
+      // to something outside the title bar or a pointer presses outside it. Only where the Views button shows: from
+      // 64em the views stand in the bar and nothing here acts. With the list closed, Escape passes untouched
       var bar = b.closest('.wa-bar');
       function shut(back) {
-        if (!l || b.getAttribute('aria-expanded') !== 'true') return;
+        if (!l || !bar || b.getAttribute('aria-expanded') !== 'true' || !b.getClientRects().length) return;
         b.setAttribute('aria-expanded', 'false');
         l.hidden = true;
         if (back) b.focus();
       }
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(true); });
-      if (bar) bar.addEventListener('focusout', function (e) { if (e.relatedTarget && !bar.contains(e.relatedTarget)) shut(false); });
+      if (bar) {
+        bar.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(true); });
+        bar.addEventListener('focusout', function (e) { if (e.relatedTarget && !bar.contains(e.relatedTarget)) shut(false); });
+        document.addEventListener('pointerdown', function (e) { if (!bar.contains(e.target)) shut(false); });
+      }
     });
     var qs = page.querySelectorAll('.wa-q');
     var status = page.querySelector('.wa-status');
@@ -799,11 +862,18 @@ ${W} .wa-crumbs a:not(.oa-chip){display:inline-flex;align-items:center;min-heigh
 ${W} .wa-crumbs a:not(.oa-chip):hover{text-decoration-thickness:2px}
 ${W} .wa-crumbs a[aria-current]{font-weight:var(--oa-font-weight-bold);text-decoration:none}
 ${W} .wa-crumbs .sep{margin-inline:8px;color:var(--oa-color-text-secondary)}
-${W} .wa-loc{display:none;flex:none;margin-top:2px}
-${W} .wa-loc svg{display:block}
-${W} .wa-loc rect{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-subtle);stroke-width:1px}
-${W} .wa-loc rect[data-current]{fill:var(--oa-color-graphic-essential);stroke:var(--oa-color-graphic-essential)}
-${at(BP.tablet, `${W} .wa-loc{display:block}`)}
+/* Apply 2 (DR-478, FE10-18; R15; Spec 4.9): the locator shows at every width, as the pages always drew it (the two rules
+   that hid it under 48em never applied, since the breadcrumb's link rule outranked them, and they are gone). Its
+   sentence prints beside the drawing in the data label's size at regular weight, underlined as the breadcrumb's links
+   are. From 48em the link ends the breadcrumb's row, the sentence at the drawing's left and set flush right; under
+   48em it takes a row of its own under the list, the drawing first. The answer's head on the home draws the same boxes */
+${W} .wa-crumbs a.wa-loc{flex:none;gap:12px;margin-top:2px;${type_css('data-label')};font-weight:var(--oa-font-weight-regular)}
+${W} .wa-loc-w{max-width:14em}
+${under(BP.tablet, `${W} .wa-crumbs{flex-wrap:wrap;row-gap:8px}${W} .wa-crumbs a.wa-loc{flex:0 0 100%;margin-top:0}`)}
+${at(BP.tablet, `${W} .wa-crumbs a.wa-loc{flex-direction:row-reverse;text-align:right}`)}
+${W} :is(.wa-loc,.wa-reach) svg{display:block;flex:none}
+${W} :is(.wa-loc,.wa-reach) rect{fill:var(--oa-color-surface);stroke:var(--oa-color-graphic-subtle);stroke-width:1px}
+${W} :is(.wa-loc,.wa-reach) rect[data-current]{fill:var(--oa-color-graphic-essential);stroke:var(--oa-color-graphic-essential)}
 ${W} .wa-crumbs+.ws-main{padding-top:24px}
 /* main (specs 7) */
 ${W} .wa-sec{display:block}
@@ -820,11 +890,18 @@ ${W} .wa-facts dl{margin:0;${type_css('body-small')}}
 ${W} .wa-facts dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:12px;padding:8px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 ${W} .wa-facts dt{font-weight:var(--oa-font-weight-semibold)}
 ${W} .wa-facts dd{margin:0}
-/* FE10-13: the two grade links in the status panel take a 44 px target, 13 px above and below their 19 px line, and
-   nothing moves; each link's own box stays its own (the chip's code set does the same for a linked chip) */
-${W} .wa-facts dd>a{position:relative}
-${W} .wa-facts dd>a::after{content:"";position:absolute;inset:-13px 0}
-${W} .wa-facts dd>a::before{content:"";position:absolute;inset:0;z-index:1}
+/* FE10-13 (the accessibility lead's R18): a 44 px target that moves nothing, and never over another target's drawn box.
+   Chapter 18's code set gives a linked chip the target; on these pages it stays off every chip inside a sentence, a tag
+   line, a stepper line or a cell of running words, where lines stand closer than 44 px, and goes on a chip that stands
+   alone: in the breadcrumb, a table's row head, an evidence row, a route's name, a heading, the loop's weakest step
+   and How to read's sample. Under 48em a connection's card sets its variables straight under its row head, so that
+   chip keeps its drawn box there. The two grade links in the status panel take the same target, 13 px above and below
+   their 19 px line */
+${W} .oa-chip--link::after{content:none}
+${W} :is(.wa-crumbs li,.wa-rh,.wa-ev li,.wa-rt .n,.wa-bh,.ws-h3,.wa-mk,.wa-facts dd:not(.wa-stored))>.oa-chip--link::after{content:""}
+${under(BP.tablet, `${W} .wa-conns .wa-rh>.oa-chip--link::after{content:none}`)}
+${W} .wa-facts dd:not(.wa-stored)>a:not(.oa-chip){position:relative}
+${W} .wa-facts dd:not(.wa-stored)>a:not(.oa-chip)::after{content:"";position:absolute;inset:-13px 0}
 ${W} .wa-ticks line,.wa-sym.wa-ticks line{stroke:var(--oa-color-graphic-essential);stroke-width:2px}
 /* specs 15.7 (DD11C-R10): the stored quotations in their own class, the body type, a 2 px rule at the left, 24 px to the text */
 ${W} .wa-quote{margin:0;padding-left:24px;border-left:2px solid var(--oa-color-border-strong);${type_css('body')}}
@@ -997,7 +1074,18 @@ ${W} .wa-hband{padding-block:24px;box-shadow:inset 0 1px 0 var(--oa-color-border
 ${W} .wa-hband .ws-g{row-gap:16px;align-items:start}
 ${W} .wa-hh{${type_css('h3')};margin:0}
 ${W} .wa-hi{margin:0}
-${at(BP.desktop, `${W} .wa-hh{grid-column:1/5}${W} .wa-hi{grid-column:5/11}${W} .wa-hs{grid-column:11/13;justify-self:end}`)}
+${at(BP.desktop, `${W} .wa-hh{grid-column:1/5}${W} .wa-hi{grid-column:5/11}`)}
+/* Apply 2 (B10; Spec 4.2, 4.5 and 4.6): the links the home's words carry, in the text's ink with a 1 px underline */
+${W} :is(.wa-hi,.wa-hi2,.wa-reach,.wa-do) a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+${W} :is(.wa-hi,.wa-hi2,.wa-reach,.wa-do) a:hover{text-decoration-thickness:2px}
+/* Spec 4.3: the questions follow the page's head, so their band stands 32 px under it, 24 px under 48em */
+${W} .wa-qsec .wa-sband{margin-top:32px}
+${under(BP.tablet, `${W} .wa-qsec .wa-sband{margin-top:24px}`)}
+/* Spec 4.7: the drawing's band holds its h2, the counts as its lede and the switch: two columns from 64em, the switch
+   at the right and centered on the band's height; one column below, the switch 16 px under the lede */
+${under(BP.desktop, `${W} .wa-dband .wa-hs{margin-top:16px}`)}
+${at(BP.desktop, `${W} .wa-dband{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center}`)}
+${W} .wa-sysw:focus-visible{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring);outline-offset:var(--oa-border-focus-offset)}
 .ws.wa:is([data-atlas-view="home"],[data-atlas-view="how-to-read"]) .ws-main{padding-top:0}
 ${W} .wa-sysw{margin-top:24px}
 ${W} .wa-wide{display:none}
@@ -1043,6 +1131,9 @@ ${W} .wa-box:is([data-part="EC"],[data-part="TC"])>.lt{grid-row:1}${W} .wa-box:i
 ${at(BP.desktop, `${W} .wa-ef .f{flex-basis:15em}`)}
 ${at(75, `${W} .wa-sysw{margin-top:16px}${W} .wa-sysw .wa-key{margin-top:1px !important}`)}
 ${W} .wa-box--band .ct{margin:0 0 0 auto !important}
+/* Apply 2 (FE6-03; Spec 4.8): a reached box or card takes Rule 17.10's selected band, its ground and a 4 px bar in the
+   strong border color at its left edge, drawn inside the box so no word moves; its words still say it is reached */
+${W} :is(.wa-box,.wa-card)[data-lit="true"]{background:var(--oa-color-state-selected-band);box-shadow:inset 4px 0 0 var(--oa-color-border-strong)}
 ${W} [data-lit="false"]{border-color:var(--oa-color-state-muted-mark)}
 ${W} [data-lit="false"] :is(.nm,.lt){font-weight:var(--oa-font-weight-regular)}
 ${W} :is(.wa-box,.wa-card):not([data-lit="true"]) .lt{display:none}
@@ -1063,7 +1154,7 @@ ${W} .wa-card{padding:16px;border:1px solid var(--oa-color-graphic-essential);di
 ${W} .wa-card[data-lit="false"]{border-color:var(--oa-color-state-muted-mark)}
 ${W} .wa-fl{list-style:none;margin:8px 0 0;padding:0;${type_css('data-label')};font-weight:var(--oa-font-weight-regular)}
 ${W} .wa-fl .b{font-weight:var(--oa-font-weight-bold)}
-${W} .wa-hubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+${W} .wa-hubs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;grid-auto-flow:row dense}
 ${at(BP.desktop, `${W} .wa-hubs{grid-template-columns:repeat(5,minmax(0,1fr))}`)}
 ${W} .wa-qs{display:flex;flex-direction:column;gap:8px}
 ${W} .wa-q{width:100%;justify-content:flex-start;text-align:left;min-height:var(--oa-size-target-touch);padding:8px 12px;${type_css('body-small')}}
@@ -1072,10 +1163,15 @@ ${W} .wa-qon{border-width:var(--oa-border-width-rule);font-weight:var(--oa-font-
 /* AX-2: the pressed question takes chapter 18's bold words and gives back the 2 px edge's pixel, over .wa-q's own type and padding */
 ${W} button.wa-q[aria-pressed="true"]{padding:7px 11px;font-weight:var(--oa-font-weight-bold)}
 ${W} .wa-qon .oa-toggle-check{display:block}
-${W} .wa-status{margin-top:16px !important;min-height:1lh}
-${W} .wa-answer{margin-top:32px;padding-top:16px;border-top:2px solid var(--oa-color-border-strong)}
+/* Apply 2 (B10; R14, item 3; Spec 4.4): an answer is a child of the groups' grid and spans its row, so with the grid's
+   24 px gap it stands 32 px under the groups and 32 px over what follows; its parts keep the eight-column measure */
+${W} .wa-answer{grid-column:1/-1;margin-block:8px;padding-top:16px;border-top:2px solid var(--oa-color-border-strong)}
 ${W} .wa-answer[hidden]{display:none}
-${W} .wa-answers{max-width:var(--oa-layout-measure-body-max)}
+${at(BP.desktop, `${W} .wa-answer>*{max-width:866.7px}`)}
+${W} .wa-reach{display:flex;align-items:center;gap:12px}
+${W} .wa-reach p{margin:0}
+${W} .wa-reach a{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);white-space:nowrap}
+${W} .wa-answer>.wa-reach+*{margin-top:16px !important}
 ${W} .wa-ah{margin:0;${type_css('h4')}}${W} .wa-ah .lab{display:block}
 ${W} .wa-answer>*+*{margin-top:12px !important}
 ${fig_css}

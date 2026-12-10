@@ -44,6 +44,10 @@ Checks, per file:
           where the row names an aspect, the export's width to height is checked against it, whatever sides the row sets. A
           min row that names no aspect states no ratio (substack.welcome_image's "600×600 px or larger", substack.cover),
           and the research lead leaves its aspect empty for that reason, so its ratio is not checked
+  LAYER   (Apply 2, Engineer M; FE7-12) an entry marked "alpha" is one part of a video frame on a clear ground, to lay
+          over footage: the PNG carries an alpha channel, some of it is clear and some of it is drawn
+  CLEAN   (Apply 2; FE7-12) an entry with "clean_of" is a frame with no caption drawn, for the edit: the captioned frame
+          it names is in the folder, and the two are one size
 A file the manifest names that is missing, a row id the table lacks, or a format the row does not list, fails.
 Chat 14b (PR-S3): each line names the row's status and basis after its size (read, search-result, not-found or measured;
 platform or studio-choice), so a pass against a figure the studio chose, or could not find, reads as one; the last line counts
@@ -120,6 +124,32 @@ def check_png(path, row):
         if abs(w / h - r) > 0.01 * r:
             faults.append(f"the ratio is {w}:{h} ({w / h:.3f}); the row wants {row.get('aspect')} ({r:.3f})" + (", the same ratio at any size past its least" if m == "min" else ""))
     return faults, facts
+
+
+def check_edit_png(path, ent):
+    """Apply 2 (FE7-12): a video's files for the edit. A layer ("alpha") is drawn on a clear ground; a clean frame
+    ("clean_of") is the size of the captioned frame it names, which stands beside it."""
+    from PIL import Image
+    faults = []
+    if ent.get("alpha"):
+        with Image.open(path) as im:
+            if im.mode not in ("RGBA", "LA"):
+                faults.append(f"a layer for the edit has no alpha channel (mode {im.mode})")
+            else:
+                lo, hi = im.getchannel("A").getextrema()
+                if lo != 0:
+                    faults.append("no pixel of the layer is clear, so it would cover the footage under it")
+                if hi == 0:
+                    faults.append("nothing is drawn on the layer")
+    if ent.get("clean_of"):
+        twin = Path(path).with_name(ent["clean_of"])
+        if not twin.exists():
+            faults.append(f"its captioned frame {ent['clean_of']} is missing")
+        else:
+            with Image.open(path) as a, Image.open(twin) as b:
+                if a.size != b.size:
+                    faults.append(f"{a.size[0]} by {a.size[1]} px, and its captioned frame is {b.size[0]} by {b.size[1]}")
+    return faults
 
 
 def check_txt(path):
@@ -484,6 +514,8 @@ def run(exports, specs_path, out=None, waivers=None):
                 faults.append(f"{fmt} is not among the row's formats ({', '.join(row['formats'])})")
             if fmt == "png":
                 fa, facts = check_png(f, row)
+                if ent.get("alpha") or ent.get("clean_of"):
+                    fa = fa + check_edit_png(f, ent)
             elif fmt == "pdf" and row.get("unit") == "px":
                 fa, facts = check_pdf_px(f, row, ent)
             elif fmt == "pdf":
@@ -642,12 +674,24 @@ def self_test():
                          {"file": "y.png", "platform": "lv", "still": True}, {"file": "c.png", "platform": "lv", "still": True},
                          {"file": "w1.png", "platform": "wm"}, {"file": "w2.png", "platform": "wm"}, {"file": "w3.png", "platform": "wm"},
                          {"file": "w4.png", "platform": "wm"}]
+        # Apply 2 (FE7-12): a layer drawn on a clear ground; a layer with no alpha channel; a clean frame beside its
+        # captioned frame; a clean frame whose captioned frame is missing
+        lay = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+        lay.paste((18, 18, 18, 255), (0, 960, 1080, 1248))
+        lay.save(d / "z1.png")
+        Image.new("RGB", (1080, 1920), "white").save(d / "z2.png")
+        Image.new("RGB", (1080, 1920), "white").save(d / "z3.png")
+        man["files"] += [{"file": "z1.png", "platform": "reel", "still": True, "alpha": True},
+                         {"file": "z2.png", "platform": "reel", "still": True, "alpha": True},
+                         {"file": "z3.png", "platform": "reel", "still": True, "clean_of": "y.png"},
+                         {"file": "z3.png", "platform": "reel", "still": True, "clean_of": "nowhere.png"}]
         (d / "20260101_Phase-4-Exports-Manifest.json").write_text(json.dumps(man))
         tw = [{"platform": "wm", "file": "w3.png", "fault": "the ratio is", "why": "a test waiver"},
               {"platform": "wm", "file": "w4.png", "fault": "the ratio is", "why": "a test waiver"}]
         code, res = run(d, d / "specs.json", waivers=tw)
         want = [True, False, True, True, True, False, False, False, True, False, True, False, True, True, False, False,
-                True, True, False, True, False, True, True, False, True, False, True, False, True, False]
+                True, True, False, True, False, True, True, False, True, False, True, False, True, False,
+                True, False, True, False]
         got = [r["pass"] for r in res]
         ok = got == want and code == 1 and bool(res[28].get("waived")) and bool(res[29].get("waived"))
         print(f"{'pass' if ok else 'FAIL'} self-test: exact PNG, a pixel short, a free height, a minimum, a PDF with bleed, a PDF with none, a missing file, an unknown row, "
@@ -656,7 +700,9 @@ def self_test():
               f"a caption pair that agrees (both files), a pair with a cue setting, a long line, a short cue and a time that differs, "
               f"a tagged PDF in px, an untagged one, a WebP photo, a video's still on a row of video formats, the same with no still mark, "
               f"a vertical still on a max row of two shapes, a still past its limits, and a min row's ratio (21:4 kept, 11 to 1 not, "
-              f"11 to 1 under a waiver, and a file under its least size whose waiver sets aside its ratio alone): {got}")
+              f"11 to 1 under a waiver, and a file under its least size whose waiver sets aside its ratio alone), "
+              f"a layer on a clear ground, a layer with no alpha channel, a clean frame beside its captioned frame, and one "
+              f"whose captioned frame is missing: {got}")
         bad += not ok
     return bad
 

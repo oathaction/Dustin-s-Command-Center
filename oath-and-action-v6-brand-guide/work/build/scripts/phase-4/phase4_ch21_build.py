@@ -194,13 +194,14 @@ W = {
 
 # Dustin's plain names and questions for the eight parts (DR-35, DR-41), in the order effects travel; the model's own
 # titles print beneath them, read by the kit. Outside forces has no question of its own (DR-35 gives none).
+# Three questions changed on December 10, 2026 (B16, DR-466): Wealth, Voice and Policy.
 PARTS = {
     'X': ['Outside forces', None],
-    'A': ['Wealth', 'Who holds the cards?'],
-    'B': ['Voice', 'Who pays for influence?'],
+    'A': ['Wealth', 'Who owns what?'],
+    'B': ['Voice', 'Who gets heard?'],
     'C': ['Elections', 'Who picks them?'],
     'D': ['Checks', 'Who checks their work?'],
-    'E': ['Policy', 'Whose side are the rules on?'],
+    'E': ['Policy', 'Who do the rules serve?'],
     'EC': ['Your household', 'Who lives with the results?'],
     'TC': ['Technology', 'Who controls the machines?'],
 }
@@ -247,17 +248,29 @@ PAGES = {
         'crumbs': None,
         'page': {
             'h1': 'Who do they answer to?',
-            'intro': 'Our systems atlas holds {variables} variables, the quantities and conditions that can rise or fall, '
+            # Apply 2 (B10; FE6-20, FE12-04, FE3-03; the editor's A8 and A9): the intro leads with the reader. It is one
+            # string: the kit sets its first two sentences in the title band and the sentences that count the atlas's
+            # records at the head of the drawing's section. {answers} is the count of everyday questions, read from the
+            # model as the others are
+            'intro': 'Our systems atlas answers {answers} everyday questions with who decides, what the evidence shows '
+                     'and who can change the rules. Start from a question you bring, or from the drawing of the whole '
+                     'system. The atlas holds {variables} variables, the quantities and conditions that can rise or fall, '
                      'and {connections} connections between them. It traces {loops} loops, weighs {reforms} reforms and '
-                     'files {issues} issue records. Start from the drawing of the whole system, or from a question you '
-                     'bring.',
+                     'files {issues} issue records.',
+            # the words inside the intro's first two sentences that link to the drawing (the accessibility lead's R13,
+            # item 6; the design director's Spec 4.2); the kit stops if the intro no longer holds them
+            'intro_link': 'the drawing of the whole system',
+            # the drawing's own heading, since the questions now stand before it (R13, item 2; the editor's A22)
+            'drawing_heading': 'See the whole system',
             'switch': 'Show every variable',
             # AX-3: the name of each part's nested list of variables, which the switch opens for every reader
             'variables_list': 'Variables in {part}',
-            'key_main': 'The main circuit, part to part.',
-            'key_other': 'Other arrows between parts.',
-            # editor: the key's third phrase in the specs (12.1); the kit reads it once it draws the home page
-            'key_counts': 'Each number counts connections.',
+            # Apply 2 (FE5-11, the editor's A14): the key as sentences that say where to start and which way the
+            # circuit runs; "stronger" and "fainter" hold in both themes
+            'key_main': 'Start with the stronger line. It runs from Wealth through Voice, Elections and Checks to Policy, '
+                        'then back to Wealth.',
+            'key_other': 'A fainter line is any other arrow between parts.',
+            'key_counts': 'Each number counts the connections our atlas files along its arrow.',
             # the box's two counts print in one line, variables first, so a comma sets them apart (batch 1, item 5)
             'inside': '{n} connections inside',
             'inside_none': 'no connections inside',
@@ -271,6 +284,16 @@ PAGES = {
             'questions_lede': 'Press a question to see which parts of the system decide it.',
             'lit': 'The question you pressed reaches here',
             'status': 'This question reaches {parts}.',
+            # Apply 2 (B10): added to the spoken status line alone, where the question's record stores a short answer
+            # (R14, item 6; the editor's A23); the link that closes the answer's head (FE6-03; A12); and the two
+            # labels that close a short answer (FE3-11; A13), each followed by a colon the kit sets
+            'status_answer': 'The short answer follows this group of questions.',
+            'see_parts': 'See these parts on the drawing',
+            'who_label': 'Who can change this',
+            'do_label': 'What you can do',
+            # the everyday answers the website has a guide to, each by the website's piece that holds it (chapter 20's
+            # words give the guide's title and address; the kit checks that the guide cites the answer)
+            'guides': {'PW03': 'connect'},
             # AX-4 and CD-M2: the heading over the pressed question's own short answer, {question} as stored; and the
             # words the answer area shows for a question whose record stores no short answer
             'answer_heading': 'The short answer: {question}',
@@ -630,9 +653,10 @@ R['21.1'] = {
              'Who Do They Answer To? marked as the part the reader is in. Directly under it, the atlas’s title bar gives '
              'the atlas’s name, the date of its snapshot (Rule 13.10) and its views: Home, Loops, Reforms, The Register '
              'and How to read.',
-             'Every page below the home adds a breadcrumb, the trail of links from the home to the page, and on wide '
-             'screens a small locator that shows where the page sits in the whole system. Each page’s title names the '
-             'view first, then the atlas, then Oath & Action.'],
+             # Apply 2 (DR-478, the editor's A1): the locator shows at every width, as the built pages always drew it
+             'Every page below the home adds a breadcrumb, the trail of links from the home to the page, and a small '
+             'locator that shows where the page sits in the whole system. Each page’s title names the view first, then '
+             'the atlas, then Oath & Action.'],
     'why': 'A reader who reaches the atlas from a search or a shared link still sees whose site they are on and can '
            'reach every other part of it. The title bar keeps the atlas’s own views one step away, and it is the same '
            'Charcoal band that opens the atlas’s section on our home page.',
@@ -650,16 +674,18 @@ R['21.1'] = {
                              'in place (Rule 18.8); the subtitle shows from 48em'),
               ('Breadcrumb', 'A navigation named Breadcrumb, 8 px under the band; the current page last, in bold with no '
                              'underline; on a record’s page, the record’s chip'),
-              ('Locator', '88 by 41 px at the breadcrumb row’s right end from 48em, the parts as boxes and the page’s '
-                          'own filled in ink; a link to the atlas home; hidden under 48em (Rule 12.7)'),
+              # Apply 2 (DR-478, FE10-18; the editor's A2)
+              ('Locator', '88 by 41 px at the breadcrumb row’s right end at every width, the parts as boxes and the '
+                          'page’s own filled in ink; a link to the atlas home, with its sentence in sight beside it, such '
+                          'as “This page sits in Wealth and Your household.” (Rule 12.7)'),
               ('Page title', 'The view, then Who Do They Answer To?, then Oath & Action, joined by vertical bars'),
               ('Landmarks', 'One banner, the site’s; navigations for the site’s parts, the atlas’s views and the '
                             'breadcrumb; one main; one footer')],
     'builders': ['Draw the masthead and footer with the website’s own code, add the title bar as a navigation of its own, '
                  'and build each page title from the view’s own words.'],
     'correct_caption': 'The top of Loop R18’s page at 1440 px, and at 390 px with the views open: the site’s masthead '
-                       'with the atlas as the current part, the atlas’s title bar, the breadcrumb and, on the desktop, '
-                       'the locator.',
+                       'with the atlas as the current part, the atlas’s title bar, the breadcrumb and the locator, '
+                       'which shows at every width.',
     'correct_alt': 'Two crops of a loop page’s top. On the desktop, the site’s masthead with Who Do They Answer To? '
                    'underlined; a Charcoal title bar with the atlas’s name, its subtitle and snapshot date, and five views '
                    'with Loops underlined; then a breadcrumb ending on the chip Loop R18, and a small map of eight boxes '

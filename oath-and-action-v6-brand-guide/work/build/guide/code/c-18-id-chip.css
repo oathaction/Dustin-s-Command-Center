@@ -47,18 +47,12 @@
 }
 
 /* The link's target is 44 px tall: 10 px above and below the 24 px chip take a press, and nothing
-   on the page moves. Where two linked chips sit on neighboring lines, each chip's own box stays
-   its own */
+   on the page moves. Keep the target off a chip inside a sentence, where lines stand closer than
+   44 px and it would cover the chip on the next line: there, set content to none */
 .oa-chip--link::after {
   content: "";
   position: absolute;
   inset: calc((var(--oa-size-target-minimum) - var(--oa-size-target-touch)) / 2) 0;
-}
-.oa-chip--link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
 }
 .oa-chip--link:hover {
   text-decoration-thickness: var(--oa-border-width-underline-hover);

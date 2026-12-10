@@ -53,7 +53,47 @@
   "work/build/guide/specimens/s-02-25-correct.html": 8815,
   "work/build/guide/specimens/s-02-lines.html": 9401,
   "work/build/guide/chapters/08-lockmark.json": 15614,
-  "work/build/guide/chapters/12-graphic-devices.json": 25899
+  "work/build/guide/chapters/12-graphic-devices.json": 25899,
+  "work/build/chart-kit/specs/s10.json": 5907,
+  "work/build/chart-kit/specs/s39.json": 5234,
+  "work/build/guide/entries/14-example-log.json": 27732,
+  "work/build/guide/specimens/manifest-data-visualization.json": 82638,
+  "work/build/chart-kit/specs/s76.json": 8174,
+  "work/build/chart-kit/specs/s95.json": 5809,
+  "work/build/guide/chapters/20-web.json": 45800,
+  "work/build/guide/specimens/s-20-1-correct.html": 1503,
+  "work/build/guide/specimens/s-20-1-failure.html": 2539,
+  "work/build/guide/specimens/s-20-10-correct.html": 512,
+  "work/build/guide/specimens/s-20-10-failure.html": 3303,
+  "work/build/guide/specimens/s-20-11-correct.html": 512,
+  "work/build/guide/specimens/s-20-11-failure.html": 2228,
+  "work/build/guide/specimens/s-20-2-correct.html": 1043,
+  "work/build/guide/specimens/s-20-2-failure.html": 3115,
+  "work/build/guide/specimens/s-20-3-correct.html": 1478,
+  "work/build/guide/specimens/s-20-3-failure.html": 5151,
+  "work/build/guide/specimens/s-20-4-correct.html": 5002,
+  "work/build/guide/specimens/s-20-4-failure.html": 3125,
+  "work/build/guide/specimens/s-20-5-correct.html": 1010,
+  "work/build/guide/specimens/s-20-5-failure.html": 4276,
+  "work/build/guide/specimens/s-20-6-correct.html": 3566,
+  "work/build/guide/specimens/s-20-6-failure.html": 3467,
+  "work/build/guide/specimens/s-20-7-correct.html": 3629,
+  "work/build/guide/specimens/s-20-7-failure.html": 2158,
+  "work/build/guide/specimens/s-20-8-correct.html": 3644,
+  "work/build/guide/specimens/s-20-8-failure.html": 2522,
+  "work/build/guide/specimens/s-20-9-correct.html": 5375,
+  "work/build/guide/specimens/s-20-9-failure.html": 2234,
+  "work/build/guide/specimens/s-20-files.html": 7308,
+  "work/build/guide/specimens/s-20-opener.html": 1810,
+  "work/build/guide/specimens/manifest-web.json": 16459,
+  "work/build/app-kit/plates/a04.json": 52110,
+  "work/build/app-kit/plates/a05.json": 34452,
+  "work/build/app-kit/plates/a06.json": 285708,
+  "work/build/app-kit/plates/a07.json": 139494,
+  "work/build/app-kit/plates/a08.json": 238698,
+  "work/build/app-kit/plates/a09.json": 9191,
+  "work/build/app-kit/plates/a10.json": 14249,
+  "work/build/app-kit/plates/web-site.css": 56502
  },
  "rows": [
   {
@@ -163,6 +203,116 @@
      "path": "work/build/guide/chapters/12-graphic-devices.json",
      "before": 25736,
      "after": 25899
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:10:37Z",
+   "owner": "DV",
+   "label": "B19 (FE11-13, P-3): S10 and S39 titles in one form, S39's alt; chapter 14's example log and manifest follow",
+   "bytes": 716,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s10.json",
+     "before": 5481,
+     "after": 5907
+    },
+    {
+     "path": "work/build/chart-kit/specs/s39.json",
+     "before": 4945,
+     "after": 5234
+    },
+    {
+     "path": "work/build/guide/entries/14-example-log.json",
+     "before": 27734,
+     "after": 27732
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-data-visualization.json",
+     "before": 82635,
+     "after": 82638
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:10:37Z",
+   "owner": "DV",
+   "label": "B19 (FE11-15): S76's first note",
+   "bytes": 632,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s76.json",
+     "before": 7542,
+     "after": 8174
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:10:37Z",
+   "owner": "DV",
+   "label": "B23 (FE5-03 part 2): S95's card.placed block, which chapter 14's plate does not read",
+   "bytes": 728,
+   "files": [
+    {
+     "path": "work/build/chart-kit/specs/s95.json",
+     "before": 5081,
+     "after": 5809
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:12:35Z",
+   "owner": "EW",
+   "label": "FE6-08 DR-480 words W6 to W12; DR-477 row 5 (W39); FE4-19 (W27, W28); chapter 20's files after the kit's first build",
+   "bytes": -13,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 45786,
+     "after": 45800
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-web.json",
+     "before": 16486,
+     "after": 16459
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:12:35Z",
+   "owner": "EW",
+   "label": "FE6-08 DR-480, FE1-04 FE6-06, FE6-18 FE10-07, FE10-05, FE10-06, FE10-20, FE4-19: the kit's plates for A04 to A10 and the site's style",
+   "bytes": 2968,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a04.json",
+     "before": 55394,
+     "after": 52110
+    },
+    {
+     "path": "work/build/app-kit/plates/a05.json",
+     "before": 30801,
+     "after": 34452
+    },
+    {
+     "path": "work/build/app-kit/plates/a06.json",
+     "before": 285477,
+     "after": 285708
+    },
+    {
+     "path": "work/build/app-kit/plates/a07.json",
+     "before": 139148,
+     "after": 139494
+    },
+    {
+     "path": "work/build/app-kit/plates/a08.json",
+     "before": 238344,
+     "after": 238698
+    },
+    {
+     "path": "work/build/app-kit/plates/web-site.css",
+     "before": 54832,
+     "after": 56502
     }
    ]
   }

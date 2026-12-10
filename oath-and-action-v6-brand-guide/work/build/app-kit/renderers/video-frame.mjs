@@ -26,6 +26,10 @@
 // DR-381 (chat 14d): a content file with keys: true draws DQ-4's numbered keys, as A38 does: each view's keys [[legend key, box
 // in exported px, kind]], its caption_zone (captions alone; no other word may meet it), its orientation (ori) and the narrowest
 // width the guide draws it (min_draw); the words of each key are the generator's legend.<key>
+// Apply 2 (B32, FE7-12; B06, FE7-16): a dd4 view may name clean_name (the same frame with no caption drawn, for the edit)
+// and name_plate.hang (the px its plate's box may hang left of the words' safe area, so its words share the captions'
+// edge); the content file may name overlays [{from (a view's key), part (name-plate, band or sign), name}], each that part
+// alone on a clear ground at the frame's size, and new_export_date, the date a file first made in this pass takes
 // Words (W-C2): `phase4_ch16_build.py --page-words all`, entry "A21": frames.<key>.caption, frames.<key>.alt,
 // frames.<key>.time, source, name_plate, signature, safe_labels {vertical, landscape, buttons, controls}, switch. Until the
 // generator prints them, the file OA_PAGE_WORDS_A21 names (a stand-in), and the plate records provisional_words.
@@ -96,6 +100,46 @@ export async function chart_parts(id, px) {
   const src = (fig.match(/<p class="oac-source"[^>]*>[\s\S]*?<\/p>/) || [null])[0];
   if (!src) faults.push('the chart kit wrote no source line (p.oac-source)');
   return { spec, svg: d.svg, w: vb ? +vb[1] : px, h: vb ? +vb[2] : d.height, faults, src, css: m.kit_parts().css };
+}
+
+// Apply 2, B32 (FE7-01, December 10, 2026), Engineer M: a chart frame's build states. The voice reads a dumbbell chart
+// row by row, so a frame may show the chart with the first n rows of `order` built (the voice's order, row keys). The
+// scale, every row's name, its gridline and the earlier year's dot and figure stand from the first frame. A row not yet
+// built leaves out its later dot, the line between its two dots, the later figure with the patch behind it, the row's
+// words and, in the row that carries it, the later year's name. Every element kept is the chart kit's own string, in
+// its place, and with every row built the drawing is the kit's string unchanged: the last frame is the chart kit's
+// drawing, pixel for pixel. Nothing is redrawn and nothing moves.
+const rx = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function chart_build(svg, cs, order, n) {
+  const L = cs.labels || {}, cats = L.categories, words = L.row_words || {};
+  if (!/data-oa-form="dumbbell"/.test(svg) || !cats || L.to == null) throw new Error(`${cs.id}: a chart builds row by row only where it is a dumbbell with named rows and a later year`);
+  const keys = Object.keys(cats);
+  if (!Array.isArray(order) || order.length !== keys.length || new Set(order).size !== keys.length || order.some((k) => !(k in cats)))
+    throw new Error(`${cs.id}: the build's order [${order}] is not the chart's rows [${keys}], each once`);
+  if (!Number.isInteger(n) || n < 0 || n > keys.length) throw new Error(`${cs.id}: no build state ${n}; the chart has ${keys.length} rows`);
+  if (n === keys.length) return svg;
+  // each row's run of the drawing, from its name to the next row's name, in the drawing's own order
+  const at = keys.map((k) => { const m = svg.indexOf(`>${esc(cats[k])}</text>`); return m < 0 ? -1 : svg.lastIndexOf('<text ', m); });
+  const end = svg.lastIndexOf('</svg>');
+  if (at.some((x, i) => x < 0 || (i && x <= at[i - 1])) || end < at[at.length - 1]) throw new Error(`${cs.id}: the drawing does not hold its rows' names in order, so its build cannot be read from it`);
+  let out = svg.slice(0, at[0]);
+  keys.forEach((k, i) => {
+    let run = svg.slice(at[i], i + 1 < keys.length ? at[i + 1] : end);
+    if (order.indexOf(k) >= n) {
+      const cut = (re, what, least = 1) => {
+        const c = (run.match(new RegExp(re.source, 'g')) || []).length;
+        if (c < least || c > 1) throw new Error(`${cs.id}: the row ${k} holds ${c} of "${what}"; its build expects ${least ? 'one' : 'one or none'}`);
+        run = run.replace(re, '');
+      };
+      if (words[k]) cut(new RegExp(`<text [^>]*>${rx(esc(words[k]))}</text>`), 'the row’s words');
+      cut(/<line [^>]*class="oac-s-subject"[^>]*\/>/, 'the line between its dots');
+      cut(new RegExp(`<circle [^>]*data-key="${rx(k)}\\|${rx(L.to)}"[^>]*/>`), 'the later dot');
+      cut(/<rect [^>]*class="oac-f-surface"[^>]*\/>\s*<text [^>]*\boac-w7\b[^>]*>[^<]*<\/text>/, 'the later figure');
+      cut(new RegExp(`<text [^>]*\\boac-t-tick\\b[^>]*>${rx(esc(L.to_label || L.to))}</text>`), 'the later year’s name', 0);
+    }
+    out += run;
+  });
+  return out + svg.slice(end);
 }
 
 // ------------------------------------------------------------------------------------------------------------- render
@@ -678,6 +722,9 @@ ${r.css}${extra}</style>
       }
     }
     await p.close();
+    // Apply 2, B32 (FE7-12): the files an editor cuts with, each drawn on a page of its own once the view's page is closed,
+    // so no export that stood before is drawn any other way than it was
+    if (o.export && v.export_name && v.dd4 && (v.clean_name || (v.cuts || []).length)) vf.push(...(await edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manifest, rec, shot, parts, dir })));
     facts.views.push(rec);
     faults.push(...vf.map((x) => `${v.key}: ${x}`));
     // the guide build gives every id in a specimen its specimen's prefix and rewrites url(#...) in the fragment, but not the
@@ -982,7 +1029,9 @@ async function render_dd4(spec) {
       html: sym.html, raw, alt: fw.alt || null, alt_lead, layers, live: zones.words, exclude: [], zones, sign, floor_px: null, dd4: true, kind: v.kind, ori, board2: !!v.board2,
       chart_px: chart ? chart.w : null, chart_h: chart ? chart.h : null, export_name: v.export_name, overlay_name: v.overlay_name || null, caption: cap,
       safe_basis: 'platform', source_gap: chart ? chart.gap : q(24), min_gap_band: 16, band_from_ink: chart && chart.in_band ? chart.from_ink : null, gap_src_cap: 24,
-      min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null, overlay_note: v.overlay_note || null });
+      min_draw: v.min_draw, source_html: src_html, anchor, note: v.note || null, overlay_note: v.overlay_note || null,
+      // Apply 2 (FE7-12, FE7-16): the clean frame's name, the overlays cut from this view, the plate's hang
+      clean_name: v.clean_name || null, cuts: (spec.overlays || []).filter((x) => x.from === v.key), np_hang: (v.name_plate || {}).hang || 0 });
   }
   return {
     id: spec.id, type, dd4: true, css: VF21_CSS + VF38_CSS, kit_css, views, symbols, chart_faults: [...chart_faults, ...short_faults], source: src_line, chart_source: src_line,
@@ -1021,7 +1070,10 @@ function dd4_part_faults(v, parts) {
   for (const k of ['ink', 'source', 'question', 'end-words', 'placeholder', 'name-plate']) {
     const b = parts[k]; if (!b) continue;
     const tol = k === 'ink' ? 1 : 0.5;
-    if (!inside(b, Z.words, 1)) out.push(`the ${k} [${b.map(Math.round)}] leaves the words' safe area`);
+    // Apply 2, B06 (FE7-16): a name plate's box may hang left of the words' safe area by its own edge and padding, as a
+    // caption's box hangs left of its words, where the view says so; dd4_word_faults holds its words to the safe area
+    const zone = k === 'name-plate' && v.np_hang ? [Z.words[0] - v.np_hang, Z.words[1], Z.words[2] + v.np_hang, Z.words[3]] : Z.words;
+    if (!inside(b, zone, 1)) out.push(`the ${k} [${b.map(Math.round)}] leaves the words' safe area`);
     if (hits(b, Z.caption, tol)) out.push(`the ${k} meets the caption zone`);
     for (const [n, c] of Z.clear) if (hits(b, c, tol)) out.push(`the ${k} meets ${n}`);
   }
@@ -1172,6 +1224,110 @@ ${lines.join('\n')}
   const tf = stem(spec.transcript.name) + '.html';
   fs.writeFileSync(path.join(o.exports, tf), html);
   manifest.files.push({ file: tf, spec: spec.id, platform: 'website.page_1440', format: 'html', width: 1440, size: 'the transcript, at any width', note: `the video’s transcript (AL-59), live HTML for the video’s page on our site. ${ill}` });
+  return faults;
+}
+
+// ============================================================================================================= Apply 2
+// B32 (FE7-12, December 10, 2026), Engineer M: the files an editor cuts with. Every exported frame draws a caption line, to
+// show where a player's captions land, so a frame dropped into a timeline would ship that line under the player's own.
+// A view may name clean_name: the same frame with no caption drawn. The content file may name overlays, each one part of
+// a view (the name plate, the caption band, L8) alone on a clear ground at the frame's size, to lay over footage. The
+// captioned frames stay as they were, for the guide's plates. A file first made in this pass takes the content file's
+// new_export_date (an export keeps its name for good, so its date is the day it was first made) unless --date is given.
+// Each is proved on its pixels: a clean frame equals its captioned frame outside the caption's box and is one flat
+// color inside it; an overlay is the frame's size, clear outside its part's box and drawn inside it.
+const PIX_PY = `
+import json, sys
+import numpy as np
+from PIL import Image
+out = []
+for j in json.load(open(sys.argv[1])):
+    r = {"png": j["png"]}
+    if j["kind"] == "clean":
+        a = np.asarray(Image.open(j["frame"]).convert("RGB")).astype(int)
+        b = np.asarray(Image.open(j["png"]).convert("RGB")).astype(int)
+        if a.shape != b.shape:
+            r["fault"] = "its size is not its captioned frame's"
+        else:
+            d = np.abs(a - b).max(axis=2) > 0
+            x, y, w, h = [int(round(v)) for v in j["box"]]
+            m = np.zeros(d.shape, bool)
+            m[max(0, y - 2):y + h + 2, max(0, x - 2):x + w + 2] = True
+            box = b[max(0, y):y + h, max(0, x):x + w].reshape(-1, 3)
+            r.update(outside=int((d & ~m).sum()), inside=int((d & m).sum()), spread=int((box.max(axis=0) - box.min(axis=0)).max()) if len(box) else 0)
+    else:
+        im = Image.open(j["png"])
+        r["size"] = list(im.size)
+        if im.mode != "RGBA":
+            r["fault"] = "it has no alpha channel"
+        else:
+            al = np.asarray(im)[:, :, 3]
+            ys, xs = np.nonzero(al)
+            r.update(clear=int((al == 0).sum()), drawn=int((al > 0).sum()),
+                     box=[int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)] if len(ys) else None)
+    out.append(r)
+print(json.dumps(out))
+`;
+const LAYER_WORDS = { 'name-plate': 'The name plate', band: 'The Charcoal caption band', sign: 'L8, the monogram, on its Newsprint tab' };
+async function edit_files({ browser, head, sprite, v, W, H, o, spec, stem, manifest, rec, shot, parts, dir }) {
+  const faults = [], jobs = [];
+  const stem_new = (n) => (!o.date_set && spec.new_export_date ? `${spec.new_export_date}_${n}` : stem(n));
+  const size = `${v.px[0].toLocaleString('en-US')} by ${v.px[1].toLocaleString('en-US')} px`;
+  const rows = [v.platform, ...(v.also || [])];
+  // the view's own page with one more style, loaded fresh and captured once
+  const shoot = async (name, css, file, clear) => {
+    const pf = path.join(dir, `edit-${v.key}-${name}.html`);
+    fs.writeFileSync(pf, head(css) + `<body>${sprite}<div class="oa-app-art">${v.html}</div></body>\n</html>\n`);
+    const p = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: v.scale });
+    await p.goto('file://' + pf, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.screenshot({ path: path.join(o.exports, file), clip: { x: 0, y: 0, width: W, height: H }, omitBackground: !!clear });
+    await p.close();
+  };
+  if (v.clean_name) {
+    if (!parts.captions) faults.push('a clean frame is asked for, and the frame draws no caption');
+    else {
+      const file = stem_new(v.clean_name) + '.png';
+      await shoot('clean', '[data-vf21-part="captions"]{visibility:hidden!important}', file, false);
+      for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, clean_of: rec.png,
+        note: 'The frame for the edit, with no caption drawn. The captioned frame shows where the player’s captions land.' });
+      jobs.push({ kind: 'clean', png: path.join(o.exports, file), frame: shot, box: parts.captions, file });
+      rec.clean_png = file;
+    }
+  }
+  for (const c of v.cuts || []) {
+    const b = parts[c.part];
+    if (!b || !LAYER_WORDS[c.part]) { faults.push(`the overlay ${c.name} asks for the part ${c.part}, and the frame draws none`); continue; }
+    const file = stem_new(c.name) + '.png';
+    const sel = `.vf21>[data-vf21-part="${c.part}"]`;
+    await shoot(c.part, `html,body,.oa-app-art,.vf21{background:transparent!important}.vf21>*{visibility:hidden!important}${sel}{visibility:visible!important}${c.part === 'band' ? `${sel} *{visibility:hidden!important}` : ''}`, file, true);
+    for (const plat of rows) manifest.files.push({ file, spec: spec.id, platform: plat, format: 'png', theme: 'light', size, device_scale: v.scale, still: true, alpha: true, layer: c.part, layer_of: rec.png,
+      note: `${LAYER_WORDS[c.part]} alone on a clear ground at the frame’s size, to lay over footage.` });
+    // L8's tab on a host frame is its box and 8 layout px of Newsprint around it
+    jobs.push({ kind: 'layer', png: path.join(o.exports, file), box: b, pad: (c.part === 'sign' ? 8 * v.scale : 0) + 1.5, file, part: c.part });
+    (rec.layer_pngs = rec.layer_pngs || []).push({ part: c.part, png: file });
+  }
+  if (!jobs.length) return faults;
+  const ji = path.join(dir, `edit-${v.key}.in.json`);
+  fs.writeFileSync(ji, JSON.stringify(jobs));
+  const pr = spawnSync('python3', ['-I', '-c', PIX_PY, ji], { encoding: 'utf8' });
+  if (pr.status !== 0) { faults.push('the edit files’ pixel check did not run: ' + (pr.stderr || pr.stdout).trim().slice(-200)); return faults; }
+  const got = JSON.parse(pr.stdout);
+  rec.edit_files = got.map((g, i) => ({ ...g, png: jobs[i].file }));
+  got.forEach((g, i) => {
+    const j = jobs[i];
+    if (g.fault) { faults.push(`${j.file}: ${g.fault}`); return; }
+    if (j.kind === 'clean') {
+      if (g.outside) faults.push(`${j.file}: ${g.outside} pixel(s) differ from the captioned frame outside the caption's box`);
+      if (!g.inside) faults.push(`${j.file}: no pixel differs from the captioned frame inside the caption's box, so the caption is still drawn`);
+      if (g.spread > 0) faults.push(`${j.file}: the caption's box is not one flat color (${g.spread} levels apart), so something is still drawn there`);
+    } else {
+      if (g.size[0] !== v.px[0] || g.size[1] !== v.px[1]) faults.push(`${j.file}: ${g.size.join(' by ')} px, not the frame's ${v.px.join(' by ')}`);
+      if (!g.box || !g.clear) faults.push(`${j.file}: ${!g.box ? 'nothing is drawn on it' : 'no pixel of it is clear'}`);
+      else if (!inside(g.box, [j.box[0] - j.pad, j.box[1] - j.pad, j.box[2] + 2 * j.pad, j.box[3] + 2 * j.pad], 0)) faults.push(`${j.file}: it draws at [${g.box}], outside its part's box [${j.box.map(Math.round)}]`);
+      else if (g.box[2] < j.box[2] - 3 || g.box[3] < j.box[3] - 3) faults.push(`${j.file}: it draws [${g.box}], less than its part's box [${j.box.map(Math.round)}]`);
+    }
+  });
   return faults;
 }
 

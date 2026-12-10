@@ -1,10 +1,11 @@
 {
  "id": "A38",
  "export_date": "20261201",
+ "new_export_date": "20261210",
  "type": "video-frame",
  "guide": true,
  "dd4": true,
- "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4a (ready December 1, 2026, 20:23 UTC); AL-55 to AL-63; DL14-3 to DL14-5; chat 14d (DR-382, DR-393): L8 off the upright frames and from y 18 on the landscape ones; version B the upright chart frame, version A's view gone",
+ "spec_source": "work/handoffs/phase-4/20261125_Chapter-22-23-Specs.md, DD-4a (ready December 1, 2026, 20:23 UTC); AL-55 to AL-63; DL14-3 to DL14-5; chat 14d (DR-382, DR-393): L8 off the upright frames and from y 18 on the landscape ones; version B the upright chart frame, version A's view gone; Apply 2 (December 10, 2026): FE7-15, the upright chart frame’s band 40 px under the last row’s figures; FE7-16, the upright name plate’s words on the captions’ edge; FE7-12, a clean frame of each graphic frame and five overlays on a clear ground",
  "chart": "s04",
  "charts": {
   "s04": [
@@ -110,6 +111,7 @@
    },
    "export_name": "Video-Title-Frame-1920x1080",
    "overlay_name": "Video-Title-Frame-Safe-Areas-1920x1080",
+   "clean_name": "Video-Title-Frame-Clean-1920x1080",
    "sign": {
     "right": 24,
     "top": 18
@@ -140,6 +142,7 @@
    "band_top": 960,
    "export_name": "Video-Title-Frame-1080x1920",
    "overlay_name": "Video-Title-Frame-Safe-Areas-1080x1920",
+   "clean_name": "Video-Title-Frame-Clean-1080x1920",
    "sign": false
   },
   {
@@ -174,6 +177,7 @@
    },
    "export_name": "Video-Frame-S04-Title-Safe-Width-1920x1080",
    "overlay_name": "Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080",
+   "clean_name": "Video-Frame-S04-Title-Safe-Width-Clean-1920x1080",
    "sign": {
     "right": 24,
     "top": 18
@@ -209,7 +213,8 @@
    },
    "band": {
     "full": true,
-    "from_ink": 16,
+    "from_ink": 38,
+    "from_ink_why": "FE7-15: 40 px of Newsprint between the last row’s figures, whose foot is y 892, and the band, which starts at y 932. The build measures from the label’s box, which ends at y 894.7",
     "foot": 1248,
     "src_top": 24,
     "gap": 24,
@@ -222,6 +227,7 @@
    },
    "export_name": "Video-Frame-S04-Vertical-Short-Source-Line-1080x1920",
    "overlay_name": "Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920",
+   "clean_name": "Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920",
    "sign": false,
    "note": "The upright cut’s chart frame (DR-373): a short source line on screen; the voice names the source, and S04’s whole source line runs in the video’s description, its transcript and the chart’s page.",
    "overlay_note": "The upright cut’s chart frame with its safe areas drawn (DR-373)."
@@ -277,7 +283,9 @@
    "kind": "host",
    "moment": "0:04",
    "name_plate": {
-    "x": 120,
+    "x": 88,
+    "hang": 32,
+    "x_why": "FE7-16: the box starts 32 px left of the safe area, its edge and padding, so its words stand at x 120 with the captions’",
     "foot": 1080,
     "size": 20,
     "lines": 2
@@ -322,6 +330,7 @@
    },
    "export_name": "Video-End-Frame-1920x1080",
    "overlay_name": "Video-End-Frame-Safe-Areas-1920x1080",
+   "clean_name": "Video-End-Frame-Clean-1920x1080",
    "sign": {
     "right": 24,
     "top": 18
@@ -357,6 +366,7 @@
    "band_top": 960,
    "export_name": "Video-End-Frame-1080x1920",
    "overlay_name": "Video-End-Frame-Safe-Areas-1080x1920",
+   "clean_name": "Video-End-Frame-Clean-1080x1920",
    "sign": false
   }
  ],
@@ -373,6 +383,33 @@
  "transcript": {
   "name": "Video-S04-Transcript"
  },
+ "overlays": [
+  {
+   "from": "1920-host",
+   "part": "name-plate",
+   "name": "Video-Overlay-Name-Plate-1920x1080"
+  },
+  {
+   "from": "1080-host",
+   "part": "name-plate",
+   "name": "Video-Overlay-Name-Plate-1080x1920"
+  },
+  {
+   "from": "1920-title",
+   "part": "band",
+   "name": "Video-Overlay-Caption-Band-1920x1080"
+  },
+  {
+   "from": "1080-title",
+   "part": "band",
+   "name": "Video-Overlay-Caption-Band-1080x1920"
+  },
+  {
+   "from": "1920-host",
+   "part": "sign",
+   "name": "Video-Overlay-L8-1920x1080"
+  }
+ ],
  "exports": {
   "rows_landscape": [
    "video.landscape",

@@ -3,13 +3,13 @@
  "type": "favicon-set",
  "title": null,
  "css": "favicon-set.css",
- "written": "2026-12-09T16:00:03.029Z",
+ "written": "2026-12-10T16:11:03.691Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
   "id": "A10,A06",
-  "sha256": "475c6c13eb5e67d93d3071e94e6db5c0175fa7d903f058e7efb9423f7663bf15"
+  "sha256": "a6fc8a4e227bf0ae32a2f9760a56fb264070641e411764792385151993ce1d1a"
  },
  "views": [
   {
@@ -62,12 +62,12 @@
   }
  ],
  "inputs": {
-  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
-  "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
+  "work/build/app-kit/lib.mjs": "b6261f9b596c29221dea84903d36852d9af44fed6371a7f9745eb3ca71b1b04c",
+  "work/build/app-kit/oa-app.mjs": "f6c3a9ffdf17643ea8352eeca9e3fcac26659fa08ec906e724966e7770689be1",
   "work/build/app-kit/renderers/favicon-set.mjs": "8f3ff25bde39bc4e18c82b0841ce51877295dfbbc5bc7aa57eae35c8d9d6104c",
-  "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
+  "work/build/app-kit/renderers/site-parts.mjs": "5cb9576503d7923db33f8a0718187bd4070d0e41de2b7960303ace6933d171d1",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
+  "work/build/app-kit/renderers/web-site.mjs": "05663c1ecc0ccf14a5f96ded2a2a3e61f67a4caf368e4d52bbfb0adcbf0cfea2",
   "work/build/app-kit/specs/a10-web-favicons.json": "115bc1b2a01237fd61cae1be5397e5c5dabf6a7ad537dc7e874d6fccca467679",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

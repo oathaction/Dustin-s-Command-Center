@@ -56,6 +56,43 @@ export function masthead({ pid, parts, home, sw }) {
   return sprite_icons(h).replace(/\s*\n\s*/g, ' ');
 }
 
+// Apply 2 (B02, B09): the rules of a chapter 18 code set that a page uses, read from the set's own file and never copied.
+// A selector stays when every class of the set it names is one the page draws (keep: the classes, without their dot); a
+// rule stays with the selectors that stay, and an @media block with the rules that stay. The set's specimen frame, its
+// labels and the forms the page does not draw are left in chapter 18.
+export function set_rules(name, keep) {
+  const css = read(`c-18-${name}.css`).replace(/\/\*[\s\S]*?\*\//g, '');
+  const kept = new Set(keep);
+  const own = new RegExp(`\\.(oa-${name}[a-z0-9-]*)`, 'g');
+  const stays = (sel) => { const cs = [...sel.matchAll(own)].map((m) => m[1]); return cs.length > 0 && cs.every((c) => kept.has(c)); };
+  const walk = (text) => {
+    const out = [];
+    let i = 0;
+    while (i < text.length) {
+      const open = text.indexOf('{', i);
+      if (open < 0) break;
+      const prelude = text.slice(i, open).trim();
+      let depth = 1, j = open + 1;
+      for (; j < text.length && depth; j++) { if (text[j] === '{') depth++; else if (text[j] === '}') depth--; }
+      const body = text.slice(open + 1, j - 1);
+      i = j;
+      if (prelude.startsWith('@')) { const inner = walk(body); if (inner) out.push(`${prelude}{${inner}}`); continue; }
+      const sels = prelude.split(',').map((s) => s.replace(/\s+/g, ' ').trim()).filter(stays);
+      if (sels.length) out.push(`${sels.join(',')}{${body.replace(/\s*\n\s*/g, '').trim()}}`);
+    }
+    return out.join('\n');
+  };
+  const got = walk(css);
+  for (const c of kept) if (!got.includes('.' + c)) throw new Error(`chapter 18's set ${name} has no rule for .${c}`);
+  return got;
+}
+// a utility icon of a chapter 18 set, as the set draws it, by <use> of the guide's sprite (the chevron of a disclosure)
+export function set_icon(name, cls) {
+  const m = read(`c-18-${name}.html`).match(new RegExp(`<svg\\s+class="${cls}"[\\s\\S]*?<\\/svg>`));
+  if (!m) throw new Error(`chapter 18's set ${name} draws no svg.${cls}`);
+  return sprite_icons(m[0]).replace(/\s*\n\s*/g, ' ');
+}
+
 export const masthead_css = () => read('c-18-masthead.css');
 export const switch_css = () => read('c-18-theme-switch.css');
 export const masthead_js = () => read('c-18-masthead.js');

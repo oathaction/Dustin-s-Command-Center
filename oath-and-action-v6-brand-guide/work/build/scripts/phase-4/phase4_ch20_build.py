@@ -179,6 +179,8 @@ ISD = {'title': 'Individual State Descriptions: 2022 Census of Governments',
        'report': 'G22-CG-ISD', 'date': 'April 30, 2024'}
 
 TAGLINE = 'A country that answers to its people.'
+# Apply 2 (B01; the editor's W16): the locked reader promise, typed once here, as Rule 02.23's table holds it
+PROMISE = 'We explain how a decision is made and give you a practical way to take part.'
 ADDRESS = 'oathandaction.org'
 
 
@@ -195,7 +197,8 @@ W = {
         'our exports keep every frame at true size.',
         # DR-98: the bill named whole, with both provisions, at its first mention in the chapter
         'The pages here are real. The home page leads with one piece for each pillar: our explainer on special '
-        'districts; our tracker for H.R.' + NB + '7008, the Stop Insider Trading Act, a bill that would limit stock '
+        # Apply 2 (DR-477 row 5; the editor's W39): the short title leaves the introduction and prints once, in the card
+        'districts; our tracker for H.R.' + NB + '7008, a bill that would limit stock '
         'purchases by members of Congress and require photo ID to vote in federal elections; a guide to who sets an '
         'electric bill; and a rule open for comment. The Act page walks through commenting on that rule, checked '
         'November 21, 2026. Only the web address is a stand-in, labeled Illustrative until our founder and editor '
@@ -274,13 +277,23 @@ INTRO_SD = ('A special district is a local government that state law sets up to 
 PAGES = {
     'A06': {
         'title': 'Oath & Action | ' + TAGLINE,
+        # Apply 2 (B01): the reader promise under the masthead (W16); the step line where the pillar row runs to more than
+        # one line, its date the docket's, its link the Act card's (W19; the research lead's F1, row 1.14); the label of
+        # each tracker's disclosure (W22); one line under each pillar's word (W18)
+        'promise': PROMISE,
+        'step_line': {'bold': 'You can take part now.',
+                      'words': 'Comments on the FDA’s proposed rule on NAC close ' + DOCKET['closes'] + '.',
+                      'link': ['How to send a comment', '/act/fda-nac-rule#comment']},
+        'steps_label': 'The six steps in words',
         'pillars': [
-            {'pillar': 'explain', 'word': 'Explain', 'icon': 'cl-019',
+            {'pillar': 'explain', 'word': 'Explain', 'icon': 'cl-019', 'part': '/explain',
+             'line': 'How a rule or a decision works',
              'kicker': ['Explainer', 'Local government'], 'symbol': 'cl-031',
              'headline': 'What a special district does', 'href': '/explain/special-districts',
              'dek': INTRO_SD.split('. ')[0] + '.', 'tracker': None, 'status': None,
              'dateline': 'November 21, 2026', 'source': None, 'link': None},
-            {'pillar': 'track', 'word': 'Track', 'icon': 'cl-020',
+            {'pillar': 'track', 'word': 'Track', 'icon': 'cl-020', 'part': '/track',
+             'line': 'Where a decision stands',
              'kicker': ['Tracker', 'Congress'], 'symbol': None,
              'headline': 'H.R.' + NB + '7008, the Stop Insider Trading Act', 'href': '/track/hr-7008',
              'dek': 'The bill would limit stock purchases by members of Congress and require photo ID to vote in federal '
@@ -298,13 +311,15 @@ PAGES = {
                        'H.R.' + NB + '7008, 119th Congress, actions from January 12 to September 30, 2026, file updated '
                        'October 1, 2026, United States. Retrieved November 21, 2026.',
              'link': None},
-            {'pillar': 'connect', 'word': 'Connect', 'icon': 'cl-021',
+            {'pillar': 'connect', 'word': 'Connect', 'icon': 'cl-021', 'part': '/connect',
+             'line': 'Who decides and how to reach them',
              'kicker': ['Guide', 'Electric bills'], 'symbol': None,
-             'headline': 'Who sets your electric bill', 'href': '/connect/electric-bills',
+             'headline': 'Who sets your electric bill?', 'href': '/connect/electric-bills',
              'dek': 'A regulator or a board approves your rate. Our systems atlas lists eight bodies behind an electric '
                     'bill, and six of them can change the rules that set it.',
              'tracker': None, 'status': None, 'dateline': None, 'source': EL_SOURCE, 'link': None},
-            {'pillar': 'act', 'word': 'Act', 'icon': 'cl-022',
+            {'pillar': 'act', 'word': 'Act', 'icon': 'cl-022', 'part': '/act',
+             'line': 'One step you can take now',
              'kicker': ['Act · How to take part', None], 'symbol': None,
              'headline': 'Comment on the FDA’s proposed rule on NAC', 'href': '/act/fda-nac-rule',
              'dek': 'The Food and Drug Administration proposes to let products containing N-acetyl-L-cysteine (NAC) be '
@@ -473,9 +488,11 @@ R['20.1'] = {
     'title': 'Open every page with the same masthead, and move its parts behind Menu once they no longer fit in the bar.',
     'rule': ['Every page opens with the same masthead. From 64em, 1024 px at the default text size, the bar holds L3, the '
              'wordmark with the lockmark, at the left and the seven parts of the site at the right, in this order: '
-             'Explain, Track, Connect, Act, Who Do They Answer To?, About and Subscribe. The theme switch sits on a row '
-             'beneath them, at the right edge.',
-             'Between 48em and 64em the bar keeps L3 and moves the parts and the switch behind Menu, and under 48em the '
+             # Apply 2 (B02 with DR-480, FE6-08; the editor's W6 and W7): the switch leaves the bar for the footer
+             'Explain, Track, Connect, Act, Who Do They Answer To?, About and Subscribe. The theme switch sits in the '
+             'footer, as a fifth group named Theme.',
+             'Between 48em and 64em the bar keeps L3 and moves the parts behind Menu, which holds the switch at its top, '
+             'and under 48em the '
              'bar sets L1, the wordmark alone, with Menu beside it. The part the reader is in shows in bold with a 2 px '
              'underline. Every part stays in the masthead’s ink, Subscribe included, so the view’s one red stays free '
              'for the step a reader can take. On an atlas page, the atlas’s own title bar sits under the masthead.'],
@@ -488,8 +505,8 @@ R['20.1'] = {
     'specs': [('Bar, from 64em', '80 px tall: L3 from its masthead master, 282 by 48 px on whole pixels, at the left '
                                  'margin; the seven parts at the right, each a 44 px box in the interface style, 32 px '
                                  'apart from 90em and 16 px apart below it'),
-              ('Switch row, from 64em', 'The theme switch, 44 px tall, at the right edge under the parts, with 16 px '
-                                        'under it and then the 1 px hairline'),
+              ('Theme switch', 'From 64em in the footer’s fifth group (Rule 20.3); under 64em at the top of the menu '
+                               '(Rule 20.2)'),
               ('48em to 64em', 'An 80 px bar with L3 and Menu'),
               ('Under 48em', 'A 56 px bar: L1 from the 24 px master, 221 by 24 px, and Menu; under 24.375em, L1 from '
                              'the 16 px master, 152 by 16 px'),
@@ -505,14 +522,14 @@ R['20.1'] = {
                         'width, so Tab and a screen reader meet each part in the order a reader sees it'),
               ('Headings', 'One h1 a page: its headline, or on the home page the wordmark’s link. Each section an h2 '
                            'under it, with no level skipped; no heading in the masthead, and an h2 for each of the '
-                           'footer’s four groups')],
+                           'footer’s five groups')],
     'builders': ['Write the parts once and let the bar or the menu show them. Test the bar at 1024 px with the longest '
                  'current part in bold before you add an eighth part.'],
     'correct_caption': 'The masthead at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark '
                        'theme, drawn on the article page, where Explain is the current part.',
     'correct_alt': 'Six mastheads stacked, from a 1440 px desktop to a 360 px phone and two in the dark theme. On the '
-                   'desktop, L3 at the left and seven parts at the right with Explain underlined, and the theme switch '
-                   'on a row beneath. On the phones, the wordmark and a Menu button.',
+                   'desktop, L3 at the left and seven parts at the right with Explain underlined, on one row. On the '
+                   'phones, the wordmark and a Menu button.',
     'failure_caption': '<strong>Fails Rule 20.1.</strong> Subscribe takes a red fill in the masthead, so every page '
                        'spends its one red on a sign-up, and on the Act page the ask becomes the second red in the first '
                        'screen.',
@@ -530,8 +547,7 @@ R['20.2'] = {
              'its page. If the window widens past 64em while the menu is open, it closes and focus moves to the current '
              'part in the bar, or to the home link on a page with none.'],
     'why': 'A dialog makes the page behind it unreachable, so a keyboard or screen reader user never walks into links '
-           'the menu covers. The switch at the top keeps the theme one press away on a phone, where the bar has no room '
-           'for it.',
+           'the menu covers. The switch at the top keeps the theme one press away on a phone.',
     'basis': 'Rule 18.6 and the Dialog (Modal) pattern in the W3C’s ARIA Authoring Practices Guide; design judgment for '
              'the order inside',
     'specs': [('Dialog', 'The whole window, on the surface of the theme it opens in, with the page’s own side margins'),
@@ -656,7 +672,7 @@ R['20.5'] = {
               ('Contrast', 'The edge, Stone on Charcoal, measures 3.10 to 1, past the 3 to 1 a boundary needs'),
               ('Charts', 'The chart kit’s Charcoal drawing in every dark frame'),
               ('Marks', 'L3, L1 and the lockmark take their paint for Charcoal, with signature red kept'),
-              ('The switch', 'In the masthead from 64em, at the top of the menu under it')],
+              ('The switch', 'In the footer from 64em, at the top of the menu under it')],
     'builders': ['Build the light page with the theme’s own token names only, then switch the theme and look for any '
                  'panel or mark that disappeared.'],
     'correct_caption': 'The home page’s first screen at 390 px in the light and the dark theme, from the same markup. On '
@@ -673,7 +689,9 @@ R['20.5'] = {
 # ---- Group 2, three pages
 R['20.6'] = {
     'title': 'Open the home page on one piece for each pillar, with the step a reader can take now.',
-    'rule': ['The home page opens on the pillar row, with one piece under each pillar: an explainer, a tracker, a guide '
+    # Apply 2 (B01, B02; the editor's W14 to W26)
+    'rule': ['The home page opens on the reader promise, word for word, then the pillar row, with one piece under each '
+             'pillar: an explainer, a tracker, a guide '
              'and a step a reader can take now. Each piece is a card with its kicker, headline, a few lines and its '
              'date, in an “As of” line or in its source line. The Act card carries the take-part mark on its step and the view’s one red.',
              'Below them, the atlas’s section opens on its title bar, then lists the everyday questions it answers '
@@ -681,14 +699,24 @@ R['20.6'] = {
     'why': 'A first-time reader sees in one screen what each pillar does and one thing they can do now. The pillar row is '
            'the order of our work, so it can order the page without a word of explanation.',
     'basis': 'Rules 01.21, 09.1, 09.4, 11.4, 11.5 and 11.9; design judgment for the layout',
-    'specs': [('Pillar row', 'Each pillar section opens with its cell: Charcoal, the 48 px pillar icon in one color, its '
-                             'word in the intro style, bold, and an arrow to the next; at 1440 px the four cells meet as '
+    'specs': [('Reader promise', 'Under the masthead, word for word, in the intro style, above the pillar row (Rule '
+                                 '02.23)'),
+              ('Pillar row', 'Each pillar section opens with its cell: Charcoal, the 48 px pillar icon in one color, its '
+                             'word in the intro style, bold, as a link to its part with the whole cell as its target, '
+                             'one line under the word in the small style that says what the pillar gives a reader, and '
+                             'an arrow to the next; at 1440 px the four cells meet as '
                              'one band, at 1024 px two to a line, and on phones one at the top of each section'),
               ('Cards', '309 px wide at 1440, 460 at 1024, 350 at 390 and 328 at 360: kicker, headline in the H3 style, '
-                        'a few lines in the small body style, and the date or “As of” line'),
-              ('Trackers', 'Six circles at 24 px, 60 px apart, 57 px on the 309 px card; steps drawn only from the record'),
+                        'a few lines in the small body style, the date or “As of” line and, where the card cites a '
+                        'record, a short source line (Rule 23.2), with the full source on the piece’s own page; the '
+                        'four cards share one set of rows'),
+              ('Trackers', 'Six circles at 24 px, 60 px apart, 57 px on the 309 px card; steps drawn only from the '
+                           'record; under each status line, a disclosure, “The six steps in words” (Rule 18.8)'),
               ('The step', 'The take-part mark on step 3 of the rule, “You can take part now.” in bold, the deadline and '
                            'a text link at least 44 px tall'),
+              ('Step line', 'Where the pillar row runs to more than one line, under the promise: the take-part mark in '
+                            'the text’s ink, “You can take part now.”, the deadline and the link “How to send a '
+                            'comment”, 44 px tall. The Act card keeps the view’s one red'),
               ('The atlas', 'Its title bar on Charcoal, the section’s one dark panel; its questions on Newsprint, first '
                             'at every width; and chart S10, the atlas’s claims by evidence grade, whole with its source '
                             'line'),
@@ -697,9 +725,10 @@ R['20.6'] = {
                  'goes up.'],
     'correct_caption': 'The home page at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark '
                        'theme. At 1024 px the pillar row breaks after Track, two pillars to a line, as Rule 09.1 sets '
-                       'it.',
-    'correct_alt': 'The home page at six sizes. Under the masthead, the pillar row on Charcoal, Explain, Track, Connect '
-                   'and Act, with a card under each: an explainer on special districts, a tracker for H.R. 7008, a guide '
+                       'it, and the step line under the promise says what a reader can do now.',
+    'correct_alt': 'The home page at six sizes. Under the masthead, the reader promise, “' + PROMISE + '” Then the '
+                   'pillar row on Charcoal, Explain, Track, Connect and Act, each with a line on what it gives a reader '
+                   'and a card under it: an explainer on special districts, a tracker for H.R. 7008, a guide '
                    'to who sets an electric bill, and a step to comment on the FDA’s proposed rule on NAC, its step '
                    'marked in red. Below, the atlas’s title bar on Charcoal, its questions beside a chart, then the '
                    'footer.',
@@ -733,7 +762,8 @@ R['20.7'] = {
               ('Ending', 'The step on a Charcoal box, across the content width from 64em with its words in the body’s '
                          'columns: a link to another site with its mark, and B after the last word'),
               ('Title', '“What a special district does | Oath & Action”')],
-    'builders': ['Write the step before you write the headline, then check that the last section still ends on it.'],
+    'builders': ['Write the step before you write the headline, then check that the last section still ends on it. A '
+                 'question headline is fine when the first sentence under it gives the answer.'],
     'correct_caption': 'The article at 1440, 1024, 390 and 360 px in the light theme, and at 1440 and 390 px in the dark '
                        'theme. The count panel is the first screen’s one dark panel.',
     'correct_alt': 'The article What a special district does at six sizes: the compact pillar row with Explain '

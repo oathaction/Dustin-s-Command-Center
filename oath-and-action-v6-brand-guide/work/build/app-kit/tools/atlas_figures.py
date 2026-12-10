@@ -721,8 +721,11 @@ def answer_of(pw):
                 recs[c] = {"claim": c, "record": {**{k: x[k] for k in ("claim", "population", "jurisdiction", "period", "limitation")},
                            "grade": grade(x["confidence"]), "sources": [{"id": s_, **{f: V["sources"][s_].get(f) for f in ("publisher", "title", "year", "url")}} for s_ in x["sources"]]}}
         sents.append({"text": snt, "claims": cl})
-    return {"id": pw["id"], "question": pw["question"], "text": pw["short_answer"], "sentences": sents, "claims": list(recs.values()),
-            "sources": len(pw["source_ids"])}
+    # Apply 2 (FE3-11): the bodies the answer's own record says can change the rule, as stored and in its order (DR-37),
+    # and the record's title, by which the website's guide to the answer cites it
+    return {"id": pw["id"], "question": pw["question"], "title": pw["title"], "text": pw["short_answer"], "sentences": sents,
+            "claims": list(recs.values()), "sources": len(pw["source_ids"]),
+            "changers": [d["who"] for d in pw["decision_makers"] if d.get("can_change_rule")]}
 
 
 def home_drawing(flows_, every=False, pills=None, parts_=None, box_need=None):
@@ -870,7 +873,7 @@ def build(spec):
            "grade_samples": {g: grade_sample(g) for g in GRADE_ORDER}, "record_square": record_square(), "ids": id_index(),
            "sign_samples": sign_samples(), "tick_samples": tick_samples(),
            "counts": {"variables": len(V["nodes"]), "connections": len(V["links"]), "loops": len(V["loops"]), "reforms": len(V["reforms"]),
-                      "issues": len(V["issues"])}}
+                      "issues": len(V["issues"]), "answers": len(V["pathways"])}}
     fn = VIEWS.get(spec["view"])
     out["view"] = fn(spec) if fn else {}
     # the locator (Rule 12.7): the parts the page's record sits in

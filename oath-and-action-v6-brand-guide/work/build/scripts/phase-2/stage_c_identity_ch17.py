@@ -494,8 +494,27 @@ LEVER_WORDS = {"rest": "At rest: the lockmark as its master draws it, nine nodes
 
 # Apply 2, B31: the links draw out from the lever's corner, so each grows from its right end or its foot. The rule sits
 # in the lever's own style, after the player's, so the hinge's plate keeps its style byte for byte.
-LEVER_CSS = ('[data-part^="hlinks"]{transform-origin:100% 50%}'
-             '[data-part^="vlinks"]{transform-origin:50% 100%}')
+LEVER_CSS = ('[data-part^="hlinks"],[data-still-part^="hlinks"]{transform-origin:100% 50%}'
+             '[data-part^="vlinks"],[data-still-part^="vlinks"]{transform-origin:50% 100%}')
+
+
+def _eased(name, t):
+    """How far a move has come at the share t of its time, on an easing token's cubic Bézier curve."""
+    x1, y1, x2, y2 = TOKENS["oa"]["motion"]["easing"][name]["$value"]
+    lo, hi = 0.0, 1.0
+    for _ in range(60):                                   # the curve's own parameter at time t, by halving
+        m = (lo + hi) / 2
+        if 3 * (1 - m) ** 2 * m * x1 + 3 * (1 - m) * m * m * x2 + m ** 3 < t:
+            lo = m
+        else:
+            hi = m
+    m = (lo + hi) / 2
+    return 3 * (1 - m) ** 2 * m * y1 + 3 * (1 - m) * m * m * y2 + m ** 3
+
+
+# The design director's Spec 8.2: the still view's middle frame is the instant before the nodes show, when each link has
+# drawn this share of its length (the enter curve at 120 of its 200 ms: 0.9)
+LINKS_AT_NODES = round(_eased("enter", (LEVER_NODES_AT - LEVER_LINKS_AT) / STD), 2)
 
 
 def _shown(svg):
@@ -513,7 +532,7 @@ def _lever_still(state):
         st = {"hlinks": off, "vlinks": off, "nodes": off, "lever": f"transform:scale({LAND_FROM:g})"}
         return (f'<div class="oai-mv-box oai-mv-empty" style="width:{h}px">'
                 f'{_shown(lever_layer(rel, h, "newsprint", sfx, still=st))}</div>')
-    st = {"links": {"nodes": off}}[state]
+    st = {"links": {"hlinks": f"transform:scaleX({LINKS_AT_NODES:g})", "vlinks": f"transform:scaleY({LINKS_AT_NODES:g})", "nodes": off}}[state]
     return f'<div class="oai-mv-box">{_shown(lever_layer(rel, h, "newsprint", sfx, still=st))}</div>'
 
 
@@ -529,8 +548,9 @@ def s_17_lever_correct():
     frames = [("First frame", 0, _lever_still("first"),
                f"The red lever alone, at bottom right, at {round(LAND_FROM * 100)} percent of its size. The dashed square "
                "marks the field and is no part of the lockmark."),
-              ("Links drawn", LEVER_LINKS_AT + STD, _lever_still("links"),
-               "The lever at its true size and the six links drawn out from its corner, with no other node yet."),
+              ("Links drawing", LEVER_NODES_AT, _lever_still("links"),
+               f"The lever at its true size and each of the six links drawn {round(LINKS_AT_NODES * 100)} percent of its "
+               "length from the lever’s side. The eight nodes land next."),
               ("Last frame", LEVER, f'<div class="oai-mv-box">{mark(rel, h=h, decorative=True)}</div>',
                "The lockmark’s 48 px master, unchanged.")]
     timeline = [
@@ -548,7 +568,7 @@ def s_17_lever_correct():
            f"{round(LAND_FROM * 100)} percent of its size over {STD} ms; one stagger later the six links draw out from "
            f"the lever's corner; then the eight nodes land together and come to rest at {LEVER} ms on the master. One "
            f"button plays and pauses, Reset returns to the master, Slow motion plays at one tenth speed, and a status "
-           f"line says each frame in words. The still view draws the lever alone, the links drawn and the last frame, "
+           f"line says each frame in words. The still view draws the lever alone, the links drawing and the last frame, "
            f"and lists each step with its time.")
     return rec("s-17-lever-correct", "17.6", None, alt, PLAYER_JS_WRAP(body), css=PLAYER_CSS + LEVER_CSS + css, interactive=True,
                label="The lockmark’s motion",
@@ -564,7 +584,9 @@ def s_17_lever_correct():
                       f"with the enter easing from {round(LAND_FROM * 100)} percent. Every token is the earlier order's. "
                       "Round 2 fix pass (CD-M1, call 5): the player rests on the master, Play steps to the first frame "
                       "and runs to the master, Reset returns to the master and is unavailable at rest. The still view's "
-                      "first frame keeps a dashed square for the field. Written by stage_c_identity_ch17.py."))
+                      "first frame keeps a dashed square for the field, and its middle frame is the instant before the "
+                      f"nodes show, {LEVER_NODES_AT} ms, each link at {round(LINKS_AT_NODES * 100)} percent of its length "
+                      "(the design director's Spec 8.2). Written by stage_c_identity_ch17.py."))
 
 
 # ------------------------------------------------------------------------------------------------ 17.6: the failure

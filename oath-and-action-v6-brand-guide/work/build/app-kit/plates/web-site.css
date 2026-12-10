@@ -29,18 +29,14 @@
 @container ws (min-width: 48em){.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16{display:none}.ws .ws-l3{display:block}.ws .oa-masthead-bar{min-height:80px}}
 .ws .oa-masthead-nav{display:none}
 .ws .oa-masthead-menu{display:inline-flex;margin-left:auto}
-.ws .oa-site-switch-bar{display:none}
 .ws .oa-site-switch-menu{margin-top:24px}
-@container ws (min-width: 64em){.ws .oa-masthead-bar{flex-wrap:wrap;padding-bottom:16px}
- .ws .oa-masthead-home{height:80px}
+/* Apply 2 (B02 with DR-480, FE6-08): the bar is one row, 80 px from 48em; the theme switch stands in the footer from 64em */
+@container ws (min-width: 64em){.ws .oa-masthead-home{height:80px}
  .ws .oa-masthead-nav{display:flex;align-items:center;height:80px;margin-left:auto}
  .ws .oa-masthead-menu{display:none}
  .ws .oa-masthead-parts{gap:0 var(--ws-part-gap,16px);flex-wrap:nowrap}
  .ws .oa-masthead-parts>li:nth-child(5){position:relative}
- .ws .oa-masthead-parts>li:nth-child(5)::before{content:"";position:absolute;left:calc(var(--ws-part-gap,16px) / -2);top:12px;width:1px;height:20px;background:var(--oa-color-border-hairline)}
- .ws .oa-site-switch-bar{display:flex;flex:0 0 100%;justify-content:flex-end;align-items:center;gap:12px;height:44px}
- .ws .oa-site-switch-bar .oa-theme-legend{float:left;margin:0}
- .ws .oa-site-switch-bar .oa-theme-row{flex-wrap:nowrap}}
+ .ws .oa-masthead-parts>li:nth-child(5)::before{content:"";position:absolute;left:calc(var(--ws-part-gap,16px) / -2);top:12px;width:1px;height:20px;background:var(--oa-color-border-hairline)}}
 @container ws (min-width: 90em){.ws{--ws-part-gap:32px}}
 /* the menu (spec 3) */
 .ws .oa-masthead-dialog{padding:0 var(--m) 32px}
@@ -59,7 +55,23 @@
 .ws-foot nav>.ws-g{padding-inline:0;row-gap:32px}
 .ws-foot .grp{grid-column:span 2}
 @container ws (min-width: 48em){.ws-foot .grp{grid-column:span 2}}
-@container ws (min-width: 64em){.ws-foot .grp{grid-column:span 3}}
+/* Apply 2 (B02 with DR-480, FE6-08; the design director's Spec 2.2): from 64em the footer's fifth group, Theme, holds the
+   theme switch, its legend drawn as the lists' headings. From 64em to 90em the five groups span 2, 3, 2, 2 and 3 of the
+   twelve columns, so the atlas's name holds one line; from 90em they span 2, 2, 2, 2 and 4 and the three choices hold one
+   row. The lists' navigation spans the columns its four groups take and repeats them, so every group sits on the page's
+   grid. Under 64em the switch is the menu's alone */
+.ws-foot .grp-theme{display:none}
+@container ws (min-width: 64em){.ws-foot-lists{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));column-gap:var(--g)}
+ .ws-foot-lists>nav{grid-column:1/10}
+ .ws-foot nav>.ws-g{grid-template-columns:repeat(9,minmax(0,1fr))}
+ .ws-foot nav .grp:nth-child(2){grid-column:span 3}
+ .ws-foot .grp-theme{display:block;grid-column:10/13;min-width:0}
+ .ws-foot .grp-theme .oa-theme-legend{margin:0;padding:0;float:none}}
+@container ws (min-width: 90em){.ws-foot-lists>nav{grid-column:1/9}
+ .ws-foot nav>.ws-g{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .ws-foot nav .grp:nth-child(2){grid-column:span 2}
+ .ws-foot .grp-theme{grid-column:9/13}
+ .ws-foot .grp-theme .oa-theme-row{flex-wrap:nowrap}}
 .ws-foot h2{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin:0 0 8px}
 .ws-foot ul{list-style:none;padding:0}
 .ws-foot li a{display:flex;align-items:center;min-height:var(--oa-size-target-touch);font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric);color:var(--oa-color-text-primary);text-decoration:none}
@@ -124,6 +136,10 @@
 .ws-card .dek{font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric);text-wrap:pretty}
 .ws-card .st{font-family:var(--oa-type-body-small-font-family);font-style:var(--oa-type-body-small-font-style);font-weight:var(--oa-type-body-small-font-weight);font-size:var(--oa-type-body-small-font-size);line-height:var(--oa-type-body-small-line-height);letter-spacing:var(--oa-type-body-small-letter-spacing);text-transform:var(--oa-type-body-small-text-transform);font-variant-numeric:var(--oa-type-body-small-font-variant-numeric)}
 .ws-card .ws-trk svg{display:block;max-width:100%;height:auto}
+/* Apply 2 (FE6-18, FE10-07): a tracker's discs and numerals grow together with the reader's text size: the drawing is as
+   wide in rem as its artboard is in px at the default size, and its numerals are set in the drawing's own units */
+.ws-card .ws-trk svg[width="309"]{width:19.3125rem}.ws-card .ws-trk svg[width="324"]{width:20.25rem}
+.ws .ws-trk .mk text:not([font-size]){font-size:13px}
 .ws-card .st b{font-weight:var(--oa-font-weight-bold)}
 .ws-card .dt,.ws-card .src{font-family:var(--oa-type-caption-font-family);font-style:var(--oa-type-caption-font-style);font-weight:var(--oa-type-caption-font-weight);font-size:var(--oa-type-caption-font-size);line-height:var(--oa-type-caption-line-height);letter-spacing:var(--oa-type-caption-letter-spacing);text-transform:var(--oa-type-caption-text-transform);font-variant-numeric:var(--oa-type-caption-font-variant-numeric);color:var(--oa-color-text-secondary)}
 .ws-card .dt+.src{margin-top:8px !important}
@@ -144,6 +160,9 @@
  .ws-home>.ws-sec:nth-child(4) .ws-cell{margin-right:0}
  .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{right:calc(var(--g) / -2)}}
 .ws-cell .ar.last{display:none}
+/* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
+   system's ground; these three take the system's text color there */
+@media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
 .ws[data-oa-theme="dark"] .ws-cell,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}

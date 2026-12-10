@@ -18,7 +18,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, fluid_cqi, mark, touch, type_css } from '../lib.mjs';
 import { chart_figure, res_switch_css, sprite } from './web-page.mjs';
-import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
+import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, set_icon, set_rules, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
 
 export const type = 'web-site';
 const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
@@ -80,6 +80,8 @@ function page_words(W, id, page) {
 const kick = (k) => (Array.isArray(k) ? k : [k, null]);
 
 // ---------------------------------------------------------------------------------------------------------------- style
+// Rule 18.8's disclosure as the home page's cards draw it (details and summary), from chapter 18's own file
+const DISCLOSURE_CSS = () => set_rules('disclosure', ['oa-disclosure', 'oa-disclosure-summary', 'oa-disclosure-label', 'oa-disclosure-chevron', 'oa-disclosure-body']);
 const g = (k) => `--c:var(--oa-layout-grid-${k}-columns);--g:var(--oa-layout-grid-${k}-gutter);--m:var(--oa-layout-grid-${k}-margin)`;
 const at = (em, body) => `@container ws (min-width: ${em}em){${body}}`;
 // W2 (the accessibility lead's walk): a rule for the dark page, chosen or by the device, keyed as tokens.css keys the dark
@@ -215,12 +217,38 @@ ${at(BP.tablet, '.ws-main{padding-top:48px}')}
 /* Rule 07.4: a heading after a block of the section sits 48 px under it and 16 px over its own text */
 .ws-body>.ws-h3:not(:first-child),.ws-body+.ws-body>.ws-h3:first-child{margin-top:48px !important}
 /* the home page (spec 5) */
+/* Apply 2 (B01; the design director's Spec 1.1 and 1.2, the accessibility lead's R5): the reader promise under the masthead,
+   then, where the pillar row runs to more than one line (under 90em), the step line with the take-part disc in the text's
+   ink, a hairline under it. Neither is a heading. main takes no top padding on the home page: the promise makes the space */
+.ws-main.ws-main--home{padding-top:0}
+.ws-promise{${type_css('intro')};text-wrap:pretty;color:var(--oa-color-text-primary);margin:24px 0 16px !important}
+${at(BP.desktop, '.ws-promise{grid-column:1/9}')}
+${at(BP.wide, '.ws-promise{margin-bottom:24px !important}.ws-now-w{display:none}')}
+.ws-now{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;${type_css('body-small')};color:var(--oa-color-text-primary);border-bottom:1px solid var(--oa-color-border-hairline);padding-bottom:3px;margin:0 0 24px !important}
+.ws-now .tpm{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-2px}
+.ws-now b{font-weight:var(--oa-font-weight-bold)}
+.ws-now .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('ui')};text-decoration-thickness:1px;text-underline-offset:.2em}
+.ws-now .go:hover{text-decoration-thickness:2px}
 .ws-home{row-gap:48px}
 .ws-sec{display:block;min-width:0}
-.ws-cell{position:relative;display:flex;align-items:center;min-height:88px;padding:20px}
-.ws-cell h2{display:flex;align-items:center;gap:12px;${type_css('intro', { size: '1.1875rem' })};font-weight:var(--oa-font-weight-bold);color:var(--oa-color-text-primary)}
-.ws-cell h2 svg{color:var(--oa-color-text-primary)}
-.ws-cell .ar{position:absolute;width:24px;height:24px;color:var(--oa-color-text-primary);right:20px;top:calc(50% - 12px);transform:rotate(90deg)}
+/* Apply 2 (B01 and B02; the design director's Spec 1.3 and 2.3 on the accessibility lead's R3): a pillar's cell holds its
+   heading, whose link carries the 48 px icon and the word and takes the whole cell as its target; one line under the word,
+   a paragraph the link points to; and the arrow to the next pillar. The cell's content starts at its top padding, so the
+   four words share one line of sight; the word's line box is set in px, and the line starts where that box ends. Hover
+   underlines the word (Rule 17.9); focus draws Rule 17.9's ring on the cell's edge, 4 px inside it */
+.ws-cell{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:12px;align-content:start;min-height:88px;padding:20px}
+.ws-cell h2{grid-column:1;grid-row:1;${type_css('intro', { size: '1.1875rem', lh: '28px' })};font-weight:var(--oa-font-weight-bold);color:var(--oa-color-text-primary)}
+.ws-cell-a{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none}
+.ws-cell-a::after{content:"";position:absolute;inset:0}
+.ws-cell-a svg{flex:none;color:var(--oa-color-text-primary)}
+.ws-cell-a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.ws .ws-cell-a:focus-visible{outline:none}
+.ws-cell-a:focus-visible::after{outline:var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring-on-charcoal);outline-offset:-4px}
+.ws-cell .ws-cell-l{grid-column:1/-1;grid-row:2;${type_css('body-small', { lh: '24px' })};color:var(--oa-color-text-primary);text-wrap:balance;margin:-10px 0 0 60px}
+/* the arrow to the next pillar: straight after the word, 12 px from it, centered on the word's line box and pointing
+   down, wherever the next cell stands under this one; on the seam between two cells that stand side by side, where it
+   takes the cell's own ground on its 24 px box, so the focus ring stops clean at each side of it */
+.ws-cell .ar{grid-column:2;grid-row:1;align-self:center;width:24px;height:24px;color:var(--oa-color-text-primary);transform:rotate(90deg);pointer-events:none}
 .ws-card{padding-top:24px}
 .ws-card>*+*{margin-top:12px !important}
 .ws-card .ws-kick+*{margin-top:16px !important}
@@ -240,21 +268,35 @@ ${TRACK_WS.map((w) => `.ws-card .ws-trk svg[width="${w}"]{width:${w / 16}rem}`).
 .ws-card .dt+.src{margin-top:8px !important}
 .ws-card .go{display:inline-flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('ui')};text-decoration-thickness:1px;text-underline-offset:.2em}
 .ws-card .go:hover{text-decoration-thickness:2px}
-${at(BP.tablet, `.ws-cell{min-height:112px;padding:32px 24px}.ws-cell h2{font-size:1.375rem}.ws-card{padding-top:32px}`)}
-${at(BP.desktop, `.ws-home{row-gap:48px}
- .ws-home>.ws-sec{grid-column:span 6}
+${at(BP.tablet, `.ws-cell{min-height:112px;padding:32px 24px}.ws-cell h2{font-size:1.375rem;line-height:32px}.ws-cell .ws-cell-l{margin-top:-8px}.ws-card{padding-top:32px}`)}
+/* Apply 2 (B02; Spec 2.6): from 64em the cards of one line share one set of rows (the cell, then the card's eight: kicker,
+   headline, dek, tracker, status, the steps in words, date line, source or link), so each part starts level with the same
+   part of its neighbors; a row no card fills takes no height. The 48 px under the cards is each section's own margin, since
+   a subgrid takes its parent's row gap. Without subgrid the cards draw as they did */
+${at(BP.desktop, `.ws-home{row-gap:0}
+ .ws-home>.ws-sec{grid-column:span 6;display:grid;grid-template-rows:subgrid;grid-row:span 9;margin-bottom:48px}
+ .ws-sec>.ws-card{display:grid;grid-template-rows:subgrid;grid-row:span 8;align-items:start}
+ .ws-card>.ws-kick{grid-row:1}.ws-card>h3{grid-row:2}.ws-card>.dek{grid-row:3}.ws-card>.ws-trk{grid-row:4}.ws-card>.st{grid-row:5}
+ .ws-card>.ws-trk-w{grid-row:6}.ws-card>.dt{grid-row:7}.ws-card>.src,.ws-card>.go{grid-row:8}
+ .ws-card>.go{justify-self:start}
  .ws-home>.ws-sec .ws-cell{margin-right:calc(var(--g) / -2)}
  .ws-home>.ws-sec:nth-child(2n) .ws-cell{margin-right:0;margin-left:calc(var(--g) / -2)}
- .ws-home>.ws-sec .ws-cell .ar{transform:none;right:calc(var(--g) / -2);z-index:1}
- .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{right:24px}
- .ws-home>.ws-sec:nth-child(4) .ws-cell .ar{display:none}
+ .ws-home>.ws-sec .ws-cell .ar{position:absolute;grid-area:auto;top:calc(50% - 12px);right:calc(var(--g) / -2);transform:none;z-index:1;background:var(--oa-color-surface-charcoal)}
+ .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{position:static;grid-column:2;grid-row:1;transform:rotate(90deg);background:none}
  .ws-home>.ws-atlas{grid-column:1/-1}`)}
 ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
+ .ws-home>.ws-sec .ws-cell{min-height:152px}
  .ws-home>.ws-sec .ws-cell,.ws-home>.ws-sec:nth-child(2n) .ws-cell{margin-inline:calc(var(--g) / -2)}
  .ws-home>.ws-sec:first-child .ws-cell{margin-left:0}
  .ws-home>.ws-sec:nth-child(4) .ws-cell{margin-right:0}
- .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{right:calc(var(--g) / -2)}`)}
-.ws-cell .ar.last{display:none}
+ .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{position:absolute;grid-area:auto;transform:none;background:var(--oa-color-surface-charcoal)}`)}
+/* Apply 2 (B02; Spec 2.4, R4): a tracker's steps in words, Rule 18.8's disclosure on details and summary, with two changes
+   for a card: the row is as wide as its words and takes no rule above. Closed, the line under it sits 12 px under the
+   label's line box */
+.ws-card>.ws-trk-w{margin-top:0 !important}
+.ws-card>.ws-trk-w:not([open]){margin-bottom:-10px}
+.ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
+.ws .ws-trk-w ol{${type_css('body-small')};margin:0;padding-left:1.4em}
 /* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
    system's ground; these three take the system's text color there */
 @media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
@@ -448,7 +490,10 @@ const out_mark = (w) => `<svg viewBox="0 0 16 16" width="16" height="16" aria-hi
 // web address breaks only after a slash. Words inside drawings
 // (SVG), styles, scripts and titles are left as they are, and so is every attribute.
 const HOLD_RE = /((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:gov|org|com|net|edu)(?:\/[^\s<]*[^\s<.,;:)])?)|(\b[A-Z]{2,}-\d{4}-[A-Z]-\d{4}(?:-\d{4})?\b)|(\b[A-Z0-9]{2,}(?:-[A-Z0-9]{2,}){2,}\b)|(\b[A-Z]-[a-z]{2,}(?:-[A-Z]-[a-z]{2,})*\b)|(\b\d+(?:\([0-9A-Za-z]{1,3}\)){2,})|(\b\d{1,2}(?::\d{2})?) ([ap]\.m\.)/g;
-const nw = (t) => `<span class="ws-nw">${t}</span>`;
+// Apply 2 (FE10-20; the accessibility lead's R12.5): on a working page a held run (a docket, a code, an address, a chemical
+// name) is marked so a browser's translator leaves it; a guide frame is a picture and keeps the lighter span
+let NW_KEEP = false;
+const nw = (t) => `<span class="ws-nw"${NW_KEEP ? ' translate="no"' : ''}>${t}</span>`;
 // specs 13.1 (chat 12, CR-12): the last two words of a display line or a quotation joined by a no-break space
 const join_last = (t) => { const s = String(t); const i = s.lastIndexOf(' '); return i > 0 ? `${esc(s.slice(0, i))}&nbsp;${esc(s.slice(i + 1))}` : esc(s); };
 function hold_text(t) {
@@ -462,9 +507,10 @@ function hold_text(t) {
     return nw(m);
   });
 }
-export function hold(html_) {
+export function hold(html_, { keep = false } = {}) {
   // the text between tags, outside <svg>, <style>, <script>, <title> and <textarea>
   let svg = 0, raw = null;
+  NW_KEEP = keep;
   return html_.split(/(<[^>]+>)/).map((part) => {
     if (part.startsWith('<')) {
       const t = (part.match(/^<\/?([a-zA-Z][\w:-]*)/) || [])[1];
@@ -517,7 +563,7 @@ export function footer(W, sw = LAST_SW) {
   return `<footer class="ws-foot" data-oa-section="Footer"><div class="ws-g"><div class="ws-foot-lists">`
     + `<nav aria-label="${esc(f.nav_label)}"><div class="ws-g">${groups}</div></nav>${theme}</div></div>`
     + `<div class="ws-strip oa-surface-charcoal ws-panel"><div class="ws-g"><div class="row"><p class="sig">${mark(LOCK24, { width: 24, height: 24, red: 'signature' })}<span>${esc(f.tagline)}</span></p>`
-    + `<p class="addr"><span>${esc(f.address)}</span><span class="ws-illus">${esc(f.illustrative)}</span></p></div></div></div>`
+    + `<p class="addr"><span translate="no">${esc(f.address)}</span><span class="ws-illus">${esc(f.illustrative)}</span></p></div></div></div>`
     + `</footer>`;
 }
 
@@ -571,22 +617,31 @@ function figure(fig, pid, col_w) {
 // ---------------------------------------------------------------------------------------------------------------- pages
 // Rule 11.5's card row: chapter 11's drawing with the first circle on the text edge and each next 60 px on, 57 on the
 // 309 px card at 1440; screen readers get the steps in words (Rule 11.2's hidden list)
+// Apply 2 (B02, FE3-07; the accessibility lead's R4): the steps in words stand once, in Rule 18.8's disclosure under the
+// status sentence (steps_words), which every reader opens by the same press; the drawing stays hidden from a screen reader
 function card_tracker(t, marks, w) {
   if ((t.pending || []).length) return '';
-  const svg = marks.rows[`${t.kind}:${w || 'page'}`];
+  return `<div class="ws-trk">${marks.rows[`${t.kind}:${w || 'page'}`]}</div>`;
+}
+function steps_words(t, marks, label) {
+  if ((t.pending || []).length) return '';
   const say = t.steps.map((x) => `<li>Step ${x.n}, ${esc(x.name)}: ${esc(STEP_SAY(marks.words, ch11_state(x)))}.</li>`).join('');
-  return `<div class="ws-trk">${svg}<ol class="vh">${say}</ol></div>`;
+  return `<details class="oa-disclosure ws-trk-w"><summary class="oa-disclosure-summary"><span class="oa-disclosure-label">${esc(label)}</span>${set_icon('disclosure', 'oa-disclosure-chevron')}</summary>`
+    + `<div class="oa-disclosure-body"><ol>${say}</ol></div></details>`;
 }
 
 function home_main(A, figs, pid, cols, marks, w) {
   const secs = A.pillars.map((p, i) => {
     // status words: runs of [text, bold] (DD-3), Rule 11.1's status words and Rule 11.4's "You can take part now." in bold
     const st = p.status ? `<p class="st">${p.status.map(([t, bold]) => (bold ? `<b>${esc(t)}</b>` : esc(t))).join(' ')}</p>` : '';
+    // Apply 2 (B01, B02; R3): the link sits inside the heading and holds the icon and the word, so its name is the word
+    // alone; the pillar's line is a paragraph after the heading, which the link points to; the arrow is the cell's own
     return `<section class="ws-sec" data-oa-section="${esc(p.word)}" aria-labelledby="${pid}-p${i}">`
-      + `<div class="ws-cell oa-surface-charcoal ws-panel"><h2 id="${pid}-p${i}">${cl48(p.icon)}<span>${esc(p.word)}</span></h2>`
-      + (i < 3 ? use('u-arrow-24px', 24, 'ar') : '') + `</div>`
+      + `<div class="ws-cell oa-surface-charcoal ws-panel"><h2 id="${pid}-p${i}"><a class="ws-cell-a" href="${esc(p.part)}" aria-describedby="${pid}-p${i}-l">${cl48(p.icon)}<span>${esc(p.word)}</span></a></h2>`
+      + `<p class="ws-cell-l" id="${pid}-p${i}-l">${esc(p.line)}</p>` + (i < 3 ? use('u-arrow-24px', 24, 'ar') : '') + `</div>`
       + `<div class="ws-card">${kicker(p.kicker, p.symbol)}<h3><a href="${esc(p.href)}">${esc(p.headline)}</a></h3>`
       + `<p class="dek">${esc(p.dek)}</p>` + (p.tracker ? card_tracker(p.tracker, marks, w) : '') + st
+      + (p.tracker ? steps_words(p.tracker, marks, A.steps_label) : '')
       + (p.dateline ? `<p class="dt">${esc(p.dateline)}</p>` : '')
       + (p.source ? `<p class="src">${esc(p.source)}</p>` : '')
       + (p.link ? `<a class="go" href="${esc(p.link[1])}">${esc(p.link[0])}</a>` : '')
@@ -601,7 +656,13 @@ function home_main(A, figs, pid, cols, marks, w) {
     + `<h2 id="${pid}-atlas">${esc(at_.heading)}</h2></div><div class="ws-g"><p class="intro">${esc(at_.intro)}</p></div>`
     + `<div class="pair"><div class="ws-qs"><p class="lab">${esc(at_.panel_label)}</p><ul>${qs}</ul>`
     + `<a class="open" href="${esc(at_.open[1])}">${esc(at_.open[0])}</a></div>${figure(figs[at_.chart], pid, cols ? cols.atlas : null)}</div></section>`;
-  return `<div class="ws-g ws-home">${secs}<div class="ws-atlas-w" style="grid-column:1/-1">${atlas.replace('class="pair"', 'class="pair"')}</div></div>`;
+  // Apply 2 (B01; R5): the promise first in main, then the step line; neither is a heading. The disc is the take-part disc
+  // in the text's ink, a drawing, so a contrast theme keeps it
+  const sl = A.step_line;
+  const promise = `<div class="ws-g"><p class="ws-promise">${esc(A.promise)}</p></div>`
+    + `<div class="ws-g ws-now-w"><p class="ws-now"><span><svg class="tpm" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/></svg>`
+    + `<b>${esc(sl.bold)}</b> ${esc(sl.words)}</span><a class="go" href="${esc(sl.link[1])}">${esc(sl.link[0])}</a></p></div>`;
+  return `${promise}<div class="ws-g ws-home">${secs}<div class="ws-atlas-w" style="grid-column:1/-1">${atlas.replace('class="pair"', 'class="pair"')}</div></div>`;
 }
 
 function article_main(A, figs, pid, cols) {
@@ -815,10 +876,10 @@ export async function render(spec) {
     // W3 (2.1.1): on a working page each chart table's scroll frame is a Tab stop, a named group (the guide's pattern,
     // D4-92); a guide frame is a picture and takes none
     if (!width) main = main.replace(/<div class="oac-tw" role="group"/g, '<div class="oac-tw" role="group" tabindex="0"');
-    main = hold(main);   // CR-13, CD-S11
+    main = hold(main, { keep: !width });   // CR-13, CD-S11; R12.5
     const parts_ = {
       masthead: head,
-      main: `<main id="${pid}-main" class="ws-main" tabindex="-1">${main}</main>`,
+      main: `<main id="${pid}-main" class="ws-main${page === 'home' ? ' ws-main--home' : ''}" tabindex="-1">${main}</main>`,
       footer: footer(site, sw).replace(/\{pid\}/g, pid),
     };
     const inner = part === 'masthead' ? parts_.masthead : part === 'footer' ? parts_.footer
@@ -829,13 +890,14 @@ export async function render(spec) {
   const kit_css = Object.values(figs)[0] ? Object.values(figs)[0].css : '';
   const syms = [...UTILITY_SPRITE, 'oa-sym-u-arrow-16px', 'oa-sym-u-arrow-24px', ...PILLAR_SYMS.flatMap((x) => [`oa-sym-${x}`, `oa-sym-${x}-24px`]),
     ...(pw.symbol ? [`oa-sym-${pw.symbol}`, `oa-sym-${pw.symbol}-24px`] : []),
+    ...((pw.pillars || []).some((p) => p.tracker) ? ['oa-sym-u-chevron-24px'] : []),   // the disclosure under a tracker
     ...((pw.pillars || []).filter((p) => p.symbol).flatMap((p) => [`oa-sym-${p.symbol}`, `oa-sym-${p.symbol}-24px`]))];
   return {
     id: spec.id, type, page, part: spec.part || 'page', title: pw.title, words_from: W.__from,
     // Apply 2 (FE1-04, FE6-06): how many end marks the page's words ask for; the kit counts the ones a reader sees
     end_marks: (spec.part || 'page') === 'page' ? (pw.sections || []).flatMap((s) => s.blocks || []).filter((b) => b.end_mark).length : null,
     // chapter 11's mark style (MARK_CSS), each selector held inside a website page, with the marks' colors on their holders
-    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n'
+    css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n' + DISCLOSURE_CSS() + '\n'
       + (marks.css ? marks.css.replace(/\.mk\b/g, '.ws .mk') + `.ws-trk,.ws-steps{${MARK_VARS}}` : ''),
     // the guide shell's 1x and 2x icon switch (DR-179), which the guide's page already carries and an export page needs
     export_css: res_switch_css() + PRINT_CSS,

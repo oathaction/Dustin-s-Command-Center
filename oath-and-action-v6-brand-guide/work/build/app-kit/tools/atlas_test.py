@@ -904,6 +904,35 @@ def t12(pg):
             h = tgt.select_one("h3")
             if h is None or norm(pw["question"]) not in norm(text(h)):
                 faults.append(f"question {pid_}: its answer's heading does not name the question (AX-4)")
+    # Apply 2 (B10; FE6-03, FE3-11): every answer the page draws, on the working page and in a frame, opens with a head
+    # whose small map fills the parts its question's own record reaches and whose sentence names the same parts, and
+    # closes on the bodies its record says can change the rule, as stored and in the record's order (DR-37)
+    if pg.view == "home":
+        part_names = {k: v[0] for k, v in (atlas_words().get("parts") or {}).items()}
+        for r in pg.all("[data-pathway-answer]"):
+            pid_ = r.get("data-pathway-answer")
+            pw = next((x for x in V["pathways"] if x["id"] == pid_), None)
+            if not pw:
+                continue
+            n += 1
+            want = {part(v) for v in pw["model_refs"]["nodes"]}
+            head = r.select_one(".wa-reach")
+            if head is None:
+                faults.append(f"answer {pid_}: no head that says which parts its question reaches (FE6-03)")
+            else:
+                got = {x.get("data-reach") for x in head.select("rect[data-current]")}
+                if got != want:
+                    faults.append(f"answer {pid_}: its head's map fills {sorted(got)}, its question's variables sit in {sorted(want)} (FE6-03)")
+                said = norm(text(head))
+                names = [part_names.get(k) for k in sorted(want)]
+                if part_names and not all(nm and nm in said for nm in names):
+                    faults.append(f"answer {pid_}: its head's sentence {said[:60]!r} does not name {names} (FE6-03)")
+                if not head.select_one("a[href^='#'][href$='-drawing'], a[href='#drawing']"):
+                    faults.append(f"answer {pid_}: its head holds no link to the drawing (FE6-03)")
+            want_who = [norm(d["who"]) for d in pw["decision_makers"] if d.get("can_change_rule")]
+            got_who = [norm(text(x)) for x in r.select('.wa-who [data-atlas-field="who"]')]
+            if got_who != want_who:
+                faults.append(f"answer {pid_}: who can change this reads {got_who[:3]}…, its record's decision makers that can change the rule {want_who[:3]}… (FE3-11, DR-37)")
     return faults, n
 
 
@@ -1041,7 +1070,9 @@ def t15(pg):
     if not foot and pg.full:
         faults.append("no site footer")
     elif foot and sw:
-        heads = [text(h) for h in foot.select("h2")]
+        # Apply 2 (B02 with DR-480): the footer's lists are the groups inside its navigation; the fifth group, Theme,
+        # stands outside the navigation and holds the site's theme switch, which chapter 20's checks read
+        heads = [text(h) for h in foot.select("nav h2")]
         if heads != [g[0] for g in sw["footer"]["groups"]]:
             faults.append(f"the footer's lists read {heads}, the website's {[g[0] for g in sw['footer']['groups']]} (3.2.6)")
     # CR-21: on a working page every <use> draws a symbol the page holds
@@ -1262,6 +1293,9 @@ PLANTS = [
     ("T12", "home", "[data-pathway]", lambda el, q: (setattr(q, "key", "frame 1440-light-screen"), setattr(q, "kind", "frame"), setattr(q, "full", False),
                                                      [x.__setitem__("aria-pressed", "false") for x in q.all("[data-pathway]")], el.__setitem__("aria-pressed", "true")),
      "a first screen drawn with a question pressed out of its window (CD-R1)"),
+    ("T12", "home", ".wa-reach rect[data-current]", lambda el, q: el.attrs.pop("data-current"), "an answer's head whose map leaves out a part its question reaches (FE6-03)"),
+    ("T12", "home", '.wa-who [data-atlas-field="who"]', lambda el, q: setattr(el, "string", "A body the record does not list"),
+     "a body under who can change this that the answer's record does not list (FE3-11, DR-37)"),
     ("T13", "loop", "@style:-soup-contains('.ws ')", lambda el, q: el.append(NavigableString(".x{color:#ffffff}")), "a literal White in the page's style"),
     ("T14", "loop", "main", lambda el, q: setattr(q, "facts", {"words": [{"text": "small words", "size": 12, "color": "rgb(18, 18, 18)", "bg": "rgb(250, 247, 240)", "weight": "400"}]}), "words at 12 px"),
     ("T14", "register", "main", lambda el, q: setattr(q, "facts", {"words": [], "chips": [{"text": "Connection LT15", "box": 107.2, "inner": 99.2, "over": 7.4, "at": [64, 900]}]}),
