@@ -138,17 +138,17 @@
   "work/build/guide/specimens/s-21-reform.html": 3039,
   "work/build/guide/specimens/s-21-register.html": 3041,
   "work/build/guide/specimens/manifest-atlas.json": 19098,
-  "work/build/app-kit/plates/a11.json": 231440,
+  "work/build/app-kit/plates/a11.json": 235462,
   "work/build/app-kit/plates/a12.json": 145995,
   "work/build/app-kit/plates/a13.json": 442352,
   "work/build/app-kit/plates/a14.json": 192611,
   "work/build/app-kit/plates/a15.json": 149152,
   "work/build/app-kit/plates/a16.json": 65355,
-  "work/build/app-kit/plates/a17.json": 48418,
+  "work/build/app-kit/plates/a17.json": 48399,
   "work/build/app-kit/plates/a18.json": 55127,
   "work/build/app-kit/plates/a19.json": 19810,
-  "work/build/app-kit/plates/a20.json": 14291,
-  "work/build/app-kit/plates/atlas-page.css": 61924,
+  "work/build/app-kit/plates/a20.json": 14271,
+  "work/build/app-kit/plates/atlas-page.css": 62126,
   "work/build/guide/code/c-18-loop-stepper.css": 5041,
   "work/build/guide/code/c-18-loop-stepper.html": 4776,
   "work/build/guide/code/c-18-loop-stepper.js": 4202,
@@ -191,7 +191,7 @@
   "work/build/app-kit/plates/social-post.css": 0,
   "work/build/app-kit/plates/document.css": 4591,
   "work/build/app-kit/plates/substack.css": 7092,
-  "work/build/guide/code/c-24-report-reader.css": 15644,
+  "work/build/guide/code/c-24-report-reader.css": 15666,
   "work/build/guide/code/c-24-report-reader.html": 4280,
   "work/build/guide/code/c-24-report-reader.js": 14972,
   "work/build/guide/code/c-18-report-reader.css": 9789,
@@ -1976,6 +1976,47 @@
      "path": "work/build/app-kit/plates/social.css",
      "before": 17270,
      "after": 17344
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T20:39:07Z",
+   "owner": "EA",
+   "label": "the creative director's M2, S5 and S6 on the atlas home",
+   "bytes": 4185,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a11.json",
+     "before": 231440,
+     "after": 235462
+    },
+    {
+     "path": "work/build/app-kit/plates/a17.json",
+     "before": 48418,
+     "after": 48399
+    },
+    {
+     "path": "work/build/app-kit/plates/a20.json",
+     "before": 14291,
+     "after": 14271
+    },
+    {
+     "path": "work/build/app-kit/plates/atlas-page.css",
+     "before": 61924,
+     "after": 62126
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T20:39:07Z",
+   "owner": "EA",
+   "label": "B38, the creative director's S7: the reader's heading balanced",
+   "bytes": 22,
+   "files": [
+    {
+     "path": "work/build/guide/code/c-24-report-reader.css",
+     "before": 15644,
+     "after": 15666
     }
    ]
   }

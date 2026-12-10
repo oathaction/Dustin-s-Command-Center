@@ -454,6 +454,17 @@ Each line is a check I ran, with its result.
 
 **RB1.** Chapter 20's run order with A50 under the lock (19:57 UTC): 0 faults. `export_checks.py`: the 33 web views pass. Its whole count read 165 of 166, and the one failure is the atlas's reform page at 390 px, read from my closing run's facts, which Engineer A's mend had not yet replaced in my working folder. `check-dimensions.py`: 311 of 311. `phase4_ch20_build.py --check`: current. My hash record before and after: no web export and no web plate moved. I searched the generator and the Act page's content file for the old order's words and found none left.
 
+**The creative director's Shoulds.** Each line is a check I ran, with its result.
+
+- **Chapter 20's run order with A50 under the lock, twice** (20:26 UTC with S3 alone; 20:30 UTC with S4 and S10; the generator once more at 20:37 after another owner's kit build moved the manifest): 0 faults both times. `phase4_ch20_build.py --check` current.
+- **`export_checks.py`** at 20:32 UTC: the 33 web views pass. Rule 20.9's shares, first screen, Proposal, Comment, Footer. The Act page at 1440 px: 67.6, 83.7, 84.0, 83.1; at 1024 px: 67.2, 80.0, 76.2, 80.3; at 390 px: 76.8, 71.4, 63.9, 81.7; at 360 px: 81.4, 69.7, 60.7, 80.0. The About page, first screen, commitment, mark, Footer, as before the turn: 76.7, 78.7, 75.5, 83.0 at 1440 px; 72.4, 74.7, 70.5, 79.5 at 1024; 77.3, 80.6, 79.0, 81.5 at 390; 76.7, 79.2, 76.6, 80.0 at 360. The check's whole count read 160 of 166: the six that fail are the atlas's reform page and five carousel slides, whose facts in my working folder are from the closing run and whose exports other owners rebuilt after it.
+- **`check-dimensions.py`:** 311 of 311.
+- **`closing_checks.cjs --only Web-`** at 20:39 UTC: PASS, 0 failures, 4 pages, the email, the transcript. One other owner's browser was open: I waited six minutes for none and the gate never read 0.
+- **The row compare of each moved picture with the one before** (table under Moved exports), and the hash record of every export and plate.
+- **The About page's list read as markup:** five items; four links, on "the label above a headline", "The evidence grade beside a claim", "how a tracker follows a bill" and "one step you can take", each to the address the whole line had; the third line plain. The generator stops if a phrase is not in its line once.
+- **By eye,** three crops at 1440 px (`S/a2/EW/cd/look.png`): "In short" and the intro, which now opens on what the drug treats; the About page's list with four short underlines; the space after step 6.
+- **A strict build of the guide into my scratch** at 20:36 UTC: chapter 20 is 609 bytes lighter than at the closing run. It printed 74 warnings while other owners' runs were under way, one of them mine (`s-20-files` and the manifest), which the generator's last run answers.
+
 ## Not tested
 
 - The guide's own check (`guide_check.js --quick --no-captures`) on my scratch build. I started it at 17:19 UTC and stopped it myself at 17:36 UTC, after sixteen minutes with no result, since it held one of the two browser places and 8 GB while other owners waited. So no run of the guide's check has read chapter 20 as it now stands; the main session's quick check before the commit is the first.
@@ -491,3 +502,4 @@ Each line is a check I ran, with its result.
 - The closing run: I did not look at any picture. Every export is the committed file, byte for byte.
 - The closing run: `guide_check.js`, the guide's own check, as before.
 - **RB1.** No page build after it, and the caption and alt on the guide page by eye. I read them in the generator.
+- **The creative director's Shoulds.** The page build after my last generator run; the atlas plates, which read `web-site.mjs` and are Engineer A's to run; the five other pictures of each page by eye.
