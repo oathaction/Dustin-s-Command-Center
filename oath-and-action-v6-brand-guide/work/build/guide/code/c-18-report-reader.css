@@ -197,6 +197,9 @@
   background: var(--oa-color-field-ground);
   color: var(--oa-color-text-primary);
   font: var(--oa-type-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 .oa-reader-goto:hover {

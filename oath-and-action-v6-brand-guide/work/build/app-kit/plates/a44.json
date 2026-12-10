@@ -3,7 +3,7 @@
  "type": "report-page",
  "title": null,
  "css": "report-page.css",
- "written": "2026-12-10T18:13:58.793Z",
+ "written": "2026-12-10T19:21:24.528Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the page grid",
  "words": [
@@ -301,11 +301,11 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "ced0d918fa7a3cf9c13dafa2563abddb163eb9c022cce68e177c1e452969827c",
+  "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
   "work/build/app-kit/renderers/kit-frame.mjs": "868c24d5080cc8d55a6481667177dadcf5187d5289d97ecdbe356cef4dcf275c",
   "work/build/app-kit/renderers/print-parts.mjs": "134e42e3923aaf60aaca051120c70abb49fb90585e789b8112dd0c1f7319d822",
   "work/build/app-kit/renderers/report-page.mjs": "9acbc300af1a6ef60351501e9cdfb698a19ff1cab610a040b128f7282433a346",
-  "work/build/app-kit/renderers/video-frame.mjs": "7eab35c1f0f8dba5355718593980f59bb1d6eb90ea76220dd34db9bcc6edbb65",
+  "work/build/app-kit/renderers/video-frame.mjs": "aac8f9b298d1c526155531b371a838f7c2eff729bb80f924c8603fbefe568d74",
   "work/build/app-kit/specs/a44-research-brief-01.json": "126dc691507dd6ff5b868a5bc1f4d590512326d2493ed964dbd5d28bd9029222",
   "work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-CL-019-Explain-Newsprint.svg": "f9690ff861cf99ebb659e9ed306f9c352eda05e8feb1282a07fabb7ef0dac4c0",
   "work/build/assets/civic-line-v6/newsprint/20261029_Oath-And-Action-Civic-Line-CL-020-Track-Newsprint.svg": "ac580862c3f74862fe24cd40f0f7f0a1e3633badf080069261f570c57c5cf563",

@@ -165,6 +165,8 @@
         if (fitin) fitin.checked = true;
         resize('fit');
       }
+      // a group that goes while it holds focus hands focus to Go to page, so focus never falls to the page
+      if (!ok && sel && sizes.contains(document.activeElement)) sel.focus();
       sizes.hidden = !ok;
       if (fnote) fnote.hidden = !ok;
     }
@@ -234,7 +236,12 @@
     prev.addEventListener('click', function () { if (k > 0) { k--; draw(true); } });
     next.addEventListener('click', function () { if (k < V.length - 1) { k++; draw(true); } });
     box.querySelectorAll('.oa-spreads-size-input').forEach(function (input) {
-      input.addEventListener('change', function () { if (input.checked) resize(input.value); });
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        resize(input.value);
+        // the page above the choice changes its height, so the choice that has focus comes back into the window
+        input.scrollIntoView({ block: 'nearest' });
+      });
     });
     var onwide = function () {
       var low = V[k][0];
