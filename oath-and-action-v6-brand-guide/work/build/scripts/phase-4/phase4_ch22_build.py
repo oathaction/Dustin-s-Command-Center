@@ -847,8 +847,8 @@ R['22.6'] = {
               ('Alt text', 'The chart’s own alt, with the values it names'),
               ('Never', 'Large or full width, cropped in Substack’s editor, or set as the post’s share image')],
     'builders': ['Before you export, check the drawing’s height with its source line against its width.',
-                 'For another chart, the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A chart still for a post”, says how '
-                 'the still is drawn today.'],
+                 'For another chart, follow the application kit’s README, <code>work/build/app-kit/README.md</code>, section “A chart still for a post”, which names '
+                 'the content file’s keys, the command and both checks.'],
     'correct_caption': 'The chart block on a desktop and a phone: the evidence line, the title, the measure line, the '
                        'reading guide, the still, its caption and the note on what the count leaves out.',
     'correct_alt': 'A Substack chart block at 1440 and 390 px: a bold Finding line, the chart’s title as a heading, the '

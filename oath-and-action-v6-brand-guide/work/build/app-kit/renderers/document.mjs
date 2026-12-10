@@ -165,7 +165,7 @@ async function pages_of(spec) {
       // the step's three lines, how to take it and the site's lines do not all fit over the sign-off at the body's 47.8 px
       // (the two paragraphs run eight lines, and seven fit), so both set in the page's small style, 42.2 px, as pages 4
       // and 5 set theirs; a docket number stays whole on its line
-      + (W.step_how ? `<p class="dc-small" style="margin-top:32px">${esc(W.step_how).replace(/\b[A-Z]{2,}-\d{4}-\d{4}\b/g, (m) => `<span style="white-space:nowrap">${m}</span>`)}</p>` : '') + site_p(W.step_how ? 24 : 48, W.step_how ? 'dc-small' : 'dc-body'));
+      + (W.step_how ? `<p class="dc-small" style="margin-top:32px">${esc(W.step_how).replace(/\b[A-Z]{2,}-\d{4}-\d{4}\b[.,]?/g, (m) => `<span style="white-space:nowrap">${m}</span>`)}</p>` : '') + site_p(W.step_how ? 24 : 48, W.step_how ? 'dc-small' : 'dc-body'));
     last_sign = `<p class="dc-sign">${esc(tag[0])} <br>${esc(tag[1])}</p>`;
   } else P.push(`<h2 class="dc-h2">${esc(heads[5])}</h2>`
     // AX-8 (chat 14b): the locked tagline one paragraph, its line broken by a <br>; the address broken only after a slash,

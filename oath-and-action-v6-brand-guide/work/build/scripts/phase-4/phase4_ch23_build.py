@@ -419,7 +419,7 @@ _A35_STEPS = [
              'consent, real or computer-made. It gives platforms 48 hours to remove one after a valid request.'},
     {'name': 'First chamber', 'n': 4, 'date': STEPS['senate'], 'head': 'The Senate passes it with no hearing.',
      'what': 'The Senate took the bill from its Committee on Commerce, Science, and Transportation, which held no hearing '
-             'and no vote, and passed it by unanimous consent, which means no senator objected, so no vote was recorded.'},
+             'and no vote, and passed it by unanimous consent, with no senator objecting.'},      # the editor's S29, for the design director's F5: four lines on X's square
     {'name': 'Second chamber', 'n': 5, 'date': STEPS['house'], 'head': f'The House votes {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]}.',
      'what': f'The House passed it {HOUSE_VOTE[0]} to {HOUSE_VOTE[1]} under a suspension of the rules, which needs '
              'two-thirds of those voting.'},
@@ -994,7 +994,7 @@ PAGES = {
                             'the name typed by YouTube, the handle labeled Illustrative and the tagline; YouTube’s '
                             'buttons and tabs as labeled boxes; then our thumbnail, its size our estimate.'),
             'thumbnail': (f'A Newsprint thumbnail, 3,840 by 2,160 px, with the question “{_QUESTION}” in large type over a '
-                          'Charcoal band at the foot.'),
+                          'Charcoal band at the foot, which holds the Oath & Action wordmark at its left.'),
             'thumbnail-feed-360': (f'The thumbnail 360 px wide, as a phone’s feed draws it, with the title “{_QUESTION}” '
                                    'and our channel’s name typed under it by YouTube.'),
             'shorts-cover': (f'A tall Newsprint cover, 2,160 by 3,840 px, with the question “{_QUESTION}” in large type '
@@ -1352,7 +1352,11 @@ R['23.5'] = {
            'any cut from 2:1 to a square.',
     'basis': 'X’s developer documentation, read November 25 and 28, 2026; X’s help center, from a search; Rule 20.10',
     'specs': [('One picture', '1,080 by 1,350 px, shown whole'),
-              ('Four pictures', '1,080 by 1,080 px each, every word inside y 270 to 810'),
+              ('Four pictures', '1,080 by 1,080 px each; the tracker with its caret (Rule 23.7), the step’s head and its '
+                                'words inside y 270 to 810'),
+              ('Foot band', 'Charcoal from y 758, a carousel slide’s band (Rule 23.7), with our wordmark and the square’s '
+                            'place on one row, the record line under them and the sign-off. A grid that cuts a square to '
+                            '2:1 keeps the step and may cut the band’s words'),
               ('Place', 'On a square, “2 of 4”, its place among the pictures; each step keeps its own number'),
               ('Link card', 'The page’s 1,200 by 630 px share image, cut to 1,200 by 600, our estimate'),
               ('Words', '280 characters a post')],
@@ -1399,7 +1403,9 @@ R['23.7'] = {
     'specs': [('Slides', 'Six at 1,080 by 1,350 px; Threads and Instagram take up to 20'),
               ('Each slide', 'One step, its number, its date, what happened, and its place in the set, as “2 of 6”'),
               ('Tracker', 'The guide’s six-step bill tracker at the record’s end, steps that never happened under a '
-                          'slash and none marked now, drawn at 2.769 times its 390 px layout'),
+                          'slash and none marked now, drawn at 2.769 times its 390 px layout. On slides 2 to 5 a caret, a '
+                          'solid triangle 24 px wide with its point up, stands under the disc of the slide’s own step. It '
+                          'claims no status, and the first and the last slide carry none'),
               ('First slide', 'The headline, the tracker and a line saying which steps never happened'),
               ('Foot band', 'Charcoal, 322 px, with our wordmark and the slide’s place on one row, the record line under '
                             'them and the 96 px sign-off; on the last slide 367 px, where the short source line stands in '
@@ -1475,7 +1481,7 @@ R['23.10'] = {
               ('Kept clear', 'Top 269 px, bottom 672 px, 65 px each side'),
               ('Safe box', 'x 65 to 1,015, y 269 to 1,248'),
               ('Figures', 'Each with its place, under one line that says what both count and when'),
-              ('Source', 'The card’s source line, in two lines at 36 px, inside the safe box'),
+              ('Source', 'The card’s source line, in three lines or fewer at 36 px, inside the safe box'),
               ('Sign-off', 'Our wordmark and the 96 px lockmark on one row on Newsprint, inside the safe box'),
               ('Foot band', 'Charcoal, 540 px, inside the bottom zone, carrying nothing'),
               ('Words', 'Only those its post carries')],
@@ -2366,22 +2372,28 @@ CARD = ('.cd{position:relative;container-type:inline-size;width:min(100%,24rem);
         '.cd .h{margin-top:3.704cqi;font-family:var(--oa-type-title-font-family);font-weight:var(--oa-type-title-font-weight);'
         'font-size:10.185cqi;line-height:var(--oa-type-title-line-height);letter-spacing:var(--oa-type-title-letter-spacing)}'
         '.cd .ln{display:block;white-space:nowrap}'
-        '.cd .f{margin-top:7.407cqi;font-family:var(--oa-type-figure-font-family);font-weight:var(--oa-type-figure-font-weight);'
-        'font-size:9.63cqi;line-height:var(--oa-type-figure-line-height);letter-spacing:var(--oa-type-figure-letter-spacing)}'
+        # Apply 2 (B23, FE9-08; B05): the redrawn card follows the correct card, so a failure card still differs from it in
+        # its one fault alone: the figure at 240 px of 1,080 on one line, 64 px under the headline, and the wordmark 456 px
+        # wide at the band's top left, with the band's top padding 162 px
+        '.cd .f{margin-top:5.926cqi;font-family:var(--oa-type-figure-font-family);font-weight:var(--oa-type-figure-font-weight);'
+        'font-size:22.222cqi;line-height:var(--oa-type-figure-line-height);letter-spacing:var(--oa-type-figure-letter-spacing);'
+        'white-space:nowrap}'
         '.cd .wh,.cd .cx{font-family:var(--oa-type-body-font-family);font-size:3.333cqi;line-height:4.352cqi;text-wrap:balance}'
         '.cd .wh{margin-top:1.481cqi;font-weight:600}.cd .cx{margin-top:0.741cqi;font-weight:400}'
-        '.cd .bd{position:absolute;left:0;right:0;bottom:0;padding:5.926cqi;background:var(--oa-color-surface-charcoal)}'
+        '.cd .bd{position:absolute;left:0;right:0;bottom:0;padding:15cqi 5.926cqi 5.926cqi;background:var(--oa-color-surface-charcoal)}'
+        '.cd .wm{position:absolute;left:5.926cqi;top:5.926cqi;width:42.222cqi;line-height:0}.cd .wm svg{display:block;width:100%;height:auto}'
         '.cd .src{width:76.296cqi;font-family:var(--oa-type-body-font-family);font-size:3.333cqi;line-height:4.352cqi;'
         'color:var(--oa-color-text-secondary-on-charcoal)}'
         '.cd .sg{position:absolute;left:85.185cqi;top:110.185cqi;width:8.889cqi;line-height:0}.cd .sg svg{display:block;width:100%;height:auto}'
         '.cd .box{position:absolute;left:3.125cqi;top:0;width:93.75cqi;height:100%;'
         'outline:2px dashed var(--oa-color-text-primary-on-newsprint);outline-offset:-2px}'
-        # the faults: the source line at 24 px across the card's whole width, at the top of a band as tall as the correct X
-        # card's (269 px, read from its export), so it stays clear of the sign-off (Rule 23.2); the top block's 64 px margin
-        # dropped to 8 px, its lines run to that width (Rule 23.8)
-        '.cd .bd24{height:24.907cqi}.cd .src24{width:auto;margin:0 -5.37cqi;font-size:2.222cqi;line-height:2.87cqi}'
+        # the faults: the source line at 24 px across the card's whole width, under the wordmark in a band as tall as the
+        # correct X card's (367 px with the wordmark, read from its export), so it stays clear of the sign-off (Rule 23.2);
+        # the top block's 64 px margin dropped to 8 px, its lines run to that width (Rule 23.8)
+        '.cd .bd24{height:33.981cqi}.cd .src24{width:auto;margin:0 -5.37cqi;font-size:2.222cqi;line-height:2.87cqi}'
         '.cd .tp8{left:0.741cqi;width:98.519cqi}.cd .tp8 .wh,.cd .tp8 .cx{text-wrap:wrap}')
 LOCK48 = 'work/build/assets/identity/lockmark/20261109_Lockmark-48px-Master-Outline.svg'
+WORDMARK = 'work/build/assets/identity/wordmark/20261028_Wordmark-Display-Master.svg'
 
 
 def card_words(c):
@@ -2403,7 +2415,8 @@ def card_html(c, fault=None, box=True):
             f'<p class="h"><span class="ln">{_esc(a["headline"][0])}</span><span class="ln">{_esc(a["headline"][1])}</span></p>'
             f'<p class="f">{_esc(a["figure"])}</p><p class="wh">{_esc(a["counts"])}</p><p class="cx">{_esc(a["context"])}</p></div>'
             # DQ-5 (chat 14): the source line sits inside the band it is drawn on, so its ground is the band's Charcoal
-            f'<div class="{"bd bd24" if fault == "source" else "bd"}"><p class="{src}">{_esc(a["source"])}</p></div>'
+            f'<div class="{"bd bd24" if fault == "source" else "bd"}"><span class="wm">{master(WORDMARK, 456, 50.34, INK_CHAR)}</span>'
+            f'<p class="{src}">{_esc(a["source"])}</p></div>'
             f'<span class="sg">{master(LOCK48, 96, 96, INK_CHAR)}</span>'
             + ('<div class="box"></div>' if box else '') + '</div>')
 

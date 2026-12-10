@@ -141,22 +141,51 @@ line and the sign-off. The renderer is `renderers/social-post.mjs`.
 ## A chart still for a post
 
 For Rule 22.6: a chart drawn at its phone width (327 px) and exported for Substack's post body (`substack.post_chart`: at
-most 1,456 px wide, never taller than wide).
+most 1,456 px wide, never taller than wide). The renderer is `renderers/substack.mjs`.
 
-**Not yet a command for a new chart** (chat 14b, PR-M1 part 2, Not fixed). `renderers/substack.mjs` draws the guide's own
-still, S28's in A26, by its id. The chart kit's own command draws a chart at a page width and writes it at 1x and 2x
-(`node work/build/chart-kit/oa-chart.mjs build s05 --widths 359` draws the 327 px phone form, at 327 and 654 px wide), so
-it cannot reach 1,456 px wide, and a chart whose phone form stacks its panels comes out taller than wide, which Substack
-crops to a square. Until a still type exists, ask the engineer to draw the still; never scale the chart kit's PNG up.
+1. **Pick the chart** the chapters' rules allow, and look at its phone form: the still is that drawing.
+2. **Write a content file** in your own folder as `a90-<words>.json`, with any id from A90 to A99. Set `type` to
+   `substack`, `"app": "still"` and `"guide": false`, then `chart` (the chart kit's id), `export_date`, `export_name` (as
+   `Substack-Post-Chart-Child-Poverty`; the kit adds the size), `spec_source` and `ground` (`newsprint`, the default, or
+   `charcoal`).
+3. **Write no words.** The still is the chart kit's own drawing at its 327 px phone form, with the kit's own source block
+   under it.
+4. **Run it** into folders of your own, with the command "A one-figure card" gives. It writes one PNG 1,456 px wide, named
+   with its date, your `export_name` and its size. A phone form taller than wide is set whole on a square ground, so
+   Substack shows all of it. The kit stops the still, and names the measure, if its words would then read under 13 px in
+   Substack's 358 px phone column.
+5. **Check it** as "A one-figure card" does: `check-dimensions.py --exports MY-EXPORTS` and
+   `tools/export_checks.py MY-OUT MY-EXPORTS`. Both must pass.
 
 ## A photo carousel
 
-For Rule 23.19: TikTok's photo post, five photos at 1,080 by 1,920 px, words at 36 px or more, "n of 5" on each.
+For Rule 23.19: TikTok's photo post, five photos at 1,080 by 1,920 px, words at 36 px or more, "n of 5" on each. The
+renderer is `renderers/social.mjs`.
 
-**Not yet a command for a new chart** (chat 14b, PR-M1 part 2, Not fixed). `renderers/social.mjs` draws the guide's own
-carousel, A40 on chart S20, by its id; a content file of type `social` with any other id stops ("no social application").
-Until a carousel type exists, write the five photos' words, the title and the description from Rules 23.19 and 23.20, and
-ask the engineer to draw them.
+1. **Pick the chart and its finding**, and read its spec for every word you will print.
+2. **Write a content file** in your own folder as `a90-<words>.json`, with any id from A90 to A99. Set `type` to `social`,
+   `"carousel": true` and `"guide": false`, then `chart` (the chart kit's id), `chart_px` (the chart's width on the 387 px
+   layout: 236, or less down to 200; never more, so the chart stays left of TikTok's buttons), `export_date`,
+   `export_name` with `{n}` where the photo's number goes (as `TikTok-Photo-{n}-Of-5-Child-Poverty-1080x1920`) and
+   `spec_source`.
+3. **Write the words** under one key, `words`:
+   - `headline`: photo 1's short headline, three lines or fewer at 110 px. Photo 1 prints the chart's own evidence line
+     and title under it, so neither is typed;
+   - `chart_measure` and `record_chart`: photo 2's line beside the evidence word, and its record line. Photo 2 is the
+     chart kit's own drawing;
+   - `heads` and `notes`: photo 3's and photo 4's headlines (`{"photo-3": "...", "photo-4": "..."}`) and their words, two
+     strings;
+   - `step_head` and `step`: photo 5's headline, the step with its date, and how to take it (Rule 02.24);
+   - `source_short`: photo 5's source line, six lines or fewer. Each phrase must be a run of the chart's whole source
+     line, word for word; the kit checks it;
+   - `record`: the record line under photos 1, 3 and 4, each phrase a run of the chart's source line;
+   - `place` (`"{n} of {total}"`) and `alt_short` (`{"photo-1": "...", ...}`).
+4. **Run it** into folders of your own, with the command "A one-figure card" gives. It writes five WebP files, each named
+   with its date, your `export_name` and its number, and a manifest whose entries hold each photo's words in order.
+5. **Write the description** from the manifest: every photo's words in order, then the chart's whole source line and the
+   way to the chart's page (Rule 23.20). TikTok takes no alt text, so the description is where a reader who cannot see the
+   photos finds their words.
+6. **Check it** as "A one-figure card" does. Both checks must pass.
 
 ## Video frames, captions and a transcript
 

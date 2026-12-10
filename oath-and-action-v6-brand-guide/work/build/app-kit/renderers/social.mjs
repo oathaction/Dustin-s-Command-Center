@@ -629,14 +629,14 @@ export async function build(args) {
   await fit_figures(args);
   await fit_square_heads(args);
   const out = await build_views(args);
-  // Apply 2 (B05): on a card, a slide or a square whose band holds the wordmark, every word set over the band ends 8 px or
-  // more above it. The band's top is 64 px over the wordmark. No other check reads a word the band covers
+  // Apply 2 (B05; the design director's F5): on a card, a slide or a square whose band holds the wordmark, every word set
+  // over the band ends 24 px or more above it. The band's top is 64 px over the wordmark. No other check reads a word the band covers
   for (const rec of args.facts.views || []) {
     const wm = (rec.marks || []).find((m) => /\b(sp|so)-wm\b/.test(m.cls) && !/so-wm--np/.test(m.cls));
     if (!wm || !/^(x|threads|linkedin|slide-\d|x-\d)$/.test(rec.key)) continue;
     const top = wm.rect[1] - M;
-    const under = (rec.words || []).filter((w) => !w.label && !/rgb\(18, 18, 18\)/.test(w.bg) && w.rects.some((q) => q[1] < top && q[1] + q[3] > top - 8));
-    if (under.length) out.faults.push(`${rec.key}: “${under[0].text.slice(0, 40)}” ends ${Math.round(top - Math.max(...under[0].rects.map((q) => q[1] + q[3])))} px over the band's top at y ${Math.round(top)}, under 8, or runs beneath the band`);
+    const under = (rec.words || []).filter((w) => !w.label && !/rgb\(18, 18, 18\)/.test(w.bg) && w.rects.some((q) => q[1] < top && q[1] + q[3] > top - 24));
+    if (under.length) out.faults.push(`${rec.key}: “${under[0].text.slice(0, 40)}” ends ${Math.round(top - Math.max(...under[0].rects.map((q) => q[1] + q[3])))} px over the band's top at y ${Math.round(top)}, under 24, or runs beneath the band`);
   }
   const { r, spec, o, manifest, facts } = args;
   // chat 14: the new applications' exports and cards, whose words sit in fixed budgets

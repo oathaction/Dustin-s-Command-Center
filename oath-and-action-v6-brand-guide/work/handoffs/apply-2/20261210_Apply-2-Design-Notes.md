@@ -12,6 +12,7 @@ This file holds the specs for Apply 2's drawings, in the order the engineers nee
 - 16:34 UTC: all ten specs are in. After the first group: Spec 6 (B09), Spec 8 (B31), Spec 7 (B06 and B07), Spec 9 (B32), Spec 10 (B38), then Spec 5 (B03), written in the order the engineers needed them. Two amendments from the main session are made: Spec 3.9 points at the data visualization lead's Contract C2, and Spec 9.4 draws the storyboard's two chart cells as FE7-01 gives them.
 - This turn changed one file in the project, this one. It wrote no file under `work/build/`, moved no export and ran no generator, so it has no measure row.
 - I wait for the main session to resume me for the look and the board.
+- **Turn 2, the look, part 1: done, 18:04 UTC.** "The look, part 1" below holds eight rulings (L1 to L8) and six fixes (F1 to F6). `work/boards/apply-2/board-shots.json` and 131 pictures in `work/boards/apply-2/img/` are written. I edited this file, that manifest and those pictures and nothing else.
 
 ## Specs
 
@@ -395,6 +396,61 @@ No sketch exists, so this is the first drawing, made from the reader's own parts
 - No "Page size".
 - Then the why line, the step's button, and "Page N as text", which is open when the reader loads (R23).
 
+## The look, part 1
+
+Turn 2, from the 17:38 UTC reading to the 18:04 UTC reading. I looked at each built decision against Specs 1 to 4, 6, 8 and 10 and against today's: the website (A04 to A08), the atlas (A11 to A20), the cards (A33 to A37, A39's thumbnail, A40, A43), the report reader, the lever and the storyboard. Built pages are the exports in `work/build/exports/phase-4/` and the guide page as built at 17:37 UTC (`S/measure/guide.html`); today's are the starting commit's in `S/start/` and `S/build0/guide.html`. The capture tool, its job lists, its measures and the contact sheets I read are in `S/a2/DD/` (`look.cjs`, `jobs1.json` to `jobs7.json`, `res1.json` to `res7.json`, `look/`). The video's frames (B06, B07, B32) and the About page (B03) are part 2's.
+
+**What stands as specified, seen at 1440 and 390 px in both themes unless a line says otherwise.**
+- B01: the promise, the step line under 90em, the pillar cells at 152 px with their words on one baseline. At 1440 by 900 px the Act card's link stands at y 845 to 889.
+- B02: the bar at 80 px at 1440 and 1024 px; the footer's five groups at both widths; the hover's underline and the focus ring on the cell, which stops clean at the seam arrows; the disclosure as Rule 18.8's row with its chevron; the short source lines.
+- B09: "In short" with the link under it on a phone; the first ask at y 1476 at 390 px (1516 today); the article's divider and label; the address block and its button; the calendar file, `20261210_Web-Act-Page-Comment-Deadline.ics`, 667 bytes.
+- B10 and B16: one order; the answer under its group on a phone and across the row at 1440 and 1024 px; its head with the locator; the drawing's own band with the switch; the reached boxes, White on the light page and Prussian on the dark one; the locator's sentence at both widths; the three questions, each on one line.
+- B05, B08 and B23: the band and wordmark on every card, slide, square and page but the chart's photo; the figure at 240 px on the X and Threads cards and one line on the LinkedIn card; the last slide; the story; the chart card's taller plot. These are seen on Newsprint alone, since a card has one ground.
+- B31: the lever's three stills, the middle one at 360 ms with the links at 90 percent, as Spec 8.2 asks. B32's storyboard: the four type cells in the kit's scheme and the two chart cells showing the build.
+- B38: the reader at the column's width; the select; the step's button; one whole page at full size with the controls at the window's foot; the phone's form with the page's words open. Seen in the light theme alone (see Not tested).
+
+### Rulings from the look
+
+| No. | Owner | What was asked | Ruling, and the measure to type |
+|---|---|---|---|
+| L1 | EW, ED | A2-EW-1: on the Act page the comment panel stands under the section's heading, before the six steps, with its download under it on the page's ground | **It stands.** A reader who follows the phone's link lands on the heading and sees where a comment goes and by when, then how to write it. Keep the built spaces: the download 8 px under the panel, the steps 24 px under the download. ED: Rule 20.8's correct caption and the order in its alt (W62) say the ask stands under the heading and the steps follow |
+| L2 | ED, EW | A2-EW-2: the article's step box fails Rule 20.9 at 360 px with W68's second sentence | **The box keeps its form; the words change.** The box holds nine lines or fewer at 360 px, about 270 characters with the report's title, which keeps it at 290 px or less. If nine lines cannot hold what to look for, that sentence joins the paragraph over the box and the box keeps the one action, its link and the end mark. No second form of the box |
+| L3 | ES, ED | The X squares' heads on one line at 55 px, with the step's words on 44 px lines | **Both stand.** One size for the four heads reads as a set, and two lines at 72 px would not leave room for a step. One thing does not stand: square 2's words end 13 px over its band, where the other three clear theirs by 57 px or more. ED cuts square 2's step to four lines, about 200 characters (it runs 213 today), so it ends at y 701. ES raises the kit's stop from 8 px to 24 px over a band |
+| L4 | ES, ED | TikTok's photo 2 keeps the lockmark alone, with its place words at y 1216 | **It stands.** The chart ends at y 1111 and its record line at y 1200, so the wordmark's row has no room, and the chart is at its type floor. Photos 1, 3, 4 and 5 carry the name. ED: Rule 23.19's row says the chart's photo keeps the lockmark alone |
+| L5 | ES | The LinkedIn document's page 6 sets its two paragraphs at 42.2 px | **It stands.** It is the size pages 4 and 5 use, the step still leads at 73 px, and the tagline closes the page over the band |
+| L6 | ES | Photo 5's headline starts at y 256, 16 px under the spec | **It stands,** and it is the better place: the headline starts level with photos 3 and 4 |
+| L7 | EA | The reader as built: the opener's frame no longer clips, so the controls hold to the window's foot at full size; chapter 18's reader keeps its own Full size and its buttons' two words | **Both stand.** The opener's reader works as Spec 10.6 asks: at full size the page's top stands at y 124 after a turn and the controls fill the window's last 122 px. Chapter 18's reader is another drawing, a page of words that reflows, with its two buttons one line each at every width, so nothing there is the fault FE6-32 names. Its Full size, a page wider than its column that scrolls, is that reader's own form under Rule 18.11. Register row A2-EA-5 stays open for the rule's words alone |
+| L8 | EW | The home page's shared rows leave 244 and 249 px of Newsprint in the two cards with no tracker | **It reads as intended at 1440 px.** The trackers, the status sentences, the disclosures and the four dates read across as rows, and the two quiet cards frame the two that are moving. It stands |
+
+### Fixes from the look
+
+Six, each something a careful reader would see.
+
+| No. | Owner | What is wrong | The measure that mends it |
+|---|---|---|---|
+| F1 | EW | In the tracker's open disclosure each step is numbered twice: the list's own "1." and then "Step 1, Filed: done." | The disclosure's `ol` draws no marker and no indent: `list-style:none;padding-left:0`. The accessibility lead says whether it then takes `role="list"` so a screen reader still counts six |
+| F2 | EA | The reader's opener still draws a 1 px rule down each side, at x 287 and x 1153 at 1440 px and at the column's edges at 390 px, and the heading and every line of text touch the left one | For `#fig-s-24-opener` the stage's keyline loses its left and right edges and keeps its top and bottom (Spec 10.1) |
+| F3 | EA | At 360 px the reader's label "Go to page" breaks onto two lines beside its field | The label takes `white-space:nowrap;flex:none`, and the select `flex:1 1 0;min-width:0`, which leaves it 241 px at 360 px |
+| F4 | EA | In chapter 18's reader the select cuts its page's name: "1 Where the money con" | There the select takes its words' own width: `width:auto;min-width:240px;max-width:100%` |
+| F5 | ED, then ES | X's square 2: the step's last line stands 13 px over the band (L3) | Four lines of words, about 200 characters; the kit's stop at 24 px |
+| F6 | ED, then EW | The article's step with its second sentence runs eleven lines at 360 px (L2) | Nine lines or fewer at 360 px, about 270 characters |
+
+Nothing else needs a change. Two things I weighed and leave: the caret under a slide's own step draws 8 px wide in a 360 px feed, small and still a pointer; and X's grid now shows the top 52 px of each square's band as a dark strip at each cell's foot, which reads as a base.
+
+### Pictures for the board
+
+`work/boards/apply-2/img/` holds 131 pictures from this look, each listed in `work/boards/apply-2/board-shots.json` with its decision, its view, its width, today or built, and the export or page it came from. The data visualization lead's eighteen chart pictures share the folder and are not relisted.
+- B01: the first screen at 390 by 844, 1024 by 768, 1024 by 1366 and 1440 by 900 px, each picture ending at the screen's foot, today and built.
+- B02: the masthead at 1440 and 1024 px; the footer at 1440 px, and at 1024 px built; the four cards; the pillar row with a pointer on Explain and focus on Track; the Track card today and with its six steps open.
+- B04 and B08: Rules 23.4, 23.8 and 23.18's plates and Rule 23.5's thread, as the guide draws them.
+- B05, B08 and B23: every card, slide 1, 3 and 6, the four squares, the story, the chart card, the five photos and the document's pages 1 and 6 at true size; the X card as a 500 and a 360 px feed draws it.
+- B06: the thumbnail drawn 1280, 390 and 168 px wide.
+- B09: the Act page's first screen at 390 and 1440 px; "How to send a comment" at both; the article's last section at both.
+- B10, B12 and B16: the atlas home's first screen and a pressed question at 1440 and 390 px; the short answer; the drawing with its seven questions; the phone's list of parts; the locator at both widths; How to read at both.
+- B31 and B32: the lever's player with its still view, and the storyboard, at 1440 and 390 px.
+- B38: the reader at fit width, its controls, full size and full size after a turn at 1440 px; three views at 390 px.
+- Still owed, for part 2: the Tab count beside B02's footer (the accessibility lead's figure); the band's two reds beside lockup L3 (B05); the X thread's last post with its character count as words (B08); and every view an engineer fixes from the list above. The pictures weigh 16.9 MB as PNG; part 2 can set the reading pictures as WebP.
+
 ## Words for ED: the limits each drawing sets
 
 These are measures, for the editor's words to fit. Each is the largest count that held in a trial.
@@ -472,6 +528,11 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - Spec 10: today's reader measured in the starting build of the guide at 1440 and 390 px (`t10_reader.cjs`). Its new parts were not tried.
 - Spec 4.9's locator with its sentence on the starting commit's reform page at 1440, 390 and 360 px, and Spec 3.10's caret on slide 3 and square 4 (`t9_loc.cjs`).
 - I looked at a picture of each trial: the home page at 1440 and 390 px, the footer at 1440 and 1024 px, the band's states, the cards' two sheets, the atlas at 1440 px (pressed, and the drawing) and 390 px (pressed), the Act page's sheet, the About page's sheet, the video sheet and the thumbnail.
+- Turn 2, the look: each built page and export named in "The look, part 1", captured in a browser and read as pictures: the home page's first screen at 390, 360, 1024 and 1440 px, its cards at 1440 and 1024 px, its footer, the pillar row's hover and focus, and the Track card open; the Act page's first screen and "How to send a comment" at 1440 and 390 px, with 1024 and 360 px by measure; the article's last section at 1440, 390 and 360 px; the atlas home at rest and pressed at 1440, 1024 and 390 px; the locator on the reform and loop pages; the cards from their exports at true size; the reader at 1440, 1024, 390 and 360 px, at fit width and at full size; chapter 18's reader at 1440 and 390 px; the lever's player; the storyboard.
+- Turn 2: the dark theme by emulating the device's setting, for the home page, the Act page, the article's last section, the atlas home and the locator.
+- Turn 2: the reader opener's side rules, by reading pixel columns at x 284 to 289 and x 1150 to 1155 at five heights.
+- Turn 2: `apply_export_compare.py` against the starting commit, read to see which exports moved (its lists are the engineers' to report).
+- Turn 2: the browser gate before every browser run, seven times; each said "OK to open one".
 
 ## Not tested
 
@@ -488,3 +549,9 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - Spec 10's controls, thumbnails' buttons, full size and phone form.
 - The harness page loads the three font files from the assets folder; the thumbnail's question looked lighter there than in the kit's export, so I did not judge its type.
 - The browser gate. I ran `browsers.sh` before the first trial ("OK to open one") and again before the reader's, the About page's and the last trial. Between the first and the reader's I opened short runs, one browser and one page at a time, each closed in seconds, without running the gate again each time. That was a lapse against rule 8. The gate said WAIT twice after that, and I waited each time.
+- Turn 2: the guide page's dark theme. It did not follow the emulated device setting in my captures, so the reader, the lever and the storyboard were seen in the light theme alone.
+- Turn 2: the reader's select opened, the thumbnails' hover, a keyboard walk of the toolbar, and full size at any width but 1440 px.
+- Turn 2: the calendar file opened in a calendar; I read its text.
+- Turn 2: slides 4 and 5, the Threads feed view, the email and Substack exports and the YouTube channel page, which moved for words alone; I did not look at them.
+- Turn 2: no kit check, no axe and no screen reader; the percentages of Newsprint quoted in L1 to L3 are the engineers' measures.
+- Turn 2: the video's frames and the About page, which were not built.
