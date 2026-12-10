@@ -15,7 +15,7 @@ OUT = ROOT / "work/boards/apply-2/board-data.json"
 
 D = {
  "reply_line": "Apply 2 board: by name, B38 as built: yes; Rule 12.7’s Place row takes the new words: yes; the docket number: the voice points to it at 65 seconds; the read-aloud line names the variable first: yes.",
- "intro": "Apply 2 made your fresh-eyes answers in the kit’s screens: the website, the atlas, email, social and video, with the report reader in chapter 24. Every decision is built. Four things need your word by name, and one reply line takes the studio’s pick on all four.",
+ "intro": "Apply 2 made your fresh-eyes answers in the kit’s screens: the website, the atlas, email, social and video, with the report reader in chapter 24. Every decision is built but the three parts listed under what a rule stopped. Four things need your word by name, and one reply line takes the studio’s pick on all four.",
  "asks": [
   {"title": "1. The report reader as built (B38)",
    "body": "Your answer asked to see the reader before it stays in. It now has a “Go to page” select, the thumbnails as one toolbar with a single Tab stop, a button to the page with the dated step, and a Full size that shows one whole page where the view is 816 px or wider. On a phone it opens on the page’s words, and the buttons read “Previous” and “Next”. It weighs 18,839 bytes in its files and about 28,000 on the page, where the estimate was 4,800, because the guide prints the reader’s code twice: live, and as code to copy. It sits in commits of its own and comes out whole on a no.",
@@ -35,11 +35,11 @@ D = {
    "reply": "the read-aloud line names the variable first: yes"},
  ],
  "left_the_sketch": [
-  {"title": "Every slide of a series carries the wordmark (B05)", "body": "The sketch left the middle slides with the lockmark alone, and the creative director’s ruling named the last slide. Built: every slide carries the wordmark, with “Slide 3 of 6” on the wordmark’s row, so one band runs through a series."},
+  {"title": "Every slide of a series carries the wordmark (B05)", "body": "The sketch left the middle slides with the lockmark alone, and the creative director’s ruling named the last slide. Built: every slide carries the wordmark, with “3 of 6” on the wordmark’s row, so one band runs through a series."},
   {"title": "The foot bands grow 98 px (B05)", "body": "Rule 03.3’s clear space puts 48 px under the wordmark, where the sketch drew 24."},
   {"title": "The chart card takes no wordmark (B05)", "body": "Its foot is the chart kit’s drawing, and the chart kit’s forms are chat 17’s. It keeps “Chart: Oath & Action” and the lockmark. Your answer named that card, so it is listed here."},
   {"title": "Smaller measures for the same clear space (B06)", "body": "The upright end frame’s wordmark is 56 px tall where the finding gave 64. The thumbnail’s band grows from 432 to 496 px."},
-  {"title": "The upright caption breaks at 26 characters, not 27 (B32)", "body": "A line of 27 can overflow its 660 px. One break stands inside a name, “American Community Survey”, as the one recorded exception."},
+  {"title": "The upright caption breaks at 26 characters, one fewer than the spec’s 27 (B32)", "body": "A line of 27 can overflow its 660 px. One break stands inside a name, “American Community Survey”, as the one recorded exception."},
   {"title": "The upright chart frame’s source line takes three lines (B32)", "body": "The frame was 60 px short for the gap, a five-line source and two caption lines. The two caption lines stay, and the short source line gives its publisher, its record and its period. The whole source stays in the transcript and the description."},
   {"title": "The About page’s order (B03)", "body": "“Our editorial commitment” moves up to open the four slots, ahead of “Who makes it”. Drawn in the sketch’s order with no dark panel, the page broke Rule 20.9 at 93.6 percent Newsprint. Three Charcoal bands, one in each screen, bring every screen inside 60 to 85."},
   {"title": "The Act page’s comment panel stands under the heading, before the six steps (B09)", "body": "With six steps the panel fell off its opening screen and broke Rule 20.9 at all four widths. Rule 20.8’s sentence, caption and alt follow the built order."},
@@ -51,7 +51,7 @@ D = {
  "the_record_changed": [
   {"title": "“Step 2, the hearing, never happened.” does not print for H.R. 7008", "body": "No hearing was held on the bill, which was marked up two days after it was filed. The committee’s own report says a hearing on the subject, held November 19, 2025, was used to develop it. The status line reads “Step 2: no hearing was held on the bill.”, and the tracker’s notes carry the November hearing with its source. The tracker’s drawn state for step 2, approved at Gate 4, stands; name it if you want it reopened (register row RL2-2)."},
   {"title": "The carousel’s “never happened” for S. 146 gains “on this bill”", "body": "The House companion bill, H.R. 633, had a subcommittee hearing and a committee vote of 49 to 1."},
-  {"title": "The law’s two sentences on the carousel take the record’s words", "body": "Knowingly, online, a valid request, and platforms that host users’ posts."},
+  {"title": "The law’s two sentences on the carousel take the record’s words", "body": "The slides now say the crime is to knowingly publish an intimate image online, and that a platform has 48 hours to remove one after a valid request."},
   {"title": "“Surveys often show more voting than ballots do.”", "body": "The script’s earlier sentence held only as a tendency: for 2020 and 2024 the survey’s count stands below the Clerk of the House’s count of votes for president."},
   {"title": "How H.R. 7008 came to hold both parts", "body": "The photo ID section came from a second bill by the same sponsor, H.R. 9368. The House joined the two through its rule for debate, agreed to on July 21, 2026, and passed the joined bill the next day."},
  ],
@@ -65,7 +65,7 @@ D = {
   {"title": "“Individual stocks” in chapters 01 and 02", "body": "The bill covers securities of publicly traded companies and lets funds through. Today’s phrase is not false, and the words are yours as approved. The research lead reads the bill again at chat 17’s data refresh (A2-ED-5)."},
   {"title": "S39’s new title runs 24 words", "body": "Rule 14.2’s limit is 20. It goes to chat 17’s title pass."},
   {"title": "A hatch reference in the report renderer is broken", "body": "It was broken at this chat’s starting commit, and the closing checks name it. It is Apply 3’s (A2-EW-4)."},
-  {"title": "Two chapter 23 rule rows contradict their own plates, and the LinkedIn document’s composed alts hold three faults", "body": "Each stood at this chat’s start, and no finding names them (A2-ED-13 to A2-ED-15)."},
+  {"title": "Two of chapter 23’s rule sentences contradict their own plates, and the LinkedIn document’s composed alts hold three faults", "body": "Each stood at this chat’s start, and no finding names them (A2-ED-13 to A2-ED-15)."},
   {"title": "The footer’s group heads reach a screen reader in capitals; the reader’s thumbnail strip would vanish on a dark stage", "body": "Two new rows from the accessibility check (AL2-1, AL2-2)."},
  ],
  "bytes": [
