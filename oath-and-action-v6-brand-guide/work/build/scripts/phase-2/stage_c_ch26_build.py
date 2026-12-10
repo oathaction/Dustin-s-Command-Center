@@ -156,8 +156,15 @@ WORDS = dict(enumerate(("zero", "one", "two", "three", "four", "five", "six", "s
 # ---------------------------------------------------------------------------------------------------------------
 O_ROLES = ("text", "graphic", "border", "focus", "data", "action", "state", "field")
 O_OPEN = ("Charcoal", "text", "secondary", "", "")              # today's example: a caption on a Charcoal panel
+# The fix turn (the creative director's S6, the editor's entry 43). The line over the fields as the plate opens is
+# O_HEAD_STILL with O_INVITE after it; the script adds the invitation once it has read the table, so the line never asks for
+# a change where the fields cannot change (R11, item 8). After the first change the line is O_HEAD_LIVE. The hidden
+# description names no value and never changes (the editor's entry 44). A choice that holds two to four tokens takes one lead line, and each of its lines opens with its name.
 O_HEAD_STILL = "Five steps to a token, for a caption on a Charcoal panel"
-O_HEAD_LIVE = "Five steps to a token. Change a step to see the token it leads to."
+O_INVITE = ". Change a step to see another."
+O_HEAD_LIVE = "Five steps to a token" + O_INVITE
+O_COUNT = ("Two", "Three", "Four")                              # H06: the lead's number is a word
+O_MANY = " tokens hold this choice:"
 O_NO_TOKEN = "No token holds this choice. Change a step, or ask the editor for a token (Rule 26.2)."
 O_LEAD, O_INSIDE, O_NONE = "The token: ", " inside ", "None"
 O_STEPS = ("Surface", "Role", "Emphasis", "State", "Component")
@@ -222,6 +229,12 @@ O_SHORT, O_SURFACE = _tt.short_name(css(O_TOKEN))
 assert O_SURFACE == O_OPEN[0].lower() and o_color(O_TOKEN) == "Dim Newsprint"
 for _t in o_model()[0] + o_model()[1]:
     o_color(_t["path"])                                         # every color the chooser can name has a name or a hex
+# no choice holds more tokens than the lead line has a number word for
+_held = {}
+for _t in o_model()[0] + o_model()[1]:
+    _k = (tuple(_t["k"]), _t.get("c", ""), _t["on"])
+    _held[_k] = _held.get(_k, 0) + 1
+assert max(_held.values()) <= len(O_COUNT) + 1, max(_held.values())
 assert _tt.group_of("oa.font.family.reading") == "Type: faces and weights" and _tt.group_of("oa.zIndex.skip") == "Stacking order"
 # Deprecated names (DTCG $deprecated, Rule 26.8): each old short name with its new one and the release it leaves with
 DEPRECATED = {}
@@ -324,7 +337,7 @@ O_SCRIPT = r"""
 (function () {
 var S = document.currentScript && document.currentScript.closest('[data-specimen]');
 if (!S) return;
-var THEME = __THEME__, ROLES = __ROLES__, M = S.querySelector('.c26o-m'), A = S.querySelector('.c26o-a'), rows = [A.firstChild], timer;
+var THEME = __THEME__, ROLES = __ROLES__, M = S.querySelector('.c26o-m'), A = S.querySelector('.c26o-a'), H = S.querySelector('.c26o-t'), rows = [A.lastChild], timer;
 var el = (tag, text, cls) => { var x = document.createElement(tag); x.textContent = text || ''; if (cls) x.className = cls; return x; };
 // Copy's own line, under the answer: its look (none, is-ok or is-error), then the span that takes its words
 var say = (cls, err) => {
@@ -384,28 +397,33 @@ var start = () => {
     c = sel[4].value;
     return (c ? cs.filter(t => t.c === c) : role.filter(t => eq(t, 3))).filter(t => t.on === sel[0].value);
   };
-  // one line for each token, in the opening line's form: the short name, its surface class, then the color with its
-  // contrast, which hold together on a line
-  var show = ts => rows.forEach((row, i) => {
-    var t = ts[i], w = row.firstChild, b = row.lastChild, h = t, n, c;
-    w.textContent = t || i ? '' : __NO__; b.hidden = !t;
-    if (!t) return;
-    while (by[h.to]) h = by[h.to];
-    n = t.css.replace(/-on-\w+$/, '');
-    c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), (/^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex) + (t.r ? ', ' + t.r : ''));
-    c.firstChild.style.background = 'var(' + t.css + ')'; c.firstChild.setAttribute('aria-hidden', 'true');
-    w.append(__LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c);
-    b.lastChild.textContent = ' ' + n;
-  });
+  // one line for each token, in the opening line's form: the short name, its surface class, the color and its contrast.
+  // Two or more tokens take one lead line, and each of their lines opens with its name. The swatch stays with the color's
+  // first word and the contrast holds together, so the line can wrap between them at any text size
+  var show = ts => {
+    A.firstChild.textContent = ts[1] ? __COUNT__[ts.length - 2] + __MANY__ : '';
+    rows.forEach((row, i) => {
+      var t = ts[i], w = row.firstChild, b = row.lastChild, h = t, n, c, at;
+      w.textContent = t || i ? '' : __NO__; b.hidden = !t;
+      if (!t) return;
+      while (by[h.to]) h = by[h.to];
+      n = t.css.replace(/-on-\w+$/, '');
+      h = /^(palette|derived)$/.test(h.p[2]) ? words(h.n) : t.hex; at = (h + ' ').indexOf(' ');
+      c = el('span', '', 'c26o-c'); c.append(el('span', '', 'c26o-sw'), h.slice(0, at));
+      c.firstChild.style.background = 'var(' + t.css + ')'; c.firstChild.setAttribute('aria-hidden', 'true');
+      w.append(ts[1] ? '' : __LEAD__, el('code', n), __INSIDE__, el('code', '.oa-surface-' + t.on.toLowerCase()), ', ', c, h.slice(at) + (t.r ? ', ' : ''), t.r ? el('span', t.r, 'c26o-c') : '');
+      b.lastChild.textContent = ' ' + n;
+    });
+  };
   pick(-1);
+  H.textContent += __INVITE__;
   S.addEventListener('change', ev => {
-    var ts = pick(sel.indexOf(ev.target)), d = S.previousElementSibling, row;
+    var ts = pick(sel.indexOf(ev.target)), row;
     // a new line stands empty for the pause, so a screen reader knows it before its words arrive (R11, item 5)
     while (rows.length < ts.length) { row = rows[0].cloneNode(true); row.firstChild.textContent = ''; row.lastChild.hidden = true; rows.push(A.appendChild(row)); }
     say('');
-    // the head line and the plate's hidden description gave the opening example, which no longer stands
-    S.querySelector('.c26o-t').textContent = __HEAD__;
-    if (d && d.id === S.getAttribute('aria-describedby')) d.textContent = __HEAD__;
+    // the line over the fields gave the opening example, which no longer stands
+    H.textContent = __HEAD__;
     clearTimeout(timer); timer = setTimeout(() => show(ts), 500);
   });
 };
@@ -451,7 +469,7 @@ def specimens():
              ".c26o-a{margin:var(--oa-space-150) 0 0;padding:var(--oa-space-100) var(--oa-space-150);border-left:var(--oa-border-width-bar) solid var(--oa-color-graphic-essential);font:var(--oa-type-ui)}"
              ".c26o-r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--oa-space-100) var(--oa-space-300)}"
              # a line still empty takes no room: the script adds a line half a second before it writes its words (R11, item 5)
-             ".c26o-r+.c26o-r:not(:has(.c26o-w:empty)){margin-top:var(--oa-space-100)}"
+             ".c26o-r+.c26o-r:not(:has(.c26o-w:empty)){margin-top:var(--oa-space-100)}.c26o .c26o-l:not(:empty){margin-bottom:var(--oa-space-100)}"
              # The fix turn (S7, and a fault of the first build): a name is code and stays whole. It moves to the next line where
              # this one lacks the room, and breaks after a hyphen only where it is wider than the whole line, as the longest
              # names are on a phone (337 px in a line of 298 px at 390 px). Set nowrap, they ran past the answer's edge there
@@ -478,22 +496,27 @@ def specimens():
         f'<select class="c26o-sel" id="c26o-{i}"><option value="{e(v)}">{e(o_words(v, k))}</option></select>{chev}</span></li>'
         for i, (k, v) in enumerate(zip(O_STEPS, O_OPEN), 1))
     o_script = "\n".join(line.strip() for line in O_SCRIPT.splitlines() if line.strip() and not line.strip().startswith("//"))
+    o_first, _, o_rest = o_color(O_TOKEN).partition(" ")        # the swatch stays with the color's first word
+    o_rest = " " + o_rest if o_rest else ""
     for key, val in (("__ROLES__", list(O_ROLES)), ("__HEAD__", O_HEAD_LIVE), ("__NO__", O_NO_TOKEN), ("__LEAD__", O_LEAD), ("__INSIDE__", O_INSIDE),
-                     ("__NONE__", O_NONE), ("__THEME__", _tt.THEME), ("__TABLE__", _tt.SID)):
+                     ("__NONE__", O_NONE), ("__THEME__", _tt.THEME), ("__TABLE__", _tt.SID), ("__INVITE__", O_INVITE), ("__COUNT__", list(O_COUNT)),
+                     ("__MANY__", O_MANY)):
         assert key in o_script, key
         o_script = o_script.replace(key, json.dumps(val).replace('"', "'"))
     assert "__" not in o_script and "`" not in o_script
     S["s-26-opener"] = (
         f"<style>{o_css}</style>\n"
         f'<div class="c26o"><p class="c26o-t">{O_HEAD_STILL}</p><ol class="c26o-s">{o_fields}</ol>'
-        f'<div class="c26o-a"><div class="c26o-r"><p class="c26o-w" role="status">{O_LEAD}<code>{O_SHORT}</code>{O_INSIDE}<code>.oa-surface-{O_SURFACE}</code>, '
-        f'<span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>{o_color(O_TOKEN)}, {F["dim_c"]} to 1</span></p>'
+        f'<div class="c26o-a"><p class="c26o-l" role="status"></p><div class="c26o-r"><p class="c26o-w" role="status">{O_LEAD}<code>{O_SHORT}</code>{O_INSIDE}'
+        f'<code>.oa-surface-{O_SURFACE}</code>, <span class="c26o-c"><span class="c26o-sw" style="background:var({css(O_TOKEN)})" aria-hidden="true"></span>'
+        f'{o_first}</span>{o_rest}, <span class="c26o-c">{F["dim_c"]} to 1</span></p>'
         f'<button type="button" class="c26o-copy">Copy<span class="vh"> {O_SHORT}</span></button></div></div>'
         f'<p class="c26o-m" role="status">{mark("c26o-ok", "success")}{mark("c26o-er", "error")}<span class="c26o-mt"></span></p></div>\n'
         f"<script>\n{o_script}\n</script>\n")
     M["s-26-opener"] = {"chapter": "26", "rule": None, "width_px": None, "interactive": True,
-                        "alt": "The five steps that choose a token, for a caption on a Charcoal panel, in order: surface, Charcoal; role, text; emphasis, secondary; "
-                               f"state, none; component, none. They lead to {O_SHORT} inside .oa-surface-{O_SURFACE}, which is {o_color(O_TOKEN)} at {F['dim_c']} to 1.",
+                        # the fix turn (the accessibility lead's check, 7.5; the editor's entry 44): one sentence in R7's form, which
+                        # names no value, so it is true as the plate opens and after every change
+                        "alt": "Five labeled selects, one for each step to a token, over an answer line for each token the choice holds, each with its own Copy button.",
                         "illustrative": False,
                         "notes": "Chapter 26's opener (call 8 of the round 2 fix brief, D2-1134, D2-1550, CD-S18): Rule 26.3's five steps on its own worked example, "
                                  "flowing with the column; short names only, so it follows the page's theme. The ratio is computed from tokens.json. "

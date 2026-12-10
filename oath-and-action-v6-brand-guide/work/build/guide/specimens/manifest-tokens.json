@@ -4,7 +4,7 @@
   "rule": null,
   "width_px": null,
   "interactive": true,
-  "alt": "The five steps that choose a token, for a caption on a Charcoal panel, in order: surface, Charcoal; role, text; emphasis, secondary; state, none; component, none. They lead to --oa-color-text-secondary inside .oa-surface-charcoal, which is Dim Newsprint at 7.26 to 1.",
+  "alt": "Five labeled selects, one for each step to a token, over an answer line for each token the choice holds, each with its own Copy button.",
   "illustrative": false,
   "notes": "Chapter 26's opener (call 8 of the round 2 fix brief, D2-1134, D2-1550, CD-S18): Rule 26.3's five steps on its own worked example, flowing with the column; short names only, so it follows the page's theme. The ratio is computed from tokens.json. Apply 1 (B37): the five steps are five native selects, and the plate's script reads Rule 26.7's token table for what each offers and for the answer, so the plate holds no token data."
  },
