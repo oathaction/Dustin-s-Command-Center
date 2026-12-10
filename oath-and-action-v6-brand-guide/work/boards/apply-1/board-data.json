@@ -923,6 +923,7 @@
  "tested": [
   "The opening: a strict build of the sources Apply 1 started from matched version 21’s page byte for byte on all but three of its 22,902 lines, which hold the build date twice and the build time.",
   "The closing strict build, on commit 87b4a655: exit 0, 0 warnings, 466 rules, 889 specimens, 15,419,787 bytes. A clean copy of that commit, checked out apart from the working folder, builds the same page byte for byte.",
+  "The closing quick check, on a clean copy of commit 87b4a655, from 06:17 to 07:00 UTC, with the loading aid on: it passes at 1440 and 390 px. 466 rules, 947 specimens and 5,721 same-page links, with 0 failures. Its log is work/handoffs/apply-1/20261210_Apply-1-Quick-Check-Log.txt.",
   "The guide check at all four widths (1440, 1024, 390 and 360 px), with the loading aid on, on the build before the fix turn: 62 minutes, every test passed but one. The one failure was the test’s own fault: it read the link “Skip this specimen” in its hidden form. Engineer S mended the test and proved the change with three planted faults.",
   "The guide check’s own self-test after that change: the clean page passes, 205 of 205 planted faults are caught, and 80 of 80 allowed cases stay quiet. The build’s self-test: 45 of 45 scenarios.",
   "Every export against the commit Apply 1 started on: 193 files compared by SHA-256 and size before and after each of the kit’s eight builds, all the same; a comparison by git against that commit lists none changed. 28 of the kit’s 57 plates moved, each in its write time and its record of inputs alone, each the same size to the byte.",
@@ -947,7 +948,6 @@
   "The six charts in forced colors, at 200 percent text, with a screen reader, in print, or by eye on Charcoal.",
   "The built fixes by the creative director’s own eye in a browser. It read pictures, 95 of 149 on its first look, and opened no browser; the design director measured the cover and the masthead on the built page.",
   "Chapters 05 to 07 beyond the plates this pass names, and every kit export, which this pass does not change.",
-  "This board at 1024 px, in Firefox or Safari, with a screen reader, or inside the host’s own wrapper.",
-  "The closing quick check, still running when this page was built."
+  "This board at 1024 px, in Firefox or Safari, with a screen reader, or inside the host’s own wrapper."
  ]
 }

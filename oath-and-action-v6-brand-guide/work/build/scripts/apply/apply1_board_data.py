@@ -127,7 +127,8 @@ EXTRA_ROWS = [
      "The description prints “10 things” where the editor wrote “ten”", "Print “ten” in the description, as the editor wrote it", "Found after the closing commit", "Open, Dustin’s finishing pass"],
 ]
 
-QUICK_CHECK = None   # one sentence, set when the closing quick check ends
+QUICK_CHECK = ("The closing quick check, on a clean copy of commit 87b4a655, from 06:17 to 07:00 UTC, with the loading aid on: it passes at 1440 and 390 px. "
+               "466 rules, 947 specimens and 5,721 same-page links, with 0 failures. Its log is work/handoffs/apply-1/20261210_Apply-1-Quick-Check-Log.txt.")
 TEXT_DIFF = ("The text diff of the closing page against version 21’s build: 1,607 units compared, 609 with words that moved. Fifty-nine patterns "
              "cover the changes met in more than one unit, such as the check mark that left 437 “Correct” labels. The clerk mapped the other 631 changes, "
              "in 111 units, each to the finding, decision or routine call that names it, and no changed unit lacks a named change. The diff ran twice, "
