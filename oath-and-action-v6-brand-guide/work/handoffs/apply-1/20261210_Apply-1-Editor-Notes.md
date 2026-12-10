@@ -14,6 +14,7 @@ Hand-over lines, each with its time from the clock.
 - Words for EC: first set written, 02:07 UTC. Entries marked "waits on AL" or "waits on RL" may change by a word once that ruling or fact is in.
 - `work/build/scripts/phase-2/stage_a_systems_ch05.py`: done, ES's now, 02:09 UTC. One change, FE2-14: the drawn title of `s-05-5-correct` and `s-05-5-failure` joins "September" to "2026" with a no-break space (`shown`, in `bar_chart`), and the alt keeps the plain space. Written and parsed, not run: the systems chain is ES's to run once.
 - `work/build/scripts/phase-3/phase3_ch13_build.py`: done, EC's now, 02:11 UTC. Four changes, run under the lock and measured: FE3-20 (the opener's caption), FE11-07 (both plates of Rule 13.8, fact F1 confirmed), B11 (Rule 13.8's row "First label in a piece") and B17 (the two headings of Rule 13.11's plate, its alt and the Direction row's example). The run rewrote `13-evidence.json`, `manifest-evidence.json`, `s-13-8-correct.html`, `s-13-8-failure.html` and `s-13-11-correct.html`, and a word diff shows only the named words. EC: FE2-15 is yours in this file now. If one of the 34 short descriptions falls on a chapter 13 plate, I will give you its sentence under "Words for EC".
+- `work/build/scripts/phase-4/phase4_ch23_build.py`: done, EC's now, 02:13 UTC. Three changes, run under the lock and measured: FE7-17 (Rule 23.13's Landscape row), FE13-04 (Rule 23.12's second builders line, fact F9 confirmed) and FE13-17's legend line (`_LI_POSTS` is one line that names both widths). The run rewrote `23-social-and-video.json` alone. **For EC, on FE13-17:** the legend line is one of the words the kit reads through `--page-words` (`PAGES['A33']` and `PAGES['A37']`, `legend_lines`), and the kit writes it into the plates `a33.json` and `a37.json`. Until the kit draws those two again the page prints the old two lines, and this build says "rebuild A33" and "rebuild A37". I compared `--page-words all` before and after: those two lists are the only difference, and the kit's own note says a legend line reaches the guide's frame alone and no export. Please prove that at the close. FE4-15 changed nothing in this file: the label cues stay, and the caption file already holds the sentence the storyboard now takes.
 - `work/build/scripts/phase-2/stage_a_systems_ch06.py`: words written at 02:09 UTC (FE2-12 and B37's font rows), not run. I hold it until DD's spec for the opener is in, in case it carries a measure, then hand it to ES.
 
 ## Words for ES
@@ -164,6 +165,7 @@ Hand-over lines, each with its time from the clock.
 
 - FE1-18, DR-472, FE13-11, FE1-11 with FE12-11, FE13-01: the two front files: +1,988 bytes in 2 changed file(s) of 2 named (ED). These are source files; their words reach the page through ES's build.
 - FE3-20, FE11-07, B11 (Rule 13.8's row), B17 (Rule 13.11's plate): chapter 13: +424 bytes in 5 changed file(s) of 5 named (ED)
+- FE7-17, FE13-04 (Rule 23.12's builders line), FE13-17 (the legend line, in the generator; the plates carry it after the kit's run): chapter 23: +249 bytes in 1 changed file(s) of 2 named (ED)
 
 ## Not made
 
