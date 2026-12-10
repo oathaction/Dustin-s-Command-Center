@@ -32,7 +32,7 @@
       "pad": 4
      },
      "alt_before": "Today’s opener at 1440 px: the line “Five steps to a token, for a caption on a Charcoal panel”, five boxes numbered 1 to 5 (Surface, Charcoal; Role, Text; Emphasis, Secondary; State, None; Component, None), and the line “The token: --oa-color-text-secondary, Dim Newsprint on Charcoal, 7.26 to 1”.",
-     "alt_after": "The opener as built, as it opens: the same line over five labeled fields, 1 Surface, 2 Role, 3 Emphasis, 4 State and 5 Component, each a select that shows today’s choice with a small chevron. Under them the answer reads “The token: --oa-color-text-secondary inside .oa-surface-charcoal”, a swatch, “Dim Newsprint, 7.26 to 1”, with a Copy button at its right.",
+     "alt_after": "The opener as built, as it opens: the line “Five steps to a token, for a caption on a Charcoal panel. Change a step to see another.” over five labeled fields, 1 Surface, 2 Role, 3 Emphasis, 4 State and 5 Component, each a select that shows today’s choice with a small chevron. Under them the answer reads “The token: --oa-color-text-secondary inside .oa-surface-charcoal”, a swatch, “Dim Newsprint, 7.26 to 1 on Charcoal”, with a Copy button at its right.",
      "look": "Look for the five fields a builder can change and the Copy button beside the answer."
     },
     {
@@ -93,7 +93,7 @@
        }
       ]
      },
-     "alt_after": "The opener after a builder chooses Prussian, State and Warning. The line over the fields now reads “Five steps to a token. Change a step to see the token it leads to.” The answer holds two lines, each with its own Copy button: --oa-color-state-warning-mark inside .oa-surface-prussian, Newsprint, 9.42 to 1; and --oa-color-state-warning-text inside .oa-surface-prussian, White, 13.28 to 1.",
+     "alt_after": "The opener after a builder chooses Prussian, State and Warning. The line over the fields now reads “Five steps to a token. Change a step to see another.” Under the lead “Two tokens hold this choice:” the answer holds two lines, each with its own Copy button: --oa-color-state-warning-mark inside .oa-surface-prussian, Newsprint, 9.42 to 1 on Prussian; and --oa-color-state-warning-text inside .oa-surface-prussian, White, 13.28 to 1 on Prussian.",
      "look": "Look for two answer lines, each with its own Copy button."
     },
     {
@@ -424,7 +424,7 @@
    ],
    "text": [
     "The cover’s paragraph now opens by saying what Oath & Action is. Ampersand B stands at the cover’s foot in Charcoal, cut by the rule that opens Contents, with a quarter of its height under the rule and its beak whole.",
-    "B draws on windows 1440 px wide or wider. On a 1440 by 900 px first screen none of it shows, so the cover still opens as type on Newsprint, and B arrives with the first scroll. At 1728 by 1117 px its top 207 px shows on the first screen. Under 1440 px wide the cover is today’s with the new sentence. The creative director rules on this point after the design director’s look.",
+    "The creative director ruled that the cover’s first build should change, since none of B showed on a 1440 by 900 px first screen. As built, from 1440 px wide the rule that opens Contents stands 88 px higher, so the top 79 px of B show at the foot of that screen, and 247 px show at 1728 by 1117 px. From 1024 to 1439 px wide a smaller B, 248 px tall, stands on the same rule and arrives with the first scroll. Under 1024 px wide no B draws, and the cover is today’s with the new sentence.",
     "The colophon gains the row “Editorial commitment”. Where to start gains a fourth route, for a writer, and stands two routes by two from 1440 px. The newcomer’s steps take a new order and a new last step."
    ],
    "views": [
@@ -436,8 +436,8 @@
      "before": {},
      "after": {},
      "alt_before": "Today’s first screen at 1440 by 900 px: the masthead with its eight part links, the chapter list at the left, the wordmark, “Brand Guide, Edition 06”, the tagline “A country that answers to its people.” in large type, the pillar row and the first lines of a paragraph that begins “This guide holds the rules”. The right two fifths of the cover are empty.",
-     "alt_after": "The first screen as built at 1440 by 900 px. The masthead’s first row now holds the label “Find a rule” and a search field at its right end. The cover is as today down to the pillar row, and the paragraph under it begins “Oath & Action is a nonpartisan publication”. No ampersand shows: the right two fifths of the cover are still empty on this screen.",
-     "look": "Look at the paragraph’s first words, and at the right side of the screen."
+     "alt_after": "The first screen as built at 1440 by 900 px. The masthead’s first row now holds the label “Find a rule” and a search field at its right end. The cover is as today down to the pillar row, and the paragraph under it begins “Oath & Action is a nonpartisan publication”. At the bottom right the round top of a large black ampersand, 79 px of it, rises from under the screen’s edge.",
+     "look": "Look at the paragraph’s first words and, at the bottom right, for the top of the ampersand."
     },
     {
      "name": "Cover-First-Screen",
@@ -447,7 +447,7 @@
      "before": {},
      "after": {},
      "alt_before": "Today’s first screen at 1728 by 1117 px: a masthead of one row, and the whole cover, with its paragraph and two links, beside an empty right side.",
-     "alt_after": "The first screen as built at 1728 by 1117 px: the masthead in two rows with the search field, the cover with its new paragraph and two links, and at the bottom right the top of a large black ampersand, 207 px of it, rising from under the screen’s edge.",
+     "alt_after": "The first screen as built at 1728 by 1117 px: the masthead in two rows with the search field, the cover with its new paragraph and two links, and at the bottom right the top of a large black ampersand, 247 px of it, rising from under the screen’s edge.",
      "look": "Look at the bottom right for the top of the ampersand."
     },
     {
@@ -475,7 +475,7 @@
       "offset": 560
      },
      "alt_before": "Today’s cover foot at 1440 px: the end of the tagline, the pillar row, a three-line paragraph and two links, then empty Newsprint down to the rule and title of Contents.",
-     "alt_after": "The cover’s foot as built at 1440 px: the four-line paragraph and two links at the left. At the right a large black ampersand stands on the rule that opens Contents, cut by the rule about three quarters of the way down, with its beak whole.",
+     "alt_after": "The cover’s foot as built at 1440 px: the four-line paragraph with the two links close under it at the left. At the right a large black ampersand stands on the rule that opens Contents, cut by the rule about three quarters of the way down, with its beak whole and the beak’s edge on the rule’s right end.",
      "look": "Look at the right for the ampersand standing on the rule that opens Contents."
     },
     {
@@ -585,7 +585,7 @@
    ],
    "text": [
     "The guide has its own search, “Find a rule”, in the masthead from 1024 px wide and at the top of the phone menu. It builds its list when the page loads, from the rule headings and the token names already on the page, so the file holds no new data.",
-    "Two points the creative director rules on. In the masthead the label stands left of its field, where Rule 18.15’s words say above; it stays in view at all times, and the phone menu sets it above. With the search in its first row, the masthead stands 101 px tall on every window from 1024 px wide; on a 1728 px window it stood 65 px.",
+    "Two points went to the creative director, who accepts both as built. In the masthead the label stands left of its field, where Rule 18.15’s words say above; it stays in view at all times, and the phone menu sets it above. Item 3 under “What you decide” asks for one clause in Rule 18.15 that allows it. With the search in its first row, the masthead stands 101 px tall on every window from 1024 px wide; on a 1728 px window it stood 65 px. The field starts 8 px under the window’s top, so its focus ring shows on all four sides.",
     "In chapters 20 and 21 each full-length page is cut to its first screen until a reader opens “Each page at full length”. A plate that runs past 3,000 px carries the link “Skip to the failure case”.",
     "The one style rule meant to speed up the load ships as a loading aid. The accessibility lead found that the rule as the finding gave it took far chapters out of the tree a screen reader reads, so the shell applies it only while the page loads and releases each chapter in idle time. In Engineer S’s runs on this chat’s machine the rail and the search worked 3.4 to 3.6 seconds after the load began, where today’s page took 16 to 21 seconds, and the last chapter was released after about 15 seconds. Safari, and a browser that a test tool drives, get the page with no aid."
    ],
@@ -771,7 +771,7 @@
        360
       ]
      },
-     "alt_after": "The field holds “focus rng”. The panel under it reads “No rule matches “focus rng”. Check the spelling or try one word.”, then the hint.",
+     "alt_after": "The field holds “focus rng”. The panel under it reads “No rule number, title or token name matches “focus rng”. Check the spelling or try one word.”, then the hint.",
      "look": "Look for the line that says nothing matched and what to try."
     },
     {
@@ -1076,7 +1076,7 @@
        }
       ]
      },
-     "alt_after": "The head of the criteria plate with focus on its link: “Skip this specimen”, underlined, inside the focus ring, under the label “Correct application”.",
+     "alt_after": "The head of the criteria plate with focus on its link: “Skip this specimen”, underlined, inside a focus ring as wide as its words, under the label “Correct application”.",
      "look": "Look for the link inside its focus ring, under the plate’s label."
     },
     {
@@ -1294,7 +1294,7 @@
       "pad": 4,
       "maxh": 1500
      },
-     "alt_after": "The new plate at 1440 px, a table of three columns: what a piece holds, the rule, and a line of ours. Six rows: a question a reader would ask, the office that decides, one person or household the rule touches, what it costs or changes as a number, what happened in order with dates, and one step with its date. Each line of ours is quoted in italics with the place it stands; three carry the label Illustrative.",
+     "alt_after": "The new plate at 1440 px: the line “Six things a reader can use.” over a table of three columns, what a piece holds, the rule, and a line of ours. Six rows: a question a reader would ask, the office that decides, one person or household the rule touches, what it costs or changes as a number, what happened in order with dates, and one step with its date. Each line of ours is quoted in italics with the place it stands; three carry the label Illustrative.",
      "look": "Look for six rows, each with its rule and a line of ours."
     },
     {
@@ -1761,7 +1761,7 @@
      },
      "dsf": 1,
      "alt_before": "The device scripts today: four numbered lists, for an iPhone with VoiceOver, an Android phone with TalkBack, a Windows PC with NVDA and a contrast theme, and a Mac with VoiceOver, then the ten things to listen for.",
-     "alt_after": "The device scripts as built: the iPhone’s list gains a seventh step, for Voice Control. The sixth Windows step now names the other contrast themes, Aquatic, Desert and Dusk. A fifth list follows the Mac’s, “Any computer, with larger text”.",
+     "alt_after": "The device scripts as built: the iPhone’s list gains a seventh step, for Voice Control. The Windows list is headed “Windows PC with NVDA and its contrast themes”, and its sixth step names the other themes, Aquatic, Desert and Dusk. A fifth list follows the Mac’s, “Any computer, with larger text”.",
      "look": "Look for the iPhone list’s seventh step and for the fifth list, on larger text."
     },
     {
@@ -1909,7 +1909,7 @@
       "maxh": 1400
      },
      "alt_before": "Rule 26.4’s rows today: four worked examples, each a choice with the tokens it leads to.",
-     "alt_after": "Rule 26.4’s rows as built: a fifth worked example, “The ask on Newsprint”, with its three tokens, its 4.17 to 1 at 19 px bold, and what hover and focus draw.",
+     "alt_after": "Rule 26.4’s rows as built: a fifth worked example, “The ask on Newsprint”, with its three tokens and its 4.17 to 1 at 19 px bold. What hover and focus draw stands in the rule’s lines for builders.",
      "look": "Look for the fifth row, “The ask on Newsprint”."
     }
    ],
@@ -1969,7 +1969,7 @@
       "maxh": 1100
      },
      "alt_before": "Today’s drawing of Rule 24.1’s grid at 1440 px: a verso and a recto with the bleed, the trim, the margins and twelve columns, and no measure named on it.",
-     "alt_after": "Rule 24.1’s drawing as built at 1440 px: six numbered markers stand on the left page, on the bleed, the outside margin, the head margin, the rail, the text columns and the fold. A key under the drawing names them: 9 pt bleed; 60 pt outside; live area, 36 pt in; rail, three columns; text, eight columns, and one left empty beside the rail; 48 pt at the spine.",
+     "alt_after": "Rule 24.1’s drawing as built at 1440 px: six numbered markers stand on the left page, on the bleed, the outside margin, the head margin, the rail, the text columns and the fold. A key under the drawing names them: Bleed, 9 pt; Outside margin, 60 pt; Live area, 36 pt in; Rail, three columns; Text, eight columns, and one left empty beside the rail; Spine margin, 48 pt.",
      "look": "Look for the six numbered markers and the key under the drawing."
     },
     {
@@ -2088,7 +2088,7 @@
       "plate": "The whole plate stands {h} px tall."
      },
      "alt_before": "The table today at 390 px: each mark is a block, with token names broken at their hyphens.",
-     "alt_after": "The table as built at 390 px: each mark is a block, and a token name breaks only where it is wider than the plate.",
+     "alt_after": "The table as built at 390 px: each mark is a block, its name on one line, and a token name breaks only where it is wider than the plate.",
      "look": "Look at where a token name breaks."
     }
    ]

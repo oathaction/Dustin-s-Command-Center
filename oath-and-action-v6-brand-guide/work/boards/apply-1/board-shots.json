@@ -14,9 +14,9 @@
    "label": "version 21’s build",
    "missing": 0,
    "path": "/tmp/claude-0/s/452455676017/scratchpad/build0/guide.html",
-   "ran": "2026-12-10T04:11:13.901Z",
+   "ran": "2026-12-10T05:43:24.881Z",
    "sha256": "fb8c1f98bf000df2543869d83be4426ca265b01c4fa1d77c4629d5c316eb00f5",
-   "taken": 55
+   "taken": 56
   }
  },
  "pictures": {
@@ -1723,6 +1723,20 @@
     1688
    ],
    "side": "after"
+  },
+  "img/20261210_Cover-Foot-Before-1280.webp": {
+   "box": null,
+   "css": [
+    1280,
+    800
+   ],
+   "dsf": 2,
+   "measure": null,
+   "px": [
+    2560,
+    1600
+   ],
+   "side": "before"
   },
   "img/20261210_Cover-Foot-Before-1440.webp": {
    "box": null,
