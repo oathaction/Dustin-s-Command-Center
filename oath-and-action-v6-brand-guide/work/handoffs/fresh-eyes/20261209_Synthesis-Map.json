@@ -1,11 +1,11 @@
 {
  "moves": {
   "1": "Say what Oath & Action is at every door",
-  "2": "Put our name on everything that travels",
+  "2": "Put the name on everything that travels",
   "3": "End every piece on the step, and show how to take it",
   "4": "Start from the reader’s question and the reader’s words",
   "5": "Make the guide and the kit keep their own rules",
-  "6": "Hold our own labels to our own tests",
+  "6": "Hold the brand’s labels to its own tests",
   "7": "Bring the drawing up to the reader",
   "8": "Finish the report and the print pieces at the level of their best pages",
   "9": "Draw each mark once for the screens people use, and protect the beak",
@@ -50,7 +50,7 @@
    "title": "An About page, and the footer’s list",
    "names": "Chapter 20’s scope (a tenth page), Rule 20.3 and export A05",
    "sketch": true,
-   "recommendation": "Yes, with labeled slots for the facts only Dustin holds",
+   "recommendation": "Yes, with labeled slots for the facts only you hold",
    "members": [
     "FE1-06",
     "FE3-08",
@@ -71,7 +71,7 @@
   },
   "B05": {
    "move": 2,
-   "title": "Our name on every card",
+   "title": "The name on every card",
    "names": "DR-372 (ampersand B on no card); Rules 08.2, 23.2 and 23.7; the cards of A33 to A36, A40 and A43",
    "sketch": true,
    "recommendation": "Yes: the wordmark in the foot band, the lockmark kept. It brings the wordmark’s own ampersand onto every card, which DR-372 ruled out",
@@ -83,10 +83,10 @@
   },
   "B06": {
    "move": 2,
-   "title": "Our name in video",
+   "title": "The name in video",
    "names": "Rules 23.14 and 23.16, Rule 12.3 as DR-382 set it; exports A38 and A39",
    "sketch": true,
-   "recommendation": "Yes: the thumbnail carries the wordmark 80 px tall or more on its 1,920 px layout, the upright end frame carries it, and the host’s plate names us",
+   "recommendation": "Yes: the thumbnail carries the wordmark 80 px tall or more on its 1920 px layout, the upright end frame carries it, and the host’s plate names us",
    "members": [
     "FE7-04",
     "FE7-16",
@@ -175,7 +175,7 @@
    "title": "The poster",
    "names": "Export A48 (DR-424, DR-425, DR-436), Rule 25.7, and Rule 02.27’s failure plate",
    "sketch": true,
-   "recommendation": "Yes: \"You get 90 seconds.\" at 272 pt, an access line, the standfirst and the question line. Dustin chooses the headline from three drawings",
+   "recommendation": "Yes: \"You get 90 seconds.\" at 272 pt, an access line, the standfirst and the question line. The board draws three headlines, and \"as recommended\" takes this one",
    "members": [
     "FE1-07",
     "FE3-05",
@@ -219,7 +219,7 @@
    "title": "The atlas’s three part questions",
    "names": "DR-35; Rule 21.2; exports A11, A17 and A20",
    "sketch": true,
-   "recommendation": "Yes: Dustin chooses the words",
+   "recommendation": "Yes, with the three questions in the table below, which \"as recommended\" takes",
    "members": [
     "FE1-08",
     "FE3-17",
@@ -266,7 +266,7 @@
    "title": "The editor’s disclosure",
    "names": "DR-100, DR-223 and DR-357; Rules 01.22 and 01.23; exports A45, A46 and A47",
    "sketch": false,
-   "recommendation": "Yours alone: four courses in section 8. Your earlier answers stand until you say otherwise",
+   "recommendation": "Yours alone: four options in section 8. Your earlier answers stand until you say otherwise",
    "members": [
     "FE11-01"
    ]
@@ -388,7 +388,7 @@
    "title": "Every large B keeps its beak",
    "names": "Rule 04.8 and its title, Rules 12.2, 12.4 and 24.5 (DR-117); export A44, page 1, and its contents list",
    "sketch": true,
-   "recommendation": "Yes: Dustin chooses the cover from two drawings",
+   "recommendation": "Yes: the board draws the cover two ways beside today’s, and \"as recommended\" takes the one section 8 names",
    "members": [
     "FE2-03",
     "FE8-07"
@@ -422,7 +422,7 @@
    "title": "The video rules",
    "names": "Rules 16.10, 16.11 and 23.13; DR-380 and DR-381; exports A21 and A38 with their caption files",
    "sketch": true,
-   "recommendation": "Yes, with one pace and one caption length once the research lead reads a published captioning guideline. Dustin chooses the cut’s length",
+   "recommendation": "Yes, with one pace and one caption length once the research lead reads a published captioning guideline. \"As recommended\" trims about 25 words and holds 65 seconds, and you may choose a longer cut",
    "members": [
     "FE4-04",
     "FE7-01",
@@ -476,7 +476,7 @@
   "B36": {
    "move": 9,
    "title": "The Act icon as a person taking part",
-   "names": "The Act icon, CL-022, which Dustin chose twice with its set",
+   "names": "The Act icon, CL-022, which you chose twice with its set",
    "sketch": true,
    "recommendation": "No, as drawn. The creative director refuses the raised palm: it is the gesture of an oath, on the pillar that stands for action, and a palm held forward also says stop. B35 sizes Act to its neighbors. If you want the picture reopened, the studio briefs two other drawings of a person taking part",
    "members": [
@@ -564,7 +564,7 @@
    "title": "The hinge diagram’s second word",
    "names": "Locked identity: the hinge diagram’s labels",
    "sketch": true,
-   "recommendation": "Yes: IMPROVE in place of IMPACT, so the diagram quotes the mission’s two verbs",
+   "recommendation": "Yes: IMPROVE in place of IMPACT, so the diagram pairs the mission’s own words, understand and improve",
    "members": [
     "FE1-17"
    ]
@@ -1227,7 +1227,7 @@
    "move": 8,
    "outcome": "X",
    "bundle": null,
-   "note": "The print designer, who owns the poster, leaves its date at +0.03 em, and Dustin set that spacing in DR-425. It returns on his word"
+   "note": "The print designer, who owns the poster, leaves its date at +0.03 em, and you set that spacing in DR-425. It returns on your word"
   },
   "FE2-18": {
    "id": "FE2-18",
@@ -2541,7 +2541,7 @@
    "move": 7,
    "outcome": "A",
    "bundle": null,
-   "note": "Small spacing in seven charts and the email’s chart; any that moves a mark joins B22"
+   "note": "Small spacing in six charts and the email’s chart; any that moves a mark joins B22"
   },
   "FE5-22": {
    "id": "FE5-22",
@@ -2811,7 +2811,7 @@
    "move": 0,
    "outcome": "A",
    "bundle": null,
-   "note": "A \"Skip to the failure case\" link on every plate over 3,000 px; the fold is part of B33"
+   "note": "A \"Skip to the failure case\" link on every plate over 3000 px; the fold is part of B33"
   },
   "FE6-14": {
    "id": "FE6-14",
@@ -5025,7 +5025,7 @@
    "move": 0,
    "outcome": "H",
    "bundle": "R",
-   "note": "DR-375: the welcome page names a cadence once Dustin sets one"
+   "note": "DR-375: the welcome page names a cadence once you set one"
   },
   "FE12-14": {
    "id": "FE12-14",
@@ -5079,7 +5079,7 @@
    "move": 8,
    "outcome": "X",
    "bundle": null,
-   "note": "DR-424 settled that the printed poster carries no placeholder. A code joins the poster once the web address is set"
+   "note": "DR-424 settled that the printed poster carries no placeholder. A QR code joins the poster once the web address is set"
   },
   "FE12-17": {
    "id": "FE12-17",
@@ -5151,7 +5151,7 @@
    "move": 4,
    "outcome": "G",
    "bundle": null,
-   "note": "DR-291, board 3’s reply 5: sixteen example questions for \"Choose a chart\""
+   "note": "DR-291, Phase 3 board 3’s reply 5: sixteen example questions for \"Choose a chart\", set there for the finishing pass and brought forward"
   },
   "FE13-03": {
    "id": "FE13-03",

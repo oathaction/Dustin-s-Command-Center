@@ -14,6 +14,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
+# The creative director's cells print with three repairs the editor asked for (E-52, E-53, S-4); its own file stays as written.
+PRINT_AS = (('with B30\u2019s floor written by type style', 'with C6\u2019s floor written by type style'), ("with B30's floor written by type style", "with C6's floor written by type style"),
+            ('stands until Dustin answers B20', 'stands until you answer B20'), ('Same as the report', 'The first draft\u2019s figures stand'))
 OUT = 'work/ledger/20261209_Fresh-Eyes-Elevation-Report.md'
 
 
@@ -40,11 +43,13 @@ def main():
     card = json.load(open(HERE / 'fe_scorecard.json', encoding='utf-8'))
     cdp = Path('work/handoffs/fresh-eyes/20261209_CD-Projected-Scores.json')
     cd = {i['item']: i for i in json.load(open(cdp, encoding='utf-8'))['items']} if cdp.exists() else {}
-    L = ['| Item | Today | The panel\u2019s reading | What raises each criterion | After the plan, by the creative director\u2019s forecast | Why a figure stays at 4 |', '|---|---|---|---|---|---|']
+    L = ['| Item | Today | The panel\u2019s reading | What raises each criterion | After the plan, by the creative director\u2019s forecast | Why a figure stays at 4, in the creative director\u2019s words |', '|---|---|---|---|---|---|']
     for r in card:
         c = cd.get(r['item'])
         after = ' '.join(str(c[k]) for k in ('craft', 'clarity', 'brand_fidelity', 'usefulness', 'evidence_honesty', 'accessibility')) if c else r['first_projection']
         note = (c or {}).get('note', '').rstrip('.')
+        for a, z in PRINT_AS:
+            note = note.replace(a, z)
         L.append(f'| {r["item"]} | {r["today"]} | {r["panel"]} | {r["raises"]} | {after} | {note or "The same as today"} |')
     vals['SCORECARD'] = '\n'.join(L)
     t = (HERE / 'fe_report_template.md').read_text(encoding='utf-8')
@@ -53,6 +58,7 @@ def main():
         sys.exit('no value for: ' + ', '.join(missing))
     t = re.sub(r'\{\{(\w+)\}\}', lambda m: vals[m.group(1)], t)
     t = re.sub(r'\n{3,}', '\n\n', t)
+    t = t.replace('\u2019', "'")  # one form of apostrophe across the report (the editor's S-1)
     Path(OUT).write_text(t, encoding='utf-8')
     dash = t.count('—')
     print(f'{OUT}: {len(t.encode("utf-8"))} bytes, {t.count(chr(10))} lines, em dashes {dash}')

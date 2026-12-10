@@ -6,12 +6,12 @@
  "BOARDFILE": "`work/boards/fresh-eyes/`; `work/build/scripts/fresh-eyes/elevation_board_build.py`",
  "TOKENS": "6.2",
  "LATERCOST": "The creative director’s read took one run of 28 minutes, the board three builder runs and the editor’s read one, which makes 18 agent runs against the 16 the plan named (D5-18).",
- "CDSECTION": "The creative director’s full read, with a verdict on each of the 45 decisions and what the board must show for each, is `work/handoffs/fresh-eyes/20261209_CD-Synthesis-Review.md`, and its forecast as data is `20261209_CD-Projected-Scores.json`.",
+ "CDSECTION": "The creative director’s full read, with a row for each of the 43 decisions the first draft held and what the board must show for each, is `work/handoffs/fresh-eyes/20261209_CD-Synthesis-Review.md`, and its forecast as data is `20261209_CD-Projected-Scores.json`.",
  "BOARDLINE": "The board is being built when this draft is written.",
  "CDCHANGE": "; the creative director’s `20261209_CD-Synthesis-Review.md` and `20261209_CD-Projected-Scores.json`; `20261209_Board-Brief.md`",
  "BOARDCHANGE": ", `fe_report_template.md`, `fe_report_fill.py`, `fe_report_values.json`, `fe_scorecard.json`, `fe_register_rows.py`",
  "LASTD5": "D5-19",
  "MORECL": "",
- "RUNS": "Thirteen reviewers with two resumed turns, the creative director, three board builders and the editor: 18 runs against the 16 the plan named, since the board’s sketches took three builders (D5-18). The apply pass uses the studio’s own agents as owners, about five runs a chat.",
+ "RUNS": "The session ran thirteen reviewers with two resumed turns, the creative director, three board builders and the editor. That makes 18 runs against the 16 the plan named, since the board’s sketches took three builders (D5-18). A container restart stopped the three builders and the editor in the middle of their runs, and each resumed from its own transcript (D5-24).",
  "B29PICK": "The studio picks after it sees both on the board"
 }

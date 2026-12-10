@@ -4,7 +4,7 @@
   "sketch_no": 1,
   "decision": "B13",
   "move": 5,
-  "title": "The poster with three headlines, an access line and the question in the deck",
+  "title": "The poster with its two candidate headlines, an access line and the question in the deck",
   "today": [
    {
     "file": "img/20261209_B13-Poster-Today.webp",
@@ -13,74 +13,45 @@
      1152,
      1728
     ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px",
-    "alt": "Today’s poster on Newsprint. The headline “The hearing & the vote.” fills the top on two lines. A two-line deck, an open band, then the date, the time, the library and the room, with “Bring a question. Any rule you live with” above the third agenda column, three agenda columns and the ask card under a red band."
+    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
+    "alt": "Today’s poster on Newsprint with a dashed line at its margins. The headline “The hearing & the vote.” fills the top on two lines, its first line ending just inside the right margin. A two-line deck, an open band, then the date, the time, the library and the room, with “Bring a question. Any rule you live with” above the third agenda column, three agenda columns and the ask card under a red band."
    }
   ],
   "proposed": [
    {
     "file": "img/20261209_B13-Poster-Option-A.webp",
-    "label": "Option A, recommended: “The hearing rules & your 90 seconds.” on three lines at 192 pt",
+    "label": "Option A, recommended: “You get 90 seconds.” on two lines at 272 pt",
     "px": [
      1152,
      1728
     ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px",
-    "alt": "Studio sketch of the poster with the headline “The hearing rules & your 90 seconds.” on three lines: “The hearing rules”, then ampersand B and “your”, then “90 seconds.” Under the headline, all three options draw the same lower half: the deck ends “Bring a question about any rule you live with.”; the date, “Thursday, November 5”, sets at 0.01 em tracking; the colon in “6:30” stands 0.06 em higher; under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label; the ask card is 48 pt taller, its ask on two lines, with a dashed square at its right end that reads “Placeholder: a QR code to the workshop’s page, added once the web address is set.”"
+    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
+    "alt": "Studio sketch of the poster with the headline “You get” over “90 seconds.” at 272 pt; the second line ends inside the dashed right margin. No ampersand stands in the headline. The 7 p.m. agenda text opens “Name the rule and say how it affects you”. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s."
    },
    {
     "file": "img/20261209_B13-Poster-Option-B.webp",
-    "label": "Option B: “You get 90 seconds.” at 276 pt",
+    "label": "Option B: “The hearing rules & your 90 seconds.” on two lines at 176 pt",
     "px": [
      1152,
      1728
     ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px",
-    "alt": "Studio sketch of the poster with the headline “You get 90 seconds.” on two lines, the second reaching the right margin. No ampersand stands in the headline. The 7 p.m. agenda text opens “Name the rule and say how it affects you”. Under the headline, all three options draw the same lower half: the deck ends “Bring a question about any rule you live with.”; the date, “Thursday, November 5”, sets at 0.01 em tracking; the colon in “6:30” stands 0.06 em higher; under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label; the ask card is 48 pt taller, its ask on two lines, with a dashed square at its right end that reads “Placeholder: a QR code to the workshop’s page, added once the web address is set.”"
-   },
-   {
-    "file": "img/20261209_B13-Poster-Option-C.webp",
-    "label": "Option C: today’s headline kept, and Rule 02.27’s failure example changed",
-    "px": [
-     1152,
-     1728
-    ],
-    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px",
-    "alt": "Studio sketch of the poster with today’s headline, “The hearing & the vote.”, at 288 pt. Under the headline, all three options draw the same lower half: the deck ends “Bring a question about any rule you live with.”; the date, “Thursday, November 5”, sets at 0.01 em tracking; the colon in “6:30” stands 0.06 em higher; under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label; the ask card is 48 pt taller, its ask on two lines, with a dashed square at its right end that reads “Placeholder: a QR code to the workshop’s page, added once the web address is set.”"
-   },
-   {
-    "file": "img/20261209_B13-Poster-Option-A-As-Specified.webp",
-    "label": "Option A as the finding specifies it, two lines at 192 pt: the second line runs off the sheet",
-    "px": [
-     1152,
-     740
-    ],
-    "shown_at": "a quarter of true size: the top 1,480 px of the 2,304 px wide poster, shown 576 by 370 px",
-    "alt": "The top of the poster with “The hearing rules” on one line and ampersand B with “your 90 seconds.” on the next at 192 pt. The second line passes the right margin, and its period is cut by the sheet’s edge."
-   },
-   {
-    "file": "img/20261209_B13-Poster-Option-B-As-Specified.webp",
-    "label": "Option B as the finding specifies it, 288 pt: “90 seconds.” hangs 65.5 pt into the right margin",
-    "px": [
-     1152,
-     740
-    ],
-    "shown_at": "a quarter of true size: the top 1,480 px of the 2,304 px wide poster, shown 576 by 370 px",
-    "alt": "The top of the poster with “You get” and “90 seconds.” at 288 pt. The second line ends past the pillar line’s right edge, close to the sheet’s edge."
+    "shown_at": "a quarter of true size: the 24 by 36 in poster is 2,304 by 3,456 px at 96 px to the inch, shown 576 by 864 px. The dashed line is the board’s own mark for the 96 pt margins",
+    "alt": "Studio sketch of the poster with the headline “The hearing rules” over ampersand B and “your 90 seconds.” at 176 pt; both lines end inside the dashed right margin. The headline is plainly smaller than today’s, and the open band under the deck is taller. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s."
    }
   ],
-  "caption": "Studio sketch. Three headlines on the printed form, each with the bundle’s other changes: the question line joins the deck (FE8-16), an access line stands under the room (FE3-18), the date’s tracking eases to 0.01 em and the colon in the time rises 0.06 em (FE2-17), and the ask card holds a labeled 144 pt place for a code (FE12-16). Option A sets on three lines at 192 pt, since two lines run 110.7 pt past the right margin. Option B sets at 276 pt, since “90 seconds.” is 1,601.5 pt wide at 288 pt on a 1,536 pt column. The access line’s facts and its date are invented and labeled Illustrative.",
-  "alt_today": "Today’s poster on Newsprint, 24 by 36 in. The headline “The hearing & the vote.” fills the top on two lines at 288 pt. A two-line deck, an open band, then the date, the time, the library and the room, with “Bring a question. Any rule you live with” above the third agenda column, three agenda columns and the ask card under a red band.",
-  "alt_proposed": "Three studio sketches of the poster. Option A reads “The hearing rules & your 90 seconds.” on three lines at 192 pt. Option B reads “You get 90 seconds.” on two lines at 276 pt. Option C keeps “The hearing & the vote.” at 288 pt. Under the headline, all three options draw the same lower half: the deck ends “Bring a question about any rule you live with.”; the date, “Thursday, November 5”, sets at 0.01 em tracking; the colon in “6:30” stands 0.06 em higher; under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label; the ask card is 48 pt taller, its ask on two lines, with a dashed square at its right end that reads “Placeholder: a QR code to the workshop’s page, added once the web address is set.” Two smaller pictures show options A and B as their findings specify them, each running past the right margin.",
-  "how_made": "The kit’s own print-piece renderer (print-piece.mjs) in the scratch copy, with the poster’s function reading a sketch object from the words: content files A90 to A94 built by the kit’s command. Options A, B and C build with no fault but the line check’s note on the access line’s label; the two as-specified forms are the kit’s drawings too. Each whole poster is the kit’s 2,304 by 3,456 px proof resampled to half its pixels. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
-  "fits": "In part. Option A does not fit as FE3-05 specifies: at 192 pt on two lines the second line, ampersand B with “your 90 seconds.”, ends at 1,742.7 pt on a sheet 1,728 pt wide, 110.7 pt past the right margin. Drawn on three lines at 192 pt, on baselines 432, 624 and 816 pt, so the last line sits where today’s second line sits and the deck keeps its place; the lines measure 1,476.2, 548.8 and 1,067.6 pt on the 1,536 pt column. Option B does not fit at 288 pt: “90 seconds.” is 1,601.5 pt wide and ends 65.5 pt past the right margin. Drawn at 276 pt on the 288 pt baselines, a size the sign scale has no row for; it measures 1,534.7 pt. The access line does not fit on one line in any style of the sign scale (129 characters): drawn in the 40 pt reading style on two lines, 1,388.8 and 1,038.2 pt. The code’s 144 pt square does not fit today’s ask card, which has 117 pt clear under its band, and today’s ask with its label ends 84 pt from the card’s inner edge: drawn with the card 48 pt taller and the ask on two lines. To make room, the date, time, place and room rise 144 pt and the agenda 48 pt, all on the 48 pt baseline. The code’s label sets at 14 pt inside its square, a note for the producer that the real code replaces. Yes for the question line (the deck takes three lines), the date’s tracking and the colon.",
+  "caption": "Studio sketch. Three posters at one scale, each with its 96 pt margins drawn. Option A sets at 272 pt: its second line measures 1,512.5 pt on the 1,536 pt column, 23.5 pt inside the margin. 276 pt also fits, with 1.3 pt to spare; I drew 272 pt, the creative director’s size, which leaves room for a wider word space. Option B needs 176 pt for its second line, 1,509.4 pt with ampersand B, where today’s headline sets at 288 pt. Both carry FE12-08’s standfirst with the question line as its last sentence, and FE3-18’s access line under the room. The access line’s facts and its date are invented and labeled Illustrative.",
+  "alt_today": "Today’s poster on Newsprint, 24 by 36 in, with a dashed line at its margins. The headline “The hearing & the vote.” fills the top on two lines at 288 pt. A two-line deck, an open band, then the date, the time, the library and the room, with “Bring a question. Any rule you live with” above the third agenda column, three agenda columns and the ask card under a red band.",
+  "alt_proposed": "Two studio sketches of the poster with a dashed line at the margins. Option A reads “You get 90 seconds.” on two lines at 272 pt. Option B reads “The hearing rules & your 90 seconds.” on two lines at 176 pt, a smaller headline over a taller open band. In both options the deck reads “A free workshop for anyone speaking at a public hearing for the first time: what to say, how long you get and where to sit. Bring a question about any rule you live with.” on four lines, and under “Meeting Room” two lines read “The room is step-free. To ask for an interpreter or captions, write to us by Thursday, October 29, at oathandaction.org/workshop.” with an Illustrative label. The date, the time and the ask card are today’s.",
+  "how_made": "The kit’s own print-piece renderer (print-piece.mjs) in the scratch copy, with the poster’s function reading a sketch object from the words and two more rows on the sign scale (272 pt and 176 pt): content files A90 and A91 built by the kit’s command with no fault; its line check notes the access line’s label as a widow. Each whole poster is the kit’s 2,304 by 3,456 px proof resampled to half its pixels, with the margin line drawn on the picture afterward. Today’s is the repository’s export, which the scratch kit rebuilt byte for byte before the change.",
+  "fits": "Neither headline fits as its finding specifies. “You get 90 seconds.” at 288 pt (FE4-02): the second line is 1,601.5 pt wide and ends 65.5 pt past the right margin. It fits at 276 pt (1,534.7 pt) and is drawn at 272 pt (1,512.5 pt); the sign scale has no row at either size, so Rule 25.7 would gain one. “The hearing rules & your 90 seconds.” at 192 pt on two lines (FE3-05): the second line ends at 1,742.7 pt on a sheet 1,728 pt wide. It fits at 176 pt, a headline 39 percent smaller than today’s, and on three lines at 192 pt (built and measured, not shown). The deck takes four lines on its nine columns, one more than FE8-16 reckoned, because FE12-08’s standfirst is longer. The access line does not fit on one line in any style of the sign scale (129 characters): drawn in the 40 pt reading style on two lines, 1,388.8 and 1,038.2 pt, and the date, time, place and room rise 96 pt to give it room. Not drawn, by the creative director’s review: the date’s tighter tracking and raised colon (FE2-17, DR-425) and the code’s place on the ask card (FE12-16, DR-424).",
   "findings": [
-   "FE3-05",
    "FE4-02",
+   "FE3-05",
    "FE1-07",
    "FE3-18",
    "FE12-12",
    "FE8-16",
+   "FE12-08",
    "FE2-17",
    "FE12-16"
   ]
@@ -90,49 +61,49 @@
   "sketch_no": 1,
   "decision": "B13",
   "move": 5,
-  "title": "The poster’s three headlines at true size",
+  "title": "The poster’s headlines at true size, where each meets the right margin",
   "today": [
    {
     "file": "img/20261209_B13-Poster-Headline-Today.webp",
-    "label": "Today and option C: “The hearing & the vote.” at 288 pt",
+    "label": "Today: “The hearing & the vote.” at 288 pt",
     "px": [
      2880,
      1640
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster at 96 px to the inch, from 120 px in from the left edge and 370 px down",
-    "alt": "A crop of today’s headline at true size: the start of “The hearing” above ampersand B and the start of “the vote.”, both cut at the crop’s right edge, in Inter Tight 800 at 288 pt."
+    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
+    "alt": "The right side of today’s headline at true size: the end of “The hearing” reaches the dashed margin line, and “the vote.” ends short of it."
    }
   ],
   "proposed": [
    {
     "file": "img/20261209_B13-Poster-Headline-Option-A.webp",
-    "label": "Option A, recommended: three lines at 192 pt",
+    "label": "Option A, recommended: “You get 90 seconds.” at 272 pt",
     "px": [
      2880,
      1640
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster at 96 px to the inch, from 120 px in from the left edge and 370 px down",
-    "alt": "A crop of option A’s headline at true size: “The hearing” cut at the crop’s edge, then ampersand B and “your”, then “90 seconds.” whole, at 192 pt."
+    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
+    "alt": "The right side of option A at true size: the end of “You get” above the end of “90 seconds.”, whose period stops a little inside the dashed margin line."
    },
    {
     "file": "img/20261209_B13-Poster-Headline-Option-B.webp",
-    "label": "Option B: two lines at 276 pt",
+    "label": "Option B: “The hearing rules & your 90 seconds.” at 176 pt",
     "px": [
      2880,
      1640
     ],
-    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster at 96 px to the inch, from 120 px in from the left edge and 370 px down",
-    "alt": "A crop of option B’s headline at true size: “You get” whole above the start of “90 seconds.”, cut at the crop’s right edge, at 276 pt."
+    "shown_at": "half its pixels: true size, a 1,440 by 820 px crop of the poster’s right side at 96 px to the inch, from 864 px across and 370 px down. The dashed line is the right margin",
+    "alt": "The right side of option B at true size: the end of “The hearing rules” above the end of “your 90 seconds.”, both inside the dashed margin line, in letters about three-fifths the height of today’s."
    }
   ],
-  "caption": "Studio sketch. The same 1,440 by 820 px of each poster at true size. Option C keeps today’s headline, so today’s crop stands for it. At 192 pt a capital stands 140 pt tall against 210 pt at 288 pt, and option A’s three lines end on today’s second baseline.",
-  "alt_today": "A crop of today’s headline at true size: the start of “The hearing” above ampersand B and the start of “the vote.”, at 288 pt.",
-  "alt_proposed": "Two crops at true size. Option A shows “The hearing” cut at the edge, then ampersand B and “your”, then “90 seconds.” at 192 pt. Option B shows “You get” above the start of “90 seconds.” at 276 pt.",
-  "how_made": "Each crop is captured at device scale 2 from the page the scratch kit drew for the poster (export-poster.html), the same box on each.",
-  "fits": "See the whole posters: option A sets on three lines and option B at 276 pt, since neither fits as its finding specifies.",
+  "caption": "Studio sketch. The same 1,440 by 820 px of each poster at true size, at the right margin. A capital stands 210 pt tall at 288 pt, 198 pt at 272 pt and 128 pt at 176 pt.",
+  "alt_today": "The right side of today’s headline at true size, “The hearing” reaching the dashed right margin line.",
+  "alt_proposed": "Two crops at true size at the right margin. Option A, “You get 90 seconds.” at 272 pt, ends a little inside the line. Option B, “The hearing rules & your 90 seconds.” at 176 pt, ends inside the line in plainly smaller letters.",
+  "how_made": "Each crop is captured at device scale 2 from the page the scratch kit drew for the poster (export-poster.html), the same box on each, with the margin line drawn on the picture afterward.",
+  "fits": "See the whole posters: neither headline fits at the size its finding gives, and each is drawn at the size that fits.",
   "findings": [
-   "FE3-05",
    "FE4-02",
+   "FE3-05",
    "FE1-07"
   ]
  },

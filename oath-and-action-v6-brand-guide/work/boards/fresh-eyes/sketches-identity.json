@@ -322,52 +322,6 @@
   ]
  },
  {
-  "id": "B30-keyline-floor",
-  "sketch_no": "I5",
-  "decision": "B30",
-  "move": 9,
-  "title": "Ampersand B in a 26 px hinge headline on Newsprint: today’s keyline and two ways to set a floor",
-  "today": [
-   {
-    "file": "img/20261209_B30-Keyline-26px-Today.webp",
-    "label": "Today: red B with a 1 px Charcoal keyline",
-    "px": [
-     1360,
-     1756
-    ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the headlines are true size"
-   }
-  ],
-  "proposed": [
-   {
-    "file": "img/20261209_B30-Keyline-26px-Option-A.webp",
-    "label": "Option A, recommended: under 32 px, B takes the headline’s ink",
-    "px": [
-     1360,
-     1756
-    ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the headlines are true size"
-   },
-   {
-    "file": "img/20261209_B30-Keyline-26px-Option-B.webp",
-    "label": "Option B: under 32 px, B stays red with no keyline",
-    "px": [
-     1360,
-     1756
-    ],
-    "shown_at": "half its pixels: true size as a 2x screen draws it, 680 px wide; the headlines are true size"
-   }
-  ],
-  "caption": "Studio sketch. At 26 px, the size a phone gets, today’s keyline leaves 28 percent of B’s pixels red on a 2x screen and turns 48 percent Charcoal. Both options keep the keyline from 32 px, where 54 percent of B stays red. Under that floor, option A sets B in the headline’s ink and option B leaves it red with no edge.",
-  "alt_today": "Today. The headline The records law & the answer. at 26 px on Newsprint, its ampersand red with a dark edge. Enlarged, the ampersand is mostly dark outline with thin red inside. Below, The filing deadline & the ballot. at 44 px with a red ampersand and a fine dark edge.",
-  "alt_proposed": "Two options. In option A the 26 px headline’s ampersand is Charcoal, the same ink as the words. In option B it is plain red with no edge. Each shows the ampersand enlarged, and the 44 px headline unchanged below with its red, edged ampersand.",
-  "how_made": "The guide’s own headline function (stage_a_identity_s04.headline) with the guide’s tokens and fonts, run from the scratch copy: with its keyline, with red off, and with the keyline off. Captured in headless Chromium at device scale 2 and 1; each picture sets the true-size cut and two nearest-neighbor enlargements of B on a labeled page.",
-  "fits": "Yes. Counted on the captures. At 26 px type B stands 18.9 px, from the 16 px master. With today’s keyline on a 2x screen, 28.2 percent of B’s ink pixels are red and 47.8 percent are Charcoal edge; on a 1x screen, 17.9 and 31.4 percent. With no keyline, 84.8 percent are red on a 2x screen. At 44 px type, where B stands 32 px and both options keep the keyline, 54.3 percent are red on a 2x screen and 45.0 percent on a 1x screen; at 56 px, 63.5 percent. Option A gives B the words’ ink, 13.29 to 1 on Newsprint. Option B leaves a red mark at 2.96 to 1 with no edge, which is the case Rule 05.3’s keyline was written for. The floor reads “where B stands 32 px or taller”; B’s height is the type’s cap height (Rule 04.3), so the floor falls at 44 px type, the section style.",
-  "findings": [
-   "FE2-06"
-  ]
- },
- {
   "id": "B30-chapter-03-opener",
   "sketch_no": "I5",
   "decision": "B30",
@@ -402,6 +356,90 @@
   "fits": "In part. The four lead lockups stand at the sizes today’s plate sets: the wordmark 32 px tall, the masthead 282 by 48 px, the stacked lockup with 40 px capitals and the monogram 120 px wide. “Smaller” holds for one of the three under the hairline. L7 drops from 294 px to its 250 px minimum. L4 already stands at its 304 px minimum and stays. L5 goes from 400 px to its 388 px minimum and is still wider than the wordmark above it, 295 px. The stage grows from 506 to 572 px tall. The phone form, which drops L5 under 400 px, is not drawn.",
   "findings": [
    "FE2-08"
+  ]
+ },
+ {
+  "id": "C6-keyline-floor",
+  "sketch_no": "I5",
+  "decision": "C6",
+  "move": 9,
+  "title": "The keyline’s floor: ampersand B in a 26 px hinge headline on Newsprint",
+  "today": [
+   {
+    "file": "img/20261209_C6-Keyline-26px-Today.webp",
+    "label": "Today: red B with its 1 px Charcoal keyline (DR-330)",
+    "px": [
+     2752,
+     1878
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C6-Keyline-26px-Proposed.webp",
+    "label": "Proposed: in H3 and smaller on Newsprint, B takes the headline’s ink",
+    "px": [
+     2752,
+     1878
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+   },
+   {
+    "file": "img/20261209_C6-Keyline-26px-Not-Recommended.webp",
+    "label": "Not recommended: 2.96 to 1 on Newsprint",
+    "px": [
+     2752,
+     1878
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; the first headline is true size"
+   }
+  ],
+  "caption": "Studio sketch. The floor by type style: the title and section styles keep the red B with its keyline; H3 and smaller take the headline’s ink on Newsprint and stay red on White and Charcoal. At 26 px on a phone today’s keyline leaves 28 percent of B’s pixels red and turns 48 percent Charcoal; at 44 px, where B stands 32 px, 54 percent stay red.",
+  "alt_today": "Today. The headline The records law & the answer. at 26 px on Newsprint at true size, at twice size, and its second line at eight times. The ampersand is red with a dark edge; enlarged, it is mostly dark outline with thin red inside. Below, the title and section headlines with red, edged ampersands, and the 26 px headline on White and on Charcoal with a plain red ampersand.",
+  "alt_proposed": "Proposed. The same headline at true size, at twice size and at eight times, its ampersand Charcoal like the words. Below, the title and section headlines keep red, edged ampersands, and the 26 px headline on White and on Charcoal keeps a plain red ampersand. A third picture, labeled Not recommended, shows the 26 px ampersand in plain red with no edge on Newsprint.",
+  "how_made": "The guide’s own headline function (stage_a_identity_s04.headline) with the guide’s tokens and fonts, run from the scratch copy: with its keyline, with red off, and with the keyline off, on Newsprint, White and Charcoal. Captured in headless Chromium at device scale 2; each picture sets the true-size cut and its nearest-neighbor enlargements, twice and eight times, on a labeled page.",
+  "fits": "Yes. Counted on the captures. At 26 px type B stands 18.9 px, from the 16 px master. With today’s keyline on a 2x screen, 28.2 percent of B’s ink pixels are red and 47.8 percent are Charcoal edge; on a 1x screen, 17.9 and 31.4 percent. With no keyline, 84.8 percent are red on a 2x screen. At 44 px type B stands 32.01 px and keeps the keyline: 54.3 percent red on a 2x screen, 45.0 percent on a 1x screen. At 56 px, 63.5 percent. By type style the floor needs no pixel figure: title and section keep red B with its keyline; H3, H4 and smaller take the headline’s ink on Newsprint. On White and Charcoal nothing changes, since Rule 04.3 gives B no keyline there. The eight-times view shows the second line alone: the whole headline at that scale is 1,524 px wide, wider than the board.",
+  "findings": [
+   "FE2-06"
+  ]
+ },
+ {
+  "id": "C3-lockup-master-files",
+  "sketch_no": "I3",
+  "decision": "C3",
+  "move": 9,
+  "title": "Master files for L4, L5, L6 and L7, each beside the lockup Rule 03.2’s sheet assembles today",
+  "today": [
+   {
+    "file": "img/20261209_C3-Lockups-L4-To-L7-Today.webp",
+    "label": "Today: each lockup as Rule 03.2’s sheet assembles it, at its minimum and at display size",
+    "px": [
+     2752,
+     3326
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; every lockup is true size"
+   }
+  ],
+  "proposed": [
+   {
+    "file": "img/20261209_C3-Lockups-L4-To-L7-Proposed.webp",
+    "label": "Proposed: each lockup placed from one master file, at the same sizes",
+    "px": [
+     2752,
+     3326
+    ],
+    "shown_at": "half its pixels: true size as a 2x screen draws it, 1,376 px wide; every lockup is true size"
+   }
+  ],
+  "caption": "Studio sketch. Seven files: L4, L5, L6 and one L7 for each pillar. Each holds the approved masters at the places Rule 03.2’s sheet gives them, with the hairline, the tagline and the pillar word inside the file as outlines. L4, L5 and L6 land within half a pixel of today’s assemblies at every size shown.",
+  "alt_today": "Today’s lockups as the guide builds them on the page. On Newsprint and on Charcoal: L4, the O & A monogram, a hairline and the tagline on two lines; L5, the wordmark over the tagline; L7, the wordmark, a hairline and a pillar word, for Connect, Explain, Track and Act. On Prussian, all in White: L6, the wordmark over the tagline at left and the lockmark at right.",
+  "alt_proposed": "The same lockups at the same sizes, each drawn from one proposed master file. They look the same as today’s; at the smallest size the L7 lockups are a few pixels narrower.",
+  "how_made": "Seven proposed masters written as SVG by a script from the figures in the guide’s own lockup functions (stage_a_identity_s03: l4, l5, l6, l7), with the approved masters nested inside: proposed-masters/20261209_L4-Monogram-And-Tagline-Proposed.svg, 20261209_L5-Wordmark-And-Tagline-Proposed.svg, 20261209_L6-Editorial-Signature-Proposed.svg and 20261209_L7-Section-Masthead-Explain, -Track, -Connect and -Act-Proposed.svg. The taglines are the re-exported outlines; each pillar word is outlined with fontTools from the guide’s Inter at weight 600, its letters placed where Chromium places the live word, kerning included. Today’s page calls the guide’s functions with the guide’s tokens; both pages share one layout and were captured in headless Chromium at device scale 2.",
+  "fits": "L4 (706.7 by 108 units), L5 (978.31 by 175.5) and L6 (1,400 by 300): yes. Measured on the two captures, each lockup’s ink box matches today’s assembly within 1 device pixel, half a CSS pixel, at its minimum (304, 388 and 884 px) and at display size. L7: yes at display size, where the two differ by the 1 px the CSS hairline adds to today’s assembly. Its files are 1,487.97 (Explain), 1,407.54 (Track), 1,550.9 (Connect) and 1,280.86 (Act) units wide by 108; with the pillar word at 13 px they stand 233.6, 221.0, 243.5 and 201.1 px wide, so the longest is 6.5 px under Rule 03.2’s 250 px, which rests on an estimate of each word’s width. What does not match at L7’s smallest size: today’s assembly draws the wordmark from the 24 px pixel master scaled down to 17 px tall, 2.5 px wider than the display master there, so the proposed files draw 1.5 to 3.5 px narrower. Rule 03.4 gives that height to the 16 px master on a 1x screen. One L7 file from the display master serves print, denser screens and any width from about 575 px; a 1x screen under that would need small masters of L7, as S1 and L3 have. Each hairline is a 1 px line that keeps its width at every size, centered on its place; today’s CSS hairline starts at its place, so the two sit half a pixel apart. L6’s lockmark is today’s display master in White; if C1 is approved it takes the smooth display master. Not drawn: the Prussian twins of L4, L5 and L7.",
+  "findings": [
+   "FE2-07",
+   "FE13-10"
   ]
  }
 ]
