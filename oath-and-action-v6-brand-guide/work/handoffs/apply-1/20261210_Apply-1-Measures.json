@@ -305,7 +305,7 @@
   "work/build/guide/shell/guide-shell.css": 94974,
   "work/build/guide/shell/guide-shell.js": 50780,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
-  "work/build/guide/specimens/s-26-opener.html": 11241,
+  "work/build/guide/specimens/s-26-opener.html": 11262,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
   "work/build/guide/specimens/s-26-5-failure.html": 2337
  },
@@ -1935,6 +1935,19 @@
      "path": "work/build/guide/shell/guide-shell.js",
      "before": 50397,
      "after": 50780
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T05:17:46Z",
+   "owner": "EC",
+   "label": "The opener's ratio keeps its ground in words, as the table's cell has it (the creative director's review, section 2, at the main session's word)",
+   "bytes": 21,
+   "files": [
+    {
+     "path": "work/build/guide/specimens/s-26-opener.html",
+     "before": 11241,
+     "after": 11262
     }
    ]
   }
