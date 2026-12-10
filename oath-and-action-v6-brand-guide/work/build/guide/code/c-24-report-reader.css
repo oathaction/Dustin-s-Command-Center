@@ -15,6 +15,7 @@
   stroke-linejoin: round;
 }
 .oa-spreads-h {
+  text-wrap: balance;
   margin: 0 0 var(--oa-space-100);
   font: var(--oa-type-h3);
   letter-spacing: var(--oa-type-h3-letter-spacing);
