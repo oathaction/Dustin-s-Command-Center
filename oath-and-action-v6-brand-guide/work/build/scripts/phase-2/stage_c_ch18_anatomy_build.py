@@ -1169,7 +1169,7 @@ def p24():
            # board 3, reply 12 (CR-S17): the code chip drops tabular figures, which widened the ID's hyphen
            (2, 'Code', 'The atlas ID, each figure at its own width, so the hyphen stays narrow'),
            (3, 'Edge', 'A hairline in the strong border color'),
-           (4, 'Target', 'As a link, at least 24 px tall'),
+           (4, 'Target', 'As a link, 44 px tall where the chip stands alone, and at least 24 px inside a sentence'),
            (5, 'As a link', 'It opens the record; its words keep a 1 px underline, 2 px under a pointer, as here')]
     return ['id-chip'], r, key, 'typed ID chips', '', False, '.oa-chip-row{padding:20px 0 24px}'
 

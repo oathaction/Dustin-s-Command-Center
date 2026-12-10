@@ -243,6 +243,16 @@ function PRUNE_ABOVE(top) {
     c.style.height = `${h}px`;
     emptied += 1;
   }
+  // Engineer W, added to the contract's text: an emptied box draws no record, so it drops the mark that says it holds an
+  // answer (the atlas test reads every [data-pathway-answer] as an answer drawn and asks it for its head and its last
+  // line), and it names no element that left with its content
+  for (const c of out) {
+    if (c.firstChild) continue;
+    c.removeAttribute('data-pathway-answer');
+    for (const a of ['aria-labelledby', 'aria-describedby', 'aria-controls']) {
+      if (c.hasAttribute(a) && !c.getAttribute(a).split(/\s+/).filter(Boolean).every((i) => document.getElementById(i))) c.removeAttribute(a);
+    }
+  }
   return { emptied, html: root.outerHTML };
 }
 

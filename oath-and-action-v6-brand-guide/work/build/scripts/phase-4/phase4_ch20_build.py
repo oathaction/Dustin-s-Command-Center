@@ -417,15 +417,13 @@ PAGES = {
             # Apply 2 (B09, FE1-05; the editor's W30): the hinge divider opens the last section under this label
             {'key': 'Step', 'label': 'What you can do', 'heading': 'See which districts your state has', 'blocks': [
                 {'p': 'Each state’s laws decide which kinds of special district it allows and what they may do.'},
-                # Apply 2 (FE3-22; the editor's W68) is typed and held: with W68's second sentence the step's Charcoal
-                # box runs eleven lines at 360 px and the section's opening screen reads 55.9 percent Newsprint, under
-                # Rule 20.9's 60 (the kit's export_checks.py). Nine lines pass. The words wait for the editor or the
-                # design director (my notes, Requests); until then the step keeps the sentence it had
-                # W68: 'Read your state’s summary, one for each state and the District of Columbia, in the Census '
-                #      'Bureau’s report {link}. Find your state, then the heading “Special District Governments”, which '
-                #      'describes each kind your state’s laws allow and the Census Bureau counts as a government.'
-                {'p': 'Read your state’s summary, one for each state and the District of Columbia, arranged by kind of '
-                      'government, in the Census Bureau’s report {link}.',
+                # Apply 2 (FE3-22; the editor's W71, in W68's place): W68 ran the step's Charcoal box to eleven lines at
+                # 360 px, where the section's opening screen read 55.9 percent Newsprint, under Rule 20.9's 60 (the kit's
+                # export_checks.py), so the editor cut it to one sentence. The link sits inside the sentence and the end
+                # mark follows its last word
+                {'p': 'Find your state, or the District of Columbia, in the Census Bureau’s report {link}, then the '
+                      'heading “Special District Governments”, which describes each kind your state’s laws allow and '
+                      'the Bureau counts as a government.',
                  'link': [ISD['title'], ISD['url']], 'link_kind': 'another-site', 'end_mark': True}]},
         ],
         'count_fact': {'figure': '5', 'line1': 'years between censuses of governments',
@@ -1056,12 +1054,14 @@ R['20.11'] = {
 }
 EXTRA_FILES = {
     'label': 'The pages and their files',
-    'caption': 'Each page, preview and icon this chapter shows, as a file in our exports, with its size.',
+    'caption': 'Each page, preview, icon and download this chapter shows, as a file in our exports, with its size.',
     'head': ['Application', 'File', 'Size'],
-    'alt': 'A table of the chapter’s export files: each application, its file name and its pixel size.',
+    'alt': 'A table of the chapter’s export files: each application, its file name and its size.',
     'apps': {'A04': 'Masthead and menu', 'A05': 'Footer', 'A06': 'Home page', 'A07': 'Article page', 'A08': 'Act page',
              'A09': 'Share preview', 'A10': 'Favicon set'},
-    'size_words': {'px': '{w} by {h} px', 'ico': '{sizes} px', 'svg': 'Any size', 'html': 'A working page'},
+    # Apply 2 (the editor's W73): a calendar file has no pixels, so its row prints its weight in Rule 18.14's form
+    'size_words': {'px': '{w} by {h} px', 'ico': '{sizes} px', 'svg': 'Any size', 'html': 'A working page',
+                   'ics': 'A calendar file, {size}'},
 }
 
 # the line above each row of frames: the width, the theme and the state each frame shows
@@ -1853,6 +1853,9 @@ def _size_words(f):
         return sw['svg']
     if f.endswith('.html'):
         return sw['html']
+    if f.endswith('.ics'):
+        # kilobytes of 1,000 bytes, rounded, and 1 KB at the least, as the page's own download row prints it
+        return sw['ics'].format(size=f'{max(1, round(p.stat().st_size / 1000))}' + NB + 'KB')
     return ''
 
 
@@ -1869,8 +1872,8 @@ def s20_files():
                    f'<td class="n" data-k="{h[2]}">{_size_words(f["file"])}</td></tr>' for f in files)
     html = (css(FILES) + '<div class="w"><table class="tb"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in h)
             + f'</tr></thead><tbody>{rows}</tbody></table></div>')
-    read = [man[-1]] + [EXPORTS / f['file'] for f in files                           # _size_words() reads PNG and ICO files
-            if f['file'].endswith(('.png', '.ico')) and (EXPORTS / f['file']).exists()]
+    read = [man[-1]] + [EXPORTS / f['file'] for f in files                     # _size_words() reads PNG, ICO and ICS files
+            if f['file'].endswith(('.png', '.ico', '.ics')) and (EXPORTS / f['file']).exists()]
     return spec('s-20-files', html, None, EXTRA_FILES['alt'], kit_inputs=read,
                 notes='Read from the kit’s exports manifest; each size read from its file.')
 
