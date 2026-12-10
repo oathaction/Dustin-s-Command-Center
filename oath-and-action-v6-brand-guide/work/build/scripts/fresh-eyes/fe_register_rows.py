@@ -77,6 +77,49 @@ for k in ['FE2-09', 'FE2-12', 'FE2-13', 'FE2-14', 'FE2-15', 'FE2-26', 'FE3-20', 
           'FE6-23', 'FE6-25', 'FE6-28', 'FE6-29', 'FE7-14', 'FE7-17', 'FE8-10', 'FE8-18', 'FE10-03', 'FE10-04', 'FE10-14', 'FE10-15', 'FE10-17',
           'FE10-21', 'FE11-07', 'FE11-09', 'FE12-11', 'FE13-03', 'FE13-06', 'FE13-07', 'FE13-09', 'FE13-18']:
     APPLY1[k] = MADE
+# Apply 2's outcomes, December 10 (DR-466, DR-478 to DR-484): a row named here takes this status over APPLY1's and the maps above
+MADE2 = 'Made in Apply 2, December 10'
+APPLY2 = {
+    # the named decisions
+    'FE-B01': MADE2,
+    'FE-B02': MADE2 + ', on every page that draws the site’s masthead and footer (DR-480)',
+    'FE-B03': MADE2 + ', in commits of its own (DR-482): the About page with its four labeled slots (DR-479) and the footer’s list on every page',
+    'FE-B04': MADE2,
+    'FE-B05': 'Made in Apply 2 in part: every card, slide, photo and document page carries the wordmark but two; the chart card keeps “Chart: Oath & Action” and the lockmark, since its foot is the chart kit’s drawing (DD2-1, chat 17 if Dustin wants it), and TikTok’s chart photo keeps the lockmark alone, by the design director’s L4 (A2-ES-2)',
+    'FE-B06': MADE2 + '; the upright end frame’s wordmark is 56 px tall where the finding gave 64 px, to keep its clear space, and no size holds in YouTube’s 168 px column (DD2-4)',
+    'FE-B07': MADE2 + '; the end frame’s docket number is shown and not spoken, a question for Dustin on the Apply 2 board (A2-ED-8, the accessibility lead’s R31)',
+    'FE-B08': MADE2,
+    'FE-B09': MADE2 + '; the comment panel stands under the section’s heading, before the six steps, by the design director’s L1 (A2-EW-1), with the calendar file as a new export',
+    'FE-B10': MADE2 + ', with the locator at every width (DR-478); Rule 12.7’s “Place” row waits on Dustin’s word on the Apply 2 board, and Apply 3 makes it on his yes (A2-DV-6)',
+    'FE-B12': 'Made: Apply 1 made the vocabulary sheet’s fifth part, the eleventh question, the new plate, the opener’s pair and the word fixes in chapters 11, 15 and 24 (DR-470); Apply 2 made “The atlas’s words” on A16 and the stepper’s step 1, December 10',
+    'FE-B16': MADE2,
+    'FE-B18': 'Made in part: Apply 1 made H12’s three sentences, the tracker’s name and deck in chapter 01, chart S30’s labels and chart S02’s note; Apply 2 made the tracker’s name and deck on A06, the sentence on how the bill came to hold both parts, and DR-477’s short titles in chapters 01, 02 and 20 and for S. 146 on the carousel; charts S01, S61 and S62 take theirs in chat 17 (DR-477, A2-ED-1)',
+    'FE-B19': 'Made in part: Apply 1 made chart S27’s title and first note; Apply 2 made S10’s and S39’s titles in one form and S76’s note with the LinkedIn card (DR-481); S106’s reading guide goes to Apply 3 and S25’s title to chat 17, and S39’s length, S10’s alt, S76’s unit and S38’s title wait for chat 17’s title pass (A2-DV-1 to A2-DV-3, A2-DV-7)',
+    'FE-B20': 'Made in Apply 2 as a labeled slot inside B03’s About page (DR-479); the editor’s own words go in at relaunch',
+    'FE-B23': 'Made in Apply 2 in part: the figure, the chart card’s taller plot on the card alone, the story, the heads and two of the three headlines are made; the share image keeps today’s three lines (A2-ED-3), S95’s chapter 14 plate and its card stay drawn two ways and FE5-03’s key words wait for chat 17 (A2-DV-4, A2-DV-5), and the comparison is left out by DR-466 (A2-ES-4)',
+    'FE-B31': MADE2,
+    'FE-B32': MADE2 + ', as rules, frames, cue files and a transcript; no video is made',
+    'FE-B38': 'Built in Apply 2, waiting on Dustin’s word on its board',
+    # the rows Apply 1 passed on
+    'FE12-17': MADE2,
+    'FE10-13': 'Made in Apply 2 in part: the ID chip takes a 44 px target where it stands alone and keeps its own 24 px inside a sentence (Rule 18.24, the accessibility lead’s R18); the chart’s disclosure row goes to chat 17 (A2-EA-3)',
+    'FE13-17': MADE2 + ': one legend line serves two notes, the graphics-safe line stands inside its box on A38’s wide frames, and the story’s foot is mended in the guide’s frame (A1-EC-1 to A1-EC-3)',
+    'FE13-04': 'Made: the builders line in Apply 1; the two producer file types and the README’s two recipes in Apply 2 (DR-379). A chart whose phone form stands over 358 px gets no still, a chart kit question for chat 17 (A2-ES-7)',
+    # package A inside the web, atlas, email, social and video exports
+    'FE3-02': MADE2 + '; the comment panel stands before the six steps, by the design director’s L1 (A2-EW-1)',
+    'FE3-19': 'Made in Apply 2 in part: the working email’s headline is made; the lead before the copyable source is left out by the creative director’s verdict, and nothing is left to make (A2-ES-3)',
+    'FE3-22': MADE2 + '; the article’s step takes the editor’s shorter form (W71), so its box holds nine lines at 360 px (A2-EW-2)',
+    'FE4-14': 'Made in Apply 2 in part: photo 4’s head is made; photo 3 takes FE9-06’s head in place of the question, since its body defines a margin of error (the editor’s call), and nothing is left to make',
+    'FE5-11': MADE2 + ', with “stronger” and “fainter” where the finding said “dark” and “gray”, so the key holds in both themes',
+    'FE5-20': 'Made in Apply 2 in part: the glosses are made; the read-aloud line’s chip order (part 2) goes to Dustin by name on the Apply 2 board (A2-EA-1)',
+    'FE6-18': MADE2 + ', in FE10-07’s form (the accessibility lead’s R11)',
+    'FE10-06': MADE2 + '; one more broken reference, in the report page’s frames, stood at the start and goes to Apply 3 (A2-EW-4)',
+    'FE10-20': MADE2 + '; a tab’s title cannot carry the mark (A2-EW-3, closed by R12.6)',
+    'FE12-14': 'Made in Apply 2 in part: the status line takes the record’s short form; the drawn state of step 2, with its label “never happened”, stays as approved at Gate 4 until Dustin’s word (RL2-2, D5-278)',
+}
+for k in ['FE1-04', 'FE1-13', 'FE3-06', 'FE3-13', 'FE3-16', 'FE4-08', 'FE4-11', 'FE4-19', 'FE6-06', 'FE6-11', 'FE6-12', 'FE6-20', 'FE6-21', 'FE7-15',
+          'FE9-03', 'FE9-12', 'FE10-05', 'FE10-07', 'FE10-16', 'FE10-19', 'FE12-04', 'FE12-05', 'FE12-15']:
+    APPLY2[k] = MADE2
 
 
 def cell(s, n=260):
@@ -107,7 +150,7 @@ def main():
             f0 = d['findings'][v['members'][0]]
             today, prop = cell(f0['meets'], 240), cell(f0['elevation'], 240)
         L.append(f'| FE-{b} | Fresh-eyes panel: {", ".join(v["members"])} | {cell(v["names"], 200)} | {cell(today)} | {cell(v["title"] + ". " + prop, 300)} | '
-                 f'{answered(b)[0]} | {APPLY1.get("FE-" + b, answered(b)[1])} |')
+                 f'{answered(b)[0]} | {APPLY2.get("FE-" + b, APPLY1.get("FE-" + b, answered(b)[1]))} |')
     L += ['', '### The findings outside the named decisions', '', '| Code | Source | Where | What is wrong | Suggested fix | Why not made | Status |', '|---|---|---|---|---|---|---|']
     for i in sorted(d['findings'], key=key):
         f = d['findings'][i]
@@ -117,7 +160,7 @@ def main():
         who = i.split('-')[0]
         why = WHY.get(o) or f['note']
         status = HOLD[f['bundle']] if o == 'H' else STATUS[o]
-        status = APPLY1.get(i, status)
+        status = APPLY2.get(i, APPLY1.get(i, status))
         L.append(f'| {i} | Fresh-eyes panel, the {ROLE[who]} | {cell(f["where"], 150)} | {cell(f["meets"], 220)} | {cell(f["note"] or f["elevation"], 240)} | {cell(why, 240)} | {status} |')
     L += ['', '### The register analyst’s triage of the 381 rows that stood before this review', '',
           'FE13 gave each standing row one outcome, with its proof or reason and a decision number: 99 already fixed, 35 to elevate now (they feed FE13-01 to FE13-19 above), 142 for the finishing pass, 74 to decline and 31 that need Dustin’s word, 18 of them the relaunch checklist. '

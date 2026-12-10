@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "work/boards/apply-2/board-data.json"
 
 D = {
- "reply_line": "Apply 2 board: by name, B38 as built: yes; Rule 12.7’s Place row takes the new words: yes; the docket number: the voice points to it at 65 seconds; the read-aloud line names the variable first: yes.",
+ "reply_line": "Apply 2 board: by name, B38 as built: yes; Rule 12.7’s Place row takes the new words: yes; the docket number: spoken, at 69 seconds; the read-aloud line names the variable first: yes.",
  "intro": "Apply 2 made your fresh-eyes answers in the kit’s screens: the website, the atlas, email, social and video, with the report reader in chapter 24. Every decision is built but the three parts listed under what a rule stopped. Four things need your word by name, and one reply line takes the studio’s pick on all four.",
  "asks": [
   {"title": "1. The report reader as built (B38)",
@@ -26,9 +26,9 @@ D = {
    "recommend": "Yes. A rule that says the opposite of what the pages do is a fault.",
    "reply": "Rule 12.7’s Place row takes the new words: yes"},
   {"title": "3. The end frame’s docket number is shown and never spoken (B07)",
-   "body": "The end frame prints “Go to Regulations.gov, docket USBC-2026-0760.” The trimmed script does not say the number, and it dropped the finding’s line that pointed to it. The transcript prints the number, which meets one criterion; a viewer who cannot see the frame still misses it, which the accessibility lead rates a Must (WCAG 1.2.5, level AA). Three courses. (a) The voice says the number: 183 words and 69 seconds. (b) The voice points to it, “The docket number is on screen and in the description.”: 182 words, which holds 65 seconds only if the editor cuts nine words elsewhere, and otherwise runs 69 seconds. (c) It stays as built. Either mend is one short turn in Apply 3.",
-   "recommend": "Course (b) at 65 seconds, with nine words cut by the editor and read by the research lead. It keeps the length you chose. The accessibility lead’s own pick is (a).",
-   "reply": "the docket number: the voice points to it at 65 seconds"},
+   "body": "The end frame prints “Go to Regulations.gov, docket USBC-2026-0760.” The trimmed script does not say the number, and it dropped the finding’s line that pointed to it. The transcript prints the number, which meets WCAG 1.2.3 at Level A. A viewer who cannot see the frame still misses it, which the accessibility lead rates a Must: WCAG 1.2.5 at Level AA, the guide’s own target, asks that the soundtrack carry on-screen text a viewer needs. Three courses. (a) The voice says the number: 183 words and 69 seconds at the rule’s pace. This meets Level AA. It can hold 65 seconds only if a shorter form of the sentence that gives the step its reason takes the place of today’s. (b) The voice points to it, “The docket number is on screen and in the description.”: 182 words. This meets Level A alone, and it too needs 69 seconds or nine words cut elsewhere. (c) It stays as built. Either mend is one short turn in Apply 3.",
+   "recommend": "Course (a) at 69 seconds. It is the one course that meets the guide’s own standard, and no approved sentence leaves the script. It changes the 65 seconds you chose for the cut (DR-466) by four seconds, which is why it is asked by name. The accessibility lead and the creative director both pick (a).",
+   "reply": "the docket number: spoken, at 69 seconds"},
   {"title": "4. The loop page’s read-aloud line names the variable first (FE5-20, part 2)",
    "body": "The line reads today: “Start with Variable D2, “Presidential action without new legislation”, rising.” The finding would set the name first and the chip in parentheses. That is an exception to Rules 13.9 and 21.6, which both set the name after the chip, so the creative director moved it to you by name. Nothing is built. The chat that next opens the atlas pages makes it on your yes.",
    "recommend": "Yes. The line is written to be read aloud, and a name heard first is plainer than a code heard first.",
@@ -49,7 +49,7 @@ D = {
   {"title": "One pace, 160 words a minute or fewer (B32)", "body": "It is the low end of the BBC’s published 160 to 180. The figures 150 and 1.5 seconds have no published source and do not print. The sound level row prints with no figure, since no platform publishes a target."},
  ],
  "the_record_changed": [
-  {"title": "“Step 2, the hearing, never happened.” does not print for H.R. 7008", "body": "No hearing was held on the bill, which was marked up two days after it was filed. The committee’s own report says a hearing on the subject, held November 19, 2025, was used to develop it. The status line reads “Step 2: no hearing was held on the bill.”, and the tracker’s notes carry the November hearing with its source. The tracker’s drawn state for step 2, approved at Gate 4, stands; name it if you want it reopened (register row RL2-2)."},
+  {"title": "The sentence “Step 2, the hearing, never happened.” is not added to H.R. 7008’s status line", "body": "The tracker’s own state label still prints in the open list of steps, as “Step 2, Hearing: never happened.”, since that label is the drawn state approved at Gate 4. No hearing was held on the bill, which was marked up two days after it was filed. The committee’s own report says a hearing on the subject, held November 19, 2025, was used to develop it. The status line reads “Step 2: no hearing was held on the bill.”, and the tracker’s notes carry the November hearing with its source. The tracker’s drawn state for step 2, approved at Gate 4, stands; name it if you want it reopened (register row RL2-2)."},
   {"title": "The carousel’s “never happened” for S. 146 gains “on this bill”", "body": "The House companion bill, H.R. 633, had a subcommittee hearing and a committee vote of 49 to 1."},
   {"title": "The law’s two sentences on the carousel take the record’s words", "body": "The slides now say the crime is to knowingly publish an intimate image online, and that a platform has 48 hours to remove one after a valid request."},
   {"title": "“Surveys often show more voting than ballots do.”", "body": "The script’s earlier sentence held only as a tendency: for 2020 and 2024 the survey’s count stands below the Clerk of the House’s count of votes for president."},
@@ -84,8 +84,28 @@ D = {
   {"title": "To Apply 3", "body": "Rule 12.7’s row and the docket number’s mend, on your answers; the hatch reference in the report renderer; the reader’s strip on a dark stage; the first labels on the brief, the explainer and the poster (B11); chart S106’s reading guide; the four-width check; version 22."},
   {"title": "To chat 17", "body": "S39’s title length; the key words on S19 and S95; a wordmark on the chart card, if you want one; S62’s notes on the House companion bill; the FDA rule’s effective date on chart S66; S17’s count of public laws; “individual stocks” at the data refresh; the read-aloud line, on your answer."},
  ],
- "tested": [],
- "not_tested": [],
+ "tested": [
+  {"title": "The strict build", "body": "__BUILD__"},
+  {"title": "A clean copy of the closing commit", "body": "__CLEAN__"},
+  {"title": "The quick check", "body": "__QUICK__"},
+  {"title": "The kit’s own checks", "body": "Every kit build of chapters 20 to 25 ran with 0 faults in the closing run. The screen check reads every view inside Rule 20.9. The dimension checks pass 311 of 311. The atlas test passes 1,408 of 1,408, and its self-test catches its planted faults."},
+  {"title": "The closing checks", "body": "Ten web and atlas pages, the working email, the transcript and the report reader pass: axe, a keyboard walk, the menu, and the theme switch in its new place. One known failure stands: a hatch reference in the report renderer, broken since before this chat and Apply 3’s to mend."},
+  {"title": "The exports against the commit this chat started on", "body": "Of 220 files, 86 the same byte for byte, 107 moved and 27 new. Every file of chapters 24 and 25 and the studio samples is the same."},
+  {"title": "The text diff of the built page", "body": "128 changed units, each mapped by the clerk to the finding, decision or answer that made it."},
+  {"title": "The accessibility lead’s check", "body": "axe and a keyboard walk on the ten web and atlas pages and the About page at 1440 and 390 px in both themes, the transcript, and the reader at three widths. axe finds nothing on any of them."},
+  {"title": "The facts", "body": "The research lead read 39 primary records and then read the built pages against them: the About page’s eighteen quoted lines, the Act page, the carousel, the trimmed script and the chart’s build frames."},
+  {"title": "This board", "body": "__BOARD__"},
+ ],
+ "not_tested": [
+  {"title": "Any real reader", "body": "No one outside the studio has seen this work (DR-202). Every audience reading is simulated."},
+  {"title": "Motion and sound", "body": "No video exists. The video’s rules, frames, cue files and transcript were read; nothing was seen in motion or heard."},
+  {"title": "Other browsers and assistive tools", "body": "Chromium alone. No Safari, no Firefox, no screen reader, no real phone, no mail app."},
+  {"title": "The four-width guide check", "body": "The quick check reads 1440 and 390 px. The full check at four widths is Apply 3’s, on version 22."},
+  {"title": "The guide page in the dark theme", "body": "The guide’s own page is light only. The 20-page reader in dark was probed by script; the code set’s dark stage is the one built dark state seen."},
+  {"title": "Pictures by eye", "body": "The creative director opened 125 of the board’s 220 pictures and no browser. The engineers proved most pictures by the kit’s checks and by pixel compares, and opened some by eye."},
+  {"title": "The recipes in the kit’s README", "body": "No producer has followed the two new recipes cold."},
+  {"title": "A build with the About page’s plate switched off", "body": "The switch was run in memory only."},
+ ],
 }
 
 if __name__ == "__main__":
