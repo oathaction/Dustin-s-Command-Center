@@ -1123,11 +1123,11 @@
     "shown_at": "half its pixels: true size, 390 by 780 px"
    }
   ],
-  "caption": "Studio sketch. The title stops at its first finding, 20 words where today’s runs 31, and takes four lines where today’s takes six. The measure line stops at the measure and takes four lines where today’s takes eight; its sentence on the window opens the notes, unchanged, and “Of the 37 largest in January 2022, 33 shrank.” follows it. The drawing rises 142 px, and the first bar stands at 501 px where today it stands at 643 px. The words are FE5-01’s and FE5-02’s. Each moved title comes to you again on Phase 5 board 1.",
+  "caption": "Studio sketch. The title stops at its first finding, 21 words where today’s runs 31, and takes four lines where today’s takes six. The measure line stops at the measure and takes four lines where today’s takes eight; its sentence on the window opens the notes, unchanged, and “Of the 37 largest in January 2022, 33 shrank.” follows it. The drawing rises 142 px, and the first bar stands at 501 px where today it stands at 643 px. The words are FE5-01’s and FE5-02’s. Each moved title comes to you again on Phase 5 board 1.",
   "alt_today": "Today’s chart S25 at 390 px: a label, a six-line title, an eight-line measure line and a three-line reading guide. The first bar, Defense, starts near the foot of the screen.",
   "alt_proposed": "The same chart with a four-line title and a four-line measure line. The scale and seven bars show on the first screen, from Defense at minus 73,248 to Agriculture at minus 5,887.",
   "how_made": "Chart S25’s spec changed in the scratch copy (its title, its measure line and its first two notes), then drawn by the chart kit’s own command at 390 px: 0 faults before and after. Captured from the chart kit’s page at device scale 2.",
-  "fits": "Yes, with one measure over the finding’s aim: the cut title runs 20 words, at the limit the report now sets and four over the aim of 16.",
+  "fits": "In part. The drawing rises as the finding intends, and the chart kit finds no fault. The cut title runs 21 words, one over the limit of 20 the report now sets and five over its aim of 16, so this title needs one more cut before it passes the proposed row.",
   "findings": [
    "FE5-01",
    "FE5-02"
