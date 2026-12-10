@@ -147,7 +147,8 @@ def cmd_page(a):
         warn = [str(x) for x in rep.get("warning_lines", [])][:40] or [l for l in r.stdout.splitlines() if "warning" in l.lower()][:40]
         print("\n".join(warn) or r.stdout[-2000:])
     if net > d_stop():
-        print(f"STOP: the net total passes {STOP_NET:,} bytes; report before going on (the report's section 7)")
+        print(f"PAST {STOP_NET:,}: the net total is over the line the report's section 7 set. Report the figure. "
+              f"Since DR-483 (December 10) nothing approved is cut or held for size, so this no longer stops work")
     sys.exit(r.returncode)
 
 

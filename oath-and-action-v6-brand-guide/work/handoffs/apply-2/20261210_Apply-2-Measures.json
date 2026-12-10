@@ -1250,6 +1250,37 @@
     "26": -137
    },
    "parts_moved": {}
+  },
+  {
+   "time": "2026-12-10T17:37:30Z",
+   "label": "after EW's main build, EA done, B38 complete",
+   "commit": "595e68f2",
+   "exit": 1,
+   "warnings": 94,
+   "rules": 466,
+   "specimens_placed": 889,
+   "page_bytes": 15562579,
+   "net_bytes": 162426,
+   "under_16_mb": 437421,
+   "chapters_moved": {
+    "01": 287,
+    "02": 186,
+    "08": 455,
+    "12": 217,
+    "14": 145,
+    "16": 243,
+    "17": 911,
+    "18": 7727,
+    "20": 42616,
+    "21": 31755,
+    "22": 37,
+    "23": 30898,
+    "24": 27092,
+    "26": -137
+   },
+   "parts_moved": {
+    "head and shell": 360
+   }
   }
  ]
 }
