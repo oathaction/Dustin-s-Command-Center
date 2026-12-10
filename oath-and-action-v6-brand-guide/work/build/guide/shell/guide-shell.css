@@ -209,28 +209,39 @@ main:focus { outline: none }
 .cover-purpose { margin: var(--oa-space-300) 0 0; font: var(--oa-type-intro); max-width: var(--oa-layout-measure-intro-max) }
 .cover-start { margin: auto 0 0; padding-top: var(--oa-space-800); display: flex; flex-wrap: wrap; gap: 0 var(--oa-space-400) }
 .cover-start a { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); font: var(--oa-type-ui) }
-/* Apply 1 (B15, FE1-11; the design director's spec 4): ampersand B, cropped, as Rule 04.8 allows a cover. From 90em it
-   stands at the cover's right edge, 26rem tall (the cover wordmark's width), on the 2 px rule that opens Contents,
-   which is the frame: three quarters of its height above the rule and the lowest quarter, 6.5rem, cut by it. The
-   wrapper makes the cut, so the cover clips nothing else. The cut is at the foot alone, so the beak is whole. Under
-   90em the paragraph and B have no room for one line between them, and B does not draw.
-   Fix turn (the creative director's M2 and S1). M2: from 90em the links stand 16 px under the paragraph's box where
-   64 stood, and the cover's foot 8 px under the links where 48 stood, so the Contents rule and B rise 88 px and B's
-   top shows on a 1440 by 900 px first screen. S1: the master's box ends at the foot serif, which the cut removes, and
-   above the cut the ink ends 9.15 units short of it (the bar's end, x 84.14 of 93.29, in a box 102.69 units tall).
-   The drawing moves right by that much of its 26rem inside the frame, which cuts the empty strip, so the frame is
-   as wide as the ink and the ink ends on the rule's right end. Nothing passes the column, at any text size. */
+/* Apply 1 (B15, FE1-11; the design director's spec 4, amended in turn 3 for the creative director's M2, S1 and S2):
+   ampersand B, cropped, as Rule 04.8 allows a cover. It stands at the cover's right edge on the 2 px rule that opens
+   Contents, which is the frame: three quarters of its height above the rule and the lowest quarter cut by it. The
+   wrapper makes the cut, so the cover clips nothing else, and the cut is at the foot alone, so the beak is whole.
+   From 90em B is 26rem tall, the cover wordmark's width, in a frame of 19.5rem. From 64em to 89.99em it is 15.5rem
+   tall in a frame of 11.625rem (S2). Under 64em it does not draw. The frame's foot stays on the rule: its bottom is
+   always the gap between the cover and Contents at that width, 104 px under 90em and 64 px from it.
+   M2, from 90em: the links stand 16 px under the paragraph's box where 64 stood, and Contents stands 64 px under the
+   cover where 104 stood (the line under the shared rule for section openers, below), so the rule and B rise 88 px and
+   79 px of B show on a 1440 by 900 px first screen. The cover keeps its bottom padding, so on a window taller than the
+   cover the links stay 47 px above the window's foot.
+   S1: the master's box ends at the tail, which the cut removes, and above the cut the ink ends at x 84.14 of 93.29.
+   The spec moves the frame right by that strip, 2.317rem at 26rem and 1.381rem at 15.5rem. Here the drawing moves by
+   the same figures inside a frame that stays on the column's edge, and the frame cuts the empty strip: the ink lands
+   on the same pixels, with its end on the rule's right end, and nothing passes the column. A frame moved into the
+   page margin scrolls the page sideways once the root's text is doubled, since the shift grows and the margin does
+   not: 4 px at 1024 px, which the guide check's larger-text test fails. */
 .cover { position: relative }
 .cover-amp { display: none }
+@media (min-width: 64em) {
+  .cover-amp { display: block; position: absolute; right: 0; bottom: calc(-1 * var(--oa-space-1300)); height: 11.625rem; overflow: hidden; color: var(--ink); pointer-events: none }
+  .cover-amp svg { display: block; width: auto; height: 15.5rem; margin-right: -1.381rem }
+}
 @media (min-width: 90em) {
-  .cover { padding-bottom: var(--oa-space-100) }
   .cover-start { padding-top: var(--oa-space-200) }
-  .cover-amp { display: block; position: absolute; right: 0; bottom: calc(-1 * var(--oa-space-1300)); height: 19.5rem; overflow: hidden; color: var(--ink); pointer-events: none }
-  .cover-amp svg { display: block; width: auto; height: 26rem; margin-right: calc(-26rem * 9.15 / 102.69) }
+  .cover-amp { bottom: calc(-1 * var(--oa-space-800)); height: 19.5rem }
+  .cover-amp svg { height: 26rem; margin-right: -2.317rem }
 }
 
 /* ---------------------------------------------------------------- Section openers */
 .contents, .start, .part, .chapter, .appendix { margin-top: var(--oa-space-1300) }
+/* Apply 1, fix turn (M2; spec 4, amended): from 90em Contents stands 64 px under the cover. It follows the shared rule so it wins. */
+@media (min-width: 90em) { .contents { margin-top: var(--oa-space-800) } }
 .ch-head { border-top: var(--oa-border-width-rule) solid var(--rule-strong); padding-top: var(--oa-space-150) }
 .loc-line { margin: 0; font: var(--oa-type-caption); color: var(--ink-2) }
 .loc-line a { color: var(--ink) }
@@ -933,10 +944,11 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 /* Fix turn (the accessibility lead's check 2.3): the panel no longer carries hidden, which kept its status region out
    of the accessibility tree until the first key. It is in the page from the start. Closed, it is a box of no height
    that draws nothing: its list and hint are not drawn, and its status line is clipped to 1 px, as .vh clips, so a
-   screen reader holds the region before its words arrive. The script opens it with is-open. */
-.find-panel { position: absolute; top: calc(100% + var(--oa-space-100)); right: 0; z-index: 1; width: min(30rem, calc(100vw - 2 * var(--m)));
-  max-height: calc(100vh - var(--head-h) - var(--oa-space-300)); overflow-y: auto; overscroll-behavior: contain }
-.find-panel.is-open { padding: var(--oa-space-200); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong) }
+   screen reader holds the region before its words arrive. The script opens it with is-open. It scrolls only while it
+   is open: a closed box of no height that could scroll is a scrolling region no key reaches, which axe reports. */
+.find-panel { position: absolute; top: calc(100% + var(--oa-space-100)); right: 0; z-index: 1; width: min(30rem, calc(100vw - 2 * var(--m))) }
+.find-panel.is-open { max-height: calc(100vh - var(--head-h) - var(--oa-space-300)); overflow-y: auto; overscroll-behavior: contain; padding: var(--oa-space-200);
+  border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong) }
 .find-panel:not(.is-open) > :not(.find-status) { display: none }
 .find-panel .find-list a { display: flex; gap: var(--oa-space-100); align-items: baseline; min-height: var(--oa-size-target-touch);
   padding: calc(var(--oa-space-100) + 2px) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline);

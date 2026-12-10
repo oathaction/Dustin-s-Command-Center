@@ -302,8 +302,8 @@
   "work/handoffs/phase-2/20261106_Stage-A-Systems-Measurements.json": 86399,
   "work/build/guide/specimens/s-11-16-correct.html": 6954,
   "work/build/guide/specimens/s-11-16-failure.html": 4120,
-  "work/build/guide/shell/guide-shell.css": 91571,
-  "work/build/guide/shell/guide-shell.js": 50397,
+  "work/build/guide/shell/guide-shell.css": 94974,
+  "work/build/guide/shell/guide-shell.js": 50780,
   "work/build/guide/shell/fixtures/where-to-start-demo.json": 2144,
   "work/build/guide/specimens/s-26-opener.html": 11241,
   "work/build/guide/specimens/s-26-5-correct.html": 4453,
@@ -1917,6 +1917,24 @@
      "path": "work/build/guide/specimens/manifest-systems.json",
      "before": 91282,
      "after": 90937
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T05:09:30Z",
+   "owner": "ES",
+   "label": "the fix turn in the shell's two source files, comments included: M1 (the masthead's first row 8 px down), M2, S1 and S2 (the cover as spec 4 amended), L3 with the accessibility lead's 1.2 (the skip link hugs its words, 24 px tall), S3 (the no-match line), check 2.3 (the search panel in the page from the start)",
+   "bytes": 3786,
+   "files": [
+    {
+     "path": "work/build/guide/shell/guide-shell.css",
+     "before": 91571,
+     "after": 94974
+    },
+    {
+     "path": "work/build/guide/shell/guide-shell.js",
+     "before": 50397,
+     "after": 50780
     }
    ]
   }

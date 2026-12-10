@@ -240,7 +240,7 @@ B37 comes to 10,398 bytes in its files, where its three findings said about 5,20
 - The accessibility lead's 7.5 (the editor's entry 44): the opener's description is one sentence from the start, and the script no longer writes it: -288 bytes in 2 changed file(s) of 2 named (EC)
 - The accessibility lead's 8.3 (the editor's entry 48): a description of its own for each of chapter 11's four tables: -345 bytes in 1 changed file(s) of 1 named (EC)
 
-The fix turn comes to +567 bytes in my files over its seventeen changes. On the page, no figure but the ones named changed, and no plate lost a shared style block (`a1/EC/tools/fig_bytes.py` before and after each group).
+The fix turn comes to +567 bytes in my files over its thirteen rows. On the page, no figure but the ones named changed, and no plate lost a shared style block (`a1/EC/tools/fig_bytes.py` before and after each group).
 
 FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320. The ranking is 1,000 bytes of script (it orders rows and groups and restores both), the line and its style 400, and the status line's margin 150.
 
@@ -301,6 +301,17 @@ FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320.
 - B37, axe-core 4.10.2 on the opener in four states (as it opens, four lines, no token, after a refusal), on Rule 26.5's two plates and on the table after a refused copy, at 1440 px: no violation. One item it could not judge, the contrast of 15 names in the table whose ground it could not find; the three new ones measure Deep Stone on the plate's Newsprint.
 - B37, per-figure bytes on the page before and after (`a1/EC/tools/fig_bytes.py`): four chapter 26 figures changed and no other; the two Rule 26.5 plates carry the same style bytes as before.
 
+- The fix turn, in Chromium on my scratch builds of 04:25 to 04:42 UTC:
+  - L1, L2, L5 and entry 41 at 1440, 1024, 390 and 360 px (`a1/EC/fix.json`), as the status line gives them; the table of marks at 1440 px measured the same on the builds before and after L2.
+  - The opener after every change of the turn, at 1440 and 390 px (`a1/EC/b37-1440.json`, `b37-390.json`): all 104 choices read as `tokens.json` says, with the lead line for two to four tokens, each such line opening with its name, the swatch inside the hold on the color's first word and the contrast in a hold of its own; the no-token line in its four places; "Red" under Emphasis; no option word wider than its field; 270 px tall at 1440 px and 525 px at 390 px as it opens. No page error.
+  - The line over the fields and the description (`a1/EC/al.json`): the opening line with the invitation, the line after a change, and the editor's one sentence as the description before and after a change, at 1440, 390 and 360 px.
+  - The page's text doubled (root size 32 px) at 390 and 360 px, in three states (as it opens, four lines, the longest names): the measures in the status line. Pictures `doubled-text-390.png` and `doubled-text-360.png`.
+  - Copy's lines at 1440, 390 and 360 px, allowed and refused, before S6 landed (`a1/EC/s7.json`): each name in `code` at 14 px, whole where it fits, broken after a hyphen only where wider than its line; no sideways scroll; the clipboard, the selection and focus as before. The count line after a search holds no `code`.
+  - Chapter 19 at 1440 px: the chosen filter is named "All" in the accessibility tree, the status and the tile read "Met", and the three marks compute to `"✓" / ""`; the iPhone step, the Windows heading and the matrix's description read as the editor gave them.
+  - Chapter 11's four tables at 1440 px: each stage's description is the editor's short sentence, each caption is the long one, and the rows and columns count as the sentences say.
+  - axe-core 4.10.2 at 1440 px on the opener in four states, Rule 26.5's two plates, the token table after a refused copy, `s-19-opener`, `s-19-devices`, `s-19-matrix`, `s-11-steps`, `s-11-marks-drawn` and `s-11-ballot-steps`: no violation. It could not judge the contrast of 14 names in the token table and 5 in the table of marks.
+  - Per-figure bytes after each group of changes: only the figures I name changed, and no plate lost a shared style block.
+
 ## Not tested
 
 - Chapters 11 and 19 at 390, 1024 and 360 px after B14 and FE13-07; the six tracker plates with a screen reader; axe on any of my changed plates (the guide check is the main session's to run).
@@ -308,6 +319,7 @@ FE6-29 runs over its estimate: 1,623 bytes net where the finding said about 320.
 - FE13-19 at 1024 and 360 px on the built plate (measured there only as injected variants, before the final form was written).
 - The token table's ranking with a screen reader, and Copy after a ranked search (B37 changes Copy next).
 - 1024 and 360 px for chapter 26's changes before B37. For B37 at those two widths I measured the opener's layout and the table's sentence and no more: not every choice, not Copy.
+- The fix turn: axe on `s-19-criteria` and `s-11-court-steps` (my run reached its time limit on the criteria plate, twice; the accessibility lead ran axe on all five chapter 19 plates on the 03:59 UTC build). The eight folds' new summary in a browser: it is five fewer bytes of words in a control that was probed before. Chapters 19 and 11's changes at 390 px. The opener's doubled text at 1440 px.
 - B37 with a screen reader: how the selects, the answer lines and Copy's line are spoken, and whether a line added for a choice is announced the first time. With a real keyboard: I drove the selects with change events and pressed Copy with a script's click. On a phone's own picker. On Windows, where a closed select changes on each arrow key (R11, item 5).
 - B37 in a real contrast theme: Chromium's forced-colors emulation here drew the opener as in the light theme with black edges (`a1/EC/shots/b37/forced-1440.png`), which proves little. In the dark theme the plate's stage keeps Newsprint, so the opener does not change; I did not capture the page in the dark theme.
 - B37 in Firefox and Safari. The opener's style uses `:has()` for one margin and the script uses arrow functions, `append()` and `Set`.
