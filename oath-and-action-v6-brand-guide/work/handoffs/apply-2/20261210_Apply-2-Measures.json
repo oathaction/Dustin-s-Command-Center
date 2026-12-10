@@ -60,7 +60,7 @@
   "work/build/guide/specimens/manifest-data-visualization.json": 82638,
   "work/build/chart-kit/specs/s76.json": 8174,
   "work/build/chart-kit/specs/s95.json": 5809,
-  "work/build/guide/chapters/20-web.json": 49182,
+  "work/build/guide/chapters/20-web.json": 49395,
   "work/build/guide/specimens/s-20-1-correct.html": 1503,
   "work/build/guide/specimens/s-20-1-failure.html": 2539,
   "work/build/guide/specimens/s-20-10-correct.html": 512,
@@ -85,7 +85,7 @@
   "work/build/guide/specimens/s-20-9-failure.html": 2234,
   "work/build/guide/specimens/s-20-files.html": 8710,
   "work/build/guide/specimens/s-20-opener.html": 1810,
-  "work/build/guide/specimens/manifest-web.json": 18602,
+  "work/build/guide/specimens/manifest-web.json": 18685,
   "work/build/app-kit/plates/a04.json": 52588,
   "work/build/app-kit/plates/a05.json": 39550,
   "work/build/app-kit/plates/a06.json": 295685,
@@ -93,7 +93,7 @@
   "work/build/app-kit/plates/a08.json": 262908,
   "work/build/app-kit/plates/a09.json": 9191,
   "work/build/app-kit/plates/a10.json": 14249,
-  "work/build/app-kit/plates/web-site.css": 66919,
+  "work/build/app-kit/plates/web-site.css": 67859,
   "work/build/app-kit/plates/a38.json": 81092,
   "work/build/app-kit/plates/a21.json": 65496,
   "work/build/guide/chapters/16-photography.json": 58219,
@@ -314,7 +314,7 @@
   "work/build/guide/specimens/s-22-files.html": 5742,
   "work/build/guide/specimens/s-22-opener.html": 1930,
   "work/build/guide/specimens/s-20-about.html": 2632,
-  "work/build/app-kit/plates/a50.json": 43125
+  "work/build/app-kit/plates/a50.json": 39774
  },
  "rows": [
   {
@@ -1729,6 +1729,42 @@
      "path": "work/build/app-kit/plates/a16.json",
      "before": 65104,
      "after": 65355
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T19:11:52Z",
+   "owner": "EW",
+   "label": "B03 mended (Spec 5.9, L9, F7; W79 to W83): the About page's three bands: chapter 20's files",
+   "bytes": 296,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/20-web.json",
+     "before": 49182,
+     "after": 49395
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-web.json",
+     "before": 18602,
+     "after": 18685
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T19:11:52Z",
+   "owner": "EW",
+   "label": "B03 mended: the kit's plates for A04 to A10 and A50, and the site's style",
+   "bytes": -2411,
+   "files": [
+    {
+     "path": "work/build/app-kit/plates/a50.json",
+     "before": 43125,
+     "after": 39774
+    },
+    {
+     "path": "work/build/app-kit/plates/web-site.css",
+     "before": 66919,
+     "after": 67859
     }
    ]
   }

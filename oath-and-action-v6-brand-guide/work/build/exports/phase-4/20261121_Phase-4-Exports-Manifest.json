@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T18:21:01.516Z",
+ "written": "2026-12-10T19:04:59.309Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -3900,7 +3900,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,879 px"
+   "size": "1,440 by 4,364 px"
   },
   {
    "file": "20261210_Web-About-Page-1440-Dark.png",
@@ -3908,7 +3908,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,879 px"
+   "size": "1,440 by 4,364 px"
   },
   {
    "file": "20261210_Web-About-Page-1024-Light.png",
@@ -3916,7 +3916,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,807 px"
+   "size": "1,024 by 4,287 px"
   },
   {
    "file": "20261210_Web-About-Page-390-Light.png",
@@ -3924,7 +3924,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 4,297 px"
+   "size": "390 by 4,548 px"
   },
   {
    "file": "20261210_Web-About-Page-390-Dark.png",
@@ -3932,7 +3932,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 4,297 px"
+   "size": "390 by 4,548 px"
   },
   {
    "file": "20261210_Web-About-Page-360-Light.png",
@@ -3940,7 +3940,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 4,407 px"
+   "size": "360 by 4,630 px"
   }
  ]
 }
