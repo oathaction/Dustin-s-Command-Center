@@ -284,8 +284,9 @@ STYLE = """
 .tt tbody th, .tt td { text-align: left; vertical-align: top; padding: var(--oa-space-150) var(--oa-space-200) var(--oa-space-150) 0;
   border-bottom: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); font: var(--oa-type-body-small) }
 .tt tbody tr:last-child > * { border-bottom: 0 }
-/* a name breaks only at a dot or a hyphen, and only when its cell lacks the room (call 13) */
-.tt-n, .tt-c, .tt-via code { overflow-wrap: normal; word-break: normal; hyphens: manual }
+/* a name breaks only at a dot or a hyphen, and only when its cell lacks the room (call 13); so do the names in the
+   sentence above the table (B37) */
+.tt-n, .tt-c, .tt-via code, .tt-about code { overflow-wrap: normal; word-break: normal; hyphens: manual }
 .tt-n { display: block; font-weight: var(--oa-font-weight-semibold) }
 .tt-c { display: block; margin-top: var(--oa-space-050); font-size: .875rem; color: var(--oa-color-text-secondary) }
 .tt-copy { box-sizing: border-box; margin-top: var(--oa-space-100); min-height: var(--oa-size-target-touch); padding: 0 calc(var(--oa-space-200) - 1px);
@@ -474,8 +475,8 @@ def build(tokens_path):
             f'<span class="tt-t">All {n} tokens, in {len(groups)} groups. Open a group, or search.</span></p></div>'
             f'<p class="tt-about">Every token in tokens.json, version {e(version)}, in {len(groups)} groups by category. Each row gives the name and CSS name, '
             f'the value, the use, the tier and the contrast the token measures where it serves.</p>'
-            f'<p class="tt-about">In your CSS write a color’s short name, the CSS name without its surface. For <code>{e(eg_long)}</code>, write '
-            f'<code>{e(eg_short)}</code> inside <code>.oa-surface-{e(eg_surface)}</code> (Rule 26.3).</p>'
+            f'<p class="tt-about">In your CSS write a color’s short name, the CSS name without its surface. For <code>{hyph(eg_long)}</code>, write '
+            f'<code>{hyph(eg_short)}</code> inside <code>.oa-surface-{e(eg_surface)}</code> (Rule 26.3).</p>'
             f'<ul class="tt-index" aria-label="Token groups">{"".join(index)}</ul>'
             f'<div class="tt-groups">{"".join(body)}</div></div>\n'
             f'<script>{SCRIPT.replace("__THEME__", json.dumps(THEME).replace(chr(34), chr(39)))}</script>\n'), n, version
