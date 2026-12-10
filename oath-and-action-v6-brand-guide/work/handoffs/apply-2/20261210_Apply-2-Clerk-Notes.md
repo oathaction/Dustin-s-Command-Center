@@ -23,6 +23,8 @@ Oath & Action Brand Guide, Edition 06. December 10, 2026. The clerk writes the t
 - Job 4, the page has moved since. Commits after 732ce643 (7ce7b6c2, 69c38caf, edf31726 and the fix turn in progress) change the Act page's plate, the renderers and `c-24-report-reader.css` for the creative director's Musts and Shoulds. **The text diff and its map describe commit 732ce643. Once the fix turn lands, the tool must run again on the new clean build, and the rows of the units that moved must be read again.**
 - Last reading, 20:29 UTC: the nine owners' routine calls and "Not made" rows read again from their notes; the log and the register's section rebuilt from them match the files byte for byte, so nothing new had landed. The main session's notes still hold 76 lines. Every file I write is in the state these notes describe. Since 732ce643 the main session has committed my files as they stood in its snapshots.
 
+- **Turn 2, started 21:48 UTC** at the main session's message: bring the log, the change ledger, the register and the text diff's map up to the closing commit 579c5690. Entries for this turn follow under "Turn 2".
+
 ## For the main session
 
 1. **Register statuses that later notes have overtaken.** I kept each owner's words in the register's Apply 2 section. These rows read otherwise in other notes, and the main session may set them:

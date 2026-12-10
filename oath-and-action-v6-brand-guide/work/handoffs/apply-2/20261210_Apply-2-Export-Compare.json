@@ -79,7 +79,7 @@
     "\"alt_short\": \"Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate.\""
    ],
    "arrived": [
-    "\"written\": \"2026-12-10T19:23:27.733Z\",",
+    "\"written\": \"2026-12-10T20:35:23.061Z\",",
     "\"size\": \"1,440 by 3,234 px\"",
     "\"size\": \"1,440 by 3,234 px\"",
     "\"size\": \"1,024 by 3,915 px\"",
@@ -100,16 +100,16 @@
     "\"note\": \"the comment deadline as a calendar file; the Act page links it under each ask\"",
     "},",
     "{",
-    "\"size\": \"1,440 by 7,896 px\"",
-    "\"size\": \"1,440 by 7,896 px\"",
-    "\"size\": \"1,024 by 7,875 px\"",
-    "\"size\": \"390 by 11,128 px\"",
-    "\"size\": \"390 by 11,128 px\"",
-    "\"size\": \"360 by 11,598 px\"",
-    "\"size\": \"1,440 by 2,313 px\"",
-    "\"size\": \"1,440 by 2,313 px\"",
-    "\"size\": \"390 by 5,143 px\"",
-    "\"size\": \"390 by 5,143 px\"",
+    "\"size\": \"1,440 by 7,882 px\"",
+    "\"size\": \"1,440 by 7,882 px\"",
+    "\"size\": \"1,024 by 7,899 px\"",
+    "\"size\": \"390 by 11,152 px\"",
+    "\"size\": \"390 by 11,152 px\"",
+    "\"size\": \"360 by 11,622 px\"",
+    "\"size\": \"1,440 by 2,324 px\"",
+    "\"size\": \"1,440 by 2,324 px\"",
+    "\"size\": \"390 by 5,035 px\"",
+    "\"size\": \"390 by 5,035 px\"",
     "\"size\": \"1,440 by 3,444 px\"",
     "\"size\": \"1,440 by 3,444 px\"",
     "\"size\": \"390 by 5,602 px\"",
@@ -172,7 +172,7 @@
    "state": "moved",
    "bytes": [
     1322319,
-    1622649
+    1592281
    ],
    "start_size": [
     1024,
@@ -180,7 +180,7 @@
    ],
    "new_size": [
     1024,
-    7875
+    7899
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -188,7 +188,7 @@
    "state": "moved",
    "bytes": [
     1406739,
-    1714897
+    1682581
    ],
    "start_size": [
     1440,
@@ -196,7 +196,7 @@
    ],
    "new_size": [
     1440,
-    7896
+    7882
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -204,7 +204,7 @@
    "state": "moved",
    "bytes": [
     1421413,
-    1731549
+    1698956
    ],
    "start_size": [
     1440,
@@ -212,7 +212,7 @@
    ],
    "new_size": [
     1440,
-    7896
+    7882
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -220,7 +220,7 @@
    "state": "moved",
    "bytes": [
     1152611,
-    1377480
+    1378194
    ],
    "start_size": [
     360,
@@ -228,7 +228,7 @@
    ],
    "new_size": [
     360,
-    11598
+    11622
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -236,7 +236,7 @@
    "state": "moved",
    "bytes": [
     1169464,
-    1393833
+    1394472
    ],
    "start_size": [
     390,
@@ -244,7 +244,7 @@
    ],
    "new_size": [
     390,
-    11128
+    11152
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -252,7 +252,7 @@
    "state": "moved",
    "bytes": [
     1180869,
-    1408047
+    1408608
    ],
    "start_size": [
     390,
@@ -260,7 +260,7 @@
    ],
    "new_size": [
     390,
-    11128
+    11152
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -268,15 +268,16 @@
    "state": "moved",
    "bytes": [
     603000,
-    631061
+    630835
    ],
-   "lines_left": 24,
-   "lines_arrived": 46,
+   "lines_left": 25,
+   "lines_arrived": 45,
    "left": [
     "Theme",
     "Light",
     "Dark",
     "Match my device",
+    "The Food and Drug Administration proposes to let products containing",
     "(NAC), which it approved as a drug in 1963, be sold as dietary supplements. Anyone may comment until January 19, 2027, and the agency then decides whether to make the rule final. Comments go to the rule’s docket,",
     "The rule says: “In 2021, we received two citizen petitions requesting that we conclude that NAC is not excluded from the definition of dietary supplement under section",
     "The rule says Congress kept some drug ingredients out of the definition of a dietary supplement for two main reasons: “to prevent manufacturers from escaping appropriate safety and efficacy review and FDA oversight for drugs by classifying these products as dietary supplements”, and “to protect the incentives for new drug development” (page 73720). The FDA approved NAC as a drug on September 14, 1",
@@ -301,9 +302,8 @@
    "arrived": [
     "In short:",
     "The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. NAC is short for",
-    "N-acetyl-L-cysteine",
     ", which the FDA approved as a drug in 1963. Anyone may send the FDA a comment until January 19, 2027.",
-    "(NAC) be sold as dietary supplements. The FDA approved NAC as a drug in 1963, and it is used to treat acetaminophen overdose and thick mucus in some lung conditions. Anyone may comment until January 19, 2027, and the agency then decides whether to make the rule final. Comments go to the rule’s docket,",
+    "As a drug, NAC is used to treat acetaminophen overdose and thick mucus in some lung conditions. After comments close, the FDA decides whether to make the rule final. Comments go to the rule’s docket,",
     "How to send a comment",
     "Download the comment deadline, calendar file (ICS), 1 KB",
     "How to send a comment, step by step",
@@ -746,7 +746,7 @@
    "state": "moved",
    "bytes": [
     352617,
-    391855
+    384988
    ],
    "start_size": [
     1440,
@@ -754,7 +754,7 @@
    ],
    "new_size": [
     1440,
-    2313
+    2324
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -762,7 +762,7 @@
    "state": "moved",
    "bytes": [
     355801,
-    395969
+    389115
    ],
    "start_size": [
     1440,
@@ -770,7 +770,7 @@
    ],
    "new_size": [
     1440,
-    2313
+    2324
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -778,7 +778,7 @@
    "state": "moved",
    "bytes": [
     379422,
-    414671
+    412548
    ],
    "start_size": [
     390,
@@ -786,7 +786,7 @@
    ],
    "new_size": [
     390,
-    5143
+    5035
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -794,7 +794,7 @@
    "state": "moved",
    "bytes": [
     383863,
-    419742
+    417359
    ],
    "start_size": [
     390,
@@ -802,7 +802,7 @@
    ],
    "new_size": [
     390,
-    5143
+    5035
    ],
    "note": "the picture's size changed, so no pixel compare"
   },
@@ -810,7 +810,7 @@
    "state": "moved",
    "bytes": [
     716094,
-    758946
+    760013
    ],
    "lines_left": 447,
    "lines_arrived": 668,
@@ -975,7 +975,7 @@
    "state": "moved",
    "bytes": [
     628827,
-    650092
+    651159
    ],
    "lines_left": 9,
    "lines_arrived": 37,
@@ -1066,7 +1066,7 @@
    "state": "moved",
    "bytes": [
     655770,
-    675777
+    676844
    ],
    "lines_left": 8,
    "lines_arrived": 13,
@@ -1164,7 +1164,7 @@
    "state": "moved",
    "bytes": [
     667036,
-    686976
+    688043
    ],
    "lines_left": 9,
    "lines_arrived": 15,
@@ -1265,7 +1265,7 @@
    "state": "moved",
    "bytes": [
     635473,
-    655457
+    656524
    ],
    "lines_left": 9,
    "lines_arrived": 21,
@@ -1372,7 +1372,7 @@
    "state": "moved",
    "bytes": [
     710461,
-    730690
+    731757
    ],
    "lines_left": 9,
    "lines_arrived": 15,
@@ -2224,7 +2224,7 @@
    "state": "moved",
    "bytes": [
     120003,
-    168747
+    168696
    ],
    "start_size": [
     1080,
@@ -2234,8 +2234,8 @@
     1080,
     1350
    ],
-   "pixels_changed": 157851,
-   "share_changed": 0.108265,
+   "pixels_changed": 199181,
+   "share_changed": 0.136612,
    "boxes": [
     {
      "x": 65,
@@ -2246,10 +2246,10 @@
     },
     {
      "x": 0,
-     "y": 1028,
+     "y": 983,
      "w": 1080,
-     "h": 113,
-     "pixels": 103700
+     "h": 143,
+     "pixels": 145030
     },
     {
      "x": 66,
@@ -2271,7 +2271,7 @@
    "state": "moved",
    "bytes": [
     106912,
-    190314
+    190306
    ],
    "start_size": [
     1080,
@@ -2281,8 +2281,8 @@
     1080,
     1350
    ],
-   "pixels_changed": 286272,
-   "share_changed": 0.196346,
+   "pixels_changed": 300329,
+   "share_changed": 0.205987,
    "boxes": [
     {
      "x": 64,
@@ -2292,11 +2292,18 @@
      "pixels": 134488
     },
     {
+     "x": 64,
+     "y": 830,
+     "w": 941,
+     "h": 91,
+     "pixels": 19974
+    },
+    {
      "x": 0,
-     "y": 875,
+     "y": 973,
      "w": 1080,
-     "h": 266,
-     "pixels": 139294
+     "h": 153,
+     "pixels": 133377
     },
     {
      "x": 66,
@@ -2306,7 +2313,7 @@
      "pixels": 12490
     }
    ],
-   "box_count": 3,
+   "box_count": 4,
    "extent": {
     "x": 0,
     "y": 70,
@@ -2318,7 +2325,7 @@
    "state": "moved",
    "bytes": [
     173673,
-    193202
+    193178
    ],
    "start_size": [
     1080,
@@ -2328,8 +2335,8 @@
     1080,
     1350
    ],
-   "pixels_changed": 335738,
-   "share_changed": 0.230273,
+   "pixels_changed": 349770,
+   "share_changed": 0.239897,
    "boxes": [
     {
      "x": 65,
@@ -2339,11 +2346,18 @@
      "pixels": 183869
     },
     {
+     "x": 64,
+     "y": 830,
+     "w": 941,
+     "h": 91,
+     "pixels": 19974
+    },
+    {
      "x": 0,
-     "y": 875,
+     "y": 973,
      "w": 1080,
-     "h": 266,
-     "pixels": 139319
+     "h": 153,
+     "pixels": 133377
     },
     {
      "x": 66,
@@ -2353,7 +2367,7 @@
      "pixels": 12550
     }
    ],
-   "box_count": 3,
+   "box_count": 4,
    "extent": {
     "x": 0,
     "y": 70,
@@ -2365,7 +2379,7 @@
    "state": "moved",
    "bytes": [
     134429,
-    154564
+    154656
    ],
    "start_size": [
     1080,
@@ -2375,8 +2389,8 @@
     1080,
     1350
    ],
-   "pixels_changed": 275456,
-   "share_changed": 0.188927,
+   "pixels_changed": 289482,
+   "share_changed": 0.198547,
    "boxes": [
     {
      "x": 63,
@@ -2386,11 +2400,18 @@
      "pixels": 123595
     },
     {
+     "x": 64,
+     "y": 830,
+     "w": 941,
+     "h": 91,
+     "pixels": 19974
+    },
+    {
      "x": 0,
-     "y": 875,
+     "y": 973,
      "w": 1080,
-     "h": 266,
-     "pixels": 139325
+     "h": 153,
+     "pixels": 133377
     },
     {
      "x": 66,
@@ -2400,7 +2421,7 @@
      "pixels": 12536
     }
    ],
-   "box_count": 3,
+   "box_count": 4,
    "extent": {
     "x": 0,
     "y": 75,
@@ -2412,7 +2433,7 @@
    "state": "moved",
    "bytes": [
     109149,
-    139486
+    139539
    ],
    "start_size": [
     1080,
@@ -2422,8 +2443,8 @@
     1080,
     1350
    ],
-   "pixels_changed": 247818,
-   "share_changed": 0.169971,
+   "pixels_changed": 261860,
+   "share_changed": 0.179602,
    "boxes": [
     {
      "x": 65,
@@ -2433,11 +2454,18 @@
      "pixels": 95956
     },
     {
+     "x": 64,
+     "y": 830,
+     "w": 941,
+     "h": 91,
+     "pixels": 19974
+    },
+    {
      "x": 0,
-     "y": 875,
+     "y": 973,
      "w": 1080,
-     "h": 266,
-     "pixels": 139309
+     "h": 153,
+     "pixels": 133377
     },
     {
      "x": 66,
@@ -2447,7 +2475,7 @@
      "pixels": 12553
     }
    ],
-   "box_count": 3,
+   "box_count": 4,
    "extent": {
     "x": 0,
     "y": 70,
@@ -2782,7 +2810,7 @@
    "state": "moved",
    "bytes": [
     180922,
-    176580
+    184115
    ],
    "start_size": [
     1080,
@@ -2792,8 +2820,8 @@
     1080,
     1920
    ],
-   "pixels_changed": 184973,
-   "share_changed": 0.089204,
+   "pixels_changed": 201774,
+   "share_changed": 0.097306,
    "boxes": [
     {
      "x": 67,
@@ -2804,31 +2832,17 @@
     },
     {
      "x": 66,
-     "y": 630,
+     "y": 606,
      "w": 910,
-     "h": 83,
-     "pixels": 14489
-    },
-    {
-     "x": 66,
-     "y": 742,
-     "w": 766,
-     "h": 89,
-     "pixels": 24287
+     "h": 344,
+     "pixels": 76470
     },
     {
      "x": 559,
-     "y": 861,
+     "y": 888,
      "w": 303,
      "h": 55,
      "pixels": 6830
-    },
-    {
-     "x": 68,
-     "y": 863,
-     "w": 414,
-     "h": 87,
-     "pixels": 14063
     },
     {
      "x": 65,
@@ -2838,7 +2852,7 @@
      "pixels": 56570
     }
    ],
-   "box_count": 6,
+   "box_count": 4,
    "extent": {
     "x": 65,
     "y": 354,
@@ -3179,7 +3193,7 @@
    "state": "moved",
    "bytes": [
     169812,
-    198637
+    198451
    ],
    "start_size": [
     1080,
@@ -3189,8 +3203,8 @@
     1080,
     1350
    ],
-   "pixels_changed": 285358,
-   "share_changed": 0.195719,
+   "pixels_changed": 284224,
+   "share_changed": 0.194941,
    "boxes": [
     {
      "x": 64,
@@ -3202,9 +3216,9 @@
     {
      "x": 64,
      "y": 353,
-     "w": 950,
+     "w": 903,
      "h": 548,
-     "pixels": 153447
+     "pixels": 152313
     },
     {
      "x": 0,
@@ -5139,27 +5153,27 @@
   },
   "phase-4/20261210_Web-About-Page-1024-Light.png": {
    "state": "new",
-   "bytes": 487163
+   "bytes": 486757
   },
   "phase-4/20261210_Web-About-Page-1440-Dark.png": {
    "state": "new",
-   "bytes": 532829
+   "bytes": 532845
   },
   "phase-4/20261210_Web-About-Page-1440-Light.png": {
    "state": "new",
-   "bytes": 535275
+   "bytes": 535195
   },
   "phase-4/20261210_Web-About-Page-360-Light.png": {
    "state": "new",
-   "bytes": 382152
+   "bytes": 381706
   },
   "phase-4/20261210_Web-About-Page-390-Dark.png": {
    "state": "new",
-   "bytes": 400654
+   "bytes": 400666
   },
   "phase-4/20261210_Web-About-Page-390-Light.png": {
    "state": "new",
-   "bytes": 404735
+   "bytes": 404666
   },
   "phase-4/20261210_Web-About-Page.html": {
    "state": "new",

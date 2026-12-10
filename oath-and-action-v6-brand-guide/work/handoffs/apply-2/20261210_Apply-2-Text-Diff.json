@@ -1718,7 +1718,7 @@
      {
       "before": "px edge */",
       "left": "",
-      "arrived": "/* Go to page: the label, then a native select in the text field's drawing, with a chevron drawn over its right end that takes no press */ .oa-reader-goto-w { display: flex; flex-wrap: wrap; align-items: center; gap: var(--oa-space-100); margin: var(--oa-space-200) 0 0; } .oa-reader-goto-l { font: var(--oa-type-ui); font-weight: var(--oa-font-weight-semibold); } .oa-reader-goto-f { position: relative; display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; } .oa-reader-goto-f::after { content: \"\"; position: absolute; top: 50%; right: calc(var(--oa-space-100) + 8px); width: 8px; height: 8px; margin-top: -7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); pointer-events: none; } .oa-reader-goto { appearance: none; box-sizing: border-box; display: block; width: auto; min-width: 240px; max-width: 100%; min-height: var(--oa-size-target-touch); margin: 0; padding: 0 40px 0 var(--oa-space-150); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); border-radius: var(--oa-radius-none); background: var(--oa-color-field-ground); color: var(--oa-color-text-primary); font: var(--oa-type-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .oa-reader-goto:hover { border-width: var(--oa-border-width-rule); padding: 0 39px 0 calc(var(--oa-space-150) - 1px); } .oa-reader-goto:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset); }"
+      "arrived": "/* Go to page: the label, then a native select in the text field's drawing, with a chevron drawn over its right end that takes no press */ .oa-reader-goto-w { display: flex; flex-wrap: wrap; align-items: center; gap: var(--oa-space-100); margin: var(--oa-space-200) 0 0; } .oa-reader-goto-l { font: var(--oa-type-ui); font-weight: var(--oa-font-weight-semibold); } .oa-reader-goto-f { position: relative; display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; } .oa-reader-goto-f::after { content: \"\"; position: absolute; top: 50%; right: calc(var(--oa-space-100) + 8px); width: 8px; height: 8px; margin-top: -7px; box-sizing: border-box; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); pointer-events: none; } .oa-reader-goto { appearance: none; box-sizing: border-box; display: block; width: auto; min-width: 240px; max-width: 100%; min-height: var(--oa-size-target-touch); margin: 0; padding: 0 40px 0 var(--oa-space-150); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); border-radius: var(--oa-radius-none); background: var(--oa-color-field-ground); color: var(--oa-color-text-primary); font: var(--oa-type-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .oa-reader-goto:hover { border-width: var(--oa-border-width-rule); padding: 0 39px 0 calc(var(--oa-space-150) - 1px); } .oa-reader-goto:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset); }"
      },
      {
       "before": "the status line.",
@@ -4143,22 +4143,47 @@
      {
       "before": "rule on NAC",
       "left": "",
-      "arrived": "In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine, which the FDA approved as a drug in 1963. Anyone may send the FDA a comment until January 19, 2027."
+      "arrived": "In short:"
      },
      {
-      "before": "products containing N-acetyl-L-cysteine",
-      "left": "(NAC), which it",
-      "arrived": "(NAC) be sold as dietary supplements. The FDA"
+      "before": "Food and Drug",
+      "left": "Administration",
+      "arrived": "Administration, the FDA,"
      },
      {
-      "before": "which it approved",
+      "before": "to let products",
+      "left": "containing N-acetyl-L-cysteine (NAC),",
+      "arrived": "that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine,"
+     },
+     {
+      "before": "N-acetyl-L-cysteine (NAC), which",
+      "left": "it",
+      "arrived": "the FDA"
+     },
+     {
+      "before": "a drug in",
+      "left": "1963, be sold as dietary supplements.",
+      "arrived": "1963."
+     },
+     {
+      "before": "supplements. Anyone may",
       "left": "",
-      "arrived": "NAC"
+      "arrived": "send the FDA a"
      },
      {
-      "before": "drug in 1963,",
-      "left": "be sold as dietary supplements.",
-      "arrived": "and it is used to treat acetaminophen overdose and thick mucus in some lung conditions."
+      "before": "until January 19,",
+      "left": "2027,",
+      "arrived": "2027. As a drug, NAC is used to treat acetaminophen overdose"
+     },
+     {
+      "before": "19, 2027, and",
+      "left": "",
+      "arrived": "thick mucus in some lung conditions. After comments close,"
+     },
+     {
+      "before": "2027, and the",
+      "left": "agency then",
+      "arrived": "FDA"
      },
      {
       "before": "(another site) https://www.regulations.gov/commenton/FDA-2025-N-2699-0001",
@@ -4323,22 +4348,47 @@
      {
       "before": "rule on NAC",
       "left": "",
-      "arrived": "In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine, which the FDA approved as a drug in 1963. Anyone may send the FDA a comment until January 19, 2027."
+      "arrived": "In short:"
      },
      {
-      "before": "products containing N-acetyl-L-cysteine",
-      "left": "(NAC), which it",
-      "arrived": "(NAC) be sold as dietary supplements. The FDA"
+      "before": "Food and Drug",
+      "left": "Administration",
+      "arrived": "Administration, the FDA,"
      },
      {
-      "before": "which it approved",
+      "before": "to let products",
+      "left": "containing N-acetyl-L-cysteine (NAC),",
+      "arrived": "that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine,"
+     },
+     {
+      "before": "N-acetyl-L-cysteine (NAC), which",
+      "left": "it",
+      "arrived": "the FDA"
+     },
+     {
+      "before": "a drug in",
+      "left": "1963, be sold as dietary supplements.",
+      "arrived": "1963."
+     },
+     {
+      "before": "supplements. Anyone may",
       "left": "",
-      "arrived": "NAC"
+      "arrived": "send the FDA a"
      },
      {
-      "before": "drug in 1963,",
-      "left": "be sold as dietary supplements.",
-      "arrived": "and it is used to treat acetaminophen overdose and thick mucus in some lung conditions."
+      "before": "until January 19,",
+      "left": "2027,",
+      "arrived": "2027. As a drug, NAC is used to treat acetaminophen overdose"
+     },
+     {
+      "before": "19, 2027, and",
+      "left": "",
+      "arrived": "thick mucus in some lung conditions. After comments close,"
+     },
+     {
+      "before": "2027, and the",
+      "left": "agency then",
+      "arrived": "FDA"
      },
      {
       "before": "(another site) https://www.regulations.gov/commenton/FDA-2025-N-2699-0001",
@@ -5088,22 +5138,47 @@
      {
       "before": "rule on NAC",
       "left": "",
-      "arrived": "In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine, which the FDA approved as a drug in 1963. Anyone may send the FDA a comment until January 19, 2027."
+      "arrived": "In short:"
      },
      {
-      "before": "products containing N-acetyl-L-cysteine",
-      "left": "(NAC), which it",
-      "arrived": "(NAC) be sold as dietary supplements. The FDA"
+      "before": "Food and Drug",
+      "left": "Administration",
+      "arrived": "Administration, the FDA,"
      },
      {
-      "before": "which it approved",
+      "before": "to let products",
+      "left": "containing N-acetyl-L-cysteine (NAC),",
+      "arrived": "that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine,"
+     },
+     {
+      "before": "N-acetyl-L-cysteine (NAC), which",
+      "left": "it",
+      "arrived": "the FDA"
+     },
+     {
+      "before": "a drug in",
+      "left": "1963, be sold as dietary supplements.",
+      "arrived": "1963."
+     },
+     {
+      "before": "supplements. Anyone may",
       "left": "",
-      "arrived": "NAC"
+      "arrived": "send the FDA a"
      },
      {
-      "before": "drug in 1963,",
-      "left": "be sold as dietary supplements.",
-      "arrived": "and it is used to treat acetaminophen overdose and thick mucus in some lung conditions."
+      "before": "until January 19,",
+      "left": "2027,",
+      "arrived": "2027. As a drug, NAC is used to treat acetaminophen overdose"
+     },
+     {
+      "before": "19, 2027, and",
+      "left": "",
+      "arrived": "thick mucus in some lung conditions. After comments close,"
+     },
+     {
+      "before": "2027, and the",
+      "left": "agency then",
+      "arrived": "FDA"
      },
      {
       "before": "(another site) https://www.regulations.gov/commenton/FDA-2025-N-2699-0001",
@@ -5421,7 +5496,7 @@
      {
       "before": "page, first screen",
       "left": "69.6",
-      "arrived": "67.5"
+      "arrived": "67.6"
      },
      {
       "before": "69.6 percent Newsprint",
@@ -5436,12 +5511,7 @@
      {
       "before": "the FDA proposes",
       "left": "83.8",
-      "arrived": "83.6"
-     },
-     {
-      "before": "83.8 percent Newsprint",
-      "left": "12.8",
-      "arrived": "12.9"
+      "arrived": "83.7"
      },
      {
       "before": "send a comment",
@@ -5536,32 +5606,32 @@
      {
       "before": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png 1,024 by",
       "left": "6,756",
-      "arrived": "7,875"
+      "arrived": "7,899"
      },
      {
       "before": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png 1,440 by",
       "left": "6,787",
-      "arrived": "7,896"
+      "arrived": "7,882"
      },
      {
       "before": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png 1,440 by",
       "left": "6,787",
-      "arrived": "7,896"
+      "arrived": "7,882"
      },
      {
       "before": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png 360 by",
       "left": "9,858",
-      "arrived": "11,598"
+      "arrived": "11,622"
      },
      {
       "before": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png 390 by",
       "left": "9,579",
-      "arrived": "11,128"
+      "arrived": "11,152"
      },
      {
       "before": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png 390 by",
       "left": "9,579",
-      "arrived": "11,128"
+      "arrived": "11,152"
      },
      {
       "before": "by 9,579 px",
@@ -5710,8 +5780,18 @@
      },
      {
       "before": "inside 5 to",
-      "left": "Wealth 4 to Voice 1 to Elections 1 to Checks 1 to Policy 1 to Your",
-      "arrived": "see which parts of the system decide it. Cost of living Why did my rent go up? Why is my grocery bill higher? Why is my electric bill going up? Why did my home insurance premium go up? Health and care Work and financial security Why isn’t my pay keeping up with what my work produces? How do taxes and benefit rules change what my"
+      "left": "Wealth 4",
+      "arrived": "see which parts of the system decide it. Cost of living Why did my rent go up? Why is my grocery bill higher? Why is my electric bill going up? Why did my home insurance premium go up? Health and care Why is it hard"
+     },
+     {
+      "before": "Wealth 4 to",
+      "left": "Voice 1",
+      "arrived": "find an appointment? Why can the same care produce different bills? Why does childcare cost so much, and why can’t I find an opening? Why is it so hard"
+     },
+     {
+      "before": "Voice 1 to",
+      "left": "Elections 1 to Checks 1 to Policy 1 to Your",
+      "arrived": "get help at home as I age or live with a disability? Work and financial security Why isn’t my pay keeping up with what my work produces? How do taxes and benefit rules change what my"
      },
      {
       "before": "to Your household",
@@ -5887,6 +5967,10 @@
      {
       "was": null,
       "is": "Cost of living"
+     },
+     {
+      "was": null,
+      "is": "Health and care"
      },
      {
       "was": null,
@@ -8375,7 +8459,7 @@
      {
       "before": "Foot band Charcoal,",
       "left": "224",
-      "arrived": "322"
+      "arrived": "367"
      },
      {
       "before": "224 px, with",
@@ -8390,7 +8474,7 @@
      {
       "before": "the 96 px",
       "left": "sign-off",
-      "arrived": "sign-off; on the last slide 367 px, where the short source line stands in the record line’s place"
+      "arrived": "sign-off; on the last slide the short source line stands in the record line’s place"
      },
      {
       "before": "the short source",
@@ -10731,6 +10815,11 @@
       "arrived": "page.\" data-oa-goto=\"Go to page\" data-oa-goto-option=\"{n} {name}\" data-oa-above-full=\"At full size the reader shows one page at a time.\">"
      },
      {
+      "before": "} .oa-spreads-h {",
+      "left": "",
+      "arrived": "text-wrap: balance;"
+     },
+     {
       "before": "sideways only */",
       "left": "",
       "arrived": "/* Full size shows one whole page at its true 816 px, centered in the view. The script offers the choice only where the view is that wide, so nothing scrolls sideways */"
@@ -10748,27 +10837,37 @@
      {
       "before": ".oa-spreads-view[data-oa-size=\"full\"][data-oa-alone=\"left\"] .oa-spreads-sheet {",
       "left": "",
-      "arrived": "display: none; } @media (max-width: 47.99em) { .oa-spreads-wide { display: none; } .oa-spreads-narrow { display: inline; } } /* While a full-size page is on screen in a window 600 px tall or more, the controls stay at the window's foot on the page's ground, under a hairline */ @media (min-height: 37.5em) { .oa-spreads[data-oa-full] .oa-spreads-controls { position: sticky; bottom: 0; z-index: 1; margin-top: 0;"
-     },
-     {
-      "before": ".oa-spreads-sheet { padding:",
-      "left": "",
-      "arrived": "var(--oa-space-150) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); background: var(--oa-color-surface); } } /* The strip of thumbnails as a toolbar: a button over each thumbnail and its number. A button draws nothing at rest; the strip's own bar marks the pages in view */ .oa-spreads-strip { position: relative; } .oa-spreads-thumb { position: absolute; top: 0; box-sizing: border-box; margin: 0; padding: 0; border: 0; border-radius: var(--oa-radius-none); background: transparent; cursor: pointer; } .oa-spreads-thumb:hover { box-shadow: inset"
+      "arrived": "display: none; } @media (max-width: 47.99em) { .oa-spreads-wide { display: none; } .oa-spreads-narrow { display: inline; } } /* While a full-size page is on screen in a window 600 px tall or more, the controls stay at the window's foot on the page's ground, under a hairline */ @media (min-height: 37.5em) { .oa-spreads[data-oa-full] .oa-spreads-controls { position: sticky; bottom: 0; z-index: 1; margin-top: 0; padding: var(--oa-space-150) 0; border-top: var(--oa-border-width-hairline) solid var(--oa-color-border-hairline); background: var(--oa-color-surface); } } /* The strip of thumbnails as a toolbar: a button over each thumbnail, with the page's number as the button's own word under it. While the toolbar stands, the strip's drawing gives up its numbers and its bar, so each shows once. The button of a page in view draws the bar as its own lower edge, a sign that is not color. The script lays the toolbar over the drawing and sets each button's place, its width and the height of its thumbnail */ .oa-spreads-strip [data-oa-pacing] text, .oa-spreads-strip [data-oa-pacing] [data-oa-pages][data-oa-current] { visibility: hidden; } .oa-spreads-thumbs { display: grid; grid-template-columns: 100%; } .oa-spreads-thumb { grid-area: 1 / 1; box-sizing: border-box; margin: 0;"
      },
      {
       "before": "{ padding: 0",
       "left": "408px;",
-      "arrived": "0 0 var(--oa-border-width-rule) var(--oa-color-border-strong); } .oa-spreads-thumb:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: calc(-1 * var(--oa-border-width-focus-ring));"
+      "arrived": "0 3px; border: 0; border-radius: var(--oa-radius-none); background: transparent; color: var(--oa-color-text-primary); font: var(--oa-type-caption); font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; } .oa-spreads-thumb[aria-current] { padding-bottom: 0; border-bottom: 3px solid currentColor; } .oa-spreads-thumb:hover { box-shadow: inset 0 0 0 var(--oa-border-width-rule) var(--oa-color-border-strong); } .oa-spreads-thumb:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: calc(-1 * var(--oa-border-width-focus-ring));"
      },
      {
-      "before": "grid-template-columns: 1fr 1fr;",
+      "before": "gap: var(--oa-space-200); }",
       "left": "",
-      "arrived": "} } /* Go to page: the label, then a native select in the text field's drawing, with a chevron drawn over its right end that takes no press */ .oa-spreads-goto-w { display: flex; align-items: center; gap: var(--oa-space-100); margin-inline-end: var(--oa-space-100); } .oa-spreads-goto-l { flex: none; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-semibold); white-space: nowrap; } .oa-spreads-goto-f { position: relative; display: block; min-width: 0; } .oa-spreads-goto-f::after { content: \"\"; position: absolute; top: 50%; right: calc(var(--oa-space-100) + 8px); width: 8px; height: 8px; margin-top: -7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); pointer-events: none; } .oa-spreads-goto { appearance: none; box-sizing: border-box; display: block; width: 240px; max-width: 100%; min-height: var(--oa-size-target-touch); margin: 0; padding: 0 40px 0 var(--oa-space-150); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); border-radius: var(--oa-radius-none); background: var(--oa-color-field-ground); color: var(--oa-color-text-primary); font: var(--oa-type-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } @media (min-width: 48em) { .oa-spreads-goto { width: auto; min-width: 240px; } } .oa-spreads-goto:hover { border-width: var(--oa-border-width-rule); padding: 0 39px 0 calc(var(--oa-space-150) - 1px); } .oa-spreads-goto:focus-visible, .oa-spreads-step:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset); } /* The step a reader can take: a button drawn as a text link, on a row of its own */ .oa-spreads-step-w { margin: 0; } .oa-spreads-step { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); margin: 0; padding: 0; border: 0; background: transparent; color: var(--oa-color-text-primary); font: var(--oa-type-ui); text-align: start; text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em; cursor: pointer; } .oa-spreads-step:hover { text-decoration-thickness: var(--oa-border-width-underline-hover); } @media (min-width: 48em) { /* the status line takes the rest of the first row, so Go to page starts the second */ .oa-spreads-status { flex-basis: calc(100% - 23rem); } } @media (max-width: 47.99em) { /* on a phone the two buttons hold one line each: the last word of each name leaves the eye and stays in the name; Go to page takes a row, its select the rest of it */ .oa-spreads-pg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .oa-spreads-prev, .oa-spreads-next { white-space: nowrap; } .oa-spreads-goto-w { flex: 1 1 100%; margin-inline-end: 0; } .oa-spreads-goto-f { flex: 1 1 0; min-width: 0; } .oa-spreads-goto { width: 100%;"
+      "arrived": "/* under 48em the two buttons share a row while each has 9rem; with larger text they take a row each */"
+     },
+     {
+      "before": "1 100%; grid-template-columns:",
+      "left": "1fr 1fr;",
+      "arrived": "repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); } } /* Go to page: the label, then a native select in the text field's drawing, with a chevron drawn over its right end that takes no press */ .oa-spreads-goto-w { display: flex; flex-wrap: wrap; align-items: center; gap: var(--oa-space-100); min-width: 0; max-width: 100%; margin-inline-end: var(--oa-space-100); } .oa-spreads-goto-l { flex: none; font: var(--oa-type-ui); font-weight: var(--oa-font-weight-semibold); white-space: nowrap; } .oa-spreads-goto-f { position: relative; display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; } .oa-spreads-goto-f::after { content: \"\"; position: absolute; top: 50%; right: calc(var(--oa-space-100) + 8px); width: 8px; height: 8px; margin-top: -7px; box-sizing: border-box; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); pointer-events: none; } .oa-spreads-goto { appearance: none; box-sizing: border-box; display: block; width: 240px; max-width: 100%; min-height: var(--oa-size-target-touch); margin: 0; padding: 0 40px 0 var(--oa-space-150); border: var(--oa-border-width-hairline) solid var(--oa-color-border-strong); border-radius: var(--oa-radius-none); background: var(--oa-color-field-ground); color: var(--oa-color-text-primary); font: var(--oa-type-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } @media (min-width: 48em) { .oa-spreads-goto { width: auto; min-width: 240px; } } .oa-spreads-goto:hover { border-width: var(--oa-border-width-rule); padding: 0 39px 0 calc(var(--oa-space-150) - 1px); } .oa-spreads-goto:focus-visible, .oa-spreads-step:focus-visible { outline: var(--oa-border-width-focus-ring) solid var(--oa-color-focus-ring); outline-offset: var(--oa-border-focus-offset); } /* The step a reader can take: a button drawn as a text link, on a row of its own */ .oa-spreads-step-w { margin: 0; } .oa-spreads-step { display: inline-flex; align-items: center; min-height: var(--oa-size-target-touch); margin: 0; padding: 0; border: 0; background: transparent; color: var(--oa-color-text-primary); font: var(--oa-type-ui); text-align: start; text-decoration: underline; text-decoration-thickness: var(--oa-border-width-underline); text-underline-offset: .2em; cursor: pointer; } .oa-spreads-step:hover { text-decoration-thickness: var(--oa-border-width-underline-hover); } @media (min-width: 48em) { /* the status line takes the rest of the first row, so Go to page starts the second */ .oa-spreads-status { flex-basis: calc(100% - 23rem); } } @media (max-width: 47.99em) { /* on a phone the two buttons hold one line each: the last word of each name leaves the eye and stays in the name; Go to page takes a row, its select the rest of it */ .oa-spreads-pg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .oa-spreads-prev, .oa-spreads-next { white-space: nowrap; } .oa-spreads-goto-w { flex: 1 1 100%; margin-inline-end: 0; } .oa-spreads-goto-f { flex: 1 1 0; min-width: 0; } .oa-spreads-goto { width: 100%;"
+     },
+     {
+      "before": "0 0; }",
+      "left": "",
+      "arrived": "/* a page's words as text wrap where the column ends, also where the page's own style holds a phrase on one line, so larger text never pushes the window wide */ .oa-spreads-words span { white-space: normal; }"
      },
      {
       "before": "avoid; } .oa-spreads-controls,",
       "left": "",
       "arrived": ".oa-spreads-step-w, .oa-spreads-thumbs,"
+     },
+     {
+      "before": "{ display: none;",
+      "left": "",
+      "arrived": "} .oa-spreads-strip [data-oa-pacing] text { visibility: visible;"
      },
      {
       "before": "// under it.",
@@ -10908,7 +11007,7 @@
      {
       "before": "k = 0;",
       "left": "",
-      "arrived": "i < V.length; i++) if (V[i].some(function (j) { return num[j] === n; })) { k = i; chosen = n; draw(true); return; } } // Go to page: the label and a native select, after the status line and before the size choice, // written here where the markup holds none; one option a page, named as the status line names it var sel = box.querySelector('.oa-spreads-goto'); if (!sel && t('goto') && controls) { var gw = make('div', 'oa-spreads-goto-w'), gl = make('label', 'oa-spreads-goto-l', t('goto')), gf = make('span', 'oa-spreads-goto-f'); sel = make('select', 'oa-spreads-goto'); sel.id = uid + '-goto'; gl.htmlFor = sel.id; gf.appendChild(sel); gw.appendChild(gl); gw.appendChild(gf); controls.insertBefore(gw, sizes); } if (sel) { if (!sel.options.length) pages.forEach(function (p, i) { var o = make('option', '', label(i)); o.value = num[i]; sel.appendChild(o); }); sel.addEventListener('change', function () { go(+sel.value); }); } // the step a reader can take: a button under the line that says why a button waits var step = box.querySelector('.oa-spreads-step'); if (!step && t('step') && +t('step-page') && why) { step = make('button', 'oa-spreads-step', fill(t('step'), { n: +t('step-page') })); step.type = 'button'; step.setAttribute('data-oa-page', +t('step-page')); var sw = make('p', 'oa-spreads-step-w'); sw.appendChild(step); why.parentNode.insertBefore(sw, why.nextSibling); } if (step) step.addEventListener('click', function () { go(+step.getAttribute('data-oa-page')); }); // Previous page and Next page keep their names; under 48em the style takes the last word out of // sight, so each holds one line [prev, next].forEach(function (b) { var s = b.querySelector('span'); var at = s && !s.firstElementChild ? s.textContent.lastIndexOf(' ') : -1; if (at > 0) { var w = s.textContent; s.textContent = w.slice(0, at); s.appendChild(make('span', 'oa-spreads-pg', w.slice(at))); } }); // the line above the view: its words for a narrow window beside its words for a wide one, shown // by the style, and the sentence on full size, which the Full size choice points to if (above && t('above-narrow') && !above.firstElementChild) { var aw = make('span', 'oa-spreads-wide', above.textContent); above.textContent = ''; above.appendChild(aw); above.appendChild(make('span', 'oa-spreads-narrow', t('above-narrow'))); } var fnote = box.querySelector('.oa-spreads-above-full'); if (!fnote && t('above-full') && sizes) { fnote = make('span', 'oa-spreads-above-full', ' ' + t('above-full')); if (!above) { above = make('p', 'oa-spreads-above'); view.parentNode.insertBefore(above, view); } above.appendChild(fnote); } var fullin = box.querySelector('.oa-spreads-size-input[value=\"full\"]'); if (fnote && fullin) { if (!fnote.id) fnote.id = uid + '-full'; fullin.setAttribute('aria-describedby', fnote.id); } // under 48em the page's words are open when the reader starts; after that the reader's choice holds var wbox = box.querySelector('details.oa-spreads-words-box'); if (wbox && !wide.matches) wbox.open = true; // the strip of thumbnails as one toolbar, from 48em: a button over each thumbnail and its number, // one Tab stop, Left and Right along the row, Home and End to its ends function bar() { var frame = strip && t('toolbar') ? (strip.closest('.oa-app-frame') || strip.parentNode.closest('div')) : null; if (!frame) return; var tb = frame.querySelector('.oa-spreads-thumbs'); if (!wide.matches) { if (tb) tb.parentNode.removeChild(tb); thumbs = []; return; } if (tb) return; var vb = strip.viewBox.baseVal; tb = make('div', 'oa-spreads-thumbs'); tb.setAttribute('role', 'toolbar'); tb.setAttribute('aria-label', t('toolbar')); tb.setAttribute('aria-orientation', 'horizontal'); thumbs = pages.map(function (p, i) { var b = make('button', 'oa-spreads-thumb'); b.type = 'button'; b.setAttribute('aria-label', label(i)); strip.querySelectorAll('[data-oa-pages]').forEach(function (r) { var ns = r.getAttribute('data-oa-pages').split(' '), j = ns.indexOf(String(num[i])); if (j < 0) return; var w = r.width.baseVal.value / ns.length; b.style.left = (r.x.baseVal.value + j * w) / vb.width * 100 + '%'; b.style.width = w / vb.width * 100 + '%'; b.style.height = (r.y.baseVal.value - 2) / vb.height * 100 + '%'; }); b.addEventListener('click', function () { go(num[i]); }); tb.appendChild(b); return b; }); tb.addEventListener('keydown', function (e) { var at = thumbs.indexOf(document.activeElement), to = at; if (at < 0) return; if (e.key === 'ArrowRight') to = Math.min(at + 1, N - 1); else if (e.key === 'ArrowLeft') to = Math.max(at - 1, 0); else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = N - 1; else return; e.preventDefault(); thumbs[to].focus(); }); frame.classList.add('oa-spreads-strip'); frame.appendChild(tb); } // Full size is a choice only where the view can hold one page at its true width function room() { if (!sizes) return; var ok = view.clientWidth >= 816; if (!ok && full()) { var fitin = box.querySelector('.oa-spreads-size-input[value=\"fit\"]'); if (fitin) fitin.checked = true; resize('fit'); } // a group that goes while it holds focus hands focus to Go to page, so focus never falls to the page if (!ok && sel && sizes.contains(document.activeElement)) sel.focus(); sizes.hidden = !ok; if (fnote) fnote.hidden = !ok; } function resize(size) { var low = V[k][0]; view.setAttribute('data-oa-size', size); if (full()) box.setAttribute('data-oa-full', ''); else box.removeAttribute('data-oa-full'); // while the controls stay at the window's foot, nothing that takes focus hides under them document.documentElement.style.scrollPaddingBottom = full() && controls ? controls.offsetHeight + 'px' : ''; V = views(); for (var i = 0; i < V.length; i++) if (V[i].indexOf(low) >= 0) { k = i; break; } draw(); }"
+      "arrived": "i < V.length; i++) if (V[i].some(function (j) { return num[j] === n; })) { k = i; chosen = n; draw(true); return; } } // Go to page: the label and a native select, after the status line and before the size choice, // written here where the markup holds none; one option a page, named as the status line names it var sel = box.querySelector('.oa-spreads-goto'); if (!sel && t('goto') && controls) { var gw = make('div', 'oa-spreads-goto-w'), gl = make('label', 'oa-spreads-goto-l', t('goto')), gf = make('span', 'oa-spreads-goto-f'); sel = make('select', 'oa-spreads-goto'); sel.id = uid + '-goto'; gl.htmlFor = sel.id; gf.appendChild(sel); gw.appendChild(gl); gw.appendChild(gf); controls.insertBefore(gw, sizes); } if (sel) { if (!sel.options.length) pages.forEach(function (p, i) { var o = make('option', '', label(i)); o.value = num[i]; sel.appendChild(o); }); sel.addEventListener('change', function () { go(+sel.value); }); } // the step a reader can take: a button under the line that says why a button waits var step = box.querySelector('.oa-spreads-step'); if (!step && t('step') && +t('step-page') && why) { step = make('button', 'oa-spreads-step', fill(t('step'), { n: +t('step-page') })); step.type = 'button'; step.setAttribute('data-oa-page', +t('step-page')); var sw = make('p', 'oa-spreads-step-w'); sw.appendChild(step); why.parentNode.insertBefore(sw, why.nextSibling); } if (step) step.addEventListener('click', function () { go(+step.getAttribute('data-oa-page')); }); // Previous page and Next page keep their names; under 48em the style takes the last word out of // sight, so each holds one line [prev, next].forEach(function (b) { var s = b.querySelector('span'); var at = s && !s.firstElementChild ? s.textContent.lastIndexOf(' ') : -1; if (at > 0) { var w = s.textContent; s.textContent = w.slice(0, at); s.appendChild(make('span', 'oa-spreads-pg', w.slice(at))); } }); // the line above the view: its words for a narrow window beside its words for a wide one, shown // by the style, and the sentence on full size, which the Full size choice points to if (above && t('above-narrow') && !above.firstElementChild) { var aw = make('span', 'oa-spreads-wide', above.textContent); above.textContent = ''; above.appendChild(aw); above.appendChild(make('span', 'oa-spreads-narrow', t('above-narrow'))); } var fnote = box.querySelector('.oa-spreads-above-full'); if (!fnote && t('above-full') && sizes) { fnote = make('span', 'oa-spreads-above-full', ' ' + t('above-full')); if (!above) { above = make('p', 'oa-spreads-above'); view.parentNode.insertBefore(above, view); } above.appendChild(fnote); } var fullin = box.querySelector('.oa-spreads-size-input[value=\"full\"]'); if (fnote && fullin) { if (!fnote.id) fnote.id = uid + '-full'; fullin.setAttribute('aria-describedby', fnote.id); } // under 48em the page's words are open when the reader starts; after that the reader's choice holds var wbox = box.querySelector('details.oa-spreads-words-box'); if (wbox && !wide.matches) wbox.open = true; // the strip of thumbnails as one toolbar, from 48em: a button over each thumbnail, one Tab stop, // Left and Right along the row, Home and End to its ends. Each button holds its page's number in // sight, on the line where the strip's drawing printed it, and keeps the page's full name; the // toolbar lies over the drawing and may run a little below it function bar() { var frame = strip && t('toolbar') ? (strip.closest('.oa-app-frame') || strip.parentNode.closest('div')) : null; if (!frame) return; var tb = frame.querySelector('.oa-spreads-thumbs'); if (!wide.matches) { if (tb) tb.parentNode.removeChild(tb); frame.classList.remove('oa-spreads-strip'); thumbs = []; return; } if (tb) return; var vb = strip.viewBox.baseVal; var n0 = strip.querySelector('text'); var line = n0 ? n0.y.baseVal.getItem(0).value - 1.3 * parseFloat(getComputedStyle(n0).fontSize) : 0; tb = make('div', 'oa-spreads-thumbs'); tb.setAttribute('role', 'toolbar'); tb.setAttribute('aria-label', t('toolbar')); tb.setAttribute('aria-orientation', 'horizontal'); tb.style.marginTop = -vb.height / vb.width * 100 + '%'; thumbs = pages.map(function (p, i) { var b = make('button', 'oa-spreads-thumb', String(num[i])); b.type = 'button'; b.setAttribute('aria-label', label(i)); strip.querySelectorAll('[data-oa-pages]').forEach(function (r) { var ns = r.getAttribute('data-oa-pages').split(' '), j = ns.indexOf(String(num[i])); if (j < 0) return; var w = r.width.baseVal.value / ns.length; b.style.marginLeft = (r.x.baseVal.value + j * w) / vb.width * 100 + '%'; b.style.width = w / vb.width * 100 + '%'; b.style.paddingTop = (line || r.y.baseVal.value) / vb.width * 100 + '%'; }); b.addEventListener('click', function () { go(num[i]); }); tb.appendChild(b); return b; }); tb.addEventListener('keydown', function (e) { var at = thumbs.indexOf(document.activeElement), to = at; if (at < 0) return; if (e.key === 'ArrowRight') to = Math.min(at + 1, N - 1); else if (e.key === 'ArrowLeft') to = Math.max(at - 1, 0); else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = N - 1; else return; e.preventDefault(); thumbs[to].focus(); }); frame.classList.add('oa-spreads-strip'); frame.appendChild(tb); } // Full size is a choice only where the view can hold one page at its true width function room() { if (!sizes) return; var ok = view.clientWidth >= 816; if (!ok && full()) { var fitin = box.querySelector('.oa-spreads-size-input[value=\"fit\"]'); if (fitin) fitin.checked = true; resize('fit'); } // a group that goes while it holds focus hands focus to Go to page, so focus never falls to the page if (!ok && sel && sizes.contains(document.activeElement)) sel.focus(); sizes.hidden = !ok; if (fnote) fnote.hidden = !ok; } function resize(size) { var low = V[k][0]; view.setAttribute('data-oa-size', size); if (full()) box.setAttribute('data-oa-full', ''); else box.removeAttribute('data-oa-full'); // while the controls stay at the window's foot, nothing that takes focus hides under them document.documentElement.style.scrollPaddingBottom = full() && controls ? controls.offsetHeight + 'px' : ''; V = views(); for (var i = 0; i < V.length; i++) if (V[i].indexOf(low) >= 0) { k = i; break; } draw(); }"
      },
      {
       "before": "!over; } function",
@@ -11001,7 +11100,7 @@
      {
       "before": "10, 2026 at",
       "left": "15:30",
-      "arrived": "20:11"
+      "arrived": "21:44"
      },
      {
       "before": "466 rules and",
@@ -11039,14 +11138,14 @@
  "counts": {
   "units_compared": 1609,
   "units_changed": 129,
-  "runs": 1701,
+  "runs": 1721,
   "added": 1,
   "removed": 0,
   "moved": 0,
   "scripts_changed": 2,
   "nbsp_only": 0,
   "patterns": 214,
-  "runs_in_patterns": 1000
+  "runs_in_patterns": 1017
  },
  "changed_by_chapter": {
   "purpose": [
@@ -11976,6 +12075,20 @@
   {
    "kind": "text",
    "left": "",
+   "arrived": "In short:",
+   "count": 6,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
    "arrived": "The FDA finds it reasonable to expect NAC to be safe as a supplement. It says that since its 2022 guidance it has received no comment that raised a concern or gave data showing that supplement sales would affect work on NAC as a drug, and it invites comment on that question now.",
    "count": 6,
    "units": [
@@ -12074,6 +12187,20 @@
   {
    "kind": "text",
    "left": "",
+   "arrived": "send the FDA a",
+   "count": 6,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "",
    "arrived": "the second is",
    "count": 6,
    "units": [
@@ -12129,8 +12256,36 @@
   },
   {
    "kind": "text",
+   "left": "1963, be sold as dietary supplements.",
+   "arrived": "1963.",
+   "count": 6,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
+   ]
+  },
+  {
+   "kind": "text",
    "left": "20852.",
    "arrived": "20852 Copy the addressthe address",
+   "count": 6,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "Administration",
+   "arrived": "Administration, the FDA,",
    "count": 6,
    "units": [
     "fig-s-20-8-correct",
@@ -12255,6 +12410,20 @@
   },
   {
    "kind": "text",
+   "left": "containing N-acetyl-L-cysteine (NAC),",
+   "arrived": "that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine,",
+   "count": 6,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
+   ]
+  },
+  {
+   "kind": "text",
    "left": "day it would take effect, so",
    "arrived": "panel’s step 5,",
    "count": 6,
@@ -12299,6 +12468,20 @@
    "kind": "text",
    "left": "include",
    "arrived": "why, and give any facts you have with where they come from. The FDA says its reviewers look for reasoning and good science. The rule asks for comment on several points by name, among them whether selling NAC as a supplement has hurt work on NAC as a drug, or is expected to. Include",
+   "count": 6,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "it",
+   "arrived": "the FDA",
    "count": 6,
    "units": [
     "fig-s-20-8-correct",
@@ -12700,39 +12883,6 @@
   {
    "kind": "text",
    "left": "",
-   "arrived": "In short:",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "",
-   "arrived": "In short: The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine, which the FDA approved as a drug in 1963. Anyone may send the FDA a comment until January 19, 2027.",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "",
-   "arrived": "NAC",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "",
    "arrived": "This question reaches Wealth, Checks and Your household. See these parts on the drawing The short answer: Why can the same care produce different bills? Most of a medical bill’s price comes from a private contract. Each insurer or employer plan negotiates its own rates with each hospital and clinician, so a scan can cost widely different amounts within one city. Hospitals with few nearby rivals win higher rates, and Medicare pays more for some services in hospital outpatient departments than in doctors’ offices. RAND, a nonprofit research organization, found private plans paid hospitals 254% of Medicare rates in 2022 Claim CL1340. For medicines, the manufacturer sets a list price protected by patents, and pharmacy benefit managers negotiate rebates off that price, so a patient’s coinsurance can still be based on the full list price. Who can change this: Hospitals and health systems; Health insurers and employer plan sponsors; Pharmacy benefit managers; Centers for Medicare & Medicaid Services (CMS); Congress; State legislatures. Claim CL1340 in full",
    "count": 3,
    "units": [
@@ -12755,29 +12905,7 @@
   {
    "kind": "text",
    "left": "",
-   "arrived": "send the FDA a",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "(NAC), which it",
-   "arrived": "(NAC) be sold as dietary supplements. The FDA",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "1963, be sold as dietary supplements.",
-   "arrived": "1963.",
+   "arrived": "thick mucus in some lung conditions. After comments close,",
    "count": 3,
    "units": [
     "fig-s-20-8-correct",
@@ -12794,6 +12922,17 @@
     "fig-s-22-opener",
     "fig-s-22-4-correct",
     "fig-s-22-4-correct"
+   ]
+  },
+  {
+   "kind": "text",
+   "left": "2027,",
+   "arrived": "2027. As a drug, NAC is used to treat acetaminophen overdose",
+   "count": 3,
+   "units": [
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct",
+    "fig-s-20-8-correct"
    ]
   },
   {
@@ -12831,17 +12970,6 @@
   },
   {
    "kind": "text",
-   "left": "Administration",
-   "arrived": "Administration, the FDA,",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
    "left": "Comment on the American Community Survey, a different Census Bureau survey, by January 4, 2027: email acso.pra@census.gov or go to Regulations.gov, docket USBC-2026-0760.",
    "arrived": "",
    "count": 3,
@@ -12875,19 +13003,8 @@
   },
   {
    "kind": "text",
-   "left": "be sold as dietary supplements.",
-   "arrived": "and it is used to treat acetaminophen overdose and thick mucus in some lung conditions.",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "containing N-acetyl-L-cysteine (NAC),",
-   "arrived": "that contain NAC be sold as dietary supplements. NAC is short for N-acetyl-L-cysteine,",
+   "left": "agency then",
+   "arrived": "FDA",
    "count": 3,
    "units": [
     "fig-s-20-8-correct",
@@ -12915,17 +13032,6 @@
     "atlas",
     "atlas",
     "rule-21-2"
-   ]
-  },
-  {
-   "kind": "text",
-   "left": "it",
-   "arrived": "the FDA",
-   "count": 3,
-   "units": [
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct",
-    "fig-s-20-8-correct"
    ]
   },
   {
@@ -13066,6 +13172,16 @@
    "kind": "label",
    "left": "",
    "arrived": "Cost of living",
+   "count": 2,
+   "units": [
+    "fig-s-21-opener",
+    "fig-s-21-opener"
+   ]
+  },
+  {
+   "kind": "label",
+   "left": "",
+   "arrived": "Health and care",
    "count": 2,
    "units": [
     "fig-s-21-opener",
@@ -13475,7 +13591,7 @@
   {
    "kind": "text",
    "left": "6,787",
-   "arrived": "7,896",
+   "arrived": "7,882",
    "count": 2,
    "units": [
     "fig-s-20-files",
@@ -13485,7 +13601,7 @@
   {
    "kind": "text",
    "left": "9,579",
-   "arrived": "11,128",
+   "arrived": "11,152",
    "count": 2,
    "units": [
     "fig-s-20-files",
