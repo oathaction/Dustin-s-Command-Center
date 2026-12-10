@@ -303,7 +303,7 @@
       "id": "18.4",
       "title": "Let the reader choose Light, Dark or Match my device.",
       "rule": [
-        "Every screen product follows the reader’s device at first and offers a theme switch in the same place on every page, in the masthead or at the top of the phone menu. The switch is a choice (Rule 18.3) of three radio buttons under the legend “Theme”: Light, Dark and Match my device, with Match my device checked until the reader picks another. Each choice is a word, since a sun or a moon does not say which theme is on.",
+        "Every screen product follows the reader’s device at first and offers a theme switch in the same place on every page, in the footer or at the top of the phone menu. The switch is a choice (Rule 18.3) of three radio buttons under the legend “Theme”: Light, Dark and Match my device, with Match my device checked until the reader picks another. Each choice is a word, since a sun or a moon does not say which theme is on.",
         "A choice changes the colors at once, with no motion, and focus stays on it. Light and Dark set <code>data-oa-theme</code> on the page’s root and store the choice under the key <code>oa-theme</code>; Match my device removes the key, and the page follows the device again. The script reads and writes the key inside try and catch, so a browser that refuses storage still switches for the visit. A short script in the head applies a stored choice before the first paint (Rule 26.6)."
       ],
       "tokens": [
@@ -320,7 +320,7 @@
       },
       "correct": {
         "specimen": "s-18-04-anatomy",
-        "caption": "The parts of the theme switch: the legend “Theme”, the three segments Light, Dark and Match my device, the checked segment’s check, bold word and 2 px edge, and its place in the masthead."
+        "caption": "The parts of the theme switch: the legend “Theme”, the three segments Light, Dark and Match my device, the checked segment’s check, bold word and 2 px edge, and its place at the top of the phone menu."
       },
       "failure": {
         "specimen": "s-18-04-failure",
@@ -1190,7 +1190,7 @@
       "id": "18.15",
       "title": "Search with a labeled field and one status line.",
       "rule": [
-        "On a product page a search sits in a search landmark, the search element, so a screen reader can jump straight to it. It has a visible label above its field and a field of type search; a placeholder never stands in for the label. Results update as the reader types, and focus stays in the field. The status line under it gives the count and, when nothing matches, the advice in the same line: “0 of 125 symbols. No symbol matches. Clear the search or the filters to see more.”",
+        "On a product page a search sits in a search landmark, the search element, so a screen reader can jump straight to it. It has a visible label above its field, or to the field’s left where the search stands in one row of a masthead, and a field of type search; a placeholder never stands in for the label. Results update as the reader types, and focus stays in the field. The status line under it gives the count and, when nothing matches, the advice in the same line: “0 of 125 symbols. No symbol matches. Clear the search or the filters to see more.”",
         "Once the field holds text, a Clear the search control appears at its end, a 44 by 44 px cross (Rule 11.13), which empties the field and returns focus to it. Escape does the same. Where results come from a server, the line says “Searching” while they load."
       ],
       "tokens": [
@@ -1201,7 +1201,7 @@
       ],
       "why": {
         "text": [
-          "A placeholder vanishes at the first letter typed, so the label sits above the field, where it stays in view. A status line lets a screen reader hear the count while focus stays in the field, and advice in the same line tells a reader who found nothing what to do next."
+          "A placeholder vanishes at the first letter typed, so the label sits above the field or beside it, where it stays in view. A status line lets a screen reader hear the count while focus stays in the field, and advice in the same line tells a reader who found nothing what to do next."
         ],
         "basis": "WCAG 2.2 SC 1.3.1, 2.4.6, 3.3.2 and 4.1.3; APG Landmarks pattern"
       },

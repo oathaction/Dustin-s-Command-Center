@@ -718,9 +718,18 @@ ${r.head_links || ''}
               f.png = file;
             }
             f.checks = await web_checks(p, pf, wv.w, wv.vh);
+            // Apply 2 (FE1-04, FE6-06): the end marks a reader sees, counted on the page: ampersand B's two drawings for the
+            // end of an article (the fit and the master) of which the style shows one; a page shows as many as its words ask
+            if (r.end_marks != null) {
+              f.end_marks = await p.evaluate(() => [...document.querySelectorAll('.ws svg.f14, .ws svg.m16')].filter((s) => getComputedStyle(s).display !== 'none' && s.getBoundingClientRect().width > 0)
+                .map((s) => ({ cls: s.getAttribute('class'), in_span: !!s.closest('.ws-end') })));
+              const stray = f.end_marks.filter((x) => !x.in_span).length;
+              if (f.end_marks.length !== r.end_marks || stray) faults.push(`at ${wv.w} px in the ${t} theme the page shows ${f.end_marks.length} end mark(s)${stray ? `, ${stray} outside its span` : ''}, and its words ask for ${r.end_marks} (Rule 04.6: ampersand B once, after the last word)`);
+            }
             if (wv.w === 1440) {
               const other = t === 'light' ? 'dark' : 'light';
-              await p.click(`.oa-site-switch-bar .oa-theme-input[value="${other}"]`, { force: true });
+              // Apply 2 (B02 with DR-480): from 64em the switch stands in the footer
+              await p.click(`.oa-site-switch-foot .oa-theme-input[value="${other}"]`, { force: true });
               await p.reload({ waitUntil: 'load' });
               f.checks.theme_after_reload = { chose: other, root: await p.evaluate(() => document.documentElement.getAttribute('data-oa-theme')), stored: await p.evaluate(() => { try { return localStorage.getItem('oa-theme'); } catch (e) { return 'unreadable'; } }),
                 checked: await p.evaluate(() => [...document.querySelectorAll('.oa-theme-input:checked')].map((x) => x.value)) };

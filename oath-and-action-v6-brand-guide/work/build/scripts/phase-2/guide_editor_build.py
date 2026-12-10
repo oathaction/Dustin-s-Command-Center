@@ -328,7 +328,9 @@ def apply_pass(chapters, book, texts, fails, notes):
 
     # DR-98: H.R. 7008 named whole with both provisions at its first mention in each chapter, as the House passed it, since
     # the committee's text held the stock section alone (round two research)
-    whole = HR7008_FIRST
+    # Apply 2, DR-477 row 2 (December 10, 2026): Rule 02.25's plate names the bill by its number, with both provisions as
+    # the House passed it, and prints no short title (house rule H12), so this check reads chapter 02's own sentence
+    whole = ch02.HR7008_PLAIN
     # Apply 1, B18 under DR-473 (December 10, 2026): the tracker's card takes the bill's number for its name and prints the
     # short title once in its deck, as the sponsors' own, with both provisions. Rule 02.25's plate keeps DR-98's form.
     if ch01.TRACKER_NAME not in texts.get("s-01-pieces", "") or ch01.TRACKER_DECK not in texts.get("s-01-pieces", ""):

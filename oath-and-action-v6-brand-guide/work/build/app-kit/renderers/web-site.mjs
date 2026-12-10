@@ -18,7 +18,7 @@ import path from 'path';
 import { spawnSync } from 'child_process';
 import { ROOT, esc, fluid_cqi, mark, touch, type_css } from '../lib.mjs';
 import { chart_figure, res_switch_css, sprite } from './web-page.mjs';
-import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, switch_css, switch_head_js, switch_js } from './site-parts.mjs';
+import { UTILITY_SPRITE, close_on_widen_js, masthead, masthead_css, masthead_js, switch_css, switch_head_js, switch_js, theme_switch } from './site-parts.mjs';
 
 export const type = 'web-site';
 const GEN = 'work/build/scripts/phase-4/phase4_ch20_build.py';
@@ -30,6 +30,7 @@ const AMP14FIT = 'work/build/assets/identity/ampersand/20261109_Amp-B-14px-End-M
 const BP = { phone: 24.375, tablet: 48, desktop: 64, wide: 90 };   // chapter 07's breakpoints, in em
 const NAV_BP = 64;                                                // the parts sit in the bar from 64em (spec 2.2)
 const PILLAR_SYMS = ['cl-019', 'cl-020', 'cl-021', 'cl-022'];
+const TRACK_WS = [309, 324];                                      // a card tracker's artboard: at 1440 px, and at every other width
 
 // ---------------------------------------------------------------------------------------------------------------- words
 let WORDS = null;
@@ -123,18 +124,14 @@ ${under(BP.phone, '.ws .oa-masthead-wm--24{display:none}.ws .oa-masthead-wm--16{
 ${at(BP.tablet, '.ws .oa-masthead-wm--24,.ws .oa-masthead-wm--16{display:none}.ws .ws-l3{display:block}.ws .oa-masthead-bar{min-height:80px}')}
 .ws .oa-masthead-nav{display:none}
 .ws .oa-masthead-menu{display:inline-flex;margin-left:auto}
-.ws .oa-site-switch-bar{display:none}
 .ws .oa-site-switch-menu{margin-top:24px}
-${at(NAV_BP, `.ws .oa-masthead-bar{flex-wrap:wrap;padding-bottom:16px}
- .ws .oa-masthead-home{height:80px}
+/* Apply 2 (B02 with DR-480, FE6-08): the bar is one row, 80 px from 48em; the theme switch stands in the footer from 64em */
+${at(NAV_BP, `.ws .oa-masthead-home{height:80px}
  .ws .oa-masthead-nav{display:flex;align-items:center;height:80px;margin-left:auto}
  .ws .oa-masthead-menu{display:none}
  .ws .oa-masthead-parts{gap:0 var(--ws-part-gap,16px);flex-wrap:nowrap}
  .ws .oa-masthead-parts>li:nth-child(5){position:relative}
- .ws .oa-masthead-parts>li:nth-child(5)::before{content:"";position:absolute;left:calc(var(--ws-part-gap,16px) / -2);top:12px;width:1px;height:20px;background:var(--oa-color-border-hairline)}
- .ws .oa-site-switch-bar{display:flex;flex:0 0 100%;justify-content:flex-end;align-items:center;gap:12px;height:44px}
- .ws .oa-site-switch-bar .oa-theme-legend{float:left;margin:0}
- .ws .oa-site-switch-bar .oa-theme-row{flex-wrap:nowrap}`)}
+ .ws .oa-masthead-parts>li:nth-child(5)::before{content:"";position:absolute;left:calc(var(--ws-part-gap,16px) / -2);top:12px;width:1px;height:20px;background:var(--oa-color-border-hairline)}`)}
 ${at(BP.wide, '.ws{--ws-part-gap:32px}')}
 /* the menu (spec 3) */
 .ws .oa-masthead-dialog{padding:0 var(--m) 32px}
@@ -153,7 +150,23 @@ ${dark('.ws-strip', 'box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-
 .ws-foot nav>.ws-g{padding-inline:0;row-gap:32px}
 .ws-foot .grp{grid-column:span 2}
 ${at(BP.tablet, '.ws-foot .grp{grid-column:span 2}')}
-${at(BP.desktop, '.ws-foot .grp{grid-column:span 3}')}
+/* Apply 2 (B02 with DR-480, FE6-08; the design director's Spec 2.2): from 64em the footer's fifth group, Theme, holds the
+   theme switch, its legend drawn as the lists' headings. From 64em to 90em the five groups span 2, 3, 2, 2 and 3 of the
+   twelve columns, so the atlas's name holds one line; from 90em they span 2, 2, 2, 2 and 4 and the three choices hold one
+   row. The lists' navigation spans the columns its four groups take and repeats them, so every group sits on the page's
+   grid. Under 64em the switch is the menu's alone */
+.ws-foot .grp-theme{display:none}
+${at(NAV_BP, `.ws-foot-lists{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));column-gap:var(--g)}
+ .ws-foot-lists>nav{grid-column:1/10}
+ .ws-foot nav>.ws-g{grid-template-columns:repeat(9,minmax(0,1fr))}
+ .ws-foot nav .grp:nth-child(2){grid-column:span 3}
+ .ws-foot .grp-theme{display:block;grid-column:10/13;min-width:0}
+ .ws-foot .grp-theme .oa-theme-legend{margin:0;padding:0;float:none}`)}
+${at(BP.wide, `.ws-foot-lists>nav{grid-column:1/9}
+ .ws-foot nav>.ws-g{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .ws-foot nav .grp:nth-child(2){grid-column:span 2}
+ .ws-foot .grp-theme{grid-column:9/13}
+ .ws-foot .grp-theme .oa-theme-row{flex-wrap:nowrap}`)}
 .ws-foot h2{${type_css('label')};color:var(--oa-color-text-secondary);margin:0 0 8px}
 .ws-foot ul{list-style:none;padding:0}
 .ws-foot li a{display:flex;align-items:center;min-height:var(--oa-size-target-touch);${type_css('body-small')};color:var(--oa-color-text-primary);text-decoration:none}
@@ -218,6 +231,10 @@ ${at(BP.tablet, '.ws-main{padding-top:48px}')}
 .ws-card .dek{${type_css('body-small')};text-wrap:pretty}
 .ws-card .st{${type_css('body-small')}}
 .ws-card .ws-trk svg{display:block;max-width:100%;height:auto}
+/* Apply 2 (FE6-18, FE10-07): a tracker's discs and numerals grow together with the reader's text size: the drawing is as
+   wide in rem as its artboard is in px at the default size, and its numerals are set in the drawing's own units */
+${TRACK_WS.map((w) => `.ws-card .ws-trk svg[width="${w}"]{width:${w / 16}rem}`).join('')}
+.ws .ws-trk .mk text:not([font-size]){font-size:13px}
 .ws-card .st b{font-weight:var(--oa-font-weight-bold)}
 .ws-card .dt,.ws-card .src{${type_css('caption')};color:var(--oa-color-text-secondary)}
 .ws-card .dt+.src{margin-top:8px !important}
@@ -238,6 +255,9 @@ ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
  .ws-home>.ws-sec:nth-child(4) .ws-cell{margin-right:0}
  .ws-home>.ws-sec:nth-child(2) .ws-cell .ar{right:calc(var(--g) / -2)}`)}
 .ws-cell .ar.last{display:none}
+/* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
+   system's ground; these three take the system's text color there */
+@media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
 ${dark('.ws-cell', 'box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)')}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}
@@ -404,6 +424,17 @@ ${at(BP.tablet, '.ws-stepbox{padding:32px}')}
 `;
 }
 
+// Apply 2 (FE6-12): the working page on paper. The parts' navigation, Menu, the skip link, the theme switch and the footer's
+// lists go; the wordmark, the headline, the steps and both asks with their addresses stay; each outside link prints its
+// address after its words, the asks excepted, since each ask prints its address under it. A guide frame is a picture of
+// the screen, so this block rides with the export page alone (export_css) and never with the plates' style.
+const PRINT_CSS = `
+@media print{.ws-skip,.ws .oa-masthead-nav,.ws .oa-masthead-menu,.ws .oa-masthead-dialog,.ws .oa-theme,.ws-foot-lists{display:none !important}
+.ws-foot{margin-top:48px}
+.ws a[href^="http"]:not(.ws-ask)::after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-weight:var(--oa-font-weight-regular)}
+.ws a[href^="http"] svg{display:none}}
+`;
+
 // ---------------------------------------------------------------------------------------------------------------- parts
 const use = (id, px, cls = '', extra = '') => `<svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true" focusable="false"${cls ? ` class="${cls}"` : ''}${extra}><use href="#oa-sym-${id}"/></svg>`;
 // a Civic Line icon at 24 px: the fit at 1x, the master at 2x (the guide's pair)
@@ -469,13 +500,22 @@ function pillar_row(current) {
 }
 
 // chat 11c: exported for the atlas pages (renderers/atlas-page.mjs), which draw the website's own footer by import
-export function footer(W) {
+// Apply 2 (B02 with DR-480, FE6-08; the accessibility lead's R1): the footer's fifth group is the theme switch, chapter 18's
+// own fieldset, after the navigation and outside it (a navigation holds links to pages, and this is a setting). Its legend,
+// Theme, holds an h2, drawn as the lists' heads are (.ws-foot h2). sw is the page's switch,
+// { theme, target, group }, the one site_head() takes; a caller that passes none gets the sw of the last site_head() call,
+// which every page makes just before its footer, so the masthead's switch and the footer's set one target.
+// FE10-20: a group headed by the publication's name carries translate="no", so a browser's translator leaves the name
+let LAST_SW = null;
+const NAME = 'Oath & Action';
+export function footer(W, sw = LAST_SW) {
   const f = W.footer;
-  const groups = f.groups.map(([h, links], i) => `<div class="grp"><h2 id="{pid}-fg${i}">${esc(h)}</h2><ul aria-labelledby="{pid}-fg${i}">`
+  const groups = f.groups.map(([h, links], i) => `<div class="grp"><h2 id="{pid}-fg${i}"${h === NAME ? ' translate="no"' : ''}>${esc(h)}</h2><ul aria-labelledby="{pid}-fg${i}">`
     + links.map(([w, href]) => `<li><a href="${esc(href)}">${esc(w)}</a></li>`).join('') + `</ul></div>`).join('');
+  const theme = sw ? `<div class="grp grp-theme">${theme_switch({ ...sw, group: `${sw.group}-foot`, cls: 'oa-site-switch-foot', head: 'h2' })}</div>` : '';
   // DD-4, 10.1: the lists on the page's own ground under a 2 px rule, then the closing strip, the footer's one dark panel
   return `<footer class="ws-foot" data-oa-section="Footer"><div class="ws-g"><div class="ws-foot-lists">`
-    + `<nav aria-label="${esc(f.nav_label)}"><div class="ws-g">${groups}</div></nav></div></div>`
+    + `<nav aria-label="${esc(f.nav_label)}"><div class="ws-g">${groups}</div></nav>${theme}</div></div>`
     + `<div class="ws-strip oa-surface-charcoal ws-panel"><div class="ws-g"><div class="row"><p class="sig">${mark(LOCK24, { width: 24, height: 24, red: 'signature' })}<span>${esc(f.tagline)}</span></p>`
     + `<p class="addr"><span>${esc(f.address)}</span><span class="ws-illus">${esc(f.illustrative)}</span></p></div></div></div>`
     + `</footer>`;
@@ -495,8 +535,14 @@ function paragraph(b) {
     }
   }
   if (b.end_mark) {
-    const m = t.match(/(\S+)$/);
-    t = t.slice(0, m.index) + `<span class="ws-end">${m[1]}${mark(AMP14FIT, { cls: 'f14', width: 13, height: 13 })}${mark(AMP16, { cls: 'm16', width: 14, height: 16 })}</span>`;
+    const marks = `${mark(AMP14FIT, { cls: 'f14', width: 13, height: 13 })}${mark(AMP16, { cls: 'm16', width: 14, height: 16 })}`;
+    // Apply 2 (FE1-04, FE6-06): where the paragraph ends on a link, its last word sits inside the link's markup, so the span
+    // holds the punctuation that closes the sentence after the link, with both drawings inside it; the style shows one
+    const lk = t.match(/<\/a>([^<\s]*)$/);
+    const m = lk ? null : t.match(/(\S+)$/);
+    if (!lk && /[<>]/.test(m[1])) throw new Error(`the end mark's last word holds markup: ${m[1].slice(0, 60)}`);
+    t = lk ? t.slice(0, t.length - lk[1].length) + `<span class="ws-end">${lk[1]}${marks}</span>`
+      : t.slice(0, m.index) + `<span class="ws-end">${m[1]}${marks}</span>`;
   }
   return `<p class="ws-p">${t}</p>`;
 }
@@ -506,7 +552,15 @@ function paragraph(b) {
 function figure(fig, pid, col_w) {
   let h = fig.html.replace(/id="oac-[a-z0-9-]+/g, (m) => m + '-' + pid)
     .replace(/(aria-(?:labelledby|describedby|controls)=")([^"]+)"/g, (m, a, v) => a + v.split(' ').map((x) => (x.startsWith('oac-') ? x + '-' + pid : x)).join(' ') + '"')
-    .replace(/href="#(oac-[a-z0-9-]+)"/g, `href="#$1-${pid}"`);
+    .replace(/href="#(oac-[a-z0-9-]+)"/g, `href="#$1-${pid}"`)
+    // Apply 2 (FE10-06): a paint that points at a pattern by url(#id) follows its id, so S10's hatch for "Contested" draws
+    .replace(/url\(#(oac-[a-z0-9-]+)\)/g, `url(#$1-${pid})`)
+    // and each drawing keeps its pattern under its own name: a page captured at one width draws the desk and the phone
+    // drawing at that width, with one id in both, and a paint would then find the first, which a phone hides
+    .replace(/<svg\b[^>]*class="oac-svg oac-(desk|phone)"[\s\S]*?<\/svg>/g, (svg, kind) => {
+      for (const id of new Set([...svg.matchAll(/url\(#([^)]+)\)/g)].map((m) => m[1]))) svg = svg.split(`id="${id}"`).join(`id="${id}-${kind}"`).split(`url(#${id})`).join(`url(#${id}-${kind})`);
+      return svg;
+    });
   if (col_w != null) {
     const drop = col_w < 480 ? 'oac-desk' : 'oac-phone';
     h = h.replace(new RegExp(`<svg class="oac-svg ${drop}"[\\s\\S]*?</svg>(?=<svg class="oac-svg|</div>)`), '');
@@ -655,7 +709,6 @@ export function frame_masthead(head, w, open) {
   if (em >= BP.tablet) { head = drop(head, /<svg class="oa-masthead-wm oa-masthead-wm--24"/, 'svg'); head = drop(head, /<svg class="oa-masthead-wm oa-masthead-wm--16"/, 'svg'); }
   else { head = drop(head, /<svg [^>]*class="ws-l3"/, 'svg'); head = drop(head, em >= BP.phone ? /<svg class="oa-masthead-wm oa-masthead-wm--16"/ : /<svg class="oa-masthead-wm oa-masthead-wm--24"/, 'svg'); }
   if (em >= NAV_BP) head = drop(head, /<button\s+type="button"\s+class="oa-masthead-menu"/, 'button');
-  else head = drop(head, /<fieldset class="oa-theme oa-site-switch-bar"/, 'fieldset');
   if (!open) { head = drop(head, /<dialog\b/, 'dialog'); head = head.replace(/\saria-controls="[^"]*-menu"/, ''); }
   return head;
 }
@@ -665,6 +718,7 @@ export function frame_masthead(head, w, open) {
 // exported for the atlas pages (renderers/atlas-page.mjs), which draw the same head by import. parts: [{label, href,
 // current}]; sw: the switches' { theme, target, group }
 export function site_head({ pid, parts, site, sw, theme_for = null, home_page = false, open = false, width = null }) {
+  LAST_SW = sw;   // the footer of this page takes the same switch (footer())
   let head = masthead({ pid, parts: parts.map((p) => ({ ...p, href: theme_for ? `#${pid}-main` : p.href })), home: { href: theme_for ? `#${pid}-main` : '/', name: site.home_name }, sw });
   // L3 from 48em, in the home link with chapter 18's two wordmark masters (spec 2.1)
   head = head.replace(/(<a class="oa-masthead-home"[^>]*>)/, `$1${mark(L3, { cls: 'ws-l3', width: 282, height: 48, label: site.home_name, red: 'signature' })}`);
@@ -731,7 +785,7 @@ export async function render(spec) {
     if (!p.tracker || (p.tracker.pending || []).length) continue;
     const states = p.tracker.steps.map(ch11_state);
     for (const w of [...(spec.widths || []).map((x) => x.w), 'page']) {
-      reqs.push({ kind: 'row', states, W: w === 1440 ? 309 : 324, d: 24 });
+      reqs.push({ kind: 'row', states, W: w === 1440 ? TRACK_WS[0] : TRACK_WS[1], d: 24 });
       keys.push(['row', `${p.tracker.kind}:${w}`]);
     }
   }
@@ -765,7 +819,7 @@ export async function render(spec) {
     const parts_ = {
       masthead: head,
       main: `<main id="${pid}-main" class="ws-main" tabindex="-1">${main}</main>`,
-      footer: footer(site).replace(/\{pid\}/g, pid),
+      footer: footer(site, sw).replace(/\{pid\}/g, pid),
     };
     const inner = part === 'masthead' ? parts_.masthead : part === 'footer' ? parts_.footer
       : `<a class="ws-skip" href="#${pid}-main">${esc(site.skip)}</a>${parts_.masthead}${parts_.main}${parts_.footer}`;
@@ -778,11 +832,13 @@ export async function render(spec) {
     ...((pw.pillars || []).filter((p) => p.symbol).flatMap((p) => [`oa-sym-${p.symbol}`, `oa-sym-${p.symbol}-24px`]))];
   return {
     id: spec.id, type, page, part: spec.part || 'page', title: pw.title, words_from: W.__from,
+    // Apply 2 (FE1-04, FE6-06): how many end marks the page's words ask for; the kit counts the ones a reader sees
+    end_marks: (spec.part || 'page') === 'page' ? (pw.sections || []).flatMap((s) => s.blocks || []).filter((b) => b.end_mark).length : null,
     // chapter 11's mark style (MARK_CSS), each selector held inside a website page, with the marks' colors on their holders
     css: site_css() + '\n' + masthead_css() + '\n' + switch_css() + '\n'
       + (marks.css ? marks.css.replace(/\.mk\b/g, '.ws .mk') + `.ws-trk,.ws-steps{${MARK_VARS}}` : ''),
     // the guide shell's 1x and 2x icon switch (DR-179), which the guide's page already carries and an export page needs
-    export_css: res_switch_css(),
+    export_css: res_switch_css() + PRINT_CSS,
     kit_css, figs, sprite: sprite([...new Set(syms)]),
     body, widths: spec.widths, views: spec.views,
     scripts: { head: switch_head_js(), tail: [masthead_js(), switch_js(), close_on_widen_js(NAV_BP)].join('\n') },

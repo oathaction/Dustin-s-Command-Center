@@ -607,6 +607,14 @@ def ms_words(n):
     return f'{n:,}{NB}ms'
 
 
+# Apply 2, B32 (FE7-09): a video's frame rate (Rule 16.10's row) and a duration token as whole frames at that rate
+FPS = 30
+
+
+def frames(n):
+    return int(n * FPS / 1000 + 0.5)
+
+
 # ------------------------------------------------------------------------------------------------ specimens
 SPECS = {}
 
@@ -1600,6 +1608,11 @@ def build_chapter():
             {'label': 'Stagger', 'value': f'{ms_words(STAG)} between marks that move one after another', 'token': 'oa.motion.duration.stagger'},
             {'label': 'Hinge', 'value': f'{ms_words(HINGE)}, on request only (Rule 17.6)', 'token': 'oa.motion.duration.hinge'},
             {'label': 'Lever', 'value': f'{ms_words(LEVER)}, on request only (Rule 17.6)', 'token': 'oa.motion.duration.lever'},
+            # Apply 2, B32 (FE7-09; the editor's row M7; the rate is the research lead's F5, row 5.8): each duration as
+            # whole frames of a video, worked out from the tokens
+            {'label': 'In a video', 'value': f'At {FPS} frames a second, each duration to the nearest whole frame: fast '
+                                             f'{frames(FAST)} frames, standard {frames(STD)}, slow {frames(SLOW)}, stagger '
+                                             f'{frames(STAG)}, hinge {frames(HINGE)} and lever {frames(LEVER)}'},
             {'label': 'Standard easing', 'value': f'{bz("standard")}; a move from place to place', 'token': 'oa.motion.easing.standard'},
             {'label': 'Enter easing', 'value': f'{bz("enter")}; a mark that arrives', 'token': 'oa.motion.easing.enter'},
             {'label': 'Exit easing', 'value': f'{bz("exit")}; a mark that leaves, at the fast duration', 'token': 'oa.motion.easing.exit'},
@@ -1753,7 +1766,7 @@ def build_chapter():
     # Apply 1, FE7-14: the two intervals Rule 17.6's rows left unnamed, each worked out from the tokens and named by the
     # token it equals (Rules 17.2 and 17.5). The build stops if a token moves and the name no longer holds.
     hinge_gap = HINGE - STD - SLOW                 # the wait between the words' slide and the ampersand's landing
-    lever_wait = (LEVER - STD) - (STD + STAG)      # from the nodes' start to the lever's
+    lever_wait = (LEVER - STD) - (STD + STAG)      # Apply 2, B31: from the links' start to the nodes'
     if hinge_gap != 4 * STAG or lever_wait != FAST:
         raise SystemExit(f'Rule 17.6: the hinge gap is {hinge_gap} ms and the lever wait {lever_wait} ms, no longer four '
                          'staggers and one fast duration; reword the two rows')
@@ -1764,8 +1777,9 @@ def build_chapter():
         'rule': [
             'The hinge and the lever are the two motions that belong to the identity, and each one plays only on request '
             f'(Rule 17.3) and ends exactly on its master. The hinge plays over {ms_words(HINGE)}: OATH and ACTION settle into place, then the ampersand '
-            f'lands between them. The lever plays over {ms_words(LEVER)} in the lockmark: its links draw, its nodes land '
-            'together and the lever lands last, at bottom right.',
+            f'lands between them. The lever plays over {ms_words(LEVER)} in the lockmark: the lever lands at bottom right, '
+            'its links draw out from it and its nodes land together. In a video the hinge plays once, on the end frame, '
+            'after the step is spoken.',
             'Each player rests on the master itself (Rule 17.3). Play steps to the first frame and runs to the master, '
             'and Reset returns to the master; at rest Reset is unavailable, with the line “The mark is at rest on its '
             'master. Reset works once you press Play.”',
@@ -1786,16 +1800,20 @@ def build_chapter():
                                         f'over the slow {ms_words(SLOW)}, the gap holds {ms_words(hinge_gap)}, four staggers, '
                                         f'and the ampersand lands from {ms_words(HINGE - STD)} '
                                         f'and comes to rest at {ms_words(HINGE)}', 'token': 'oa.motion.duration.hinge'},
-            {'label': 'Lever', 'value': f'{ms_words(LEVER)} in all, on request: the links draw over {ms_words(STD)}, the '
-                                        f'nodes land together from {ms_words(STD + STAG)}, and the lever lands '
-                                        f'{ms_words(lever_wait)}, one fast duration, after the nodes start, from '
-                                        f'{ms_words(LEVER - STD)}, and comes to rest at {ms_words(LEVER)}',
+            # Apply 2, B31 (FE7-03; the editor's row M4): the lever first, every figure from the tokens as before
+            {'label': 'Lever', 'value': f'{ms_words(LEVER)} in all, on request: the lever lands at bottom right over '
+                                        f'{ms_words(STD)}, its six links draw out from it from {ms_words(STD + STAG)}, one '
+                                        f'stagger after it has landed, and the eight nodes land together from '
+                                        f'{ms_words(LEVER - STD)}, {ms_words(lever_wait)}, one fast duration, after the '
+                                        f'links start, and come to rest at {ms_words(LEVER)}',
              'token': 'oa.motion.duration.lever'},
             {'label': 'Built from', 'value': 'Slide, draw and land, with the enter easing for each arrival'},
             {'label': 'At rest', 'value': 'The master; Reset unavailable, with “The mark is at rest on its master. Reset '
                                           'works once you press Play.”'},
             {'label': 'Last frame', 'value': 'The approved master for the size shown, pixel for pixel'},
             {'label': 'Reduced motion', 'value': 'The master at once (Rule 17.4)'},
+            # Apply 2, B06 (FE7-04; the editor's row M5)
+            {'label': 'In a video', 'value': 'The hinge alone, once, on the end frame, after the step is spoken (Rule 23.12)'},
         ],
         'related': ['04', '08'],
         'builders': [
@@ -2092,7 +2110,8 @@ def build_chapter():
             'chapter 18 says where each component uses them.',
             'A reader starts every motion, and a reader whose device asks for less motion sees the last frame at once. '
             'Every state shows words or a shape as well as a color, on Newsprint and on Charcoal, so it reads in gray '
-            'print, in a dark theme and to a reader who sees no color.'],
+            'print, in a dark theme and to a reader who sees no color. A video uses the same behaviors as a screen, '
+            'slide, draw and land, counted in frames (Rule 16.10).'],
         'groups': [
             {'before_rule': '17.1', 'number': 1, 'title': 'Motion under the reader’s control',
              'line': 'A motion explains a change, keeps to nine timing tokens and starts only when a reader asks.'},

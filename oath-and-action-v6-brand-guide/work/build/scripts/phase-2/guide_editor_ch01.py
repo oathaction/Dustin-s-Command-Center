@@ -1092,13 +1092,13 @@ def build(book):
             f".ed .lv .rg{{display:block;{fx('caption')};color:var(--oa-color-text-secondary)}}")
     lv = lambda items: "<ul>" + "".join(f'<li>{t}<span class="rg">{e(r)}</span></li>' for t, r in items) + "</ul>"
     lv_ok = ('<div class="ed"><div class="lv">'
-             f'<div><p class="lab">Federal</p>{lv([("The Stop Insider Trading Act in Congress", "National"), ("The Senate’s cloture rule", "National"), ("Rosa Parks lying in honor at the Capitol", "National"), ("A public meeting on a federal dam project in California", "West")] + ([("Court cases after the 2020 presidential election", "Six states, in all four regions")] if UNEVEN else []))}</div>'
+             f'<div><p class="lab">Federal</p>{lv([("H.R. 7008 in Congress", "National"), ("The Senate’s cloture rule", "National"), ("Rosa Parks lying in honor at the Capitol", "National"), ("A public meeting on a federal dam project in California", "West")] + ([("Court cases after the 2020 presidential election", "Six states, in all four regions")] if UNEVEN else []))}</div>'
              f'<div><p class="lab">State</p>{lv([("Map redraws in Texas and California", "South and West"), ("Minimum wage floors: Ohio’s rises each year by formula, and Pennsylvania’s stays at the federal $7.25", "Midwest and Northeast"), ("Posting committee votes " + ill(), "No region")])}</div>'
              f'<div><p class="lab">County or city</p>{lv([("Backyard cottages in Alder County " + ill(), "No region"), ("Property tax rates", "Every region")])}</div>'
              f'<div><p class="lab">School district</p>{lv([("A bell schedule vote " + ill(), "No region")])}</div></div>'
              f'<p class="src">{e(SRC_MINWAGE)}</p></div>')
     lv_bad = ('<div class="ed"><div class="lv">'
-              f'<div><p class="lab">Federal</p>{lv([("The cloture rule", "National"), ("The Stop Insider Trading Act", "National"), ("The debt limit", "National"), ("Medicare drug prices", "National")])}</div>'
+              f'<div><p class="lab">Federal</p>{lv([("The cloture rule", "National"), ("H.R. 7008", "National"), ("The debt limit", "National"), ("Medicare drug prices", "National")])}</div>'
               f'<div><p class="lab">State</p>{lv([("None", "")])}</div><div><p class="lab">County or city</p>{lv([("None", "")])}</div><div><p class="lab">School district</p>{lv([("None", "")])}</div></div></div>')
     rules.append({
         "id": "01.10", "title": "Rotate examples across levels of government and regions.",
@@ -1429,8 +1429,12 @@ def build(book):
     rules.append({
         "id": "01.22", "title": "Leave the side to the reader in a process piece.",
         # DR-314 (DD11-NF1): what the record shows from each side, at the length the record holds (DR-93), as Rule 20.8 words it
+        # Apply 2, B09 (FE3-04, in the editor's repaired form P-4; DR-466): the sentence on how, and the How row below,
+        # which Rule 20.8 carries too. The phone-size plate here shows the step and its place; Rule 20.8's Act page
+        # shows all four parts at full length, so the row points there.
         "rule": ["An Act piece labeled “Act · How to take part” gives one step with its date and place, sets out what the record shows "
-                 "from each side, at the length the record holds, and takes no side. Its ask is the view’s one working red."],
+                 "from each side, at the length the record holds, and takes no side. It shows a first-timer how: who may take part, "
+                 "what to bring or write, where to send or take it and what happens next. Its ask is the view’s one working red."],
         "tokens": ["oa.color.action.ask.fill.onNewsprint", "oa.color.action.ask.label.onNewsprint", "oa.component.button.ask.keyline.onNewsprint"],
         "why": {"text": ["A reader of any view can use a process piece, because it tells them how to be heard and leaves what to say to them."],
                 "basis": "Design judgment"},
@@ -1441,6 +1445,7 @@ def build(book):
                                   alt=f"{FC}The same piece with only the supporters' case, under the label Why it matters, and a red button reading Tell the supervisors to vote yes."),
                     "caption": "The piece keeps the process label and then argues one side, so a reader who opposes the change meets a position they were told was not there."},
         "specs": [{"label": "Kicker", "value": "Act · How to take part, the label alone"},
+                  {"label": "How", "value": "Who may take part, what to bring or write, where to send or take it, what happens next; Rule 20.8’s Act page shows all four at full length"},
                   {"label": "Ask", "value": "Pillar Red fill, White label at 19 px bold, Charcoal keyline on Newsprint", "token": "oa.color.action.ask.fill.onNewsprint"},
                   {"label": "Before the ask", "value": "The hinge divider, its ampersand in the surface’s ink", "token": "oa.color.identity.hingeDivider.onNewsprint"},
                   {"label": "Width", "value": "Shown as a phone page, 360 px wide, with the phone sizes of the type scale; on a wider screen the column grows to the reading measure"}],

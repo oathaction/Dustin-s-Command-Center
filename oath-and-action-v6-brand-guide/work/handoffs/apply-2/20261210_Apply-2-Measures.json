@@ -40,8 +40,133 @@
   "front matter and part openers": 36441,
   "appendix": 130581
  },
- "last_seen": {},
- "rows": [],
+ "last_seen": {
+  "work/build/guide/chapters/18-components.json": 115959,
+  "work/build/guide/chapters/17-motion-and-states.json": 49176,
+  "work/build/guide/specimens/s-17-lever-correct.html": 29954,
+  "work/build/guide/specimens/manifest-identity.json": 59508,
+  "work/build/guide/chapters/01-purpose.json": 56345,
+  "work/build/guide/chapters/02-voice.json": 41121,
+  "work/build/guide/specimens/manifest-editor.json": 68216,
+  "work/build/guide/specimens/s-01-10-correct.html": 7644,
+  "work/build/guide/specimens/s-01-10-failure.html": 6595,
+  "work/build/guide/specimens/s-02-25-correct.html": 8815,
+  "work/build/guide/specimens/s-02-lines.html": 9401,
+  "work/build/guide/chapters/08-lockmark.json": 15614,
+  "work/build/guide/chapters/12-graphic-devices.json": 25899
+ },
+ "rows": [
+  {
+   "time": "2026-12-10T16:01:01Z",
+   "owner": "EW",
+   "label": "DR-476 Rule 18.15's clause; B02 Rule 18.4's place (W1 to W4)",
+   "bytes": 100,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/18-components.json",
+     "before": 115859,
+     "after": 115959
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:02:47Z",
+   "owner": "EM",
+   "label": "B31 (FE7-03): the lever's new order, its player, stills and step list",
+   "bytes": 18,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/17-motion-and-states.json",
+     "before": 48568,
+     "after": 48561
+    },
+    {
+     "path": "work/build/guide/specimens/s-17-lever-correct.html",
+     "before": 29978,
+     "after": 29954
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-identity.json",
+     "before": 59459,
+     "after": 59508
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:06:26Z",
+   "owner": "EM",
+   "label": "B31, B06, FE7-09: Rule 17.6's sentences and rows, Rule 17.2's row In a video, the introduction's sentence (the editor's M1, M3 to M7)",
+   "bytes": 615,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/17-motion-and-states.json",
+     "before": 48561,
+     "after": 49176
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:06:32Z",
+   "owner": "ED",
+   "label": "B09 FE3-04 (Rule 01.22's sentence and How row), DR-477 rows 1 and 2 (Rule 01.10's two plates, Rule 02.25's plate), FE1-19 (Rule 02.23's table of places), B08 (Rule 02.24's exception)",
+   "bytes": 601,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/01-purpose.json",
+     "before": 56035,
+     "after": 56345
+    },
+    {
+     "path": "work/build/guide/chapters/02-voice.json",
+     "before": 41033,
+     "after": 41121
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-editor.json",
+     "before": 68073,
+     "after": 68216
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-10-correct.html",
+     "before": 7663,
+     "after": 7644
+    },
+    {
+     "path": "work/build/guide/specimens/s-01-10-failure.html",
+     "before": 6614,
+     "after": 6595
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-25-correct.html",
+     "before": 8845,
+     "after": 8815
+    },
+    {
+     "path": "work/build/guide/specimens/s-02-lines.html",
+     "before": 9273,
+     "after": 9401
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T16:07:24Z",
+   "owner": "ED",
+   "label": "B05 (Rule 08.2's sign-off, DR-372), B06 FE7-04 (Rule 12.3's upright clause, DR-382)",
+   "bytes": 410,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/08-lockmark.json",
+     "before": 15367,
+     "after": 15614
+    },
+    {
+     "path": "work/build/guide/chapters/12-graphic-devices.json",
+     "before": 25736,
+     "after": 25899
+    }
+   ]
+  }
+ ],
  "pages": [
   {
    "time": "2026-12-10T15:42:27Z",

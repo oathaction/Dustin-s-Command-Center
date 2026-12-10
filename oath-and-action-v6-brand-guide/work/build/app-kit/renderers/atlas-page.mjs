@@ -103,7 +103,8 @@ export const PATHS = {
 export function chip(kind, id, { href = null, evidence = false, cls = '', current = false, describe = false } = {}) {
   const ev = evidence && href ? ` data-evidence-href="${esc(href)}"` : '';
   const a = ` data-atlas-kind="${esc(kind)}" data-atlas-id="${esc(id)}"${ev}${describe ? described(kind, id) : ''}`;
-  const inner = `${esc(kind)} <span class="oa-chip-id">${esc(id)}</span>`;
+  // FE10-20: the code keeps its letters under a browser's translator (translate="no"); the kind word may translate
+  const inner = `${esc(kind)} <span class="oa-chip-id" translate="no">${esc(id)}</span>`;
   return href ? `<a class="oa-chip oa-chip--link${cls ? ' ' + cls : ''}" href="${esc(href)}"${current ? ' aria-current="page"' : ''}${a}>${inner}</a>`
     : `<span class="oa-chip${cls ? ' ' + cls : ''}"${a}>${inner}</span>`;
 }
@@ -146,7 +147,7 @@ function named(chip_html, kind, id, I, after = '', nm_cls = '') {
 // CD-R3 and CD-S6: a chip is an atomic box, so a line may break on either side of it, even before a closing mark; each chip
 // is held to the opening mark before it and the marks after it (a parenthesis, a quotation mark, a comma, a semicolon, a
 // colon, a period), in stored text and in the page's own words alike. A chip already held, alone or with its marks, stays
-const CHIP_HTML = String.raw`<(?:a|span) class="oa-chip\b[^"]*"[^>]*>[^<]*<span class="oa-chip-id">[^<]*<\/span><\/(?:a|span)>`;
+const CHIP_HTML = String.raw`<(?:a|span) class="oa-chip\b[^"]*"[^>]*>[^<]*<span class="oa-chip-id"[^>]*>[^<]*<\/span><\/(?:a|span)>`;
 function hold_marks(html) {
   return html.replace(new RegExp(String.raw`([(\[“‘]?)(${CHIP_HTML})([)\]”’.,;:!?]*)`, 'g'), (m, open, chip_, close, at, all) => {
     if (!open && !close) return m;
@@ -504,7 +505,9 @@ function view_register({ pid, P, A, F, panels, spec }) {
   // specs 14.6 (C8.1): from 64em the h1 and intro sit in a head band on Charcoal joined to the title bar, as How to read's
   const index = `<div class="wa-rband"><div class="ws-g wa-head"><div class="wa-op"><h1 class="ws-h1 wa-t1" id="${pid}-h1">${esc(wd(P, 'h1', 'A13'))}</h1><p class="ws-intro">${esc(wd(P, 'intro', 'A13'))}</p></div></div></div>`
     + `<div class="ws-g"><div class="wa-col12 wa-tablewrap" data-oa-part="index">${key}`
-    + table(`wa-index${panels.includes('Index') ? ' wa-headon' : ''}`, head, rows + whole) + `<p class="wa-cap">${fill_html(wd(P, 'whole_note', 'A13'), { retired: count(W_.retired, 'atlas:issues-retired', esc(nword(W_.retired))),
+    // FE10-16: each table takes its name from the heading over it (the index from the page's h1, the connections from
+    // their own h3), so a screen reader's list of tables names both
+    + table(`wa-index${panels.includes('Index') ? ' wa-headon' : ''}`, head, rows + whole, ` aria-labelledby="${pid}-h1"`) + `<p class="wa-cap">${fill_html(wd(P, 'whole_note', 'A13'), { retired: count(W_.retired, 'atlas:issues-retired', esc(nword(W_.retired))),
       numbered: count(W_.loops, 'atlas:loops-numbered', String(W_.loops)), loops: count(W_.loops_all, 'atlas:loops', String(W_.loops_all)),
       conceptual: count(W_.loops_conceptual, 'atlas:loops-conceptual', esc(nword(W_.loops_conceptual))) })}</p></div></div>`;
   // the open sheet: its band, its variables, its connections, one line each with its own address (Rule 21.9)
@@ -528,8 +531,8 @@ function view_register({ pid, P, A, F, panels, spec }) {
   const crows = S.connections.map(crow);
   // specs 15.2's "sheettop": the connections' heading and the table's first three rows, in a body of their own; the
   // sheet's band sits a whole variables list above them on a phone, so the band leaves the part (the crop 1,884 px tall)
-  const conns = `<h3 class="ws-h3" data-oa-part="sheettop">${esc(wd(P, 'connections_heading', 'A13'))}</h3>`
-    + table('wa-conns', chead, crows.slice(0, 3).join('')).replace('<tbody role="rowgroup">', '<tbody role="rowgroup" data-oa-part="sheettop">')
+  const conns = `<h3 class="ws-h3" id="${pid}-conns" data-oa-part="sheettop">${esc(wd(P, 'connections_heading', 'A13'))}</h3>`
+    + table('wa-conns', chead, crows.slice(0, 3).join(''), ` aria-labelledby="${pid}-conns"`).replace('<tbody role="rowgroup">', '<tbody role="rowgroup" data-oa-part="sheettop">')
       .replace(/<\/tbody><\/table>$/, `</tbody>${crows.length > 3 ? `<tbody role="rowgroup">${crows.slice(3).join('')}</tbody>` : ''}</table>`);
   const sheet = `<div class="ws-g"><div class="wa-col12" data-oa-part="sheet">${band}<div class="wa-col8in">${vars}</div>${conns}</div></div>`;
   // what the atlas set aside: the rejected option under its stored title (DD-11C-1) and the reviewed connections (Rule 21.10)
@@ -592,7 +595,7 @@ function view_loop_index({ pid, P, A, F, panels }) {
     const on = i === 0 && panels.includes('Reinforcing');
     const h2 = `${word} (${gr.loops.length})`;
     return bsec(i === 0 ? 'Reinforcing' : 'Balancing', `${pid}-g${i}`, h2, `<p>${esc(wd(P, i === 0 ? 'reinforcing_lede' : 'balancing_lede', 'A15'))}</p>`,
-      `<div class="ws-g"><div class="wa-col12 wa-tablewrap">${table('wa-lix', head, rows)}</div>` + (i === 1 ? `<p class="wa-cap wa-col8">${stored(wd(P, 'titles_note', 'A15'), I)}</p>` : '') + `</div>`);
+      `<div class="ws-g"><div class="wa-col12 wa-tablewrap">${table('wa-lix', head, rows, ` aria-labelledby="${pid}-g${i}"`)}</div>` + (i === 1 ? `<p class="wa-cap wa-col8">${stored(wd(P, 'titles_note', 'A15'), I)}</p>` : '') + `</div>`);
   };
   const top = `<div class="ws-g wa-head"><div class="wa-op"><h1 class="ws-h1 wa-t1" id="${pid}-h1">${esc(wd(P, 'h1', 'A15'))}</h1><p class="ws-intro">${esc(wd(P, 'intro', 'A15'))}</p></div></div>`;
   return top + v.groups.map(group).join('');
@@ -695,7 +698,7 @@ function view_home({ pid, P, A, F, panels, spec, frame, load = false }) {
     const txt = a.sentences.map((x) => {
       let t = curl(x.text);
       if (!x.claims.length) return t;
-      const chips = x.claims.map((c) => { const id = `${pid}-claim-${low(c)}`; return `<a class="oa-chip oa-chip--link wa-claim" href="#${id}" data-atlas-kind="Claim" data-atlas-id="${esc(c)}" data-evidence-href="#${id}">Claim <span class="oa-chip-id">${esc(c)}</span></a>`; }).join(' ');
+      const chips = x.claims.map((c) => { const id = `${pid}-claim-${low(c)}`; return `<a class="oa-chip oa-chip--link wa-claim" href="#${id}" data-atlas-kind="Claim" data-atlas-id="${esc(c)}" data-evidence-href="#${id}">Claim <span class="oa-chip-id" translate="no">${esc(c)}</span></a>`; }).join(' ');
       const m = t.match(/([.!?][”’)]*)$/);
       return m ? `${t.slice(0, t.length - m[1].length)} ${chips}${m[1]}` : `${t} ${chips}`;
     }).join(' ');
@@ -724,6 +727,17 @@ export const atlas_js = () => `(function () {
       var l = document.getElementById(b.getAttribute('aria-controls'));
       if (l && b.getAttribute('aria-expanded') !== 'true') l.hidden = true;
       b.hidden = false;
+      // FE6-21: Escape closes the open list and returns focus to Views, as the site's Menu does; the list also closes
+      // when focus leaves the title bar, so it never stays open behind a reader who has moved on
+      var bar = b.closest('.wa-bar');
+      function shut(back) {
+        if (!l || b.getAttribute('aria-expanded') !== 'true') return;
+        b.setAttribute('aria-expanded', 'false');
+        l.hidden = true;
+        if (back) b.focus();
+      }
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(true); });
+      if (bar) bar.addEventListener('focusout', function (e) { if (e.relatedTarget && !bar.contains(e.relatedTarget)) shut(false); });
     });
     var qs = page.querySelectorAll('.wa-q');
     var status = page.querySelector('.wa-status');
@@ -806,6 +820,11 @@ ${W} .wa-facts dl{margin:0;${type_css('body-small')}}
 ${W} .wa-facts dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:12px;padding:8px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 ${W} .wa-facts dt{font-weight:var(--oa-font-weight-semibold)}
 ${W} .wa-facts dd{margin:0}
+/* FE10-13: the two grade links in the status panel take a 44 px target, 13 px above and below their 19 px line, and
+   nothing moves; each link's own box stays its own (the chip's code set does the same for a linked chip) */
+${W} .wa-facts dd>a{position:relative}
+${W} .wa-facts dd>a::after{content:"";position:absolute;inset:-13px 0}
+${W} .wa-facts dd>a::before{content:"";position:absolute;inset:0;z-index:1}
 ${W} .wa-ticks line,.wa-sym.wa-ticks line{stroke:var(--oa-color-graphic-essential);stroke-width:2px}
 /* specs 15.7 (DD11C-R10): the stored quotations in their own class, the body type, a 2 px rule at the left, 24 px to the text */
 ${W} .wa-quote{margin:0;padding-left:24px;border-left:2px solid var(--oa-color-border-strong);${type_css('body')}}

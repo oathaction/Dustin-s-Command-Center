@@ -92,7 +92,7 @@
   {
    "id": "08.2",
    "title": "Place the lockmark only in its four places, once in a view.",
-   "rule": "The lockmark signs four places: the masthead, the page header, the footer and the sign-off. Each place sets the lockmark’s size, which this rule’s specifications list, and draws the master made for that size. A social card draws the 48 px master at exactly twice its size, so its nodes, links and lever still land on whole pixels. A view shows the lockmark once, so when a masthead and a footer share a view, the footer keeps it.",
+   "rule": "The lockmark signs four places: the masthead, the page header, the footer and the sign-off. Each place sets the lockmark’s size, which this rule’s specifications list, and draws the master made for that size. A social card draws the 48 px master at exactly twice its size, so its nodes, links and lever still land on whole pixels, and sets the wordmark at the other end of its foot band, so the name and the mark sign the card together. A view shows the lockmark once, so when a masthead and a footer share a view, the footer keeps it.",
    "tokens": [
     "oa.color.identity.signature.onNewsprint"
    ],
@@ -123,7 +123,7 @@
     },
     {
      "label": "Sign-off",
-     "value": "Bottom right, inside the margin. On a social card, 96 px: the 48 px master drawn at exactly twice its size, so every node, every link and the lever land on whole pixels. On a cover or poster, 48 px from the 48 px master. In print, 0.50 in from the display master, since the 48 px master is drawn for a screen’s pixel grid"
+     "value": "Bottom right, inside the margin. On a social card, 96 px: the 48 px master drawn at exactly twice its size, so every node, every link and the lever land on whole pixels; the wordmark stands at the foot band’s left, 456 px wide or more, so a 360 px feed still draws it at L1’s 152 px minimum (Rule 23.2). On a cover or poster, 48 px from the 48 px master. In print, 0.50 in from the display master, since the 48 px master is drawn for a screen’s pixel grid"
     },
     {
      "label": "Feed test",

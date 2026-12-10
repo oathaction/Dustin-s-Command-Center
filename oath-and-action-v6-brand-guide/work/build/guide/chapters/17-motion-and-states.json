@@ -7,7 +7,7 @@
   "instruction": "Keep motion under the reader’s control, and give every state visible text.",
   "intro": [
     "Motion here means a mark that moves on screen to show a change, such as a bill reaching its next step or a link forming between a cause and its effect. A state is how a control or a region looks while something about it holds, from a focus ring to an error. This chapter sets how a motion runs and how each state looks, and chapter 18 says where each component uses them.",
-    "A reader starts every motion, and a reader whose device asks for less motion sees the last frame at once. Every state shows words or a shape as well as a color, on Newsprint and on Charcoal, so it reads in gray print, in a dark theme and to a reader who sees no color."
+    "A reader starts every motion, and a reader whose device asks for less motion sees the last frame at once. Every state shows words or a shape as well as a color, on Newsprint and on Charcoal, so it reads in gray print, in a dark theme and to a reader who sees no color. A video uses the same behaviors as a screen, slide, draw and land, counted in frames (Rule 16.10)."
   ],
   "groups": [
     {
@@ -147,6 +147,10 @@
           "label": "Lever",
           "value": "560 ms, on request only (Rule 17.6)",
           "token": "oa.motion.duration.lever"
+        },
+        {
+          "label": "In a video",
+          "value": "At 30 frames a second, each duration to the nearest whole frame: fast 4 frames, standard 6, slow 10, stagger 1, hinge 20 and lever 17"
         },
         {
           "label": "Standard easing",
@@ -370,7 +374,7 @@
       "id": "17.6",
       "title": "Move the hinge and the lever only as their own motions.",
       "rule": [
-        "The hinge and the lever are the two motions that belong to the identity, and each one plays only on request (Rule 17.3) and ends exactly on its master. The hinge plays over 680 ms: OATH and ACTION settle into place, then the ampersand lands between them. The lever plays over 560 ms in the lockmark: its links draw, its nodes land together and the lever lands last, at bottom right.",
+        "The hinge and the lever are the two motions that belong to the identity, and each one plays only on request (Rule 17.3) and ends exactly on its master. The hinge plays over 680 ms: OATH and ACTION settle into place, then the ampersand lands between them. The lever plays over 560 ms in the lockmark: the lever lands at bottom right, its links draw out from it and its nodes land together. In a video the hinge plays once, on the end frame, after the step is spoken.",
         "Each player rests on the master itself (Rule 17.3). Play steps to the first frame and runs to the master, and Reset returns to the master; at rest Reset is unavailable, with the line “The mark is at rest on its master. Reset works once you press Play.”",
         "Each is built from slide, draw and land (Rule 17.5), and each ends on a last frame that matches the approved master for its size, pixel for pixel. The ampersand and the lever keep signature red in every frame, and signature red never counts as a view’s working red (Rule 05.3)."
       ],
@@ -400,7 +404,7 @@
         },
         {
           "label": "Lever",
-          "value": "560 ms in all, on request: the links draw over 200 ms, the nodes land together from 240 ms, and the lever lands 120 ms, one fast duration, after the nodes start, from 360 ms, and comes to rest at 560 ms",
+          "value": "560 ms in all, on request: the lever lands at bottom right over 200 ms, its six links draw out from it from 240 ms, one stagger after it has landed, and the eight nodes land together from 360 ms, 120 ms, one fast duration, after the links start, and come to rest at 560 ms",
           "token": "oa.motion.duration.lever"
         },
         {
@@ -418,6 +422,10 @@
         {
           "label": "Reduced motion",
           "value": "The master at once (Rule 17.4)"
+        },
+        {
+          "label": "In a video",
+          "value": "The hinge alone, once, on the end frame, after the step is spoken (Rule 23.12)"
         }
       ],
       "related": [
@@ -849,7 +857,7 @@
       "after_rule": "17.6",
       "specimen": "s-17-lever-correct",
       "label": "The lockmark’s motion",
-      "caption": "Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the display master at 120 px. Press Play, and the field empties, then the links draw from the top left, the eight nodes land together and the lever lands last, coming to rest on the master again at 560 ms."
+      "caption": "Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the display master at 120 px. Press Play, and the lever lands first, at bottom right. Its links then draw out from it and the eight nodes land together, coming to rest on the master again at 560 ms."
     }
   ],
   "related_chapters": [

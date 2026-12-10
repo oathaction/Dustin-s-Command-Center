@@ -14,10 +14,22 @@
   white-space: nowrap;
 }
 .oa-chip--link{
+  position: relative;
   min-height: var(--oa-size-target-minimum);
   text-decoration: underline;
   text-decoration-thickness: var(--oa-border-width-underline);
   text-underline-offset: .2em;
+}
+.oa-chip--link::after{
+  content: "";
+  position: absolute;
+  inset: calc((var(--oa-size-target-minimum) - var(--oa-size-target-touch)) / 2) 0;
+}
+.oa-chip--link::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 .oa-chip--link:hover{
   text-decoration-thickness: var(--oa-border-width-underline-hover);
@@ -576,6 +588,9 @@
 .ws.wa .wa-facts dl>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:12px;padding:8px 0;border-bottom:1px solid var(--oa-color-border-hairline)}
 .ws.wa .wa-facts dt{font-weight:var(--oa-font-weight-semibold)}
 .ws.wa .wa-facts dd{margin:0}
+.ws.wa .wa-facts dd>a{position:relative}
+.ws.wa .wa-facts dd>a::after{content:"";position:absolute;inset:-13px 0}
+.ws.wa .wa-facts dd>a::before{content:"";position:absolute;inset:0;z-index:1}
 .ws.wa .wa-ticks line,.wa-sym.wa-ticks line{stroke:var(--oa-color-graphic-essential);stroke-width:2px}
 .ws.wa .wa-quote{margin:0;padding-left:24px;border-left:2px solid var(--oa-color-border-strong);font-family:var(--oa-type-body-font-family);font-style:var(--oa-type-body-font-style);font-weight:var(--oa-type-body-font-weight);font-size:var(--oa-type-body-font-size);line-height:var(--oa-type-body-line-height);letter-spacing:var(--oa-type-body-letter-spacing);text-transform:var(--oa-type-body-text-transform);font-variant-numeric:var(--oa-type-body-font-variant-numeric)}
 .ws.wa .wa-quote+.ws-h3{margin-top:32px !important}

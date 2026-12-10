@@ -9,10 +9,12 @@ The motions (timing from tokens.json, read at build time and again by the script
   hinge   OATH and ACTION slide toward each other over the slow duration with the standard easing; the gap holds;
           ampersand B lands from 112 percent to its true size over the standard duration with the enter easing, so
           it comes to rest at the hinge duration, 680 ms (B starts at hinge minus standard).
-  lever   The six links draw from the top left over the standard duration with the enter easing; one stagger later the
-          eight nodes land together; the lever lands last and comes to rest at the lever duration, 560 ms (it starts at
-          lever minus standard). Built from Rule 17.5's draw and land; a land starts at 112 percent (chapter 17's
-          figure, our fifth edition's 1.4 over 1.25).
+  lever   Apply 2, B31 (FE7-03; the creative director's ruling of December 10, 2026: the lever takes the new order and
+          the hinge keeps its own). The lever lands first, at bottom right, over the standard duration with the enter
+          easing; one stagger after it has landed the six links draw out from its corner, each from its right end or
+          its foot; the eight nodes land together and come to rest at the lever duration, 560 ms (they start at lever
+          minus standard). Every token is the one the earlier order used. Built from Rule 17.5's draw and land; a land
+          starts at 112 percent (chapter 17's figure, our fifth edition's 1.4 over 1.25).
 
 Each player draws three layers in one place: the moving layer, which is the master's own elements inlined (the
 wordmark's one letter path split by position into OATH and ACTION, every other element as the file draws it) with
@@ -88,10 +90,13 @@ def ease(name):
 
 # The two timelines, each ending on its own token (asserted)
 HINGE_B_AT = HINGE - STD            # 480: B starts so that it comes to rest at the hinge duration
-LEVER_NODES_AT = STD + STAG         # 240
-LEVER_AT = LEVER - STD              # 360
+# Apply 2, B31: the lever lands from 0; its links start one stagger after it has landed; the nodes start so that they
+# come to rest at the lever duration
+LEVER_LINKS_AT = STD + STAG         # 240
+LEVER_NODES_AT = LEVER - STD        # 360
 assert SLOW < HINGE_B_AT and HINGE_B_AT + STD == HINGE, "the hinge's slide must end before B lands, and B rest at 680 ms"
-assert LEVER_NODES_AT < LEVER_AT and LEVER_NODES_AT + STD <= LEVER and LEVER_AT + STD == LEVER, "the lever must land last, at 560 ms"
+assert STD < LEVER_LINKS_AT < LEVER_NODES_AT and LEVER_LINKS_AT + STD <= LEVER and LEVER_NODES_AT + STD == LEVER, \
+    "the lever must land first, its links draw after it has landed, and its nodes rest at 560 ms"
 
 
 # ------------------------------------------------------------------------------------------------ masters, split
@@ -235,22 +240,24 @@ def hinge_frames():
 def lever_frames():
     tracks, start_css = [], []
     for sfx, rel, h, _ in LEVER_SIZES:
+        # B31: the lever from 0, shown from the first frame; the links from standard plus stagger, held undrawn until
+        # then by the animation's own fill; the nodes from lever minus standard, hidden until they land
+        links_at = [["+", var("standard")], ["+", var("stagger")]]
         tracks += [
+            {"part": f"lever-{sfx}", "frames": [{"transform": f"scale({LAND_FROM:g})"}, {"transform": "scale(1)"}],
+             "dur": var("standard"), "ease": ease("enter"), "at": []},
             {"part": f"hlinks-{sfx}", "frames": [{"transform": "scaleX(0)"}, {"transform": "scaleX(1)"}],
-             "dur": var("standard"), "ease": ease("enter"), "at": []},
+             "dur": var("standard"), "ease": ease("enter"), "at": links_at},
             {"part": f"vlinks-{sfx}", "frames": [{"transform": "scaleY(0)"}, {"transform": "scaleY(1)"}],
-             "dur": var("standard"), "ease": ease("enter"), "at": []},
+             "dur": var("standard"), "ease": ease("enter"), "at": links_at},
             {"part": f"nodes-{sfx}", "frames": [{"transform": f"scale({LAND_FROM:g})", "visibility": "visible"},
-                                                 {"transform": "scale(1)", "visibility": "visible"}],
-             "dur": var("standard"), "ease": ease("enter"), "at": [["+", var("standard")], ["+", var("stagger")]], "fill": "forwards"},
-            {"part": f"lever-{sfx}", "frames": [{"transform": f"scale({LAND_FROM:g})", "visibility": "visible"},
                                                  {"transform": "scale(1)", "visibility": "visible"}],
              "dur": var("standard"), "ease": ease("enter"), "at": [["+", var("lever")], ["-", var("standard")]], "fill": "forwards"},
         ]
         start_css += [f'.oai-mv[data-frame="start"] [data-part="hlinks-{sfx}"]{{transform:scaleX(0)}}',
                       f'.oai-mv[data-frame="start"] [data-part="vlinks-{sfx}"]{{transform:scaleY(0)}}',
-                      f'.oai-mv:not([data-frame="end"]) [data-part="nodes-{sfx}"],'
-                      f'.oai-mv:not([data-frame="end"]) [data-part="lever-{sfx}"]{{visibility:hidden}}']
+                      f'.oai-mv[data-frame="start"] [data-part="lever-{sfx}"]{{transform:scale({LAND_FROM:g})}}',
+                      f'.oai-mv:not([data-frame="end"]) [data-part="nodes-{sfx}"]{{visibility:hidden}}']
     return tracks, "".join(start_css)
 
 
@@ -479,18 +486,35 @@ def PLAYER_JS_WRAP(body):
 # ------------------------------------------------------------------------------------------------ 17.6: the lever
 LEVER_WORDS = {"rest": "At rest: the lockmark as its master draws it, nine nodes joined by their links, with the red "
                        "lever at bottom right.",
-               "start": "First frame: the field is empty.",
+               "start": "First frame: the red lever alone, at bottom right.",
                "end": "Last frame: the lockmark as its master draws it, nine nodes joined by their links, with the red "
                       "lever at bottom right.",
                "run": "Playing.", "pause": "Paused."}
 
 
+# Apply 2, B31: the links draw out from the lever's corner, so each grows from its right end or its foot. The rule sits
+# in the lever's own style, after the player's, so the hinge's plate keeps its style byte for byte.
+LEVER_CSS = ('[data-part^="hlinks"]{transform-origin:100% 50%}'
+             '[data-part^="vlinks"]{transform-origin:50% 100%}')
+
+
+def _shown(svg):
+    """A still's drawing with the parts its frame does not show yet left out, and any group that then holds nothing:
+    the master's own elements, fewer of them, so a still weighs what it draws."""
+    svg = re.sub(r'<(?:rect|line|path|circle) data-still-part="[^"]*" style="visibility:hidden"[^>]*/>', "", svg)
+    return re.sub(r"<g\b[^>]*></g>", "", svg)
+
+
 def _lever_still(state):
     sfx, rel, h, _ = LEVER_SIZES[0]
+    off = "visibility:hidden"
     if state == "first":
-        return f'<span class="oai-mv-empty" style="width:{h}px;height:{h}px" aria-hidden="true"></span>'
-    st = {"links": {"nodes": "visibility:hidden", "lever": "visibility:hidden"}}[state]
-    return f'<div class="oai-mv-box">{lever_layer(rel, h, "newsprint", sfx, still=st)}</div>'
+        # the lever alone at the size its land starts from, in a dashed square that marks the field
+        st = {"hlinks": off, "vlinks": off, "nodes": off, "lever": f"transform:scale({LAND_FROM:g})"}
+        return (f'<div class="oai-mv-box oai-mv-empty" style="width:{h}px">'
+                f'{_shown(lever_layer(rel, h, "newsprint", sfx, still=st))}</div>')
+    st = {"links": {"nodes": off}}[state]
+    return f'<div class="oai-mv-box">{_shown(lever_layer(rel, h, "newsprint", sfx, still=st))}</div>'
 
 
 @spec
@@ -502,41 +526,45 @@ def s_17_lever_correct():
                            for sfx, rel, h, lab in LEVER_SIZES)
     grounds = ground("newsprint", cells["newsprint"]) + ground("charcoal", cells["charcoal"])
     sfx, rel, h, _ = LEVER_SIZES[0]
-    frames = [("First frame", 0, _lever_still("first"), "The field is empty; the dashed square marks its place and is no part of the lockmark."),
-              ("Links drawn", STD, _lever_still("links"), "The six links, drawn from the top left, with no node yet."),
+    frames = [("First frame", 0, _lever_still("first"),
+               f"The red lever alone, at bottom right, at {round(LAND_FROM * 100)} percent of its size. The dashed square "
+               "marks the field and is no part of the lockmark."),
+              ("Links drawn", LEVER_LINKS_AT + STD, _lever_still("links"),
+               "The lever at its true size and the six links drawn out from its corner, with no other node yet."),
               ("Last frame", LEVER, f'<div class="oai-mv-box">{mark(rel, h=h, decorative=True)}</div>',
                "The lockmark’s 48 px master, unchanged.")]
     timeline = [
-        f"0{NB}ms: the six links draw from the top left, over the standard {msw(STD)} with the enter easing.",
-        f"{msw(LEVER_NODES_AT)}, one stagger after the links: the eight nodes land together, from "
-        f"{round(LAND_FROM * 100)} percent of their size to their true size, over {msw(STD)} with the enter easing.",
-        f"{msw(LEVER_AT)}: the lever lands last, the same way, over {msw(STD)}.",
+        f"0{NB}ms: the lever lands at bottom right, from {round(LAND_FROM * 100)} percent of its size to its true size, "
+        f"over the standard {msw(STD)} with the enter easing.",
+        f"{msw(LEVER_LINKS_AT)}, one stagger after the lever has landed: the six links draw out from the lever’s corner, "
+        f"each from its right end or its foot, over {msw(STD)} with the enter easing.",
+        f"{msw(LEVER_NODES_AT)}: the eight nodes land together, the same way as the lever, over {msw(STD)}.",
         f"{msw(LEVER)}, the lever duration: at rest on the master."]
     body = player("oai-lever", title="The lever landing", kicker=f"{LEVER} ms, on request", grounds=grounds, words=LEVER_WORDS,
                   frames=frames, timeline=timeline, tracks=tracks, group="Play the lever landing", start_css=css, obj="the lockmark")
     alt = (f"A live player for the lever landing, the lockmark's own motion, on Newsprint and on Charcoal, at 48 pixels "
            f"from the 48 pixel master and at 120 pixels from the display master. At rest it shows the lockmark's masters. "
-           f"Play steps to the first frame, an empty field, then draws the six links from the top left over {STD} ms; one "
-           f"stagger later the eight nodes land together from {round(LAND_FROM * 100)} percent of their size; the red "
-           f"lever lands last, at bottom right, and comes to rest at {LEVER} ms on the master. One button plays and "
-           f"pauses, Reset returns to the master, Slow motion plays at one tenth speed, and a status line says each frame "
-           f"in words. The still view draws the empty field, the links drawn and the last frame, and lists each step with "
-           f"its time.")
-    return rec("s-17-lever-correct", "17.6", None, alt, PLAYER_JS_WRAP(body), css=PLAYER_CSS + css, interactive=True,
+           f"Play steps to the first frame, the red lever alone at bottom right, which lands from "
+           f"{round(LAND_FROM * 100)} percent of its size over {STD} ms; one stagger later the six links draw out from "
+           f"the lever's corner; then the eight nodes land together and come to rest at {LEVER} ms on the master. One "
+           f"button plays and pauses, Reset returns to the master, Slow motion plays at one tenth speed, and a status "
+           f"line says each frame in words. The still view draws the lever alone, the links drawn and the last frame, "
+           f"and lists each step with its time.")
+    return rec("s-17-lever-correct", "17.6", None, alt, PLAYER_JS_WRAP(body), css=PLAYER_CSS + LEVER_CSS + css, interactive=True,
                label="The lockmark’s motion",
                caption=(f"Live, at rest on the lockmark’s masters, the 48 px master at 48 px and the display master at "
-                        f"120 px. Press Play, and the field empties, then the links draw from the top left, the eight nodes "
-                        f"land together and the lever lands last, coming to rest on the master again at {msw(LEVER)}."),
+                        f"120 px. Press Play, and the lever lands first, at bottom right. Its links then draw out from it "
+                        f"and the eight nodes land together, coming to rest on the master again at {msw(LEVER)}."),
                notes=(f"Rule 17.6, the lever landing (oa.motion.duration.lever, {LEVER} ms). The moving layer is each "
                       "master's own elements, inlined and named by part: three horizontal and three vertical links, "
                       "eight nodes and the lever. The end layer is the master placed by reference. Timing read from "
-                      f"tokens.css at the press: links draw over {STD} ms from 0; nodes land at standard plus stagger, "
-                      f"{LEVER_NODES_AT} ms; the lever lands at lever minus standard, {LEVER_AT} ms; each land {STD} ms "
-                      f"with the enter easing from {round(LAND_FROM * 100)} percent. Round 2 fix pass (CD-M1, call 5): "
-                      "the player rests on the master, Play steps to the empty first frame and runs to the master, Reset "
-                      "returns to the master and is unavailable at rest, and the dashed squares that marked the empty "
-                      "first frame in the live player are gone; the still view keeps its first frame. Written by "
-                      "stage_c_identity_ch17.py."))
+                      f"tokens.css at the press. Apply 2, B31 (FE7-03): the lever lands from 0 over {STD} ms; the links "
+                      f"draw at standard plus stagger, {LEVER_LINKS_AT} ms, each from its right end or its foot, the "
+                      f"lever's side; the nodes land at lever minus standard, {LEVER_NODES_AT} ms; each land {STD} ms "
+                      f"with the enter easing from {round(LAND_FROM * 100)} percent. Every token is the earlier order's. "
+                      "Round 2 fix pass (CD-M1, call 5): the player rests on the master, Play steps to the first frame "
+                      "and runs to the master, Reset returns to the master and is unavailable at rest. The still view's "
+                      "first frame keeps a dashed square for the field. Written by stage_c_identity_ch17.py."))
 
 
 # ------------------------------------------------------------------------------------------------ 17.6: the failure

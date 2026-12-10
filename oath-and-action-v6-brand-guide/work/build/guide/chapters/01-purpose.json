@@ -979,7 +979,7 @@
    "id": "01.22",
    "title": "Leave the side to the reader in a process piece.",
    "rule": [
-    "An Act piece labeled “Act · How to take part” gives one step with its date and place, sets out what the record shows from each side, at the length the record holds, and takes no side. Its ask is the view’s one working red."
+    "An Act piece labeled “Act · How to take part” gives one step with its date and place, sets out what the record shows from each side, at the length the record holds, and takes no side. It shows a first-timer how: who may take part, what to bring or write, where to send or take it and what happens next. Its ask is the view’s one working red."
    ],
    "tokens": [
     "oa.color.action.ask.fill.onNewsprint",
@@ -1004,6 +1004,10 @@
     {
      "label": "Kicker",
      "value": "Act · How to take part, the label alone"
+    },
+    {
+     "label": "How",
+     "value": "Who may take part, what to bring or write, where to send or take it, what happens next; Rule 20.8’s Act page shows all four at full length"
     },
     {
      "label": "Ask",

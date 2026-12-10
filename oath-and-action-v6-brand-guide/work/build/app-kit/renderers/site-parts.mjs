@@ -6,8 +6,10 @@
 // From c-18-masthead.html: the header, bar, home link with the 24 and 16 px wordmark masters, the parts' navigation, Menu,
 // the dialog with its head, Close and its navigation; the Topics row and its list go (DR-307's parts hold no sublist), the
 // parts become the site's, ids take the page's prefix, and every icon is a <use> of the guide's sprite (contract C4).
-// From c-18-theme-switch.html: the fieldset alone, twice: in the bar after the parts (AL-07, AL-08) and in the menu after its
-// head; each instance its own radio group, both setting one target, so chapter 18's script keeps them showing one choice.
+// From c-18-theme-switch.html: the fieldset alone, twice: in the menu after its head (AL-08), and in the footer as its fifth
+// group, which the page shows from 64em (Apply 2, B02 with DR-480: FE6-08; the bar's own switch and its row are gone, so
+// the bar is one row at every width). Each instance is its own radio group, both setting one target, so chapter 18's
+// script keeps them showing one choice. The footer's instance is drawn by web-site.mjs's footer(), from theme_switch().
 // DR-316 (AL11-1): a part's current value is the caller's, "page" on that part's own front page and "true" on the pages
 // inside it (web-site.mjs); `true` alone still means "page".
 import fs from 'fs';
@@ -19,8 +21,15 @@ const read = (f) => fs.readFileSync(path.join(CODE, f), 'utf8');
 export const UTILITY_SPRITE = ['oa-sym-u-menu-24px', 'oa-sym-u-close-24px', 'oa-sym-u-selected-check-24px', 'oa-sym-u-another-site-16px'];
 
 // chapter 18's switch, its fieldset alone, for one target and one radio group
-export function theme_switch({ theme = 'device', target = null, group = 'oa-theme', cls = '' } = {}) {
+// head: a heading element for the legend's word, where the switch stands as a group among headed groups (the footer's
+// fifth group: the accessibility lead's R1.3, Apply 2), so a reader who moves by headings finds it and the radio group
+// still takes its name from its legend
+export function theme_switch({ theme = 'device', target = null, group = 'oa-theme', cls = '', head = null } = {}) {
   let f = read('c-18-theme-switch.html').match(/<fieldset class="oa-theme"[\s\S]*?<\/fieldset>/)[0];
+  if (head) {
+    if (!/<legend class="oa-theme-legend">[^<]+<\/legend>/.test(f)) throw new Error('the theme switch has no legend of plain words to head');
+    f = f.replace(/(<legend class="oa-theme-legend">)([^<]+)(<\/legend>)/, `$1<${head}>$2</${head}>$3`);
+  }
   f = target ? f.replace(/data-oa-theme-for="[^"]*"/, `data-oa-theme-for="${target}"`) : f.replace(/\s*data-oa-theme-for="[^"]*"/, '');
   f = f.replace(/name="oa-theme"/g, `name="${group}"`).replace(/\s+checked>/g, '>').replace(new RegExp(`(value="${theme}")`), '$1 checked');
   if (cls) f = f.replace('class="oa-theme"', `class="oa-theme ${cls}"`);
@@ -39,9 +48,10 @@ export function masthead({ pid, parts, home, sw }) {
   h = h.replace(/\s*<button\s+type="button"\s+class="oa-masthead-row"[\s\S]*?<\/button>\s*<ul class="oa-masthead-sub"[\s\S]*?<\/ul>/, '');
   h = h.replace(/href="#oa-masthead-page"/, `href="${esc(home.href)}"`);
   h = h.replace(/aria-label="Oath &amp; Action"/g, `aria-label="${esc(home.name)}"`);
+  // Apply 2 (FE10-20): the name is marked so a browser's translator leaves it as it is
+  h = h.replace(/<a class="oa-masthead-home"/, '<a class="oa-masthead-home" translate="no"');
   h = h.replace(/(id|aria-labelledby)="oa-masthead-dialog-name"/g, `$1="${pid}-menu-name"`).replace(/(id|aria-controls)="oa-masthead-dialog"/g, `$1="${pid}-menu"`);
-  // AL-07, AL-08: the switch after the parts in the bar, and at the top of the menu after its head
-  h = h.replace(/(<\/nav>\s*)(<button\s+type="button"\s+class="oa-masthead-menu")/, `$1${theme_switch({ ...sw, group: `${sw.group}-bar`, cls: 'oa-site-switch-bar' })}$2`);
+  // AL-08: the switch at the top of the menu after its head (Apply 2, B02: the bar carries none; the footer holds it from 64em)
   h = h.replace(/(<\/div>\s*)(<nav\s+class="oa-masthead-dialog-nav")/, `$1${theme_switch({ ...sw, group: `${sw.group}-menu`, cls: 'oa-site-switch-menu' })}$2`);
   return sprite_icons(h).replace(/\s*\n\s*/g, ' ');
 }

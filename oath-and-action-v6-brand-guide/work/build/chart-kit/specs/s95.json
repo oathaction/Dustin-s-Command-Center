@@ -119,11 +119,20 @@
         1080
       ]
     ],
-    "post": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. All states together held 318 per 100,000. The Bureau of Justice Statistics’ Prisoners in 2023, Table 7, gives every state’s rate. The rates count prisoners serving sentences of more than one year under each state’s authority. Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form one system, so their rates include jail populations."
+    "post": "State imprisonment rates at the end of 2023 ran from 96 sentenced prisoners per 100,000 residents in Massachusetts to 652 in Mississippi. All states together held 318 per 100,000. The Bureau of Justice Statistics’ Prisoners in 2023, Table 7, gives every state’s rate. The rates count prisoners serving sentences of more than one year under each state’s authority. Massachusetts’ rate includes a few sentences of one year or less, and people serving 1 to 2.5 years in local jails. In six states, Alaska, Connecticut, Delaware, Hawaii, Rhode Island and Vermont, prisons and jails form one system, so their rates include jail populations.",
+    "placed": {
+      "labels": {
+        "card_title": [
+          48,
+          40
+        ]
+      }
+    }
   },
   "notes_internal": [
     "Infographics maker, round 4. Data plan row 127, rule 14.141: S19's chart and finding redrawn as a social card at 1080 by 1350 and 1080 by 1080 (DR-268), from S19's frozen file (P7-003). Title, grade line, measure line, table and key words are S19's (data lead (a): the card keeps S19's title, finding and marks).",
     "Inner form: dot-plot in its card mode (IM-E5, the data lead's five conditions): only Mississippi and Massachusetts named, in the subject ink; the 48 others as dots in rank order; the all-states line; S19's open dots and key.",
-    "Every figure checked by script: python3 -I work/build/scripts/phase-3/maker_i_round4_derive.py --figures S95."
+    "Every figure checked by script: python3 -I work/build/scripts/phase-3/maker_i_round4_derive.py --figures S95.",
+    "Apply 2 (December 10, 2026; B23, FE5-03 part 2, DR-481): card.placed holds what the application kit changes when it places this card (A34, and A32’s grid cell): labels.card_title [48, 40], so the portrait’s title takes four lines and the plot stands 333 px from the 600 line to the zero line, where it stood 192 px. The chart kit never reads card.placed, so chapter 14’s plate and the kit’s own build of this spec draw the card as approved, with the title at 56 px. Chat 17 moves the value into labels.card_title when it redraws chapter 14’s plate. FE5-03 part 1, the key’s words, is not made here."
   ]
 }

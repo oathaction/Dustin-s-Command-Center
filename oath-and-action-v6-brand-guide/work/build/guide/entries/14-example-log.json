@@ -382,7 +382,7 @@
    "source": "s35.json"
   },
   {
-   "example": "About three in four claims behind the atlas’s 16 everyday answers are documented on the public record.",
+   "example": "The atlas grades about three in four of the claims behind its 16 everyday answers as documented.",
    "domain": "all",
    "states": [],
    "rule": "14.46",
@@ -810,7 +810,7 @@
    "source": "s38.json"
   },
   {
-   "example": "The atlas grades 10 of its 11 claims about drug middlemen and prices documented, and the eleventh, on generic competition, well supported.",
+   "example": "The atlas grades 10 of its 11 claims about drug middlemen and prices as documented, and the eleventh, on generic competition, as well supported.",
    "domain": "D06",
    "states": [],
    "rule": "14.131",

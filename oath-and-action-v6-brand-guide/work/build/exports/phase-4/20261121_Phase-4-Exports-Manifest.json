@@ -1,5 +1,5 @@
 {
- "written": "2026-12-05T04:33:25.751Z",
+ "written": "2026-12-10T16:04:51.365Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -341,7 +341,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 2,078 px"
+   "size": "1,440 by 2,018 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-1440-Dark.png",
@@ -349,7 +349,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 2,078 px"
+   "size": "1,440 by 2,018 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-390-Light.png",
@@ -423,7 +423,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 5,745 px"
+   "size": "1,440 by 5,685 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page-1440-Dark.png",
@@ -431,7 +431,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 5,745 px"
+   "size": "1,440 by 5,685 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page-390-Light.png",
@@ -464,7 +464,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 4,474 px"
+   "size": "1,440 by 4,414 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page-1440-Dark.png",
@@ -472,7 +472,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 4,474 px"
+   "size": "1,440 by 4,414 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page-390-Light.png",
@@ -505,7 +505,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,702 px"
+   "size": "1,440 by 3,642 px"
   },
   {
    "file": "20261122_Atlas-Loop-Index-Page-390-Light.png",
@@ -530,7 +530,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 2,453 px"
+   "size": "1,440 by 2,393 px"
   },
   {
    "file": "20261122_Atlas-How-To-Read-Page-390-Light.png",

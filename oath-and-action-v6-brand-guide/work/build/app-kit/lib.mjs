@@ -114,12 +114,18 @@ export const PLATE_CSS = `
 //   { x, y, w, h, label, kind: 'edge' (dashed, default) | 'solid' | 'shade' (dims what lies outside the box) | 'hatch'
 //     (hatches what lies outside the box) | 'hatch-in' (hatches the box itself, with a solid edge; chat 12b) | 'label' (the
 //     chip alone; chat 12b) | 'cols' (cols: [[x, w], ...] columns of the box), sw (stroke width, default 2),
-//     ls (label size, default 26), lx, ly (label place) }
+//     ls (label size, default 26), lx, ly (label place),
+//     inside (true: an edge's or a solid box's line draws inside its box, the stroke's outer side on the box's own edge;
+//     FE13-17, Apply 2, register row A1-EC-1: for a box with a mark standing against its outside. Without it the line is
+//     centered on the edge, as before) }
 export function overlay(w, h, layers = []) {
   if (!layers.length) return '';
   const p = [];
-  for (const L of layers) {
-    const sw = L.sw || 2, ls = L.ls || 26;
+  const n2 = (x) => +(+x).toFixed(2);
+  for (const L0 of layers) {
+    const sw = L0.sw || 2, ls = L0.ls || 26;
+    const L = L0.inside && (!L0.kind || L0.kind === 'edge' || L0.kind === 'solid')
+      ? { ...L0, x: n2(L0.x + sw / 2), y: n2(L0.y + sw / 2), w: n2(Math.max(0, L0.w - sw)), h: n2(Math.max(0, L0.h - sw)), lx: L0.lx ?? L0.x + 8, ly: L0.ly ?? L0.y + 8 } : L0;
     const out = `M0 0H${w}V${h}H0Z M${L.x} ${L.y}V${L.y + L.h}H${L.x + L.w}V${L.y}Z`;
     if (L.kind === 'shade') p.push(`<path class="shade" fill-rule="evenodd" d="${out}"/>`);
     if (L.kind === 'hatch') p.push(`<path class="hatch" fill-rule="evenodd" d="${out}"/>`);

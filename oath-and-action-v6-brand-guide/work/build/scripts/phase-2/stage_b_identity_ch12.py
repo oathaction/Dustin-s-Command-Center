@@ -437,8 +437,11 @@ def _rules():
           "Where a page or a frame has room only for a small mark, such as a report's running head or the corner of a video, "
           "sign it with L8, the monogram, opaque, from its 48 px minimum, in its colors for the surface (Rule 03.5). "
           # DR-382 (board 2, B3): the video sentence board 2 printed
+          # Apply 2, B06 (FE7-04; DR-466 changes Rule 12.3 as DR-382 set it): the upright clause. An upright video still
+          # carries no corner mark, and its end frame now signs off with the wordmark (Rule 23.12)
           "In a landscape video, set it 24 px in from the frame's side and wholly above the graphics-safe area, from y 18 "
-          "on a 1,920 by 1,080 px frame, and leave it off an upright video, which the app signs with our avatar and handle.",
+          "on a 1,920 by 1,080 px frame. An upright video carries no corner mark, since the app signs it with our avatar "
+          "and handle, and its end frame signs off with the wordmark inside the safe area.",
           "A watermark shrunk to a corner falls under what an eye, or a compressed video, can hold, and it stops signing "
           "anything. At full strength and at its minimum, L8 keeps every letter and the ampersand's two counters (Rule 03.4).",
           DJ + ", from our fifth edition's quiet signatures",
@@ -454,7 +457,8 @@ def _rules():
                  # area, since board 2 printed the sentence word for word
                  SP_("In a video", "Landscape: 24 px in from the side, from y 18 at 1,920 by 1,080 px, wholly above the "
                                    "graphics-safe area, the EBU R 95 box 96 px in from each side and 54 px from the top "
-                                   "and foot (Rule 23.11); upright: none, the app's avatar and handle sign it"),
+                                   "and foot (Rule 23.11); upright: no corner mark, since the app's avatar and handle sign it, "
+                                   "and the wordmark on the end frame, inside the safe area (Rule 23.12)"),
                  SP_("Never", "At a watermark's opacity, or as an avatar or a favicon")],
           files=[A + L8["today"], A + "prussian/20261028_L8-Monogram-Master-Prussian-White.svg"],
           related=["03", "23", "24"],

@@ -216,7 +216,10 @@ export function key_layers(layers, o) {
     const me = li;
     const L = { ...L0 };
     const sw = L.sw || 2, hw = sw / 2;
-    if (!L.kind || L.kind === 'edge' || L.kind === 'solid') {
+    // FE13-17 (Apply 2, register row A1-EC-1): a layer that says inside: true keeps its box, and lib.overlay() draws its
+    // line inside it, so the line never meets a mark that stands against the box's outside; every other line sits just
+    // outside its box, as before
+    if ((!L.kind || L.kind === 'edge' || L.kind === 'solid') && !L0.inside) {
       const x0 = Math.max(hw, L.x - hw), y0 = Math.max(hw, L.y - hw), x1 = Math.min(o.W - hw, L.x + L.w + hw), y1 = Math.min(o.H - hw, L.y + L.h + hw);
       Object.assign(L, { x: r2(x0), y: r2(y0), w: r2(x1 - x0), h: r2(y1 - y0) });
     }
@@ -414,14 +417,19 @@ ${r.css}</style>
     let blank = null;
     if (lines) {
       const lf = [];
-      // L3d: one line a note
-      if (lines.length !== notes.length) lf.push(`${lines.length} legend line(s) for the ${notes.length} note(s) the frame draws`);
+      // L3d: one line a note. FE13-17 (Apply 2, register row A1-EC-3): where the generator gives fewer lines than the frame
+      // draws notes, one line may serve every note that draws the same words (LinkedIn's typed name, drawn at 552 and at
+      // 390 px in one frame), so the lines must then number the notes' different words, in the order each is first drawn
+      const said = [...v.html.matchAll(NOTE_RE)].map((m) => m[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+      const firsts = [...new Set(said)];
+      const shared = lines.length !== notes.length && said.length === notes.length && lines.length === firsts.length;
+      if (lines.length !== notes.length && !shared) lf.push(`${lines.length} legend line(s) for the ${notes.length} note(s) the frame draws${firsts.length !== notes.length ? `, ${firsts.length} with words of their own` : ''}`);
       let i = 0;
       blank = v.html.replace(NOTE_RE, (m, cls, st) => {
         const [nw, nh] = notes[i] || [NaN, NaN];
         i += 1;
         if (!Number.isFinite(nw) || !Number.isFinite(nh)) { lf.push(`note ${i} has no drawn box`); return m; }
-        return `<p class="${cls}" data-kit-label="estimate" data-oa-legend-line="${i}" style="${st ? st.replace(/;?\s*$/, ';') : ''}width:${nw}px;height:${nh}px;flex:none"></p>`;
+        return `<p class="${cls}" data-kit-label="estimate" data-oa-legend-line="${shared ? firsts.indexOf(said[i - 1]) + 1 : i}" style="${st ? st.replace(/;?\s*$/, ';') : ''}width:${nw}px;height:${nh}px;flex:none"></p>`;
       });
       if (i !== notes.length) lf.push(`${i} note(s) found in the markup, ${notes.length} drawn`);
       // L3a: with the notes taken out, every element of the frame (each note's own box included) sits where it did

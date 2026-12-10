@@ -3,7 +3,7 @@
  "type": "atlas-page",
  "title": "Atlas home | Who Do They Answer To? | Oath & Action",
  "css": "atlas-page.css",
- "written": "2026-12-10T05:52:00.331Z",
+ "written": "2026-12-10T16:04:51.305Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": [
   {
@@ -32,19 +32,19 @@
    "h": 869,
    "theme": "light",
    "alt": "The short answer to a question about medical bills, its figure’s claim record open beneath it. At 1440 px, in the light theme.",
-   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A20 1440-light-answer\" data-oa-app-type=\"atlas-page\" data-w=\"646\" data-h=\"869\"><svg class=\"oa-app-scale\" viewBox=\"0 0 646 869\" role=\"img\" aria-label=\"The short answer to a question about medical bills, its figure’s claim record open beneath it. At 1440 px, in the light theme.\"><foreignObject x=\"0\" y=\"0\" width=\"646\" height=\"869\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:646px;height:869px\"><div class=\"oa-app-crop oa-surface-newsprint\" style=\"margin-top:-1570px;margin-left:-40px;width:1440px;padding-bottom:23px\"><div class=\"ws wa\" id=\"a20-1440-light-answer\" data-oa-theme=\"light\" data-wa-live=\"\" style=\"--ws-vh:900px\" data-oa-application=\"A20\" data-atlas-view=\"home\" data-atlas-model=\"ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2\"><div class=\"ws-in\" style=\"padding-top: 1127px;\"><main id=\"a20-1440-light-answer-main\" class=\"ws-main\" tabindex=\"-1\"><section class=\"wa-sec wa-bsec\" data-oa-section=\"Questions\" aria-labelledby=\"a20-1440-light-answer-s2\"><div class=\"ws-g\"><div class=\"wa-col12\" style=\"height:434.188px;min-height:0;box-sizing:border-box;padding:0;border:0;overflow:hidden;visibility:hidden\"></div><div class=\"wa-col8\"><div class=\"wa-answers\" data-oa-part=\"answer\"><div class=\"wa-answer\" id=\"a20-1440-light-answer-answer-pw06\" data-pathway-answer=\"PW06\"><h3 class=\"wa-ah\">The short answer: Why can the same care produce different bills?</h3><p class=\"ws-p wa-stored\" data-atlas-field=\"short_answer\">Most of a medical bill’s price comes from a private contract. Each insurer or employer plan negotiates its own rates with each hospital and clinician, so a scan can cost widely different amounts within one city. Hospitals with few nearby rivals win higher rates, and Medicare pays more for some services in hospital outpatient departments than in doctors’ offices. RAND, a nonprofit research organization, found private plans paid hospitals 254% of Medicare rates in 2022 <span class=\"ws-nb\"><a class=\"oa-chip oa-chip--link wa-claim\" href=\"#a20-1440-light-answer-claim-cl1340\" data-atlas-kind=\"Claim\" data-atlas-id=\"CL1340\" data-evidence-href=\"#a20-1440-light-answer-claim-cl1340\">Claim <span class=\"oa-chip-id\">CL1340</span></a>.</span> For medicines, the manufacturer sets a list price protected by patents, and pharmacy benefit managers negotiate rebates off that price, so a patient’s coinsurance can still be based on the full list price.</p><details class=\"oa-disclosure wa-cl\" id=\"a20-1440-light-answer-claim-cl1340\" open=\"\"><summary class=\"oa-disclosure-summary\"><span class=\"oa-disclosure-label\"><span class=\"oa-chip\" data-atlas-kind=\"Claim\" data-atlas-id=\"CL1340\">Claim <span class=\"oa-chip-id\">CL1340</span></span> in full</span><svg class=\"oa-disclosure-chevron\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\" data-icon=\"U-chevron\" data-icon-family=\"utility\"><use href=\"#oa-sym-u-chevron-24px\"></use></svg></summary><div class=\"oa-disclosure-body\"><p class=\"wa-small wa-stored\" data-atlas-field=\"claim\">In 2022, employers and private insurers paid hospitals 254% of what Medicare would have paid for the same services, with wide differences by state.</p><dl class=\"wa-dl\"><div><dt>Grade</dt><dd><b>Well supported</b>, strong research evidence</dd></div><div><dt>People</dt><dd>Privately insured patients in participating employer and insurer data</dd></div><div><dt>Place</dt><dd>United States, by state</dd></div><div><dt>Period</dt><dd>2020 to 2022</dd></div><div><dt>Limit</dt><dd>Claims come from participating employers and insurers, not a random sample of all private plans.</dd></div><div><dt>Sources</dt><dd>RAND Corporation, Prices Paid to Hospitals by Private Health Plans: Hospital Price Transparency Study, Round 5, 2024</dd></div></dl></div></details></div></div></div></div></section></main></div></div></div></div></foreignObject></svg></div>"
+   "html": "<div class=\"oa-app-frame\" data-oa-page-frame=\"A20 1440-light-answer\" data-oa-app-type=\"atlas-page\" data-w=\"646\" data-h=\"869\"><svg class=\"oa-app-scale\" viewBox=\"0 0 646 869\" role=\"img\" aria-label=\"The short answer to a question about medical bills, its figure’s claim record open beneath it. At 1440 px, in the light theme.\"><foreignObject x=\"0\" y=\"0\" width=\"646\" height=\"869\"><div xmlns=\"http://www.w3.org/1999/xhtml\" class=\"oa-app-art\" inert aria-hidden=\"true\" data-oa-picture style=\"width:646px;height:869px\"><div class=\"oa-app-crop oa-surface-newsprint\" style=\"margin-top:-1510px;margin-left:-40px;width:1440px;padding-bottom:23px\"><div class=\"ws wa\" id=\"a20-1440-light-answer\" data-oa-theme=\"light\" data-wa-live=\"\" style=\"--ws-vh:900px\" data-oa-application=\"A20\" data-atlas-view=\"home\" data-atlas-model=\"ef1028ac87e402e30af9e3cda234fed63794b5570d0a165b9dab39073e08c7f2\"><div class=\"ws-in\" style=\"padding-top: 1067px;\"><main id=\"a20-1440-light-answer-main\" class=\"ws-main\" tabindex=\"-1\"><section class=\"wa-sec wa-bsec\" data-oa-section=\"Questions\" aria-labelledby=\"a20-1440-light-answer-s2\"><div class=\"ws-g\"><div class=\"wa-col12\" style=\"height:434.188px;min-height:0;box-sizing:border-box;padding:0;border:0;overflow:hidden;visibility:hidden\"></div><div class=\"wa-col8\"><div class=\"wa-answers\" data-oa-part=\"answer\"><div class=\"wa-answer\" id=\"a20-1440-light-answer-answer-pw06\" data-pathway-answer=\"PW06\"><h3 class=\"wa-ah\">The short answer: Why can the same care produce different bills?</h3><p class=\"ws-p wa-stored\" data-atlas-field=\"short_answer\">Most of a medical bill’s price comes from a private contract. Each insurer or employer plan negotiates its own rates with each hospital and clinician, so a scan can cost widely different amounts within one city. Hospitals with few nearby rivals win higher rates, and Medicare pays more for some services in hospital outpatient departments than in doctors’ offices. RAND, a nonprofit research organization, found private plans paid hospitals 254% of Medicare rates in 2022 <span class=\"ws-nb\"><a class=\"oa-chip oa-chip--link wa-claim\" href=\"#a20-1440-light-answer-claim-cl1340\" data-atlas-kind=\"Claim\" data-atlas-id=\"CL1340\" data-evidence-href=\"#a20-1440-light-answer-claim-cl1340\">Claim <span class=\"oa-chip-id\" translate=\"no\">CL1340</span></a>.</span> For medicines, the manufacturer sets a list price protected by patents, and pharmacy benefit managers negotiate rebates off that price, so a patient’s coinsurance can still be based on the full list price.</p><details class=\"oa-disclosure wa-cl\" id=\"a20-1440-light-answer-claim-cl1340\" open=\"\"><summary class=\"oa-disclosure-summary\"><span class=\"oa-disclosure-label\"><span class=\"oa-chip\" data-atlas-kind=\"Claim\" data-atlas-id=\"CL1340\">Claim <span class=\"oa-chip-id\" translate=\"no\">CL1340</span></span> in full</span><svg class=\"oa-disclosure-chevron\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\" data-icon=\"U-chevron\" data-icon-family=\"utility\"><use href=\"#oa-sym-u-chevron-24px\"></use></svg></summary><div class=\"oa-disclosure-body\"><p class=\"wa-small wa-stored\" data-atlas-field=\"claim\">In 2022, employers and private insurers paid hospitals 254% of what Medicare would have paid for the same services, with wide differences by state.</p><dl class=\"wa-dl\"><div><dt>Grade</dt><dd><b>Well supported</b>, strong research evidence</dd></div><div><dt>People</dt><dd>Privately insured patients in participating employer and insurer data</dd></div><div><dt>Place</dt><dd>United States, by state</dd></div><div><dt>Period</dt><dd>2020 to 2022</dd></div><div><dt>Limit</dt><dd>Claims come from participating employers and insurers, not a random sample of all private plans.</dd></div><div><dt>Sources</dt><dd>RAND Corporation, Prices Paid to Hospitals by Private Health Plans: Hospital Price Transparency Study, Round 5, 2024</dd></div></dl></div></details></div></div></div></div></section></main></div></div></div></div></foreignObject></svg></div>"
   }
  ],
  "inputs": {
   "work/boards/phase-2/atlas-editorial/01-times-explainer/build_system.py": "d2e305429df32e8eeff73ed187524786a1e9be8e8baef2595ff659521d555e7f",
   "work/boards/phase-2/atlas-editorial/shared/20261105_Atlas-Editorial-Data.json": "e8e36a9fbe6100c3a88bfaad14038a2f8797ef5de0e864b465eb1ba538a2f74c",
   "work/boards/phase-2/maps/20261028_Maps-Model-Data.json": "dbbe26c447ef55eda25ca013b34294a6171f6c453ef7a280fb73df8a5e4ce1fc",
-  "work/build/app-kit/lib.mjs": "7e9e43561d2b8cb33959ae1525d24203d65ada71719ca2107903dc34e22110ea",
-  "work/build/app-kit/oa-app.mjs": "47765e4d37a0be0288aeb33a93ecf5256e14c121ebe5719bd790eb663ba8f78b",
-  "work/build/app-kit/renderers/atlas-page.mjs": "7f3513f92c80c405790086b81287295cb7d710f8d00ab32d50a6c9fc87aa688f",
-  "work/build/app-kit/renderers/site-parts.mjs": "61c7542b611c5a86a3885efbd52e390abf703fec33e88ec627f4a672f11eadcc",
+  "work/build/app-kit/lib.mjs": "b6261f9b596c29221dea84903d36852d9af44fed6371a7f9745eb3ca71b1b04c",
+  "work/build/app-kit/oa-app.mjs": "f6c3a9ffdf17643ea8352eeca9e3fcac26659fa08ec906e724966e7770689be1",
+  "work/build/app-kit/renderers/atlas-page.mjs": "6447432bf52c272014727d2dfe57103e27dc93572f84c3c7dfdfd384c6bf1eca",
+  "work/build/app-kit/renderers/site-parts.mjs": "5cb9576503d7923db33f8a0718187bd4070d0e41de2b7960303ace6933d171d1",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "23e5d9b1d944363d9c75e961d0d888d061864a6618b93548c3d345286359b808",
+  "work/build/app-kit/renderers/web-site.mjs": "05663c1ecc0ccf14a5f96ded2a2a3e61f67a4caf368e4d52bbfb0adcbf0cfea2",
   "work/build/app-kit/specs/a20-atlas-home-claim-open.json": "e9cd6dff29ed98d2031d23ab3c5569365d657fd0d442049a3b616ab1644f0ce7",
   "work/build/app-kit/tools/atlas_contrast.py": "c9f64745108cf08b8bc91dd7023fadd8adacae894330a57f8fa93a0fb60d0a3e",
   "work/build/app-kit/tools/atlas_figures.py": "db5754cac8ddda90b9c2d6976c02abe9bb01997412e5ac4af3c2ee20b07fffa1",
@@ -67,7 +67,7 @@
   "work/build/guide/code/c-18-disclosure.js": "ebcdba473bf43a6a3694fd43acbfdde429ff9e3f6d197f896e810b43a3dc7250",
   "work/build/guide/code/c-18-filter-bar.css": "0b7c07d6aca6242ef6669c44989f2874ff09b8e3c91e1f428fc5f38a38114acb",
   "work/build/guide/code/c-18-filter-bar.js": "ade77e0863269fefa8d66f1a3ede86cc583fd9ffb7b64f9cd65067809169d70e",
-  "work/build/guide/code/c-18-id-chip.css": "42d80a0abc6428debf5de96b33781740c0d29f2d3be8a63faa4dc0166f0878f6",
+  "work/build/guide/code/c-18-id-chip.css": "fb036a45c592fb1ab991d66f738212067232d1497ae122b3e140cf755650807f",
   "work/build/guide/code/c-18-loop-stepper.css": "30b60a8fb013a550a2a38f3e0bbf335557226826395e6ee1d88871167ef263a1",
   "work/build/guide/code/c-18-loop-stepper.js": "d08d8c8be1af2410fdf461f57c53b9f30efb6bdcb38b146c6700e6dd2d1e54b6",
   "work/build/guide/code/c-18-masthead.css": "b2e2e49e15cf1b7610f212d4b75c0ec59e88aeb8447b973397ecb50e6569ab6b",
@@ -91,18 +91,25 @@
   "work/research/20261111_Policy-Workflow-Sources.md": "efe97540bced4f0567f078af19c2721c07c6894c618fb04b39fc3b9846f2ad75"
  },
  "css_pruned": {
-  "full": 79118,
-  "placed": 59149,
-  "rules_kept": 459,
+  "full": 80006,
+  "placed": 59598,
+  "rules_kept": 464,
   "rules_dropped": 105,
   "frames_same": 62
  },
  "atlas_test": {
-  "ran": "2026-12-10T05:52:35.066Z",
-  "pass": 32,
-  "fail": 0,
-  "first_fail": null,
-  "self_test": "PASS",
-  "self_test_misses": []
+  "ran": "2026-12-10T16:05:28.816Z",
+  "pass": 31,
+  "fail": 1,
+  "first_fail": "FAIL T15 A20 export 1440-light: the footer's lists read ['Our work', 'The atlas', 'Oath & Action', 'Help', 'Theme'], the website's ['Our work', 'The atlas', 'Oath & Action', 'Help'] (3.2.6)",
+  "self_test": "FAIL",
+  "self_test_misses": [
+   "FAIL the clean pages stay quiet: 22 page(s), 8 FAIL line(s), first: FAIL T15 A16 export 1440-light: the footer's lists read ['Our work', 'The atlas', 'Oath & Action', 'Help', 'Theme'], the website's ['Our work', 'The atlas', 'Oath & Action', 'Help'] (3.2.6)",
+   "FAIL T1: not planted, no reform page holds '.wa-tag' (a chip whose record the page never names (CE1, R22))",
+   "FAIL T10: not planted, no reform page holds '[data-reading=\"2\"] .ws-p' (a remedy block that no longer rejoins to the stored text)",
+   "FAIL T10: not planted, no reform page holds '[data-reading-label=\"2\"]' (the second reading with no label (RP1, R23))",
+   "FAIL T15: not planted, no reform page holds 'main' (a reform page whose tab title names another record (PR-S9))",
+   "FAIL T9: not planted, no reform page holds '.wa-note [data-atlas-kind=\"Connection\"]' (a drawn connection named nowhere (request 8))"
+  ]
  }
 }

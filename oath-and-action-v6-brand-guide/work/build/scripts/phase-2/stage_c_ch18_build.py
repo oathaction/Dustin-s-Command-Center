@@ -448,8 +448,9 @@ rule(n=3, set='c-18-choice', name='Choice',
 # ---- 18.4 Theme switch ------------------------------------------------------------------------------------------
 rule(n=4, set='c-18-theme-switch', name='Theme switch',
      title='Let the reader choose Light, Dark or Match my device.',
+     # Apply 2 (B02, DR-466; the editor's W3): the switch's place is the footer, or the top of the phone menu
      rule=['Every screen product follows the reader’s device at first and offers a theme switch in the same place on every '
-           'page, in the masthead or at the top of the phone menu. The switch is a choice (Rule 18.3) of three radio '
+           'page, in the footer or at the top of the phone menu. The switch is a choice (Rule 18.3) of three radio '
            'buttons under the legend “Theme”: Light, Dark and Match my device, with Match my device checked until the '
            'reader picks another. Each choice is a word, since a sun or a moon does not say which theme is on.',
            'A choice changes the colors at once, with no motion, and focus stays on it. Light and Dark set '
@@ -464,7 +465,7 @@ rule(n=4, set='c-18-theme-switch', name='Theme switch',
           'how many there are, and storage that fails costs the reader only the memory of the choice.'],
      basis='WCAG 2.2 SC 3.2.3 and 4.1.2; APG Radio Group pattern; design judgment',
      anatomy='The parts of the theme switch: the legend “Theme”, the three segments Light, Dark and Match my device, the '
-             'checked segment’s check, bold word and 2 px edge, and its place in the masthead.',
+             'checked segment’s check, bold word and 2 px edge, and its place at the top of the phone menu.',
      code_caption='The theme switch, live. Match my device is checked first, so each stage follows the theme it stands '
                   'in. In this guide a choice changes only its own stage and stores nothing; in a product it changes the '
                   'whole page and remembers the choice.',
@@ -996,8 +997,10 @@ rule(n=14, set='c-18-download', name='Download',
 # ---- 18.15 Search -----------------------------------------------------------------------------------------------
 rule(n=15, set='c-18-search', name='Search',
      title='Search with a labeled field and one status line.',
+     # Apply 2 (DR-476; the editor's W1 and W2): the label above the field, or to its left in one row of a masthead
      rule=['On a product page a search sits in a search landmark, the search element, so a screen reader can jump '
-           'straight to it. It has a visible label above its field and a field of type search; a placeholder never '
+           'straight to it. It has a visible label above its field, or to the field’s left where the search stands in '
+           'one row of a masthead, and a field of type search; a placeholder never '
            'stands in for the label. Results update as the reader types, and focus stays in the field. The status line '
            'under it gives the count and, when nothing matches, the advice in the same line: '
            f'“0 of {CL_COUNT} symbols. No symbol matches. Clear the search or the filters to see more.”',
@@ -1005,7 +1008,7 @@ rule(n=15, set='c-18-search', name='Search',
            'which empties the field and returns focus to it. Escape does the same. Where results come from a server, the '
            'line says “Searching” while they load.'],
      tokens=['--oa-color-field-ground', '--oa-color-border-strong', 'oa.size.icon.medium', 'oa.size.target.touch'],
-     why=['A placeholder vanishes at the first letter typed, so the label sits above the field, where it stays in view. A status line lets a screen reader '
+     why=['A placeholder vanishes at the first letter typed, so the label sits above the field or beside it, where it stays in view. A status line lets a screen reader '
           'hear the count while focus stays in the field, and advice in the same line tells a reader who found nothing '
           'what to do next.'],
      basis='WCAG 2.2 SC 1.3.1, 2.4.6, 3.3.2 and 4.1.3; APG Landmarks pattern',

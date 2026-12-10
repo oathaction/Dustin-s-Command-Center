@@ -199,6 +199,11 @@ LEGEND = ('<p class="legend"><span><del>Dotted underline</del>: what the rule re
           '<span><span class="illus">Illustrative</span> invented for the example</span></p>')
 LEG_CSS = f".ed .legend{{display:flex;flex-wrap:wrap;gap:6px 24px;{fx('body-small')};color:var(--oa-color-text-secondary);margin:16px 0 0}}"
 
+# Apply 2, DR-477 row 2 (December 10, 2026): Rule 02.25's plate names the bill by its number, as house rule H12's new
+# sentence asks. The short title prints once in the guide, on chapter 01's tracker card, as the sponsors' own (DR-473),
+# so this sentence carries the number and both provisions (DR-98) with no title. guide_editor_common's HR7008_FIRST is
+# no longer used here.
+HR7008_PLAIN = f"H.R. 7008, as the House passed it, {HR7008_BOTH}"
 # DR-126: the Senate count by party, in the same sentence as both of H.R. 7008's provisions, so no quotation of the
 # count can leave the photo ID provision behind. Dustin's wording runs unchanged from "it needed" to "voted no".
 SENATE_COUNT = ("it needed 60 votes to move forward in the Senate and got 53, all from Republicans; 45 Democrats and two "
@@ -283,11 +288,14 @@ def build(book):
     num_words = {6: "six", 5: "five", 4: "four", 3: "three", 7: "seven"}
 
     # --- the brand lines, for reference, before the rules ---------------------------------------------------------
+    # Apply 2, FE1-19 (B04's table of places): the last column of the tagline, the reader promise and the editorial
+    # commitment follows where the kit draws each line once B01 (the promise under the home page's masthead), B03 (the
+    # About page, with the commitment in its colophon) and B04 (the promise in a profile's bio) are built.
     lines = [
-        ("Tagline", q(LOCKED["tagline"]), "Principal tagline: the result the loop works toward", "The cover, the home page, the back cover, the newsletter’s sign-off and a video’s last frame"),
+        ("Tagline", q(LOCKED["tagline"]), "Principal tagline: the result the loop works toward", "The cover, every page’s footer, the back cover, a profile’s cover and bio, the newsletter’s sign-off and a video’s last frame"),
         ("Mission", q(LOCKED["mission"]), "Mission: why Oath & Action exists", "The About page, grant and partner material, and a report’s inside cover"),
-        ("Reader promise", q(LOCKED["promise"]), "Reader promise: what every piece owes a reader", "Under the home page masthead and in the newsletter welcome"),
-        ("Editorial commitment", q(LOCKED["commitment"]), "Editorial commitment: the standard our staff answer to", "The colophon, the note that says who makes our work, and the method and corrections pages"),
+        ("Reader promise", q(LOCKED["promise"]), "Reader promise: what every piece owes a reader", "Under the home page masthead, in the newsletter welcome, in a profile’s bio and on a report’s back cover"),
+        ("Editorial commitment", q(LOCKED["commitment"]), "Editorial commitment: the standard our staff answer to", "The colophon, the note that says who makes our work, the About page, the letterhead’s foot, and the method and corrections pages"),
         ("Pillars", "Explain → Track → Connect → Act", "The pillars: the order of every sequence", "Navigation, and the pillar row on section openers and tiles, where each pillar’s icon sits beside its word"),
         ("Voice line", q(VOICE_LINE_B), "What we do, in our own words, split at the hinge", "The About page, after the mission"),
         ("Supporting line", q("Democracy has a structure."), "The lockmark’s explanatory line, followed by a sentence that names the lever", "Chapter 08 and the About page"),
@@ -616,7 +624,10 @@ def build(book):
               f'<div class="sign"><p class="lab">The sign-off</p>{wm}<p class="so">{tagline_nw(e(LOCKED["tagline"]))}</p></div></div>')
     rules.append({
         "id": "02.24", "title": "Close every piece on one next step, with its date.",
-        "rule": ["End every piece on the one step a reader is most likely to take, with its date and place and the way to take it. Link other ways to "
+        # Apply 2, B08 (DR-466): a series now ends on a step (Rule 23.7), and a finished record holds no date ahead, so
+        # the rule gains its one exception, in the second sentence
+        "rule": ["End every piece on the one step a reader is most likely to take, with its date and place and the way to take it. When a record is "
+                 "finished and holds no date ahead, the step names the place to read it. Link other ways to "
                  "take part from the step’s page. In a newsletter, the step ends the last story, and the tagline follows it as the issue’s sign-off."],
         "tokens": ["oa.color.action.ask.fill.onNewsprint"],
         "why": {"text": ["Four asks at the end of a piece leave a reader to choose, and a reader with four choices may take none. One dated step is easy to take before the date passes."],
@@ -634,7 +645,7 @@ def build(book):
     })
 
     MCSS = f".ed.mech td{{{fx('body-small')}}}.ed.mech td:first-child{{width:34%}}@media (max-width:47.99em){{.ed.mech td:first-child{{width:100%}}}}.ed.mech .lab{{margin:0 0 4px}}.ed.mech .qq{{{fx('body')}}}.ed.mech .src{{margin-top:6px}}"
-    struct = f"{HR7008_FIRST}, and {SENATE_COUNT}"
+    struct = f"{HR7008_PLAIN}, and {SENATE_COUNT}"
     mrows = [("A sweeping claim", "Our democracy is broken.", "How the system works", MECH_L50, SRC_L50, False),
              ("A feeling", "People are frustrated with Congress.", "The office that decides", "The committee chair decides which bills get a hearing.", SRC_HOUSE_XI, False),
              ("A slogan", "Make your voice heard!", "A next step", "The hearing is Tuesday at 10 a.m. in Room 4, and the clerk signs up speakers until 9:45.", "", True),
@@ -654,6 +665,7 @@ def build(book):
                                   alt="A table of four rows, each setting what a draft says beside what we publish, three of them with a source line.",
                                   notes="Fifth-edition table, kept at Gate 0. Row one (DR-99) is the research lead's first choice, atlas connection L50, graded well supported, kept to the connection so the loop's safe-seat qualification stays out; it touches no ranked-choice voting, primaries or Massachusetts Question 3. "
                                         "Row four names H.R. 7008 whole at its first mention in the chapter (DR-98, BE-M1), documented in the bill texts, with the Congressional Record as the vote's source. "
+                                        "Apply 2, DR-477 row 2: the row names the bill by its number, since chapter 01's tracker card prints the sponsors' title once (house rule H12). "
                                         "DR-126: the count by party sits in the same sentence as both provisions, in Dustin's words from \"it needed\" to \"voted no\"; "
                                         "the source line names the Record and marks the party roster (congress-legislators) as secondary, as the research lead's November 6 report read them."),
                     "caption": "Each mood on the left becomes how the system works, the office that decides, a dated step or a vote count a reader can check, with the bill’s two provisions in the same sentence as its count."},

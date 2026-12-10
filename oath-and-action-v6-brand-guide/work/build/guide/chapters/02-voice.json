@@ -871,7 +871,7 @@
    "id": "02.24",
    "title": "Close every piece on one next step, with its date.",
    "rule": [
-    "End every piece on the one step a reader is most likely to take, with its date and place and the way to take it. Link other ways to take part from the step’s page. In a newsletter, the step ends the last story, and the tagline follows it as the issue’s sign-off."
+    "End every piece on the one step a reader is most likely to take, with its date and place and the way to take it. When a record is finished and holds no date ahead, the step names the place to read it. Link other ways to take part from the step’s page. In a newsletter, the step ends the last story, and the tagline follows it as the issue’s sign-off."
    ],
    "tokens": [
     "oa.color.action.ask.fill.onNewsprint"

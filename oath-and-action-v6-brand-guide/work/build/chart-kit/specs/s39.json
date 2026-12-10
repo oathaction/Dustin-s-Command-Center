@@ -16,7 +16,7 @@
     ],
     "snapshot": "2026-10-15"
   },
-  "title": "The atlas grades 10 of its 11 claims about drug middlemen and prices documented, and the eleventh, on generic competition, well supported.",
+  "title": "The atlas grades 10 of its 11 claims about drug middlemen and prices as documented, and the eleventh, on generic competition, as well supported.",
   "measure_line": "Claims about drug prices in the atlas’s answer on medical bills and drug prices, 11 of its 28 claims, each with its grade, period, who it covers and its limits as the atlas records them, each checked on October 15, 2026, United States.",
   "source_line": "Source: Oath & Action’s systems atlas, Who Do They Answer To?, claims register, pathway PW06, 11 claims about drug prices, snapshot of October 15, 2026, United States. The atlas checked all 11 on that date. Each claim states its own period and limitation; grades are the atlas’s own.",
   "notes": [
@@ -26,7 +26,7 @@
   ],
   "credit": "Chart: Oath & Action",
   "illustrative": false,
-  "alt": "A table of the atlas’s 11 claims about drug prices, each with its grade, period, who it covers and its limits. The atlas grades 10 documented, among them that the three largest pharmacy benefit managers processed nearly 80 percent of U.S. prescriptions in 2023; one, that generic competition lowers drug prices, is well supported.",
+  "alt": "A table of the atlas’s 11 claims about drug prices, each with its grade, period, who it covers and its limits. The atlas grades 10 as documented, among them that the three largest pharmacy benefit managers processed nearly 80 percent of U.S. prescriptions in 2023; one, that generic competition lowers drug prices, is well supported.",
   "table": {
     "caption": "The atlas’s claims about drug prices, with their grades and limits",
     "columns": [
@@ -101,7 +101,8 @@
     "Claim IDs are not among the atlas IDs the V7 check types, so none prints; v7.ids lists PW06 only, which the sidecar's source line names, so it prints in its chip after its type word (H11). The CSV export carries the claim IDs.",
     "Figures checked by script (figures.py s39).",
     "Sources: each claim's sources print in V7's own words (source_words, request A7, research lead), as V7 stores them.",
-    "Review fix pass: grade line by the data lead's ruling (a) (ST M4); measure line and note 2 say each of the 11 claims carries the October 15, 2026 check date, which all 11 do (ST S6; CL1723, outside this table, carries none). BC S17: the engineer's typography setting (D3-519) curls the atlas's straight quotes and adds the missing space in 'Act, 2026' wherever the figure prints data words, the CSV keeping the words as stored; the word maps are gone; the atlas text goes to the V7.1 list (request A15). Figures checked by script (round-1-fix tools/figs.py s39)."
+    "Review fix pass: grade line by the data lead's ruling (a) (ST M4); measure line and note 2 say each of the 11 claims carries the October 15, 2026 check date, which all 11 do (ST S6; CL1723, outside this table, carries none). BC S17: the engineer's typography setting (D3-519) curls the atlas's straight quotes and adds the missing space in 'Act, 2026' wherever the figure prints data words, the CSV keeping the words as stored; the word maps are gone; the atlas text goes to the V7.1 list (request A15). Figures checked by script (round-1-fix tools/figs.py s39).",
+    "Apply 2 (December 10, 2026; B19, DR-481): the title takes ‘as’ before each grade and the alt before ‘documented’, so S10 and S39 keep one form (the editor’s repair P-3). The title holds 24 words, two more than before; its length waits for chat 17’s title pass."
   ],
   "typography": {
     "curl_quotes": true,
