@@ -246,7 +246,7 @@
    "wrong": "A check drawn as CSS content joins the control's name: the chosen filter choice is named \"✓ All\", and \"✓ Met\" marks read the same way. In version 21 too",
    "fix": "The second declaration `content:\"\\2713\" / \"\"` on each of the three rules",
    "why": "Not named in this chat; found while checking B14's filter",
-   "status": "Open, unless EC makes it with the other Shoulds"
+   "status": "Made in Apply 1 (Engineer C’s notes)"
   },
   {
    "owner": "Accessibility",
@@ -476,7 +476,7 @@
    "wrong": "Its hidden description runs 1,468 characters and repeats 80 percent of the plate's live words",
    "fix": "\"A federal records request as a numbered list of four steps, each with who acts, what they do, who owns the next step and its deadline.\"",
    "why": "The generator has no writer in this chat",
-   "status": "Open, for the main session to assign"
+   "status": "Made in Apply 1 (Engineer C’s notes)"
   },
   {
    "owner": "Editor",
@@ -486,7 +486,7 @@
    "wrong": "They print \"Start at concentration of household wealth\", and Rules 15.19 and 18.22 now print \"Start at the concentration of household wealth\"",
    "fix": "Add \"the\" to the `start` line",
    "why": "The brief gives the editor this change in chapter 15 alone; the words are with Engineer C",
-   "status": "Open until Engineer C builds it"
+   "status": "Made in Apply 1 (Engineer C’s notes)"
   },
   {
    "owner": "Editor",
@@ -797,6 +797,26 @@
    "fix": "Add it when chat 18 writes chapter 28",
    "why": "Chapter 28 does not exist yet (the finding's own note)",
    "status": "Open, for chat 18"
+  },
+  {
+   "owner": "Creative director",
+   "code": "CD-A1-S11",
+   "source": "The creative director’s review, Should S11",
+   "where": "Chart S30 (Rule 14.36): its labels and its measure line",
+   "wrong": "The labels on the drawing say “2017 tax law” and the measure line says “Public Law 115-97”, so one law carries two names on one chart",
+   "fix": "When the window’s reason moves to the notes, join them once: “the 2017 tax law, Public Law 115-97”",
+   "why": "A chart’s words beyond the six named changes wait for the chart pass (DR-471)",
+   "status": "Open, chat 17"
+  },
+  {
+   "owner": "Main session",
+   "code": "MS-A1-1",
+   "source": "The clerk’s map of the text diff",
+   "where": "Chapter 19, the hidden description of the device scripts’ plate (`stage_c_ch19_build.py`)",
+   "wrong": "The description prints “10 things” where the editor wrote “ten”",
+   "fix": "Print “ten” in the description, as the editor wrote it",
+   "why": "Found after the closing commit",
+   "status": "Open, Dustin’s finishing pass"
   }
  ],
  "bytes": {

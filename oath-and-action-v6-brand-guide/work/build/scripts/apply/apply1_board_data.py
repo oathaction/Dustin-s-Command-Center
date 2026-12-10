@@ -112,6 +112,21 @@ MOVED = [
     ["Chat 17", "The small spacing in seven charts (FE5-21); four estimate lines (FE5-18); the kit’s new check and the title guard’s list (B21); chart S08’s key (B17)", "DR-471, and the kit’s overlap check"],
 ]
 
+MADE_SINCE = {
+    "A1-ED-13": "Made in Apply 1 (Engineer C’s notes)",
+    "A1-ED-14": "Made in Apply 1 (Engineer C’s notes)",
+    "AL1-6": "Made in Apply 1 (Engineer C’s notes)",
+}
+
+# Rows the register's Apply 1 section holds beside the owners' own (the clerk wrote them there).
+EXTRA_ROWS = [
+    ["Creative director", "CD-A1-S11", "The creative director’s review, Should S11", "Chart S30 (Rule 14.36): its labels and its measure line",
+     "The labels on the drawing say “2017 tax law” and the measure line says “Public Law 115-97”, so one law carries two names on one chart",
+     "When the window’s reason moves to the notes, join them once: “the 2017 tax law, Public Law 115-97”", "A chart’s words beyond the six named changes wait for the chart pass (DR-471)", "Open, chat 17"],
+    ["Main session", "MS-A1-1", "The clerk’s map of the text diff", "Chapter 19, the hidden description of the device scripts’ plate (`stage_c_ch19_build.py`)",
+     "The description prints “10 things” where the editor wrote “ten”", "Print “ten” in the description, as the editor wrote it", "Found after the closing commit", "Open, Dustin’s finishing pass"],
+]
+
 QUICK_CHECK = None   # one sentence, set when the closing quick check ends
 TEXT_DIFF = ("The text diff of the closing page against version 21’s build: 1,607 units compared, 609 with words that moved. Fifty-nine patterns "
              "cover the changes met in more than one unit, such as the check mark that left 437 “Correct” labels. The clerk mapped the other 631 changes, "
@@ -168,7 +183,10 @@ def not_made():
                 continue
             rows.append({"owner": owner, "code": cells[0], "source": cells[1], "where": cells[2], "wrong": cells[3],
                          "fix": cells[4], "why": "|".join(cells[5:-1]), "status": cells[-1]})
-    return rows
+    for r in rows:                      # rows an owner wrote as open and a later turn made; the register says the same
+        if r["code"] in MADE_SINCE:
+            r["status"] = MADE_SINCE[r["code"]]
+    return rows + [dict(zip(("owner", "code", "source", "where", "wrong", "fix", "why", "status"), x)) for x in EXTRA_ROWS]
 
 
 def main():
