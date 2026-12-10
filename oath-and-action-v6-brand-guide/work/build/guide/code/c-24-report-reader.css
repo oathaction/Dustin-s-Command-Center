@@ -174,8 +174,10 @@
   margin-inline-end: var(--oa-space-100);
 }
 .oa-spreads-goto-l {
+  flex: none;
   font: var(--oa-type-ui);
   font-weight: var(--oa-font-weight-semibold);
+  white-space: nowrap;
 }
 .oa-spreads-goto-f {
   position: relative;
@@ -269,7 +271,8 @@
     margin-inline-end: 0;
   }
   .oa-spreads-goto-f {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .oa-spreads-goto {
     width: 100%;
