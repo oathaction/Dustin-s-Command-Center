@@ -1,0 +1,5173 @@
+{
+ "start": "/tmp/claude-0/s/869966954917/scratchpad/start/oath-and-action-v6-brand-guide/work/build/exports",
+ "new": "/home/user/Dustin-s-Command-Center/oath-and-action-v6-brand-guide/work/build/exports",
+ "count": {
+  "same": 86,
+  "moved": 107,
+  "new": 27,
+  "gone": 0
+ },
+ "files": {
+  "phase-4/20261121_Phase-4-Exports-Manifest.json": {
+   "state": "moved",
+   "bytes": [
+    117656,
+    190928
+   ],
+   "lines_left": 137,
+   "lines_arrived": 1309,
+   "left": [
+    "\"written\": \"2026-12-05T04:33:25.751Z\",",
+    "\"size\": \"1,440 by 3,205 px\"",
+    "\"size\": \"1,440 by 3,205 px\"",
+    "\"size\": \"1,024 by 3,768 px\"",
+    "\"size\": \"390 by 5,660 px\"",
+    "\"size\": \"390 by 5,660 px\"",
+    "\"size\": \"360 by 5,803 px\"",
+    "\"size\": \"1,440 by 3,635 px\"",
+    "\"size\": \"1,440 by 3,635 px\"",
+    "\"size\": \"1,024 by 3,707 px\"",
+    "\"size\": \"390 by 4,940 px\"",
+    "\"size\": \"390 by 4,940 px\"",
+    "\"size\": \"360 by 5,065 px\"",
+    "\"size\": \"1,440 by 6,787 px\"",
+    "\"size\": \"1,440 by 6,787 px\"",
+    "\"size\": \"1,024 by 6,756 px\"",
+    "\"size\": \"390 by 9,579 px\"",
+    "\"size\": \"390 by 9,579 px\"",
+    "\"size\": \"360 by 9,858 px\"",
+    "\"size\": \"1,440 by 2,078 px\"",
+    "\"size\": \"1,440 by 2,078 px\"",
+    "\"size\": \"390 by 4,717 px\"",
+    "\"size\": \"390 by 4,717 px\"",
+    "\"size\": \"1,440 by 3,295 px\"",
+    "\"size\": \"1,440 by 3,295 px\"",
+    "\"size\": \"390 by 5,263 px\"",
+    "\"size\": \"390 by 5,263 px\"",
+    "\"size\": \"1,440 by 5,745 px\"",
+    "\"size\": \"1,440 by 5,745 px\"",
+    "\"size\": \"390 by 13,430 px\"",
+    "\"size\": \"390 by 13,430 px\"",
+    "\"size\": \"1,440 by 4,474 px\"",
+    "\"size\": \"1,440 by 4,474 px\"",
+    "\"size\": \"390 by 6,647 px\"",
+    "\"size\": \"390 by 6,647 px\"",
+    "\"size\": \"1,440 by 3,702 px\"",
+    "\"size\": \"390 by 8,010 px\"",
+    "\"size\": \"1,440 by 2,453 px\"",
+    "\"size\": \"390 by 4,017 px\"",
+    "\"device_scale\": 1.875",
+    "\"device_scale\": 1.875,",
+    "\"device_scale\": 1.875",
+    "\"alt\": \"A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff, 1998 to 2023”; “The Census Bureau counted almost a quarter fewer locations of civic and social organizations with paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alon",
+    "\"alt_short\": \"The first screen of our Substack post, “Civic groups with paid staff, 1998 to 2023”, at 1440 px.\",",
+    "\"size\": \"the working email, 600 px wide and fluid to 375; 19,133 bytes\",",
+    "\"size\": \"19,133 bytes, under Gmail's reported clip\",",
+    "\"size\": \"3,698 bytes, the plain-text part\",",
+    "\"size\": \"375 by 3,479 px\",",
+    "\"size\": \"375 by 3,482 px\",",
+    "\"size\": \"375 by 3,479 px\",",
+    "\"alt\": \"Explainer · Congress. Fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. In the dark band at the foot, the source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Signed at the lower right with the Oath & Action mark.\",",
+    "\"alt\": \"Explainer · Wages. More states top the federal $7.25. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. In the dark band at the foot, the source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. Signed at the lower right with the Oath & Action m",
+    "\"alt\": \"Explainer · Campaign money. Individuals gave the most money. $1,384.1 million: given by individuals to the campaigns of all 1,926 House candidates, 2023 to 2024. 61 percent of all they took in, more than any other source. In the dark band at the foot, the source: Federal Election Commission, current campaigns for House and Senate file, 2023 to 2024 cycle. Summed by Oath & Action.\",",
+    "\"alt_short\": \"Individuals gave the campaigns of all 1,926 House candidates $1,384.1 million in 2023 and 2024, 61 percent of all they took in and more than any other source.\",",
+    "\"alt\": \"Tracker · Congress. From bill to law in four months. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6. Signed at the lower right with the Oath & Action mark.\",",
+    "\"alt_short\": \"From bill to law in four months: the record of S. 146, the TAKE IT DOWN Act, in six slides.\"",
+    "\"alt\": \"Tracker · Congress. From bill to law in four months. Under the headline, the bill’s path as six numbered steps, with steps 1, 4, 5 and 6 done, then the line: Steps 2 and 3, the hearing and the committee vote, never happened. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 1 of 6. Signed at the lower right with the Oath & Action mark.\",",
+    "\"alt_short\": \"From bill to law in four months: the record of S. 146, the TAKE IT DOWN Act, in six slides.\"",
+    "\"alt\": \"At the top, the bill’s path as six numbered steps: steps 1, 4, 5 and 6 done; steps 2 and 3, the hearing and the committee vote, never happened. Filed. Step 1 · January 16, 2025. S. 146, the TAKE IT DOWN Act, was introduced in the Senate. The band at the foot reads Record: Congress.gov, S. 146, 2025, and Slide 2 of 6. Signed at the lower right with the Oath & Action mark.\",",
+    "\"alt_short\": \"Step 1, January 16, 2025: S. 146, the TAKE IT DOWN Act, was introduced in the Senate.\""
+   ],
+   "arrived": [
+    "\"written\": \"2026-12-10T19:23:27.733Z\",",
+    "\"size\": \"1,440 by 3,234 px\"",
+    "\"size\": \"1,440 by 3,234 px\"",
+    "\"size\": \"1,024 by 3,915 px\"",
+    "\"size\": \"390 by 5,986 px\"",
+    "\"size\": \"390 by 5,986 px\"",
+    "\"size\": \"360 by 6,156 px\"",
+    "\"size\": \"1,440 by 3,788 px\"",
+    "\"size\": \"1,440 by 3,788 px\"",
+    "\"size\": \"1,024 by 3,861 px\"",
+    "\"size\": \"390 by 5,269 px\"",
+    "\"size\": \"390 by 5,269 px\"",
+    "\"size\": \"360 by 5,393 px\"",
+    "\"file\": \"20261210_Web-Act-Page-Comment-Deadline.ics\",",
+    "\"spec\": \"A08\",",
+    "\"platform\": \"website.page_1440\",",
+    "\"format\": \"ics\",",
+    "\"size\": \"1 KB\",",
+    "\"note\": \"the comment deadline as a calendar file; the Act page links it under each ask\"",
+    "},",
+    "{",
+    "\"size\": \"1,440 by 7,896 px\"",
+    "\"size\": \"1,440 by 7,896 px\"",
+    "\"size\": \"1,024 by 7,875 px\"",
+    "\"size\": \"390 by 11,128 px\"",
+    "\"size\": \"390 by 11,128 px\"",
+    "\"size\": \"360 by 11,598 px\"",
+    "\"size\": \"1,440 by 2,313 px\"",
+    "\"size\": \"1,440 by 2,313 px\"",
+    "\"size\": \"390 by 5,143 px\"",
+    "\"size\": \"390 by 5,143 px\"",
+    "\"size\": \"1,440 by 3,444 px\"",
+    "\"size\": \"1,440 by 3,444 px\"",
+    "\"size\": \"390 by 5,602 px\"",
+    "\"size\": \"390 by 5,602 px\"",
+    "\"size\": \"1,440 by 5,773 px\"",
+    "\"size\": \"1,440 by 5,773 px\"",
+    "\"size\": \"390 by 13,614 px\"",
+    "\"size\": \"390 by 13,614 px\"",
+    "\"size\": \"1,440 by 4,502 px\"",
+    "\"size\": \"1,440 by 4,502 px\"",
+    "\"size\": \"390 by 6,873 px\"",
+    "\"size\": \"390 by 6,873 px\"",
+    "\"size\": \"1,440 by 3,730 px\"",
+    "\"size\": \"390 by 8,186 px\"",
+    "\"size\": \"1,440 by 3,155 px\"",
+    "\"size\": \"390 by 5,475 px\"",
+    "\"device_scale\": 2.3076923076923075",
+    "\"device_scale\": 2.3076923076923075,",
+    "\"device_scale\": 2.3076923076923075",
+    "\"alt\": \"A Substack post’s first window at 1440 px: the Charcoal header bar with the wordmark, Substack’s buttons as a box labeled “Substack’s buttons”, then its words: “Civic groups with paid staff had almost a quarter fewer locations in 2023 than in 1998”; “The Census Bureau counted 32,054 locations in 1998 and 24,698 in 2023, and its count leaves out groups run by volunteers alone.” Then Substac",
+    "\"alt_short\": \"The first screen of our Substack post, “Civic groups with paid staff had almost a quarter fewer locations in 2023 than in 1998”, at 1440 px.\",",
+    "\"size\": \"the working email, 600 px wide and fluid to 375; 19,120 bytes\",",
+    "\"size\": \"19,120 bytes, under Gmail's reported clip\",",
+    "\"size\": \"3,685 bytes, the plain-text part\",",
+    "\"size\": \"375 by 3,448 px\",",
+    "\"size\": \"375 by 3,451 px\",",
+    "\"size\": \"375 by 3,448 px\",",
+    "\"alt\": \"Explainer · Congress. Fewest laws in ten Congresses. 274: public laws from the 118th Congress, 2023 to 2024. The fewest of the ten Congresses from 2005 to 2024. Source: Library of Congress, Congress.gov, laws by Congress, 109th to 118th Congress (2005 to 2024). A count of laws, short or long. Oath & Action.\",",
+    "\"alt\": \"Explainer · Wages. More states top the federal $7.25. 30: states and DC with a minimum wage above the federal $7.25 on January 1, 2024. Up from 14 states and DC on January 1, 2010. Source: U.S. Department of Labor, state minimum wages, January 1, 2010 and 2024. Some state rates cover only larger employers. Oath & Action.\","
+   ]
+  },
+  "phase-4/20261121_Studio-Sample-Article-1024-Dark.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-1024-Light.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-1440-Dark.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-1440-Light.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-360-Dark.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-360-Light.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-390-Dark.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Article-390-Light.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Studio-Sample-Instagram-Portrait-1080x1350.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png": {
+   "state": "moved",
+   "bytes": [
+    1322319,
+    1622649
+   ],
+   "start_size": [
+    1024,
+    6756
+   ],
+   "new_size": [
+    1024,
+    7875
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    1406739,
+    1714897
+   ],
+   "start_size": [
+    1440,
+    6787
+   ],
+   "new_size": [
+    1440,
+    7896
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    1421413,
+    1731549
+   ],
+   "start_size": [
+    1440,
+    6787
+   ],
+   "new_size": [
+    1440,
+    7896
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png": {
+   "state": "moved",
+   "bytes": [
+    1152611,
+    1377480
+   ],
+   "start_size": [
+    360,
+    9858
+   ],
+   "new_size": [
+    360,
+    11598
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    1169464,
+    1393833
+   ],
+   "start_size": [
+    390,
+    9579
+   ],
+   "new_size": [
+    390,
+    11128
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    1180869,
+    1408047
+   ],
+   "start_size": [
+    390,
+    9579
+   ],
+   "new_size": [
+    390,
+    11128
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html": {
+   "state": "moved",
+   "bytes": [
+    603000,
+    631061
+   ],
+   "lines_left": 24,
+   "lines_arrived": 46,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "(NAC), which it approved as a drug in 1963, be sold as dietary supplements. Anyone may comment until January 19, 2027, and the agency then decides whether to make the rule final. Comments go to the rule’s docket,",
+    "The rule says: “In 2021, we received two citizen petitions requesting that we conclude that NAC is not excluded from the definition of dietary supplement under section",
+    "The rule says Congress kept some drug ingredients out of the definition of a dietary supplement for two main reasons: “to prevent manufacturers from escaping appropriate safety and efficacy review and FDA oversight for drugs by classifying these products as dietary supplements”, and “to protect the incentives for new drug development” (page 73720). The FDA approved NAC as a drug on September 14, 1",
+    "On safety, the rule finds “a reasonable expectation of safety for the use of NAC in or as a dietary supplement” (page 73722). On drug development, it looks back to its 2022 draft guidance, which took comments for 30 days, and says: “To date, we have not received any comments expressing concern or providing data to demonstrate that allowing the sale of NAC in or as a dietary supplement would impact",
+    "The FDA decides whether to make the rule final. Once it does, Congress and the President can strike the rule down, and a court can set it aside. The chart numbers the five steps the law sets for every rule. The panel at the top tracks this rule in six steps of its own, from its early notice to the day it would take effect, so the two count their steps differently.",
+    "Open the docket’s comment page on R",
+    "egulations.gov",
+    ", the website most federal agencies use for comments.",
+    "Write your comment, and include the docket number,",
+    "FDA-2025-N-2699",
+    ", which files your comment with this rule.",
+    "Leave out medical information, Social Security numbers and confidential business information. R",
+    "egulations.gov",
+    "posts each comment unchanged, with any name or contact details in it.",
+    "Send it by 11:59 p.m. Eastern Time on January 19, 2027.",
+    "You can also mail a comment, or have it delivered, to arrive by January 19, 2027: Dockets Management Staff (HFA-305), Food and Drug Administration, 5630 Fishers Lane, Rm. 1061, Rockville, MD 20852. Confidential information goes this way only, in two copies, one marked “THIS DOCUMENT CONTAINS CONFIDENTIAL INFORMATION” and one with that information blacked out.",
+    "light",
+    "dark",
+    "device",
+    "Site map"
+   ],
+   "arrived": [
+    "In short:",
+    "The Food and Drug Administration, the FDA, proposes to let products that contain NAC be sold as dietary supplements. NAC is short for",
+    "N-acetyl-L-cysteine",
+    ", which the FDA approved as a drug in 1963. Anyone may send the FDA a comment until January 19, 2027.",
+    "(NAC) be sold as dietary supplements. The FDA approved NAC as a drug in 1963, and it is used to treat acetaminophen overdose and thick mucus in some lung conditions. Anyone may comment until January 19, 2027, and the agency then decides whether to make the rule final. Comments go to the rule’s docket,",
+    "How to send a comment",
+    "Download the comment deadline, calendar file (ICS), 1 KB",
+    "How to send a comment, step by step",
+    "In 2021, two petitions asked the FDA to conclude that the law does not keep NAC out of dietary supplements. A citizen petition is a written request that any person or group may file, asking the FDA to issue, change or cancel a regulation or to take some other action (21 CFR 10.25 and 10.30). The rule says: “In 2021, we received two citizen petitions requesting that we conclude that NAC is not excl",
+    "Congress keeps some drug ingredients out of the supplement category for two main reasons the rule names: so that makers cannot skip the review of safety and effectiveness that a drug must pass, and so that companies still have a reason to develop new drugs. In the rule’s words, the first is “to prevent manufacturers from escaping appropriate safety and efficacy review and FDA oversight for drugs b",
+    "The FDA finds it reasonable to expect NAC to be safe as a supplement. It says that since its 2022 guidance it has received no comment that raised a concern or gave data showing that supplement sales would affect work on NAC as a drug, and it invites comment on that question now. On safety, the rule finds “a reasonable expectation of safety for the use of NAC in or as a dietary supplement” (page 73",
+    "The FDA decides whether to make the rule final. Once it does, Congress and the President can strike the rule down, and a court can set it aside. The panel at the top follows this rule through six points in time, and the chart below shows the five steps the law sets for every federal rule. Steps 2 and 3 are the same in both, and the panel’s step 5, the final rule, is the chart’s step 4.",
+    "Download the comment deadline, calendar file (ICS), 1 KB",
+    "Open the docket’s comment page on R",
+    "egulations.gov",
+    ", the website most federal agencies use for comments.",
+    "Anyone may comment: a person, a business or a group. The law’s words are “interested persons” (5 U.S.C. 553(c)).",
+    "Write in your own words. Say whether you are for or against the rule, or a part of it, and why, and give any facts you have with where they come from. The FDA says its reviewers look for reasoning and good science. The rule asks for comment on several points by name, among them whether selling NAC as a supplement has hurt work on NAC as a drug, or is expected to. Include the docket number,",
+    "FDA-2025-N-2699",
+    ", which files your comment with this rule.",
+    "Leave out medical information, Social Security numbers and confidential business information. R",
+    "egulations.gov",
+    "posts each comment unchanged, with any name or contact details in it.",
+    "Send it by 11:59 p.m. Eastern Time on January 19, 2027.",
+    "After comments close, the law tells the FDA to consider what it received before it adopts a rule (5 U.S.C. 553(c)). Under the FDA’s own rules, the quality of the comments is the basis for its decision, and it then ends the proceeding, proposes again or publishes a final rule (21 CFR 10.40(c)). The panel at the top of this page shows the step the rule has reached.",
+    "You can also mail a comment, or have it delivered, to arrive by January 19, 2027:",
+    "Dockets Management Staff (HFA-305)",
+    "Food and Drug Administration",
+    "5630 Fishers Lane, Rm. 1061",
+    "Rockville, MD 20852",
+    "Copy the address",
+    "the address",
+    "Confidential information goes this way only, in two copies, one marked “THIS DOCUMENT CONTAINS CONFIDENTIAL INFORMATION” and one with that information blacked out.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Footer",
+    "light",
+    "dark",
+    "device"
+   ]
+  },
+  "phase-4/20261121_Web-Apple-Touch-Icon-180.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts-1024-Light.png": {
+   "state": "moved",
+   "bytes": [
+    599695,
+    621607
+   ],
+   "start_size": [
+    1024,
+    3707
+   ],
+   "new_size": [
+    1024,
+    3861
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    633340,
+    656421
+   ],
+   "start_size": [
+    1440,
+    3635
+   ],
+   "new_size": [
+    1440,
+    3788
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    639609,
+    663703
+   ],
+   "start_size": [
+    1440,
+    3635
+   ],
+   "new_size": [
+    1440,
+    3788
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts-360-Light.png": {
+   "state": "moved",
+   "bytes": [
+    502783,
+    525175
+   ],
+   "start_size": [
+    360,
+    5065
+   ],
+   "new_size": [
+    360,
+    5393
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    505409,
+    527950
+   ],
+   "start_size": [
+    390,
+    4940
+   ],
+   "new_size": [
+    390,
+    5269
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    511544,
+    534358
+   ],
+   "start_size": [
+    390,
+    4940
+   ],
+   "new_size": [
+    390,
+    5269
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Article-Page-Special-Districts.html": {
+   "state": "moved",
+   "bytes": [
+    580977,
+    601407
+   ],
+   "lines_left": 12,
+   "lines_arrived": 18,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Read your state’s summary, one for each state and the District of Columbia, arranged by kind of government, in the Census Bureau’s report",
+    "(another",
+    "site)",
+    ".",
+    "light",
+    "dark",
+    "device",
+    "Site map"
+   ],
+   "arrived": [
+    "What you can do",
+    "Find your state, or the District of Columbia, in the Census Bureau’s report",
+    "(another site)",
+    ", then the heading “Special District Governments”, which describes each kind your state’s laws allow and the Bureau counts as a",
+    "government.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Footer",
+    "light",
+    "dark",
+    "device"
+   ]
+  },
+  "phase-4/20261121_Web-Favicon-16-32-48.ico": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Favicon.svg": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Home-Page-1024-Light.png": {
+   "state": "moved",
+   "bytes": [
+    702097,
+    710663
+   ],
+   "start_size": [
+    1024,
+    3768
+   ],
+   "new_size": [
+    1024,
+    3915
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Home-Page-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    710005,
+    683100
+   ],
+   "start_size": [
+    1440,
+    3205
+   ],
+   "new_size": [
+    1440,
+    3234
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Home-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    723041,
+    692658
+   ],
+   "start_size": [
+    1440,
+    3205
+   ],
+   "new_size": [
+    1440,
+    3234
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Home-Page-360-Light.png": {
+   "state": "moved",
+   "bytes": [
+    615869,
+    631938
+   ],
+   "start_size": [
+    360,
+    5803
+   ],
+   "new_size": [
+    360,
+    6156
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Home-Page-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    609605,
+    627963
+   ],
+   "start_size": [
+    390,
+    5660
+   ],
+   "new_size": [
+    390,
+    5986
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Home-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    619415,
+    636642
+   ],
+   "start_size": [
+    390,
+    5660
+   ],
+   "new_size": [
+    390,
+    5986
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261121_Web-Home-Page.html": {
+   "state": "moved",
+   "bytes": [
+    614748,
+    636700
+   ],
+   "lines_left": 130,
+   "lines_arrived": 146,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "H.R. 7008, the Stop Insider Trading Act",
+    "The bill would limit stock purchases by members of Congress and require photo ID to vote in federal elections.",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "Step 5 of 6: Second chamber.",
+    "On September 30, 2026, a Senate vote to take it up got 53 votes, seven short of the 60 it needed.",
+    "Source: Office of the Clerk, U.S. House of Representatives, roll call 280, July 22, 2026; U.S. Senate, roll call vote 253, September 30, 2026; H.R. 7008, United States Congress. Retrieved November 11, 2026. The Senate vote was on ending debate on taking up the bill and needed 60 votes. Source for the steps: U.S. Government Publishing Office, govinfo, bill status file for H.R. 7008, 119th Congress,",
+    "Who sets your electric bill",
+    "Source: Oath & Action’s systems atlas, Who Do They Answer To?, everyday answer “Electric and utility bills”, decision makers, as of October 15, 2026, United States. Snapshot of October 15, 2026. Roles as the atlas states them.",
+    "Step 3 of 6: Comments open.",
+    "You can take part now.",
+    "Comments close January 19, 2027.",
+    "About three in four claims behind the atlas’s 16 everyday answers are documented on the public record.",
+    "About three in four claims behind the atlas’s 16 everyday answers are documented on the public record.",
+    "About three in four claims behind the atlas’s 16 everyday answers are documented on the public record.",
+    "Parts of the site, in the menu",
+    "23",
+    "1",
+    "12",
+    "1",
+    "24",
+    "2",
+    "2",
+    "21",
+    "1",
+    "2",
+    "2",
+    "16",
+    "1",
+    "3",
+    "19",
+    "3",
+    "2",
+    "25",
+    "4",
+    "3",
+    "21",
+    "7",
+    "17",
+    "4",
+    "2",
+    "25",
+    "3",
+    "3",
+    "3",
+    "30",
+    "5",
+    "6",
+    "1",
+    "20",
+    "9",
+    "1"
+   ],
+   "arrived": [
+    "We explain how a decision is made and give you a practical way to take part.",
+    "You can take part now.",
+    "Comments on the FDA’s proposed rule on NAC close January 19, 2027.",
+    "How to send a comment",
+    "How a rule or a decision works",
+    "Where a decision stands",
+    "H.R. 7008 Tracker",
+    "The bill, which its sponsors titled the Stop Insider Trading Act, carries two measures. One section would limit stock purchases by members of Congress, and another would require photo ID to vote in federal elections.",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "Step 5 of 6: Second chamber.",
+    "Step 2: no hearing was held on the bill. On September 30, 2026, a Senate vote to take it up got 53 votes, seven short of the 60 it needed.",
+    "The six steps in words",
+    "The Committee on House Administration held no hearing on the bill itself. It held one on the subject on November 19, 2025, before the bill was filed, and its report says it used that hearing to write the bill. The committee reported the bill in February 2026 with the stock rules alone. The photo ID section comes from a second bill by the same sponsor, H.R. 9368. The House joined the two through it",
+    "Source: U.S. Senate, roll call vote 253, September 30, 2026; govinfo, bill status file for H.R. 7008.",
+    "Who decides and how to reach them",
+    "Who sets your electric bill?",
+    "Source: Oath & Action’s systems atlas, as of October 15, 2026. Roles as the atlas states them.",
+    "One step you can take now",
+    "Step 3 of 6: Comments open.",
+    "You can take part now.",
+    "Comments close January 19, 2027.",
+    "The six steps in words",
+    "The atlas grades about three in four of the claims behind its 16 everyday answers as documented.",
+    "The atlas grades about three in four of the claims behind its 16 everyday answers as documented.",
+    "The atlas grades about three in four of the claims behind its 16 everyday answers as documented.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Parts of the site, in the menu",
+    "23",
+    "1",
+    "12",
+    "1",
+    "24",
+    "2",
+    "2",
+    "21",
+    "1",
+    "2",
+    "2",
+    "16",
+    "1",
+    "3",
+    "19",
+    "3",
+    "2",
+    "25",
+    "4",
+    "3"
+   ]
+  },
+  "phase-4/20261121_Web-Manifest-Icon-192.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Manifest-Icon-512-Maskable.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Menu-Open-360-Light.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Menu-Open-390-Dark.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Menu-Open-390-Light.png": {
+   "state": "same"
+  },
+  "phase-4/20261121_Web-Share-Preview-Special-Districts-1200x630.png": {
+   "state": "same"
+  },
+  "phase-4/20261122_Atlas-Home-Page-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    352617,
+    391855
+   ],
+   "start_size": [
+    1440,
+    2078
+   ],
+   "new_size": [
+    1440,
+    2313
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Home-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    355801,
+    395969
+   ],
+   "start_size": [
+    1440,
+    2078
+   ],
+   "new_size": [
+    1440,
+    2313
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Home-Page-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    379422,
+    414671
+   ],
+   "start_size": [
+    390,
+    4717
+   ],
+   "new_size": [
+    390,
+    5143
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Home-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    383863,
+    419742
+   ],
+   "start_size": [
+    390,
+    4717
+   ],
+   "new_size": [
+    390,
+    5143
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Home-Page.html": {
+   "state": "moved",
+   "bytes": [
+    716094,
+    758946
+   ],
+   "lines_left": 447,
+   "lines_arrived": 668,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Our systems atlas holds",
+    "issue records. Start from the drawing of the whole system, or from a question you bring.",
+    "Our systems atlas holds",
+    "51",
+    "variables, the quantities and conditions that can rise or fall, and",
+    "118",
+    "connections between them. It traces",
+    "23",
+    "loops, weighs",
+    "50",
+    "reforms and files",
+    "194",
+    "issue records. Start from the drawing of the whole system, or from a question you bring.",
+    "Who holds the cards?",
+    "Who pays for influence?",
+    "Whose side are the rules on?",
+    "Who holds the cards?",
+    "Who pays for influence?",
+    "Whose side are the rules on?",
+    "Who holds the cards?",
+    "Who pays for influence?",
+    "Whose side are the rules on?",
+    "The main circuit, part to part.",
+    "Other arrows between parts.",
+    "Each number counts connections.",
+    "Start from a question",
+    "Press a question to see which parts of the system decide it.",
+    "Cost of living",
+    "Why did my rent go up?",
+    "Why is my grocery bill higher?",
+    "Why is my electric bill going up?",
+    "Why did my home insurance premium go up?",
+    "Health and care",
+    "Why is it hard to find an appointment?",
+    "Why can the same care produce different bills?",
+    "Why does childcare cost so much, and why can’t I find an opening?",
+    "Why is it so hard to get help at home as I age or live with a disability?",
+    "Work and financial security",
+    "Why isn’t my pay keeping up with what my work produces?",
+    "How do taxes and benefit rules change what my household keeps?",
+    "What will I get from Social Security, and could the rules change before I retire?",
+    "Public services where you live",
+    "Who makes sure my tap water is safe?",
+    "Why is the repair on my street taking so long?",
+    "Why does my child’s school have less than schools in other districts?",
+    "Voice, power and information",
+    "Which election decides who represents me, and how can I influence the people who decide?",
+    "How do algorithms affect the prices I pay, my job, what I see online and the services I get?",
+    "The short answer: Why did my rent go up?",
+    "Rent rises when more households compete for a limited number of homes where they need to live. City and town councils adopt zoning rules that set how many homes each lot may hold, and planning boards apply them project by project; in many high-demand regions those rules keep building below demand. Asking rents for professionally managed apartments were 29% higher in early 2026 than in 2020. For bu",
+    "Claim",
+    "CL1105",
+    ".",
+    "Claim",
+    "CL1105",
+    "in full"
+   ],
+   "arrived": [
+    "Our systems atlas answers",
+    "16",
+    "everyday questions with who decides, what the evidence shows and who can change the rules. Start from a question you bring, or from",
+    "the drawing of the whole system",
+    ".",
+    "Our systems atlas answers",
+    "16",
+    "everyday questions with who decides, what the evidence shows and who can change the rules. Start from a question you bring, or from",
+    "the drawing of the whole system",
+    ".",
+    "Start from a question",
+    "Press a question to see which parts of the system decide it.",
+    "Cost of living",
+    "Why did my rent go up?",
+    "Why is my grocery bill higher?",
+    "Why is my electric bill going up?",
+    "Why did my home insurance premium go up?",
+    "This question reaches Wealth, Your household and Technology.",
+    "See these parts on the drawing",
+    "The short answer: Why did my rent go up?",
+    "Rent rises when more households compete for a limited number of homes where they need to live. City and town councils adopt zoning rules that set how many homes each lot may hold, and planning boards apply them project by project; in many high-demand regions those rules keep building below demand. Asking rents for professionally managed apartments were 29% higher in early 2026 than in 2020. For bu",
+    "Claim",
+    "CL1105",
+    ".",
+    "Who can change this:",
+    "City or town council (or county board where counties zone)",
+    ";",
+    "State legislature and governor",
+    ";",
+    "State housing agency and housing finance agency",
+    ";",
+    "Federal Open Market Committee of the Federal Reserve",
+    ";",
+    "Congress",
+    ";",
+    "U.S. Department of the Treasury",
+    ".",
+    "Claim",
+    "CL1105",
+    "in full",
+    "The monthly payment on a median-priced home nearly doubled from the end of 2020 to late 2025, and the average 30-year mortgage rate exceeded 7% in October 2026.",
+    "Grade",
+    "Documented",
+    ", on the public record",
+    "People",
+    "Buyers of a median-priced U.S. home with a 30-year fixed-rate mortgage",
+    "Place",
+    "United States",
+    "Period",
+    "End of 2020 to October 15, 2026",
+    "Limit",
+    "The payment estimate assumes a standard loan and down payment; actual payments vary with price, down payment, taxes and insurance. The weekly rate is a survey average.",
+    "Sources",
+    "Harvard Joint Center for Housing Studies, The State of the Nation’s Housing 2026, 2026-06-17; Freddie Mac, Mortgage Rates: Primary Mortgage Market Survey, 2026-10-15",
+    "This question reaches Outside forces, Wealth, Checks and Your household.",
+    "See these parts on the drawing",
+    "The short answer: Why is my grocery bill higher?",
+    "Grocery prices are still rising slowly: the Consumer Price Index for food at home, the Bureau of Labor Statistics measure of grocery prices, rose 1.8% in the year to September 2026",
+    "Claim",
+    "CL1201"
+   ]
+  },
+  "phase-4/20261122_Atlas-How-To-Read-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    338329,
+    484036
+   ],
+   "start_size": [
+    1440,
+    2453
+   ],
+   "new_size": [
+    1440,
+    3155
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-How-To-Read-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    323337,
+    482694
+   ],
+   "start_size": [
+    390,
+    4017
+   ],
+   "new_size": [
+    390,
+    5475
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-How-To-Read-Page.html": {
+   "state": "moved",
+   "bytes": [
+    628827,
+    650092
+   ],
+   "lines_left": 9,
+   "lines_arrived": 37,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Each mark below appears on our atlas’s pages, and its row says what the mark means.",
+    "Parts of the site, in the menu",
+    "Atlas views",
+    "Breadcrumb",
+    "Site map"
+   ],
+   "arrived": [
+    "Each word and mark below appears on our atlas’s pages, and its row says what it means.",
+    "The atlas’s words",
+    "Variable",
+    "A quantity or condition that can rise or fall, such as money spent to influence politics.",
+    "Connection",
+    "A claimed relationship between two variables, drawn as an arrow with a sign, a grade and a delay.",
+    "Loop",
+    "A chain of causes that returns to where it started.",
+    "Reform",
+    "A proposed change, filed with the connections it aims at and the routes it could travel.",
+    "Claim",
+    "One statement in an everyday answer, with its grade, its limit and its sources.",
+    "Issue record",
+    "A record of a documented problem, case or policy, with its evidence grade, its status and its sources.",
+    "The Register",
+    "Our list of every connection, filed once with its sign, its grade and its source, on the sheet for its subject area.",
+    "Snapshot",
+    "The dated state of the research behind the atlas. A fact that was checked carries its own check date.",
+    "Leverage point",
+    "“",
+    "A place in a system where a change has wide effects. The Atlas ranks seven for teaching, using Donella Meadows’ ordering from changing a number (low reach) to changing a system’s goals (high reach).",
+    "” A reform’s page gives her numbers, as in “Meadows levels 12 to 10”: her list counts twelve places down from 12, the least reach, to 1, the most. Source: Donella Meadows,",
+    "Leverage Points: Places to Intervene in a System",
+    ", The Sustainability Institute, 1999.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Parts of the site, in the menu",
+    "Atlas views",
+    "Breadcrumb",
+    "Footer"
+   ]
+  },
+  "phase-4/20261122_Atlas-Loop-Index-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    664329,
+    672244
+   ],
+   "start_size": [
+    1440,
+    3702
+   ],
+   "new_size": [
+    1440,
+    3730
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Loop-Index-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    766053,
+    775665
+   ],
+   "start_size": [
+    390,
+    8010
+   ],
+   "new_size": [
+    390,
+    8186
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Loop-Index-Page.html": {
+   "state": "moved",
+   "bytes": [
+    655770,
+    675777
+   ],
+   "lines_left": 8,
+   "lines_arrived": 13,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Parts of the site, in the menu",
+    "Atlas views",
+    "Breadcrumb",
+    "Site map"
+   ],
+   "arrived": [
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Parts of the site, in the menu",
+    "Atlas views",
+    "Breadcrumb",
+    "Footer"
+   ]
+  },
+  "phase-4/20261122_Atlas-Loop-R18-Page-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    816771,
+    826801
+   ],
+   "start_size": [
+    1440,
+    4474
+   ],
+   "new_size": [
+    1440,
+    4502
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Loop-R18-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    823549,
+    833824
+   ],
+   "start_size": [
+    1440,
+    4474
+   ],
+   "new_size": [
+    1440,
+    4502
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Loop-R18-Page-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    706968,
+    719015
+   ],
+   "start_size": [
+    390,
+    6647
+   ],
+   "new_size": [
+    390,
+    6873
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Loop-R18-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    715496,
+    727646
+   ],
+   "start_size": [
+    390,
+    6647
+   ],
+   "new_size": [
+    390,
+    6873
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Loop-R18-Page.html": {
+   "state": "moved",
+   "bytes": [
+    667036,
+    686976
+   ],
+   "lines_left": 9,
+   "lines_arrived": 15,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Atlas home. This page sits in Checks.",
+    "light",
+    "dark",
+    "device",
+    "Site map"
+   ],
+   "arrived": [
+    "Atlas home.",
+    "This page sits in Checks.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Footer",
+    "light",
+    "dark",
+    "device"
+   ]
+  },
+  "phase-4/20261122_Atlas-Reform-R-23-Page-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    582906,
+    621115
+   ],
+   "start_size": [
+    1440,
+    3295
+   ],
+   "new_size": [
+    1440,
+    3444
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Reform-R-23-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    586457,
+    625069
+   ],
+   "start_size": [
+    1440,
+    3295
+   ],
+   "new_size": [
+    1440,
+    3444
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Reform-R-23-Page-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    521054,
+    554073
+   ],
+   "start_size": [
+    390,
+    5263
+   ],
+   "new_size": [
+    390,
+    5602
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Reform-R-23-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    525781,
+    559495
+   ],
+   "start_size": [
+    390,
+    5263
+   ],
+   "new_size": [
+    390,
+    5602
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Reform-R-23-Page.html": {
+   "state": "moved",
+   "bytes": [
+    635473,
+    655457
+   ],
+   "lines_left": 9,
+   "lines_arrived": 21,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Atlas home. This page sits in Wealth and Your household.",
+    "Parts of the site, in the menu",
+    "Atlas views",
+    "Breadcrumb",
+    "Site map"
+   ],
+   "arrived": [
+    "Atlas home.",
+    "This page sits in Wealth and Your household.",
+    "Parameter is the atlas’s name for this kind of change. The numbers come from",
+    "Donella Meadows’s list",
+    "of twelve places to intervene in a system, counted down from 12, the least reach, to 1, the most. The atlas groups places 12 to 10 under Parameter.",
+    "Parameter is the atlas’s name for this kind of change. The numbers come from",
+    "Donella Meadows’s list",
+    "of twelve places to intervene in a system, counted down from 12, the least reach, to 1, the most. The atlas groups places 12 to 10 under Parameter.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Parts of the site, in the menu",
+    "Atlas views",
+    "Breadcrumb",
+    "Footer"
+   ]
+  },
+  "phase-4/20261122_Atlas-Register-D04-Page-1440-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    1052261,
+    1062216
+   ],
+   "start_size": [
+    1440,
+    5745
+   ],
+   "new_size": [
+    1440,
+    5773
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Register-D04-Page-1440-Light.png": {
+   "state": "moved",
+   "bytes": [
+    1060155,
+    1070216
+   ],
+   "start_size": [
+    1440,
+    5745
+   ],
+   "new_size": [
+    1440,
+    5773
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Register-D04-Page-390-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    1368971,
+    1380727
+   ],
+   "start_size": [
+    390,
+    13430
+   ],
+   "new_size": [
+    390,
+    13614
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Register-D04-Page-390-Light.png": {
+   "state": "moved",
+   "bytes": [
+    1382189,
+    1394017
+   ],
+   "start_size": [
+    390,
+    13430
+   ],
+   "new_size": [
+    390,
+    13614
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261122_Atlas-Register-D04-Page.html": {
+   "state": "moved",
+   "bytes": [
+    710461,
+    730690
+   ],
+   "lines_left": 9,
+   "lines_arrived": 15,
+   "left": [
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Atlas home. This page sits in Checks.",
+    "light",
+    "dark",
+    "device",
+    "Site map"
+   ],
+   "arrived": [
+    "Atlas home.",
+    "This page sits in Checks.",
+    "How we work",
+    "Who funds us",
+    "Corrections",
+    "Our positions",
+    "Site map",
+    "Theme",
+    "Light",
+    "Dark",
+    "Match my device",
+    "Footer",
+    "light",
+    "dark",
+    "device"
+   ]
+  },
+  "phase-4/20261124_Video-Frame-S04-Storyboard-0-08-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    233297,
+    221787
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 215648,
+   "share_changed": 0.103997,
+   "boxes": [
+    {
+     "x": 96,
+     "y": 58,
+     "w": 1243,
+     "h": 238,
+     "pixels": 48054
+    },
+    {
+     "x": 1063,
+     "y": 73,
+     "w": 35,
+     "h": 24,
+     "pixels": 348
+    },
+    {
+     "x": 1274,
+     "y": 73,
+     "w": 65,
+     "h": 24,
+     "pixels": 702
+    },
+    {
+     "x": 1547,
+     "y": 153,
+     "w": 276,
+     "h": 36,
+     "pixels": 3238
+    },
+    {
+     "x": 97,
+     "y": 154,
+     "w": 134,
+     "h": 28,
+     "pixels": 1622
+    },
+    {
+     "x": 1542,
+     "y": 232,
+     "w": 281,
+     "h": 67,
+     "pixels": 6537
+    },
+    {
+     "x": 97,
+     "y": 233,
+     "w": 142,
+     "h": 59,
+     "pixels": 3301
+    },
+    {
+     "x": 400,
+     "y": 339,
+     "w": 908,
+     "h": 68,
+     "pixels": 9437
+    },
+    {
+     "x": 97,
+     "y": 343,
+     "w": 143,
+     "h": 60,
+     "pixels": 3428
+    },
+    {
+     "x": 1435,
+     "y": 372,
+     "w": 386,
+     "h": 34,
+     "pixels": 4196
+    },
+    {
+     "x": 400,
+     "y": 449,
+     "w": 908,
+     "h": 68,
+     "pixels": 8705
+    },
+    {
+     "x": 97,
+     "y": 454,
+     "w": 205,
+     "h": 59,
+     "pixels": 4195
+    },
+    {
+     "x": 1425,
+     "y": 482,
+     "w": 396,
+     "h": 38,
+     "pixels": 4645
+    },
+    {
+     "x": 97,
+     "y": 554,
+     "w": 1595,
+     "h": 240,
+     "pixels": 102731
+    },
+    {
+     "x": 649,
+     "y": 869,
+     "w": 622,
+     "h": 86,
+     "pixels": 20482
+    }
+   ],
+   "box_count": 15,
+   "extent": {
+    "x": 96,
+    "y": 58,
+    "w": 1727,
+    "h": 897
+   }
+  },
+  "phase-4/20261124_Video-Frame-S04-Storyboard-0-08-Safe-Areas-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    322120,
+    304369
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 243631,
+   "share_changed": 0.117492,
+   "boxes": [
+    {
+     "x": 96,
+     "y": 58,
+     "w": 1243,
+     "h": 238,
+     "pixels": 48054
+    },
+    {
+     "x": 1063,
+     "y": 73,
+     "w": 35,
+     "h": 24,
+     "pixels": 348
+    },
+    {
+     "x": 1274,
+     "y": 73,
+     "w": 65,
+     "h": 24,
+     "pixels": 702
+    },
+    {
+     "x": 1547,
+     "y": 153,
+     "w": 276,
+     "h": 36,
+     "pixels": 3238
+    },
+    {
+     "x": 97,
+     "y": 154,
+     "w": 134,
+     "h": 28,
+     "pixels": 1622
+    },
+    {
+     "x": 1435,
+     "y": 232,
+     "w": 391,
+     "h": 221,
+     "pixels": 11864
+    },
+    {
+     "x": 97,
+     "y": 233,
+     "w": 142,
+     "h": 59,
+     "pixels": 3301
+    },
+    {
+     "x": 400,
+     "y": 339,
+     "w": 908,
+     "h": 68,
+     "pixels": 9437
+    },
+    {
+     "x": 97,
+     "y": 343,
+     "w": 143,
+     "h": 60,
+     "pixels": 3428
+    },
+    {
+     "x": 400,
+     "y": 449,
+     "w": 908,
+     "h": 68,
+     "pixels": 8705
+    },
+    {
+     "x": 97,
+     "y": 454,
+     "w": 205,
+     "h": 59,
+     "pixels": 4195
+    },
+    {
+     "x": 1425,
+     "y": 482,
+     "w": 396,
+     "h": 38,
+     "pixels": 4645
+    },
+    {
+     "x": 97,
+     "y": 554,
+     "w": 1595,
+     "h": 337,
+     "pixels": 115427
+    },
+    {
+     "x": 1794,
+     "y": 558,
+     "w": 32,
+     "h": 146,
+     "pixels": 1398
+    },
+    {
+     "x": 1506,
+     "y": 818,
+     "w": 56,
+     "h": 94,
+     "pixels": 2539
+    },
+    {
+     "x": 1461,
+     "y": 835,
+     "w": 148,
+     "h": 126,
+     "pixels": 5788
+    },
+    {
+     "x": 649,
+     "y": 869,
+     "w": 622,
+     "h": 86,
+     "pixels": 20481
+    },
+    {
+     "x": 120,
+     "y": 909,
+     "w": 147,
+     "h": 122,
+     "pixels": 14633
+    }
+   ],
+   "box_count": 18,
+   "extent": {
+    "x": 96,
+    "y": 58,
+    "w": 1730,
+    "h": 973
+   }
+  },
+  "phase-4/20261124_Video-Frame-S04-Storyboard-0-30-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    236109,
+    244726
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 233058,
+   "share_changed": 0.112393,
+   "boxes": [
+    {
+     "x": 96,
+     "y": 58,
+     "w": 1243,
+     "h": 238,
+     "pixels": 48054
+    },
+    {
+     "x": 1063,
+     "y": 73,
+     "w": 35,
+     "h": 24,
+     "pixels": 348
+    },
+    {
+     "x": 1274,
+     "y": 73,
+     "w": 65,
+     "h": 24,
+     "pixels": 702
+    },
+    {
+     "x": 1547,
+     "y": 153,
+     "w": 276,
+     "h": 36,
+     "pixels": 3238
+    },
+    {
+     "x": 97,
+     "y": 154,
+     "w": 134,
+     "h": 28,
+     "pixels": 1622
+    },
+    {
+     "x": 1542,
+     "y": 232,
+     "w": 281,
+     "h": 67,
+     "pixels": 6537
+    },
+    {
+     "x": 97,
+     "y": 233,
+     "w": 142,
+     "h": 59,
+     "pixels": 3301
+    },
+    {
+     "x": 400,
+     "y": 339,
+     "w": 908,
+     "h": 68,
+     "pixels": 11113
+    },
+    {
+     "x": 1435,
+     "y": 342,
+     "w": 388,
+     "h": 64,
+     "pixels": 7495
+    },
+    {
+     "x": 97,
+     "y": 343,
+     "w": 143,
+     "h": 60,
+     "pixels": 3428
+    },
+    {
+     "x": 400,
+     "y": 449,
+     "w": 908,
+     "h": 68,
+     "pixels": 10245
+    },
+    {
+     "x": 1425,
+     "y": 451,
+     "w": 396,
+     "h": 69,
+     "pixels": 8823
+    },
+    {
+     "x": 97,
+     "y": 454,
+     "w": 205,
+     "h": 59,
+     "pixels": 4195
+    },
+    {
+     "x": 97,
+     "y": 554,
+     "w": 1724,
+     "h": 240,
+     "pixels": 107912
+    },
+    {
+     "x": 496,
+     "y": 869,
+     "w": 929,
+     "h": 86,
+     "pixels": 22018
+    }
+   ],
+   "box_count": 15,
+   "extent": {
+    "x": 96,
+    "y": 58,
+    "w": 1727,
+    "h": 897
+   }
+  },
+  "phase-4/20261124_Video-Frame-S04-Storyboard-0-30-Safe-Areas-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    326667,
+    326865
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 306903,
+   "share_changed": 0.148005,
+   "boxes": [
+    {
+     "x": 96,
+     "y": 58,
+     "w": 1243,
+     "h": 238,
+     "pixels": 48054
+    },
+    {
+     "x": 1063,
+     "y": 73,
+     "w": 35,
+     "h": 24,
+     "pixels": 348
+    },
+    {
+     "x": 1274,
+     "y": 73,
+     "w": 65,
+     "h": 24,
+     "pixels": 702
+    },
+    {
+     "x": 1547,
+     "y": 153,
+     "w": 276,
+     "h": 36,
+     "pixels": 3238
+    },
+    {
+     "x": 97,
+     "y": 154,
+     "w": 134,
+     "h": 28,
+     "pixels": 1622
+    },
+    {
+     "x": 1542,
+     "y": 232,
+     "w": 281,
+     "h": 67,
+     "pixels": 6537
+    },
+    {
+     "x": 97,
+     "y": 233,
+     "w": 142,
+     "h": 59,
+     "pixels": 3301
+    },
+    {
+     "x": 400,
+     "y": 339,
+     "w": 908,
+     "h": 68,
+     "pixels": 11113
+    },
+    {
+     "x": 1435,
+     "y": 342,
+     "w": 388,
+     "h": 64,
+     "pixels": 7495
+    },
+    {
+     "x": 97,
+     "y": 343,
+     "w": 143,
+     "h": 60,
+     "pixels": 3428
+    },
+    {
+     "x": 400,
+     "y": 449,
+     "w": 908,
+     "h": 68,
+     "pixels": 10245
+    },
+    {
+     "x": 1425,
+     "y": 451,
+     "w": 396,
+     "h": 69,
+     "pixels": 8823
+    },
+    {
+     "x": 97,
+     "y": 454,
+     "w": 205,
+     "h": 59,
+     "pixels": 4195
+    },
+    {
+     "x": 97,
+     "y": 554,
+     "w": 1741,
+     "h": 460,
+     "pixels": 182177
+    },
+    {
+     "x": 1506,
+     "y": 818,
+     "w": 56,
+     "h": 94,
+     "pixels": 2539
+    },
+    {
+     "x": 1461,
+     "y": 835,
+     "w": 148,
+     "h": 126,
+     "pixels": 5788
+    },
+    {
+     "x": 496,
+     "y": 869,
+     "w": 929,
+     "h": 86,
+     "pixels": 22013
+    },
+    {
+     "x": 1653,
+     "y": 871,
+     "w": 243,
+     "h": 185,
+     "pixels": 31292
+    },
+    {
+     "x": 312,
+     "y": 912,
+     "w": 147,
+     "h": 159,
+     "pixels": 21987
+    }
+   ],
+   "box_count": 19,
+   "extent": {
+    "x": 96,
+    "y": 58,
+    "w": 1800,
+    "h": 1013
+   }
+  },
+  "phase-4/20261124_Video-Frame-S04-Vertical-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    197355,
+    125009
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 243747,
+   "share_changed": 0.117548,
+   "boxes": [
+    {
+     "x": 158,
+     "y": 303,
+     "w": 44,
+     "h": 26,
+     "pixels": 575
+    },
+    {
+     "x": 300,
+     "y": 303,
+     "w": 51,
+     "h": 26,
+     "pixels": 596
+    },
+    {
+     "x": 433,
+     "y": 303,
+     "w": 84,
+     "h": 26,
+     "pixels": 703
+    },
+    {
+     "x": 654,
+     "y": 303,
+     "w": 92,
+     "h": 26,
+     "pixels": 896
+    },
+    {
+     "x": 806,
+     "y": 303,
+     "w": 51,
+     "h": 19,
+     "pixels": 465
+    },
+    {
+     "x": 566,
+     "y": 306,
+     "w": 33,
+     "h": 23,
+     "pixels": 317
+    },
+    {
+     "x": 121,
+     "y": 364,
+     "w": 763,
+     "h": 186,
+     "pixels": 23493
+    },
+    {
+     "x": 680,
+     "y": 481,
+     "w": 204,
+     "h": 26,
+     "pixels": 1876
+    },
+    {
+     "x": 0,
+     "y": 574,
+     "w": 1080,
+     "h": 515,
+     "pixels": 196464
+    },
+    {
+     "x": 0,
+     "y": 1136,
+     "w": 1080,
+     "h": 113,
+     "pixels": 20238
+    }
+   ],
+   "box_count": 10,
+   "extent": {
+    "x": 0,
+    "y": 303,
+    "w": 1080,
+    "h": 946
+   }
+  },
+  "phase-4/20261124_Video-Frame-S04-Vertical-Misheard-Caption-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    196717,
+    124857
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 243613,
+   "share_changed": 0.117483,
+   "boxes": [
+    {
+     "x": 158,
+     "y": 303,
+     "w": 44,
+     "h": 26,
+     "pixels": 575
+    },
+    {
+     "x": 300,
+     "y": 303,
+     "w": 51,
+     "h": 26,
+     "pixels": 596
+    },
+    {
+     "x": 433,
+     "y": 303,
+     "w": 84,
+     "h": 26,
+     "pixels": 703
+    },
+    {
+     "x": 654,
+     "y": 303,
+     "w": 92,
+     "h": 26,
+     "pixels": 896
+    },
+    {
+     "x": 806,
+     "y": 303,
+     "w": 51,
+     "h": 19,
+     "pixels": 465
+    },
+    {
+     "x": 566,
+     "y": 306,
+     "w": 33,
+     "h": 23,
+     "pixels": 317
+    },
+    {
+     "x": 121,
+     "y": 364,
+     "w": 763,
+     "h": 186,
+     "pixels": 23493
+    },
+    {
+     "x": 680,
+     "y": 481,
+     "w": 204,
+     "h": 26,
+     "pixels": 1876
+    },
+    {
+     "x": 0,
+     "y": 574,
+     "w": 1080,
+     "h": 515,
+     "pixels": 196464
+    },
+    {
+     "x": 0,
+     "y": 1136,
+     "w": 1080,
+     "h": 113,
+     "pixels": 20104
+    }
+   ],
+   "box_count": 10,
+   "extent": {
+    "x": 0,
+    "y": 303,
+    "w": 1080,
+    "h": 946
+   }
+  },
+  "phase-4/20261124_Video-Frame-S04-Vertical-Safe-Areas-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    250718,
+    166428
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 319063,
+   "share_changed": 0.153869,
+   "boxes": [
+    {
+     "x": 144,
+     "y": 210,
+     "w": 17,
+     "h": 40,
+     "pixels": 394
+    },
+    {
+     "x": 0,
+     "y": 286,
+     "w": 1080,
+     "h": 974,
+     "pixels": 318032
+    },
+    {
+     "x": 144,
+     "y": 1282,
+     "w": 30,
+     "h": 41,
+     "pixels": 637
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 210,
+    "w": 1080,
+    "h": 1113
+   }
+  },
+  "phase-4/20261128_Avatar-Ampersand-B-Charcoal-Tile-1080x1080.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-1-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    120003,
+    168747
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 157851,
+   "share_changed": 0.108265,
+   "boxes": [
+    {
+     "x": 65,
+     "y": 554,
+     "w": 924,
+     "h": 223,
+     "pixels": 41778
+    },
+    {
+     "x": 0,
+     "y": 1028,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103700
+    },
+    {
+     "x": 66,
+     "y": 1201,
+     "w": 604,
+     "h": 82,
+     "pixels": 12373
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 554,
+    "w": 1080,
+    "h": 729
+   }
+  },
+  "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-2-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    106912,
+    190314
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 286272,
+   "share_changed": 0.196346,
+   "boxes": [
+    {
+     "x": 64,
+     "y": 70,
+     "w": 891,
+     "h": 655,
+     "pixels": 134488
+    },
+    {
+     "x": 0,
+     "y": 875,
+     "w": 1080,
+     "h": 266,
+     "pixels": 139294
+    },
+    {
+     "x": 66,
+     "y": 1201,
+     "w": 604,
+     "h": 82,
+     "pixels": 12490
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 70,
+    "w": 1080,
+    "h": 1213
+   }
+  },
+  "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-3-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    173673,
+    193202
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 335738,
+   "share_changed": 0.230273,
+   "boxes": [
+    {
+     "x": 65,
+     "y": 70,
+     "w": 926,
+     "h": 596,
+     "pixels": 183869
+    },
+    {
+     "x": 0,
+     "y": 875,
+     "w": 1080,
+     "h": 266,
+     "pixels": 139319
+    },
+    {
+     "x": 66,
+     "y": 1201,
+     "w": 604,
+     "h": 82,
+     "pixels": 12550
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 70,
+    "w": 1080,
+    "h": 1213
+   }
+  },
+  "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-4-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    134429,
+    154564
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 275456,
+   "share_changed": 0.188927,
+   "boxes": [
+    {
+     "x": 63,
+     "y": 75,
+     "w": 837,
+     "h": 471,
+     "pixels": 123595
+    },
+    {
+     "x": 0,
+     "y": 875,
+     "w": 1080,
+     "h": 266,
+     "pixels": 139325
+    },
+    {
+     "x": 66,
+     "y": 1201,
+     "w": 604,
+     "h": 82,
+     "pixels": 12536
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 75,
+    "w": 1080,
+    "h": 1208
+   }
+  },
+  "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-5-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    109149,
+    139486
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 247818,
+   "share_changed": 0.169971,
+   "boxes": [
+    {
+     "x": 65,
+     "y": 70,
+     "w": 758,
+     "h": 406,
+     "pixels": 95956
+    },
+    {
+     "x": 0,
+     "y": 875,
+     "w": 1080,
+     "h": 266,
+     "pixels": 139309
+    },
+    {
+     "x": 66,
+     "y": 1201,
+     "w": 604,
+     "h": 82,
+     "pixels": 12553
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 70,
+    "w": 1080,
+    "h": 1213
+   }
+  },
+  "phase-4/20261128_Carousel-Take-It-Down-Act-Slide-6-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    148929,
+    206039
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 187668,
+   "share_changed": 0.128716,
+   "boxes": [
+    {
+     "x": 64,
+     "y": 200,
+     "w": 914,
+     "h": 227,
+     "pixels": 60624
+    },
+    {
+     "x": 515,
+     "y": 486,
+     "w": 50,
+     "h": 56,
+     "pixels": 1583
+    },
+    {
+     "x": 64,
+     "y": 513,
+     "w": 427,
+     "h": 2,
+     "pixels": 854
+    },
+    {
+     "x": 589,
+     "y": 513,
+     "w": 427,
+     "h": 2,
+     "pixels": 854
+    },
+    {
+     "x": 64,
+     "y": 593,
+     "w": 379,
+     "h": 28,
+     "pixels": 4819
+    },
+    {
+     "x": 64,
+     "y": 658,
+     "w": 870,
+     "h": 180,
+     "pixels": 53059
+    },
+    {
+     "x": 0,
+     "y": 969,
+     "w": 1080,
+     "h": 14,
+     "pixels": 15120
+    },
+    {
+     "x": 64,
+     "y": 1041,
+     "w": 950,
+     "h": 242,
+     "pixels": 50755
+    }
+   ],
+   "box_count": 8,
+   "extent": {
+    "x": 0,
+    "y": 200,
+    "w": 1080,
+    "h": 1083
+   }
+  },
+  "phase-4/20261128_Email-Chart-S29-1104x1624.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Chart-S29-Charcoal-1104x1624.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Footer-Lockmark-48x48.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Footer-Lockmark-Charcoal-48x48.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Hinge-Divider-B-96x48.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Hinge-Divider-B-Charcoal-96x48.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Masthead-L3-564x96.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Email-Working-Issue-375-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    434168,
+    431591
+   ],
+   "start_size": [
+    375,
+    3482
+   ],
+   "new_size": [
+    375,
+    3451
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261128_Email-Working-Issue-375-Images-Off.png": {
+   "state": "moved",
+   "bytes": [
+    399992,
+    397471
+   ],
+   "start_size": [
+    375,
+    3479
+   ],
+   "new_size": [
+    375,
+    3448
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261128_Email-Working-Issue-375-Light.png": {
+   "state": "moved",
+   "bytes": [
+    441389,
+    438983
+   ],
+   "start_size": [
+    375,
+    3479
+   ],
+   "new_size": [
+    375,
+    3448
+   ],
+   "note": "the picture's size changed, so no pixel compare"
+  },
+  "phase-4/20261128_Email-Working-Issue-600-Dark.png": {
+   "state": "moved",
+   "bytes": [
+    476448,
+    474933
+   ],
+   "start_size": [
+    600,
+    3028
+   ],
+   "new_size": [
+    600,
+    3028
+   ],
+   "pixels_changed": 8099,
+   "share_changed": 0.004458,
+   "boxes": [
+    {
+     "x": 24,
+     "y": 228,
+     "w": 542,
+     "h": 56,
+     "pixels": 8099
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 24,
+    "y": 228,
+    "w": 542,
+    "h": 56
+   }
+  },
+  "phase-4/20261128_Email-Working-Issue-600-Images-Off.png": {
+   "state": "moved",
+   "bytes": [
+    407836,
+    406251
+   ],
+   "start_size": [
+    600,
+    3025
+   ],
+   "new_size": [
+    600,
+    3025
+   ],
+   "pixels_changed": 8139,
+   "share_changed": 0.004484,
+   "boxes": [
+    {
+     "x": 24,
+     "y": 227,
+     "w": 542,
+     "h": 56,
+     "pixels": 8139
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 24,
+    "y": 227,
+    "w": 542,
+    "h": 56
+   }
+  },
+  "phase-4/20261128_Email-Working-Issue-600-Light.png": {
+   "state": "moved",
+   "bytes": [
+    484747,
+    483139
+   ],
+   "start_size": [
+    600,
+    3025
+   ],
+   "new_size": [
+    600,
+    3025
+   ],
+   "pixels_changed": 8139,
+   "share_changed": 0.004484,
+   "boxes": [
+    {
+     "x": 24,
+     "y": 227,
+     "w": 542,
+     "h": 56,
+     "pixels": 8139
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 24,
+    "y": 227,
+    "w": 542,
+    "h": 56
+   }
+  },
+  "phase-4/20261128_Email-Working-Issue.html": {
+   "state": "moved",
+   "bytes": [
+    19133,
+    19120
+   ],
+   "lines_left": 1,
+   "lines_arrived": 1,
+   "left": [
+    "Newspaper publishers employed fewer than a quarter as many people in 2023 as in 1998"
+   ],
+   "arrived": [
+    "Newspaper publishers employed 310,023 fewer people in 2023 than in 1998"
+   ]
+  },
+  "phase-4/20261128_Email-Working-Issue.txt": {
+   "state": "moved",
+   "bytes": [
+    3698,
+    3685
+   ],
+   "lines_left": 1,
+   "lines_arrived": 1,
+   "left": [
+    "Newspaper publishers employed fewer than a quarter as many people in 2023 as in 1998"
+   ],
+   "arrived": [
+    "Newspaper publishers employed 310,023 fewer people in 2023 than in 1998"
+   ]
+  },
+  "phase-4/20261128_Instagram-Post-Imprisonment-Rates-S95-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    254112,
+    246160
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 189168,
+   "share_changed": 0.129745,
+   "boxes": [
+    {
+     "x": 64,
+     "y": 169,
+     "w": 957,
+     "h": 843,
+     "pixels": 189168
+    },
+    {
+     "x": 64,
+     "y": 527,
+     "w": 36,
+     "h": 37,
+     "pixels": 636
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 64,
+    "y": 169,
+    "w": 957,
+    "h": 843
+   }
+  },
+  "phase-4/20261128_Instagram-Post-Imprisonment-Rates-S95-Square-1080x1080.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Instagram-Story-Imprisonment-Rates-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    180922,
+    176580
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 184973,
+   "share_changed": 0.089204,
+   "boxes": [
+    {
+     "x": 67,
+     "y": 354,
+     "w": 921,
+     "h": 213,
+     "pixels": 68734
+    },
+    {
+     "x": 66,
+     "y": 630,
+     "w": 910,
+     "h": 83,
+     "pixels": 14489
+    },
+    {
+     "x": 66,
+     "y": 742,
+     "w": 766,
+     "h": 89,
+     "pixels": 24287
+    },
+    {
+     "x": 559,
+     "y": 861,
+     "w": 303,
+     "h": 55,
+     "pixels": 6830
+    },
+    {
+     "x": 68,
+     "y": 863,
+     "w": 414,
+     "h": 87,
+     "pixels": 14063
+    },
+    {
+     "x": 65,
+     "y": 980,
+     "w": 880,
+     "h": 265,
+     "pixels": 56570
+    }
+   ],
+   "box_count": 6,
+   "extent": {
+    "x": 65,
+    "y": 354,
+    "w": 923,
+    "h": 891
+   }
+  },
+  "phase-4/20261128_Substack-Email-Banner-1100x220.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Substack-Post-Chart-S28-1456x1309.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Substack-Share-Image-1200x630.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Substack-Welcome-Image-1360x630.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Substack-Wordmark-3180x288.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_Threads-Post-Minimum-Wage-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    154690,
+    170762
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 174525,
+   "share_changed": 0.119702,
+   "boxes": [
+    {
+     "x": 64,
+     "y": 445,
+     "w": 771,
+     "h": 373,
+     "pixels": 71254
+    },
+    {
+     "x": 0,
+     "y": 983,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103271
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 0,
+    "y": 445,
+    "w": 1080,
+    "h": 651
+   }
+  },
+  "phase-4/20261128_X-Header-1500x500.png": {
+   "state": "same"
+  },
+  "phase-4/20261128_X-Post-Laws-By-Congress-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    145562,
+    159642
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 177797,
+   "share_changed": 0.121946,
+   "boxes": [
+    {
+     "x": 65,
+     "y": 445,
+     "w": 912,
+     "h": 206,
+     "pixels": 55136
+    },
+    {
+     "x": 65,
+     "y": 680,
+     "w": 912,
+     "h": 91,
+     "pixels": 19390
+    },
+    {
+     "x": 0,
+     "y": 983,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103271
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 445,
+    "w": 1080,
+    "h": 651
+   }
+  },
+  "phase-4/20261128_X-Post-Take-It-Down-Act-1-Of-4-1080x1080.png": {
+   "state": "moved",
+   "bytes": [
+    88242,
+    143503
+   ],
+   "start_size": [
+    1080,
+    1080
+   ],
+   "new_size": [
+    1080,
+    1080
+   ],
+   "pixels_changed": 185575,
+   "share_changed": 0.159101,
+   "boxes": [
+    {
+     "x": 64,
+     "y": 363,
+     "w": 916,
+     "h": 337,
+     "pixels": 69890
+    },
+    {
+     "x": 0,
+     "y": 758,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103670
+    },
+    {
+     "x": 65,
+     "y": 931,
+     "w": 605,
+     "h": 82,
+     "pixels": 12015
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 363,
+    "w": 1080,
+    "h": 650
+   }
+  },
+  "phase-4/20261128_X-Post-Take-It-Down-Act-2-Of-4-1080x1080.png": {
+   "state": "moved",
+   "bytes": [
+    138150,
+    150558
+   ],
+   "start_size": [
+    1080,
+    1080
+   ],
+   "new_size": [
+    1080,
+    1080
+   ],
+   "pixels_changed": 216616,
+   "share_changed": 0.185713,
+   "boxes": [
+    {
+     "x": 0,
+     "y": 363,
+     "w": 1080,
+     "h": 508,
+     "pixels": 204623
+    },
+    {
+     "x": 66,
+     "y": 931,
+     "w": 604,
+     "h": 82,
+     "pixels": 11993
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 0,
+    "y": 363,
+    "w": 1080,
+    "h": 650
+   }
+  },
+  "phase-4/20261128_X-Post-Take-It-Down-Act-3-Of-4-1080x1080.png": {
+   "state": "moved",
+   "bytes": [
+    104429,
+    120190
+   ],
+   "start_size": [
+    1080,
+    1080
+   ],
+   "new_size": [
+    1080,
+    1080
+   ],
+   "pixels_changed": 180359,
+   "share_changed": 0.154629,
+   "boxes": [
+    {
+     "x": 785,
+     "y": 363,
+     "w": 24,
+     "h": 14,
+     "pixels": 192
+    },
+    {
+     "x": 64,
+     "y": 399,
+     "w": 892,
+     "h": 236,
+     "pixels": 64416
+    },
+    {
+     "x": 0,
+     "y": 758,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103752
+    },
+    {
+     "x": 66,
+     "y": 931,
+     "w": 604,
+     "h": 82,
+     "pixels": 11999
+    }
+   ],
+   "box_count": 4,
+   "extent": {
+    "x": 0,
+    "y": 363,
+    "w": 1080,
+    "h": 650
+   }
+  },
+  "phase-4/20261128_X-Post-Take-It-Down-Act-4-Of-4-1080x1080.png": {
+   "state": "moved",
+   "bytes": [
+    89596,
+    109527
+   ],
+   "start_size": [
+    1080,
+    1080
+   ],
+   "new_size": [
+    1080,
+    1080
+   ],
+   "pixels_changed": 164452,
+   "share_changed": 0.140991,
+   "boxes": [
+    {
+     "x": 960,
+     "y": 363,
+     "w": 24,
+     "h": 14,
+     "pixels": 192
+    },
+    {
+     "x": 64,
+     "y": 397,
+     "w": 761,
+     "h": 231,
+     "pixels": 48423
+    },
+    {
+     "x": 0,
+     "y": 758,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103758
+    },
+    {
+     "x": 66,
+     "y": 931,
+     "w": 604,
+     "h": 82,
+     "pixels": 12079
+    }
+   ],
+   "box_count": 4,
+   "extent": {
+    "x": 0,
+    "y": 363,
+    "w": 1080,
+    "h": 650
+   }
+  },
+  "phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-400x400.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_Avatar-Ampersand-B-Charcoal-Tile-800x800.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_LinkedIn-Company-Cover-1512x256.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_LinkedIn-Company-Page-1440x485.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_LinkedIn-Document-Household-Income-By-Fifth-2025.pdf": {
+   "state": "moved",
+   "bytes": [
+    179122,
+    196514
+   ],
+   "sha256": [
+    "254c32ad462a4ea73f70c80876c3dcea8d4f0dfcf2d7fc091a1ff2b65637fc12",
+    "4e10ef66aa610a5f607304dddd4032a5e8fc8d56f6f0c473d02af84c21621b78"
+   ]
+  },
+  "phase-4/20261201_LinkedIn-Personal-Cover-1584x396.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_LinkedIn-Personal-Profile-1440x555.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_LinkedIn-Post-House-Campaign-Money-1080x1350.png": {
+   "state": "moved",
+   "bytes": [
+    169812,
+    198637
+   ],
+   "start_size": [
+    1080,
+    1350
+   ],
+   "new_size": [
+    1080,
+    1350
+   ],
+   "pixels_changed": 285358,
+   "share_changed": 0.195719,
+   "boxes": [
+    {
+     "x": 64,
+     "y": 253,
+     "w": 882,
+     "h": 122,
+     "pixels": 29625
+    },
+    {
+     "x": 64,
+     "y": 353,
+     "w": 950,
+     "h": 548,
+     "pixels": 153447
+    },
+    {
+     "x": 0,
+     "y": 983,
+     "w": 1080,
+     "h": 113,
+     "pixels": 103271
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 0,
+    "y": 253,
+    "w": 1080,
+    "h": 843
+   }
+  },
+  "phase-4/20261201_TikTok-Photo-1-Of-5-Homeownership-Under-35-1080x1920.webp": {
+   "state": "moved",
+   "bytes": [
+    38292,
+    41886
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 13887,
+   "share_changed": 0.006697,
+   "boxes": [
+    {
+     "x": 121,
+     "y": 1102,
+     "w": 89,
+     "h": 29,
+     "pixels": 767
+    },
+    {
+     "x": 120,
+     "y": 1188,
+     "w": 456,
+     "h": 64,
+     "pixels": 13120
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 120,
+    "y": 1102,
+    "w": 456,
+    "h": 150
+   }
+  },
+  "phase-4/20261201_TikTok-Photo-2-Of-5-Homeownership-Under-35-1080x1920.webp": {
+   "state": "same"
+  },
+  "phase-4/20261201_TikTok-Photo-3-Of-5-Homeownership-Under-35-1080x1920.webp": {
+   "state": "moved",
+   "bytes": [
+    36562,
+    38722
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 175632,
+   "share_changed": 0.084699,
+   "boxes": [
+    {
+     "x": 120,
+     "y": 262,
+     "w": 737,
+     "h": 773,
+     "pixels": 161477
+    },
+    {
+     "x": 122,
+     "y": 1102,
+     "w": 96,
+     "h": 29,
+     "pixels": 888
+    },
+    {
+     "x": 120,
+     "y": 1188,
+     "w": 456,
+     "h": 64,
+     "pixels": 13267
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 120,
+    "y": 262,
+    "w": 737,
+    "h": 990
+   }
+  },
+  "phase-4/20261201_TikTok-Photo-4-Of-5-Homeownership-Under-35-1080x1920.webp": {
+   "state": "moved",
+   "bytes": [
+    35084,
+    39170
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 57700,
+   "share_changed": 0.027826,
+   "boxes": [
+    {
+     "x": 120,
+     "y": 262,
+     "w": 613,
+     "h": 214,
+     "pixels": 43547
+    },
+    {
+     "x": 122,
+     "y": 1102,
+     "w": 97,
+     "h": 29,
+     "pixels": 875
+    },
+    {
+     "x": 120,
+     "y": 1188,
+     "w": 456,
+     "h": 64,
+     "pixels": 13278
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 120,
+    "y": 262,
+    "w": 613,
+    "h": 990
+   }
+  },
+  "phase-4/20261201_TikTok-Photo-5-Of-5-Homeownership-Under-35-1080x1920.webp": {
+   "state": "moved",
+   "bytes": [
+    46300,
+    50580
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 212570,
+   "share_changed": 0.102513,
+   "boxes": [
+    {
+     "x": 120,
+     "y": 252,
+     "w": 835,
+     "h": 791,
+     "pixels": 198396
+    },
+    {
+     "x": 122,
+     "y": 1102,
+     "w": 95,
+     "h": 29,
+     "pixels": 894
+    },
+    {
+     "x": 120,
+     "y": 1188,
+     "w": 456,
+     "h": 64,
+     "pixels": 13280
+    }
+   ],
+   "box_count": 3,
+   "extent": {
+    "x": 120,
+    "y": 252,
+    "w": 835,
+    "h": 1000
+   }
+  },
+  "phase-4/20261201_Video-End-Frame-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    117971,
+    140990
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 158266,
+   "share_changed": 0.076324,
+   "boxes": [
+    {
+     "x": 120,
+     "y": 305,
+     "w": 626,
+     "h": 421,
+     "pixels": 112728
+    },
+    {
+     "x": 120,
+     "y": 765,
+     "w": 526,
+     "h": 111,
+     "pixels": 20061
+    },
+    {
+     "x": 120,
+     "y": 1017,
+     "w": 508,
+     "h": 54,
+     "pixels": 15436
+    },
+    {
+     "x": 121,
+     "y": 1188,
+     "w": 530,
+     "h": 47,
+     "pixels": 10041
+    }
+   ],
+   "box_count": 4,
+   "extent": {
+    "x": 120,
+    "y": 305,
+    "w": 626,
+    "h": 930
+   }
+  },
+  "phase-4/20261201_Video-End-Frame-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    138222,
+    157593
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 62499,
+   "share_changed": 0.03014,
+   "boxes": [
+    {
+     "x": 96,
+     "y": 530,
+     "w": 926,
+     "h": 227,
+     "pixels": 53763
+    },
+    {
+     "x": 677,
+     "y": 915,
+     "w": 566,
+     "h": 40,
+     "pixels": 8736
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 96,
+    "y": 530,
+    "w": 1147,
+    "h": 425
+   }
+  },
+  "phase-4/20261201_Video-End-Frame-Safe-Areas-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    161961,
+    187351
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 158216,
+   "share_changed": 0.0763,
+   "boxes": [
+    {
+     "x": 120,
+     "y": 305,
+     "w": 626,
+     "h": 421,
+     "pixels": 112728
+    },
+    {
+     "x": 120,
+     "y": 765,
+     "w": 526,
+     "h": 111,
+     "pixels": 20061
+    },
+    {
+     "x": 120,
+     "y": 1017,
+     "w": 508,
+     "h": 54,
+     "pixels": 15436
+    },
+    {
+     "x": 121,
+     "y": 1188,
+     "w": 530,
+     "h": 47,
+     "pixels": 9991
+    }
+   ],
+   "box_count": 4,
+   "extent": {
+    "x": 120,
+    "y": 305,
+    "w": 626,
+    "h": 930
+   }
+  },
+  "phase-4/20261201_Video-End-Frame-Safe-Areas-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    281978,
+    299681
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 113423,
+   "share_changed": 0.054699,
+   "boxes": [
+    {
+     "x": 24,
+     "y": 52,
+     "w": 1802,
+     "h": 1004,
+     "pixels": 113423
+    },
+    {
+     "x": 524,
+     "y": 709,
+     "w": 53,
+     "h": 74,
+     "pixels": 1971
+    },
+    {
+     "x": 504,
+     "y": 807,
+     "w": 146,
+     "h": 119,
+     "pixels": 11696
+    },
+    {
+     "x": 677,
+     "y": 915,
+     "w": 566,
+     "h": 40,
+     "pixels": 8735
+    }
+   ],
+   "box_count": 4,
+   "extent": {
+    "x": 24,
+    "y": 52,
+    "w": 1802,
+    "h": 1004
+   }
+  },
+  "phase-4/20261201_Video-Frame-S04-Title-Safe-Width-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    220688,
+    221787
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 209933,
+   "share_changed": 0.101241,
+   "boxes": [
+    {
+     "x": 96,
+     "y": 58,
+     "w": 1243,
+     "h": 238,
+     "pixels": 48054
+    },
+    {
+     "x": 1063,
+     "y": 73,
+     "w": 35,
+     "h": 24,
+     "pixels": 348
+    },
+    {
+     "x": 1274,
+     "y": 73,
+     "w": 65,
+     "h": 24,
+     "pixels": 702
+    },
+    {
+     "x": 1547,
+     "y": 153,
+     "w": 276,
+     "h": 36,
+     "pixels": 3238
+    },
+    {
+     "x": 97,
+     "y": 154,
+     "w": 134,
+     "h": 28,
+     "pixels": 1622
+    },
+    {
+     "x": 1542,
+     "y": 232,
+     "w": 281,
+     "h": 67,
+     "pixels": 6537
+    },
+    {
+     "x": 97,
+     "y": 233,
+     "w": 142,
+     "h": 59,
+     "pixels": 3301
+    },
+    {
+     "x": 400,
+     "y": 339,
+     "w": 908,
+     "h": 68,
+     "pixels": 9437
+    },
+    {
+     "x": 97,
+     "y": 343,
+     "w": 143,
+     "h": 60,
+     "pixels": 3428
+    },
+    {
+     "x": 1435,
+     "y": 372,
+     "w": 386,
+     "h": 34,
+     "pixels": 4196
+    },
+    {
+     "x": 400,
+     "y": 449,
+     "w": 908,
+     "h": 68,
+     "pixels": 8705
+    },
+    {
+     "x": 97,
+     "y": 454,
+     "w": 205,
+     "h": 59,
+     "pixels": 4195
+    },
+    {
+     "x": 1425,
+     "y": 482,
+     "w": 396,
+     "h": 38,
+     "pixels": 4645
+    },
+    {
+     "x": 97,
+     "y": 554,
+     "w": 1595,
+     "h": 240,
+     "pixels": 102731
+    },
+    {
+     "x": 649,
+     "y": 869,
+     "w": 622,
+     "h": 86,
+     "pixels": 14767
+    }
+   ],
+   "box_count": 15,
+   "extent": {
+    "x": 96,
+    "y": 58,
+    "w": 1727,
+    "h": 897
+   }
+  },
+  "phase-4/20261201_Video-Frame-S04-Title-Safe-Width-Safe-Areas-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    303388,
+    303816
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 247464,
+   "share_changed": 0.11934,
+   "boxes": [
+    {
+     "x": 93,
+     "y": 52,
+     "w": 1733,
+     "h": 979,
+     "pixels": 247464
+    },
+    {
+     "x": 400,
+     "y": 339,
+     "w": 908,
+     "h": 68,
+     "pixels": 9437
+    },
+    {
+     "x": 400,
+     "y": 449,
+     "w": 908,
+     "h": 68,
+     "pixels": 8705
+    },
+    {
+     "x": 1506,
+     "y": 818,
+     "w": 56,
+     "h": 94,
+     "pixels": 2539
+    },
+    {
+     "x": 1461,
+     "y": 835,
+     "w": 148,
+     "h": 126,
+     "pixels": 5788
+    },
+    {
+     "x": 649,
+     "y": 869,
+     "w": 622,
+     "h": 86,
+     "pixels": 14767
+    }
+   ],
+   "box_count": 6,
+   "extent": {
+    "x": 93,
+    "y": 52,
+    "w": 1733,
+    "h": 979
+   }
+  },
+  "phase-4/20261201_Video-Frame-S04-Vertical-Short-Source-Line-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    158560,
+    128088
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 84902,
+   "share_changed": 0.040944,
+   "boxes": [
+    {
+     "x": 527,
+     "y": 524,
+     "w": 252,
+     "h": 32,
+     "pixels": 2744
+    },
+    {
+     "x": 346,
+     "y": 574,
+     "w": 124,
+     "h": 33,
+     "pixels": 2054
+    },
+    {
+     "x": 431,
+     "y": 665,
+     "w": 347,
+     "h": 30,
+     "pixels": 3440
+    },
+    {
+     "x": 477,
+     "y": 718,
+     "w": 121,
+     "h": 32,
+     "pixels": 1731
+    },
+    {
+     "x": 0,
+     "y": 808,
+     "w": 1080,
+     "h": 291,
+     "pixels": 59836
+    },
+    {
+     "x": 121,
+     "y": 1136,
+     "w": 584,
+     "h": 100,
+     "pixels": 15097
+    }
+   ],
+   "box_count": 6,
+   "extent": {
+    "x": 0,
+    "y": 524,
+    "w": 1080,
+    "h": 712
+   }
+  },
+  "phase-4/20261201_Video-Frame-S04-Vertical-Short-Source-Line-Safe-Areas-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    202414,
+    171277
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 90207,
+   "share_changed": 0.043503,
+   "boxes": [
+    {
+     "x": 527,
+     "y": 524,
+     "w": 252,
+     "h": 32,
+     "pixels": 2744
+    },
+    {
+     "x": 346,
+     "y": 574,
+     "w": 124,
+     "h": 33,
+     "pixels": 2054
+    },
+    {
+     "x": 431,
+     "y": 665,
+     "w": 347,
+     "h": 30,
+     "pixels": 3440
+    },
+    {
+     "x": 477,
+     "y": 718,
+     "w": 121,
+     "h": 32,
+     "pixels": 1731
+    },
+    {
+     "x": 0,
+     "y": 808,
+     "w": 794,
+     "h": 291,
+     "pixels": 53412
+    },
+    {
+     "x": 876,
+     "y": 911,
+     "w": 204,
+     "h": 22,
+     "pixels": 4372
+    },
+    {
+     "x": 121,
+     "y": 1136,
+     "w": 646,
+     "h": 100,
+     "pixels": 21704
+    },
+    {
+     "x": 120,
+     "y": 1261,
+     "w": 83,
+     "h": 64,
+     "pixels": 750
+    }
+   ],
+   "box_count": 8,
+   "extent": {
+    "x": 0,
+    "y": 524,
+    "w": 1080,
+    "h": 801
+   }
+  },
+  "phase-4/20261201_Video-Host-Frame-Name-Plate-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    91981,
+    99174
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 34160,
+   "share_changed": 0.016474,
+   "boxes": [
+    {
+     "x": 88,
+     "y": 890,
+     "w": 434,
+     "h": 190,
+     "pixels": 17301
+    },
+    {
+     "x": 95,
+     "y": 1170,
+     "w": 669,
+     "h": 79,
+     "pixels": 16859
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 88,
+    "y": 890,
+    "w": 676,
+    "h": 359
+   }
+  },
+  "phase-4/20261201_Video-Host-Frame-Name-Plate-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    97943,
+    109204
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 49825,
+   "share_changed": 0.024028,
+   "boxes": [
+    {
+     "x": 952,
+     "y": 688,
+     "w": 370,
+     "h": 112,
+     "pixels": 5661
+    },
+    {
+     "x": 606,
+     "y": 848,
+     "w": 708,
+     "h": 124,
+     "pixels": 44164
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 606,
+    "y": 688,
+    "w": 716,
+    "h": 284
+   }
+  },
+  "phase-4/20261201_Video-Host-Frame-Name-Plate-Safe-Areas-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    143831,
+    147693
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 33873,
+   "share_changed": 0.016335,
+   "boxes": [
+    {
+     "x": 88,
+     "y": 890,
+     "w": 434,
+     "h": 190,
+     "pixels": 17291
+    },
+    {
+     "x": 95,
+     "y": 1170,
+     "w": 669,
+     "h": 77,
+     "pixels": 16582
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 88,
+    "y": 890,
+    "w": 676,
+    "h": 357
+   }
+  },
+  "phase-4/20261201_Video-Host-Frame-Name-Plate-Safe-Areas-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    186192,
+    200673
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 60693,
+   "share_changed": 0.029269,
+   "boxes": [
+    {
+     "x": 94,
+     "y": 52,
+     "w": 1732,
+     "h": 976,
+     "pixels": 60693
+    },
+    {
+     "x": 952,
+     "y": 688,
+     "w": 370,
+     "h": 112,
+     "pixels": 5661
+    },
+    {
+     "x": 1344,
+     "y": 807,
+     "w": 119,
+     "h": 119,
+     "pixels": 3754
+    },
+    {
+     "x": 1490,
+     "y": 847,
+     "w": 24,
+     "h": 79,
+     "pixels": 838
+    },
+    {
+     "x": 606,
+     "y": 849,
+     "w": 708,
+     "h": 122,
+     "pixels": 42040
+    }
+   ],
+   "box_count": 5,
+   "extent": {
+    "x": 94,
+    "y": 52,
+    "w": 1732,
+    "h": 976
+   }
+  },
+  "phase-4/20261201_Video-S04-Captions-Landscape.srt": {
+   "state": "moved",
+   "bytes": [
+    2267,
+    1479
+   ],
+   "lines_left": 91,
+   "lines_arrived": 49,
+   "left": [
+    "00:00:00,000 --> 00:00:01,700",
+    "00:00:01,700 --> 00:00:03,000",
+    "reported voting in 2024?",
+    "00:00:03,000 --> 00:00:04,600",
+    "The Census Bureau asks a sample",
+    "00:00:04,600 --> 00:00:06,200",
+    "of citizens whether they voted",
+    "00:00:06,200 --> 00:00:08,000",
+    "after each federal election.",
+    "00:00:08,000 --> 00:00:09,700",
+    "Citizens 18 to 24 reported voting",
+    "00:00:09,700 --> 00:00:10,800",
+    "at 47.7 percent,",
+    "00:00:10,800 --> 00:00:12,400",
+    "down 3.7 points from 2020.",
+    "00:00:12,400 --> 00:00:13,400",
+    "Those 65 and over",
+    "00:00:13,400 --> 00:00:15,000",
+    "stayed near 75 percent.",
+    "00:00:15,000 --> 00:00:16,700",
+    "Among citizens 25 to 44, the rate",
+    "00:00:16,700 --> 00:00:18,500",
+    "fell 2.4 points, to 60.2 percent.",
+    "00:00:18,500 --> 00:00:19,600",
+    "For those 45 to 64,",
+    "00:00:19,600 --> 00:00:21,000",
+    "a fall of 1.0 point",
+    "00:00:21,000 --> 00:00:23,000",
+    "is too close to call.",
+    "00:00:23,000 --> 00:00:25,000",
+    "We worked out each margin of error",
+    "00:00:25,000 --> 00:00:26,800",
+    "from figures the Bureau publishes.",
+    "00:00:26,800 --> 00:00:28,500",
+    "Too close to call: at its margin.",
+    "19",
+    "00:00:28,500 --> 00:00:30,000",
+    "No clear change: inside it.",
+    "20",
+    "00:00:30,000 --> 00:00:31,700",
+    "So the gap between the youngest",
+    "21",
+    "00:00:31,700 --> 00:00:32,700",
+    "and the oldest",
+    "22",
+    "00:00:32,700 --> 00:00:35,000",
+    "grew from 23 points to 27.",
+    "23",
+    "00:00:35,000 --> 00:00:37,400",
+    "People report voting in the survey",
+    "24",
+    "00:00:37,400 --> 00:00:40,000",
+    "more often than ballots show.",
+    "25",
+    "00:00:40,000 --> 00:00:41,700",
+    "The figures come from Table A-1",
+    "26",
+    "00:00:41,700 --> 00:00:43,500",
+    "of the survey’s voting supplement,",
+    "27"
+   ],
+   "arrived": [
+    "00:00:00,000 --> 00:00:03,000",
+    "reported voting in 2024?",
+    "00:00:03,000 --> 00:00:05,500",
+    "The Census Bureau asks",
+    "a sample of citizens",
+    "00:00:05,500 --> 00:00:08,000",
+    "whether they voted",
+    "after each federal election.",
+    "00:00:08,000 --> 00:00:11,400",
+    "Citizens 18 to 24",
+    "reported voting at 47.7 percent,",
+    "00:00:11,400 --> 00:00:13,800",
+    "down 3.7 points from 2020.",
+    "00:00:13,800 --> 00:00:16,300",
+    "Those 65 and over",
+    "stayed near 75 percent.",
+    "00:00:16,300 --> 00:00:21,300",
+    "So the gap between the youngest",
+    "and the oldest grew from 23 points to 27.",
+    "00:00:21,300 --> 00:00:27,000",
+    "Citizens 25 to 44 fell 2.4 points,",
+    "to 60.2 percent.",
+    "00:00:27,000 --> 00:00:32,300",
+    "Those 45 to 64 fell 1.0 point,",
+    "too close to call.",
+    "00:00:32,300 --> 00:00:36,000",
+    "Too close to call means",
+    "at our margin of error,",
+    "00:00:36,000 --> 00:00:39,300",
+    "and no clear change",
+    "means inside it.",
+    "00:00:39,300 --> 00:00:45,100",
+    "The figures are the Bureau’s Table A-1,",
+    "November 2020 and 2024.",
+    "00:00:45,100 --> 00:00:48,500",
+    "Surveys often show more voting",
+    "than ballots do.",
+    "00:00:50,000 --> 00:00:53,000",
+    "The Bureau is taking comments",
+    "on another survey,",
+    "00:00:53,000 --> 00:00:56,000",
+    "one that reports every year",
+    "on jobs, housing and schooling.",
+    "00:00:56,000 --> 00:00:59,500",
+    "Comment on the American Community Survey",
+    "by January 4, 2027.",
+    "00:00:59,500 --> 00:01:01,500",
+    "Go to Regulations.gov.",
+    "00:01:01,500 --> 00:01:05,000"
+   ]
+  },
+  "phase-4/20261201_Video-S04-Captions-Landscape.vtt": {
+   "state": "moved",
+   "bytes": [
+    2296,
+    1565
+   ],
+   "lines_left": 64,
+   "lines_arrived": 41,
+   "left": [
+    "00:00:00.000 --> 00:00:01.700",
+    "00:00:01.700 --> 00:00:03.000",
+    "00:00:03.000 --> 00:00:04.600",
+    "The Census Bureau asks a sample",
+    "00:00:04.600 --> 00:00:06.200",
+    "of citizens whether they voted",
+    "00:00:06.200 --> 00:00:08.000",
+    "00:00:08.000 --> 00:00:09.700",
+    "Citizens 18 to 24 reported voting",
+    "00:00:09.700 --> 00:00:10.800",
+    "at 47.7 percent,",
+    "00:00:10.800 --> 00:00:12.400",
+    "00:00:12.400 --> 00:00:13.400",
+    "00:00:13.400 --> 00:00:15.000",
+    "00:00:15.000 --> 00:00:16.700",
+    "Among citizens 25 to 44, the rate",
+    "00:00:16.700 --> 00:00:18.500",
+    "fell 2.4 points, to 60.2 percent.",
+    "00:00:18.500 --> 00:00:19.600",
+    "For those 45 to 64,",
+    "00:00:19.600 --> 00:00:21.000",
+    "a fall of 1.0 point",
+    "00:00:21.000 --> 00:00:23.000",
+    "is too close to call.",
+    "00:00:23.000 --> 00:00:25.000",
+    "We worked out each margin of error",
+    "00:00:25.000 --> 00:00:26.800",
+    "from figures the Bureau publishes.",
+    "00:00:26.800 --> 00:00:28.500",
+    "Too close to call: at its margin.",
+    "00:00:28.500 --> 00:00:30.000",
+    "No clear change: inside it.",
+    "00:00:30.000 --> 00:00:31.700",
+    "00:00:31.700 --> 00:00:32.700",
+    "and the oldest",
+    "00:00:32.700 --> 00:00:35.000",
+    "grew from 23 points to 27.",
+    "00:00:35.000 --> 00:00:37.400",
+    "People report voting in the survey",
+    "00:00:37.400 --> 00:00:40.000",
+    "more often than ballots show.",
+    "00:00:40.000 --> 00:00:41.700",
+    "The figures come from Table A-1",
+    "00:00:41.700 --> 00:00:43.500",
+    "of the survey’s voting supplement,",
+    "00:00:43.500 --> 00:00:45.500",
+    "00:00:50.000 --> 00:00:51.600",
+    "The Bureau that ran this survey",
+    "00:00:51.600 --> 00:00:52.700",
+    "asks what you think",
+    "00:00:52.700 --> 00:00:54.200",
+    "of the questions on another,",
+    "00:00:54.200 --> 00:00:55.800",
+    "the American Community Survey.",
+    "00:00:55.800 --> 00:00:57.000",
+    "Send yours by email",
+    "00:00:57.000 --> 00:00:58.200",
+    "or at Regulations.gov.",
+    "00:00:59.000 --> 00:01:00.000",
+    "Comment on the"
+   ],
+   "arrived": [
+    "00:00:00.000 --> 00:00:03.000",
+    "00:00:03.000 --> 00:00:05.500",
+    "The Census Bureau asks",
+    "a sample of citizens",
+    "00:00:05.500 --> 00:00:08.000",
+    "whether they voted",
+    "00:00:08.000 --> 00:00:11.400",
+    "Citizens 18 to 24",
+    "reported voting at 47.7 percent,",
+    "00:00:11.400 --> 00:00:13.800",
+    "00:00:13.800 --> 00:00:16.300",
+    "00:00:16.300 --> 00:00:21.300",
+    "and the oldest grew from 23 points to 27.",
+    "00:00:21.300 --> 00:00:27.000",
+    "Citizens 25 to 44 fell 2.4 points,",
+    "to 60.2 percent.",
+    "00:00:27.000 --> 00:00:32.300",
+    "Those 45 to 64 fell 1.0 point,",
+    "too close to call.",
+    "00:00:32.300 --> 00:00:36.000",
+    "Too close to call means",
+    "at our margin of error,",
+    "00:00:36.000 --> 00:00:39.300",
+    "and no clear change",
+    "means inside it.",
+    "00:00:39.300 --> 00:00:45.100",
+    "The figures are the Bureau’s Table A-1,",
+    "00:00:45.100 --> 00:00:48.500",
+    "Surveys often show more voting",
+    "than ballots do.",
+    "00:00:50.000 --> 00:00:53.000",
+    "The Bureau is taking comments",
+    "on another survey,",
+    "00:00:53.000 --> 00:00:56.000",
+    "one that reports every year",
+    "on jobs, housing and schooling.",
+    "00:00:56.000 --> 00:00:59.500",
+    "Comment on the American Community Survey",
+    "00:00:59.500 --> 00:01:01.500",
+    "Go to Regulations.gov.",
+    "00:01:01.500 --> 00:01:05.000"
+   ]
+  },
+  "phase-4/20261201_Video-S04-Captions-Vertical.srt": {
+   "state": "moved",
+   "bytes": [
+    2267,
+    1853
+   ],
+   "lines_left": 77,
+   "lines_arrived": 71,
+   "left": [
+    "Dustin Cathcart: Which age groups",
+    "00:00:01,700 --> 00:00:03,000",
+    "00:00:03,000 --> 00:00:04,600",
+    "The Census Bureau asks a sample",
+    "00:00:04,600 --> 00:00:06,200",
+    "of citizens whether they voted",
+    "00:00:06,200 --> 00:00:08,000",
+    "after each federal election.",
+    "00:00:08,000 --> 00:00:09,700",
+    "Citizens 18 to 24 reported voting",
+    "00:00:09,700 --> 00:00:10,800",
+    "00:00:10,800 --> 00:00:12,400",
+    "down 3.7 points from 2020.",
+    "00:00:12,400 --> 00:00:13,400",
+    "00:00:13,400 --> 00:00:15,000",
+    "stayed near 75 percent.",
+    "00:00:15,000 --> 00:00:16,700",
+    "Among citizens 25 to 44, the rate",
+    "00:00:16,700 --> 00:00:18,500",
+    "fell 2.4 points, to 60.2 percent.",
+    "00:00:18,500 --> 00:00:19,600",
+    "For those 45 to 64,",
+    "00:00:19,600 --> 00:00:21,000",
+    "a fall of 1.0 point",
+    "00:00:21,000 --> 00:00:23,000",
+    "is too close to call.",
+    "00:00:23,000 --> 00:00:25,000",
+    "We worked out each margin of error",
+    "00:00:25,000 --> 00:00:26,800",
+    "from figures the Bureau publishes.",
+    "00:00:26,800 --> 00:00:28,500",
+    "Too close to call: at its margin.",
+    "00:00:28,500 --> 00:00:30,000",
+    "No clear change: inside it.",
+    "00:00:30,000 --> 00:00:31,700",
+    "So the gap between the youngest",
+    "00:00:31,700 --> 00:00:32,700",
+    "and the oldest",
+    "00:00:32,700 --> 00:00:35,000",
+    "grew from 23 points to 27.",
+    "00:00:35,000 --> 00:00:37,400",
+    "People report voting in the survey",
+    "00:00:37,400 --> 00:00:40,000",
+    "more often than ballots show.",
+    "00:00:40,000 --> 00:00:41,700",
+    "The figures come from Table A-1",
+    "00:00:41,700 --> 00:00:43,500",
+    "of the survey’s voting supplement,",
+    "00:00:43,500 --> 00:00:45,500",
+    "November 2020 and 2024.",
+    "00:00:50,000 --> 00:00:51,600",
+    "The Bureau that ran this survey",
+    "00:00:51,600 --> 00:00:52,700",
+    "asks what you think",
+    "30",
+    "00:00:52,700 --> 00:00:54,200",
+    "of the questions on another,",
+    "31",
+    "00:00:54,200 --> 00:00:55,800",
+    "the American Community Survey."
+   ],
+   "arrived": [
+    "Dustin Cathcart:",
+    "Which age groups",
+    "00:00:01,700 --> 00:00:03,200",
+    "00:00:03,200 --> 00:00:04,400",
+    "The Census Bureau asks",
+    "00:00:04,400 --> 00:00:06,500",
+    "a sample of citizens",
+    "whether they voted",
+    "00:00:06,500 --> 00:00:08,000",
+    "after each",
+    "federal election.",
+    "00:00:08,000 --> 00:00:09,900",
+    "Citizens 18 to 24",
+    "reported voting",
+    "00:00:09,900 --> 00:00:11,400",
+    "00:00:11,400 --> 00:00:13,800",
+    "down 3.7 points",
+    "from 2020.",
+    "00:00:13,800 --> 00:00:16,300",
+    "stayed near 75 percent.",
+    "00:00:16,300 --> 00:00:18,400",
+    "So the gap",
+    "between the youngest",
+    "00:00:18,400 --> 00:00:21,300",
+    "and the oldest",
+    "grew from 23 points to 27.",
+    "00:00:21,300 --> 00:00:24,400",
+    "Citizens 25 to 44",
+    "fell 2.4 points,",
+    "00:00:24,400 --> 00:00:27,000",
+    "to 60.2 percent.",
+    "00:00:27,000 --> 00:00:30,200",
+    "Those 45 to 64",
+    "fell 1.0 point,",
+    "00:00:30,200 --> 00:00:32,300",
+    "too close to call.",
+    "00:00:32,300 --> 00:00:36,000",
+    "Too close to call means",
+    "at our margin of error,",
+    "00:00:36,000 --> 00:00:39,300",
+    "and no clear change",
+    "means inside it.",
+    "00:00:39,300 --> 00:00:42,600",
+    "The figures are",
+    "the Bureau’s Table A-1,",
+    "00:00:42,600 --> 00:00:45,100",
+    "November 2020 and 2024.",
+    "00:00:45,100 --> 00:00:46,600",
+    "Surveys often show",
+    "00:00:46,600 --> 00:00:48,500",
+    "more voting",
+    "than ballots do.",
+    "00:00:50,000 --> 00:00:51,600",
+    "The Bureau",
+    "is taking comments",
+    "00:00:51,600 --> 00:00:52,800",
+    "on another survey,",
+    "00:00:52,800 --> 00:00:54,400",
+    "one that reports",
+    "every year"
+   ]
+  },
+  "phase-4/20261201_Video-S04-Captions-Vertical.vtt": {
+   "state": "moved",
+   "bytes": [
+    2296,
+    1906
+   ],
+   "lines_left": 63,
+   "lines_arrived": 65,
+   "left": [
+    "<v Dustin Cathcart>Dustin Cathcart: Which age groups",
+    "00:00:01.700 --> 00:00:03.000",
+    "00:00:03.000 --> 00:00:04.600",
+    "The Census Bureau asks a sample",
+    "00:00:04.600 --> 00:00:06.200",
+    "of citizens whether they voted",
+    "00:00:06.200 --> 00:00:08.000",
+    "after each federal election.",
+    "00:00:08.000 --> 00:00:09.700",
+    "Citizens 18 to 24 reported voting",
+    "00:00:09.700 --> 00:00:10.800",
+    "00:00:10.800 --> 00:00:12.400",
+    "down 3.7 points from 2020.",
+    "00:00:12.400 --> 00:00:13.400",
+    "00:00:13.400 --> 00:00:15.000",
+    "00:00:15.000 --> 00:00:16.700",
+    "Among citizens 25 to 44, the rate",
+    "00:00:16.700 --> 00:00:18.500",
+    "fell 2.4 points, to 60.2 percent.",
+    "00:00:18.500 --> 00:00:19.600",
+    "For those 45 to 64,",
+    "00:00:19.600 --> 00:00:21.000",
+    "a fall of 1.0 point",
+    "00:00:21.000 --> 00:00:23.000",
+    "is too close to call.",
+    "00:00:23.000 --> 00:00:25.000",
+    "We worked out each margin of error",
+    "00:00:25.000 --> 00:00:26.800",
+    "from figures the Bureau publishes.",
+    "00:00:26.800 --> 00:00:28.500",
+    "Too close to call: at its margin.",
+    "00:00:28.500 --> 00:00:30.000",
+    "No clear change: inside it.",
+    "00:00:30.000 --> 00:00:31.700",
+    "So the gap between the youngest",
+    "00:00:31.700 --> 00:00:32.700",
+    "00:00:32.700 --> 00:00:35.000",
+    "00:00:35.000 --> 00:00:37.400",
+    "People report voting in the survey",
+    "00:00:37.400 --> 00:00:40.000",
+    "more often than ballots show.",
+    "00:00:40.000 --> 00:00:41.700",
+    "The figures come from Table A-1",
+    "00:00:41.700 --> 00:00:43.500",
+    "of the survey’s voting supplement,",
+    "00:00:43.500 --> 00:00:45.500",
+    "The Bureau that ran this survey",
+    "00:00:51.600 --> 00:00:52.700",
+    "asks what you think",
+    "00:00:52.700 --> 00:00:54.200",
+    "of the questions on another,",
+    "00:00:54.200 --> 00:00:55.800",
+    "the American Community Survey.",
+    "00:00:55.800 --> 00:00:57.000",
+    "Send yours by email",
+    "00:00:57.000 --> 00:00:58.200",
+    "or at Regulations.gov.",
+    "00:00:59.000 --> 00:01:00.000",
+    "Comment on the",
+    "00:01:00.000 --> 00:01:01.500"
+   ],
+   "arrived": [
+    "<v Dustin Cathcart>Dustin Cathcart:",
+    "Which age groups",
+    "00:00:01.700 --> 00:00:03.200",
+    "00:00:03.200 --> 00:00:04.400",
+    "The Census Bureau asks",
+    "00:00:04.400 --> 00:00:06.500",
+    "a sample of citizens",
+    "whether they voted",
+    "00:00:06.500 --> 00:00:08.000",
+    "after each",
+    "federal election.",
+    "00:00:08.000 --> 00:00:09.900",
+    "Citizens 18 to 24",
+    "reported voting",
+    "00:00:09.900 --> 00:00:11.400",
+    "00:00:11.400 --> 00:00:13.800",
+    "down 3.7 points",
+    "from 2020.",
+    "00:00:13.800 --> 00:00:16.300",
+    "00:00:16.300 --> 00:00:18.400",
+    "So the gap",
+    "between the youngest",
+    "00:00:18.400 --> 00:00:21.300",
+    "00:00:21.300 --> 00:00:24.400",
+    "Citizens 25 to 44",
+    "fell 2.4 points,",
+    "00:00:24.400 --> 00:00:27.000",
+    "to 60.2 percent.",
+    "00:00:27.000 --> 00:00:30.200",
+    "Those 45 to 64",
+    "fell 1.0 point,",
+    "00:00:30.200 --> 00:00:32.300",
+    "too close to call.",
+    "00:00:32.300 --> 00:00:36.000",
+    "Too close to call means",
+    "at our margin of error,",
+    "00:00:36.000 --> 00:00:39.300",
+    "and no clear change",
+    "means inside it.",
+    "00:00:39.300 --> 00:00:42.600",
+    "The figures are",
+    "the Bureau’s Table A-1,",
+    "00:00:42.600 --> 00:00:45.100",
+    "00:00:45.100 --> 00:00:46.600",
+    "Surveys often show",
+    "00:00:46.600 --> 00:00:48.500",
+    "more voting",
+    "than ballots do.",
+    "The Bureau",
+    "is taking comments",
+    "00:00:51.600 --> 00:00:52.800",
+    "on another survey,",
+    "00:00:52.800 --> 00:00:54.400",
+    "one that reports",
+    "every year",
+    "00:00:54.400 --> 00:00:56.000",
+    "on jobs, housing",
+    "and schooling.",
+    "00:00:56.000 --> 00:00:58.100",
+    "Comment on the American"
+   ]
+  },
+  "phase-4/20261201_Video-S04-Transcript.html": {
+   "state": "moved",
+   "bytes": [
+    108890,
+    108986
+   ],
+   "lines_left": 9,
+   "lines_arrived": 9,
+   "left": [
+    "On screen at 0:03: The name plate: Dustin Cathcart, Founder and Editor.",
+    "Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points from 2020. Those 65 and over stayed near 75 percent. Among citizens 25 to 44, the rate fell 2.4 points, to 60.2 percent. For those 45 to 64, a fall of 1.0 point is too close to call. We worked out each margin of error from figures the Bureau publishes. Too close to call: at its margin. No clear change: inside it. So the gap between",
+    "00:45",
+    "No speech for four seconds; the chart stays on screen.",
+    "The Bureau that ran this survey asks what you think of the questions on another, the American Community Survey. Send yours by email or at Regulations.gov.",
+    "00:58",
+    "No speech for a second, before the end frame.",
+    "00:59",
+    "Comment on the American Community Survey by January 4, 2027. A country that answers to its people."
+   ],
+   "arrived": [
+    "On screen at 0:03: The name plate: Dustin Cathcart, Founder and Editor, Oath & Action.",
+    "Citizens 18 to 24 reported voting at 47.7 percent, down 3.7 points from 2020. Those 65 and over stayed near 75 percent. So the gap between the youngest and the oldest grew from 23 points to 27. Citizens 25 to 44 fell 2.4 points, to 60.2 percent. Those 45 to 64 fell 1.0 point, too close to call. Too close to call means at our margin of error, and no clear change means inside it. The figures are the",
+    "On screen at 0:08: Above the chart on the wide frame, the video’s question: Which age groups reported voting in 2024?",
+    "00:48",
+    "No speech for a second and a half; the chart stays on screen.",
+    "The Bureau is taking comments on another survey, one that reports every year on jobs, housing and schooling.",
+    "00:56",
+    "Comment on the American Community Survey by January 4, 2027. Go to Regulations.gov. A country that answers to its people.",
+    "On screen at 0:56: The end frame, under the step: Go to Regulations.gov, docket USBC-2026-0760. On the upright frame, the Oath & Action wordmark."
+   ]
+  },
+  "phase-4/20261201_Video-Title-Frame-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    88491,
+    94023
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 16420,
+   "share_changed": 0.007919,
+   "boxes": [
+    {
+     "x": 121,
+     "y": 1136,
+     "w": 633,
+     "h": 99,
+     "pixels": 16420
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 121,
+    "y": 1136,
+    "w": 633,
+    "h": 99
+   }
+  },
+  "phase-4/20261201_Video-Title-Frame-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    105040,
+    114651
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 20215,
+   "share_changed": 0.009749,
+   "boxes": [
+    {
+     "x": 624,
+     "y": 869,
+     "w": 673,
+     "h": 86,
+     "pixels": 20215
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 624,
+    "y": 869,
+    "w": 673,
+    "h": 86
+   }
+  },
+  "phase-4/20261201_Video-Title-Frame-Safe-Areas-1080x1920.png": {
+   "state": "moved",
+   "bytes": [
+    138348,
+    145579
+   ],
+   "start_size": [
+    1080,
+    1920
+   ],
+   "new_size": [
+    1080,
+    1920
+   ],
+   "pixels_changed": 22551,
+   "share_changed": 0.010875,
+   "boxes": [
+    {
+     "x": 121,
+     "y": 1136,
+     "w": 646,
+     "h": 99,
+     "pixels": 21914
+    },
+    {
+     "x": 144,
+     "y": 1282,
+     "w": 30,
+     "h": 41,
+     "pixels": 637
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 121,
+    "y": 1136,
+    "w": 646,
+    "h": 187
+   }
+  },
+  "phase-4/20261201_Video-Title-Frame-Safe-Areas-1920x1080.png": {
+   "state": "moved",
+   "bytes": [
+    182699,
+    197315
+   ],
+   "start_size": [
+    1920,
+    1080
+   ],
+   "new_size": [
+    1920,
+    1080
+   ],
+   "pixels_changed": 28345,
+   "share_changed": 0.013669,
+   "boxes": [
+    {
+     "x": 94,
+     "y": 52,
+     "w": 1732,
+     "h": 976,
+     "pixels": 28345
+    },
+    {
+     "x": 624,
+     "y": 869,
+     "w": 673,
+     "h": 86,
+     "pixels": 20215
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 94,
+    "y": 52,
+    "w": 1732,
+    "h": 976
+   }
+  },
+  "phase-4/20261201_YouTube-Banner-2560x1440.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_YouTube-Channel-Page-1440x763.png": {
+   "state": "moved",
+   "bytes": [
+    95226,
+    97483
+   ],
+   "start_size": [
+    1440,
+    763
+   ],
+   "new_size": [
+    1440,
+    763
+   ],
+   "pixels_changed": 2027,
+   "share_changed": 0.001845,
+   "boxes": [
+    {
+     "x": 305,
+     "y": 609,
+     "w": 246,
+     "h": 22,
+     "pixels": 2027
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 305,
+    "y": 609,
+    "w": 246,
+    "h": 22
+   }
+  },
+  "phase-4/20261201_YouTube-Shorts-Cover-Which-Age-Groups-2160x3840.png": {
+   "state": "same"
+  },
+  "phase-4/20261201_YouTube-Thumbnail-Which-Age-Groups-3840x2160.png": {
+   "state": "moved",
+   "bytes": [
+    342353,
+    377871
+   ],
+   "start_size": [
+    3840,
+    2160
+   ],
+   "new_size": [
+    3840,
+    2160
+   ],
+   "pixels_changed": 384997,
+   "share_changed": 0.046416,
+   "boxes": [
+    {
+     "x": 0,
+     "y": 1664,
+     "w": 3840,
+     "h": 64,
+     "pixels": 245760
+    },
+    {
+     "x": 192,
+     "y": 1828,
+     "w": 1565,
+     "h": 165,
+     "pixels": 139237
+    }
+   ],
+   "box_count": 2,
+   "extent": {
+    "x": 0,
+    "y": 1664,
+    "w": 3840,
+    "h": 329
+   }
+  },
+  "phase-4/20261202_Share-Image-Business-Applications-S24-1200x630.png": {
+   "state": "same"
+  },
+  "phase-4/20261202_Substack-Post-First-Screen-1440x900.png": {
+   "state": "moved",
+   "bytes": [
+    154434,
+    160151
+   ],
+   "start_size": [
+    1440,
+    900
+   ],
+   "new_size": [
+    1440,
+    900
+   ],
+   "pixels_changed": 96518,
+   "share_changed": 0.074474,
+   "boxes": [
+    {
+     "x": 356,
+     "y": 154,
+     "w": 728,
+     "h": 553,
+     "pixels": 96518
+    }
+   ],
+   "box_count": 1,
+   "extent": {
+    "x": 356,
+    "y": 154,
+    "w": 728,
+    "h": 553
+   }
+  },
+  "phase-4/20261202_Substack-Welcome-Page-1440x900.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Explainer-Open-Primaries-Back-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Explainer-Open-Primaries-Front-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Explainer-Open-Primaries-Grid-Proof-1456x1056.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Explainer-Open-Primaries-Press-PDFX4.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Explainer-Open-Primaries-Reading-Letter.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Letterhead-Letter-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Letterhead-Press-PDFX4.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Letterhead-Reading-Letter.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Poster-Hearing-Workshop-Poster-Proof-2304x3456.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Poster-Hearing-Workshop-Press-PDFX4.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Poster-Hearing-Workshop-Reading.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-01-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-02-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-03-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-04-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-05-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-06-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-07-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-08-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-09-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-10-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-11-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-12-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-13-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-14-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-15-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-16-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-17-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-18-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-19-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Page-20-Proof-1632x2112.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Press-PDFX4.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Research-Brief-01-Reading-Letter.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Slides-Open-Primaries-Briefing-1-Cover-1920x1080.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Slides-Open-Primaries-Briefing-2-Content-1920x1080.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Slides-Open-Primaries-Briefing-3-Data-1920x1080.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Slides-Open-Primaries-Briefing.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Slides-Open-Primaries-Briefing.pptx": {
+   "state": "same"
+  },
+  "phase-4/20261205_Table-Tent-Sign-In-Flat-Proof-2112x3264.png": {
+   "state": "same"
+  },
+  "phase-4/20261205_Table-Tent-Sign-In-Press-PDFX4.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Table-Tent-Sign-In-Reading.pdf": {
+   "state": "same"
+  },
+  "phase-4/20261205_Table-Tent-Sign-In-Standing-Proof-2144x816.png": {
+   "state": "same"
+  },
+  "phase-4/20261210_Video-End-Frame-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 129179
+  },
+  "phase-4/20261210_Video-End-Frame-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 148040
+  },
+  "phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-0-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 194787
+  },
+  "phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-1-At-0-08-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 202268
+  },
+  "phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-2-At-0-13-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 209420
+  },
+  "phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Build-3-At-0-21-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 218734
+  },
+  "phase-4/20261210_Video-Frame-S04-Title-Safe-Width-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 229033
+  },
+  "phase-4/20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-0-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 102725
+  },
+  "phase-4/20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-1-At-0-08-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 110244
+  },
+  "phase-4/20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-2-At-0-13-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 117470
+  },
+  "phase-4/20261210_Video-Frame-S04-Vertical-Short-Source-Line-Build-3-At-0-21-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 125681
+  },
+  "phase-4/20261210_Video-Frame-S04-Vertical-Short-Source-Line-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 134392
+  },
+  "phase-4/20261210_Video-Overlay-Caption-Band-1080x1920.png": {
+   "state": "new",
+   "bytes": 48217
+  },
+  "phase-4/20261210_Video-Overlay-Caption-Band-1920x1080.png": {
+   "state": "new",
+   "bytes": 44115
+  },
+  "phase-4/20261210_Video-Overlay-L8-1920x1080.png": {
+   "state": "new",
+   "bytes": 48175
+  },
+  "phase-4/20261210_Video-Overlay-Name-Plate-1080x1920.png": {
+   "state": "new",
+   "bytes": 70718
+  },
+  "phase-4/20261210_Video-Overlay-Name-Plate-1920x1080.png": {
+   "state": "new",
+   "bytes": 69655
+  },
+  "phase-4/20261210_Video-Title-Frame-Clean-1080x1920.png": {
+   "state": "new",
+   "bytes": 76375
+  },
+  "phase-4/20261210_Video-Title-Frame-Clean-1920x1080.png": {
+   "state": "new",
+   "bytes": 90545
+  },
+  "phase-4/20261210_Web-About-Page-1024-Light.png": {
+   "state": "new",
+   "bytes": 487163
+  },
+  "phase-4/20261210_Web-About-Page-1440-Dark.png": {
+   "state": "new",
+   "bytes": 532829
+  },
+  "phase-4/20261210_Web-About-Page-1440-Light.png": {
+   "state": "new",
+   "bytes": 535275
+  },
+  "phase-4/20261210_Web-About-Page-360-Light.png": {
+   "state": "new",
+   "bytes": 382152
+  },
+  "phase-4/20261210_Web-About-Page-390-Dark.png": {
+   "state": "new",
+   "bytes": 400654
+  },
+  "phase-4/20261210_Web-About-Page-390-Light.png": {
+   "state": "new",
+   "bytes": 404735
+  },
+  "phase-4/20261210_Web-About-Page.html": {
+   "state": "new",
+   "bytes": 563154
+  },
+  "phase-4/20261210_Web-Act-Page-Comment-Deadline.ics": {
+   "state": "new",
+   "bytes": 667
+  }
+ }
+}

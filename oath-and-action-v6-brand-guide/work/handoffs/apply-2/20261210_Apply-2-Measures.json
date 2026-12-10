@@ -2064,6 +2064,38 @@
    "parts_moved": {
     "head and shell": 456
    }
+  },
+  {
+   "time": "2026-12-10T20:12:47Z",
+   "label": "closing page, commit 732ce643 (clean copy matches)",
+   "commit": "fc18edb2",
+   "exit": 0,
+   "warnings": 0,
+   "rules": 466,
+   "specimens_placed": 890,
+   "page_bytes": 15587698,
+   "net_bytes": 187545,
+   "under_16_mb": 412302,
+   "chapters_moved": {
+    "01": 287,
+    "02": 186,
+    "05": -123,
+    "08": 455,
+    "12": 217,
+    "14": 145,
+    "16": -2893,
+    "17": 911,
+    "18": 8399,
+    "20": 77800,
+    "21": 18727,
+    "22": 77,
+    "23": 35104,
+    "24": 28300,
+    "26": -137
+   },
+   "parts_moved": {
+    "head and shell": 456
+   }
   }
  ]
 }
