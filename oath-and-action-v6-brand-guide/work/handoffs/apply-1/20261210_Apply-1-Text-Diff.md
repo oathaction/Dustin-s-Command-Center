@@ -1,6 +1,6 @@
 # Apply 1: the text diff, version 21’s build against the final build
 
-Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by the clerk at the close of Apply 1, 06:18 UTC, for the main session and for Dustin. It answers one question: did any word a reader sees or hears move that no finding, decision or routine call names?
+Oath & Action Brand Guide, Edition 06. December 10, 2026. Written by the clerk at the close of Apply 1, 06:19 UTC, for the main session and for Dustin. It answers one question: did any word a reader sees or hears move that no finding, decision or routine call names?
 
 **The two builds.** Old: `/tmp/claude-0/s/452455676017/scratchpad/build0/guide.html`, version 21’s build from commit 4131623a, 15,400,153 bytes. New: `/tmp/claude-0/s/452455676017/scratchpad/a1/final/guide.html`, the main session’s strict build of commit 87b4a655 at 06:16 UTC, 15,419,787 bytes, a net 19,634 over the base.
 
@@ -275,7 +275,7 @@ So that this "none" can be weighed, here are the changes I mapped through the ch
 2. `colophon`: the count of specimens, “888” to “889”. The build counts them, and the one more is FE4-06’s new plate.
 3. `evidence-specs`: “13.6” to “13.6, Rule 13.8”. The chapter’s own list of the rules that use a token, which the build writes; B11’s new row in Rule 13.8 names the label style.
 4. `tokens-specs` and `tokens-builders`: one token in the chapter’s list, three lines of CSS and “33” to “36”. The build writes both from the chapter’s token chips, and FE6-28’s new row carries one (D5-152 names the token list).
-5. `fig-s-19-devices`, its hidden description: the page says "the 10 things to listen for" where the editor’s and the accessibility lead’s sentence says "the ten things". Of the 37 sentences in the editor’s table, the other 36 stand on the page word for word.
+5. `fig-s-19-devices`, its hidden description: the page says "the 10 things to listen for" where the editor’s and the accessibility lead’s sentence says "the ten things". Of the 37 sentences in the editor’s table, the other 36 stand on the page word for word. It is register row MS-A1-1, open for Dustin’s finishing pass.
 
 ## Tested
 
