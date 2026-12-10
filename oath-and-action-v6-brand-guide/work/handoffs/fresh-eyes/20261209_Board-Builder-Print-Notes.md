@@ -64,7 +64,7 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 - D5-xxx | Whole posters are stored at a quarter of true size, covers in a row of three at half | Three stand side by side at one scale
 - D5-xxx | The poster's access line takes FE3-18's words over FE12-12's | Its row asks for a fact every event can keep, a step-free room and a date to ask for an interpreter; FE12-12 promises Spanish and children
 - D5-xxx | The margin on the posters is a dashed Prussian line drawn on the picture | It is the board's mark, kept off Pillar Red
-- D5-xxx | Option A is drawn at 272 pt, not at the 276 pt that also fits | The creative director's size; it leaves 23.5 pt for a wider word space
+- D5-xxx | Option A is drawn at 272 pt, where 276 pt also fits | The creative director's size; it leaves 23.5 pt for a wider word space
 - D5-xxx | Page 10's evidence line keeps its row, the title sits on 107.25 pt and the guide on 123.75 | With the evidence line one unit higher the two label rows stood 16.5 pt apart and read as one clump
 - D5-xxx | Page 13's list rows stand three units apart | Three rows take three lines in a 146 pt column
 - D5-xxx | Page 5's question sets across twelve columns | It holds the page's other blocks in place, where a sixth line pushes a margin note into the foot
@@ -79,7 +79,7 @@ Before any change the scratch kit rebuilt A48's poster proof and all twenty of A
 ## Tested
 
 - The scratch kit before any change: A48's poster proof and A44's twenty page proofs byte for byte with the repository's exports.
-- Each sketch built by the kit's own command. No fault: A90, A91 and A92 (posters); A44 with pages 10, 13 and 19; A44 with the cover's label; A44 with B at today's scale moved; A44 with the r repaired; A44 with +0.025 em and the r; A45 with the first label; A45 with the back in balanced columns.
+- Each sketch built by the kit's own command. No fault: A90, A91 and A92 (posters; the line check notes the access line's label as a widow); A44 with pages 10, 13 and 19; the cover with its label (that build also carried the ten-column question, which the kit stopped on page 5); A44 with B at today's scale moved; A44 with the r repaired; A44 with +0.025 em and the r; A45 with the first label; A45 with the back in balanced columns.
 - Each build that the kit stopped, read and reported above: the word space at +0.05 and +0.04 em, B at two-thirds, the question on ten columns, the cover's paragraph, the back's split, the covers of issues 02 and 03.
 - Headline widths measured in the kit's pages by script (the cover, pages 4, 8 and 12), and the pair widths of r with v, y, s, e and d at 110 px.
 - B's ink outside the trim, counted on a raster of the display master: 34.6 percent in all three covers.
