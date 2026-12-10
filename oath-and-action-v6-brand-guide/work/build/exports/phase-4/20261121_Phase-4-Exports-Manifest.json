@@ -1,5 +1,5 @@
 {
- "written": "2026-12-10T18:11:24.908Z",
+ "written": "2026-12-10T18:21:01.516Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "specs": "work/research/20261121_Platform-Specifications.json",
  "files": [
@@ -109,7 +109,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,146 px"
+   "size": "1,440 by 3,234 px"
   },
   {
    "file": "20261121_Web-Home-Page-1440-Dark.png",
@@ -117,7 +117,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,146 px"
+   "size": "1,440 by 3,234 px"
   },
   {
    "file": "20261121_Web-Home-Page-1024-Light.png",
@@ -125,7 +125,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,827 px"
+   "size": "1,024 by 3,915 px"
   },
   {
    "file": "20261121_Web-Home-Page-390-Light.png",
@@ -133,7 +133,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,810 px"
+   "size": "390 by 5,986 px"
   },
   {
    "file": "20261121_Web-Home-Page-390-Dark.png",
@@ -141,7 +141,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,810 px"
+   "size": "390 by 5,986 px"
   },
   {
    "file": "20261121_Web-Home-Page-360-Light.png",
@@ -149,7 +149,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 5,980 px"
+   "size": "360 by 6,156 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts.html",
@@ -166,7 +166,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,700 px"
+   "size": "1,440 by 3,788 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1440-Dark.png",
@@ -174,7 +174,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,700 px"
+   "size": "1,440 by 3,788 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-1024-Light.png",
@@ -182,7 +182,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 3,773 px"
+   "size": "1,024 by 3,861 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Light.png",
@@ -190,7 +190,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,093 px"
+   "size": "390 by 5,269 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-390-Dark.png",
@@ -198,7 +198,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,093 px"
+   "size": "390 by 5,269 px"
   },
   {
    "file": "20261121_Web-Article-Page-Special-Districts-360-Light.png",
@@ -206,7 +206,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 5,217 px"
+   "size": "360 by 5,393 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule.html",
@@ -231,7 +231,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 7,808 px"
+   "size": "1,440 by 7,896 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1440-Dark.png",
@@ -239,7 +239,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 7,808 px"
+   "size": "1,440 by 7,896 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-1024-Light.png",
@@ -247,7 +247,7 @@
    "platform": "website.page_1024",
    "format": "png",
    "theme": "light",
-   "size": "1,024 by 7,787 px"
+   "size": "1,024 by 7,875 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Light.png",
@@ -255,7 +255,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 10,952 px"
+   "size": "390 by 11,128 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-390-Dark.png",
@@ -263,7 +263,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 10,952 px"
+   "size": "390 by 11,128 px"
   },
   {
    "file": "20261121_Web-Act-Page-Comment-On-A-Proposed-Rule-360-Light.png",
@@ -271,7 +271,7 @@
    "platform": "website.page_360",
    "format": "png",
    "theme": "light",
-   "size": "360 by 11,422 px"
+   "size": "360 by 11,598 px"
   },
   {
    "file": "20261121_Web-Share-Preview-Special-Districts-1200x630.png",
@@ -349,7 +349,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 2,225 px"
+   "size": "1,440 by 2,313 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-1440-Dark.png",
@@ -357,7 +357,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 2,225 px"
+   "size": "1,440 by 2,313 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-390-Light.png",
@@ -365,7 +365,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 4,967 px"
+   "size": "390 by 5,143 px"
   },
   {
    "file": "20261122_Atlas-Home-Page-390-Dark.png",
@@ -373,7 +373,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 4,967 px"
+   "size": "390 by 5,143 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page.html",
@@ -390,7 +390,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,356 px"
+   "size": "1,440 by 3,444 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page-1440-Dark.png",
@@ -398,7 +398,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 3,356 px"
+   "size": "1,440 by 3,444 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page-390-Light.png",
@@ -406,7 +406,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,426 px"
+   "size": "390 by 5,602 px"
   },
   {
    "file": "20261122_Atlas-Reform-R-23-Page-390-Dark.png",
@@ -414,7 +414,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 5,426 px"
+   "size": "390 by 5,602 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page.html",
@@ -431,7 +431,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 5,685 px"
+   "size": "1,440 by 5,773 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page-1440-Dark.png",
@@ -439,7 +439,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 5,685 px"
+   "size": "1,440 by 5,773 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page-390-Light.png",
@@ -447,7 +447,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 13,438 px"
+   "size": "390 by 13,614 px"
   },
   {
    "file": "20261122_Atlas-Register-D04-Page-390-Dark.png",
@@ -455,7 +455,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 13,438 px"
+   "size": "390 by 13,614 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page.html",
@@ -472,7 +472,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 4,414 px"
+   "size": "1,440 by 4,502 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page-1440-Dark.png",
@@ -480,7 +480,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "dark",
-   "size": "1,440 by 4,414 px"
+   "size": "1,440 by 4,502 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page-390-Light.png",
@@ -488,7 +488,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 6,697 px"
+   "size": "390 by 6,873 px"
   },
   {
    "file": "20261122_Atlas-Loop-R18-Page-390-Dark.png",
@@ -496,7 +496,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "dark",
-   "size": "390 by 6,697 px"
+   "size": "390 by 6,873 px"
   },
   {
    "file": "20261122_Atlas-Loop-Index-Page.html",
@@ -513,7 +513,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,642 px"
+   "size": "1,440 by 3,730 px"
   },
   {
    "file": "20261122_Atlas-Loop-Index-Page-390-Light.png",
@@ -521,7 +521,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 8,010 px"
+   "size": "390 by 8,186 px"
   },
   {
    "file": "20261122_Atlas-How-To-Read-Page.html",
@@ -538,7 +538,7 @@
    "platform": "website.page_1440",
    "format": "png",
    "theme": "light",
-   "size": "1,440 by 3,067 px"
+   "size": "1,440 by 3,155 px"
   },
   {
    "file": "20261122_Atlas-How-To-Read-Page-390-Light.png",
@@ -546,7 +546,7 @@
    "platform": "website.page_390",
    "format": "png",
    "theme": "light",
-   "size": "390 by 5,299 px"
+   "size": "390 by 5,475 px"
   },
   {
    "file": "20261124_Video-Frame-S04-Vertical-1080x1920.png",
@@ -3884,6 +3884,63 @@
    "kind": "press",
    "pages": 1,
    "note": "the press file: PDF/X-4 parts, CMYK through GRACoL2013UNC_CRPC3.icc, 9 pt bleed (DD15a-2.8, DD15a-4.0)"
+  },
+  {
+   "file": "20261210_Web-About-Page.html",
+   "spec": "A50",
+   "platform": "website.page_1440",
+   "format": "html",
+   "width": 1440,
+   "size": "the working page, at any width",
+   "note": "the working page; every width and theme is captured from it"
+  },
+  {
+   "file": "20261210_Web-About-Page-1440-Light.png",
+   "spec": "A50",
+   "platform": "website.page_1440",
+   "format": "png",
+   "theme": "light",
+   "size": "1,440 by 3,879 px"
+  },
+  {
+   "file": "20261210_Web-About-Page-1440-Dark.png",
+   "spec": "A50",
+   "platform": "website.page_1440",
+   "format": "png",
+   "theme": "dark",
+   "size": "1,440 by 3,879 px"
+  },
+  {
+   "file": "20261210_Web-About-Page-1024-Light.png",
+   "spec": "A50",
+   "platform": "website.page_1024",
+   "format": "png",
+   "theme": "light",
+   "size": "1,024 by 3,807 px"
+  },
+  {
+   "file": "20261210_Web-About-Page-390-Light.png",
+   "spec": "A50",
+   "platform": "website.page_390",
+   "format": "png",
+   "theme": "light",
+   "size": "390 by 4,297 px"
+  },
+  {
+   "file": "20261210_Web-About-Page-390-Dark.png",
+   "spec": "A50",
+   "platform": "website.page_390",
+   "format": "png",
+   "theme": "dark",
+   "size": "390 by 4,297 px"
+  },
+  {
+   "file": "20261210_Web-About-Page-360-Light.png",
+   "spec": "A50",
+   "platform": "website.page_360",
+   "format": "png",
+   "theme": "light",
+   "size": "360 by 4,407 px"
   }
  ]
 }

@@ -10217,6 +10217,12 @@ At 17:12 UTC a mid-build weigh-in read 15,556,984 bytes, a net 156,831 over the 
 |---|---|---|
 | DR-483 | Nothing approved is cut, slimmed or held for size. The apply pass's stop at a net 150,000 bytes no longer holds work back: the About page's plate is built with its export and rule rows, the report reader stays whole, and B28's slide layouts are not set to wait. If the page needs the room, it may be split into two or more files for now. This changes, for now, DR-271's fixed 16 MB and the rule that the guide stays one file. The page's weight is still measured before each change lands and reported at each chat's close | Dustin, December 10, in the words above |
 
+Dustin again, about an hour later: "Remember not to cut content. If you need to split the board or brand guide into 2 or more files, please do so. Don't let size limitations cut stuff".
+
+| # | Decision | Source |
+|---|---|---|
+| DR-484 | DR-483 holds for both: the review board and the brand guide may each be split into two or more files where size would otherwise cut content. No content, picture or approved change is dropped, shortened or held for file size, on a board or in the guide | Dustin, December 10, in the words above |
+
 ### Main session (the byte stop)
 
 | # | Decision | Reason |
