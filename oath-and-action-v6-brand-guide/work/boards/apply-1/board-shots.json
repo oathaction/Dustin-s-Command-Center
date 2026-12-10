@@ -14,9 +14,9 @@
    "label": "version 21’s build",
    "missing": 0,
    "path": "/tmp/claude-0/s/452455676017/scratchpad/build0/guide.html",
-   "ran": "2026-12-10T04:08:09.110Z",
+   "ran": "2026-12-10T04:11:13.901Z",
    "sha256": "fb8c1f98bf000df2543869d83be4426ca265b01c4fa1d77c4629d5c316eb00f5",
-   "taken": 54
+   "taken": 55
   }
  },
  "pictures": {
@@ -1512,6 +1512,23 @@
     1774
    ],
    "side": "after"
+  },
+  "img/20261210_Ch26-Worked-Rows-Before-1440.webp": {
+   "box": [
+    755,
+    494
+   ],
+   "css": [
+    767,
+    506
+   ],
+   "dsf": 2,
+   "measure": null,
+   "px": [
+    1534,
+    1010
+   ],
+   "side": "before"
   },
   "img/20261210_Check-Mark-After-1440.webp": {
    "box": [
