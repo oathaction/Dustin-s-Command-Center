@@ -112,8 +112,40 @@ MOVED = [
     ["Chat 17", "The small spacing in seven charts (FE5-21); four estimate lines (FE5-18); the kit’s new check and the title guard’s list (B21); chart S08’s key (B17)", "DR-471, and the kit’s overlap check"],
 ]
 
-TESTED = []       # filled at the close
-NOT_TESTED = []   # filled at the close
+QUICK_CHECK = None   # one sentence, set when the closing quick check ends
+TEXT_DIFF = None     # one sentence, set when the clerk's map of the text diff is in
+
+TESTED = [
+    "The opening: a strict build of the sources Apply 1 started from matched version 21’s page byte for byte on all but three of its 22,902 lines, which hold the build date twice and the build time.",
+    "The closing strict build, on commit 3d8c5558: exit 0, 0 warnings, 466 rules, 889 specimens, 15,419,889 bytes. A clean copy of that commit, checked out apart from the working folder, builds the same page byte for byte.",
+    "QUICK_CHECK",
+    "The guide check at all four widths (1440, 1024, 390 and 360 px), with the loading aid on, on the build before the fix turn: 62 minutes, every test passed but one. The one failure was the test’s own fault: it read the link “Skip this specimen” in its hidden form. Engineer S mended the test and proved the change with three planted faults.",
+    "The guide check’s own self-test after that change: the clean page passes, 205 of 205 planted faults are caught, and 80 of 80 allowed cases stay quiet. The build’s self-test: 45 of 45 scenarios.",
+    "Every export against the commit Apply 1 started on: 193 files compared by SHA-256 and size before and after each of the kit’s eight builds, all the same; a comparison by git against that commit lists none changed. 28 of the kit’s 57 plates moved, each in its write time and its record of inputs alone, each the same size to the byte.",
+    "The loading aid, on the guide itself in Chromium 158: at rest the tree a screen reader reads holds the same counts with the aid on and off (633 headings, 5,570 links and eleven more roles), run by Engineer S and again by the accessibility lead at 1440 and 390 px; 882 same-page links land within 1 px both ways; the reading position held within 1 px through three runs of the pass; the rail’s marker was right at 1,182 stops.",
+    "The accessibility lead’s check of the built page at 1440 and 390 px: keyboard walks of the search in both places, the menu, a fold, chapter 26’s opener and the token table; axe 4.10.2 on the changed plates and the shell’s new parts, with no violation outside Rule 05.7’s labeled failure plate; forced colors at 1440 px; text doubled at both widths. It found no Must and twelve smaller fixes, all made.",
+    "Chapter 26’s opener: all 104 choices answer as the token file says at 1440 and 390 px; Copy allowed and refused at three widths; axe finds no violation in thirteen states and plates.",
+    "The six charts: the chart kit’s own checks pass with 0 faults and 0 warnings at 1440 and 390 px, on Newsprint and Charcoal, at the guide’s six column widths and at every whole width from 256 px up.",
+    "The token tests on tokens 6.0.0-gate3.3: all six steps pass (545 tokens, 44 of 44 planted faults caught). Their last recorded run was November 12, on the version before.",
+    "Ten facts, each read by the research lead in the record on December 10, with the record’s address beside it in its notes. Four came back with changed words, and the page prints those.",
+    "TEXT_DIFF",
+    "This board: axe finds 0 violations at 1440, 390 and 360 px in both themes; no width scrolls sideways; every in-page link resolves and every picture loads at its stated size. The creative director scored the first build and confirmed its five Musts from the retaken pictures.",
+    "The bytes: ROWS rows, one or more for each change, from the files its generator wrote, and WEIGHS weigh-ins of the whole page by strict build.",
+]
+
+NOT_TESTED = [
+    "Any real reader. Every audience reading in this pass is simulated (DR-202).",
+    "Safari, Firefox, a real screen reader, a real phone, a real contrast theme. Every browser run here was headless Chromium. The loading aid is off in Safari by design, and nobody opened Safari to see that.",
+    "Print. Nobody printed the whole page to a PDF from the browser, during the loading aid’s pass or after it, and the guide check holds no print test.",
+    "The guide check at all four widths on the final page. The four-width run read the build before the fix turn; the closing run reads 1440 and 390 px. Apply 3 runs all four widths before version 22.",
+    "The three new parts of chapter 19’s device scripts (a light contrast theme on Windows, larger text in Chrome, Voice Control on an iPhone). Each is written from its maker’s own support page and none was run on a device; the chapter says so.",
+    "Forced colors at 390 px: the accessibility lead’s script timed out.",
+    "Records the research lead could not open on December 10: the institute’s own pages, the bureau’s page for the working paper, and four more its notes list. Nothing that rests on them alone prints.",
+    "The six charts in forced colors, at 200 percent text, with a screen reader, in print, or by eye on Charcoal.",
+    "The built fixes by the creative director’s own eye in a browser. It read pictures, 95 of 149 on its first look, and opened no browser; the design director measured the cover and the masthead on the built page.",
+    "Chapters 05 to 07 beyond the plates this pass names, and every kit export, which this pass does not change.",
+    "This board at 1024 px, in Firefox or Safari, with a screen reader, or inside the host’s own wrapper.",
+]
 
 
 def not_made():
@@ -153,7 +185,9 @@ def main():
                   "chapters_moved": last.get("chapters_moved", {}), "parts_moved": last.get("parts_moved", {}),
                   "weigh_ins": [{k: p.get(k) for k in ("time", "label", "page_bytes", "net_bytes", "warnings")} for p in pages],
                   "rows_by_owner": by_owner, "row_count": len(led.get("rows", []))},
-        "tested": TESTED, "not_tested": NOT_TESTED,
+        "tested": [x.replace("ROWS", str(len(led.get("rows", [])))).replace("WEIGHS", str(len(pages))) for x in ((QUICK_CHECK if s == "QUICK_CHECK" else TEXT_DIFF if s == "TEXT_DIFF" else s) for s in TESTED) if x],
+        "not_tested": NOT_TESTED + ([] if QUICK_CHECK else ["The closing quick check, still running when this page was built."])
+                      + ([] if TEXT_DIFF else ["The text diff’s map of each changed word to its finding, still being written when this page was built."]),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
