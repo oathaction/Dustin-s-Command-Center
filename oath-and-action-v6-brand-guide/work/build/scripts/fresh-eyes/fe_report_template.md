@@ -1,6 +1,6 @@
 # Fresh-eyes elevation report: the whole Edition 06 rebuild, read by a panel that did not make it
 
-Oath & Action Brand Guide, Edition 06. Between Gate 4 and Phase 5's first chat, December 9, 2026. Status: waiting for Dustin's answers. The board to open: https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8. The main session wrote this report from the files each section names.
+Oath & Action Brand Guide, Edition 06. Between Gate 4 and Phase 5's first chat, December 9, 2026. Status: answered by Dustin on December 10 (DR-465 to DR-469); section 8 stands as the record of what he was asked. The board to open: https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8. The main session wrote this report from the files each section names.
 
 You asked for the whole rebuild to be seen by specialists who did not live through the chats that made it, held to the bar of the best branding and design firm in the world and to what a member of the public would notice, feel and do. Thirteen reviewers read it cold and then against the record. They trust the work, and several say why in the same words: each figure names its source and each invented item carries its label. They also agree that the home page, the social cards and the video frames never tell a stranger what Oath & Action is, and that most of the pieces that travel carry no name.
 
@@ -429,8 +429,8 @@ The studio recommends option 4 as the smallest change, because it carries out th
 - `work/handoffs/phase-5/20261210_Next-Session-Handoff_V48.md`, which replaces V47
 
 **Modified**
-- `work/ledger/20261020_Decision-Log.md`: the new section "Fresh-eyes elevation review", DR-458 to DR-464 and D5-01 to {{LASTD5}}
-- `work/ledger/20261020_Change-Ledger.md`: C-301 and C-302
+- `work/ledger/20261020_Decision-Log.md`: the new section "Fresh-eyes elevation review", DR-458 to DR-464 and D5-01 to D5-31; then Dustin's answers, DR-465 to DR-469, with D5-32 and D5-33
+- `work/ledger/20261020_Change-Ledger.md`: C-301 to C-303
 - `work/ledger/20261116_Deferred-Fixes-Register.md`: one new section at its end, 160 rows; no earlier row changed
 
 **Outside the repository**

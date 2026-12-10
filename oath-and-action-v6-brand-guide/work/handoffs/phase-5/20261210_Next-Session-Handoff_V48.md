@@ -1,10 +1,10 @@
 # Handoff for the next session: Oath & Action Edition 06 (forty-eighth handoff, December 10)
 
-Written December 10, 2026 (UTC), in the fresh-eyes elevation review session, at its stop for Dustin's answers. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-5/20261209_Next-Session-Handoff_V47.md`. V5's sections 3 to 5, section 3 of V8 to V47, and section 3 below hold together. This session logged DR-458 to DR-464 and D5-01 to D5-31; the change ledger runs to C-302 (C-303 is next). The D5 series continues in the next chat. The next chat is Apply 1 if Dustin approves the plan, and chat 17 (work tracker row `c15`) if he declines it.
+Written December 10, 2026 (UTC), in the fresh-eyes elevation review session, at its close, after Dustin's answers. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-5/20261209_Next-Session-Handoff_V47.md`. V5's sections 3 to 5, section 3 of V8 to V47, and section 3 below hold together. This session logged DR-458 to DR-469 and D5-01 to D5-33; the change ledger runs to C-303 (C-304 is next). The D5 series continues in the next chat. The next chat is Apply 1 (work tracker row `c14r1`).
 
 ## 1. Where things stand
 
-**The fresh-eyes elevation review is done and waits on Dustin's answers.** He asked for it after Gate 4 (DR-458): thirteen outside specialists, each a separate agent on the session's model, read the whole rebuild cold and then with the record. Its report is `work/ledger/20261209_Fresh-Eyes-Elevation-Report.md`. Its board is https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8 (version 1796865102-0c89, slug d61cd385-5ef9-4fdf-bbd1-cb617fa14851; its files are `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html` and `img/`), private.
+**The fresh-eyes elevation review is done, and Dustin has answered it** (DR-465 to DR-469). He asked for it after Gate 4 (DR-458): thirteen outside specialists, each a separate agent on the session's model, read the whole rebuild cold and then with the record. Its report is `work/ledger/20261209_Fresh-Eyes-Elevation-Report.md`. Its board is https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8 (version 1796865102-0c89, slug d61cd385-5ef9-4fdf-bbd1-cb617fa14851; its files are `work/boards/fresh-eyes/20261209_Fresh-Eyes-Elevation-Board.html` and `img/`), private.
 
 **What the review holds:**
 - 271 findings, each with one outcome by script (`fe_synthesis.py --check`): 47 inside approved scope in the guide's own chapters and shell, 44 inside scope inside an approved export, 2 answers Dustin has already given (DR-291, DR-379), 149 in 39 named decisions on approved work (B01 to B39), 7 in 6 named decisions on locked identity (C1 to C6), 3 for his finishing pass, 15 held for another step, 4 declined with a reason.
@@ -12,13 +12,13 @@ Written December 10, 2026 (UTC), in the fresh-eyes elevation review session, at 
 - The creative director read the synthesis as red team: 20 decisions accepted, 21 changed, one refused (B36, the Act icon as a raised palm), B20 left to Dustin. Once the sketches existed it ruled on thirteen choices from the drawings (`20261210_CD-Board-Review.md`): the theme switch to the footer (B02), the hinge's motion in today's order with the lever in the new one (B31), the three covers held (B39), and measures for B07, B09, B05 with B08, B11, B26, B35, C1 and B10. It scored the board 4 on all six criteria after one fix turn. The editor read the report (108 rows) and the board's words (51 rows), all placed.
 - The board holds 54 studio sketches, today beside proposed. The report's section 5 has a table, "What the first drawings showed", with 24 places where a proposal did not fit as a reviewer specified it; the apply pass takes the measured figure.
 
-**What Dustin decides.** The report's section 8, and the board's first panel. One reply takes every recommendation:
+**What Dustin was asked.** The report's section 8, and the board's first panel. One reply takes every recommendation:
 
 > Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35, B37, B38 and C1 to C6 as recommended; B20, option __.
 
 Seven decisions hold a choice with a studio pick (B02, B04, B13, B16, B25, B29, B32), each in the table under the report's "What you decide". B34 and B39 are held. B36 is not recommended and sits outside the reply line. B20, the editor's disclosure, is his alone, with four options; "as recommended" never reaches it (D4-428, D5-22).
 
-**His answers.** Not given when this handoff was written. If he answers in the review session, that session logs them from DR-465 and updates this file. If the decision log holds no row after DR-464, the next chat takes his answers first.
+**His answers.** Given on December 10, in the review session: "I accept all recommendations." The main session logged them as the reply line, which names each decision: the plan as recommended (DR-465); B01 to B19, B21 to B33, B35, B37 and B38 with the studio's seven picks and the creative director's measures (DR-466); C1 to C6 (DR-467); B20 as option 4, which he gave no number for and the main session read as the studio's recommendation and told him so (DR-468, D5-32); B34 and B39 held and B36 not made (DR-469). If he names another option for B20, log it as a new DR row; nothing of B20 is built before Apply 2.
 
 **Nothing built has changed.** No chapter, generator, kit file, spec, export or the chapters page moved. Version 21 stands as the page of record (`work/boards/phase-4/chat-16/20261209_Guide-Preview-V21.html`, 15,400,150 bytes, 599,850 under 16 MB). Every proposal on the board is a studio sketch from a scratch copy.
 
@@ -27,16 +27,16 @@ Seven decisions hold a choice with a studio pick (B02, B04, B13, B16, B25, B29, 
 ## 2. Next, in order
 
 ### A. Opening, for any next chat
-On "Oath & Action Brand Polish - Round 2": `get_environment`, the branch fetched, the setup script's tools proved, the three key tests, a strict build matching version 21's page of record (only the colophon's build time may differ), the browser gate copied from `work/build/scripts/phase-4/browsers_gate.sh` into scratch and proved. If the decision log holds no row after DR-464, Dustin's answers come first: take them from his first message, or ask for them with the reply line above, and log them from DR-465 before any plan. Then post the plan for the chat, with any questions, and wait for his go.
+On "Oath & Action Brand Polish - Round 2": `get_environment`, the branch fetched, the setup script's tools proved, the three key tests, a strict build matching version 21's page of record (only the colophon's build time may differ), the browser gate copied from `work/build/scripts/phase-4/browsers_gate.sh` into scratch and proved. Dustin's answers are DR-465 to DR-469; read them before the plan. Then post the plan for the chat, with any questions, and wait for his go.
 
 ### B. The three apply chats, as the report's section 7 sets them
-Only what Dustin approved is made. A decision he did not name stays a proposal, and its findings stay in the register.
+Only what Dustin approved is made (DR-465 to DR-469). B34 and B39 stay held, B36 is not made, and their findings stay in the register.
 
 | Chat | What it makes | Ends with |
 |---|---|---|
-| Apply 1: words, rules and the shell | Package A in the guide's chapters; the two answers already given (DR-291, DR-379); B11, B12, B14, B15, B17 to B19 but S25, B21's rule rows, B33, B37; the shell pass; B20's sentence in Rules 01.22 and 01.23 if he picks option 2 | A strict build and the quick check |
-| Apply 2: the kit's screens | B01 to B10, B16, B23, B31, B32, B38, and package A inside the web, atlas, social and video exports; B20's bio inside the About page if he picks option 4 | Chapters 20 to 23's run orders; the closing checks |
-| Apply 3: print and identity | B13, B24 to B30, B35, package C, and package A inside the report and print exports; B20's line or new subject if he picks option 2 or 3 | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check (`--no-captures`); `closing_checks.cjs --guide`; the creative director's rescore; version 22 by patch to https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF |
+| Apply 1: words, rules and the shell | Package A in the guide's chapters; the two answers already given (DR-291, DR-379); B11, B12, B14, B15, B17 to B19 but S25, B21's rule rows, B33, B37; the shell pass | A strict build and the quick check |
+| Apply 2: the kit's screens | B01 to B10, B16, B23, B31, B32, B38, and package A inside the web, atlas, social and video exports; B20's bio inside B03's About page (option 4, DR-468), its words waiting for Dustin's own | Chapters 20 to 23's run orders; the closing checks |
+| Apply 3: print and identity | B13, B24 to B30, B35, package C, and package A inside the report and print exports | Chapters 24 and 25's run orders; veraPDF on every reading PDF; the four-width check (`--no-captures`); `closing_checks.cjs --guide`; the creative director's rescore; version 22 by patch to https://claude.ai/artifact/9pWY47rkVa8N2SFwAPExTF |
 
 **The specification for each change** is the finding's own `elevation` cell in `work/handoffs/fresh-eyes/20261209_Synthesis-Map.json` (470 KB; query it by ID or by decision with a short script, never read it whole), as the report's section 5 tables list them, with three later layers that govern where they differ: the creative director's verdict and "what the board must show" for the decision (`20261209_CD-Synthesis-Review.md`, section 3), the editor's repairs to proposed words (`20261209_Editor-Notes.md`, section 2), and Dustin's answer. The board's sketches show one way each change can be drawn; the builders' notes say how each was made and where a reviewer's measure did not fit, and their scratch changes are saved as patches (section 3).
 
@@ -50,15 +50,20 @@ Only what Dustin approved is made. A decision he did not name stays a proposal, 
 - Each chat ends with the register's rows for anything flagged and not made (DR-282), the ledgers, the tracker and a handoff.
 
 ### C. Chat 17, after the apply chats
-V47's section 2 holds as written (Gate 4's answers G4-06, G4-07 and G4-09, the items set for Phase 5, the one data refresh, tokens 6.0.0, the export links, the package's first build), with these changes if Dustin approves the plan:
+V47's section 2 holds as written (Gate 4's answers G4-06, G4-07 and G4-09, the items set for Phase 5, the one data refresh, tokens 6.0.0, the export links, the package's first build), with these changes from the plan Dustin approved (DR-465):
 - It gains the chart pass: B21's title pass, B22's redraws, and chart S25's title with H09's sentence (the first exception to DR-64 after DR-255's, so it goes to Phase 5 board 1 by name). Every moved chart is shown before and after on Phase 5 board 1.
 - The number form (G4-09) runs after the apply chats, so it reads the new words; run `number_form_count.py` again first, since its 147 places will have moved.
 - The card with a hinge headline (DR-372) takes the cropped ampersand B for first frames with it (FE1-12).
 - Tokens 6.0.0 gains a higher-contrast block (FE10-11) and a plain header (FE13-14), each by name there.
 - Its strict build matches version 22, the apply pass's page of record, in place of version 21.
 
-### D. If Dustin declines the plan
-Chat 17 runs as V47 set it, from version 21. The review's findings stay in the register's fresh-eyes section for chat 19's sort and his finishing pass.
+### D. Model and effort
+Dustin asked on December 10 whether Opus 5.5 at extra-high effort would hold the quality of Fable 5.2, which this session ran on at extra-high effort. The main session's advice, as given in its last reply, with no test of Opus 5.5 run on this project:
+- Fable 5.2 is the more capable tier, and nobody can promise the same quality from the tier below it.
+- The cheaper change with the least risk is to keep Fable 5.2 and lower its effort from extra-high to high for the apply chats. Anthropic's guidance for Fable 5.2 says to start at high and to use extra-high only where a gain is measured.
+- If he tries Opus 5.5, Apply 1 is the place: its changes are specified word for word and proved by a strict build and a text diff. The creative director and any red-team reviewer should still run on Fable 5.2.
+- Apply 2, Apply 3 and the Phase 5 reviews stay on Fable 5.2: renderers, layout fits, locked-identity masters and scoring need the most judgment.
+The choice is his, made when he starts each chat.
 
 ## 3. Working notes added this chat
 
@@ -88,9 +93,7 @@ I'm continuing the Oath & Action Edition 06 brand guide rebuild. All work is on 
 
 I approved Gate 4 in chat 16b (G4-01 to G4-11). A fresh-eyes elevation review then ran in its own session (DR-458 to DR-464): thirteen outside reviewers, a synthesis, the creative director's red team and an elevation board at https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8. This chat is Apply 1, the first of three apply chats that make my answers before chat 17, as handoff V48 sets it: package A in the guide's chapters, the two answers I had already given (DR-291, DR-379), decisions B11, B12, B14, B15, B17 to B19 but chart S25, B21's rule rows, B33 and B37, and the shell pass.
 
-My answers on the fresh-eyes board:
-[PASTE YOUR REPLY LINE HERE. One reply that takes every recommendation: "Fresh-eyes review: the plan as recommended; and by name, B01 to B19, B21 to B33, B35, B37, B38 and C1 to C6 as recommended; B20, option __."]
-If the decision log already holds my answers (rows from DR-465), read them there. If it does not, log them from DR-465 before anything else. Make only what I approved. A decision I did not name stays a proposal, and its findings stay in the register.
+My answers on the fresh-eyes board, given on December 10 and logged as DR-465 to DR-469: I accepted all recommendations, which is the plan as recommended; by name, B01 to B19, B21 to B33, B35, B37, B38 and C1 to C6 as recommended; and B20, option 4. Read them in the decision log before the plan. Make only what I approved. B34 and B39 stay held, B36 is not made, and their findings stay in the register.
 
 This work sits between Gate 4 and Phase 5's first chat. Follow CLAUDE.md. Read the ledgers and work/ledger/20261209_Fresh-Eyes-Elevation-Report.md in full, then section 9 of work/ledger/20261209_Gate-4-Report.md. Phase 5's own work (my Gate 4 answers G4-06, G4-07 and G4-09, the data refresh, tokens 6.0.0, the export links and the package) stays with chat 17.
 
@@ -104,7 +107,7 @@ This session should run on the "Oath & Action Brand Polish - Round 2" environmen
 
 Nonpartisan means one standard of evidence for everyone, with findings reported as the record shows them, even when they fall more on one side (DR-93). Never manufacture balance. No reader tests with real people before launch (DR-202): every audience reading is simulated and labeled simulated.
 
-Settled and not to be changed: the locked identity of Master Brief section 3; the Civic Line icons (DR-144) with the redraws and new drawings I approved (DR-156 to DR-182, DR-207 to DR-211, DR-216, DR-217); Reforms R-01 and R-02 like every other reform (DR-223); the atlas visual system (DR-36); the chart system (Explainer on Newsprint with diverging pair B, DR-52 to DR-61); the chapter 14 coverage plan and build order (DR-62, DR-63); the chart rules of DR-64, with DR-255's one exception; chapter 02's writing rules (DR-73 to DR-83); chapters 01 to 15, 17 to 19 and 26 as approved at Gates 2 and 3; chapters 16 and 20 to 25, the application kit and its exports as approved at Gate 4 (G4-01); and every answer I have given from DR-95 on, including DR-225 to DR-464, my Gate 3 and Gate 4 decisions and my board answers. Each of these changes only where my fresh-eyes answers name the change. Size allocations move as content needs; only the page's 16 MB is fixed (DR-271). If the apply pass's measured net total passes 150,000 bytes, stop and report before going on, as the report's section 7 sets it.
+Settled and not to be changed: the locked identity of Master Brief section 3; the Civic Line icons (DR-144) with the redraws and new drawings I approved (DR-156 to DR-182, DR-207 to DR-211, DR-216, DR-217); Reforms R-01 and R-02 like every other reform (DR-223); the atlas visual system (DR-36); the chart system (Explainer on Newsprint with diverging pair B, DR-52 to DR-61); the chapter 14 coverage plan and build order (DR-62, DR-63); the chart rules of DR-64, with DR-255's one exception; chapter 02's writing rules (DR-73 to DR-83); chapters 01 to 15, 17 to 19 and 26 as approved at Gates 2 and 3; chapters 16 and 20 to 25, the application kit and its exports as approved at Gate 4 (G4-01); and every answer I have given from DR-95 on, including DR-225 to DR-469, my Gate 3 and Gate 4 decisions and my board answers. Each of these changes only where my fresh-eyes answers name the change. Size allocations move as content needs; only the page's 16 MB is fixed (DR-271). If the apply pass's measured net total passes 150,000 bytes, stop and report before going on, as the report's section 7 sets it.
 
 The handles and the web address stay labeled Illustrative while the newsletter and website are on hold (G4-03). Generated images stay narrow (G3-08). Words that commit the publication wait for my own: the correction sentence and every slot of the About page.
 
@@ -134,7 +137,7 @@ I approved Gate 4 in chat 16b (G4-01 to G4-11), and Phase 5 is active. A fresh-e
 
 This is Phase 5 of the Oath & Action Edition 06 commission. Follow CLAUDE.md. Read the ledgers, work/ledger/20261209_Gate-4-Report.md and section 7 of work/ledger/20261209_Fresh-Eyes-Elevation-Report.md, then Master Brief sections 20 to 24. Work only within the approved Phase 5 proposal and my fresh-eyes answers.
 
-Gate 4 decisions: "Gate 4: items A1 to A5 and C1 as recommended; and by name, items B1, B2, B3 and B4 as recommended." (G4-01 to G4-11 in the decision log; the report's section 9 is the approved proposal, with my finishing pass inside Phase 5 before the one full verification run.) My fresh-eyes answers are in the decision log from DR-465.
+Gate 4 decisions: "Gate 4: items A1 to A5 and C1 as recommended; and by name, items B1, B2, B3 and B4 as recommended." (G4-01 to G4-11 in the decision log; the report's section 9 is the approved proposal, with my finishing pass inside Phase 5 before the one full verification run.) My fresh-eyes answers are DR-465 to DR-469 in the decision log.
 
 Outcome. The three final deliverables in deliverables/, named with the execution date:
 1. YYYYMMDD_Oath-And-Action-Brand-Guide_V6.html, one self-contained file under 16 MB
@@ -181,8 +184,8 @@ Files created:
 - `work/handoffs/phase-5/20261210_Next-Session-Handoff_V48.md` (this handoff).
 
 Files modified:
-- `work/ledger/20261020_Decision-Log.md` (the new section "Fresh-eyes elevation review": DR-458 to DR-464, D5-01 to D5-31), `20261020_Change-Ledger.md` (C-301, C-302), `20261116_Deferred-Fixes-Register.md` (one new section at its end, 160 rows; no earlier row changed).
+- `work/ledger/20261020_Decision-Log.md` (the new section "Fresh-eyes elevation review": DR-458 to DR-464 and D5-01 to D5-31; then "answered by Dustin": DR-465 to DR-469, D5-32 and D5-33), `20261020_Change-Ledger.md` (C-301 to C-303), `20261116_Deferred-Fixes-Register.md` (one new section at its end, 160 rows; no earlier row changed).
 
-Outside the repository: the elevation board, new and private (https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8); the work tracker's rows (`c14r` done; `c14r1` to `c14r3` proposed; `c15`'s note; Phase 5's estimate; the footer).
+Outside the repository: the elevation board, new and private (https://claude.ai/artifact/TSVbwQvuvTQhxcKYPWmvp8); the work tracker's rows (`c14r` done and answered; `c14r1` to `c14r3` approved; `c15`'s note; Phase 5's estimate; the footer).
 
 Not changed: every chapter, generator, kit file, content file, export and the chapters page; `source/` and `deliverables/`.
