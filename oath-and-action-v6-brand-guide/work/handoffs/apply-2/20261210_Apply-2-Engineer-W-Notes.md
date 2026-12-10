@@ -155,7 +155,7 @@ Each line is a check I ran, with its result.
 
 ## Not tested
 
-- The guide's own check (`guide_check.js --quick --no-captures`) on my scratch build was started at 17:19 UTC and had not finished when I wrote this; its result is in `S/a2/EW/guide-check.txt`, and my summary says what it read if it ended in time.
+- The guide's own check (`guide_check.js --quick --no-captures`) on my scratch build. I started it at 17:19 UTC and stopped it myself at 17:36 UTC, after sixteen minutes with no result, since it held one of the two browser places and 8 GB while other owners waited. So no run of the guide's check has read chapter 20 as it now stands; the main session's quick check before the commit is the first.
 - The atlas pages (A11 to A20) with the new masthead and footer: Engineer A's builds, not mine. I did not build A12 with the pruning line I added for it.
 - No screen reader. What a reader hears on the footer's switch, the cells, the disclosure, "In short" and the copy button is read from the markup and from axe.
 - No translator. `translate="no"` is in the markup; I ran no browser's translation.
