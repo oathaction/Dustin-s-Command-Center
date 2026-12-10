@@ -153,7 +153,7 @@ def size_of(f):
         return None
 
 
-def figure(f, kind, label, look=None, reduced=None, made_by=None, missing=None):
+def figure(f, kind, label, look=None, reduced=None, made_by=None, missing=None, quiet=False):
     """One picture at its own width, with its side, its label and its size in the caption."""
     global PICS
     wh = size_of(f)
@@ -172,7 +172,8 @@ def figure(f, kind, label, look=None, reduced=None, made_by=None, missing=None):
         bit = f'True size, {n(w)} px wide.'
     if made_by == 'DV':
         bit += ' Picture by the data visualization lead.'
-    cap += f' <span class="note">{e(bit)}</span>'
+    if not quiet:   # a row of three or more says its size once, over the row
+        cap += f' <span class="note">{e(bit)}</span>'
     return (f'<figure class="pic" style="--w:{w}px"><a class="imglink" href="img/{e(f)}" target="_blank" rel="noopener">'
             f'<img src="img/{e(f)}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(kind + ". " + label.rstrip(".") + ".")}">'
             f'<span class="vh"> (opens the picture alone)</span></a><figcaption>{cap}</figcaption></figure>')
@@ -199,14 +200,17 @@ def view_row(v):
     known = [wh for wh in sized if wh]
     head = f'<p class="vlabel">{inline(v["label"])}{"" if v["label"].rstrip().endswith((".", "?", "”")) else "."}{" " + inline(v["look"]) if v.get("look") else ""}</p>' if v.get('figs') else ''
     look = None if v.get('figs') else v.get('look')
+    many = len(fs) >= 3
     def fig(i, reduced=None):
         f, kind, label, by = fs[i]
-        return figure(f, kind, label, look=look if i == len(fs) - 1 else None, reduced=reduced, made_by=by)
+        return figure(f, kind, label, look=look if i == len(fs) - 1 else None, reduced=reduced, made_by=by, quiet=many)
     if len(fs) <= 2 and any(w >= 900 and h <= 0.45 * w for w, h in known):
         return head + '<div class="cmp col">' + ''.join(fig(i) for i in range(len(fs))) + '</div>'
     total = sum(w for w, h in known) + GAP * (len(known) - 1) if known else 0
     if len(known) >= 2 and total > COLW:
         red = round(100 * (COLW - GAP * (len(known) - 1)) / sum(w for w, h in known))
+        if many:
+            head += f'<p class="note">{e(f"Each is reduced here to stand side by side, about {red} percent at a 1440 px window. Press a picture to see it alone at full size, {n(known[0][0])} px wide.")}</p>'
         return head + '<div class="cmp fit">' + ''.join(fig(i, red) for i in range(len(fs))) + '</div>'
     return head + '<div class="cmp">' + ''.join(fig(i) for i in range(len(fs))) + '</div>'
 
@@ -220,7 +224,7 @@ def card(c, h=3):
     t = c.get('table')
     if t:
         num_cls = ' class="num"'
-        out.append(f'<table class="narrow"><caption>{inline(t["caption"])}</caption><thead><tr>' + ''.join(f'<th scope="col"{num_cls if i else ""}>{inline(x)}</th>' for i, x in enumerate(t['head'])) + '</tr></thead><tbody>'
+        out.append(f'<p class="vlabel">{inline(t["caption"])}.</p><table class="narrow"><thead><tr>' + ''.join(f'<th scope="col"{num_cls if i else ""}>{inline(x)}</th>' for i, x in enumerate(t['head'])) + '</tr></thead><tbody>'
                    + ''.join(f'<tr><th scope="row">{inline(r[0])}</th>' + ''.join(f'<td class="num">{inline(x)}</td>' for x in r[1:]) + '</tr>' for r in t['rows']) + '</tbody></table>')
     for v in c.get('views', []):
         out.append(view_row(v))
@@ -363,7 +367,8 @@ CSS_EXTRA = A1.CSS_EXTRA + r'''
 .drow { margin-top: 20px; max-width: 62rem }
 .drow > h3, .drow > h4 { margin-bottom: 4px }
 .dcard table.narrow { margin-top: 16px }
-.dcard table.narrow caption { text-align: left; font-weight: 600; padding-bottom: 6px }
+.vlabel + .note { margin-top: 4px }
+.vlabel + .note + .cmp { margin-top: 12px }
 '''
 
 

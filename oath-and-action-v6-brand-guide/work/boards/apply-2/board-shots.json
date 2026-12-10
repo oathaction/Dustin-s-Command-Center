@@ -6,7 +6,7 @@
    "guide_bytes": 15587788,
    "guide_sha256": "3ccb983a213668642c6092267ac52b2aa77c4cf4cc2a14b47185ff67f154e2c4",
    "label": "the built exports and the closing run’s strict build of the guide",
-   "ran": "2026-12-10T20:05:27.191Z",
+   "ran": "2026-12-10T20:07:40.716Z",
    "taken": 116
   },
   "today": {
@@ -221,14 +221,14 @@
    "taken": "2026-12-10T20:05:27.191Z"
   },
   "20261210_B03-About-Bio-Slot-1440-Built.webp": {
-   "bytes": 7086,
+   "bytes": 7044,
    "from": "phase-4/20261210_Web-About-Page.html",
    "px": [
     1440,
-    269
+    237
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:07:40.716Z"
   },
   "20261210_B03-About-Footer-1440-Built.webp": {
    "bytes": 12138,
@@ -301,24 +301,24 @@
    "taken": "2026-12-10T20:05:27.191Z"
   },
   "20261210_B03-About-Slots-1440-Built.webp": {
-   "bytes": 15088,
+   "bytes": 14872,
    "from": "phase-4/20261210_Web-About-Page.html",
    "px": [
     1440,
-    953
+    921
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:07:40.716Z"
   },
   "20261210_B03-About-Slots-390-Built.webp": {
-   "bytes": 13948,
+   "bytes": 13924,
    "from": "phase-4/20261210_Web-About-Page.html",
    "px": [
     390,
-    950
+    918
    ],
    "side": "built",
-   "taken": "2026-12-10T20:05:27.191Z"
+   "taken": "2026-12-10T20:07:40.716Z"
   },
   "20261210_B03-Atlas-Home-Footer-1440-Built.webp": {
    "bytes": 12134,
