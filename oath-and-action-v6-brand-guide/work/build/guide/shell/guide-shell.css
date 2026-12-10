@@ -627,6 +627,17 @@ h3.plate-label { text-wrap: pretty; overflow-wrap: break-word }
 .plate--opener > .plate-scroll { padding-block: var(--oa-space-300) }
 .plate--opener > .plate-head { border-top: 0; padding: 0 }
 .plate--opener.is-wide > .plate-head { padding: var(--oa-space-100) 0 }
+/* Apply 2 (B38, FE6-31 and FE8-21; the design director's Spec 10.1): the opener that holds the report reader, and no
+   other opener, takes the content column's full width, so the reader's view is 867 px at 1440 px and Full size can show
+   one whole page. The frame's and the stage's side padding go, and the stage's keyline keeps its top and bottom edges
+   alone. Under 48em the frame bleeds to the screen's edges as every frame does, so its side padding is the page's own
+   margin and the reader starts at the chapter's text edge. The frame does not clip or scroll here, since the reader never
+   runs wider than it, so at full size the reader's controls can hold to the window's foot (the accessibility lead's R21) */
+#fig-s-24-opener > .plate-scroll { padding-inline: var(--m); overflow: visible }
+@media (min-width: 48em) { #fig-s-24-opener > .plate-scroll { padding-inline: 0 } }
+#fig-s-24-opener .plate-stage { padding-inline: 0;
+  box-shadow: 0 calc(-1 * var(--oa-border-width-hairline)) 0 var(--keyline), 0 var(--oa-border-width-hairline) 0 var(--keyline) }
+#fig-s-24-opener .sx-inset { padding-inline: 0 }
 /* The True size / Fit to window switch (D2-251). Apply 1 (FE10-15, FE13-09 part 1; the design director's spec 1, the
    accessibility lead's ruling R1): it is Rule 18.3's choice, drawn with the measures of chapter 18's own code set. A
    fieldset whose legend names the group, on a row of its own in the plate's head; two native radios, each laid over its

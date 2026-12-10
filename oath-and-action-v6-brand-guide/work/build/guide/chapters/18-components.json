@@ -1681,8 +1681,8 @@
       "id": "18.21",
       "title": "Page through a report with buttons that keep their place.",
       "rule": [
-        "A report reader shows one page at a time, with Previous page and Next page buttons, each with its arrow beside its word, and the page’s size as a choice of Fit width or Full size (Rule 18.3). The status line names the page, the count and the page’s title, such as “Page 2 of 4:” and the title.",
-        "On the first page Previous page stays in place with aria-disabled and the line “This is the first page.”, and on the last Next page does the same; neither button moves focus. At Full size the page scrolls as Rule 18.11 sets. A page that is loading says so in the status line, and one that fails gives the error and how to try again. A reader that fills the screen opens in a native modal dialog."
+        "A report reader shows one page at a time, with Previous page and Next page buttons, each with its arrow beside its word, a select labeled Go to page that lists every page by its number and name, and the page’s size as a choice of Fit width or Full size (Rule 18.3). The status line names the page, the count and the page’s title, such as “Page 2 of 4:” and the title.",
+        "On the first page Previous page stays in place with aria-disabled and the line “This is the first page.”, and on the last Next page does the same; neither button moves focus. A choice under Go to page turns to that page at once, and focus stays on the select. At Full size the page scrolls as Rule 18.11 sets. A page that is loading says so in the status line, and one that fails gives the error and how to try again. A reader that fills the screen opens in a native modal dialog."
       ],
       "tokens": [
         "--oa-color-state-disabled-edge",
@@ -1698,7 +1698,7 @@
       },
       "correct": {
         "specimen": "s-18-21-anatomy",
-        "caption": "The parts of a report reader: the page view, Previous page and Next page with their arrows, the unavailable button’s dashed edge and reason, the size choice, and the status line."
+        "caption": "The parts of a report reader: the page view, Previous page and Next page with their arrows, the unavailable button’s dashed edge and reason, the Go to page select with its label, the size choice, and the status line."
       },
       "failure": {
         "specimen": "s-18-21-failure",
@@ -1707,33 +1707,37 @@
       "code": {
         "set": "c-18-report-reader",
         "name": "Report reader",
-        "caption": "A four-page report, live. Press Next page until the last page: the button keeps focus and says why it waits."
+        "caption": "A four-page report, live. Choose a page under Go to page, or press Next page until the last page: the button keeps focus and says why it waits."
       },
       "specs": [
         {
           "label": "Pattern",
-          "value": "APG Button for each page button, in a named group with no toolbar role; APG Radio Group for the size; APG Dialog (Modal) for a reader that fills the screen."
+          "value": "APG Button for each page button, in a named group with no toolbar role; a native select for Go to page; APG Radio Group for the size; APG Dialog (Modal) for a reader that fills the screen."
         },
         {
           "label": "States",
-          "value": "First page, a middle page and the last page, each unavailable button with its reason; Fit width or Full size checked; loading; error. Hover. Focus."
+          "value": "First page, a middle page and the last page, each unavailable button with its reason; the select on the page in view; Fit width or Full size checked; loading; error. Hover. Focus."
         },
         {
           "label": "Keyboard",
-          "value": "Tab: the page while it scrolls, Previous page, Next page, then the size choice. Enter or Space turns the page. The arrow keys change the size."
+          "value": "Tab: the page while it scrolls, Previous page, Next page, Go to page, then the size choice. Enter or Space turns the page. A choice under Go to page turns to that page, and focus stays on the select. The arrow keys change the size."
         },
         {
           "label": "Accessible name",
-          "value": "“Previous page” and “Next page”; the size choice’s legend, such as “Page size”; the page by the report’s title."
+          "value": "“Previous page” and “Next page”; the select by its label in sight, “Go to page”, and each option by the page’s number and name; the size choice’s legend, such as “Page size”; the page by the report’s title."
         },
         {
           "label": "A screen reader hears",
-          "value": "After a press, the status line: the page, the count and the title. At either end, the disabled state and the reason."
+          "value": "After a press or a choice, the status line: the page, the count and the title. At either end, the disabled state and the reason."
         },
         {
           "label": "Target",
-          "value": "44 px tall.",
+          "value": "44 px tall, the select included.",
           "token": "oa.size.target.touch"
+        },
+        {
+          "label": "Thumbnails",
+          "value": "Where a reader draws a strip of thumbnails, as the report reader in chapter 24 does from 48em, each is a button named by its page’s number and name, in one toolbar named “All pages” with one Tab stop: the Left and Right arrow keys move along it, Home and End go to its ends, and Enter or Space turns to that page, with focus kept on the button"
         },
         {
           "label": "Forced colors",
