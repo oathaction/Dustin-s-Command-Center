@@ -73,7 +73,11 @@ async function doSteps(page, steps) {
             if (job.aid) await page.waitForFunction(() => !document.documentElement.classList.contains('oa-loading'), null, { timeout: 240000 });
             await sleep(1500);
           }
-          await page.evaluate(() => window.scrollTo(0, 0));
+          // each shot starts as the page loads: the window and the rail at their tops, the pointer off every control
+          await page.mouse.move(0, 0);
+          await page.evaluate(() => { window.scrollTo(0, 0); const r = document.querySelector('nav.rail'); if (r) r.scrollTop = 0; });
+          await sleep(150);
+          await page.evaluate(() => { const r = document.querySelector('nav.rail'); if (r) r.scrollTop = 0; });
           if (s.sel || s.at) {
             const probe = s.pre || s.sel || s.at;
             const found = await page.$(probe);
@@ -133,6 +137,8 @@ async function doSteps(page, steps) {
               return out;
             }, s.measure);
           }
+          await page.mouse.move(0, 0);   // a step's click leaves the pointer on its control, and a hover is no part of the picture
+          await sleep(120);
           await page.screenshot({ path: path.join(job.outdir, s.file + '.png'), clip });
           rec.css = [Math.round(clip.width), Math.round(clip.height)];
           console.log('shot', s.file, rec.css.join('x'));

@@ -11,6 +11,7 @@ This file holds the specs for ten drawings, in the order the engineers need them
 - A second trial of all ten, by injection over version 21's build, ran before the 02:33 UTC reading. It changed lines in five specs, and each says "second trial" where it stands: the shapes' size in Spec 2, the number's rule in Spec 3, B's measured figures in Spec 4, the swatch and the height in Spec 5, and the opener's height in Spec 7.
 - I write no chapter, generator or shell file in this turn. This notes file is my only output.
 - **Turn 2, part A. The board's script stands, 03:45 UTC.** `work/build/scripts/apply/apply1_board_build.py` wrote its first page, `work/boards/apply-1/20261210_Apply-1-Board.html` (115,450 bytes): six panels, 14 cards, the six charts' 24 pictures placed, and every other picture a labeled gap. Its own text check passes. No browser check has run, as the main session asked. The pictures of today's page wait on the browser gate, which said WAIT (2 browsers open) at the 03:45 reading. The files and how the main session feeds the board are under "The board" below.
+- **Turn 2, part B. "The look" is in, 04:06 UTC.** I looked at every drawing of the ten specs on the build of record (`S/a1/build1/guide.html`, the strict build of 03:59 UTC) at 1440 and 390 px, at Engineer C's Q-EC3 and Q-EC7, and at Engineer S's four routes and masthead. All ten stand as specified. The list holds four fixes, none a Must for the board, and three design points for the creative director.
 
 ## Specs
 
@@ -370,6 +371,49 @@ Written in turn 2, part A. Four files are mine: the script `work/build/scripts/a
 **What the script reads by itself:** the measures file for panel 5; the editor's notes for the list of short titles, word for word; each owner's "Not made" table.
 
 **Pictures.** Each is taken at two device pixels a CSS pixel and shown at half its pixels, as the data visualization lead's are; long plates are taken at one. Mine are WebP at quality 92, named `20261210_<View>-<Before|After>-<width>.webp`. Each pair stands side by side, each figure at its picture's width; two that pass the column stand reduced and say by how much.
+
+## The look
+
+Written in turn 2, part B, from the build of record: `S/a1/build1/guide.html`, the strict build of 03:59 UTC, 15,419,049 bytes. I looked at each drawing at 1440 and 390 px in the pictures the board's own picture taker made (the loading aid on, and a wait until it had finished), and at 1024, 1280 and 1728 px where a line below says so. Sizes come from the page, read by script with each picture.
+
+### What stands as specified
+
+| Spec | As built | Measured |
+|---|---|---|
+| 1. The size switch | The legend and the radio pair on a row of their own, the chosen face with its check, bold word and 2 px edge | Head 86 px at 1440 px and 133 px at 390 px with the switch showing, as the trial measured. No plate shows its switch at 1440, 1024, 390 or 360 px on this page (Engineer S's count, 0 of 124), so I showed one by script |
+| 2. The check mark and the three shapes | The Selected check on every correct label, with round ends where the machine's font drew square ones. Rule 05.7's boxed triangles and squares draw as SVG | The check's box is 16 px. The shapes draw sharp in color and in the grayscale row |
+| 3. Find a rule | Label left of a 272 px field in the masthead; the White panel with the status line, results by chapter, a token's name under a rule it matched, and the hint as its last line. In the phone menu the label stands above the field and the results run in the flow | Panel 480 px wide. "focus" finds 5 rules. The no-match line reads as the finding gives it |
+| 4. The cover's ampersand B | B stands on the rule that opens Contents, a quarter of its height under it, beak whole | At 1440 by 900 px none of it shows on the first screen. At 1728 by 1117 px its top 207 px shows. At 390 px it does not draw |
+| 5. Chapter 26's opener | Five labeled fields with the 16 px chevron, the answer under them with its bar, swatch and Copy | 270 px tall at 1440 px as it opens, 527 px at 390 px |
+| 6. The fold and "Skip to the failure case" | The control first in the plate, each frame cut to its first screen with an open foot, "first screen," in each label, the editor's line when open, the link after the plate's label | Rule 20.6's plate: 9,857 px today, 2,553 px closed, 9,972 px open. Chapter 21's home plate: 7,916 px today, 2,178 px closed |
+| 7. "What a piece of ours holds" and the opener's pair | The table in three columns with each line of ours in the quotation face; stacked with its two labels at 390 px. The pair side by side over the locked lines, stacked at 390 px | The opener stands 911 px at 1440 px and 1,125 px at 390 px, as the trial measured |
+| 8. Rule 24.1's labels | Six markers over the kit's drawing and the key under it, three columns of two at 1440 px and one column at 390 px | The markers stand clear of one another at both widths |
+| 9. Chapter 06's opener | Three labels of one line each, "Who sets" over "your rate?", the weights in the gray lines | 340 px tall at 1440 px, 3 px over today |
+| 10. The rail's foot label | "More below" on the rail's foot with nothing under it | Its box ends on the window's foot at 1440 by 900 px |
+
+### Fixes
+
+Four, in order of what a reader would notice first. None is a Must for the board: each can land before or after Dustin reads it, and the board's pictures need retaking only for the plate it touches.
+
+| # | Owner | Where | What I see | The fix, as a measure | Must for the board? |
+|---|---|---|---|---|---|
+| L1 | EC | Chapter 11, "Drawing the marks", where the table stacks (a plate 40rem wide or less: 1024, 390 and 360 px) | The mark's name keeps the width of its old column, so "You can take part now" breaks after "part" with half the line free | When stacked, the name's cell takes the plate's whole width (`display: block; width: 100%`), so every name sets on one line at 390 px | No |
+| L2 | ES | "Skip this specimen", when it takes focus | The link's box runs the plate's whole width, 867 px at 1440 px, so the focus ring draws a long empty bar around three words | The link keeps its own row and hugs its words: `width: fit-content` (or `justify-self: start`) on `.skip-spec`, ring and offset unchanged | No |
+| L3 | ED, in `guide_editor_ch02.py` (EC and ES hold no file here) | "What a piece of ours holds", column 2 and one source line | A rule's name breaks between the word and its number: "Rule" ends a line and "23.7" starts the next, twice in the fifth row at 1440 px | `white-space: nowrap` on each rule link in the plate (`.ed .holds a`) | No |
+| L4 | EC, with one word from ED | Chapter 26's opener, the Emphasis field | The option "Emphasis red" is 108 px wide and the field holds 92 px at 1440 px and 98 px at 360 px, so the closed field reads "Emphasis…" | A shorter option word under the label "Emphasis", such as "Red", if ED signs it. Leave Spec 5's padding and chevron as they are. If no word serves, the ellipsis stays, since the open list and the answer both print the name whole | No |
+
+### Answers to what was waiting for my eye
+
+- **Q-EC3, chapter 11's table of marks: I accept the nearest form.** The names stay whole, and from 80em the plate takes the room to its left as Rule 26.7's table does. Seen at 1440 and 1280 px on Engineer C's scratch build of 03:55 UTC and again on the build of record: four columns with no sideways scroll, the plate's label on the page margin, the rail hidden while the plate covers it. The plate stands 1,799 px tall at 1440 px, where it stands 1,871 px today. Keep `breakout`. L1 is the one fix.
+- **Q-EC7, what the opener does beyond Spec 5: I accept all of it.** (1) A choice that holds two to four tokens gives one line a token, each with its own Copy, under the one bar: seen for Prussian, State, Warning (two lines) and in Engineer C's own picture for an error on Newsprint (four). The lines sit 52 px apart with 8 px between the buttons, which reads as one list. (2) The no-token line stands alone in the answer with no swatch and no Copy, as specified. (3) "Emphasis red" is L4. (4) Holding the swatch, the color's name and the ratio on one line is right, and better than my spec, which held the first two.
+- **The four routes, two by two from 90em: accepted.** Each pair shares one head height (236 px for the first pair, 177 px for the second, on Engineer C's scratch build), the two step lists of a pair end on one line, and 80 px parts the pairs. Four columns would set a step on a line of about 210 px. The line of routes as links stays at every width, which now serves, since the second pair starts under the first screen.
+- **Chapter 01's two plates** stand after the opener and before the rule index, so the index starts two plates lower than today. From 90em the side list "In this chapter" still serves. I accept it; the creative director may want the index first under 90em.
+
+### Three design points for the creative director, shown on the board
+
+1. **The cover at 1440 by 900 px shows none of ampersand B.** The first screen is type on Newsprint, as today. B's frame starts 9 px under the fold and B arrives with the first scroll, standing on the Contents rule. A window 1,000 px tall or more shows its top. The board sets the 1440 by 900 px and 1728 by 1117 px first screens and the cover's foot side by side (card "The front pages").
+2. **The search's label stands left of its field in the masthead,** where Rule 18.15's words say above. It is visible at all times, and the phone menu's copy sets it above. A label above would add a line to a sticky bar on every screen.
+3. **The masthead stands 101 px tall at every width from 64em.** Measured on both builds: 101 px at 1024 and 1440 px before and after; at 1728 px, 65 px today and 101 px as built, since the search holds the first row and the part links take the second.
 
 ## Requests
 
