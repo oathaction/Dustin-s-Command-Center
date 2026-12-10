@@ -13,6 +13,7 @@ This file holds the specs for Apply 2's drawings, in the order the engineers nee
 - This turn changed one file in the project, this one. It wrote no file under `work/build/`, moved no export and ran no generator, so it has no measure row.
 - I wait for the main session to resume me for the look and the board.
 - **Turn 2, the look, part 1: done, 18:04 UTC.** "The look, part 1" below holds eight rulings (L1 to L8) and six fixes (F1 to F6). `work/boards/apply-2/board-shots.json` and 131 pictures in `work/boards/apply-2/img/` are written. I edited this file, that manifest and those pictures and nothing else.
+- **Turn 3, the look, part 2: done, 18:59 UTC.** Ruling L9 answers A2-EW-7 with a drawing that passes Rule 20.9, in Spec 5.9; the rule's words stand. L10 to L13 and fixes F7 and F8 are in the two tables under "The look, part 1", and "The look, part 2" says what I saw. `board-shots.json` now lists 194 pictures. The board is not built. I edited this file, that manifest and the pictures and nothing else.
 
 ## Specs
 
@@ -247,6 +248,27 @@ No finished drawing existed. I drew the page from the article's own parts and tr
 - Oath & Action becomes the tallest group: its heading and six 44 px rows stand 290 px, where Our work stands 202 px. The footer's lists grow 88 px, so the footer stands 524 px at 1440 and 1024 px (436 px today). These three heights are sums from today's measures; the list was not tried.
 - Under 64em, two groups to a row as today: Our work beside The atlas, Oath & Action beside Help. The second row grows from 114 px to 290 px, so the footer stands 759 px at 390 px (583 px today).
 
+**5.9 The three bands (added in the look, part 2, by ruling L9).** Spec 5 drew the page with no dark panel, and Rule 20.9 asks each first and opening screen for one. The page takes three Charcoal bands, each the kit's own step box as the article draws it. This replaces 5.2's last line, the order in 5.3 and the sentence's place in 5.5. Tried by injection on the built export at 1440, 1024, 390 and 360 px and measured with the kit's own `screen_shares.measure` (`S/a2/DD/t11d_about.cjs`, `about_measure.py`; pictures and `facts.json` in `S/a2/DD/about4/`).
+- The band: `<div class="ws-body ws-stepbox-w"><div class="ws-stepbox oa-surface-charcoal ws-panel">…</div></div>`, with the article's rules for the step box carried to `.ws-about`. From 64em it spans the whole grid (x 64 to 1376 at 1440 px, x 40 to 984 at 1024 px) with its words on the text column (x 287 at 1440 px). Under 64em it is the column's width (x 20 to 370 at 390 px, x 16 to 344 at 360 px). `margin-top:32px`. Padding: 24 px under 48em and 32 px from 48em, as the kit sets them; from 64em `padding-block:64px`, which is new and for this page alone.
+- A band's line: new class `ws-line`, the `h4` type style, `text-wrap:balance`, `margin:0`, `max-width:var(--oa-layout-measure-body-ideal)`, in the band's primary ink. A `.ws-p` that follows a line in a band stands 12 px under it.
+- Band 1, in the head, under the intro: the mission sentence alone, as a `ws-line`. The voice line follows on the page's ground in `.ws-p`, 24 px under the band. The band stands 183 px tall at 1440 px (y 543 to 726), 180 px at 1024 px and 117 px at 390 and 360 px.
+- Band 2, under the heading "Our editorial commitment": the locked line as a `ws-line`, then "Our staff answer to this standard." in `.ws-p`. 195 px at 1440 px, 193 px at 1024 px, 133 px at 390 and 360 px. The section moves up to stand before "Who makes it". The page's order is then: the head, How we work, Our positions, How to read what we publish, Our editorial commitment, Who makes it, Who funds us, Who decides, Corrections, Our mark, the close. The band opens the part of the page that says who answers for the work, and the four slots follow it.
+- Band 3, under the heading "Our mark, the lockmark": 5.5's row alone, with `margin:0`. The lockmark stands at 96 px in its Charcoal-ground colors (nodes and links in the band's primary ink, the lever in `--oa-color-identity-signature-on-charcoal`) with "Democracy has a structure." beside it. The sentence on the lever follows on the page's ground, 24 px under the band. 224 px at 1440 and 1024 px, 144 px at 390 and 360 px.
+- The close keeps 5.6's drawing and takes no band. A fourth band there put two panels in the mark's opening screen, which then read 53.4 to 58.8 percent Newsprint and failed (`S/a2/DD/about2/`).
+- Marks: `data-oa-section` stands on "Our editorial commitment", on "Our mark, the lockmark" and on the footer. The other eight `section` elements keep their `h2` and `aria-labelledby` and carry no mark, so they are running text inside the part their band opens. The kit has done this before: the atlas's How to read page marks one section and the footer and holds six headed parts.
+- Measured Newsprint, with one panel in every screen:
+
+| Screen | 1440 by 900 | 1024 by 768 | 390 by 844 | 360 by 780 |
+|---|---|---|---|---|
+| First screen (as built: 93.6, 92.3, 86.6, 86.3) | 76.7 | 72.4 | 77.3 | 76.7 |
+| Our editorial commitment | 78.7 | 74.7 | 80.6 | 79.2 |
+| Our mark, the lockmark | 75.5 | 70.5 | 79.0 | 76.6 |
+| Footer | 83.0 | 79.5 | 81.5 | 80.0 |
+
+- In the dark theme at 1440 and 390 px each band draws with its hairline edge, and the kit's measure, which judges red alone on a dark page, passes every screen.
+- The page stands 4,364 px at 1440 px (3,879 as built) and 4,548 px at 390 px (4,297 as built), with no sideways scroll at the four widths.
+- If the commitment must keep its built place after Corrections, the page takes bands 1 and 3 alone and the mark stands on "Our mark, the lockmark" and the footer. Measured the same way (`t11e_about.cjs`, `about5/`): the first screen as above; the mark's screen 75.5, 70.5, 79.0 and 76.6; the footer 82.9, 79.5, 81.7 and 80.0. The page then runs 2,208 px at 1440 px with no panel, between y 726 and y 2934. I prefer three bands, where the longest such run is 1,118 px.
+
 ### Spec 6. B09: an Act piece shows how (EW; `web-site.mjs`, A08 and A07)
 
 Tried on the starting commit's Act page at 1440, 390 and 360 px and its article at 1440 and 390 px (`S/a2/DD/t6_act.cjs`; pictures `t6_act_*.png`, `t6_sheet.png`). The y figures are from the starting page, with its 140 px masthead at 1440 px.
@@ -421,10 +443,15 @@ Turn 2, from the 17:38 UTC reading to the 18:04 UTC reading. I looked at each bu
 | L6 | ES | Photo 5's headline starts at y 256, 16 px under the spec | **It stands,** and it is the better place: the headline starts level with photos 3 and 4 |
 | L7 | EA | The reader as built: the opener's frame no longer clips, so the controls hold to the window's foot at full size; chapter 18's reader keeps its own Full size and its buttons' two words | **Both stand.** The opener's reader works as Spec 10.6 asks: at full size the page's top stands at y 124 after a turn and the controls fill the window's last 122 px. Chapter 18's reader is another drawing, a page of words that reflows, with its two buttons one line each at every width, so nothing there is the fault FE6-32 names. Its Full size, a page wider than its column that scrolls, is that reader's own form under Rule 18.11. Register row A2-EA-5 stays open for the rule's words alone |
 | L8 | EW | The home page's shared rows leave 244 and 249 px of Newsprint in the two cards with no tracker | **It reads as intended at 1440 px.** The trackers, the status sentences, the disclosures and the four dates read across as rows, and the two quiet cards frame the two that are moving. It stands |
+| L9 | EW, ED, the main session | A2-EW-7 (Request 18): built to Spec 5, the About page has no dark panel and fails Rule 20.9 on its four light pictures | **The drawing changes; Rule 20.9's words stand.** The page takes three Charcoal bands from the kit's step box: the mission in the head, the commitment moved up to open the four slots, and the mark's row. Its marked sections are those two and the footer. Spec 5.9 has every measure. Measured with the kit's tool, the first screen reads 76.7, 72.4, 77.3 and 76.7 percent Newsprint at 1440, 1024, 390 and 360 px, and no screen reads under 70.5 or over 83.0. ED: the words file takes the new order, and Rule 20.3's About row says the page opens three parts on a Charcoal band. Nothing here goes to Dustin unless the order of the page's parts is his by decision; Spec 5.9's last line gives the form that keeps the built order |
+| L10 | EW | A2-EW-6: Rule 18.24's anatomy plate brackets 24 px beside a chip that stands alone, and the key's row 4 now says 44 px | **The bracket is drawn 44 px tall,** centered on the chip, so it reaches 10 px over the chip's box and 10 px under it. Its x stays, and mark 4's disc stays centered on it. One chip is enough: the key's row carries the 24 px case in words. At 1440 px the frame has about 50 px under the chip, and mark 5 stands to the right of the bracket, so nothing meets |
+| L11 | EM | Two readings in the kit's checks: a caption line and the question over a chart read on their line boxes; the wide chart's source line read against the watermark's box line by line | **Both stand.** Specs 9.1 and 9.2 set line boxes on a zone's edge, so the line box is the measure. The letters stay inside: on the upright chart frame the caption's last line ends at y 1235 and its line box at y 1236; on the wide chart frame the question's letters run y 59 to 106 and x 96 to 1013. The source's last line is the only one level with the watermark's box, and by my pixel reading it ends at x 1478, 154 px short of the box at x 1632. No measure moves |
+| L12 | EM, ES | The video as built: A38's end frames, the host's plate, the upright captions, the wide chart frame, the chart's build states, A21's frames, A39's thumbnail | **All stand as Specs 7 and 9 give them.** Upright end frame: the step on four lines at 72 px, the place line on two with the docket number whole, the wordmark at x 120 to 627 with its letters at y 1018 to 1071 in the band at y 960 to 1248. Wide end frame: the place line on one line, L8 alone. The plate on three lines upright with its words on the caption's left edge, and on one line wide. Captions at 47 px, two lines. The question over the wide chart. The five build states in the order the voice names the rows: 18 to 24, 65 and over, 25 to 44, 45 to 64. The thumbnail, drawn 1280 px wide, is pixel for pixel the picture I saw in part 1 |
+| L13 | EM | Chapter 16's storyboard and Rule 16.13's poster on the strict page build in `S/measure/guide.html` (the file's time is 18:14 UTC) | **Both stand.** The storyboard's four type cells are in the kit's scheme, its 0:08 cell shows one row built under the question and its 0:30 cell all four. The poster is the title frame's own drawing, Newsprint over a Charcoal band with L8 at the top right. At 390 px the poster's question takes three lines and starts near the frame's top, beside L8; it clears the band and the mark, and I leave it |
 
 ### Fixes from the look
 
-Six, each something a careful reader would see.
+Eight, each something a careful reader would see: F1 to F6 from part 1, F7 and F8 from part 2.
 
 | No. | Owner | What is wrong | The measure that mends it |
 |---|---|---|---|
@@ -434,6 +461,8 @@ Six, each something a careful reader would see.
 | F4 | EA | In chapter 18's reader the select cuts its page's name: "1 Where the money con" | There the select takes its words' own width: `width:auto;min-width:240px;max-width:100%` |
 | F5 | ED, then ES | X's square 2: the step's last line stands 13 px over the band (L3) | Four lines of words, about 200 characters; the kit's stop at 24 px |
 | F6 | ED, then EW | The article's step with its second sentence runs eleven lines at 360 px (L2) | Nine lines or fewer at 360 px, about 270 characters |
+| F7 | EW, with ED's order in the words file | The About page holds no dark panel, so every first and opening screen of its light pictures reads over 85 percent Newsprint and `export_checks.py` fails four pictures (L9) | Spec 5.9: three bands from the kit's step box, `padding-block:64px` from 64em, the commitment before "Who makes it", `data-oa-section` on the commitment, the mark and the footer alone. Then the kit's check on the four light pictures |
+| F8 | EW | Rule 18.24's anatomy plate: the bracket at mark 4 spans the chip's 24 px, and the chip it marks stands alone (L10) | In `stage_c_ch18_anatomy_build.py`, `p24()`: the bracket 44 px tall, centered on the chip |
 
 Nothing else needs a change. Two things I weighed and leave: the caret under a slide's own step draws 8 px wide in a 360 px feed, small and still a pointer; and X's grid now shows the top 52 px of each square's band as a dark strip at each cell's foot, which reads as a base.
 
@@ -450,6 +479,27 @@ Nothing else needs a change. Two things I weighed and leave: the caret under a s
 - B31 and B32: the lever's player with its still view, and the storyboard, at 1440 and 390 px.
 - B38: the reader at fit width, its controls, full size and full size after a turn at 1440 px; three views at 390 px.
 - Still owed, for part 2: the Tab count beside B02's footer (the accessibility lead's figure); the band's two reds beside lockup L3 (B05); the X thread's last post with its character count as words (B08); and every view an engineer fixes from the list above. The pictures weigh 16.9 MB as PNG; part 2 can set the reading pictures as WebP.
+
+## The look, part 2
+
+Turn 3. My first clock reading in it was 18:46 UTC. I ruled on A2-EW-7 first, then looked at the About page, the footers and the video, and ruled on A2-EW-6 and Engineer M's two readings. The rulings are L9 to L13 and the fixes F7 and F8, in the two tables above. The scripts, measures and sheets are in `S/a2/DD/` (`t11_about.cjs` to `t11e_about.cjs`, `about_measure.py`, `about/` to `about5/`, `jobs8.json`, `jobs9.json`, `res8.json`, `look/`).
+
+**A2-EW-7, how I got to Spec 5.9.** I ran the kit's `screen_shares.measure` on my own captures of the built export and got Engineer W's figures: eleven of twelve screens fail at every width. Then four trials by injection. Three bands with all ten parts still marked left five or six screens with no panel, since the parts are 200 to 250 px apart and a mark on each would ask for a panel every 600 px. Four bands, with the close in a step box, put two panels in the mark's screen. Three bands with the marks on the two parts that open on a band passed, with the commitment's screen at 85.0 percent at 1440 px, which is on the limit. The last form adds 64 px of padding above and below from 64em and leaves the mark's sentence under its band: every content screen then reads 70.5 to 80.6 percent.
+
+**What stands as specified.**
+- B03, the About page at 1440 and 390 px in both themes, against Spec 5 and DR-479, apart from L9. The title sets "About" over "Oath & Action" with the name whole. The four slots read as slots: each stands under its own heading, 533 px wide at 1440 px and 95 or 123 px tall, with the label "Waiting for our editor’s words" first and one sentence under it, behind a 1 px dashed edge with the page's ground showing through. The mark is 96 px. The close has its divider, its label, its step and its link. I read the page's visible words by script: no decision number, no person's name and no funder's name stand on it.
+- The footer's longer lists on the home page, the atlas home and the About page, at 1440 and 390 px: Oath & Action holds six links and Help holds Contact us and Site map. The footer stands 524 px at 1440 px (436 today) and 759 px at 390 px (583 today) on all three pages, which are Spec 5.8's sums. The Theme group stands fifth at 1440 px in both themes and is absent at 390 px, as Spec 2.2 sets it.
+- The video, by L12 and L13.
+
+### Pictures for the board, part 2
+
+Sixty-three pictures are added and the two built storyboard pictures are replaced, so `board-shots.json` lists 194. The folder holds 212 files with the data visualization lead's eighteen and weighs 34.2 MB. Under DR-484 nothing is dropped for size.
+- B03: the About page whole, at 1440 and 390 px in both themes, as built. It is the page that fails Rule 20.9, and it is shot again after F7.
+- B03 with B02: the footer on the home page and the atlas home, today and built, and on the About page, at 1440 and 390 px; the About page's footer in the dark theme at 1440 px.
+- B06 and B07: both end frames, today and built; the upright one with its safe areas; both with no caption; the host's plate on both frames, today and built.
+- B32: the upright and wide chart frames, today and built, with their safe-area twins; the five build states of each; A21's upright frame and its misheard-caption twin; A21's storyboard frames at 0:08 and 0:30 with their safe-area twins; the wide title frame; Rule 16.10's storyboard at 1440 px and, whole, at 390 px; Rule 16.13's poster at 1440 and 390 px, today and built.
+- Not on the board: the pictures of Spec 5.9's trial, which are in `S/a2/DD/about4/`, and Rule 18.24's anatomy plate, in `S/a2/DD/look/`.
+- Still owed when the board is built: part 1's three (the Tab count, the band's two reds, the X thread's last post) and every view F1 to F8 change.
 
 ## Words for ED: the limits each drawing sets
 
@@ -470,6 +520,7 @@ These are measures, for the editor's words to fit. Each is the largest count tha
 | An upright caption's line (Spec 9.2) | 26 characters, checked by width against 660 px |
 | The upright chart frame's short source line, if the main session takes my form (Spec 9.2) | Three lines at 36.9 px on 660 px: about 105 characters |
 | The About page's title (Spec 5.2) | "About Oath & Action", the name unbroken |
+| The About page's bands (Spec 5.9) | At 390 px the mission keeps three lines in its band, and the commitment keeps its line on two with its sentence on one. One line fewer in a band costs 2.8 points of Newsprint there, and the commitment's screen is 4.4 points inside the limit. A band may grow by two lines at any width |
 
 ## Requests
 
@@ -504,6 +555,11 @@ These are measures, for the editor's words to fit. Each is the largest count tha
 - D5-xxx | The reader's controls stand in two rows, and the step's button follows "Page size" in the markup | Today's row 1 holds; R19's Tab order holds
 - D5-xxx | The locator's sentence stands at the drawing's left from 48em and at its right, on a row of its own, under 48em | The drawing keeps the page's right margin on a wide screen, and a phone's breadcrumb row has no room beside it
 - D5-xxx | Every trial after 16:11 UTC reads the starting commit's exports and plates in `S/start/` | The working tree's exports began to change as the engineers built
+- D5-xxx | The About page's bands take 64 px of padding above and below from 64em | With the kit's 32 px the commitment's opening screen read 85.0 percent Newsprint at 1440 px, on Rule 20.9's limit
+- D5-xxx | The About page marks two sections and its footer, and its other eight headed parts are running text | Each marked part opens on its band; the atlas's How to read page is marked the same way
+- D5-xxx | The mark's sentence and the voice line stand under their bands on the page's ground | A band then holds one thing, and no screen holds too much Charcoal on a phone
+- D5-xxx | The About page's close takes no band | Two panels in the mark's opening screen read 53.4 to 58.8 percent Newsprint
+- D5-xxx | Rule 18.24's bracket is drawn at the target's 44 px beside the one chip | The key's row carries the 24 px case in words
 
 ## Not made
 
@@ -533,6 +589,12 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - Turn 2: the reader opener's side rules, by reading pixel columns at x 284 to 289 and x 1150 to 1155 at five heights.
 - Turn 2: `apply_export_compare.py` against the starting commit, read to see which exports moved (its lists are the engineers' to report).
 - Turn 2: the browser gate before every browser run, seven times; each said "OK to open one".
+- Turn 3: the kit's `screen_shares.measure`, imported and not changed, on my own full-page captures of the About page: as built, and in four injected forms, at 1440, 1024, 390 and 360 px in the light theme and at 1440 and 390 px in the dark one. The windows were 900, 768, 844 and 780 px tall; the 360 px pictures were first read with an 800 px window and then again with the kit's 780 px. Spec 5.9's table is the last form's figures.
+- Turn 3: the built About page at 1440 and 390 px in both themes, as pictures and by measure (the title, the intro, the four slots and their parts, the mark, the divider, the footer and its links); its visible words searched by script for a decision number, a person's name and a funder's name.
+- Turn 3: the footer on the home page, the atlas home and the About page at 1440 and 390 px, built, with the home page's and the atlas home's from the starting commit beside them; the About page's footer in the dark theme at 1440 px.
+- Turn 3: the video's exports read as pictures at half size or more, each beside the starting commit's where one exists: both end frames, the upright one's safe areas, both host plates, the upright and wide chart frames, the wide one's safe areas, the wide title frame, A21's upright frame with its misheard-caption twin, A21's two storyboard frames and the 0:30 frame's safe areas, the thumbnail at a quarter of its size, and Engineer M's two sheets of the ten build states. By pixel: the upright end frame's band, wordmark and caption; the wide chart frame's question, source lines and caption; the upright chart frame's caption.
+- Turn 3: Rule 16.10's storyboard at 1440 and 390 px, Rule 16.13's poster at 1440 and 390 px and Rule 18.24's anatomy plate at 1440 px, on `S/measure/guide.html` and on the starting build, in the light theme.
+- Turn 3: the browser gate before each of the eight browser runs; each said "OK to open one".
 
 ## Not tested
 
@@ -555,3 +617,11 @@ Each trial injected the drawing into a page in a browser (Chromium through Playw
 - Turn 2: slides 4 and 5, the Threads feed view, the email and Substack exports and the YouTube channel page, which moved for words alone; I did not look at them.
 - Turn 2: no kit check, no axe and no screen reader; the percentages of Newsprint quoted in L1 to L3 are the engineers' measures.
 - Turn 2: the video's frames and the About page, which were not built.
+- Turn 3: Spec 5.9 is an injected form. The kit has not built it, so `export_checks.py` has not read it, and my figures come from my own captures with the kit's measuring tool. The chapter 20 plate of the About page was not drawn with it.
+- Turn 3: Spec 5.9 at any width between the four, in the light contrast theme, in forced colors and in print. Its dark theme was seen at 1440 and 390 px alone.
+- Turn 3: L10's bracket was not drawn. Its room is read from a picture of the plate at 1440 px; the plate at 390 px was not looked at.
+- Turn 3: L11's readings rest on my pixel readings of three exports and on Engineer M's figures. I did not run the kit's checks or read their code.
+- Turn 3: the video in motion (the hinge, the chart's build, a caption's change), the upright Shorts cover, the caption band and plate overlays, the two clean title frames, the caption files and the transcript. I did not look at them.
+- Turn 3: the footer on the article, the Act page and the other atlas pages; the footer's dark theme on the home page and the atlas home; any footer at 1024 px.
+- Turn 3: the guide's dark theme, as in turn 2. No axe, no keyboard walk and no screen reader.
+
