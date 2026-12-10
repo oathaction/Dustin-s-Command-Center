@@ -1098,6 +1098,35 @@
    "under_16_mb": 580213,
    "chapters_moved": {},
    "parts_moved": {}
+  },
+  {
+   "time": "2026-12-10T17:12:47Z",
+   "label": "mid-build weigh-in, after EA's atlas and B38",
+   "commit": "d6d4bc1c",
+   "exit": 1,
+   "warnings": 112,
+   "rules": 466,
+   "specimens_placed": 889,
+   "page_bytes": 15556984,
+   "net_bytes": 156831,
+   "under_16_mb": 443016,
+   "chapters_moved": {
+    "01": 287,
+    "02": 186,
+    "08": 455,
+    "12": 217,
+    "14": 145,
+    "16": 708,
+    "17": 911,
+    "18": 6366,
+    "20": 42616,
+    "21": 31260,
+    "22": 37,
+    "23": 27054,
+    "24": 27092,
+    "26": -137
+   },
+   "parts_moved": {}
   }
  ]
 }

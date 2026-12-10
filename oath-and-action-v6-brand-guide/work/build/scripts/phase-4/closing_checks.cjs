@@ -193,7 +193,11 @@ async function theme(page, where) {
   return { theme: 'walked', via, tabs_from_the_control_before: presses, chosen: now, after_reload: after };
 }
 
-// 9: every reference by id finds its element (R10.2). Runs in the page, so an id a script makes counts
+// 9: every reference by id finds its element (R10.2). Runs in the page, so an id a script makes counts.
+// A paint's url(#id) is read wherever it stands: in an attribute, in an element's own style, and in a style sheet's rule
+// when the rule's selector matches something on the page (a rule that matches nothing draws nothing). A link to a place
+// on the page and an ARIA or form reference are read outside the guide's page frames alone: a frame is a picture, inert
+// and hidden from assistive technology, and its links lead nowhere by design.
 async function refs(page, where) {
   const bad = await page.evaluate(() => {
     const out = [];
@@ -201,14 +205,22 @@ async function refs(page, where) {
     const IDREFS = /^(aria-(labelledby|describedby|controls|owns|details|errormessage|flowto|activedescendant)|headers|list|form)$/;
     const urls = (v, at) => { for (const m of String(v).matchAll(/url\(\s*["']?#([^)"'\s]+)["']?\s*\)/g)) if (!has(m[1])) out.push(`url(#${m[1]}) in ${at}`); };
     for (const e of document.querySelectorAll('*')) {
+      const picture = !!e.closest('[inert], [data-oa-picture]');
       for (const a of e.attributes) {
         const n = a.name, v = a.value;
+        if (v.includes('url(')) urls(v, `${n} on ${e.tagName.toLowerCase()}`);
+        if (picture) continue;
         if (IDREFS.test(n) || (n === 'for' && (e.tagName === 'LABEL' || e.tagName === 'OUTPUT'))) { for (const id of v.split(/\s+/).filter(Boolean)) if (!has(id)) out.push(`${n}="${id}" on ${e.tagName.toLowerCase()}`); }
-        else if ((n === 'href' || n === 'xlink:href') && v.length > 1 && v[0] === '#' && v !== '#top') { if (!has(v.slice(1))) out.push(`${n}="${v}" on ${e.tagName.toLowerCase()}`); }
-        if (v.includes('url(')) urls(v, n);
+        else if ((n === 'href' || n === 'xlink:href') && v.length > 1 && v[0] === '#' && v !== '#top' && e.tagName.toLowerCase() !== 'use') { if (!has(v.slice(1))) out.push(`${n}="${v}" on ${e.tagName.toLowerCase()}`); }
       }
-      if (e.tagName === 'STYLE' && e.textContent.includes('url(#')) urls(e.textContent, 'a style element');
+      // a drawing's <use> is read in a picture too: it draws
+      if (e.tagName.toLowerCase() === 'use') { const h = e.getAttribute('href') || e.getAttribute('xlink:href') || ''; if (h[0] === '#' && !has(h.slice(1))) out.push(`use href="${h}"`); }
     }
+    const rules = (list) => { for (const r of list) { try {
+      if (r.cssRules && r.cssRules.length && !r.selectorText) { rules(r.cssRules); continue; }
+      if (r.selectorText && r.cssText.includes('url(') && /url\(\s*["']?#/.test(r.cssText)) { let hit = false; try { hit = !!document.querySelector(r.selectorText); } catch (e) { hit = true; } if (hit) urls(r.cssText, `the rule ${r.selectorText.slice(0, 60)}`); }
+    } catch (e) { /* a sheet the page may not read */ } } };
+    for (const s of document.styleSheets) { try { rules(s.cssRules); } catch (e) { /* the same */ } }
     return out;
   });
   if (bad.length) fail(where, `${bad.length} reference(s) by id find no element: ${[...new Set(bad)].slice(0, 6).join('; ')}`);

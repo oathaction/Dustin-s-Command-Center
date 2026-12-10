@@ -21,6 +21,7 @@ Started 15:49 UTC. Paths that start with `work/` are relative to the project fol
   2. The editor's answers to Requests 1, 3, 4 and 5, and the recipes (S55).
   3. The design director's look at the four nearest forms (Requests, for the design director).
   4. EM's `inside: true` on the graphics-safe layer (ES-C0), which is the last step of FE13-17's second part.
+- 17:12 UTC: chapter 23's social applications built once more with the renderers as they now stand (A30 to A37, then A39, A40, A41 and A43; 0 faults), since `social.mjs` and `kit-frame.mjs` changed after the first build (the carousel type, `key_at`). Every file under `work/build/exports/` kept its SHA-256 through that rebuild, the manifest and the PDF among them, and the generator ran after it. A38 I left to EM, whose words for it are coming; its plate reads `kit-frame.mjs` and is older than it until EM builds.
 - 17:00 UTC: **bytes, said at once (rule 11).** Chapter 23's frames grew by 22,389 bytes of markup in the kit's plates (A35 alone 10,932: eleven frames, each with the wordmark, the new band, the caret or the step), against the findings' estimates of "no new plate". The plate files show +51,972 because each also holds its own copy of the wordmark's symbol (27,536 bytes), which the page carries once and already carried for A37. The generator's two files grew 1,379. The row is under Measures.
 
 ## Contracts
@@ -131,6 +132,7 @@ Mine and the same, each named by a decision that might have moved it and did not
 ## Tested
 
 - **The kit's real builds, under the lock, each at 0 faults:** A30 to A37 (started at 16:54 UTC), A38 to A43 (done by 16:55), A40 again after photo 2's foot (done by 16:58), A22 to A29 (between 17:01 and 17:08). Chapter 23's generator before, between and after; chapter 22's before and after; chapter 23's a third time after chapter 22's kit build. Rule 05.1 judged on every card, slide, square, photo and page that says `judge`: the lowest Newsprint share is the LinkedIn card's 60.3 percent; slide 6, with the wordmark and the place words on one row, reads 65.8.
+- **The rebuild with the final renderers** (17:12 UTC): all 205 files under `work/build/exports/` by SHA-256 before and after; none moved.
 - **The exports,** with `apply_export_compare.py` against the starting commit: my 31 moved files, each inside the region its decision names (the table above), and my other exports the same. The three 375 px email pictures by my own compare, aligned at the top and at the foot.
 - **A01, the approved sample card:** its markup, style and overlay layers from today's `social-post.mjs` equal those from the starting commit's, string for string (the starting file rebuilt from `git diff f2c641cf`).
 - **FE13-17, the legend line:** A33's `linkedin-feed` takes one line for two notes and A37's `linkedin-card` two for three; A32's, A39's and A41's frames, one line a note, build as before.
