@@ -384,7 +384,7 @@ of the chapter's generator (it records each plate's hash):
 | 20 | `oa-app.mjs build A04 A05 A06 A07 A08 A09 A10` |
 | 21 | `oa-app.mjs build A11 A12 A13 A14 A15 A16 A17 A18 A19 A20` |
 | 22 | `oa-app.mjs build A22 A23 A25 A26 A27 A28 A29` |
-| 23 | `oa-chart.mjs build s95 --grounds newsprint --no-sweep --out $TMPDIR/oa-chart-s95` first (A34 copies its PNGs), then `oa-app.mjs build A30 A31 A32 A33 A34 A35 A36 A37` and `oa-app.mjs build A38 A39 A40 A41 A43` |
+| 23 | `python3 -I work/build/scripts/apply/apply2_dv_s95_placed.py work/build/chart-kit/specs/s95.json $TMPDIR/oa-chart-s95-placed/s95.json`, then `oa-chart.mjs build $TMPDIR/oa-chart-s95-placed/s95.json --grounds newsprint --no-sweep --out $TMPDIR/oa-chart-s95` (A34 copies its PNGs, the chart kit's own drawing of S95's card as the kit places it, its title one step smaller on the portrait; clear `$TMPDIR/oa-chart-s95/s95/` first), then `oa-app.mjs build A30 A31 A32 A33 A34 A35 A36 A37` and `oa-app.mjs build A38 A39 A40 A41 A43` |
 | 24 | `oa-app.mjs build A44 A03` (the generator `phase4_ch24_build.py` before and after) |
 | 25 | `oa-app.mjs build A45 A46 A47 A48 A49` (the generator `phase4_ch25_build.py` before and after) |
 
@@ -458,7 +458,7 @@ shown" and "Invented" are used as chapter 01's own log uses them.
 | A33, one-figure card on Threads | States with a minimum wage above the federal $7.25 (chart S84) | Work, pay and bargaining power | 50 states and DC, none named | Every region | State | No reform shown |
 | A33, one-figure card on LinkedIn | Where 2024 House campaigns' money came from (chart S76) | Money, lobbying and influence | None named | National | Federal | No reform shown |
 | A34, chart card on Instagram | State imprisonment rates at the end of 2023 (chart S95) | Checks on power and equal justice | 50 states; names Massachusetts and Mississippi | Every region; names the Northeast and the South | State | No reform shown |
-| A35, six slides and X's four squares | S. 146, the TAKE IT DOWN Act, from bill to law (chart S62) | News, records and public information | None named | National | Federal | Both parties: the Senate passed it by unanimous consent and the House 409 to 2 |
+| A35, six slides and X's four squares | S. 146, titled the TAKE IT DOWN Act, from bill to law (chart S62) | News, records and public information | None named | National | Federal | Both parties: the Senate passed it by unanimous consent and the House 409 to 2 |
 | A36, Instagram story | A34's example (chart S95) | Checks on power and equal justice | 50 states; names Massachusetts and Mississippi | Every region; names the Northeast and the South | State | No reform shown |
 | A37, link cards | Applications to start a business, 2019 to 2025 (chart S24) | Competition and market power | 50 states and DC; names Wyoming | Every region; names the West | None: businesses, counted by state | No reform shown |
 | A38, video frames | A21's example (chart S04) | Taking part, trust and shared norms | None named | National | Federal elections | No reform shown |

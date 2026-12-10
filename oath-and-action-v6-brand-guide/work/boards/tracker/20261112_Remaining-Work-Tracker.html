@@ -1,10 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edition 06 Work Tracker</title>
+<meta name="claude:search" content="A private progress tracker for a brand guide rebuild. It lists every working chat by phase with its status, what it ends with, its notes, and a recommended model and effort setting for each chat still to run. A summary at the top counts the chats done and the chats left. The reader ticks a chat when it is done.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one reading column; a summary band, then the chats in build order, grouped by phase. */
+/* Layout: one reading column; a summary band with what is left, then every chat in build order, grouped by phase.
+   Each chat is a two-column row: the tick box at the left, and every line of the chat (name, work, ending, model and
+   effort, notes) in the wide column at the right. */
 :root {
   --ground: #DCD9D2;      /* Newsprint */
   --surface: #E8E6E0;
@@ -18,6 +26,9 @@
   --focus: #1F2D5A;
   --display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -31,16 +42,22 @@
   --done: #828A9D; --active: #6FA39A; --decide: #E63946; --track: #323438; --focus: #DCD9D2;
   color-scheme: dark;
 }
-body { background: var(--ground); color: var(--ink); font: 400 15px/1.5 var(--text); }
+*, *::before, *::after { box-sizing: inherit; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 15px/1.5 var(--text); }
+a { color: inherit; text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .page { max-width: 860px; margin: 0 auto; padding-block: 32px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .kicker { font: 600 12px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
 h1 { font: 800 clamp(28px, 6vw, 40px)/1.05 var(--display); letter-spacing: -.01em; margin: 0 0 10px; text-wrap: balance; }
-.lede { margin: 0; max-width: 60ch; color: var(--ink-2); }
+.lede { margin: 0; max-width: 62ch; color: var(--ink-2); }
 .summary { margin-top: 28px; padding: 20px; background: var(--surface); border-radius: 6px; display: grid; gap: 16px; }
-.counts { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+.counts { display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: baseline; }
 .big { font: 800 34px/1 var(--display); font-variant-numeric: tabular-nums; }
-.big small { font: 600 15px/1 var(--text); color: var(--ink-2); margin-left: 6px; }
+.big small { font: 600 15px/1.2 var(--text); color: var(--ink-2); margin-left: 6px; }
+.likely { margin: 0; color: var(--ink-2); max-width: 70ch; }
 .stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .stat b { font: 600 13px/1.3 var(--text); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
 .stat span { font-weight: 500; }
@@ -51,48 +68,70 @@ h1 { font: 800 clamp(28px, 6vw, 40px)/1.05 var(--display); letter-spacing: -.01e
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .next { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
+.left h2 { font: 800 18px/1.2 var(--display); margin: 0 0 4px; }
+.left p.how { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); max-width: 78ch; }
+ol.todo { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+ol.todo li { display: grid; grid-template-columns: 1fr; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+ol.todo .t-name { font-weight: 600; }
+ol.todo .t-work { color: var(--ink-2); font-size: 14px; min-width: 0; }
+ol.todo .t-run { font-size: 14px; font-weight: 500; white-space: nowrap; }
+@media (min-width: 640px) {
+  ol.todo li { grid-template-columns: 9.5em minmax(0, 1fr) 11.5em; align-items: baseline; }
+  ol.todo .t-run { text-align: right; }
+}
 .phase { margin-top: 36px; }
 .phase-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
   border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
 .phase-head h2 { font: 800 20px/1.2 var(--display); margin: 0; }
 .phase-head p { margin: 0; color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
 ol.items { list-style: none; margin: 0; padding: 0; }
-.item { display: grid; grid-template-columns: 28px 1fr; gap: 4px 12px; padding: 14px 0 14px 10px; border-bottom: 1px solid var(--rule);
-  border-left: 3px solid transparent; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding: 14px 0 14px 10px;
+  border-bottom: 1px solid var(--rule); border-left: 3px solid transparent; }
+.item > * { grid-column: 2; min-width: 0; }
+.item > .box { grid-column: 1; grid-row: 1 / span 8; padding-top: 2px; }
 .item.active { border-left-color: var(--active); }
-.item .box { grid-row: 1 / span 3; padding-top: 2px; }
 .item input { width: 20px; height: 20px; margin: 0; accent-color: var(--done); cursor: pointer; }
 .item input:disabled { cursor: default; }
 .item input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.line1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.line1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .chat { font: 600 13px/1.3 var(--text); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
 .pill { font: 600 12px/1 var(--text); padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
 .pill.active { background: var(--active); color: #FFFFFF; }
 .pill.done { border: 1px solid var(--done); color: var(--done); }
-.work { margin: 0; min-width: 0; }
-.ends { margin: 0; font-size: 14px; color: var(--ink-2); min-width: 0; }
+.pill.yours { border: 1px solid var(--ink-2); color: var(--ink-2); }
+.work { margin: 0; max-width: 72ch; }
+.ends { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 72ch; }
 .ends.decide::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--decide);
   margin-right: 8px; vertical-align: 1px; }
 .ends.decide strong { color: var(--ink); font-weight: 600; }
-.note { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); font-style: italic; }
+.run { margin: 2px 0 0; font-size: 14px; max-width: 72ch; }
+.run b { font: 600 12px/1.3 var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-right: 6px; }
+.run .set { font-weight: 600; }
+.run .why { color: var(--ink-2); }
+.note { margin: 6px 0 0; padding: 10px 12px; background: var(--surface); border-radius: 4px; font-size: 13.5px; line-height: 1.55;
+  color: var(--ink-2); max-width: 72ch; overflow-wrap: anywhere; }
+.note b { display: block; font: 600 11px/1.3 var(--text); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
 .item.done .work { color: var(--ink-2); }
 .status-msg { margin-top: 28px; padding: 16px; border: 1px dashed var(--rule); border-radius: 6px; color: var(--ink-2); }
-.foot { margin-top: 32px; font-size: 13px; color: var(--ink-2); }
+.foot { margin-top: 32px; font-size: 13px; color: var(--ink-2); max-width: 78ch; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   background: var(--ink); color: var(--ground); padding: 8px 14px; border-radius: 4px; font-size: 14px; }
 @media (max-width: 480px) { .summary { padding: 16px; } .big { font-size: 28px; } }
 @media (prefers-reduced-motion: no-preference) { .seg { transition: background-color .2s; } }
 </style>
-
+</head>
+<body>
 <main class="page">
   <p class="kicker">Oath &amp; Action · Edition 06 brand guide</p>
   <h1>Edition 06 Work Tracker</h1>
-  <p class="lede">Every chat left in the rebuild, in the order the studio runs them. Tick a chat when it is done; each chat's closing step also updates this page.</p>
+  <p class="lede">Every chat since Phase 3 began, in the order the studio runs them, with the fresh-eyes review and its apply chats in a group of their own. Phases 0 to 2 were finished before this tracker started. Tick a chat when it is done; each chat's closing step also updates this page.</p>
 
   <section class="summary" aria-label="Progress">
     <div class="counts">
       <div class="big" id="done-count">0<small id="done-of">of 0 chats done</small></div>
+      <div class="big" id="left-count">0<small id="left-of">chats left on the plan</small></div>
     </div>
+    <p class="likely" id="likely" hidden></p>
     <div class="bar" id="bar" role="img" aria-label="Progress by chat"></div>
     <div class="legend" aria-hidden="true">
       <span><i style="background:var(--done)"></i>Done</span>
@@ -104,9 +143,14 @@ ol.items { list-style: none; margin: 0; padding: 0; }
       <div class="stat"><b>Up next</b><span id="next-up">Loading</span></div>
       <div class="stat"><b>Your next decision</b><span id="next-decision">Loading</span></div>
     </div>
+    <div class="left" id="left" hidden>
+      <h2>What is left, and what to run it on</h2>
+      <p class="how" id="how"></p>
+      <ol class="todo" id="todo"></ol>
+    </div>
   </section>
 
-  <div id="status" class="status-msg">The plan loads from the tracker's store. It lists each remaining chat by phase, with what the chat ends with.</div>
+  <div id="status" class="status-msg">The plan loads from the tracker's store. It lists each chat by phase, with what the chat ends with.</div>
   <div id="phases"></div>
   <p class="foot" id="foot"></p>
 </main>
@@ -118,6 +162,13 @@ ol.items { list-style: none; margin: 0; padding: 0; }
   var $ = function (id) { return document.getElementById(id); };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  // A note's web addresses become links; the words around them stay plain text.
+  function linked(s) {
+    return esc(s).replace(/https:\/\/[^\s<>"]+/g, function (u) {
+      var tail = ''; while (/[.,;:)]$/.test(u)) { tail = u.slice(-1) + tail; u = u.slice(0, -1); }
+      return '<a href="' + u + '">' + u + '</a>' + tail;
+    });
+  }
   function fmtDate(d) {
     if (!d) return '';
     var p = String(d).split('-'); if (p.length !== 3) return d;
@@ -126,39 +177,62 @@ ol.items { list-style: none; margin: 0; padding: 0; }
   }
   function today() { var n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
   function toast(t) { var el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2600); }
+  function runText(i) { return i.model ? esc(i.model) + (i.effort ? ' · ' + esc(i.effort) + ' effort' : '') : ''; }
 
   function render() {
     var list = items.slice().sort(function (a, b) { return a.order - b.order; });
-    var n = list.length, done = list.filter(function (i) { return i.status === 'done'; }).length;
+    // A row marked "yours" is Dustin's own work between chats: it is listed, and it is not counted as a chat.
+    var chats = list.filter(function (i) { return !i.yours; });
+    var n = chats.length, done = chats.filter(function (i) { return i.status === 'done'; }).length, left = n - done;
     $('done-count').firstChild.nodeValue = done;
     $('done-of').textContent = 'of ' + n + ' chats done';
+    $('left-count').firstChild.nodeValue = left;
+    $('left-of').textContent = left === 1 ? 'chat left on the plan' : 'chats left on the plan';
+    var likely = $('likely');
+    if (meta && meta.remaining_note && left) { likely.textContent = meta.remaining_note; likely.hidden = false; } else { likely.hidden = true; }
     var bar = $('bar'); bar.style.setProperty('--n', Math.max(n, 1)); bar.innerHTML = '';
     bar.setAttribute('aria-label', done + ' of ' + n + ' chats done');
-    list.forEach(function (i) { var s = document.createElement('span'); s.className = 'seg ' + (i.status || 'todo'); s.title = i.chat + ': ' + (i.status === 'done' ? 'done' : i.status === 'active' ? 'in progress' : 'not started'); bar.appendChild(s); });
-    var nx = list.filter(function (i) { return i.status !== 'done'; })[0];
+    chats.forEach(function (i) { var s = document.createElement('span'); s.className = 'seg ' + (i.status || 'todo'); s.title = i.chat + ': ' + (i.status === 'done' ? 'done' : i.status === 'active' ? 'in progress' : 'not started'); bar.appendChild(s); });
+    var open = list.filter(function (i) { return i.status !== 'done'; });
+    var nx = open[0];
     $('next-up').textContent = nx ? nx.chat + ': ' + nx.work : 'Every chat is done.';
-    var nd = list.filter(function (i) { return i.status !== 'done' && i.decision; })[0];
+    var nd = open.filter(function (i) { return i.decision; })[0];
     $('next-decision').textContent = nd ? nd.chat + ': ' + nd.ends_with : 'None left.';
+
+    var leftBox = $('left'), todo = $('todo'); todo.innerHTML = '';
+    leftBox.hidden = !open.length;
+    $('how').textContent = meta && meta.model_note ? meta.model_note : '';
+    open.forEach(function (i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="t-name">' + esc(i.chat) + (i.status === 'active' ? ' <span class="pill active">In progress</span>' : '') + '</span>' +
+        '<span class="t-work">' + esc(i.short || i.work) + '</span>' +
+        '<span class="t-run">' + (runText(i) || 'Not set') + '</span>';
+      todo.appendChild(li);
+    });
 
     var host = $('phases'); host.innerHTML = '';
     var ph = phases.slice().sort(function (a, b) { return a.order - b.order; });
     ph.forEach(function (p) {
       var rows = list.filter(function (i) { return String(i.phase) === String(p.key); });
       if (!rows.length) return;
-      var pd = rows.filter(function (i) { return i.status === 'done'; }).length;
+      var counted = rows.filter(function (i) { return !i.yours; });
+      var pd = counted.filter(function (i) { return i.status === 'done'; }).length;
       var sec = document.createElement('section'); sec.className = 'phase';
-      sec.innerHTML = '<div class="phase-head"><h2>' + esc(p.name) + '</h2><p>' + pd + ' of ' + rows.length + ' done · estimate ' + esc(p.estimate) + '</p></div>';
+      sec.innerHTML = '<div class="phase-head"><h2>' + esc(p.name) + '</h2><p>' + pd + ' of ' + counted.length + ' done · estimate ' + esc(p.estimate) + '</p></div>';
       var ol = document.createElement('ol'); ol.className = 'items';
       rows.forEach(function (i) {
         var li = document.createElement('li'); li.className = 'item ' + (i.status || 'todo');
         var id = 'chk-' + i.id;
         var pill = i.status === 'active' ? '<span class="pill active">In progress</span>' : i.status === 'done' ? '<span class="pill done">Done' + (i.done_on ? ' ' + esc(fmtDate(i.done_on)) : '') + '</span>' : '';
+        if (i.yours) pill += '<span class="pill yours">Your own sessions</span>';
+        var run = runText(i);
         li.innerHTML =
           '<div class="box"><input type="checkbox" id="' + id + '"' + (i.status === 'done' ? ' checked' : '') + (canWrite ? '' : ' disabled') + ' aria-label="Mark ' + esc(i.chat) + ' done"></div>' +
           '<div class="line1"><label class="chat" for="' + id + '">' + esc(i.chat) + '</label>' + pill + '</div>' +
           '<p class="work">' + esc(i.work) + '</p>' +
           '<p class="ends' + (i.decision ? ' decide' : '') + '">' + (i.decision ? '<strong>Your decision:</strong> ' : 'Ends with: ') + esc(i.ends_with) + '</p>' +
-          (i.note ? '<p class="note">' + esc(i.note) + '</p>' : '');
+          (run ? '<p class="run"><b>Run on</b><span class="set">' + run + '</span>' + (i.model_note ? '<span class="why">. ' + esc(i.model_note) + '</span>' : '') + '</p>' : '') +
+          (i.note ? '<p class="note"><b>Notes</b>' + linked(i.note) + '</p>' : '');
         li.querySelector('input').addEventListener('change', function (e) { setDone(i, e.target.checked, e.target); });
         ol.appendChild(li);
       });
@@ -204,3 +278,5 @@ ol.items { list-style: none; margin: 0; padding: 0; }
   start();
 })();
 </script>
+</body>
+</html>

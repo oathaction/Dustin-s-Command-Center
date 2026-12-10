@@ -1820,9 +1820,10 @@
 .ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
 .ws .ws-trk-w ol{margin:0;padding-left:1.4em}
 .ws .ws-trk-w ol+p{margin-top:8px !important}
-/* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
-   system's ground; these three take the system's text color there */
-@media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
+/* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
+   system's ground; these three take the system's text color there. An svg also keeps a ground of its own, so the seam
+   arrow's Charcoal box takes the system's ground with them */
+@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
 .ws[data-oa-theme="dark"] .ws-cell,:where(:root[data-oa-theme="dark"]) .ws:not([data-oa-theme]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}@media (prefers-color-scheme: dark){:root:not([data-oa-theme="light"]) .ws:not([data-oa-theme="light"]) .ws-cell{box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)}}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{font-family:var(--oa-type-label-font-family);font-style:var(--oa-type-label-font-style);font-weight:var(--oa-type-label-font-weight);font-size:var(--oa-type-label-font-size);line-height:var(--oa-type-label-line-height);letter-spacing:var(--oa-type-label-letter-spacing);text-transform:var(--oa-type-label-text-transform);font-variant-numeric:var(--oa-type-label-font-variant-numeric);color:var(--oa-color-text-secondary);margin-bottom:8px !important}

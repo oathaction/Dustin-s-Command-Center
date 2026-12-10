@@ -3,7 +3,7 @@
  "type": "web-site",
  "title": "Oath & Action | A country that answers to its people.",
  "css": "web-site.css",
- "written": "2026-12-10T16:46:52.380Z",
+ "written": "2026-12-10T16:59:30.090Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "words": {
   "generator": "work/build/scripts/phase-4/phase4_ch20_build.py",
@@ -674,7 +674,7 @@
   "work/build/app-kit/oa-app.mjs": "35691e7588d4971cac10fe02c0915a6a9ce43fa2a5aa46b1cd181b3efc3af3ee",
   "work/build/app-kit/renderers/site-parts.mjs": "f5cf7879f60e04a28498473f3a2c7f65000d44d06691d7a88e162191e28943e6",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
-  "work/build/app-kit/renderers/web-site.mjs": "c973fa5743bdc42a00a0df57cfdb18c026f6465943f8686de4e2d531c054fa2a",
+  "work/build/app-kit/renderers/web-site.mjs": "0006f8af603731c1e2e3a112322e4a205981033e1c35cd29930cfc60f0889395",
   "work/build/app-kit/specs/a06-web-home.json": "c38d9f5ab9e578f757b533b544a730354678b068685e7e07f94314a207371a49",
   "work/build/assets/fonts/20261111_Font-Manifest.json": "a52c1f63e0beeace22c8e674b624de0184073b45434bbecb942aaedc191788df",
   "work/build/assets/fonts/inter-tight/20261111_Inter-Tight-Latin-Ext.woff2": "27877a44778f7b27708859516c9d9868325a2b185ae3e5bd0f3401861eb5e270",

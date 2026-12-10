@@ -280,12 +280,22 @@ _B = lambda px: f'{px} px, B {px * 0.58:.1f} px tall: '
 
 # The post (A26): its typed title is the share image's headline (Rules 22.4 and 22.7). CE1 (chat 14b, the editor): a plain
 # headline from S28's subject and period, since no rule a reader could look up opens it (Rule 02.27)
-_POST_TITLE = 'Civic groups with paid staff, 1998 to 2023'
+# Apply 2 (B23, FE9-07; the research lead's F7, row 7.2): the title states the finding S28's own title holds, and the
+# subtitle gives the two counts, read from S28's data with a stop, never typed
+_POST_TITLE = 'Civic groups with paid staff had almost a quarter fewer locations in 2023 than in 1998'
+_CIVIC = {r['year']: int(r['establishments'])
+          for r in __import__('csv').DictReader(open(ROOT / 'work/build/data/census-cbp-civic-organizations.csv'))}
+if (_CIVIC['1998'], _CIVIC['2023']) != (32054, 24698) or not 0.20 < 1 - _CIVIC['2023'] / _CIVIC['1998'] < 0.25:
+    raise SystemExit('census-cbp-civic-organizations.csv: the 1998 and 2023 counts moved; reread the post’s title and subtitle')
+_POST_SUBTITLE = (f'The Census Bureau counted {_CIVIC["1998"]:,} locations in 1998 and {_CIVIC["2023"]:,} in 2023, and its '
+                  'count leaves out groups run by volunteers alone.')
 _POST_KICKER = 'Explainer · Taking part'
 _POST_HEAD = 'What AmeriCorps asks the groups that apply'
 _POST_ASK = 'Comment to ' + STEP['agency'] + ' at Regulations.gov'
 # The email (A29)
-_EMAIL_HEADLINE = 'Newspaper publishers employed fewer than a quarter as many people in 2023 as in 1998'
+# Apply 2 (FE3-19; F7 row 7.1): the headline as a count of people, the difference of S29's two counts, never typed
+_EMAIL_HEADLINE = (f'Newspaper publishers employed {int(PAPERS_1998.replace(",", "")) - int(PAPERS_2023.replace(",", "")):,} '
+                   'fewer people in 2023 than in 1998')
 _EMAIL_STEP = ('Send your comment to the FDA through Regulations.gov by ' + DOCKET['closes'] + ', and include the docket '
                'number, ' + DOCKET['docket'] + '.')
 _EMAIL_ASK = 'Comment at Regulations.gov'
@@ -299,9 +309,14 @@ _PILLARS = ('Our work follows four pillars in order: Explain, Track, Connect and
 _S20_MARGIN = _S20_NOTES[0].split('. ')[0] + '.'
 if _S20_MARGIN != 'The rise for householders under 35 passes its margin of error, about 0.8 points at 90 percent confidence.':
     raise SystemExit('s20.json: note 1 no longer opens on the rise’s margin of error; reread the welcome emails’ words')
+# Apply 2 (FE3-16; F7 row 7.6): the finding stands as its own paragraph and ends on S20's own gloss of a margin of error,
+# the second sentence of its first note, word for word; the note on the start year and the source line make a second
+_S20_GLOSS = _S20_NOTES[0].split('. ')[1] + '.'
+if _S20_GLOSS != 'A margin of error is the range around a survey figure that sampling allows.':
+    raise SystemExit('s20.json: note 1 no longer glosses a margin of error in its second sentence; reread the welcome emails’ words')
 _WELCOME_FINDING = ('Every explainer starts from a public record and names it. One of our charts finds that '
-                    + WELCOME_CHART['title'][0].lower() + WELCOME_CHART['title'][1:] + ' ' + _S20_MARGIN + ' '
-                    + _S20_NOTES[1] + ' ' + WELCOME_CHART['source'])
+                    + WELCOME_CHART['title'][0].lower() + WELCOME_CHART['title'][1:] + ' ' + _S20_MARGIN + ' ' + _S20_GLOSS)
+_WELCOME_NOTE = _S20_NOTES[1] + ' ' + WELCOME_CHART['source']
 
 
 def _email_alt(w, mode):
@@ -394,8 +409,7 @@ PAGES = {
     },
     'A26': {
         'title': _POST_TITLE,
-        'subtitle': 'The Census Bureau counted almost a quarter fewer locations of civic and social organizations with '
-                    'paid staff in 2023 than in 1998, and its count leaves out groups run by volunteers alone.',
+        'subtitle': _POST_SUBTITLE,
         'kicker': _POST_KICKER,
         'lead': ['The industry codes the Census Bureau uses define civic and social organizations as groups that promote '
                  '“the civic and social interests of their members”, such as alumni associations, parent-teacher '
@@ -463,7 +477,7 @@ PAGES = {
         'free': {
             'subject': 'Welcome to Oath & Action',
             'heading': 'Welcome to Oath & Action',
-            'body': [PROMISE, _PILLARS, _WELCOME_FINDING, _WELCOME_STEP],
+            'body': [PROMISE, _PILLARS, _WELCOME_FINDING, _WELCOME_NOTE, _WELCOME_STEP],
             'signoff': TAGLINE,
         },
         'imported': {
@@ -471,7 +485,7 @@ PAGES = {
             'heading': 'You signed up for Oath & Action, and our emails now come from Substack',
             'body': ['You gave us your email address at {{signup_place}}, so we added you to this list. The '
                      'Unsubscribe link at the foot of every email takes you off it.',
-                     PROMISE, _PILLARS, _WELCOME_FINDING, _WELCOME_STEP],
+                     PROMISE, _PILLARS, _WELCOME_FINDING, _WELCOME_NOTE, _WELCOME_STEP],
             'signup_place': 'a public meeting in Alder County',
             'signoff': TAGLINE,
         },
@@ -846,7 +860,7 @@ R['22.6'] = {
 }
 R['22.7'] = {
     'title': 'Keep the share image’s words inside the centered square that each crop in Substack’s lists keeps.',
-    'rule': ['Set the kicker and the post’s title inside the centered 630 by 630 px square of the 1,200 by 630 px share '
+    'rule': ['Set the kicker and the post’s title, or a shorter form of it that names the same subject, inside the centered 630 by 630 px square of the 1,200 by 630 px share '
              'image, with the wordmark and the 96 px sign-off on a Charcoal foot band. Leave the focal point at the '
              'center. Substack cuts the picture to a square, a 16:9 and a 3:2 for its own lists, and each keeps that '
              'square whole.',
@@ -858,7 +872,7 @@ R['22.7'] = {
     'specs': [('Size', '1,200 by 630 px'),
               ('Safe square', 'The centered 630 by 630 px; every word and mark 24 px inside it'),
               ('Kicker', '40 px'),
-              ('Headline', 'The post’s title in the section style at 80 px, three lines at most; a hinge headline breaks '
+              ('Headline', 'The post’s title, or a shorter form that names the same subject, in the section style at 80 px, three lines at most; a hinge headline breaks '
                            'at B, each phrase whole, B with its keyline on Newsprint'),
               ('Foot band', 'Charcoal, 186 px, with the wordmark at the left and the 96 px sign-off 24 px inside the '
                             'square’s right side'),

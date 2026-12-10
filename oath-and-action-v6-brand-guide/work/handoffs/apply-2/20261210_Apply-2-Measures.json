@@ -163,7 +163,21 @@
   "work/build/app-kit/plates/video-frame.css": 3750,
   "work/build/guide/specimens/manifest-tokens.json": 10996,
   "work/build/guide/specimens/s-18-06-anatomy.html": 11526,
-  "work/build/guide/specimens/s-18-14-anatomy.html": 4514
+  "work/build/guide/specimens/s-18-14-anatomy.html": 4514,
+  "work/build/guide/chapters/23-social-and-video.json": 80393,
+  "work/build/guide/specimens/manifest-social.json": 36505,
+  "work/build/app-kit/plates/a30.json": 21947,
+  "work/build/app-kit/plates/a31.json": 25657,
+  "work/build/app-kit/plates/a32.json": 78160,
+  "work/build/app-kit/plates/a33.json": 42492,
+  "work/build/app-kit/plates/a34.json": 67162,
+  "work/build/app-kit/plates/a35.json": 99256,
+  "work/build/app-kit/plates/a36.json": 27604,
+  "work/build/app-kit/plates/a37.json": 28763,
+  "work/build/app-kit/plates/a39.json": 44077,
+  "work/build/app-kit/plates/a40.json": 74931,
+  "work/build/app-kit/plates/a41.json": 30385,
+  "work/build/app-kit/plates/a43.json": 52143
  },
  "rows": [
   {
@@ -842,6 +856,74 @@
      "path": "work/build/app-kit/plates/a21.json",
      "before": 72325,
      "after": 71316
+    }
+   ]
+  },
+  {
+   "time": "2026-12-10T17:00:14Z",
+   "owner": "ES",
+   "label": "B04, B05, B08, B23, FE9-12, FE9-14, FE4-08, FE9-03, FE4-11, FE4-14, FE12-05, FE13-17 (chapter 23: the generator's files and the kit's plates A30 to A37, A39 to A41, A43)",
+   "bytes": 51972,
+   "files": [
+    {
+     "path": "work/build/guide/chapters/23-social-and-video.json",
+     "before": 79160,
+     "after": 80393
+    },
+    {
+     "path": "work/build/guide/specimens/manifest-social.json",
+     "before": 36359,
+     "after": 36505
+    },
+    {
+     "path": "work/build/app-kit/plates/a31.json",
+     "before": 21273,
+     "after": 25657
+    },
+    {
+     "path": "work/build/app-kit/plates/a32.json",
+     "before": 71072,
+     "after": 78160
+    },
+    {
+     "path": "work/build/app-kit/plates/a33.json",
+     "before": 36570,
+     "after": 42492
+    },
+    {
+     "path": "work/build/app-kit/plates/a34.json",
+     "before": 67186,
+     "after": 67162
+    },
+    {
+     "path": "work/build/app-kit/plates/a35.json",
+     "before": 83911,
+     "after": 99256
+    },
+    {
+     "path": "work/build/app-kit/plates/a36.json",
+     "before": 23707,
+     "after": 27604
+    },
+    {
+     "path": "work/build/app-kit/plates/a37.json",
+     "before": 28825,
+     "after": 28763
+    },
+    {
+     "path": "work/build/app-kit/plates/a39.json",
+     "before": 38894,
+     "after": 44077
+    },
+    {
+     "path": "work/build/app-kit/plates/a40.json",
+     "before": 70974,
+     "after": 74931
+    },
+    {
+     "path": "work/build/app-kit/plates/a43.json",
+     "before": 47240,
+     "after": 52143
     }
    ]
   }

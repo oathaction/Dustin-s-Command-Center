@@ -249,7 +249,15 @@ export function key_layers(layers, o) {
     // CR-2: first a place clear of every layer as well; where a crowded frame has none, the old rule (clear of words, marks
     // and other keys), since the chip draws last and covers a line under it
     let at = null;
-    for (const strict of o.clear_layers ? [true, false] : [false]) {
+    // Apply 2 (Engineer M's request, the wide chart frame with the question, Spec 9.1): a layer may name its key's place
+    // (key_at: [x, y], in the view's px). It is taken whenever the chip there lies inside the frame and is clear of every
+    // word, mark and other key, whatever line it meets, since the chip draws last; else the places below are tried as
+    // before. No layer names one unless its renderer says so
+    if (Array.isArray(L0.key_at)) {
+      const [x, y] = L0.key_at;
+      if (x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r)) && !chips.some((c) => meets([x, y, cw, ch], c, m))) at = [x, y];
+    }
+    if (!at) for (const strict of o.clear_layers ? [true, false] : [false]) {
       const ok = ([x, y]) => x >= 0 && y >= 0 && x + cw <= o.W && y + ch <= o.H && !avoid.some((r) => meets([x, y, cw, ch], r)) && !chips.some((c) => meets([x, y, cw, ch], c, m))
         && (!strict || !crosses([x, y, cw, ch]));
       at = cands.find(ok);

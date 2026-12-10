@@ -1397,6 +1397,7 @@ R['23.10'] = {
               ('Safe box', 'x 65 to 1,015, y 269 to 1,248'),
               ('Figures', 'Each with its place, under one line that says what both count and when'),
               ('Source', 'The card’s source line, in two lines at 36 px, inside the safe box'),
+              ('Sign-off', 'Our wordmark and the 96 px lockmark on one row on Newsprint, inside the safe box'),
               ('Foot band', 'Charcoal, 540 px, inside the bottom zone, carrying nothing'),
               ('Words', 'Only those its post carries')],
     'builders': ['Hold the story up on a phone with Instagram’s reply bar showing, and check that nothing hides.'],
@@ -1811,8 +1812,8 @@ R['23.22'] = {
     'correct_caption': 'The House campaigns card at true size, and in LinkedIn’s feed at 552 px and at 390 px, the feed’s '
                        'widths our estimate.',
     'correct_alt': ('A Newsprint card with a headline, the figure ' + _S76_FIG + ' and what it counts, and a '
-                    'Charcoal band with the source and the lockmark, shown large and in LinkedIn’s feed on a desktop and a '
-                    'phone.'),
+                    'Charcoal band with our wordmark, the source and the lockmark, shown large and in LinkedIn’s feed on a '
+                    'desktop and a phone.'),
     'failure_caption': ('<strong>Fails Rule 23.22.</strong> The card is 1,080 by 1,920 px, so LinkedIn cuts it to 4:5, and '
                         'its source line and sign-off fall away.'),
     'failure_alt': 'A tall card whose foot band with the source lies below a dashed line marked LinkedIn’s 4:5 cut.',

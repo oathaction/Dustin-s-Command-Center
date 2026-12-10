@@ -519,8 +519,9 @@ function app_a37() {
 const APPS = { a30: app_a30, a31: app_a31, a32: app_a32, a33: app_a33, a34: app_a34, a35: app_a35, a36: app_a36, a37: app_a37, a39: app_a39, a40: app_a40, a41: app_a41 };
 
 export async function render(spec) {
-  const f = APPS[spec.id.toLowerCase()];
-  if (!f) throw new Error(`${spec.id}: no social application`);
+  // DR-379: a producer's carousel is drawn by its own content file, under an id of its own
+  const f = spec.carousel ? app_carousel : APPS[spec.id.toLowerCase()];
+  if (!f) throw new Error(`${spec.id}: no social application; for a photo carousel of your own, set "carousel": true (README.md, "A photo carousel")`);
   const out = await f(spec);
   // one style for the type, whatever application is drawn last: the one-figure card's and the share card's rules ride with all
   const post_css = post_render({ id: 'x', platform: 'instagram.portrait', kicker: ['', ''], headline: ['', ''], figure: '', counts: '', context: '', source: '', name: 'band', figure_fit: true }).css;
@@ -639,7 +640,7 @@ export async function build(args) {
   }
   const { r, spec, o, manifest, facts } = args;
   // chat 14: the new applications' exports and cards, whose words sit in fixed budgets
-  if (['A39', 'A40', 'A41'].includes(spec.id) || spec.id === 'A33') for (const rec of facts.views || []) {
+  if (['A39', 'A40', 'A41'].includes(spec.id) || spec.id === 'A33' || spec.carousel) for (const rec of facts.views || []) {
     if (!rec.png || (spec.id === 'A33' && rec.key !== 'linkedin')) continue;
     out.faults.push(...word_overlaps(rec).map((x) => `${rec.key}: ${x}`));
   }
@@ -649,7 +650,7 @@ export async function build(args) {
     for (const e of ents) if (v.export.carried_by) e.carried_by = v.export.carried_by;
     // CE2 and CD-M7 (chat 14b): each TikTok photo's words as the export draws them, block by block in order, record lines
     // included, the chart as null where it stands, for the generator's table and description to read
-    if (spec.id === 'A40' && /^photo-\d$/.test(v.key)) for (const e of ents) e.words = blocks(v.html, { chart: false });
+    if ((spec.id === 'A40' || spec.carousel) && /^photo-\d$/.test(v.key)) for (const e of ents) e.words = blocks(v.html, { chart: false });
     if (v.export.date && ents.length && !ents[0].file.startsWith(v.export.date + '_')) {
       const was = ents[0].file, now = was.replace(/^\d{8}_/, `${v.export.date}_`);
       fs.renameSync(path.join(o.exports, was), path.join(o.exports, now));
@@ -669,7 +670,7 @@ export async function build(args) {
   }
   // EV14-2 (the design director's turn 2): on each TikTok photo, no word's ink within 14 px of the sign-off's box, read on the
   // export's own pixels (export_checks.py's ink_box), whatever its line box does
-  if (spec.id === 'A40' && o.export) {
+  if ((spec.id === 'A40' || spec.carousel) && o.export) {
     const items = (facts.views || []).filter((x) => x.png && /^photo-\d$/.test(x.key)).map((x) => ({ key: x.key, png: path.join(o.exports, x.png), sign: (r.views.find((v) => v.key === x.key) || {}).sign_off, rects: x.words.filter((w) => !w.label).flatMap((w) => w.rects.map((rr) => [w.text.slice(0, 30), rr])) }));
     const py = 'import sys, json\nsys.path.insert(0, sys.argv[1])\nimport numpy as np\nfrom PIL import Image\nfrom export_checks import ink_box\nout = []\nfor it in json.load(sys.stdin):\n  px = np.asarray(Image.open(it["png"]).convert("RGB")).astype(int)\n  s = it["sign"]; b = [s["x"], s["y"], s["size"], s["size"]]\n  near = None\n  for t, r in it["rects"]:\n    k = ink_box(px, r)\n    if not k: continue\n    dx = max(b[0] - (k[0] + k[2]), k[0] - (b[0] + b[2]), 0); dy = max(b[1] - (k[1] + k[3]), k[1] - (b[1] + b[3]), 0)\n    d = (dx * dx + dy * dy) ** 0.5\n    if near is None or d < near[0]: near = [round(float(d), 1), t]\n  out.append({"key": it["key"], "nearest": near})\nprint(json.dumps(out))\n';
     const g = spawnSync('python3', ['-I', '-c', py, path.join(ROOT, 'work/build/app-kit/tools')], { input: JSON.stringify(items), encoding: 'utf8' });
@@ -881,17 +882,20 @@ export function phrases_faults(short, whole, where) {
     .filter((p) => !W.includes(p))
     .map((p) => `${where}: the phrase "${p}" is not a run of the chart's whole source line (DL14-10, EV14-3)`);
 }
-async function a40_photos() {
-  const g = PW23('A30'), F = g.frame, W = PW23('A40');
-  const d = await chart_still('s20', 236);
-  const s = d.spec, faults = d.faults.map((x) => `S20 at 236 px: ${x}`);
+// DR-379 (Apply 2, FE13-04): the five photos are drawn from the words and the chart they are given, so a producer's
+// content file (a carousel, app_carousel() below) draws its own; without them, A40's words and chart S20, as before
+async function a40_photos(own = null) {
+  const g = PW23('A30'), F = g.frame, W = own ? own.words : PW23('A40');
+  const cid = own ? own.chart : 's20', cpx = own ? own.chart_px : 236;
+  const d = await chart_still(cid, cpx);
+  const s = d.spec, faults = d.faults.map((x) => `${cid.toUpperCase()} at ${cpx} px: ${x}`);
   const place = pick(W.place, 'A40 place', '{n} of {total}');
   const record = pick(W.record, 'A40 record line (DL14-6)', 'Record: Census Bureau, Housing Vacancy Survey, 2015 and 2025');
   const short = pick(W.source_short, 'A40 short source line (DL14-6)', S20_SHORT);
   faults.push(...phrases_faults(short, s.source_line, 'A40 short line'), ...phrases_faults(record, s.source_line, 'A40 record line'),
     ...(W.record_chart ? phrases_faults(W.record_chart, s.source_line, 'A40 photo 2 record line') : []));
   const notes = W.notes || JSON.parse(composed('A40 photos 3 and 4 (S20’s notes 1 and 3)', JSON.stringify([s.notes[0], s.notes[2]])));
-  const svg = sized(d.svg, k40(236), k40(d.h));
+  const svg = sized(d.svg, k40(cpx), k40(d.h));
   const T = (t, size, lh, extra = '') => `<p class="so-t" style="font-size:${k40(size)}px;line-height:${lh}px${extra}">${t}</p>`;
   const measure = pick(W.chart_measure, 'A40 chart_measure (the data lead’s item 3)', 'Homeownership rate, percent of households, by age of the householder');
   // the record line under a photo's words, so a photo saved alone keeps where its figures come from (DL13b-7; the data
@@ -927,7 +931,7 @@ async function a40_photos() {
     kicker([s.evidence_label, ` · ${measure}`]).replace('<p class="so-k">', `<p class="so-k" style="font-size:${k40(13)}px;width:840px">`)
       // BB14-2 (chat 14b): the drawing as a block, so its box is the drawing's own height; drawn inline, it stood on a line box
       // 4 px taller in the export and about 1.7 px taller again in the guide's frame, and the record line under it moved
-      + `<div style="margin-top:12px;width:${k40(236)}px">${svg.replace('<svg ', '<svg style="display:block" ')}</div>`
+      + `<div style="margin-top:12px;width:${k40(cpx)}px">${svg.replace('<svg ', '<svg style="display:block" ')}</div>`
       // CD-M6 (chat 14b): with the editor's shorter record_chart, the record line stands under the drawing's whole box
       // R-10 (the design director, the second pass): the record line starts where the drawing's box ends (that box holds
       // 20 px of empty ground under the axis rules) and sets on 44 px lines, as the place line does; R10_MT is the margin,
@@ -964,13 +968,15 @@ async function a40_photos() {
     const late = {}; for (let i = 0; i < rest.length; i += 2) late[rest[i + 1]] = rest[i];
     if (cats.every((c) => late[c] != null)) pairs = cats.map((c, i) => `${c}, ${early[i]} in ${tx[0]} and ${late[c]} in ${tx[1]}`).join('; ');
   }
-  if (!pairs) { faults.push('A40 photo 2: the chart’s labels did not read as pairs; the alt lists them as drawn (AX-6)'); pairs = tx.join(' '); }
+  // a producer's chart may be of any form, so its labels are listed as drawn with no fault; A40's slope chart must pair
+  if (!pairs) { if (!own) faults.push('A40 photo 2: the chart’s labels did not read as pairs; the alt lists them as drawn (AX-6)'); pairs = tx.join(' '); }
   return { g, F, W, d, s, html, faults, place, short, record, notes, pairs };
 }
-async function app_a40() {
-  const A = await a40_photos(), { F, W, s } = A, P = A.g.profile;
+// the five photos as views, each with its export; name(n): the export's name for photo n
+function photo_views(A, name, id = 'A40') {
+  const { W, s } = A;
   const L = (W.legend || {});
-  const lg = (k, d) => pick(L[k], `A40 legend.${k}`, d);
+  const lg = (k, d) => pick(L[k], `${id} legend.${k}`, d);
   const views = [];
   const c = chip(1080);
   A.html.forEach((h, i) => {
@@ -989,8 +995,30 @@ async function app_a40() {
       layers: [{ x: 120, y: 240, w: 840, h: 1020, sw: c.sw, label: lg('safe', 'TikTok’s safe box: 240 px in at the top, 660 at the foot and 120 at each side') },
         { kind: 'hatch-in', x: 780, y: 840, w: 180, h: 420, sw: c.sw, label: lg('buttons', 'TikTok’s buttons, x 780 to 960 from y 840') },
         { kind: 'solid', x: 0, y: 1260, w: 1080, h: 660, sw: c.sw, label: lg('bottom', 'The bottom zone under TikTok’s caption, holding the Charcoal band') }],
-      export: { name: `TikTok-Photo-${n}-Of-5-Homeownership-Under-35-1080x1920`, platform: 'tiktok.photo', alt_short: (W.alt_short || {})[key] || `Photo ${n} of 5: ${s.title}`, webp: true, carried_by: 'The post’s description, which carries every photo’s words and S20’s whole source line; TikTok gives a photo no alt field (AL-69)' } });
+      export: { name: name(n), platform: 'tiktok.photo', alt_short: (W.alt_short || {})[key] || `Photo ${n} of 5: ${s.title}`, webp: true, carried_by: `The post’s description, which carries every photo’s words and ${String(s.id || 'the chart').toUpperCase()}’s whole source line; TikTok gives a photo no alt field (AL-69)` } });
   });
+  return views;
+}
+// DR-379 (Apply 2, FE13-04; DR-465): a photo carousel from a producer's own content file: type "social" with "carousel":
+// true, its chart's id, and every word it prints under "words" (README.md, "A photo carousel"). It draws the five photos
+// as A40 does and writes five WebP files; it reads no word of chapter 23's generator but the frame's shared labels
+const CAROUSEL_KEYS = ['headline', 'chart_measure', 'record_chart', 'heads', 'notes', 'step_head', 'step', 'source_short', 'record'];
+async function app_carousel(spec) {
+  const W = spec.words || {};
+  const faults = [];
+  const miss = CAROUSEL_KEYS.filter((k) => W[k] == null || W[k] === '' || (k === 'heads' && !(W.heads['photo-3'] && W.heads['photo-4'])) || (k === 'notes' && !(Array.isArray(W.notes) && W.notes.length === 2)));
+  if (!spec.chart) faults.push('a carousel names its chart by its chart kit id ("chart": "s02")');
+  if (miss.length) faults.push(`its words lack ${miss.join(', ')}: a carousel carries every word it prints under "words" (README.md, "A photo carousel")`);
+  if (!/\{n\}/.test(spec.export_name || '')) faults.push('its export_name holds no {n} for the photo’s number, as in TikTok-Photo-{n}-Of-5-Child-Poverty-1080x1920');
+  const cpx = +spec.chart_px || 236;
+  if (!(cpx >= 200 && cpx <= 236)) faults.push(`chart_px is ${spec.chart_px}; the chart draws 200 to 236 px wide on the 387 px layout, left of TikTok’s buttons`);
+  if (faults.length) return { views: [], faults, words_records: [] };
+  const A = await a40_photos({ words: { place: '{n} of {total}', ...W }, chart: String(spec.chart).toLowerCase(), chart_px: cpx });
+  return { views: photo_views(A, (n) => spec.export_name.replace('{n}', n), spec.id), faults: A.faults, kit_css: A.d.css, words_records: [] };
+}
+async function app_a40() {
+  const A = await a40_photos(), { F, W, s } = A, P = A.g.profile;
+  const views = photo_views(A, (n) => `TikTok-Photo-${n}-Of-5-Homeownership-Under-35-1080x1920`);
   // the chart's photo as a 390 px phone shows it full screen, TikTok's own parts as labeled boxes over the bottom zone
   const k = 390 / 1080;
   views.push({ key: 'photo-2-app-390', w: 390, h: 693, theme: 'light', judge: false, min_draw: ROW_MIN,

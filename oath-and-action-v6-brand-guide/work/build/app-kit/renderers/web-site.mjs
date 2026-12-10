@@ -303,9 +303,10 @@ ${at(BP.wide, `.ws-home>.ws-sec{grid-column:span 3}
 .ws .ws-trk-w>.oa-disclosure-summary{display:inline-flex;width:auto;border-top:0;justify-content:flex-start}
 .ws .ws-trk-w ol{margin:0;padding-left:1.4em}
 .ws .ws-trk-w ol+p{margin-top:8px !important}
-/* Apply 2 (FE10-05): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
-   system's ground; these three take the system's text color there */
-@media (forced-colors: active){.ws-cell svg,.ws-foot .sig svg{color:CanvasText}}
+/* Apply 2 (FE10-05; R9): a drawing that sets its own color keeps it under forced colors, where its Charcoal panel is the
+   system's ground; these three take the system's text color there. An svg also keeps a ground of its own, so the seam
+   arrow's Charcoal box takes the system's ground with them */
+@media (forced-colors: active){.ws .ws-cell svg,.ws .ws-foot .sig svg{color:CanvasText}.ws-cell .ar{background:Canvas !important}}
 ${dark('.ws-cell', 'box-shadow:inset 0 1px 0 var(--oa-color-border-hairline-on-charcoal),inset 0 -1px 0 var(--oa-color-border-hairline-on-charcoal)')}
 .ws-atlas{margin-top:32px}
 .ws-atlas .lab{${type_css('label')};color:var(--oa-color-text-secondary);margin-bottom:8px !important}

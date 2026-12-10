@@ -691,6 +691,10 @@
           "value": "The card’s source line, in two lines at 36 px, inside the safe box"
         },
         {
+          "label": "Sign-off",
+          "value": "Our wordmark and the 96 px lockmark on one row on Newsprint, inside the safe box"
+        },
+        {
           "label": "Foot band",
           "value": "Charcoal, 540 px, inside the bottom zone, carrying nothing"
         },
