@@ -3,7 +3,7 @@
  "type": "favicon-set",
  "title": null,
  "css": "favicon-set.css",
- "written": "2026-12-10T18:18:40.288Z",
+ "written": "2026-12-10T18:27:22.534Z",
  "by": "work/build/app-kit/oa-app.mjs",
  "switch_words": "Show the safe areas",
  "words": {
@@ -63,7 +63,7 @@
  ],
  "inputs": {
   "work/build/app-kit/lib.mjs": "ce01ccbefe60d0f08e74b396badb2e1d447b61cdf7bebcccf94f12072e0ff4f8",
-  "work/build/app-kit/oa-app.mjs": "ced0d918fa7a3cf9c13dafa2563abddb163eb9c022cce68e177c1e452969827c",
+  "work/build/app-kit/oa-app.mjs": "cf79778cb231aefe66a0e947178c1cc5f351ddff84bb2ff5f86b752ecbdf35ef",
   "work/build/app-kit/renderers/favicon-set.mjs": "8f3ff25bde39bc4e18c82b0841ce51877295dfbbc5bc7aa57eae35c8d9d6104c",
   "work/build/app-kit/renderers/site-parts.mjs": "be972e30b43d376f405b8eb1ce4a19759876acb372123bcb7943e37a56ad3748",
   "work/build/app-kit/renderers/web-page.mjs": "4dab23d75f507860dfb2e0927240624418138b1f9281f3ec1cf05948182d77a9",
