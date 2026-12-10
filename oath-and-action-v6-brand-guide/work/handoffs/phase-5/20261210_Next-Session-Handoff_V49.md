@@ -1,6 +1,6 @@
 # Handoff for the next session: Oath & Action Edition 06 (forty-ninth handoff, December 10)
 
-**DRAFT, written before Dustin’s answers on the Apply 1 board.** Nine markers in capitals (ANSWERS-AND-NUMBERS, BOARD-ADDRESS, RULE-18-15-LINE, SHORT-TITLES-LINE, RULE-14-20-LINE, TIME-QUICK, TIME-CHAT, APPLY-2-PROMPT, CHANGE-LOG) are filled at the close. Until this paragraph is gone, V48 is the handoff in force.
+**DRAFT, written before Dustin’s answers on the Apply 1 board.** Eight markers in capitals (ANSWERS-AND-NUMBERS, RULE-18-15-LINE, SHORT-TITLES-LINE, RULE-14-20-LINE, TIME-QUICK, TIME-CHAT, APPLY-2-PROMPT, CHANGE-LOG) are filled at the close. Until this paragraph is gone, V48 is the handoff in force.
 
 Written December 10, 2026 (UTC), in Apply 1, the first of three apply chats that make Dustin's fresh-eyes answers. A new session reads `CLAUDE.md`, then its start-of-session list, then this note. It replaces `work/handoffs/phase-5/20261210_Next-Session-Handoff_V48.md`. V5's sections 3 to 5, section 3 of V8 to V48, and section 3 below hold together. This chat logged DR-470 to DR-473 and D5-34 onward (the last numbers are in ANSWERS-AND-NUMBERS below); the change ledger's last row is named there too. The next chat is Apply 2 (work tracker row `c14r2`).
 
